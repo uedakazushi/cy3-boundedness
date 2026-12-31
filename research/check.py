@@ -615,4 +615,23 @@ assert simplify(2-d10/2-(2-d10)*(1+d10/25)
                 -d10*(21+2*d10)/50) == 0
 assert F(1,2*(1+2+1)) == F(1,8)
 
+# Exterior differential of invariant two-forms, short classes, Section 15.
+# Order the pairs as xy, xz, xw, yz, yw, zw. Structure constants
+# [x,y] = a z + b w, [x,z] = f w include Heisenberg times a line at b=f=0.
+a11,b11,f11 = symbols("a11 b11 f11")
+def nil_d2(a,b,f):
+    bracket = {(0,1,2):a, (0,1,3):b, (0,2,3):f}
+    def wedge(i,j,u,v):
+        return int((i,j) == (u,v)) - int((j,i) == (u,v))
+    def row(i,j,k):
+        return [sum(sign*bracket.get((p,q,t),0)*wedge(t,r,u,v)
+                    for sign,p,q,r in [(-1,i,j,k),(1,i,k,j),(-1,j,k,i)]
+                    for t in range(4)) for u,v in combinations(range(4),2)]
+    return [row(i,j,k) for i,j,k in combinations(range(4),3)]
+assert nil_d2(a11,b11,f11) == [
+    [0,0,0,0,-f11,b11], [0,0,0,0,0,-a11], [0]*6, [0]*6]
+aL,bL,zL,wL = symbols("aL bL zL wL",positive=True)
+assert simplify(aL*bL*zL*wL/(aL*bL) - zL*wL) == 0
+assert simplify(aL*bL*zL*wL/(wL/(f11*zL))/wL - f11*aL*bL*zL**2/wL) == 0
+
 print("Auxiliary equalities and finite checks passed.")

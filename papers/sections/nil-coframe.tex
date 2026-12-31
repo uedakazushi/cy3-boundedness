@@ -1,0 +1,204 @@
+% !TeX root = ../short-classes.tex
+\section{小さいファイバー上での余標構の比較}\label{sec:nil-coframe}
+
+第\ref{sec:torus}節のトーラスを，有限被覆で左不変計量をもつ冪零多様体に取り替える．
+ここでは平行形式を一つずつ調べる代わりに，同じ余標構で複数の形式の垂直成分を比較する．
+このため，ファイバー上で不変形式が完全になり得る場合にも，外積と複素構造の情報が残る．
+
+\subsection{仮定と不変成分}
+$X,g_X,h=R^{-2}g_X,\kappa,\Theta$ は第\ref{sec:torus}節と同じものとし，
+尺度を $R$ と書く．$\kappa,\Theta$ は $h$ に対し同節のユニタリ実余標構での形をもつ．
+$1\le m\le5$，$k=6-m$ とし，次を仮定する．
+\begin{enumerate}
+ \item $N$ は連結単連結冪零 Lie 群，$\Gamma$ は一様格子，
+ $\tilde F=\Gamma\backslash N$ は次元 $k$ で左不変計量 $h_F$ をもつ．
+ $F$ は $\tilde F$ を自由に作用する有限群で割ったもので，各元は
+ $N$ の左移動と等長自己同型の合成で誘導される．
+ \item 開埋め込み $B^m(1)\times F\hookrightarrow X$ があり，その像を $U$ とする．
+ $B^m(1)\times\tilde F$ への引き戻しで
+ \begin{equation}\label{eq:nil-chart}
+         C^{-1}h_0\le h\le C h_0,\qquad h_0=\sum dx_i^2+h_F .
+ \end{equation}
+ ここで $C\ge1$ は固定する．
+\end{enumerate}
+有限群は被覆上の左不変余標構に定数直交行列で作用する．その像を線型部分と呼ぶ．
+$\mathfrak n$ を $N$ の Lie 代数とし，
+\[
+    P=\Vol_{h_F}(\tilde F),\quad l=\operatorname{diam}_{h_F}\tilde F,\quad
+    K=\sup_{|v|,|w|\le1}|[v,w]|,\quad \epsilon_F=l(1+K)
+\]
+とおく．$l$ を小さくする．次の補題により $\epsilon_F$ も小さくなる．
+以下 $O$ の定数は $C$ だけに依存する．
+
+\begin{lemma}\label{lem:nil-bracket}
+\eqref{eq:nil-chart} で $K$ は $C$ だけによる定数以下である．
+\end{lemma}
+\begin{proof}
+計量を $B^m(1)\times N$ に引き戻す．比較計量 $h_0$ で半径 $r$ の
+中心 $(0,1_N)$ の球は，$h$ では半径 $\sqrt C r$ の球に含まれる．
+$r<1/(2C)$ なら後者は底の境界に届かず，その閉包はコンパクトである．
+従って Bishop--Gromov 比較と Ricci 平坦性より
+$\Vol_{h_0} B_{h_0}(r)\le C_1 r^6$ である．
+直積の両因子で半径を半分にすると，
+左不変計量に対し $\Vol_N B_N(r/2)\le C_2 r^k$ を得る．
+
+もし $K\to\infty$ なら，距離を $K$ 倍してブラケットのノルムを一にする．
+正規直交基底で構造定数の収束部分列をとる．冪零の段数は次元で抑えられるから，
+極限は非可換な冪零 Lie 代数である．指数座標で左不変計量は
+有限の Baker--Campbell--Hausdorff 公式によりコンパクト集合上一様に収束する．
+従って極限の単連結群の球は全ての半径 $s$ で体積が $C_3s^k$ 以下である．
+実際，任意の固定した球の閉包が十分先の群の半径 $2s$ の球に入り，
+半径の上限 $K/(4C)$ は発散する．
+
+一方，極限の群の冪零の段数を $d_0\ge2$ とし，長さ $d_0$ の
+非零の反復括弧 $Z$ を選ぶ．これは中心にあり，対応する反復群交換子は
+高次の項が消えるため，$\exp(t^{d_0} Z)$ を長さ $O(t)$ の道で結ぶ．
+最後の項に $Z$ を含むように降中心列に適合する基底を選ぶ．
+この順で各基底元の指数を順に掛ける座標では Haar 測度は定数倍の Lebesgue 測度である．
+実際，通常の指数座標への変換は各段で前の段だけによる加算であり，
+左移動も同じく三角形である．
+$Z$ の座標を $[-s^{d_0},s^{d_0}]$，残りを $[-s,s]$ とすれば
+この箱は半径 $O(s)$ の球に入り，体積は $s^{k-1+d_0}$ の正の定数倍である．
+$s\to\infty$ で矛盾する．
+\end{proof}
+
+$\mathfrak n$ の正規直交基底と $\R^m$ の標準基底に対応する
+$h_0$ の余標構を $\theta^1,\ldots,\theta^6$ とする．
+底の一点 $x$ での垂直制限をこの余標構で表し，係数を
+$dV_{h_F}/P$ で平均した形式を $\mathcal A_x$ で表す．値は
+$\bigwedge^*\mathfrak n^*$ に属する．これは垂直外微分と Lie 代数の外微分を交換する．
+実際，左不変ベクトル場の発散は零であり，係数のその方向への微分の積分は零となる．
+なお，左不変形式は閉でも完全となり得るので，平均をそのまま周期と同一視しない．
+
+\begin{theorem}\label{thm:coframe}
+\eqref{eq:nil-chart} で $\epsilon_F\to0$ となる列を考える．
+上の基底で $\R^m\oplus\mathfrak n$ を $\R^6$ と同一視する．
+部分列と底の点 $x$ を選んで，$\R^6$ 上に内積 $h_\infty$ と
+それに関する $\mathrm{SU}(3)$ 構造 $\kappa_\infty,\Theta_\infty$ が存在し，次が成り立つ．
+\begin{enumerate}
+ \item $h_\infty$ は標準内積と $C$ だけによる定数で比較できる．
+ $V=\{0\}\oplus\R^k$ として
+ \begin{equation}\label{eq:avg-structure}
+        \mathcal A_x\kappa\to\kappa_\infty|_V,\qquad
+        \mathcal A_x\Theta\to\Theta_\infty|_V,\qquad
+        \mathcal A_x(\kappa^2)\to\kappa_\infty^2|_V .
+ \end{equation}
+ \item 有限群の線型部分を水平成分で恒等として延ばす．
+ その任意の元の列の集積点はこの内積と二つの形式を保つ．
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\proofstep{局所的な楕円方程式}
+$B^m(3/4)\times\tilde F$ 上で計量 $h$ を使い，$j=1,\ldots,6$ に対し
+\[
+    \alpha^j+t\nabla^*\nabla\alpha^j=\theta^j,\qquad
+    \alpha^j|_{\partial}=0,\qquad t=\frac{l}{1+K}
+\]
+を解く．境界では全成分を零とする．正定値の Dirichlet 問題で，
+弱形式の強制性と楕円型正則性により一意な滑らかな解がある．
+最大値原理を二乗長に使い，さらに解と方程式の内積を積分すると
+\[
+       \|\alpha^j\|_\infty=O(1),\qquad
+       \|\nabla\alpha^j\|_2=O\big((P/t)^{1/2}\big).
+\]
+Ricci 平坦性から一形式上では $\nabla^*\nabla=dd^*+d^*d$ である．
+
+内側の $B^m(1/2)\times\tilde F$ では，添字を略して
+\begin{align}
+   &\|d\alpha\|_2+\sqrt t\,\|d^*d\alpha\|_2=O((1+K)\sqrt P),\nonumber\\
+   &\theta-\alpha=d\beta+\gamma,\quad
+       \|\beta\|_2=O(\sqrt{tP}),\quad
+       \|\gamma\|_2=O((1+K)\sqrt{tP}) .\label{eq:ell-coframe}
+\end{align}
+実際，$d\alpha+tdd^*d\alpha=d\theta$ に，内側で一となる底の切断関数 $\chi$ を
+使って $\chi^2 d\alpha$ を掛け積分する．$\|d\theta\|_\infty=O(K)$ であり，
+$\chi$ を微分する項は $t\|\chi d^*d\alpha\|_2^2/2+O(t\|d\alpha\|_2^2)$
+以下で，最後の項は外側での評価により $O(P)$ である．
+これで第一式を得る．$\beta=t d^*\alpha$，$\gamma=t d^*d\alpha$ とすればよい．
+
+\proofstep{外積の二種類の積分}
+任意の増加添字列 $I$ に対して外積を $\alpha^I,\theta^I$ と書く．
+\begin{equation}\label{eq:coframe-wedge}
+   \int_{B^m(1/2)}
+       \|\mathcal A_x(\alpha^I)-(\theta^I|_V)\|\,dx
+                                  =O(\sqrt{\epsilon_F}).
+\end{equation}
+
+実際，係数を得るために相補次数の垂直な左不変形式を掛け，
+ファイバー上で積分する．各因子を順に置き換え，
+\eqref{eq:ell-coframe} の $\gamma$ は直接積分し，$d\beta$ はファイバー上で部分積分する．
+他の因子の外微分の $L^2$ ノルムは $O((1+K)\sqrt P)$ で，
+$\|\beta\|_2$ を掛けて $P$ で割れば主張を得る．
+同じ計算を，内側に台をもつ底の固定した非負で非零の関数 $\zeta$ を用い，
+全空間で部分積分して行うと
+\begin{equation}\label{eq:coframe-volume}
+  \int\zeta\,\alpha^1\wedge\cdots\wedge\alpha^6
+          =P\int_{B^m}\zeta\,dx+O(\sqrt{\epsilon_F}\,P)
+\end{equation}
+となる．向きは余標構の順とする．
+
+\proofstep{ファイバー上での定数への近さ}
+$h_F$ に関する Poincaré 不等式の右辺の係数は $O(l^2)$ となる．
+実際，Koszul 公式から左不変枠での接続係数が $O(K)$，曲率が $O(K^2)$ である．
+$\operatorname{Ric}_{h_F}\ge-A$，$A=O(K^2)$ とし，
+正の第一固有値 $\mu$ に対して $\Delta f=-\mu f$ とする．
+$|\nabla f|^2+2(\mu+A) f^2$ の最大点で Bochner 公式を使うと
+$|\nabla f|^2\le2\mu f^2$ である．従って全体で
+$\|\nabla f\|_\infty^2\le4(\mu+A)\|f\|_\infty^2$ を得る．
+$f$ には零点があるので $\mu\ge1/(4l^2)-A$ が従う．
+
+次の有限個のスカラー関数を考える．
+\begin{itemize}
+  \item $\alpha^1\wedge\cdots\wedge\alpha^6$ を $h$ の体積形式で割った関数 $J$．
+  \item $h$ の双対内積，$\kappa,\Theta$ を，それぞれ $\alpha^i$ または
+  $h$ で双対のベクトル $(\alpha^i)^\sharp$ に作用させた全ての成分．
+\end{itemize}
+いずれも一様有界で，平行性により勾配の $L^2$ ノルムは $O((P/t)^{1/2})$ である．
+従ってファイバー平均からのずれの二乗の $h_0$ による積分は
+$O(l^2 P/t)=O(\epsilon_F P)$ である．
+また \eqref{eq:coframe-volume} と計量の比較により，$J$ が正の一様下界をもつ部分は
+$h_0$ で $P$ の正の定数倍以上の体積をもつ．
+従って底の点 $x$ をとって，\eqref{eq:coframe-wedge} の被積分関数と，
+上のスカラー関数の全てのファイバー分散とが零に近づき，かつ
+$J$ のファイバー平均が一様に正となるようにできる．
+実際，前二条件で除く底の集合の体積は零に近づけられ，残りのファイバーで
+平均から一定以上離れる集合の体積も $o(P)$ である．
+
+\proofstep{極限の計量と形式}
+部分列をとって，上のスカラー関数のファイバー平均を収束させる．
+ファイバー上の相対体積 $1-o(1)$ の部分で，それらの関数は極限に一様に近く，
+$\alpha^i$ は逆も有界な余標構となる．この余標構での計量と
+$\kappa,\Theta$ の係数は上記の内積の行列とその逆を使って得られる．
+従って定係数の内積とそれに適合する $\mathrm{SU}(3)$ 構造に収束する．
+$\alpha^i$ 自身が左不変になるとは仮定していない．
+これらの係数で $\alpha^I$ を線型結合し，垂直制限を平均する．
+除いた集合の寄与は有界性から消え，\eqref{eq:coframe-wedge} より
+\eqref{eq:avg-structure} となる．
+最後に，方程式の一意性により $\alpha^i$ は $\theta^i$ と同じ行列で
+被覆変換を受ける．上のスカラー成分の平均はこの作用で不変であるから
+第二の結論も従う．
+\end{proof}
+
+\begin{corollary}\label{cor:linear-part}
+$2\le m\le5$ ならば，$\epsilon_F$ が十分小さいとき線型部分は自明で，
+$F$ 自身を冪零多様体とできる．
+$m=1$ ならば $N$ は可換ではあり得ない．
+\end{corollary}
+\begin{proof}
+$m=1,2$ ならば，第\ref{sec:torus}節の $j_!$ と同じ議論により
+$[\kappa^2|_F]=0$ である．実際，$F$ は向き付けられ，
+任意の $H^{2-m}(F,\R)$ の元の押し出しが自乗零の二次類である．
+従って有限被覆上でも $\kappa^2$ の垂直制限は完全である．
+$m=1$ で $N$ が可換ならば，完全形式の不変成分は零なので
+\eqref{eq:avg-structure} は補題\ref{lem:linear}に反する．
+$m=2$ では最高次の積分が零なので $\kappa_\infty^2|_V=0$ となる．
+
+線型部分の任意の極限は $V$ を保ち，$h_\infty$ に関する
+$V^\perp$ 上で恒等である．$m\ge3$ ならば $V^\perp$ の複素包の複素次元は二以上である．
+$m=2$ でも，もし複素直線なら $V$ が複素二次元で $\kappa_\infty^2|_V\ne0$
+となるので，同じ下界を得る．$\mathrm{SU}(3)$ の元は複素二次元を各点で固定すれば恒等である．
+一方，非自明な有限直交群には恒等行列から一様に離れた元がある．実際，
+一でない固有値のある元の冪をとればよい．これで自明性が従う．
+左移動だけで割った商は，$\Gamma$ を有限指数で含む一様格子による商である．
+\end{proof}

@@ -1,0 +1,308 @@
+% !TeX root = ../short-classes.tex
+\section{三次元および四次元の冪零ファイバーの周期}\label{sec:nil-periods}
+
+\eqref{eq:nil-chart} の仮定を用いる．$m=2,3$ では系\ref{cor:linear-part}により，
+$\epsilon_F$ が十分小さいとき初めから $F=\Gamma\backslash N$ としてよい．
+この節では $l,P$ を $F$ 自身に対して取り直す．
+$v\in H^3(X,\R)$ のノルムは再び Hodge ノルムとし，
+$P$ は $h_F$ によるファイバーの体積である．
+
+\begin{theorem}\label{thm:nil-two}
+$m=2$ とする．比較定数 $C$ だけに依存する $c>0$ と $A<\infty$ があり，
+$\epsilon_F<c$ ならば
+\begin{equation}\label{eq:nil-short}
+  \exists\,0\ne v\in\Lambda,\qquad
+        \|v\|^2\le A l^2,\qquad
+        \frac{\|v^{30}\|}{\|v\|}\ge c\sqrt{\Vol_{g_X}(U)} .
+\end{equation}
+$D=[\mathfrak n,\mathfrak n]$ の次元が一，二の場合には，
+第一の上界 $A l^2$ にそれぞれ $Kl$，$(Kl)^3$ を掛けられる．
+また $\dim D\le1$ ならば，次の少なくとも一方が成り立つ．
+\begin{enumerate}
+ \item \eqref{eq:pair} が $\epsilon=A l^2$，$\tau=c\Vol_{g_X}(U)$ で成り立つ．
+ $\dim D=1$ ならば $\epsilon=A K l^3$ とできる．
+ \item $\dim D=1$，$[\kappa_X|_F]\ne0$ で，
+ $d^{1/3}R^2 K l^3\ge c$ となる．
+\end{enumerate}
+\end{theorem}
+
+二本の周期が一次独立であるためには，不変な三形式の二つの方向がいずれも
+コホモロジーに残る必要がある．ここで $(Kl)^3$ の評価は一本の類を与えるものであり，
+二本の存在を仮定しない．
+
+\subsection{可換化の格子}
+$\mathfrak a=\mathfrak n/D$ に商計量を入れ，$b=\dim\mathfrak a$ とする．
+$k=3,4$ に対し必要な格子の記述を確認する．
+非可換なら $b\ge2$ である．実際，ただ一元で可換化が生成されれば
+$[\mathfrak n,\mathfrak n]=[\mathfrak n,D]$ となり冪零性に反する．
+$\dim D=1$ なら $D$ は中心に含まれ，$\mathfrak a$ 上の括弧の階数は二である．
+$\dim D=2$ なら $k=4$，$b=2$ で，
+$D'=[\mathfrak n,D]$ は中心に含まれる直線である．
+実際，$D'=0$ なら括弧は $\bigwedge^2\mathfrak a$ を経由し $D$ を生成できない．
+$D$ 自身は可換である．
+
+$N$ の可換化を指数写像で $\mathfrak a$ と同一視する．
+$\Gamma$ の像 $\Gamma_a$ は格子であり，
+$\Gamma_D=\Gamma\cap\exp D$ も $\exp D$ の格子である．
+実際，$\Gamma_a$ は商のコンパクト性から実線型に $\mathfrak a$ を張る．
+$\dim D=1$ なら，二元の群交換子の対数が対応する Lie 括弧になるので
+$\Gamma_D$ に非零元がある．
+$\dim D=2$ なら同様に $D'$ を法として非零の交換子があり，
+さらにもう一元と交換子をとって $D'$ に非零の元を得る．
+従っていずれも $\Gamma_D$ は全階数の離散群である．
+$\Gamma_a$ の有界集合内の元を $\Gamma$ に持ち上げ，
+$\Gamma_D$ で動かせばコンパクト集合内にとれるから $\Gamma_a$ は離散的である．
+以上で可換の場合も含めて主張を得る．
+
+$\Gamma_a$ の基底 $a_1,\ldots,a_b$ を補題\ref{lem:scale-height}の直交化でとり，
+その直交化した長さを $l_i$ とする．
+$\mathfrak a/\Gamma_a$ への射影で距離は増えないので，各直交商でも
+直径は $l$ 以下である．従って $l_i\le2l$ となる．
+これは平坦トーラスの最短非零ベクトルの中点までの距離がその長さの半分であることによる．
+$l_{i+1}\ge(\sqrt3/2)l_i$ と基底の選び方から
+$e_i=a_i/l_i$ の長さと双対基底の長さは有界である．
+$a_i$ の双対基底を引き戻した閉一形式 $\eta_i$ は整周期をもち，
+\begin{equation}\label{eq:nil-lattice}
+   |\eta_i|_{h_F}\le C_1/l_i,\qquad
+   P=(\prod_i l_i) P_D,\qquad P_D=\covol(\Gamma_D).
+\end{equation}
+体積の式は可換化への Riemann 部分射の各ファイバーが
+$\Gamma_D\backslash\exp D$ と同じ体積をもつことによる．
+実際，ファイバーを左移動で戻すと格子は共役されるが，随伴作用の $D$ 上の行列式は一である．
+
+\begin{lemma}\label{lem:central-volume}
+$\dim D=1$ なら，$a_i$ の持ち上げが中心に入らない各 $i$ に対し
+\[
+       P_D\le C_2 K l_i l,\qquad P/l_i^2\le C_3 K l^{k-1}.
+\]
+$\dim D=2$ なら
+\[
+        P_D\le C_2 K^3(l_1l_2)^2 l,\qquad
+        P/l_i^2\le C_3 K^3 l^5\quad(i=1,2).
+\]
+\end{lemma}
+\begin{proof}
+前者では $a_i$ との括弧が非零の基底元 $a_j$ を選ぶ．
+両方を $\Gamma$ に持ち上げた交換子の長さは，$D$ に加法的な計量を入れて
+$K |a_i||a_j|$ 以下である．$D$ が中心なので持ち上げの選択の影響はない．
+これが $P_D$ の上界を与える．
+後者では $a_1,a_2$ に対して $D/D'$ への交換子の射影が非零で，
+長さは $C_4 K l_1l_2$ 以下である．これと基底のいずれかの持ち上げとの交換子は
+$D'$ で非零となり，長さは $C_5 K^2 l_1 l_2 l$ 以下である．
+$D$ は可換，$D'$ は中心なので，ここでも長さの評価に他の成分は不要である．
+二つの元の平行四辺形の面積で $P_D$ を抑えられる．
+残りは \eqref{eq:nil-lattice} と $l_i\le2l$ による．
+\end{proof}
+
+\subsection{正則三次形式の垂直周期}
+\begin{proof}[定理\ref{thm:nil-two}の証明]
+$\epsilon_F\to0$ の任意の列で，必要なら部分列をとって
+定理\ref{thm:coframe}を用いる．以下，部分空間や基底の極限は，
+選んだ余標構の双対で $\mathfrak n$ を固定してとる．
+$V$ は実四次元で $\kappa_\infty^2|_V=0$ だから，$V$ は
+複素直線 $B$ と，その複素直交補の中の実 Lagrange 平面との直交和となる．
+$\kappa_\infty$ は $B$ 上で非退化である．
+$\Theta_\infty|_V$ の実部と虚部は，固定した体積形式との内部積により
+ベクトルに直すと $B$ を張る．これは補題\ref{lem:linear}の
+四次元の場合の標構で $z=0$ として分かる．
+
+\proofstep{可換化への射影}
+\[
+       Z_i=\frac{l_i}{P}\int_F \eta_i\wedge\Theta .
+\]
+積分は底の点によらず，定理\ref{thm:coframe}の点で評価してよい．
+不変形式との外積を積分しているので，
+$Z_i$ は $\mathcal A_x\Theta$ を $h_F$ の体積形式との内部積で表した
+複素ベクトルを $\mathfrak a$ に射影し，基底 $e_i$ で書いた成分である．
+従って極限で，実部と虚部の像は $B$ の射影を張る．
+
+可換ならこの像は実二次元である．
+$\dim D=1$ のとき中心の次元は二であり，
+垂直な閉二形式の平均は中心上で零である．
+実際，閉じた左不変二形式 $\sigma$ に対し
+\[
+                  \sigma([\mathfrak n,\mathfrak n],
+                                    \mathfrak z(\mathfrak n))=0
+\]
+である．従って中心の極限は $B$ に一致しない．
+$\mathfrak a$ で中心の像に入る $a_i$ だけを残しては
+$B$ の射影を張れない．よって中心に入らない持ち上げをもつ添字 $i$ で
+$|Z_i|$ に一様正下界をとれる．
+$\dim D=2$ のときも $D'$ が中心にあるので，全ての閉じた不変二形式は
+$D$ 上で零である．従って $B$ は $D$ の極限に一致せず，
+少なくとも一つの $|Z_i|$ に一様正下界がある．
+いずれも，一様にとれなければ該当する成分が零に近づく列に以上の議論を適用して矛盾する．
+
+\proofstep{整類の長さ}
+$v_i=j_!\eta_i$ とする．第\ref{sec:torus}節の代表と同じく，
+\begin{equation}\label{eq:nil-norm}
+   \|v_i\|^2\le C_6 P/l_i^2,\quad
+   |Q(v_i,\Omega)|=c_0 R^3(P/l_i)|Z_i|,\quad
+   \Vol_{g_X}(U)\le C_7 R^6 P .
+\end{equation}
+$c_0$ は正の絶対定数である．非可換の場合は上で選んだ添字に
+補題\ref{lem:central-volume}を適用すれば \eqref{eq:nil-short} を得る．
+可換の場合は，極限での射影が実二次元なので，$i\ge2$ で $|Z_i|$ が一様に正となるように選べる．
+$P/l_i^2\le C_8 l^2$ により結論が従う．
+
+\proofstep{二本の周期と Kähler 類}
+$N$ が可換，または $\dim D=1$ とする．
+ある $i<j$ で $|\operatorname{Im}(Z_i\bar Z_j)|$ に一様正下界があれば，
+\eqref{eq:nil-norm} と $Q(v_i,v_j)=0$ により \eqref{eq:pair} が従う．
+実際，$\|v_i\wedge v_j\|\le C_6 P/(l_i l_j)\le C_9 l^2$ であり，
+最後は非可換の場合には $P_D\le C_2 K l^2$ により $C_9 K l^3$ とできる．
+
+全ての二次小行列式が零に近づくならば，$\dim D=1$ でその極限の直線が
+$B$ に入る．従って $D$ の単位ベクトルを $z$ とすると，$\sigma=\mathcal A_x\kappa$ に対し
+$\sigma(z,a_i)$ がどれか一つは非零である．ここで $a_i$ は直交して持ち上げた．
+可換化への射影で，$a_i$ が与える円周の逆像の二次元トーラスを $T_i$ とすると
+\[
+       \left|\int_{T_i}\kappa\right|=P_D|\sigma(z,a_i)|\le C_{10}K l^3.
+\]
+実際，基底 $a_i$ 以外に対応する $\eta_j$ の外積が $T_i$ の双対である．
+これを掛けて平均し \eqref{eq:nil-lattice} を使えばよい．
+$H=d^{1/3}R^2[\kappa]$ の整性より第二の結論となる．
+\end{proof}
+
+\subsection{可換化で消える成分}
+
+\begin{lemma}\label{lem:invariant-model}
+ここで扱う $k=3,4$ の $F$ に対し，閉形式とその不変成分は同じ
+実コホモロジー類を与える．
+\end{lemma}
+\begin{proof}
+不変成分をとる写像は左不変形式上で恒等であり，外微分と交換するので，
+左不変形式の複体の包含がコホモロジーの同型を誘導することを示せばよい．
+可換の場合は平行移動で平均する．非可換の場合は $\dim D=1$ なら $D$，
+$\dim D=2$ なら $D'$ の定める中心円で割る．上で確認した格子の性質から
+前者の商はトーラス，後者の商は三次元の冪零多様体である．
+円作用で不変な形式までの包含は，円での平均により同型を誘導する．
+円方向で一となる左不変一形式 $\zeta$ を選ぶ．円不変形式は商からの引き戻しと
+その $\zeta$ との外積の和に一意に分解され，$d\zeta$ は商から来る．
+よって商の複体を部分複体とすると，その商複体は商空間の複体の次数を一つずらしたものになる．
+全てを左不変形式に限っても同様なので，二つの長完全列と帰納法で従う．
+\end{proof}
+
+\begin{proposition}\label{prop:two-step-periods}
+$m=2$，$\dim D=2$ とする．$D/D'$ と $D'$ での $\Gamma_D$ の
+射影と交わりの長さをそれぞれ $L_z,L_w$ とする．
+次のいずれかが成り立つ．ここで $c>0$ は $C$ だけによる．
+\begin{enumerate}
+ \item $d^{1/3} R^2 K^2 l^4\ge c$．
+ \item $d^{1/3} R^2 K l_1 l_2 L_z^2/L_w\ge c$．
+ \item $[\kappa_X|_F]=0$．
+\end{enumerate}
+
+\end{proposition}
+\begin{proof}
+正規直交基底 $X_1,Y,Z,W$ を $D=\langle Z,W\rangle$，
+$D'=\R W$ とし，残りの二つは $Y$ が $D$ と可換なように選ぶ．
+非零の括弧は順序を除いて
+\[
+           [X_1,Y]=a Z+bW,\qquad [X_1,Z]=f W
+                    \qquad(af\ne0)
+\]
+だけである．$\sigma=\mathcal A_x\kappa$ は閉なので
+$\sigma(W,Z)=\sigma(W,Y)=0$ となる．
+$\sigma(X_1,W)\ne0$ ならば，ある $a_i$ の格子への持ち上げと
+$L_w W$ で定める可換な二方向が二次元トーラスから $F$ への写像を与える．
+すなわち二つの対数に対応する一径数群を掛けて格子で割る．
+補題\ref{lem:invariant-model}により $\kappa$ の積分は絶対値が
+$L_w|\sigma(a_i,W)|>0$ となる．ここで $a_i$ の $D$ 成分は影響しない．
+補題\ref{lem:central-volume}の証明より $L_w\le C_1 K^2 l_1l_2 l$ で，
+第一の場合となる．
+
+次に $\sigma(Y,Z)\ne0$ とする．$\Gamma_a$ の $X_1$ 方向の各射影 $s$ に対し
+$f s L_z\in L_w\Z$ である．実際，対応する元と $L_z Z$ に射影される
+$\Gamma_D$ の元との群交換子をとればよい．従って射影は離散的で，
+$Y$ 方向にある格子の生成元の長さは $|f| l_1l_2 L_z/L_w$ 以下である．
+この生成元の格子への持ち上げは $D$ と可換である．上と同様に
+$L_z Z$ に射影される格子元と合わせて周期をとれば，
+$\sigma(W,Z)=\sigma(W,Y)=0$ より絶対値は正で
+$C_2 K l_1 l_2 L_z^2/L_w$ 以下となる．これが第二の場合である．
+
+両方の成分が零なら $\sigma$ は $X_1^*\wedge Y^*$ と
+$X_1^*\wedge Z^*$ の線型結合であり，$Z^*,W^*$ の外微分で張られる．
+補題\ref{lem:invariant-model}により第三の場合となる．
+\end{proof}
+
+第三の場合で，定理\ref{thm:nil-two}の証明の $Z_i$ の作る行列の
+全ての二次小行列式が零に近づくとする．極限で $B\cap D$ は直線である．
+$B$ では $\kappa_\infty$ が非退化なので，その直線は $\R W$ とは異なり，
+$B$ の可換化での像は $\R Y$ とは異なる．実際，
+$\kappa_\infty|_V$ は上記二つの完全形式の基底の極限で張られる空間に入り，
+$X_1^*\wedge Z^*$ の係数の極限は非零になる．
+ここまでではこの配置を排除できない．
+
+\subsection{底が実三次元の場合}
+\begin{proposition}\label{prop:nil-three}
+$m=3$ とする．$C$ だけに依存する $c>0$ をとり，$\epsilon_F<c$ とする．
+$P\le C_1 l^3$ で，非可換ならば $P\le C_1 K l^4$ である．
+次の少なくとも一つが成立する．
+\begin{enumerate}
+ \item $\big|\int_F\Theta\big|\ge c P$ であり，$v=j_!1\ne0$ は
+ \[
+     \|v\|^2\le C_2 P,\qquad
+         \|v^{30}\|/\|v\|\ge c'\sqrt{\Vol_{g_X}(U)}
+ \]
+ を満たす．
+ \item $[\kappa_X|_F]\ne0$ で，$d^{1/3}R^2 l^2\ge c$ となる．非可換ならさらに
+ $d^{1/3}R^2 K l^3\ge c$ となる．
+ \item $N$ は非可換で，$[\kappa_X|_F]=0$ であり，底のある点で
+ $\sigma=\mathcal A_x\kappa$ は長さ $c$ 以上の完全な左不変二形式である．
+ とくに $\sigma=d\zeta$ を満たす全ての左不変一形式は $|\zeta|\ge c/K$ となる．
+\end{enumerate}
+定数は全て $C$ だけによる．
+\end{proposition}
+\begin{proof}
+体積の上界は \eqref{eq:nil-lattice} と補題\ref{lem:central-volume}から従う．
+第一の周期の下界があれば，系\ref{cor:mixed-charts}の証明と同じく
+$|Q(v,\Omega)|\ge c_1 R^3 P$ と調和代表の最小性で長さと射影の結論を得る．
+定理\ref{thm:coframe}と補題\ref{lem:linear}より，
+$\big|\int_F\Theta\big|/P$ が十分小さければ，ある点で $|\sigma|$ は一様に正となる．
+もし $[\kappa_X|_F]=0$ ならば $\sigma$ は完全で，従って $N$ は非可換である．
+$|d\zeta|\le C_3 K|\zeta|$ から最後の下界を得る（$c$ を小さく取り直す）．
+
+制限が非零なら，可換の場合は格子の二元からなる部分トーラスでの周期を使う．
+非可換の場合，$\dim D=1$ で，単位ベクトルを $z\in D$ とする．
+$\sigma(z,a_i)$ が全て零ならば $\sigma$ は可換化の面積形式の引き戻しの定数倍であり，
+$z$ の双対形式の外微分の定数倍となる．これは補題\ref{lem:invariant-model}に反する．
+従って定理\ref{thm:nil-two}の最後と同様に非零の周期があり，
+$P_D\le C_4 K l^2$ なので主張を得る．
+\end{proof}
+
+\subsection{変形への適用}
+\begin{corollary}\label{cor:nil-prescribed}
+系\ref{cor:mixed-charts}で積領域を \eqref{eq:nil-chart} に置き換える．
+$C\le C_*$，$\Vol_{g_X}(U)\ge v_*$ とし，有限被覆上での直径は十分小さいとする．
+全ての変形点において，次のいずれかを満たすものがあるとする．
+\begin{enumerate}
+ \item $m=2$，$l^2(Kl)^j\le u^2$．ここで $j$ は $\dim D=0,1,2$ に応じて
+ $0,1,3$ とし，可換のとき $(Kl)^0=1$ とする．
+ \item $m=3$，$P\le u^2$，$\big|\int_F\Theta\big|\ge c_0 P$（$c_0>0$ は固定）．
+\end{enumerate}
+このとき同じく，$u/r_2$ が十分小ならば
+\[
+          c r_i\le\lambda_i\le C' r_i\quad(2\le i\le g),\qquad
+                  \eta\ge c(r_2/u)^2\omega
+\]
+をある一点で得る．その点で上記の全領域から得られる
+定理\ref{thm:nil-two}と命題\ref{prop:nil-three}の短い類は
+同じ直線に入り，$\|v^{21}\|<\alpha\|v\|$ を満たす．
+定数は $g,C_*,v_*,\alpha,c_0$ だけによる．
+さらにその点の上記条件を満たす $m=2$ の全領域で，可換の場合はなく，
+$\dim D=1$ ならば $[\kappa_X|_F]\ne0$ と $d^{1/3}R^2 K l^3\ge c$ が必要である．
+\end{corollary}
+\begin{proof}
+定理\ref{thm:nil-two}と命題\ref{prop:nil-three}の証明により，全点で
+$\|v\|\le C_1u$，$\|v^{30}\|\ge c_1\|v\|$ となる非零の整類がある．
+定理\ref{thm:prescribed-angle}で $e=C_1u$，$\tau<\min(\alpha,c_1)$
+とすれば第一の場合に限られる．
+
+定理\ref{thm:nil-two}の二本の周期の結論が成り立つならば，
+\eqref{eq:pair} が $\epsilon=A u^2$，$\tau'=c v_*$ で成り立つ．
+系\ref{cor:all-pairs}の証明によると，両方の成分の比が $\tau'$ 以上で
+長さが $2\sqrt A\,u$ 以下の非零の整類がある．
+初めに $C_1\ge 2\sqrt A$，$\tau<\tau'$ と選べば，これは起こらない．
+従って同定理の最後の結論が必要となる．
+\end{proof}

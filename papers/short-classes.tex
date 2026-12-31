@@ -27,7 +27,7 @@
 \widowpenalty=6000
 \title{Calabi--Yau 三次元多様体の変形と\\短い整三次類をもつ部分の体積}
 \author{}
-\date{2026年12月31日\quad v1.5}
+\date{2026年12月31日\quad v1.6}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -44,6 +44,8 @@ $\epsilon^{1/18}$ と次元および第三 Betti 数で決まる係数を掛け�
 第三 Betti 数を固定すると，複素構造の変形を選んで，一定以上の体積のそのような領域での
 全ファイバー方向の崩壊を一様に排除できる．このために，隣り合う階数の部分格子での
 周期の差を使い，短い整ベクトルが張る空間の方向を制限する．
+さらに同じ底の上で冪零多様体の有限商がつぶれる積領域を扱い，
+非可換な場合にも少なくとも一つの短い整三次類を構成する．
 \end{abstract}
 
 \section{主定理}
@@ -135,6 +137,16 @@ Yukawa 結合の大きさと最短直線の方向を同じ点で評価する．
 存在する場合には，いくつかの極小値の大きさを独立に指定できる
 （定理\ref{thm:prescribed-radii}）．第13節では第10節の周期による補正も使い，
 角度の精度による定数を許して第二から第 $g$ 極小値までを同時に指定する．
+
+第14--15節では，小さいファイバーが左不変計量をもつ冪零多様体の有限商である場合を調べる．
+Wang \cite[定理B]{Wang} は Ricci 曲率の下界と直径の上界をもち，
+各点で局所被覆の Reifenberg 条件を満たす収束列に対し，
+ファイバーが冪零多様体の自由な有限アフィン商（infranilmanifold）と同相な特異ファイブレーションを構成した．
+本稿では開集合上で滑らかな積表示と計量の一様な比較を仮定する．
+同相型だけからこの比較を導く議論は含まない．
+余標構に楕円方程式を適用して，Kähler 形式と正則三次形式の垂直な不変成分を同時に求める．
+底が実二次元ならば，少なくとも一つの整三次類の長さをファイバーの直径で上から評価し，
+さらに $(3,0)$ 成分の比を領域の体積の平方根の定数倍で下から評価できる．
 
 \section{余体積の微分}
 $\nabla=D+\theta+\theta^*$ は平坦接続の Hodge 分解で，$D$ は型を保つ計量接続である．
@@ -513,6 +525,8 @@ $H^1(\OO_X)=H^2(\OO_X)=0$ から偏極が延長する．切断は小平消滅に
 \input{sections/two-minima}
 \input{sections/scales}
 \input{sections/prescribed}
+\input{sections/nil-coframe}
+\input{sections/nil-periods}
 \begin{thebibliography}{99}
 \bibitem{BC}
 Y.~Brunebarbe and B.~Cadorel,
@@ -538,5 +552,8 @@ C.~Sabbah and C.~Schnell, \emph{Degenerating complex variations of Hodge structu
 \bibitem{Schmid}
 W.~Schmid, \emph{Variation of Hodge structure: the singularities of the period mapping},
 Invent.\ Math.\ \textbf{22} (1973), 211--319.
+\bibitem{Wang}
+J.~Wang, \emph{Fibrations and nilpotent collapsing structure},
+\arx{2611.23726v1}.
 \end{thebibliography}
 \end{document}
