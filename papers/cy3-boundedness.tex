@@ -29,7 +29,7 @@
 \widowpenalty=6000
 \title{Picard 数一の Calabi--Yau 三次元多様体上の\\曲線の正規化次数と算術種数}
 \author{}
-\date{2026年12月31日\quad v5.4}
+\date{2026年12月31日\quad v5.5}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -51,6 +51,8 @@ $O((b/d^{1/3})^{3/2}+b^2/d)$ で上から抑える．
 傾きのずれを判別式と特異点の重複度から評価する．
 これを用いて，任意の階数の傾き半安定な捩れなし層の第三 Chern 指標に対し，
 曲線の種数と同じ二つの冪をもつ一様な上界を得る．
+原始的な行列式の拡大に適用し，$b/d$ が半整数で $b=d/2$ または $b\ge64d$ ならば
+算術種数から一を引いた量を $b^2/(2d)+b/2-d/24+(6d)^{2/5}$ 以下とする．
 
 \end{abstract}
 
@@ -179,6 +181,25 @@ $z_i=[e^{-\lambda H}\ch V]_i$，$K=-xz_2$ とする．このとき
 $d\le\max\{1,c,144c^3/(4-b_3)^2\}$ を得る．
 $c$ を $b_3$ から評価する問題は残る．
 
+\proofstep{原始的な行列式への応用}
+第\ref{sec:primitive-extension}節では $S\equiv H$ の曲面上の任意の Cartier 因子 $D$ について
+$E=2D-S|_S$ とすると
+\[
+               d\le\max\{-6E^2,\,22|EH|+2112\}
+\]
+となることを示す．曲面の滑らかさは仮定しない．
+また $b\le d$ または $b\ge64d$ のとき，
+$b$ が $d$ の半整数倍から有界な距離にあれば
+\[
+              \gamma\le\frac{b^2}{2d}+\frac b2-\frac d{24}+O(d^{2/5})
+\]
+を得る．ある $S\equiv H$ に含まれる曲線なら $b$ の制限も不要となる．
+鍵は $S$ の階数一の層またはその双対から作った拡大が安定で，
+その階数を Euler 標数の半分以上にとれる点である．
+同じ拡大を曲線のイデアルの捻りに対して作ると，
+$n\ge4$，$HZ<nd$，$H^1(Z,\OO_Z(nH))\ne0$ ならば
+$HZ$ のうち少なくとも $(n-1)d$ はある $S\equiv H$ に含まれることも分かる．
+
 \proofstep{先行研究との関係}
 Z.~Liu \cite[定理1.4]{ZL} および Di Gennaro--Rapagnetta--Sabatino \cite{DRS,DRS2} は，
 射影三次元多様体上の高次数の曲線に対する Castelnuovo 型評価を研究している．
@@ -188,7 +209,9 @@ Liu の定理1.4は与えられた三次元多様体上の一次元閉部分ス�
 $mH$ が非常に豊富なら $b^2/(2d)+b/2$ に $m^{8/3}d$ の明示的な定数倍を加えた上界を得ている．
 一方，\cite[系1.6]{DRS2} は超平面類が Picard 群を生成する場合に，大きい次数で誤差を $11d/24+4$ とする．
 ここでは一般切断と残余による方法で，すべての次数に共通の誤差 $96d$ と小次数で有効な誤差 $6b$ を同時に得る．
-鍵は最小反例の構造層の切断数を一に限り，含む因子の素成分を交わりの次数の比で選ぶことである．
+第\ref{sec:primitive-extension}節では特定の剰余に限ることで負の一次の補正を得る．
+ここで扱うのは一次元閉部分スキームの種数であり，曲線計数不変量については論じない．
+第\ref{sec:all-genera}節の鍵は最小反例の構造層の切断数を一に限り，含む因子の素成分を交わりの次数の比で選ぶことである．
 Frobenius を使う点は \cite[\S1.3，\S4]{LLPZ} と共通する．
 同論文では標数を大きくし，傾斜安定性のもとで Frobenius 引き戻しの傾きを評価する．
 第\ref{sec:frobenius-genus}節で扱うのは曲線のイデアルであり，一つの正標数で一般曲面に切ったイデアルの
@@ -1173,6 +1196,7 @@ $h=4$，$Z\ne R$ なら $\II_{R/Z}$ は $B$ 上階数一の捩れなし層であ
 \input{sections/one-layer}
 \input{sections/weighted-restriction}
 \input{sections/frobenius-chern}
+\input{sections/primitive-extension}
 
 \appendix
 \section{階数一における対称微分の行列式の構成}\label{sec:det}

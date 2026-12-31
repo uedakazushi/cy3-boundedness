@@ -1,0 +1,358 @@
+% !TeX root = ../cy3-boundedness.tex
+\section{原始的な行列式をもつ拡大と半整数の近くの次数}\label{sec:primitive-extension}
+
+この節では $S\equiv H$ なる有効因子を原始曲面と呼ぶ．
+Picard 数一で $H$ が原始的なので，そのような $S$ は整である．
+線形同値は指定せず，特異点にも制限を課さない．$c=Hc_2(X)$ とおく．
+
+\begin{theorem}\label{thm:primitive-characteristic}
+原始曲面 $S$ 上の Cartier 因子 $D$ について $L=H|_S$，$E=2D-S|_S$，
+$M=|EL|$，$N=\max(0,-E^2)$ とおく．このとき
+\begin{equation}\label{eq:primitive-characteristic}
+                  d\le\max\{6N,\,22M+2112\}.
+\end{equation}
+特に $EL=0$，$d>1$ のときは
+\[
+                     -E^2\ge d/3-8(6d)^{2/5}.
+\]
+\end{theorem}
+
+滑らかな $S$ では $E$ は標準類と法二で一致する整 Hodge 類である．
+従って，$b_3$ から一つの原始曲面と一つの $D$ について
+$M$ と $N$ を抑えればよい．原始曲面自体は
+$h^0(H)=d/6+c/12>0$ から必ず存在する．
+$E=2D-S|_S$ という条件を外すと零類が使えてしまう．
+
+\begin{theorem}\label{thm:half-degree}
+$Z$ を $X$ 上の任意の一次元閉部分スキームとし，$b=HZ$，
+$\gamma=p_a(Z)-1$，$\delta=\operatorname{dist}(b/d,\Z+1/2)$ とおく．
+次の三条件の少なくとも一つを仮定する．
+\begin{enumerate}
+  \item $Z$ はある原始曲面に含まれる．
+  \item $b\le d$ である．
+  \item $b\ge64d$ である．
+\end{enumerate}
+$C_d=6$（$d>1$），$C_1=13/2$ とし，$Y_d(z)$ を
+\begin{equation}\label{eq:central-root}
+                 Y=C_d d (z+1/Y)^{3/2},\qquad Y>0
+\end{equation}
+の一意の解とする．このとき
+\begin{equation}\label{eq:half-degree}
+         \gamma\le\frac{b^2}{2d}+\frac b2
+                  -\left(\frac1{24}+\frac{\delta^2}2\right)d+Y_d(\delta).
+\end{equation}
+特に $b/d$ が半整数で $\delta=0$ ならば，
+右辺の最後の二項は $-d/24+(6d)^{2/5}$ となる．
+\end{theorem}
+
+$\delta=0$ ならば $d$ は偶数なので $d>1$ である．
+また $0\le z\le1/2$ において
+\begin{equation}\label{eq:central-lipschitz}
+             (C_d d)^{2/5}\le Y_d(z)\le (C_d d)^{2/5}+10dz .
+\end{equation}
+実際，\eqref{eq:central-root} の右辺は $Y$ について減少し，解は $z$ とともに増加する．
+$Y_d(0)=(C_d d)^{2/5}>2$ なので，微分すれば
+\[
+  0\le Y_d'(z)\le(3/2)C_d d\sqrt{z+1/Y_d(z)}<10d .
+\]
+従って $b$ が $d$ の半整数倍から有界な距離にある場合も，
+通常の二次式から $d/24-O(d^{2/5})$ だけ引くことができる．
+この結果は剰余の全域で二次式そのものを上界とする予想を証明するものではない．
+
+\subsection{普遍拡大と安定性}
+$\mathcal F$ として次のいずれかを考える．
+\begin{enumerate}
+ \item $S$ は原始曲面，$i:S\hookrightarrow X$ は包含，
+      $P$ は $S$ 上の階数一の捩れなし層で，$\mathcal F=i_*P$．
+ \item $Z$ は余次元二以上の閉部分スキームで，
+      $\mathcal F=\II_Z(nH)$，$n$ は正整数．
+\end{enumerate}
+$h=h^2(X,\mathcal F)$ とする．Serre 双対性より
+$\operatorname{Ext}^1_X(\mathcal F,\OO_X)=H^2(X,\mathcal F)^\vee$ である．
+その一つの基底を用いて拡大
+\begin{equation}\label{eq:universal-extension}
+           0\longrightarrow\OO_X^{\oplus h}\longrightarrow V
+                    \longrightarrow\mathcal F\longrightarrow0
+\end{equation}
+を作る．第一の場合は $h>0$ とする．
+\begin{lemma}\label{lem:primitive-extension}
+$V$ は捩れなしで，すべての Harder--Narasimhan 傾きが正である．
+特に $c_1(V)\equiv H$ ならば安定である．
+\end{lemma}
+\begin{proof}
+第一の場合には
+\[
+     \operatorname{Ext}^1_X(i_*P,\OO_X)
+                 =\operatorname{Hom}_S(P,\omega_S)
+\]
+である．これは Cartier 因子の双対性による．
+$\omega_S$ は可逆だから，非零元は $S$ の一般点でも非零である．
+従って離散付値環上で剰余体を自由加群で拡大するこの列の中項は自由である．
+$V$ の捩れは $\mathcal F$ に単射で写るので純性から零である．
+第二の場合は直ちに捩れなしである．両方の場合に
+$\operatorname{Hom}_X(\mathcal F,\OO_X)=0$ であり，拡大の選び方から
+$\operatorname{Hom}_X(V,\OO_X)=0$ となる．
+
+$V$ の非零の捩れなし商 $Q$ で $H^2 c_1(Q)\le0$ となるものがあるとする．
+$\OO_X^{\oplus h}$ から $Q$ への写像は一般点で全射となる．
+第一の場合は明らかである．第二の場合，核 $\ker(V\to Q)$ の第一 Chern 類が
+正なので，その核は $\OO_X^{\oplus h}$ に入らず，
+階数一の $\II_Z(nH)$ へ一般点で全射となるからである．
+従って $Q$ の階数だけの切断の外積は $\det Q$ の非零切断であり，
+次数の仮定からどこでも消えない．この切断たちは余次元一で枠をなし，
+$Q^{\vee\vee}$ は自明束となる．これは $V$ から自明束への非零射が
+ないことと矛盾する．よって全ての商は正の次数をもつ．
+$c_1(V)\equiv H$ なら真の捩れなし商の傾きは $V$ より真に大きい．
+\end{proof}
+
+\begin{corollary}\label{cor:primitive-sections}
+$P_1=h^0(X,H)=d/6+c/12$ とする．安定な捩れなし層 $A$ で
+$c_1(A)\equiv H$，$\rk A=r_0$ ならば
+\begin{equation}\label{eq:primitive-grassmann}
+             r_0(h^0(A)-r_0)\le P_1-1 .
+\end{equation}
+従って原始曲面上の任意の階数一の捩れなし層 $P$ および
+任意の一次元閉部分スキーム $Z\subset X$ に対し
+\begin{align}
+     h^0(P)h^2(P)&\le P_1-1 ,\label{eq:surface-petri}\\
+     (1+h^1(Z,\OO_Z(H)))(h^0(X,\II_Z(H))-1)&\le P_1-1 .\label{eq:curve-petri}
+\end{align}
+\end{corollary}
+\begin{proof}
+$h^0(A)\ge r_0$ としてよい．$r_0$ 本の一次独立な切断は
+一般点でも独立である．実際，張る部分層がより小さい階数 $l$ なら，
+安定性からその行列式の次数は非正である．従って補題の証明と同じく
+その二重双対は自明束であり，$l$ 本より多くの一次独立な切断をもてない．
+よって行列式で定まる射
+\[
+               \operatorname{Gr}(r_0,H^0(A))\longrightarrow
+                              \PP_{\mathrm{lines}}(H^0(\det A))
+\]
+がある．右は直線の空間である．超平面束の引き戻しは Plücker 束なので
+この射は有限である．$h^0(\det A)=P_1$ は小平消滅と Riemann--Roch による．
+従って次元の比較から \eqref{eq:primitive-grassmann} を得る．
+残る二式は \eqref{eq:universal-extension} で
+$h^0(V)=h+h^0(\mathcal F)$ を使えばよい．第二の場合には
+$h=h^1(Z,\OO_Z(H))$ である．
+\end{proof}
+
+\subsection{原始曲面上の階数一の層}
+\begin{proposition}\label{prop:central-character}
+$P$ を原始曲面上の階数一の捩れなし層とし，
+\[
+        z=\frac{|H\ch_2(i_*P)|}d,\qquad
+        J_0=\int_X\ch_3(i_*P)=\chi(P)-c/12
+\]
+とする．$z\le1/2$ ならば $J_0\le Y_d(z)$ である．
+$J_0>0$ なら，さらに
+\begin{equation}\label{eq:central-bound}
+              J_0\le C_d d\left(z+\frac1{J_0+c/12}\right)^{3/2}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+$J_0>0$ としてよい．$P$ を $\omega_S$ による二重双対に取り替えると，
+商は零次元で $J_0$ が増加しうるだけである．
+\eqref{eq:central-bound} の右辺は $J_0$ に関して減少するから，
+$P$ を Cohen--Macaulay としてよい．
+実際 $S$ は Gorenstein で，捩れなし層の双対は自由加群の間の射の核として
+深さ二をもち，余次元一では双対を二回とると元に戻る．
+
+$P^D=\mathcal Hom_S(P,\omega_S)$ とおく．双対性により
+$h^2(P^D)=h^0(P)$，$\chi(P^D)=\chi(P)$ である．また
+$i_*P^D=\mathcal Ext_X^1(i_*P,\OO_X)$ で，それ以外の次数の層 $\mathcal Ext$ は零なので，
+$\ch_2(i_*P^D)=-\ch_2(i_*P)$ となる．
+従って $P,P^D$ の一方を選び直すことで
+\[
+             p=h^2(P)\ge\chi(P)/2=(J_0+c/12)/2>0
+\]
+とできる．補題\ref{lem:primitive-extension}による安定層 $V$ の階数は $p$ である．
+
+\proofstep{中心を移したときの二つの項}
+$\epsilon=-H\ch_2(i_*P)/d$ とすれば
+\begin{equation}\label{eq:center-shift}
+   u_V^2=\frac1{2p}+\epsilon,\qquad
+   \frac1d\int_X z_3(V)=J_0/d+\epsilon/p+\frac1{3p^2}.
+\end{equation}
+$|\epsilon|=z\le1/2$ なので $0\le u_V^2\le1$ である．
+定理\ref{thm:rank-free}により
+\[
+          J_0/d\le C_d(1/(2p)+\epsilon)^{3/2}
+                             -\epsilon/p-1/(3p^2)
+                    \le C_d(1/(2p)+z)^{3/2}.
+\]
+最後の不等式は $\epsilon\ge0$ では明らかである．$\epsilon=-z<0$ の場合には
+$z\le1/(2p)$ であり，$v=1/(2p)$ として
+\[
+        C_d\big((v+z)^{3/2}-(v-z)^{3/2}\big)
+                \ge (3/2)C_d\sqrt v\,z\ge z/p
+\]
+による．$p$ の下界を代入すれば \eqref{eq:central-bound} となる．
+$c\ge0$ から $J_0\le Y_d(z)$ も得る．
+\end{proof}
+
+\begin{proof}[定理\ref{thm:primitive-characteristic}の証明]
+$P=\OO_S(D)$ とする．因子の押し出しの Riemann--Roch により
+\[
+    H\ch_2(i_*P)=LE/2,\qquad J_0=d/24+E^2/8 .
+\]
+これは $S$ が特異な場合も成立する．実際，Cartier 因子の正則埋め込みの公式で，
+法束の Todd 類の逆数 $1-S|_S/2+(S|_S)^2/6$ を $e^D$ に掛ければよい．
+$M=0$ のときの主張は命題\ref{prop:central-character}から直ちに従う．
+$d\ge6N$，$M\le d$，$d>1$ とすれば，$J_0\ge d/48$ であり，
+\[
+           \frac1{48}\le6\left(\frac{M/2+48}d\right)^{3/2}
+\]
+を得る．$288^2<44^3$ から所要の不等式が従う．
+除いた場合には \eqref{eq:primitive-characteristic} は自明である．
+\end{proof}
+
+\subsection{算術種数への移行}
+\begin{proof}[定理\ref{thm:half-degree}の証明]
+\proofstep{原始曲面に含まれる場合}
+$S$ が $Z$ を含むとし，$l=\lceil b/d\rceil$，$P=\II_{Z/S}(lH)$ とする．
+$P$ は階数一の捩れなし層である．$X$ 上の完全列
+\[
+        0\to\OO_X(lH-S)\to\II_Z(lH)\to i_*P\to0
+\]
+から $H\ch_2(i_*P)=(l-1/2)d-b$ なので $z=\delta$ である．また
+\begin{equation}\label{eq:half-genus-translate}
+    \int_X\ch_3(i_*P)=\gamma-lb+\frac{l^3-(l-1)^3}6d
+       =\gamma-\frac{b^2}{2d}-\frac b2+\left(\frac1{24}+\frac{\delta^2}2\right)d .
+\end{equation}
+命題\ref{prop:central-character}より結論が従う．
+
+\proofstep{最初の一区間}
+$b\le d$ で $Z$ が原始曲面に含まれないとする．
+$\mathcal F=\II_Z(H)$ とすると
+$J_0=\int\ch_3(\mathcal F)=\gamma-b+d/6$ は \eqref{eq:half-genus-translate}
+の右辺である．$J_0>0$ としてよい．
+$h^0(\mathcal F)=0$ であるから
+\[
+             p=1+h^2(\mathcal F)\ge1+\chi(\mathcal F)=1+J_0+c/12 .
+\]
+補題\ref{lem:primitive-extension}の $V$ の階数は $p$ で，
+$\epsilon=b/d-1/2$ について \eqref{eq:center-shift} が再び成立する．
+従って同じ計算から \eqref{eq:half-degree} を得る．
+
+\proofstep{大きい次数での残余}
+$s=b/d$，$g(s)=(s^2+s)/2$，
+\[
+  F(s)=Y_d(\delta)/d-1/24-\delta^2/2,\qquad
+  \delta=\operatorname{dist}(s,\Z+1/2)
+\]
+とおく．$F\ge-1/6$ であり，\eqref{eq:central-lipschitz} の証明により
+$|F(s)-F(t)|\le10|s-t|$ である．
+まず $s\ge60$，$Z$ は純一次元，$h^0(\OO_Z)=1$ とする．
+定理\ref{thm:all-genera}の証明と同じく $M=\lceil\sqrt{6s+1}\rceil$ として，
+$Z$ を含む $|MH|$ の元の素成分 $T\equiv mH$ を
+$y=H(Z\cap T)/d\ge ms/M$ となるように選ぶ．$x=s-y$ とする．
+残余に定理\ref{thm:all-genera}を適用し，$E(x)=\min(6x,96)$ とおく．
+$m=1$ のときは $Z\cap T$ に既に示した第一の場合と
+補題\ref{lem:prime-genus}の両方を使い，
+\[
+         \gamma/d-g(s)\le E(x)+\min\{F(y),6\}+(1-y)x
+\]
+を得る．$y\ge17$ なら右辺は $F(y)-10x\le F(s)$ 以下である．
+一方 $s/M\ge3$ である．実際 $M=19$ では直接，
+$M\ge20$ では $s>M(M-2)/6$ による．
+従って $y<17$ なら $(y-1)x\ge\min_{3\le t\le17}(t-1)(60-t)=114$ で，
+右辺は $102-114<-1/6$ である．
+
+$m\ge2$ ならば \eqref{eq:res-genus} の直後と同じ凸性により
+\[
+   \gamma/d-g(s)\le E(x)+y(A-x/2),\qquad
+   A\le\max\{7/2-s/4,\ M+3/2-(M-1)s/(2M)\}\le-7 .
+\]
+最後の評価は $M=19$ では直接，$M\ge20$ では
+$(16-M)(M+1)/12\le-7$ による．
+$x\ge20$ なら $y\ge6$ より右辺は $96-6\cdot17=-6$ 以下である．
+$x\le20$ なら $y\ge40$ と $E(x)\le6x$ から同じく $-1/6$ 未満となる．
+
+\proofstep{一般の閉部分スキーム}
+$s\ge64$ とする．まず零次元部分を除き，定理\ref{thm:all-genera}の証明冒頭の
+非可逆元による分解を，切断数が一になるまで繰り返す．
+途中で現れる埋め込まれた点も除いてよい．
+次数は正のまま各段で減少するので有限回で止まる．
+こうして得る曲線の次数を $s_i d$ とすると，$\sum s_i=s$，
+$\gamma$ は各曲線の $\gamma$ の和以下である．
+$y=\max s_i$，$x=s-y$ とする．
+$y\le s/2$ なら $\sum s_i^2\le s^2/2$ だから定理\ref{thm:all-genera}から
+\[
+                 \gamma/d-g(s)\le6s-s^2/4<-1/6 .
+\]
+$y>s/2$，$x\ge4$ のときも，同じ定理により
+$\gamma/d-g(s)\le96+(6-y)x\le-8$ である．
+最後に $x<4$ のとき $y>60$ なので，最大次数の項に前段の結論を使い
+$\gamma/d-g(s)\le F(y)+(6-y)x\le F(s)$ を得る．
+\end{proof}
+
+\subsection{捻りの一次コホモロジー}
+同じ拡大から，曲線の特殊性については第二 Chern 指標だけで次を得る．
+\begin{proposition}\label{prop:speciality}
+$Z\subset X$ は一次元閉部分スキーム，$n$ は正整数とし，
+$h=h^1(Z,\OO_Z(nH))>0$ とする．このとき
+\begin{equation}\label{eq:speciality}
+ \frac{HZ}d\ge
+ \begin{cases}
+        \displaystyle\frac h{2(h+1)}& (n=1),\\[4pt]
+        \displaystyle n-\frac12-\frac1{2h}& (n\ge2).
+ \end{cases}
+\end{equation}
+$n\ge4$，$HZ<nd$ なら，ある原始曲面 $S$ に対し
+\begin{equation}\label{eq:speciality-surface}
+                 \frac{H(Z\cap S)}d\ge n-\frac12-\frac1{2h}.
+\end{equation}
+特に $Z$ が整なら $Z\subset S$ である．
+また，$n\ge3$ で $HZ=(n-1)d$ かつ $Z$ が純一次元なら
+$h=1$ で，$Z$ は $S\equiv H$ と $T\equiv(n-1)H$ の完全交差で
+$S+T\sim nH$ である．
+\end{proposition}
+\begin{proof}
+小平消滅から $h=h^2(\II_Z(nH))$ なので，
+\eqref{eq:universal-extension} の第二の場合を使う．
+補題\ref{lem:primitive-extension}から $V$ の半安定商の第一 Chern 類を
+$m_i H$ と書けば，$m_i$ はすべて正整数である．
+ここでは数値類で考え，階数を $r_i$ と書く．Bogomolov 不等式より
+\[
+               n^2-2HZ/d\le\sum_i m_i^2/r_i,\qquad
+                   \sum m_i=n,\quad\sum r_i=h+1 .
+\]
+$n=1$ は直ちに従う．$n\ge2$ では右辺は $(n-1)^2+1/h$ 以下である．
+実際，商が一個なら両辺の差を払うと $((n-1)h-1)^2\ge0$ になる．
+二個ならば凸性から $m_i$ と $r_i$ の各組はそれぞれ端点で調べればよく，
+大きい $m_i$ に小さい $r_i$ を合わせる．三個以上ならば
+$\sum m_i^2\le(n-2)^2+2<(n-1)^2$ を使う．
+
+$n\ge4$，$HZ<nd$ のとき，または $n=3$，$HZ=2d$ のときには，
+最大傾きの部分層は階数一で $m_1=n-1$，残りの商は $m_2=1$ となる．
+実際，商が一個なら上界は $n^2/2$ であり前者では $n(n-2)$ 以下，
+後者では $5$ 未満である．全ての $m_i$ が $n-2$ 以下なら
+$\sum m_i^2\le(n-2)^2+4\le n(n-2)$（$n\ge4$）であり，
+$n=3$ なら三個以上となる．$m_i=n-1$ の商の階数が二以上なら
+上界は $(n-1)^2/2+1$ で同じく矛盾する．
+
+よってこの階数一部分層を $\II_A(T)$，$T\equiv(n-1)H$ と書ける．
+$A$ は余次元二以上で，第一の商を正確に計算すれば
+\[
+             n^2-2HZ/d\le(n-1)^2-2HA/d+1/h .
+\]
+正の傾きから $\II_A(T)\to\II_Z(nH)$ は非零であり，二重双対をとると
+$S\in|nH-T|$ の方程式による乗法である．
+従って $Z$ の $S$ による残余は $A$ に含まれる．
+これで \eqref{eq:speciality-surface} を得る．
+
+\proofstep{等号のとき}
+$n\ge3$，$HZ=(n-1)d$ なら $h=1$ で，二つの商はいずれも
+直線束と有限集合の外で一致する．その開集合での拡大は分裂する．
+実際，$2T-nH\equiv(n-2)H$ は豊富で $H^1(X,2T-nH)=0$ であり，
+有限集合を除いてもこの消滅は変わらない．
+従って $V^{\vee\vee}=\OO_X(T)\oplus\OO_X(nH-T)$ である．
+$\OO_X\to V$ の切断はこの直和の中で因子に沿って消えない．
+そうでなければ余次元一での商が捩れをもつからである．
+よって二つの成分の零因子は共通成分をもたず，その完全交差は有限集合の外で
+$Z$ と一致する．両者が純一次元ならば全体で等しい．
+\end{proof}
+
+例えば $n\ge3$ で $S+T\sim nH$ なる上記の二つの因子の完全交差があると，
+Koszul 完全列による連結性と随伴公式から $h=1$ である．
+一方 $n=1$ で $HZ<d/4$ のときは $\OO_Z(H)$ の一次コホモロジーは常に消滅する．

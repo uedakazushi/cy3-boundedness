@@ -448,4 +448,37 @@ assert 2**3 < 4**2 and F(17,4) < 4*F(11,2)
 for n4 in range(0,90):
     assert sum((i4+1)*(n4-i4) for i4 in range(n4+1)) == comb(n4+2,3)
 
+# Primitive determinants, the surface twist and the rank/degree partitions.
+l5,b5,d5,g5,h5,n5,z5 = symbols("l5 b5 d5 g5 h5 n5 z5")
+def baseline5(b5):
+    return b5*b5/(2*d5)+b5/2
+shift5 = (l5-R(1,2))*d5-b5
+assert simplify(g5-l5*b5+(l5**3-(l5-1)**3)*d5/6
+                -(g5-baseline5(b5)+(R(1,24)+shift5**2/(2*d5**2))*d5)) == 0
+assert simplify((n5-1)**2*h5*(h5+1)+(h5+1)-n5**2*h5
+                - ((n5-1)*h5-1)**2) == 0
+assert simplify(centered_chern(h5,1,-z5,g5)[1]-g5-z5/h5-1/(3*h5**2)) == 0
+assert 288**2 < 44**3 and 6**2 > 2**5 and F(3,2)*F(13,2) < 10
+for n5 in range(1,10):
+    for h5 in range(1,9):
+        bound5 = F(1,h5+1) if n5 == 1 else (n5-1)**2+F(1,h5)
+        for count5 in range(1,min(n5,h5+1)+1):
+            for mm5 in weak_compositions(n5-count5,count5):
+                ms5 = [x+1 for x in mm5]
+                for rr5 in weak_compositions(h5+1-count5,count5):
+                    rs5 = [x+1 for x in rr5]
+                    sum5 = sum(F(x*x,r) for x,r in zip(ms5,rs5))
+                    assert sum5 <= bound5
+                    if ((n5 >= 4 and sum5 > n5*(n5-2))
+                        or (n5 == 3 and sum5 >= 5)):
+                        assert count5 == 2 and (n5-1,1) in zip(ms5,rs5)
+# The residual estimates at the lower endpoint and each change of M.
+for M5 in range(19,500):
+    low5 = max(F(60),F(M5*(M5-2),6))
+    assert low5/M5 >= 3
+    assert max(F(7,2)-low5/4,M5+F(3,2)-(M5-1)*low5/(2*M5)) <= -7
+assert min((t-1)*(60-t) for t in (3,17)) == 114
+assert 96-6*(7+20//2) < -F(1,6)
+assert 96+4*(6-32) == -8
+
 print("Auxiliary equalities and finite checks passed.")
