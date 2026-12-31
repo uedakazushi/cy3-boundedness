@@ -29,7 +29,7 @@
 \widowpenalty=6000
 \title{Picard 数一の Calabi--Yau 三次元多様体上の\\曲線の正規化次数と算術種数}
 \author{}
-\date{2026年12月31日\quad v4.4}
+\date{2026年12月31日\quad v4.8}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -38,7 +38,9 @@
 十分小さければ算術種数は高々一であることを示す．
 証明には Xu の対称微分の行列式と，曲線の特異点の寄与を残した Hodge 指数不等式を用いる．
 さらに，正規化次数が十分小さい整曲線のうち，滑らかで余接束の制限が半安定な楕円曲線を除くものの個数を一様に抑える．この楕円曲線も固定した三次元多様体上では有限本であり，さらにそれらに沿う Seshadri 定数を漸近的に決定する．
-低次数の局所平面的な非被約曲線に算術種数の評価を拡張し，滑らかな低次数曲線の法束を制限する．滑らかな有理曲線一つを台とする重複度五以下では局所平面性を外す．
+双対化層の切断から作る束の対称冪を用いて，
+$HZ\le d^{1/3}/24$ ならば任意の一次元閉部分スキーム $Z$ の算術種数が一以下であることを示す．
+重複度や局所完全交差性に条件はない．
 また任意の次数 $b$ の一次元閉部分スキームに対して，算術種数から一を引いた数を
 $b^2/(2d)+b/2+\min\{6b,96d\}$ 以下に抑える．
 共通の滑らかな曲面に載る整曲線に整数の重みを付けた場合には，種数と交点数の二次式の漸近上界も与える．
@@ -58,6 +60,20 @@ $X$ は複素数体上の滑らかな連結射影三次元多様体で
 \]
 とおく．従って $x^3=1$ であり，すべての素因子 $S$ は $S\equiv Mx$，$M\ge r$ を満たす．
 
+最初に，小さい正規化次数に対する最も強い結論を述べる．
+
+\proofstep{定理\ref{thm:universal-genus}}
+\emph{任意の一次元閉部分スキーム $Z\subset X$ に対して
+\[
+                 p_a(Z)\ge2\quad\Longrightarrow\quad d<(24HZ)^3 .
+\]
+ここで次数には重複度を含める．}
+第\ref{sec:universal-genus}節で証明する．非被約構造や埋め込まれた点を許す．
+証明では一次コホモロジーのある最小の部分曲線を切り出し，その双対化層の大域生成を示す．
+この部分曲線から作るベクトル束の対称冪の Euler 標数と一般の曲面上での多点の交点数を比較する．
+さらに二次元以上の切断空間が残らないことと，階数二の束の小次数曲線への制限が
+半安定であることを使って，任意の重複度を扱う．
+
 \begin{theorem}\label{thm:genus}
 任意の実数 $U>0$ に対し，$u(\Gamma)\le U$ である整曲線の算術種数は $U$ のみに依存する定数で上から抑えられる．
 さらに $u(\Gamma)\le 1/A$ ならば $p_a(\Gamma)\le1$ である．
@@ -70,11 +86,11 @@ $X$ の任意の集まりについて，$d$ の有界性と
 \]
 の有界性は同値である．具体的には
 \[
-                 r/A<a(X)\le16d.
+                 r/24<a(X)\le16d.
 \]
 \end{corollary}
 \begin{proof}
-下界は定理から従う．J.~Liu \cite{JL} により $|4H|$ は自由であり，豊富性から定める射は有限である．
+下界は定理\ref{thm:universal-genus}から従う．J.~Liu \cite{JL} により $|4H|$ は自由であり，豊富性から定める射は有限である．
 一般の二元の共通部分は Bertini の定理と豊富因子の連結性により滑らかな整曲線である．
 次数は $16d$，随伴公式による種数は $1+64d$ である．
 \end{proof}
@@ -120,6 +136,10 @@ $mH$ が非常に豊富なら $b^2/(2d)+b/2$ に $m^{8/3}d$ の明示的な定�
 Xu \cite[第7，8節]{Xu} は対称微分の行列式の高重複度集合を作り，nef かつ big な類の収縮曲線を評価した．
 以下ではこの行列式を，曲線に沿って大きな重複度を持つ素因子の選択とその重複度の上界の双方に使う．
 さらに，射影束に持ち上げた曲線の記号冪と一般切断上の多点での消滅により，収縮を仮定せずに個数を評価する．
+第\ref{sec:universal-genus}節では Xu \cite[補題8.1]{Xu} の対称冪での消滅と Riemann--Roch の比較を，
+余接束の代わりに曲線の双対化層で定まる拡大束に適用する．
+ここでは非常に一般の曲面での Noether--Lefschetz 定理によって全ての曲線の数値類を限定し，
+対称微分の行列式を使わずに多点での評価を行う．
 対象とする版は \arx{2611.30618v3} である．\ref{sec:det}で必要な対称微分の構成を階数一に限って証明し，点付き曲線の族と全単項式の重みを使って係数を改める．
 二重構造を余法束の直線商から作る Ferrand の構成，および一般点で局所平面的な多重構造の濾過と四重までの局所形には，B\u{a}nic\u{a}--Forster \cite[\S\S1--4]{BF} がある．
 局所平面的な多重構造の大域的な延長は Drézet \cite{Dre} が扱う．
@@ -1067,6 +1087,7 @@ $h=4$，$Z\ne R$ なら $\II_{R/Z}$ は $B$ 上階数一の捩れなし層であ
 
 \input{sections/all-genera}
 \input{sections/weighted-genus}
+\input{sections/universal-genus}
 
 \appendix
 \section{階数一における対称微分の行列式の構成}\label{sec:det}
@@ -1213,6 +1234,8 @@ Contemp. Math. \textbf{58} (1986), 47--64,
 \href{https://www.mathematik.uni-muenchen.de/~forster/eprints/multip_struct.pdf}{著者公開版}.
 \bibitem{Dre} J.-M.~Drézet, \emph{Primitive multiple schemes}, \arx{2004.04921}.
 \bibitem{FC} D.~Fernandez-Caballero, \emph{The nef boundary and rational curves on Calabi--Yau threefolds}, \href{https://hexagonmath.org/2612.03790v1}{Hexagon 2612.03790v1}.
+\bibitem{GP} F.~J.~Gallego and B.~P.~Purnaprajna, \emph{Very ampleness and higher syzygies for algebraic surfaces and Calabi--Yau threefolds}, \arx{alg-geom/9703036v3}.
+\bibitem{LM} A.~F.~Lopez and C.~Maclean, \emph{Explicit Noether--Lefschetz for arbitrary threefolds}, \arx{math/0507362v1}.
 \bibitem{MR} V.~B.~Mehta and A.~Ramanathan, \emph{Semistable sheaves on projective varieties and their restriction to curves}, Math. Ann. \textbf{258} (1982), 213--224.
 \bibitem{Yau} S.-T.~Yau, \emph{On the Ricci curvature of a compact Kähler manifold and the complex Monge--Ampère equation, I}, Comm. Pure Appl. Math. \textbf{31} (1978), 339--411.
 \bibitem{DRS}

@@ -2,7 +2,7 @@
 from fractions import Fraction as F
 from itertools import product
 from math import ceil, comb, gcd, isqrt
-from sympy import symbols, Rational as R, expand, simplify
+from sympy import symbols, Rational as R, expand, simplify, integrate
 
 C0 = 1600
 C = 8*C0
@@ -221,4 +221,39 @@ for d0 in (1,2,3,5,6,7,13,101,1000):
             assert F(4*n1,3) <= N0%(2*n1) <= F(3*n1,2)
             assert N0 > 0 and N0%2 == 0
             assert F(2*p0,p0+1) == F(1,2)*4/(1+F(1,p0)) <= F(4,3)
+# Serre extensions: compare the HRR coefficients to a direct weight sum.
+def weak_compositions(m0,r0):
+    if r0 == 1:
+        yield (m0,)
+    else:
+        for j0 in range(m0+1):
+            for tail in weak_compositions(m0-j0,r0-1):
+                yield (j0,)+tail
+
+for rank0 in range(2,7):
+    roots0 = tuple(range(1,rank0))+(-rank0*(rank0-1)//2,)
+    assert sum(roots0) == 0
+    for m0 in range(1,10):
+        weights0 = [sum(i*j for i,j in zip(w,roots0))
+                    for w in weak_compositions(m0,rank0)]
+        assert len(weights0) == comb(m0+rank0-1,rank0-1)
+        assert sum(weights0) == 0
+        ratio2 = F(m0*(m0+rank0),rank0*(rank0+1))
+        ratio3 = ratio2*F(2*m0+rank0,rank0+2)
+        for power0,ratio0 in ((2,ratio2),(3,ratio3)):
+            assert (sum(w**power0 for w in weights0)
+                    == ratio0*len(weights0)*sum(w**power0 for w in roots0))
+
+# Bounds on a very general section, ampleness and jets in the projective bundle.
+assert F(31,10)**2 > 9+F(1,4*24**3)+F(31,10)*F(1,4*24)
+assert F(31,10)*F(3,2) < F(24,5) and F(24,5)**2 < 24
+assert F(1,24) < F(2,5)
+z0,a0,t0 = symbols("z0 a0 t0")
+jet0 = integrate(z0**2/2*(a0-t0-5*a0*z0/3),(z0,0,R(1,2)))
+assert simplify(jet0-(3*a0/8-t0)/48) == 0
+assert F(9,24) == F(3,8)
+assert 24*F(256,255) < 25
+assert F(256,255)**2/2+F(13,2)*F(256,255) < 8
+assert 8192-14-64 > 7
+
 print("Auxiliary equalities and finite checks passed.")

@@ -1,0 +1,417 @@
+% !TeX root = ../cy3-boundedness.tex
+\section{任意の重複度での種数一以下の評価}\label{sec:universal-genus}
+
+この節では，双対化層の切断から作るベクトル束を使い，第\ref{sec:thick}節での
+局所構造の制約を外す．$r=d^{1/3}$，$x=H/r$ とする．
+
+\begin{theorem}\label{thm:universal-genus}
+任意の一次元閉部分スキーム $Z\subset X$ に対して
+\begin{equation}\label{eq:universal-genus}
+                   xZ\le\frac1{24}\quad\Longrightarrow\quad p_a(Z)\le1 .
+\end{equation}
+\end{theorem}
+
+証明では $h^1(\OO_T)>0$ となる最小の純部分曲線 $T\subset Z$ をとる．
+$\omega_T$ の切断から得る拡大束の対称冪を調べると $\omega_T\simeq\OO_T$ となる．
+さらに，その拡大束の制限が小次数の有理曲線や種数一の曲線上で半安定となることを示す．
+これにより，他の成分との交わりと，$T$ より厚い任意の構造が扱える．
+先の行列式による正規化次数の評価はこの節では用いない．
+
+\subsection{正の一次コホモロジーをもつ最小の曲線}
+
+\begin{lemma}\label{lem:min-h1}
+$T$ は純一次元の射影スキームで，$p=h^1(\OO_T)>0$ とし，
+全ての真の純部分曲線 $Y$ で $h^1(\OO_Y)=0$ とする．このとき
+\begin{enumerate}
+ \item $h^0(\OO_T)=1$ で，$\omega_T$ の任意の非零切断は
+ $\OO_T\hookrightarrow\omega_T$ を与える．特に $T$ は生成点で Gorenstein である．
+ \item $\omega_T$ は大域生成され，$p=1$ ならば $\omega_T\simeq\OO_T$ である．
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+$T$ は Cohen--Macaulay である．非零切断 $s$ の零化イデアルが非零なら，
+それで定まるスキーム $Y$ は $\OO_Y\subset\omega_T$ により純一次元である．
+有限射の双対性から $\omega_Y=\mathcal Hom_T(\OO_Y,\omega_T)$ であるから，
+$s$ が $h^1(\OO_Y)=0$ に反する．よって $\OO_T\hookrightarrow\omega_T$ を得る．
+生成点では両者の長さが同じなので同型である．
+大域関数が定数でなければ一つの被約成分での値を引いて，
+生成点の少なくとも一つで単元でない非零の大域関数が得られる．
+その $s$ との積は非零だが生成点で同型を与えず，矛盾する．
+従って $h^0(\OO_T)=1$ である．$p=1$ なら切断の余核は長さ
+$\chi(\omega_T)-\chi(\OO_T)=0$ なので消える．
+
+\proofstep{大域生成}
+ある閉点 $P$ で大域生成されなければ，全ての大域切断を消す商
+$\omega_T\to\mathbb C_P$ がある．その核を $\mathcal A$ とおくと，
+$h^1(\mathcal A)=h^1(\omega_T)+1$ である．双対性から
+$\mathcal A\to\omega_T$ で大域関数の乗法から来ないものがある．
+生成点では $\mathcal A=\omega_T$ なので，これは全商環の元 $f$ による乗法である．
+$\mathfrak m_P\omega_T\subset\mathcal A$ と
+$\mathcal End_T(\omega_T)=\OO_T$ より $f\mathfrak m_P\subset\OO_T$ となる．
+
+$P$ が特異なら $f\mathfrak m_{T,P}\subset\mathfrak m_{T,P}$ である．
+実際，$fu$ が単元となる $u\in\mathfrak m_{T,P}$ があれば，全ての $v\in\mathfrak m_{T,P}$ に対し
+$v/u=fv/(fu)$ は正則で，極大イデアルが単項になる．
+ゆえに特異点では $f$ は極大イデアルの自己準同型として整であり，各被約成分の正規化では定数である．
+$P$ が滑らかで別の成分があれば，その成分では定数である．
+$P$ が滑らかで成分が一つなら，純性により $T$ は整曲線で，
+$f$ は高々一点の単純極をもつので $\PP^1$ への次数一の射を与え，$p>0$ に反する．
+
+従って残る場合，定数を引けば $f$ はある生成点で単元でない．
+$f\OO_T\simeq\OO_Y$ は真の純部分曲線の構造層である．また
+$J=f\mathfrak m_P$ は $\OO_T$ の非零イデアルで，
+\[
+                    \chi(J)\ge\chi(\OO_Y)-1\ge0 .
+\]
+商 $\OO_T/J$ は一次元の台をもち，零次元部分を除くと真の純部分曲線の構造層になる．
+従って $\chi(\OO_T/J)\ge1$ となり，$\chi(\OO_T)=1-p\le0$ に反する．
+\end{proof}
+
+\begin{lemma}\label{lem:serre-bundle}
+補題\ref{lem:min-h1}の $T$ が $X$ に含まれるならば，階数 $R=p+1$ のベクトル束 $E$ と完全列
+\begin{equation}\label{eq:serre-bundle}
+              0\longrightarrow\OO_X^p\longrightarrow E
+                  \longrightarrow\II_{T/X}\longrightarrow0
+\end{equation}
+があり，$c_1(E)=0$，$\ch_2(E)=-[T]$，$\int_X\ch_3(E)=p-1$ である．
+$p=1$ のとき $T$ は局所完全交差であり，$E^\vee|_T=\II_T/\II_T^2$ となる．
+\end{lemma}
+\begin{proof}
+$K_X\simeq\OO_X$ と $H^1(\OO_X)=H^2(\OO_X)=0$ より
+\[
+ \operatorname{Ext}^1_X(\II_T,\OO_X)
+       \simeq \operatorname{Ext}^2_X(\OO_T,\OO_X)\simeq H^0(T,\omega_T).
+\]
+第二の同型には余次元二の Cohen--Macaulay スキームの双対性を使った．
+右辺の基底で \eqref{eq:serre-bundle} を作る．双対をとったときの
+$\OO_X^p\to\mathcal Ext_X^1(\II_T,\OO_X)=\omega_T$ は大域生成により全射である．
+従って $\mathcal Ext_X^1(E,\OO_X)=0$ であり，$\II_T$ の射影次元が局所的に高々一なので
+$E$ は局所自由である．Chern 指標は完全列と Riemann--Roch から従う．
+$p=1$ の場合，階数二の束の切断の零スキームは $\II_T$ の第一 Fitting イデアルで定まる．
+局所的には二つの生成元の唯一の関係がその Koszul 関係であるから，
+零スキームは $T$ であり，余法束の式を得る．
+\end{proof}
+
+\subsection{一般曲面での交わりの評価}
+以下，$0<U\le1/24$，$0<xT\le U$ とする．このとき $r\ge24$ である．
+$8H$ は非常に豊富である \cite[第2部，系1.10]{GP}．
+非常に一般の $G\in|8H|$ を選ぶ．$G$ は滑らかで $p_g(G)>0=h^{2,0}(X)$ であるから，
+Moishezon の Noether--Lefschetz 定理 \cite[2頁]{LM} より $\rho(G)=1$ である．
+整係数 Lefschetz 定理により $H|_G$ は捩れを除いて原始的である．
+従って任意の整曲線 $B\subset G$ は $B\equiv q H|_G$，$q$ は正整数であり，
+\[
+                      xB=8qr^2,\qquad p_a(B)=1+4q(q+8)r^3 .
+\]
+
+\begin{lemma}\label{lem:surface-points}
+$P\subset G$ は長さ $8rU$ 以下の零次元局所完全交差とする．
+整曲線 $B\subset G$ の正規化上で $\II_{P/G}$ の定める因子の次数 $b_P(B)$ に対し
+\[
+                   b_P(B)\le (31/10)\sqrt U\,xB .
+\]
+\end{lemma}
+\begin{proof}
+$P$ の各点でイデアルの二つの生成元が定める曲線束の基点を順に吹き上げる．
+各中心で曲線束の重複度を $n_i$，$B$ の狭義変換の重複度を $s_i$ とすれば，
+第\ref{sec:thick}節の横断切断と同じく
+\[
+      b_P(B)=\sum_i n_i s_i,\qquad \sum_i n_i^2=\operatorname{length}P .
+\]
+ここでは単に各点での二つの一般元の交点数を計算している．
+$\sum_i s_i(s_i-1)\le2p_a(B)$，$\sum_i s_i\le b_P(B)$ だから，
+$v=b_P(B)/(xB)$ とおくと Cauchy--Schwarz により
+\[
+ v^2\le\frac{8rU}{(8qr^2)^2}\bigl(2p_a(B)+v\cdot8qr^2\bigr)
+      =\left(\frac{q+8}{q}+\frac{1}{4q^2 r^3}\right)U+\frac{U}{qr}v .
+\]
+$U\le1/24$，$r\ge24$，$q\ge1$ では $v=(31/10)\sqrt U$ で既に左辺が右辺より大きく，
+差はそれ以後単調増加である．
+\end{proof}
+
+\begin{lemma}\label{lem:serre-nef}
+$E$ を \eqref{eq:serre-bundle} の束とし，$\pi:\PP(E)\to X$ で一次元商の規約を用いる．
+$\xi=c_1(\OO_{\PP(E)}(1))$ とすると，$\PP(E|_G)$ 上
+\[
+                      \xi+(31/10)\sqrt U\,\pi^*x
+                       \quad\text{は nef である．}
+\]
+\end{lemma}
+\begin{proof}
+$T$ は生成点で Gorenstein である．正則局所環の余次元二の Gorenstein 商は完全交差である．
+これは最小自由分解の最後の階数が一であることからも従う．
+従って $G$ は非局所完全交差点を避け，$P=T\cap G$ は長さ $8r(xT)$ の零次元局所完全交差である．
+
+$G$ 内の曲線の正規化に $E$ を引き戻すと，$\II_T$ への射から
+次数 $-b_P(B)$ の直線束への全射が得られる．その核には $\OO^p$ が一般点で同型に写る．
+従って核は nef である．実際，任意の有限被覆でその一次元商は非零切断をもつ．
+引き戻した $E$ の一次元商の次数は，核からの射が非零なら非負であり，
+零なら $-b_P(B)$ である．有限被覆で次数は被覆次数倍されるので補題\ref{lem:surface-points}より従う．
+\end{proof}
+
+\subsection{対称冪の Euler 標数}
+$m\to\infty$ とし，整数 $n=n(m)$ は
+\[
+                    \frac{nr}{m}\longrightarrow t=\frac{24}5\sqrt U<1
+\]
+となるようにとる．$R_m=\binom{m+R-1}{R-1}$，$E_m=\Sym^m E(nH)$ と書く．
+
+\begin{proposition}\label{prop:serre-chi}
+$xT\le U\le1/24$ ならば $p=1$ であり，
+\begin{equation}\label{eq:serre-upper}
+        \limsup_{m\to\infty}\frac{h^1(X,E_m)}{m^4}\le\frac{t\,xT}{6}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+\proofstep{切断数と消滅}
+$X\setminus T$ では \eqref{eq:serre-bundle} の両端は自明束である．
+対称冪の濾過と余次元二での切断の延長から
+\[
+           h^0(X,E_m)\le R_m h^0(X,nH)=R_m\chi(X,nH).
+\]
+また十分大きな $m$ について，すべての $i\ge1$ で
+$H^1(G,E_m(iG)|_G)=0$ である．実際，$\PP(E|_G)$ 上で対応する因子から
+標準因子を引くと
+\[
+              (m+R)\xi+\pi^*(nH+(i-1)G)
+\]
+となり，補題\ref{lem:serre-nef}と $24/5>31/10$ から豊富である．
+ここでは nef 因子に底の豊富因子の正の倍を加え，相対豊富性を使った．
+小平消滅と射影束公式で主張が従う．
+従って $H^2(X,E_m)$ は $H^2(X,E_m(iG))$ に単射となり，Serre 消滅により零である．
+この部分は Xu \cite[補題8.1]{Xu} の一般切断から降りる議論である．
+
+\proofstep{係数}
+Chern 根を用いて次数三まで展開すると
+\[
+ \sum_{m\ge0}\ch(\Sym^m E)z^m
+     =(1-z)^{-R}\left(1+\frac{z}{(1-z)^2}\ch_2(E)
+                 +\frac{z(1+z)}{(1-z)^3}\ch_3(E)\right).
+\]
+従って
+\[
+ \frac{\chi(X,E_m)}{R_m}
+     =\chi(X,nH)-\frac{m(m+R)}{R(R+1)}nHT
+        +\frac{m(m+R)(2m+R)}{R(R+1)(R+2)}(p-1).
+\]
+$h^1\le h^0-\chi$ と合わせると
+\begin{equation}\label{eq:serre-rr}
+  0\le\limsup\frac{h^1(X,E_m)}{R_m m^3}
+    \le\frac1{R(R+1)}\left(t\,xT-\frac{2(p-1)}{p+3}\right).
+\end{equation}
+$p\ge2$ なら $2(p-1)/(p+3)\ge2/5$ であるのに対し
+$t\,xT<1/24$ なので矛盾する．
+$p=1$ なら $R=2$，$R_m=m+1$ であり \eqref{eq:serre-upper} を得る．
+\end{proof}
+
+\subsection{小次数の曲線への制限}
+\begin{proposition}\label{prop:serre-restrict}
+$xT\le U\le 1/24$ とする．$xB\le U$，$p_a(B)\le1$ なる整曲線 $B\subset X$ の
+正規化への $E$ の引き戻しは半安定である．特に $B$ は $T$ の台に含まれるか，
+または $T$ と交わらない．
+\end{proposition}
+\begin{proof}
+$f:\Sigma\to X$ を正規化写像とし，$f^*E$ に次数 $-a<0$ の直線束商があると仮定する．
+それに対応する $\widehat f:\Sigma\to Y=\PP(E)$ の像を $\widehat B$ とおく．
+$\widehat f$ は正規化写像である．$\xi\widehat B=-a$，$K_Y=-2\xi$ である．
+$\ell=\lfloor m/2\rfloor$，
+$\mathcal L_m=\OO_Y(m\xi+n\pi^*H)$ とし，記号冪を使って
+\[
+            \mathcal Q_m=\mathcal L_m\otimes
+                        (\OO_Y/\II_{\widehat B}^{(\ell)})
+\]
+とおく．
+
+\proofstep{負の Euler 標数}
+$\widehat f^*\Omega_Y^1\to\Omega_\Sigma^1$ の像を $\Omega_\Sigma^1(-D)$ とする．
+$D$ の次数は高々一である．実際，$f$ の微分の零因子で上から抑えられる．
+正規化による長さの増分の総和は $p_a(B)-g(\Sigma)\le1$ であり，
+各枝での微分の零の位数はその枝の重複度から一を引いた値である．
+各枝の局所環に欠ける低次の単項式を数えれば，これらの和は上の長さ以下である．
+従って余法束 $N^*_{\widehat f}$ は階数三で
+\[
+           \deg N^*_{\widehat f}=2a+2-2g(\Sigma)+\deg D\le 5a .
+\]
+補題\ref{lem:symbol}を使えば $\mathcal Q_m$ の各段は
+$\widehat f_*(\Sym^w N^*_{\widehat f}\otimes\widehat f^*\mathcal L_m)$ に
+有限長の余核で入る．よって
+\[
+ \chi(\mathcal Q_m)\le\sum_{w=0}^{\ell-1}\binom{w+2}{2}
+            \left(1-ma+nHB+\frac{5a}3 w\right).
+\]
+従って
+\begin{equation}\label{eq:serre-lower}
+ \liminf \frac{h^1(Y,\mathcal Q_m)}{m^4}
+    \ge\int_0^{1/2}\frac{z^2}{2}
+                    \left(a-t\,xB-\frac{5a}3 z\right)dz
+    =\frac{3a/8-t\,xB}{48}.
+\end{equation}
+
+\proofstep{一次コホモロジーへの全射}
+$\mathcal J_m=\mathcal L_m\otimes\II_{\widehat B}^{(\ell)}$ とおく．
+$G$ を先の条件に加えて，$B$ の滑らかな部分で横断的に交わるようにとる．
+$G'=\pi^{-1}G$ 上では
+$\II_{\widehat B}^{(\ell)}|_{G'}=\II_{P'/G'}^\ell$，
+$P'=\widehat B\cap G'$ は $P=B\cap G$ の各点の上に一点ずつある．
+実際，交わりの近くで中心は滑らかであり，記号冪は通常の冪に一致する．
+$G'$ を $P'$ で吹き上げ，例外因子の和を $F$ と書く．
+この上で，正の実数 $\alpha,\beta,\gamma'$ について
+\begin{equation}\label{eq:point-ample}
+   \alpha\xi+\beta\pi^*x-\gamma' F
+     \quad\text{は}\quad
+   \alpha>\gamma',\qquad
+   \beta>\frac{31}{10}\sqrt U(\alpha+\gamma')
+     \quad\text{なら豊富である．}
+\end{equation}
+実際，例外因子内の曲線と射影束のファイバーの狭義変換では直ちに従う．
+その他の整曲線の $P'$ での重複度の和は，$G$ に押し出したサイクルの $P$ での重複度の和以下である．
+これは正規化上で点の極大イデアルと底からのイデアルの消滅位数を比較すればよい．
+従って補題\ref{lem:surface-points}，\ref{lem:serre-nef}から弱い不等式で nef 性が従う．
+この三つの類の実一次結合に豊富類があるので，厳密不等式なら豊富である．
+
+$G'$ は三次元であり，$\mathcal J_m(iG')|_{G'}$ に対応する因子から爆発の標準因子を引くと
+\[
+             (m+2)\xi+\pi^*(nH+(i-1)G)-(\ell+2)F
+\]
+となる．$24/5>(31/10)(1+1/2)$ だから，十分大きな $m$ と全ての $i\ge1$ で
+\eqref{eq:point-ample} を使える．小平消滅と，点の爆発で $\OO(-\ell F)$ の押し出しが
+$\II_{P'/G'}^\ell$，高次直像が零であることから
+$H^1(G',\mathcal J_m(iG')|_{G'})=0$ を得る．
+従って $H^2(Y,\mathcal J_m)$ は全ての $H^2(Y,\mathcal J_m(iG'))$ に単射となる．
+
+$G'$ は底からの引き戻しなので，最後の消滅を確認しておく．
+$R^1\pi_*\mathcal J_m$ の台は有限である．実際，$B$ の外では明らかであり，
+$B$ の一般点の近傍では $\widehat B$ は滑らかで，ファイバー上の
+$\mathcal L_m\to\mathcal Q_m$ は一点への長さ $\ell$ のジェット評価である．
+$m\ge\ell-1$ だからこれは切断上全射である．
+たとえば射影束を局所自明化して切断をファイバー座標 $z=0$ とすれば，
+$\mathcal Q_m$ は底上の加群として $1,z,\ldots,z^{\ell-1}$ で生成される．
+これで全射性が層としても従う．$R^j\pi_*=0$ は $j\ge2$ で成り立つから，
+Leray と底での Serre 消滅により $i\gg0$ で $H^2(Y,\mathcal J_m(iG'))=0$ を得る．
+従って $H^1(Y,\mathcal L_m)\to H^1(Y,\mathcal Q_m)$ は全射である．
+
+\proofstep{数値の比較}
+$h^1(Y,\mathcal L_m)=h^1(X,E_m)$ より \eqref{eq:serre-upper} と \eqref{eq:serre-lower} を合わせると
+\[
+               3/8\le3a/8\le8t\,xT+t\,xB<9/24=3/8
+\]
+となり矛盾する．よって負の商はない．
+$B$ が $T$ の台に含まれず交わるとき，$\II_T$ の像は正規化上で負の次数の直線束商を与えるので，
+最後の主張も従う．
+\end{proof}
+
+\subsection{任意の厚みへの移行}
+最後に $T$ 上のベクトル束の情報を，台が同じスキームの Euler 標数に移す．
+
+\begin{lemma}\label{lem:bundle-tree}
+連結な純一次元射影スキーム $D$ で $h^1(\OO_D)=0$ とする．
+各被約成分の正規化に引き戻すと自明になるベクトル束は $D$ 上自明である．
+\end{lemma}
+\begin{proof}
+\proofstep{被約の場合}
+各成分は $H^1(\OO_D)$ からの全射により算術種数零なので滑らかな有理曲線である．
+一成分 $B$ と残りの和 $D'$ に分ける．
+\[
+       0\to\OO_D\to\OO_B\oplus\OO_{D'}\to\OO_{B\cap D'}\to0
+\]
+から $h^1(\OO_{D'})=0$ で，$B$ と $D'$ の大域関数の差で交わりの全関数が得られる．
+従って $D'$ の各連結成分は $B$ と一点で被約に交わる．
+帰納法で各連結成分上の自明化をとり，交点で $B$ 上の枠に合わせればよい．
+
+\proofstep{冪零部分}
+冪零イデアルを $\mathcal N$ とする．$h^1(\OO_{D_{\mathrm{red}}})=0$ であり，
+$D_{\mathrm{red}}$ は連結なので $H^1(\mathcal N)=0$ である．
+$\mathcal N^b\ne0$，$\mathcal N^{b+1}=0$ とし，$I=\mathcal N^b$ とおく．
+$\OO_D/I$ 上でも一次コホモロジーは消える．従って帰納法によりその上で束は自明である．
+その枠を局所的に持ち上げると変換行列は $1+C_{ij}$，$C_{ij}$ は $I$ に値をもつ行列になる．
+$I^2=0$ なのでこれは加法的な一コサイクルである．
+$H^0(\mathcal N/I)\to H^1(I)$ は全射だから，局所的に $\mathcal N$ に値をもつ行列 $B_i$ をとり，
+$C_{ij}=B_i-B_j$ とできる．実際，大域切断の局所持ち上げの差と $I$ に値をもつ
+余境界の和として書けばよい．
+$\mathcal N I=0$ から $\exp(B_i)\exp(-B_j)=1+C_{ij}$ であり，
+指数関数は有限和である．よって束は自明である．
+\end{proof}
+
+\begin{lemma}\label{lem:bundle-genus-one}
+補題\ref{lem:min-h1}の $T$ で $p=1$ とする．
+$T$ 上のベクトル束 $V$ が各被約成分の正規化上で次数零かつ半安定ならば，
+任意の $a\ge0$ に対し $\Sym^a V$ の任意の連接商 $Q$ は $\chi(Q)\ge0$ を満たす．
+\end{lemma}
+\begin{proof}
+\proofstep{整曲線}
+$T$ が滑らかならば楕円曲線上で $\Sym^a V$ が半安定であることから従う．
+$T$ が特異な整曲線ならば正規化 $\nu:\PP^1\to T$ による長さの増分は一である．
+$Q$ の零次元部分を除き，階数を $b$，$\nu^*Q$ の捩れを除いた束を $Q'$ とする．
+$\nu^*V$ は自明だから $\chi(Q')\ge b$ である．
+特異点の上の全ての点で $Q'$ の枠を与える $Q$ の局所切断 $b$ 本をとれる．
+実際，各点で生成するので有限個の条件を同時に一般の一次結合で満たせる．
+従って $\nu_*Q'/Q$ は局所的に $(\nu_*\OO_{\PP^1}/\OO_T)^b$ の商であり，
+長さは高々 $b$ である．これで $\chi(Q)\ge0$ を得る．
+
+\proofstep{整でない場合の分解}
+各被約成分は真の部分曲線なので滑らかな有理曲線である．
+一つを $B$ とし，非被約の場合は重複度二以上のものを選ぶ．
+$\omega_T\simeq\OO_T$ だから
+\[
+       I=\mathcal Hom_T(\OO_B,\OO_T)
+             =\operatorname{Ann}(\II_{B/T})\simeq\omega_B=\OO_B(-2).
+\]
+$\OO_T/I$ は $\mathcal End_T(\II_{B/T})$ に入るので純一次元であり，
+これで定まる真の部分曲線を $T'$ とする．$\chi(\OO_{T'})=1$，
+$h^1(\OO_{T'})=0$ だから $T'$ は連結である．
+補題\ref{lem:bundle-tree}により $V|_{T'}$ は自明である．
+$V|_B$ も自明である．
+
+\proofstep{枠の貼り合わせ}
+$T$ が非被約なら $I^2=0$ である．実際，$B$ の生成点で $I$ は長さが二以上の
+局所 Artin 環の極大イデアルの零化イデアルである．他の生成点では零であるから純性を使えばよい．
+$V|_{T'}$ の枠を局所的に持ち上げると，変換行列は単位行列と
+$I$ に値をもつ加法的コサイクルの和になる．
+$H^1(I)$ は一次元なので，枠を $I$ に値をもつ余境界で修正すれば，
+後者は固定した一コサイクルと一つの定数行列の積になる．
+この行列を上三角化すれば，$V$ は各段の商が被約部分で自明な直線束である濾過をもつ．
+
+$T$ が被約なら $T'$ は残りの成分の被約和であり，
+$T=B\cup T'$，$\operatorname{length}(B\cap T')=2$ となる．
+$V$ は二つの自明束を長さ二の交わりで同一視した束である．
+交わりが二点なら一方の行列を単位行列にし，他方を上三角化する．
+重なった一点なら剰余体上で単位行列にした後，残る一つの行列を上三角化する．
+従っていずれも $V$ は各被約成分で次数零の直線束を商とする濾過をもつ．
+
+この濾過から $\Sym^a V$ にも同じ性質の濾過が入り，$Q$ に像をとれば
+各段の商はそのような直線束の商になる．その Euler 標数はある閉部分スキームの構造層の
+Euler 標数と等しい．これは $T$ 自身なら零，真の純部分曲線なら正であり，
+零次元部分は増加にしか寄与しない．加法性より結論を得る．
+\end{proof}
+
+\begin{proof}[定理\ref{thm:universal-genus}の証明]
+反例があれば，零次元部分を除き，$\chi(\OO_Z)<0$ で次数が最小の純部分曲線に取り替える．
+$Z$ は連結であり，$h^1(\OO_Z)>0$ である．
+$U=xZ$ とし，$h^1(\OO_T)>0$ となる次数最小の純部分曲線 $T\subset Z$ を選ぶ．
+命題\ref{prop:serre-chi}により $p=1$ だから $T$ は局所完全交差で $\omega_T\simeq\OO_T$ である．
+特に $T\ne Z$ である．
+$T$ は真の純部分曲線だから $Z$ は整曲線ではない．
+従って $Z$ の各被約成分 $B$ は最小性より $p_a(B)\le1$ を満たす．
+命題\ref{prop:serre-restrict}から $T$ に含まれない成分はその台と交わらない．
+連結性より $Z$ と $T$ の台は等しい．
+
+従って $\II_T$ の冪による $\OO_Z$ の濾過は有限段で零となり，各段は
+\[
+            \II_T^a/\II_T^{a+1}\simeq\Sym^a(E^\vee|_T)
+\]
+の商である．命題\ref{prop:serre-restrict}と補題\ref{lem:bundle-genus-one}により
+全ての段の Euler 標数が非負であり，$\chi(\OO_Z)<0$ に反する．
+\end{proof}
+
+\begin{corollary}\label{cor:universal-reduction}
+$b=HZ$，$p_a(Z)\ge2$ となる任意の一次元閉部分スキームに対し
+\[
+                         d<(24b)^3
+\]
+が成り立つ．特に，$b_3$ の上界からそのようなスキームの最小次数の上界を得れば十分である．
+また $xT\le1/24$ の純部分曲線で $h^1(\OO_T)>0$ を満たし，この性質をもつ真の純部分曲線を含まない $T$ について，
+各被約成分の正規化上で $N_{T/X}$ は半安定である．
+その台上の任意の一次元構造は，重複度の制限なしに算術種数一以下である．
+\end{corollary}
+\begin{proof}
+後半では $T$ の台に含まれる任意の厚みで同じ有限濾過を用いる．
+\end{proof}

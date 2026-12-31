@@ -30,7 +30,7 @@
 \newcommand{\Ext}{\operatorname{Ext}}
 \title{三次元多様体上の曲面の Hodge 軌跡と\\偏極の次数の漸近公式}
 \author{}
-\date{2026年12月31日\quad v4.4}
+\date{2026年12月31日\quad v4.8}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -149,7 +149,8 @@ Voisin の $\PP^3$ に対する証明 \cite[付録A]{FT} と同様，曲線に�
 
 \proofstep{交点数だけからの復元}
 第\ref{sec:affine}節では，$DL=a$ を固定して $n$ を大きくすると，正の判別式をもつ類の
-$-D^2$ の最小値が $n$ の一次式になることを示す．さらに第\ref{sec:spectrum}節では
+$-D^2$ の最小値が $n$ の一次式になることを示す．また $a>0$，$D^2+na>0$ の解が一つあれば $d^{1/3}<25a$ となる（系\ref{cor:virtual}）．
+この主張は $n=8192$ に固定しても成立する．さらに第\ref{sec:spectrum}節では
 \[
        r_n=\min_{S,D}\{\Delta(D):\operatorname{dist}(\Delta(D),n\Z)\ge n/4\}
        \qquad\Longrightarrow\qquad
@@ -483,7 +484,7 @@ $\dim\Ext^1_X(i_*\OO_S(D),i_*\OO_S(D))=t(D)$ となる．
 
 \begin{thebibliography}{99}
 \bibitem{Curves} \emph{Picard 数一の Calabi--Yau 三次元多様体上の曲線の正規化次数と算術種数}，
-\href{https://github.com/uedakazushi/cy3-boundedness/blob/main/papers/cy3-boundedness.tex}{曲線稿 v4.4}，第6--10節．
+\href{https://github.com/uedakazushi/cy3-boundedness/blob/main/papers/cy3-boundedness.tex}{曲線稿 v4.8}，第6--11節．
 \bibitem{FT2} S.~Feyzbakhsh and R.~P.~Thomas, \emph{Curve counting and S-duality}, \arx{2007.03037v4}.
 \bibitem{GP} F.~J.~Gallego and B.~P.~Purnaprajna, \emph{Very ampleness and higher syzygies for algebraic surfaces and Calabi--Yau threefolds}, \arx{alg-geom/9703036v3}.
 \bibitem{MCI} C.~McDaniel, S.~Chen, A.~Iarrobino and P.~Macias Marques, \emph{Free extensions and Lefschetz properties, with an application to rings of relative coinvariants}, \arx{1807.05869v2}.
