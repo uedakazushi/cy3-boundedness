@@ -1,0 +1,244 @@
+% !TeX root = ../short-classes.tex
+\section{最初に円周が現れる場合の二番目のトーラス}\label{sec:second-torus}
+
+定理\ref{thm:first-torus}では，最初のトーラスが一次元なら，
+その方向から得る周期だけでは二本の独立性を問えない．
+本節では次のトーラスが現れる尺度で先の円周を一周する細い領域を作り，
+そこで新たな整三次類を作る．
+前の円周が小さい尺度で実直線になったとき，
+その直線方向でも切断関数の微分を掛けると，次数が一つ多くなる．
+そこで円周方向は閉じたままにしておく．
+
+\begin{theorem}\label{thm:second-torus}
+定理\ref{thm:first-torus}で $q=2$，$l=1$ とし，
+第一のトーラスの方向 $E$ を $\R w$ と書く．$|w|=1$ とする．
+距離を $r_i$ で割った極限は $\R^2\times(\R/\ell\Z)$ である．
+$t_i\to0$ を
+\[
+                      B_i(x_i,r_it_i)=2^{7/2}
+\]
+となるようにとれる．このような任意の列で，距離を $r_it_i$ で割った
+$x_i$ での集積極限は
+\[
+                 \R^3\times T^{l'},\qquad 1\le l'\le3
+\]
+で，平坦トーラスの方向 $E'$ は $\langle e_1,e_2,w\rangle_\R^\perp$ 内にある．
+$\mathcal L'$ をこのトーラスの周期格子とする．
+\[
+         p_i'=\mu_i(B(x_i,r_i t_i)),\qquad
+         b_i'=\frac{\sqrt{V_i}\,p_i'}{(r_i t_i)^3t_i}
+\]
+とおくと $b_i'\to0$ であり，部分列で準同型
+$v_i':(\mathcal L')^*\to H^3(X_i,\Z)$ があって，
+定理\ref{thm:first-torus}と同じ $\Omega_i$ について
+\begin{align}
+     \|v_i'(\xi)\|&\le C b_i'|\xi|,\label{eq:second-length}\\
+     \lim_i\frac{Q(v_i'(\xi),\Omega_i)}{b_i'}
+              &=c'\big(\langle e_3,\xi^\sharp\rangle+
+                    \sqrt{-1}\langle Je_3,\xi^\sharp\rangle\big)
+                    \qquad(c'>0) \label{eq:second-period}
+\end{align}
+が成り立つ．ここで $\xi^\sharp\in E'$ と同一視する．
+
+従って \eqref{eq:small-torus} と同じ変形点の選択の下では
+\begin{equation}\label{eq:second-rank}
+          \rk(\operatorname{pr}_W|_{E\oplus E'})\le1,\qquad l'\le2 .
+\end{equation}
+このとき，$B_i(x_i,s_i)=2^{11/2}$ を満たす $s_i=o(r_i t_i)$ が存在する．
+\end{theorem}
+
+\subsection{円周を一周する領域}
+
+\begin{proof}[定理\ref{thm:second-torus}の証明]
+\proofstep{二番目の尺度}
+第一の極限の体積比は，どの正の半径でも $2^3$ 以下である．
+従って系\ref{cor:missing-scale}の証明と同様に $t_i$ をとれる．
+以下 $B_i(x_i,r_i t_i)=2^{7/2}$ を満たす $t_i\to0$ は任意とし，
+第二の極限が存在し，作用も定まるように部分列をとる．
+
+本証明では第一の尺度の計量 $h_i'=r_i^{-2}h_i$ を用い，その球を $B'$ と書く．
+$m_i=\mu_i/p_i$，$p_i=\mu_i(B(x_i,r_i))$ とする．
+\eqref{eq:su-frame} の $A_i$ を $h'_i$ で長さが保たれるように移す．
+その最初の二つの場を勾配にもつ分裂写像を $f_i=(f_i^1,f_i^2)$ とする．
+\eqref{eq:frame-all-scales} によって $o_i=x_i$ において
+\eqref{eq:controlled-initial} が成り立つ．前節の $R_i$ は十分ゆっくり大きくとる．
+補題\ref{lem:controlled-loop}の最後の主張により，
+第一の円周の方向 $w$ は，さらに小さい尺度の全ての極限で，
+$e_1,e_2$ とともに直交する三つのユークリッド方向を与える．
+この適用には $P_i=0$ でよい．定理\ref{thm:torus-scales}の体積比の評価から，
+第二の極限は主張の形である．
+
+さらに，十分小さい固定した $\delta>0$ について，十分先で
+\begin{equation}\label{eq:three-growth}
+                B_i(x_i,r_i t)\ge2^{5/2}\qquad(0<t\le\delta)
+\end{equation}
+となる．実際，反例があれば $t\to0$ の列で集積極限をとり，
+そのユークリッド成分が三次元以上であることに反する．
+従って二倍ずつ比較して $p_i'\le C p_i t_i^{5/2}$ であり，
+補題\ref{lem:harmonic-mass}の体積比較と同様に
+\[
+             b_i'\le\sqrt{\omega_6p_i'}/t_i
+                          \le C\sqrt{p_i}\,t_i^{1/4}\longrightarrow0 .
+\]
+
+\proofstep{体積と調和三形式の質量}
+$A>10+2\operatorname{diam}(T^{l'})$ を固定し，前節の
+補題\ref{lem:controlled-loop}を
+\[
+       P_i(z)=\frac{\gamma_i(B'(z,(A+2)t_i))}
+                        {\mu_i(B'(z,(A+2)t_i))}
+\]
+で用いる．実際，分母は球内の各点を中心に移しても定数倍で比較でき，
+Fubini の定理から
+\[
+       \int_{B'(x_i,R)}P_i\,dm_i
+                \le C\,\frac{\gamma_i(B'(x_i,R+1))}{p_i}
+                \le C_R
+\]
+が \eqref{eq:mass-ratio} によって成り立つ．
+得られた閉路を $c_i$ とし，その周期を $l_i$ と書く．
+\[
+            U_i=\{z: d_{h'_i}(z,c_i)<A t_i\}
+\]
+とする．命題\ref{prop:framed-transport}により閉路の全ての点で，
+半径 $t_i$ の球の $\mu_i$ 測度は $(1+o(1))p_i'$ である．従って
+\begin{equation}\label{eq:tube-measures}
+                 \mu_i(U_i)\le C p_i'/t_i,\qquad
+                 \gamma_i(U_i)\le C p_i'/t_i .
+\end{equation}
+実際，各 $z\in U_i$ は長さが $t_i$ の定数倍以上の時間で
+$B'(c_i(t),(A+2)t_i)$ に入る．この球の各々の測度を
+時間で積分し，\eqref{eq:controlled-loop} を使えばよい．
+
+\proofstep{円周に横断的な二座標}
+閉路上で $f_i$ は Lipschitz 定数 $o(1)$ をもつ．
+実際，$A_i^t A_i$ は一様に単位行列に近く，
+$\dot c_i=A_i(w+o(1))$，$w\perp e_1,e_2$ なので，
+$f_i\circ c_i$ の時間微分は $o(1)$ である．
+補題\ref{lem:controlled-loop}の距離の比を使えばよい．
+この制限を成分ごとに Lipschitz 延長し，
+一様誤差 $o(t_i)$，微分 $o(1)$ で平滑化したものを $g_i$ とおく．
+\[
+                         F_i=(f_i-g_i)/t_i
+\]
+は閉路上で一様に $o(1)$ となる．
+
+閉路上の任意の点を中心として，さらに距離を $t_i$ で割ると，
+極限は同じ $\R^3\times T^{l'}$ となる．
+その三つの実座標の方向を順に $e_1,e_2,w$ で定める．
+命題\ref{prop:framed-transport}により閉路は第三の座標軸に収束し，
+$F_i$ は初めの二座標に収束する．後者は，勾配の成分が
+\eqref{eq:directional-limit} で定まり中心で零になることによる．
+従って $U_i$ の境界付近で $|F_i|>2$ となる．
+実際，閉路までの距離が $(A+o(1))t_i$ の点から最近点を選んで拡大すれば，
+第三の軸からの距離が $A$ 以上であり，トーラスの直径は $A-2$ 未満である．
+一方，$\chi$ を $\R^2$ の単位球で，原点付近で正，非負，積分一の
+滑らかなコンパクト台の関数にとると
+\begin{equation}\label{eq:tube-weight}
+           c_1p_i'/t_i\le\int_{U_i}\chi(F_i)\,d\mu_i\le C_1p_i'/t_i .
+\end{equation}
+下界は，閉路上に中心をおき，半径が $t_i$ の小さい定数倍である
+互いに交わらない球を，$1/t_i$ の定数倍個とれることと体積比較から従う．
+
+\proofstep{小さいトーラスの座標の貼り合わせ}
+$U_i$ 上に滑らかな写像 $\Pi_i:U_i\to T^{l'}$ があって，
+$\widehat h_i=t_i^{-2}h_i'$ に関して一様 Lipschitz で，
+$\widehat A_i=t_i A_i$ とすると，任意の整周期の平行一形式 $\xi$ に対して
+\begin{equation}\label{eq:tube-frame}
+       \int_{U_i}|\widehat A_i^t(\Pi_i^*\xi)^\sharp-\xi^\sharp|^2
+                                  \,d\mu_i=o(p_i'/t_i)
+\end{equation}
+となることを示す．左辺の最初の $\sharp$ は $\widehat h_i$ を使い，
+二番目は $E'\subset\R^6$ での実現を表す．
+
+$(\mathcal L')^*$ の基底を選び，各元に対する $\R/\Z$ への写像を作ればよい．
+その一つを $\xi$ とする．$B=A+4$ と書き，閉路のパラメータを
+$t_i$ 以上 $2t_i$ 以下の等間隔に分け，分点の像を $z_{i,j}$ とする．
+各 $B'(z_{i,j},30 B t_i)$ で，$\widehat h_i$ について一様 Lipschitz な
+滑らかな $\R/\Z$ 値関数 $\theta_{i,j}$ をとり，
+\begin{align}
+ \mathop{\mathrm{Av}}_{B'(z_{i,j},30B t_i)}
+        |\widehat A_i^t(d\theta_{i,j})^\sharp-\xi^\sharp|^2&=o(1),\label{eq:tube-local}\\
+ \sup_{z\in c_i\cap B'(z_{i,j},10B t_i)}
+                           |\theta_{i,j}(z)|_{\R/\Z}&=o(1) \label{eq:tube-axis}
+\end{align}
+を $j$ によらず満たせる．実際，任意の $j=j_i$ の列で
+命題\ref{prop:framed-transport}を用いると，同じ作用をもつ
+$\R^3\times T^{l'}$ が得られる．極限では
+$\xi$ を微分とし中心で零となる円周値関数を使う．
+\eqref{eq:angle-est} と同じく，その円周値関数を
+Lipschitz 定数 $|\xi|+o(1)$ で近似すると
+\eqref{eq:directional-limit} と \eqref{eq:flat-frame} によって
+\eqref{eq:tube-local} を得る．
+閉路は第三の座標軸に収束するので \eqref{eq:tube-axis} も成り立つ．
+ここで時間差が $O(t_i)$ の部分だけを考えればよいのは，
+閉路上の距離の比が一に近いからである．
+どの $j_i$ の列でも部分列で誤差を零に近づけられるので，
+全ての $j$ について一様に選べる．
+
+半径 $2B t_i$ の二つの球が交わるとき，その二つの関数の差は
+交わり上で一様に $o(1)$ である．実際，一方を中心とする半径 $12B t_i$ の
+球上で，差の微分の $\widehat h_i$ での二乗平均は
+\eqref{eq:tube-local} と枠の Gram 行列の評価で $o(1)$ である．
+差を円周上の複素数として，Poincaré 不等式と一様 Lipschitz 性，
+体積比較により，半径 $6B t_i$ の球上での振幅が一様に零に近づく．
+中心での差には \eqref{eq:tube-axis} を使える．
+
+$U_i$ を半径 $2B t_i$ のこれらの球で覆う．
+半径 $Bt_i$ でも覆え，閉路上の距離の比から重複度は有界である．
+距離関数を平滑化すれば，$\widehat h_i$ での微分が一様有界な
+従属する一の分割をとれる．近い持ち上げを選んで円周値関数を平均すると，
+分割の微分に由来する項は一様に $o(1)$ である．
+この操作は整数分のずれを除いて一意なので，最後の球と最初の球の間でも
+同じく定義できる．\eqref{eq:tube-local} の評価を $O(1/t_i)$ 個の球で
+足せば，\eqref{eq:tube-frame} が従う．
+
+\proofstep{整類と周期}
+以上により
+\[
+          \alpha_i'(\xi)=
+            \chi(F_i)\,dF_i^1\wedge dF_i^2\wedge\Pi_i^*\xi
+\]
+を $U_i$ から零延長して，定理\ref{thm:first-torus}と同じく
+整係数の類 $v_i'(\xi)$ が定まる．
+$|\alpha_i'(\xi)|_{\widehat h_i}\le C|\xi|$ であり，
+\eqref{eq:tube-measures} と補題\ref{lem:harmonic-mass}の証明から
+\[
+     \|v_i'(\xi)\|^2\le C|\xi|^2\gamma_i(U_i)
+                      \frac{V_i\mu_i(U_i)}{(r_i t_i)^6}
+                 \le C'|\xi|^2(b_i')^2
+\]
+となる．
+一方，$\widehat h_i$ での $F_i$ の勾配は
+$\widehat A_i e_1,\widehat A_i e_2$ と一様に $o(1)$ の差しかない．
+従って \eqref{eq:su-frame} と \eqref{eq:tube-frame} から，
+\begin{align*}
+ \frac{Q(v_i'(\xi),\Omega_i)}{b_i'}
+  &=\frac{t_i}{\sqrt8\,p_i'}\int_{U_i}\chi(F_i)\,
+         (\Pi_i^*\xi)(\widehat A_i e_3+\sqrt{-1}\widehat A_i Je_3)\,d\mu_i+o(1)\\
+  &=\frac{t_i}{\sqrt8\,p_i'}\int_{U_i}\chi(F_i)\,d\mu_i\,
+        \big(\langle e_3,\xi^\sharp\rangle+
+                   \sqrt{-1}\langle Je_3,\xi^\sharp\rangle\big)+o(1)
+\end{align*}
+となる．\eqref{eq:tube-weight} により係数が正の定数に収束する
+部分列をとればよい．
+
+\proofstep{異なる尺度での比較}
+もし射影 $\operatorname{pr}_W|_{E\oplus E'}$ の階数が二であれば，
+\eqref{eq:scale-period} と \eqref{eq:second-period} の右辺の中から
+実一次独立な二元を選べる．それらに使う二つの量を
+$b_i,b_i'$ から重複を許して $u_i,u_i'$ とする．
+周期の面積は $u_iu_i'$ の正の定数倍以上，余体積は $O(u_i u_i')$ となる．
+$g\ge2$ ならば系\ref{cor:area-power}に反する．
+$g=1$ でも余体積が零に近づく二つの整類の交叉数は整数なので零であり，
+これらは一次独立にはなれない．これで \eqref{eq:second-rank} を得る．
+最後に，第二の極限の次元が高々五になったので，
+系\ref{cor:missing-scale}の証明と同様に $s_i$ の存在を得る．
+\end{proof}
+
+本節で閉路上の小さい球を比較する際には，極限の距離空間の同定に加えて，
+作用を保つという \eqref{eq:transport-intertwine} が
+\eqref{eq:tube-local} で必要であった．
+最初のトーラスの次元が二以上の場合には，閉路に沿う貼り合わせだけでは
+同じ議論はできない．また式 \eqref{eq:second-rank} も，三つ以上の尺度に
+方向が分かれて現れる場合を排除していない．
