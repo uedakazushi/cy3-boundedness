@@ -1,0 +1,136 @@
+% !TeX root = ../short-classes.tex
+\section{閉路積分と短い整三次類}\label{sec:loop-integrals}
+
+前節の $k=2,3$ の管状近傍と向きを使う．
+$\Xi$ は $\bigwedge^a\Gamma_1^*$ の $N$ 上の連続切断とする．
+すなわち閉路のモノドロミーが固定する外積の元をとる．
+$p=k-1+a$，$\phi_0$ は $\mathrm{SU}(3)$ 不変な $p$ 形式，
+$\phi_i$ は対応する平行形式とし，
+\[
+    \psi_{\phi,\Xi}=\rho *_O j^*(\iota_{\Xi^\sharp}\phi_0),
+       \qquad \iota_{v_1\wedge\cdots\wedge v_a}
+                                =\iota_{v_a}\cdots\iota_{v_1}
+\]
+とおく．$\psi_{\phi,\Xi}$ は $N$ 上の一形式である．
+$\phi_0$ が複素数値なら全て複素線型に延長する．
+
+\begin{theorem}\label{thm:loop-period}
+第\ref{sec:loop-tube}節の閉路 $C$ について次が成り立つ．
+\begin{enumerate}
+ \item $k=2$，$a=1$ ならば
+ \begin{equation}\label{eq:loop-two}
+                      \int_C\psi_{\kappa,\Xi}=0 .
+ \end{equation}
+ \item $p=3$，$b_3$ が有界とし，ある $\Xi$ に対して
+ $I=\int_C\psi_{\Theta,\Xi}\ne0$ とする．
+ 任意の $\epsilon>0$ に対し，十分先で
+ \begin{equation}\label{eq:loop-period}
+    \|v_i\|\le C_\epsilon\frac{\sqrt{V_i}}{r_i^a},\qquad
+    \left|\frac{\sqrt8\,r_i^a}{a!\sqrt{V_i}}\,Q(v_i,\Omega_i)-I\right|
+                                                <\epsilon
+ \end{equation}
+ を満たす $v_i\in H^3(X_i,\Z)$ がある．
+ ここで $\Omega_i$ の位相は \eqref{eq:flag-period} と同じとする．
+\end{enumerate}
+第一の主張には第三 Betti 数の上界は不要である．
+\end{theorem}
+
+\begin{proof}
+\proofstep{横断方向の選択}
+任意の小さい固定した $\delta>0$ について
+$v_i'\in A_i'\cap B^{k-1}(0,\delta)$ を選ぶ．
+第二の主張ではさらに
+\begin{equation}\label{eq:loop-mass}
+       \gamma_i\big(u_i^{-1}(B(v_i',r_i))\big)
+                                      \le C_\delta r_i^{k-1}
+\end{equation}
+とする．実際，$\gamma_i$ は \eqref{eq:harmonic-mass} のもとの測度であり，
+上の左辺を $v_i'$ について積分したものは
+$\omega_{k-1}r_i^{k-1}b_3(X_i)$ 以下である．
+一方，選択範囲の測度は $\omega_{k-1}\delta^{k-1}$ に近づく．
+
+\proofstep{整類}
+系\ref{cor:tube-local}の角座標を用いる．
+微分を成分とする $\mathcal L_i\otimes\R$ 値の閉一形式を
+$\alpha_i=d\theta_i$ とする．
+$\alpha_i/r_i$ の類は局所係数 $\mathcal L_i$ で整である．
+実際，局所的に $\theta_i/r_i$ を実数値の組に持ち上げると，
+差は平坦な基底変換の後に定整数ベクトルであり，
+これらの差が同じ類を与える一コサイクルとなる．
+
+$\tau_i$ を $B(v_i',r_i/4)$ に台をもつ積分一の最高次形式とする．
+係数には固定した非負の滑らかな関数を $r_i$ の単位に直して使う．
+\[
+        \beta_i=\left\langle\Xi,
+            (\alpha_i/r_i)^{\wedge a}\right\rangle\wedge u_i^*\tau_i
+\]
+を $X_i$ に零延長する．角括弧は $a$ 重テンソル積に
+$\Xi$ を交代多重線型形式として作用させることを表す．
+よって分解可能な $\Xi$ について，各因子の角の微分の
+外積に $a!$ が掛かる．
+これは整係数の局所系のカップ積の後に整係数の縮約を行い，
+横断方向の相対向きの類を掛けて切除と台の拡大で移した形である．
+従って $[\beta_i]$ は整類の実像であり，そのような整類を $v_i$ とする．
+一つの $i$ で積分を行う台はコンパクトである．
+
+\proofstep{ノルムと次数二}
+$\mu_i$ による台の測度は \eqref{eq:tube-size} を円周に沿って
+$O(1/r_i)$ 回使って $O(r_i^{k-1})$ である．
+$|\beta_i|\le C r_i^{-(k-1+a)}$ であるから，$p=3$ のときは
+補題\ref{lem:harmonic-mass}と同じ調和射影の評価および
+\eqref{eq:loop-mass} により \eqref{eq:loop-period} の第一式を得る．
+$p=2$，$k=2$ のときは横断方向の因子が一形式なので
+$\beta_i\wedge\beta_i=0$ である．
+従って Picard 数一により $\int\beta_i\wedge *\kappa_i=0$ となる．
+
+\proofstep{小さい管での積分}
+部分列上で $v_i'\to v$ とする．
+$C_v=F^{-1}(v,\R/\Z)$ を $C$ と同じ向きにとると
+\begin{equation}\label{eq:loop-tube-integral}
+       \frac{r_i^a}{a!V_i}\int_{X_i}\beta_i\wedge *\phi_i
+                              \longrightarrow \int_{C_v}\psi_{\phi,\Xi}.
+\end{equation}
+これを示すため，$t_0\in\R/\Z$ について，左辺の積分の中に
+\[
+                 r_i^{-1}\chi\big((t_i-t_0)/r_i\big)
+\]
+を掛ける．ここで $\chi$ は $(-1/4,1/4)$ に台をもつ積分一の
+滑らかな関数で，円周上に周期化して使う．
+$t_0$ について積分すると元に戻る．
+
+$t_0=t_{i,0}\to t_*$ と動かす．
+\eqref{eq:tube-density} により，$(v_i',t_{i,0})$ の $o(r_i)$ 以内に
+写る点を選ぶ．この点を中心とし，$r_i$ を単位にすると，
+積分の台は \eqref{eq:tube-size} から有界球に入る．
+$p_*=F^{-1}(v,t_*)$ として，
+補題\ref{lem:tube-coordinates}より極限は
+$\mathcal H_{p_*}\times T_1(p_*)$ で，
+$r_i^{-k}\mu_i$ は $\rho(p_*)/\Vol(T_1(p_*))$ 倍の積体積に収束する．
+$\tau_i$ と円周の切断の係数からちょうど $r_i^{-k}$ が出る．
+\eqref{eq:tube-angle} と同補題により，
+角座標と横断座標の勾配の成分はここで全て対応する極限のものに
+二乗平均で収束する．
+
+従って積分はトーラスについての平均と，
+水平成分での $dF_{p_*}$ による変数変換で計算できる．
+水平な $(k-1)$ 形式 $\eta$ に対し，
+\[
+        \rho\,\langle\eta,j^*(\iota_{\Xi^\sharp}\phi_0)\rangle\,dV_O
+                               =\eta\wedge\psi_{\phi,\Xi}
+\]
+であるから，$u,t$ 座標で積分一の関数を積分すると，極限は
+$(F^{-1})^*\psi_{\phi,\Xi}$ の $(v,t_*)$ における $dt$ の係数になる．
+この計算は $t_{i,0}$ の任意の収束列で成り立ち，極限の係数は連続なので，
+$t_0$ について一様な収束を得る．積分して
+\eqref{eq:loop-tube-integral} を得る．
+
+$p=2$ では $\phi_i=\kappa_i$ として左辺は零であり，
+$\delta\downarrow0$ で \eqref{eq:loop-two} を得る．
+$p=3$ では $\phi_i=\Theta_i$ とする．
+$\delta$ を $|v|\le\delta$ に対し
+$\left|\int_{C_v}\psi_{\Theta,\Xi}-I\right|<\epsilon/2$
+となるように固定する．
+任意の部分列で上の収束部分列が得られるから，
+\eqref{eq:flag-period} と同じ位相を用いて
+\eqref{eq:loop-period} の第二式が従う．
+\end{proof}

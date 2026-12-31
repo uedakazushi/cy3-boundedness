@@ -1,0 +1,155 @@
+% !TeX root = ../short-classes.tex
+\section{変形の選択による閉路積分の消滅}\label{sec:period-vanishing}
+
+第\ref{sec:loop-integrals}節の設定で，$b_3$ は有界であり，
+$b_3=2$ または定理\ref{thm:all-scales}の $r=1$ の点を選んだとする．
+以下では格子の大域的な自明性を仮定しない．
+
+\begin{theorem}\label{thm:period-vanishing}
+$k=3$，$s\ne0$ とする．このとき $O$ は向き付け可能である．
+最初の双対格子の実包の元を固定するモノドロミーをもつ
+任意の閉路 $C$ と，その元の $C$ に沿う平坦な延長 $\xi$ に対し，
+\begin{equation}\label{eq:period-vanishing}
+        \int_C b^\flat=0,\qquad
+                \xi^\sharp=a+Jb,\qquad a,b\in\mathcal H
+\end{equation}
+が成り立つ．
+従って任意の連結被覆上で，最初の双対格子の実包の
+大域的な平坦切断に対する $b^\flat$ は完全である．
+非零の切断に対する原始関数は，臨界点をもたない重み付き調和関数となる．
+\end{theorem}
+
+\begin{proof}
+\proofstep{水平な周期}
+$s\ne0$ であるから，向き付け二重被覆の上の局所定数 $s$ が
+二枚の交換で符号を変えることにより $O$ は向き付け可能である．
+向きを選ぶ．この滑らかな領域の一つの座標球に積分一の最高次形式をとり，
+近似写像で引き戻して零延長すると整三次類 $u_i$ を得る．
+近似には補題\ref{lem:surface-chart}の座標を使えばよい．
+調和代表の最小性と \eqref{eq:interior-forms} から
+\begin{equation}\label{eq:local-three-period}
+            \|u_i\|\le C\sqrt{V_i},\qquad
+            \frac{\sqrt8}{\sqrt{V_i}}Q(u_i,\Omega_i)\to s .
+\end{equation}
+ここで最高次形式の台は固定しており，近似写像の微分は一様有界である．
+また \eqref{eq:volume-product} より
+$V_i\le C r_i^3$，特に $\sqrt{V_i}/r_i\to0$ である．
+
+\proofstep{一つの閉路}
+初めに $C$ を滑らかな埋め込みとし，$\xi$ を整係数とする．
+固定元は管状近傍での切断に延長できる．
+$\theta=s/|s|$ とし，$I=\int_C\psi_{\Theta,\xi}$ とおく．
+\eqref{eq:phase-pairing} より
+$\operatorname{Im}(\bar\theta I)=|s|\int_C b^\flat$ である．
+これが非零ならば，\eqref{eq:loop-period} で $a=1$，
+$\epsilon$ を十分小さく固定して得る $v_i$ と $u_i$ に対し
+\[
+        a_{\Omega_i}(u_i,v_i)\ge c V_i/r_i,\qquad
+                 \|u_i\|\,\|v_i\|\le C' V_i/r_i
+\]
+となる．$V_i/r_i\to0$ であり，$b_3\ge4$ の場合は
+\eqref{eq:area-power} に反する．
+$b_3=2$ でも，二つの実一次独立な整類の交叉数は非零整数であるのに，
+その絶対値はノルムの積以下であるから矛盾する．
+
+\proofstep{任意の閉路}
+一つのモノドロミーの固定部分空間は整数行列の核なので，
+整係数の固定元で実線型に張られる．従って実係数でも同じ結論を得る．
+三次元では任意の区分的に滑らかな閉路が
+自由ホモトピーで埋め込みに移せる．
+固定元をホモトピーに沿って延長すれば，閉性により積分は変わらない．
+実際，局所的な $C^1$ 級原始関数をもつ範囲に細分すればよい．
+従って \eqref{eq:period-vanishing} を得る．
+被覆上の切断と任意の閉路を底に射影して使えば完全性が従う．
+最後の主張は定理\ref{thm:dual-closed}と定理\ref{thm:harmonic-dual}による．
+\end{proof}
+
+\begin{proposition}\label{prop:loop-two-periods}
+$k=2$ とし，向きを連続に選べる $O$ の開集合で考える．
+\eqref{eq:transport-period} の写像が非零とする．
+その像は一つの実直線 $\ell\subset\C$ である．
+任意の向きを保つ埋め込み閉路 $C$ とその上の平坦切断
+$\Xi\in\bigwedge^2\Gamma_1^*$ に対し
+\begin{equation}\label{eq:loop-line}
+                       \int_C\psi_{\Theta,\Xi}\in\ell
+\end{equation}
+である．
+さらに $\xi$ が \eqref{eq:transport-period} の核に属する
+局所平坦な実切断で，$\xi^\sharp=Jv$，$v\in\mathcal H$ ならば，
+$v^\flat$ は重み付き調和一形式である．
+\end{proposition}
+\begin{proof}
+定理\ref{thm:first-torus}を一つの $y\in D$ で使うと，
+$V_i\le C r_i^4$ であり，ノルムが $O(\sqrt{V_i}/r_i)$ の
+整三次類を得る．正規化した周期は \eqref{eq:transport-period} の値の
+$1/\sqrt8$ 倍に収束する．ここでは命題\ref{prop:flag-periods}と
+共通の尺度の選択を使った．
+前定理と同じ面積の比較から像は実一次元であり，
+定理\ref{thm:period-transport}によりこの実直線は共通である．
+向きを変えたときも直線は変わらない．
+$C$ で \eqref{eq:loop-line} が成り立たなければ，
+この直線の非零元に対応する整三次類と
+\eqref{eq:loop-period} の $a=2$ による整三次類について，
+ノルムの積は $O(V_i/r_i^3)$，面積は $c V_i/r_i^3$ 以上となる．
+再び $V_i/r_i^3\to0$ だから矛盾する．
+
+向きを固定した小球で，非零の値 $c$ を与える平坦切断を $\xi_0$ とする．
+$\Xi=\xi_0\wedge\xi$ とすれば
+\[
+             \psi_{\Theta,\xi_0\wedge\xi}=-\sqrt{-1}\,c\,v^\flat,
+                 \qquad \psi_{\kappa,\xi}=-\rho *_O v^\flat .
+\]
+実際，$\Theta_0(\xi_0^\sharp,Jv,\,\cdot\,)$ の水平な制限は
+$(\sqrt{-1}c/\rho)\iota_v dV_O$ である．
+小球の中で実係数の切断についても \eqref{eq:loop-line} が
+線型性から成り立つ．よって $v^\flat$ は全ての小さい円の周りで積分が零になり，
+閉じている．例えば座標で平行移動した円の積分を平滑化してから
+Stokes の公式を使えばよい．
+第二の式と定理\ref{thm:dual-closed}によって重み付き調和性も従う．
+\end{proof}
+
+\subsection{曲面の自己交叉のある閉路}
+
+\begin{proposition}\label{prop:immersed-period}
+$k=2$ では，\eqref{eq:loop-two} は任意の向きを保つ閉路に対し，
+そのモノドロミーが固定する双対格子の実包の元について成り立つ．
+第三 Betti 数の上界も変形の選択も不要である．
+\end{proposition}
+\begin{proof}
+定理\ref{thm:dual-closed}と固定部分空間の有理性により，
+閉路をホモトピーで動かしてよく，整係数の場合で十分である．
+一般の位置に動かして，滑らかなはめ込みで横断的な二重点しか
+もたないものとする．
+向きを保つので，十分細い帯をつけ，横断座標の単位を選んで
+\[
+      P:N'=(-2,2)\times(\R/\Z)\longrightarrow O
+\]
+という局所微分同相に延ばせる．どの点の逆像も二点以下としてよい．
+実際，いくら細くしても三点あるならば，その極限は局所単射性によって
+相異なる三点となり，閉路の選択に反する．
+
+第\ref{sec:loop-tube}節の構成をこの帯の各枝で行う．
+詳しくは像の近くで $X_i$ から $O$ への近似写像 $P_i$ を，
+補題\ref{lem:tube-coordinates}と同じ有限個の座標，滑らかな埋め込みと
+管状射影で作る．
+\[
+     \{(x,z):P_i(x)=P(z),\quad z\in N'\}
+\]
+は $X_i$ への第一射影が局所微分同相である滑らかな多様体であり，
+計量，枠，平行形式はこの射影で引き戻す．
+第二射影を $F_i$ として，帯の相対コンパクトな内側で使う．
+各小さい座標近傍で $P$ の局所逆写像を $P_i$ と合成するので，
+勾配の比較と例外球の評価がそのまま使える．
+帯における極限点を固定すれば，そこで使う枝は一つに定まり，
+\eqref{eq:tube-size} の証明の二点も同じ枝に入る．
+被覆に使う座標は有限個であり，除く測度の和はやはり零に近づく．
+これで命題\ref{prop:tube-angles}と
+\eqref{eq:loop-tube-integral} の証明を適用できる．
+
+$\beta_i$ を第一射影で押し出し，枝のごとに足す．
+台がコンパクトなので $X_i$ に滑らかな閉二形式が得られる．
+各点で二つ以下の単純二形式の和であり，その三乗は零である．
+従って Picard 数一によりこの閉二形式の実コホモロジー類は零である．
+$*\kappa_i$ との積分も零になり，
+\eqref{eq:loop-tube-integral} で横断方向の幅を零に近づければよい．
+\end{proof}

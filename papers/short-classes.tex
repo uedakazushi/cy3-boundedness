@@ -27,7 +27,7 @@
 \widowpenalty=6000
 \title{Calabi--Yau 三次元多様体の変形と\\短い整三次類をもつ部分の体積}
 \author{}
-\date{2026年12月31日\quad v3.2}
+\date{2026年12月31日\quad v3.3}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -103,6 +103,10 @@ Picard 数一では四次元および五次元のコンパクトな Riemann 軌�
 さらに最初のトーラスの双対格子から閉一形式を作り，
 滑らかな閉三次元多様体への収束を，変形を選ばず第三 Betti 数にも
 上界を置かずに排除する．
+三次元の滑らかな開集合で正則三次形式の水平成分が非零であれば，
+対応する一形式には重み付き調和性もある．
+正則部分の閉路から整三次類を作り，変形の選択により
+一価な切断の閉路積分を零とする．
 \end{abstract}
 
 \section{主定理}
@@ -421,6 +425,21 @@ $\mathrm{CD}(0,N)$ の中点の不等式を商をとる前の測地線に沿っ�
 \cite[系0.2]{OS} の基本群の有限性と第21節の周期の非零性を用いる．
 これにより，原始次数の発散する列から系\ref{cor:closed-degree}の点を選ぶと，
 直径一での全ての集積極限が滑らかな閉多様体の範囲を外れる．
+
+第64節では正則三次形式の実部による平均を使い，
+正則三次形式の水平成分が消えない場合に双対格子の定める一形式の
+重み付き調和性を証明する．
+第65節と第66節では，正則部分の閉路の近くで，
+モノドロミーを許して角座標を貼り合わせ，閉路積分から短い整三次類を作る．
+これにより定理\ref{thm:period-vanishing}で，
+変形を選んだときの一価な切断に対する閉路積分の消滅を得る．
+第68節と第69節でこの結果を有限群の商と組み合わせる．
+局所系が商をとる前の正規球に延びるとき，モノドロミーを消す被覆の
+体積を評価し，Gromov \cite[54頁，主定理]{Gro} の
+多項式増大群についての定理を適用する．
+有限指数の冪零部分群上の指標と原始関数の積を用いると，
+閉路積分の消滅は正規球での閉一形式の一次独立性と両立しない．
+系\ref{cor:extended-lattice}はこの方法による，格子の延長を条件とする結論である．
 
 \section{余体積の微分}
 $\nabla=D+\theta+\theta^*$ は平坦接続の Hodge 分解で，$D$ は型を保つ計量接続である．
@@ -849,6 +868,12 @@ $H^1(\OO_X)=H^2(\OO_X)=0$ から偏極が延長する．切断は小平消滅に
 \input{sections/angle-connection}
 \input{sections/dual-closed}
 \input{sections/closed-three}
+\input{sections/harmonic-dual}
+\input{sections/loop-tube}
+\input{sections/loop-integrals}
+\input{sections/period-vanishing}
+\input{sections/monodromy-growth}
+\input{sections/compact-forms}
 \begin{thebibliography}{99}
 \bibitem{BC}
 Y.~Brunebarbe and B.~Cadorel,
@@ -894,6 +919,10 @@ N.~Gigli, \emph{The splitting theorem in non-smooth context},
 N.~Gigli and C.~Rigoni,
 \emph{Recognizing the flat torus among $\mathrm{RCD}^*(0,N)$ spaces via the study of the first cohomology group},
 \arx{1705.04466v1}.
+\bibitem{Gro}
+M.~Gromov, \emph{Groups of polynomial growth and expanding maps},
+Publ. Math. IH\'ES \textbf{53} (1981), 53--78,
+\href{https://www.numdam.org/item/PMIHES_1981\_\_53\_\_53\_0/}{Numdam}.
 \bibitem{Honda}
 S.~Honda, \emph{Ricci curvature and $L^p$-convergence},
 \arx{1212.2052v4}.

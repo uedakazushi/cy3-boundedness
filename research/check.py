@@ -892,4 +892,37 @@ pair23 = [contract16(H23[:,(j+2)%3],contract16(H23[:,(j+1)%3],
                        contract16(w23,im23)))[()] for j in range(3)]
 assert pair23 == [t23*x23,t23*y23,t23*z23]
 
+# Sections 64 and 67. Restriction of the four-form after the horizontal
+# correction and the imaginary period from the kernel on a surface.
+h24 = [H23[:,j] for j in range(3)]
+b24 = H23*Matrix([x23,y23,z23])
+f24,g24,l24 = symbols("f24 g24 l24",real=True)
+bp24 = H23*Matrix([f24,g24,l24])
+def eval24(form,*vs):
+    for v in vs:
+        form = contract16(v,form)
+    return form.get((),0)
+def eq24(x):
+    return expand(expand(x).subs(t23**2,1-u23**2))==0
+assert eq24(eval24(kk22,J16*b24,*h24)+
+            sum(Matrix([x23,y23,z23])[j]*eval24(kap11,h24[(j+1)%3],h24[(j+2)%3])
+                for j in range(3)))
+for j,k in combinations(range(3),2):
+    assert eq24(eval24(kk22,J16*b24,J16*bp24,h24[j],h24[k])
+                -eval24(kap11,b24,bp24)*eval24(kap11,h24[j],h24[k])
+                +b24.dot(h24[j])*bp24.dot(h24[k])-b24.dot(h24[k])*bp24.dot(h24[j]))
+w24 = Matrix([0,c22,0,d22,0,0])
+tmp24 = {(j+1,):eval24(theta14,x22,w24,h24[j]) for j in range(2)}
+for j,t in enumerate([c22,d22]):
+    assert expand(hodge_star19(2,tmp24)[j+1,]+I*(p22+I*q22)*t)==0
+
+# Section 68. Integrating the radial bound for a variable log-density.
+from sympy import Function
+x25 = symbols("x25",positive=True)
+F25 = Function("F25")(x25)
+f25 = diff(F25,x25)
+int25 = x25**2*diff(f25,x25)-2*x25*f25+2*F25
+assert simplify(diff(int25,x25)-x25**2*diff(f25,x25,2))==0
+assert simplify(diff(f25,x25)-int25/x25**2-2*diff(F25/x25,x25))==0
+
 print("Auxiliary equalities and finite checks passed.")

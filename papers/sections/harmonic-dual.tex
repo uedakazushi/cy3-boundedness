@@ -1,0 +1,124 @@
+% !TeX root = ../short-classes.tex
+\section{三次元での双対格子と重み付き調和一形式}\label{sec:harmonic-dual}
+
+第\ref{sec:dual-closed}節の $k=3$，$s\ne0$ の場合に，
+角座標の微分をさらに補正する．
+以下，$\rho\,dV_O$ を重みとする調和一形式とは，閉じた一形式で，
+その双対ベクトル場の $\rho$ 倍が発散零であるものをいう．
+どちらの等式も分布の意味で解釈する．
+
+\begin{theorem}\label{thm:harmonic-dual}
+定理\ref{thm:dual-closed}の第二の場合に，
+$w=\xi^\sharp=a+Jb$，$a,b\in\mathcal H$ と書く．
+このとき $b^\flat$ は重み付き調和一形式であり，
+\eqref{eq:interior-primitive} の関数を $F$ と書けば $dF(b)$ は局所定数である．
+さらに同様にして得た別の $b'$ について一形式
+\begin{equation}\label{eq:dual-product}
+   \rho *_O\big(b^\flat\wedge (b')^\flat-P_\kappa(b,b')P_\kappa\big)
+\end{equation}
+は閉じている．
+\end{theorem}
+
+\begin{proof}
+\proofstep{角座標の平均}
+第\ref{sec:angle-connection}節で，$U_i$ のまわりに
+厚さ $10r_i$ の余裕を設けておく．
+そのために必要なら，$U$ を少し広げてからもとの $U$ に制限し，
+$L$ をさらに大きくする．
+$\theta=s/|s|$ とし，平行三形式 $\Phi_i=\operatorname{Re}(\bar\theta\Theta_i)$
+を使う．定理\ref{thm:dual-closed}の証明で，実部をとって
+\[
+        \int f_i^*\gamma\wedge *\Phi_i
+               =V_i c_i\int\gamma,\qquad c_i\longrightarrow |s|>0
+\]
+を得る．第\ref{sec:symplectic-average}節の
+\eqref{eq:smoothed-average} を，$f_i$ と閉三形式 $*\Phi_i$ に対して使う．
+すなわち，局所的な関数または一形式 $\alpha$ に対し
+\[
+       \mathcal T_i\alpha=(V_i c_i)^{-1}
+             \chi_{r_i}*\mathcal P_i\alpha
+\]
+とする．ここで $\chi_{r_i}$ は半径 $r_i/4$ の球に台をもつ，
+固定した非負の平滑化核の積分一の相似変換である．
+カレント $\mathcal P_i\alpha$ は，その後ろから
+試験形式 $\eta$ を掛けるときに
+$\int\alpha\wedge f_i^*\eta\wedge *\Phi_i$ とする規約で定める．
+よって $\mathcal T_i1=1$，$d\mathcal T_i=\mathcal T_i d$ である．
+$|\alpha|$ の上界を固定すれば $\mathcal T_i\alpha$ も一様有界になる．
+実際，この近傍では逆像が $G_i$ に入り，
+\eqref{eq:good-preimage} を使える．
+
+\proofstep{平均の極限}
+第\ref{sec:angle-connection}節での球の添字を $h$ と書く．
+$B_h$ を半径 $2r_i$ だけ広げたところまで
+角座標と差の持ち上げを作っておく．
+$B_a$ の中心が動いてもその上で
+\begin{equation}\label{eq:dual-average}
+        \mathcal T_i(d\theta_h)=(f^{-1})^*(a^\flat)+o(1)
+\end{equation}
+が一様に成り立つ．ここで右辺の $a$ は $w=a+Jb$ の水平成分である．
+
+実際，$y_i\in B_h$ を選び，$y_i\to f(p)$ とする．
+$c_i\ne0$ なので $f_i$ の像はこの球を含む．
+像は固有性から閉じ，もし小球を欠けばそこに台をもつ最高次形式で矛盾する．
+$z_i\in f_i^{-1}(y_i)$ をとれば，命題\ref{prop:controlled-centres}と
+系\ref{cor:good-preimage}から $r_i$ を単位として，
+積分の範囲は有界球に入り，極限の写像は
+$\mathcal H_p\times T_1(p)$ からの水平射影と $df_p$ の合成になる．
+このとき $r_i^{-3}\mu_i$ は
+$\rho(p)/\Vol(T_1(p))$ 倍の積体積に収束する．
+これは \eqref{eq:controlled-limit} と定理\ref{thm:flat-frame}による．
+\eqref{eq:angle-approximation} と勾配の成分の二乗平均収束により，
+平均を計算する各形式の成分を定数に置き換えてよい．
+極限での水平な二形式 $\eta$ に対し，
+\[
+      \rho\,
+       \big\langle j^*(\iota_w\operatorname{Re}(\bar\theta\Theta_0)),\eta\big\rangle
+                         \,dV_O=|s|\,a^\flat\wedge\eta
+\]
+である．従って角座標の微分を $a^\flat$ の水平な引き戻しに
+替えても平均の極限は同じである．
+水平な定係数一形式の引き戻しの平均は元の一形式に等しい．
+これで \eqref{eq:dual-average} が従う．
+
+\proofstep{閉一形式への補正}
+角座標と差の持ち上げについて
+\[
+    \beta_h=d\theta_h-f_i^*\mathcal T_i d\theta_h,\qquad
+    g'_{hj}=g_{hj}-f_i^*\mathcal T_i g_{hj}
+\]
+とおく．$\beta_h$ は閉じており，
+$\beta_h-\beta_j=dg'_{hj}$ となる．
+さらに $\mathcal T_i$ は定数を保つから，
+\eqref{eq:angle-constant} により三重の和は今度は厳密に零である．
+従って局所的に
+\[
+         \widehat\zeta_i=\beta_h-d\Big(\sum_j b_j g'_{hj}\Big)
+\]
+とおくと重なりで一致し，閉一形式となる．
+$|g'_{hj}|=o(r_i)$ により，これは
+$\sum_j b_j\beta_j$ と一様に $o(1)$ の差である．
+特に一様有界で，\eqref{eq:angle-component} の右辺の比較に使う
+ベクトルを $w$ から $w-a=Jb$ に替えた評価が成り立つ．
+
+\proofstep{三通りの積分}
+平行 $p$ 形式 $\Psi_i$ と，一つまたは二つの上の閉一形式を使う．
+その個数を $q$ とすれば，
+\[
+       V_i^{-1}\int \widehat\zeta_{i,1}\wedge\cdots\wedge
+       \widehat\zeta_{i,q}\wedge f_i^*d\eta\wedge *\Psi_i=0
+\]
+が $U_i$ にコンパクトな台をもつ $(p-q-1)$ 形式 $\eta$ で成り立つ．
+補題\ref{lem:closed-test}の切断関数と同じ誤差の評価で，
+\[
+         \rho *_O j^*(\iota_{Jb_q}\cdots\iota_{Jb_1}\Psi_0)
+\]
+が閉じていることを得る．
+$\Psi_0=\kappa_0$，$q=1$ のとき，
+$j^*(\iota_{Jb}\kappa_0)=-b^\flat$ だから重み付き調和性が従う．
+$\Psi_0=\kappa_0^2/2$，$q=1$ では
+$-\rho *_O(b^\flat\wedge P_\kappa)=-dF(b)$ となる．
+最後に同じ四形式で $q=2$ とすると，
+$\kappa_0(Jb,Jb')=P_\kappa(b,b')$ により
+\eqref{eq:dual-product} の負号を付けたものが得られる．
+\end{proof}

@@ -1,0 +1,194 @@
+% !TeX root = ../short-classes.tex
+\section{正則部分の閉路の近くでの整係数の角座標}\label{sec:loop-tube}
+
+$k=2,3$ として第\ref{sec:controlled-centres}節の設定に戻る．
+$O$ の中で向きを保つ滑らかな埋め込み閉路を考える．
+ここで向きを保つとは，閉路に沿って $O$ の向きを連続に選べるという意味である．
+法束は自明なので，閉路の管状近傍の座標を
+\[
+       F=(u,t):N\xrightarrow{\sim}B^{k-1}(2)\times(\R/\Z)
+\]
+とする．$t$ を増す向きで閉路 $C=F^{-1}(0,\R/\Z)$ をたどり，
+$N$ の向きは $u^1,\ldots,u^{k-1},t$ の順にとる．
+この近傍で $\Gamma_1^*$ の一つの連続切断 $\xi$ をとる．
+これは閉路のモノドロミーが固定する格子の元を選ぶことと同じである．
+以下 $r_i=r_{i,1}$ は定理\ref{thm:surface-lattice}の共通の単位である．
+
+\subsection{管状近傍の近似}
+
+\begin{lemma}\label{lem:tube-coordinates}
+$X_i$ の対応する開集合から $B^{k-1}(3/2)\times(\R/\Z)$ への
+一様 Lipschitz な滑らかな固有写像 $F_i=(u_i,t_i)$ で
+$F$ に収束するものがある．さらに $B^{k-1}(1)$ 内に，
+補集合の Lebesgue 測度が零に近づく集合 $A_i'$ をとり，
+任意の $v_i\in A_i'$ について次を満たせる．
+\begin{enumerate}
+ \item $u_i^{-1}(B(v_i,10r_i))$ 上で命題\ref{prop:controlled-centres}の
+ 結論が使える．すなわち，この集合内の任意の $x_i\to p$ と
+ $r_i\le s_i\to0$ で $r_i/s_i\to\tau$ なら，
+ \eqref{eq:controlled-limit} が成り立ち，
+ $(F_i-F_i(x_i))/s_i$ は水平射影と $dF_p$ の合成に
+ 局所一様に収束する．円周座標は差を局所的に持ち上げる．
+ その勾配の枠での成分も，固定倍の球で極限の成分に二乗平均で収束する．
+ \item $z=(v_i,t)$，$t\in\R/\Z$ とする．
+ $0<L\le 9$ が固定されていれば
+ \begin{equation}\label{eq:tube-size}
+      \operatorname{diam}F_i^{-1}(B(z,Lr_i))\le C_Lr_i,\qquad
+      \mu_i(F_i^{-1}(B(z,Lr_i)))\le C_Lr_i^k
+ \end{equation}
+ が成り立つ．また，像について
+ \begin{equation}\label{eq:tube-density}
+                \sup_{t\in\R/\Z}
+                d((v_i,t),\operatorname{im}F_i)=o(r_i)
+ \end{equation}
+ が成り立つ．
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\proofstep{有限個の座標の使用}
+$N$ の相対コンパクトな内側を，補題\ref{lem:surface-chart}の
+有限個の調和座標の内側で覆う．
+$F$ の成分を，円周成分は平面に単位円として埋め込んだ上で，
+一の分割で各座標近傍に台をもつ関数の和とする．
+各関数は対応する調和座標で $C^1$ 級だから，少し広い内側に
+台をもつ滑らかな関数で $C^1$ 近似し，対応する $f_i$ で引き戻して
+零延長したものを足す．円周へは管状射影を使う．
+極限の座標で $|u|\le7/4$ の部分の近くまで作り，
+$|u_i|<3/2$ の範囲に制限すれば，境界から離れ固有になる．
+ここで各 $f_i$ はそれぞれの固定した少し広い領域で使っている．
+
+各座標で補題\ref{lem:bad-balls}の球をとる．
+ここでその証明の五倍被覆を，半径の大きい方から二倍以内の範囲ごとに
+極大な互いに交わらない族を加えていく方法で選ぶ．
+すると各 $x\notin G_i$ について，選んだ半径 $t_{i,a}\ge t(x)/2$ の球の
+五倍が $x$ を含む．
+次に，
+その中心の $u_i$ による像を中心とする半径 $C t_{i,a}$ の球を
+全て $B^{k-1}(1)$ から除く．
+実際に使う台を含む少し大きい部分だけで考え，写像を制限する前に
+この操作を行う．$C$ を一様な Lipschitz 定数に応じて十分大きく選べば，
+残った $A_i'$ に対し，第一の主張の点はそこで使う全ての
+調和座標で \eqref{eq:controlled-centre} を $s=r_i$ で満たす．
+除いた測度は $\sum_a O(t_{i,a}^{k-1})=o(1)$ である．
+
+命題\ref{prop:controlled-centres}を，その点の近くの一つの座標で使う．
+別の座標の勾配の枠での成分にも同命題の半径を半減する証明を用いる．
+実際，その成分の微分の二乗は，両方の Hessian の二乗の和の
+定数倍以下である．
+これで全ての座標の勾配が同じ枠で $p$ の成分に二乗平均で収束する．
+合成関数の微分の公式と \eqref{eq:directional-limit} で第一の主張を得る．
+\eqref{eq:tube-size} は系\ref{cor:good-preimage}と同じ背理法で従う．
+すなわち，逆像内の二点の距離が $r_i$ の非有界な倍になれば，
+その距離を単位として第一の主張を使える．測度には
+\eqref{eq:controlled-limit} を使う．
+
+\proofstep{空の逆像への注意}
+初めの除外球の定数を，
+$u_i$ による対応する五倍の球の像と $v_i$ との距離が
+$2t_{i,a}$ と $10r_i$ の両方を上回るようにとっておく．
+$z_i=(v_i,t_i')$ から像までの距離 $d_i$ は $o(1)$ で，
+固有性から最も近い像 $F_i(x_i)$ がある．
+$d_i/r_i$ に正の下界があると仮定し，$s_i=\max(r_i,d_i)$ とする．
+$x_i$ がこの尺度で命題\ref{prop:controlled-centres}の条件を満たすことを示す．
+各座標について，上で選んだ被覆が使える．従って $x_i\notin G_i$ であれば
+\[
+              d_i\ge |u_i(x_i)-v_i|\ge 2t_{i,a}\ge t(x_i)
+\]
+とできる．これでどの場合も $s=s_i$ での条件を満たす．
+従って第一の主張の証明を $x_i,s_i$ に適用できる．
+この尺度で極限の写像は水平部分で全射だから，
+$z_i$ の $o(s_i)$ 以内に像の点がある．$d_i/s_i$ の正の下界に反し，
+\eqref{eq:tube-density} を得る．
+\end{proof}
+
+\subsection{一周の後の加法定数}
+
+\begin{proposition}\label{prop:tube-angles}
+補題\ref{lem:tube-coordinates}で任意に $v_i\in A_i'$ を選ぶ．
+$u_i^{-1}(B(v_i,2r_i))$ において，滑らかな一様 Lipschitz な写像
+\[
+                    \theta_i:u_i^{-1}(B(v_i,2r_i))
+                                      \longrightarrow\R/(r_i\Z)
+\]
+をとれる．次の意味でその微分は $\xi^\sharp$ に対応する．
+任意の $z_i=(v_i,t_i')\to F(p)$ の近くで，
+$F_i^{-1}(B(z_i,r_i))$ において
+\begin{equation}\label{eq:tube-angle}
+       r_i^{-k}\int_{F_i^{-1}(B(z_i,r_i))}
+        |(d\theta_i)^\sharp-\mathcal A_i(p,x)\xi(p)^\sharp|^2
+                                                      \,d\mu_i(x)\to0 .
+\end{equation}
+$\mathcal A_i(p,x)$ は任意の一つの局所枠で
+命題\ref{prop:angle-connection}のように定める．
+\end{proposition}
+\begin{proof}
+$M_i=\lceil1/r_i\rceil$ とし，$t=j/M_i$ を中心とする半径
+$3/(5M_i)$ の開弧で円周を覆う．三重の重なりはなく，
+十分先で隣り合う弧だけが交わる．
+\eqref{eq:tube-density} により $z_{ij}=(v_i,j/M_i)$ の
+$o(r_i)$ 以内に写る点 $x_{ij}$ を選ぶ．
+\eqref{eq:tube-size} から $B(v_i,3r_i)$ と一つの弧との積の逆像は
+$B(x_{ij},Cr_i)$ に含まれ，隣り合う中心の距離も $Cr_i$ 以下である．
+
+命題\ref{prop:angle-connection}の \eqref{eq:angle-approximation} の構成を
+各中心の十分大きい固定倍の球に適用して角座標 $\theta_{ij}$ を作る．
+各点の近くで格子基底に関する整数係数を固定して $\xi$ を使う．
+任意の中心の列で極限の点をとり，
+補題\ref{lem:tube-coordinates}の第一の主張を使うから，
+誤差は全ての弧で一様に零に近づく．
+枠が変わる場合にも，その補題の証明の二乗平均による比較で
+同じ成分に対応する．
+
+隣り合う弧の重なりの逆像の全体で
+$\theta_{i,j+1}-\theta_{ij}$ は，ある定数 $c_{ij}\in\R/(r_i\Z)$ に
+$o(r_i)$ 以内である．これは命題\ref{prop:angle-connection}の
+連結な極限球での比較そのものである．
+一周の後の差を打ち消すため，
+$\sum_j c_{ij}$ の絶対値 $r_i/2$ 以下の持ち上げを $M_i$ で割った値を
+$\epsilon_i$ とする．
+各 $\theta_{ij}$ に定数を加え，重なりでの定数を全て
+$\epsilon_i$ に変えることができる．実際，隣どうしの加法定数の差を
+$\epsilon_i-c_{ij}$ とすれば，円周上で和が零である．
+
+従って隣り合う角座標の差は一様に $o(r_i)$ である．
+重なりでこの小さい実持ち上げを使って，
+$t_i$ の関数で微分が $O(1/r_i)$ の切断関数で補間する．
+すると微分は局所の二つの微分の凸結合と一様に $o(1)$ しか違わない．
+各 $B(z_i,r_i)$ に関係する弧の数は有界であり，
+対応する大きい球の測度は $O(r_i^k)$ である．
+これで \eqref{eq:tube-angle} と微分の一様有界性が従う．
+$B(v_i,2r_i)$ の逆像に制限すれば，
+距離が十分小さい定数倍の $r_i$ 未満の二点を結ぶ最短測地線は
+$B(v_i,3r_i)$ の逆像の中にある．それ以上の距離には
+値域の直径を使えばよいので，一様 Lipschitz 性も従う．
+\end{proof}
+
+\subsection{基底の変換を許す場合}
+
+より一般に，$\mathcal L$ を $N$ 上の局所系 $\Gamma_1$ とし，
+$f_i$ の代わりに $F^{-1}F_i$ で引き戻した局所系を $\mathcal L_i$ とする．
+双対の一つの元を全体で選ぶことなく，
+局所的な格子基底に対応する全ての角座標を同時に扱える．
+
+\begin{corollary}\label{cor:tube-local}
+命題\ref{prop:tube-angles}の $\theta_i$ に代えて
+\[
+       (\mathcal L_i\otimes\R)/(r_i\mathcal L_i)
+\]
+の滑らかな切断をとれる．局所的な双対基底の各元で評価したとき，
+一様な微分の上界と \eqref{eq:tube-angle} が成り立つ．
+ここで基底は $N$ の内側の有限個の自明化で固定する．
+\end{corollary}
+\begin{proof}
+前命題の弧で双対基底を順に延長すると，最後の一つの重なりだけで
+固定した $M\in\mathrm{GL}(l_1,\Z)$ による基底変換が必要である．
+局所的な角座標を列ベクトルに並べ，最後の差は
+$M\theta_{i,0}-\theta_{i,M_i-1}$ として定数を測る．
+初めの弧に加える定数を零とする．
+他の弧に順に加法定数を加えて，差の定数を全て
+ベクトルとしての $\epsilon_i$ に揃えられる．
+実際，最後の式でも $M$ が掛かるのは零だけであり，必要な条件は
+$M_i\epsilon_i=\sum_j c_{ij}$ のままである．
+各成分で $|\epsilon_i|\le r_i/(2M_i)$ として，
+最後の重なりでも同じ基底に直してから補間すればよい．
+\end{proof}
