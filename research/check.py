@@ -1,6 +1,6 @@
 """Check auxiliary identities in both manuscripts. Python 3.10+ and SymPy."""
 from fractions import Fraction as F
-from math import comb, gcd, isqrt
+from math import ceil, comb, gcd, isqrt
 from sympy import symbols, Rational as R, expand, simplify
 
 C0 = 1600
@@ -110,4 +110,35 @@ for _ in range(64):
     assert abs(p0*p0-2*q0*q0)==1 and gcd(p0-q0,q0)==1
     assert 0 < 2*(p0-q0) <= q0 and 2*q0<=5*prev
 assert (1+F(1,4*136))*F(25,8)<4
+
+# Curves of arbitrary degree.  Deficiencies occur at u=i+4j < b/(m*d).
+q, r, i, m, h, s, y, w = symbols("q r i m h s y w")
+b = h*(4*q+r)
+bound = (m+i)*b + 4*q*b - 4*h*(q*i+2*q*(q-1))
+assert expand(bound - b**2/(2*h) - (m+2)*b - h*r*(i-2-r/2)) == 0
+for deg_surface in range(1,14):
+    for deg_curve in range(1,301):
+        tau = F(deg_curve,deg_surface)
+        q0 = ceil((tau-2)/4)  # nearest integer to tau/4, ties down
+        rem = tau-4*q0
+        i0 = 3 if rem == 2 else 2
+        assert -2 < rem <= 2 and rem*(i0-2-rem/2) <= 0
+        assert 0 <= q0 and i0+4*(q0-1) < tau < i0+4*q0
+        deficit = sum(4*(deg_curve-u*deg_surface) for u in range(i0,i0+4*q0,4))
+        assert ((1+i0)*deg_curve+deficit
+                <= F(deg_curve**2,2*deg_surface)+3*deg_curve)
+# Residual identity, endpoint estimates and the decreasing quadratic.
+x0 = s-y
+Aw = R(3,2)+s*w-s/2+1/(2*w)
+excess = (m+R(3,2))*y-(m-1)*y**2/(2*m)-(y-m)*x0
+assert simplify(excess-y*(Aw.subs(w,m/y)-x0/2)) == 0
+Am = Aw.subs(w,m/s)
+s0 = m*(m-2)/6
+P = m*(m-2)*(16-m)*(m+1)/72
+assert simplify((s*Am).subs(s,s0)-P) == 0
+assert max(Am.subs({s:s0.subs(m,j0),m:j0}) for j0 in range(5,17)) == 6
+assert max(P.subs(m,j0) for j0 in range(10,17)) == R(260,3)
+assert simplify((s*Am).diff(s).subs(s,s0).subs(m,q+10)
+                + (q**2+11*q+3)/6) == 0
+assert 6+(7-F(3,2))*16 < 96
 print("Auxiliary equalities and finite checks passed.")

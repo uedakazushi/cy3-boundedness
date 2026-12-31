@@ -1,0 +1,161 @@
+% !TeX root = ../cy3-boundedness.tex
+\section{すべての次数での種数評価}\label{sec:all-genera}
+
+ここでは $X$ の次数 $d$ も動かす．曲線 $Z$ には埋め込まれた点も許し，
+$b=HZ$，$\gamma(Z)=-\chi(\OO_Z)=p_a(Z)-1$ と書く．
+\begin{theorem}\label{thm:all-genera}
+任意の一次元閉部分スキーム $Z\subset X$ に対して
+\begin{equation}\label{eq:all-genera}
+       p_a(Z)-1\le\frac{b^2}{2d}+\frac b2+\min\{6b,96d\}.
+\end{equation}
+\end{theorem}
+$b/d$ が小さいときにも誤差を $b$ で測れる点を後で使う．
+第\ref{sec:thick}節の種数一以下の結論は，この評価からは従わない．
+証明には $|4H|$ の自由性と Riemann--Roch を用い，安定性不等式は用いない．
+
+\subsection{一つの素因子上での評価}
+\begin{lemma}\label{lem:prime-genus}
+素因子 $T\equiv mH$ に $Z$ がスキームとして含まれるとき
+\begin{align}
+ \gamma(Z)&\le\frac{b^2}{2md}+(m+2)b,\label{eq:prime-genus}\\
+ \gamma(Z)&\le\frac{b^2}{2d}+\frac b2+6d\qquad (m=1).\label{eq:prime-one}
+\end{align}
+$T$ の正規性も $Z$ の局所完全交差性も仮定しない．
+\end{lemma}
+\begin{proof}
+零次元部分を除くと $\gamma$ は小さくならないので，$Z$ は純一次元としてよい．
+一般の $G\in|4H|$ で切り，$B=T\cap G$，$Y=Z\cap G$ とする．
+$T$ の解消上で自由な系の像が二次元であることと Bertini の定理から
+$B$ は生成点で被約かつ既約であり，完全交差ゆえに整である．
+$h=md$ とおくと
+\[
+       HB=4h,\qquad \omega_B=\OO_B(T+G),\qquad
+       g_B-1=2(m+4)h,\qquad \operatorname{length}Y=4b .
+\]
+
+\proofstep{切断の不足分}
+$\tau=b/h$ とする．正整数 $u\ne\tau$ に対し $\ell=m+4+u$ とおく．
+$H^0(X,\ell H)\to H^0(B,\ell H)$ は Koszul 完全列と小平消滅により全射である．
+$H^1(B,\ell H)=0$ なので，$Y$ への制限の余核の次元は
+\[
+   v=h^1(B,\mathcal A),\qquad \mathcal A=\II_{Y/B}(\ell H)
+\]
+である．$\delta=4(b-uh)$ とおけば $\deg\mathcal A=2g_B-2-\delta$ である．
+$u>\tau$ では $\mathcal A\to\omega_B$ の非零射は次数から存在せず $v=0$．
+$u<\tau$ なら $v\le\delta$ を示す．$h^0(\mathcal A)=0$ の場合は
+Riemann--Roch から従う．両方のコホモロジーが非零なら
+\[
+ H^0(\mathcal A)\otimes\operatorname{Hom}(\mathcal A,\omega_B)
+       \longrightarrow H^0(\omega_B)
+\]
+には零因子がない．従って $h^0(\mathcal A)+v\le g_B+1$ である．
+実際，射影化した積写像による超平面束の引き戻しが $\OO(1,1)$ なのでこの写像は有限である．
+$h^0(\mathcal A)-v=g_B-1-\delta$ と合わせて $2v\le2+\delta$，
+しかも $\delta$ は正の四の倍数である．従って
+\[
+ h^0(Z,\ell H)-h^0(Z,(\ell-4)H)\ge 4b-4(b-uh)_+
+\]
+を得る．ここでは $Z$ の切断の $Y$ への像が $X$ からの像を含むことを使った．
+
+\proofstep{四刻みの和}
+$\tau=4q+r$，$q\ge0$ は整数，$-2<r\le2$ と書き，
+$r<2$ なら $i=2$，$r=2$ なら $i=3$ とする．
+$u=i,i+4,\ldots$ のうち初めの $q$ 項だけが $\tau$ 未満で，等号はない．
+$m+i$ から始めて上の差分を足し，十分先で Hilbert 多項式を使えば
+\begin{align*}
+ \gamma(Z)&\le(m+i)b+4qb-4h\{qi+2q(q-1)\}\\
+ &=\frac{b^2}{2h}+(m+2)b+h r(i-2-r/2).
+\end{align*}
+最後の項は非正である．
+
+\proofstep{次数一の素因子}
+$m=1$ のとき $k=\lceil b/d\rceil$，$w=kd-b$，
+$\mathcal I=\II_{Z/T}(kH)$ とおく．
+$\mathcal I|_B=\II_{Y/B}(kH)$ の次数は $4w$ である．
+$H^0(T,\mathcal I)$ は $H^0(B,\mathcal I|_B)$ に，
+$\operatorname{Hom}_T(\mathcal I,\omega_T)$ は
+$\operatorname{Hom}_B(\mathcal I|_B,\omega_T|_B)$ に単射で写る．
+実際，$T$ 上で $\mathcal I$ の $H$ 次数は $w$，$\omega_T$ のそれは $d$ であり，
+$\OO_T\to\mathcal I(-G)$ も $\mathcal I\to\omega_T(-G)$ も非零にはなれない．
+ここで階数一捩れなし層の $H$ 次数は Hilbert 多項式の一次の係数から $\OO_T$ のそれを引いたもので，
+非零射があれば余核の一次元部分の次数だけ増加する．
+後者の曲線上の Hom 層の次数は $4(d-w)$ である．実際，整 Gorenstein 曲線上で階数一捩れなし層の双対化は次数の符号を変える．これは局所 $\mathcal Ext^1(-,\omega_B)$ の消滅と Serre 双対性からも分かる．
+非負次数 $a$ のこのような層の切断数は，非零切断の余核の長さから $a+1$ 以下である．
+従って $T$ 上の双対性により $\chi(\mathcal I)\le4d+2$ となる．
+\[
+ \gamma(Z)=\chi(\mathcal I)-\chi(\OO_T)+kb-\frac d2 k(k-1)
+ \le \frac{b^2}{2d}+\frac b2+\frac d8-\chi(\OO_T)+4d+2 .
+\]
+$\chi(\OO_T)=d/6+c_2(X)H/12\ge d/6$ なので \eqref{eq:prime-one} が従う．
+\end{proof}
+
+\subsection{低い次数の因子の選択と残余}
+\begin{proof}[定理\ref{thm:all-genera}の証明]
+$s=b/d$，$E(s)=\min\{6s,96\}$ とおく．
+$b$ 最小の反例 $Z$ を仮定する．同じ次数で零次元部分を除いて純一次元とする．
+
+\proofstep{大域切断}
+$h^0(\OO_Z)=1$ である．さもなければ有限次元代数 $H^0(\OO_Z)$ に非零かつ可逆でない元がある．
+この元による乗法の像と余核は二つの真部分スキームの構造層である．
+両方の次数が正であることは，像と核が $\OO_Z$ の非零部分層であることと純性から分かる．
+次数を $x d,y d$，$x+y=s$ と書く．
+\[
+                 E(x)+E(y)\le E(s)+xy
+\]
+である．実際，$s\le16$ なら $xy$ なしでよく，$s>16$ なら
+$\max(x,y)>8$ かつ $E(x)+E(y)-E(s)\le6\min(x,y)$ である．
+従って二つの部分スキームに対する評価を足せば矛盾となる．
+
+\proofstep{一つの素成分}
+$M=\max\{4,\lceil\sqrt{6s+1}\rceil\}$ とおく．$|MH|$ は自由なので
+$h^0(Z,MH)\le1+Mb$ である．一方
+\[
+ h^0(X,MH)=M\{(M^2-1)d/6+h^0(X,H)\}\ge M(b+1).
+\]
+よって $Z$ を含む $|MH|$ の元がある．
+その素成分を重複度を込めて $T_j\equiv m_j H$ と書き，
+$Y_j=Z\cap T_j$ とする．このとき $\sum_j HY_j\ge b$ である．
+実際，各生成点で有限長の加群に積が零となる元を順に掛けると，各段の像の長さの減少は，
+もとの加群でその元による商をとった長さ以下である．
+従ってある $T=T_j$，$Y=Y_j$，$m=m_j$ に対し
+\[
+             y=HY/d\ge ms/M,\qquad x=s-y\ge0 .
+\]
+残余 $Z'$ のイデアルを $\II_Z:\II_T$ とすれば
+\[
+          0\to\OO_{Z'}(-T)\to\OO_Z\to\OO_Y\to0
+\]
+は完全である．$Z'$ は純一次元または空で，$HZ'=xd$ である．
+$Z'$ に最小性，$Y$ に補題\ref{lem:prime-genus}を使って
+\begin{equation}\label{eq:res-genus}
+ \frac{\gamma(Z)}d-\frac{s^2+s}{2}
+ \le E(x)+\left(m+\frac32\right)y-\frac{m-1}{2m}y^2-(y-m)x
+ = E(x)+y\left(A-\frac x2\right),
+\end{equation}
+ただし $w=m/y$，$A=3/2+sw-s/2+1/(2w)$ とした．
+
+\proofstep{数値評価}
+$1/s\le w\le M/s$ だから凸性により
+\[
+ A\le\max\{5/2,A_M\},\qquad
+ A_M=M+3/2-(M-1)s/(2M).
+\]
+$M=4$ なら $A_M\le11/2$．$M>4$ なら $s>M(M-2)/6$ より
+$A_M<(16-M)(M+1)/12\le6$（$M$ は整数）．
+従って $s\le16$ では \eqref{eq:res-genus} は $6s$ 以下である．
+$x\ge16$ の場合も右辺は $96$ 以下である．
+
+$s>16,\ x<16$ とする．$m\ge2$ なら $w\ge2/s$ より
+$A\le\max\{7/2-s/4,A_M\}$ であり，$sA\le96$ を得る．
+実際 $M\ge10$ で，二次式 $s A_M$ は $s\ge M(M-2)/6$ で減少し，左端の値は
+\[
+       \frac{M(M-2)(16-M)(M+1)}{72}\le\frac{260}{3}
+\]
+である（$10\le M\le15$ を代入すればよい）．従って
+$6x+(s-x)(A-x/2)$ は $0\le x\le16$ で凸，両端で $96$ 以下である．
+$m=1$ のときは \eqref{eq:prime-one} によって \eqref{eq:res-genus} の右辺を
+$6+(7-y)x$ に替えられる．$s>16$ では $s/M\ge3/2$ である．
+これは $M=10$ では直接，$M\ge11$ では $s>M(M-2)/6$ から従う．
+従って $6+(7-y)x\le6+(11/2)16<96$ となる．
+いずれも反例であることに矛盾する．
+\end{proof}

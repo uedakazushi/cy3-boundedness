@@ -29,7 +29,7 @@
 \widowpenalty=6000
 \title{Picard 数一の Calabi--Yau 三次元多様体上の\\曲線の正規化次数と算術種数}
 \author{}
-\date{2026年12月31日\quad v3.1}
+\date{2026年12月31日\quad v4.2}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -39,6 +39,8 @@
 証明には Xu の対称微分の行列式と，曲線の特異点の寄与を残した Hodge 指数不等式を用いる．
 さらに，正規化次数が十分小さい整曲線のうち，滑らかで余接束の制限が半安定な楕円曲線を除くものの個数を一様に抑える．この楕円曲線も固定した三次元多様体上では有限本であり，さらにそれらに沿う Seshadri 定数を漸近的に決定する．
 低次数の局所平面的な非被約曲線に算術種数の評価を拡張し，滑らかな低次数曲線の法束を制限する．滑らかな有理曲線一つを台とする重複度五以下では局所平面性を外す．
+また任意の次数 $b$ の一次元閉部分スキームに対して，算術種数から一を引いた数を
+$b^2/(2d)+b/2+\min\{6b,96d\}$ 以下に抑える．
 \end{abstract}
 
 \section{主結果}
@@ -90,11 +92,22 @@ $18\cdot16^4 C^3$ 以下である．特にこの範囲の有理曲線には，�
 第\ref{sec:thick}節では，$xZ\le1/(1536C)$ の下で，局所平面的な純一次元曲線，および双対化層が nef な局所完全交差曲線にも $p_a(Z)\le1$ を示す．
 特に $u\le1/(3072C)$ の滑らかな楕円曲線では余接束の制限は自動的に半安定であり，滑らかな有理曲線の法束の直線成分の次数は高々二となる．
 
+第\ref{sec:all-genera}節の定理\ref{thm:all-genera}は，次数 $b=HZ$ の任意の一次元閉部分スキームに対し
+\[
+             p_a(Z)-1\le b^2/(2d)+b/2+\min\{6b,96d\}
+\]
+を与える．$b/d$ が有界ならば，重複度によらず種数の上界は $b$ について線形になる．
+
 \proofstep{先行研究との関係}
 Z.~Liu \cite[定理1.4]{ZL} および Di Gennaro--Rapagnetta--Sabatino \cite{DRS,DRS2} は，
 射影三次元多様体上の高次数の曲線に対する Castelnuovo 型評価を研究している．
 固定した偏極に関する大次数での鋭い主要項と，$d$ を動かして $H\cdot\Gamma=O(d^{1/3})$ とする領域では，必要な一様性が異なる．
 Liu の定理1.4は与えられた三次元多様体上の一次元閉部分スキームを明示的な次数閾値以上で扱い，同論文第5節は個別の三次元多様体で低次数も扱う．本稿では正規化次数の小さい領域で三次元多様体を動かし，偏極が非常に豊富であることを仮定しない．
+全次数に関しては，Li--Liu--Perry--Zhao \cite[予想1.1，定理1.5，系6.4]{LLPZ} が一般化された Bogomolov--Gieseker 不等式を用いて，
+$mH$ が非常に豊富なら $b^2/(2d)+b/2$ に $m^{8/3}d$ の明示的な定数倍を加えた上界を得ている．
+一方，\cite[系1.6]{DRS2} は超平面類が Picard 群を生成する場合に，大きい次数で誤差を $11d/24+4$ とする．
+ここでは一般切断と残余による方法で，すべての次数に共通の誤差 $96d$ と小次数で有効な誤差 $6b$ を同時に得る．
+鍵は最小反例の構造層の切断数を一に限り，含む因子の素成分を交わりの次数の比で選ぶことである．
 Xu \cite[第7，8節]{Xu} は対称微分の行列式の高重複度集合を作り，nef かつ big な類の収縮曲線を評価した．
 以下ではこの行列式を，曲線に沿って大きな重複度を持つ素因子の選択とその重複度の上界の双方に使う．
 さらに，射影束に持ち上げた曲線の記号冪と一般切断上の多点での消滅により，収縮を仮定せずに個数を評価する．
@@ -1043,6 +1056,8 @@ $h=4$，$Z\ne R$ なら $\II_{R/Z}$ は $B$ 上階数一の捩れなし層であ
 従って $\II_{R/Z}$ は補題\ref{lem:four}の $W$ の直線商であり，Euler 標数が非負である．ゆえに $\chi(\OO_Z)\ge0$ である．
 \end{proof}
 
+\input{sections/all-genera}
+
 \appendix
 \section{階数一における対称微分の行列式の構成}\label{sec:det}
 
@@ -1195,7 +1210,9 @@ V.~Di Gennaro, A.~Rapagnetta and P.~Sabatino,
 \emph{On the genus of a curve in a projective $3$-fold}, \arx{2601.17852}.
 \bibitem{DRS2}
 V.~Di Gennaro, A.~Rapagnetta and P.~Sabatino,
-\emph{The genus of a curve on Calabi--Yau threefolds}, \arx{2610.25065}.
+\emph{The genus of a curve on Calabi--Yau threefolds}, \arx{2610.25065v3}.
+\bibitem{LLPZ} C.~Li, Z.~Liu, A.~Perry and X.~Zhao,
+\emph{Generalized Bogomolov--Gieseker inequalities via Frobenius}, \arx{2610.18595v1}.
 \bibitem{JL}
 J.~Liu, \emph{Note on quasi-polarized canonical Calabi--Yau threefolds},
 C.~R. Math. Acad. Sci. Paris \textbf{358} (2020),
