@@ -1,0 +1,119 @@
+% !TeX root = ../hodge-loci.tex
+\section{固定した線形系での次数一の高さ}\label{sec:height}
+引き続き $\rho(X)=1$ とし，特に単連結の場合を考える．以下で使う格子は捩れを除いたものであり，単連結性自体は必要ない．
+\[
+          n_0=8\cdot17=136,\qquad n=n_0,\qquad e=nd
+\]
+と固定する．Gallego--Purnaprajna \cite[第2部，系1.10]{GP} より $8H$ は非常に豊富である．
+従って定理\ref{thm:uniform}を適用できる．定理\ref{thm:cofinite}の証明で大きな $n$ を要する残りの条件は超平面定理と格子の正負指数である．
+$T=\Z L$，$c\ge0$ であり，そこでの公式から両指数は $9$ 以上である．従ってこの $n$ で同定理と定理\ref{thm:local-count}が成立する．
+\[
+ m_{n}(X)=\min\{-D^2:S\in |nH|\ \text{滑らか},\ D\in\Pic S,\ DL=1,\ t(D)=0\}
+\]
+は有限である．この節では高さの上界を，格子全体の被覆半径を介さず，実一変数の Hodge 条件によって与える．
+
+\subsection{実方向の選択}
+滑らかな曲面を通る小さな単連結開集合でコホモロジーを自明化し，
+$\Lambda=H^2(S,\Z)/\mathrm{tors}$，$K=L^\perp$ とおく．
+$K_S=nL$ は特性元で $n$ は偶数なので $\Lambda$ は偶ユニモジュラーである．
+次を満たす格子点 $w,u,v$ を考える．
+\begin{equation}\label{eq:frame}
+ w^2=0,\quad wL=1,\qquad
+ u,v\in\langle L,w\rangle^\perp,\quad u^2=v^2=0,\quad uv=1.
+\end{equation}
+このような三つ組が存在する．実際，$L$ は原始的だから交点一の元がある．
+定理\ref{thm:cofinite}の証明と同様に $K$ 内に互いに直交する三つの整双曲平面をとり，その三平面への射影を引いた交点一の元を $a$ とする．
+一つ目の双曲基底 $e_1,f_1$ を用いて $w=a+e_1-(a^2/2)f_1$ とし，二つ目の基底を $u,v$ とすればよい．
+
+\begin{lemma}\label{lem:dense}
+任意の空でない解析的開集合内に，ある三つ組 \eqref{eq:frame} と，実類 $u-\sqrt2\,v$ が型 $(1,1)$ で横断的となる曲面が存在する．
+\end{lemma}
+\begin{proof}
+定理\ref{thm:uniform}と定理\ref{thm:cofinite}の開錐の議論により，三つ組を動かしたとき
+$\xi=u-\sqrt2\,v$ が $K_{\mathbb R}$ の二次曲面 $x^2=-2\sqrt2$ に稠密であることを示せばよい．
+これは Ratner の軌道閉包定理を使える状況であるが，ここでは直接に示す．
+
+$L$ を固定する $\Lambda$ の整等長変換による $\xi$ の軌道閉包を $F$ とする．
+等方元 $l\in K$ と $a\in K\cap l^\perp$ に対して
+\[
+ z\longmapsto z+(z l)a-(z a)l-\tfrac12 a^2(z l)l
+\]
+はこのような変換である．実際，双線型形式が保たれ，逆は $-a$ による変換である．
+よって $z\in F$，$zl=0$ であり，$za$ の値の群が $\mathbb R$ に稠密ならば $z+\mathbb Rl\subset F$ となる．
+
+三つ目の双曲平面から一つの等方基底元 $h$ を選ぶ．
+$a=u,v$ により $\xi+\mathbb Rh\subset F$ である．
+二次曲面上で $xh\ne0$ なる任意の点 $x$ に対し，
+\[
+ t=\frac{\xi^2-x\xi}{xh},\qquad z=\xi+t h,\qquad l=x-z
+\]
+とおくと $l^2=zl=0$，$hl\ne0$ である．
+有理等方元 $l'$ で $l$ を近似する．これは $h$ とその双対の双曲基底を用い，$hl'\ne0$ の座標で二次方程式を一次式として解けばよい．
+$t'=-\xi l'/ (hl')$，$z'=\xi+t'h$ とすれば $z'\in F$，$z'l'=0$ である．
+$u-(ul'/hl')h$ と $v-(vl'/hl')h$ は $l'$ に直交し，$z'$ との交点はそれぞれ $-\sqrt2,1$ である．
+分母を払って前段の変換を使えば $z'+\mathbb Rl'\subset F$．従って $x\in F$ であり，$xh=0$ の点も閉性から従う．
+この議論は標識の選択に関するもので，整等長変換のモノドロミーによる実現を仮定しない．
+\end{proof}
+
+\subsection{一変数の評価}
+$w_0=w-L/e$ とおき，次の実類の曲線を用いる．
+\[
+       \lambda(t)=u-\sqrt{2+t^2}\,v+t w_0,\qquad
+       \lambda(t)^2=-2\sqrt{2+t^2}-t^2/e .
+\]
+補題\ref{lem:dense}の点から出発し，$0\le t<r\le1$ の範囲で，$\lambda(t)$ が横断的な $(1,1)$ 類となる滑らかな曲面 $S(t)$ を実解析的に選べるとする．類はこの道に沿って平行移動して解釈する．
+三つ組と出発点をすべて動かしたときのこのような $r$ の上限を $\sigma(X)$ とする．
+陰関数定理から $\sigma(X)>0$ である．
+
+\begin{theorem}\label{thm:height}
+次の不等式が成り立つ．
+\[
+ \left(\frac{n^2}{12}-2n-4\right)nd+\frac{nc}6-2-\frac1{nd}
+ \ \le\ m_n(X)\ \le\ \frac{108}{\sigma(X)^2}.
+\]
+上界は $L,D$ が原始部分格子を生成するという条件を加えた最小値に対しても成り立つ．
+\end{theorem}
+\begin{proof}
+下界は \eqref{eq:cy} である．
+$j_i+m_i\sqrt2=(3+2\sqrt2)^i$ とする．$i\ge1$ で
+$j_i^2-2m_i^2=1$，$j_i/m_i\le3/2$，$m_{i+1}=2j_i+3m_i\le6m_i$ である．
+上の $r$ に対し，$m_i>1/r$ となる最初の $i$ をとれば $m_i\le6/r$ である．
+$t=1/m_i$ で
+\[
+     D=m_i\lambda(t)+L/e=w+m_i u-j_i v
+\]
+は整類で，$DL=1$，$-D^2=2m_i j_i\le108/r^2$ である．
+$L$ は全域で型 $(1,1)$ なので $D$ は横断的な整 $(1,1)$ 類であり，Lefschetz の $(1,1)$ 定理により因子類を与える．
+$\langle L,w\rangle$ はユニモジュラーな直和因子であり，そこへの射影で $L,D$ は基底に写るので原始性が従う．
+$r$ の上限をとって結論を得る．
+\end{proof}
+
+\begin{corollary}\label{cor:boundary}
+補題\ref{lem:dense}の点の周りに，コホモロジーを自明化した座標球 $B$ をとる．
+平坦類 $z$ の $H^2(\OO_S)$ への射影を閉球近傍の正則枠で $P_z(S)$ と書き，$P_\xi$ は閉球で中心にのみ零点を持つとする．
+任意のノルムを用いて
+\[
+  B_1=\max_{\partial B}\frac{\|P_w\|}{\|P_\xi\|},\qquad
+  B_2=\max_{\partial B}\frac{\|P_v\|}{\|P_\xi\|},\qquad
+  M=\max\{1,2B_1,\sqrt{B_2}\}
+\]
+とおけば $m_n(X)\le108M^2$ である．
+\end{corollary}
+\begin{proof}
+$0\le t<1/M$ に対し
+\[
+ \frac{\|P_{\lambda(t)}-P_\xi\|}{\|P_\xi\|}
+    \le t B_1+\frac{t^2}{2\sqrt2}B_2<1
+          \qquad\text{on }\partial B .
+\]
+従って境界で零点はなく，写像度は初めの一を保つ．
+零点集合は開球内のコンパクトな解析的集合だから有限で，各点の局所重複度は正である．
+よって常にちょうど一つの単純零点がある．陰関数定理でこれらをつなぐと $\sigma(X)\ge 1/M$ となる．
+\end{proof}
+
+\proofstep{残る一様性}
+$d$ の発散列では，どの出発点と三つ組でも横断的な枝は $O(d^{-1/2})$ の時間内に続けられなくなる．
+実際，定理\ref{thm:height}の下界の $d$ の係数は正である．逆に，$b_3\le B$ でこの実一変数の継続時間を正の定数で下から抑えられれば求める有界性が従う．
+球の境界による十分条件では $B_2$ だけでも強い制約となる．実際，$P_\xi$ を $P_{u-xv}$ に置換し $|x-\sqrt2|B_2<1$ とすれば同じ写像度の証明が使える．
+$x=j_i/m_i$ について $|x-\sqrt2|\le 1/(2\sqrt2\,m_i^2)$ だから，$m_i>\sqrt{B_2}$ となる最初の項で次数零の横断的整類が得られる．その負の平方は $108\max\{1,B_2\}$ 以下である．
+従って \eqref{eq:cy} から $B_2$ 自体が $d$ に対し少なくとも線型に増大する．この十分条件と，二つの摂動を同時に動かす実際の枝の継続時間は区別する必要がある．

@@ -1,0 +1,170 @@
+% !TeX root = ../hodge-loci.tex
+\section{横断性の一様な切断次数}\label{sec:uniform}
+
+$K_X\simeq\OO_X$，$H^1(\OO_X)=H^2(\OO_X)=0$ を仮定する．
+次の主張の要点は三次元多様体を動かしても $k$ の下限を変える必要がないことである．
+\begin{theorem}\label{thm:uniform}
+$A$ を任意の非常に豊富な線束とする．$k\ge22$ ならば，一般の $S\in|kA|$ に
+$\mu_\lambda$ が同型となる実 $(1,1)$ 類 $\lambda$ がある．
+また $H$ が豊富で $A=8H$ ならば $k\ge17$ でよい．
+\end{theorem}
+ここで $8H$ の非常に豊富性は Gallego--Purnaprajna \cite[第2部，系1.10]{GP} による．
+四つの切断の冪で切った環の完全対から，特定の部分空間を根基とする二次形式を得る．
+その部分空間の上では有限射の微分の余核を用いる．
+
+\subsection{四つの切断による Artin 環}
+$R=\bigoplus_{j\ge0}H^0(X,jA)$ とする．一般の $x_0,\ldots,x_3\in R_1$ をとり，
+$B_m=R/(x_0^m,\ldots,x_3^m)$ とおく．
+\begin{lemma}\label{lem:sl}
+$B_m$ は最高次数 $4m$ の次数付き Artin Gorenstein 環であり，強 Lefschetz 性を持つ．すなわちある次数一の元 $\ell$ について
+$\ell^{4m-2i}:(B_m)_i\to (B_m)_{4m-i}$ が $0\le i\le2m$ で同型になる．
+\end{lemma}
+\begin{proof}
+小平消滅と双対性から $H^1(X,jA)=H^2(X,jA)=0$ は全整数 $j$ で成り立つ．従って切断環は Cohen--Macaulay で，その標準加群は
+$\bigoplus_j H^0(X,K_X+jA)=R$ である（斉次極大イデアルでの局所コホモロジーの記述と Serre 双対性）．
+四切断は共通零点を持たないので，その冪もパラメータ系であり正則列となる．正則列による商の標準加群は $B_m(4m)$ である．
+
+\proofstep{一次のパラメータ}
+$x_1=x_2=0$ の滑らかな曲線を $C$ とし，$x_3$ が $C$ 上で切る相異なる点の集合を $\Gamma$ とする．
+$K_C=2A|_C$ である．$R/(x_1,x_2)$ は $C$ の切断環である．実際，二本の切断の Koszul 完全列で先の消滅を使えばよい．
+$A$ を各点で自明化し，$R_j$ の $\mathbb C^\Gamma$ への像を $V_j$ と書けば
+\[
+ R/(x_1,x_2,x_3)=\bigoplus_{j\ge0} V_j,\qquad
+ V_4=\mathbb C^\Gamma,\qquad
+ V_3=\left\{u:\sum_{p\in\Gamma}c_p u_p=0\right\},
+ \quad c_p\ne0 .
+\]
+最後の二式は $C$ 上での制限完全列から従う．実際，$V_3$ での関係式は $3A|_C=K_C(\Gamma)$ に対する留数の和である．
+
+$r=\dim V_1$ とする．一般超平面切断の一様位置原理（例えば \cite[第1節]{PS}）から，任意の $r$ 点は $V_1$ 上独立な評価を与える．
+実際，$C$ の埋め込みの線形包内で一般の pencil のモノドロミーは対称群であり，ある $r$ 点での独立性は一般切断のすべての $r$ 点組で成立する．
+$r-1$ 点からなる集合 $I$ を選び，その上で消える $0\ne y\in V_1$ をとる．
+$y$ は残りの点で消えない．
+$z\in V_1$ を全点で非零に選び，$x_0$ の評価を $y+t z$ とする．一般の $t$ では，$(B_1)_4$ の同一視は
+\[
+     V_4/x_0 V_3\longrightarrow\mathbb C,\qquad
+        u\longmapsto\sum_{p\in\Gamma}\frac{c_p u_p}{y_p+t z_p}
+\]
+で与えられる．$(B_1)_1=V_1/\mathbb C x_0$ の代表として $\mathbb C y$ の固定した補空間を使う．
+この空間の $I$ への評価は同型である．従って $a,b\mapsto\ell^2ab$ の上の表示に $t$ を掛けて $t\to0$ とすると，
+対角成分 $c_p\ell_p^2/z_p$ の非退化形式を得る．ここで $\ell$ は一般の次数一の元である．
+同様に $t\ell^4$ の像は $\sum_{p\in I}c_p\ell_p^4/z_p$ に収束し，これは $\ell$ の多項式として零でない．
+ここで $r\ge2$ は $X$ が $\PP^3$ でないことによる．よって一般のパラメータで必要な二つの非消滅が成り立つ．
+
+\proofstep{冪への移行}
+$R$ は $\mathbb C[x_0,\ldots,x_3]$ 上有限自由である．実際，$B_1$ の斉次基底を持ち上げると次数付き中山の補題で生成し，正則列による Hilbert 級数の比較で独立となる．
+従って $B_m$ は四変数の切断多項式環 $\mathbb C[x_0,\ldots,x_3]/(x_i^m)_i$ を底，$B_1$ をファイバーとする自由拡大である．
+両者の Hilbert 関数は対称で，底の強 Lefschetz 性は $(\PP^{m-1})^4$ の Hard Lefschetz による．自由拡大の強 Lefschetz 定理 \cite[命題2.22]{MCI} を適用する．
+\end{proof}
+
+\subsection{分岐因子上の関係式}
+$x_i$ の定める有限射を $f:X\to\PP^3$ とし，微分の余核を $\mathcal Q$ とする．
+一般の四切断に対し，分岐因子 $R_f\in|4A|$ は滑らかで，$\mathcal Q$ はその上の直線束である．
+実際，$A$ は一点での一階ジェットを分離する．全ての四つ組を動かせば，値が同時に消えないところで微分行列を任意に動かせる．
+階数一以下の条件は余次元四なので避けられ，階数二の層には一般滑らかさを適用する．分岐因子は豊富で連結である．
+
+$a=A^3$，$\gamma=c_2(X)A/a$ とおく．次の二つの評価を使う．
+\[
+          \gamma\le10,\qquad
+          \gamma\le73/64\quad(A=8H).
+\]
+実際，補題\ref{lem:sl}の記号で $r=h^0(X,A)-3\ge2$，$\dim V_2=a-r$ である．
+後者は $K_C=2A|_C$，$g(C)=a+1$，$h^0(C,A)=r+1$ による．
+$(B_1)_1$ と $(B_1)_2$ の次元はそれぞれ $r-1$ と $a-2r$ であり，前者から後者への $\ell$ 倍は単射である．
+従って $a\ge3r-1\ge5$ であり，Riemann--Roch より $c_2(X)A=12(r+3)-2a\le 2a+40\le10a$ である．
+次に $A=8H$ とする．$4H$ は自由 \cite[定理1.2]{JL} なので，その二つの一般元の完全交差曲線に $4H$ を制限する．
+切断の制限の核は Koszul 列と消滅定理から二次元である．曲線は滑らかで連結であり，制限は半標準束だから Clifford の不等式により
+$h^0(X,4H)\le32d+3$．従って $c\le64d+9$，$\gamma=c/(64d)\le73/64$ である．
+
+\begin{lemma}\label{lem:wronskian}
+$m>15+\gamma/2$ かつ $m\ge 16$ ならば
+\[
+ \sum_{i=0}^3 x_i^m q_i=0,\qquad q_i\in H^0(R_f,\mathcal Q(A))
+             \quad\Longrightarrow\quad q_i=0\quad(0\le i\le3).
+\]
+\end{lemma}
+\begin{proof}
+$q_i\ne0$ とし，$i$ 以外の相異なる二添字 $b,c$ をとる．一般の $\tau$ に対して
+$C'=R_f\cap\{x_c=\tau x_b\}$ は滑らかな整曲線で，$q_i$ はその上恒等的には消えない．
+実際，四切断の基底を動かしても分岐因子は変わらず，$f|_{R_f}$ による一般超平面の引き戻しは Bertini と豊富性により滑らかで連結である．一般の基底で各 pencil はそのような超平面を含み，曲線は $R_f$ を覆う．
+$C'$ 上では $x_c$ の項を $x_b^m\tau^m q_c$ として $x_b$ の項に併合する．
+残る三座標は $C'$ 上で互いに素な零点集合を持つ．実際，射影平面内の三つの座標頂点のうち二つは一般の座標で $f(R_f)$ を避け，もう一つは一般の座標直線上を $\tau$ とともに動くので一般には $f(R_f)$ 上にない．
+
+$u=\deg A|_{C'}=4a$ とおく．随伴公式から $2g(C')-2=5u$．また
+\[
+         \deg \mathcal Q(A)|_{C'}=14a+c_2(X)A=\beta u,\qquad
+         \beta=7/2+\gamma/4 .
+\]
+実際，$j:R_f\hookrightarrow X$ に対して
+$[j_*\mathcal Q]=[f^*T_{\PP^3}]-[T_X]$ だから，Grothendieck--Riemann--Roch の余次元二の項は
+$j_*(c_1(\mathcal Q)-2A|_{R_f})=2A^2+c_2(X)$ である．両辺に $A$ を掛ければよい．
+
+併合後の非零項のうち極小な線型従属集合をとり，項数を $s$ とする．$2\le s\le3$ である．
+任意の $s-1$ 項から作る Wronskian は非零で，定数倍を除き同一である．
+局所枠で零階から $s-2$ 階までの導関数を並べた行列式だから，その次数は高々
+\[
+   (s-1)(m+\beta)u+\binom{s-1}{2}5u .
+\]
+実際，枠と座標の変換は三角行列を与え，標準束の指数は $0+\cdots+(s-2)$ である．
+各 $x_i$ の零点ごとに対応する項を含む表示を使えば，零因子の次数は少なくとも $s(m-s+2)u$ である．
+従って $m\le s(s-2)+\beta(s-1)+5\binom{s-1}{2}\le8+2\beta=15+\gamma/2$ となり矛盾する．
+\end{proof}
+
+\subsection{二つの二次形式}
+\begin{proof}[定理\ref{thm:uniform}の証明]
+$m=k-1$ とすると，一般には $m\ge21>20$，$A=8H$ の場合は $m\ge16>15+73/128$ なので補題\ref{lem:wronskian}を使える．$g_i=x_i^m$，$s=\sum_i g_i x_i$ とし，$S=(s=0)$ とする．
+切断を一般に選べば $S$ は滑らかである．実際，共通零点がないので四切断を動かすと各点で $s$ の値を任意の方向に動かせる．
+$V=R_k/\mathbb C s=H^0(S,K_S)=H^0(S,N_{S/X})$ とおく．
+法束完全列を $K_S$ で捻ると
+\[
+ H^0(S,T_X|_S\otimes K_S)\xrightarrow{ds}
+ H^0(S,2K_S)\xrightarrow{\partial} H^1(S,\Omega_S^1)
+\]
+が得られる．$a,b\in V$ に対して $\partial(ab)$ は $a$ の Kodaira--Spencer 類を $b$ と縮約したものである．
+従って $\mu_\lambda$ の作る対称形式の空間は，符号を除いて
+\[
+        (a,b)\longmapsto \varphi(ab),\qquad
+        \varphi\in H^0(S,2K_S)^\vee,\quad
+        \varphi(\operatorname{im}ds)=0
+\]
+の全体となる．ここでは $H^1(S,\Omega_S^1)$ の自己双対性を使った．
+
+\proofstep{商空間上の完全対}
+$H^0(S,2K_S)=R_{2k}/sR_k$ から $(B_m)_{2k}$ への射影は $\operatorname{im}ds$ を消す．
+実際，$df$ で $f^*T_{\PP^3}$ に写せば，Euler 完全列の引き戻しを $S$ に制限して $K_S$ で捻ることにより，像の切断は四つの $c_i\in R_{k+1}$ で表せる．ここで $H^1(S,K_S)=0$ と $H^1(X,A)=0$ を用いる．
+$ds$ はこれに $k\sum_i g_i c_i$ を対応させる．
+補題\ref{lem:sl}より $(B_m)_{2k}$ に $\ell^{4m-2k}$ を掛けて最高次数で評価する汎関数を使えば，$(B_m)_k$ 上に完全対を得る．
+従って得られる形式 $q_0$ の根基は
+\[
+      K=\ker(V\to (B_m)_k)=\left(\sum_i g_i R_1\right)/\mathbb C s
+\]
+である．
+
+\proofstep{根基上での基点の排除}
+$v=\sum_i g_i b_i$，$b_i\in R_1$ とし，$v^2\bmod s$ が $\operatorname{im}ds$ に入ると仮定する．上と同じ Euler 表示で定数 $k$ を吸収すれば
+\[
+   v^2=\sum_i g_i c_i\bmod s,\qquad
+   \bar c|_{S\cap R_f}=0 ,
+\]
+ただしバーは $\OO_X(A)^4\to f^*T_{\PP^3}\to\mathcal Q$ またはその捻りによる像を表す．
+$\sum_i x_i\bar{\mathbf e}_i=0$ である（$\mathbf e_i$ は四つの成分を示し，$\bar{\mathbf e}_i\in H^0(\mathcal Q(-A))$）．
+従って $c_i$ から共通の $p\in R_k$ による $x_i p$ を引き，等式を $R$ の中で成立させられる．
+$g_i$ は正則列なので，Koszul 関係式より
+\[
+       c_i=b_i v+\sum_j u_{ij}g_j,\qquad
+       u_{ij}\in R_2,\quad u_{ij}=-u_{ji}.
+\]
+一般の座標を使えば $S$ は $R_f$ を含まない．そこで $\bar c=sw$，$w\in H^0(R_f,\mathcal Q)$ と書ける．これより
+\[
+      \sum_j g_j\left(b_j\bar b+\sum_i \bar{\mathbf e}_i u_{ij}-x_jw\right)=0 .
+\]
+補題\ref{lem:wronskian}から各括弧は零である．$\bar{\mathbf e}_j$ を掛けて足すと交代性と Euler 関係式から $\bar b^2=0$ となる．
+$R_f$ は被約なので $\bar b=0$．従って $b$ の与える $f^*T_{\PP^3}$ の切断は $T_X$ から来るが，$H^0(T_X)=H^0(\Omega_X^2)=0$ である．
+Euler 完全列から $b$ は $(x_i)_i$ の定数倍で，$v=0$ in $V$ である．
+
+従って二次形式系の $\PP(K)$ への制限には基点がない．Bertini の定理からある形式 $q_1$ は $K$ 上非退化である．
+$\dim K=1$ のときは非零な制限を選べばよく，$K=0$ なら $q_0$ でよい．
+$\det(q_0+tq_1)$ の $t^{\dim K}$ の係数は，補空間に適合した基底で二つの非退化部分の行列式の積であり，零でない．
+従って複素類で非退化な形式が得られる．実 $(1,1)$ 類は複素 $(1,1)$ 空間で Zariski 稠密なので実類でもよい．
+最後に，完全線形系の滑らかな部分で，この行列式が $(1,1)$ 成分の変数について恒等的に零となる条件は，代数的なベクトル束の射の消滅であり閉である．従って一般の $S$ で結論を得る．
+\end{proof}

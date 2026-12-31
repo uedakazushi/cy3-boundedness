@@ -30,7 +30,7 @@
 \newcommand{\Ext}{\operatorname{Ext}}
 \title{三次元多様体上の曲面の Hodge 軌跡と\\偏極の次数の漸近公式}
 \author{}
-\date{2026年12月31日\quad v3.0}
+\date{2026年12月31日\quad v4.0}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -40,6 +40,7 @@
 最小化の際には三次元多様体への押し出しを任意の整係数の代数的一次元サイクルの類に指定できる．
 下界は切断の積の定める曲面の族から，上界は二項の局所自由分解をもつ行列式曲面から従う．
 Calabi--Yau の場合には有効な下界を与え，また押し出しを固定した横断的な類について，負の自己交点数が十分大きければ偶奇だけが制約となることを示す．
+Picard 数一で $H$ が原始的なら，$|136H|$ に固定して次数一の横断的な類が存在する．その高さを実一変数の Hodge 条件の継続時間で評価する．
 \end{abstract}
 
 \section{結果}
@@ -87,10 +88,11 @@ Grimm--Monnee \cite[予想3，式(4.7)--(4.8)]{GM} は整 Hodge 類のノルム�
 本稿では因子の線形系を使うので，任意の変動や特異な D7 因子に関する主張はしない．後者については Bena--Brodie--Graña \cite{BBG} を参照されたい．
 
 Feyzbakhsh--Thomas \cite[定理1.1]{FT} は安定性に関する仮定の下で，直交する非自明な類の負の自己交点数に $n$ について線形の下界を与えた．
+また同じ著者は \cite[第6.2節，式(6.6)--(6.8)]{FT2} で押し出しと判別式を固定した Noether--Lefschetz 軌跡，および押し出した層の変形を論じた．
 本稿の三次評価には軌跡の次元が入る．Voisin \cite[命題1，2]{Voi} の無限小変動による整 Hodge 類の構成や Mason \cite{Mas} の稠密性の結果とも，ノルムを定量化する点で異なる．
 行列式とその上の直線束の構成は五次三次元多様体に関する Gaiotto ほか \cite{GG}，トーリック完全交差に関する Gaiotto--Huang \cite{GH} に現れる．
 $\PP^3$ の行列式曲面の Noether--Lefschetz 成分と次元については Leal--Lozano Huerta--Vite \cite{LLV} がある．
-ここでは任意の滑らかな三次元多様体で押し出しを指定し，線形系全体で成り立つ下界と同じ主要項を実現するためにこの構成を用いる．
+係数 $1/12$ も五次の場合の \cite[式(5.16)--(5.17)]{GG} に現れる．ここでは任意の滑らかな三次元多様体で押し出しを指定し，線形系全体で成り立つ下界と同じ主要項を実現するためにこの構成を用いる．
 
 \begin{theorem}\label{thm:cofinite}
 定理\ref{thm:cy}の仮定の下で，$n$ を十分大きく固定し，$|nH|$ の滑らかな元のなす空間の空でない任意の解析的開集合 $U$ と，$\alpha\in H^4(X,\Z)/\mathrm{tors}$ をとる．
@@ -101,6 +103,7 @@ $N\equiv nH\alpha\pmod 2$ となる十分大きいすべての整数 $N$ に対�
 \]
 となる組がある．さらに $i^*H^2(X,\Z)$ と $D$ の生成する格子は $H^2(S,\Z)/\mathrm{tors}$ の原始部分格子にとれる．
 $N$ の閾値は $(X,H,n,U,\alpha)$ に依存してよい．
+$\rho(X)=1$ ならば $n=8k$，$k\ge17$ でこの結論を得る．
 \end{theorem}
 
 Tayou--Tholozan \cite[定理1.7，第6.1節]{TT} は重さ二の変動について，交点行列を指定した原始部分格子の Noether--Lefschetz 軌跡の等分布を扱っている．
@@ -109,6 +112,15 @@ Voisin の開錐内で整格子の二つの双曲平面を用いて平方を調�
 一般の二次形式については，Sardari \cite[定理1.2]{Sar} が局所条件の下，五変数以上で法を固定したとき半径 $N^{-1/(4+\delta)}$ の規模での強近似を証明している（$\delta>0$）．
 系\ref{cor:rate}では中心を横断的な有理方向に限り，整双曲平面を用いて指数 $1/4$ での近似とその最適性を直接示す．
 
+
+さらに定理\ref{thm:local-count}は個々の平方に対して，等差数列との距離を用い，縮小する近傍での存在半径と個数を評価する．
+
+\proofstep{次数一の高さ}
+第\ref{sec:uniform}節では非常に豊富な任意の $A$ について $|kA|$ で横断性の成り立つ一様な閾値を与える．
+第\ref{sec:height}節では $\rho=1$ で $H$ を原始的とし，$S\in|136H|$ 上の $DL=1$ なる横断的な類の最小高さを考える．
+定理\ref{thm:height}ではこの高さを一つの実パラメータの継続時間 $\sigma(X)$ によって $108/\sigma(X)^2$ 以下とする．
+第\ref{sec:pencil}節では実直線上で横断的な解を持たないパラメータが有限個の有理数であることを示す．
+さらに，三次元多様体の変形も許し，例外を避ける区間の長さと $b_3$ により $d$ を評価する．Betti 数だけによる一様評価は残る．
 
 \section{積から得られる Hodge 軌跡}
 \begin{lemma}\label{lem:product}
@@ -264,6 +276,7 @@ $b_j^2-(\alpha-b_j)^2=\alpha(2b_j-\alpha)$ となることから従う．
 Voisin \cite[命題1の証明，命題2]{Voi} により，十分大きな $n$ と一般の $S$ について
 $\mu_\lambda$ が全射となる複素 $(1,1)$ 類 $\lambda$ がある．
 随伴公式と $H^1(X,\OO_X)=0$ により両空間は同次元であり，行列式の非消滅は実類でも達成される．
+特に $\rho=1$，$n=8k$，$k\ge17$ のときは，以下の定理\ref{thm:uniform}を $A=8H$ に適用すればよい．
 このような $S$ を $U$ にとり，小さな単連結近傍で二次コホモロジーを平行移動で同一視する．
 実 $(1,1)$ 類の束から $H^2(S,\mathbb R)$ への写像はこの点で局所微分同相である．
 実際，ファイバー方向では包含で，その余空間への微分は $\mu_\lambda$ の実線型化である．
@@ -283,7 +296,7 @@ $P=T+\Z v$，$a=\rk P$ とする．$P^\perp$ は直交する二つの整双曲�
  b_2(S)=n^3d+nc-2,\qquad b_2^+(S)=1+2p_g(S)=n^3d/3+nc/6-1
 \]
 に注意する．前者は接束の完全列と $b_1(S)=0$ から従う．
-$a=b_2(X)+1$ は固定なので，$n$ が十分大きければ $P^\perp$ の正負指数はともに $a+5$ 以上である．
+$a=b_2(X)+1$ は固定なので，$n$ が十分大きければ $P^\perp$ の正負指数はともに $a+5$ 以上である．$\rho=1$，$n\ge136$ なら $a=2$，$c\ge0$ なのでこの条件を満たす．
 不定値有理二次形式に関する Meyer の定理で有理双曲平面を順次取り出せば，$P^\perp$ の中に階数 $a+2$ の全等方格子 $I$ がとれる．飽和して $\Lambda$ で原始的にしておく．
 
 $\Lambda$ はユニモジュラーなので，$I$ の基底と双対に対をなす $a+2$ 本の整ベクトルをとれる．
@@ -337,6 +350,8 @@ $v$ で実 $(1,1)$ 類の束からの局所逆写像をとる．前の証明の 
 曲面だけの近似速度についての下界ではない．
 \end{proof}
 
+
+\input{sections/local-count}
 
 \section{原始偏極の次数との関係}
 定理\ref{thm:cy}の仮定に加え $\rho(X)=1$ で，$H$ が自由部分の生成元とする．
@@ -418,7 +433,15 @@ $\dim\Ext^1_X(i_*\OO_S(D),i_*\OO_S(D))=t(D)$ となる．
 相対的な $H^2(S,\OO_S)$ への平坦類の射影のファイバー方向微分が同型なので，陰関数定理により Hodge 軌跡は局所的に底の上のグラフとなる．
 これは局所的な変形の自由度を決めるが，$-D^2$ の大きさは制限しない．本稿では $m(X)$ の $b_3(X)$ による上界を得ていない．
 
+\input{sections/uniform}
+\input{sections/height}
+\input{sections/pencil}
+
 \begin{thebibliography}{99}
+\bibitem{FT2} S.~Feyzbakhsh and R.~P.~Thomas, \emph{Curve counting and S-duality}, \arx{2007.03037v4}.
+\bibitem{GP} F.~J.~Gallego and B.~P.~Purnaprajna, \emph{Very ampleness and higher syzygies for algebraic surfaces and Calabi--Yau threefolds}, \arx{alg-geom/9703036v3}.
+\bibitem{MCI} C.~McDaniel, S.~Chen, A.~Iarrobino and P.~Macias Marques, \emph{Free extensions and Lefschetz properties, with an application to rings of relative coinvariants}, \arx{1807.05869v2}.
+\bibitem{PS} G.~P.~Pirola and E.~Schlesinger, \emph{Monodromy of projective curves}, \arx{math/0312375}.
 \bibitem{BBG} I.~Bena, C.~Brodie and M.~Graña, \emph{D7 Moduli Stabilization: The Tadpole Menace}, \arx{2112.00013}.
 \bibitem{FT} S.~Feyzbakhsh and R.~P.~Thomas, \emph{An application of wall-crossing to Noether--Lefschetz loci}, with an appendix by C.~Voisin, \arx{1912.01644}.
 \bibitem{GG} D.~Gaiotto, M.~Guica, L.~Huang, A.~Simons, A.~Strominger and X.~Yin, \emph{D4-D0 Branes on the Quintic}, \arx{hep-th/0509168}.

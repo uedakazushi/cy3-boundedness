@@ -1,6 +1,6 @@
 """Check auxiliary identities in both manuscripts. Python 3.10+ and SymPy."""
 from fractions import Fraction as F
-from math import comb, isqrt
+from math import comb, gcd, isqrt
 from sympy import symbols, Rational as R, expand, simplify
 
 C0 = 1600
@@ -70,4 +70,36 @@ for q0 in (2, 6, 42, 258):
                 quotient, remainder = divmod(residual, step)
                 assert 0 <= remainder < step and abs(quotient) <= step
                 assert base + 2*(step*quotient + remainder) == -N
+# Wronskian thresholds with a pencil on the ramification surface.
+for gamma_max, k in [(F(10),22), (F(73,64),17)]:
+    beta = F(7,2) + gamma_max/4
+    assert max(s*(s-2)+(s-1)*beta+5*comb(s-1,2)
+               for s in [2,3]) == 15+gamma_max/2 < k-1
+assert 8*17 == 136 and 136*(F(136**2,12)-272-4) == F(516256,3)
+# Pell solutions, including the first and subsequent permissible heights.
+j = 1
+m = 0
+for _ in range(50):
+    last = m
+    j, m = 3*j+4*m, 2*j+3*m
+    assert j*j-2*m*m == 1 and 2*j <= 3*m
+    assert 2*m*j <= 108*max(1,last)**2 and m <= 6*max(1,last)
+# Recover a hyperbolic basis from y of square -2ab, in U+U.
+def pairing(x, y):
+    return sum(x[i]*y[i^1] for i in range(4))
+for b0 in range(1,121):
+    for a0 in range(1,b0+1):
+        if gcd(a0,b0) != 1:
+            continue
+        ca = pow(b0,-1,a0)
+        cb = a0*(b0*ca-1)
+        y = (1,-a0*b0,0,0)
+        uu = (ca,cb,a0,-ca*cb//a0)
+        assert all((b0*x-z)%a0 == 0 for x,z in zip(uu,y))
+        vv = tuple((b0*x-z)//a0 for x,z in zip(uu,y))
+        assert pairing(uu,vv)==1 and pairing(uu,uu)==pairing(vv,vv)==0
+        for ee in (2, 6, 136, 272):
+            kk, rr = divmod(a0,ee)
+            adj = 2*a0*b0+2*kk*a0-kk*kk*ee
+            assert adj%2 == 0 and adj == 2*a0*b0+(a0*a0-rr*rr)//ee
 print("Auxiliary equalities and finite checks passed.")

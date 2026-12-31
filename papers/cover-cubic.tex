@@ -31,14 +31,16 @@
 \newcommand{\GL}{\operatorname{GL}}
 \title{Picard 数一の Calabi--Yau 三次元多様体の\\原始偏極と普遍被覆の整三次形式}
 \author{}
-\date{2026年12月31日\quad v1.1}
+\date{2026年12月31日\quad v1.2}
 \begin{document}
 \maketitle
 \begin{abstract}
 普遍被覆の整三次形式から，Picard 数一の Calabi--Yau 三次元多様体の原始偏極の次数と基本群の位数の共通の倍数を計算する．
 被覆変換群の作用，第二 Chern 類，豊富錐の指定は不要である．
 証明には三次形式の対数微分の分母に関する整除性と，二つの因子を持つ積上の降下を用いる．
-応用として，有限エタール被覆の一つが非自明な三乗零の整 nef 類を持つ場合の有界性を得る．さらに，双有理模型から戻すときの三重積の変化を一つの豊富類の三乗の減少で評価する．
+有限エタール被覆の一つが数値的に非零な三乗零の整 nef 類を持つ場合の有界性を得る．
+また双有理模型間の三重積の変化を一つの豊富類の三乗の減少で評価する．
+普遍被覆の Picard 数が二の場合には，非常に一般の変形上の切断数を用い，変形と双有理写像の有限列を経てファイブレーションを持つ場合にまで有界性を拡張する．
 \end{abstract}
 
 \section{主張}
@@ -71,14 +73,27 @@ $d,q$ は $r$ のみに依存する定数 $C_r,e_r$ で $C_r(1+L)^{e_r}$ 以下�
 特に $Y$ のある滑らかな射影的変形が，正規射影曲線または曲面への連結ファイバーを持つ全射を許すもの全体は射影的に有界である．ここで変形は滑らかな連結基底上の滑らかな射影的 Calabi--Yau 族の鎖による．
 \end{corollary}
 
+以下，滑らかな単連結射影三次元多様体で標準束が自明なものの間で，滑らかな射影的変形と双有理写像が生成する同値関係を $\sim$ と書く．
+ファイブレーションとは系\ref{cor:bounded}の全射をいう．
+\begin{theorem}\label{thm:ranktwo}
+$\rho(Y)=2$ とする．普遍被覆 $Y$ の $\sim$ に関する同値類が有限個であれば，$X$ は射影的に有界である．
+特に，ファイブレーションを持つある $Z$ について $Y\sim Z$ となる $X$ 全体は射影的に有界である．
+\end{theorem}
+
 \proofstep{既知の結果との関係}
 三次形式と第二 Chern 類を固定する Wilson \cite{W} の問題に関し，Mu-Lin Li \cite{Li1,Li2} は単連結で第二 Betti 数が三以上の場合を扱う．
 ここでは $Y$ が階数一の商を持つことを使い，第二 Chern 類を与えずに商の偏極を評価する．
 単連結かつ階数一なら $F$ の値に既に $d$ が含まれる．従ってこの場合の Betti 数からの有界性は残る．
-Braun \cite[\S4]{Br} は完全交差の自由商の分類で射影表現と同変指数を用いた．
+Braun \cite[\S\S3--4]{Br} は完全交差の自由商の分類で射影表現と同変指数を用いた．
 以下では任意の $Y$ について降下障害の位数と被覆次数を整除関係で結ぶ．
 五次三次元多様体の例は Braun ほか \cite[\S6.1]{BKOS} の既知の自由商を用いる．
 ファイブレーションへの応用では Engel--Filipazzi--Greer--Mauri--Svaldi \cite[系1.2，8.3]{EF} を入力とする．
+
+定理\ref{thm:cover}で使う Jacobian イデアルの冪への包含は Epstein--Hochster \cite[定理5.4，6.1]{EH} から従う．本稿では短い別証を記し，分母を被覆群の平均と組み合わせる．
+第\ref{sec:bir}節の数値評価では Wilson \cite[命題1.1]{W}，Li \cite[補題2.4]{Li1} との関係を説明する．
+定理\ref{thm:ranktwo}では Lutz \cite[補題3.4の証明]{Lu} の用いる双有理写像の変形と，Lazi\'c--Peternell \cite[補題3.2，定理3.9]{LP} の階数二の錐の議論を使う．
+Brodie--Constantin--Lukas \cite[\S V，式(V.5)]{BCL} は階数二の完全交差の例で，線束の切断数の対称性とフロップ後の交点形式の復元を扱う．
+ここでは非常に一般の変形での切断数を保つ格子群を用い，個々の対称性が双有理写像から来るとは仮定しない．この群の有限部分群が固定する原始類から，フロップの長さを制限せずに両方の次数を抑える．
 
 \section{降下指数と被覆次数}
 $G$ を被覆変換群とする．移送写像より $(\Lambda_{\Q})^G=\Q\,p^*H$ であり，
@@ -106,7 +121,7 @@ $Y\times Y$ 上で $nA\boxtimes(-nA)$ は二つのずれが相殺するため $G
  q\mid \chi(Y,nA)\chi(Y,-nA)=-\chi(Y,nA)^2.
 \]
 最後の等号は Serre 双対性による．$n=1,2$ をとり，Riemann--Roch の等式
-$\chi(Y,2A)-2\chi(Y,A)=a$ を使うと $q\mid g^2$ となる．
+$\chi(Y,2A)-2\chi(Y,A)=a$ を使うと $q\mid g^2$ となる．実際，二つの平方の最大公約数は二つの底の最大公約数の平方である．
 残る等式は交点数の引き戻しである．$k^2\mid q\mid g^2$ より $k\mid g$ であるから，
 $ag/d=(q/k^2)(g/k)$ は整数である．
 \end{proof}
@@ -129,6 +144,8 @@ $F=\sum_i x_i B_i$ である．ここでは $F$ は零でない任意の整対�
 となる．従って $u\in\Z^r$，$F(u)\ne0$ に対して
 $M B_i(u)/F(u)$ が全て整数ならば $F(u)\mid cM^N$ である．
 \end{lemma}
+複素係数での \eqref{eq:cert} は $F$ が Jacobian イデアル $J=(B_i)$ の inner integral closure に属することに相当する．
+実際，$F\in J$ なので \cite[定理6.1(b)，定理5.4(3)]{EH} から $F^n\in J^{n+1}$ となる $n$ が存在する．$N=n+1$ とし斉次部分をとればよい．以下の証明は任意の標数零の係数体にそのまま適用できる．
 \begin{proof}
 $F\ne0$ 上の写像 $x\mapsto(B_i(x)/F(x))_i$ のグラフのアフィン閉包 $W$ を考え，後半の座標を $z_i$ と書く．$W$ 上に $F=0$ の複素点があれば，その点を通り一般点がグラフに入る整代数曲線をとれる．例えば指定点を通る一般超平面で次元一まで切れば，境界との交わりはその点の近くで零次元である．曲線を正規化してこの点の上で局所パラメータをとる．すると
 \[
@@ -247,12 +264,12 @@ $E=E_i$ とする．$P(L+E,L-E,L-E)$ と $P(L-E,L+E,L+E)$ が非負なので，�
 \end{proof}
 
 \begin{proof}[定理\ref{thm:bir}の証明]
-$Y,Z$ の間の双有理写像は余次元一で同型である．実際，共通解消上で両者の正則体積形式の引き戻しは定数倍で一致し，その零因子の台はそれぞれの例外素因子全体である．従って狭義変換は Picard 群の整同型を与える．
+$Y,Z$ の間の双有理写像は余次元一で同型である．実際，共通解消上で両者の正則体積形式の引き戻しは定数倍で一致し，その零因子の台はそれぞれの例外素因子全体である．従って狭義変換は Picard 群の整同型を与える．また滑らかな複素多様体から複素余次元二以上の閉代数集合を除いても，ループとそのホモトピーを各滑らかな層に横断的にできるため基本群は変わらない．従って $Z$ も単連結である．
 
 まず $(Z,16L)$ は偏極対として有界である．J.~Liu \cite[定理1.2]{JL} より $|4L|$ は自由で，有限射 $f:Z\to\PP^s$ を与える．
 小平消滅より $f_*\OO_Z$ は $4$-正則なので，$16L$ の切断は各スキーム論的ファイバー上の切断を全て与える．
 像の異なる点と像に残る接方向は $\OO_{\PP^s}(4)$ の引き戻しで分離できるから $16L$ は非常に豊富である．
-埋め込みの次数と射影空間の次元は有界で，Riemann--Roch と小平消滅より Hilbert 多項式も有限通りである．
+埋め込みの次数は $16^3V$ 以下で，非退化な射影多様体の次数は余次元より大きいから $h^0(Z,16L)$ も有界である．Riemann--Roch と小平消滅より $c_2(Z)L$ が決まり，Hilbert 多項式も有限通りである．
 
 従って $V$ だけで決まる整数 $h$ があり，各 $Z$ に対して $\Pic Z$ の整基底 $e_i$ を，$hL\pm e_i$ が豊富，かつ $T_Z$ の係数と階数が一様有界となるように選べる．
 実際，Hilbert スキームで，ファイバーが滑らかかつ連結で $H^1(\OO)=H^2(\OO)=0$ となる部分を滑らかな連結層に分け，該当する $Z$ を含む層だけを残す．
@@ -268,16 +285,110 @@ $Y,Z$ の間の双有理写像は余次元一で同型である．実際，共�
 
 特に $Y$ と双有理な滑らかなファイブレーション付き模型が存在すれば，\cite[系8.3]{EF} によりそこで $L^3$ を一様に抑えられる．
 そのような列で $d\to\infty$ となるためには，この次数制限を満たすどの模型と偏極の選択についても $D^3\to-\infty$ が必要である．
-負の発散を排除する部分は未解決である．
+一般の階数ではこのような列を排除できていない．次節では階数二のときに偏極の狭義変換を経由せず $d$ を抑える．
+
+\section{変形と双有理写像の下での切断数}\label{sec:generic}
+同じ $\sim$ の同値類に属する多様体の三重積は変化しうる．そこで全ての線束の切断数を同時に考え，非常に一般の変形での値を使う．
+
+\begin{lemma}\label{lem:generic}
+滑らかな単連結射影三次元多様体 $Z$ で $K_Z\simeq\OO_Z$ となるものに対し，倉西族での局所的な平行移動を用いて
+\[
+     h_Z:\Pic Z\longrightarrow \Z_{\ge0},\qquad
+     h_Z(D)=h^0(Z_t,D_t)\quad(t\ \text{は非常に一般})
+\]
+と定める．関数を備えた格子 $(\Pic Z,h_Z)$ の同型類は $Z$ の $\sim$ に関する同値類だけで決まる．
+さらに $\operatorname{Aut}(Z)$ の格子上の作用は $h_Z$ を保つ．
+\end{lemma}
+\begin{proof}
+Bogomolov--Tian--Todorov の定理により倉西族の基底は滑らかであり，$H^1(\OO_Z)=H^2(\OO_Z)=0$ より，基底を小球に縮めて線束の整基底を延長できる．
+実際，Stein 基底上での Leray スペクトル系列と指数完全列から，族の Picard 群はファイバーの整二次コホモロジーと同型である．豊富性は開なので射影族としてよい．
+各 $D$ に対して切断数の最小値は真の閉解析部分集合の外で実現される．格子が可算だから全ての最小値を同時に実現する $t$ があり，別の小球に縮めても同じ値を得る．
+
+近傍の各点でもこの族は局所的に倉西族である．実際，$h^1(T_{Z_t})=h^{2,1}(Z_t)$ は一定で，Kodaira--Spencer 写像は同型のままであるから，各点の倉西空間への局所分類写像は局所同型である．従って任意の滑らかな変形に沿って格子と関数の同型類は局所一定である．また中心の自己同型は倉西族を基底の自己同型の上で同型に移すので，切断数の最小値を保つ．
+
+双有理写像については定理\ref{thm:bir}の証明と同じく余次元一で同型である．
+ここで Koll\'ar--Mori のフロップの変形の結果を Lutz \cite[補題3.4の証明]{Lu} での形で用いる．
+すなわち滑らかな Calabi--Yau 三次元多様体の間の余次元一での同型は，両倉西空間の芽の同型の上で変形し，非常に一般のファイバー同士にも余次元一での同型を与える．
+双方で同時に上記の最小値をとるようなファイバーを選ぶ．両ファイバーの Picard 群は狭義変換で同一視され，各線束の切断は余次元二以上を越えて一意に延長するので，切断数が一致する．この証明に中心の自己同型群全体を一つのファイバー上で実現する必要はない．
+\end{proof}
+
+格子と関数の代表を $(\Lambda,h)$ とし，
+\[
+  C=\overline{\operatorname{cone}}\{D\in\Lambda:h(D)>0\},
+  \qquad \Gamma=\{g\in\GL(\Lambda):h\circ g=h\}
+\]
+とおく．$C$ は非常に一般のファイバーの擬有効錐なので内部を持ち，直線を含まない．
+後者は豊富類 $B$ と基底 $e_i$ に対し $B\pm t e_i$ も豊富となる $t>0$ をとれば，$D\in C$ に対し $B^2D\ge t|Be_iD|$ となることと Hard Lefschetz から従う．
+
+\begin{proposition}\label{prop:two}
+階数二の $(\Lambda,h)$ の同型類を固定する．これを与える普遍被覆 $Y$ とその階数一の商について，原始類と三重積と第二 Chern 数の線型形式を備えた格子
+\[
+                        (\Lambda,A,T,c_2(Y)\cdot-)
+\]
+の同型類は高々二通りである．$C$ に有理な端の半直線があれば高々一通りである．
+\end{proposition}
+\begin{proof}
+$G$ の格子への像 $K$ は補題\ref{lem:generic}により $\Gamma$ の有限部分群で，不変部分の階数は一である．
+$\Gamma$ は $C$ の二本の端の半直線を保つか，交換する．両方を保つ部分群 $\Gamma^+$ は端をなす二方向を基底とすれば $\operatorname{diag}(\lambda,\lambda^{-1})$，$\lambda>0$ の形の行列からなる．
+格子を保つ行列群の離散性から $\log\lambda$ の集合は $\mathbb R$ の離散部分群なので，$\Gamma^+$ は自明か無限巡回である．一方の端が有理ならその原始ベクトルを固定するので自明である．
+
+従って $K$ は二つの端を交換する対合 $s$ で生成される．$\Gamma^+$ が自明なら $s$ は一意である．
+$\Gamma^+=\langle t\rangle$ が無限巡回なら，全ての交換は $t^j s$ と書け，$sts^{-1}=t^{-1}$ より $t$ での共役で $j$ は二だけ動く．従って共役類は高々二つである．
+それぞれ $C$ 内の固定半直線上の原始ベクトルが $A$ であるから，$A$ の $\Gamma$ 軌道も高々二つである．$A$ は中心で豊富なため近傍でも豊富であり，小平消滅と Riemann--Roch より
+\begin{equation}\label{eq:twosections}
+           \chi(Y,A)=h(A),\qquad A^3=h(2A)-2h(A).
+\end{equation}
+従って各軌道でこの二つの値は一定である．
+三重積全体を復元するには，任意の $E\in\Lambda$ と十分大きな $n$ に対し，中心で $nA+E$ が豊富であることから
+\[
+       h(nA+E)=\tfrac16(nA+E)^3+\tfrac1{12}c_2(Y)(nA+E)
+\]
+となることを使う．右辺の $n$ に関する定数項を $u(E)$ と書けば，
+$E^3=u(2E)-2u(E)$，$c_2(Y)E=12u(E)-2E^3$ である．これで $A$ を指定すれば三重積と線型形式も決まる．
+\end{proof}
+
+\begin{proof}[定理\ref{thm:ranktwo}の証明]
+補題\ref{lem:generic}と命題\ref{prop:two}により $a=A^3$ は有限通りなので，命題\ref{prop:descent}から $d$ は有界である．
+ファイブレーションを持つ $Z$ は \cite[系8.3]{EF} により有界だから，滑らかな連結層に分けると変形型が有限個である．
+実際，滑らかな連結ファイバーの層で単連結性と $h^2(\OO)=0$ は保たれ，標準束の第一 Chern 類は平行であるから，標準束の自明性も保たれる．
+この場合，基底の豊富線束の引き戻しは非零の三乗零の整 nef 類である．この類は非常に一般の変形でも nef である（\cite[補題3.3(1)]{Lu}）．従って big ではなく $C$ の有理な端を与えるので，命題\ref{prop:two}の同型類は各同値類につき高々一つである．
+\end{proof}
+
+\begin{proposition}\label{prop:poly}
+任意の階数で $(\Lambda,h)$ の同型類を固定する．次のいずれかが成り立てば $d,q$ は有界である．
+\begin{enumerate}
+\item $\Gamma$ の有限部分群は共役を除いて有限個である．
+\item 有理多面錐 $\Pi\subset C$ があり，$\Gamma$ による $\Pi$ の移動が $C$ の内部を覆う．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) なら $C$ 内の原始的な固定ベクトルは各 $K$ に一つしかないので，命題\ref{prop:two}の末尾と同じである．
+(2) なら $A$ は $C$ の内点なので，$\Gamma$ で $K$ を共役し $A$ を移して $A\in\Pi$ とできる．
+$\Pi$ の非零な整生成ベクトルを $D_i$ として $A=\sum_i u_iD_i$，$u_i\ge0$ と書く．
+$C$ は直線を含まないので $\sum_{\sigma\in K}\sigma D_i=b_i A$ において $b_i$ は正整数である．従って
+\[
+                 \sum_i u_i\le\sum_i b_i u_i=|K|\le M_r .
+\]
+よって移動後の $A$ は有界集合内の整点なので有限通りである．
+\eqref{eq:twosections}と命題\ref{prop:descent}により結論を得る．
+\end{proof}
+
+例えば非常に一般の変形で有効錐予想 \cite[定義1.2(2)]{GLSW} が成り立てば，擬自己同型は切断数を保ち，big 錐は有効錐に含まれるので (2) が使える．
+この適用に相対的な錐予想だけで十分とは主張しない．
 
 \begin{thebibliography}{99}
+\bibitem{BCL} C.~R.~Brodie, A.~Constantin and A.~Lukas, \emph{Flops, Gromov--Witten invariants and symmetries of line bundle cohomology on Calabi--Yau three-folds}, \arx{2010.06597}.
 \bibitem{Br} V.~Braun, \emph{On Free Quotients of Complete Intersection Calabi--Yau Manifolds}, \arx{1003.3235}.
 \bibitem{BKOS} V.~Braun, M.~Kreuzer, B.~A.~Ovrut and E.~Scheidegger, \emph{Worldsheet Instantons and Torsion Curves, Part A: Direct Computation}, \arx{hep-th/0703182}.
 \bibitem{EF} P.~Engel, S.~Filipazzi, F.~Greer, M.~Mauri and R.~Svaldi, \emph{Boundedness of some fibered $K$-trivial varieties}, \arx{2507.00973v1}.
+\bibitem{EH} N.~Epstein and M.~Hochster, \emph{Continuous closure, axes closure, and natural closure}, \arx{1106.3462}.
+\bibitem{GLSW} C.~Gachet, H.~Y.~Lin, I.~Stenger and L.~Wang, \emph{The effective cone conjecture for Calabi--Yau pairs}, \arx{2406.07307}.
 \bibitem{JL} J.~Liu, \emph{Note on quasi-polarized canonical Calabi--Yau threefolds}, \arx{1809.00481}.
 \bibitem{LOP} V.~Lazi\'c, K.~Oguiso and T.~Peternell, \emph{Nef line bundles on Calabi--Yau threefolds, I}, \arx{1601.01273}.
 \bibitem{Li1} M.-L.~Li, \emph{Boundedness of Calabi--Yau threefolds I: Reducible cup cubic cases}, \arx{2612.42527v1}.
 \bibitem{Li2} M.-L.~Li, \emph{Boundedness of Calabi--Yau threefolds II: Geometrically irreducible cup cubics}, \arx{2612.44207v1}.
+\bibitem{LP} V.~Lazi\'c and T.~Peternell, \emph{On the cone conjecture for Calabi--Yau manifolds with Picard number two}, \arx{1207.3653}.
+\bibitem{Lu} W.~Lutz, \emph{The Morrison cone conjecture under deformation}, \arx{2410.05949v3}.
 \bibitem{MST} D.~Martinelli, S.~Schreieder and L.~Tasin,
 \emph{On the number and boundedness of log minimal models of general type}, \arx{1610.08932v5}.
 \bibitem{OS} K.~Oguiso and J.~Sakurai, \emph{Calabi--Yau threefolds of quotient type}, \arx{math/9909175}.
