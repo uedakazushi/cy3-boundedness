@@ -369,4 +369,37 @@ assert F(1,2048)+F(1,8*90) < F(1,256) and 90**2 < 8192
 assert F(1,4)-F(127,128) < -F(1,4)
 assert 16**2*60**3 < (8192-32)**2
 
+# Gap modulo twice the projected lattice, sign changes and rounding.
+eps3 = F(1,8192)  # Both t/n and d/t for n >= 2^26 d.
+assert F(8192,4096**2) == F(1,2048)
+assert (1+16*eps3)*4096*eps3 < 1
+assert F(256,255)*(1+16*eps3) < F(9,8)
+assert F(9,16)**2+13*F(9,16)*eps3+4*eps3**2 < F(1,3)
+assert 128*F(9,16)*eps3+4*eps3**2 < 1
+assert F(256,255)*(F(9,8)+6*eps3**3) < F(7,6)
+assert (F(9,8)+3*F(7,6))*eps3 < F(1,2)
+assert 2-F(13*7,6)*eps3-F(49,36) > 6*eps3**2
+c3, e3, x3, y3, w3 = symbols("c3 e3 x3 y3 w3")
+norm_diff = -x3-y3+2*c3
+norm_sum = -x3-y3-2*c3+(2*w3)**2/e3
+assert expand(norm_sum-norm_diff-4*(w3**2/e3-c3)) == 0
+for d3 in (1,5,14,1024,2048,65537):
+    for n3 in (8192,8193,9730,2**26*d3,2**26*d3+1,11**8*d3+2):
+        t23 = n3*d3
+        q3 = max(12,1+isqrt((n3-1)//(256*d3)))
+        b3 = 8*q3*d3
+        h3 = (n3-8-q3)*b3
+        assert n3-2*q3 >= 8 and 4*b3**2 >= t23
+        assert 2*b3 <= isqrt(t23)+192*d3
+        gaps = {h3*(i*i+j*j-2)+F((i+j)**2*b3**2,t23)
+                for i,j in product(range(-9,10,2),repeat=2)
+                if (i,j) not in ((1,-1),(-1,1))}
+        assert min(gaps) == min(F(4*b3**2,t23),16*h3)
+        assert min(gaps) >= 1
+        if n3 >= 2**26*d3:
+            assert 2*b3 <= isqrt(t23)+16*d3
+            assert min(gaps) == F(4*b3**2,t23)
+            for val3 in (-4,0,2*n3//3):
+                assert (2*n3*b3-val3+n3)//(2*n3) == b3
+
 print("Auxiliary equalities and finite checks passed.")

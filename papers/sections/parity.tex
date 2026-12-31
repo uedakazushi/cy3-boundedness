@@ -1,0 +1,252 @@
+% !TeX root = ../hodge-loci.tex
+\section{二倍を法とする最短類と次の二乗長との差}\label{sec:parity}
+
+第\ref{sec:spectrum}節では各 $X$ について $n$ を大きくした．
+本節では一つの $n$ で使える評価を与える．
+射影格子全体での最短性を，その二倍を法とする一つの剰余類の中での比較に替える．
+このとき二乗長の最小値の主要な大きさが $n^2d$ から $n^{3/2}\sqrt d$ に変わる．
+
+$S\in|nH|$ は滑らかとし，$L=H|_S$ とする．
+$\Pic S$ を $L^\perp$ に直交射影して得る格子を $\Lambda_S$ とし，
+$D$ の像を $\bar D$ と書く．二乗長は $\|\bar D\|^2=\Delta(D)$ である．
+$DL=0$，$N=-D^2>0$ として
+\begin{equation}\label{eq:parity-gap}
+ g_S(D)=\min\{\,\|v\|^2-N:\
+       v\in\bar D+2\Lambda_S,\ v\ne\pm\bar D\,\}
+\end{equation}
+とおく．$g_S(D)\ge1$ ならばこの剰余類では $\pm\bar D$ が最短で，
+それ以外の二乗長は少なくとも一だけ大きい．比較する類の射影前の次数は任意である．
+
+\begin{theorem}\label{thm:parity}
+全ての整数 $n\ge8192$ で次の最小値は存在する．
+\[
+   \tau_n=\min_{S,D}\{N=-D^2>0:\ DL=0,\ g_S(D)\ge1\}.
+\]
+$t=\sqrt{nd}$ とおくと
+\begin{equation}\label{eq:parity}
+ \min\left\{\frac{n^2d}{4096},\ (n-13)t-\frac n2\right\}
+    \le\tau_n\le n(t+192d).
+\end{equation}
+特に
+\begin{equation}\label{eq:parity-bounds}
+         d\le 2048\,\tau_n^2/n^3,\qquad
+         \lim_{n\to\infty}\frac{\tau_n^2}{n^3}=d.
+\end{equation}
+小さい $d$ を切り分ければ $d\le\max\{2048,(256/255)^2\tau_n^2/n^3\}$ でもある．
+$n\ge2^{26}$ ではより正確に
+\[
+  1-\frac{13}{n}-\frac{1}{2\sqrt{nd}}
+   \ \le\ \frac{\tau_n}{n^{3/2}\sqrt d}
+   \ \le\ 1+192\sqrt{\frac dn}.
+\]
+\end{theorem}
+
+\begin{proof}
+\proofstep{符号を一度に変える}
+$N\le n^2d/4096$ としてよい．定理\ref{thm:signed}より，
+$D$ は捩れを除いて $C_+-C_-$ となり，
+\[
+        b=HC_+=HC_->0,\qquad B=2b\le\frac{256N}{255n}\le nd/1024 .
+\]
+$\Delta(C_\pm)>0$ は \eqref{eq:negative} による．従って
+$C_++C_-$ の射影は \eqref{eq:parity-gap} の比較に使える．
+\begin{equation}\label{eq:flip}
+      1\le g_S(D)\le\Delta(C_++C_-)-N
+                      = B^2/(nd)-4C_+C_- .
+\end{equation}
+従って $B\ge t$ となる．再び \eqref{eq:negative} から
+\[
+        N\ge(n-13)B-B^2/(2d)\ge(n-13)t-n/2 .
+\]
+最後の不等式には $B\le nd/1024$ の範囲で右辺が増加することを用いた．
+これが下界である．
+
+\proofstep{互いに交わらない二つの完全交差}
+\[
+             q=\max\left\{12,\left\lceil\frac1{16}\sqrt{n/d}\right\rceil\right\}
+\]
+とする．$|8H|$ と $|qH|$ の一般元の滑らかな完全交差曲線を二つとり，
+$C_1,C_2$ と書く．両者は交わらないようにとれる．実際，$C_1$ 上で第二組の
+初めの方程式の零点は有限で，残りの方程式でそれらを避けられる．
+$b=HC_i=8qd$，$Y=\operatorname{Bl}_{C_1\cup C_2}X$ とし，例外因子を $E_i$ とする．
+$q-8\ge4$ より両方の $\II_{C_i}(qH)$ は大域生成され，
+従って $\II_{C_1\cup C_2}(2qH)$ も大域生成される．
+$n-2q\ge8$ だから定理\ref{thm:orthogonal}の証明と同じく
+$nH-E_1-E_2$ は非常に豊富である．一般の元は $C_1,C_2$ を含む
+$X$ 上の滑らかな $S\in|nH|$ と同型となる．実際，曲線に沿う二つの法方向での同時消滅は
+各点で二条件を課し，その外では Bertini の定理を使える．
+$h^{2,0}(Y)=0<p_g(S)$ なので Moishezon の定理と整係数 Lefschetz 定理により，
+非常に一般の元について $L,C_1,C_2$ は捩れを除いた $\Pic S$ の基底となる．
+
+\proofstep{剰余類の比較}
+$C_i^2=-(n-8-q)b=-h$ と書けば $h>0$ である．$D=C_1-C_2$ について
+$DL=0$，$N=2h$ であり，剰余類の全ての二乗長は奇整数 $i,j$ を用いて
+\[
+                 h(i^2+j^2)+(i+j)^2 b^2/(nd)
+\]
+となる．$i^2+j^2>2$ なら $N+8h$ 以上，残る比較対象では $N+4b^2/(nd)$ である．
+$2b=16qd\ge t$ なので $g_S(D)\ge1$ であり，
+$N\le 2nb\le n(t+192d)$ となる．最小化する正数は整数なので最小値が存在する．
+
+下界の第一項の二乗を $n^3$ で割ると $nd^2/4096^2\ge d/2048$ であり，
+第二項は $nt/2$ 以上である．また $d\ge2048$ なら $t\ge4096$ より
+第一項は $nt$ 以上であり，$N\le n^2d/4096$ の場合には
+$N\ge(255/256)n B\ge(255/256)nt$ を使える．$n\ge2^{26}$ なら第一項は $2nt$ 以上だから，
+残りの結論も従う．
+\end{proof}
+
+\begin{corollary}\label{cor:one-parity}
+$b_3(X)\le B_3$ を満たす任意の集まりで $d$ が有界であることは，
+ある $F(B_3)$ があり，各 $X$ で一つの整数 $n\ge8192$ と一つの組 $S,D$ が
+\[
+       DL=0,\quad 0<-D^2\le F(B_3)n^{3/2},\quad g_S(D)\ge1
+\]
+を満たすことと同値である．このとき $d\le2048F(B_3)^2$ である．
+各 $X$ で $n$ を選び直してよい．
+\end{corollary}
+これは \eqref{eq:parity-bounds} の帰結である．$n$ を固定する場合にも
+\eqref{eq:parity} により同値となる．上界の構成では $d$ を使うので，
+それ自体は $F(B_3)$ の存在を証明していない．
+
+\subsection{最初の二乗長を与える曲線}
+次にこの最小化の幾何学的意味を調べる．
+$U,V$ が $X$ 上の互いに交わらない被約連結な局所平面純曲線で
+$HU=HV=b$ を満たすとき，これらを次数 $b$ の組と呼ぶ．
+$\gamma(U)=p_a(U)-1$ とし，そのような組があれば
+\[
+              f_X(b)=\max_{U,V}\{2\gamma(U)+2\gamma(V)\}
+\]
+とおく．曲線稿 \cite[定理9.1]{Curves} により最大値が存在する．
+
+\begin{theorem}\label{thm:parity-exact}
+$n\ge2^{26}d$ とし，$t=\sqrt{nd}$ とおく．次数 $b\ge t/2$ の組が存在する
+最小の整数を $b_*$ とする．このとき
+\begin{equation}\label{eq:parity-exact}
+       \frac t2\le b_*\le\frac t2+8d,\qquad
+                    \tau_n=2n b_*-f_X(b_*) .
+\end{equation}
+最小値を与える類は捩れを除いて $f_X(b_*)$ を達成する $U,V$ の差であり，
+$g_S(D)=4b_*^2/(nd)$ となる．逆に，そのような組を含む滑らかな
+$S\in|nH|$ があり，含むどの滑らかな $S$ でもこの差は最小値を与える．
+$X$ を固定すれば，十分大きい全ての $n$ で
+$b_*=\lceil\sqrt{nd}/2\rceil$ である．
+\end{theorem}
+
+以下，$t/n=\sqrt{d/n}\le1/8192$，$d/t\le1/8192$ を使う．
+まず小さい二乗長のもとで必要条件を示す．
+
+\begin{lemma}\label{lem:parity-pair}
+$DL=0$，$0<N=-D^2\le n(t+16d)$，$g_S(D)\ge1$ とする．
+このとき $D$ は捩れを除いて次数 $b$ の組の差であり，$t/2\le b\le9t/16$ である．
+\end{lemma}
+\begin{proof}
+$n(t+16d)<n^2d/4096$ である．定理\ref{thm:signed}の表示と \eqref{eq:flip} から
+\[
+          t\le2b\le(256/255)(t+16d)<9t/8 .
+\]
+従って $4C_+ C_-<1$ となり，二因子は交わらない．
+一方の因子が非連結なら，次数 $b/2$ 以下の連結成分 $W$ がある．
+例えば $W\subset C_+$ とすると，$D-2W$ は $W$ の符号だけを変えたものとなる．
+$W$ と $D-W$ はともに射影が零でない．実際，どちらも交わらない有効因子の符号付き和で，
+\eqref{eq:negative} によって自己交点が負である．
+従って $g_S(D)\le4(HW)^2/(nd)\le b^2/(nd)<1$ となり矛盾する．
+
+\proofstep{重複を除く}
+$C_+$ の被約和を $U$，各整成分を $C_i$ とする．最大重複度を $m\ge2$ と仮定し，
+それを達成する $C_i=C$ を選ぶ．
+曲線稿 \cite[補題16.2]{Curves} を $U,C$ に適用する．得られる補助曲線の次数は
+$HU+HC\le b$ で，$\gamma(U)\ge-1$ である．
+従って同稿の定理9.1より
+\[
+       2\gamma(C)+\sum_{C_j\ne C} CC_j=nHC+UC
+              \le b^2/d+13b+4<n/3 .
+\]
+$C^2=-nHC+2\gamma(C)$ と $\gamma(C)\ge-1$ を使うと
+\[
+ \begin{split}
+       C(D-C)&\le -(m-1)nHC+
+         m\left(2\gamma(C)+\sum_{C_j\ne C} CC_j\right)-2\gamma(C)\\
+              &\le -(m-1)n+mn/3+2 .
+ \end{split}
+\]
+従って $\Delta(D-2C)-N=4(C(D-C)+(HC)^2/(nd))<0$ となる．
+これは剰余類での最短性に反する．$D$ を $-D$ に替えれば $C_-$ でも同じである．
+\end{proof}
+
+\begin{lemma}\label{lem:pair-parity}
+$t/2\le b\le9t/16$ を満たす次数 $b$ の組 $U,V$ をとる．
+その和を含む滑らかな $S\in|nH|$ がある．含む全ての滑らかな $S$ 上で $D=U-V$ とすれば
+\[
+       N=-D^2=2nb-2\gamma(U)-2\gamma(V)>0,\qquad
+                      g_S(D)=4b^2/(nd)\ge1
+\]
+となる．
+\end{lemma}
+\begin{proof}
+$128b+4\le n$ だから補題\ref{lem:contain}により所要の $S$ がある．
+$U,V$ が交わらず，\eqref{eq:negative} によりそれぞれ負の自己交点をもつので，
+$N$ の式と正値性が従う．連結性により $N\le2nb+4$ であり，
+$U+V$ は二乗長 $N+4b^2/(nd)<N+2$ の比較対象となる．
+
+\proofstep{剰余条件を因子の係数に移す}
+$\bar D+2\Lambda_S$ の元で二乗長が $N+2$ 以下のものを全て調べる．
+その代表を $D'$ とし，$\bar D'-\bar D=2\bar A$ と書く．
+三角不等式から $\Delta(A)\le N+2$ であり，
+\[
+      N+2\le 2nb+6<n^2d/4096 .
+\]
+$D',A$ に $L$ の整数倍を加えて次数の絶対値を $nd/2$ 以下にとり，
+定理\ref{thm:signed}を使う．その符号付き因子を $P,R$，係数の絶対値をとった
+次数の和をそれぞれ $B_P,B_R$ とすると
+\[
+                 B_P,B_R\le(256/255)(2b+6/n)<7t/6 .
+\]
+射影が零なら零因子を使う．$P-(U-V)-2R$ は射影が零である．$L$ は捩れを除いて
+原始的だから数値類は $L$ の整数倍であり，絶対値をとった次数の和が
+$2b+B_P+2B_R<nd/2$ なので数値的に零である．
+定理\ref{thm:signed}の末尾と同様に，共通成分を消した正負の各部分に
+\eqref{eq:negative} を使えば，この因子自身が零である．
+従って $P$ の係数は $U,V$ の各成分で奇数，それ以外では偶数である．
+
+\proofstep{追加の成分と符号の比較}
+$B_P\ge2b$ であり，等号でなければ $B_P\ge2b+2$ である．後者では
+\[
+ \Delta(D')\ge -P^2\ge nB_P-13B_P-B_P^2/d
+       \ge 2nb+2n-13\cdot7t/6-49n/36>2nb+6
+\]
+となり矛盾する．よって $P$ は $U,V$ の各成分に符号を付けたものとなる．
+いずれか一方の中で符号が混ざれば，連結性から異符号の成分が交わる．
+すると $-P^2$ は $N$ より少なくとも四大きい．
+結局 $\pm\bar D$ のほかには $\pm\overline{U+V}$ しか残らず，主張が従う．
+\end{proof}
+
+\begin{proof}[定理\ref{thm:parity-exact}の証明]
+定理\ref{thm:parity}の上界の構成で $q=\lceil\sqrt{n/d}/16\rceil$ である．
+従って $t/2\le b\le t/2+8d$ の組が存在し，$\tau_n\le n(t+16d)$ となる．
+補題\ref{lem:parity-pair}と補題\ref{lem:pair-parity}により，
+最小化は $t/2\le b\le9t/16$ の組について行えばよい．
+この範囲で
+\[
+        -4\le 2\gamma(U)+2\gamma(V)\le2b^2/d+26b<2n/3
+\]
+だから，次数が一でも増えると $N$ は必ず大きくなる．
+よって最小次数 $b_*$ を使い，その次数で種数の和を最大にすればよい．
+
+最後に $X$ を固定する．曲線稿 \cite[命題7.1]{Curves} の構成では，
+ある固定した滑らかな曲面上で十分大きい全次数の滑らかな整曲線を，
+各次数ごとに非常に豊富な系の一般元としてとれる．
+その証明で次数一の類を与えた二曲線を固定し，両者を含むもう一つの滑らかな曲面を
+さらに高い次数でとる．この曲面にも次数一の類があり，同じ構成が使える．
+両方の閾値を超える各次数について，
+一方で第一の曲線を一般にとり，他方でその有限個の交点を避けて第二の曲線をとる．
+これで同じ次数の互いに交わらない滑らかな整曲線が得られ，最後の等式が従う．
+\end{proof}
+
+従って $X$ を固定したとき，$\tau_n$ の値から最小次数を丸めにより復元できる．
+具体的には $n\ge 2^{26}d$ で
+\[
+         b_*=\left\lfloor\frac{\tau_n}{2n}+\frac12\right\rfloor .
+\]
+十分大きい連続する二つの $n,n+1$ で $\lceil\sqrt{nd}/2\rceil$ が変わらなければ，
+両者の $f_X$ の項が相殺し，
+$\tau_{n+1}-\tau_n=2\lceil\sqrt{nd}/2\rceil$ となる．
