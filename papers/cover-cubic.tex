@@ -31,14 +31,14 @@
 \newcommand{\GL}{\operatorname{GL}}
 \title{Picard 数一の Calabi--Yau 三次元多様体の\\原始偏極と普遍被覆の整三次形式}
 \author{}
-\date{2026年12月31日\quad v1.0}
+\date{2026年12月31日\quad v1.1}
 \begin{document}
 \maketitle
 \begin{abstract}
 普遍被覆の整三次形式から，Picard 数一の Calabi--Yau 三次元多様体の原始偏極の次数と基本群の位数の共通の倍数を計算する．
 被覆変換群の作用，第二 Chern 類，豊富錐の指定は不要である．
 証明には三次形式の対数微分の分母に関する整除性と，二つの因子を持つ積上の降下を用いる．
-応用として，有限エタール被覆の一つがファイブレーションを持つ場合の有界性を得る．
+応用として，有限エタール被覆の一つが非自明な三乗零の整 nef 類を持つ場合の有界性を得る．さらに，双有理模型から戻すときの三重積の変化を一つの豊富類の三乗の減少で評価する．
 \end{abstract}
 
 \section{主張}
@@ -168,17 +168,120 @@ $e(Y)=q(4-b_3(X))$ なので $b_3(X)=4$ では Euler 数の比較から被覆次
 一方 $r=1$ で $F(x)=a x^3$ のとき \eqref{eq:cert} には必ず $a\mid c$ が必要である．
 従って変数の個数だけからこの計算を一様化することはできない．
 Betti 数を抑えながら $d$ が発散する列があれば，普遍被覆の整三次形式は有限個の同型類を全て離れ，十分先では普遍被覆のどの変形もファイブレーションを持たない．
-この最後の除外を一般の双有理模型に拡張するには，フロップによる整三次形式の変化を別に評価する必要がある．
+双有理模型に移る場合の評価は第\ref{sec:bir}節で与える．
+
+\begin{corollary}\label{cor:nef}
+任意の連結有限エタール被覆上の nef 線束はすべて半豊富である．従って，ある連結有限エタール被覆上に数値的に非零で三乗が零の nef 線束が存在するような $X$ 全体は射影的に有界である．
+\end{corollary}
+\begin{proof}
+$Y$ は単連結なので Lazi\'c--Oguiso--Peternell \cite[命題2.1]{LOP} より $c_2(Y)A>0$ である．
+$G$ 不変な有理線型形式は一次元だから
+\[
+           c_2(Y)D=\frac{c_2(Y)A}{a}\,A^2D .
+\]
+$D$ が非零の整 nef 類なら $A^2D>0$ である．実際，等号なら $AD^2\ge0$ と Hodge 指数定理から $D$ は数値的に零になり，$\Pic Y$ では零である．
+ゆえに \cite[命題2.2(ii)]{LOP} より $D$ は半豊富である．零類についても明らかである．
+任意の中間被覆では $Y$ への引き戻しのある倍数が自由になる．一点の逆像の全点で消えない切断を選び，部分群の下での積を降ろせば，その点で消えない切断が元の線束の一定の倍数に得られる．
+いま与えられた被覆上の線束を $Y$ に引き戻せば，数値的非自明性と三乗の消滅が保たれる．従って十分な倍数がファイブレーションを定め，系\ref{cor:bounded}が使える．
+\end{proof}
+
+\begin{proposition}\label{prop:point}
+普遍被覆 $Y$ には，素因子を点に写す相対 Picard 数一の射影的双有理収縮は存在しない．
+\end{proposition}
+\begin{proof}
+そのような収縮 $\varphi:Y\to W$ と素因子 $E$ があるとする．
+$W$ の豊富類の引き戻しを $B$ とすれば，$B^2A>0$ かつ $BEA=0$ だから，$A$ に関する Hodge 指数定理より $E^2A<0$ である．
+$E$ 内のすべての整曲線の数値類は同じ半直線上にあるので，すべての $C\subset E$ に対して $EC<0$ である．
+
+$E$ と異なる被覆変換による像 $E'$ が $E$ と交われば，その交わりは曲線 $C$ を含む．
+$E'$ についても同じ負性があり $E'C<0$ となる．他方，$E$ 上で $E'$ に含まれない一般の切断曲線とは $E'$ は非負に交わり，この曲線の類は $C$ の正の倍数である．これは矛盾である．
+従って異なる像は互いに交わらない．軌道中の異なる因子の和は不変な非零有効因子なので $A$ の正の倍数であるが，$E$ 内の曲線とは負に交わってしまう．
+\end{proof}
+
+この命題は通常の分類でいう II 型を除く（\cite[命題4.12，定理4.16]{Rossi}）．曲線への因子収縮や小収縮はこの議論の対象外である．
+
+\section{双有理模型から戻すときの三重積}\label{sec:bir}
+ファイブレーションを持つのが $Y$ と双有理な滑らかな模型 $Z$ だけである場合，$Z$ の三重積の有限性をそのまま $Y$ に移すことはできない．以下では一つの豊富類の三乗の減少から三重積全体の変化を評価する．
+
+\begin{theorem}\label{thm:bir}
+$V>0$ を固定する．$Z$ は普遍被覆 $Y$ と双有理な滑らかな射影的 Calabi--Yau 三次元多様体，$L$ は $Z$ の豊富線束で $L^3\le V$ とし，$D$ を $Y$ への狭義変換とする．$V$ だけで決まる $C_V,e_V>0$ があり
+\[
+              \max\{d,q\}\le C_V\bigl(1+L^3-D^3\bigr)^{e_V}
+\]
+が成り立つ．従って $D^3$ が一様に下に有界なら $X$ は射影的に有界である．
+\end{theorem}
+
+Wilson \cite[命題1.1]{W} は big かつ可動な類の三乗と第二 Chern 数を固定したときの有界性を扱う．
+本定理の定性的部分は，$L$ を一様な倍数で非常に豊富にして Li \cite[補題2.4]{Li1} の第二 Chern 数評価と Wilson の命題を組み合わせ，系\ref{cor:bounded}を用いても得られる．
+以下の定量的な証明は，フロップの列を使わず，共通解消上の交点形式を比較する．
+
+\begin{lemma}\label{lem:drop}
+滑らかな射影三次元多様体 $Y,Z$ の間の余次元一での同型により因子類を同一視し，両者の対称三重積の差を $P=T_Z-T_Y$ とする．
+$B$ が $Z$ 上 nef なら，任意の実因子類 $E$ に対し $P(B,E,E)\ge0$ である．
+さらに $L$ を $Z$ 上豊富とし，$E_1,E_2,E_3$ はいずれも $L\pm E_i$ が $Z$ 上 nef であるような類とする．このとき
+\[
+            |P(E_1,E_2,E_3)|\le P(L,L,L).
+\]
+\end{lemma}
+\begin{proof}
+共通解消 $p:W\to Y,\ f:W\to Z$ をとる．$J=f^*E-p^*E_Y$ は双方の射について例外的である．ここで添字 $Y$ は狭義変換を示す．
+$f^*B-p^*B_Y$ も $p$ に関して例外的なので射影公式から
+\[
+  P(B,E,E)=f^*B\bigl((f^*E)^2-(p^*E_Y)^2\bigr)=-f^*B\,J^2 .
+\]
+最後に $f^*B\,f^*E\,J=0$ を使った．$B$ が豊富なら $(f^*B)^2J=0$ と $(f^*B)^3>0$ より，豊富類で近似して Hodge 指数定理から $f^*B\,J^2\le0$ を得る．nef の場合は極限をとる．
+
+$E=E_i$ とする．$P(L+E,L-E,L-E)$ と $P(L-E,L+E,L+E)$ が非負なので，和を二で割って
+\[
+                0\le P(L,E,E)\le P(L,L,L)
+\]
+となる．半正定値形式 $P(L\pm E_1,-,-)$ に Cauchy--Schwarz を適用し，符号二通りについて再度 Cauchy--Schwarz を用いると
+\[
+\begin{aligned}
+ |P(E_1,E_2,E_3)|
+ &\le \tfrac12\sum_{\pm}
+    \sqrt{P(L\pm E_1,E_2,E_2)\,P(L\pm E_1,E_3,E_3)}\\
+ &\le \sqrt{P(L,E_2,E_2)\,P(L,E_3,E_3)}\le P(L,L,L).
+\end{aligned}
+\]
+\end{proof}
+
+\begin{proof}[定理\ref{thm:bir}の証明]
+$Y,Z$ の間の双有理写像は余次元一で同型である．実際，共通解消上で両者の正則体積形式の引き戻しは定数倍で一致し，その零因子の台はそれぞれの例外素因子全体である．従って狭義変換は Picard 群の整同型を与える．
+
+まず $(Z,16L)$ は偏極対として有界である．J.~Liu \cite[定理1.2]{JL} より $|4L|$ は自由で，有限射 $f:Z\to\PP^s$ を与える．
+小平消滅より $f_*\OO_Z$ は $4$-正則なので，$16L$ の切断は各スキーム論的ファイバー上の切断を全て与える．
+像の異なる点と像に残る接方向は $\OO_{\PP^s}(4)$ の引き戻しで分離できるから $16L$ は非常に豊富である．
+埋め込みの次数と射影空間の次元は有界で，Riemann--Roch と小平消滅より Hilbert 多項式も有限通りである．
+
+従って $V$ だけで決まる整数 $h$ があり，各 $Z$ に対して $\Pic Z$ の整基底 $e_i$ を，$hL\pm e_i$ が豊富，かつ $T_Z$ の係数と階数が一様有界となるように選べる．
+実際，Hilbert スキームで，ファイバーが滑らかかつ連結で $H^1(\OO)=H^2(\OO)=0$ となる部分を滑らかな連結層に分け，該当する $Z$ を含む層だけを残す．
+各点で選んだ基底の線束はエタール局所的に延長する．これは線束の変形の障害が $H^2(\OO)$ に入ることによる．具体的には相対 Picard 空間がここで滑らかで，切断をエタール局所で選べる．族自身にも局所切断を選んで線束を剛体化すればよい．
+整基底であることと三重積は局所系により保たれる．$h$ を十分大きな $16$ の倍数として豊富性の開性を使い，これらの近傍の像から有限部分被覆をとればよい．
+
+補題\ref{lem:drop}を $E_i=e_i/h$ および添字の重複を許すすべての三つ組に適用すれば
+\[
+ |T_Y(e_i,e_j,e_k)-T_Z(e_i,e_j,e_k)|\le h^3(L^3-D^3).
+\]
+従って定理\ref{thm:cover}の多項式上界より結論が従う．
+\end{proof}
+
+特に $Y$ と双有理な滑らかなファイブレーション付き模型が存在すれば，\cite[系8.3]{EF} によりそこで $L^3$ を一様に抑えられる．
+そのような列で $d\to\infty$ となるためには，この次数制限を満たすどの模型と偏極の選択についても $D^3\to-\infty$ が必要である．
+負の発散を排除する部分は未解決である．
 
 \begin{thebibliography}{99}
 \bibitem{Br} V.~Braun, \emph{On Free Quotients of Complete Intersection Calabi--Yau Manifolds}, \arx{1003.3235}.
 \bibitem{BKOS} V.~Braun, M.~Kreuzer, B.~A.~Ovrut and E.~Scheidegger, \emph{Worldsheet Instantons and Torsion Curves, Part A: Direct Computation}, \arx{hep-th/0703182}.
 \bibitem{EF} P.~Engel, S.~Filipazzi, F.~Greer, M.~Mauri and R.~Svaldi, \emph{Boundedness of some fibered $K$-trivial varieties}, \arx{2507.00973v1}.
+\bibitem{JL} J.~Liu, \emph{Note on quasi-polarized canonical Calabi--Yau threefolds}, \arx{1809.00481}.
+\bibitem{LOP} V.~Lazi\'c, K.~Oguiso and T.~Peternell, \emph{Nef line bundles on Calabi--Yau threefolds, I}, \arx{1601.01273}.
 \bibitem{Li1} M.-L.~Li, \emph{Boundedness of Calabi--Yau threefolds I: Reducible cup cubic cases}, \arx{2612.42527v1}.
 \bibitem{Li2} M.-L.~Li, \emph{Boundedness of Calabi--Yau threefolds II: Geometrically irreducible cup cubics}, \arx{2612.44207v1}.
 \bibitem{MST} D.~Martinelli, S.~Schreieder and L.~Tasin,
 \emph{On the number and boundedness of log minimal models of general type}, \arx{1610.08932v5}.
 \bibitem{OS} K.~Oguiso and J.~Sakurai, \emph{Calabi--Yau threefolds of quotient type}, \arx{math/9909175}.
+\bibitem{Rossi} M.~Rossi, \emph{Geometric transitions}, \arx{math/0412514}.
 \bibitem{W} P.~M.~H.~Wilson, \emph{Boundedness questions for Calabi--Yau threefolds}, \arx{1706.01268v8}.
 \end{thebibliography}
 \end{document}

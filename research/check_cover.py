@@ -1,4 +1,4 @@
-"""2026-12-31 v1.0. Exact examples for papers/cover-cubic.tex, sections 2–3."""
+"""2026-12-31 v1.1. Exact examples for papers/cover-cubic.tex, sections 2–3 and 5."""
 from itertools import combinations_with_replacement, count, product
 from math import gcd, lcm, prod
 from sympy import Matrix, Poly, ZZ, diff, symbols
@@ -51,3 +51,8 @@ if __name__ == "__main__":
     g = gcd(a, chi)
     assert q % k**2 == g**2 % q == 0
     assert k**3 * a == q * a**2 and q == a**2
+
+    # Lemma 5.2. Write a,b,c,d for P(LLL), P(LLE), P(LEE), P(EEE).
+    a, b, c, d, t = symbols("a b c d t")
+    p = a - t*b - t**2*c + t**3*d  # P(L+tE, L-tE, L-tE)
+    assert (p.subs(t, 1) + p.subs(t, -1) - 2*(a-c)).expand() == 0

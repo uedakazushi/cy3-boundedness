@@ -9,7 +9,7 @@
 | 資料 | 内容 |
 | --- | --- |
 | [主稿](papers/cy3-boundedness.tex) | 正規化次数からの算術種数評価、低次数曲線の配置と多重構造。Xu の対称微分の構成を階数一で証明する。 |
-| [普遍被覆と整三次形式](papers/cover-cubic.tex) | 被覆上の三重積から商の原始次数と基本群の位数を評価する。被覆の変形がファイブレーションを持つ場合への応用。 |
+| [普遍被覆と整三次形式](papers/cover-cubic.tex) | 被覆上の三重積から商の原始次数と基本群の位数を評価する。被覆上の半豊富性、II 型収縮の除外、双有理模型間の三重積の変化を扱う。 |
 | [曲面の Hodge 軌跡](papers/hodge-loci.tex) | 次数一の類の自己交点数と Hodge 軌跡の局所次元から原始次数を復元する漸近公式。 |
 | [nef 類と変形型](papers/nef-classes.tex) | 任意の Picard 数での整 nef 類の移動、非偏極変形型の有限性と射影的有界性の同値。 |
 | [Li I・II の証明の検討と補足](research/li-review.tex) | [I](https://arxiv.org/abs/2612.42527v1)・[II](https://arxiv.org/abs/2612.44207v1) 初版の全節を扱う独立の検証ノート。原文の論証、参照の訂正、補足、外部入力を区別する。 |
@@ -36,4 +36,11 @@ python3 research/check_cover.py
 python3 research/check_li.py
 ```
 
-順に主稿・Hodge 軌跡稿の補助計算、整三次形式7例の恒等式と降下の等号例、Li I・II の多項式計算と有限列挙を検算する。幾何学的証明の形式検証は含まない。
+順に主稿・Hodge 軌跡稿の補助計算、整三次形式7例の恒等式・降下の等号例・三重積の展開、Li I・II の多項式計算と有限列挙を検算する。幾何学的証明の形式検証は含まない。
+
+### Li 検証資料の対象版
+
+頁と行番号を照合するための配布ソースの SHA-256 を示す。別版では定理番号と仮定も照合する。
+
+- I の `reducible_cup_cubics_secant_1226.tex` は `c2682ae4b55c600aea5ec07a318a86aae1eedc7591ee03c6595daaa6d9b5b24b`。
+- II の `cy3_cubic_descent_simply_connected.tex` は `640c6a5d1cde1a908aa65c78b7b2086c8ba4421141411f9f587ff284e877c9c9`。
