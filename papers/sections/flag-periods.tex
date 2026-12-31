@@ -1,0 +1,186 @@
+% !TeX root = ../short-classes.tex
+\section{整周期と次数・直径の関係}\label{sec:flag-periods}
+
+$X_i$ の原始豊富類を $H_i$，その次数を $d_i$，
+$H^3$ の第一極小値を $\lambda_i$ とする．
+この節では添字 $i$ は多様体を表す．
+本質次元二では次の必要条件がある．
+
+\begin{theorem}\label{thm:degree-or-period}
+Picard 数一で $b_3(X_i)$ が有界とし，$D_i\to\infty$ とする．
+直径一にした測度付き極限が本質次元二ならば，
+\begin{equation}\label{eq:degree-or-period}
+                 \min\left\{\frac{D_i^3}{d_i},\,D_i\lambda_i\right\}
+                                  \longrightarrow0 .
+\end{equation}
+特に，$d_i=O(D_i^3)$ ならば $\lambda_i=o(D_i^{-1})$ である．
+この場合，$b_3(X_i)\ge4$ で，第1節の各族 $S_i$ において
+$\lambda_i\ge c\sup_{S_i}\lambda_1$ となる変形点を選んでいれば
+\begin{equation}\label{eq:trace-diameter}
+                            R(S_i)/D_i^2\longrightarrow\infty .
+\end{equation}
+ここで $c>0$ は固定する．
+\end{theorem}
+
+$\lambda_i$ の条件は例えば定理\ref{thm:all-scales}の点で成り立つ．
+式 \eqref{eq:degree-or-period} そのものは，変形の選択を要さず，
+$b_3=2$ の場合にも成り立つ．
+
+\subsection{各トーラスでの三次類と四次類}
+
+定理\ref{thm:torus-flag}の記号を使う．一つの $j$ を固定し，
+$q=m_{j-1}$，$r_i=r_{i,j}$，$E=E_j$，$U=U_{j-1}$，
+$\mathcal L$ を $T_j$ の周期格子とする．
+$U$ の正規直交基底の外積を $\mathbf u$ と書く．
+$\R^6=\C^3$ の標準 Kähler 形式と標準正則三次形式を
+$\kappa_0,\Theta_0$ とする．
+
+\begin{proposition}\label{prop:flag-periods}
+$b\ge0$，$p=q+b\in\{3,4\}$ とする．
+$\Xi\in\bigwedge^b\mathcal L^*$ に対して，準同型
+\[
+                  v_i:\bigwedge^b\mathcal L^*\longrightarrow H^p(X_i,\Z)
+\]
+があり，
+\[
+                   N_i=P_{i,j-1} r_i^b
+\]
+とおくと，次が成り立つ．
+\begin{enumerate}
+ \item $p=3$ ならば，単位正則三次形式の位相を選び，
+ \begin{align}
+     \|v_i(\Xi)\|&\le C|\Xi|\,\sqrt{V_i}/N_i,\label{eq:flag-length}\\
+     \lim_i\frac{N_i}{\sqrt{V_i}}Q(v_i(\Xi),\Omega_i)
+        &=\frac{\rho(y)}{\sqrt8}\,
+                    \Theta_0(\mathbf u\wedge\Xi^\sharp).\label{eq:flag-period}
+ \end{align}
+ \item $p=4$ ならば，整数 $n_i(\Xi)=\int_{X_i}v_i(\Xi)H_i$ は
+ \begin{equation}\label{eq:flag-degree}
+       \lim_i\frac{6D_i^4 N_i}{d_i^{1/3}}n_i(\Xi)
+          =\rho(y)\,(\kappa_0^2/2)(\mathbf u\wedge\Xi^\sharp)
+ \end{equation}
+ を満たす．特に，ある $\Xi$ で右辺が非零なら正の定数 $c$ があり，
+ $d_i\ge c D_i^{12}N_i^3$ となる．
+\end{enumerate}
+ここで $\Xi^\sharp\in\bigwedge^b E$ は計量で双対をとったものである．
+$b=0$ では $\Xi=1$ としてよい．
+\end{proposition}
+
+\begin{proof}
+距離を $r_i$ で割った計量を $h_i'$ とし，この単位で考える．
+$A>4+2\operatorname{diam}(T_j)$ を固定する．
+極限のユークリッド座標を，その勾配を $L^t$ で移した外積が
+$\mathbf u$ となるように選ぶ．$B(x_i,A)$ 上でこの座標への射影と
+トーラスへの射影を近似する滑らかな写像 $f_i,\Pi_i$ をとる．
+定理\ref{thm:first-torus}の証明と同様に，$\chi$ を $\R^q$ の単位開球に
+コンパクトな台をもつ積分一の滑らかな非負関数とし，
+\[
+            \alpha_i=\chi(f_i)\,df_i^1\wedge\cdots\wedge df_i^q\wedge\Pi_i^*\Xi
+\]
+を零延長して整類 $v_i(\Xi)$ を得る．
+
+$f_i$ の各成分は Lipschitz 定数 $1+o(1)$ で近似する．
+$\mathcal L^*$ の基底については，\eqref{eq:angle-est} と同じく，
+対応する円周値関数を極限の Lipschitz 定数に $o(1)$ を加えた上界で
+近似し，これらを合わせて $\Pi_i$ とする．
+従って $|\alpha_i|_{h_i'}\le C|\Xi|$ である．さらにこれらの各微分に対応する
+勾配を $A_i^t$ で $\R^6$ に移すと，それぞれ所定のベクトルに
+二乗平均で収束する．これは \eqref{eq:directional-limit} と
+\eqref{eq:flat-frame} により，円周値関数を局所的に持ち上げて
+交叉項を評価すればよい．各勾配自身も，対応するベクトルを $A_i$ で
+移したものに二乗平均で近い．
+また \eqref{eq:su-frame} の構成から，$A_i$ による $h_i'$ の
+平行形式の引き戻しは標準の平行形式に二乗平均で近い．
+ここで最初の二つの勾配の Gram 行列とその Kähler 形式に関する内積は，
+$A_i^t A_i$ の成分に現れる．
+
+$M_i=\mu_i(B(x_i,r_i))$ とする．この式の球のみ元の距離による．
+極限の単位球の測度を一にすると，$M_i^{-1}\int\chi(f_i)\,d\mu_i$ は
+$\Vol(T_j)/\alpha_j$ に収束する．従って \eqref{eq:volume-torus} より
+\begin{equation}\label{eq:flag-weight}
+              \frac{1}{r_i^p}\int\chi(f_i)\,d\mu_i
+                    \sim\frac{\rho(y)}{N_i}.
+\end{equation}
+$p=3$ ならば補題\ref{lem:harmonic-mass}で
+$\|v_i(\Xi)\|\le C|\Xi|\sqrt{V_i}M_i/r_i^3$ なので
+\eqref{eq:flag-length} が従う．
+また，\eqref{eq:scale-period} と同じ位相の選択で，
+$Q(v_i(\Xi),\Omega_i)$ は \eqref{eq:flag-weight} の左辺に
+\[
+       \sqrt{V_i/8}\,
+                \big(\Theta_0(\mathbf u\wedge\Xi^\sharp)+o(1)\big)
+\]
+を掛けたものに等しい．これは各因子が一様有界であり，
+先の二乗平均での収束があることによる．
+$p=4$ ならば，$H_i=d_i^{1/3}D_i^2[\kappa_i]$ と
+$*_{h_i}\kappa_i=\kappa_i^2/2$ を用いれば，
+$n_i(\Xi)$ は \eqref{eq:flag-weight} の左辺に
+\[
+       d_i^{1/3}D_i^2 V_i\,
+                \big((\kappa_0^2/2)(\mathbf u\wedge\Xi^\sharp)+o(1)\big)
+\]
+を掛けたものに等しい．以上で二つの極限を得る．
+\end{proof}
+
+\subsection{本質次元二における二つの可能性}
+
+\begin{proof}[定理\ref{thm:degree-or-period}の証明]
+$D_i\lambda_i$ に正の下界がある部分列で，さらに部分列をとって
+$d_i/D_i^3\to\infty$ を示せばよい．
+定理\ref{thm:torus-flag}の一点と部分列を選ぶ．
+$r_{i,j}$ を $l_j$ 回ずつ大きい順に書いて
+\[
+                   h_{i,1}\ge h_{i,2}\ge h_{i,3}\ge h_{i,4}>0
+\]
+とする．ここで $h_{i,a}$ は計量 $h_i$ とは別に半径を表す．
+式 \eqref{eq:volume-product} により
+\begin{equation}\label{eq:four-lengths}
+       \prod_{a=1}^4 h_{i,a}\asymp D_i^{-6},\qquad
+       D_i^2 h_{i,2}\ge c h_{i,1}^{-1/3}\longrightarrow\infty .
+\end{equation}
+以下，$\asymp$ は比が有界で正の下界をもつことを表す．
+
+\proofstep{最初の二方向}
+$U_0=\langle e_1,e_2\rangle_\R$ とし，
+$W=\langle e_3,Je_3\rangle_\R$ とする．
+$\operatorname{pr}_W E_1\ne0$ ならば，
+命題\ref{prop:flag-periods}の $p=3$，$j=1$，$b=1$ の式から
+非零の周期をもつ整類があり，
+\[
+               \lambda_i\le C D_i^{-3}/h_{i,1}=o(D_i^{-1}) .
+\]
+これは仮定に反する．従って $E_1\subset JU_0$，特に $l_1\le2$ である．
+
+$l_1=1$ ならば定理\ref{thm:second-torus}を
+$r_i=r_{i,1}$，$t_i=r_{i,2}/r_{i,1}$ として使う．
+式 \eqref{eq:volume-torus} で $m_2=3+l_2$ であるから，
+\[
+     b_i'=\frac{\sqrt{V_i}\,\mu_i(B(x_i,r_{i,2}))}
+                     {r_{i,2}^3 t_i}
+          \asymp D_i^{-3}/h_{i,2}=o(D_i^{-1}).
+\]
+従って \eqref{eq:second-period} と同じく，もし
+$\operatorname{pr}_W E_2\ne0$ ならば $\lambda_i\le C b_i'$ となり矛盾する．
+よって $E_2\subset JU_0$ であり，直交性から $l_2=1$ である．
+
+\proofstep{偏極との積}
+以上のいずれでも，最初の二方向がちょうど $JU_0$ を張り，
+二方向の後で尺度が変わる．特に $h_{i,3}=o(h_{i,2})$ である．
+$U_0\oplus JU_0$ 上で $\kappa_0^2/2$ は体積形式である．
+$l_1=2$ ならば命題\ref{prop:flag-periods}の $p=4$，
+$j=1$，$b=2$ の式を，$l_1=1$ ならば $j=2$，$b=1$ の式を使う．
+いずれも極限が非零になる $\Xi$ があり，$N_i\asymp h_{i,1}h_{i,2}$ だから
+\[
+  \frac{d_i}{D_i^3}\ge
+         c(D_i^3 h_{i,1}h_{i,2})^3
+      \ \ge\ c'\left(\frac{h_{i,1}h_{i,2}}{h_{i,3}h_{i,4}}\right)^{3/2}
+                             \longrightarrow\infty
+\]
+となる．最後に $d_i=O(D_i^3)$ の場合，$b_3\ge4$ で定理\ref{thm:band-general}を
+使うと $R(S_i)^{-1/2}\le C\lambda_i=o(D_i^{-1})$ である．
+\end{proof}
+
+式 \eqref{eq:degree-or-period} では直径の三乗と原始次数の大小に応じて，
+異なる二つの障害が残る．次数が直径の三乗より速く増大する場合に
+その増大を抑えることも，極小値が直径の逆数より速く減少する場合を
+除くことも，ここではできていない．

@@ -723,4 +723,25 @@ assert simplify(D14**6*(1/(6*D14**6))/8)==R(1,48)
 assert simplify((V14*m14/r14**6)**2/(8*V14/r14**6)
                 - V14*m14**2/(8*r14**6))==0
 
+# Measures at adjacent radii and the degree factor in Sections 26 and 27.
+# Formal leading coefficients only. q and l are real dimensions.
+dens15,prod15,vt15,al15,rad15,mag15 = symbols(
+    "dens15 prod15 vt15 al15 rad15 mag15", positive=True)
+for q15 in range(2,6):
+    for l15 in range(1,7-q15):
+        next15 = prod15*vt15*rad15**l15
+        mass15 = dens15*al15*rad15**(q15+l15)/next15
+        assert simplify(mass15*mag15**q15*vt15/al15
+                        - dens15*(mag15*rad15)**q15/prod15)==0
+        for p15 in (3,4):
+            b15 = p15-q15
+            if 0 <= b15 <= l15:
+                assert simplify(mass15*vt15/(al15*rad15**p15)
+                                - dens15/(prod15*rad15**b15))==0
+assert contraction(3,contraction(1,exterior_product(kap11,kap11))) == {(2,4):-2}
+assert simplify(6*D14**4*D14**2*(1/(6*D14**6)))==1
+h15,H15,u15,U15 = symbols("h15 H15 u15 U15",positive=True)
+assert simplify((D14**3*h15*H15)**6/(D14**6*h15*H15*u15*U15)**3
+                - (h15*H15/(u15*U15))**3)==0
+
 print("Auxiliary equalities and finite checks passed.")

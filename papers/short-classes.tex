@@ -27,7 +27,7 @@
 \widowpenalty=6000
 \title{Calabi--Yau 三次元多様体の変形と\\短い整三次類をもつ部分の体積}
 \author{}
-\date{2026年12月31日\quad v2.3}
+\date{2026年12月31日\quad v2.4}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -68,6 +68,10 @@ $\epsilon^{1/18}$ と次元および第三 Betti 数で決まる係数を掛け�
 変形を選んで四つのトーラス方向が同じ尺度で現れることを排除する．
 最初に円周が一つだけ現れる場合には，その一周に沿って小さいトーラスの方向を比較し，
 二番目の尺度で他の三方向がそろって現れることも排除する．
+各尺度で現れるトーラスの体積を元の尺度に戻した積を，
+極限の体積密度と全体積で表す．特に本質次元二では，
+体積 $1/6$ の計量の直径 $D$ が発散し，原始次数が $O(D^3)$ なら，
+第三コホモロジーの第一極小値は $o(D^{-1})$ となる．
 \end{abstract}
 
 \section{主定理}
@@ -254,6 +258,17 @@ $\mathrm{RCD}^*(0,N)$ 空間で一次のコホモロジーの次元が $N$ の�
 第25節では，先に現れた円周の周りでこの同定を使い，あとで現れる平坦トーラスの
 円周座標を貼り合わせる．定理\ref{thm:second-torus}は二つの異なる尺度から得た
 周期の面積を比較して，さらに小さい尺度が必要になる場合を与える．
+
+第26節の定理\ref{thm:torus-flag}は，
+ある尺度でトーラスをなす方向が，さらに小さい全ての尺度の極限で
+実直線をなすことを示す．次元の変わらない範囲で調和座標を用いて
+球の体積を比較すると，異なる尺度に現れるトーラスの体積の積が定まる．
+第27節では，その積の公式と整四次類の偏極との交点数を使う．
+定理\ref{thm:degree-or-period}は，本質次元二で，
+原始次数が直径の三乗以下の速さで増大する場合に，
+第一極小値に対して直径による上界を与える．
+定理\ref{thm:band-general}を合わせると，
+変形を選んだ場合には積分比にも必要条件を得る．
 
 \section{余体積の微分}
 $\nabla=D+\theta+\theta^*$ は平坦接続の Hodge 分解で，$D$ は型を保つ計量接続である．
@@ -644,6 +659,8 @@ $H^1(\OO_X)=H^2(\OO_X)=0$ から偏極が延長する．切断は小平消滅に
 \input{sections/torus-scales}
 \input{sections/frame-transport}
 \input{sections/second-torus}
+\input{sections/torus-flag}
+\input{sections/flag-periods}
 \begin{thebibliography}{99}
 \bibitem{BC}
 Y.~Brunebarbe and B.~Cadorel,

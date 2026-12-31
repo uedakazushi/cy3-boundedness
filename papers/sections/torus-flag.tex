@@ -1,0 +1,300 @@
+% !TeX root = ../short-classes.tex
+\section{トーラスの現れる尺度と体積の積の公式}\label{sec:torus-flag}
+
+定理\ref{thm:torus-scales}の中心で，拡大の倍率を変えたときに現れる
+部分空間を一つの $\R^6$ 内で比較する．
+次に，二つの尺度の比がいくら大きくても使える体積の比較を示す．
+$\omega_m$ は $\R^m$ の単位球の体積，$A_i$ は \eqref{eq:su-frame} の枠，
+$U_0\subset\R^6$ は同定理の証明の $w_1,\ldots,w_k$ の張る空間とする．
+$\sim$ は正の二量の比が一に近づくことを表す．
+
+\begin{theorem}\label{thm:torus-flag}
+定理\ref{thm:torus-scales}で $2\le k\le5$ とする．
+$\mu$ に関してほとんど全ての $y$ で
+\[
+                \rho(y)=\lim_{a\downarrow0}\frac{\mu(B(y,a))}{\omega_k a^k}
+                            \in(0,\infty)
+\]
+が存在し，同定理の $x_i,a_i$ を
+$\mu_i(B(x_i,a_i))\sim\rho(y)\omega_k a_i^k$ となるように選べる．
+このとき部分列で $1\le J\le6-k$ と半径
+\[
+              r_{i,1}=o(a_i),\qquad r_{i,j+1}=o(r_{i,j})
+                              \quad(1\le j<J)
+\]
+があり，次が成り立つ．
+\begin{enumerate}
+ \item $r_{i,j}$ で距離を割った $x_i$ での極限は
+ \[
+       Z_j=\R^{m_{j-1}}\times T_j,\qquad
+       m_0=k,\quad m_j=m_{j-1}+l_j,\quad m_J=6,\quad
+       l_j=\dim T_j\ge1 .
+ \]
+ 各 $T_j$ は平坦トーラスである．定理\ref{thm:flat-frame}の $L^t$ で
+ 接空間を $\R^6$ に移し，$T_j$ の方向を $E_j$ と書くと，
+ \begin{equation}\label{eq:torus-flag}
+   \R^6=U_0\oplus E_1\oplus\cdots\oplus E_J,\qquad
+   U_j=U_0\oplus E_1\oplus\cdots\oplus E_j
+ \end{equation}
+ は直交和であり，$Z_j$ のユークリッド成分の方向は $U_{j-1}$ である．
+ $B_i(x_i,r_{i,j})=2^{m_{j-1}+1/2}$ としてよい．
+ \item $r_{i,0}=a_i$，$r_{i,J+1}=0$ とおく．
+ $s_i>0$，$r_{i,j+1}=o(s_i)$，$s_i=o(r_{i,j})$ ならば，
+ 距離を $s_i$ で割った極限は $\R^{m_j}$ で，その方向は $U_j$ である．
+ \item $P_{i,0}=1$，$\alpha_j=\Vol_{Z_j}(B(0,1))$ とし，
+ \[
+           P_{i,j}=\prod_{b=1}^j\big(r_{i,b}^{l_b}\Vol(T_b)\big)
+                      \quad(1\le j\le J)
+ \]
+ とおく．このとき
+ \begin{align}
+    \mu_i(B(x_i,r_{i,j}))&\sim
+         \frac{\rho(y)}{P_{i,j}}\,\alpha_j r_{i,j}^{m_j}
+                                   &&(1\le j\le J),\label{eq:volume-torus}\\
+    \mu_i(B(x_i,s_i))&\sim
+         \frac{\rho(y)}{P_{i,j}}\,\omega_{m_j}s_i^{m_j}
+                                   &&(0\le j\le J),\label{eq:volume-gap}\\
+    P_{i,J}&\sim\rho(y)V_i=\frac{\rho(y)}{6D_i^6}.
+                                      \label{eq:volume-product}
+ \end{align}
+ 式 \eqref{eq:volume-gap} の $s_i$ は第二の主張の任意の列である．
+\end{enumerate}
+\end{theorem}
+
+この表示は同一点を中心とした球の極限についてのものである．
+$T_1,\ldots,T_J$ の積が多様体の中に入ることや，
+それらをファイバーとする写像の存在は仮定していない．
+
+\subsection{異なる尺度での部分空間の比較}
+
+以下，$r_i=o(a_i)$ で距離を割り，$x_i$ での測度付き極限を
+$Z=\R^q\times T^l$，$m=q+l$，$U=L^t(T_0Z)$ とする．
+このときさらに小さい尺度で $U$ の全ての方向が実直線となることを示す．
+
+\begin{lemma}\label{lem:inner-split}
+$s_i=o(r_i)$ とし，$s_i$ で距離を割った極限の商を $Z'$ と書く．
+このとき $U$ は，$Z'$ のユークリッド成分を定理\ref{thm:flat-frame}の
+転置写像で $\R^6$ に移した空間に含まれる．
+\end{lemma}
+
+\begin{proof}
+同じ尺度で二通りの収束の実現があっても，部分列で
+恒等対応は極限間の中心を保つ等長写像を与え，作用を保つ．
+実際，関数を対応する極限の関数に近似して
+\eqref{eq:directional-limit} を両方に使えば，
+\eqref{eq:transport-intertwine} と同じ等式を得る．
+従って以下では収束の実現を自由に選べる．
+
+\proofstep{中間のユークリッド空間}
+$r_i$ を単位とした $Z$ の原点の小さい球で，ユークリッド座標を選ぶ．
+正規直交な各座標勾配を $L^t$ で移したものを $u_1,\ldots,u_m$ と書く．
+この球の半径を十分小さくすれば，座標は距離に対して $1$-Lipschitz である．
+共通空間に延長し，近似列上では滑らかで Lipschitz 定数が $1+o(1)$ 以下の
+関数で近似する．これを $g_i^b$ とする．
+小さい固定した同心球上で
+\[
+             \mathop{\mathrm{Av}}|A_i^t\nabla g_i^b-u_b|^2\longrightarrow0 .
+\]
+実際，\eqref{eq:directional-limit} と \eqref{eq:flat-frame} から
+交叉項と二乗の上界が得られる．
+ここでも距離に合わせて各関数と枠の尺度を変えている．
+
+$\delta_i\downarrow0$ を十分ゆっくりとり，$R_i=\delta_i r_i$ として，
+$s_i=o(R_i)$，距離を $R_i$ で割った極限が $\R^m$，
+上の平均の収束が新しい尺度の任意の固定した球で成り立つようにできる．
+このとき
+\begin{equation}\label{eq:inner-volume}
+ \frac{\mu_i(B(x_i,R_i))}{\omega_m R_i^m}
+     \sim \frac{\mu_i(B(x_i,r_i))}{\Vol_Z(B(0,1))\, r_i^m}
+\end{equation}
+も課せる．いずれも先に $\delta$ を固定して極限をとり，
+その後で $\delta\to0$ とすればよい．以下しばらく $R_i$ を単位とする．
+
+\proofstep{調和関数と中心の選択}
+\cite[命題1.4]{BPS} により，$B(x_i,8)$ で
+誤差が零に近づく $m$ 成分の分裂写像 $f_i$ をとる．
+\eqref{eq:frame-all-scales} により，
+枠 $A_i$ の Gram 行列と単位行列の差の平均，および
+$|\nabla A_i|^2$ の平均も零に近づく．従って $B(x_i,3)$ では，
+部分列で $A_i^t\nabla f_i^b$ は一定の正規直交系 $u_b'$ に二乗平均で近づく．
+これは各成分の微分の二乗平均と Poincaré 不等式による．
+さらに $\langle u_b'\rangle_b=U$ である．実際，この尺度での商写像の
+微分を $L_R$ とすると，\eqref{eq:directional-limit} を $g_i^b$ に使って
+$u_b\in\operatorname{im}L_R^t$ を，$f_i^b$ に使って
+$u_b'\in\operatorname{im}L_R^t$ を得る．各関数は中心での値を引き，
+有界球上で一様収束部分列をとればよい．$L_R$ の階数は $m$ なので主張が従う．
+直交変換して $u_b'=u_b$ としておく．
+
+$G_i=(\langle\nabla f_i^b,\nabla f_i^c\rangle)_{b,c}$ とおく．
+$B(x_i,1/4)$ に $z_i$ を選んで
+\begin{equation}\label{eq:good-split-centre}
+  \sup_{0<t\le2}\mathop{\mathrm{Av}}_{B(z_i,t)}
+  \left( |G_i-1|+\sum_{b=1}^m\big(
+    |A_i^t\nabla f_i^b-u_b|^2+|\nabla^2 f_i^b|^2\big)\right)
+                                \longrightarrow0
+\end{equation}
+とできる．さらに $x_i$ から $z_i$ へ \eqref{eq:controlled-path} の道があるようにできる．
+実際，前者には極大不等式を使う．後者では $R_i$ を単位として
+$x_i$ で \eqref{eq:controlled-initial} を使い，
+補題\ref{lem:controlled-loop}の証明の最初の区分測地線をとる．
+この部分では極限に円周があることを使っていない．
+いずれも除く集合の相対体積は零に近づく．
+
+\proofstep{小さい尺度への移行}
+$z_i$ を中心にさらに距離を $s_i/R_i$ で割る．
+命題\ref{prop:framed-transport}により極限は作用も含めて $Z'$ である．
+$f_i$ の各成分から $z_i$ での値を引き，距離と同じ倍率で変える．
+その局所一様極限を $f^b$ とすれば，
+\eqref{eq:good-split-centre} と \eqref{eq:directional-limit} から
+$(L')^t\nabla f^b=u_b$，ただし $L'$ は $Z'$ への商写像の微分である．
+従って $\nabla f^b=L'u_b$ は平行である．$f^b$ は実数値なので
+このベクトルはトーラス方向と直交する．以上で主張を得る．
+\end{proof}
+
+\subsection{次元の変化する半径}
+
+\begin{proof}[定理\ref{thm:torus-flag}の第一，第二の主張の証明]
+まず $\rho(y)$ の存在を確かめる．
+\cite[定理2.9，2.11]{BPS} により，任意の $\epsilon>0$ に対して
+測度零の集合を除く $Y$ の可算被覆があり，各部分は $\R^k$ の部分集合に
+両方向の Lipschitz 定数 $1+\epsilon$ 以下で写り，押し出した測度は
+Lebesgue 測度について絶対連続である．可測な部分に限り，
+さらにコンパクトな部分の可算和にしてよい．
+各部分でほとんど全ての点はその部分の $\mu$ に関する密度点であり，
+像でも押し出した測度の密度が正で有限である．
+前者の微分定理は体積倍加性で使える．
+従って球を比較すると，上極限と下極限の比は
+$(1+\epsilon)^{2k}$ 以下で，いずれも正で有限である．
+$\epsilon\downarrow0$ の可算列を使えばよい．
+\eqref{eq:at-base-scale} で $a_i$ を十分ゆっくり零に近づけ，
+$\mu_i(B(y_i,a_i))\sim\rho(y)\omega_k a_i^k$ も課す．
+$a_i$ の尺度では極限が Lebesgue 測度の定数倍をもつ $\R^k$ なので，
+$B(y_i,a_i/4)$ の中の $x_i$ に移しても同じ式が成り立つ．
+
+最初の $r_{i,1}$ は定理\ref{thm:torus-scales}によりとれる．
+このとき $q=k$ であるから，同定理の証明により
+ユークリッド成分の方向はちょうど $U_0$ である．
+一般に $r_{i,j}$ までとれたとし，$m_j<6$ とする．
+任意の固定した $t>0$ で $B_i(x_i,t r_{i,j})$ の極限は
+$Z_j$ の対応する体積比であり，$2^{m_j}$ 以下である．
+そこで半径 $r_{i,j}$ 以下で体積比が $2^{m_j+1/2}$ となる
+最大の半径 $r_{i,j+1}$ をとれば $r_{i,j+1}=o(r_{i,j})$ である．
+補題\ref{lem:inner-split}から新たなユークリッド成分は $U_j$ を含み，
+体積比の下界でその次元は $m_j$ 以下だから，一致する．
+体積比の上界で新たなトーラスは正の次元をもつ．
+この操作は有限回で $m_J=6$ に達する．
+
+第二の主張の $s_i$ に対し，その尺度の任意の集積極限で，
+ユークリッド成分は $U_j$ を含む．$j=0$ ならば
+定理\ref{thm:torus-scales}の証明を，$j>0$ ならば
+補題\ref{lem:inner-split}を使う．$j<J$ ならば同じ補題を
+$s_i,r_{i,j+1}$ に適用し，この極限の方向全体が $U_j$ に含まれる．
+$j=J$ では $U_J=\R^6$ なので，同じく結論を得る．
+\end{proof}
+
+\subsection{次元の変わらない範囲での体積}
+
+個々の半径での体積比の極限だけを使うと，
+半径を半減させる回数に上界がないため，誤差を足せない．
+ここでは調和座標を一点で正規化して，誤差に半径の因子を得る．
+
+\begin{lemma}\label{lem:volume-plateau}
+定理\ref{thm:torus-flag}の第二の主張の $s_i$ を固定する．
+$j\ge1$ のときは $R_i=\delta_i r_{i,j}$ を
+補題\ref{lem:inner-split}の証明の通りに選ぶ．$j=0$ ならば
+$R_i=a_i$ とする．$m=m_j$ に対して
+\begin{equation}\label{eq:plateau-density}
+        \frac{\mu_i(B(x_i,s_i))}{s_i^m}
+             \sim \frac{\mu_i(B(x_i,R_i))}{R_i^m}
+\end{equation}
+が成り立つ．
+\end{lemma}
+\begin{proof}
+$R_i$ を単位とし，$\sigma_i=s_i/R_i$ とする．この単位で
+$z_i$ と $f_i$ を \eqref{eq:good-split-centre} のようにとる．
+$j=0$ では定理\ref{thm:torus-scales}のもとの分裂写像を使い，
+$z_i=x_i$ として，以下の $t$ の上端を $1$ から $1/8$ に置き換える．
+実際，この場合 \eqref{eq:frame-all-scales} より
+\eqref{eq:good-split-centre} で半径 $1/2$ までの同じ評価がある．
+上端を固定した正の定数倍に変えても，極限が $\R^m$ なので差し支えない．
+
+$\sigma_i\le t\le1$ の全ての $t$ に対して，$z_i$ を中心に距離を $t$ で割ると
+$\Delta_m(z_i,t)\to0$ が一様に成り立つ．
+実際，$t=t_i$ が正の値に収束すれば $R_i$ の尺度での収束を使い，
+零に収束すれば，第二の主張と命題\ref{prop:framed-transport}を使える．
+同じ理由で $t=1,\sigma_i$ に対し
+\[
+                  \mu_i(B(z_i,t))\sim\mu_i(B(x_i,t))
+\]
+である．
+
+\proofstep{一点での正規化}
+$f_i(z_i)=0$ としてよい．また $G_i(z_i)$ は単位行列に収束するので，
+その逆平方根を $f_i$ に作用させて $G_i(z_i)=1$ としておく．
+$|\nabla G_i|$ は Hessian の長さの和の定数倍以下であるから，
+Poincaré 不等式で半径を半分ずつにしたときの平均の差を足すと
+\begin{equation}\label{eq:linear-gram}
+       \mathop{\mathrm{Av}}_{B(z_i,t)} |G_i-1|\le\epsilon_i t
+              \qquad(0<t\le1),\qquad \epsilon_i\to0 .
+\end{equation}
+ここでは \eqref{eq:good-split-centre} の Hessian の評価に，
+半径の二乗を掛ける前から誤差が小さいことを使う．
+
+$\sigma_i\le t\le1$ では一様に，$B(z_i,t)$ 上で
+$f_i/t$ は距離を $t$ で割った球の $\R^m$ への誤差 $o(1)$ の近似である．
+これは \cite[補題2.8]{BPS} を使えばよい．
+$\chi\in C_c^\infty(B_{\R^m}(0,1/2))$ を非負で積分一とし，
+\[
+            I_i(t)=\int_{B(z_i,t)}\chi(f_i/t)\,d\mu_i
+\]
+とおく．近似と測度付き収束から，一様に
+\[
+             I_i(t)=(1+o(1))\,\mu_i(B(z_i,t))/\omega_m
+\]
+となる．実際，任意の $t=t_i$ の列で極限をとれば，原点を保つ
+$\R^m$ の単位球からの等長写像が得られ，これは直交変換の制限である．
+
+\proofstep{体積の微分}
+積分の台は常に $B(z_i,3t/4)$ 内にあるので，
+$t$ で微分するとき球の境界からの項はない．調和性により
+$\chi(f_i/t)\sum_b f_i^b\nabla f_i^b$ の発散の積分は
+\[
+       0=\int_{B(z_i,t)}
+        \left(\chi(f_i/t)\tr G_i+
+              \sum_{b,c}(f_i^b/t)(\partial_c\chi)(f_i/t)(G_i)_{bc}\right)d\mu_i .
+\]
+$G_i$ を単位行列に置き換えた右辺は $m I_i(t)-t I_i'(t)$ となる．
+従って \eqref{eq:linear-gram} により
+\[
+       |m I_i(t)-t I_i'(t)|\le C\epsilon_i t I_i(t),\qquad
+       \left|\frac{d}{dt}\log\frac{I_i(t)}{t^m}\right|\le C\epsilon_i .
+\]
+これを積分すれば，$\sigma_i$ の小ささによらず
+\eqref{eq:plateau-density} を得る．
+\end{proof}
+
+\begin{proof}[定理\ref{thm:torus-flag}の第三の主張の証明]
+$j=0$ の \eqref{eq:volume-gap} は
+補題\ref{lem:volume-plateau}と $a_i$ の選択から従う．
+$j\ge1$ とし，$j-1$ について同じ式が成り立つとする．
+$Z_j$ で半径 $M$ を大きくすると
+\[
+      \Vol_{Z_j}(B(0,M))\sim
+              \omega_{m_{j-1}} M^{m_{j-1}}\Vol(T_j) .
+\]
+よって $M_i\to\infty$ を十分ゆっくりとり，
+$M_i r_{i,j}=o(r_{i,j-1})$ として
+\[
+ \mu_i(B(x_i,M_i r_{i,j}))
+    \sim \mu_i(B(x_i,r_{i,j}))\,
+            \frac{\omega_{m_{j-1}} M_i^{m_{j-1}}\Vol(T_j)}{\alpha_j}
+\]
+とできる．左辺に $j-1$ の \eqref{eq:volume-gap} を使えば，
+\eqref{eq:volume-torus} が従う．
+次に補題\ref{lem:volume-plateau}と \eqref{eq:inner-volume} で
+\eqref{eq:volume-gap} が $j$ でも従う．
+最後に各 $X_i$ は滑らかなので，$s_i=o(r_{i,J})$ を十分小さくとると
+$\mu_i(B(x_i,s_i))\sim\omega_6 s_i^6/V_i$ である．
+これを $j=J$ の \eqref{eq:volume-gap} と比べて
+\eqref{eq:volume-product} を得る．
+\end{proof}
