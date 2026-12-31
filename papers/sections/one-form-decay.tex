@@ -1,0 +1,227 @@
+% !TeX root = ../short-classes.tex
+\section{異なる尺度での一形式の微分の評価}\label{sec:one-form-decay}
+
+第\ref{sec:symplectic-average}節の底への写像を作るため，
+大きい尺度で得た円周座標の微分を小さい尺度まで比較する．
+ここでは平坦な積が極限に現れることを使って，
+枠の共変微分の二乗平均に対し一次の誤差で使える不等式を示す．
+
+$A_i$ は定理\ref{thm:flat-frame}のような $N$ 本の場とする．
+以下では一形式とベクトル場を計量で同一視する．
+$\beta_i$ は滑らかな閉一形式で，$|\beta_i|\le C_0$，
+$|\operatorname{div}\beta_i|\le B_i$ とする．
+$A_i$ の列の長さも $C_0$ 以下とする．
+中心を $o_i$ とし，
+\[
+ \begin{split}
+  e_i(t)&=\min_{v\in\R^N}
+   \left(\mathop{\mathrm{Av}}_{B(o_i,t)}|\beta_i-A_i v|^2\right)^{1/2},\\
+  h_i(t)&=\left(\mathop{\mathrm{Av}}_{B(o_i,t)}
+                                 |\nabla A_i|^2\right)^{1/2}
+ \end{split}
+\]
+と書く．この節の $h_i(t)$ は計量の記号と区別する．
+
+\begin{lemma}\label{lem:one-form-decay}
+多様体は Ricci 平坦とする．定理\ref{thm:flat-frame}の仮定の下で，
+$N,C_0$ だけによる $0<\tau<1/8$ と $C_1<\infty$ を選んで，
+十分先で
+\begin{equation}\label{eq:one-form-decay}
+                 e_i(\tau)\le \tfrac12 e_i(1)+C_1(h_i(1)+B_i)
+\end{equation}
+とできる．ここで $\beta_i$ とその評価は単位球であればよい．
+距離を半径 $t$ で割ってこの補題の仮定が成り立つ列では，
+左辺を $e_i(\tau t)$，右辺を
+$\tfrac12 e_i(t)+C_1 t(h_i(t)+B_i)$ に置き換える．
+\end{lemma}
+
+\begin{proof}
+\proofstep{差の規格化}
+$E_i=e_i(1)>0$，$(h_i(1)+B_i)/E_i\to0$ となる列について
+\begin{equation}\label{eq:decay-compactness}
+                \limsup_i e_i(\tau)/E_i\le C_N\tau
+                                      \qquad(0<\tau<1/8)
+\end{equation}
+を示す．これで十分である．実際，$C_N\tau<1/2$ となるようにとり，
+一様な $C_1$ がなければ，$C_1\to\infty$ とする反例の対角列をとれる．
+このとき半径が増加する球で \eqref{eq:flat-frame} の誤差を零に近づけておけば，
+部分列で再び同定理を使える．
+$e_i(\tau)\le\tau^{-N/2}E_i$ により $(h_i(1)+B_i)/E_i\to0$ となり，
+\eqref{eq:decay-compactness} と矛盾する．
+
+単位球での最小化ベクトルを $v_i$ とする．
+Gram 行列の平均が単位行列に収束するから $|v_i|\le C$ である．
+\[
+                      W_i=(\beta_i-A_i v_i)/E_i
+\]
+とおく．測度 $m_i$ を単位球で一に正規化し，$\|\ \|_2$ は
+この測度に関するノルムとする．
+$\|W_i\|_2=1$ で，単位球にコンパクトな台をもつ任意の滑らかな一形式 $Y$ に対し
+\begin{equation}\label{eq:weak-rough}
+       \left|\int\langle\nabla W_i,\nabla Y\rangle\,dm_i\right|
+             \le\epsilon_i\|\nabla Y\|_2,\qquad\epsilon_i\to0 .
+\end{equation}
+実際，Ricci 平坦性と閉性により，$\beta_i$ の項は
+$\int(\operatorname{div}\beta_i)(\operatorname{div}Y)\,dm_i$ を
+$E_i$ で割ったものである．枠の項は $C h_i(1)/E_i$ を使う．
+$B(o_i,3/4)$ 上で一の切断関数の二乗を $W_i$ に掛けて $Y$ にとると，
+Cauchy--Schwarz の不等式により
+\[
+                 \int_{B(o_i,3/4)}|\nabla W_i|^2\,dm_i\le C
+\]
+となる．
+
+\proofstep{枠での成分の強収束}
+$F_i=A_i^t W_i$ とする．単位球の極限は
+$Z=\R^q\times T^l$ の単位球である．
+部分列上で，半径 $2/3$ より小さい球の内側で
+$|W_i|$ と $F_i$ はともに局所 $L^2$ 強収束する．
+実際，前者は $|d|W_i||\le|\nabla W_i|$ と
+補題\ref{lem:recover-frame}の球平均による議論を使える．
+すなわち，半径 $s$ の球平均で置き換えると二乗誤差の積分は
+$O(s^2)$ であり，固定した $s>0$ でその平均は局所一様に収束する．
+一様有界性が初めからなくても，半径を少し変えたときの誤差には
+二乗積分の上界と球殻の体積の上界を使える．
+従って $|W_i|^2$ は内側で一様可積分である．
+
+$F_i$ については
+\[
+          |dF_i|\le C|\nabla W_i|+|\nabla A_i|\,|W_i|
+\]
+で，右辺第二項の積分は零に近づく．従って同じく球平均を使い，
+差の絶対値の積分を $O(s)$ で抑えられる．
+ここで一次の Poincaré 不等式は最短測地線に沿う積分から従う．
+$|F_i|\le C|W_i|$ により二乗も一様可積分なので，
+これで局所 $L^2$ 強収束が従う．極限を $F$ と書く．
+$\left|A_i A_i^t-1\right|$ は一様有界で平均が零に近づくから，
+\begin{equation}\label{eq:limit-excess}
+         \int_{B(o_i,\tau)} |W_i-A_i v|^2\,dm_i
+              \longrightarrow\int_{B(0,\tau)} |F-v|^2\,dm
+\end{equation}
+が任意の固定した $v$ と $0<\tau<2/3$ に対して成り立つ．
+
+\proofstep{極限での調和性}
+$F$ の各成分は調和である．
+実際，小さい平坦な座標球でコンパクトな台をもつ滑らかな関数 $\psi$ に対し，
+局所一様に収束し一様 Lipschitz な $\psi_i$ を，
+$A_i^t\nabla\psi_i$ が $L^t\nabla\psi$ に強収束するように選ぶ．
+これは平坦座標を Lipschitz 定数 $1+o(1)$ で近似して
+\eqref{eq:directional-limit} を用い，その後に $\psi$ と合成すればよい．
+台は座標球の内側なので零延長できる．
+\eqref{eq:weak-rough} に $Y=\psi_i A_{i,a}$ を入れると
+\[
+              \int\langle dF_i^a,d\psi_i\rangle\,dm_i\longrightarrow0 .
+\]
+ここで $\nabla A_i$ の項には $\|\nabla A_i\|_2=o(1)$ と
+$W_i,\nabla W_i$ の二乗積分の上界を用いた．
+この積分の極限は $\int\langle dF^a,d\psi\rangle\,dm$ である．
+実際，$dF_i^a$ は $L^2$ 有界な項と $L^1$ で零に収束する項の和である．
+$\left|A_i A_i^t-1\right|$ の評価で，
+被積分関数の内積を各々の $A_{i,b}$ での成分の積の和に移せる．
+$A_{i,b}F_i^a$ の極限は分布の意味で $(Le_b)F^a$ である．
+これは近似した試験関数に微分を移し，
+発散零と \eqref{eq:directional-limit} を使えばよい．
+この際，$L^2$ 有界な項の弱極限が分布微分を表すので，
+$A_{i,b}\psi_i$ の強収束と合わせられる．
+$LL^t=1$ から主張が従う．
+
+\proofstep{平坦な商での勾配の評価}
+調和関数 $F$ に対し
+\[
+                     \sup_{B(0,1/8)}|dF|\le C_N
+\]
+となる．実際，$\int_{B(0,1/2)}|F|^2\,dm\le1$ である．
+平坦な普遍被覆に持ち上げて通常の内部評価を使うとき，
+半径 $1/2$ の球での像の各点の重複度は
+$C_N/\Vol_Z B(0,1)$ 以下である．
+これは，その点の持ち上げを中心とする格子の各 Dirichlet 領域を
+半径一で切れば，互いに内部が交わらず，全て半径 $3/2$ の球に入り，
+各々の体積が $\Vol_Z B(0,1)$ であることによる．
+一点の極限では主張は自明である．
+従って \eqref{eq:limit-excess} を $v=F(0)$ として用いれば
+\eqref{eq:decay-compactness} を得る．
+\end{proof}
+
+\begin{corollary}\label{cor:carry-derivative}
+$0<s_i=o(R_i)$ とする．任意の部分列上の $s_i\le t_i\le R_i$ の任意の列について，
+距離を $t_i$ で割ったとき，定理\ref{thm:flat-frame}を部分列で適用できるとする．
+また，ある $v\in\R^N$ に対し
+\[
+   \mathop{\mathrm{Av}}_{B(o_i,R_i)}|\beta_i-A_i v|^2\to0,\qquad
+   R_i B_i+\sum_{j:\,\tau^j R_i\ge s_i}\tau^j R_i h_i(\tau^j R_i)\to0 ,
+\]
+ただし $j\ge0$ とする．このとき $s_i\le t\le R_i$ で一様に
+\[
+                 \mathop{\mathrm{Av}}_{B(o_i,t)}|\beta_i-A_i v|^2\to0 .
+\]
+\end{corollary}
+\begin{proof}
+前補題が指定した全ての半径で一様に使える．
+実際，使えない半径があれば，その列をとって前補題の証明の
+対角列の議論に反する（\eqref{eq:decay-compactness} の
+$C_N\tau$ は $1/2$ 未満にとっている）．
+従って \eqref{eq:one-form-decay} を足して
+$\sum_{\tau^jR_i\ge s_i} e_i(\tau^j R_i)\to0$ を得る．
+隣り合う半径での最小化ベクトルの差は，二つの $e_i$ の和の定数倍以下である．
+これは小さい方の球で二つの近似を比較して，
+体積比較と Gram 行列の平均が単位行列に近いことを使えばよい．
+最初の最小化ベクトルは $v$ に収束する．これで指定した離散的な半径で主張を得る．
+残りの半径では体積比較による．
+\end{proof}
+
+\subsection{円周座標の平滑化}
+
+次に，大きい尺度で使う円周座標を，Laplacian が一様有界となるように作る．
+この段階だけは距離を大きい方の半径で割って記述する．
+
+\begin{lemma}\label{lem:smooth-characters}
+定理\ref{thm:flat-frame}で極限を $\R^q\times T$ とする．
+$d\theta$ が平行な $\R/\Z$ 値関数 $\theta$ を考え，
+滑らかで一様 Lipschitz な写像 $\theta_i^0$ が
+半径の発散する球上で定まり，各有界球で $\theta$ に一様収束しているとする．
+このとき，やはり半径の発散する球上で，同じ極限をもつ
+滑らかな円周値関数 $\theta_i$ を
+\[
+     |d\theta_i|+|\Delta\theta_i|\le C,\qquad
+     \mathop{\mathrm{Av}}_{B(o_i,R)}
+       |\nabla\theta_i-A_i L^t\nabla\theta|^2\longrightarrow0
+                                        \qquad(R<\infty)
+\]
+となるようにとれる．Laplacian は局所的に実数に持ち上げてとる．
+複数の中心で共通の $\theta_i^0$ を使い，どの中心の列でも
+部分列で同じ条件が成り立てば，定数の平行移動による極限の差を許して，
+共通の $\theta_i$ をそれらの中心の近くでとれる．
+この場合 $|d\theta|$ は共通とし，$\theta_i^0$ の定義域を
+各中心からの距離が発散する範囲まで確保する．
+\end{lemma}
+
+\begin{proof}
+$\chi_i^0=\exp(2\pi\sqrt{-1}\theta_i^0)$ を考え，
+有界で一様 Lipschitz な複素数値関数として多様体全体に延長する．
+ここでは必要なら定義域の境界から一以上離れた部分だけで値を保つ．
+実際，近い二点の最短測地線がもとの定義域に入れば微分の上界から
+Lipschitz 性を使え，残りには有界性を使える．
+定義域の内側で一様誤差 $o(1)$ の平滑化をしておく．
+$\lambda=4\pi^2|d\theta|^2$ とし，多様体全体で
+\[
+                       u_i-\Delta u_i=(1+\lambda)\chi_i^0
+\]
+を解く．最大値原理と Bochner 公式から $|u_i|,|du_i|,|\Delta u_i|$ は
+一様有界である．
+
+有界球上で局所一様極限 $u$ をとる．前補題の証明で使った平坦座標による
+試験関数の近似と \eqref{eq:directional-limit} から，
+$u-\Delta u=(1+\lambda)\exp(2\pi\sqrt{-1}\theta)$ を得る．
+平坦な普遍被覆に移せば有界解は一意である．
+例えば差の Fourier 変換に $1+4\pi^2|\xi|^2$ を掛けると零となる．
+従って $u=\exp(2\pi\sqrt{-1}\theta)$ である．
+また局所的に $A_i^t\nabla u_i$ は $L^t\nabla u$ に二乗平均で強収束する．
+実際，実部と虚部ごとに方程式に $\psi_i u_i$ を掛けて積分する．
+$\psi_i$ は先の座標で近似した試験関数であり，$A_i^t\nabla\psi_i$ は
+強収束する．$\psi_i|du_i|^2$ の積分以外の項は従って収束し，
+極限の方程式と比較すれば二乗ノルムの収束が分かる．
+そこで $u_i/|u_i|$ の定める円周値関数をとればよい．
+任意の中心の列で上の議論が成り立てば，$|u_i|>1/2$ となる球の半径を
+一様に発散させられる．構成には一つの大域的な方程式を使ったので，
+最後の主張も従う．
+\end{proof}

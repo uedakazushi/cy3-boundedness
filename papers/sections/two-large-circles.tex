@@ -1,0 +1,252 @@
+% !TeX root = ../short-classes.tex
+\section{二つの大きい円周への射影}\label{sec:two-large-circles}
+
+前節の記号と仮定を使う．初めの二つのトーラス方向の空間を $E$ とし，
+$U=H_0\oplus E$，$S=U^\perp$ とおく．
+これら二方向の平坦トーラスを元の尺度で
+\[
+   Y_i=
+   \begin{cases}
+        r_i T_1 & (r_i=u_i),\\
+        (r_i T_1)\times(u_i T_2) & (u_i=o(r_i))
+   \end{cases}
+\]
+と定める．ここで $r T$ は距離を $r$ 倍にした平坦トーラスを表す．
+$Y_i$ の接空間は $E$ と同一視する．
+$s_i$ の尺度で現れる $T$ の接空間を $E'\subset S$ とする．
+$\dim T=1$ なら $v_i=o(s_i)$，$\dim T=2$ なら $v_i=s_i$ である．
+
+\begin{theorem}\label{thm:two-large}
+\eqref{eq:log-width} の下で $\kappa_0|_S\ne0$ とする．
+このとき定理\ref{thm:average-gluing}の局所条件を満たす固有写像を
+$\sigma_i=s_i$，$E/\Gamma_i=s_i^{-1}Y_i$ として作れる．
+さらに系\ref{cor:average-gluing}の仮定を満たし，
+\begin{equation}\label{eq:third-length}
+         \lambda_i\le C\frac{\sqrt{V_i}}{s_i}
+                   \asymp\sqrt{r_i u_i v_i/s_i}\to0
+\end{equation}
+となる．$b_3$ が有界で \eqref{eq:small-torus} と同じ点を選んでいれば，
+$v_i=o(s_i)$ である．
+\end{theorem}
+
+\subsection{座標の微分を保つこと}
+
+前節の $A_0$ は $100+20\operatorname{diam}T_1$ より大きく固定し，
+$b_i$ は命題\ref{prop:good-slice}で選ぶ．
+以下，$B(x_i,A_0r_i/2)$ 上の $F_i$ を使う．
+この球で $|F_i-b_i|\le 2r_i$ ならば，十分先で
+$B(x_i,A_0r_i/4)$ に入る．
+実際，$r_i$ の尺度での $F_i$ の極限は
+$\R^2\times T_1$ のユークリッド座標である．
+従って $|F_i-b_i|$ によって切り出す以下の領域は，
+この球の境界に近づかない．
+
+\begin{lemma}\label{lem:angular-carry}
+$w_i$ は $r_i$ または $u_i$ とし，$w_i$ の尺度で現れるトーラスの
+一つの指標をとる．その微分の双対を，$L^t$ で移して $w\in E$ と書く．
+$w_i$ を単位にして，補題\ref{lem:smooth-characters}のように
+円周値関数を作れたとする．ここで中心は
+$|F_i-b_i|\le C w_i$ の任意の点で，$C$ は任意に固定する．
+各極限で，円周の平行移動を許して同じ指標を与えるとする．
+元の単位に戻す際に関数値も $w_i$ 倍し，$\theta_i$ とする．
+このとき \eqref{eq:slice-test} を満たす
+$s_i\le t_i\le w_i$ と $z_i\in B(x_i,A_0r_i/2)$ に対し
+\begin{equation}\label{eq:angular-carry}
+       \mathop{\mathrm{Av}}_{B(z_i,t_i)}|\nabla\theta_i-A_iw|^2\to0 .
+\end{equation}
+$t_i=o(w_i)$ なら，中心での値を引き，距離と関数値を $t_i$ で割ったとき，
+極限の関数は $w$ による実座標である．
+\end{lemma}
+\begin{proof}
+$t_i/w_i$ が正の値に収束する場合は仮定そのものである．
+$t_i=o(w_i)$ ならば，$t_i=o(R_i)$，$R_i=o(w_i)$ となる
+$R_i$ を $R_i/w_i$ が十分ゆっくり零に近づくように選ぶ．
+このとき \eqref{eq:angular-carry} を半径 $R_i$ で初めから課せる．
+$\beta_i=d\theta_i$ は有界で，発散の絶対値は $C'/w_i$ 以下である．
+命題\ref{prop:good-slice}の第二，第三の主張と
+系\ref{cor:carry-derivative}を用いれば \eqref{eq:angular-carry} を得る．
+固定した定数倍の球でも同じ結論であり，小さくする場合には体積比較を使える．
+$t_i=o(w_i)$ ならば，任意の固定した有界球で円周値は
+中心での値に近い部分を実数に持ち上げられる．
+\eqref{eq:directional-limit} と \eqref{eq:angular-carry} から，
+極限の平行な微分が定まり結論を得る．
+\end{proof}
+
+\subsection{最初のトーラスと二番目の円周}
+
+\begin{proof}[定理\ref{thm:two-large}の証明]
+\proofstep{最初の射影}
+$r_i$ の尺度で $\R^2\times T_1$ のトーラス成分への射影を，
+その指標格子の基底を使い，補題\ref{lem:smooth-characters}で近似する．
+初めの Lipschitz 近似は \eqref{eq:angle-est} と同様に作り，
+対角列で球の半径を発散させる．
+中心を $B(x_i,A_0r_i)$ の中で任意に動かしても，この尺度では
+有界な範囲の移動なので，同じ構成でよい．
+元の単位で
+\[
+                       \pi_{i,1}:B(x_i,A_0r_i)\longrightarrow r_i T_1
+\]
+を得る．各成分は補題\ref{lem:angular-carry}の条件を満たす．
+$r_i=u_i$ ならばこれで $Y_i$ への写像 $\pi_i$ が得られた．
+
+\proofstep{二番目の尺度での逆像の大きさ}
+以下しばらく $u_i=o(r_i)$ とする．
+\[
+                 Q_i=(F_i-b_i,\pi_{i,1}):B(x_i,A_0r_i/2)
+                                          \longrightarrow H_0\times(r_i T_1)
+\]
+とおく．任意の $\theta\in r_i T_1$ に対し，
+\begin{equation}\label{eq:circle-cover}
+              d(Q_i(z), (0,\theta))=o(u_i)
+\end{equation}
+となる $z$ があり，誤差は一様である．
+実際，$r_i$ の尺度での収束から，距離の最小値 $\delta_i$ は $o(r_i)$ であり，
+最小点 $z_i$ は球の内側でとれる．
+もし $\delta_i\ge c u_i$ となる列があれば，
+$t_i=\max(\delta_i,u_i)$ としてその最小点で距離を $t_i$ で割る．
+\eqref{eq:slice-test} を満たすので，
+命題\ref{prop:good-slice}と補題\ref{lem:angular-carry}により
+$Q_i$ の極限は三つのユークリッド座標への射影である．
+このとき $r_i T_1$ は拡大して実直線となる．
+極限で目標値の逆像をとり，その点で近似すれば最小性に反する．
+
+さらに，$|F_i-b_i|\le C u_i$ の二点の $Q_i$ による像の距離が
+$C u_i$ 以下ならば，二点間の距離は
+\begin{equation}\label{eq:circle-width}
+                       (C+\operatorname{diam}T_2+o(1))u_i
+\end{equation}
+以下である．まず二点の距離 $t_i$ が $u_i$ の有界倍にならないなら，
+$u_i=o(t_i)$ としてよい．$r_i$ の尺度での収束から $t_i=o(r_i)$ である．
+一方を中心に $t_i$ で割ると極限は $\R^3$ で，
+$Q_i$ はその座標に収束するため，距離一の二点が同じ像をもつことになり矛盾する．
+従って $u_i$ の尺度で極限をとればよい．極限では $\R^3\times T_2$ の
+初めの三座標への射影だから，\eqref{eq:circle-width} が従う．
+
+\proofstep{一周分の定数の調整}
+$\ell=\Vol(T_2)$ とする．$u_i$ の尺度で，
+$|F_i-b_i|<M u_i$ の上に $\R/\ell\Z$ への写像を作る．
+まず $M>10$ を固定する．$r_i T_1$ を
+$u_i$ 以上 $2u_i$ 以下の等間隔に分け，時刻を順に $\theta_a$ とする．
+\eqref{eq:circle-cover} の $z_a$ をとる．
+$B=10(M+10+\operatorname{diam}T_2)$ とすると，
+\eqref{eq:circle-width} から
+\[
+          |F_i-b_i|<M u_i,\quad
+          d(\pi_{i,1},\theta_a)<4u_i
+                    \quad\Longrightarrow\quad d(\,\cdot\,,z_a)<B u_i .
+\]
+各中心 $z_a$ で補題\ref{lem:angular-carry}の第一の射影が
+極限の第三の実座標を定め，命題\ref{prop:good-slice}により
+$T_2$ の方向も同じ枠で定まる．
+
+各球 $B(z_a,40 B u_i)$ で，極限の $T_2$ への射影を
+$u_i$ の単位で一様 Lipschitz な滑らかな円周値関数 $\psi_a$ で近似する．
+ここでも任意の添字の列で部分列をとる議論により，
+$\psi_a$ の微分と枠の合成に \eqref{eq:angle-est} と同じ二乗平均の評価を
+一様に課せる．隣り合う添字 $a,a+1$ では，差 $\psi_{a+1}-\psi_a$ は
+$B(z_a,10B u_i)$ である定数 $c_a\in\R/\ell\Z$ に一様に近い．
+これは \eqref{eq:circle-width} で両中心の距離が $B u_i$ 以下であることと，
+第\ref{sec:second-torus}節と同じ Poincaré 不等式による．
+
+分点の数を $N_i$ とし，$\sum_a c_a$ を
+$[-\ell/2,\ell/2]$ に持ち上げた値を $c$ とする．
+各 $\psi_a$ に定数を足して，隣り合う差が $c/N_i$ に近くなるようにできる．
+実際，足す定数の差を $c/N_i-c_a$ とすれば，和が円周で零となる．
+$N_i\to\infty$ なので調整後の差は一様に $o(1)$ である．
+$\theta_a$ を中心とする半径 $4u_i$ の区間に従属する一の分割を
+$u_i$ の尺度で微分が一様有界となるようにとる．
+重なる二つの添字は有界個の隣り合う添字で結べ，
+間の各分点も同じ点から $4u_i$ 以内にある．
+従ってこの分割を $\pi_{i,1}$ で引き戻し，近い持ち上げを平均して
+円周値関数 $\psi_i$ を得る．微分は $u_i$ の単位で一様有界であり，
+分割を微分した項は $o(1)$ である．この上界は $M$ によらないようにできる．
+
+$M$ を十分ゆっくり発散させると，$|F_i-b_i|\le C u_i$ の任意の中心で，
+$u_i$ を単位とする各有界球において，$\psi_i$ は極限で
+平行移動を除いて $T_2$ への射影となる．
+実際，$C$ と球の半径を先に固定すれば，使われる分点は有界個であり，
+各球上の微分の二乗平均の評価と \eqref{eq:directional-limit} を使える．
+分割を微分した項についても同じである．
+このような中心から定義域の境界までの距離は $u_i$ の単位で発散する．
+よって補題\ref{lem:smooth-characters}を
+$\psi_i/\ell$ に適用して平滑化し，元の尺度と長さに戻せば，
+補題\ref{lem:angular-carry}を適用できる第二の射影 $\pi_{i,2}$ を得る．
+$\pi_i=(\pi_{i,1},\pi_{i,2})$ とおく．
+
+\proofstep{四座標を同時に使う}
+両方の場合に戻り，$Q_i'=(F_i-b_i,\pi_i)$ とする．
+その値域の $Y_i$ の単射半径は $u_i$ の正の定数倍以上である．
+$u_i=o(r_i)$ ならば $Q_i'$ の定義域を
+$|F_i-b_i|\le M_i u_i$，$M_i\to\infty$ の範囲で使い，
+この閉集合が定義域の内側に入るよう $M_i$ を小さく選び直す．
+どちらの場合にも任意の固定した $C>0$ と
+$z_i$，$|F_i(z_i)-b_i|\le C u_i$ を考える．
+ここではいずれも $z_i\in B(x_i,A_0 r_i/4)$ とする．
+$u_i$ で距離を割ると，$Q_i'$ は四次元の平坦な積の座標となる．
+$r_i=u_i$ では $\R^2\times T_1$ の座標である．
+$u_i=o(r_i)$ では実直線に持ち上げた $\pi_{i,1}$ も含めて
+$\R^3\times T_2$ の座標である．
+さらに $s_i\le t_i=o(u_i)$ で
+$|F_i(z_i)-b_i|\le C t_i$ ならば，
+$t_i$ を単位として中心での値を引き，$\pi_i$ を持ち上げたとき，
+命題\ref{prop:good-slice}と補題\ref{lem:angular-carry}によって，
+$Q_i'$ は $U$ への射影に収束する．
+特に $s_i=o(t_i)$ ならば極限は $\R^4$ で $Q_i'$ は等長座標となる．
+
+これにより，$|y|\le 5s_i$，$z\in Y_i$ に対し，
+\[
+               \inf_p d\big(Q_i'(p),(y,z)\big)=o(s_i)
+\]
+となる．実際，まず最小値は $o(u_i)$ である．
+$r_i=u_i$ では上の収束から従い，
+$u_i=o(r_i)$ では $z$ の第一成分を使って \eqref{eq:circle-cover} の点をとり，
+その点での $u_i$ の尺度の極限において $T_2$ の座標も指定すればよい．
+いずれも最小値は内側で実現される．最小値を $\delta_i$ とし，
+もし $\delta_i\ge c s_i$ ならば，
+最小点において $t_i=\max(\delta_i,s_i)$ で距離を割ると，
+極限の $U$ への射影は全射であるから再び最小性に反する．
+
+同様に $|F_i-b_i|\le 10s_i$ の二点の $Q_i'$ による像の距離が
+$C s_i$ 以下ならば，二点間の距離は
+\begin{equation}\label{eq:two-circle-width}
+                       (C+\operatorname{diam}T+o(1))s_i
+\end{equation}
+以下である．まず $r_i=u_i$ ならば最初の尺度の近似，
+$u_i=o(r_i)$ ならば \eqref{eq:circle-width} により，距離は $O(u_i)$ である．
+$u_i$ の尺度で $Q_i'$ の極限が等長座標となるので，距離は $o(u_i)$ となる．
+もしその距離が $s_i$ の有界倍でなければ，それ自身で割って
+$\R^4$ での等長座標と矛盾する．従って $s_i$ の尺度で
+$\R^4\times T$ への収束を使って \eqref{eq:two-circle-width} を得る．
+
+\proofstep{局所条件と質量}
+$s_i$ を単位とし，$|F_i-b_i|<10s_i$ の上で $P_i=Q_i'/s_i$ とする．
+ここでトーラス成分は距離を $s_i$ で割った同じトーラスへの写像を表す．
+定義域では引き続き $B(x_i,A_0r_i/2)$ に制限している．
+写像は固有で，微分は一様有界である．
+底の $B_i(5)$ の任意の点に対し，先ほどの最小点を
+第\ref{sec:symplectic-average}節の中心に選べば，
+\eqref{eq:two-circle-width} で第一の局所条件が成り立つ．
+第二の条件は命題\ref{prop:good-slice}と \eqref{eq:su-frame} から従う．
+第三の条件は，$s_i$ の尺度での $Q_i'$ の収束と
+\eqref{eq:angular-carry} から従う．
+実際，中心から有界距離で，
+$F_i-b_i$ の尺度変更が長さ十未満の点では $\pi_i$ を使うことができる．
+また \eqref{eq:base-frame} の積分をとる集合は，極限で
+底の半径四の球と $T$ との積となるので，球に対する相対体積に正の下界がある．
+
+最後に $M_i$ を改めて系\ref{cor:average-gluing}の領域 $U_i(2)$ の
+$\mu_i$ 測度とする．\eqref{eq:slice-mass} により
+$M_i+\gamma_i(U_i(2))\le C s_i^2$ である．
+また $M_i\ge c s_i^2$ である．実際，底の $s_i^{-1}Y_i$ に相互の距離が
+三以上となる $c' r_i u_i/s_i^2$ 個以上の点を選び，
+$H_0$ 成分を零とする．それぞれを中心とする半径一の球の逆像は，
+局所条件と \eqref{eq:four-profile} から少なくとも
+$c''s_i^4/(r_i u_i)$ の $\mu_i$ 測度をもつ．
+従って $\gamma_i(U_i(2))\le C' M_i$ であり，
+\[
+                b_i''\asymp\sqrt{V_i}/s_i
+                     \asymp\sqrt{r_i u_i v_i/s_i}\longrightarrow0 .
+\]
+最後は \eqref{eq:volume-product} と $v_i\le s_i$ による．
+系\ref{cor:average-gluing}で全ての結論を得る．
+\end{proof}

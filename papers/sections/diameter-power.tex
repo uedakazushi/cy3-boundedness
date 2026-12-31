@@ -1,0 +1,117 @@
+% !TeX root = ../short-classes.tex
+\section{直径の六乗までの次数と第一極小値}\label{sec:diameter-power}
+
+二つの大きい円周の後の尺度において，定理\ref{thm:two-large}で
+小さい円周の周期を取り出せると，定理\ref{thm:degree-or-period}での
+次数の範囲が広がる．
+
+\begin{theorem}\label{thm:diameter-power}
+定理\ref{thm:degree-or-period}と同じく Picard 数一，$b_3$ 有界，
+$D_i\to\infty$ とし，直径一の測度付き極限の本質次元を二とする．
+$\lambda_i$ は $X_i$ の第三コホモロジーの第一極小値とする．
+\begin{enumerate}
+ \item 変形の選択によらず
+ \begin{equation}\label{eq:diameter-power-free}
+         d_i=o(D_i^6)\qquad\Longrightarrow\qquad D_i\lambda_i\to0 .
+ \end{equation}
+ \item $b_3=2$ の場合，または $b_3\ge4$ で
+ 定理\ref{thm:all-scales}の $r=1$ の点を選んだ場合には
+ \begin{equation}\label{eq:diameter-power}
+                 \min\{D_i^6/d_i,\ D_i\lambda_i\}\longrightarrow0 .
+ \end{equation}
+ 特に $d_i=O(D_i^6)$ なら $D_i\lambda_i\to0$ であり，
+ $b_3\ge4$ なら $R(S_i)/D_i^2\to\infty$ となる．
+\end{enumerate}
+\end{theorem}
+
+より広い範囲での主張を次に記す．
+直径と次数が発散する列の間の大小の仮定であり，
+Betti 数からこの仮定を導けたわけではない．
+
+\begin{proposition}\label{prop:diameter-log}
+定理\ref{thm:diameter-power}の第一の主張と同じ設定で，
+$\liminf D_i\lambda_i>0$ とする．このとき
+\begin{equation}\label{eq:log-bound}
+             d_i\ge c D_i^{12}\min\{\lambda_i^6,\,(\log D_i)^{-6}\}
+\end{equation}
+が，ある $c>0$ に対して十分先で成り立つ．
+さらに同定理の第二の主張と同じ点の選択の下では
+\begin{equation}\label{eq:selected-log}
+     d_i=o\left(\frac{D_i^{12}}{(\log D_i)^6}\right)
+         \qquad\Longrightarrow\qquad
+              \frac{D_i^{12}\lambda_i^6}{d_i}\longrightarrow0 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+まず
+\begin{equation}\label{eq:sublog}
+                        \frac{d_i^{1/6}}{D_i^2}\log D_i\to0
+\end{equation}
+となる部分列を考える．さらに部分列をとり，
+定理\ref{thm:torus-flag}の正則点と尺度を選ぶ．
+初めの $a_i$ を選ぶとき，\eqref{eq:sublog} の左辺が
+$a_i$ 以下になるようにできる．実際，$a_i$ を大きい側に保って
+十分ゆっくり零に近づけることができる．
+定理\ref{thm:degree-or-period}の証明から，
+定理\ref{thm:two-large}の記号で
+\[
+            E=JH_0,\qquad S=W,\qquad s_i=o(u_i),\qquad
+                  d_i\ge c_1 D_i^{12}(r_i u_i)^3
+\]
+が従う．また
+\[
+           s_i^2\ge s_i v_i\asymp \frac{D_i^{-6}}{r_i u_i}
+                        \quad\Longrightarrow\quad
+           1+\log(u_i/s_i)\le C\log D_i .
+\]
+従って
+\[
+  \frac{\sqrt{r_i u_i}}{a_i}\left(1+\log\frac{u_i}{s_i}\right)
+             \le C'\frac{d_i^{1/6}\log D_i}{a_i D_i^2}=O(1).
+\]
+これで \eqref{eq:log-width} を確保できた．
+$\kappa_0|_W\ne0$ なので定理\ref{thm:two-large}より
+\begin{equation}\label{eq:third-vs-degree}
+   \lambda_i\le C_2\sqrt{r_i u_i}\sqrt{v_i/s_i}
+                \le C_3\frac{d_i^{1/6}}{D_i^2}\sqrt{v_i/s_i}
+\end{equation}
+となる．また指定した点では $v_i/s_i\to0$ となる．
+この議論は \eqref{eq:sublog} を満たす任意の部分列で，
+さらに部分列をとって行える．
+従って \eqref{eq:log-bound} に反する比が零に近づく列があれば，
+その列で \eqref{eq:sublog} が成り立ち，同時に
+$D_i^2\lambda_i/d_i^{1/6}\to\infty$ となるので矛盾する．
+\eqref{eq:selected-log} も \eqref{eq:third-vs-degree} の最後の因子で従う．
+\end{proof}
+
+\begin{proof}[定理\ref{thm:diameter-power}の証明]
+第一の主張で，もし $D_i\lambda_i$ に正の下界がある部分列があれば，
+$\min\{\lambda_i,1/\log D_i\}\ge c/D_i$ となるので
+\eqref{eq:log-bound} から $d_i\ge c'D_i^6$ となり矛盾する．
+第二の主張に反する列では，$D_i\lambda_i$ に正の下界があり
+$d_i=O(D_i^6)$ となる．これは \eqref{eq:selected-log} に反する．
+最後の積分比の主張は定理\ref{thm:band-general}と
+定理\ref{thm:all-scales}における $\lambda_i$ の下界から従う．
+\end{proof}
+
+\begin{corollary}\label{cor:bounded-trace}
+各 $X_i$ は $b_3\ge4$ とし，定理\ref{thm:diameter-power}の仮定の下で
+$\lambda_i\ge c_0\sup_{S_i}\lambda_1$（$c_0>0$）とする．
+$R(S_i)=o(D_i^2)$ ならば
+\[
+                 d_i\ge c\frac{D_i^{12}}
+                    {\max\{R(S_i),(\log D_i)^2\}^{3}}
+\]
+となる．特に $R(S_i)$ が有界ならば
+$d_i\ge c D_i^{12}/(\log D_i)^6$ である．
+\end{corollary}
+\begin{proof}
+定理\ref{thm:band-general}から $\lambda_i\ge c_1R(S_i)^{-1/2}$ なので
+$D_i\lambda_i\to\infty$ である．命題\ref{prop:diameter-log}を用いればよい．
+\end{proof}
+
+本節の結果は，次数が発散する場合に何が同時に必要かを与える．
+とくに系\ref{cor:bounded-trace}も次数については下界である．
+また，$D_i\lambda_i$ が零に近づく場合，
+初めの二つのトーラス方向が $JH_0$ を張ることは示していない．

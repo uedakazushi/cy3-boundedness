@@ -762,4 +762,13 @@ def contract16(x,form):
                           for j,a in enumerate(x)))
 assert not contract16(t16,contract16(s16,three16))
 
+# Diameter exponents and the two parts of the sum over radii, Sections 32–34.
+r17,u17,s17,v17,t17 = symbols("r17 u17 s17 v17 t17", positive=True)
+for mass17,cost17 in ((t17**3/r17,r17*t17),(t17**4/(r17*u17),r17*u17)):
+    assert simplify(t17**4/mass17-cost17)==0
+prod17 = r17*u17*s17*v17
+d17 = D14**12*(r17*u17)**3
+assert simplify(prod17/s17**2-r17*u17*v17/s17)==0
+assert simplify(D14**12*(prod17/s17**2)**3/d17-(v17/s17)**3)==0
+
 print("Auxiliary equalities and finite checks passed.")

@@ -1,0 +1,174 @@
+% !TeX root = ../short-classes.tex
+\section{二つの座標の値の選択と小球の一様な比較}\label{sec:two-coordinate-slice}
+
+ここから定理\ref{thm:torus-flag}で $k=2$ とする．
+トーラス方向を重複度込みで並べた \eqref{eq:four-lengths} の半径を，
+本節以下では
+\[
+              r_i=h_{i,1},\qquad u_i=h_{i,2},\qquad
+              s_i=h_{i,3},\qquad v_i=h_{i,4}
+\]
+と書く．初めの二つの方向の後で尺度が変わるとする．
+すなわち $s_i=o(u_i)$ であり，$u_i=r_i$ または $u_i=o(r_i)$ である．
+このとき $s_i$ で距離を割った極限は $\R^4\times T$ となる．
+前節までの $a_i$ は二次元の正則点で使う最初の半径のままとする．
+
+以下の条件を課す．
+\begin{equation}\label{eq:log-width}
+     \frac{\sqrt{r_i u_i}}{a_i}
+                    \left(1+\log\frac{u_i}{s_i}\right)=O(1).
+\end{equation}
+この式の対数は $u_i$ と $s_i$ の間で半径を半減させる回数に対応する．
+第\ref{sec:flag-periods}節の $D_i\lambda_i$ に正の下界がある場合には，
+後で次数の条件からこの仮定を確保する．
+
+$H_0=\langle e_1,e_2\rangle_\R$ とし，$F_i$ は
+\eqref{eq:su-frame} の初めの二つの場を勾配にもつ調和関数の組とする．
+$F_i(x_i)=0$ とし，球と写像は $h_i$ による元の尺度で書く．
+枠 $A_i$ も $h_i$ に合わせておく．
+以下では大きい定数 $A_0>10$ を固定する．
+
+\begin{proposition}\label{prop:good-slice}
+\eqref{eq:log-width} の下で，$|b_i|<r_i$ となる $b_i\in H_0$ を選び，
+次を満たせる．
+\begin{enumerate}
+ \item 任意の $t>0$ で
+ \begin{equation}\label{eq:slice-mass}
+  (\mu_i+\gamma_i)\big(\{z\in B(x_i,A_0 r_i):|F_i(z)-b_i|<t\}\big)
+                                                        \le C t^2 .
+ \end{equation}
+ \item 固定した任意の $L>0$ に対し
+ \begin{equation}\label{eq:slice-test}
+   z_i\in B(x_i,A_0 r_i),\qquad s_i\le t_i\le r_i,\qquad
+                     |F_i(z_i)-b_i|\le L t_i
+ \end{equation}
+ とする．このとき
+ \[
+        \mu_i(B(z_i,t_i))\sim\mu_i(B(x_i,t_i)).
+ \]
+ さらに，距離を $t_i$ で割ったとき $z_i$ での極限は，
+ 部分列で $x_i$ での極限と，定理\ref{thm:flat-frame}の作用を含めて等長である．
+ $z_i$ で同定理の仮定が成り立ち，$F_i$ は中心での値を引き同じ尺度変更をすると
+ 極限で $H_0$ への射影となる．
+ \item \eqref{eq:slice-test} の下で，任意の固定した $0<\tau<1$ と
+ $t_i\le R_i\le r_i$ に対して
+ \begin{equation}\label{eq:slice-sum}
+      \sum_{j\ge0:\,\tau^j R_i\ge t_i}
+       \tau^j R_i\left(\mathop{\mathrm{Av}}_{B(z_i,\tau^j R_i)}
+                                      |\nabla A_i|^2\right)^{1/2}\to0 .
+ \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\proofstep{もとの中心での体積}
+$s_i\le t\le r_i$ に対し
+\begin{equation}\label{eq:four-profile}
+   \mu_i(B(x_i,t))\asymp p_i(t),\qquad
+   p_i(t)=
+   \begin{cases}
+     t^3/r_i & (u_i\le t\le r_i),\\
+     t^4/(r_i u_i) & (s_i\le t\le u_i)
+   \end{cases}
+\end{equation}
+が一様に成り立つ．実際，任意の半径の列をとり，変化する半径の一つと
+比が正の定数に収束するなら \eqref{eq:volume-torus} と体積比較，
+その間に入るなら \eqref{eq:volume-gap} を用いる．
+
+\proofstep{値の選択}
+$B(x_i,20A_0 r_i)$ で $\mu_i,\gamma_i,|\nabla A_i|^2\mu_i$ を
+$F_i$ により $\R^2$ に押し出す．
+\eqref{eq:mass-ratio}，\eqref{eq:frame-all-scales} および
+\eqref{eq:four-profile} によって，初めの二つの全質量は $O(r_i^2)$，
+三番目は $o(r_i^2/a_i^2)$ である．
+同時に $B(x_i,t)$，$0<t\le a_i/2$ の全てで
+$|\nabla A_i|^2$ の平均が $\epsilon_i^2/a_i^2$ 以下となるよう
+$\epsilon_i\to0$ を選んでおく．
+押し出した三つの測度に対し $\R^2$ で極大不等式を用い，
+必要なら $\epsilon_i$ を増やして，$|b_i|<r_i$ で
+\eqref{eq:slice-mass} と
+\begin{equation}\label{eq:slice-frame}
+     \int_{B(x_i,20A_0r_i)\cap\{|F_i-b_i|<t\}}
+                   |\nabla A_i|^2\,d\mu_i
+                        \le(\epsilon_i/a_i)^2 t^2\qquad(t>0)
+\end{equation}
+が成り立つようにできる．実際，それぞれで除く集合の Lebesgue 測度を
+半径 $r_i$ の円板の面積の四分の一未満とできる．
+
+\proofstep{体積の下界を仮定した道の構成}
+\eqref{eq:slice-test} の列をとる．$t_i/r_i$ が正の値に収束する場合は，
+$r_i$ の尺度の平坦な商の斉次性と \eqref{eq:frame-all-scales} により
+第二の主張が従う．以下 $t_i=o(r_i)$ とする．
+まず
+\begin{equation}\label{eq:provisional-volume}
+      \mu_i(B(z_i,t))\ge\tfrac12\mu_i(B(x_i,t))
+                                     \qquad(t_i\le t\le r_i)
+\end{equation}
+を仮定して，第二の主張を示す．
+
+第\ref{sec:frame-transport}節を $r_i$ の尺度で適用する．
+そこに使う発散する半径を $M_i$ とし，$M_i r_i<a_i/10$，
+\eqref{eq:flat-frame} の積分が半径 $M_i$ でも零に近づくようにとる．
+元の単位で
+\[
+           H_i=(\mathcal M_{M_i r_i}|\nabla A_i|^2)^{1/2}
+\]
+とする．このとき場も距離に合わせて移すから，
+$H_i$ の弧長に関する線積分は単位を変えても同じである．
+\eqref{eq:provisional-volume} を用いると，$t_i\le t\le r_i$ で
+\begin{align}
+  \left(\mathop{\mathrm{Av}}_{B(z_i,t)}|\nabla A_i|^2\right)^{1/2}
+           &\le C_L\frac{\epsilon_i}{a_i}\frac{t}{\sqrt{p_i(t)}},\label{eq:slice-gradient}\\
+  \mathop{\mathrm{Av}}_{B(z_i,2t)}H_i
+           &\le C_L'\frac{\epsilon_i}{a_i}\frac{t}{\sqrt{p_i(t)}} .\label{eq:slice-maximal}
+\end{align}
+実際，第一式では $F_i$ の Lipschitz 性と
+\eqref{eq:slice-frame} を用いる．
+第二式では，半径 $2t$ 以下の極大作用素に対しては $B(z_i,4t)$ に制限して
+弱型 $(1,1)$ の評価を使い，平方根の分布関数を積分する．
+$4t$ が $r_i$ を超えても体積比較と $x_i$ での評価を使える．
+より大きい半径の平均は，中心を $z_i$ に移して第一式を使う．
+$t/\sqrt{p_i(t)}$ は非増加である．
+半径が $r_i$ 以上のときは $x_i$ に移した平均で十分である．
+
+$B(z_i,r_i)$ から一点を選び，半径を半減した同心球からさらに一点ずつを
+独立に等確率で選び，最短測地線で順に結ぶ．
+初めの点までの $x_i$ からの道には，
+補題\ref{lem:controlled-loop}の最初の区分測地線を使う．
+実際，初めの点の分布は $B(x_i,2A_0r_i)$ 上の等確率分布の
+定数倍以下であり，$x_i$ 中心での各半径での平均を使える．
+この部分の長さは $O(r_i)$，$H_i$ の線積分は $o(1)$ にできる．
+
+半径 $t_i$ に達するまで，隣り合う点の間で
+$H_i$ の線積分の期待値は \eqref{eq:slice-maximal} の右辺に
+$C t$ を掛けたもの以下である．従ってこの部分の線積分の期待値は
+\begin{equation}\label{eq:slice-cost}
+ C_L''\frac{\epsilon_i}{a_i}
+   \left(r_i+\sqrt{r_i u_i}\left(1+\log\frac{u_i}{s_i}\right)\right)=o(1)
+\end{equation}
+となる．実際，$u_i\le t\le r_i$ では半径ごとの因子が
+$\sqrt{r_i t}$ であり，$s_i\le t\le u_i$ では $\sqrt{r_i u_i}$ である．
+最後に \eqref{eq:log-width} を用いた．
+さらに固定した回数だけ半減を続けても，体積比較で各段の期待値は
+最後の上界の固定した定数倍以下なので，やはり総和が零に近づく．
+従って続ける回数を十分ゆっくり発散させて，
+$z_i$ から距離 $o(t_i)$ 以内まで，長さ $O(r_i)$ で
+線積分が $o(1)$ の道が存在する．
+始点で枠は正規直交系に近く，線積分の評価で道上でもそうである．
+
+\proofstep{比較の結論と仮定の除去}
+この道に命題\ref{prop:framed-transport}を使えば，終点を中心に
+距離を $t_i$ で割った極限が，$x_i$ での極限と作用も含めて一致する．
+球の体積の比も一に近づく．中心を $o(t_i)$ 動かしても同じである．
+また $F_i$ は最初の二つの場を勾配にもつから，
+\eqref{eq:directional-limit} により極限は指定の射影となる．
+
+もし \eqref{eq:provisional-volume} が破れれば，
+体積の比が $1/2$ になる $[t_i,r_i]$ での最大の半径 $t_i'$ がある．
+$t_i'/r_i\to0$ である．$t_i$ を $t_i'$ に変えても
+\eqref{eq:slice-test} は成り立ち，今度は
+\eqref{eq:provisional-volume} を使える．従って比は一に近づき矛盾する．
+これで第二の主張を得た．
+最後に \eqref{eq:slice-gradient} を同じく
+\eqref{eq:slice-cost} のように足せば \eqref{eq:slice-sum} が従う．
+\end{proof}

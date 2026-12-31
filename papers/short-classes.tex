@@ -27,7 +27,7 @@
 \widowpenalty=6000
 \title{Calabi--Yau 三次元多様体の変形と\\短い整三次類をもつ部分の体積}
 \author{}
-\date{2026年12月31日\quad v2.5}
+\date{2026年12月31日\quad v2.6}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -70,8 +70,9 @@ $\epsilon^{1/18}$ と次元および第三 Betti 数で決まる係数を掛け�
 二番目の尺度で他の三方向がそろって現れることも排除する．
 各尺度で現れるトーラスの体積を元の尺度に戻した積を，
 極限の体積密度と全体積で表す．特に本質次元二では，
-体積 $1/6$ の計量の直径 $D$ が発散し，原始次数が $O(D^3)$ なら，
+体積 $1/6$ の計量の直径 $D$ が発散し，原始次数が $o(D^6)$ なら，
 第三コホモロジーの第一極小値は $o(D^{-1})$ となる．
+変形を選んだ場合と剛性的な場合には，原始次数が $O(D^6)$ でも同じ結論を得る．
 反対に，第一極小値と直径の積に正の下界があるときは，
 面積が $o(D^{-1})$ のシンプレクティックな実二次元トーラスを構成する．
 \end{abstract}
@@ -285,6 +286,18 @@ $\mathrm{RCD}^*(0,N)$ 空間で一次のコホモロジーの次元が $N$ の�
 局所条件を仮定し，Kähler 形式による積分を底で平滑化して，
 微分の評価と整周期を保つ貼り合わせを行う．
 この方法は射影の微分が全ての点で最大階数となることを要しない．
+
+第31節から第33節ではこの局所条件を確保する．
+閉一形式を枠の定数係数の線型結合で近似し，
+正規化した差の極限が平坦な商の上の調和関数になることを使う．
+二つの調和関数の値を選んで，全ての点で初めの二つのトーラス方向を
+次の尺度まで追う．その際に必要とする半径の比の条件を，
+第34節で偏極の交点数を使って導く．
+定理\ref{thm:diameter-power}は，直径を一に直した極限の本質次元が二のとき，
+原始次数が直径の六乗より遅く増大すれば，変形を指定しなくても
+第一極小値が直径の逆数より速く減少することを示す．
+定理\ref{thm:all-scales}の点と剛性的な場合には，次数の上界を
+直径の六乗の定数倍に緩められる．
 
 \section{余体積の微分}
 $\nabla=D+\theta+\theta^*$ は平坦接続の Hodge 分解で，$D$ は型を保つ計量接続である．
@@ -680,6 +693,10 @@ $H^1(\OO_X)=H^2(\OO_X)=0$ から偏極が延長する．切断は小平消滅に
 \input{sections/last-product}
 \input{sections/plateau-class}
 \input{sections/symplectic-average}
+\input{sections/one-form-decay}
+\input{sections/two-coordinate-slice}
+\input{sections/two-large-circles}
+\input{sections/diameter-power}
 \begin{thebibliography}{99}
 \bibitem{BC}
 Y.~Brunebarbe and B.~Cadorel,
