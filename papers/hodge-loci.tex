@@ -30,7 +30,7 @@
 \newcommand{\Ext}{\operatorname{Ext}}
 \title{三次元多様体上の曲面の Hodge 軌跡と\\偏極の次数の漸近公式}
 \author{}
-\date{2026年12月31日\quad v5.3}
+\date{2026年12月31日\quad v5.6}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -49,6 +49,8 @@ $n^2 H^3$ の絶対定数倍で上下から評価する．この最小化には 
 $n^{3/2}\sqrt{H^3}/2$ に漸近することを示す．射影格子の二倍を法とする一つの剰余類で，
 符号を除く他の二乗長が一以上大きいという条件を使うと，
 一つの $n$ と一つの直交類からも $H^3$ の上界が得られる．
+また，滑らかな $S\in|2H|$ では $a=DH>0$，$D^2+2a>0$ ならば
+$H^3\le\max\{2^{78},10a^3\}$ を得る．
 \end{abstract}
 
 \section{結果}
@@ -180,6 +182,15 @@ Betti 数だけで評価する問題に帰着する．さらに $n\ge2^{26}d$ �
 最小値を与える類を，互いに交わらない同次数の被約連結曲線の差として記述する．
 従って Betti 数からの次数評価には，系\ref{cor:spectrum}の剰余条件で一つの類を，
 各 $X$ について任意に大きい $n$ で見付ければ十分である．
+
+\proofstep{二倍の原始豊富類の場合}
+第\ref{sec:double-surface}節では $n=2$ とし，
+$D$ から作った普遍拡大の二つの安定商を調べる．
+階数に依存しない第三 Chern 指標の上界と，$|H|$ での複数の曲線上の点の分離
+\cite[第18--20節]{Curves} を用いる．
+$d\ge2^{78}$，$|DL|\le d/128$，$-D^2\le d/2^{36}$ なら，
+捩れを除いて二つの有効因子の差による表示が得られる．
+特に $a=DL>0$，$D^2+2a>0$ ならば $d\le\max\{2^{78},10a^3\}$ である．
 
 \section{積から得られる Hodge 軌跡}
 \begin{lemma}\label{lem:product}
@@ -501,10 +512,11 @@ $\dim\Ext^1_X(i_*\OO_S(D),i_*\OO_S(D))=t(D)$ となる．
 \input{sections/affine}
 \input{sections/spectrum}
 \input{sections/parity}
+\input{sections/double-surface}
 
 \begin{thebibliography}{99}
 \bibitem{Curves} \emph{Picard 数一の Calabi--Yau 三次元多様体上の曲線の正規化次数と算術種数}，
-\href{https://github.com/uedakazushi/cy3-boundedness/blob/main/papers/cy3-boundedness.tex}{曲線稿 v5.2}，第6--11，15--16節．
+\href{https://github.com/uedakazushi/cy3-boundedness/blob/main/papers/cy3-boundedness.tex}{曲線稿 v5.6}，第6--11，15--16，18--20節．
 \bibitem{FT2} S.~Feyzbakhsh and R.~P.~Thomas, \emph{Curve counting and S-duality}, \arx{2007.03037v4}.
 \bibitem{GP} F.~J.~Gallego and B.~P.~Purnaprajna, \emph{Very ampleness and higher syzygies for algebraic surfaces and Calabi--Yau threefolds}, \arx{alg-geom/9703036v3}.
 \bibitem{MCI} C.~McDaniel, S.~Chen, A.~Iarrobino and P.~Macias Marques, \emph{Free extensions and Lefschetz properties, with an application to rings of relative coinvariants}, \arx{1807.05869v2}.

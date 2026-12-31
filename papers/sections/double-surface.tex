@@ -1,0 +1,204 @@
+% !TeX root = ../hodge-loci.tex
+\section{二倍の原始豊富類の滑らかな曲面}\label{sec:double-surface}
+
+ここでは $n=2$ とする．第\ref{sec:signed}節で使った高い切断への制限による評価は
+この場合を含まない．代わりに，普遍拡大を二つの半安定商に分けて
+$X$ 上の切断の部分空間を回復する．
+以下 $S\in|2H|$ は滑らか，$i:S\hookrightarrow X$，$L=H|_S$ とし，
+$D\in\Pic S$ に対し $a=DL$，$N=-D^2$ とする．
+
+\begin{theorem}\label{thm:double-signed}
+\begin{equation}\label{eq:double-small}
+                d\ge2^{78},\qquad |a|\le d/128,\qquad N\le d/2^{36}
+\end{equation}
+とする．このとき，捩れ直線束 $\tau$ を $X$ 上に，
+共通成分をもたない有効因子 $C_+,C_-$ を $S$ 上にとって
+\begin{equation}\label{eq:double-signed}
+          \OO_S(D)\simeq\tau|_S\otimes\OO_S(C_+-C_-),\qquad
+    |a|\le B:=H(C_++C_-)\le\frac{64}{127}N
+\end{equation}
+とできる．特に $N\ge0$ である．符号付き因子は，数値類だけを指定した場合も
+$B\le d/8192$ の範囲で一意である．
+\end{theorem}
+
+\begin{corollary}\label{cor:double-degree}
+滑らかな $S\in|2H|$ 上で $a>0$，$\Gamma=(D^2+2a)/2>0$ とする．
+このとき
+\[
+                   d\le\max\{2^{78},10a^3\}.
+\]
+$d\ge2^{78}$，$a\le d/2^{37}$ ならば $d<10a^3/\Gamma^2$ となる．
+\end{corollary}
+$D$ が有効であることは求めない．$|2H|$ に滑らかな曲面が存在することも
+一般の $X$ について仮定なしには用いていない．
+
+\subsection{係数を丸める操作}
+まず，有効因子について，被約な台の次数の上界だけで重複も含めた評価ができる．
+\begin{lemma}\label{lem:double-rounding}
+$Z=\sum m_j B_j$ は $S$ 上の非零の有効因子で，$B_j$ は相異なる整曲線，
+$m_j$ は正整数とする．$b=HZ$，$b_0=\sum HB_j$ として
+\[
+               b_0\le d/4096\quad\Longrightarrow\quad
+                         -Z^2\ge\frac{3b^2}{4b_0}.
+\]
+\end{lemma}
+\begin{proof}
+$\alpha=b_0/b$ として，各 $\alpha m_j$ を独立に両隣の整数の一方に丸め，
+平均が $\alpha m_j$ となるようにする．整数ならそのままとする．
+得られる因子を $Z'$ とすると $HZ'\le2b_0\le d/2048$ である．
+曲線稿 \cite[系15.2]{Curves} より $p_a(Z')-1\le (HZ')/8$ である．
+実際 $26/2048<1/64$ を使えばよい．従って $-Z'^2\ge (7/4) HZ'$ であり，
+この不等式は $Z'=0$ でも成立する．
+一方，各係数の分散 $v_j$ は $1/4$ 以下で，$-B_j^2\le2HB_j+2$ だから
+\[
+       \tfrac74 b_0\le\mathbb E(-Z'^2)
+               =-\alpha^2 Z^2+\sum_j v_j(-B_j^2)
+               \le-\alpha^2 Z^2+b_0 .
+\]
+これが主張を与える．
+\end{proof}
+
+\subsection{二つの安定商}
+\begin{proof}[定理\ref{thm:double-signed}の証明]
+$S$ は豊富で滑らかなので連結かつ整である．
+$M=h^0(X,H)=d/6+c_2(X)H/12$ とする．
+符号を必要なら替え，$P=\OO_S(L+D)$，
+$P^D=\omega_S\otimes P^\vee=\OO_S(L-D)$ に対し
+$p=h^0(P^D)\ge q=h^0(P)$ とする．
+Riemann--Roch から
+\begin{equation}\label{eq:double-rr}
+       p+q\ge\chi(P)=2M-N/2,\qquad
+       H\ch_2(i_*P)=a,\qquad \int_X\ch_3(i_*P)=d/3-N/2 .
+\end{equation}
+特に $p\ge M-N/4\ge(99/100)M$ である．
+曲線稿 \cite[補題19.3]{Curves} の証明と同じく
+$\Ext^1_X(i_*P,\OO_X)=H^0(P^D)$ の基底を用いて
+\begin{equation}\label{eq:double-extension}
+        0\longrightarrow\OO_X^{\oplus p}\longrightarrow V
+                       \longrightarrow i_*P\longrightarrow0
+\end{equation}
+を作る．$V$ は捩れなしで $h^0(V)=p+q$，
+$\operatorname{Hom}(V,\OO_X)=0$ である．
+その全ての捩れなし商は正の次数をもつ．実際，これらの商は一般点で
+$\OO_X^{\oplus p}$ から生成され，次数零なら二重双対が自明となるからである．
+
+\proofstep{第三 Chern 指標による階数の選択}
+$c_1(V)\equiv2H$ なので，$V$ が半安定か，
+Harder--Narasimhan 商が二つで第一 Chern 類がともに数値的に $H$ かである．
+後者の各商は傾きが同じ真の部分層をより小さい正の階数でとれないので安定である．
+各半安定商を $V_j$，階数を $r_j$，第一 Chern 類を数値的に $m_j H$ と書き，
+\[
+       u_j^2=\frac{m_j^2}{2r_j}-\frac{H\ch_2(V_j)}d,\qquad
+       U=\sum u_j^2=\sum\frac{m_j^2}{2r_j}-\frac ad
+\]
+とする．$u_j^2\ge0$ である．
+$V$ が半安定か，二つの商の小さい方の階数が四以上と仮定すると
+\[
+      U\le 9/64,\qquad
+      \sum\frac{m_j^3}{6r_j^2}\le 1/96+1/1000 .
+\]
+実際 $|a|\le d/128$ で，大きい方の階数は少なくとも $p/2>1000$ である．
+従って曲線稿 \cite[定理18.1]{Curves} により
+\[
+ \begin{split}
+       \frac13-\frac N{2d}
+           &=\sum_j\frac1d\int_X\ch_3(V_j)\\
+           &\le\sum_j\left(6u_j^3+\frac{m_j^3}{6r_j^2}
+                                                -\frac{m_j u_j^2}{r_j}\right)\\
+           &\le6(9/64)^{3/2}+1/96+1/1000<33/100 .
+ \end{split}
+\]
+これは \eqref{eq:double-small} に反する．
+よって $0\to A\to V\to B'\to0$ が二段の濾過であり，
+$r_0=\rk A$ は一以上三以下で，$\rk B'=p-r_0$ である．
+
+\proofstep{行列式による最後の絞り込み}
+$A$ は正の傾きをもつので $A\to i_*P$ は非零であり，余核は次元一以下である．
+$W=A\cap\OO_X^{\oplus p}$ は階数 $r_0$ で $c_1(W)\equiv-H$，
+$\OO_X^{\oplus p}/W$ は $B'$ の中で余次元一まで一致する部分層である．
+従って $W$ は反射的であり，双対をとると
+\[
+          \mathbb C^p\hookrightarrow H^0(W^\vee) .
+\]
+実際，この写像の核は $\operatorname{Hom}(B',\OO_X)$ であり零である．
+$W$ の切断は定数ベクトルなので，$s=h^0(W)$ とすれば
+$W=\OO_X^{\oplus s}\oplus W_0$ と分解できる．
+$W_0^\vee$ は一般点で大域生成され，行列式は数値的に $H$，
+自明束への非零射はない．従って \eqref{eq:double-extension} の直後と同じ議論で
+全ての捩れなし商が正の次数をもち，安定である．
+曲線稿 \cite[系19.4]{Curves} の Grassmann 多様体を使った評価から
+\[
+          p\le r_0+\frac{M-1}{r_0-s}\le M+2,\qquad
+          q\ge M-2-N/2>9M/10 .
+\]
+同じ評価を $A,B'$ に適用すれば
+\[
+        p+q\le h^0(A)+h^0(B')
+          \le p+(M-1)\left(\frac1{r_0}+\frac1{p-r_0}\right).
+\]
+従って $r_0=1$ である．特に $p\le M$，$q\le M$，
+$(M-p)+(M-q)\le N/2$ を得る．
+また $\frac{M-1}{p-1}<2$ より $h^0(B')\le p$，
+従って $h^0(A)\ge q$ である．
+
+\proofstep{符号付き因子の復元}
+$A^{\vee\vee}=\OO_X(H)\otimes\tau$ と書く．$\tau$ は捩れである．
+$W$ は反射的階数一で，$W\to A^{\vee\vee}$ はちょうど $S$ に沿い
+位数一で消えるから $W=A^{\vee\vee}(-S)$ である．
+$A\to i_*P$ は $S$ の一般点で
+$\OO_S(D)\otimes\tau^{-1}|_S$ の非零の有理切断 $\varphi$ を与える．
+その因子を $C_+-C_-$ と書く．
+
+$H^0(A)$ は $H^0(X,\OO_X(H)\otimes\tau)$ の部分空間とみなせる．
+$S$ 上で各切断に $\varphi$ を掛けると $P$ の正則切断となるから，
+これらの切断は全て $C_-$ に沿って消える．
+また $W\to\OO_X^{\oplus p}$ の与える $p$ 個の一次独立な
+$\OO_X(H)\otimes\tau^{-1}$ の切断は $C_+$ に沿って消える．
+実際，$S$ への制限は，\eqref{eq:double-extension} に使った $P^D$ の基底に
+$\varphi$ を掛けたものとなる．これは $S$ の一般点で
+$0\to W\to A\to i_*P\to0$ から \eqref{eq:double-extension} への写像を考え，
+$\Ext^1$ を法束による捻りと同一視すれば分かる．
+より直接には，$S$ の方程式を $z$ として $A$ の局所枠の像に
+$z$ を掛け，得た $p$ 個の成分を $z$ で割った剰余で見ればよい．
+
+\proofstep{消滅条件の数と重複の処理}
+両方の部分空間の余次元は合わせて $N/2\le d/2^{37}$ 以下である．
+曲線稿 \cite[系20.5]{Curves}より，$C_\pm$ の被約な台の次数はそれぞれ
+\[
+                 4N+3\cdot18\cdot16^4\cdot12800^3\le d/4096
+\]
+である．$d^{1/3}\ge2^{26}>64\cdot12\cdot12800$ も使った．
+従って補題\ref{lem:double-rounding}と $C_+ C_-\ge0$ から
+\[
+                     N\ge3B/4,\qquad B\le d/2^{35}.
+\]
+再び曲線稿の系15.2を使うと $b_\pm=HC_\pm$ について
+$p_a(C_\pm)-1\le b_\pm/128$ である（零因子では左辺を零とする）．
+よって $N\ge(127/64)B$ となる．符号を初めに替えた場合には元に戻す．
+
+最後に，$B\le d/8192$ の二つの表示の差をとり，共通成分を消す．
+正負の部分は各々次数 $d/4096$ 以下なので，
+補題\ref{lem:double-rounding}から数値的に零の差は因子としても零である．
+\end{proof}
+
+\begin{proof}[系\ref{cor:double-degree}の証明]
+$d\ge2^{78}$ としてよい．$a>d/2^{37}$ ならば $a>2^{41}$ であり，
+$d<2^{37}a<10a^3$ である．それ以外では $N<2a\le d/2^{36}$ なので
+定理\ref{thm:double-signed}を使える．
+曲線稿 \cite[定理15.1]{Curves} の生成点で局所完全交差の場合の上界
+\[
+    G(b)=(z+1/z)b^{3/2}/\sqrt d,\qquad
+              z^2=7+1/(3d)+\sqrt{b/d}\,z,\qquad z>0
+\]
+を使う．$0\le b\le d/2^{35}$ では
+$1<z<11/4$，$z+1/z<\sqrt{10}$，$0\le G'(b)\le1/128$ である．
+実際，$\sqrt{b/d}$ に関する $z$ の導関数は一以下である．よって
+\[
+ \begin{split}
+       \Gamma&\le G(b_+)+G(b_-)-2b_-\\
+              &\le G(a)-(2-1/64)b_-\le G(a)<\sqrt{10a^3/d} .
+ \end{split}
+\]
+ここで $\Gamma=p_a(C_+)-1+p_a(C_-)-1-2b_--C_+C_-$ を使った．
+$K_S=2L$ より $\Gamma$ は整数であり，結論が従う．
+\end{proof}

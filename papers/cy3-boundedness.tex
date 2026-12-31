@@ -29,7 +29,7 @@
 \widowpenalty=6000
 \title{Picard 数一の Calabi--Yau 三次元多様体上の\\曲線の正規化次数と算術種数}
 \author{}
-\date{2026年12月31日\quad v5.5}
+\date{2026年12月31日\quad v5.6}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -199,6 +199,17 @@ $b$ が $d$ の半整数倍から有界な距離にあれば
 同じ拡大を曲線のイデアルの捻りに対して作ると，
 $n\ge4$，$HZ<nd$，$H^1(Z,\OO_Z(nH))\ne0$ ならば
 $HZ$ のうち少なくとも $(n-1)d$ はある $S\equiv H$ に含まれることも分かる．
+
+\proofstep{切断の分離}
+第\ref{sec:primitive-sections}節では $p$ を通る整曲線の $p$ での重複度が
+三以上なら，その重複度は正規化次数の十倍未満であることを示す．
+さらに $d$ が十分大きいとき，任意の有限個の整曲線 $B_i$ にそれぞれ
+$HB_i/4$ 個以下，合計 $d/2^{20}$ 個以下の一般の点を指定すれば，
+原始豊富類 $H$ でそれらを同時に分離できる．
+小さい楕円曲線については，法方向のジェットを要求しなければ
+次数の和が $d/2^{31}$ までの同時分離が得られる．
+これらにより $H$ の切断の部分空間の固定曲線の被約な台の次数を，
+部分空間の余次元の一次式で抑える．
 
 \proofstep{先行研究との関係}
 Z.~Liu \cite[定理1.4]{ZL} および Di Gennaro--Rapagnetta--Sabatino \cite{DRS,DRS2} は，
@@ -1197,6 +1208,7 @@ $h=4$，$Z\ne R$ なら $\II_{R/Z}$ は $B$ 上階数一の捩れなし層であ
 \input{sections/weighted-restriction}
 \input{sections/frobenius-chern}
 \input{sections/primitive-extension}
+\input{sections/primitive-sections}
 
 \appendix
 \section{階数一における対称微分の行列式の構成}\label{sec:det}

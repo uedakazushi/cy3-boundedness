@@ -1,0 +1,231 @@
+% !TeX root = ../cy3-boundedness.tex
+\section{原始豊富類の切断を曲線で消す条件の数}\label{sec:primitive-sections}
+
+この節では $X$ も動かす．曲線を含むならば $|H|$ に何条件を課すかを考える．
+まず一点の Seshadri 定数について，大きな重複度をもつ曲線を除外する．
+次に曲線の族の次元を評価して，別の曲線上に指定した多数の点で一度に消す場合を扱う．
+最後に，点の代わりに小さい楕円曲線を中心とする爆発も用いる．
+$H$ を捩れで捻っても本節の結論は変わらない．
+
+\subsection{一点での重複度}
+\begin{proposition}\label{prop:primitive-seshadri}
+点 $P\in X$ を通る整曲線 $B$ について $b=HB$，$m=\mult_P B$ とする．
+\[
+                  m\ge3\quad\Longrightarrow\quad m<10 b/r .
+\]
+従って，$b/m<r/10$ なら $m\le2$ かつ $p_a(B)\le1$ である．
+特に $xB\le1/A$ なる有限本の曲線の外で
+\begin{equation}\label{eq:primitive-seshadri}
+                    \varepsilon(H;P)\ge r/(2A)
+\end{equation}
+となる．ここで $A=12C$ は冒頭の絶対定数である．
+\end{proposition}
+\begin{proof}
+$b\le d$ の場合を考える．局所の正規化による長さの増分を $\delta_P$ とすれば
+\begin{equation}\label{eq:point-delta}
+        \delta_P\ge j m-\binom{j+2}3\quad(j\ge1),\qquad
+             m\ge2\ \Longrightarrow\ \delta_P\ge m^{3/2}/3 .
+\end{equation}
+実際，極大イデアルの $j$ 乗による商の長さは，正規化上では
+一般の一次式の各枝での位数の和の $j$ 倍なので $jm$，
+正規化前には埋め込み次元から $\binom{j+2}3$ 以下である．
+後者から前者への写像の余核の長さは $\delta_P$ 以下である．
+$m=2,3$ で $j=1$，$m\ge4$ では $j=\lfloor\sqrt m\rfloor$ とすればよい．
+後者では $(j+1)(j+2)\le3j^2$，$j\ge(2/3)\sqrt m$ を使う．
+
+$m\ge3$ なら $\delta_P\ge2$ でもある．
+系\ref{cor:frobenius-genus}から
+\[
+       m^{3/2}/6\le\delta_P-1\le p_a(B)-1<\sqrt{26}\,(b/r)^{3/2}
+\]
+となり，$36\cdot26<10^3$ を使えばよい．
+$b>d$ で $r\ge6$ のとき，$j=\lfloor r/2\rfloor$ として
+$P$ で位数 $j$ 以上消える二つの一次独立な $H$ の切断をとれる．
+実際，$\binom{j+2}3+2\le d/6\le h^0(X,H)$ である．
+二つの零因子は相異なる原始曲面だからその交わりの次数は $d$ である．
+$B$ は少なくとも一方には含まれず，$b\ge jm$ を得る．
+$r<6$ で $d\ge13$ なら $h^0(X,H)\ge3$ なので，同じ議論で $j=1$ とできる．
+$d\le12$ ならば $|4H|$ は自由で有限射を与えるため，$P$ を通り
+$B$ を含まない元を使って $m\le4b<10b/r$ を得る．
+
+$b/m<r/10$ ならば $m\le2$，従って $b/r<1/5$ である．
+系\ref{cor:frobenius-genus}によって $p_a(B)\le1$ となる．
+最後に系\ref{cor:fixed}の有限集合を除けば $b>r/A$ であるから
+\eqref{eq:primitive-seshadri} が従う．
+\end{proof}
+
+例えば $r>30$ なら，$|H|$ の全ての基点は次数六以下の整曲線上にある．
+実際，その外では $\varepsilon(H;P)\ge\min(r/10,7/2)>3$ であり，
+点の爆発で小平消滅を使えばよい．
+より一般に，相異なる点 $P_i$ で極大イデアルの $l_i$ 乗による商への制限は
+\[
+                    \sum_i\frac{l_i+2}{\varepsilon(H;P_i)}<1
+\]
+ならば全射となる．爆発での不一致係数は二であり，この不等式は
+$\pi^*H-\sum(l_i+2)E_i$ の豊富性を保証する．
+実際，少し大きい係数で曲線との交点が非負であることを確かめれば，
+小さい正の係数での豊富類との凸結合が使える．$E_i$ 内の曲線では自明である．
+
+\subsection{曲線の族の次元}
+\begin{lemma}\label{lem:primitive-moving}
+$2b\le d$ とする．相異なる次数 $b$ の整曲線の代数族の次元は
+\begin{equation}\label{eq:primitive-moving}
+                          6+30b\sqrt{b/d}
+\end{equation}
+以下である．
+\end{lemma}
+\begin{proof}
+Hilbert スキームの被約部分多様体を基底とし，その滑らかな開集合で考える．
+一般の曲線 $B$ の正規化を $f:\Sigma\to X$ とし，
+\[
+       N_f^\vee=\ker(f^*\Om\to\Omega_\Sigma^1),\qquad g=g(\Sigma)
+\]
+とおく．族の次元は $h^0(\Sigma,N_f)$ 以下である．実際，基底を縮めて
+普遍族の正規化をとれば一般滑らかさから同時正規化が得られる．
+基底の接ベクトルをその全空間に局所的に持ち上げ，評価写像で送ると
+$N_f$ で測った変位は持ち上げによらない．変位が零なら $B$ の滑らかな部分で
+Hilbert 接ベクトルが零であり，$\mathcal Hom(\II_B,\OO_B)$ は $B$ 上
+捩れなしだから全体で零である．
+
+$N_f$ の任意の直線部分束 $P$ に対し
+\[
+            \II_B\longrightarrow f_*N_f^\vee\longrightarrow f_*P^\vee
+\]
+を考える．最初の射は微分による．合成の像を $Q$ とすれば一般点で階数一であり，
+核は $\II_B^2$ を含む．核で定まる曲線 $Y$ は次数 $2b$ で，
+\[
+ \gamma(Y)=\gamma(B)-\chi(Q)\ge\gamma(B)+\deg P+g-1\ge\deg P-2 .
+\]
+系\ref{cor:frobenius-genus}により $\deg P\le2+15b\sqrt{b/d}$ である．
+従ってこの右辺を超える最小の整数だけの相異なる点への $N_f$ の切断の評価は
+単射である．階数は二なので所要の結論が従う．
+\end{proof}
+
+\subsection{複数の曲線上で指定した点}
+\begin{theorem}\label{thm:primitive-interpolation}
+$r\ge64A$ とする．相異なる整曲線 $B_i$ のそれぞれに非負整数 $t_i$ を指定し
+\[
+              4t_i\le HB_i,\qquad t=\sum t_i\le d/2^{20}
+\]
+とする．各 $B_i$ 上の一般の相異なる $t_i$ 点を合わせた集合を $\mathcal P$ とする．
+このとき，任意の整曲線 $B$ について
+\[
+                       HB\ge4\sum_{P\in\mathcal P}\mult_P B .
+\]
+特に $H^0(X,H)$ から $\mathcal P$ への制限は全射である．
+\end{theorem}
+\begin{proof}
+各点は対応する曲線の滑らかな点で，他の指定した曲線には載らないようにとる．
+$B$ が指定した曲線のときは仮定から従う．以下ではその他の $B$ だけを考え，
+$b=HB$，$m_P=\mult_P B$ とする．
+
+\proofstep{曲線の動く範囲}
+$b\le64$ なら系\ref{cor:fixed}より候補が有限なので交点を避けられる．
+$64<b\le d/2^{16}$ なら，$\mathcal P$ のうち $B$ 上にある点の個数は
+\eqref{eq:primitive-moving} 以下となるように選べる．
+実際，各候補 $B$ はどの指定曲線とも有限個の点でしか会わない．
+従って指定点のうち $l$ 個を選び，その全てがある候補に載る条件を課すと，
+その $l$ 個に関する入射の次元は補題\ref{lem:primitive-moving}で抑えられる．
+$l$ がその上界を超えれば，一般の $l$ 点を避ける．
+次数と算術種数の候補は有限で，後者には系\ref{cor:frobenius-genus}を使える．
+Hilbert スキームの有限型性により，この選択は全ての部分集合と曲線について同時に可能である．
+
+$\delta_P\ge m_P-1$ よりこの範囲では
+\[
+      \sum m_P\le6+30b\sqrt{b/d}+p_a(B)
+            \le7+36b\sqrt{b/d}\le b/4 .
+\]
+
+\proofstep{大きい次数と重複度}
+$d/2^{16}<b\le d$ なら $b/r>1$ である．
+\eqref{eq:point-delta} と Hölder の不等式を用いると
+\[
+   \sum m_P\le t+t^{1/3}(3p_a(B))^{2/3}
+      \le t+7(t/d)^{1/3} b\le b/4 .
+\]
+実際 $p_a(B)\le(1+\sqrt{26})(b/r)^{3/2}$ であり，
+$t/b\le1/16$ である．
+$b>d$ のときは $\mathcal P$ の各点で位数四以上消える一次独立な二切断をとる．
+条件数は $20t$ 以下なのでこれは可能である．二切断の共通零点の次数が $d$ だから，
+一方は $B$ 上で恒等的には消えず，所要の結論を得る．
+最後に $\mathcal P$ を吹き上げ，例外因子の和を $F$ とすれば
+$\pi^*H-4F$ は nef であり，$\pi^*H-3F$ は豊富である．
+小平消滅から $H^1(X,\II_{\mathcal P}(H))=0$ である．
+\end{proof}
+
+\subsection{小さい楕円曲線に沿う同時分離}
+次の主張は定理\ref{thm:jets}とは違い，法方向の高いジェットを要求しない．
+その代わり楕円曲線の次数の和を $d$ の定数倍まで許す．
+
+\begin{proposition}\label{prop:primitive-elliptic}
+$r\ge64A$ とし，$E_i$ は $HE_i\le3$，$\Om|_{E_i}$ が半安定な相異なる滑らかな
+楕円曲線とする．$\sum HE_i\le d/2^{31}$ ならば
+\[
+                 H^0(X,H)\longrightarrow\bigoplus_i H^0(E_i,H)
+\]
+は全射である．
+\end{proposition}
+\begin{proof}
+命題\ref{prop:sep}からこれらは交わらず，いずれかに会う別の整曲線 $B$ は
+$b=HB\ge7$ を満たす．その正規化 $f:\Sigma\to B$ で
+$\II_{E_i}\OO_\Sigma$ の定める有効因子の次数を $l_i$ とし，$l=\sum l_i$ とおく．
+$b<3l$ と仮定して矛盾を導く．
+
+\proofstep{交点の多い曲線を含む二つの因子}
+$m=2^{14}$ とする．各 $E_i$ の余法束は次数零で半安定である．
+定理\ref{thm:jets}の直後の系と同じ計算から，各 $E_i$ に沿い位数 $m$ 以上消える条件の数は
+全体で $m(m+1)\sum HE_i/2\le d/8$ である．
+従ってこの条件を満たす $|H|$ の相異なる二つの元をとれる．
+
+その一つの $B$ に沿う位数を $j$ とする．$j$ 階の最初の非零な微分を正規化上でみると，
+\[
+                           (m-j)l\le(1+32j)b
+\]
+である．実際，第\ref{sec:ell}節の証明と同様に，これは
+$f^*(\Sym^j\Om\otimes\OO_X(H))$ の非零切断で，
+$j<m$ なら各 $E_i$ に沿い少なくとも位数 $m-j$ で消える．
+$8H$ が非常に豊富なので $\Om(16H)$ は大域生成され，$c_1(\Om)=0$ から
+$\mu_{\max}(f^*\Om)\le32b$ である．
+以上より $j\ge(m-3)/97>168$ である．
+二つの元の交わりの $B$ における重複度は $169^2$ 以上である．
+これは一般の横断平面で二つの方程式の交点数が位数の積以上であることによる．
+よって $b\le d/169^2$ となる．
+
+\proofstep{算術種数との比較}
+$l_i>0$ のうち高々 $\lceil b/3\rceil$ 個で，その和が $b/3$ 以上のものを選べる．
+選んだ $E_i$ の和集合を $Z$，$Y=B\cup Z$ とする．$HY\le b+3\lceil b/3\rceil\le3b$ である．
+$\delta(B)=p_a(B)-g(\Sigma)$ とおけば
+\[
+        b/3\le \operatorname{length}(B\cap Z)+\delta(B)
+              = \gamma(Y)+1-g(\Sigma) .
+\]
+実際，$\OO_B$ から正規化の $\II_Z$ による商への写像の像の長さは
+$\operatorname{length}(B\cap Z)$ 以下，余核の長さは $\delta(B)$ 以下である．
+等号には $\chi(\OO_Z)=0$ を使った．系\ref{cor:frobenius-genus}より
+\[
+             b/3\le 1+\sqrt{26\cdot27}\,b\sqrt{b/d}\le1+27b/169 .
+\]
+これは $b\ge7$ に反する．従って $b\ge3l$ である．
+
+$E_i$ を吹き上げた射を $\pi:\widetilde X\to X$，例外因子の和を $F$ とすれば，
+$\pi^*H-3F$ は nef である．
+例外因子の内部では余法束の半安定性を使った．従って $\pi^*H-2F$ は豊富で，
+$K_{\widetilde X}=F$ を使って小平消滅から全射性を得る．
+\end{proof}
+
+\begin{corollary}\label{cor:primitive-support}
+$r\ge64A$，$t\le d/2^{32}$ とし，$H^0(X,H)$ の余次元 $t$ の部分空間をとる．
+その共通零点集合に入る被約曲線 $U$ に対して
+\begin{equation}\label{eq:primitive-support}
+                      HU\le 8t+3\cdot18\cdot16^4 C^3 .
+\end{equation}
+\end{corollary}
+\begin{proof}
+次数四以上の各整成分 $B_i$ について $\lfloor HB_i/4\rfloor$ の和は $t$ 以下である．
+超えればこの範囲で計 $t+1$ 個の点を選び，定理\ref{thm:primitive-interpolation}に反する．
+従ってこれらの次数の和は $7t$ 以下である．
+残る成分で命題\ref{prop:primitive-elliptic}の対象となるものの次数の和も $t$ 以下である．
+もし超えれば和が $t$ を初めて超えるところで止めて同命題を適用する．
+各曲線上での切断数は次数に等しく，矛盾となる．
+残りの成分の個数は定理\ref{thm:count}で抑えられる．
+\end{proof}

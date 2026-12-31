@@ -481,4 +481,52 @@ assert min((t-1)*(60-t) for t in (3,17)) == 114
 assert 96-6*(7+20//2) < -F(1,6)
 assert 96+4*(6-32) == -8
 
+# Seshadri constants and the number of conditions on primitive sections.
+for mul6 in range(2,500):
+    j6 = isqrt(mul6)
+    length6 = j6*mul6-comb(j6+2,3)
+    assert length6 >= 0 and 9*length6**2 >= mul6**3
+assert 36*26 < 10**3 and 4**3*12 < 10**3
+assert F(5,6)**3+F(12,6**3) < 1
+assert 26*8 < 15**2
+assert F(7,64)+F(36,256) == F(1,4)
+assert 9*(1+F(51,10))**2 <= 7**3 and F(51,10)**2 > 26
+assert F(1,16)+F(7,100) < F(1,4) and 100**3 < 2**20
+assert 20*6 < 2**20
+assert comb(2**14+1,2) <= 2**31//8
+assert (2**14-3) > 168*97 and 26*27 < 27**2
+assert F(1,7)+F(27,169) < F(1,3)
+assert 2**26 > 64*12*12800
+# The two-step filtration for a smooth divisor of class 2H.
+rank6,u6,m6,d6 = symbols("rank6 u6 m6 d6")
+ch26 = d6*(m6**2/(2*rank6)-u6)
+assert simplify(centered_chern(rank6,m6,ch26/d6,b5)[1]-b5
+                +m6**3/(6*rank6**2)-m6*u6/rank6) == 0
+assert F(1,8)+F(1,2*1000)+F(1,128) < F(9,64)
+assert 6*F(3,8)**3+F(1,96)+F(1,1000) < F(33,100) < F(1,3)-F(1,2**37)
+assert F(1,2)+F(1,1000) < F(9,10)
+assert F(4,2**36)+F(3*18*16**4*12800**3,2**78) < F(1,4096)
+assert F(26,2048) < F(1,64) and F(26,2**35) < F(1,128**2)
+assert 7+F(1,3*2**78)+F(11,4*2**17) < F(11,4)**2
+assert (F(11,4)+F(4,11))**2 < 10
+assert F(3,2)*(F(11,4)+F(4,11))*F(1,2**17)+F(1,2**36) < F(1,128)
+# Independent rounding on three components, including the off-diagonal terms.
+for coeff6 in ((1,1,2),(1,4,17),(4,4,4),(83,22,7)):
+    deg6 = (1,2,5)
+    alpha6 = F(sum(deg6),sum(x*y for x,y in zip(deg6,coeff6)))
+    vals6 = [alpha6*x for x in coeff6]
+    lows6 = [int(x) for x in vals6]
+    prob6 = [x-y for x,y in zip(vals6,lows6)]
+    def square6(xs6):
+        return -sum(2*(1+b)*x*x for b,x in zip(deg6,xs6))+2*(xs6[0]+xs6[2])*xs6[1]
+    average6 = F(0)
+    for flags6 in product((0,1),repeat=3):
+        xs6 = [a+b for a,b in zip(lows6,flags6)]
+        assert sum(b*x for b,x in zip(deg6,xs6)) <= 2*sum(deg6)
+        weight6 = F(1)
+        for bit6,pr6 in zip(flags6,prob6):
+            weight6 *= pr6 if bit6 else 1-pr6
+        average6 += weight6*square6(xs6)
+    assert average6 == square6(vals6)-sum(2*(1+b)*p*(1-p) for b,p in zip(deg6,prob6))
+
 print("Auxiliary equalities and finite checks passed.")
