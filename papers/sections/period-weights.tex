@@ -1,0 +1,359 @@
+% !TeX root = ../short-classes.tex
+\section{隣り合う階数での周期の差}\label{sec:period-weights}
+
+第\ref{sec:quotient}節冒頭の一般の変動を扱う．
+小さい整ベクトルが張る実空間を
+\[
+       E(s,e)=\langle v\in\Lambda_s:\ \|v\|\le e\rangle_\R
+\]
+とし，$q_k=\max(0,g-1-2k)$ とおく．
+\begin{theorem}\label{thm:dichotomy}
+$g\ge2$ と $\tau>0$ に対し，一様な $e=e(g,\tau)>0$ があり，
+ある点 $s$ で $E=E(s,e)$ は次のいずれかを満たす．
+\begin{enumerate}
+ \item $\dim_\R E\le1$ で，$0\ne v\in E$ に対し $\|v^{21}\|<\tau\|v\|$．
+ \item $k=\dim_\R E\ge1$ は $q_k(q_k+1)/2\ge k$ を満たし，
+ $0\ne v\in E$ に対し $\|v^{30}\|<\tau\|v\|$．
+\end{enumerate}
+\end{theorem}
+
+一つの点で空間全体について同じ方の結論となる．
+例えば $g\le6$ ならば第二の場合でも $k\le1$ なので $\lambda_2>e$ となる．
+$g=2,3$ では第二の場合はない．
+一般の $g$ でも，両方の成分の比が正の定数以上である短いベクトルを除ける．
+
+\begin{corollary}\label{cor:all-pairs}
+$g\ge2,\ \tau>0$ を固定すれば，ある点で \eqref{eq:pair} は
+$\epsilon=e(g,\tau)^2/4$ に対して成り立たない．
+従って系\ref{cor:chart-unconditional}の結論は，全ての $b_3\ge4$ で，
+下界が $b_3,C,v_*$ に依存することを許せば成立する．
+\end{corollary}
+\begin{proof}
+補題\ref{lem:pair}の最後で，定義から同時に
+$\tau\le\|w^{30}\|/\|w\|$ である．従って定理\ref{thm:dichotomy}を得れば，
+その点では \eqref{eq:pair} が成立しない．\eqref{eq:pair-chart} を使えば第二の主張を得る．
+\end{proof}
+
+以下で定理\ref{thm:dichotomy}を証明する．
+第\ref{sec:angle}節の方法では，極限で階数 $k$ の候補の Levi 形式が消える方向を
+$k-1$ 次元だけ得た．残る全ての階数が微小な正の重みをもつ場合が問題である．
+そこで，隣り合う二つの階数で最上段の射影の長さが異なれば，
+この差を対数余体積の補正に使う．小さい重みにおいて大きい方の階数の一階微分を相殺し，
+さらに一次元を得る．
+
+\subsection{周期の微分}
+第3節の $b=0$ で，候補の階数 $i$ に対し
+\[
+ W_i=I_\R,\quad F_i=f_I+c\,i(2g-i),\quad
+ U_i=\partial F_i,\quad L_i=\partial\bar\partial F_i,\quad
+ P_i=P_{W_i},\quad r_i=\|P_i\Omega\|^2
+\]
+とする．候補の存在する階数だけで使う記号である．
+$\omega$ に関する単位接ベクトル $\xi$ を固定し，引数 $\xi$ を略して
+$M_i=(1+L_i)^{1/2}$ と書く．実構造により $T_\xi^*$ は $T_\xi$ の共役なので，
+\eqref{eq:tp} と補題\ref{lem:levi}より
+\begin{equation}\label{eq:monotone-M}
+        |U_i|+\|T_\xi P_i\|_{\mathrm{HS}}+M_i\le C M_j\qquad(i\le j).
+\end{equation}
+この節で $C$ は $g$ だけに依存してよく，行ごとに変えて用いる．
+隣接する候補に対し $\beta_j=r_j-r_{j-1}\ge0$ とする．
+
+\begin{lemma}\label{lem:period-diff}
+$0<\delta<1/2$，$\beta_j\ge\delta$ とし，$\sigma_j=\frac12\log(\beta_j/\delta)$ とする．
+このとき
+\begin{equation}\label{eq:period-diff}
+  |\partial\sigma_j+U_j|\le C\delta^{-1}M_{j-1},\qquad
+  \partial\bar\partial\sigma_j\ge -L_j-C\delta^{-1}M_{j-1}M_j .
+\end{equation}
+\end{lemma}
+\begin{proof}
+この点で $W_{j-1}$ の実正規直交枠 $u_a$ を $w$ により $W_j$ の実正規直交枠に延ばし，
+それぞれ平坦に動かす．$w'=w-P_{j-1}w$ とし，$F^3$ の正則枠 $v$ を，
+点で $v=\Omega$，$\partial\log\|v\|=0$ として選ぶ．すると
+\[
+ \sigma_j=\log |Q(w',v)|-\log\|v\|-F_j+F_{j-1}+\mathrm{const}.
+\]
+実際，$\|w'\|$ は枠の体積の比であり，
+$|Q(w',v)|=\sqrt{\beta_j}\|w'\|\|v\|$ である．
+
+Gram 行列の係数 $\langle u_a,w\rangle$ は点で零である．一階微分は
+$O(M_{j-1})$，混合二階微分は $O(M_{j-1}M_j)$ である．
+実際，補題\ref{lem:levi}のノルムの微分を偏極すると，
+一階は $-2\langle T_\xi u_a,w\rangle$ とその共役で，混合二階は
+\[
+    2\langle T_\xi u_a,T_\xi w\rangle+
+    2\langle T_\xi^* u_a,T_\xi^* w\rangle
+\]
+である．$u_a$ の Gram 行列の逆行列の一階微分も $O(M_{j-1})$ であり，
+\eqref{eq:monotone-M}から $w'$ の平坦枠での一階と混合二階に同じ二つの評価を得る．
+$v$ は平坦枠で正則であり，一階微分の長さは一である．
+点で $|Q(w',v)|\ge\sqrt\delta$ なので，対数絶対値の一階は
+$O(\delta^{-1/2}M_{j-1})$，混合二階は $O(\delta^{-1}M_{j-1}M_j)$ となる．
+$-\log\|v\|$ の Levi 形式は $\omega/2$ であり，$L_{j-1}\ge0$ である．
+\end{proof}
+
+\subsection{最小値をとる重み}
+定理\ref{thm:dichotomy}が成り立たないと仮定し，$N\to\infty$ として
+\[
+     c=N^8,\qquad e=\exp(-2gc),\qquad B=N^4,\qquad A=N^2,\qquad
+     \delta=N^{-1/4}
+\]
+をとる．各 $N$ で，結論を満たす点のない変動を選ぶ．
+従って全点で $E(s,e)\ne0$ である．第\ref{sec:angle}節の冒頭と同様，
+全ての候補は $E(s,e)$ を実包に含み，零格子は候補でない．
+
+$p_i\ge0$，$\sum_{i=1}^g p_i=1$ とし，候補のない階数では $p_i=0$ とする．
+$0\le\chi\le1$ は $[0,1/4]$ で一，$[1/2,1]$ で零である固定した滑らかな関数とする．
+\[
+ H_D(a,b)=\frac{ab}{a+Db}\quad (D\ge1),\qquad H_D(0,0)=0,\qquad
+ \mathcal P(p)=\sum_i p_i^{3/2}-\sum_{i=2}^g H_1(p_{i-1},p_i).
+\]
+次の関数を使う．
+\begin{align}
+ G_0(s,p)&=\sum_i p_i F_i(s)+B\mathcal P(p),\nonumber\\
+ G_j(s,p)&=G_0(s,p)+w_j(p)\sigma_j(s),\qquad
+ w_j(p)=\chi\biggl(\sum_{i\ge j}p_i\biggr)H_A(p_{j-1},p_j)
+                 \quad(2\le j\le g).\label{eq:weight-obj}
+\end{align}
+$\sigma_j$ は $\beta_j<\delta$ では負のまま滑らかに延ばし，
+$\beta_j\le\delta/2$ で定数とする．$|\sigma_j|\le C\log N$ とできる．
+二階数のどちらかがなければ $G_j=G_0$ とする．最小値とその最大値を
+\[
+       m_j(s)=\min_p G_j(s,p),\qquad m(s)=\max_{j=0,2,\ldots,g}m_j(s)
+\]
+とおく．
+
+\proofstep{凸性と局所表示}
+$(a,b)\ne(0,0)$ で $H_D$ の偏微分は $Db^2/(a+Db)^2,\ a^2/(a+Db)^2$ で，いずれも一以下である．
+実方向 $h$ の二階微分は
+\begin{equation}\label{eq:perspective}
+       -H_D''[h,h]=\frac{2D(bh_a-ah_b)^2}{(a+Db)^3}
+                         \le D\,(-H_1''[h,h]).
+\end{equation}
+従って $\chi$ を微分する項が $C\|h\|^2$ で抑えられることと
+$A\log N=o(B)$ より，十分大きい $N$ で
+$G_j-\tfrac B2\mathcal P$ は凸である．各面の相対内部で確かめ，連続性を使えばよい．
+従って最小点は一意である．$\sum p_i F_i$ 以外の項は一様に $CB$-Lipschitz だから，
+$F_i$ がその最小値より $2CB$ 以上大きければ，$p_i$ を最小の添字に移すことで
+最小点での $p_i=0$ が分かる（必要なら $C$ を大きくする）．
+$2CB<c/4$ なので，候補が出入りする点の近傍でも，局所有限性から
+中心での候補だけに固定して全ての $m_j$ を計算できる．
+従って $m$ は連続で，$\min_i F_i\le0$ より上に有界である．
+
+\proofstep{最大点での枝}
+第\ref{sec:angle}節の $\psi/(clm)$ と同じく，境界と零点で $-\infty$ に行き，
+それ以外で Levi 形式 $-\omega/c$ をもつ関数 $\varphi$ をとる．
+$m+\varphi$ の内部最大点をとり，$m=m_0$ なら添字 $0$ を，
+$m>m_0$ なら $m=m_j$ となる一つの $j$ を選ぶ．
+選んだ $G$ の最小点を $p$ とする．後者の場合は
+\begin{equation}\label{eq:active-pair}
+      \beta_j>\delta,\qquad \sum_{i\ge j}p_i<1/2
+\end{equation}
+である．実際 $\sigma_j>0$ は明らかで，$\chi$ が零ならその微分も零だから，
+$p$ から単体内の任意の点への $G_0$ の片側微分は $G_j$ と同じく非負である．
+凸性より $p$ は $G_0$ の最小点にもなり $m=m_0$ となってしまう．
+なお，$p_{j-1},p_j$ のいずれかが零になる可能性は残しておく．
+
+\subsection{最小点が面にある場合の二階評価}
+最大点を $s_0$ とする．$J=\{i:p_i>0\}$ とし，$p$ を相対内部に含む面の実接空間を
+\[
+         \mathcal H=\{h\in\R^g:\ h_i=0\ (i\notin J),\ \sum h_i=0\}
+\]
+とする．この面に制限して
+$\mathcal D(h)=G_{pp}(s_0,p)[h,h]$ とおく．\eqref{eq:perspective} より
+\begin{equation}\label{eq:face-metric}
+ \mathcal D(h)\ge\frac B4
+  \biggl(\|h\|^2+
+   \sum_{i-1,i\in J}\frac{(p_i h_{i-1}-p_{i-1}h_i)^2}
+                             {(p_i+p_{i-1})^3}\biggr).
+\end{equation}
+$\xi$ を単位接ベクトルとして
+$\mathcal L_\xi(h)=\partial_\xi(G_p[h])(s_0,p)$ とする．
+
+\begin{lemma}\label{lem:face-max}
+上の記号で
+\begin{equation}\label{eq:face-max}
+      \partial_\xi\partial_{\bar\xi}G(s_0,p)
+           \le c^{-1}+2\sup_{\mathcal D(h)\le1}|\mathcal L_\xi(h)|^2 .
+\end{equation}
+左辺では $p$ を固定している．
+\end{lemma}
+\begin{proof}
+$s_0$ を通る正則円板 $s(t)$ の接ベクトルを $\xi$ とし，$G(s(t),\cdot)$ の最小点を
+$p+\Delta$ とする．$G(s_0,\cdot)-\tfrac B2\sum p_i^{3/2}$ は凸だから
+\[
+ G(s_0,p+\Delta)-G(s_0,p)
+       \ge c_0 B\Big(\|\Delta\|^2+\sum_{i\notin J}\Delta_i^{3/2}\Big)
+\]
+とできる．実際，最小点からの片側微分は非負であり，
+$x^{3/2}$ からその接線を引いた差に適用すればよい．
+$G(s(t),\cdot)-G(s_0,\cdot)$ は $O(|t|)$-Lipschitz なので
+$\Delta=O(|t|)$，$i\notin J$ では $\Delta_i=O(|t|^{4/3})$ を得る．
+ここでは $N,s_0$ を固定している．
+
+$\Delta$ を $o(|t|)$ だけ動かして $h\in\mathcal H$ とする．
+$G(s_0,p+\Delta)$ を展開すると
+\[
+ G(s_0,p+\Delta)\ge G(s_0,p)+\tfrac12\mathcal D(h)+o(|t|^2).
+\]
+この式では，全ての片側一次項の和を非負として落とした．
+実際，$H_D$ は両引数が零となる場所を除き滑らかで，両方が零なら
+増分の正の一次同次関数である．その場合に $\chi$ の変化を掛けた誤差も
+$O(|t|)\,o(|t|)$ である．零からの $\Delta_i^{3/2}$ は非負である．
+同様に $G(s(t),\cdot)-G(s_0,\cdot)$ の $p$ から $p+\Delta$ への増分は
+$2\operatorname{Re}(t\mathcal L_\xi(h))+o(|t|^2)$ である．従って平方完成により
+\[
+  G(s(t),p+\Delta)\ge G(s(t),p)
+     -2|t|^2\sup_{\mathcal D(h)\le1}|\mathcal L_\xi(h)|^2+o(|t|^2).
+\]
+左辺と $\varphi(s(t))$ の和は $t=0$ で最大になる．円周平均をとると主張を得る．
+\end{proof}
+
+\proofstep{重みの線型条件を接方向の条件に移す}
+$\mathcal H$ の中で高々 $l$ 個の実線型条件を課した空間を $\mathcal H'$ とする．
+$\mathcal D$ に関する直交補の基底で $\mathcal L_\xi$ が零となるように
+$\xi$ を選べば，複素余次元は高々 $l$ である．このとき
+\eqref{eq:face-max} の上限は $\mathcal H'$ の中だけで計算できる．
+
+\subsection{一つの階数に集中する重み}
+添字 $0$ の場合，あるいは $j-1,j$ がともには $J$ に入らない場合，
+面上では $G=G_0$ であり，以下の $w$ とその面に沿った微分を零とする．
+それ以外では
+\[
+    a=p_{j-1},\qquad b=p_j,\qquad z=H_A(a,b),\qquad w=w_j(p),
+    \qquad x=b-w
+\]
+とおく．
+$x_i=p_i$ とし，補正のある場合だけ $x_j=x$ と変更する．
+各単位方向で $P=\sum_{i\in J}x_i L_i$ とおく．次の二式を使う．
+\begin{align}
+   P&\le o(1)(1+P)+2\sup_{\mathcal D(h)\le1}|\mathcal L_\xi(h)|^2,
+      \label{eq:P-max}\\
+   \mathcal L_\xi(h)&=\sum h_i U_i + dw[h]\,\partial_\xi\sigma_j .
+      \label{eq:gradient-h}
+\end{align}
+後者は最後の項を落とす場合も含める．前者は \eqref{eq:face-max} と
+\eqref{eq:period-diff} から従う．実際
+\[
+   0\le w\le z\le1/A,\qquad
+   z^2\le a(b-z)/A\le ax/A,\qquad
+   \delta^{-1}w M_{j-1}M_j\le C\delta^{-1}A^{-1/2}(1+P).
+\]
+ここで $x_i\ge0$，$\sum x_i\le1$ である．
+
+部分列をとり，枝の添字と $J$ を固定し，$p$ が収束するとする．
+$p_i$ が正の極限をもつ最小の添字を $k$ とする．極限で正の重みをもつ全ての $i$ で
+$x_i$ も同じ極限をもつ．
+$\mathcal H'$ を，$i>k$ で $p_i\to0$ となる $i\in J$ に対し
+$h_i=0$ として定める．このとき $\mathcal D(h)\le1$ の下で
+\begin{equation}\label{eq:base-grad}
+   |\mathcal L_\xi(h)|\le C'\delta^{-1} B^{-1/2}(1+P)^{1/2}.
+\end{equation}
+ここで $C'$ は正の極限重みの下界にも依存してよい．
+実際 \eqref{eq:face-metric} により $\|h\|\le2/\sqrt B$ で，
+$h_i\ne0$ の項には \eqref{eq:monotone-M} を使える．
+補正があり $j\le k$ または $p_j$ の極限が正なら，
+$|dw[h]|\le C/\sqrt B$ と \eqref{eq:period-diff} によりよい．
+$j>k$ で $p_j\to0$ ならば $h_j=0$ である．
+$h_{j-1}\ne0$ となり得るのは $a$ が正の極限をもつ場合だけなので，
+\[
+    \partial_a z=\frac{b-z}{a+Ab},\qquad
+    |dw[h]|\le C'(x+z)/\sqrt B\le C''\sqrt{x/B}
+\]
+となる．再び \eqref{eq:period-diff} と \eqref{eq:monotone-M} を使えばよい．
+
+従って，少なくとも $k-1$ 次元の接部分空間上の単位ベクトルについて
+\eqref{eq:P-max} より一様に $P\to0$，特に $L_k\to0$ となる．
+さらに次の条件のいずれかがあれば，課す条件は高々 $g-k-1$ 個となり，
+\emph{少なくとも $k$ 次元}で同じ結論が成り立つ．
+\begin{enumerate}
+ \item $k$ より大きい階数で $J$ に属さないものがある．
+ \item $k$ より大きい階数で $p_i$ の極限が正のものがある．
+\end{enumerate}
+
+\subsection{全ての上の階数に微小な重みがある場合}
+残るのは $p_k\to1$，$\{k,\ldots,g\}\subset J$ の場合である．
+まず補正のある枝 $m>m_0$ を考える．\eqref{eq:active-pair} から $j>k$，
+よって $\chi=1$ が十分先で成り立ち，$w=z$ である．このときも
+$g-k$ 個の線型条件を一つ減らせることを示す．
+
+\proofstep{$b\le a$ の場合}
+$j$ についての条件 $h_j=0$ を外し，他の $i>k$ では $h_i=0$ とする．
+$h_{j-1}$ は零または $j-1=k$ なので $|h_{j-1}|\le C\sqrt{a/B}$ である．
+\eqref{eq:face-metric} をこの対に使うと
+\[
+   |h_j-(b/a)h_{j-1}|\le C\sqrt{a/B},\qquad
+   |dz[h]|\le C\sqrt{a/B}.
+\]
+さらに $x=Ab^2/(a+Ab)$ だから
+\[
+   |dx[h]|\le \frac{x}{a+Ab}|h_{j-1}|+\frac{2x}{b}|h_j|
+            \le C\sqrt{Ax/B}.
+\]
+最後は $ax/b^2\le A$ による．\eqref{eq:gradient-h} の $j$ に関する部分を
+\[
+         dx[h]\,U_j+dz[h]\big(\partial_\xi\sigma_j+U_j\big)
+\]
+と書く．\eqref{eq:period-diff} により，この面の方向で
+\[
+       |\mathcal L_\xi(h)|\le C(\sqrt A+\delta^{-1}) B^{-1/2}(1+P)^{1/2}
+                                  =o(1)(1+P)^{1/2}
+\]
+となる．
+
+\proofstep{$b>a$ の場合}
+今度は十分先で $j-1>k$ である．条件 $h_{j-1}=0$ を外し，$h_j=0$ は保つ．
+\eqref{eq:face-metric} より $|h_{j-1}|\le C\sqrt{b/B}$ なので
+$|dz[h]|\le C\sqrt{b/B}$ である．$x\ge b/2$ かつ $M_{j-1}\le C M_j$ だから，
+\eqref{eq:base-grad} と同じ評価を得る．
+
+いずれも接方向に移して \eqref{eq:P-max} を使えば，$k$ 次元で $L_k\to0$ となる．
+
+\proofstep{補正のない枝}
+$m=m_0$ で，上のように $p_k\to1$ とする．
+任意の $j>k$ に対し $\beta_j\le\delta$ が十分先で成り立つ．
+実際，$\beta_j>\delta$ ならば $G_j\ge G_0$ かつ $G_0$ の一意な最小点 $p$ で
+$p_{j-1}p_j>0$，$\chi=1$ より真に大きい．単体のコンパクト性から
+$m_j>m_0$ となり矛盾する．
+$W_g$ は最大等方空間なので，その複素化から $V_+$ への射影が
+長さを $1/\sqrt2$ 倍する全単射である．従って $r_g=1/2$ であり，
+$r_k\to1/2$ となる．
+
+以上で次を得た．$L_k\to0$ となる部分空間の次元は常に $k-1$ 以上で，
+$k$ 次元を得なかった場合には $r_k\to1/2$ である．
+
+\subsection{極限の空間}
+第\ref{sec:angle}節のように枠を選んで，$W_k$ の極限を $W$ とする．
+$E(s_0,e)\subset W_k$ である．
+
+\proofstep{$W$ の $30$ 射影が非零の場合}
+\eqref{eq:limits} 以下の議論により，$L_k\to0$ となる接部分空間の次元は
+$k-1$ 以下で，その等号から $k\le2$ である．
+従って $\|P_W\Omega\|^2=1/2$ でなければならない．
+$W_\C\to V_+$ が長さを $1/\sqrt2$ 倍することから，
+その像は $\Omega$ を含む．従って $W_\C$ に $12$ 成分が零の非零元があり，
+共役をとると $21$ 射影は単射ではない．
+$k=2$ では第\ref{sec:angle}節末の $y,\bar y$ の議論で単射となったから，
+$k=1$ である．$W$ の $21$ 成分は零で，十分先で定理の第一の結論を得る．
+
+\proofstep{$W$ の $30$ 射影が零の場合}
+今度は $k$ 次元の接部分空間 $K_N$ で $L_k\to0$ である．
+$W_{k,\C}$ の $21$ 射影の像を $D_N$ とする．
+\eqref{eq:ker0} より $K_N,D_N$ の極限は直交し，ともに次元 $k$ である．
+$Z_N=(K_N+D_N)^\perp$ の次元は $q_k=g-1-2k$ となる．
+もし $q_k(q_k+1)/2<k$ ならば，$D_N$ の中の単位ベクトル $\xi$ で
+$Y(\xi,Z_N,Z_N)=0$ とできる．第\ref{sec:angle}節の \eqref{eq:yuk} と対称性により
+$\|Y_\xi\|_{\mathrm{HS}}\le C'M_k$ である．従ってこの方向では全ての $M_i$ が
+$C''M_k$ 以下となり，\eqref{eq:gradient-h} と \eqref{eq:period-diff} から
+線型条件を課さずに \eqref{eq:base-grad} が従う．
+\eqref{eq:P-max} より $L_k(\xi)\to0$ となり，$\xi$ の極限が
+$D_N$ の極限と直交することになって矛盾する．
+従って $q_k(q_k+1)/2\ge k$ である．この条件は $k$ を小さくしても保たれるので，
+十分先で $E(s_0,e)$ は定理の第二の結論を満たす．
+以上の矛盾で定理\ref{thm:dichotomy}の証明を終わる．
+
+系\ref{cor:all-pairs}によって，\eqref{eq:pair} の排除には第\ref{sec:quotient}節の
+有限モノドロミーでの分岐評価が不要となった．
+一方，短い類が一本で周期の面積を使えない場合，その方向を
+二通りに制限するだけでは長さの下界を得られない．
+特に，直径が発散すれば必ず系\ref{cor:all-pairs}で扱える積領域が生じるとは示していない．

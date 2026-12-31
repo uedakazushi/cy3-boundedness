@@ -1,4 +1,4 @@
-"""Check auxiliary identities in both manuscripts. Python 3.10+ and SymPy."""
+"""Check auxiliary identities for the main, Hodge locus and short class manuscripts. Python 3.10+ and SymPy."""
 from fractions import Fraction as F
 from itertools import combinations, product
 from math import ceil, comb, gcd, isqrt
@@ -581,5 +581,22 @@ for k8 in (1,2):
     assert F(64,3*k8)/D08 == (F(256,361) if k8 == 1 else F(64,243))
     w8 = w08+4/(3*k8*d8)
     assert simplify(4*ratio4(w8)-D08-64/(3*k8*d8) - (1/w8-1/w08)) == 0
+
+# Period weights for neighbouring sublattices in the maximum principle.
+a9,b9,A9 = symbols("a9 b9 A9",positive=True)
+u9,v9 = symbols("u9 v9")
+def directional9(expr):
+    return u9*diff(expr,a9)+v9*diff(expr,b9)
+z9 = a9*b9/(a9+A9*b9)
+x9 = b9-z9
+assert simplify(directional9(directional9(z9))
+                +2*A9*(b9*u9-a9*v9)**2/(a9+A9*b9)**3) == 0
+assert simplify(diff(z9,a9)-x9/(a9+A9*b9)) == 0
+assert simplify(diff(z9,b9)-a9**2/(a9+A9*b9)**2) == 0
+assert simplify(a9*x9/A9-z9**2-a9*A9*b9**3/(a9+A9*b9)**2) == 0
+assert simplify(2*x9/b9-diff(x9,b9)-A9**2*b9**2/(a9+A9*b9)**2) == 0
+def ranks9(g9):
+    return [k9 for k9 in range(1,g9+1) if comb(max(0,g9-1-2*k9)+1,2) >= k9]
+assert [ranks9(g9) for g9 in range(2,8)] == [[],[],[1],[1],[1],[1,2]]
 
 print("Auxiliary equalities and finite checks passed.")

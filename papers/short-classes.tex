@@ -27,7 +27,7 @@
 \widowpenalty=6000
 \title{Calabi--Yau 三次元多様体の変形と\\短い整三次類をもつ部分の体積}
 \author{}
-\date{2026年12月31日\quad v1.2}
+\date{2026年12月31日\quad v1.3}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -39,8 +39,9 @@ $\epsilon^{1/18}$ と次元および第三 Betti 数で決まる係数を掛け�
 大きい重みにおける全積分を小さい重みでの一つの積分で抑える．
 さらに Picard 数一の場合，実二次元の球上でトーラスの各方向がつぶれる積領域があれば，
 そこで独立な二つの整三次類を作ってノルムの積を評価する．
-第三 Betti 数が四または六なら，変形を選んで，一定以上の体積のそのような領域での
-全ファイバー方向の崩壊を一様に排除できる．
+第三 Betti 数を固定すると，複素構造の変形を選んで，一定以上の体積のそのような領域での
+全ファイバー方向の崩壊を一様に排除できる．このために，隣り合う階数の部分格子での
+周期の差を使い，短い整ベクトルが張る空間の方向を制限する．
 \end{abstract}
 
 \section{主定理}
@@ -118,6 +119,10 @@ $H^{3,0}\oplus H^{0,3}$ に近い点の存在を積分比によらず示す．
 第7節で得た二つの類の周期が張る面積と合わせることで，系\ref{cor:chart-unconditional}を得る．
 第9節は二つの整三次類の余体積と周期の面積の比を境界の低次元の変動に移し，
 より高次元の基底で，有限モノドロミーの場合の分岐への帰着を与える．
+第10節では二つの階数での周期の差によって最大値原理で使う関数を補正する．
+全ての $g\ge2$ で，短い整ベクトルが張る実空間全体が $H^{3,0}\oplus H^{0,3}$ と
+$H^{2,1}\oplus H^{1,2}$ のどちらか一方に近い点を得る（定理\ref{thm:dichotomy}）．
+これにより二つの類を使う崩壊の排除では境界の分岐への仮定が不要になる．
 
 \section{余体積の微分}
 $\nabla=D+\theta+\theta^*$ は平坦接続の Hodge 分解で，$D$ は型を保つ計量接続である．
@@ -492,6 +497,7 @@ $H^1(\OO_X)=H^2(\OO_X)=0$ から偏極が延長する．切断は小平消滅に
 \input{sections/collapse}
 \input{sections/angles}
 \input{sections/quotient}
+\input{sections/period-weights}
 \begin{thebibliography}{99}
 \bibitem{BC}
 Y.~Brunebarbe and B.~Cadorel,
