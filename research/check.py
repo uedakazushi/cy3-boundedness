@@ -688,4 +688,17 @@ assert exterior_product(phi11,rho11) == {(2,3,4,5,6):2*co11**2+2*si11**2}
 assert exterior_sum(exterior_product({(2,):1},rho11),
                     exterior_product({(1,):1},contraction(1,phi11))) == phi11
 
+# The partial trace and the exponential integral in Section 18.
+p12 = F(499,1000)
+assert (1+p12)/(12*p12) < F(51,100)**2
+upper12 = F(289,1000)
+assert upper12**2 > F(1,12)
+assert (F(17,50)-upper12)**2 > (F(1,2)-p12)/p12
+assert (F(1,12)+F(17,50)**2)/F(49,100) < F(1,2)
+assert 2*p12*(1-upper12)**2 > F(1,2)
+assert 5+F(80,9)*6 < 59
+# exp(x) <= 1/(1-x) on [0,1), rho <= 1/20.
+assert F(59,64)/(1-F(1,64*20)) < F(15,16)
+assert F(1,64)/4 == F(1,256)
+
 print("Auxiliary equalities and finite checks passed.")

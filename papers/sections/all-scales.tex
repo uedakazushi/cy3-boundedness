@@ -1,0 +1,531 @@
+% !TeX root = ../short-classes.tex
+\section{全ての短い長さでの周期の評価}\label{sec:all-scales}
+
+第\ref{sec:period-weights}節では成分の比の上界を一つ指定し，
+その上界に依存する長さ以下の整ベクトルを調べた．
+ここでは一つの点で長さの全ての小さい範囲を同時に扱い，成分の比を
+長さの正の冪で評価する．前二節の崩壊への応用では，領域の体積下界と
+計量の比較定数を指定する前に変形を選べるようになる．
+
+\begin{theorem}\label{thm:all-scales}
+第\ref{sec:quotient}節の変動で $g\ge2$ とする．
+$a=1/128$ とする．$g$ だけで決まる $c>0$，$C<\infty$ があり，任意の $0<r\le1$ に対して
+$\lambda_1(s)\ge c\Lambda_*$ となる点 $s$ で，次のいずれかが成り立つ．
+\begin{enumerate}
+  \item 全ての $0<b\le cr$ に対し，
+  \begin{equation}\label{eq:power-small}
+      \|P_{E(s,b)}\Omega\|\ \le\ C (b/r)^a .
+  \end{equation}
+  \item 最短ベクトル $v$ は符号を除いて一意で，
+  \begin{equation}\label{eq:power-large}
+     cr\le\lambda_2\le\lambda_g\le Cr,\qquad
+     \frac{\|v^{21}\|}{\|v\|}\le C(\lambda_1/r)^a,\qquad
+     \eta\ge c(r/\lambda_1)^{2a}\omega .
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{cor:area-power}
+同じ点で全ての $u,v\in\Lambda$ に対して
+\begin{equation}\label{eq:area-power}
+       a_\Omega(u,v)\ \le\ C_g\|u\wedge v\|
+                          \left(\frac{\|u\wedge v\|}{r^2}\right)^{a/2}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+$\mu=\|u\wedge v\|$ とする．$\mu=0$ は自明であり，
+$a_\Omega(u,v)\le\mu$ なので $\mu/r^2$ が十分小さい場合を扱えばよい．
+$|Q(u,v)|\le\mu<1$ より $Q(u,v)=0$ である．
+補題\ref{lem:pair}の証明のように，$\Z u+\Z v$ の最短ベクトル $w$ は
+$\|w\|\le2\sqrt\mu$ で
+\[
+      a_\Omega(u,v)/\mu\le
+             \min\{\|w^{30}\|,\|w^{21}\|\}/\|w\| .
+\]
+第一の場合は \eqref{eq:power-small} を使う．第二の場合は
+$\|w\|<cr\le\lambda_2$ だから $w$ は最短直線に入り，
+\eqref{eq:power-large} を使えばよい．
+\end{proof}
+
+\subsection{部分空間上の跡で測る損失}
+接空間は $\theta_\xi\Omega$ で $H^{2,1}$ と同一視し，
+複素部分空間 $K$ での $\omega$ に関する跡を $\tr_K$ と書く．
+$W$ は実等方部分空間，$k=\dim W$，$p(W)=\|P_W\Omega\|^2$ とする．
+
+\begin{lemma}\label{lem:partial-trace}
+次のいずれかが成り立つならば $p(W)\le 6\tr_K L_W$ である．
+\begin{enumerate}
+  \item $\dim K\ge k$．
+  \item $k\ge2$，$\dim K\ge k-1$，$p(W)\ge499/1000$．
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+$p=p(W)>0$ とする．
+まず $p\le1/8$ のとき，任意の単位ベクトル $\xi$ で
+$L_W(\xi)\ge c p$ を示す．
+$W_\C\to H^{2,1}$ の像を $D$ とおく．
+$V_-$ への射影は長さを $1/\sqrt2$ 倍し，$03$ 射影のノルムは
+$\sqrt p$ だから，$21$ 射影の各特異値は $\sqrt{1/2-p}$ 以上である．
+従って $U=(P_W)_{21,21}$ は $D$ 上で $(1/2-p)\,\mathrm{id}$ 以上である．
+補題\ref{lem:trace}の $21,30$ 成分により
+\[
+     L_W(\xi)\ge\|(p-U)\xi\|^2\ge (1/2-2p)^2\|P_D\xi\|^2 .
+\]
+また $W_\C$ で $30$ 成分の長さが $\sqrt p$ の単位元を $w$ とすると，
+$(T_\xi w)^{21}$ は $\xi$ の絶対値 $\sqrt p$ の定数倍である．
+従って $L_W(\xi)\ge p\|(1-P_D)\xi\|^2$ でもある．
+
+以上の二つの下界から $p\le1/8$ なら $L_W(\xi)\ge p/3$ を得る．
+
+以後 $p\ge1/8$ とし，$P=P_W$，$w=P\Omega/\sqrt p$ とおく．
+$\tr_K L_W<p/6$ と仮定すると，$K$ の全ての単位方向で
+\[
+    \|(1-P)T_\xi P\|_{\mathrm{HS}}^2=L_W(\xi)/2<p/12
+\]
+である．実構造から二つの項の二乗ノルムが等しいことを用いた．
+$Z=W_\C\cap\ker(\mathrm{pr}_{30})$ とすると，$Z$ は $W_\C$ 内の $w$ の直交補である．
+$T_\xi$ の $30$ 行が零なので $P T_\xi P$ の $w$ 方向の成分は作用素ノルムで
+$1/\sqrt{12}$ 未満である．
+第一の場合には $Z$ の $21$ 射影に直交する単位元 $\xi\in K$ がある．
+$T_\xi w$ の $21$ 成分は $\sqrt p\,\xi$ であり，$P T_\xi w$ の
+$w$ 成分だけがこれと内積をもち得る．従って
+\[
+      \sqrt p\le\sqrt{p/12}+\frac1{\sqrt{24}}
+              \le (1+2)\sqrt{p/12}
+\]
+となり矛盾する．
+
+第二の場合は $T_\xi^*=\overline{T_\xi}$ より
+$\|P T_\xi\bar w\|<1/\sqrt{12}$ でもある．
+$T_\xi\bar w$ の $21$ 成分の長さを比較すると
+\[
+        p|\langle w,\bar w\rangle|^2
+              \le\|T_\xi\bar w\|^2<(1+p)/12 .
+\]
+従って $|\langle w,\bar w\rangle|<51/100$ で，二元は独立である．
+複素線型に高々 $k-2$ 条件を課し，$y=P T_\xi w$ が
+$w,\bar w$ の複素線型結合となる単位元 $\xi\in K$ を選ぶ．
+$T_\xi w$ の $03$ 成分の長さは $\|w^{12}\|=\sqrt{1/2-p}$ 以下であるから
+\[
+     |\langle y,w\rangle|<1/\sqrt{12},\qquad
+     |\langle y,\bar w\rangle|\le
+         1/\sqrt{12}+\sqrt{(1/2-p)/p}<17/50 .
+\]
+二元の Gram 行列の最小固有値は $49/100$ より大きい．よって
+$\|y\|^2\le(1/12+(17/50)^2)/(49/100)<1/2$ である．
+一方，$\|y^{21}\|\ge\sqrt p-\sqrt{p/12}$ で，等方性から
+$\|y\|^2\ge2\|y^{21}\|^2\ge2p(1-1/\sqrt{12})^2>1/2$ となり矛盾する．
+\end{proof}
+
+\proofstep{後の時刻の関数}
+$D_0>0$ は後で定める．第\ref{sec:scales}節の全ての半径を
+$e^{-D_0}r$ とし，$\rho=1/(10g)$ として作る滑らかな最小値を $\mathfrak F_t$ とする．
+すなわち各段の重みは $b_i(t)=t+D_0-\log r$ である．
+$A_\xi(t),D_\xi(t)$ は \eqref{eq:chain} の各方向での二項，
+$A_K(t),D_K(t)$ はその $K$ 上の跡とする．小さい $\gamma>0$ に対し
+\[
+     M=\int_0^\infty e^{\gamma t}\mathfrak F_t\,dt,\qquad
+     S_K=\int_0^\infty e^{\gamma t}A_K(t)\,dt
+\]
+とおく．両積分とも局所的には有限区間でよい．実際，外冪格子の離散性により
+十分先では零格子しか候補にならず，雑音の平均は零である．従って $M$ は滑らかである．
+
+\begin{lemma}\label{lem:exponential-loss}
+全時刻の全候補が実等方空間 $W_0$ に含まれ，
+$K$ が $W_0$ に対して補題\ref{lem:partial-trace}のいずれかの条件を満たすとする．
+$\gamma=1/64$ に対して
+\begin{equation}\label{eq:exponential-loss}
+       \tr_K\partial\bar\partial M
+                \ge \tfrac1{16} S_K-2\int_0^\infty D_K(t)\,dt .
+\end{equation}
+\end{lemma}
+\begin{proof}
+時刻 $s$ の任意の候補の実包 $W$ に対し，$W=W_0$ でなければ
+$\dim W\le\dim K$ だから，常に $p(W)\le6\tr_K L_W$ である．
+補題\ref{lem:loss}の二番目の評価を $K$ 上の跡で行う．
+実際，補題\ref{lem:subspace}の二項の評価を $K$ の正規直交基底に限り，
+$(x+y)^2\le10x^2+(10/9)y^2$ を用いると，
+$|\partial f_U|_K^2\le(\dim U) B_W(P_U)$ を与える非負線型汎関数として
+\[
+    B_W(P)=10\sum_\nu\tr(P T_\nu^*(1-P_W)T_\nu)
+                            +\tfrac{80}{9}\langle P\Omega,\Omega\rangle
+\]
+を使える．従って $B_W(P_W)\le5\tr_K L_W+(80/9)p(W)\le59\tr_K L_W$ であり，
+候補の確率で平均すれば
+\[
+         \int_{s+\rho}^\infty D_K(t)\,dt\le59 A_K(s).
+\]
+積分順序を変えると
+\[
+ \int_0^\infty e^{\gamma t}D_K(t)\,dt
+ \le e^{\gamma\rho}\int_0^\infty D_K(t)\,dt+
+       \gamma e^{\gamma\rho}\int_0^\infty e^{\gamma s}
+                       \int_{s+\rho}^\infty D_K(t)\,dt\,ds .
+\]
+従って $e^{\gamma\rho}\le2$，$59\gamma e^{\gamma\rho}\le15/16$ なので
+\eqref{eq:chain} より結論が従う．
+\end{proof}
+
+\subsection{最短直線からの距離を使う補正}
+$\gamma$ を補題\ref{lem:exponential-loss}のように固定する．
+第\ref{sec:prescribed}節と同じ初期候補を，半径を全て $r$ として選ぶ．
+すなわち $N$ を大きい定数として
+\[
+  \begin{gathered}
+    \rho_0=N^8,\quad B=N^4,\quad A=N^2,\quad
+    \delta=N^{-1/4},\quad D_0=3g\rho_0,\\
+    F_i=f_I+\rho_0 i(2g-i)-i\log r\qquad(i\le g)
+  \end{gathered}
+\]
+とする．$F_i$ の添字は初期の階数を表す．初期候補は一つの旗であり，全時刻の候補はどの初期候補にも入る．
+これは第\ref{sec:prescribed}節の初めの包含関係による．
+以下まず $\Lambda_*/r$ が十分小さいとし，全点で全ての初期候補が最短直線を含み，
+零格子は初期候補でないとする．
+
+第\ref{sec:period-weights}節の $U_i,L_i,P_i,r_i,M_i,\beta_j$ の記号を
+初期候補に使う．特にこの節での $r_i$ は $\|P_i\Omega\|^2$ である．
+階数一の初期候補があれば，その生成元は最短ベクトルで
+$\lambda=\lambda_1=\exp(f_{I_1})$ である．このとき
+\begin{equation}\label{eq:relative-gap}
+   t_1=\tfrac12-r_1,\qquad
+   z_0=(e^{D_0}\lambda/r)^\gamma,\qquad
+   T=t_1+\frac{z_0}{1+z_0}
+\end{equation}
+とおく．$\beta_j\le t_1$ である．
+階数 $1,j-1,j$ の候補がある場合に，絶対的な量 $\delta$ に加え，
+相対的な量 $\delta T$ も周期の差と比較する．
+
+\begin{lemma}\label{lem:relative-gap}
+$\beta_j\ge\delta T$ とし，$\sigma=\frac12\log(\beta_j/(\delta T))$，
+$B_1=M_1/\sqrt T$ とする．
+各単位方向で，$C_g$ を $N$ によらない定数として
+\begin{align*}
+       |\partial\sigma+U_j|&\le C_g\delta^{-1}(M_{j-1}+B_1),\\
+       \partial\bar\partial\sigma&\ge
+          -L_j-C_g\delta^{-1}\big((M_{j-1}+B_1)M_j+B_1^2\big).
+\end{align*}
+\end{lemma}
+\begin{proof}
+まず $|\partial t_1|\le C_g\sqrt{t_1} M_1$，
+$|\partial\bar\partial t_1|\le C_g M_1^2$ である．
+実際，平坦な生成元を長さで割った $u_1$ に対し
+$t_1=\|u_1^{21}\|^2$ である．型を保つ接続での $u_1$ の微分は
+\eqref{eq:tp} と補題\ref{lem:levi}により $O(M_1)$ となる．
+二階は，平坦な生成元と $F^3$ の正則枠の交叉の絶対値の二乗を
+両方の二乗長で割った $r_1$ の式を微分すればよい．
+その際，正則枠は計算点で $\Omega$ に等しく，計量接続の一階が零となるようにとる．
+従って \eqref{eq:relative-gap} と $\partial\log z_0=\gamma U_1$ から
+\[
+        |\partial\log T|\le C_g B_1,\qquad
+        |\partial\bar\partial\log T|\le C_g B_1^2 .
+\]
+
+次に補題\ref{lem:period-diff}のように，計算点で実正規直交な平坦枠
+$u_1,\ldots,u_{j-1},w$ を選ぶ．
+$w'=w-P_{j-1}w=w-\sum b_i u_i$，$v$ を上記の正則枠とする．
+$b_i$ はこの点で零である．一階と混合二階について
+\begin{align*}
+  |db_1|&\le C_g M_1,& |\partial\bar\partial b_1|&\le C_g M_1 M_j,\\
+  |db_i|&\le C_g M_{j-1},&|\partial\bar\partial b_i|&\le C_g M_{j-1}M_j
+                                                   \qquad(2\le i<j)
+\end{align*}
+を得る．実際，Gram 行列 $G$ と $w$ との内積の列 $b'$ で $b=G^{-1}b'$ である．
+補題\ref{lem:period-diff}の内積の微分公式で，第一行の一階は
+$T_\xi u_1$ または $T_\xi^*u_1$ を使って $O(M_1)$ となる．
+その行の混合二階も同じ因子を一つもつ．$b'=0$ なので逆行列の二階は寄与しない．
+
+$2\le i<j$ なら $|Q(u_i,v)|\le\sqrt{t_1}$ である．
+従って $Q(w',v)$ は，一階微分が $O(M_1+\sqrt{t_1}M_{j-1})$，
+混合二階微分が $O((M_1+\sqrt{t_1}M_{j-1})M_j)$ となる．
+絶対値は $\sqrt{\beta_j}\ge\sqrt{\delta T}$ なので，
+$\log|Q(w',v)|$ の微分を評価できる．
+残りの項は $-\log\|v\|-F_j+F_{j-1}-\frac12\log T$ と定数であり，
+\eqref{eq:monotone-M} を使えば結論を得る．
+\end{proof}
+
+\proofstep{初期の最小値の枝}
+第\ref{sec:period-weights}節の \eqref{eq:weight-obj} の枝を全て使い，さらに
+\[
+          G_j^*=G_0+\chi(1-p_1) H_A(p_{j-1},p_j)
+                            \,\frac12\log\frac{\beta_j}{\delta T}
+          \qquad (2\le j\le g)
+\]
+を加える．ここで $p_i$ は重みである．階数 $1,j-1,j$ がそろわないときは
+$G_0$ とし，対数は比が一未満で負のまま滑らかに延ばして
+比が $1/2$ 以下で定数とする．$\beta_j\le T$ なので，
+この項の対数部分も $O(\log N)$ である．
+各枝で重みについて最小値をとり，その最大値を $m$ とする．
+第\ref{sec:period-weights}節の凸性，局所表示，\eqref{eq:face-metric} と
+補題\ref{lem:face-max}の議論が成り立つ．実際，新しい枝でも
+$\chi$ の引数が重みの一次式であること，$p_1=0$ の近くでは補正が消えること，
+\eqref{eq:perspective} を使えばよい．
+$m=m_0$ のときは必ず $G_0$ を選ぶ．
+$m>m_0$ で $G_j^*$ を選んだときは，\eqref{eq:active-pair} の証明の通り
+$\beta_j>\delta T$ かつ $p_1>1/2$ である．
+
+\subsection{最大点での部分空間}
+
+$0<\epsilon\le1$ として，$s$ を
+\[
+                   10m+M+\epsilon\psi_0
+\]
+の最大点とする．$\psi_0$ は第\ref{sec:two-minima}節と同じ関数である．
+$N$ を固定すると $m$ は上に有界であり，$M\le0$ なので最大点が存在する．
+初期の選ばれた枝 $G$ と重みの最小点 $p$ について
+\[
+      J=\{i:p_i>0\},\qquad k=\min J,\qquad W_0=W_k
+\]
+とする．$W_i$ は初期候補の実包である．
+補正項の係数を $w$，その対数部分を $\sigma$ とする．
+第\ref{sec:period-weights}節と同様，$x_i=p_i$ として，
+補正があれば $x_j=p_j-w$ に変更する．
+各単位方向において
+\[
+       P_\xi=\sum_{i\in J}x_i L_i(\xi),\qquad
+       S_\xi=\int_0^\infty e^{\gamma t}A_\xi(t)\,dt
+\]
+とおき，跡を $P_K,S_K$ とする．
+
+\begin{lemma}\label{lem:all-face}
+$K$ が $W_0$ に対して補題\ref{lem:partial-trace}のいずれかの条件を満たすとする．
+$N$ が $g$ だけによる十分大きい定数以上であれば
+\begin{equation}\label{eq:all-face}
+   P_K+S_K\le C_g\left(1+\sum_{\xi}
+               \sup_{\mathcal D(h')\le1}|\mathcal L_\xi(h')|^2\right)
+\end{equation}
+となる．和は $K$ の正規直交基底についてとり，$\mathcal D,\mathcal L_\xi$ には
+\eqref{eq:face-metric} と \eqref{eq:gradient-h} を使う．定数は $N$ によらない．
+\end{lemma}
+\begin{proof}
+初めに相対的な補正 $G_j^*$ が選ばれた場合の
+$B_1$ の評価を確認する．この場合 $p_1>1/2$ なので
+\begin{equation}\label{eq:relative-absorb}
+          B_1^2\le C_g(1+P_\xi+S_\xi)
+\end{equation}
+となる．実際，$r_1\le1/4$ なら $T\ge1/4$ でよい．
+$r_1>1/4$ ならば補題\ref{lem:partial-trace}より
+全単位方向で $L_1(\xi)$ に一様な正の下界がある．
+一方，時刻 $t$ の候補は全て $W_1$ に入り，
+\[
+           0\le t\le \log(r/\lambda)-D_0-2
+\]
+ならば最短ベクトルの直線の高さが零格子より十分小さいので
+$A_\xi(t)=L_1(\xi)$ である．従って
+$(1+z_0^{-1}) L_1(\xi)\le C_g(L_1(\xi)+S_\xi)$ である．
+これは区間が空でも成り立つ．$T^{-1}\le1+z_0^{-1}$ より
+\eqref{eq:relative-absorb} が従う．
+
+$p$ を固定した $G$ の Levi 形式は各方向で
+\[
+          \partial_\xi\partial_{\bar\xi}G
+                   \ge P_\xi-o(1)(1+P_\xi+S_\xi)
+\]
+である．ここで $o(1)$ は $N$ のみによって零に近づき，$g$ は固定する．
+元の枝では \eqref{eq:P-max} の直後の評価でよい．
+新しい枝では補題\ref{lem:relative-gap}と \eqref{eq:relative-absorb} を使う．
+実際，$a'=p_{j-1}$，$x=x_j$ とすると
+$w^2\le a'x/A$，$w\le1/A$ なので，余分な項
+$\delta^{-1}w(B_1 M_j+B_1^2)$ も
+$C_g\delta^{-1} A^{-1/2}(1+P_\xi+S_\xi)$ 以下である．
+面上で補正が恒等的に零の場合はこの評価は不要である．
+
+\eqref{eq:dominate-start} と同じく，全時刻の候補の包含関係から
+\[
+          \int_0^\infty D_\xi(t)\,dt
+                    \le L_i(\xi)+8\quad(i\in J)
+\]
+となる．$\sum x_i\ge1-1/A$ よりこれは $2P_\xi+8$ 以下である．
+補題\ref{lem:face-max}の最大点での証明を $10G+M+\epsilon\psi_0$ に用い，
+$K$ で跡をとって補題\ref{lem:exponential-loss}を使えば，
+左に $10P_K-4P_K+\frac1{16} S_K$ が残り，誤差を吸収して主張を得る．
+\end{proof}
+
+\begin{lemma}\label{lem:all-branches}
+$N$ を $g$ だけで決まる十分大きい定数に固定する．次のいずれかが成り立つ．
+\begin{enumerate}
+ \item 補題\ref{lem:all-face}の条件を満たす $K$ で $P_K+S_K\le C_g$ となる．
+ \item $k=1$，$J=\{1,\ldots,g\}$，$p_1\ge3/4$，$m=m_0$ で，
+ $t_1\le C_g z_0$ である．
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+重みの面の接空間の次元は $\#J-1\le g-k$ である．
+これが $g-k$ 未満なら，全ての $h'$ に対して $\mathcal L_\xi(h')=0$ とする
+複素部分空間が $k$ 次元以上あり，第一の場合である．
+従って $J=\{k,\ldots,g\}$ とする．
+
+\proofstep{重みの面の一次元を残す場合}
+面の接空間で一つの実直線を選び，その $\mathcal D$ 直交補で
+$\mathcal L_\xi$ が零となるようにすれば，接方向の空間 $K$ は $k$ 次元以上である．
+その直線上の $\mathcal D(h')\le1$ で
+\begin{equation}\label{eq:one-retained}
+        |\mathcal L_\xi(h')|^2\le o(1)(1+P_\xi+S_\xi)
+\end{equation}
+となれば \eqref{eq:all-face} を使って第一の場合を得る．
+以下，$o(1)$ は $N\to\infty$ としたときの一様評価である．
+
+$p_k<3/4$ ならば，$i>k$ で $p_i\ge1/(4g)$ となるものを選び，
+$h'_i=-h'_k$ だけを動かす．
+$\|h'\|\le 2/\sqrt B$，$x_i\ge p_i-1/A$，
+$M_k\le C_g M_i$ である．
+補正のある場合，$j\le i$ ならば $|dw[h']|\le C_g/\sqrt B$ と
+\eqref{eq:period-diff} または補題\ref{lem:relative-gap}を使う．
+$j>i$ なら $h'_j=0$ であり，$a'=p_{j-1}$ を動かすのは $j-1=i$ の場合だけである．
+$z=H_A(a',p_j)$ に対して
+$\partial_{a'}z=(p_j-z)/(a'+A p_j)$ であり，$z^2\le a'x_j/A$ なので，
+切断関数の微分も含めて
+$|dw[h']|\le C_g\sqrt{x_j/B}$ となる．
+従っていずれも \eqref{eq:gradient-h} と \eqref{eq:relative-absorb} により
+\eqref{eq:one-retained} の右辺の係数は $C_g/(\delta^2 B)$ で足りる．
+
+次に $p_k\ge3/4$ で $m>m_0$ とする．
+選んだ補正は $j>k$ であり，切断関数は一である．
+$a'=p_{j-1}, b'=p_j$ とすると，第\ref{sec:period-weights}節の
+$b'\le a'$ と $b'>a'$ の二つの場合の計算が使える．具体的に，
+$b'\le a'$ なら $h'_j=-h'_k$ だけを動かすと
+\[
+        |dz[h']|\le C_g\sqrt{a'/B},\qquad
+        |d(b'-z)[h']|\le C_g\sqrt{A x_j/B} .
+\]
+$b'>a'$ なら $j-1>k$ であり，$h'_{j-1}=-h'_k$ だけを動かすと
+$|h'_{j-1}|+|dz[h']|\le C_g\sqrt{b'/B}$ で，$x_j\ge b'/2$ となる．
+相対的な補正で増えるのは $C_g\delta^{-1}|dz[h']|B_1$ 以下の項だけである．
+従って \eqref{eq:one-retained} で係数を $C_g(A+\delta^{-2})/B$ とできる．
+
+\proofstep{補正のない場合}
+残るのは $p_k\ge3/4$ で $m=m_0$ の場合である．
+$J$ が $k$ 以上の全階数を含むため，元の各補正との比較により
+$\beta_j\le\delta$ が全ての $j>k$ で成り立つ．
+実際，もし $\beta_j>\delta$ なら，$G_j$ は $G_0$ 以上であり，
+$G_0$ の唯一の最小点で真に大きくなる．
+従って $r_g=1/2$ より $r_k\ge1/2-g\delta\ge499/1000$ である．
+$k\ge2$ なら，全ての $h'$ に対して $\mathcal L_\xi(h')=0$ とする空間は
+$k-1$ 次元以上あり，補題\ref{lem:partial-trace}の第二の条件を満たす．
+よって再び第一の場合となる．
+
+$k=1$ ならばここで $G_j^*$ に対しても同じ比較を行う．
+$\beta_j\le\delta T$ が全ての $j>1$ で成り立つから
+\[
+              t_1=\sum_{j>1}\beta_j\le g\delta(t_1+z_0).
+\]
+これで第二の場合を得る．
+\end{proof}
+
+\subsection{長さの各範囲における結論}
+\begin{proof}[定理\ref{thm:all-scales}の証明]
+$a=\gamma/2$ とおく．$N$ を補題\ref{lem:all-branches}のように固定したので，
+以下の定数は $D_0$ に依存してよい．
+同補題の第一の場合には，$0<b\le cr$ で
+$T_b=\log(r/b)-D_0-2\ge1$ とし，$0\le t\le T_b$ を考える．
+この時刻の各候補の実包 $W$ は補題\ref{lem:scale-height}により
+$E(s,b)$ を含む．従って補題\ref{lem:partial-trace}から
+\[
+        \|P_{E(s,b)}\Omega\|^2\le p(W)\le C_g\tr_K L_W .
+\]
+確率で平均し，$[0,T_b]$ 上で重み $e^{\gamma t}$ を掛けて積分すれば，
+$S_K$ が有界なので \eqref{eq:power-small} を得る．
+
+第二の場合には $t_1$ の評価がそのまま \eqref{eq:power-large} の成分の評価となる．
+初期候補が全階数にあるので，補題\ref{lem:scale-height}の証明により
+$\lambda_2\ge c_g r$，$\lambda_g\le C_g r$ である．
+この適用では重みの係数が $\rho_0$ なので比較定数は $N$ にも依存する．
+最短直線の一意性は初期の階数一の候補が全ての最短元を含むことによる．
+任意の単位方向の直線 $K$ に補題\ref{lem:all-face}を用いる．
+選んだ枝が $G_0$ であるため，右辺は $C_g\eta(\xi)$ 以下である．
+$r_1\ge499/1000$ より $L_1(\xi)$ に正の下界があり，
+\eqref{eq:relative-absorb} の証明で用いた
+$(1+z_0^{-1})L_1(\xi)\le C_g(L_1(\xi)+S_\xi)$ を使えば
+計量の下界が従う．
+
+\proofstep{最大値と最短ベクトルの長さ}
+$\lambda_1\ge\Lambda_*/2$ の点では，第\ref{sec:scales}節の最大値の比較と同じく
+各階数 $i$ で $f_I\ge i\log\Lambda_*-C_g$ である．
+従って $m\ge-C_g(1+\log(r/\Lambda_*))$，また $\mathfrak F_t$ は
+$-C_g(1+(\log(r/\Lambda_*)-t)_+)$ 以上で，
+$t\ge\log(r/\Lambda_*)+C_g$ では零となる．よって
+$10m+M\ge-C'_g(r/\Lambda_*)^\gamma$ である．
+一方，全点で $m$ は上に一様有界で，時刻
+$t\le\log(r/\lambda)-D_0-2$ では最短直線との比較で $\mathfrak F_t\le-1$ となる．
+従って $10m+M\le C_g-c_g(r/\lambda)^\gamma$ である．
+比較点は $\psi_0$ が有限なところにとれ，$\epsilon$ を十分小さくすれば
+最大点で $\lambda\ge c_g'\Lambda_*$ が従う．
+最後に初めに外した $\Lambda_*/r$ が一定以上の場合は
+$\lambda_1\ge\Lambda_*/2$ の点で，$c$ を小さくとれば第一の場合が空の条件で成立する．
+\end{proof}
+
+\subsection{同じ変形での部分領域の体積}
+
+\begin{corollary}\label{cor:area-geometry}
+Picard 数一で $g\ge2$ を固定し，第1節の族で
+定理\ref{thm:all-scales}の $r=1$ の点を選ぶ．
+その点の全ての次の積領域に対し，$\Vol_{g_X}(U)$ は
+表の右列の定数倍以下となる．ここで $a$ は同定理の指数である．
+\[
+\begin{array}{ll}
+ \text{領域と条件} &\text{体積の上界に使う量}\\ \hline
+ m=1,\ \eqref{eq:nil-chart} & (K l^2)^{a/2}\\
+ m=1,\ \eqref{eq:circle-chart},\ \eqref{eq:circle-small} & L^{a/2}\\
+ m=2,\ \eqref{eq:chart} & (\ell_3\ell_4)^{a/2}\\
+ m=2,\ \eqref{eq:nil-chart},\ \dim D=0 & l^a\\
+ m=2,\ \eqref{eq:nil-chart},\ \dim D=1,\ [\kappa_X|_F]=0 & (K l^3)^{a/2}
+\end{array}
+\]
+各行で $l,\delta,\ell$ の該当する量が十分小さいとする．定数と小ささの基準は
+$g$ と計量の比較定数，円周束ではさらに $B,D_0$ だけによる．
+表の各量を $z$ とすると，直径 $D_X$ に対して $R/D_X\le C' z^{1/6}$ も成り立つ．
+\end{corollary}
+\begin{proof}
+\eqref{eq:interval}，\eqref{eq:circle-pair}，\eqref{eq:pair-chart}，
+定理\ref{thm:nil-two}の二本の周期の結論と
+\eqref{eq:area-power}をそれぞれ比較すればよい．
+最後は系\ref{cor:diameter-charts}の証明の体積比較による．
+\end{proof}
+
+\begin{corollary}\label{cor:variable-chart}
+系\ref{cor:diameter-charts}で，尺度の係数を本節の指数と区別して $a_*$ とする．
+$a_*,C,B,D_0$ は直径が発散する列を取り，
+さらに部分列をとった後に，その部分列に応じて選べば十分である．
+同じ結論は，$R\ge a_*D_X$ を，表の対応する量 $z$ に対し
+\[
+                  (R/D_X)^6/z\longrightarrow\infty
+\]
+に弱めても成り立つ．
+\end{corollary}
+\begin{proof}
+$g\ge2$ では，もし次数が発散すれば，初めに積領域の定数を指定する前に
+各族で系\ref{cor:area-geometry}の点をとる．
+その点でも直径が発散するので，仮定の部分列をとれば
+同じ系の最後の不等式に反する．ここで $K$ は補題\ref{lem:nil-bracket}により
+部分列で一様に有界である．$g=1$ の場合はそもそも各行の独立な二つの等方的整類が
+存在できないので，尺度の仮定を要しない．
+\end{proof}
+
+\begin{corollary}\label{cor:one-power}
+系\ref{cor:area-geometry}と同じ点で，$m=2$ の
+\eqref{eq:nil-chart}に対して $z=l^2(Kl)^j$ とし，
+$j$ は系\ref{cor:nil-prescribed}の通りとする．
+また $m=3$ の \eqref{eq:nil-chart} で
+$\big|\int_F\Theta\big|\ge c_0 P$ の場合には $z=P$ とする．
+比較定数と $c_0>0$ を固定し，直径 $l$ が十分小さいとする．
+ある定数 $C_0$ に対し
+\[
+                      \Vol_{g_X}(U)> C_0 z^a
+\]
+となる積領域が一つでもあれば，この条件を満たす全領域で作った短い整類 $v$ は同一直線に入り，
+\[
+    \lambda_2\ge c_g,\qquad
+    \Lambda_*\le C'\sqrt z,\qquad
+    \frac{\|v^{21}\|}{\|v\|}\le C'z^{a/2},\qquad
+    \eta\ge c' z^{-a}\omega
+\]
+となる．$C_0,C',c'$ は $g$ と比較定数，$c_0$ だけによる．
+\end{corollary}
+\begin{proof}
+定理\ref{thm:nil-two}または命題\ref{prop:nil-three}の証明により
+$\|v\|\le C_1\sqrt z$，$\|v^{30}\|/\|v\|\ge c_1\sqrt{\Vol_{g_X}(U)}$ となる．
+従って $C_0$ を十分大きくすれば \eqref{eq:power-small} が不可能である．
+\eqref{eq:power-large} と同じ点での $\lambda_1\ge c_g\Lambda_*$ を使えばよい．
+\end{proof}
+
+この系で残る一本の直線については，最上段への射影が大きいだけでは
+直径発散を排除できていない．

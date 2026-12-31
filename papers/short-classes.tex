@@ -27,7 +27,7 @@
 \widowpenalty=6000
 \title{Calabi--Yau 三次元多様体の変形と\\短い整三次類をもつ部分の体積}
 \author{}
-\date{2026年12月31日\quad v1.7}
+\date{2026年12月31日\quad v1.8}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -50,6 +50,9 @@ $\epsilon^{1/18}$ と次元および第三 Betti 数で決まる係数を掛け�
 冪零多様体の有限商に対しても二つの独立な周期を得る．
 さらに，四次元多様体上の円周束がつぶれる場合に，調和関数の流束と
 四次元の交叉形式を用いて同様の評価を導く．
+最後に，一つの変形点で，任意の二つの整三次類の周期が張る面積を
+二つの類の余体積の $1+\epsilon_g$ 乗の定数倍で上から評価する．
+ここで $\epsilon_g=1/256$ とでき，定数は第三 Betti 数だけに依存する．
 \end{abstract}
 
 \section{主定理}
@@ -173,6 +176,16 @@ Sun--Zhang \cite[定理1.2]{SZ} は，複素射影空間の Calabi--Yau 超曲�
 局所計量に対し，円の長さと四次元の微分形式の原始形式に関する条件の下で
 二つの独立な短い整三次類を得る．与えられた代数的退化は使わない．
 これらの積領域の存在を直径と Betti 数から導くことは未解決である．
+
+第18節では第10節と第13節の結論を全ての小さい長さに対して同時に得る．
+特に二つの整三次類 $u,v$ に対して $Q(u,\Omega),Q(v,\Omega)$ の張る
+平行四辺形の面積が，ある一点で一様に $C_g\|u\wedge v\|^{1+1/256}$
+以下となる（系\ref{cor:area-power}，$r=1$）．
+ここでは重みに関する積分を無限区間でとり，接空間の部分空間上の跡を使って
+最小になる部分格子が変わるときの損失を抑える．
+このために，隣り合う二つの射影の差を，最短直線の最上段からの距離と比較する．
+系\ref{cor:area-geometry}では，この点において第7節と第14--17節で扱った
+いくつかの積領域の体積を評価する．
 
 \section{余体積の微分}
 $\nabla=D+\theta+\theta^*$ は平坦接続の Hodge 分解で，$D$ は型を保つ計量接続である．
@@ -555,6 +568,7 @@ $H^1(\OO_X)=H^2(\OO_X)=0$ から偏極が延長する．切断は小平消滅に
 \input{sections/nil-periods}
 \input{sections/interval}
 \input{sections/circle}
+\input{sections/all-scales}
 \begin{thebibliography}{99}
 \bibitem{BC}
 Y.~Brunebarbe and B.~Cadorel,
