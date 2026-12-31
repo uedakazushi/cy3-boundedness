@@ -607,4 +607,12 @@ assert simplify(p9*(1-Y9+Y9**2/2-(2-K9*p9)*(1+Y9/2)**2)
                 +p9+3*p9*Y9-K9*p9**2*Y9**2/4-K9*p9**2*(1+Y9)) == 0
 assert F(25,14) < F(5,2) and F(2,5) < F(14,25) and F(16,3) < 9
 
+# The leading coefficient in the time integral and the two-dimensional limit.
+d10,x10 = symbols("d10 x10",positive=True)
+assert simplify(2*x10**2+40/d10-(2-d10/2)*(x10+2)**2
+                -(d10*x10-8+2*d10)**2/(2*d10)-8/d10-8) == 0
+assert simplify(2-d10/2-(2-d10)*(1+d10/25)
+                -d10*(21+2*d10)/50) == 0
+assert F(1,2*(1+2+1)) == F(1,8)
+
 print("Auxiliary equalities and finite checks passed.")

@@ -1,0 +1,318 @@
+% !TeX root = ../short-classes.tex
+\section{階数によらない指数と極小値の指定}\label{sec:scales}
+
+第\ref{sec:quotient}節の変動で $g\ge2$ は任意とする．
+$\lambda_1,\ldots,\lambda_g$ を最初の $g$ 個の逐次極小値，
+$\Lambda_*=\sup_S\lambda_1$ とし，
+\[
+        h=\tr_\omega\eta,\qquad
+        Z_g(r)=\bigcup_{j=2}^g\{s:\ c_g r\le\lambda_j(s)\le C_g r\}
+\]
+とおく．ここで $0<c_g<1<C_g$ は以下で定める．
+
+\begin{theorem}\label{thm:band-general}
+$g$ だけに依存する定数 $c_g,C_g$ を選んで，
+$0<r\le1$，$\Lambda_*\le c_g r$ のとき
+\begin{equation}\label{eq:band-general}
+          \frac1V\int_{Z_g(r)} h\,\omega^n
+                       \ge c_g(r/\Lambda_*)^2
+\end{equation}
+とできる．特に，全ての族で
+\[
+                  \sup_S\lambda_1\ge c'_g R(S)^{-1/2}.
+\]
+また上の $r$ に対し $Z_g(r)$ のある点で
+\[
+        \lambda_1\ge c_g\Lambda_*,\qquad h\ge c_g(r/\Lambda_*)^2
+\]
+が同時に成り立つ．
+\end{theorem}
+
+\eqref{eq:one-point} と比較すると，一点だけを要求したときの指数が $18$ から
+$1/2$ になる．第\ref{sec:two-minima}節の \eqref{eq:two-int} は $g=2$ で
+積分の中にその点の $\lambda_1^2$ を使える点でさらに強い．
+
+最上段への射影が大きい場合には，異なる階数で同時に異なる長さを指定できる．
+以下 $a\asymp_g b$ は比が $g$ だけによる正の二定数の間にあることを表す．
+$E(s,e)$ は第\ref{sec:period-weights}節の記号を用いる．
+
+\begin{theorem}\label{thm:prescribed-radii}
+$g\ge2,\ \tau>0,\ \delta>0$ を固定する．正定数 $c,C$ をこの三つだけに依存して選ぶ．
+\[
+        0<r_2\le\cdots\le r_g\le1,\qquad 0<e\le c r_2
+\]
+とし，全ての点で，ある $0\ne v\in E(s,e)$ が $\|v^{30}\|\ge\tau\|v\|$ を
+満たすと仮定する．このとき，ある一点で次のいずれかが成り立つ．
+\begin{enumerate}
+ \item $k=1$，$\dim_\R E(s,e)=1$ である．
+ \item $k=2$，$\lambda_2\le C e$ で，最初の二極小値を実現する二本の実包 $W$ 上で
+ \begin{equation}\label{eq:eighth}
+       \left|\frac{\|u^{30}\|^2}{\|u\|^2}-\frac18\right|<\delta
+                       \qquad (0\ne u\in W)
+ \end{equation}
+ が成り立つ．
+\end{enumerate}
+いずれの場合も同じ点で
+\begin{equation}\label{eq:prescribed-radii}
+       \lambda_j\asymp_g r_j\quad(k<j\le g),\qquad
+       \eta\ge c(r_2/e)^2\omega
+       \quad\text{がある複素 $(g-k)$ 次元の接部分空間上で成り立つ．}
+\end{equation}
+さらに，第一の場合には最短ベクトル $v$ に対し
+\begin{equation}\label{eq:large-h}
+         \frac{\|v^{21}\|^2}{\|v\|^2}\le C(e/r_2)^4 h ,
+\end{equation}
+第二の場合には $h\ge c(r_2/e)^4$ となる．
+\end{theorem}
+
+例えば仮定の $v$ の成分の比の二乗を $1/8$ から一様に離して選べるなら，
+全ての $\lambda_2,\ldots,\lambda_g$ を同時に指定できる．
+指定には定数倍の幅があり，$\lambda_1$ が任意に小さくなるような族の存在は主張しない．
+
+\subsection{異なる階数の重みをそろえる}
+$r_1=r_2$，$a_i=-\log r_i$ とし，$\chi(t)$ を $t\le2$ で零，
+$t\ge3$ で一の滑らかな非減少関数とする．
+\[
+  b_i(t)=t+(1-\chi(t))a_i+\chi(t)a_1\quad(1\le i\le g).
+\]
+第3節の $b\,d_j$ を $\sum_{i=1}^{d_j} b_i(t)$ に取り替え，
+$t\ge0$ に対し同じ滑らかな最小値 $F_t$ と候補を用いる．
+ここで第3節の定数 $c$ はこの節では $\rho>0$ と書く．
+$\rho$ はあとで十分小さく選ぶ．
+重みは階数について凹かつ対称で，$b_i'\ge1$ だから，補題\ref{lem:flags}の証明から
+次が従う．
+\begin{enumerate}
+ \item 全時刻の候補は一つの等方旗に入る．実際，$s\le t$ の時刻 $s,t$ での
+ 比較不能な二格子については，補題\ref{lem:flags}の証明で $2\rho$ 以上の差がつく．
+ \item $t\ge s+\rho$ ならば時刻 $t$ の全候補は時刻 $s$ のどの候補にも含まれる．
+\end{enumerate}
+候補とその実包を必要に応じて同じ文字で書く．
+
+\begin{lemma}\label{lem:scale-height}
+時刻 $t$ で階数 $j>0$ の候補 $I$ について
+$\lambda_j\le C_g\exp(-b_j(t))$ となる．また階数 $i<g$ の候補は
+長さ $\exp(-b_{i+1}(t)-2g\rho)$ 以下の全ての整ベクトルを含む．
+階数 $g$ の候補でも長さ $\exp(-2g\rho)$ 以下ならば含む．ここで $0<\rho<1$ とした．
+\end{lemma}
+\begin{proof}
+後の二つはベクトルを加え飽和した格子との比較による．
+階数 $g$ から $g+1$ に進むときは階数への重み自体が減る．
+前半のため，$I$ 内で最短ベクトルを選び，その直交補への射影でも最短を選ぶ操作を
+商に繰り返し，直交化した長さを $l_1,\ldots,l_j$ とする．各段の直線は原始的なので
+全体を基底に持ち上げられる．最後の一本を除いた原始格子と比較すると
+$\log l_j\le-b_j(t)+\rho/4$ である．また
+$l_{i+1}\ge(\sqrt3/2)l_i$ である．実際，次の最短ベクトルを一つ前に戻し，
+前の最短方向の成分を $l_i/2$ 以下にすればよい．
+各ベクトルを前の基底で順に短くして，直交成分をそれぞれ対応する $l_i/2$ 以下に
+抑えられるので，持ち上げた基底の各長さは $C_g l_j$ 以下となる．
+\end{proof}
+
+$\omega$ の各単位方向で，第3節の $A(t),D(t)$ に対応する量を $A_\xi(t),D_\xi(t)$ とする．
+\eqref{eq:slope} の $j-i$ が $\sum_{l=i+1}^j b_l'(t)\ge j-i$ に変わる．
+従って補題\ref{lem:loss}と同様に，時刻の任意の区間で
+$\int D_\xi\le\eta(\xi)$ である．次の先頭係数が指数二を与える．
+
+\begin{lemma}\label{lem:sharp-loss}
+全ての $s\ge0$ に対し
+\[
+       \int_{s+\rho}^\infty D_\xi(t)\,dt
+                     \le \left(\sqrt{A_\xi(s)/2}+2\right)^2 .
+\]
+\end{lemma}
+\begin{proof}
+時刻 $s$ の候補 $W$ を固定する．時刻 $t\ge s+\rho$ の二候補の直交差 $U$，
+$r=\dim U>0$ に対し，補題\ref{lem:subspace}の二項を分けて使う．すなわち
+\[
+   \frac{|\partial f_U(\xi)|}{\sqrt r}
+       \le \|(1-P_W)T_\xi P_U\|_{\mathrm{HS}}+
+                                  2\sqrt2\,\|P_U\Omega\| .
+\]
+二つの右辺の二乗はそれぞれ $P_U$ に関して線型である．
+$\partial f_U$ は二候補の一階微分の差だから，$h_{IJ}r$ を重みとして
+$t$ と候補の対について二乗和の平方根の三角不等式を用いる．
+\eqref{eq:slope} により重み付き射影の積分は $P_W$ 以下である．ゆえに
+\[
+ \left(\int_{s+\rho}^\infty D_\xi(t)\,dt\right)^{1/2}
+ \le \|(1-P_W)T_\xi P_W\|_{\mathrm{HS}}+2\sqrt2\,\|P_W\Omega\|
+ \le \sqrt{L_W(\xi)/2}+2 .
+\]
+最後は実構造による二項の等長性と等方性による．時刻 $s$ の確率で平均し，
+平方根の凹性を使えばよい．
+\end{proof}
+
+\subsection{積分区間の両端を比べる}
+$L\ge1$ とし，$T=\log(r_2/e)-L-1\ge4$ とする．
+\[
+ 0<\rho<\exp(-T)/(100g)
+\]
+と選ぶ．
+$0\le t\le T+L$ において
+\[
+ w(t)=
+ \begin{cases}
+  1 & (0\le t\le3),\\
+  \exp(2(t-3)-\exp(t-T)+\exp(3-T)) &(3\le t\le T),\\
+  w(T)& (T\le t\le T+L)
+ \end{cases}
+\]
+とし，
+\[
+      M=\frac{1}{w(T)}\int_0^{T+L} w(t)F_t\,dt,\qquad
+      D_\xi^0=\int_0^2 D_\xi(t)\,dt
+\]
+とおく．$F_t\le0$ だから $M\le0$ である．
+
+\begin{lemma}\label{lem:two-intervals}
+ある絶対定数 $C_0$ により
+\begin{equation}\label{eq:two-intervals}
+ \partial_\xi\partial_{\bar\xi}M
+     \ge \int_T^{T+L} A_\xi(t)\,dt-C_0-\frac{D_\xi^0}{w(T)} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+$H(s)=\int_s^\infty D_\xi(t)\,dt$ とおく．非負性と積分順序の交換により
+\[
+  \int_0^{T+L}w(t)D_\xi(t)\,dt
+       \le D_\xi^0+H(2)+\int_3^T w'(t)H(t)\,dt .
+\]
+補題\ref{lem:sharp-loss}で $(\sqrt{a/2}+2)^2\le a+8$ を使い，
+$0\le s\le2-\rho$ で平均すると $H(2)\le \int_0^2 A_\xi(s)\,ds+8$ である．
+
+次に $3\le t\le T$ で $s=t-\rho$，$d=\exp(t-T)$ とおく．
+$w(t)\le\exp(2\rho)w(s)$，$2\rho\le d/50$ なので
+\[
+      w'(t)=(2-d)w(t)\le(2-d/2)w(s).
+\]
+従って補題\ref{lem:sharp-loss}と平方完成により
+\[
+      w'(t)H(t)
+       \le w(s)\left(A_\xi(s)+C/d\right).
+\]
+実際，$(2-d/2)(\sqrt{a/2}+2)^2$ の $a$ の係数は $1-d/4$ であり，
+残りの $\sqrt a$ の項は $da/4+C/d$ で抑えられる．
+$w(s)/d\le\exp(1+t-T)w(T)$ だから誤差の積分は $C'w(T)$ 以下である．
+$s$ の積分区間 $[3-\rho,T-\rho]$ は $[0,2]$ と交わらない．
+\eqref{eq:chain} の各方向の式から結論を得る．
+\end{proof}
+
+\proofstep{短い空間と初めの区間}
+全点で $\lambda_1\le e$ とする．$0\le t\le T+L$ に対して
+$b_i(t)\le-\log e-1$ だから，補題\ref{lem:scale-height}により
+全候補は $E(s,e)$ を含む．特に零格子は現れない．
+$[0,2]$ での候補の階数の集合を $J$ とする．
+$D_\xi^0$ に寄与する共変ベクトルは，$\#J-1$ 個以下の一階微分の差で張られる．
+実際，候補は一つの旗で各階数に高々一つである．
+$\#J\ge2$ の場合，$i=\min J,\ j=\max J$ とすれば
+\begin{equation}\label{eq:end-ranks}
+      \lambda_{i+1}\ge c_g r_{i+1},\qquad \lambda_j\le C_g r_j .
+\end{equation}
+特に $r_2=\cdots=r_g=r$ なら $D_\xi^0$ の台は $Z_g(r)$ に入る．
+また $J$ に $i,i+1,\ldots,j$ が全て含まれれば，
+$\lambda_l\asymp_g r_l$ が $i<l\le j$ の全てで成り立つ．
+
+\begin{proof}[定理\ref{thm:band-general}の証明]
+$e=\Lambda_*$，$r_2=\cdots=r_g=r$ とし，$L$ は
+$3L/(8g)>n C_0+2$ を満たす $g$ だけに依存する定数とする．
+$\Lambda_*/r$ の上界を十分小さくして $T\ge4$ とする．
+\eqref{eq:two-intervals} の跡をとり，
+$A(t)\ge3/(8g)$（すなわち各方向の $A_\xi(t)$ の和の評価）と
+$D_\xi^0\le\mathbf1_{Z_g(r)}\eta(\xi)$ を使うと
+\[
+     \tr_\omega\partial\bar\partial M
+            \ge 2-C_g(\Lambda_*/r)^2\,\mathbf1_{Z_g(r)} h .
+\]
+ここでは $1/w(T)\le C_L(e/r_2)^2$ を用いた．
+各 $F_t$ に補題\ref{lem:boundary}を使い，有限区間上で積分すれば
+左辺の積分は零となる．これで \eqref{eq:band-general} を得る．
+$r=1$ とすれば第二の主張も従う．
+
+次に第\ref{sec:two-minima}節と同じ $\psi_0$ を用い，
+$M+\alpha\psi_0$ の最大点を十分小さい $\alpha>0$ でとる．
+そこで左辺は $n\alpha$ 以下であり，$M\ge\sup M-1$ とできる．
+$\lambda_1\ge\Lambda_*/2$ である点では
+$f_I\ge i\log\Lambda_*-C_g$ である．実際，階数 $i$ の格子の張る空間で
+半径 $\Lambda_*/4$ の開球は，その格子による商に単射で写る．
+従って $F_t\ge-C_g(1+T+L-t)$ となり，$w(t)/w(T)$ の定義から
+$\sup M\ge-C'_g$ が従う．
+一方 $T\le t\le T+L$ では最短ベクトルの直線を使って
+$F_t\le\log(\lambda_1/\Lambda_*)$ である．従って
+$M\le L\log(\lambda_1/\Lambda_*)$ であり，最大点は所望の条件を満たす．
+\end{proof}
+
+\subsection{最上段への射影と全ての階数}
+\begin{proof}[定理\ref{thm:prescribed-radii}の証明]
+再び $M+\alpha\psi_0$ の最大点をとる．$0<\alpha\le1$ でよい．
+$[T,T+L]$ の候補も一つの旗なので，確率の積分が $L/g$ 以上となる一つの候補 $I$ がある．
+その実包を $W$，次元を $k$ とし，初めの区間の $J$ に対して
+$d=\#J-1$ とする．$I$ は $J$ の各候補に含まれるから $d\le g-k$ である．
+\eqref{eq:two-intervals} より全ての単位方向で
+\begin{equation}\label{eq:terminal-W}
+   L_W(\xi)\le\frac{g(C_0+1)}{L}+C_{g,L}(e/r_2)^2 D_\xi^0,\qquad
+   D_\xi^0\le\eta(\xi).
+\end{equation}
+$D_\xi^0$ が消える部分空間の次元は $n-d$ 以上である．
+
+\proofstep{極限での等号}
+十分大きい $L$ を固定すれば必ず
+\begin{equation}\label{eq:full-initial}
+  k\le2,\qquad d=g-k,\qquad
+  L_W\ \text{の大きい方から第 $g-k$ 番目の固有値が正の定数以上}
+\end{equation}
+となり，さらに $k=2$ ならば \eqref{eq:eighth} を満たすことを示す．
+固有値は $\omega$ に関するもので，$g-k=0$ の場合はその条件を課さない．
+実際，$L\to\infty$ の列で枠と空間の極限を第\ref{sec:angle}節と同様にとる．
+$W$ は $E(s,e)$ を含むので，極限で $30$ 射影が非零である．
+$D_\xi^0$ が消える部分空間に \eqref{eq:limits} 以下の議論を適用すると
+\[
+                k-1\le n-d\le k-1,\qquad k\le2
+\]
+を得る．また第 $g-k$ 固有値が零に近づく部分列があれば，
+$L_W\to0$ となる $k$ 次元の空間をとれて矛盾する．
+
+$k=2$ のときの極限を詳しく見る．第\ref{sec:angle}節の記号で，単位元 $\xi$ と
+$y=T_\xi^0 w$，$p(w)=1$ をとる．$y^{30}=0$，$y^{21}=\xi$ で，
+$T_\xi^0\bar y=p(\bar y)y$ である．
+\eqref{eq:limits} の $03$ 成分の長さを比較すると
+\[
+       \|y^{03}\|^2=|Q(\xi,\bar\xi)|=1 .
+\]
+等方性により $\|y^{12}\|^2=2$ である．
+さらに $T_\xi^0y=0$ より $y^{21}\perp\overline{y^{12}}$ であり，
+$y,\bar y$ は直交し二乗長がともに四となる．
+実ベクトルは $z y+\bar z\bar y$ の形だから，
+その $30$ 成分の二乗長の比は $1/8$ となる．
+この場合 $21$ 射影は単射で逆のノルムも一様に抑えられる．
+特に $k=2$ なら $n\ge2$ である．以上とコンパクト性から
+\eqref{eq:full-initial} と必要な角度の条件が従う．
+
+\proofstep{極小値}
+以上を満たす $L$ を固定する．$g-k\ge1$ で $J$ は $k,\ldots,g$ を全て含むから
+\eqref{eq:end-ranks} 以下で所望の上の極小値を得る．
+また時刻 $[T,T+L]$ では $b_i(t)=a_1+t$ だから，
+補題\ref{lem:scale-height}により $W$ 内に長さ $C_g\exp(L+1)e$ 以下の
+独立な $k$ 本がある．この長さは $e/r_2$ の上界をさらに小さくすれば
+$\lambda_{k+1}$ より小さい．従って最初の $k$ 極小値を実現する $k$ 本が
+ちょうど $W$ を張る．
+\eqref{eq:full-initial} の部分空間で \eqref{eq:terminal-W} を用いると
+\eqref{eq:prescribed-radii} の計量の下界を得る．ここでも必要なら
+$L$ を大きくして初項を固有値の下界の半分以下にする．
+
+\proofstep{対称三次形式}
+$P_W$ を複素化への射影とし，$u$ を $W_\C$ の単位元，$z=u^{21}$ とする．
+$\omega$ に関する正規直交基底 $\xi_\nu$ を使い，対称性と \eqref{eq:tp} から
+\[
+   \eta(z)=2\|z\|^2+\sum_\nu\|Y_{\xi_\nu}z\|^2
+        \le 2+\sum_\nu\|T_{\xi_\nu}P_W\|_{\mathrm{HS}}^2
+        \le C_{g,L}\big(1+(e/r_2)^2 h\big).
+\]
+$g-k\ge1$ なので右辺は $C'_{g,L}(e/r_2)^2 h$ 以下である．
+$k=1$ ならば \eqref{eq:prescribed-radii} を $z$ に使って
+\eqref{eq:large-h} を得る．$k=2$ ならば $21$ 射影の像と
+\eqref{eq:prescribed-radii} の余次元一の部分空間の交わりに，
+長さが一様に正となる $z$ をとれる．従って $h\ge c(r_2/e)^4$ である．
+\end{proof}
+
+定理\ref{thm:prescribed-radii}では，最上段への射影の仮定は
+長さ $e$ 以下の整ベクトルの\emph{実包}の中の一つの方向に対するものでよい．
+一方，\eqref{eq:band-general} はそのような仮定を必要としない．
+どちらの評価からも，変形空間上での $h$ の上界は得られていない．

@@ -1,0 +1,211 @@
+% !TeX root = ../short-classes.tex
+\section{最短直線の方向を指定する場合}\label{sec:prescribed}
+
+定理\ref{thm:prescribed-radii}の比較定数が角度の精度にも依存することを
+許せば，\eqref{eq:eighth} の場合を除ける．同時に，最上段への射影が小さいときの
+積分比の被積分関数に，さらに強い下界を得る．
+
+\begin{theorem}\label{thm:prescribed-angle}
+$g\ge2$，$0<\tau<1/4$ とする．以下の定数 $c>0,C>1$ は $g,\tau$ だけに依存する．
+\[
+   0<r_2\le\cdots\le r_g\le1,\qquad
+   \Lambda_*\le e\le c r_2
+\]
+とする．ある一点 $s$ と実等方空間 $W$ があり，$E(s,e)\subset W$ で，
+$W$ は長さ $Ce$ 以下の整ベクトルで張られ，次のいずれかが成り立つ．
+\begin{enumerate}
+ \item $W$ は実直線で，$0\ne v\in W$ に対して
+ \[
+    \frac{\|v^{21}\|}{\|v\|}<\tau,\qquad
+    \frac{\|v^{21}\|^2}{\|v\|^2}\le C(e/r_2)^4 h .
+ \]
+ また同じ点で
+ \begin{equation}\label{eq:all-radii}
+     c r_i\le\lambda_i\le C r_i\quad(2\le i\le g),\qquad
+                        \eta\ge c(r_2/e)^2\omega .
+ \end{equation}
+ \item $k=\dim W$ は $q_k=\max(0,g-1-2k)$ に対して
+ $q_k(q_k+1)/2\ge k$ を満たし，$0\ne v\in W$ に対し
+ $\|v^{30}\|<\tau\|v\|$ である．さらに
+ \begin{equation}\label{eq:fourth-power}
+         h\ge c(r_2/e)^4,\qquad
+         \#\{i:\ k<i\le g,\ c r_2\le\lambda_i\le C r_g\}\ge k .
+ \end{equation}
+\end{enumerate}
+全ての $r_i$ が等しく $e=\Lambda_*$ ならば，さらに $\lambda_1(s)\ge c\Lambda_*$ とできる．
+\end{theorem}
+
+全点で $E(s,e)$ に $\|v^{30}\|\ge\tau\|v\|$ の非零元があれば，
+必ず第一の場合を取れる．そのような仮定がなくても $g=2,3$ なら同様である．
+また $g$ を固定し，$\Lambda_*\to0$ である族の列で
+$\sup h=o(\Lambda_*^{-4})$ が成り立てば，$r_2,\ldots,r_g$ を固定したとき
+十分先で第一の場合が必要となる．
+
+\begin{proof}
+第\ref{sec:period-weights}節と第\ref{sec:scales}節の二種類の最小値を同じ点で使う．
+後者で長さの異なる階数の間の微分を比較し，前者で最初に現れる階数の数を調べる．
+
+\proofstep{最初の最小値とその後の旗}
+$N$ を大きい数とする．第\ref{sec:period-weights}節の
+$A,B,\delta$ と $\rho_0=N^8$ を用い，$a_i=-\log r_i$，$r_1=r_2$ として，
+初めの階数 $i$ の高さを
+\[
+     F_i=f_I+\rho_0\,i(2g-i)+\sum_{l=1}^{d_i}a_l
+\]
+とする．ここだけ第3節の $c$ は $\rho_0$ である．
+候補は再び一つの旗であり，この高さで \eqref{eq:weight-obj} を使って
+$m=\max m_j$ を作る．$e/r_2$ を十分小さくして，どの初期候補も $E(s,e)$ を
+含むようにする．
+
+次に $D=3g\rho_0$ として，全ての $r_i$ を $\tilde r_i=\exp(-D)r_i$ とした
+第\ref{sec:scales}節の $M,w,T$ を作る．$L=N$ とし，$e/r_2$ をさらに小さくして
+$T\ge4$ とする．以下，$F_t$ はこの後者の滑らかな最小値である．
+各時刻の全ての候補がどの初期候補にも含まれる．実際，階数 $i\le g$ の一段の
+増分は，初めのものに比べ少なくとも
+$D-(2g-1)\rho_0>\rho_0$ 大きいので，補題\ref{lem:flags}の証明が使える．
+従って補題\ref{lem:sharp-loss}の証明で初期候補 $I_i$ を $W$ として使えば
+\begin{equation}\label{eq:dominate-start}
+          D_\xi^0\le\big(\sqrt{L_i(\xi)/2}+2\big)^2\le L_i(\xi)+8 .
+\end{equation}
+
+\proofstep{同時の最大点}
+$\psi_0$ を先と同様にとり，十分小さい $\alpha>0$ に対し
+\[
+                10m+w(T)M+\alpha\psi_0
+\]
+の最大点を選ぶ．$m$ は上に有界である．
+第\ref{sec:period-weights}節と同じ規則で $m$ の枝 $G$ とその最小点 $p$ をとり，
+初期の旗に対して \eqref{eq:face-metric}--\eqref{eq:gradient-h} の記号を使う．
+ただし \eqref{eq:P-max} は次のように変わる．
+$[T,T+L]$ で確率の積分が $L/g$ 以上の一候補の実包を $W$ とすると，
+各単位方向に対し，絶対定数 $C_1,C_2$ で
+\begin{equation}\label{eq:joined-max}
+    P+\frac{L}{g}w(T)L_W(\xi)
+           \le C_1 w(T)+C_2\sup_{\mathcal D(h')\le1}
+                                      |\mathcal L_\xi(h')|^2 .
+\end{equation}
+ここで $h'$ は重みの面に接する実ベクトルである．実際，
+補題\ref{lem:face-max}の証明では $10G$ のほかに $w(T)M$ の Levi 形式が加わる．
+$p$ を固定した $G$ の Levi 形式は \eqref{eq:period-diff} と
+\eqref{eq:P-max} の直後の評価により $P-o(1)(1+P)$ 以上である．
+さらに \eqref{eq:two-intervals} と \eqref{eq:dominate-start} を使う．
+$\sum x_i\ge1-1/A\ge1/2$ なので $D_\xi^0\le2P+8$ となり，
+これらを合わせれば \eqref{eq:joined-max} を得る．
+
+\proofstep{初期候補の数}
+ここから $N\to\infty$ の列での帰結を調べる．
+部分列に移り，$\dim W=k$，初期の $J=\{i:p_i>0\}$，選んだ枝を固定し，
+$p$ に極限があるとしてよい．$p_i$ が正の極限をもつ最小の階数を $l$ とすると
+$l\ge k$ である．
+\eqref{eq:base-grad} の証明と同じく，$i>l$ で $p_i\to0$ となる $i\in J$ について
+$h'_i=0$ とすれば
+\[
+         |\mathcal L_\xi(h')|^2\le o(1)(1+P)
+             \qquad(\mathcal D(h')\le1).
+\]
+条件数を $b$ とする．第\ref{sec:period-weights}節と同様に
+複素余次元高々 $b$ の接方向に移すと，\eqref{eq:joined-max} から
+$n-b\ge l-1$ 次元で $L_W\to0$ である．
+
+極限の $W$ の $30$ 射影が非零とする．
+\eqref{eq:limits} の次元評価により $n-b\le k-1$ が必要なので，
+$l=k$，$p_k\to1$，$\{k,\ldots,g\}\subset J$ となる．特に階数 $k$ の初期候補は
+$W$ と一致する．
+$m>m_0$ の枝なら，第\ref{sec:period-weights}節で $b\le a$ と $b>a$ に分けた
+二通りの重みの評価をそのまま適用する（そこでの $a,b$ は隣り合う重みである）．
+線型条件を一つ減らしても $|\mathcal L_\xi(h')|^2\le o(1)(1+P)$ だから，
+\eqref{eq:joined-max} より $k$ 次元で $L_W\to0$ となって矛盾する．
+従って $m=m_0$ であり，初期候補の隣り合う射影の差は $k$ より上で全て
+$\delta$ 以下となる．よって $\|P_W\Omega\|^2\to1/2$ であり，
+第\ref{sec:period-weights}節の最後と同様に $k=1$ を得る．
+初期候補が全階数で存在するので，補題\ref{lem:scale-height}の証明により
+$2\le i\le g$ で $\lambda_i$ は $r_i$ の二定数倍の間にある．
+ここでは初めの $\rho_0$ が大きいので比較定数は $N,g$ に依存してよい．
+
+極限の $W$ の $30$ 射影が零の場合には $k$ 次元で $L_W\to0$ となる．
+実際，もし $n-b=k-1$ ならば再び $l=k$，$p_k\to1$，
+$\{k,\ldots,g\}\subset J$ である．$m>m_0$ の枝での条件数の改善が使え，
+$m=m_0$ の枝なら $\|P_W\Omega\|^2\to1/2$ となって矛盾する．
+さらに第\ref{sec:period-weights}節末の対称三次形式の議論も使える．
+そこで得る $\|Y_\xi\|_{\mathrm{HS}}\le C'(1+L_W(\xi))^{1/2}$ の方向では，
+\eqref{eq:gradient-h} と \eqref{eq:period-diff} から
+全ての $h'$ に対し $|\mathcal L_\xi(h')|^2\le o(1)(1+L_W(\xi))$ となる
+（$\mathcal D(h')\le1$）．従って \eqref{eq:joined-max} で同様に
+$L_W(\xi)\to0$ となるから，$q_k(q_k+1)/2\ge k$ が必要である．
+また初めの $n-b$ 次元での消滅と \eqref{eq:ker0} から $b\ge k$ である．
+よって $J$ は少なくとも $k+1$ 個の階数を含み，
+$\min J\ge k$ である．初めの最小と最大の階数を使って
+\eqref{eq:end-ranks} と同様にすれば \eqref{eq:fourth-power} の個数の評価となる．
+
+\proofstep{定数を固定してからの計量の評価}
+以上の極限の議論により，十分大きい $N$ を一つ $g,\tau$ だけで選べば，
+全ての $e/r_2$ が十分小さい場合に，二通りの角度と階数の結論，
+初期候補の個数の結論が成り立つ．$W$ が長さ $Ce$ 以下のベクトルで張られることは
+時刻 $[T,T+L]$ での補題\ref{lem:scale-height}による．
+$N$ を固定したので，\eqref{eq:gradient-h} と \eqref{eq:period-diff} から
+\eqref{eq:joined-max} の最後の項は $C_{g,N}\eta(\xi)$ 以下である．
+従って
+\begin{equation}\label{eq:joined-end}
+     L_W(\xi)\le C_1g/L+C_{g,N}(e/r_2)^2\eta(\xi).
+\end{equation}
+
+第一の場合には十分先で $L_W(\xi)$ に全単位方向で正の下界がある．
+実際，実単位元 $v\in W$ に対し $T_\xi v$ の $30$ 成分は零で，
+$21$ 成分の長さは $\|v^{30}\|$ なので，$W_\C$ までの距離は
+$\|v^{30}\|^2$ 以上である．第二の場合には $W_\C$ の $21$ 射影の像 $D'$ 上で
+$L_W(\xi)$ に一様な正下界があり，射影の逆のノルムも有界である．
+実際，これらは極限での単射性と \eqref{eq:ker0} による．
+いずれも $N$ を十分大きくして \eqref{eq:joined-end} の初項を
+正下界の半分以下にできる．従って第一の場合は \eqref{eq:all-radii}，
+第二の場合は $D'$ 上で同じ計量の下界を得る．
+定理\ref{thm:prescribed-radii}の最後の対称性の計算を使えば，
+第一の場合の $21$ 成分の比の評価と第二の場合の $h$ の下界が従う．
+
+最後に $r_i=r$，$e=\Lambda_*$ とする．定理\ref{thm:band-general}の
+最大点の値の比較を用いる．初期の $m$ は $\lambda_1\ge\Lambda_*/2$ の点で
+$-C_{g,N}(1+\log(r/\Lambda_*))$ 以上であり，全点で $C_{g,N}$ 以下である．
+前者は格子の開球の体積，後者は最短直線を使えばよい．従って
+$10m/w(T)$ の追加は最大値の比較の際に有界な誤差を与えるだけである．
+十分小さい $\alpha$ を選んでおけば $\lambda_1\ge c\Lambda_*$ も得られる．
+\end{proof}
+
+\begin{corollary}\label{cor:mixed-charts}
+第1節の族で Picard 数一とする．$v_*>0$，比較定数 $C_*$ と
+$0<\alpha<1/4$ を固定する．全ファイバーで \eqref{eq:chart} のうち
+$\Vol_{g_X}(U)\ge v_*$，$C\le C_*$，$\ell$ が十分小さく，次のいずれかを満たすものがあるとする．
+\begin{enumerate}
+ \item $m=2$，$\ell_3\ell_4\le u^2$．
+ \item $m=3$，$[\kappa_X|_F]=0$，$\ell_1\ell_2\ell_3\le u^2$．
+\end{enumerate}
+$0<r_2\le\cdots\le r_g\le1$ に対し，$u/r_2$ が十分小さければ，
+あるファイバーで
+\[
+            c r_i\le\lambda_i\le C r_i\ (2\le i\le g),\qquad
+            \eta\ge c(r_2/u)^2\omega
+\]
+となる．そこでは上記の積領域は全て第二の場合で，
+全ての $j_!1$ が同一直線を張り，その直線の非零元 $v$ は
+$\|v^{21}\|<\alpha\|v\|$ を満たす．定数と十分小さいことの基準は
+$g,v_*,C_*,\alpha$ だけに依存する．
+\end{corollary}
+\begin{proof}
+$m=2$ では \eqref{eq:pair-chart} と補題\ref{lem:pair}の証明より
+ある $0\ne v\in\Lambda$ で $\|v\|\le C'u$ となり，
+$\|v^{30}\|/\|v\|$ と $\|v^{21}\|/\|v\|$ はともに正の定数以上である．
+$m=3$ の場合は $P=\ell_1\ell_2\ell_3$ として $v=j_!1$ を使う．
+定理\ref{thm:torus}の証明と平行形式の評価より，
+\eqref{eq:chart} の尺度を $R$ と書けば
+\[
+      0<\|v\|\le C'\sqrt P,\qquad
+      \|v^{30}\|=|Q(v,\Omega)|\ge c' R^3 P .
+\]
+実際，$\big|\int_F\Theta\big|\ge c''P$ で
+$\|\Theta\|^2=4/(3R^6)$ である．$\Vol_{g_X}(U)\le C'' R^6 P$ だから，
+やはり $\|v^{30}\|/\|v\|$ に正の下界がある．
+よって $e=C'u$，$\tau$ をこれらの下界と $\alpha$ より小さくとれば
+定理\ref{thm:prescribed-angle}の第一の場合に限られ，結論が従う．
+\end{proof}
+
+例えば第二の場合のみで $\ell\to0$ ならば，$\ell$ の共通の上界の
+$3/2$ 乗を $u$ にとれる．この系は，直径が大きい多様体において
+そのような領域を見つける問題と，そこで生じる計量の下界を排除する問題を残す．

@@ -27,7 +27,7 @@
 \widowpenalty=6000
 \title{Calabi--Yau 三次元多様体の変形と\\短い整三次類をもつ部分の体積}
 \author{}
-\date{2026年12月31日\quad v1.4}
+\date{2026年12月31日\quad v1.5}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -36,6 +36,7 @@ Calabi--Yau 三次元多様体の変形空間で，Hodge ノルムが $\epsilon$
 $\epsilon^{1/18}$ と次元および第三 Betti 数で決まる係数を掛けた値以下であることを示す．
 証明には原始部分格子の対数余体積の Levi 形式を使う．
 第三 Betti 数が四のときは，任意の正の指数 $q<2/5$ に対しても同様の評価が成り立つ．
+また全ての次元で，第一極小値の上限を混合積分と体積の比の逆平方根の定数倍で下から評価する．
 一般の場合は階数への重みを変化させ，異なる重みで最小になる部分格子の包含関係により，
 大きい重みにおける全積分を小さい重みでの一つの積分で抑える．
 さらに Picard 数一の場合，実二次元の球上でトーラスの各方向がつぶれる積領域があれば，
@@ -102,6 +103,9 @@ Kleinbock--Margulis \cite[定理5.2]{KM} は，ユークリッド空間の球か
 \eqref{eq:decay} を導く．個々の余体積関数に定量的非発散の仮定を置かない．
 一方，因子 $R(S)$ が入るので，第三 Betti 数を固定した全ての族について
 第一極小値の一様正下界をもつ点が得られたわけではない．
+第12節の定理\ref{thm:band-general}では，一点での下界ならば
+$R(S)$ の逆平方根まで改良する．さらに $R(S)$ の積分を高次の極小値が
+一定の範囲にある部分だけに制限できる．
 
 Lu \cite[定理1.1--1.2，第3節]{Lu} は Calabi--Yau 三次元多様体の変形空間上の
 Hodge 計量と Weil--Petersson 計量，Ricci 形式との関係を示した．
@@ -127,6 +131,10 @@ $H^{2,1}\oplus H^{1,2}$ のどちらか一方に近い点を得る（定理\ref{
 第11節では $g=2$ の場合に二つの極小値の比で重みを決め，体積評価を強める．
 さらに第一極小値が全体で小さいとき，第二極小値を指定した範囲に入れながら
 Yukawa 結合の大きさと最短直線の方向を同じ点で評価する．
+第12節では二つの積分区間を比べる．最上段への射影が大きい短い方向が至る所に
+存在する場合には，いくつかの極小値の大きさを独立に指定できる
+（定理\ref{thm:prescribed-radii}）．第13節では第10節の周期による補正も使い，
+角度の精度による定数を許して第二から第 $g$ 極小値までを同時に指定する．
 
 \section{余体積の微分}
 $\nabla=D+\theta+\theta^*$ は平坦接続の Hodge 分解で，$D$ は型を保つ計量接続である．
@@ -503,6 +511,8 @@ $H^1(\OO_X)=H^2(\OO_X)=0$ から偏極が延長する．切断は小平消滅に
 \input{sections/quotient}
 \input{sections/period-weights}
 \input{sections/two-minima}
+\input{sections/scales}
+\input{sections/prescribed}
 \begin{thebibliography}{99}
 \bibitem{BC}
 Y.~Brunebarbe and B.~Cadorel,
