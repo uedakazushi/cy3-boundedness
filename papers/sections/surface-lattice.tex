@@ -1,0 +1,142 @@
+% !TeX root = ../short-classes.tex
+\section{滑らかな曲面上の周期格子}\label{sec:surface-lattice}
+
+$O$ 上の計量ベクトル束を
+\[
+       \mathcal H=TO,\qquad
+       \mathcal W=(\det TO)\otimes_\R\C,\qquad
+       \mathcal V=J\mathcal H\oplus\mathcal W
+\]
+と書く．$J\mathcal H$ は $\mathcal H$ のもう一つのコピーで，
+$\mathcal W$ は実階数二として扱う．
+$\mathcal H$ で正規直交枠 $e_1,e_2$ を選び，
+$\mathcal W$ の枠を $e_3,Je_3$ と書く．
+水平な枠の変更 $P\in\mathrm O(2)$ は
+$\mathcal H\oplus\mathcal V$ で
+\[
+                      P,\quad P,\quad (\det P)\,\mathrm{id}_2
+\]
+として作用する．これは \eqref{eq:su-frame} で二つの勾配の枠を
+取り替えたときの変換そのものである．
+従って $D$ の各点での商の部分群，トーラスの方向，周期格子を，
+それぞれこの束の中で考える．
+
+\begin{theorem}\label{thm:surface-lattice}
+第\ref{sec:surface-centres}節の仮定の下で，部分列をとると，
+$D$ の各点での定理\ref{thm:torus-flag}の段数 $J$ と各 $l_j$ は共通であり，
+$y$ によらない半径の列 $r_{i,j}$ を各段で使える．
+正確には，元の各段の半径とこの半径の比は
+各 $y\in D$ で有限な正の値に収束する．
+共通の単位 $r_{i,j}$ で測った極限の方向と周期格子は，
+$O$ 全体で連続な直交分解と格子
+\begin{equation}\label{eq:surface-bundles}
+          \mathcal V=E_1\oplus\cdots\oplus E_J,\qquad
+             \Gamma_j(y)\subset E_j(y),\qquad \rk E_j=l_j
+\end{equation}
+に延びる．連続とは，任意の点の格子基底が，近傍で連続な
+格子基底に延びることを含む．そのような基底の間の変換は
+局所的に一定な整数行列である．
+
+さらに，$\rho$ を $O$ 上の極限測度の密度，
+$T_j(y)=E_j(y)/\Gamma_j(y)$ とすると，
+ある正の定数 $C$ について
+\begin{equation}\label{eq:surface-volume}
+          \prod_{j=1}^J\Vol(T_j(y))=C\rho(y)
+                                             \qquad(y\in O)
+\end{equation}
+が成り立つ．
+\end{theorem}
+
+ここで各点 $y$ に対し，もとの多様体から選んだ中心を用いるのは
+$D$ 上だけである．全ての $y$ に近づく任意の点列で，
+このトーラスが見えるとは主張しない．
+
+\begin{proof}
+\proofstep{長さの比}
+$D$ の全ての二点と四つの添字について
+\[
+       L_a(y,z)=\lim_i R_{i,a}(y)/R_{i,a}(z)\in[0,\infty]
+\]
+が定まるように部分列を選ぶ．
+第\ref{sec:surface-centres}節の $y_j,z_j\to p\in O$ について
+\begin{equation}\label{eq:ratio-continuous}
+                              L_a(y_j,z_j)\to1
+\end{equation}
+を示す．
+
+各 $j$ で $s_i=R_{i,a}(y_j)$ を単位とする．
+二つの中心での閉部分群をとる．このとき，固定した $j$ で
+$i$ を大きくする部分列は共通にできる．
+実際，補題\ref{lem:four-recovery}の証明により，
+各段との比の極限に応じて各作用が定まる．必要ならさらに部分列を選んでよい．
+各点の枠には，座標の二つの勾配をその点での極限の Gram 行列で
+正規化したものを用いる．それぞれの閉部分群を
+$\R^6$ 内で $G_j,G_j'$ とし，部分列で両者を収束させる．
+
+\proofstep{二つの閉部分群の極限}
+二つの極限が一致することを示す．
+命題\ref{prop:joining-centres}で用いる $p$ で正規化した枠を
+$A_i^p$ とする．$A_i^p$ は $y_j$ で正規化した枠の一定の線型結合で，
+係数行列 $B_j$ は $j\to\infty$ のとき単位行列に収束する．
+これは最後の二列には正規化の行列式が掛かることによる．
+従って $A_i^p$ で \eqref{eq:displacement-test} を計算したときの
+極限は $d(B_j v,G_j)$ である．$z_j$ についても
+$B_j'\to1$ と $G_j'$ で同じことが言える．
+
+各 $j$ で $i=i(j)$ を十分大きく選び，
+$s_i/\delta_j\to0$ とし，\eqref{eq:displacement-test} を
+可算稠密な $v$ の初めの $j$ 個について両方の中心で誤差 $1/j$ 以内にする．
+さらに命題\ref{prop:joining-centres}を適用する．
+するとこの対角列で $s_i$ を単位とした両端の極限の作用は，
+$\R^6$ の方向をそのまま保って同じである．
+再び \eqref{eq:displacement-test} から $G_j,G_j'$ の極限は一致する．
+ここで使ったのは，二中心での単位 $s_i$ が同じことと
+$s_i=o(\delta_j)$ だけであり，以下でも同じ比較を用いる．
+
+$\ell_{5-a}(G_j)=1$ であるから，補題\ref{lem:subgroup-lengths}により
+$\ell_{5-a}(G_j')\to1$ となる．
+後者は $L_a(y_j,z_j)$ の逆数なので
+\eqref{eq:ratio-continuous} を得る．
+
+\proofstep{全ての点での共通の半径}
+任意の $p\in O$ の十分小さい近傍で，その中の $D$ の全ての二点について
+全ての $L_a$ が $1/2$ 以上二以下となる．
+$O$ の連結性と $D$ の稠密性により，これらの近傍を有限個つないで
+$D$ の任意の二点を比較できる．
+従って $L_a$ はどの二点でも正かつ有限である．
+$y_*\in D$ を固定すると，$L_a(y,y_*)$ は $O$ 上の正の連続関数に延びる．
+実際，$p$ に近づく任意の二列について比が一に近づき，
+対数をとれば Cauchy 条件になる．
+このとき，隣り合う二つの長さの比が零に近づく位置は，
+$y_*$ と全ての $y\in D$ で同じである．
+これで段数と各段の次元が決まり，$y_*$ での各段の半径
+$r_{i,j}=r_{i,j}(y_*)$ が全ての $y\in D$ で使える．
+
+\proofstep{各段の格子}
+第 $j$ 段について，$s_i=r_{i,j}$ を単位として $D$ の各点で
+閉部分群 $G(y)$ をとる．大きい尺度までの部分空間は
+$(\operatorname{span}G(y))^\perp$，第 $j$ 段の方向と格子は
+補題\ref{lem:subgroup-lengths}の $E,\Gamma$ である．
+上の二つの閉部分群の極限の比較を同じ $s_i$ で用いると，
+一つの局所枠で $p\in O$ に近づく任意の二列について
+$G$ の集積値は全て同じになる．
+従って $G$ は連続に延長される．
+$\ell_a(G)$ も連続であり，先の正の有限な比の延長から，
+零と無限大の個数は変わらない．
+よって補題\ref{lem:subgroup-lengths}の最後の主張が使える．
+格子基底を延ばすには，各基底の元に十分近い一意な格子の元をとればよい．
+基底の変換行列は連続で整数係数なので局所的に一定である．
+座標を変える場合の一致は，$D$ での補題\ref{lem:dense-centres}の
+勾配の比較および \eqref{eq:directional-limit} から従う．
+具体的には，二組の場が一定の直交変換の後に二乗平均で一致すれば，
+一様 Lipschitz な試験関数の方向微分の極限も一致する．
+従って商の微分は同じ変換で対応し，その平行移動の作用も対応する．
+これで \eqref{eq:surface-bundles} を得た．
+
+最後に $y\in D$ で \eqref{eq:volume-product} に共通の単位を使うと
+\[
+       \rho(y)\sim V_i^{-1}\prod_{j=1}^J
+                                    r_{i,j}^{l_j}\Vol(T_j(y)).
+\]
+$y_*$ との比をとり両辺の連続性を使って \eqref{eq:surface-volume} を得る．
+\end{proof}

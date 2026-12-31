@@ -27,7 +27,7 @@
 \widowpenalty=6000
 \title{Calabi--Yau 三次元多様体の変形と\\短い整三次類をもつ部分の体積}
 \author{}
-\date{2026年12月31日\quad v3.0}
+\date{2026年12月31日\quad v3.1}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -94,6 +94,12 @@ $\epsilon^{1/18}$ と次元および第三 Betti 数で決まる係数を掛け�
 Picard 数一では四次元および五次元のコンパクトな Riemann 軌道体への
 収束を排除する．五次元での排除には，重み付きで調和な一形式と
 四次元部分空間上の自己双対二形式を用いる．
+極限が滑らかな閉曲面の場合には，異なる中心での拡大を比較して，
+各尺度の周期格子の連続な族を極限の上に作る．
+最初の格子上の周期の局所一定性と球面の接束を用いて，
+二つの独立な整三次類の周期の面積を下から評価する．
+従って第三 Betti 数が有界なら，一つの変形点を選び，
+滑らかな閉曲面への収束も排除できる．
 \end{abstract}
 
 \section{主定理}
@@ -381,6 +387,20 @@ $\mathrm{CD}(0,N)$ の中点の不等式を商をとる前の測地線に沿っ�
 その流れが四次元部分空間の自己双対形式を保つことを使う．
 この結果，Picard 数一では Betti 数や変形点に条件を課さずに
 五次元も排除できる．
+
+第55節から第59節では，極限が滑らかな閉曲面の場合に，
+第26節で各点の近くに現れたトーラスを異なる中心の間で比較する．
+一つの座標の中で，近づく二点を結ぶ道に沿って枠の微分の積分を評価する．
+平行移動による商の閉部分群から，零と無限大を含む逐次極小値を読み，
+底の点によらない共通の尺度を得る．これでトーラスの周期格子を連続に延ばし，
+さらに定理\ref{thm:period-transport}で最初の格子に対する周期の
+局所一定性を示す．
+定理\ref{thm:surface-periods}では，球面の接束に至る所で非零の切断が
+ないことを用いて，最初のトーラスが円周であることを示す．
+次の尺度の格子も用いると，正則三次形式に対して実一次独立な二つの
+周期が得られる．
+従って第三 Betti 数が有界であれば，定理\ref{thm:all-scales}の点で
+滑らかな閉曲面への収束を排除でき，剛性的な場合も同様の結論を得る．
 
 \section{余体積の微分}
 $\nabla=D+\theta+\theta^*$ は平坦接続の Hodge 分解で，$D$ は型を保つ計量接続である．
@@ -800,6 +820,11 @@ $H^1(\OO_X)=H^2(\OO_X)=0$ から偏極が延長する．切断は小平消滅に
 \input{sections/orbifold-pullback}
 \input{sections/orbifold-products}
 \input{sections/five-rigidity}
+\input{sections/surface-centres}
+\input{sections/lattice-limits}
+\input{sections/surface-lattice}
+\input{sections/period-transport}
+\input{sections/surface-periods}
 \begin{thebibliography}{99}
 \bibitem{BC}
 Y.~Brunebarbe and B.~Cadorel,

@@ -1,0 +1,156 @@
+% !TeX root = ../short-classes.tex
+\section{最初の格子上の周期の局所一定性}\label{sec:period-transport}
+
+定理\ref{thm:surface-lattice}の最初の格子 $\Gamma_1$ を考える．
+その双対格子の元を，連続な局所基底で整数係数を固定して動かす．
+単に連続な格子を得ただけでは，対応する周期の極限は
+一般に連続であることしか分からない．
+ここでは，近い二点での整類が十分先で一致することを使う．
+
+$\mathcal H$ の向きを局所的に選び，その正規直交枠を $e_1,e_2$ とする．
+$\mathcal W$ はこの向きにより $\C$ と同一視する．
+$E_1(y)$ の計量による双対を $\sharp$ と書く．
+\begin{theorem}\label{thm:period-transport}
+$\xi$ が $\Gamma_1^*$ の連続な局所切断であれば
+\begin{equation}\label{eq:transport-period}
+      \rho(y)\,\Theta_0(e_1,e_2,\xi(y)^\sharp)
+                     =\rho(y)\,\operatorname{pr}_{\mathcal W}\xi(y)^\sharp
+\end{equation}
+は局所的に一定である．左辺の実部と虚部はそれぞれ
+$\mathcal W$ の $e_3,Je_3$ 成分に対応する．
+また $\xi,\zeta$ を二つのそのような切断とすると，
+\begin{equation}\label{eq:transport-degree}
+       \rho(y)(\kappa_0^2/2)(e_1,e_2,\xi(y)^\sharp,\zeta(y)^\sharp)
+\end{equation}
+も局所的に一定である．
+\end{theorem}
+
+\subsection{同じ平坦な商への近似}
+
+$Z=\R^q\times T$，$q=2$ または $3$，$T=E/\Gamma$ を枠の作用が指定された
+平坦な商とする．$L$ を定理\ref{thm:flat-frame}の商写像の微分とし，
+$\lambda^1,\ldots,\lambda^l$ を $\Gamma^*$ の基底に対応する
+平行一形式とする．$Z$ の座標として実座標 $q$ 個と
+これらの微分をもつ $\R/\Z$ 値の角座標を使う．
+それぞれの勾配の $L^t$ による持ち上げを $v_b\in\R^6$ と書く．
+半径 $A>10+4\operatorname{diam}T$ を固定する．
+
+\begin{lemma}\label{lem:marked-maps}
+小さい尺度を単位にした多様体とその枠 $A_i$ 上に連続な道 $c_i$ があり，
+道上の任意の中心の列で定理\ref{thm:flat-frame}が適用でき，
+全ての集積極限が同じ作用をもつ $Z$ となるとする．
+以下では距離，場，勾配を全てこの単位で表す．
+各中心で半径 $2A$ の球上に $Z$ への滑らかな近似写像を選び，
+中心を原点に移し，一様 Lipschitz であり，各座標 $g_i^b$ について
+\begin{equation}\label{eq:marked-gradient}
+             \mathop{\mathrm{Av}}|\nabla g_i^b-A_i v_b|^2\to0
+\end{equation}
+となるようにする．
+このとき近似誤差と \eqref{eq:marked-gradient} の誤差を道上で一様に
+零に近づけられる．
+さらに，この条件を満たす写像を両端で指定しても，
+$\Xi\in\bigwedge^a\Gamma^*$ に対する命題\ref{prop:flag-periods}の
+整 $(q+a)$ 次類は，十分先で両端で等しい．
+\end{lemma}
+\begin{proof}
+近似写像には，半径 $2A$ の中心付き閉球からの距離の歪みが零に近づき，
+その像が極限の同じ閉球に Hausdorff 収束することを課す．
+命題\ref{prop:flag-periods}の座標の近似を少し大きい球で使えば，
+誤差が零に近づく写像が存在する．
+角座標ごとに局所持ち上げを用い，その Lipschitz 定数を
+極限での微分の長さに $o(1)$ を加えたもの以下にする．
+\eqref{eq:directional-limit} を用いた同命題の証明により
+\eqref{eq:marked-gradient} も成り立つ．中心での値は差し引けばよい．
+一様な選択ができなければ，ある誤差以上の中心の列をとり，
+部分列でこの構成を使えば矛盾する．
+
+次に，距離 $o(1)$ の二中心での二つの写像は，共通の内側の
+半径 $3A/2$ の球で一様に $o(1)$ の距離にある．
+実際，同じ中心付き収束で極限をとると，どちらの極限写像も
+$Z$ の原点を保つ局所等長写像である．
+さらに \eqref{eq:marked-gradient} と \eqref{eq:directional-limit} より，
+各座標の微分を $L^t$ で持ち上げたものは $v_b$ となる．
+角座標は小さい球ごとに実数値に持ち上げてこの議論を使う．
+従って二つの極限写像の対応する成分は差が定数であり，
+中心での値と連結性により一致する．
+
+各写像の実座標が零となる部分は，半径 $A/2$ 未満の球に入る．
+従って距離 $o(1)$ の二中心での整類を，片方の半径 $A$ の球で計算できる．
+この球で二つの近似写像を $Z$ 内の短い測地線で結ぶと，
+球の境界付近では実座標は零にならない．
+実座標について原点の相対整類を引き戻し，角座標について
+$\Xi$ を引き戻したものと積をとるので，ホモトピー不変性と切除により
+二つの整類は一致する．
+
+道を，隣り合う分点の距離が $1/i$ 以下となる有限個の部分に分ける．
+上の比較は任意の分点の列で使えるので，十分先では全ての隣り合う
+分点で同時に整類が一致する．この議論には分割数の上界を要しない．
+\end{proof}
+
+\subsection{連続な切断と極限の周期}
+
+\begin{proof}[定理\ref{thm:period-transport}の証明]
+向きと連続な格子基底を選んだ小さい領域を考える．
+$D$ 上で命題\ref{prop:flag-periods}を
+$r_i=r_{i,1}$ の共通の単位で用いる．
+同命題の証明では，$r_i$ を有限正の極限をもつ比で替え，
+極限トーラスの単位も替えてよい．
+実際，\eqref{eq:volume-torus} は新しい単位での単位球の測度を
+使えば同じ式で成り立つ．第1段では $N_i=r_i^a$ である．
+$\Omega_i$ の位相は全ての中心で，同じ $\Theta_i$ に対して
+命題\ref{prop:flag-periods}で選んだものとする．
+従って $a=1,2$ の場合の \eqref{eq:flag-period}，
+\eqref{eq:flag-degree} の左辺の正規化の因子はそれぞれ中心によらない．
+
+\eqref{eq:transport-period} または \eqref{eq:transport-degree} が
+局所的に一定でないとすれば，連続性と $D$ の稠密性により，
+同じ点 $p$ に近づく二列 $y_j,z_j\in D$ で，
+各 $j$ においてその値が異なるようにできる．
+それぞれで同じ格子基底の双対基底を使うと，
+各 $j$ を固定して十分先で，対応する整類が互いに異なる．
+実際，それらに対する正規化した積分が相異なる極限をもつ．
+
+一方，定理\ref{thm:surface-lattice}により，
+共通の単位で測った両端のトーラスは，基底とともに $p$ での
+$T=T_1(p)$ に収束する．各トーラスを，選んだ格子基底の間の
+線型写像でこの $T$ と同一視する．
+$\mathcal H$ の局所正規直交枠も連続にとっておく．
+各 $j$ で $i=i(j)$ を十分大きくすると，次の全てを満たせる．
+\begin{enumerate}
+  \item 上の二つの整類は異なる．
+  \item $r_i=o(\delta_j)$ で，命題\ref{prop:joining-centres}の
+   道の両端での極限の作用は $p$ でのものとなる．
+  \item これらの整類の計算に使う両端の近似写像は
+    $Z=\R^2\times T$ に対して補題\ref{lem:marked-maps}の条件を満たす．
+\end{enumerate}
+実際，第二の条件は定理\ref{thm:surface-lattice}の証明と同じ
+\eqref{eq:displacement-test} による対角選択でよい．
+第三の条件では，線型の同一視と枠の変更の誤差は $j\to\infty$ で零に近づく．
+従って各 $j$ で初めに命題\ref{prop:flag-periods}の近似写像をとり，
+その誤差と勾配の二乗平均誤差が $1/j$ 未満になるところまで $i$ を大きくすればよい．
+格子基底により双対の角座標をとるので，この同一視は整類を保つ．
+半径 $2A$ は $j$ によらず十分大きいものを選べる．
+
+これで道上の任意の点で同じ極限の作用が得られるから，
+補題\ref{lem:marked-maps}により両端で整類が一致する．
+この矛盾で両方の主張が従う．
+\end{proof}
+
+\begin{corollary}\label{cor:second-degree-transport}
+$l_1=1$ とする．$E_1$ の局所単位切断を $w$ とし，
+$\Gamma_2^*$ の連続な局所切断を $\xi$ とする．このとき
+\begin{equation}\label{eq:transport-degree-two}
+  \frac{\rho(y)}{\Vol T_1(y)}
+             (\kappa_0^2/2)(e_1,e_2,w(y),\xi(y)^\sharp)
+\end{equation}
+は局所的に一定である．
+\end{corollary}
+\begin{proof}
+定理\ref{thm:period-transport}の証明で $r_i=r_{i,2}$ とし，
+補題\ref{lem:marked-maps}で $q=3,a=1$ とする．
+実座標の三方向は $e_1,e_2,w$ で連続に指定できる．
+今度は \eqref{eq:flag-degree} の $N_i$ が
+$r_{i,1}\Vol(T_1(y)) r_{i,2}$ である．
+左辺の正規化の因子を中心によらなくするために
+両辺を $\Vol(T_1(y))$ で割れば主張を得る．
+\end{proof}

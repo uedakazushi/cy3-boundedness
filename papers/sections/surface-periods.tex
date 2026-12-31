@@ -1,0 +1,154 @@
+% !TeX root = ../short-classes.tex
+\section{閉曲面への収束と二つの独立な周期}\label{sec:surface-periods}
+
+ここで第\ref{sec:surface-centres}節以降の結果を
+極限が滑らかな閉曲面の場合に適用する．
+度数への帰着で問題になるのは直径が発散する場合であるが，
+以下では二次元への収束自体から制約を導く．
+
+\begin{theorem}\label{thm:surface-periods}
+Picard 数一で第三 Betti 数が有界な列をとり，
+直径一にした Ricci 平坦計量の測度付き極限 $Y$ が
+滑らかな閉曲面であるとする．
+このとき $D_i\to\infty$ であり，任意の部分列でさらに部分列をとると，
+正数 $r_i,u_i$ と二つの整三次類 $v_{i,1},v_{i,2}$ について
+\begin{gather}
+  u_i=o(r_i),\qquad r_i\to0,\qquad
+          D_i^{3/2}r_i\to\infty,\qquad D_i^2u_i\to\infty ,
+                                             \label{eq:surface-scales}\\
+  \|v_{i,1}\|\le C D_i^{-3}/r_i,\quad
+  \|v_{i,2}\|\le C D_i^{-3}/u_i,\quad
+  a_{\Omega_i}(v_{i,1},v_{i,2})\ge c\,D_i^{-6}/(r_i u_i)
+                                             \label{eq:surface-area}
+\end{gather}
+となる．ここで $C<\infty$，$c>0$ は部分列に依存してよい．
+特に十分先で $b_3\ge4$ であり，
+\begin{equation}\label{eq:surface-minima}
+        D_i^{3/2}\lambda_1\to0,\qquad
+        D_i\lambda_2\to0,\qquad D_i^3\lambda_1\lambda_2\to0 .
+\end{equation}
+\end{theorem}
+
+\begin{corollary}\label{cor:surface-exclusion}
+Picard 数一で $b_3$ が有界とする．各 $X_i$ が $b_3=2$ または
+定理\ref{thm:all-scales}の $r=1$ の点であれば，
+滑らかな閉曲面への収束は起こらない．
+従って，さらに原始次数が発散する場合，直径一での
+滑らかな閉多様体への収束があるとすれば実次元三に限られる．
+また $b_3\ge4$ で第1節の族から $\lambda_1\ge c\Lambda_*$ の点を選ぶだけでも，
+閉曲面への収束には $R(S_i)/D_i^3\to\infty$ が必要である．
+\end{corollary}
+
+\begin{proof}[定理\ref{thm:surface-periods}の証明]
+\proofstep{球面上の格子}
+$O=Y$ として定理\ref{thm:surface-lattice}の部分列をとる．
+定理\ref{thm:torus-flag}の \eqref{eq:volume-product} より
+$V_i\to0$，従って $D_i\to\infty$ である．
+補題\ref{lem:limit-one-form}と閉曲面の分類により，
+$Y$ の向き付け二重被覆の一つの連結成分 $\widehat Y$ は球面である．
+以下，格子と束を $\widehat Y$ に引き戻す．
+向きを固定すれば $\mathcal W$ は定数束 $\C$ であり，
+$J\mathcal H$ は球面の接束と同型である．
+各 $\Gamma_j$ とその双対の格子基底を大域的に選べる．
+実際，基底変換は局所定数であるから，道に沿って延長でき，
+その結果は端点を固定したホモトピーで不変である．
+単連結性により主張を得る．
+
+\proofstep{初めの格子は階数一}
+$\Gamma_1^*$ の大域的な基底を使い，
+定理\ref{thm:period-transport}から一定の実線型写像
+\[
+           \R^{l_1}\longrightarrow\C,\qquad
+               \xi\longmapsto\rho(y)\operatorname{pr}_{\mathcal W}
+                                              \xi(y)^\sharp
+\]
+を得る．ここで $\xi(y)$ は，指定した基底で実係数を固定したものをいう．
+この写像に非零の核ベクトルがあれば，$\xi(y)^\sharp$ は
+$J\mathcal H$ の至る所で非零の連続切断となる．
+球面にそのような接ベクトル場はない．
+例えば単位球面で単位接ベクトル場 $v$ があれば，
+$\cos t\,x+\sin t\,v(x)$，$0\le t\le\pi$ により，
+写像度の異なる恒等写像と対蹠写像がホモトピックになる．
+従って上の線型写像は単射であり $l_1\le2$ である．
+
+$l_1=2$ なら $E_1\to\mathcal W$ が各点で全射である．
+従って $E_1^\perp\subset\mathcal V$ から $J\mathcal H$ への
+直交射影が単射となる．
+ところがこの中に $E_2$ があり，その格子基底の元を一つ射影すれば
+やはり至る所で非零の接ベクトル場が得られる．
+よって $l_1=1$ であり，$E_1$ は各点で $\mathcal W$ に非自明に射影される．
+
+\proofstep{第二の格子}
+$E_1$ の大域的な単位切断を $w$ とする．
+$w$ の $J\mathcal H$ への射影は少なくとも一点で零である．
+その点では全ての $\xi\in\Gamma_2^*$ について
+\eqref{eq:transport-degree-two} は零になる．
+実際，$z,z'\in\mathcal V$ について
+\[
+      (\kappa_0^2/2)(e_1,e_2,z,z')
+          =-\det
+          \begin{pmatrix}
+             \langle Je_1,z\rangle&\langle Je_1,z'\rangle\\
+             \langle Je_2,z\rangle&\langle Je_2,z'\rangle
+          \end{pmatrix}.
+\]
+系\ref{cor:second-degree-transport}から全ての点で同じ零を得る．
+
+ここで $w$ の $J\mathcal H$ 成分が恒等的に零である可能性にも
+注意する必要がある．以下の二つの周期を得るには，この行列式の
+消滅から $l_2$ を決める必要はない．
+ある点で
+\begin{equation}\label{eq:surface-rank}
+       \rk\big(\operatorname{pr}_{\mathcal W}|_{E_1\oplus E_2}\big)=2
+\end{equation}
+である．実際，全ての点で階数一なら，$E_2$ の各ベクトルの
+$\mathcal W$ 成分は $w$ の $\mathcal W$ 成分に比例する．
+$E_2$ は $w$ と直交するので，
+$E_2$ から $J\mathcal H$ への射影は単射である．
+再び $E_2$ の格子基底を使うと矛盾する．
+よって \eqref{eq:surface-rank} が成り立ち，これは開条件なので
+$D$ の点の上でも成り立つ．
+
+\proofstep{二つの尺度の整類}
+この $y\in D$ で定理\ref{thm:torus-flag}の半径を使い，
+第一と第二のものを $r_i,u_i$ と書く．
+ここでは体積比で選んだ，$y$ でのもとの半径に戻している．
+最初の格子の双対の生成元と，第二の格子の双対の一つの元をとり，
+計量で双対にして $\mathcal W$ に射影した二元が実一次独立となるようにできる．
+この二元に，定理\ref{thm:first-torus}と
+定理\ref{thm:second-torus}を $t_i=u_i/r_i$ として用いる．
+\eqref{eq:volume-torus} により同じく
+第\ref{sec:flag-periods}節の証明で計算したように
+\[
+       b_i\asymp D_i^{-3}/r_i,\qquad b_i'\asymp D_i^{-3}/u_i .
+\]
+両方の周期で同じ位相の $\Omega_i$ を使えるので，
+実一次独立性から \eqref{eq:surface-area} の三つの評価が従う．
+
+\proofstep{直径の冪}
+四つの長さを \eqref{eq:four-lengths} のように重複度込みで書くと，
+$l_1=1$ より初めの二つは $r_i,u_i$ であり，
+残りを $s_i,v_i'$ として
+\[
+                D_i^{-6}\asymp r_i u_i s_i v_i',\qquad
+                v_i'\le s_i\le u_i=o(r_i).
+\]
+従って $D_i^{-6}=o(r_i^4)$，$D_i^{-6}=o(u_i^3)$，
+$D_i^{-6}=o((r_i u_i)^2)$ である．
+これで \eqref{eq:surface-scales} と，二つの整類の長さの積が
+$o(D_i^{-3})$ であることを得る．
+交叉数は整数なので零であり，二つの整類は実一次独立なので
+$b_3\ge4$ が必要である．逐次極小値の定義で
+\eqref{eq:surface-minima} が従う．
+任意の部分列で以上の部分列を選べるから，
+最後の次元の制約と極小値の収束は列全体で成り立つ．
+\end{proof}
+
+\begin{proof}[系\ref{cor:surface-exclusion}の証明]
+$b_3=2$ の場合は前定理に反する．
+$b_3\ge4$ の場合は \eqref{eq:surface-area} の右辺の
+$D_i^{-6}/(r_i u_i)$ が零に近づくため，系\ref{cor:area-power}と矛盾する．
+これと定理\ref{thm:smooth-limit}および第6節から，
+原始次数の発散する場合の主張を得る．最後は
+定理\ref{thm:band-general}と \eqref{eq:surface-minima} による．
+\end{proof}

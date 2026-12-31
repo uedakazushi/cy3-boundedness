@@ -1,8 +1,14 @@
 # Calabi–Yau 三次元多様体の有界性
 
-2026-12-31　研究一式 v7.6　[研究方針](research/PLAN.md) から再開する。正本はこのリポジトリの `main`。
+2026-12-31　研究一式 v7.7　[研究方針](research/PLAN.md) から再開する。正本はこのリポジトリの `main`。
 
 複素数体上の滑らかな連結射影三次元多様体で $K_X\simeq\mathcal O_X$、$H^1(\mathcal O_X)=H^2(\mathcal O_X)=0$ を仮定する。主問題は **Picard 数が一のとき、$b_3$ の上界から原始豊富類 $H$ の次数 $H^3$ の上界を導けるか**。一般の場合は未解決である。単連結性を必要とする主張には個別に明記する。
+
+**滑らかな閉曲面への収束。** $b_3$ が有界で直径一の測度付き極限が滑らかな閉曲面なら、[定理59.1](papers/sections/surface-periods.tex) は体積 $1/6$ の計量の直径 $D$ と整三次格子の第一・第二極小値について
+$$ D\to\infty,\qquad D^{3/2}\lambda_1\to0,\qquad D\lambda_2\to0,\qquad D^3\lambda_1\lambda_2\to0 $$
+を与える。さらに二つの整三次類について、周期が張る面積にノルムの積の正の定数倍の下界を得る。従って [系59.2](papers/sections/surface-periods.tex) により、剛性的な場合、または [定理18.1](papers/sections/all-scales.tex) で $r=1$ の点を選んだ場合には、この収束は起こらない。原始次数と直径の間の不等式や、滑らかなトーラス束の存在は仮定しない。
+
+[第55節](papers/sections/surface-centres.tex) と [第56節](papers/sections/lattice-limits.tex) では、異なる中心で見えるトーラスの尺度を比較する。[定理57.1](papers/sections/surface-lattice.tex) は各段の周期格子を底の滑らかな部分に連続に延ばし、[定理58.1](papers/sections/period-transport.tex) は最初の格子の双対に対する正規化した周期の局所一定性を与える。球面の接束に至る所で非零の切断がないことを使って、最初のトーラスが円周であることと、第二のトーラスまでで二つの独立な周期が得られることを示す。
 
 **有限群の商特異点をもつ極限。** $b_3$ が有界で原始次数が発散する列の Ricci 平坦計量を直径一に直す。[系53.2](papers/sections/orbifold-products.tex) により、測度付き集積極限がコンパクトな Riemann 軌道体なら、区間、実二次元の軌道体、向き付け可能な実三次元の軌道体のいずれかである。四次元は [定理53.1](papers/sections/orbifold-products.tex)、五次元は [定理54.1](papers/sections/five-rigidity.tex) が排除する。この二つの排除には直径の発散も Betti 数の上界も不要である。
 

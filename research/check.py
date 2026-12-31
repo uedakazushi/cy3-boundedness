@@ -848,4 +848,16 @@ assert not exterior_product(A19,gamma21)
 assert not exterior_product(B19,gamma21)
 assert exterior_product(gamma21,L21)=={(1,2,3,4,5):2*t19}
 
+# Restriction to two vertical arguments, Sections 58 and 59.
+kk22 = {k:R(v,2) for k,v in exterior_product(kap11,kap11).items()}
+a22,b22,c22,d22,p22,q22,u22,v22 = symbols("a22 b22 c22 d22 p22 q22 u22 v22")
+x22 = Matrix([0,a22,0,b22,p22,q22])
+y22 = Matrix([0,c22,0,d22,u22,v22])
+h22 = contraction(3,contraction(1,kk22))
+assert contract16(y22,contract16(x22,h22))=={():-a22*d22+b22*c22}
+assert contract16(x22,contraction(3,contraction(1,theta14)))=={():p22+I*q22}
+assert simplify((s17*v17)**2/prod17 - (s17/u17)*(v17/r17))==0
+assert simplify(prod17/r17**4-(u17/r17)*(s17/r17)*(v17/r17))==0
+assert simplify(prod17/u17**3-r17*(s17/u17)*(v17/u17))==0
+
 print("Auxiliary equalities and finite checks passed.")
