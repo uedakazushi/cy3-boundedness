@@ -27,7 +27,7 @@
 \widowpenalty=6000
 \title{Calabi--Yau 三次元多様体の変形と\\短い整三次類をもつ部分の体積}
 \author{}
-\date{2026年12月31日\quad v1.9}
+\date{2026年12月31日\quad v2.0}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -57,6 +57,8 @@ $\epsilon^{1/18}$ と次元および第三 Betti 数で決まる係数を掛け�
 ファイバーが十分小さい二つの写像の整類を，符号を除いて同一視する．
 これにより，底とファイバー間の距離の一様な比較の下で，
 有理係数で非零のファイバー類を持つこの種の崩壊を変形で排除する．
+また族の列で全ての測度付き集積極限の本質次元が三ならば，
+正則点の小球から作った三次類は，すべての変形点で有理係数で零になる．
 \end{abstract}
 
 \section{主定理}
@@ -200,6 +202,15 @@ Colding--Naber \cite[定理1.2，補題1.11，定理1.12]{CN} は Ricci 曲率�
 これを変形に沿って用いると，ファイバー類が有理係数で非零である限り，
 その周期の大きさに仮定を置かずに系\ref{cor:diameter-three}の次数の有界性を得る．
 実際の直径発散から同系の仮定を導く問題は残る．
+
+第20節はファイバーを与える写像を使わず，ユークリッド空間に近い球から三次類を作る．
+Bruè--Pasqualetto--Semola \cite[命題1.4，1.6，定理2.6]{BPS} は
+分裂写像の存在と小さい尺度への伝播を用いて接錐や本質次元を調べた．
+ここではさらに \cite[命題3.7]{BPSB} による積への近似と次元の下半連続性により，
+極限と同じ次元のユークリッド空間に十分近い球から，さらに小さい全ての尺度でも
+同じ次元の球で近似できる点に移る．これを用いて一つの族の全点で三次類を比較し，
+系\ref{cor:ball-degree}で，次数が発散し全ての集積極限の本質次元が三ならば，
+正則点で選ぶ三つの方向が複素直線を含む配置に近づくことを示す．
 
 \section{余体積の微分}
 $\nabla=D+\theta+\theta^*$ は平坦接続の Hodge 分解で，$D$ は型を保つ計量接続である．
@@ -584,11 +595,20 @@ $H^1(\OO_X)=H^2(\OO_X)=0$ から偏極が延長する．切断は小平消滅に
 \input{sections/circle}
 \input{sections/all-scales}
 \input{sections/fiber-class}
+\input{sections/regular-balls}
 \begin{thebibliography}{99}
 \bibitem{BC}
 Y.~Brunebarbe and B.~Cadorel,
 \emph{Hyperbolicity of varieties supporting a variation of Hodge structure},
 \arx{1707.01327v1}.
+\bibitem{BPSB}
+E.~Bruè, E.~Pasqualetto and D.~Semola,
+\emph{Rectifiability of the reduced boundary for sets of finite perimeter over RCD$(K,N)$ spaces},
+\arx{1909.00381v1}.
+\bibitem{BPS}
+E.~Bruè, E.~Pasqualetto and D.~Semola,
+\emph{Rectifiability of RCD$(K,N)$ spaces via $\delta$-splitting maps},
+\arx{2001.07911v1}.
 \bibitem{CN}
 T.~H.~Colding and A.~Naber,
 \emph{Sharp Hölder continuity of tangent cones for spaces with a lower Ricci curvature bound and applications},

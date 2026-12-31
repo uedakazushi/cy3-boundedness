@@ -701,4 +701,12 @@ assert 5+F(80,9)*6 < 59
 assert F(59,64)/(1-F(1,64*20)) < F(15,16)
 assert F(1,64)/4 == F(1,256)
 
+# Horizontal three-planes in Section 20, in a non-orthonormal frame.
+from sympy import I, Matrix
+a13,b13,c13,x13,y13,z13,p13,q13,r13 = symbols("a13 b13 c13 x13 y13 z13 p13 q13 r13")
+G13 = Matrix([[a13,z13,y13],[z13,b13,x13],[y13,x13,c13]])
+K13 = Matrix([[0,r13,-q13],[-r13,0,p13],[q13,-p13,0]])
+P13 = Matrix([p13,q13,r13])
+assert expand((G13+I*K13).det()-G13.det()+(P13.T*G13*P13)[0]) == 0
+
 print("Auxiliary equalities and finite checks passed.")
