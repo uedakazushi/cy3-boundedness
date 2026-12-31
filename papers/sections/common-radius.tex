@@ -1,0 +1,322 @@
+% !TeX root = ../short-classes.tex
+\section{全ての中心で同時に起こる崩壊への制約}\label{sec:common-radius}
+
+$X$ は Picard 数一の第6節の多様体とし，計量は Ricci 平坦計量の
+任意の定数倍とする．$V$ をその全体積，$\mu$ を確率測度とし，
+\[
+                          p(X,r)=\inf_{x\in X}\mu(B(x,r))
+\]
+とおく．第\ref{sec:uniform-balls}節で定めた $e_m$ を使う．
+
+\begin{theorem}\label{thm:common-radius}
+絶対定数 $\epsilon,c>0$，$C<\infty$ を選んで，任意の $X$ と $r>0$ で
+次を満たせる．
+\begin{enumerate}
+ \item $m=1,4,5$ ならば $e_m(X,r)\ge\epsilon$ である．
+ \item $e_3(X,r)<\epsilon$ ならば，$v$ を $\nu_3(X,r)$ の一方の符号の類として
+ \begin{equation}\label{eq:common-period}
+    c\,\frac{\sqrt V}{r^3}p(X,r)
+       \ \le\ |Q(v,\Omega)|\ \le\ C\,\frac{\sqrt V}{r^3}p(X,r),\qquad
+    \|v\|\le C\,\frac{\sqrt V}{r^3}\sqrt{p(X,r)}
+ \end{equation}
+ である．特にこの類は有理係数で非零である．
+ さらに $e_3(X,r)\to0$ ならば，
+ \begin{equation}\label{eq:radius-equivalent}
+           |Q(v,\Omega)|\sim \frac{\sqrt V}{\sqrt8\,\omega_3 r^3} p(X,r).
+ \end{equation}
+\end{enumerate}
+\end{theorem}
+
+この定理では，全ての点で同じ半径を用いる．
+近似の仮定は距離だけに関し，体積比の近似も，
+より小さい半径での仮定も必要ない．
+
+\begin{proof}
+\proofstep{閉形式の積を使う次元}
+$e_m(X_i,r_i)\to0$ となる列で考える．
+第\ref{sec:reconstruction}節のように $r_i/R_i$ を単位として
+\eqref{eq:uniform-large} を満たすようにする．
+再構成した $N_i$ とその向き付け二重被覆の各成分の第一 Betti 数は零である．
+これは補題\ref{lem:reconstruction}の基本群の全射性と
+補題\ref{lem:limit-one-form}の証明による．
+$m=1$ なら $N_i$ は円周なので直ちに矛盾する．
+
+$m=4,5$ では，命題\ref{prop:smoothed-model}の四つの
+$\Lambda_{i,\phi}$ を補題\ref{lem:density-products}の順に
+$L_i,S_i,A_i,B_i$ と書く．向きに値をもつ形式であり，
+それぞれ $b_i(y)$ で割ると，同補題で $t=1$ とした
+式の各因子に，全ての点で同時に誤差 $o(1)$ で近い．
+従って $m=4$ ならば
+\[
+                   (A_i\wedge B_i+S_i L_i)\wedge L_i
+                                   \ \ge\ \tfrac12 b_i(y)^3\,dV_{N_i}
+\]
+が十分先で各点において成り立つ．
+一方，$\beta_i=A_i\wedge B_i+S_i L_i$ は通常の滑らかな閉二形式であり，
+$F_i^*\beta_i$ の三乗は零である．従ってその実コホモロジー類は零である．
+\eqref{eq:model-integral} で上の左辺の積分は零となり，矛盾する．
+$m=5$ ならば同じく
+\[
+                         S_i\wedge A_i\wedge A_i
+                                      \ \ge\ b_i(y)^3\,dV_{N_i}.
+\]
+向き付け二重被覆上で $S_i$ は完全で，$A_i$ は閉じているから，
+やはり積分して矛盾する．いずれも $b_i(y)$ が正であることだけで十分である．
+これで第一の主張を得た．
+
+\proofstep{三次元の周期}
+$m=3$ の場合，$\Lambda_{i,\Theta}$ は
+$\operatorname{Re}\Theta_i,\operatorname{Im}\Theta_i$ に対する形式を
+複素数にまとめたものであり，向き付け二重被覆の各連結成分において定数である．
+その値を一成分で $s_i$ とする．同じ成分で $\Lambda_{i,\kappa}$ は
+完全な実一形式なので，ある $y_i$ で零になる．
+従って \eqref{eq:smooth-model} と補題\ref{lem:linear}から
+\begin{equation}\label{eq:model-minimum}
+                  |s_i|\sim b_i(y_i)\sim\inf_{y\in N_i} b_i(y)>0 .
+\end{equation}
+実際，各点で $|s_i|\le(1+o(1))b_i(y)$ である．
+これで $N_i$ は向き付け可能である．
+
+$N_i$ の向きの類を $F_i$ によって引き戻したものは，
+もとの $\nu_3(X_i,r_i)$ と符号を除いて等しい．
+実際，$r_i/R_i$ を単位として任意の $x_i$ を中心とした半径一の球で，
+$F_i(x_i)$ を原点とする正規座標による $F_i$ は
+整類 $\nu_3$ を計算する近似写像である．
+\eqref{eq:model-map} により，原点の逆像は全てこの球の内側にある．
+さらに同じ中心で半径一から $R_i$ まで，
+$E_3$ は \eqref{eq:uniform-large} により一様に零に近づく．
+切除と第\ref{sec:regular-balls}節の局所一定性で主張を得る．
+従って，$V_i'$ を新しい単位での体積とし，
+$N_i$ の積分一の三形式に \eqref{eq:model-integral} を使えば，
+\begin{equation}\label{eq:model-third}
+               |Q(v_i,\Omega_i)|=\frac{|s_i|}{\sqrt{8V_i'}},
+                     \qquad V_i'=(R_i/r_i)^6 V_i
+\end{equation}
+となる．ここで $*\Theta_i$ は $\Theta_i$ の絶対値一の定数倍である．
+
+\proofstep{もとの半径での漸近式}
+初めから補題\ref{lem:flat-density}のように $R_i$ を十分ゆっくり発散させる．
+すると任意の $y\in N_i$ と $F_i(x)=y$ または
+$d(F_i(x),y)\le2\delta_i$ を満たす $x$ について
+\[
+             b_i(y)=(1+o(1))\frac{V_i'}{\omega_3 R_i^3}\mu_i(B(x,r_i))
+\]
+が一様に成り立つ．実際，$x_y$ と $x$ の距離は元の尺度で
+$o(r_i/R_i)$ なので \eqref{eq:common-mass} が使える．
+ここで，右辺の球の半径は元の単位であり，$\mu_i$ は確率測度である．
+よって \eqref{eq:model-minimum} と \eqref{eq:model-third} から
+\eqref{eq:radius-equivalent} を得る．これは $e_3\to0$ の任意の列で成り立つので，
+\eqref{eq:common-period} の周期の上下界が従う．
+
+\proofstep{ノルムの上界}
+半径 $r$ の任意の球で，距離を $r$ で割ったときの近似写像を，
+微分の上界が一様であるように選べる．例えば十分小さい固定した間隔の
+極大分離集合から座標ごとに Lipschitz 延長し，平滑化して中心の値を引く．
+最初の誤差を分離幅より十分小さくすれば，Lipschitz 定数は一様有界で，
+補題\ref{lem:compare-balls}に必要な誤差の範囲にとどめられる．
+原点近くに台をもつ積分一の三形式を引き戻して零延長すれば，
+$\nu_3(X,r)$ を表す閉形式の長さを，元の計量で $C' r^{-3}$ 以下にできる．
+従って調和代表の最小性でノルムの上界が得られる．
+全ての中心で成り立つので下限をとればよい．
+\end{proof}
+
+\subsection{球の体積の分布と型ごとのノルム}
+
+\begin{proposition}\label{prop:common-angle}
+定理\ref{thm:common-radius}で $e_3(X,r)\to0$ となる列を考える．
+$p=p(X,r)$，$p_x=\mu(B(x,r))$ とし，
+\[
+             A=\int_X\frac{p^2}{2p_x^2+p^2}\,d\mu(x)
+                         \qquad(0<A\le1/3)
+\]
+とおく．このとき
+\begin{equation}\label{eq:common-angle}
+    A\|v^{21}\|^2\le(1+o(1))\|v^{30}\|^2,\qquad
+    \|v\|\le(1+o(1))\frac{\sqrt V}{\omega_3 r^3}
+                  \left(\int_X p_x^{-2}\,d\mu(x)\right)^{-1/2}.
+\end{equation}
+特に $p_x/p$ が有界な部分の確率に正の下界があれば，
+$\|v^{30}\|/\|v\|$ にも正の下界がある．
+\end{proposition}
+\begin{proof}
+\proofstep{三平面の体積形式}
+実六次元の標準空間の向き付けた三平面 $U$ に対し，
+その単位体積形式を直交射影で引き戻して $\tau$ とし，
+$h=|\Theta_0(U)|$ とする．実三形式の直交分解で
+\[
+    \kappa_0\wedge\Lambda^1,\quad
+    (3,0)+(0,3),\quad
+    \text{原始的な }(2,1)+(1,2)
+\]
+への $\tau$ の射影の長さの二乗は，順に
+\begin{equation}\label{eq:three-plane-lengths}
+       (1-h^2)/2,\qquad h^2/4,\qquad (2+h^2)/4
+\end{equation}
+となる．実際，一形式に $\kappa_0$ を掛けると二乗長は二倍され，
+その随伴で $\tau$ を縮約したものの二乗長は
+$|\kappa_0\vert_U|^2=1-h^2$ である（補題\ref{lem:linear}）．
+また $\Theta_0$ の実部と虚部は直交し，ともに長さ二である．
+
+\proofstep{各中心での代表}
+補題\ref{lem:flat-density}の $R_i$ を使い，$t=r/R_i$ とおく．
+添字 $i$ を一部省略する．
+任意の中心 $x$ で $t$ を単位にとると，極限は $\R^3$ である．
+補題\ref{lem:current-normal}の証明のように $B(x,2t)$ で，
+$t$ の単位で半径二の球への近似を与える調和な分裂写像 $f$ をとる．
+これは $x$ で零にしておく．
+$\phi$ を $\kappa,\operatorname{Re}\Theta,\operatorname{Im}\Theta$ とすると，
+この単位での三つの勾配で測った平行形式の成分は，
+同じ三平面 $U$ の制限で表される定数に二乗平均で近い．
+ここで $x$ を任意に動かす列の部分列で $U$ を選ぶ．
+
+$\R^3$ の単位開球にコンパクトな台をもつ非負の滑らかな関数
+$\chi$ を積分一にとる．
+\[
+                    \alpha_x=f^*(\chi\,dV_{\R^3})
+\]
+を零延長すれば，十分先で $\pm v$ の代表である．
+実際，台は半径 $t$ の球内に入り，
+定理\ref{thm:common-radius}の証明で見たように半径を変えても類は変わらない．
+$\alpha_x$ と $\Omega$ の積分について
+$*\Theta$ が $\Theta$ の絶対値一の定数倍であることと成分の収束を使えば
+\[
+     |Q(v,\Omega)|
+       =\frac{\sqrt V\,\mu(B(x,t))}{\sqrt8\,\omega_3 t^3}
+                       (|\Theta_0(U)|+o(1)).
+\]
+よって \eqref{eq:common-mass} と \eqref{eq:radius-equivalent} から
+\[
+                        h=p/p_x+o(1)
+\]
+となる．これは加法的な誤差でよい．
+
+$\Pi$ を原始的な実の型 $(2,1)+(1,2)$ への点ごとの直交射影とする．
+勾配の Gram 行列も単位行列に平均で近づき，一様有界だから，
+\eqref{eq:three-plane-lengths} と測度の収束より元の単位で
+\[
+ \int_{B(x,t)}|\Pi\alpha_x|^2\,dV_X
+    =\frac{V\mu(B(x,t))}{\omega_3 t^6}
+              \left(\frac{2+(p/p_x)^2}{4}\int_{\R^3}\chi^2+o(1)\right).
+\]
+同様に射影を外せば括弧内は $\int\chi^2+o(1)$ となる．
+各中心の列で部分列をとれるので，これらの誤差は一様に小さくできる．
+$\chi$ を順に選んで $\int\chi^2\to1/\omega_3$ とし，
+対角線をとることで，下の不等式ではその極限値を使える．
+
+\proofstep{調和形式との内積の積分}
+$v^{21}+v^{12}$ の調和代表を長さ一に直して $\zeta$ とする．
+この成分が零なら第一の不等式は明らかである．
+K\"ahler 恒等式により $\zeta$ は各点で原始的であり，
+$\Pi\zeta=\zeta$ である．
+$m_x=\mu(B(x,t))$ と書く．内積と Cauchy--Schwarz 不等式から
+\[
+      2\|v^{21}\|^2\le
+      (1+o(1))\frac{V m_x}{\omega_3^2 t^6}
+                     \frac{2+(p/p_x)^2}{4}
+                         \int_{B(x,t)}|\zeta|^2\,dV_X .
+\]
+両辺を $m_x^2(2+(p/p_x)^2)$ で割って $\mu(x)$ で積分する．
+$d(x,z)<t$ ならば $m_x/m_z\to1$ が一様に成り立つので，
+\[
+        \int_X\frac{1}{m_x}\int_{B(x,t)}|\zeta(z)|^2\,dV_X(z)\,d\mu(x)
+                         =1+o(1).
+\]
+従って $m_x\sim p_x/R_i^3$ を使うと
+\[
+              2\|v^{21}\|^2 A\le
+                    (1+o(1))\,\frac{V p^2}{4\omega_3^2 r^6}.
+\]
+右辺は \eqref{eq:radius-equivalent} により
+$(1+o(1))2\|v^{30}\|^2$ である．
+また，射影をせず $v$ の調和代表を長さ一にして同様に積分すると，
+$\|v\|^2\int_X p_x^{-2}\,d\mu(x)\le(1+o(1))V/(\omega_3^2 r^6)$ を得る．
+\end{proof}
+
+\begin{corollary}\label{cor:common-choice}
+$b_3\ge4$ に上界があり，定理\ref{thm:all-scales}の $r=1$ の点で，
+球の半径 $r$ について $e=e_3(X,r)\to0$ とする．
+このとき $\|v\|\le C e^{3/2}\sqrt p\to0$ であり，
+$R(S)\ge c/(e^3p)$ となる．さらに，十分先で次のいずれかが成り立つ．
+定数は $b_3$ の上界だけで決まる．
+\begin{enumerate}
+ \item $A\le C\|v\|^{1/64}$．従って任意の $L\ge1$ について
+ $\mu\{x:p_x\le Lp\}\le C(2L^2+1)\|v\|^{1/64}$ である．
+ \item $v$ は捩れを除いて最短ベクトルの整数倍であり，
+ $\lambda_2\ge c$，
+ $\eta\ge c\lambda_1^{-1/64}\omega$，
+ \[
+         \|v\|=(1+O(\lambda_1^{1/64}))\sqrt2\,|Q(v,\Omega)|
+ \]
+ である．
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+全ての半径 $r$ の球は，半径 $C e r$ の球 $C e^{-3}$ 個で被覆できる．
+これは近似先のユークリッド三次元球で網をとって引き戻せばよい．
+体積比較により $V p_x\le C e^3 r^6$ であるから，
+\eqref{eq:common-period} のノルムの評価から最初の主張を得る．
+また定理\ref{thm:band-general}と $\lambda_1\ge c\Lambda_*$ から
+$c R(S)^{-1/2}\le\lambda_1\le\|v\|$ となる．
+
+\eqref{eq:power-small} の場合，
+$\|v^{30}\|/\|v\|\le C\|v\|^{1/128}$ であるから，
+命題\ref{prop:common-angle}と実構造から第一の場合の結論を得る．
+\eqref{eq:power-large} の場合，第二極小値には正の下界があり，
+最短直線の外のベクトルは $v$ になれない．
+この直線上で $\|v^{21}\|/\|v\|\le C\lambda_1^{1/128}$ を使えばよい．
+\end{proof}
+
+\subsection{変形点の選択}
+
+\begin{theorem}\label{thm:common-deform}
+第1節の族で Picard 数を一とし，Ricci 平坦計量を連続的に選ぶ．
+ある絶対定数 $\epsilon>0$ と一つの変形点 $s$ があり，
+$X=X_s$ 上で同時に
+\begin{equation}\label{eq:common-deform}
+                e_m(X,r)\ge\epsilon
+                      \qquad(m=1,3,4,5,\quad r>0)
+\end{equation}
+となる．特に任意の固定した $r>0$ で，全ての中心において
+半径 $r$ の球が一次元から五次元のいずれかのユークリッド球に
+$E_m<\epsilon$ の意味で近ければ，その次元は全ての中心で二である．
+\end{theorem}
+\begin{proof}
+定理\ref{thm:uniform-comparison}と定理\ref{thm:common-radius}の小さい方の
+定数を使う．各 $s$ で $e_3(X_s,r)<\epsilon$ となる半径が存在するとする．
+このとき定理\ref{thm:uniform-comparison}から
+$\nu_3(X_s,r)$ は符号を除いてどの半径を使っても同じであり，
+\eqref{eq:common-period} から非零である．
+一つの $s$ で半径を固定すると，近くのファイバーでも同じ厳密不等式が成立する．
+実際，局所微分同相自明化により，中心と計量の両方について
+$E_3$ は連続であり，中心を動かす範囲はコンパクトである．
+従って $\nu_3$ は符号を除いて局所的に一定である．
+定理\ref{thm:exclude-fiber}の最後の証明を用いると，
+この類の Hodge ノルムの対数の Levi 形式の跡は
+$3/(8g)$ 以上であり，積分が零なので矛盾する．
+ここで第1節の $h^{2,1}>0$ が必要である．
+
+最後に，異なる次元のユークリッド単位閉球どうしの
+中心付き Gromov--Hausdorff 距離の最小値の半分未満に
+$\epsilon$ を小さくしておく．このとき同じ中心で二つの次元は使えず，
+各次元を使える中心の集合は開なので，連結性により次元は一定である．
+従って \eqref{eq:common-deform} より二となる．
+\end{proof}
+
+\begin{corollary}\label{cor:uniform-dimension}
+Picard 数一で $b_3\ge4$ の多様体について，変形型ごとに第1節の族を選ぶ．
+各族の中で任意に点を選んだときの多様体の列で，
+体積 $1/6$ の Ricci 平坦計量の直径が発散するなら，
+必ず部分列で正の半径 $r_i$ があり
+\[
+            \sup_{x\in X_i}\min_{m\in\{1,3,4,5\}}E_m(x,r_i)\to0
+\]
+となると仮定する．このとき原始偏極の次数は有界である．
+\end{corollary}
+\begin{proof}
+もし次数が発散すれば，第6節によりどの変形点の選択でも直径が発散する．
+定理\ref{thm:common-deform}の点を選べば仮定に反する．
+\end{proof}
+
+この系の半径と直径との比には下界を置かない．
+一方，正則点の近くで中心を選ぶ定理\ref{thm:torus-flag}から，
+全ての中心で同じ半径を使えることは導かれていない．

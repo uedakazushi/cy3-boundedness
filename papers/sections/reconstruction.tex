@@ -1,0 +1,106 @@
+% !TeX root = ../short-classes.tex
+\section{同じ半径の球から作る滑らかな多様体}\label{sec:reconstruction}
+
+以下では，$d_0$ 次元の連結な閉 Riemann 多様体 $X_i$ で
+$\mathrm{Ric}\ge0$ とし，$1\le m<d_0$ とする．
+ある $R_i\to\infty$ について，中心を指定した閉球の距離が
+\begin{equation}\label{eq:uniform-large}
+        \sup_{x\in X_i}d_{\mathrm{pGH}}\big(
+          (\overline B(x,R_i),x),(\overline B_{\R^m}(0,R_i),0)\big)
+                                  \longrightarrow0
+\end{equation}
+となる場合を調べる．これは距離を選び直した後の条件である．
+実際，ある半径 $a_i$ で $e_m(X_i,a_i)\to0$ ならば，
+$R_i e_m(X_i,a_i)\to0$ となるように発散する $R_i$ を選び，
+$a_i/R_i$ を単位にすればよい．
+
+\begin{lemma}\label{lem:reconstruction}
+\eqref{eq:uniform-large} の下で，連結な閉 $m$ 次元 Riemann 多様体 $N_i$ と
+一様 Lipschitz な滑らかな写像 $F_i:X_i\to N_i$ があり，
+\begin{equation}\label{eq:model-bound}
+         \sup|\mathrm{Sec}_{N_i}|\to0,\qquad
+                       \operatorname{inj}(N_i)\to\infty
+\end{equation}
+が成り立つ．
+$\delta_i\downarrow0$ があって，$F_i(X_i)$ は $\delta_i$-稠密であり，
+全ての $p,q\in X_i$ について
+\begin{equation}\label{eq:model-map}
+ (1+\delta_i)^{-1}d(p,q)-\delta_i
+    \le d(F_i(p),F_i(q))
+    \le (1+\delta_i)d(p,q)+\delta_i
+\end{equation}
+とできる．さらに十分先では $\pi_1(X_i)\to\pi_1(N_i)$ は全射である．
+\end{lemma}
+
+\begin{proof}
+\proofstep{再構成定理}
+Fefferman--Ivanov--Kurylev--Lassas--Narayanan \cite[定義1.1--1.3，定理1]{FIKLN}
+の $r=R_i$，$n=m$ とし，同論文の $\delta$ を
+\eqref{eq:uniform-large} の左辺より大きく零に近づく数 $\epsilon_i$ にとる．
+$X_i$ は長さ空間だから $\epsilon_i$-intrinsic であり，
+直径は $2R_i-o(1)$ 以上なので，同定理の仮定がそろう．
+その結果，完備な $N_i$ で
+\[
+    |\mathrm{Sec}_{N_i}|\le C_m\epsilon_i R_i^{-3},\qquad
+          \operatorname{inj}(N_i)\ge R_i/2
+\]
+を満たすものと，$(1+C_m\epsilon_i/R_i,C_m\epsilon_i)$-準等長写像
+$P_i:X_i\to N_i$ が得られる．この準等長写像は不連続でもよい．
+$N_i$ は有界な完備 Riemann 多様体なのでコンパクトである．
+
+\proofstep{写像の平滑化}
+$\epsilon_i=o(t_i)$，$t_i\downarrow0$ とする．
+$X_i$ に極大 $t_i$ 分離集合 $p_a$ をとり，半径 $2t_i$ の球に従属する
+一の分割 $b_a$ を，滑らかで $|db_a|\le C/t_i$ となるようにとる．
+これは距離関数による切断を平滑化し，総和で割ればよい．
+体積比較により重複度は有界である．
+\[
+             F_i(x)=\mathop{\mathrm{argmin}}_{z\in N_i}
+                           \sum_a b_a(x)d(z,P_i(p_a))^2/2
+\]
+とする．$b_a(x)>0$ の点の像は全て $P_i(x)$ の半径 $3t_i$ の球にあり，
+最小点は半径 $7t_i$ の球内にある．
+この範囲では，目的関数の $z$ による Hessian は計量に一様に近い．
+実際，半径 $20t_i$ 以内の二乗距離の半分について，
+Jacobi 方程式を平行枠で積分すれば
+$O(t_i^2\sup|\mathrm{Sec}_{N_i}|)$ の誤差となる．
+従って最小点二つを結ぶ最短測地線上での狭義凸性より一意である．
+活性となり得る項を半径 $3t_i$ の球で局所的に固定すれば，
+陰関数定理により滑らかである．臨界点の方程式を $x$ で微分したとき，
+$|db_a|$ に掛かる勾配は $O(t_i)$ であり，
+この Hessian の逆は一様有界なので $|dF_i|\le C$ である．
+$P_i$ との一様な誤差から \eqref{eq:model-map} と稠密性を得る．
+
+\proofstep{基本群}
+$N_i$ 上の $F_i(x)$ を基点とする閉路を，像の直径一未満の部分に分割する．
+分点を $X_i$ で近似して最短測地線で結ぶと，その像と元の閉路は
+\eqref{eq:model-map} により一様な定数以内の距離である．
+単射半径の下界から十分先で基点を保ってホモトピックになる．
+\end{proof}
+
+\subsection{正規座標の重なり}
+
+\begin{lemma}\label{lem:model-overlap}
+\eqref{eq:model-bound} を満たす $N_i$ において，
+任意の固定半径の正規座標で計量は一様にユークリッド計量に近づく．
+また距離が一様有界な二中心の正規座標の間の変換は，
+任意の固定半径の範囲でユークリッド等長写像に $C^1$ で近づく．
+\end{lemma}
+\begin{proof}
+座標変換のために必要なだけ大きい固定半径をとっておく．
+この単位では指数写像の微分と動径方向の平行移動の差は
+$O(\sup|\mathrm{Sec}_{N_i}|)$ である．
+実際，初期値零の Jacobi 場を時間区間 $[0,1]$ で平行枠に直すと，
+二階の微分は場の長さと曲率の上界の定数倍以下であり，
+二回積分すればよい．これで第一の主張が従う．
+
+二中心と共通の座標領域の一点が定める測地三角形で，
+一周の平行移動と恒等変換の差も $O(\sup|\mathrm{Sec}_{N_i}|)$ である．
+実際，第一の中心から対辺に向けて放射状にこの三角形を張れば，
+先の指数写像の微分とその逆の評価から，張る写像の一次微分が有界となる．
+放射方向に平行な場の，対辺に沿う変数についての共変微分は，
+放射方向に微分すると曲率テンソルをこの二つの方向に作用させたものになる．
+二方向に積分すれば主張を得る．
+従って座標変換の微分は二中心間の平行移動による一定の直交行列に
+一様に近く，定数項を選んで第二の主張を得る．
+\end{proof}

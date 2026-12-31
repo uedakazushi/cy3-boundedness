@@ -1,0 +1,148 @@
+% !TeX root = ../short-classes.tex
+\section{全ての中心で使える半径と異なる尺度での比較}\label{sec:uniform-balls}
+
+これまでの極限空間への仮定を外し，一つの多様体で一つの半径を選ぶ問題を考える．
+第\ref{sec:regular-balls}節の $E_m(x,r)$ を使う．
+ここで直径の正規化をせず，$r>0$ も任意とする．
+コンパクトな距離空間 $X$ について
+\[
+                       e_m(X,r)=\sup_{x\in X}E_m(x,r)
+\]
+と書く．小さい $\epsilon>0$ に対する $e_m(X,r)<\epsilon$ は，
+全ての中心で同じ半径 $r$ の閉球を半径一に直すと
+$m$ 次元ユークリッド単位閉球に近いという条件である．
+$d_0$ 次元の閉 Riemann 多様体 $X$ で $1\le m<d_0$ とする．
+$\epsilon<\iota$ の場合は，連結性と第\ref{sec:regular-balls}節の局所一定性により，
+整類 $\nu_m(x,r)$ は中心によらない．
+この符号を除いて定まる類を $\nu_m(X,r)$ と書く．
+
+\begin{theorem}\label{thm:uniform-comparison}
+$d_0$ だけによる $\epsilon>0$ が存在して，次が成り立つ．
+$X$ は $d_0$ 次元の連結な閉 Riemann 多様体で $\mathrm{Ric}\ge0$ とする．
+$1\le m<d_0$，$1\le n\le d_0$，$0<r\le R$ とする．
+ある $y\in X$ について
+\begin{equation}\label{eq:uniform-and-one}
+                     e_m(X,r)<\epsilon,\qquad E_n(y,R)<\epsilon
+\end{equation}
+ならば $n\le m$ である．$n=m$ ならば
+\[
+                         \nu_m(y,R)=\nu_m(X,r)
+                                      \quad\text{in }H^m(X,\Z)/\{\pm1\}
+\]
+でもある．右辺の商は符号を忘れることを表す．
+\end{theorem}
+
+注意すべき点は，大きい方の半径については一つの中心でよいことと，
+$r/R$ に正の下界を課していないことである．
+
+\begin{lemma}\label{lem:larger-dimension}
+$X_i$ は定理\ref{thm:uniform-comparison}と同じ次元と曲率の条件を満たし，
+$e_m(X_i,r_i)\to0$ とする．任意の中心で $s_i\ge r_i$ を単位とした
+任意の中心付き測度付き集積極限の本質次元は $m$ 以下である．
+\end{lemma}
+\begin{proof}
+部分列で極限を $Z$，その本質次元を $q$ とする．
+$q>m$ と仮定する．$r_i/s_i$ が正の値に収束すれば，$Z$ の固定半径の球が
+$m$ 次元ユークリッド球と等長となる．その内側の正則点で
+$q=m$ となるので矛盾する．
+
+従って $r_i=o(s_i)$ とする．$Z$ の $q$-正則点をとり，
+その点の近似点 $p_i$ で，$a_i=o(s_i)$，$r_i=o(a_i)$，
+$\Delta_q(p_i,a_i)\to0$ となるように選ぶ．
+これは $s_i$ の単位で半径を先に固定してから，その半径を十分ゆっくり
+零に近づけることでできる．
+\cite[命題1.4，1.6]{BPS} により，$B(p_i,2a_i)$ に $q$ 成分の
+分裂写像があって，$B(p_i,a_i)$ のある点 $z_i$ で，
+半径 $a_i$ 未満の全ての同心球について分裂の誤差が一様に零に近づく．
+従って $z_i$ で $r_i$ を単位とした極限をとると，
+\cite[命題3.7とその証明]{BPSB} から $\R^q$ の因子をもつ．
+一方，中心の単位閉球は $\R^m$ の単位閉球と等長であり，
+ここに $\R^q$ の単位閉球は入らない．これは矛盾である．
+\end{proof}
+
+\begin{proof}[定理\ref{thm:uniform-comparison}の証明]
+$\epsilon_i\to0$ として \eqref{eq:uniform-and-one} を満たす列を考える．
+$m,n$ は固定してよい．$r_i/R_i$ が正の値に収束するなら，
+$R_i$ の単位での近似を小球に制限して $m=n$ となる．また
+$[r_i,R_i]$ で一様に $E_m(y_i,t)\to0$ なので
+第\ref{sec:regular-balls}節の局所一定性で二つの類は等しい．
+
+そこで $r_i=o(R_i)$ とする．
+$r_i=o(a_i)$，$a_i=o(R_i)$ で，
+$\epsilon_i R_i/a_i\to0$ となるように $a_i$ を選ぶ．
+$y_i$ での $a_i$ の単位の極限は $\R^n$ であり，
+測度も \cite[定理1.4]{Gigli} によって正規化した体積になる．
+従って前補題で $n\le m$ が従う．
+ここで近似を小球に制限する際は，像の稠密性のために，
+目標の球内で点を近似の誤差の数倍だけ中心に近づけておけばよい．
+
+$n=m$ の場合に，$a_i\le t\le R_i$ では
+$E_m(y_i,t)\le C\epsilon_i R_i/t=o(1)$ が一様に成り立つ．
+次に，前補題の証明と同じく $B(y_i,2a_i)$ で $m$ 成分の分裂写像をとる．
+$z_i\in B(y_i,a_i/20)$ において，半径 $a_i$ 未満の全ての同心球に対し
+誤差が一様に零に近づくようにできる．実際，体積比較によりこの小球の
+相対体積には正の下界があり，\cite[命題1.6]{BPS} が使える．
+
+$r_i\le t\le a_i$ で一様に $E_m(z_i,t)\to0$ となる．
+実際，$t_i/a_i$ が正の値に収束する場合は $a_i$ での極限から従う．
+$t_i=o(a_i)$ の場合には，その尺度の極限は
+$\R^m\times Z'$ であり，前補題で本質次元が $m$ 以下なので
+$Z'$ は一点である．ここで $Z'$ が一点でなければ，
+任意の点から長さ正の最短測地線が出るので，
+この積の各接錐は $\R^m$ と半直線の積を含むことを使った．
+
+よって $y_i$ で $R_i$ から $a_i$ に移し，
+補題\ref{lem:compare-balls}で中心を $z_i$ に移し，
+さらに $z_i$ で $a_i$ から $r_i$ に移せる．
+各段で符号を除いて類が保たれる．
+反例列が存在しないので，所要の $\epsilon$ をとれる．
+\end{proof}
+
+\subsection{同じ尺度での測度}
+
+\begin{lemma}\label{lem:flat-density}
+$e_m(X_i,r_i)\to0$ を補題\ref{lem:larger-dimension}の設定で仮定する．
+任意の中心で $r_i$ を単位にとり，その単位球の測度を一とする．
+このとき，中心付き測度付き極限の全ての単位開球は
+ユークリッド単位開球と等長で，測度はその中で
+$\mathcal L^m/\omega_m$ に等しい．
+ここで $\omega_m$ はユークリッド単位球の体積である．
+従って $\mu_i$ を $X_i$ 上で体積の正の定数倍とするとき，
+$R_i\to\infty$ を十分ゆっくりとり，$R_i e_m(X_i,r_i)\to0$ とともに
+\begin{equation}\label{eq:common-mass}
+   \frac{R_i^m\mu_i(B(z,r_i/R_i))}{\mu_i(B(x,r_i))}
+          \longrightarrow1\qquad\text{一様に}\quad d(x,z)\le C r_i
+\end{equation}
+を任意の固定した $C$ で満たせる．
+\end{lemma}
+\begin{proof}
+極限を $(Y,\mu)$ とする．球の収束により全ての単位開球は
+ユークリッド単位開球であり，$Y$ は完備な平坦多様体である．
+測度については第\ref{sec:regular-balls}節と同じく $N=d_0+2$ として
+$\mathrm{CD}(0,N)$ を使う．
+
+$0<t<1/10$ とし，距離 $1/10$ 未満の二点 $a,b$ の
+半径 $t$ の球で $\mu$ を制限して確率測度に直す．
+\cite[定義3.4]{Gigli} の輸送で，時刻 $u$ の確率測度の台は，
+$a,b$ を結ぶ線分の時刻 $u$ の点 $z_u$ の半径 $t$ の閉球に含まれる．
+実際，両球の間の最短測地線は全て $a$ の単位開球を出ない．
+時刻 $u$ の測度の絶対連続部分の密度を $\varrho_u$ とすると，
+同定義の凸性と H\"older 不等式から
+\[
+ (1-u)\mu(B(a,t))^{1/N}+u\mu(B(b,t))^{1/N}
+          \le\int\varrho_u^{1-1/N}\,d\mu
+          \le\mu(B(z_u,t))^{1/N}.
+\]
+球面は \cite[命題3.5]{Gigli} により零測度である．
+従って $z\mapsto\mu(B(z,t))^{1/N}$ は完備な各測地線上で局所的に凹である．
+実直線全体で凹かつ非負ならば一定なので，球の測度は中心によらない．
+
+これから局所的に $\mu$ は Lebesgue 測度の定数倍となる．
+実際，座標球の内側に台をもつ連続関数を半径 $t$ のユークリッド球で
+平均し，$\mu$ で積分すると，Fubini の定理により，もとの関数の
+Lebesgue 積分に $\mu(B(z,t))/(\omega_m t^m)$ を掛けたものになる．
+$t\to0$ として体積との比例が従う．定数は単位球の正規化で決まる．
+従って \eqref{eq:common-mass} で $R_i$ を一つの $R>1$ に固定すれば
+任意の $x,z$ の列について収束が成り立つ．整数 $R,C$ について
+対角線をとることで主張を得る．
+\end{proof}

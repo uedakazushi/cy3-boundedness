@@ -1,8 +1,14 @@
 # Calabi–Yau 三次元多様体の有界性
 
-2026-12-31　研究一式 v7.4　[研究方針](research/PLAN.md) から再開する。正本はこのリポジトリの `main`。
+2026-12-31　研究一式 v7.5　[研究方針](research/PLAN.md) から再開する。正本はこのリポジトリの `main`。
 
 複素数体上の滑らかな連結射影三次元多様体で $K_X\simeq\mathcal O_X$、$H^1(\mathcal O_X)=H^2(\mathcal O_X)=0$ を仮定する。主問題は **Picard 数が一のとき、$b_3$ の上界から原始豊富類 $H$ の次数 $H^3$ の上界を導けるか**。一般の場合は未解決である。単連結性を必要とする主張には個別に明記する。
+
+**全ての中心での球。** 各点 $x$ の半径 $r$ の閉球を半径一に直し、実 $m$ 次元のユークリッド単位閉球との中心付き Gromov–Hausdorff 距離を測る。中心についての上限を $e_m(X,r)$ とする。[定理48.1](papers/sections/common-radius.tex) は Picard 数一で、任意の Ricci 平坦 Kähler 計量と任意の $r>0$ に対して $e_1,e_4,e_5$ に絶対的な正の下界を与える。$e_3\to0$ ならば球から得る共通の整三次類 $v$ は非零で、
+$$ |Q(v,\Omega)|\sim\frac{\sqrt V}{\sqrt8\,\omega_3 r^3}\inf_x\mu(B(x,r)). $$
+$V$ は全体積、$\mu$ は確率測度、$\omega_3=4\pi/3$、$\Omega$ は Hodge ノルム一の正則三次形式である。
+
+さらに [定理45.1](papers/sections/uniform-balls.tex) は異なる半径での整類を比較する。[定理48.4](papers/sections/common-radius.tex) は $h^{2,1}>0$ で一般点の Kodaira–Spencer 写像が同型の準射影的な族において、一つの変形点を選び、**全ての半径で同時に** $e_3$ にも絶対的な正の下界を与える。共通の半径を直径の発散から作ることと、球が二次元に近い場合が残る。
 
 **直径と次数の必要条件。** $b_3$ を有界とし、体積 $1/6$ の Ricci 平坦計量の直径 $D$ が発散するとする。直径を一にした測度付き極限の本質次元が二なら、$H^3(X,\mathbb Z)$ の第一極小値 $\lambda_1$ について、[定理34.1](papers/sections/diameter-power.tex) は変形の選択によらず
 $$ d=o(D^6)\quad\Longrightarrow\quad D\lambda_1\longrightarrow0 $$

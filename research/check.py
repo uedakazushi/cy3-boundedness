@@ -809,4 +809,27 @@ assert not exterior_product(S19,A19,B19)
 for form19 in (A19,B19):
     assert exterior_product(S19,form19,form19) == {(1,2,3,4,5):2*t19**3}
 
+# Averaging a rank-one perturbation of the derivative in Section 47.
+# Each minor of I+t*u*v^T is affine in t. Its symmetric average is unchanged.
+h20 = symbols("h20")
+u20,v20 = Matrix(symbols("u20:25")),Matrix(symbols("v20:25"))
+id20 = Matrix.eye(5)
+perturbed20 = id20+h20*(u20*v20.T)
+for k20 in range(1,4):
+    for rows20,cols20 in product(combinations(range(5),k20),repeat=2):
+        minor20 = expand(perturbed20.extract(rows20,cols20).det())
+        assert expand(minor20+minor20.subs(h20,-h20))==2*id20.extract(rows20,cols20).det()
+
+# Common radii, Section 48. The 30 and 21 terms here include their conjugates.
+assert expand((1-h20**2)/2 + h20**2/4 + (2+h20**2)/4) == 1
+w20,R20,V20,p20,q20,r20 = symbols("w20 R20 V20 p20 q20 r20",positive=True)
+scaled20 = V20*(R20/r20)**6
+s20 = scaled20*p20/(w20*R20**3)
+period2_20 = V20*p20**2/(8*w20**2*r20**6)
+assert simplify(s20**2/(8*scaled20)-period2_20)==0
+mass20 = q20/R20**3
+inv20 = 1/(mass20**2*(2+(p20/q20)**2))
+assert simplify(inv20*p20**2/R20**6 - p20**2/(2*q20**2+p20**2))==0
+assert simplify(V20/(4*w20**2*(r20/R20)**6)*p20**2/R20**6 - 2*period2_20)==0
+
 print("Auxiliary equalities and finite checks passed.")

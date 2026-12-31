@@ -27,7 +27,7 @@
 \widowpenalty=6000
 \title{Calabi--Yau 三次元多様体の変形と\\短い整三次類をもつ部分の体積}
 \author{}
-\date{2026年12月31日\quad v2.8}
+\date{2026年12月31日\quad v2.9}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -83,6 +83,10 @@ $\epsilon^{1/18}$ と次元および第三 Betti 数で決まる係数を掛け�
 この下界の下で，先の変形点または剛性的な場合に，原始次数が $o(D^8)$ ならば，
 四つの円周が互いに異なる尺度で現れ，最後の円周束の Euler 類が
 二つの指定した方向で非零となることを示す．
+さらに全ての中心で同じ半径を使える場合を調べる．Picard 数一で
+変形の次元が正ならば，一つの変形点で，全ての中心の球が
+実一次元，三次元，四次元または五次元のユークリッド球に
+一様に十分近いような半径を全て排除できる．
 \end{abstract}
 
 \section{主定理}
@@ -332,6 +336,20 @@ Euler 類の成分とを求める．
 実次元四と五を排除できる．実次元三では，定理\ref{thm:singular-extrema}の
 条件の下で原始関数の極値点を拡大すると，ユークリッド空間以外の
 拡大極限が必要になる．
+
+第45節から第48節では，極限の仮定を一つの多様体上の球への仮定に替える．
+Fefferman--Ivanov--Kurylev--Lassas--Narayanan \cite[定理1]{FIKLN} は，
+全ての中心で一つの半径の球がユークリッド球に近いとき，
+断面曲率と単射半径を制御した多様体を再構成した．
+本稿では，再構成した多様体に平行形式から閉形式を移し，
+正規座標での平行移動を使った平均で平滑化する．
+これにより，球ごとの体積に一様な下界を置かずに閉形式の積の正値性を使う．
+一方，三次元では全ての中心で共通の整三次類が非零であることを示し，
+その周期を球の体積の下限で両側から抑える．
+さらに，異なる二つの半径で作った整類の比較
+（定理\ref{thm:uniform-comparison}）と合わせて，
+定理\ref{thm:common-deform}で変形点を選ぶ．
+このとき，異なるファイバーで半径の比に制約はない．
 
 \section{余体積の微分}
 $\nabla=D+\theta+\theta^*$ は平坦接続の Hodge 分解で，$D$ は型を保つ計量接続である．
@@ -741,6 +759,10 @@ $H^1(\OO_X)=H^2(\OO_X)=0$ から偏極が延長する．切断は小平消滅に
 \input{sections/measured-coordinates}
 \input{sections/algebraic-products}
 \input{sections/singular-extrema}
+\input{sections/uniform-balls}
+\input{sections/reconstruction}
+\input{sections/smooth-current}
+\input{sections/common-radius}
 \begin{thebibliography}{99}
 \bibitem{BC}
 Y.~Brunebarbe and B.~Cadorel,
@@ -775,6 +797,10 @@ J.~Dai and G.~Liu,
 \bibitem{Dem}
 J.-P.~Demailly, \emph{Analytic Methods in Algebraic Geometry},
 \href{https://www-fourier.univ-grenoble-alpes.fr/~demailly/manuscripts/analmeth_book.pdf}{著者公開版}.
+\bibitem{FIKLN}
+C.~Fefferman, S.~Ivanov, Y.~Kurylev, M.~Lassas and H.~Narayanan,
+\emph{Reconstruction and interpolation of manifolds I: The geometric Whitney problem},
+\arx{1508.00674v3}.
 \bibitem{Gigli}
 N.~Gigli, \emph{The splitting theorem in non-smooth context},
 \arx{1302.5555v2}.
