@@ -1,0 +1,121 @@
+% !TeX root = ../hodge-loci.tex
+\section{直交する最短の類と原始偏極の次数}\label{sec:orthogonal}
+引き続き $n=8m\ge8192$ とする．$S$ 上の整 Hodge 類を $L^\perp$ に直交射影した格子で，
+交点形式の負を二次形式とする．射影は有理的なので像は離散である．
+\[
+       \delta(S)=\min\{\Delta(E):E\in\Pic S,\ \Delta(E)>0\}
+\]
+とし，集合が空なら $+\infty$ とする．最短というときはこの格子全体で二乗長を比較する．
+とくに $\delta(S)$ の定義では $EL=0$ を要求しない．
+
+\begin{corollary}\label{cor:short}
+定理\ref{thm:signed}の仮定の下で $\Delta(D)>0$ とする．次の少なくとも一方が成り立つ．
+\begin{enumerate}
+\item $D$ は捩れと符号を除き一本の整曲線で表される．特に $a\ne0$ かつ $N\le n|a|+2$ である．
+\item $S$ に整曲線 $\Gamma$ があり，
+\[
+   0<H\Gamma\le \frac{128N}{255n},\qquad
+          0<\Delta(\Gamma)\le\frac{51}{100}N .
+\]
+\end{enumerate}
+従って $\Delta(D)<(100/51)\delta(S)$ なら第一の場合である．
+特に $\rho(S)=2$ で $\Z L+\Z D$ が $H^2(S,\Z)/\mathrm{tors}$ で原始的ならこの結論を得る．
+\end{corollary}
+\begin{proof}
+\eqref{eq:signed} で重複を込めて素成分が一つなら，随伴公式と算術種数の非負性を用いる．
+二つ以上なら次数 $b$ が $B_0/2$ 以下の成分 $\Gamma$ を選ぶ．
+\eqref{eq:negative} と $B_0\le nd/1024$ により $\Gamma^2<0$，
+また $N\ge(255/256)nB_0$ だから
+\[
+       \Delta(\Gamma)\le nb+2+b^2/(nd)
+                \le \frac{128}{255}N+2+\frac{b}{2048}
+                <\frac{51}{100}N .
+\]
+原始対が Picard 群の自由部分と同じ階数なら射影格子は $D$ の射影で生成される．
+\end{proof}
+
+\begin{theorem}\label{thm:orthogonal}
+\[
+ \begin{split}
+  \lambda_n(X,H)&=\min\{-D^2: S\in|nH|\ \text{滑らか},\
+                  D\in\Pic S,\ DL=0,\ 0<-D^2=\delta(S)\},\\
+  \lambda_n^{(2)}(X,H)&=\min\{-D^2: S\in|nH|\ \text{滑らか},\
+              DL=0,\ D^2<0,\ \Pic(S)/\mathrm{tors}=\Z L\oplus\Z D\}
+ \end{split}
+\]
+とする．両方とも有限で，
+\begin{equation}\label{eq:orthogonal}
+     \frac{n^2d}{4096}<\lambda_n(X,H)\le\lambda_n^{(2)}(X,H)
+                    \le (n-8)(n-n/8)d .
+\end{equation}
+特に $b_3\le B$ のもとでの $d$ の有界性は，一つの $n$，例えば $n=8192$ に対する
+$\lambda_n$ の有界性と同値である．
+\end{theorem}
+\begin{proof}
+下界は系\ref{cor:short}において $a=0$ とすればよい．中央の不等式は定義から従う．
+
+\proofstep{上界の構成}
+$p=8,\ q=n/8$ とおき，$|pH|$ と $|qH|$ の一般の二元の滑らかな完全交差曲線を $C$ とする．
+$Y=\operatorname{Bl}_C X$ とし，例外因子を $E$ とする．引き戻しも同じ記号で表す．
+$\II_C(qH)$ は大域切断で生成される．実際 $q-p\ge8$ なので二つの方程式から分かる．
+従って $nH-E$ は非常に豊富である．すなわち $qH-E$ の与える射と $Y\to X$ の積は
+Rees 代数の表示から閉埋め込みであり，$X$ 側に非常に豊富な $(n-q)H$ をとればよい．
+
+$|nH-E|$ の一般元は $X$ 上の $C$ を含む滑らかな $S\in|nH|$ と同型になる．
+実際 $C$ の外では Bertini を使い，$C$ 上では二方程式に掛ける次数 $n-p,n-q$ の一般の二切断が
+同時に消えないことを使う．$C$ は $S$ の Cartier 因子なので狭義変換は $S$ と同型で，
+$E|_S=C$ になる．$h^{2,0}(Y)=0<p_g(S)$ より，Moishezon の定理で非常に一般の元について
+$\Pic(S)$ は $\Pic(Y)$ の制限で生成される．$\Pic(Y)=\Pic(X)\oplus\Z E$ である．
+ここで $CL=pqd=nd$，$C^2=(p+q-n)nd$ だから $D=C-L$ とすれば
+\[
+       DL=0,\qquad -D^2=(n-p)(n-q)d>0 .
+\]
+従って自由部分では $L,D$ が基底になる．
+\end{proof}
+
+この構成では曲線を固定して曲面を動かせる．従って定理\ref{thm:orthogonal}の最小化には
+正次元の Hodge 軌跡も自然に現れる．第\ref{sec:pencil}節の孤立性または次元上界と違い，
+他の整 Hodge 類との長さの比較が条件になる．上界の構成は $d$ を含むため，
+これだけから $b_3$ による一様評価は得られない．
+
+\subsection{小さい類の Hodge 軌跡}
+\begin{proposition}\label{prop:incidence}
+定理\ref{thm:signed}の仮定の下で $\Delta(D)>0$ とする．
+$\mathcal H_D$ は $S$ を通る正次元の射影線形部分空間の芽を含み，その余次元は
+$(101/100)N$ 以下である．特に
+\[
+        \rk\mu_D\le\dim|nH|-h(D)\le(101/100)N .
+\]
+さらに，次が成り立つ．
+\begin{enumerate}
+\item $a=0$ なら，$\mathcal H_D$ の各既約な芽は，
+$0<EL\le128N/(255n)$，$0<\Delta(E)\le51N/100$ なる
+ある整 Hodge 類 $E$ の芽 $\mathcal H_E$ に含まれる．
+\item $\dfrac{256N}{255n}\le\dfrac{d^{1/3}}{153600}$ なら，
+被約な芽 $\mathcal H_D$ 自身が，$C_++C_-$ の被約な台を含む曲面の射影線形系の芽に等しい．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+符号付き表示の各素成分 $\Gamma$ を含む曲面の線形系をとる．
+その近くの滑らかな曲面では $\Gamma$ は相対 Cartier 因子を定めるので，
+固定した整数係数と捩れ類を用いた表示も Hodge 類のままである．
+条件数は
+\[
+     \sum_{\Gamma} h^0(\Gamma,\OO_\Gamma(nH))
+        \le\sum_{\Gamma}(nH\Gamma+1)\le (n+1)B_0\le(101/100)N
+\]
+以下である．$\dim |nH|\ge n^3d/6-1$ と $N\le n^2d/4096$ により正次元である．
+
+第一の主張には近くの各 Hodge 点で系\ref{cor:short}を使う．
+小さな閉球で標識をとると，そこで現れる $E$ は捩れを除き有限個である．
+実際，交点数 $EL$ と $\Delta(E)$ の上界により，その点の偏極 Hodge 計量でのノルムは有界であり，
+コンパクト性から固定したユークリッド計量でも有界である．
+従って有限個の閉解析的部分集合で覆われ，各既約な芽で一つをとれる．
+
+第二の主張では曲線稿 \cite[系6.2]{Curves} により，候補となる次数範囲の整曲線は
+固定した $X$ 上で有限本である．係数も有界だから表示の候補は有限個である．
+各候補の台を含む条件は閉であり，$S$ で成立しない候補を除ける．
+$S$ を通る候補では相対 Cartier 因子としての平行移動により，数値類が所要のものと一致するかが
+近傍の線形系内で一定である．定理\ref{thm:signed}の一意性により候補は一つだけとなる．
+ここでは Hodge 方程式の定める非被約構造の滑らかさまでは主張しない．
+\end{proof}

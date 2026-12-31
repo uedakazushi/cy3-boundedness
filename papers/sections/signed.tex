@@ -1,0 +1,141 @@
+% !TeX root = ../hodge-loci.tex
+\section{小さい判別式をもつ類の曲線による表示}\label{sec:signed}
+
+第\ref{sec:curve-sections}節の記号を使う．特に $n=8m\ge8192$ である．
+$a=DL$，$N=-D^2$ とおく．$D$ に $L$ の整数倍を加えて $|a|\le nd/2$ とできる．
+この操作は $\Delta$ を変えないが $N$ を変えうる．以下の $N$ はこの範囲の代表に対する値である．
+
+\begin{theorem}\label{thm:signed}
+滑らかな $S\in|nH|$ と $D\in\Pic S$ が
+\[
+       |a|\le nd/2,\qquad \Delta(D)=N+\frac{a^2}{nd}\le \frac{n^2d}{4096}
+\]
+を満たすとする．このとき $X$ 上の捩れ直線束 $\tau$ と，共通の素成分をもたない $S$ 上の
+二つの有効因子 $C_+,C_-$ が存在して
+\begin{equation}\label{eq:signed}
+  \OO_S(D)\simeq\tau|_S\otimes\OO_S(C_+-C_-),\qquad
+  |a|\le B_0:=H(C_++C_-)\le\frac{256}{255}\frac{N}{n}.
+\end{equation}
+特に $N\ge0$ で，等号は $D$ が捩れのときに限る．
+表示中の符号付き因子は，数値類だけを指定しても $B_0\le nd/4$ の範囲で一意である．
+\end{theorem}
+
+\subsection{切断数と積の持ち上げ}
+$D$ の符号を変えて $0\le a\le nd/2$ とする．
+\[
+        y=\frac{AD}{mv}=\frac{a}{8nd}\in[0,1/16],
+     \qquad k=4\left\lfloor\frac{m-1}{16}\right\rfloor .
+\]
+従って $4k<m$，$k-1\ge m/5$ である．
+\begin{lemma}\label{lem:two-sections}
+$s_\pm=h^0(S,kA\pm D)$ とおくと
+\[
+ s_\pm\ge P(k\pm y)-\Delta(D)/2-18v,\qquad
+        s_\pm>P(k-1/8)=h^0(X,kA-H).
+\]
+\end{lemma}
+\begin{proof}
+$0\le j\le\lceil m/2\rceil$ に対し，$jA\pm D$ の切断を $B$ に制限して
+\[
+       h^0(S,jA\pm D)\le P(j\pm y)+18v
+\]
+を得る．実際，$i=j,j-1,\ldots$ と減らし $i\pm y$ が最初に負になるまで，
+切断数の差を命題\ref{prop:curve-sections}で抑える．
+$p(t)=P(t)-P(t-1)$ によって主項は相殺し，誤差は高々八回の $2v$ と
+$-1\le t<0$ における $-P(t)\le g_0$ である．初めから負なら切断はない．
+
+$j=\lceil m/2\rceil$ とし，随伴公式と Riemann--Roch による等式
+\[
+  \chi(S,jA\pm D)=P(j\pm y)+P(m-j\mp y)-\Delta(D)/2
+\]
+において $h^2$ を上の評価で抑える．$j$ から $k$ に下げるときはすべての切断数の差に
+命題\ref{prop:curve-sections}の第一の範囲を使えるので，第一の不等式を得る．
+第二の不等式には
+\[
+ \frac{\Delta(D)}2+18v\le v(m^2/65536+18)<m^2v/30000,\qquad
+ P(k\pm y)-P(k-1/8)\ge\frac{(k-1/8)^2v}{32}\ge \frac{m^2 v}{800}
+\]
+を使えばよい．
+\end{proof}
+
+\begin{proof}[定理\ref{thm:signed}の証明]
+\proofstep{二つの線形系}
+$H^0(S,kA+D)$ と $H^0(S,kA-D)$ の基底をそれぞれ $f_i,g_j$ とする．
+積 $f_i g_j$ は $X$ 上の $2kA$ の切断 $p_{ij}$ に一意に持ち上がる．
+実際，$2k<m$ と小平消滅を用いればよい．
+行列 $(p_{ij})$ の二次小行列式は $S$ で消えるので $4k<m$ により $X$ で零である．
+従って，ある有効因子 $T$ と，それぞれ固定素成分をもたない二つの切断系
+$u_i\in H^0(X,U)$，$v_j\in H^0(X,V)$ を用いて
+\[
+       p_{ij}=s_T u_i v_j,\qquad U+V+T\sim 2kA
+\]
+と書ける．ここで $s_T$ は $T$ を定める切断である．
+実際，有理関数 $p_{i1}/p_{11}$ と $p_{1j}/p_{11}$ の極の各素因子での最大値を
+それぞれ $U,V$ の係数とする．
+両者の和が $\operatorname{div}(p_{11})$ 以下であることは，極の位数を最大にする添字を
+各素因子で別々に選び，$p_{ij}$ が正則であることを使えば分かる．
+
+二つの系のベクトル空間としての次元は $s_+,s_-$ である．
+$\rho=1$ と $H$ の原始性より，$U$ の数値類が $kA$ に満たなければ
+$h^0(X,U)\le h^0(X,kA-H)$ である．
+実際，正の係数なら小平消滅と Riemann--Roch，数値的自明なら $h^0\le1$ を使う．
+$V$ も同様だから補題\ref{lem:two-sections}により
+\[
+        U\equiv V\equiv kA,\qquad T=0 .
+\]
+従って $U-kA$ は捩れである．$S$ 上で
+\[
+       \operatorname{div}(f_i)-\operatorname{div}(u_i|_S)
+       = \operatorname{div}(v_j|_S)-\operatorname{div}(g_j)
+       = C_+-C_-
+\]
+と正負に分ける．これで表示が得られた．特に $W=C_-$ はすべての $u_i$ の零点に
+スキームとして含まれる．
+
+\proofstep{固定部分の次数}
+$b_\pm=HC_\pm$ とおく．$r_W(M)$ で $X$ 上の直線束 $M$ の切断の $W$ への制限の階数を表す．
+$y\ge0$ であるから
+\[
+        r_W(U)\le P(k)-s_+\le\Delta(D)/2+18v<m^2v/30000 .
+\]
+$h=k/4$ とし，$|hA|$ の共通零点のない四つの切断をとる．
+これらの八次単項式と $H^0(X,U)$ との積は $H^0(X,U+2kA)$ を張る．
+実際，$1\le j\le8$ について $U+jhA$ に捩った Koszul 複体を使うと，
+$U+(j-4)hA$ も豊富であるため小平消滅で一段ずつ全射が従う．従って
+\[
+               r_W(U+2kA)\le\binom{11}{3} r_W(U) .
+\]
+
+一方，$u_i$ の張る系の一般の二元の完全交差は $W$ を含む．
+$W\ne0$ として一般の $G'\in|A|$ で切ると，$Y=W\cap G'$ は長さ $8b_-$ で，
+$G'$ 上の二つの $U$ の切る零次元完全交差に含まれる．
+$j\ge 2k+2$ に対し，$H^0(X,U+(j-k)A)$ から $Y$ への制限は全射である．
+実際，まず $G'$ への制限は全射で，その上の Koszul 複体で最も左の項は
+$((j-k)A-U)|_{G'}\equiv(j-2k)A|_{G'}$ であり，$K_{G'}=A|_{G'}$ により高次コホモロジーが消える．
+従って $G'$ の方程式を掛けた前段の像に加えて各段で $8b_-$ 次元を得る．
+$G'$ が $W$ 上の非零因子であることから，$2k+2\le j\le3k$ で足せば
+\[
+           (k-1)8b_-\le r_W(U+2kA) .
+\]
+この式は $W=0$ でも成り立つ．$8nd=mv/8$ と合わせて
+\[
+      \frac{b_-}{nd}<\frac{8\cdot165\,m}{30000(k-1)}\le0.22,\qquad
+      b_+=b_-+a\le0.72nd
+\]
+を得る．
+
+\proofstep{自己交点と一意性}
+曲線稿 \cite[定理9.1]{Curves} より，$S$ 上の任意の次数 $b$ の有効因子 $Z$ について
+\begin{equation}\label{eq:negative}
+       -Z^2=nb-2(p_a(Z)-1)\ge (n-13-b/d)b
+\end{equation}
+である（零因子では両辺を零とする）．$C_+C_-\ge0$ だから
+\[
+ N\ge(n-13-\max(b_+,b_-)/d) B_0\ge nB_0/4 .
+\]
+よって $B_0\le4\Delta/n\le nd/1024$ である．これを同じ式に戻すと
+$N\ge(255/256)nB_0$ が従う．
+最後に次数の和がそれぞれ $nd/4$ 以下である二つの表示の差をとり，共通成分を消す．
+正負の次数の和は $nd/2$ 以下なので，\eqref{eq:negative} により数値的に零なら
+差は因子として零である．
+\end{proof}

@@ -1,0 +1,200 @@
+% !TeX root = ../hodge-loci.tex
+\section{完全交差曲線上の切断数}\label{sec:curve-sections}
+
+以後は定理\ref{thm:cy}の仮定の下で $\rho(X)=1$，$H$ を捩れを除いた生成元とし，
+\[
+ A=8H,\quad v=A^3=512d,\quad n=8m,\quad m\ge1024,\quad
+ P(t)=\frac v6 t^3+\frac{c_2(X)A}{12}t
+\]
+とおく．滑らかな $S\in|mA|$ を任意に固定する．非常に一般の $G\in |A|$ を選べば
+$G$ と $B=G\cap S$ は滑らかで連結，$K_G=A|_G$，$q(G)=0$ である．
+以下 $A$ の制限も $A$ で表す．
+\[
+ g_0=\chi(\OO_G)=P(1),\qquad p(t)=P(t)-P(t-1)=\frac{v}{2}t(t-1)+g_0 .
+\]
+$g_0\ge v/6$ であり，また $g_0\le v+3$ である．後者には $|A|_G$ の滑らかな元への
+$K_G$ の制限の切断数が $v+1$ 以下であることを使う．
+$A$ は非常に豊富で $p_g(G)>h^{2,0}(X)=0$ だから，
+Moishezon の Noether--Lefschetz 定理（\cite[2頁]{LM}）より $\rho(G)=1$．
+特に $G$ 上の任意の素曲線 $T$ は $T\equiv b A$，$b\ge 1/8$ と書ける．
+
+\begin{proposition}\label{prop:curve-sections}
+$B$ 上の任意の直線束 $F$ に対し $x=\deg F/(mv)$ とおく．そのとき
+\[
+ h^0(B,F)\le
+ \begin{cases}
+   p(x) & 8\le x\le m/2+1,\\
+   p(x)+2v & 0\le x<8 .
+ \end{cases}
+\]
+第一の範囲で $x$ が整数なら $F=\OO_B(xA)$ で等号となる．
+\end{proposition}
+この評価は $S$ が特殊でも用いられる．証明では切断の評価射の核から曲面上の階数一の層を取り出し，
+その零次元の基点の課す条件を数える．
+
+\subsection{評価射の核}
+$s=h^0(B,F)>0$ とし，全切断の評価の像を $F'$，その核を $K$ とする．
+\[
+  0\longrightarrow K\longrightarrow\OO_G^s\longrightarrow F'\longrightarrow0
+\]
+と書く．$F'$ は $B$ 上の直線束で，$K$ は局所自由，$h^0(G,K)=0$ である．
+$\mu(E)=A c_1(E)/(v\rk E)$ に関する $K$ の Harder--Narasimhan 商の傾きに負号を付け，
+階数だけ重複させて大きい方から $t_1,\ldots,t_s$ と並べる．
+$K\subset\OO_G^s$ と曲面の Bogomolov 不等式から
+\begin{equation}\label{eq:Kslopes}
+ t_i\ge0,\qquad \sum_i t_i=m,\qquad
+ \frac12\sum_i t_i^2\ge\frac{\ch_2(K)}v
+ =\frac{m^2}2-\frac{\deg F'}v\ge\frac{m^2}2-mx .
+\end{equation}
+特に $x<m/4$ なら $t_1\ge m-2x>m/2$ なので，最終商は階数一である．
+
+\begin{lemma}\label{lem:last-rank}
+$m/4\le x\le m/2+1$，$s>p(x)$ と仮定すると，最終商はやはり階数一で，
+$\ell=m-t_1<x+5$ である．
+\end{lemma}
+\begin{proof}
+傾きが $-1$ より大きい部分を $V\subset K$ とし，
+\[
+ r=\rk V,\qquad c_1(V)\equiv-l A,\qquad z=m-l=\sum_{t_i\ge1}t_i
+\]
+とおく．従って $s-r\le z$ である．
+
+\proofstep{階数の評価}
+$V$ は局所自由で，$V^\vee$ は生成点で大域切断で生成される．
+一般の滑らかな $C\in|A|_G$ 上で $r$ 個の切断を選んで得る
+$\OO_C^r\hookrightarrow V^\vee|_C$ の余核は長さ $lv$ である．
+$H^0(G,V^\vee(-A))=0$ と $h^0(C,A)=p_g(G)-1$ を用いて二度制限すると
+\[
+  h^0(G,V^\vee)\le r+lv,\qquad
+  h^2(G,V)=h^0(G,V^\vee(A))\le r p_g(G)+2lv .
+\]
+$h^0(G,V)=0$ と Riemann--Roch から
+$r\le-\ch_2(V)+3lv/2$ である．$K/V$ の各商に再び Bogomolov 不等式を用いれば
+\begin{equation}\label{eq:tail}
+ \frac{s}{v}\le mx-\frac{m^2}2+\frac12\sum_{t_i\ge1}t_i^2+\frac32 l+\frac z v .
+\end{equation}
+$V=0$ でも同じ評価でよい．$z=0$ なら $s/v\le5m/2<p(x)/v$ となる．
+
+\proofstep{行列式}
+$z>0$ の下で $U=\OO_G^s/V$ は捩れなしである．実際その捩れは $K/V$ が捩れなしであるため
+$F'$ に単射で写り，非零なら第一 Chern 類が $mA$ になる．
+$U$ は大域切断で生成されるのでこれは $l<m$ に反する．
+$U$ の一般の $s-r-1$ 個の切断は余次元一で独立であり，商は $\det U$ の部分層になる．
+実際，一般切断が従属になる集合の余次元は局所自由な部分で二以上で，
+残りの有限個の点では深さの補題により零次元の捩れもない．よって
+\[
+        s\le h^0(G,U)\le h^0(G,\det U)+z-1 .
+\]
+数値類 $l A$ の直線束の切断数は $l\le1$ なら $C$ への制限で $v+2$ 以下，
+$l>1$ なら小平消滅で $p(l)$ である．前者では $p(x)>v+2+m$ に反する．
+後者より $(x-l)(x+l-1)<2m/v$，従って $l>x-1/50$ である．
+
+\proofstep{最終商}
+$\ell=m-t_1$ とし，\eqref{eq:tail} で $\sum_{t_i\ge1} t_i^2\le z(m-\ell)$ を用いる．すると
+\begin{equation}\label{eq:lm}
+ (l-x)\left(m-\frac{l+x}{2}\right)+\frac{m-l}{2}(\ell-l)
+ <\frac{3l+x}{2}+\frac{m-l}{v}.
+\end{equation}
+左辺の第一の係数は $m/4-1/2$ 以上で，$\ell\ge l$ である．
+右辺は $1.76m$ 以下なので $l<x+8$ を得る．従って右辺は $1.02m$ 以下，
+左辺の両係数は $m/4-9/2$ 以上である．$l<x$ の場合も第一項は $-m/50$ 以上なので
+$\ell-l<5$，$\ell-x<5$ が従う．$t_1>m/2-6$ に対し，
+$t_i\ge1$ の中で一つの $t_1$ を除いた和は $\ell-l<5$ である．従って最終商は階数一である．
+\end{proof}
+
+\subsection{零次元の基点}
+\begin{proof}[命題\ref{prop:curve-sections}の証明]
+第一の範囲では $s>p(x)$ と仮定する．第二の範囲も含め，ここまでの議論で
+$K$ の最終商は階数一である．最終商への写像の核を $V'$ とすると，補題\ref{lem:last-rank}の
+行列式の議論と同様に $U'=\OO_G^s/V'$ は捩れなしである．従ってある直線束
+$M\equiv\ell A$ と零次元部分スキーム $W\subset G$（空も許す）により
+\[
+ U'=\II_W(M),\qquad \ell=m-t_1,\qquad
+ 0\longrightarrow K/V'\longrightarrow \II_W(M)\longrightarrow F'\longrightarrow0
+\]
+と書ける．$y=\operatorname{length}(W)/v$ とおくと
+\begin{equation}\label{eq:W}
+         m(\ell-x)\le y\le\ell^2,\qquad s\le h^0(G,\II_W(M)) .
+\end{equation}
+左の不等式はこの完全列の第二 Chern 指標で
+$\ch_2(K/V')\le(\ell-m)^2v/2$ を使えば得られる．右の次数評価は
+$\II_W(M)$ が大域切断で生成されるので二切断の完全交差に $W$ が入ることによる．
+
+\proofstep{小さい $x$}
+$0\le x<8$ では $\ell\le 2x$，
+従って \eqref{eq:W} より $\ell\le x/(1-16/m)$ である．
+$\ell\le1$ なら $s\le v+2$ でよい．$\ell>1$ では $s\le p(\ell)$ である．
+$\ell>x$ のときも $\ell-x\le\ell^2/m$ と $\ell\le512/63$ より
+$p(\ell)-p(x)\le\ell^3v/m<2v$ となる．
+
+\proofstep{基点の長さ}
+$x\ge8$ とする．$s>p(x)$ より $\ell>x$ である．
+$\II_W(M)$ の切断系の一般元 $T$ は整である．実際，固定成分はなく，
+像が曲線ならその次数は $s-1$ 以上で，$\ell v\ge s-1$ を得るが
+$\ell\le 2x$ と $s>p(x)$ に矛盾する．従って Bertini の定理が使える．
+$T$ 上の $\II_{W/T}(M)$ の次数は $(\ell^2-y)v\le 2p_a(T)-2$ だから Clifford の評価により
+\[
+  s\le 1+h^0(T,\II_{W/T}(M))\le2+\frac v2(\ell^2-y).
+\]
+ここで整 Gorenstein 曲線上の階数一捩れなし層 $\mathcal F$ について，
+$h^0,h^1$ ともに正なら，零因子のない積
+$H^0(\mathcal F)\otimes\operatorname{Hom}(\mathcal F,\omega_T)\to H^0(\omega_T)$
+と Riemann--Roch から $2h^0\le\deg\mathcal F+2$ となる．
+一方が零の場合はこの次数範囲で直ちに従う．以上から
+\[
+             m(\ell-x)\le y<(\ell+x)(\ell-x)+x .
+\]
+$x<m/4$ なら $\ell-x<x/(m-3x)<1$，特に $x<64$ なら $\ell-x<1/13$．
+$x\ge m/4$ なら補題\ref{lem:last-rank}が使える．従って
+\begin{equation}\label{eq:y}
+  y<\begin{cases}
+       6\ell/5 & x<64,\\
+       3\ell & 64\le x<m/4,\\
+       11\ell & m/4\le x .
+     \end{cases}
+\end{equation}
+
+\proofstep{基点が課す条件}
+$t(t-1)/2\ge y$ となる最小の正整数 $t$ をとる．
+$h^0(G,tA)=p(t)>yv$ より $W$ を含む $|tA|$ の元がある．
+$t\le\sqrt{2y+1/4}+3/2$ と \eqref{eq:y} から
+\[
+ t\le\begin{cases} 3\ell/4 & \ell<64,\\
+                    7\ell/20 & \ell\ge64 .
+       \end{cases}
+ \qquad
+         \ell-t-1-1/64>\ell^2/m .
+\]
+実際，$\ell\ge64$ の場合は最後の範囲で $\ell\ge256$ であること，
+$\ell/m\le1/2+6/m$ を使った．
+
+この因子の素成分を重複を込めて $T_i\equiv b_i A$ とし，
+$W_0=W$，$Y_i=W_{i-1}\cap T_i$，$W_i$ をその残余とする．
+$u_i=\operatorname{length}Y_i$ とおくと
+\[
+       \sum u_i=yv,\qquad u_i\le\ell b_i v
+\]
+である．後者は $Y_i\subset W$ と $T_i$ を含まない $\II_W(M)$ の切断を使う．
+$M_i=M-\sum_{j<i}T_j$ とおく．各段で残余完全列
+\[
+ 0\to\II_{W_i}(M_i-T_i)\to \II_{W_{i-1}}(M_i)
+    \to\II_{Y_i/T_i}(M_i)\to0
+\]
+を使う．最後には $W_i$ は空となり $H^1(G,M-tA)=0$ である．
+$T_i$ 上の右端の層の $h^1$ は双対性により
+\[
+        \max\{0,\ u_i-(\ell-t-1)b_i v+1\}
+\]
+以下である．実際，その $\omega_{T_i}$ に関する双対は階数一捩れなしで，
+次数は $u_i-(\ell-1-\sum_{j\le i}b_j)b_i v$，切断があれば切断数は次数に一を加えた数以下である．
+ここで $b_i v\ge64$ である．よって $W$ の課す条件数は
+\begin{align*}
+ p(\ell)-h^0(G,\II_W(M))
+ &= yv-h^1(G,\II_W(M))\\
+ &\ge\sum_i\min\{u_i,(\ell-t-1)b_i v-1\}\\
+ &\ge \frac{\ell-t-1-1/64}{\ell}\,yv
+ > \frac\ell m yv \ \ge\ \ell(\ell-x)v .
+\end{align*}
+これは $p(\ell)-p(x)<\ell(\ell-x)v$ に反する．
+最後に整数 $8\le x\le m/2+1$ のとき $G$ から $B$ への制限と小平消滅から等号例を得る．
+\end{proof}

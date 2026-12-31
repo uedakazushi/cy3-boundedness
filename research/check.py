@@ -141,4 +141,44 @@ assert max(P.subs(m,j0) for j0 in range(10,17)) == R(260,3)
 assert simplify((s*Am).diff(s).subs(s,s0).subs(m,q+10)
                 + (q**2+11*q+3)/6) == 0
 assert 6+(7-F(3,2))*16 < 96
+
+# Sections on B in |m A| on a surface G with K_G=A, v=A^2 >= 512.
+x, l, ell, t, v, cc, u, N = symbols("x l ell t v cc u N")
+def rr3(t):
+    return v*t**3/6 + cc*t/12
+
+assert expand(rr3(t)-rr3(t-1)-rr3(1)-v*t*(t-1)/2) == 0
+assert expand(rr3(t)+rr3(m-t)-rr3(m)-m*v*t*(t-m)/2) == 0
+tail = m*x-m**2/2 + (m-l)*(m-ell)/2 - x*(x-1)/2
+assert expand(tail+(l-x)*(m-(l+x)/2)+(m-l)*(ell-l)/2-x/2) == 0
+m0, v0 = 1024, 512
+assert (m0//4)*(m0//4-1) > 5*m0
+assert F(8,v0) < F(1,50)
+assert F(7,4)+F(1,2*m0)+F(1,v0) < F(176,100)
+assert 8*(F(1,4)-F(1,2*m0)) > F(176,100)
+assert 1+F(14,m0)+F(1,v0) < F(102,100)
+assert 5*(F(1,4)-F(9,2*m0)) > F(104,100)
+assert F(512,63)**3 < 2*m0
+assert F(64,m0-3*64) == F(1,13)
+# At the left endpoints, (a*ell-3/2)^2 >= 2*y+1/4, then increasing faster.
+for L, a0, b0 in [(8,F(3,4),F(6,5)), (64,F(7,20),3), (256,F(7,20),11)]:
+    assert (a0*L-F(3,2))**2 >= 2*b0*L+F(1,4)
+    assert (a0*L-F(3,2))*a0 > b0
+    assert 1-a0-F(65,64*L) > (F(64,m0) if L==8 else F(1,2)+F(6,m0))
+
+# m=8^{-1}n.  Products lift in degree 2k with all minors of degree 4k < m.
+for M0 in range(m0, m0+16):
+    k0 = 4*((M0-1)//16)
+    assert 4*k0 < M0 and 5*(k0-1) >= M0
+assert F(1,65536)+F(18,m0**2) < F(1,30000) < F(1,800)
+assert F(8*comb(11,3)*5,30000) == F(22,100)
+n0 = 8*m0
+assert 1-F(72,100)-F(13,n0) > F(1,4)
+assert 1-F(1,1024)-F(13,n0) >= F(255,256)
+assert F(256,255)*(1+F(1,n0)) <= F(101,100)
+assert F(128,255)*(1+F(1,2048*n0))+F(2*128,255*n0) < F(51,100)
+# Complete intersection of degrees p and q, pq=n, D=C-L.
+p, q = symbols("p q")
+n = p*q
+assert expand(n*(n+1-p-q)-(n-p)*(n-q)) == 0
 print("Auxiliary equalities and finite checks passed.")

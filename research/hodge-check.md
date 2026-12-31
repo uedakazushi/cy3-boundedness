@@ -1,8 +1,8 @@
 # 曲面上の Hodge 類の高さと横断性の検証
 
-2026-12-31　v1.1
+2026-12-31　v4.3
 
-対象は [Hodge 軌跡の原稿](../papers/hodge-loci.tex)，[一様な横断性](../papers/sections/uniform.tex)，[局所計数](../papers/sections/local-count.tex)，[次数一の高さ](../papers/sections/height.tex)，[一次式の例外](../papers/sections/pencil.tex)．以下は標数零での数学的検証と文献の適用範囲の比較である．形式証明ではない．主目標との関係は [Picard 数一の研究ノート](rank-one.md) を参照．
+対象は [Hodge 軌跡の原稿](../papers/hodge-loci.tex)，[一様な横断性](../papers/sections/uniform.tex)，[局所計数](../papers/sections/local-count.tex)，[次数一の高さ](../papers/sections/height.tex)，[一次式の例外](../papers/sections/pencil.tex)，[完全交差曲線](../papers/sections/curve-sections.tex)，[曲線の差](../papers/sections/signed.tex)，[直交する最短類](../papers/sections/orthogonal.tex)．以下は標数零での数学的検証と文献の適用範囲の比較である．形式証明ではない．主目標との関係は [Picard 数一の研究ノート](rank-one.md) を参照．
 
 ## 1. 高さの漸近公式と有効下界
 
@@ -66,9 +66,17 @@ Pell 解の分母の最初の値は $2$ で，続く比は $6$ 以下．$r\le1$ 
 - $t=a/b$ が既約なら $D=aw+bu-av$ は $DL=a$，$D^2=-2ab$．逆にこの交点を持つ原始対から三つ組を作るとき，第一双曲平面で $w$ の一成分を $1$ とすることが $D-aw$ の原始性を保証する．$a=1$ でも合同条件は空で構成が通る．$D$ の次数を $a_0$ に移したときの平方の補正は $(a^2-a_0^2)/e$ で，$a$ が増大しても負にならない．従って押し出しを有限個に限定してよい．
 - $t$ を固定したまま $X$ も動かす全空間は次元 $p_g+h_X$．$p_g$ 次元の切片上で零点が孤立すれば，全軌跡の次元は $h_X$ 以下であり，固定した線形系との交わりもこの上界に従う．式の補正は $2h_X+2=b_3$．無理数の近傍だけをとる系9.3は，$(1+\sqrt2)^j=p_j+q_j\sqrt2$ の分母比 $q_{j+1}/q_j\le5/2$ と $2(p_j-q_j)\le q_j$（$j\ge2$）を使う．境界上ではノルム比が大きくても二つの射影が実比例しなければ零点はない．一様性は未解決．
 
-## 4. 先行研究との関係
+## 4. 判別式の小さい類
 
-1. [Feyzbakhsh–Thomas, Thm. 1.1 と Voisin の付録](https://arxiv.org/pdf/1912.01644) は直交する非自明な類の負の自己交点に線形下界を与える．[同じ著者の Curve counting and S-duality, §6.2, (6.6)–(6.8)](https://arxiv.org/pdf/2007.03037) では押し出し，判別式，Noether–Lefschetz 軌跡，押し出した層の変形の関係を扱う．一つの横断点の構成から，数値条件で切り出した軌跡の全体が零次元とはいえない．
+- 曲面 $S$ は任意に固定してから $G$ を非常に一般に選ぶ。[Gallego–Purnaprajna 第2部系1.10](https://arxiv.org/pdf/alg-geom/9703036v3) の $8H$ と [Lopez–Maclean p.2 の Moishezon の定理](https://arxiv.org/pdf/math/0507362v1) の仮定を照合した。$G$ と，第12節で使う吹き上げ上の切断の両方で，周囲の $h^{2,0}$ は零，切断の $p_g$ は正である。曲面の古典的 Bogomolov 不等式，Bertini，小平消滅，同 Noether–Lefschetz 定理は外部入力とした。
+- 第10節で評価の像は固定点を除いた $F'$。$\deg F'\le\deg F$ は核の $\mathrm{ch}_2$ を大きくし，必要な向きである。商 $\mathcal O_G^s/V$ の捩れは $F'$ の純性と $l<m$ から除かれる。零次元基点 $W$ の長さの下界には最終商の二重双対からの差の非負性を使う。$W$ を切る因子が可約または多重でも各残余は元の $W$ の部分スキームなので，同じ大域生成条件を使える。
+- 第11節で $v=512d$，$n=8m$。二次小行列式を消すのに $4k<m$ が必要である。比の極を成分ごとに最大化して得る二本の線束は，捩れの分まで $kA$ と等しいとは限らない。固定曲線の次数は負の側から抑える。$y\ge0$ を選ぶので切断数の不足に $a$ の一次項が入らない。零点を共有しない四切断の Koszul 複体では，最も低い捩りも数値的に $(k/4)A$ 以上である。
+- 第12節の $\delta(S)$ は射影後の格子全体で測る。最初から $L$ に直交する整類だけで最小化すると，二曲線の差より短い成分が直交しないため，下界の論法は使えない。$b_3$ だけからの上界は得ていない。命題12.3の線形性は被約な芽に限る。
+- [補助計算](check.py) は Riemann–Roch の差分，Harder–Narasimhan 商の式の整理，次数領域の端点，$m$ の16個の剰余類，完全交差の自己交点を有理数と多項式で扱う。安定性や Picard 群の幾何学的な議論はこの計算には含まれない。
+
+## 5. 先行研究との関係
+
+1. [Feyzbakhsh–Thomas 定理1.1 と Voisin の付録](https://arxiv.org/pdf/1912.01644v2) の本論は安定性に関する仮定の下で直交する非自明な類の負の自己交点に線形下界を与える。付録定理A.1は $\mathbb P^3$ で平面曲線への制限を使う。第10–11節では一般曲面切断上の評価射の核を使う。[Li–Liu–Perry–Zhao 定理1.1 と注意5.4](https://arxiv.org/pdf/2610.18595v1) は別の経路で使える可能性があるが，ここでの証明に必要ない。[Feyzbakhsh–Thomas, Curve counting and S-duality, §6.2, (6.6)–(6.8)](https://arxiv.org/pdf/2007.03037) では押し出し，判別式，Noether–Lefschetz 軌跡，押し出した層の変形の関係を扱う．一つの横断点の構成から，数値条件で切り出した軌跡の全体が零次元とはいえない．
 2. [Gaiotto ほか, §5, (5.16)–(5.17)](https://arxiv.org/pdf/hep-th/0509168) の五次三次元多様体に既に係数 $1/12$ が現れる．[Gaiotto–Huang, §§2–3](https://arxiv.org/pdf/hep-th/0612295) はトーリック完全交差を扱い，[Leal–Lozano Huerta–Vite, Thm. 1, Cor. 3.1](https://arxiv.org/pdf/2303.09028) は $\mathbb P^3$ の行列式曲面の成分と次元を扱う．行列式の構成や係数単独には新規性を主張しない．比較対象となるのは任意の三次元多様体で押し出しを指定し，全曲面上の $\Delta+2h$ の下界と主要項を一致させる点である．
 3. [Grimm–Monnee, Conj. 3](https://arxiv.org/pdf/2311.09295) との比較は滑らかな曲面の完全線形系内の原始変動に限る．[Bena–Brodie–Graña, §§3–4](https://arxiv.org/pdf/2112.00013) の D7 因子の状況とは仮定が異なる．[Long のプレプリント](https://hexagonmath.org/2612.02826v1) が一般の変動について反例を述べることは要旨で確認したが，その証明には依存しない．
 4. [Voisin, Props. 1–2, 5](https://arxiv.org/pdf/math/0412279) は高い切断での無限小変動による開錐を与える．[Mason, Thm. 1.1 と §3](https://doi.org/10.1007/s10231-025-01621-9) は十分大きい冪での一般 Noether–Lefschetz 成分の解析的稠密性を与える．ここで $H^0(T_X)=0$ かつ $\dim|kA|=p_g(S)$ なので一般成分は点である．孤立点での横断性自体は自動でない．ただし孤立零点をもつ正則写像の局所写像度は正なので，固定した Hodge 類を実平坦類として少し変えても近傍に零点がある．実 $(1,1)$ 束からの射影の像は内点をもち，Sard の定理により近くの別の組で横断性が得られる．この方法では切断次数の一様な数値は出ない．
