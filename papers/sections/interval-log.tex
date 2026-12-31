@@ -1,0 +1,84 @@
+% !TeX root = ../short-classes.tex
+\section{区間への収束と直径の対数}\label{sec:interval-log}
+
+$D_i$ は引き続き体積 $1/6$ での直径である．
+$D_i\to\infty$ とし，$i$ が十分大きいときに
+\[
+                            M_i=\log D_i
+\]
+とおく．記号の重複を避けて，この節の $M_i$ は測度を表さない．
+
+\begin{theorem}\label{thm:interval-log}
+Picard 数一，$b_3$ 有界，$D_i\to\infty$ とし，
+直径一の極限を閉区間とする．
+$b_3=2$ ならそのまま，それ以外なら定理\ref{thm:all-scales}の
+$r=1$ の点を選ぶ．次が成り立つ．
+\begin{enumerate}
+ \item $\sup_i\tau_i<\infty$ かつ
+ $d_i=O(D_i^{12}/M_i^{12})$ ならば
+ \begin{equation}\label{eq:interval-log}
+                    \lambda_1(X_i)=O\left(\frac{M_i^2}{D_i^3}\right).
+ \end{equation}
+ このとき定理\ref{thm:interval-directions}の点を
+ \eqref{eq:bounded-frame} も課してとれば，$A$ は
+ $L$ 内の Lagrange 平面であり，$r_i u_i\ge c/M_i^2$ である．
+ \item $\sup_i\tau_i<\infty$ かつ
+ $D_i^3\lambda_1(X_i)/M_i^2\to\infty$ ならば
+ \begin{equation}\label{eq:interval-large-degree}
+                   \frac{d_i M_i^{12}}{D_i^{12}}\longrightarrow\infty .
+ \end{equation}
+ このとき同じ選択による $A$ は複素直線であり，
+ $r_i s_i\ge c/M_i^2$ である．
+ \item $\sup_i\tau_i<\infty$ だけを追加したときも，
+ 同じ選択で $r_i u_i\ge c/M_i^2$ となる．
+\end{enumerate}
+ここで半径の下界の定数はその選択と部分列に依存してよい．
+\end{theorem}
+\begin{proof}
+定理\ref{thm:interval-directions}を \eqref{eq:bounded-frame} の点で使う．
+五つの半径の積が $D_i^{-6}$ と定数倍で比較でき，全て一以下だから，
+$\log(u_i/s_i),\log(s_i/t_i)\le 6M_i+O(1)$ である．
+従って $\Theta_0(e_1,a,b)\ne0$ ならば
+\eqref{eq:interval-first-cost} により $r_i u_i\ge c/M_i^2$ となり，
+定理\ref{thm:interval-directions}の第二の主張で
+\eqref{eq:interval-log} を得る．
+$\kappa_0(a,b)\ne0$ ならば，
+\eqref{eq:interval-second-cost} により $r_i s_i\ge c/M_i^2$ である．
+特に $r_i u_i\ge c/M_i^2$ であり，さらに
+\[
+          (r_i u_i s_i) M_i^4
+              =(r_i s_i M_i^2)^2\,\frac{u_i}{r_i s_i}\to\infty .
+\]
+ここでは $s_i=o(u_i)$ である．従って
+$d_i\ge c'D_i^{12}(r_i u_i s_i)^3$ から
+\eqref{eq:interval-large-degree} を得る．
+
+これで第一の仮定では $\kappa_0(a,b)=0$ となり，
+第二の仮定では $\Theta_0(e_1,a,b)=0$ となる．
+$|\Theta_0(e_1,a,b)|^2+\kappa_0(a,b)^2=1$ より
+それぞれの平面の主張が従う．
+第一の場合に \eqref{eq:interval-log} の比が発散する部分列や，
+第二の場合に \eqref{eq:interval-large-degree} の左辺が有界な部分列があれば，
+その上で点を選び直して矛盾を得る．
+第三の主張は二つのうち少なくとも一方が非零であることから従う．
+\end{proof}
+
+\begin{corollary}\label{cor:interval-hodge}
+前定理の第一の場合に $b_3\ge4$ とし，第1節の族を $S_i'$ と書けば
+\[
+                       R(S_i')\ge c\,\frac{D_i^6}{(\log D_i)^4}
+\]
+である．特に $R(S_i')$ に上界もあれば，
+$d_i=O(D_i^{12}/(\log D_i)^{12})$ の下で閉区間に収束するには
+$\tau_i\to\infty$ が必要である．
+\end{corollary}
+\begin{proof}
+定理\ref{thm:all-scales}の点では
+$\lambda_1\ge c_g\sup\lambda_1$ であるから，
+第\ref{sec:scales}節の上限の下界を使えばよい．
+後者では $\tau_i$ が有界な部分列に適用する．
+\end{proof}
+
+これらは原始次数の発散を仮定したときの必要条件に使える．
+$\tau_i$ や積分比を第三 Betti 数で抑えたものではなく，
+\eqref{eq:interval-large-degree} の不等式の向きも下界である．

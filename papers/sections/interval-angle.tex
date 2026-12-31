@@ -1,0 +1,144 @@
+% !TeX root = ../short-classes.tex
+\section{区間上の第三の方向と二組の円周}\label{sec:interval-angle}
+
+定理\ref{thm:interval-directions}の設定で，
+\eqref{eq:bounded-frame} も課した点を使う．
+$A=\langle a,b\rangle$ を最初の二方向の平面とし，
+$a,b$ は正規直交基底，$C=L\cap A^\perp$ とする．
+$A$ と $C$ はともに実二平面であり，
+$L$ 上の K\"ahler 形式は自己双対だから
+$\kappa_0|_A\ne0$ と $\kappa_0|_C\ne0$ は同値である．
+第三の方向は $\R Je_1$ なので，残る二方向の空間が $C$ となる．
+
+\begin{theorem}\label{thm:interval-angle}
+上記の各部分列で次が成り立つ．
+\begin{align}
+ \Theta_0(e_1,a,b)\ne0
+      &\ \Longrightarrow\
+          \liminf_i\sqrt{r_i u_i}\log(u_i/s_i)>0,\label{eq:interval-first-cost}\\
+ \kappa_0(a,b)\ne0
+      &\ \Longrightarrow\
+          \liminf_i\sqrt{r_i s_i}\log(s_i/t_i)>0 .\label{eq:interval-second-cost}
+\end{align}
+特に二つの積がともに零に近づくことはない．
+\end{theorem}
+
+\begin{proof}
+\proofstep{最初の二方向をともに使う}
+$\Theta_0(e_1,a,b)\ne0$ とし，\eqref{eq:interval-first-cost} の
+右の積が零に近づく部分列を考える．
+命題\ref{prop:two-slice}で，$j$ は $s_i$ の段階とし，
+\[
+       L_i=r_i,\quad R_i=u_i,\quad S_i=s_i,\quad
+       H=\R e_1,\quad E=A,\quad U=\R e_1\oplus A
+\]
+とする．$r_i=u_i$ ならば第一の選択，$u_i=o(r_i)$ ならば
+第二の選択を用い，\eqref{eq:two-scale-cost} は今の仮定から従う．
+極限に見える $T_j$ は $Je_1$ 方向の円周である．
+
+この場合は底が三次元で，$U^\perp$ の体積形式となる
+平行三形式の制限を使える．
+実際，$\theta\in\C$，$|\theta|=1$ を選べば
+$\operatorname{Re}(\theta\Theta_0)$ の $U$ への制限は非零だから，
+その Hodge 双対 $\Phi_0$ の $U^\perp$ への制限は非零である．
+向きと正の定数倍を調整してよい．
+$\widehat h_i$ に対応する平行形式を $\Phi_i$ とする．
+
+第\ref{sec:symplectic-average}節の証明のうち，
+\eqref{eq:global-angle} までをこの次元で用いる．
+すなわち \eqref{eq:average-constant} では $\Pi_i$ を写像とし，
+底の三形式 $\tau$ と $\Phi_i$ の積の積分を使う．
+$\Phi_i$ は閉じており，\eqref{eq:average-volume} の計算は
+局所的な積 $\R^3\times T_j$ への収束と
+$\Phi_0|_{U^\perp}\ne0$ により成り立つ．
+よって三次元の底で \eqref{eq:smoothed-average} を用いると，
+定数を保ち，外微分と交換する．ここで奇数次の形式を使うため，
+関数と一形式の平均はいずれも
+\[
+                \int\alpha\wedge \Pi_i^*\eta\wedge\Phi_i
+\]
+の順で試験し，定数の平均で割る．
+重なりでの差からこの平均を引き，
+残る底の二つの周期を \eqref{eq:global-angle} の証明と同じく調整する．
+底のトーラスの最短長は $u_i/s_i$ の正の定数倍以上だから，
+この調整による微分は一様に零に近づく．
+
+従って $U_i'(2)$ に円周値関数 $\theta_i$ を得る．
+微分は $\widehat h_i$ で一様有界で，
+その枠での成分は二乗平均で $c Je_1+z$ に近づく．
+ここで $c\ne0$ は選んだ円周の指標の傾きで，$z\in U$ は
+底の一形式での補正による．
+実際，補正の極限は，$U^\perp$ の正の正規直交基底の外積を $\mathbf s$ として
+\[
+     v\in U\ \longmapsto\
+      -\frac{\big(c(Je_1)^\flat\wedge\Phi_0\big)(v\wedge\mathbf s)}
+                  {\Phi_0(\mathbf s)}
+\]
+であり，これ以外に分割の微分を含む誤差は一様に零に近づく．
+
+$f_i=(F_i-b_i)/s_i$ とし，原点近くで正で $(-1,1)$ に台のある
+非負の滑らかな関数 $\chi$ をとる．
+$\chi(f_i)\,df_i\wedge d\theta_i$ を零延長すれば閉二形式で自乗零なので，
+その K\"ahler 形式との積分内積は零である．
+一方，この形式と $\widehat h_i$ の K\"ahler 形式の内積を
+$d\mu_i$ で積分し $\int\chi(f_i)\,d\mu_i$ で割ると
+\[
+                \kappa_0(e_1,c Je_1+z)=c
+\]
+に収束する．分母と $\mu_i(U_i'(2))$ の比較には
+\eqref{eq:two-mass} を使った．矛盾である．
+
+\proofstep{最初の一方向と第三の方向を使う}
+次に $\kappa_0(a,b)\ne0$ とし，
+$\sqrt{r_i s_i}\log(s_i/t_i)\to0$ となる部分列を考える．
+命題\ref{prop:two-slice}で，今度は $j$ を $t_i$ の段階とする．
+定理\ref{thm:interval-directions}の証明でとった二つの独立な方向 $w\in A$
+それぞれに対し，$w'\in A$ を直交する単位ベクトルとする．
+\[
+ \begin{gathered}
+     L_i=r_i\ \text{または}\ u_i,\quad R_i=s_i,\quad S_i=t_i,\\
+     H=\langle e_1,w'\rangle,\qquad E=\langle w,Je_1\rangle,\qquad
+     U=H\oplus E,\quad U^\perp=C .
+ \end{gathered}
+\]
+この $L_i$ は $w$ が格子の方向として現れる尺度である．
+$L_i\le r_i$ だから，どちらでも \eqref{eq:two-scale-cost} が成り立つ．
+
+$H$ 上で K\"ahler 形式は零で，
+$\kappa_0|_C\ne0$ である．よって定理\ref{thm:average-gluing}を
+そのまま使える．$T_j$ の格子に対する一つの非零な双対格子の元
+$\xi$ を固定し，$z\in JC$ を
+\[
+                        \operatorname{pr}_C z=\xi^\sharp
+\]
+となるようにとる．この $z$ はどちらの $w$ に対しても同じである．
+$\xi^\sharp$ の実現には，定理\ref{thm:torus-flag}で
+$x_i$ において指定した共通の作用を使っている．
+
+\eqref{eq:two-mass} で $P_i\asymp r_i u_i s_i$，$h=2$ だから
+$M_i=\mu_i(U_i'(2))\asymp L_i t_i^2/(r_i u_i)$，
+$\gamma_i(U_i'(2))\le C M_i$ である．
+さらに
+\[
+       \left(\frac{\sqrt{V_i}\,M_i}{t_i^3}\right)^2
+             \le C\frac{L_i^2 s_i v_i}{r_i u_i t_i}
+             \le C r_i \frac{s_i}{u_i}\longrightarrow0 .
+\]
+従って系\ref{cor:average-gluing}の証明から，
+$\Theta_0(e_1,w',z)$ の正の定数倍を正規化した周期とする
+整三次類がある．ここで正則三次形式には両方の構成で共通の位相を使い，
+その基準で周期を計算した．
+
+ところが，実線型写像
+\[
+                        A\ni v\longmapsto\Theta_0(e_1,v,z)\in\C
+\]
+は単射である．実際，$z=Jz'$，$0\ne z'\in C$ と書けば，
+$L$ 内で核は複素直線 $\langle z',Jz'\rangle$ である．
+$C$ への射影はこの直線で単射である．
+これは $\kappa_0|_C\ne0$ により $z'$ と
+$\operatorname{pr}_C Jz'$ が一次独立だからである．
+従って核と $A$ の共通部分は零である．
+二つの $w'$ は一次独立なので二つの周期が同じ実直線に入らない．
+これは定理\ref{thm:interval-directions}の証明の最初の比較に反する．
+\end{proof}

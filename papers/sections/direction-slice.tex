@@ -1,0 +1,151 @@
+% !TeX root = ../short-classes.tex
+\section{二つの円周を含む底の逆像}\label{sec:direction-slice}
+
+前節の記号を使い，
+\begin{equation}\label{eq:two-scale-cost}
+                \sqrt{L_i R_i}\left(1+\log\frac{R_i}{S_i}\right)\to0
+\end{equation}
+を仮定する．この条件には，$L_i$ と $R_i$ の間に現れた
+トーラスの周期は入らない．
+
+\begin{proposition}\label{prop:two-slice}
+$|b_i|<R_i$ となる $b_i\in H$ で，次の性質を満たすものがある．
+$\widehat h_i=S_i^{-2}h_i$ とし，
+\[
+ \begin{split}
+        B_i &= B_H(0,10)\times(S_i^{-1}Y_i),\\
+        U_i'&=\{x\in\mathcal U_i:|F_i(x)-b_i|<10 S_i\},\\
+        \Pi_i&=\big((F_i-b_i)/S_i,\ \pi_i/S_i\big):U_i'\to B_i
+ \end{split}
+\]
+とする．$\pi_i/S_i$ はトーラスも同じく拡大した写像である．
+$\Pi_i$ は滑らかな固有写像であり，微分が一様有界で，
+第\ref{sec:symplectic-average}節の三つの局所条件を満たす．
+ここで同節の $H_0,U,E,T$ はそれぞれ $H,U,E,T_j$ に，
+$\R^4$ は $\R^q$ に替え，K\"ahler 形式に関する条件は課さない．
+さらに $U_i'(c)=\{|F_i-b_i|<c S_i\}\subset U_i'$ とすると
+\begin{equation}\label{eq:two-mass}
+  \begin{split}
+    (\mu_i+\gamma_i+\mathcal E_i\mu_i)(U_i'(10))&\le C L_i R_i S_i^h/P_i ,\\
+     \mu_i(U_i'(c))&\ge c' L_i R_i S_i^h/P_i\qquad(0<c\le 5).
+  \end{split}
+\end{equation}
+下界の定数は固定した $c$ に依存してよい．
+\end{proposition}
+
+\begin{proof}
+\proofstep{球からの積分と中心の条件}
+\eqref{eq:two-pushed} の左辺の測度を $F_i$ で $H$ に押し出す．
+極大不等式により，$|b_i|<R_i$ で
+\begin{equation}\label{eq:two-push}
+ (\mu_i+\gamma_i+\mathcal E_i\mu_i)
+     \{|F_i-b_i|<t,\ |F_i|\le4R_i\}
+                   \le C (L_i R_i/P_i)t^h\qquad(t>0)
+\end{equation}
+とできる．ここで $q=h+2$ を使った．
+$S_i\le t_i\le R_i$ とし，
+$|F_i(z_i)-b_i|\le C_0 t_i$，$|F_i(z_i)|\le3R_i$ とする．
+以下，$C_0$ は固定する．このとき，$t_i$ を単位とした
+$z_i$ での極限は，作用と球の体積の漸近値も含めて
+$x_i$ での極限に一致することを示す．
+$t_i/R_i$ が正の値に収束するときは補題\ref{lem:two-coarse}による．
+以下 $t_i=o(R_i)$ とする．
+
+\proofstep{短い道の費用}
+\eqref{eq:provisional-volume} と同様に，まず
+\[
+       \mu_i(B(z_i,t))\ge \tfrac12\mu_i(B(x_i,t))
+                              \qquad (t_i\le t\le R_i)
+\]
+を仮定する．補題\ref{lem:two-coarse}の $z_i'$ で
+$H_i(z_i')\le\eta_i/R_i$，$\eta_i\to0$ と書く．
+$H_i$ は第\ref{sec:frame-transport}節の $L_i$ を単位とした
+比較に使うものである．すなわち，もとの距離では
+半径の上限は $L_i$ の十分ゆっくり発散する倍数であり，
+$\mathcal E_i$ の極大関数の平方根を使う．
+補題の道の最後から $z_i$ へ，長さ $O(R_i)$ で線積分の小さい道を足す．
+
+小さい固定した $\delta>0$ を選ぶ．
+$t_i\le t\le\delta R_i$ で \eqref{eq:two-volume} と \eqref{eq:two-push} により
+\[
+  \left(\mathop{\mathrm{Av}}_{B(z_i,t)}|\nabla A_i|^2\right)^{1/2}
+                   \le C_{0}'\sqrt{L_i R_i}/t .
+\]
+ここで $F_i$ の微分の上界から使う球を $|F_i|\le4R_i$ に入れる．
+半径が $\delta R_i$ 以上ならば，中心を $z_i'$ に移し，
+同心球との体積比較で $C_\delta\eta_i/R_i$ の上界が使える．
+極大作用素の上限に近い半径では，もとの零延長を使うか，
+$x_i$ の近くの大きい球での \eqref{eq:bounded-frame} により
+$\eta_i$ を $O(R_i)$ だけ増やせばよい．
+従って \eqref{eq:slice-maximal} の証明と同じく，
+小さい半径では弱型評価を使って
+\begin{equation}\label{eq:two-maximal}
+     \mathop{\mathrm{Av}}_{B(z_i,2t)}H_i
+           \le C_0''\left(\frac{\sqrt{L_iR_i}}{t}+
+                               \frac{\eta_i}{R_i}\right)
+                                  \qquad(t_i\le t\le R_i)
+\end{equation}
+となる．
+
+$z_i'$ から $B(z_i,R_i)$ の無作為な点までは，
+補題\ref{lem:controlled-loop}の「始点までの道」の構成で
+$H_i$ の線積分の期待値が $O(\eta_i)$ の道をとれる．
+実際，$z_i'$ の周りの $O(R_i)$ 以下の球では
+$H_i$ の平均が $C H_i(z_i')$ 以下となる．
+また最初の点の確率分布は $z_i'$ を中心とする
+$R_i$ の固定倍の球の等確率分布の定数倍以下である．
+以後，$z_i$ を中心とし半径を半減させながら独立に点をとり，
+同じく最短測地線で結ぶ．
+\eqref{eq:two-maximal} の右辺に $Ct$ を掛けて足すと，
+半径 $t_i$ までの費用の期待値は
+\[
+            C\left(\eta_i+\sqrt{L_iR_i}
+                               (1+\log(R_i/S_i))\right)=o(1)
+\]
+である．命題\ref{prop:good-slice}の証明のように，
+さらに十分ゆっくり発散する回数の半減を加えれば，
+$z_i$ から距離 $o(t_i)$ の点まで達する．
+$x_i$ からの道全体に沿って枠はほとんど正規直交し，
+命題\ref{prop:framed-transport}によって求める一致が従う．
+体積の下界の仮定は，破れたときに比が $1/2$ になる最大の半径へ移し，
+同じ結論を使えば外せる．
+
+\proofstep{微分の維持}
+上の証明で，$t_i\le t\le R_i$ の各半径の
+$\mathcal E_i$ の平均の平方根に $t$ を掛け，
+任意の固定比で半径を小さくしながら足した値も零に近づく．
+$t_i$ で測った $Q_i$ は，原点を移して局所持ち上げを使うと，
+極限では $U$ への射影になる．
+実際，$R_i$ の尺度で補題\ref{lem:two-coarse}の第二の主張を使い，
+$dQ_i$ の各成分に系\ref{cor:carry-derivative}を使う．
+初めに $R_i^*=o(R_i)$ を $t_i=o(R_i^*)$ かつ $R_i^*/R_i$ が
+十分ゆっくり零に近づくように選び，その半径までの平均の収束を
+対角列で確保する．
+このとき \eqref{eq:two-laplace} の $C/R_i$ と $R_i^*$ の積も零に近づく．
+従って各固定倍の $t_i$ の球で $dQ_i\circ A_i$ が
+$\operatorname{pr}_U$ に二乗平均で近く，
+\eqref{eq:directional-limit} によって極限の実座標が決まる．
+$S_i=o(t_i)$ のときは極限が $U$ であり，この射影は等長である．
+
+\proofstep{全逆像の大きさ}
+$|y|\le 5S_i$，$z\in Y_i$ とする．
+$Q_i$ の像から $(b_i+y,z)$ までの距離はまず $o(R_i)$ で，
+最小値は内側で達成される．この値が $o(S_i)$ でなければ，
+最小値と $S_i$ の大きい方で割れば，極限が $U$ に全射となり矛盾する．
+次に，$U_i'$ 内の二点で像の距離が $C S_i$ 以下ならば，二点の距離は
+$(C+\operatorname{diam}T+o(1))S_i$ 以下である．
+実際，まず距離は $O(R_i)$ であり，$R_i$ の尺度での等長な座標から
+$o(R_i)$ である．$S_i$ に対して比が発散すれば距離自身を単位とし，
+前段の等長性に反する．あとは $S_i$ の尺度の積 $U\times T$ における
+射影を使えばよい．
+
+これで第\ref{sec:two-large-circles}節の「局所条件と質量」と同じく，
+全逆像が一つの球に入り，その球で所定の収束が成り立つ．
+$\Pi_i$ の固有性と微分の上界は補題\ref{lem:two-coarse}による．
+\eqref{eq:two-mass} の上界は \eqref{eq:two-push} を用いる．
+下界には $S_i^{-1}Y_i$ 上で距離三以上離れた
+$L_iR_i/S_i^2$ の定数倍個の点をとり，
+$H$ 成分を零にして，その各々のまわりで
+小さい固定球の逆像を使う．各逆像の測度には
+$S_i^q/P_i$ の定数倍の下界がある．
+\end{proof}

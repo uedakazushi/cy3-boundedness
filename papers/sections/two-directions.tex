@@ -1,0 +1,170 @@
+% !TeX root = ../short-classes.tex
+\section{二方向を同時に残すための座標}\label{sec:two-directions}
+
+命題\ref{prop:remove-direction}では，先に現れる方向を一つだけ除いた．
+二つ除きたいときには，二方向のトーラスの全体で
+小さい尺度の角座標を合わせる必要がある．
+第\ref{sec:two-large-circles}節では最初の二方向でこれを行った．
+区間の場合に必要なのは，その間に別のトーラスが現れても，
+最初と第三の方向を一緒に使えるようにすることである．
+
+\subsection{二つの半径}
+
+定理\ref{thm:torus-flag}または定理\ref{thm:interval-frame}で
+\eqref{eq:bounded-frame} と \eqref{eq:mass-ratio} を課す．
+$j\ge2$ とし，
+\[
+     R_i=r_{i,j-1},\quad S_i=r_{i,j},\quad
+     P_i=P_{i,j-1},\quad U=U_{j-1},\quad q=m_{j-1}=h+2\ge3
+\]
+とする．従って $S_i=o(R_i)$ である．$P_i$ はここでは体積の積を表す．
+$U$ に二平面 $E$ をとり，$H=U\cap E^\perp$ とする．
+次の二つの選び方を扱う．
+\begin{enumerate}
+ \item $l_{j-1}=2$ のとき $E=E_{j-1}$，$L_i=R_i$ とする．
+ \item $l_{j-1}=1$ のとき，ある $a<j-1$ について，
+ $T_a$ の格子の原始ベクトル $\ell w$，$|w|=1$ をとり，
+ $E=\R w\oplus E_{j-1}$，$L_i=r_{i,a}$ とする．
+\end{enumerate}
+後者では $R_i=o(L_i)$ である．
+$T=T_j$ とし，球の半径は断らない限り直径一の計量で記す．
+\eqref{eq:volume-torus} と \eqref{eq:volume-gap} によると
+\begin{equation}\label{eq:two-volume}
+           \mu_i(B(x_i,t))\asymp t^q/P_i
+                                    \qquad(S_i\le t\le R_i) .
+\end{equation}
+実際，上端と同じ尺度では第 $j-1$ 段階，下端では第 $j$ 段階で，
+それらの間の任意の列には \eqref{eq:volume-gap} を用いる．
+
+\begin{lemma}\label{lem:two-coarse}
+次の平坦トーラス $Y_i$ として，第一の場合は $R_i T_{j-1}$，
+第二の場合は
+\[
+                    Y_i=(\R/(\ell_i L_i)\Z)\times R_i T_{j-1},
+                    \qquad \ell_i\to\ell
+\]
+を使える．その接空間を $E$ と同一視する．
+$x_i$ の $O(L_i)$ 近傍の開集合に
+\[
+                      Q_i=(F_i,\pi_i):\mathcal U_i\longrightarrow H\times Y_i
+\]
+を定め，以下を満たせる．
+\begin{enumerate}
+ \item $|F_i|\le 5R_i$ の部分は定義域内でコンパクトで，
+ 定義域の境界までの距離を $R_i$ で割ると一様に発散する．
+ この部分の近くで
+ \begin{equation}\label{eq:two-laplace}
+               |dQ_i|\le C,\qquad |\Delta Q_i|\le C/R_i
+ \end{equation}
+ である．微分は平坦座標でとる．
+ \item $|F_i(z_i)|\le 4R_i$ のとき，$z_i$ を中心として
+ 距離を $R_i$ で割れば，極限は
+ $\R^{m_{j-2}}\times T_{j-1}$ であり，
+ $Q_i$ はその尺度で原点を移して同じ空間への等長写像に収束する．
+ 第二の場合は長い方の円周を局所的に持ち上げて使う．
+ 微分 $dQ_i\circ A_i$ は有界球で $\operatorname{pr}_U$ に
+ 二乗平均で近づく．
+ $\mu_i(B(z_i,R_i))\sim\mu_i(B(x_i,R_i))$ でもある．
+ \item $|y|\le 3R_i,\ z\in Y_i$ ならば，
+ $Q_i$ の像から $(y,z)$ までの距離は一様に $o(R_i)$ である．
+ $|F_i|\le 3R_i$ の二点で像の距離が $O(R_i)$ ならば，
+ もとの距離も $O(R_i)$ である．
+ \item $\mathcal E_i=|\nabla A_i|^2$ とおくと，
+ \begin{equation}\label{eq:two-pushed}
+       (\mu_i+\gamma_i+\mathcal E_i\mu_i)\{|F_i|\le 4R_i\}
+                          \le C L_i R_i^{q-1}/P_i .
+ \end{equation}
+ また $|F_i(z_i)|\le3R_i$ なら，
+ $z_i$ の $O(R_i)$ 近傍に $z_i'$ があり，
+ $x_i$ から $L_i$ を単位として \eqref{eq:controlled-path} の道で
+ $z_i'$ に到達できる．$L_i$ を単位として使う極大関数を
+ もとの距離に戻し $H_i$ とすると，$R_i H_i(z_i')\to0$ である．
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\proofstep{使う領域}
+第一の場合は中心 $x_i$ の半径 $M R_i$ の球を使う．
+$M$ は固定してから十分ゆっくり発散させる．
+定数 $C'>10+\operatorname{diam}T_{j-1}$ を十分大きくとると，
+$|F_i|\le 5R_i$ に使うのは半径 $C' R_i$ の球だけであるようにする．
+この球を用いた \eqref{eq:two-pushed} は
+\eqref{eq:bounded-frame}，\eqref{eq:mass-ratio} と
+\eqref{eq:two-volume} から従う．$z_i'=x_i$ としてよい．
+
+第二の場合は命題\ref{prop:remove-direction}の閉路の構成を
+第 $a$ 段階と第 $j-1$ 段階に使う．
+ただしそこでの $P_i(z)$ の分子に使う測度を
+$\gamma_i+\mathcal E_i\mu_i$ に替える．
+ここでは $\mathcal E_i$ をもとの直径一で測り，
+$R_i$ の十分大きい固定倍を半径として使う．
+$L_i$ の固定倍の各球で \eqref{eq:bounded-frame} を使えるから，
+同じ証明で
+\begin{equation}\label{eq:two-tube}
+ (\mu_i+\gamma_i+\mathcal E_i\mu_i)
+       \{d(\,\cdot\,,c_i)< C'R_i\}
+        \le C\frac{L_i}{R_i}\mu_i(B(x_i,R_i))
+        \le C''\frac{L_i R_i^{q-1}}{P_i}
+\end{equation}
+となる．$c_i$ はもとの単位で周期 $\ell_i L_i$ の閉路である．
+$M R_i$ 近傍を使い，やはり $|F_i|\le5R_i$ に使う部分は
+$C' R_i$ 近傍に限るようにする．
+この範囲の任意の点から閉路上に最近点を選び，
+そこからパラメータで $R_i$ 以内の点の一つを $z_i'$ にできる．
+実際，閉路上の $H_i$ の線積分は $o(1)$ なので，
+この長さの区間でも平均が $o(1)/R_i$ 以下である．
+
+\proofstep{座標の局所的な値}
+まず $R_i$ を単位とし，$M$ を十分大きく固定する．
+第一の場合は分裂した $H$ と $T_{j-1}$ の各座標を近似すればよい．
+第二の場合には，閉路の各分点で見える空間は
+\[
+                      H\times\R w\times T_{j-1}
+\]
+である．ここで分点は新しい単位でパラメータの差が一と二の間になるようにとる．
+命題\ref{prop:remove-direction}と同じく，半径 $30(M+4)$ の球を使い，
+$H$ と $T_{j-1}$ の座標を閉路上で $o(1)$ の値となるように近似し，
+半径 $2(M+4)$ の球で貼り合わせる．
+$w$ 方向の実座標も同じく近似し，中心のパラメータを加え，
+$\ell_i L_i/R_i$ を法とする．閉路が各点で $w$ 軸に収束するので，
+閉路上での値はパラメータから一様に $o(1)$ の差である．
+重なりでの差が $o(1)$ になることは他の座標と同様に従う．
+この円周の長さは発散するが，各重なりでは実座標の差で議論できる．
+
+これでいずれの場合も，指定した局所的な座標を
+一様 Lipschitz に近似できる．
+$M$ を固定した各段階で，分割を微分する項は $o(1)$ になるから，
+微分の上界を $M$ によらずとれる．
+$H$ 座標の長さが六以下ならば，中心または閉路までの距離は，
+極限で $6+\operatorname{diam} T_{j-1}$ 以下である．
+第二の場合には最近点での極限で軸までの距離を使う．
+このことを半径 $M$ の境界の近くにも使えるように，
+初めに $2M$ 近傍まで同じ構成をしてから制限する．
+
+\proofstep{Laplacian の上界}
+$M$ を十分ゆっくり発散させる．$H$ の各実座標は一を法とし，
+長さ $p_i=\ell_i L_i/R_i$ の円周座標は
+$p_i/\lfloor p_i\rfloor$ を法として，さらに一を周期とする単位に直す．
+これらと $T_{j-1}$ の双対格子の基底の角座標に
+補題\ref{lem:smooth-characters}を用いる．
+長い円周の場合は関数の単位が一に近づくので，
+極限の角の微分の長さも一になる．
+初めの値との差は一様に $o(1)$ で，一意に小さく実数に持ち上げられる．
+この差を，単位を戻して初めの座標に加えれば，
+実数値または長い円周への写像を改めて得る．
+これで $R_i$ の単位で微分も Laplacian も内側で有界となり，
+各固定球で微分の二乗平均収束を得る．
+構成後の定義域も $M$ の発散を遅くして必要なら制限する．
+こうしても $|F_i|\le5R_i$ の近くには $R_i$ の任意の固定倍の余裕を保てる．
+
+\proofstep{全体での比較}
+第二の主張は，上の局所的な収束と，
+第二の場合には閉路の中心から有界距離での中心の移動による．
+実際，極限の球の体積は中心によらず，
+任意の中心の列でも閉路の最近点を使える．
+第三の主張の像の近似は，第二の場合は指定した長い円周の値を
+パラメータとする点の近くで，残りの座標を指定すればよい．
+二点で像の距離が $O(R_i)$ ならば，対応する二つの最近点の
+パラメータの差が $O(R_i)$ となるから距離の上界も従う．
+第一の場合は一つの球での近似による．
+\end{proof}

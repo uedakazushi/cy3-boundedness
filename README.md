@@ -1,8 +1,13 @@
 # Calabi–Yau 三次元多様体の有界性
 
-2026-12-31　研究一式 v8.1　[研究方針](research/PLAN.md) から再開する。正本はこのリポジトリの `main`。
+2026-12-31　研究一式 v8.2　[研究方針](research/PLAN.md) から再開する。正本はこのリポジトリの `main`。
 
 複素数体上の滑らかな連結射影三次元多様体で $K_X\simeq\mathcal O_X$、$H^1(\mathcal O_X)=H^2(\mathcal O_X)=0$ を仮定する。主問題は **Picard 数が一のとき、$b_3$ の上界から原始豊富類 $H$ の次数 $H^3$ の上界を導けるか**。一般の場合は未解決である。単連結性を必要とする主張には個別に明記する。
+
+**区間と直径の対数。** $D$ を体積 $1/6$ での直径、$\lambda_1$ を整三次類の第一極小値とする。下記の閉区間の場合で $D\to\infty$、$\tau$ が有界なら [定理85.1](papers/sections/interval-log.tex) により
+$$d=O\left(\frac{D^{12}}{(\log D)^{12}}\right)\quad\Longrightarrow\quad
+  \lambda_1=O\left(\frac{(\log D)^2}{D^3}\right).$$
+$b_3\ge4$ なら同じときに族の積分比 $R(S)$ に $cD^6/(\log D)^4$ の下界がつく。[第82–83節](papers/sections/direction-slice.tex) で二つの円周を含む領域を選び、[第84節](papers/sections/interval-angle.tex) でその上の次の角度を貼り合わせる。貼り合わせに必要な誤差が小さければ、整二次類の自乗か二つの整三次類の周期から矛盾が出る。
 
 **一形式の固有値と区間への収束。** 直径一での一形式の Hodge Laplacian の固有値を実重複度込みで $\sigma_j$ とする。[定理77.1](papers/sections/one-spectrum.tex) は $\sigma_3$ に絶対的な正の下界を与える。[定理78.1](papers/sections/mirror-spectrum.tex) は Picard 数一で鏡をもつ軌道曲面への収束ならば $\liminf\sigma_1>0$ とする。鏡の上での密度の下界も第三 Betti 数の上界も使わない。
 

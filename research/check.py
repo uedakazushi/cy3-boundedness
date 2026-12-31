@@ -970,4 +970,23 @@ for q in (2,3):
     for j in range(1,5):
         assert 5*min(j,q)-q*j>0
 
+# Sections 82-85. A=span(e2,K Je2+U e3) and the complementary plane C.
+# On A, det of v -> Theta(e1,v,Jz') is K times |z'|^2, z' in C.
+K28,U28,x28,y28 = symbols("K28 U28 x28 y28",real=True)
+a28,b28 = e27[2],K28*e27[3]+U28*e27[4]
+c28,d28 = -U28*e27[3]+K28*e27[4],e27[5]
+z28 = J16*(x28*c28+y28*d28)
+def circle28(v,form):
+    return eval24(form,e27[0],v,z28)
+det28 = circle28(a28,re27)*circle28(b28,im27)-circle28(b28,re27)*circle28(a28,im27)
+assert expand(expand(det28).subs(U28**2,1-K28**2)-K28*(x28**2+y28**2))==0
+for pair in [(a28,b28),(c28,d28)]:
+    assert expand(eval24(kap11,*pair)-K28)==0
+# The harmonic projection estimate in the two choices of Sec. 84.
+r28,u28,s28,t28,v28,L28,M28 = symbols("r28 u28 s28 t28 v28 L28 M28",positive=True)
+V28 = r28*u28*s28*t28*v28
+assert simplify(V28*(L28*t28**2/(r28*u28*t28**3))**2
+               -L28**2*s28*v28/(r28*u28*t28))==0
+assert simplify((r28*s28*M28**2)**2*u28/(r28*s28)-r28*u28*s28*M28**4)==0
+
 print("Auxiliary equalities and finite checks passed.")
