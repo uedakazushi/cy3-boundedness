@@ -1,6 +1,6 @@
 """Check auxiliary identities in both manuscripts. Python 3.10+ and SymPy."""
 from fractions import Fraction as F
-from itertools import product
+from itertools import combinations, product
 from math import ceil, comb, gcd, isqrt
 from sympy import symbols, Rational as R, expand, simplify, integrate, diff
 
@@ -274,5 +274,41 @@ pi_upper = F(22,7)
 assert 8*pi_upper**2*F(25,24) < 83
 assert 32*pi_upper**4*25**2 < 1400**2
 assert F(1400*5,2)*2 == 7000
+
+# All curves on the threefold. Test the lower bound from symbolic jets,
+# the exterior power coefficient and the numerical absorption.
+for rk1 in range(2,14):
+    j1 = integrate(z0**rk1*(a0-t0-F(rk1+3,rk1+1)*z0*a0),(z0,0,R(1,2)))
+    assert simplify(j1-(a0*F(rk1+1,2*(rk1+2))-t0)
+                    /((rk1+1)*2**(rk1+1))) == 0
+    assert F(rk1+1,2*(rk1+2))-F(1,24) >= F(1,3)
+    ws1 = list(range(1,rk1))+[-rk1*(rk1-1)//2]
+    for l1 in range(1,rk1):
+        assert (sum(sum(c1)**2 for c1 in combinations(ws1,l1))
+                == comb(rk1-2,l1-1)*sum(w1*w1 for w1 in ws1))
+    assert F(1,10**7*2**rk1) < F(1,3*2**(rk1+1))
+    for size in (1,2,5,10):
+        assert comb((rk1+1)*size+rk1-1,rk1-1) < 3*comb(rk1*size+rk1-1,rk1-1)
+assert F(1400**2,10**7*4) < F(1,4)
+assert F(31**2,20**2*24) < F(1,4)
+for size in range(1,21):
+    assert comb(5*size+2,2) <= 25*comb(size+2,2)
+assert F(6*1500,4) < 2300
+assert (3*pi_upper*2300*9)**2*2 < 10**12//4
+assert 6*pi_upper*2300 < 44000
+
+# Simultaneous point terms with rational square roots of the weights.
+for ni in product(range(4), repeat=3):
+    nt = sum(ni)
+    for yi in ((F(1,7),F(3,2),F(4)),(F(1),)*3,(F(2),F(1,2),F(1))):
+        left0 = sum(n/y**2 for n,y in zip(ni,yi))
+        left0 *= sum(n*y for n,y in zip(ni,yi))**2
+        assert left0 >= nt**3
+for total in range(1,15):
+    for nlayer in range(1,min(6,total)+1):
+        for layers in weak_compositions(total-nlayer,nlayer):
+            assert sum(i*(u+1) for i,u in enumerate(layers)) <= comb(total,2)
+assert F(1,18)+F(2,81) < F(1,6)
+assert 2*(1+F(C,A))+1 <= 4
 
 print("Auxiliary equalities and finite checks passed.")

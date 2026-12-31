@@ -29,7 +29,7 @@
 \widowpenalty=6000
 \title{Picard 数一の Calabi--Yau 三次元多様体上の\\曲線の正規化次数と算術種数}
 \author{}
-\date{2026年12月31日\quad v4.9}
+\date{2026年12月31日\quad v5.0}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -45,7 +45,10 @@ $HZ\le d^{1/3}/24$ ならば任意の一次元閉部分スキーム $Z$ の算�
 $b^2/(2d)+b/2+\min\{6b,96d\}$ 以下に抑える．
 共通の滑らかな曲面に載る整曲線に整数の重みを付けた場合には，種数と交点数の二次式の漸近上界も与える．
 最後に，判別式の小さい半安定ベクトル束について，一般曲面上の全ての曲線への制限と
-第三 Chern 数を評価する．
+第三 Chern 数を評価する．第一 Chern 類が数値的に零で正規化した第二 Chern 数が
+十分小さければ，固定した階数で三次元多様体上の全ての曲線への制限も扱う．
+曲線の特異点を同時に評価することで，任意の被約曲線について正規化次数の二乗による
+種数の上界を得る．
 \end{abstract}
 
 \section{主結果}
@@ -133,6 +136,15 @@ $V$ で $c_1(V)\equiv0$，$Hc_2(V)\le d/83^2$ ならば
 を与える．非常に一般の $G\in|8H|$ 上の全ての曲線の正規化で，
 制限の傾きの二乗和を階数によらず評価するのが要点である．
 接束に適用すると $b_3\ne4$ のとき $H c_2(X)$ の有界性から $d$ の有界性が従う．
+第\ref{sec:all-restrictions}節では $x c_2(V)$ が十分小さい場合に全ての整曲線の正規化での傾きを評価する．
+例えば $b_3=4$ でも $H c_2(X)$ が有界であり，$H$ 次数が有界な有理曲線が一つでもあれば
+$d$ は有界となる（系\ref{cor:small-kt}）．
+
+第\ref{sec:normalized-schemes}節の定理\ref{thm:normalized-schemes}では，$U=xZ$ として
+全成分の重複度が $m$ 以下なら $p_a(Z)-1\ll m^2 U^2$ を示す．
+さらに正規化次数 $1/A$ 以下の有理曲線だけの重複度が $m_0$ 以下なら
+$p_a(Z)-1\ll m_0^2 U^3$ である．従って $x c_2(X)\le10^{-12}$ では，
+任意の一次元閉部分スキームに対して $p_a(Z)-1\ll U^3$ となる．
 
 \proofstep{先行研究との関係}
 Z.~Liu \cite[定理1.4]{ZL} および Di Gennaro--Rapagnetta--Sabatino \cite{DRS,DRS2} は，
@@ -1105,6 +1117,8 @@ $h=4$，$Z\ne R$ なら $\II_{R/Z}$ は $B$ 上階数一の捩れなし層であ
 \input{sections/weighted-genus}
 \input{sections/universal-genus}
 \input{sections/small-discriminant}
+\input{sections/all-restrictions}
+\input{sections/normalized-schemes}
 
 \appendix
 \section{階数一における対称微分の行列式の構成}\label{sec:det}

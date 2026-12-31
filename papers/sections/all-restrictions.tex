@@ -1,0 +1,244 @@
+% !TeX root = ../cy3-boundedness.tex
+\section{正規化した第二 Chern 数が零に近い場合}\label{sec:all-restrictions}
+前節では非常に一般の曲面上の全ての曲線を扱った．
+この節では $X$ 上の任意の曲線を扱う．
+$V$ は階数 $R\ge2$ の半安定ベクトル束で $c_1(V)\equiv0$ とし，
+$K_V=x c_2(V)$ と書く．
+
+\begin{theorem}\label{thm:all-restrictions}
+$R$ のみによる定数 $\delta_R>0$，$D_R>0$ があり，
+$K_V\le\delta_R$ ならば，任意の整曲線 $B\subset X$ の正規化
+$f:\Sigma\to X$ に対して
+\begin{equation}\label{eq:all-slopes}
+        \left(\sum_{i=1}^R\mu_i(f^*V)^2\right)^{1/2}
+              \le D_R\sqrt{K_V}\,xB
+\end{equation}
+となる．傾きは前節と同じく重複度を込めた Harder--Narasimhan 傾きである．
+特に
+\[
+             R D_R\sqrt{K_V}\,xB<1
+              \quad\Longrightarrow\quad f^*V\text{ は半安定}
+\]
+であり，$\PP(V)$ と $\PP(V^\vee)$ の両方で $\xi+D_R\sqrt{K_V}\,x$ は nef である．
+\end{theorem}
+
+小さい曲線では負の商を仮定してジェットの一次コホモロジーを使う．
+残りでは，前節の小行列式が余次元二での消滅を直ちには測れないため，
+双対束の切断との縮約で行列式を作る．
+
+\subsection{短い曲線上での半安定性}
+\begin{lemma}\label{lem:line-gap}
+$K_V\le10^{-7}2^{-R}$ とする．$xB\le1/24$ ならば $f^*V$ に負次数の直線商はない．
+\end{lemma}
+\begin{proof}
+$u_V=\sqrt{K_V}/r\le1/83$ であり，定理\ref{thm:chern}から
+$|\int_X c_3(V)|\le1400(R+2)K_V^{3/2}<1$ である．従ってこの整数は零である．
+非常に一般の $G\in|8H|$ で $\xi+1400\sqrt{K_V}\,x$ は $\PP(V|_G)$ 上 nef で，
+$1400\sqrt{K_V}<1/2$ である．整数 $j_m$ を $j_m r/m\to1$ ととって
+$V_m=\Sym^m V(j_m H)$ とおく．定理\ref{thm:chern}の証明により
+$H^2(X,V_m)=0$ が $m\gg1$ で成り立ち，切断数の上界と Euler 標数の差から
+\begin{equation}\label{eq:line-gap-upper}
+          \limsup_{m\to\infty}\frac{h^1(X,V_m)}{m^{R+2}}
+                \le\frac{K_V}{(R+1)!}
+\end{equation}
+を得る．
+
+\proofstep{グラフの近傍}
+次数 $-a<0$ の直線商があると仮定する．命題\ref{prop:serre-restrict}と同様に，
+$\pi:Y=\PP(V)\to X$ 上の持ち上げの像 $\widehat B$ と
+\[
+ \ell=\lfloor m/2\rfloor,\quad
+ \mathcal L_m=\OO_Y(m\xi+j_m\pi^*H),\qquad
+ \mathcal Q_m=\mathcal L_m\otimes(\OO_Y/\II_{\widehat B}^{(\ell)})
+\]
+をとる．定理\ref{thm:universal-genus}より $p_a(B)\le1$ であるから，
+正規化からの微分の零因子の次数は高々一である．$K_Y\equiv-R\xi$ なので，
+持ち上げの余法束は階数 $R+1$，次数は $Ra+3\le(R+3)a$ 以下である．
+補題\ref{lem:symbol}より
+\begin{align*}
+ \liminf_{m\to\infty}\frac{h^1(Y,\mathcal Q_m)}{m^{R+2}}
+ &\ge\int_0^{1/2}\frac{z^R}{R!}
+               \left(a-xB-\frac{R+3}{R+1}az\right)dz\\
+ &=\frac1{2^{R+1}(R+1)!}
+       \left(\frac{R+1}{2(R+2)}a-xB\right)
+ \ \ge\ \frac1{3\cdot2^{R+1}(R+1)!}.
+\end{align*}
+
+\proofstep{全射}
+$H^1(Y,\mathcal L_m)\to H^1(Y,\mathcal Q_m)$ の全射性を確認する．
+$G'=\pi^{-1}G$ で $\widehat B\cap G'$ の相異なる点を吹き上げて例外因子の和を $F$ とする．
+各点は底の相異なる点の上に一つずつある．\eqref{eq:point-ample} の議論により
+\[
+ \alpha\xi+\beta x-\gamma' F\quad\text{は}\quad
+ \alpha>\gamma'>0,\qquad
+ \beta>1400\sqrt{K_V}\,\alpha+(31/10)\sqrt{xB}\,\gamma'
+\]
+ならば豊富である．実際，底に非自明に写る曲線では補題\ref{lem:surface-points}を使う．
+ファイバーの狭義変換では，射影空間の一点での曲線の重複度は次数以下である．
+$G'$ の次元は $R+1$ なので，標準因子を引いた後の係数は
+\[
+        \alpha=m+R,\quad \beta=(j_m+8(i-1))r,\quad\gamma'=\ell+R .
+\]
+$1/2+31/(20\sqrt{24})<1$ だから，$m\gg1$ と $i\ge1$ で上の条件を満たす．
+
+$\mathcal J_m=\ker(\mathcal L_m\to\mathcal Q_m)$ とする．小平消滅と爆発の順像公式から
+$H^1(G',\mathcal J_m(iG')|_{G'})=0$ となる．
+また $\widehat B$ の記号近傍から $X$ への射は有限であり，
+$R^j\pi_*\mathcal L_m=0$ は $j>0$ で成り立つ．
+従って $R^j\pi_*\mathcal J_m=0$ は $j\ge2$ である．
+$R^1\pi_*\mathcal J_m$ は台が有限である．実際，$B$ の一般点でファイバー方向の
+$R-1$ 個の変数の次数 $\ell-1$ 以下の単項式を相対次数 $m$ の切断で与えられる．
+底での Serre 消滅と $G'$ による制限完全列から $H^2(Y,\mathcal J_m)=0$ となる．
+従って所望の全射を得る．これと \eqref{eq:line-gap-upper} から
+$K_V\ge 1/(3\cdot2^{R+1})$ となり矛盾する．
+\end{proof}
+
+\begin{corollary}\label{cor:small-on-small}
+$R$ を固定し，$K_V$ が十分小さければ，$xB\le1/24$ の全ての $B$ で $f^*V$ は半安定である．
+\end{corollary}
+\begin{proof}
+$1\le l<R$ とする．$\bigwedge^l V$ は半安定で，階数 $\binom Rl$，
+$K_{\bigwedge^l V}=\binom{R-2}{l-1}K_V$ である．
+最後の等式は第一 Chern 類が数値的に零であることと Chern 根の二乗和から従う．
+これら全てに補題\ref{lem:line-gap}を使う．負次数の階数 $l$ の束商が存在すれば
+その行列式が負次数の直線商になる．
+\end{proof}
+
+\subsection{対称冪と双対束の縮約}
+\begin{lemma}\label{lem:contract}
+$0\le K_V\le s^2$，$s>0$，$s/r\le1/83$ とし，$\int_X c_3(V)=0$ とする．
+ある正整数 $m$ と整数 $j$ について $\Sym^m V(jH)$ は一般点で大域切断により生成され，
+\[
+                        0<jr/m< 1600(2R+1)s
+\]
+となる．$R=3$ のときには上界を $2300s$ とできる．
+\end{lemma}
+\begin{proof}
+$p=Rm$，$l=(R+1)m$ とし，$m$ を十分大きくする．
+$E=V,V^\vee$ の対称冪 $\Sym^a E(j_a H)$ を，$j_a r/a\to t=1500s$ となる整数で捻る．
+大域切断の評価の一般階数を $s_a(E)$，束の階数を $R_a$ とすれば
+\[
+    \limsup_{a\to\infty}\left(1-\frac{s_a(E)}{R_a}\right)
+          \le\frac{6 K_V}{R(R+1)t^2}<1/100 .
+\]
+実際，前節末の Euler 標数は三次の指標の項が零であり，
+$t>1400\sqrt{K_V}$ だから $H^2$ が消え，切断数の下界を得る．
+上界では付録の \eqref{eq:flag} と同じく，切断の像の飽和を固定次数の
+一般完全交差曲線に制限すれば，$s_a(E)(a^3t_a^3/6+O(a^2))$ を得る．
+ここで $t_a=j_a r/a$ とした．
+
+一般ファイバーを $U$ とし，縮約
+\[
+     \Sym^l U\otimes\Sym^p U^\vee\longrightarrow\Sym^m U,
+                 \qquad u^l\otimes v^p\longmapsto v(u)^p u^m
+\]
+を使う．$V$ 側の次数 $l$ の評価像と，双対側の次数 $p$ の評価像の積の像が
+全体を張らないなら，これを消す非零の $\varphi\in\Sym^m U^\vee$ をとれる．
+$u^l\mapsto\varphi(u^m)u^p$ は多項式の乗法の双対なので全射である．従って
+\[
+                   s_p(V^\vee)\le R_l-s_l(V)
+\]
+でなければならない．ところが $R_l/R_p\le(1+1/R)^{R-1}<3$ なので矛盾する．
+縮約は大域的に定義され，$j=j_p+j_l$ で $jr/m\to1500(2R+1)s$ だから結論を得る．
+$R=3$ のときは $m=4p$，$l=5p$ と取ってもよい．実際 $R_l/R_p\le25$ なので
+同じ矛盾を得る．このとき $jr/m\to2250s$ である．
+\end{proof}
+
+\begin{proof}[定理\ref{thm:all-restrictions}の証明]
+$xB\le1/24$ の場合は系\ref{cor:small-on-small}から従うので，
+$xB>1/24$ とする．
+\[
+ a_i=\mu_i(f^*V)/(xB),\quad b^2=\sum_i a_i^2,\qquad
+ M=\max\{1,\ \mu_{\max}(f^*\Om)/(xB),\ \max a_i-\min a_i\}.
+\]
+ここで $b\ge0$ とする．$0\le K_V\le s^2$ で $s>0$ は十分小さいとし，
+定理\ref{thm:chern}より $\int_X c_3(V)=0$ としてよい．
+$T=1600(2R+1)s$ とおく．補題\ref{lem:contract}の対称冪のさらに任意の正整数冪をとり，
+対称代数で掛ければ，再び対称冪全体を一般点で生成できる．
+従って任意に大きい $m$ で $\Sym^m V(jH)$ を一般点で生成する切断を
+$R_m$ 本とれ，$jr/m<T$ である．
+
+\proofstep{行列式}
+その行列式の因子を $D$ とする．$D\equiv M_D x$ で $0<M_D<R_m m T$ である．
+命題\ref{prop:minor}のグラフでの消滅の証明を $\Sigma\times X$ に用い，
+今度は選ばれない行がないことに注意する．$M xB$ は枠の重みの最大差と
+$f^*\Om$ の最大傾きの双方の上界である．従って
+\[
+     \frac{\mult_B D}{R_m m}
+          \ge\frac1M\left(\frac1{R_m}
+                \sum_{|\alpha|=m}(-\textstyle\sum_i \alpha_i a_i/m)_+-T\right).
+\]
+もし全てのそのような因子について $\mult_B D\le L_B M_D$ なら，
+$m$ を無限大に送り，補題\ref{lem:simplex}により
+\begin{equation}\label{eq:determinant-control}
+                      b\le\pi R\, T(1+L_B M)
+\end{equation}
+となる．
+
+$K_V=0$ の場合は $X,B,V$ を固定して $s$ を任意に小さくとれる．
+$L_B$ は有限でよい．例えば $B$ 上の一点を通る二つの一般の $8H$ の元と
+$D$ の交点数でその点の重複度を抑えられる．
+よって \eqref{eq:determinant-control} より $b=0$ である．
+
+\proofstep{一様な定数}
+$K_V>0$ なら $s=\sqrt{K_V}$ とする．$H c_2(V)$ は正整数なので
+$r\ge 1/K_V$ である．従って $K_V\le1/A$ として $r\ge A$ を仮定できる．
+命題\ref{prop:surface}の素因子ごとの上界より
+\[
+                L_B=\max\{1/r,\sqrt{3/(xB)}\}\le9
+\]
+を使える．また補題\ref{lem:xu}と命題\ref{prop:weighted}より，絶対定数
+\[
+       L=\max\{4C,\ 24\cdot12\cdot16^4 C\cdot96 C_0^2\}
+\]
+について $\mu_{\max}(f^*\Om)/(xB)\le L$ である．実際，$\mathcal E$ の外なら
+$\theta<4C xB$，その中では $\theta$ 自身が和の上界以下である．
+従って $M\le L+\sqrt2 b$ である．
+$9\sqrt2\,\pi R T\le1/2$ となるように $K_V$ を小さくすれば
+\eqref{eq:determinant-control} より
+\[
+           b\le2\pi R T(1+9L),\qquad
+           D_R=3200\pi R(2R+1)(1+9L)
+\]
+とできる．以上の $K_V$ の制約は全て $R$ だけに依存する．
+非零の傾きの絶対値は $1/R$ 以上であり，有限被覆では傾きは被覆次数倍されるので，
+残りの主張も従う．
+\end{proof}
+
+\subsection{接束の場合}
+\begin{corollary}\label{cor:small-kt}
+$k=x c_2(X)$ とし，$k\le10^{-12}$ とする．このとき $b_3=4$ で，
+任意の整曲線の正規化 $f:\Sigma\to X$ に対し
+\begin{equation}\label{eq:cotangent-gap}
+          \left(\sum_{i=1}^3\mu_i(f^*\Om)^2\right)^{1/2}
+                   \le 44000\sqrt{k}\,xB,\qquad B=f(\Sigma).
+\end{equation}
+従って有理曲線 $B$ が一つでもあれば $c=Hc_2(X)$ に対し
+\[
+             d\le\max\{(10^{12}c)^3,\ (22000)^2 c\,(HB)^2\}.
+\]
+より一般に，$B$ の正規化が種数一で，正規化写像がはめ込みでない場合，
+第二項の $22000$ を $44000$ に替えた評価が成立する．
+\end{corollary}
+\begin{proof}
+$k\le10^{-12}$ なら，定理\ref{thm:chern}により $|4-b_3|\le7000k^{3/2}<1$ となる．
+$xB\le1/24$ の場合は補題\ref{lem:line-gap}を $\Om$ と
+$\bigwedge^2\Om$ に適用できる．
+$xB>1/24$ で $k>0$ の場合は \eqref{eq:determinant-control} で
+$V=\Om$，$R=3$，$T=2300\sqrt{k}$ とおく．
+ここでは $M\le1+\sqrt2 b$ のうち，$1$ の項を含める必要はない．
+実際 $M>0$ でさえあればよく，$b>0$ なら最大差だけで微分も評価できるから
+$M=\max a_i-\min a_i\le\sqrt2 b$ と取り直す．従って
+\[
+          b\le3\pi\cdot2300\sqrt k\,(1+9\sqrt2 b)
+              \le 3\pi\cdot2300\sqrt k+b/2 .
+\]
+これで \eqref{eq:cotangent-gap} を得る．$k=0$ の場合は定理の証明から直ちに従う．
+有理曲線のとき微分の像は次数 $-2$ 以下の直線商であり，
+種数一では微分が一点でも消えれば次数 $-1$ 以下である．
+$\sqrt k\,xB=\sqrt c\, HB/\sqrt d$ より最後の主張を得る．
+\end{proof}
+
+特に $Hc_2(X)$ が有界で $d\to\infty$ ならば，$b_3=4$ となるほか，
+$H$ 次数が $o(\sqrt d)$ の全ての整曲線の正規化上で余接束が半安定となる．
+このような次数の有理曲線の存在は仮定からは得られていない．

@@ -1,0 +1,247 @@
+% !TeX root = ../cy3-boundedness.tex
+\section{複数の台をもつ曲線の正規化次数と種数}\label{sec:normalized-schemes}
+
+任意の一次元閉部分スキーム $Z$ の一次元サイクルを
+$\sum m_i[B_i]$ と書く．$B_i$ は相異なる整曲線であり，
+$u_i=xB_i$，$U=\sum m_i u_i$ とおく．
+\begin{theorem}\label{thm:normalized-schemes}
+絶対定数 $C_1,C_2$ があり，次の評価が成り立つ．
+\begin{enumerate}
+ \item $m=\max_i m_i$ とすると
+ \begin{equation}\label{eq:fixed-multiplicity}
+                     p_a(Z)-1\le C_1 m^2 U^2 .
+ \end{equation}
+ 特に被約曲線ならば成分の個数によらず $C_1 U^2$ が上界となる．
+ \item $m_0$ を $u_i\le1/A$ で正規化が有理曲線である成分についての $m_i$ の最大値とし，
+ そのような成分がないときは $m_0=1$ とする．このとき
+ \begin{equation}\label{eq:rational-multiplicity}
+                     p_a(Z)-1\le C_2 m_0^2 U^3 .
+ \end{equation}
+ 特に $x c_2(X)\le10^{-12}$ なら全ての $Z$ に対して $m_0=1$ とできる．
+\end{enumerate}
+\end{theorem}
+第二の主張で重複度の制約が残る有理曲線の本数には定理\ref{thm:count}の上界がある．
+$U\le1/24$ ではどちらの上界も零にできる．
+以下の $\ll$ の定数は絶対定数とする．零次元部分を除いてよい．
+
+\subsection{全成分の特異点の同時評価}
+$D=\bigcup_i B_i$ を被約和，$v=\sum u_i$ とする．
+特異点を順次吹き上げ，$D$ の狭義変換が互いに交わらない滑らかな曲線の和になるまで続ける．
+各回で正規化との長さの差が減るので有限回で終わる．
+$a$ 番目の中心での $B_i$ の狭義変換の重複度を $n_{ia}$，
+$n_a=\sum_i n_{ia}\ge2$ とする．各正規化の種数を $g_i$ とし，
+$\theta_i$ は第2節の余接束の傾きの絶対値の最大値である．
+
+\begin{lemma}\label{lem:simultaneous}
+$r\ge A$，$v\le r^2$ なら
+\begin{align}
+ \sum_i\bigl((g_i-1)_++\theta_i\bigr)+\sum_a n_a^{3/2}
+                  &\ll 1+v^{3/2}, \label{eq:simultaneous}\\
+ \sum_a n_a^2    &\ll 1+v^2 . \label{eq:simultaneous-sq}
+\end{align}
+\end{lemma}
+\begin{proof}
+補題\ref{lem:xu}と命題\ref{prop:weighted}より
+$\sum\theta_i\le4Cv+12\cdot16^4 C\cdot96 C_0^2$ である．
+正規化が有理曲線なら微分の像の次数から $\theta_i\ge2$ なので，
+その本数も $O(1+v)$ である．
+
+\proofstep{一つの因子で全成分に沿って消す}
+$b_i=-\mu_{\min}(\Omega_X^1|_{\widetilde B_i})$ と書き，ここでは正規化への引き戻しを意味する．
+$\beta=\sum_i b_i$，$\eta=1/(3(\sqrt v+\beta^{1/3}))$ とおく．
+命題\ref{prop:surface}で用いた記号冪の条件数を各曲線について加えると，
+$M'=lr$ が十分大きいとき，$|lH|$ に各 $B_i$ に沿って少なくとも
+$\eta M'$ 次消える元がある．実際，条件数の $(M')^3$ の係数は
+\[
+                   v\eta^2/2+2\beta\eta^3/3<1/6
+\]
+以下である．ここで $l$ は各 $D$ ごとに大きくすればよい．
+
+この因子を重複度込みで素因子 $S_j\equiv M_j x$ の和に分け，
+$\lambda_j=M_j/M'$，$t_{ij}=\mult_{B_i} S_j/M_j$，
+$t_i=\sum_j\lambda_j t_{ij}\ge\eta$ とおく．
+補題\ref{lem:many}の末尾の計算は $v\le r^2$ のときも
+\[
+                     \sum_i t_{ij}^2u_i\le2(1+C/r)+v/r^2\le4
+\]
+を与える．実際，重複度二以上の項には $s^2\le2s(s-1)$，重複度一には
+$1/M_j^2\le1/r^2$ を使う．
+
+\proofstep{重みの選択}
+各 $S_j$ に \eqref{eq:many} を適用する．曲線たちは既に分離したから交点の項は零である．
+式は $z_i$ に関して斉次なので $z_i\ge0$ で使える．
+点の項には命題\ref{prop:reduced}の証明の相加相乗平均を使ってから
+$\lambda_j$ で平均する．右辺は Cauchy--Schwarz で $5\sum_i u_i z_i^2$ 以下である．従って
+\[
+ \sum_i(2g_i-2)t_i z_i^2+
+ 2\sum_a\left(\sqrt{\sum_i n_{ia}z_i^2}\ \sum_i n_{ia}t_i z_i
+                          -\sum_i n_{ia}t_i z_i^2\right)
+                 \le5\sum_i u_i z_i^2.
+\]
+ここで $z_i=t_i^{-1/2}$ とする．$n_{ia}$ を重みとした凸関数 $y^{-2}$ の
+Jensen 不等式を $y=\sqrt{t_i}$ に適用すれば
+\[
+        \sqrt{\sum_i n_{ia}/t_i}\ \sum_i n_{ia}\sqrt{t_i}\ \ge\ n_a^{3/2}.
+\]
+従って
+\[
+              2\sum_i(g_i-1)+2\sum_a(n_a^{3/2}-n_a)
+                     \le5v/\eta\ll1+v^{3/2}.
+\]
+$g_i=0$ の本数の上界と $n_a\ge2$ より \eqref{eq:simultaneous} を得る．
+さらに $\sum n_a^2\le(\sum n_a^{3/2})^{4/3}$ だから \eqref{eq:simultaneous-sq} が従う．
+\end{proof}
+
+\subsection{点の爆発と重複度}
+\begin{lemma}\label{lem:nonreduced-resolution}
+上記の解消の列で，任意の純一次元構造 $Z$ について
+\begin{equation}\label{eq:resolution-cost}
+ \begin{split}
+ p_a(Z)-1\ \le\ &
+      \sum_a\binom{\sum_i m_i n_{ia}}{2}\\
+ &+\sum_i\left[m_i(g_i-1)+\binom{m_i}{2}(2g_i-2+\theta_i)_+\right]
+ \end{split}
+\end{equation}
+が成り立つ．
+\end{lemma}
+\begin{proof}
+\proofstep{点を吹き上げる一回の費用}
+狭義変換をスキーム論的閉包でとれば，例外因子の方程式が非零因子なので純性は保たれる．
+点中心では曲線の狭義変換からの射は有限で，長さの増加はその点での重複度を $N$ として
+$\binom N2$ 以下である．命題\ref{prop:index}の局所計算を非被約の場合にも確認する．
+完備局所環を $R'$，極大イデアルを $\mathfrak m$，一般の線型パラメータを $y$ とする．
+曲線の接錐の射影化は零次元なので全ての接方向を $y$ のチャートで扱える．
+爆発環 $R''=R'[\mathfrak m/y]\subset R'[1/y]$ は $R'$ 上有限である．
+$R',R''$ は共に $\mathbb C[[y]]$ 上自由で，$y$ を逆にすると一致し，階数は $N$ である．
+$R''/yR''$ の単項式基底を次数順に持ち上げると，番号 $j$ を零から始めて
+次数は $j$ 以下であり，$y^j$ を掛けると $R'$ に入る．よって長さの増加は
+$\sum_{j=0}^{N-1}j$ 以下である．重複度の加法性と生成点での長さの保存から
+各回で $N=\sum_i m_i n_{ia}$ である．
+
+\proofstep{滑らかな台での余法束}
+解消後の三次元多様体を $Y$，滑らかな各狭義変換を $\Sigma_i$ とする．
+$f_i:\Sigma_i\to X$ は $B_i$ の正規化であり，
+\[
+ N^*_{f_i}=\ker(f_i^*\Om\to\Omega_{\Sigma_i}^1)
+                   \longrightarrow N^*_{\Sigma_i/Y}
+\]
+は微分から定まる一般点での同型，従って単射である．
+左辺の次数は $2-2g_i$ 以上で，最大傾きは $\theta_i$ 以下である．階数二だから，
+右辺の最小傾きも $2-2g_i-\theta_i$ 以上である．実際，束商に左辺から写した像との差は
+有限長にしかならない．
+
+$\Sigma_i$ 上の純構造の構造層を $\Sigma_i$ のイデアルの冪で濾過すれば，
+$j$ 次の商は $\Sym^j N^*_{\Sigma_i/Y}$ の商である．その階数 $r_j$ は
+$\sum r_j=m_i$ であり，正のものは $j=0$ から連続する．これは生成点での
+局所 Artin 環に中山の補題を使えばよい．よって $\sum j r_j\le\binom{m_i}{2}$ である．
+有限長部分は Euler 標数を増やすので，曲線上の Riemann--Roch と最小傾きの下界から
+\eqref{eq:resolution-cost} を得る．
+\end{proof}
+
+\begin{proof}[定理\ref{thm:normalized-schemes}の第一の主張の証明]
+$U\le1/24$ では定理\ref{thm:universal-genus}を使う．$U>1/24$ とする．
+$r<A$ または $U>r^2$ の場合は定理\ref{thm:all-genera}の
+\[
+                p_a(Z)-1\le U^2/(2r)+13rU/2
+\]
+から $O(U^2)$ の上界を得る．残りでは $v\le U\le r^2$ なので
+補題\ref{lem:simultaneous}と \eqref{eq:resolution-cost} より
+$p_a(Z)-1\ll m^2(1+v^2)\ll m^2 U^2$ となる．
+\end{proof}
+
+\subsection{小さい楕円成分の重複度を外す}
+二つの相異なる整曲線に対し，$B_j$ の正規化への $\II_{B_i}$ の引き戻しの
+像イデアルが定める有効因子の次数を $l_{ij}$ とする．
+
+\begin{lemma}\label{lem:intersect-pure}
+台 $B_i$ に対応する $Z$ の純な一次成分を $Z_i$ とする．任意の順序に対して
+\begin{align}
+    p_a(Z)-1&\le \sum_i(p_a(Z_i)-1)+\sum_{i<j}m_i m_j l_{ij},\label{eq:intersect-pure}\\
+    l_{ij}&\ll 1+(u_i+u_j)^2.\label{eq:intersect-pair}
+\end{align}
+\end{lemma}
+\begin{proof}
+$Z_i$ は $Z$ の $B_i$ の生成点での局所化の閉包であり，純性により
+$Z$ はこれらのスキーム論的和である．
+$\II_{B_i}^{m_i}\subset\II_{Z_i}$ は生成点での包含と純性による．
+$Z_j$ とそれまでの和との交点で，各 $i<j$ について $\II_{B_i}$ の一般元
+$f_i$ を選ぶ．$B_j$ のその点の上の各枝での消滅位数はイデアルの位数に等しい．
+$\prod_{i<j}f_i^{m_i}$ はそれまでの和のイデアルに入り，$Z_j$ 上の非零因子である．
+これによる商の長さは一次元の重複度の加法性から
+$m_j$ と，正規化の各枝でのこの積の位数の和との積である．
+交点の長さはこの数以下であり，構造層の完全列から \eqref{eq:intersect-pure} を得る．
+
+一方，正規化による長さの増分を $\delta_j=p_a(B_j)-g_j$ と書けば
+\[
+      l_{ij}\le\operatorname{length}(B_i\cap B_j)+\delta_j
+               = p_a(B_i\cup B_j)-p_a(B_i)-g_j+1 .
+\]
+最初の不等式は正規化環を像イデアルで割った商のうち，元の局所環から来ない部分の長さが
+正規化による長さの増分以下であることによる．
+既に示した \eqref{eq:fixed-multiplicity} で和の算術種数を抑えればよい．
+\end{proof}
+
+\begin{proof}[定理\ref{thm:normalized-schemes}の第二の主張の証明]
+第一の主張の証明と同じ理由で $1/24<U\le r^2$，$r\ge A$ の場合を扱えばよい．
+$0<\epsilon_0<1/A$ を，定理\ref{thm:jets}が楕円曲線一本に対して
+$1-K_0\epsilon_0^{1/4}\ge1/2$ で使える絶対定数にとる．
+$u_i\le\epsilon_0$ ならば，定理\ref{thm:universal-genus}から
+正規化が有理曲線であるか，$B_i$ は滑らかな楕円曲線である．後者では
+系\ref{cor:universal-reduction}より $N_{B_i/X}$ が次数零の半安定束である．
+従って余法束の完全列より $\Om|_{B_i}$ も半安定である．
+この後者に属する添字の集合を $I$，残りを $J$ とする．
+
+\proofstep{残りの成分}
+$i\in J$ ならば
+\[
+         m_i\le m_0+\epsilon_0^{-1}m_i u_i .
+\]
+$\epsilon_0$ を固定したので，さらに
+\[
+ \#J\ll 1+U,\qquad \sum_{i\in J}m_i\ll m_0(1+U)
+\]
+である．実際，$u_i\le\epsilon_0$ の有理曲線の本数は定理\ref{thm:count}から絶対定数で抑えられ，
+それ以外の本数は $U/\epsilon_0$ 以下である．
+一成分に補題\ref{lem:simultaneous}と \eqref{eq:resolution-cost} を使えば
+$p_a(Z_i)-1\ll m_i^2(1+u_i^2)$ なので，$J$ に関する和は $O(m_0^2 U^2)$ である．
+また \eqref{eq:intersect-pair} から
+\[
+ \sum_{\substack{i,j\in J\\i<j}}m_i m_j l_{ij}
+    \ll\left(\sum_{i\in J}m_i\right)
+            \left(\sum_{j\in J}m_j(1+u_j^2)\right)\ll m_0^2 U^3 .
+\]
+
+\proofstep{楕円曲線からの寄与}
+$i\in I$ では重複度によらず $p_a(Z_i)\le1$ である．
+$I$ の成分は互いに交わらず，これらを $J$ より先に並べる．
+$i\in I$，$j\in J$ で $l_{ij}>0$ ならば，命題\ref{prop:sep}と定理\ref{thm:jets}により
+\[
+           u_i^{-1/2}\le128\sqrt3\,u_j,\qquad
+           l_{ij}\le 2\sqrt{3u_i}\,u_j .
+\]
+実際，第二式は一本を吹き上げたときの nef 因子と $B_j$ の狭義変換との交点による．
+よって
+\[
+        m_i m_j l_{ij}\ll (m_i u_i)(m_j u_j)U .
+\]
+この上界の和は $O(U^3)$ であり，\eqref{eq:intersect-pure} により所望の結論を得る．
+最後に $x c_2(X)\le10^{-12}$ ならば，補題\ref{lem:line-gap}を $\Om$ に適用すると
+微分から負次数の直線商が出ることはないので，$u_i\le1/A$ の有理曲線はない．
+\end{proof}
+
+\begin{corollary}\label{cor:gamma-reduction}
+$b=HZ$，$\gamma=p_a(Z)-1>0$ とする．
+\[
+        d\le C_1^{3/2}\,\frac{m^3 b^3}{\gamma^{3/2}},
+        \qquad
+        d\le C_2\,\frac{m_0^2 b^3}{\gamma} .
+\]
+特に $c=H c_2(X)$ として，任意のそのような $Z$ から
+\[
+                   d\le\max\{10^{36}c^3,\ C_2 b^3/\gamma\}
+\]
+を得る．
+\end{corollary}
+\begin{proof}
+$U=b/d^{1/3}$ を代入する．最後の式は $c/d^{1/3}$ を $10^{-12}$ と比較すればよい．
+\end{proof}
