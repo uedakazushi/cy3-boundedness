@@ -1,12 +1,16 @@
 # Calabi–Yau 三次元多様体の有界性
 
-2026-12-31　研究一式 v7.9　[研究方針](research/PLAN.md) から再開する。正本はこのリポジトリの `main`。
+2026-12-31　研究一式 v8.0　[研究方針](research/PLAN.md) から再開する。正本はこのリポジトリの `main`。
 
 複素数体上の滑らかな連結射影三次元多様体で $K_X\simeq\mathcal O_X$、$H^1(\mathcal O_X)=H^2(\mathcal O_X)=0$ を仮定する。主問題は **Picard 数が一のとき、$b_3$ の上界から原始豊富類 $H$ の次数 $H^3$ の上界を導けるか**。一般の場合は未解決である。単連結性を必要とする主張には個別に明記する。
 
+**直径一での軌道体の極限。** $b_3$ は有界、剛性的な場合はそのまま、それ以外は [定理18.1](papers/sections/all-scales.tex) の $r=1$ の点を選ぶ。原始次数が発散すれば、[系76.2](papers/sections/surface-orbifold.tex) により直径一での集積極限がコンパクトな Riemann 軌道体ならば **閉区間か鏡映による境界をもつ実二次元の軌道体** である。直径の発散に Dai–Liu 系1.9を使う。一般の極限が有限群の商で局所的に記述されるかどうか、また上の二つの可能性を排除できるかは未解決である。
+
+[命題70.1](papers/sections/character-test.tex) は一方の極限での平行移動を他方の指標で測り、[命題71.2](papers/sections/small-harmonic.tex) は格子の変化を特異集合までの距離の $1/4$ 乗で評価する。[定理72.1](papers/sections/lattice-extension.tex) で鏡がない場合の格子の延長を得る。実二次元では二つの周期がすぐには得られない場合を [定理73.1](papers/sections/surface-flat.tex) で平坦トーラスの有限商に帰着し、[第74節](papers/sections/flat-cylinder.tex) と [命題75.1](papers/sections/transverse-period.tex) で閉測地線の近くに第二の整三次類を作る。鏡のないコンパクトな軌道曲面に収束すれば、変形点の選択によらず [定理76.1](papers/sections/surface-orbifold.tex) により $D^{3/2}\lambda_1\to0$、$\lambda_2\to0$ と二つの短い類の周期が張る面積の下界を得る。
+
 **正則部分の閉路と整三次類。** 直径一の極限の滑らかな三次元の開集合で、正則三次形式の水平成分が非零とする。[定理64.1](papers/sections/harmonic-dual.tex) は最初のトーラスの双対格子から重み付き調和一形式を作る。[第65節](papers/sections/loop-tube.tex) と [定理66.1](papers/sections/loop-integrals.tex) は閉路積分が非零なら、$b_3$ 有界の下で長さ $O(D^{-3}/r)$ の整三次類を与える。$r$ は直径一で最初のトーラスが現れる尺度。[定理67.1](papers/sections/period-vanishing.tex) は剛性的な場合、または定理18.1で変形を選んだ場合に、一周して元に戻る切断の閉路積分が零になることを示す。
 
-[第68節](papers/sections/monodromy-growth.tex) はコンパクトな Riemann 軌道体の正則部分で、商をとる前の正規球に延びる局所系のモノドロミー群が多項式増大であることを示す。[系69.3](papers/sections/compact-forms.tex) は **最初の格子が正規球に同じ階数の連続な格子として延びる** という仮定の下で、上の変形の条件なら実三次元の軌道体を排除し、鏡のない二次元の軌道体で最初のトーラスを円周に限る。延長の証明が課題である。
+[第68節](papers/sections/monodromy-growth.tex) はコンパクトな Riemann 軌道体の正則部分で、商をとる前の正規球に延びる局所系のモノドロミー群が多項式増大であることを示す。[系69.3](papers/sections/compact-forms.tex) は **最初の格子が正規球に同じ階数の連続な格子として延びる** という仮定の下で、上の変形の条件なら実三次元の軌道体を排除し、鏡のない二次元の軌道体で最初のトーラスを円周に限る。必要な延長は上の定理72.1で示す。
 
 **滑らかな閉極限を全次元で除く変形。** [定理63.1](papers/sections/closed-three.tex) は、直径を一に直した Ricci 平坦計量の滑らかな閉三次元多様体への収束を排除する。ここでは変形を選ぶ必要も第三 Betti 数の上界もない。$b_3$ が有界で、剛性的な場合はそのまま、それ以外では [定理18.1](papers/sections/all-scales.tex) の $r=1$ の変形点を選べば、原始次数が発散する列の直径一での集積極限は **どの次元でも滑らかな閉多様体にならない**。[系63.2](papers/sections/closed-three.tex) の次数への帰着は Dai–Liu 系1.9を用いる。境界や特異点の現れる場合が残る。
 
@@ -20,7 +24,7 @@ $$ D\to\infty,\qquad D^{3/2}\lambda_1\to0,\qquad D\lambda_2\to0,\qquad D^3\lambd
 
 **有限群の商特異点をもつ極限。** $b_3$ が有界で原始次数が発散する列の Ricci 平坦計量を直径一に直す。[系53.2](papers/sections/orbifold-products.tex) により、測度付き集積極限がコンパクトな Riemann 軌道体なら、区間、実二次元の軌道体、向き付け可能な実三次元の軌道体のいずれかである。四次元は [定理53.1](papers/sections/orbifold-products.tex)、五次元は [定理54.1](papers/sections/five-rigidity.tex) が排除する。この二つの排除には直径の発散も Betti 数の上界も不要である。
 
-三次元の軌道体では [定理51.1](papers/sections/orbifold-three.tex) により鏡映による境界はなく、正則点の小球の整類の周期は滑らかな閉極限と同じ漸近式を満たす。特に $b_3\ge4$ で [定理18.1](papers/sections/all-scales.tex) の $r=1$ の点を選ぶと、この極限を得る部分列では第一極小値が $O(D^{-3})$、第二極小値には正の下界があり、$R(S)\ge cD^6$ が必要である。一般の極限が軌道体になるかどうかは分かっていない。
+三次元の軌道体では [定理51.1](papers/sections/orbifold-three.tex) により鏡映による境界はなく、正則点の小球の整類の周期は滑らかな閉極限と同じ漸近式を満たす。この非零性を第64–72節で使う。一般の極限が軌道体になるかどうかは分かっていない。
 
 **全ての中心での球。** 各点 $x$ の半径 $r$ の閉球を半径一に直し、実 $m$ 次元のユークリッド単位閉球との中心付き Gromov–Hausdorff 距離を測る。中心についての上限を $e_m(X,r)$ とする。[定理48.1](papers/sections/common-radius.tex) は Picard 数一で、任意の Ricci 平坦 Kähler 計量と任意の $r>0$ に対して $e_1,e_4,e_5$ に絶対的な正の下界を与える。$e_3\to0$ ならば球から得る共通の整三次類 $v$ は非零で、
 $$ |Q(v,\Omega)|\sim\frac{\sqrt V}{\sqrt8\,\omega_3 r^3}\inf_x\mu(B(x,r)). $$

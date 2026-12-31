@@ -925,4 +925,20 @@ int25 = x25**2*diff(f25,x25)-2*x25*f25+2*F25
 assert simplify(diff(int25,x25)-x25**2*diff(f25,x25,2))==0
 assert simplify(diff(f25,x25)-int25/x25**2-2*diff(F25/x25,x25))==0
 
+# Sections 73, 75 and 76. The three directions for the trace, the
+# relative phase, and the estimate in terms of successive scale ratios.
+from sympy import sqrt as sym_sqrt
+directions26 = [Matrix([1,0]),Matrix([1,sym_sqrt(3)])/2,
+                Matrix([-1,sym_sqrt(3)])/2]
+assert sum((2*d*d.T/3 for d in directions26),Matrix.zeros(2))==Matrix.eye(2)
+w26 = Matrix([0,0,0,0,p22,q22])
+e26,f26 = h24[:2]
+assert expand(eval24(theta14,f26,w26,w24)
+              -I*c22*eval24(theta14,e26,f26,w26))==0
+r26,A26,B26,C26 = symbols("r26 A26 B26 C26",positive=True)
+u26,s26,v26 = r26*A26,r26*A26*B26,r26*A26*B26*C26
+V26 = r26*u26*s26*v26
+assert simplify(V26/r26**4-A26**3*B26**2*C26)==0
+assert simplify(V26/(r26*u26)**2-A26*B26**2*C26)==0
+
 print("Auxiliary equalities and finite checks passed.")

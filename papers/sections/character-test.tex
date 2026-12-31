@@ -1,0 +1,190 @@
+% !TeX root = ../short-classes.tex
+\section{平行移動の作用の指標による定量的な比較}\label{sec:character-test}
+
+系\ref{cor:extended-lattice}の仮定を調べる．
+特異集合までの距離が半減するたびに，格子の変化の大きさが
+足し合わせられるようにしたい．
+ここでは二つの端点で既に平坦な商が得られているとし，
+一方の商の平行移動を他方の商の指標で測る．
+第\ref{sec:frame-transport}節と異なり，二つの端点の間の道に沿う
+共変微分の積分には，固定した小さい正数の上界を許す．
+
+$\R^n$ の閉加法部分群 $G$ に対し
+\[
+        G^\dagger=\{\lambda\in\R^n:
+                   \langle\lambda,v\rangle\in\Z\quad(v\in G)\}
+\]
+とおく．$G=K+\Gamma$，$E=\langle\Gamma\rangle_\R\perp K$ なら，
+$G^\dagger=(K\oplus E)^\perp+\Gamma^*$ である．
+双対格子は計量で $E$ の中にとる．
+
+\begin{proposition}\label{prop:character-test}
+$n$ 次元の閉多様体で $\mathrm{Ric}\ge0$ とする．
+中心 $x_i^-,x_i^+$ と半径 $r_i\to0$ があり，両端点の近くに
+それぞれ $n$ 本の場 $A_i^-,A_i^+$ があるとする．
+$r_i$ を単位にして両端点で定理\ref{thm:flat-frame}の仮定が成り立ち，
+商とその作用はそれぞれ $\R^n/G_-$，$\R^n/G_+$ とする．
+
+両端点を結ぶ道 $c_i$ について，その一定幅の近傍に一様有界な
+発散零の $n$ 本の滑らかな場 $A_i$ があり，
+$\dot c_i=A_i v_i$，$|v_i|\le C_0$ とする．
+係数は時間について区分的に滑らかでよい．
+ある固定した $b>0$ と十分小さい $\epsilon>0$ について
+\begin{align}
+   \int_0^{T_i}(\mathcal M_b|\nabla A_i|^2)^{1/2}(c_i(t))\,dt
+                                    &\le\epsilon,\label{eq:small-cost}\\
+   \sup_{B(x_i^\pm,Lr_i)}|A_i-A_i^\pm|&\le\epsilon
+                                      \qquad(L<\infty)\label{eq:two-frame-error}
+\end{align}
+が各固定した $L$ で十分先で成り立つと仮定する．
+場は $b$ の幅まで定める．このとき
+\begin{equation}\label{eq:character-test}
+       \operatorname{dist}(\langle v,\lambda\rangle,\Z)
+             \le C\sqrt\epsilon\,|v|\,|\lambda|
+          \qquad (v\in G_-,\ \lambda\in G_+^\dagger)
+\end{equation}
+が成り立ち，正負を交換しても同様である．
+定数は次元，場の上界と速度係数の上界だけに依存する．
+特に商のトーラスの形や格子の基底には依存しない．
+\end{proposition}
+
+\begin{proof}
+\proofstep{良い部分と微分}
+$|v|>0$ とし，$s_i=|v|r_i$，$e=v/|v|$，$\lambda'=|v|\lambda$
+とおく．以下，球と微分の長さは $s_i$ を単位として記す．
+端点の商は $\R^n/(|v|^{-1}G_\pm)$ であり，始点での $e$ は周期である．
+終点での $\lambda'$ は指標を定める．
+$A_i v_i$ の流れによる終時刻の写像を $\Psi_i$ とする．
+$B=B(x_i^-,4)$ の中に，$x_i^-$ を含む相対体積
+$1-C\sqrt\epsilon$ 以上の集合 $B'$ があり，
+\begin{equation}\label{eq:character-good}
+ \begin{split}
+        &\Psi_i(B')\subset B(x_i^+,12),\qquad
+          \operatorname{Lip}(\Psi_i|_{B'})\le 2,\\
+        &|(d\Psi_i)_x A_i^-(x)-A_i^+(\Psi_i x)|
+                        \le C\sqrt\epsilon\qquad(x\in B')
+ \end{split}
+\end{equation}
+となる．また $B'$ 上で体積は保存され，両端の単位球の体積は
+定数倍で比較できる．
+
+詳しくは，命題\ref{prop:framed-transport}の「流れの良い部分」で，
+\eqref{eq:kw-distortion} に伴う球の包含により $O(\epsilon)$ の割合を除く．
+残った点の軌道に沿う $\mathcal M_{1000}|\nabla A_i|$ の積分は，
+そこに初めの球の確率測度を制限して積分すると $O(\epsilon)$ となる．
+ここでの共変微分と時間積分の積は，距離と時間をともに $s_i$ で割り
+場の長さを保存して計算してよい．
+半径 $1000s_i$ は十分先で $b$ より小さい．
+従って $O(\sqrt\epsilon)$ の割合をさらに除けば，
+各点で積分が $\sqrt\epsilon$ の定数倍以下となる．
+中心でもこの条件が成り立つ．
+\eqref{eq:flow-differential} の微分方程式の評価と
+\eqref{eq:two-frame-error} で第二行を得る．
+Lipschitz 定数には，同命題の「距離の比」で
+$\delta$ を例えば $1/100$ に固定し，$\epsilon$ を十分小さくすればよい．
+体積比較には流れとその逆での球の包含を使う．
+
+\proofstep{終点での指標}
+終点の商で
+$h(z)=\exp(2\pi\sqrt{-1}\langle\lambda',z\rangle)$ とする．
+終点の半径十三の球で $h$ を滑らかな単位円値関数 $h_i$ で近似し，
+\[
+    |dh_i|\le C|\lambda'|,\qquad
+    \mathop{\mathrm{Av}}
+         \left|\nabla h_i-2\pi\sqrt{-1}\,h_i A_i^+\lambda'\right|^2\to0
+\]
+とできる．$\lambda'=0$ なら主張は自明なので除く．
+実際，角を小球で持ち上げ，微分の長さの上限を $|\lambda'|+o(1)$ として
+近似する．補題\ref{lem:marked-maps}の最初の近似と同じく，
+\eqref{eq:directional-limit} とノルムの上界を使う．
+局所持ち上げのための小球の半径はここでは指標に依存してよい．
+必要な一様評価は最後に残る微分の定数倍の上界だけである．
+
+$h_i\circ\Psi_i$ を $B'$ に制限し，実部と虚部ごとに
+$C|\lambda'|$-Lipschitz に $B$ へ延長して，絶対値を二以下に抑え，
+$g_i$ とする．$B'$ のほとんど全ての点では元の微分と一致する．
+\eqref{eq:character-good} と体積の比較から
+\[
+ \mathop{\mathrm{Av}}_B
+    \left|(A_i^-e)g_i
+             -2\pi\sqrt{-1}\langle e,\lambda'\rangle g_i\right|
+                    \le C\sqrt\epsilon\,|\lambda'|+o(1).
+\]
+ここで主項には $A_i^+$ の Gram 行列の平均での収束も使った．
+$B'$ の外の誤差はその相対体積と微分の上界で抑えられる．
+
+\proofstep{始点での一周}
+部分列で始点の商の球上に $g_i$ の局所一様極限 $g$ をとり，
+単位球で測度一とする極限測度を $m$ とする．
+\eqref{eq:directional-limit} と全変動の下半連続性から
+\[
+   \int_{B(0,3)}
+       |D_e g-2\pi\sqrt{-1}\langle e,\lambda'\rangle g|\,dm
+                                     \le C\sqrt\epsilon\,|\lambda'| .
+\]
+$D_e$ は商における $e$ の方向微分である．
+また $B'$ では $|g_i|=1$ だから $\int_{B(0,1)} |g|\,dm\ge1-C\sqrt\epsilon$
+となる．$z\in B(0,1)$ から $z+te$ に沿って
+\[
+            \exp(-2\pi\sqrt{-1}t\langle e,\lambda'\rangle)\,g(z+te)
+\]
+を $0\le t\le1$ で積分比較する．
+ほとんど全ての始点で微分の積分が使え，
+$z+e=z$ かつ平行移動が測度を保つことから
+\[
+   |1-\exp(-2\pi\sqrt{-1}\langle e,\lambda'\rangle)|
+                         (1-C\sqrt\epsilon)\le C\sqrt\epsilon\,|\lambda'| .
+\]
+従って \eqref{eq:character-test} が成り立つ．道を逆にすれば
+端点を交換できる．
+\end{proof}
+
+\subsection{格子と双対格子への応用}
+
+\begin{lemma}\label{lem:subgroup-transfer}
+$\R^n$ の任意の閉加法部分群 $G$ について
+\begin{equation}\label{eq:subgroup-transfer}
+      d(x,G)\le C_n
+       \sup_{0\ne\lambda\in G^\dagger}
+        \frac{\operatorname{dist}(\langle x,\lambda\rangle,\Z)}{|\lambda|}
+\end{equation}
+が成り立つ．空の上限は零とする．
+\end{lemma}
+\begin{proof}
+$G=K+\Gamma$，$E=\langle\Gamma\rangle_\R$ とする．
+$(K\oplus E)^\perp$ への射影の長さは，その方向の十分小さい
+$\lambda$ を使って右辺の上限で抑えられる．
+$E$ の成分については，補題\ref{lem:subgroup-lengths}の証明の
+基底 $b_1,\ldots,b_l$ とその双対基底 $\lambda_1,\ldots,\lambda_l$
+を使う．$|b_j|\le C_n t_j$，$|\lambda_j|\le C_n/t_j$ である．
+実際，基底の行列は対角成分 $t_j$ の対角行列と，
+成分が有界な上三角単ユニポテント行列の積であり，
+$i<j$ なら $t_i\le C_n t_j$ である．
+逆行列の第 $j$ 行では $j$ 番目以後の成分しか使わない．
+従って $\langle x,\lambda_j\rangle$ をそれぞれ最も近い整数に替えて
+$\Gamma$ への距離を評価すればよい．
+\end{proof}
+
+\begin{corollary}\label{cor:nearby-lattices}
+命題\ref{prop:character-test}で $G_\pm=K_\pm+\Gamma_\pm$ とする．
+任意の $v\in\Gamma_-$ に対し
+\[
+                  \exists v'\in\Gamma_+,\qquad
+                    |v-v'|\le C\sqrt\epsilon\,|v|
+\]
+である．両地点を交換しても，両方を双対格子に替えても同じである．
+特に両格子の階数が正ならば，それぞれの最短長の比も
+双対格子の最短長の比も $1+O(\sqrt\epsilon)$ となる．
+\end{corollary}
+\begin{proof}
+命題と補題から $v\in G_-$ なら $d(v,G_+)\le C\sqrt\epsilon\,|v|$ である．
+$K_-$ 上で小さい正数倍に適用すると，
+$K_-$ の単位ベクトルから $K_+$ への距離も同じ上界を満たす．
+逆向きも成り立つから，$v\perp K_-$ ならその $K_+$ 成分の長さは
+$C\sqrt\epsilon\,|v|$ 以下である．
+従って $v\in\Gamma_-$ なら $G_+$ の近い点の $K_+$ 成分を外せばよい．
+双対については $(G^\dagger)^\dagger=G$ と
+\eqref{eq:character-test} の両方向を使う．
+最短長の主張は，十分小さい $\epsilon$ で非零元に対応する元は
+非零であることによる．
+\end{proof}

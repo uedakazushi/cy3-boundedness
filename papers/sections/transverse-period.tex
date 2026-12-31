@@ -1,0 +1,132 @@
+% !TeX root = ../short-classes.tex
+\section{平坦な円柱に横断的な二方向と整周期}\label{sec:transverse-period}
+
+\begin{proposition}\label{prop:transverse-period}
+定理\ref{thm:surface-flat}で $b_3$ が有界とする．
+前節の単位方向 $e_1$ を，第二の双対格子のある元 $\xi$ に対して
+\[
+                   \xi^\sharp=Jv,\qquad \langle v,e_1\rangle\ne0
+\]
+となるように選べる．このとき整三次類 $z_i$ が存在し，
+$t_i'=\sqrt{V_i}/(r_i u_i)$ とおくと，部分列上で
+\begin{equation}\label{eq:transverse-period}
+     \|z_i\|\le C t_i',\qquad
+     \frac{Q(z_i,\Omega_i)}{t_i'}
+           \longrightarrow c\,\Theta_0(e_2,w,Jv),\qquad c>0
+\end{equation}
+となる．$\Omega_i$ の位相は \eqref{eq:flag-period} と同じである．
+\end{proposition}
+\begin{proof}
+\proofstep{方向の選択}
+\eqref{eq:surface-flat-plane} により $\xi\ne0$ をとれば
+$\xi^\sharp=Jv$，$v\ne0$ である．
+平坦トーラス $\widehat Y$ の格子は平面を張るので，
+$v$ と直交しない原始的な格子ベクトルの方向を $e_1$ に選べる．
+その方向の単純閉測地線のうち，特異点の逆像を通るものは有限本である．
+他の一本の十分小さい管状近傍を円柱 $C$ にとり，
+$e_2$ を向きに合わせる．
+
+\proofstep{二つの実座標と一つの角座標}
+命題\ref{prop:flat-loop}を
+$L>10+4\operatorname{diam}T_2$ に対して使う．
+$U_i'$ で距離を $u_i$ で割り，場の長さは保って
+$\widehat A_i=u_i A_i$ とする．
+各 $c_i(s)$ を中心とする固定半径の球の極限には
+$\R^3$ の方向 $e_1,e_2,w$ と第二のトーラス $T_2$ がある．
+$e_1$ 方向は閉路そのものが与える．
+残りの二つの実座標と $\xi$ の角座標を，閉路に沿って貼り合わせる．
+特に $w$ の方向の実座標は，もとの計量で第一の円周に
+一つの大域的な座標をとって得るものではない．
+
+具体的には，$B=L+4$ とし，閉路をパラメータの差が
+$u_i$ と $2u_i$ の間となるように等分する．
+分点の像を $x_{i,j}$ とし，新しい単位の半径 $30B$ の各球で
+\[
+           F_{i,j}=(F_{i,j}^1,F_{i,j}^2),\qquad
+                             \theta_{i,j}\in\R/\Z
+\]
+を，それぞれ極限の $e_2,w$ 方向の実座標と
+$\xi$ の角座標を近似するようにとる．
+原点で零とし，勾配は一様有界で，二乗平均で
+$\widehat A_i e_2,\widehat A_i w,\widehat A_i Jv$
+にそれぞれ近づけられる．
+補題\ref{lem:marked-maps}の近似の構成と
+\eqref{eq:tube-local} の証明による．
+全ての誤差は $j$ に一様である．
+半径 $10B$ の球内に入る閉路の部分では，
+三座標は一様に零に近づく．
+実際，命題\ref{prop:flat-loop}の第二の主張とそこでの
+パラメータの差の評価を用いると，この部分は極限で
+$e_1$ 方向の座標軸に入る．
+
+従って，半径 $2B$ の球どうしが交われば，
+重なりで対応する座標は $o(1)$ の差である．
+このとき一方の中心での半径 $12B$ の球で
+差の勾配は二乗平均で零に近づく．
+\eqref{eq:tube-axis} の後の比較と同じく，Poincaré 不等式と
+一様 Lipschitz 性から振幅が零に近づき，
+一方の中心での値の差も零に近づくためである．
+半径 $2B$ の球に従属する微分の一様有界な一の分割を
+$U_i'$ にとり，実座標を通常の平均，角座標を近い持ち上げの平均で
+貼り合わせて $F_i=(F_i^1,F_i^2),\theta_i$ を得る．
+重複度は一様有界である．
+ここでも分割の微分の項は一様に $o(1)$ となる．
+\eqref{eq:flat-loop-mass} と，球の個数が $O(1/u_i)$ であることから
+\[
+ \int_{U_i'}\!\Big(
+     |\nabla F_i^1-\widehat A_i e_2|^2+
+     |\nabla F_i^2-\widehat A_i w|^2+
+     |\nabla\theta_i-\widehat A_i Jv|^2
+                        \Big)\,d\mu_i=o(u_i^2/r_i).
+\]
+$\widehat A_i$ の Gram 行列の単位行列との差についても同じ積分評価がある．
+
+\proofstep{台と積分}
+$U_i'$ の境界の近くでは $|F_i|>2$ である．
+実際，閉路までの距離が新しい単位で $L+o(1)$ となる点の列をとり，
+最近点の周りで極限をとる．
+$F_i$ はこの極限で上の二つの実座標になる．
+これは \eqref{eq:directional-limit} と閉路上での値からも分かる．
+極限での $e_1$ 軸からの距離は $L$ 以上であり，
+$T_2$ の直径は $L-2$ 未満なので主張を得る．
+
+$\chi$ は $\R^2$ の単位球に台をもつ積分一の滑らかな非負関数で，
+原点の近くで正とする．
+\eqref{eq:tube-weight} と同じく
+\begin{equation}\label{eq:flat-tube-weight}
+                \int_{U_i'}\chi(F_i)\,d\mu_i\asymp u_i^2/r_i .
+\end{equation}
+実際，下界は閉路上の互いに素な小球を $1/u_i$ の
+定数倍個とって \eqref{eq:flat-loop-mass} を使えばよい．
+\[
+                    \beta_i=\chi(F_i)\,dF_i^1\wedge dF_i^2\wedge d\theta_i
+\]
+は，実座標の相対整類と角座標の整類の積による
+コンパクトな台の整三次類を表す．
+これを $p_i$ によって $X_i$ に押し出し $z_i$ とする．
+ここで向きは $X_i$ から引き戻す．
+実係数での代表は各枝で足した形式であり，
+整係数での押し出しには Poincaré 双対で三次元ホモロジーに移り
+通常の押し出しを使えばよい．
+台は開集合の内側なのでこの定義が使える．
+
+もとの長さでは $|\beta_i|\le C u_i^{-3}$ である．
+各調和三形式との内積を引き戻して計算し，
+補題\ref{lem:harmonic-mass}の証明と
+\eqref{eq:flat-loop-mass} から
+\[
+           \|z_i\|^2\le C u_i^{-6} V_i
+                  \gamma_i(U_i')\mu_i(U_i')
+                              \le C'\frac{V_i}{r_i^2u_i^2}
+\]
+を得る．周期については上の勾配の二乗積分の評価と
+一様有界性により
+\[
+    \frac{Q(z_i,\Omega_i)}{t_i'}
+        =\frac{r_i}{\sqrt8\,u_i^2}
+                \int_{U_i'}\chi(F_i)\,d\mu_i\,\Theta_0(e_2,w,Jv)+o(1).
+\]
+ここでは $\widehat A_i$ が \eqref{eq:su-frame} の枠であることを使った．
+\eqref{eq:flat-tube-weight} により部分列を選べば
+\eqref{eq:transverse-period} が従う．
+\end{proof}

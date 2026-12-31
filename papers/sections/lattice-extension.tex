@@ -1,0 +1,110 @@
+% !TeX root = ../short-classes.tex
+\section{商をとる前の正規球への格子の延長}\label{sec:lattice-extension}
+
+\begin{theorem}\label{thm:lattice-extension}
+第\ref{sec:monodromy-growth}節の鏡のないコンパクトな
+Riemann 軌道体 $Y$ で，$2\le k\le5$ とする．
+前節の座標も用いて定理\ref{thm:surface-lattice}を適用すると，
+各正規球 $\widetilde U$ 上で，正則部分から引き戻した
+\[
+                E_j,\qquad \Gamma_j\subset E_j
+\]
+は，内側でそれぞれ同じ階数の連続な部分束と格子に延びる．
+延長は局所群の作用と両立する．
+特に，商をとる前の球で全ての格子基底を一点から一価に延長できる．
+\end{theorem}
+
+\begin{proof}
+\proofstep{二点の間の和}
+正規座標で $\Sigma$ は余次元二以上の線型部分空間の有限和である．
+この和が空なら既に結論を得ている．以下，正規座標の距離を用いて
+$d_\Sigma$ を計算してよい．二つの距離は定数倍で比較できる．
+$\Sigma$ の点 $p$ と十分小さい $t>0$ について，
+$B(p,t)\setminus\Sigma$ の二点 $x,y$ を連ねる有限列
+$x=x_0,\ldots,x_m=y$ を $B(p,3t)\setminus\Sigma$ にとり，
+\begin{equation}\label{eq:chain-to-stratum}
+  |x_{\nu+1}-x_\nu|\le c\,d_\Sigma(x_\nu),\qquad
+  \sum_{\nu=0}^m d_\Sigma(x_\nu)^{1/4}\le C_c t^{1/4}
+\end{equation}
+とできる．定数 $c>0$ は任意に小さく固定してよい．
+
+実際，$B(p,2t)$ の中に点 $z$ を選ぶ．
+各固定部分空間 $S$ に対し，直交補への射影を $\pi_S$ とし，
+$\pi_S z$ は長さが $\delta t$ 以上で，
+$-\pi_S x,-\pi_S y$ のどちらとも角が $\delta$ 以上となるようにできる．
+ここで $\delta$ は球と二点によらない小さい正数である．
+長さの条件に反する部分の相対体積は $O(\delta^2)$ である．
+角の条件についても，指定した半直線のまわりの角 $\delta$ の錐が
+射影した球の近くまで来る場合を考える．
+その球の中心が原点から $10t$ 以上離れていれば，
+$\pi_S x,\pi_S y,\pi_S z$ は互いに鋭角なので条件を満たす．
+それ以外では原点を中心とする半径 $12t$ の球内で評価でき，
+余次元が二以上だから除く部分の割合は $O(\delta)$ である．
+有限個について同時に避ければよい．
+
+従って線分 $x$ から $z$ への比 $u\in[0,1]$ の点では
+\[
+     d_\Sigma((1-u)x+uz)
+         \ge c_\delta\big((1-u)d_\Sigma(x)+ut\big).
+\]
+これは各直交補で角の条件を用い，最小値をとればよい．
+逆向きの上界も $d_\Sigma$ の Lipschitz 性から
+$C(d_\Sigma(x)+ut)$ の形で成り立つ．
+$d_\Sigma(x)+ut$ が二倍になるごとに区切り，
+各部分を $c,\delta$ に応じた固定個数に等分する．
+$y$ 側も同様にすると，等比級数により
+\eqref{eq:chain-to-stratum} が両方向で成り立つ．
+
+\proofstep{短い元と長い元}
+正の階数の各段を一つ固定し，格子の最短長を $m(x)$，
+双対格子の最短長を $m^*(x)$ とする．
+命題\ref{prop:small-compare}から，\eqref{eq:chain-to-stratum} の
+隣り合う二点で，$\log m$ と $\log m^*$ の変化はともに
+$C d_\Sigma(x_\nu)^{1/4}$ 以下である．
+従って二点 $x,y$ での変化は $C' t^{1/4}$ 以下である．
+これで両対数は有限な値に連続に延長でき，
+内側では両最短長に正の下界が得られる．
+補題\ref{lem:subgroup-transfer}の証明の基底で
+$|b_j|\,|\lambda_j|\le C_k'$ だから，格子には長さが一様有界な基底がある．
+その基底の張る平行体の体積にも正の下界がある．
+例えば同じ基底で $t_j\ge c_k'|b_j|\ge c_k'm(x)$ である．
+
+\proofstep{格子の極限}
+一点 $x$ における格子の任意の元 $v$ をとり，
+命題\ref{prop:small-compare}で上の列に沿い順に近い元をとる．
+\eqref{eq:chain-to-stratum} により中間の長さは
+$\exp(C t^{1/4})|v|$ 以下だから，最後に
+\[
+                    v'\in\Gamma_j(y),\qquad
+                    |v-v'|\le C' t^{1/4}|v|
+\]
+となる．これを両方向に使うと，$p$ に収束する任意の二列について
+閉部分群としての格子の極限が同じである．
+実際，有界な範囲の元を任意に近く移せるので，
+補題\ref{lem:subgroup-lengths}の距離関数の極限を比べればよい．
+両最短長の下界と有界な基底があるから，
+極限の格子は同じ階数であり，部分空間と基底が連続に延びる．
+正則部分での任意の二列を用いたので，延長自体が連続であり，
+一意性から群の作用と両立する．
+正規球の単連結性から最後の主張が従う．
+\end{proof}
+
+\begin{corollary}\label{cor:orb-three-exclusion}
+Picard 数一，$b_3$ 有界で，剛性的な場合はそのまま，
+それ以外では定理\ref{thm:all-scales}の $r=1$ の点を選ぶ．
+このとき次が成り立つ．
+\begin{enumerate}
+ \item 直径一でのコンパクトな三次元 Riemann 軌道体への収束は起こらない．
+ \item 鏡のないコンパクトな二次元 Riemann 軌道体への収束があれば，
+ 最初のトーラスは円周で，\eqref{eq:transport-period} の値は
+ 双対格子の生成元に対して非零である．
+ \item 原始次数が発散すれば，直径一での集積極限がコンパクトな
+ Riemann 軌道体である場合，閉区間または二次元の軌道体に限られる．
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+三次元の場合には定理\ref{thm:orb-three}で鏡がない．
+従って最初の二つの主張は定理\ref{thm:lattice-extension}と
+系\ref{cor:extended-lattice}から従う．
+第三の主張ではさらに系\ref{cor:orb-limit}を用いる．
+\end{proof}

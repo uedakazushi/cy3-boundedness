@@ -1,0 +1,99 @@
+% !TeX root = ../short-classes.tex
+\section{鏡のない二次元軌道体の排除と原始次数}\label{sec:surface-orbifold}
+
+\begin{theorem}\label{thm:surface-orbifold}
+Picard 数一で第三 Betti 数が有界とする．
+直径一の測度付き極限が鏡のない二次元のコンパクトな
+Riemann 軌道体であれば，$D_i\to\infty$ であり，
+任意の部分列でさらに部分列をとると，
+二つの整三次類 $v_i,z_i$ で
+\begin{equation}\label{eq:orb-surface-area}
+   a_{\Omega_i}(v_i,z_i)\ge c\,\|v_i\|\,\|z_i\|>0,\qquad
+   D_i^{3/2}\|v_i\|\to0,\qquad \|z_i\|\to0
+\end{equation}
+を満たすものがある．ここで $c>0$ は部分列に依存してよい．
+特に十分先で $b_3\ge4$ であり，
+$D_i^{3/2}\lambda_1\to0$，$\lambda_2\to0$ となる．
+\end{theorem}
+\begin{proof}
+定理\ref{thm:lattice-extension}と系\ref{cor:extended-lattice}により，
+最初のトーラスから $\mathcal W$ への射影は単射で，
+$l_1$ は一または二である．
+四つの半径を重複度込みで大きい順に $r_i,u_i,s_i,v_i'$ と書けば
+\[
+                D_i^{-6}\asymp V_i\asymp r_i u_i s_i v_i'
+\]
+である．従って $D_i\to\infty$ であり，
+$l_1\le2$ から $V_i=o(r_i^4)$ である．よって
+\[
+               D_i^{3/2}\sqrt{V_i}/r_i\longrightarrow0 .
+\]
+
+$l_1=2$ ならば最初のトーラスで，
+$\mathcal W$ への射影が独立な双対格子の二元を選べる．
+定理\ref{thm:first-torus}と \eqref{eq:volume-torus} により
+両方のノルムを $O(\sqrt{V_i}/r_i)$ とし，
+周期の面積を $c' V_i/r_i^2$ 以上にできる．
+$l_1=1$ で，ある点で $E_1+E_2$ から $\mathcal W$ への射影の階数が二ならば，
+$D$ 内でもそのような点をとれる．
+定理\ref{thm:surface-periods}の「二つの尺度の整類」と同じく，
+定理\ref{thm:first-torus}と定理\ref{thm:second-torus}によって
+二つの尺度でノルムがそれぞれ
+$O(\sqrt{V_i}/r_i),O(\sqrt{V_i}/u_i)$，
+面積が $c' V_i/(r_i u_i)$ 以上となる二元がある．
+$V_i\le C r_i u_i^3$ であるから，この場合も主張を得る．
+
+残る場合が \eqref{eq:two-stage-line} である．
+定理\ref{thm:surface-flat}と命題\ref{prop:transverse-period}を用いる．
+$w$ を第一の円周の単位方向，$Jv$ を同命題の第二の双対格子の元とする．
+定理\ref{thm:first-torus}でノルム
+$O(\sqrt{V_i}/r_i)$ の整類 $v_i$ をとり，
+その周期を $\sqrt{V_i}/r_i$ で割った極限を
+$\Theta_0(e_1,e_2,w)$ の非零実数倍にできる．
+向きと枠は同じトーラス被覆上で選んでいる．
+一方，\eqref{eq:surface-flat-plane} と複素線型性から
+\[
+            \Theta_0(e_2,w,Jv)=\sqrt{-1}\,\langle v,e_1\rangle
+                                               \Theta_0(e_1,e_2,w)
+\]
+であり，$\langle v,e_1\rangle\ne0$ である．
+これで \eqref{eq:transverse-period} の $z_i$ との面積は
+$c' V_i/(r_i^2 u_i)$ 以上であり，ノルムの積はこの量の定数倍以下となる．
+さらに $u_i=o(r_i)$ だから
+\[
+                   \frac{\sqrt{V_i}}{r_i u_i}
+                             \le C\sqrt{u_i/r_i}\longrightarrow0.
+\]
+これで \eqref{eq:orb-surface-area} を得る．
+交叉数が整数であることから二元の交叉数は零であり，
+一次独立性から $b_3\ge4$ となる．
+任意の部分列からの選択であるから最後の主張も従う．
+\end{proof}
+
+\begin{corollary}\label{cor:mirror-reduction}
+Picard 数一で $b_3$ に上界を置く．
+剛性的な場合にはそのまま，それ以外では
+定理\ref{thm:all-scales}で $r=1$ の点を選ぶ．
+\begin{enumerate}
+ \item $D_i\to\infty$ とする．直径一での集積極限がコンパクトな
+ Riemann 軌道体であれば，閉区間または鏡をもつ二次元の軌道体である．
+ \item 従って，この選択で原始次数が発散するどの列にも，
+ 直径一で鏡のないコンパクトな Riemann 軌道体に収束する
+ 部分列があるという追加仮定の下で，原始次数は有界である．
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+一次元は円周か閉区間であり，円周は定理\ref{thm:smooth-limit}で除かれる．
+二次元で鏡がなければ，定理\ref{thm:surface-orbifold}が
+$b_3=2$ に反し，$b_3\ge4$ では \eqref{eq:area-power} に反する．
+三次元は系\ref{cor:orb-three-exclusion}，
+四次元と五次元は定理\ref{thm:orb-four-five}と
+定理\ref{thm:five-rigidity}で除かれる．
+六次元では定理\ref{thm:torus-scales}を使う．
+第二の主張は第6節の Dai--Liu \cite[系1.9]{DL} の適用による．
+\end{proof}
+
+この追加仮定が一般に成り立つことは示していない．
+鏡の点では正規球の正則部分が複数の領域に分かれ，
+密度が零に近づくことも考慮する必要がある．
+また，極限が有限群の商で局所的に記述できることも仮定している．

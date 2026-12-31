@@ -1,0 +1,157 @@
+% !TeX root = ../short-classes.tex
+\section{商特異点の近くで使う調和座標}\label{sec:small-harmonic}
+
+第\ref{sec:orbifold-density}節の正規球 $\widetilde U$ に鏡がないとする．
+$2\le k\le5$ とし，内側の小さい球を使う．
+命題\ref{prop:orb-density}と定理\ref{thm:orb-extension}より，
+$\rho$ とその逆数は有界，$\rho$ は Lipschitz，
+$P_\kappa,P_\Theta$ は指数 $1/2$ の H\"older 連続である．
+これらの定数は特異集合までの距離によらない．
+半径が小さくなるに従って Hessian の積分が速く小さくなる調和座標を選ぶ．
+
+\begin{lemma}\label{lem:small-harmonic}
+$\widetilde U\setminus\Sigma$ の点 $p$ と十分小さい $R>0$ について，
+$B(p,10R)$ が商に等長に入るとする．
+この球と対応する $X_i$ の球では以下，$R$ で距離を割る．
+新しい単位での正規座標を $x$ とする．
+半径五の内側に，補題\ref{lem:surface-chart}のような
+一様 Lipschitz な調和関数の組 $f_i$ と極限の座標 $f$ をとり，
+\begin{equation}\label{eq:small-harmonic}
+                \|f-x\|_{C^{1,1/2}}\le CR
+\end{equation}
+とできる．$z_i\to z$，$z\in B(p,2)$ に対して，小さい固定した
+$0<t\le t_0$ では
+\begin{equation}\label{eq:small-hessian}
+         \limsup_i\mathop{\mathrm{Av}}_{B(z_i,t)}
+                 \sum_j|\nabla^2 f_i^j|^2\le CR t^{-2+1/2}
+\end{equation}
+が成り立つ．$C,t_0$ は $p,R$ によらない．
+\end{lemma}
+\begin{proof}
+\proofstep{極限での座標の指定}
+この単位での半径九の球において，
+計量の係数は $C^1$ で標準計量と $O(R^2)$ の差であり，
+$\log\rho$ の微分の長さは $O(R)$ 以下である．
+従って $\Delta_\mu=\Delta+\langle d\log\rho,d\,\cdot\,\rangle$ は
+ユークリッド Laplace 作用素と，$W^{2,q}$ から $L^q$ への作用素として
+$O(R)$ の差である．$q>2k$ を固定する．
+球での零境界値の Laplace 作用素の逆の有界性と級数展開で，
+$x$ の各成分に零境界値の $W^{2,q}$ 関数を加え，
+$\Delta_\mu f=0$ とできる．補正の $W^{2,q}$ ノルムは $O(R)$ である．
+従って \eqref{eq:small-harmonic} が従い，$R$ が小さいので座標になる．
+
+\proofstep{近似する調和関数}
+$R$ を固定してから $i$ を大きくする．
+第\ref{sec:regular-balls}節の $\mathrm{RCD}(0,8)$ 空間の収束について
+Ambrosio--Honda \cite[系4.12]{AH} を用いる．
+ここで球内の測度は全体に一定の倍率を掛けて，
+中心の単位球の測度を一としてよい．
+極限の滑らかな開集合での Dirichlet 積分は $\rho$ を密度とする
+通常のものなので，$f$ は同系の意味で調和である．
+従って半径八の球で $H^{1,2}$ の意味で強収束する調和関数の組 $f_i$ をとれる．
+
+これらは半径六の球で一様 Lipschitz であり，一様収束する．
+用いる内部評価を確認する．非負 Ricci 曲率の $n$ 次元多様体の
+半径 $s$ の球で調和な実関数 $v$ について
+\[
+          \sup_{B_{s/2}} |dv|
+                       \le C_n s^{-1}\sup_{B_s}|v|
+\]
+である．実際，$r$ を中心からの距離として
+$(s^2-r^2)^2|dv|^2+A s^2 v^2$ の Laplacian は
+Bochner 公式，$\Delta r^2\le2n$ と
+$|d|dv|^2|\le2|dv|\,|\nabla^2 v|$ により
+$(2A-C_n')s^2|dv|^2$ 以上である．
+この下界は距離の Laplacian 比較により弱い意味でも成り立つ．
+$A$ を大きくし最大値原理を使う．
+さらに $(s-r)^{n/2}|v|$ を最大にする点 $y$ と
+$d=s-r(y)$ をとると，$B(y,d/2)$ で $|v|\le2^{n/2}|v(y)|$ である．
+勾配の評価から $B(y,c_nd)$ で $|v|\ge |v(y)|/2$ となり，
+体積比較で $\sup_{B_{s/2}}|v|$ は $B_s$ での二乗平均の平方根の
+定数倍以下となる．必要なら球を少し縮めて使う．
+これで上の強収束から所要の一様評価が従う．
+
+\proofstep{係数の振動}
+補題\ref{lem:surface-chart}の成分の同定はそのまま使える．
+実際，まず $f_i$ から得る切断関数で Bochner 公式を積分すれば，
+内側での Hessian の二乗積分の上界が得られる．
+次に \eqref{eq:small-harmonic} と計量の評価から，
+$|df^j|^2$ の半径 $Ct$ の球での振動が $O(Rt^{1/2})$ になる．
+従って \eqref{eq:surface-hessian} の証明でこの振動を使うと，
+平均に対し \eqref{eq:small-hessian} を得る．
+\end{proof}
+
+\begin{proposition}\label{prop:small-compare}
+正規球の内側で，第\ref{sec:surface-lattice}節の
+$\mathcal A$ に指数 $1/2$ の H\"older 連続な特殊ユニタリ枠を選ぶ．
+そのような選択は局所的に可能である．
+$d_\Sigma(y)=d(y,\Sigma)$ とする．特異集合が空でないとして，
+十分小さい定数 $c>0$ に対して
+\[
+             y,z\notin\Sigma,\qquad d(y,z)\le c\,d_\Sigma(y)
+\]
+とする．正規球に引き戻した各段の格子について
+\begin{equation}\label{eq:small-compare}
+  v\in\Gamma_j(y)\quad\Longrightarrow\quad
+        \exists v'\in\Gamma_j(z),\qquad
+         |v'-v|\le C\,d_\Sigma(y)^{1/4}|v|
+\end{equation}
+が成り立つ．同じ評価が両点を交換しても，また双対格子にも成り立つ．
+ここでは $d_\Sigma(y)$ を十分小さくし，
+定理\ref{thm:surface-lattice}の最初の選択に以下の局所有限な座標を含める．
+\end{proposition}
+\begin{proof}
+\proofstep{使う球}
+特殊ユニタリ枠は第\ref{sec:surface-lattice}節の構成で，
+初めに滑らかな局所直交枠を使い，$P_\kappa,P_\Theta$ に対して
+定理\ref{thm:orb-extension}を使えばよい．
+固定集合は正規座標で線型部分空間の有限和である．
+非自明な群元による変位には，$d_\Sigma$ の正の定数倍の下界がある．
+従って任意の正則点 $p$ に対し，$R=c_1 d_\Sigma(p)$ とし
+$c_1$ を小さく固定すれば，前補題の半径 $10R$ の球が使える．
+
+各 $2^{-l-1}\le d_\Sigma\le2^{-l}$ の内側の閉領域で有限個の中心を選ぶ．
+半径 $c_2 R/2$ の球がこの閉領域を覆い，
+$10R$ の球まで考えても正則部分では局所有限になるようにできる．
+$c_2$ は以下で十分小さい定数とする．
+従ってこれらの座標を補題\ref{lem:dense-centres}の有限個ずつの選択に
+最初から加えてよい．コンパクトな軌道体では，有限個の正規球で同時に行う．
+$c$ を十分小さくすれば，考える二点は同一の
+$B(p,c_2R)$ に入る．以下，前補題と同じ単位を使う．
+
+\proofstep{道に沿う積分}
+初めに $y,z$ は $D$ の点の持ち上げとする．
+中心 $p$ の正規座標の直交変換により，初めの二つの方向を
+$p$ で K\"ahler 形式について直交させる．
+$f_i$ の初めの二つの勾配から作る \eqref{eq:su-frame} の枠を
+$A_i$ とする．両端での極限の Gram 行列と K\"ahler 形式で
+第\ref{sec:surface-lattice}節のように正規化して作った枠を
+$A_i^-,A_i^+$ とする．
+\eqref{eq:small-harmonic} と定理\ref{thm:orb-extension}から
+これらの係数の差は $O(\sqrt R)$ である．
+従って \eqref{eq:two-frame-error} は $C\sqrt R$ の上界で成り立つ．
+
+命題\ref{prop:joining-centres}で両端の近くの和を求める証明を
+$x_i(y)$ と $x_i(z)$ で用いる．
+$c_2$ と極大関数の半径の上限を，必要な球が
+\eqref{eq:small-hessian} の評価範囲に入るように固定しておく．
+各固定半径 $t$ に対する $H_i$ の平均の上極限は
+$C\sqrt R\,t^{-1+1/4}$ 以下である．
+各点における補題\ref{lem:dense-centres}の評価を和の末尾だけに使えば，
+線積分は十分先で $C'\sqrt R$ 以下にできる．
+道の始点で $A_i$ の Gram 行列は単位行列と $O(\sqrt R)$ の差である．
+線積分の評価により道上でも同じだから，速度の係数は一様有界である．
+
+\proofstep{指標の使用}
+第 $j$ 段の共通の半径を今の単位に直し，
+系\ref{cor:nearby-lattices}を $\epsilon=C''\sqrt R$ として使う．
+端点の商の格子は定理\ref{thm:surface-lattice}の
+$\Gamma_j(y),\Gamma_j(z)$ である．
+$A_i^\pm$ の指定する極限の枠から，初めに固定した局所枠への
+二つの変換の差は $O(\sqrt R)$ である．
+これは \eqref{eq:small-harmonic} と $P_\kappa,P_\Theta$ の
+H\"older 連続性による．
+よって枠の変更も \eqref{eq:small-compare} に吸収できる．
+最後に $D$ の稠密性と正則部分での格子の連続性で，
+任意の二点についての主張が従う．
+\end{proof}

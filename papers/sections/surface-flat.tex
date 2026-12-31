@@ -1,0 +1,131 @@
+% !TeX root = ../short-classes.tex
+\section{二次元の商特異点と平坦トーラスによる被覆}\label{sec:surface-flat}
+
+$Y$ が鏡のない二次元のコンパクトな Riemann 軌道体であるとする．
+$O$ はその正則部分である．
+定理\ref{thm:lattice-extension}は各段の格子に使える．
+特に，系\ref{cor:extended-lattice}の第二の主張から，
+変形の選択によらず $l_1\le2$ であり，
+$E_1$ から $\mathcal W$ への直交射影は単射である．
+この節で使う追加条件は
+\begin{equation}\label{eq:two-stage-line}
+          l_1=1,\qquad
+          \rk\big(\operatorname{pr}_{\mathcal W}|_{E_1+E_2}\big)=1
+                                         \qquad\text{$O$ の全ての点で}
+\end{equation}
+である．これは系\ref{cor:orb-three-exclusion}の変形の選択の下で，
+\eqref{eq:second-rank} を $D$ 上で使い，
+連続性によって $O$ へ移せば必ず成り立つ．
+
+\begin{theorem}\label{thm:surface-flat}
+\eqref{eq:two-stage-line} を仮定する．
+このとき $Y$ は平坦二次元トーラスの有限等長群による商であり，
+$\rho$ は一定である．
+このトーラスで $\mathcal H$ を平行移動で同一視し，
+向きで $\mathcal W$ を同一視すれば，
+全ての $E_j,\Gamma_j$ は一定である．さらに
+\begin{equation}\label{eq:surface-flat-plane}
+                   E_1\subset\mathcal W,\qquad E_2\subset J\mathcal H .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\proofstep{接束の中の直線}
+$E_2$ から $J\mathcal H$ への射影は単射である．
+実際，その核に属する元は $\mathcal W$ に入り，
+\eqref{eq:two-stage-line} により
+$\operatorname{pr}_{\mathcal W}E_1$ に入る．
+同時に $E_1$ に直交するので零である．
+この議論は定理\ref{thm:lattice-extension}で延長した
+各正規球の全ての点で成り立つ．
+従って $1\le l_2\le2$ である．
+
+第\ref{sec:monodromy-growth}節の局所系に $\Gamma_2$ と向きの局所系の
+直和をとる．有限指数部分群に移ると，$\Gamma_2\otimes\R$ には
+向き付きの不変な実直線がある．
+実際，命題\ref{prop:polynomial-monodromy}と
+補題\ref{lem:nil-linear}から共通固有ベクトルをとる．
+階数二で指標が実でなければ，ある元の二つの固有値は
+非実で共役であり，積は一である．トレースは絶対値二未満の整数なので，
+両根は一の冪根となる．
+補題の証明で三を法として恒等変換に限っていたからこれは起こらない．
+実直線への作用で正の倍率に限ればよい．
+さらに有限個の共役部分群の共通部分をとり，
+向きも保つ正規な有限指数部分群 $G_1$ にできる．
+
+\proofstep{正則な有限被覆}
+命題\ref{prop:polynomial-monodromy}の被覆 $P$ を $G_1$ で割り，
+コンパクトな空間 $\widehat Y$ を得る．
+局所的には正規球の上で，局所モノドロミーが $G_1$ に入る元による商である．
+上で得た向き付き直線を $E_2$ から $J\mathcal H$ へ射影して
+$J^{-1}$ で移すと，正規球の接束の中の連続な向き付き直線となる．
+この局所部分群はそれを保つ．
+中心を固定する向きを保つ二次元の等長変換が
+一つの向き付き接直線を保てば微分は恒等である．
+従ってこの部分群は自明であり，$\widehat Y$ は滑らかな向き付き閉曲面である．
+その上には至る所で非零の連続接ベクトル場がある．
+
+\proofstep{密度と Gauss 曲率}
+$\widehat Y$ 上の Gauss 曲率を $K$ とする．
+前の場を滑らかに近似すれば大域的な滑らかな正規直交枠が得られる．
+その接続一形式の微分は符号を除き $K\,dV$ なので $\int K\,dV=0$ である．
+
+$f=\log\rho$ とする．補題\ref{lem:line-ricci}の証明で得た
+$u=\rho^{1/N}$ に対する不等式から
+\begin{equation}\label{eq:surface-log}
+                \Delta f+N^{-1}|df|^2\le 2K
+\end{equation}
+が分布の意味で成り立つ．詳しくは，初めに特異点の逆像を外す．
+$u''\le Ku/N$ を任意の短い単位速測地線で用い，
+$\log$ の二階微分の負の項も残すと
+$f''+N^{-1}|f'|^2\le K$ である．
+これは一次元で平滑化して従う．一つの測地線に横断的な曲線から
+近くの測地線族を出し，それらに沿う座標で積分すれば，
+その単位測地ベクトル場 $X$ に対し
+$\nabla^2 f(X,X)+N^{-1}df(X)^2\le K$ である．
+この計算は滑らかな関数では座標の定義そのものであり，
+Lipschitz 関数でも弱微分を用いて同じである．
+各点の近くでこの種の三つの場を，その点で角が
+$0,\pi/3,2\pi/3$ となるようにとる．
+その対称二乗は対称行列の空間の基底で，
+計量の逆行列はその点では係数 $2/3$ の和である．
+近くでも滑らかな正の係数の和に書け，係数和は二である．
+従って \eqref{eq:surface-log} を得る．
+残る有限個の点でも，$df$ が有界なので切断の微分の $L^1$ 評価により
+同じ式を得る．
+
+この式を積分すると $df=0$ となる．従って $K\ge0$，さらに $K=0$ である．
+$\widehat Y$ は平坦トーラスである．実際，普遍被覆は平坦かつ完備な
+単連結曲面であり，平行枠の流れによって $\R^2$ と等長になる．
+向きを保つ自由な被覆変換は平行移動である．
+$G_1$ が正規だから，$Y$ はこのトーラスの有限等長群による商である．
+
+\proofstep{格子の平行性}
+平坦で密度一定の場合，補題\ref{lem:small-harmonic}で
+$f$ として正規座標そのものを使える．
+従って \eqref{eq:small-hessian} の証明で各固定半径での上極限は零となる．
+内部の平坦な球もこのような座標で覆っておく．
+この選択を補題\ref{lem:dense-centres}より前に行ってよい理由を補う．
+初めから正規球の中の正則部分全体に，前節の被覆に加えて
+局所有限な同じ構成の球をとり，常に零境界値の補正を使う．
+極限が平坦で密度一定となれば，その補正は零である．
+
+一つの球に十分近い $D$ の二点をとると，
+命題\ref{prop:small-compare}の証明で積分の上界を任意に小さくできる．
+端点の枠の差も今度は零である．
+実際，$P_\kappa=0$ であり，$\mathcal H$ の平行な枠から
+特殊ユニタリ枠が定まる．
+従って \eqref{eq:small-compare} の右辺の係数は任意に小さくでき，
+格子はこの枠で一致する．連続性で全体に移せば，
+$\widehat Y$ の平行枠で全ての格子は一定である．
+
+最後に，第一の双対格子の生成元を $\widehat Y$ で一定に選ぶと，
+$\psi_{\kappa,\xi}$ は平行である．
+命題\ref{prop:immersed-period}から，
+特異点の逆像を避ける全ての閉路でその積分は零である．
+実際，射影した閉路は向きを保ち，切断はその閉路に沿って一価となる．
+トーラスの格子の基底を表す二本も有限個の点を避けてとれるから，
+$\psi_{\kappa,\xi}=0$ である．
+従って $E_1\subset\mathcal W$ であり，\eqref{eq:two-stage-line} と
+直交性から $E_2\subset J\mathcal H$ を得る．
+\end{proof}

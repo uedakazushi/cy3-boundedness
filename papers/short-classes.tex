@@ -27,7 +27,7 @@
 \widowpenalty=6000
 \title{Calabi--Yau 三次元多様体の変形と\\短い整三次類をもつ部分の体積}
 \author{}
-\date{2026年12月31日\quad v3.3}
+\date{2026年12月31日\quad v3.4}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -107,6 +107,10 @@ Picard 数一では四次元および五次元のコンパクトな Riemann 軌�
 対応する一形式には重み付き調和性もある．
 正則部分の閉路から整三次類を作り，変形の選択により
 一価な切断の閉路積分を零とする．
+指標によるトーラスの比較とモノドロミー群の多項式増大性を使い，
+第三 Betti 数が有界で変形を選んだとき，剛性的な場合も含め，
+直径一での三次元のコンパクトな Riemann 軌道体および
+鏡のない二次元のコンパクトな Riemann 軌道体への収束を排除する．
 \end{abstract}
 
 \section{主定理}
@@ -440,6 +444,27 @@ $\mathrm{CD}(0,N)$ の中点の不等式を商をとる前の測地線に沿っ�
 有限指数の冪零部分群上の指標と原始関数の積を用いると，
 閉路積分の消滅は正規球での閉一形式の一次独立性と両立しない．
 系\ref{cor:extended-lattice}はこの方法による，格子の延長を条件とする結論である．
+
+第70節から第72節ではこの格子の延長を証明する．
+二つの平坦な商の比較で，一方の商の指標をもう一方の商の
+周期方向に一周させると，格子と双対格子の最短長の変化を
+トーラスの形に依存せずに抑えられる．
+Ambrosio--Honda \cite[系4.12]{AH} の調和近似で，
+商特異点からの距離に応じて Hessian の積分を評価する．
+その距離を半減するときの誤差を加えることにより
+定理\ref{thm:lattice-extension}の延長を得る．
+
+第73節から第76節では，鏡のない二次元の商を扱う．
+最初の二つの段から実一次独立な周期が得られなければ，
+平坦トーラスの有限商となることを示す．このトーラス上で，
+特異点を避ける閉測地線に沿って二段目の格子の元を運ぶ．
+そこで得る整三次類と最初の円周に対応する整三次類が
+実一次独立な周期を与える．
+従って系\ref{cor:mirror-reduction}により，
+第三 Betti 数が有界で原始次数が発散する列において，
+定理\ref{thm:all-scales}の点を選び，剛性的ならそのままとすれば，
+直径一での集積極限がコンパクトな Riemann 軌道体である場合に
+残るのは閉区間と鏡をもつ二次元の軌道体である．
 
 \section{余体積の微分}
 $\nabla=D+\theta+\theta^*$ は平坦接続の Hodge 分解で，$D$ は型を保つ計量接続である．
@@ -874,7 +899,18 @@ $H^1(\OO_X)=H^2(\OO_X)=0$ から偏極が延長する．切断は小平消滅に
 \input{sections/period-vanishing}
 \input{sections/monodromy-growth}
 \input{sections/compact-forms}
+\input{sections/character-test}
+\input{sections/small-harmonic}
+\input{sections/lattice-extension}
+\input{sections/surface-flat}
+\input{sections/flat-cylinder}
+\input{sections/transverse-period}
+\input{sections/surface-orbifold}
 \begin{thebibliography}{99}
+\bibitem{AH}
+L.~Ambrosio and S.~Honda,
+\emph{Local spectral convergence in $\mathrm{RCD}^*(K,N)$ spaces},
+\arx{1703.04939v1}.
 \bibitem{BC}
 Y.~Brunebarbe and B.~Cadorel,
 \emph{Hyperbolicity of varieties supporting a variation of Hodge structure},
