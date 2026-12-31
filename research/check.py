@@ -2,7 +2,7 @@
 from fractions import Fraction as F
 from itertools import product
 from math import ceil, comb, gcd, isqrt
-from sympy import symbols, Rational as R, expand, simplify, integrate
+from sympy import symbols, Rational as R, expand, simplify, integrate, diff
 
 C0 = 1600
 C = 8*C0
@@ -255,5 +255,24 @@ assert F(9,24) == F(3,8)
 assert 24*F(256,255) < 25
 assert F(256,255)**2/2+F(13,2)*F(256,255) < 8
 assert 8192-14-64 > 7
+
+# Centered Chern characters, the elementary transform, and the simplex bound.
+r0,l0,d0,a0,b0,c0 = symbols("r0 l0 d0 a0 b0 c0")
+def centered_chern(rk1,c11,c21,c31):
+    return (c21-c11**2/(2*rk1),c31-c11*c21/rk1+c11**3/(3*rk1**2))
+assert all(simplify(i-j) == 0 for i,j in zip(
+    centered_chern(r0,a0,b0,c0),
+    centered_chern(r0,a0+r0*l0,b0+l0*a0+r0*l0**2/2,
+                   c0+l0*b0+l0**2*a0/2+r0*l0**3/6)))
+for denom in range(1,18):
+    for size in range(1,16):
+        alpha0 = F(1,denom*size)
+        assert size*alpha0*(8-alpha0) >= F(7,denom)
+# The elementary integral after integration by parts.
+assert simplify(diff(z0/(1+z0**2)**R(1,2),z0)-(1+z0**2)**(-R(3,2))) == 0
+pi_upper = F(22,7)
+assert 8*pi_upper**2*F(25,24) < 83
+assert 32*pi_upper**4*25**2 < 1400**2
+assert F(1400*5,2)*2 == 7000
 
 print("Auxiliary equalities and finite checks passed.")

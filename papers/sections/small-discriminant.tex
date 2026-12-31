@@ -1,0 +1,262 @@
+% !TeX root = ../cy3-boundedness.tex
+\section{判別式の小さい半安定束と第三 Chern 数}\label{sec:small-discriminant}
+
+第\ref{sec:universal-genus}節の束で用いた一般切断上の nef 性を，任意の階数の
+半安定束に対して調べる．ここで半安定性は偏極 $H$ に関する傾き半安定性を指す．
+$X$ 上の階数 $R$ のベクトル束 $V$ について
+\[
+ c_1(V)\equiv R\lambda H,\qquad
+ z_i(V)=\bigl[\exp(-\lambda H)\ch(V)\bigr]_i,\qquad
+ K_V=-x\,z_2(V),\qquad u_V=\sqrt{K_V}/r
+\]
+とおく．$[\,]_i$ は余次元 $i$ の部分を表す．半安定のとき
+$K_V=x(c_1(V)^2/(2R)-\ch_2(V))\ge0$ である．
+$\lambda$ の既約分母を $h$ とする．
+
+\begin{theorem}\label{thm:chern}
+$V$ は半安定で
+\begin{equation}\label{eq:disc-range}
+             u_V\le 1/83,\qquad h\,u_V^2\le 3
+\end{equation}
+を満たすとする．このとき
+\begin{equation}\label{eq:chern}
+             \left|\int_X z_3(V)\right|\le 700(R+2)\, K_V^{3/2}.
+\end{equation}
+さらに非常に一般の $G\in|8H|$ に含まれる全ての整曲線 $B$ に対し，
+その正規化 $f:\Sigma\to G$ における $f^*(V|_G)$ の
+Harder--Narasimhan 傾きを重複度込みで $\mu_i$ とすれば
+\begin{equation}\label{eq:surface-slopes}
+             \left(\sum_{i=1}^R(\mu_i-\lambda HB)^2\right)^{1/2}
+                   \le1400\sqrt{K_V}\,xB .
+\end{equation}
+\end{theorem}
+
+例えば $c_1(V)\equiv0$ なら $h=1$，$K_V=x c_2(V)$ であり，
+$H c_2(V)\le d/83^2$ のときに適用できる．
+\eqref{eq:surface-slopes}は階数によらない．曲線の滑らかさも要求しない．
+以下で使うのは，対称冪の一般評価階数を調べ，その階数の小行列式をとる方法である．
+Xu \cite[第7節]{Xu} の対称微分に対する方法と異なり，ここでは
+対称冪全体を生成する切断を作る必要がない．
+
+\subsection{一般曲面への制限}
+\begin{lemma}\label{lem:restriction-discriminant}
+$h\,u_V^2\le3$ で $V$ が半安定ならば，一般の $G\in|8H|$ で $V|_G$ は半安定である．
+\end{lemma}
+\begin{proof}
+Jordan--Hölder 商 $F$ をとり，階数を $s$ とする．$c_1(F)\equiv s\lambda H$ であり，
+$-Hz_2(F)\ge0$ は Bogomolov 不等式による．ここでは捩れなし層にも同じ記号 $z_i$ を使う．
+加法性により $-Hz_2(F)\le-Hz_2(V)=u_V^2d$ である．
+一般の $G$ ではこの濾過が完全列のまま制限され，全ての $F|_G$ が捩れなしとなる．
+実際 $F^{\vee\vee}$ の特異点は避けられ，$F^{\vee\vee}/F$ には
+$G$ の方程式を非零因子にとれる．
+
+$F|_G$ の階数 $0<l<s$ の捩れなし商 $Q$ が
+$\deg_H Q-l\lambda H^2G<0$ を満たすとする．$F\to Q$ の核を $J$ とおく．
+$F(-G)\subset J\subset F$ だから，$J$ の Harder--Narasimhan 商を
+階数 $s_j$，第一 Chern 類 $s_j(\lambda-\alpha_j)H$ で記すと
+\[
+           0\le\alpha_j\le8,\qquad \sum s_j\alpha_j=8l .
+\]
+最大傾きには $F$ への単射，最小傾きには $F(-G)$ から最終商への一般点での全射を使った．
+$F$ は安定で平均の $\alpha$ は正なので $\alpha_j=0$ はない．
+平均は八未満だから，少なくとも一つは $0<\alpha_j<8$ を満たす．
+このとき $h s_j\alpha_j$ は整数なので
+\[
+ s_j\alpha_j(8-\alpha_j)\ge (8-1/(hs_j))/h\ge7/h .
+\]
+各商に Bogomolov 不等式を使うと
+\[
+ H z_2(J)\le\frac d2\sum s_j\alpha_j^2
+            \le 32ld-\frac{7d}{2h} .
+\]
+一方，包含 $G\hookrightarrow X$ に対する Riemann--Roch により
+\[
+ H z_2(J)=H z_2(F)+32ld-\bigl(\deg_H Q-l\lambda H^2G\bigr)
+                    >32ld-3d/h .
+\]
+矛盾である．各商の制限が同じ傾きで半安定なので結論を得る．
+\end{proof}
+
+\subsection{単体上の重み}
+\begin{lemma}\label{lem:simplex}
+$\sum_i a_i=0$，$b^2=\sum_i a_i^2$ とし，$R-1$ 次元の標準単体上の
+一様確率に関して $w=\sum_{i=1}^R a_i y_i$ とおく．ただし $y_i\ge0$，$\sum y_i=1$ である．
+$c_+=\max(c,0)$ と書けば
+\begin{equation}\label{eq:simplex}
+            \mathbb E(-w)_+\ge\frac{b}{\pi R},
+       \qquad \mathbb E w^2=\frac{b^2}{R(R+1)} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+$e_i$ を独立な平均一の指数分布に従う変数とし，$s=\sum e_i$ とする．
+変数変換より $(e_i/s)_i$ は上の一様分布に従い，$s$ と独立である．
+$Z=\sum a_i e_i$ は平均零で二次モーメント $b^2$ をもつ．$\mathbb E s^2=R(R+1)$ だから
+第二式を得る．一方，特性関数について
+\[
+ \left|\mathbb E\exp(\sqrt{-1}\,tZ)\right|
+      =\prod_i(1+t^2 a_i^2)^{-1/2}\le(1+t^2b^2)^{-1/2}.
+\]
+$\int_0^\infty(1-\cos v)v^{-2}\,dv=\pi/2$ を使えば
+\[
+ \mathbb E |Z|\ge\frac2\pi\int_0^\infty
+        \frac{1-(1+t^2 b^2)^{-1/2}}{t^2}\,dt=\frac{2b}\pi
+\]
+となる．最後は部分積分である．$\mathbb E |Z|=2R\mathbb E(-w)_+$ から第一式が従う．
+\end{proof}
+
+\subsection{一般評価階数と小行列式}
+補題\ref{lem:restriction-discriminant}の $G$ を非常に一般にとり，$L=H|_G$，
+$F=V|_G$ とおく．第\ref{sec:universal-genus}節と同じく整曲線 $B$ は
+$B\equiv q L$，$q$ は正整数である．
+\[
+ u^2=-\int_G z_2(F)/L^2=u_V^2,\qquad
+ a_i=\frac{\mu_i}{LB}-\lambda,\qquad b^2=\sum_i a_i^2,\qquad
+ M=\max\{24,\max a_i-\min a_i\}.
+\]
+$u,b$ は非負にとる．$8L$ が非常に豊富なので $\Omega_G^1(16L)$ は大域生成される．
+これは射影空間の $\Omega^1(2)$ の大域生成から従う．$K_G=8L$ であるから
+$\mu_{\max}(f^*\Omega_G^1)\le24LB$ である．
+
+\begin{proposition}\label{prop:minor}
+上の記号のもとで，$B$ が特異な場合も含めて
+\begin{equation}\label{eq:minor}
+                    b\le4\sqrt2\,\pi^2(1+M/q)u .
+\end{equation}
+\end{proposition}
+\begin{proof}
+$R=1$ では明らかなので $R\ge2$ とする．実数 $t>0$ を固定し，
+$m\to\infty$ で整数 $j_m$ を $t_m:=\lambda+j_m/m\to t$ となるように選ぶ．
+$F_m=\Sym^m F(j_mL)$，$R_m=\rk F_m$ とし，大域切断の評価の一般階数を $s_m$ とする．
+
+\proofstep{評価の不足率}
+\begin{equation}\label{eq:defect-rank}
+       \limsup_{m\to\infty}\left(1-\frac{s_m}{R_m}\right)
+            \le\frac{2u^2}{R(R+1)t^2} .
+\end{equation}
+実際，$F_m$ は半安定で傾きは $m t_m L^2$ なので，Serre 双対性から $h^2(G,F_m)=0$
+が十分大きい $m$ で成り立つ．第\ref{sec:universal-genus}節と同じ Chern 根の計算を
+$\lambda L$ を引いた根に適用すると
+\[
+ \frac{\chi(G,F_m)}{R_m}
+  =m^2 L^2\left(\frac{t_m^2}2-\frac{u^2}{R(R+1)}\right)+O(m).
+\]
+他方，大域切断の像の飽和を $\mathcal U_m$ とする．Mehta--Ramanathan \cite{MR} により
+固定した十分大きい $a$ で，一般の $A\in|aL|$ への $F$ の制限は半安定となる．
+各 $m$ ごとに $A$ を選び直し，$\mathcal U_m|_A\subset F_m|_A$ が部分束となるようにとる．
+$A$ に沿う消滅で濾過し，曲線上で最大傾きより多くの点への評価を使えば
+\[
+ h^0(G,F_m)\le s_m\sum_{0\le la\le m t_m}
+                 (1+(m t_m-la)aL^2)
+             = s_m\bigl(m^2 t_m^2 L^2/2+O(m)\bigr).
+\]
+これらを比較して \eqref{eq:defect-rank} を得る．
+
+\proofstep{曲線への制限}
+$|\alpha|=m$ なる非負整数の組について
+$w_\alpha=\sum \alpha_i a_i/m$ とする．$f^*F$ の Harder--Narasimhan 旗に適合した枠で，
+対称冪の単項式を重み $w_\alpha$ で並べる．$f^*F_m$ の対応する斉次商は
+傾き $m(w_\alpha+t_m)LB$ の半安定束である．ここで枠は同じ傾きの部分の中では任意でよい．
+
+$\Sigma\times G$ での $f$ のグラフのイデアルを $I$ とし，切断を第二射影で引き戻す．
+グラフ上の枠を局所的に近傍に延ばすと，各大域切断の重み $w_\alpha$ の係数は
+\[
+        m(w_\alpha+t_m)<-l M
+        \quad\Longrightarrow\quad I^{l+1}\text{ に属する}\qquad(l\ge0).
+\]
+実際 $l=0$ は負の傾きの商に切断がないことによる．帰納的に，この範囲の係数の
+$l$ 次の先頭項は，対応する旗の商と $\Sym^l f^*\Omega_G^1$ のテンソル積の切断になる．
+枠変換の際に重みを下げる因子を $j$ 個含む項は $I^j$ に入り，もとの重みは高々
+$w_\alpha+j M/m$ である．従って $1\le j\le l$ なら帰納法を $l-j$ に適用すればよく，
+$j>l$ でも寄与はない．先頭項の属する束は最大傾きが負であり，帰納法が閉じる．
+この計算は付録のグラフの議論を，対象の束と余接束を区別して用いたものである．
+
+\proofstep{余次元一での消滅}
+従って各行の消滅位数は $m(-w_\alpha-t_m)_+/M$ 以上である．
+$s_m$ 本の一般点で独立な切断の外積をとると，すべての $s_m$ 次小行列式は
+\[
+ \frac mM\left(\sum_{|\alpha|=m}(-w_\alpha)_+- R_m t_m
+       -\sqrt{R_m-s_m}\left(\sum_{|\alpha|=m}w_\alpha^2\right)^{1/2}\right)
+\]
+以上の位数で消える．選ばれない $R_m-s_m$ 行には Cauchy--Schwarz を使った．
+グラフでの下界は各点での重複度の下界であり，特に $G$ 上の $B$ の一般点での
+因子としての重複度の下界である．$\mathcal U_m$ は飽和しているので，
+この消滅は $\det\mathcal U_m$ の切断としても成り立つ．
+半安定性から $c_1(\mathcal U_m)L\le s_m m t_m L^2$ であり，
+$B\equiv qL$ を使って上の下界の $q$ 倍は $s_m m t_m$ 以下である．
+
+$m R_m$ で割って極限をとる．$w_\alpha$ の平均は標準単体の一様分布に関する積分で計算できる．
+補題\ref{lem:simplex}と \eqref{eq:defect-rank} より
+\[
+          (1+M/q)t\ \ge\
+             \frac b{\pi R}-\frac{\sqrt2\,u b}{R(R+1)t}.
+\]
+$t=2\sqrt2\,\pi u/(R+1)$ を代入すれば \eqref{eq:minor} が従う．
+$u=0$ なら $t\downarrow0$ とすればよい．ただし小行列式の議論は \eqref{eq:defect-rank} の右辺が一未満の $t$ について行えばよい．
+上の選択はこの条件を満たし，$m\gg1$ で $s_m>0$ が従う．
+\end{proof}
+
+\subsection{三次元での適用}
+\begin{proof}[定理\ref{thm:chern}の証明]
+もし $M>24$ なら $M\le\sqrt2\, b$ だから
+\[
+             1\le 8\pi^2(1/24+1)u_V <83u_V ,
+\]
+これは \eqref{eq:disc-range} に反する．従って $M=24$ であり，
+$4\sqrt2\,\pi^2\cdot25<1400$ より $b\le1400 u_V$ となる．
+$u_V LB=\sqrt{K_V}\,xB$ だから \eqref{eq:surface-slopes} が従う．
+
+\proofstep{二次コホモロジー}
+$x$ の引き戻しを同じ文字で書き，$\xi$ を射影束の普遍商の第一 Chern 類とすると
+\eqref{eq:surface-slopes} から $\PP(V|_G)$ 上で
+\[
+                 \xi_0+1400\sqrt{K_V}\,x,\qquad \xi_0=\xi-\lambda H
+\]
+は nef である．実際，有限被覆における半安定性の保存を使えばよい．
+$t>1400\sqrt{K_V}$ を固定し，$t_m=r(\lambda+j_m/m)\to t$ となる
+整数 $j_m$ をとる．$V_m=\Sym^m V(j_m H)$ とする．
+$\PP(V|_G)$ 上で $V_m(iG)|_G$ に対応する因子から標準因子を引くと
+\[
+                   (m+R)\xi_0+m t_m x+(i-1)G
+\]
+となる．十分大きな $m$ と全ての $i\ge1$ で豊富だから，
+命題\ref{prop:serre-chi}と同様に $H^2(X,V_m)=0$ である．
+
+\proofstep{Euler 標数}
+付録の \eqref{eq:flag} の証明を $V$ に用いる．固定した $a$ で一般の
+$(aH,aH)$ 完全交差曲線に半安定に制限でき，捻りを含む傾きを使って
+\[
+ \frac{h^0(X,V_m)}{R_m}
+ \le \sum_{0\le la\le m t_m/r}(l+1)
+                       (1+(m t_m/r-la)a^2d)
+   =m^3t_m^3/6+O(m^2) .
+\]
+一方，$\lambda H$ を引いた Chern 根に \eqref{eq:serre-rr} と同じ計算を行うと
+\[
+ \frac{\chi(X,V_m)}{R_m m^3}
+    =\frac{t_m^3}6+\frac1{R(R+1)}
+        \left(-t_m K_V+\frac{2\int_X z_3(V)}{R+2}\right)+O(1/m).
+\]
+$\chi\le h^0$ より $\int_X z_3(V)\le(R+2)t K_V/2$ である．
+双対束は条件を保ち，$z_3$ の符号だけが変わる．
+$t\downarrow1400\sqrt{K_V}$ として \eqref{eq:chern} を得る．
+\end{proof}
+
+\begin{corollary}\label{cor:chern-reduction}
+$c_1(V)\equiv0$ で $\int_X c_3(V)\ne0$ となる階数 $R$ の半安定束があれば
+\[
+       d\le \max\{83^2 H c_2(V),\
+                  1400^2(R+2)^2(H c_2(V))^3/(\textstyle\int_X c_3(V))^2\}.
+\]
+特に $b_3\ne4$ のとき，$c=H c_2(X)$ とすると
+\[
+                  d\le\max\{83^2 c,\ 7000^2 c^3/(4-b_3)^2\}.
+\]
+\end{corollary}
+\begin{proof}
+$u_V>1/83$ なら第一項で足りる．それ以外では $z_3(V)=c_3(V)/2$ だから
+定理\ref{thm:chern}を使う．第二の主張では Ricci 平坦計量から半安定である $T_X$ を使い，
+$\int_X c_3(T_X)=4-b_3$ を代入する．
+\end{proof}
+
+この系は $c$ の上界を与えていない．例えば $(d,c)=(5m^3,50m)$，$b_3=204$ という
+数値列はこの不等式と両立する．また $b_3=4$ では接束から非零の第三 Chern 数が得られない．

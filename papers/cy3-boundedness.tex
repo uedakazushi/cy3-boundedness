@@ -29,7 +29,7 @@
 \widowpenalty=6000
 \title{Picard 数一の Calabi--Yau 三次元多様体上の\\曲線の正規化次数と算術種数}
 \author{}
-\date{2026年12月31日\quad v4.8}
+\date{2026年12月31日\quad v4.9}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -44,6 +44,8 @@ $HZ\le d^{1/3}/24$ ならば任意の一次元閉部分スキーム $Z$ の算�
 また任意の次数 $b$ の一次元閉部分スキームに対して，算術種数から一を引いた数を
 $b^2/(2d)+b/2+\min\{6b,96d\}$ 以下に抑える．
 共通の滑らかな曲面に載る整曲線に整数の重みを付けた場合には，種数と交点数の二次式の漸近上界も与える．
+最後に，判別式の小さい半安定ベクトル束について，一般曲面上の全ての曲線への制限と
+第三 Chern 数を評価する．
 \end{abstract}
 
 \section{主結果}
@@ -123,6 +125,15 @@ $Q=\sum a_i^2H\Gamma_i$，$B=\sum |a_i|H\Gamma_i$ とすれば，$Q\to\infty$ �
 正負の両方がある場合には上側をさらに改善する．
 この評価を用いると，曲面上の整 Hodge 類の負の自己交点数が $n$ の倍数からどれだけ離れるかを測れる．
 
+第\ref{sec:small-discriminant}節の定理\ref{thm:chern}は，階数 $R$ の半安定ベクトル束
+$V$ で $c_1(V)\equiv0$，$Hc_2(V)\le d/83^2$ ならば
+\[
+          \left|\int_X c_3(V)\right|\le 1400(R+2)\,(x c_2(V))^{3/2}
+\]
+を与える．非常に一般の $G\in|8H|$ 上の全ての曲線の正規化で，
+制限の傾きの二乗和を階数によらず評価するのが要点である．
+接束に適用すると $b_3\ne4$ のとき $H c_2(X)$ の有界性から $d$ の有界性が従う．
+
 \proofstep{先行研究との関係}
 Z.~Liu \cite[定理1.4]{ZL} および Di Gennaro--Rapagnetta--Sabatino \cite{DRS,DRS2} は，
 射影三次元多様体上の高次数の曲線に対する Castelnuovo 型評価を研究している．
@@ -140,7 +151,12 @@ Xu \cite[第7，8節]{Xu} は対称微分の行列式の高重複度集合を作
 余接束の代わりに曲線の双対化層で定まる拡大束に適用する．
 ここでは非常に一般の曲面での Noether--Lefschetz 定理によって全ての曲線の数値類を限定し，
 対称微分の行列式を使わずに多点での評価を行う．
-対象とする版は \arx{2611.30618v3} である．\ref{sec:det}で必要な対称微分の構成を階数一に限って証明し，点付き曲線の族と全単項式の重みを使って係数を改める．
+第\ref{sec:small-discriminant}節では，同じグラフ上の消滅を一般の半安定束に使うため，
+対称冪の大域切断のうち独立なものの割合と重みの一次絶対モーメントを比較する．
+ここでの Chern 数の主張は，傾き半安定な局所自由層と小さい判別式を対象とする．
+Li--Liu--Perry--Zhao \cite[定理1.1]{LLPZ} の傾斜安定性（tilt stability）に対する
+三次元多様体と偏極に依存する定数をもつ不等式とは，仮定と一様性が異なる．
+Xu の論文で対象とする版は \arx{2611.30618v3} である．\ref{sec:det}で必要な対称微分の構成を階数一に限って証明し，点付き曲線の族と全単項式の重みを使って係数を改める．
 二重構造を余法束の直線商から作る Ferrand の構成，および一般点で局所平面的な多重構造の濾過と四重までの局所形には，B\u{a}nic\u{a}--Forster \cite[\S\S1--4]{BF} がある．
 局所平面的な多重構造の大域的な延長は Drézet \cite{Dre} が扱う．
 本稿では構造層の一次コホモロジーの消滅が初めて破れる部分曲線を選ぶ．
@@ -1088,6 +1104,7 @@ $h=4$，$Z\ne R$ なら $\II_{R/Z}$ は $B$ 上階数一の捩れなし層であ
 \input{sections/all-genera}
 \input{sections/weighted-genus}
 \input{sections/universal-genus}
+\input{sections/small-discriminant}
 
 \appendix
 \section{階数一における対称微分の行列式の構成}\label{sec:det}
