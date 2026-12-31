@@ -102,4 +102,12 @@ for b0 in range(1,121):
             kk, rr = divmod(a0,ee)
             adj = 2*a0*b0+2*kk*a0-kk*kk*ee
             assert adj%2 == 0 and adj == 2*a0*b0+(a0*a0-rr*rr)//ee
+# The fixed quadratic irrational and the coefficient of its inverse radius.
+p0,q0 = 1,1
+for _ in range(64):
+    prev = q0
+    p0,q0 = p0+2*q0,p0+q0
+    assert abs(p0*p0-2*q0*q0)==1 and gcd(p0-q0,q0)==1
+    assert 0 < 2*(p0-q0) <= q0 and 2*q0<=5*prev
+assert (1+F(1,4*136))*F(25,8)<4
 print("Auxiliary equalities and finite checks passed.")

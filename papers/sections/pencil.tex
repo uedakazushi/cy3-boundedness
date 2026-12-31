@@ -129,3 +129,52 @@ $1/m\notin E_{\mathrm{def}}$ なら，より直接に $C_n d+nc/6\le b_3+2m+1/(n
 M\"obius 反転で $x=T/j^2$ として重み $\mu(j)$ で足し，$\sum_j\mu(j)/j^2=6/\pi^2$ と $\sum_j(\log j)/j^2<\infty$ を使い，対称性で半分にすればよい．
 一方，任意の無理数の周りには例外を含まない開区間がある．
 個々の $X$ でのこの性質から，$b_3$ の上界だけで長さを下から抑える結論は出ない．
+
+\subsection{一つの無理数の近傍での判定}
+最大の区間を探す代わりに，$\theta=\sqrt2-1$ を固定する．
+\begin{corollary}\label{cor:irrational}
+\[
+ R_\theta=\operatorname{dist}\bigl(\theta,E_{\mathrm{def}}(X,H)\cup\{0,1\}\bigr)>0
+ \quad\Longrightarrow\quad
+ C_n d+nc/6\le b_3+4/R_\theta .
+\]
+従って $b_3$ が有界なら，この一点での $R_\theta$ の一様正下界も $d$ の有界性と同値である．
+\end{corollary}
+\begin{proof}
+$(1+\sqrt2)^j=p_j+q_j\sqrt2$，$a_j=p_j-q_j$ とおく．
+$j\ge2$ について $0<a_j/q_j\le1/2$，$\gcd(a_j,q_j)=1$ かつ
+\[
+ \left|\theta-a_j/q_j\right|
+ =\frac{1}{q_j^2(\sqrt2+p_j/q_j)}<\frac1{2q_j^2}.
+\]
+実際，$p_1/q_1=1$ から $x\mapsto (x+2)/(x+1)$ を反復すればよい．
+$q_j>(2R_\theta)^{-1/2}$ となる最初の $j$ は $2$ 以上で，
+$q_j/q_{j-1}=1+p_{j-1}/q_{j-1}\le5/2$．この分数は例外でない．従って
+\[
+ C_n d+nc/6-b_3\le (1+1/(4n))q_j^2\le (1+1/(4n))\frac{25}{8R_\theta}<\frac4{R_\theta}.
+\]
+逆向きは偏極変形型の有限性と例外集合の有限性による．
+\end{proof}
+
+\proofstep{周期写像で測る十分条件}
+$X'$ も動かす全空間の中で，$p_g$ 次元の複素座標球 $B$ とその閉包の近傍で標識をとる．
+$P_{z(\theta)}$ の零点が閉球内では中心だけであるとする．
+このような球は $X$ を固定した切片上にも存在する．
+球面上の比例関係が与える実数の集合を
+\[
+ I_B=\{t\in[0,1]:\ P_u(S)=t P_{v-w}(S)
+                   \ \text{となる点が }\partial B\text{ にある}\}
+\]
+とする．ここでは $S$ は三次元多様体と曲面の組を表す．
+$P_u$ は至る所で非零である．実際，非零な実等方元 $u\perp L$ が型 $(1,1)$ となることは Hodge 指数定理に反する．
+従ってこの集合では両射影が非零で，比例係数は一意である．
+$I_B$ はコンパクトで $\theta$ を含まない．
+\[
+ r_B=\operatorname{dist}(\theta,I_B\cup\{0,1\})
+\]
+とおくと $R_\theta\ge r_B$ となる．実際，$|t-\theta|<r_B$ では境界零点がないので，
+写像度の不変性により切片内に孤立零点がある．中心の重複度は一でなくてもよい．
+従って発散列で $b_3$ が有界なら，全ての切片の境界上に
+$\theta$ から $O(1/d)$ 以内の実比例係数が現れる．
+これは二つのベクトルのノルム比だけを抑える条件を緩める．
+$R_\theta$ と違い，個別の $r_B$ の一様下界が必要とは主張しない．

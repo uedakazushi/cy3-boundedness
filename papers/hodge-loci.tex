@@ -30,7 +30,7 @@
 \newcommand{\Ext}{\operatorname{Ext}}
 \title{三次元多様体上の曲面の Hodge 軌跡と\\偏極の次数の漸近公式}
 \author{}
-\date{2026年12月31日\quad v4.0}
+\date{2026年12月31日\quad v4.1}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -90,6 +90,7 @@ Grimm--Monnee \cite[予想3，式(4.7)--(4.8)]{GM} は整 Hodge 類のノルム�
 Feyzbakhsh--Thomas \cite[定理1.1]{FT} は安定性に関する仮定の下で，直交する非自明な類の負の自己交点数に $n$ について線形の下界を与えた．
 また同じ著者は \cite[第6.2節，式(6.6)--(6.8)]{FT2} で押し出しと判別式を固定した Noether--Lefschetz 軌跡，および押し出した層の変形を論じた．
 本稿の三次評価には軌跡の次元が入る．Voisin \cite[命題1，2]{Voi} の無限小変動による整 Hodge 類の構成や Mason \cite{Mas} の稠密性の結果とも，ノルムを定量化する点で異なる．
+Lopez--Maclean \cite[定理1]{LM} の有効評価は正則度に基づく成分の余次元の下界である．本稿第\ref{sec:uniform}節は最大余次元を達成する点の存在を扱う．
 行列式とその上の直線束の構成は五次三次元多様体に関する Gaiotto ほか \cite{GG}，トーリック完全交差に関する Gaiotto--Huang \cite{GH} に現れる．
 $\PP^3$ の行列式曲面の Noether--Lefschetz 成分と次元については Leal--Lozano Huerta--Vite \cite{LLV} がある．
 係数 $1/12$ も五次の場合の \cite[式(5.16)--(5.17)]{GG} に現れる．ここでは任意の滑らかな三次元多様体で押し出しを指定し，線形系全体で成り立つ下界と同じ主要項を実現するためにこの構成を用いる．
@@ -120,7 +121,7 @@ Voisin の開錐内で整格子の二つの双曲平面を用いて平方を調�
 第\ref{sec:height}節では $\rho=1$ で $H$ を原始的とし，$S\in|136H|$ 上の $DL=1$ なる横断的な類の最小高さを考える．
 定理\ref{thm:height}ではこの高さを一つの実パラメータの継続時間 $\sigma(X)$ によって $108/\sigma(X)^2$ 以下とする．
 第\ref{sec:pencil}節では実直線上で横断的な解を持たないパラメータが有限個の有理数であることを示す．
-さらに，三次元多様体の変形も許し，例外を避ける区間の長さと $b_3$ により $d$ を評価する．Betti 数だけによる一様評価は残る．
+さらに，三次元多様体の変形も許し，例外を避ける区間の長さと $b_3$ により $d$ を評価する．特に $\sqrt2-1$ と例外集合・両端との距離を $R_\theta$ とすれば $(516256/3)d\le b_3+4/R_\theta$ である（系\ref{cor:irrational}）．Betti 数だけによる一様評価は残る．
 
 \section{積から得られる Hodge 軌跡}
 \begin{lemma}\label{lem:product}
@@ -449,6 +450,7 @@ $\dim\Ext^1_X(i_*\OO_S(D),i_*\OO_S(D))=t(D)$ となる．
 \bibitem{GM} T.~W.~Grimm and J.~Monnee, \emph{Finiteness Theorems and Counting Conjectures for the Flux Landscape}, \arx{2311.09295}.
 \bibitem{LLV} M.~Leal, C.~Lozano Huerta and M.~Vite, \emph{The Noether--Lefschetz locus of surfaces in $\PP^3$ formed by determinantal surfaces}, \arx{2303.09028}.
 \bibitem{JL} J.~Liu, \emph{Note on quasi-polarized canonical Calabi--Yau threefolds}, \arx{1809.00481}.
+\bibitem{LM} A.~F.~Lopez and C.~Maclean, \emph{Explicit Noether--Lefschetz for arbitrary threefolds}, \arx{math/0507362}.
 \bibitem{Long} C.~D.~Long, \emph{The Generalized Tadpole Conjecture of Grimm and Monnee: Sharp Bounds and Counterexamples}, \href{https://hexagonmath.org/2612.02826v1}{Hexagon 2612.02826v1}.
 \bibitem{Mas} E.~Mason, \emph{Density of Noether--Lefschetz loci for surfaces in Fano and Calabi--Yau threefolds}, \href{https://doi.org/10.1007/s10231-025-01621-9}{doi:10.1007/s10231-025-01621-9}.
 \bibitem{Sar} N.~T.~Sardari, \emph{Optimal strong approximation for quadratic forms}, \arx{1510.00462}.
