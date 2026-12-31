@@ -29,26 +29,25 @@
 \widowpenalty=6000
 \title{Picard 数一の Calabi--Yau 三次元多様体上の\\曲線の正規化次数と算術種数}
 \author{}
-\date{2026年12月31日\quad v5.0}
+\date{2026年12月31日\quad v5.1}
 \begin{document}
 \maketitle
 \begin{abstract}
-原始偏極 $H$ の三乗を $d$ とし，整曲線の $H$ 次数を $d^{1/3}$ で割った量を考える．
-この量が有界ならば，三次元多様体も動かして算術種数が一様に有界であり，
-十分小さければ算術種数は高々一であることを示す．
-証明には Xu の対称微分の行列式と，曲線の特異点の寄与を残した Hodge 指数不等式を用いる．
-さらに，正規化次数が十分小さい整曲線のうち，滑らかで余接束の制限が半安定な楕円曲線を除くものの個数を一様に抑える．この楕円曲線も固定した三次元多様体上では有限本であり，さらにそれらに沿う Seshadri 定数を漸近的に決定する．
-双対化層の切断から作る束の対称冪を用いて，
-$HZ\le d^{1/3}/24$ ならば任意の一次元閉部分スキーム $Z$ の算術種数が一以下であることを示す．
-重複度や局所完全交差性に条件はない．
-また任意の次数 $b$ の一次元閉部分スキームに対して，算術種数から一を引いた数を
-$b^2/(2d)+b/2+\min\{6b,96d\}$ 以下に抑える．
+原始偏極 $H$ の三乗を $d$ とし，一次元閉部分スキーム $Z$ の次数を $b=HZ$ とする．
+三次元多様体も動かし，重複度も任意として，算術種数から一を引いた量を
+$O((b/d^{1/3})^{3/2}+b^2/d)$ で上から抑える．
+特に $p_a(Z)\ge2$ ならば $d<225b^3/14$ であり，整曲線なら $d\le10b^3$ である．
+証明では一般曲面上の交点数の評価を正標数に移し，Frobenius 引き戻しに対する
+二次コホモロジーの消滅を示す．
+一方，Xu の対称微分の行列式と Hodge 指数不等式を用いて，
+正規化次数が十分小さい整曲線のうち，滑らかで余接束の制限が半安定な楕円曲線を除くものの個数を一様に抑える．
+この楕円曲線も固定した三次元多様体上では有限本であり，さらにそれらに沿う Seshadri 定数を漸近的に決定する．
+高次数では，任意の $Z$ に対して $p_a(Z)-1\le b^2/(2d)+b/2+\min\{6b,96d\}$ を示す．
 共通の滑らかな曲面に載る整曲線に整数の重みを付けた場合には，種数と交点数の二次式の漸近上界も与える．
 最後に，判別式の小さい半安定ベクトル束について，一般曲面上の全ての曲線への制限と
 第三 Chern 数を評価する．第一 Chern 類が数値的に零で正規化した第二 Chern 数が
 十分小さければ，固定した階数で三次元多様体上の全ての曲線への制限も扱う．
-曲線の特異点を同時に評価することで，任意の被約曲線について正規化次数の二乗による
-種数の上界を得る．
+
 \end{abstract}
 
 \section{主結果}
@@ -65,19 +64,20 @@ $X$ は複素数体上の滑らかな連結射影三次元多様体で
 \]
 とおく．従って $x^3=1$ であり，すべての素因子 $S$ は $S\equiv Mx$，$M\ge r$ を満たす．
 
-最初に，小さい正規化次数に対する最も強い結論を述べる．
-
-\proofstep{定理\ref{thm:universal-genus}}
-\emph{任意の一次元閉部分スキーム $Z\subset X$ に対して
+最初に，正規化次数による全重複度での結論を述べる．
+\proofstep{定理\ref{thm:frobenius-genus}，系\ref{cor:frobenius-genus}}
+\emph{任意の一次元閉部分スキーム $Z$ で $b=HZ$，$\gamma=p_a(Z)-1$ とすると，
 \[
-                 p_a(Z)\ge2\quad\Longrightarrow\quad d<(24HZ)^3 .
+   \gamma\ll (b/r)^{3/2}+b^2/d,\qquad
+   \gamma>0\ \Longrightarrow\ d<\frac{225}{14}\,b^3 .
 \]
-ここで次数には重複度を含める．}
-第\ref{sec:universal-genus}節で証明する．非被約構造や埋め込まれた点を許す．
-証明では一次コホモロジーのある最小の部分曲線を切り出し，その双対化層の大域生成を示す．
-この部分曲線から作るベクトル束の対称冪の Euler 標数と一般の曲面上での多点の交点数を比較する．
-さらに二次元以上の切断空間が残らないことと，階数二の束の小次数曲線への制限が
-半安定であることを使って，任意の重複度を扱う．
+さらに $b\le d$ かつ $\gamma>0$ ならば $d<26b^3/\gamma^2$ である．}
+次数には重複度を含め，非被約構造や埋め込まれた点を許す．
+第\ref{sec:frobenius-genus}節で，正標数の曲面上の点の分離と
+三次元での Frobenius 引き戻しから導く．
+第\ref{sec:universal-genus}節には，$b\le r/24$ の場合に $\gamma\le0$ を示す
+別の証明も与える．こちらでは一次コホモロジーのある最小の部分曲線を切り出して
+双対化層の大域生成を示し，対応する拡大束の制限と他成分との分離を調べる．
 
 \begin{theorem}\label{thm:genus}
 任意の実数 $U>0$ に対し，$u(\Gamma)\le U$ である整曲線の算術種数は $U$ のみに依存する定数で上から抑えられる．
@@ -91,11 +91,11 @@ $X$ の任意の集まりについて，$d$ の有界性と
 \]
 の有界性は同値である．具体的には
 \[
-                 r/24<a(X)\le16d.
+                 r/\sqrt[3]{10}\le a(X)\le16d.
 \]
 \end{corollary}
 \begin{proof}
-下界は定理\ref{thm:universal-genus}から従う．J.~Liu \cite{JL} により $|4H|$ は自由であり，豊富性から定める射は有限である．
+整曲線は生成点で局所完全交差なので，下界は系\ref{cor:frobenius-genus}から従う．J.~Liu \cite{JL} により $|4H|$ は自由であり，豊富性から定める射は有限である．
 一般の二元の共通部分は Bertini の定理と豊富因子の連結性により滑らかな整曲線である．
 次数は $16d$，随伴公式による種数は $1+64d$ である．
 \end{proof}
@@ -145,6 +145,8 @@ $d$ は有界となる（系\ref{cor:small-kt}）．
 さらに正規化次数 $1/A$ 以下の有理曲線だけの重複度が $m_0$ 以下なら
 $p_a(Z)-1\ll m_0^2 U^3$ である．従って $x c_2(X)\le10^{-12}$ では，
 任意の一次元閉部分スキームに対して $p_a(Z)-1\ll U^3$ となる．
+これらの粗い評価は標数零のみで得られ，点の爆発ごとの特異点の寄与も同時に測る．
+種数については第\ref{sec:frobenius-genus}節で第二 Chern 数の仮定を外し，指数も改善する．
 
 \proofstep{先行研究との関係}
 Z.~Liu \cite[定理1.4]{ZL} および Di Gennaro--Rapagnetta--Sabatino \cite{DRS,DRS2} は，
@@ -156,6 +158,15 @@ $mH$ が非常に豊富なら $b^2/(2d)+b/2$ に $m^{8/3}d$ の明示的な定�
 一方，\cite[系1.6]{DRS2} は超平面類が Picard 群を生成する場合に，大きい次数で誤差を $11d/24+4$ とする．
 ここでは一般切断と残余による方法で，すべての次数に共通の誤差 $96d$ と小次数で有効な誤差 $6b$ を同時に得る．
 鍵は最小反例の構造層の切断数を一に限り，含む因子の素成分を交わりの次数の比で選ぶことである．
+Frobenius を使う点は \cite[\S1.3，\S4]{LLPZ} と共通する．
+同論文では標数を大きくし，傾斜安定性のもとで Frobenius 引き戻しの傾きを評価する．
+本稿で扱うのは曲線のイデアルであり，一つの正標数で一般曲面に切ったイデアルの
+Frobenius 冪に関する消滅を証明する．
+Musta\c{t}\u{a}--Schwede \cite[\S2，命題2.12]{MS} は滑らかな点の被約な有限集合で
+Frobenius によるジェット分離と通常の Seshadri 定数を比較した．
+補題\ref{lem:frob-interpolate}では非被約な零次元中心を許し，
+Reider 型の階数二の拡大と曲面の Riemann--Roch により長さに依存する分離の閾値を得る．
+
 Xu \cite[第7，8節]{Xu} は対称微分の行列式の高重複度集合を作り，nef かつ big な類の収縮曲線を評価した．
 以下ではこの行列式を，曲線に沿って大きな重複度を持つ素因子の選択とその重複度の上界の双方に使う．
 さらに，射影束に持ち上げた曲線の記号冪と一般切断上の多点での消滅により，収縮を仮定せずに個数を評価する．
@@ -1119,6 +1130,7 @@ $h=4$，$Z\ne R$ なら $\II_{R/Z}$ は $B$ 上階数一の捩れなし層であ
 \input{sections/small-discriminant}
 \input{sections/all-restrictions}
 \input{sections/normalized-schemes}
+\input{sections/frobenius-genus}
 
 \appendix
 \section{階数一における対称微分の行列式の構成}\label{sec:det}
@@ -1267,6 +1279,7 @@ Contemp. Math. \textbf{58} (1986), 47--64,
 \bibitem{FC} D.~Fernandez-Caballero, \emph{The nef boundary and rational curves on Calabi--Yau threefolds}, \href{https://hexagonmath.org/2612.03790v1}{Hexagon 2612.03790v1}.
 \bibitem{GP} F.~J.~Gallego and B.~P.~Purnaprajna, \emph{Very ampleness and higher syzygies for algebraic surfaces and Calabi--Yau threefolds}, \arx{alg-geom/9703036v3}.
 \bibitem{LM} A.~F.~Lopez and C.~Maclean, \emph{Explicit Noether--Lefschetz for arbitrary threefolds}, \arx{math/0507362v1}.
+\bibitem{MS} M.~Musta\c{t}\u{a} and K.~Schwede, \emph{A Frobenius variant of Seshadri constants}, \arx{1203.1081v1}.
 \bibitem{MR} V.~B.~Mehta and A.~Ramanathan, \emph{Semistable sheaves on projective varieties and their restriction to curves}, Math. Ann. \textbf{258} (1982), 213--224.
 \bibitem{Yau} S.-T.~Yau, \emph{On the Ricci curvature of a compact Kähler manifold and the complex Monge--Ampère equation, I}, Comm. Pure Appl. Math. \textbf{31} (1978), 339--411.
 \bibitem{DRS}

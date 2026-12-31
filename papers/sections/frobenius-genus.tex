@@ -1,0 +1,294 @@
+% !TeX root = ../cy3-boundedness.tex
+\section{Frobenius 引き戻しによる全重複度での種数評価}\label{sec:frobenius-genus}
+
+この節では，成分ごとの重複度を用いず，次数 $b=HZ$ そのものから
+$\gamma=p_a(Z)-1=-\chi(\OO_Z)$ を評価する．
+第\ref{sec:normalized-schemes}節で残った小次数の有理成分も含める．
+\begin{theorem}\label{thm:frobenius-genus}
+任意の一次元閉部分スキーム $Z\subset X$ に対し
+\[
+              U=xZ=\frac b r,\qquad
+              k=\begin{cases}6&d>1,\\8&d=1,\end{cases}\qquad
+              \alpha=2-\frac1b
+\]
+とおく．$Z$ が各一次元成分の生成点で局所完全交差ならば，$\alpha=1$ としてよい．
+$A_0=\alpha(1+k+2/(kd))$ とし，
+\[
+       z^2=A_0+\alpha\sqrt{b/d}\,z,\qquad z>0
+\]
+で $z$ を定める．このとき
+\begin{equation}\label{eq:frobenius-genus}
+                \gamma\le (z+1/z)U^{3/2}.
+\end{equation}
+特に，$\gamma>0$ ならば
+\begin{equation}\label{eq:frobenius-degree}
+          d\gamma^2 < \alpha \gamma b^2+(A_0+2+1/A_0)b^3 .
+\end{equation}
+\end{theorem}
+
+従って，重複度と台の両方を動かしても
+\[
+                 p_a(Z)-1\ll U^{3/2}+U^2/r
+\]
+である．$b/d$ が有界なら $U^{3/2}$ だけでよい．例えば
+二つの $|4H|$ の一般元の共通部分では $U=16r^2$，$\gamma=64d=U^{3/2}$ である．
+$b/d$ が大きい領域の主要係数については定理\ref{thm:all-genera}の方がよい．
+
+\begin{corollary}\label{cor:frobenius-genus}
+$\gamma\ge1$ ならば
+\begin{equation}\label{eq:small-b}
+             d<\frac{225}{14}\,b^3 .
+\end{equation}
+さらに各一次元成分の生成点で局所完全交差ならば $d\le10b^3$ である．
+$b\le d$ かつ $\gamma\ge1$ ならば，任意の $Z$ で
+\begin{equation}\label{eq:genus-ratio}
+                  d<26\, b^3/\gamma^2 .
+\end{equation}
+\end{corollary}
+
+第\ref{sec:universal-genus}節の方法では最小の種数一の構造の法束と他成分との分離も得られる．
+ここでは一般曲面で切った零次元スキームのイデアルを使い，その爆発上の一つの豊富類を
+正標数に移す．その後は一つの正標数で Frobenius を反復する．
+通常の冪では横断面の重複度が Euler 標数の計算に入り得るところ，
+Frobenius 引き戻しでは元の曲線の Chern 指標がそのまま拡大される．
+
+\subsection{曲面上の零次元スキーム}
+滑らかな射影曲面 $G$ と零次元閉部分スキーム $P$ に対し，$G$ 上の有効因子 $D$ の
+各整成分の正規化に $\II_P$ を引き戻し，像イデアルの定める因子の次数を
+成分の重複度を込めて加えた数を $b_P(D)$ と書く．
+
+\begin{lemma}\label{lem:plane-length}
+滑らかな曲面上の閉点を台とする長さ $l>0$ の零次元スキームは，
+同じ点を台とする長さ高々 $2l-1$ の零次元完全交差に含まれる．
+ここで係数体は代数閉体とし，完全交差は点の近傍でとる．
+\end{lemma}
+\begin{proof}
+二次元正則局所環 $(R,\mathfrak m)$ でイデアルを $I$ とし，
+$I$ の一般の二元の生成するイデアルを $J$ とする．
+ある $a$ について $I^j=J I^{j-1}$ が $j>a$ で成り立つ．
+実際，$\bigoplus_{j\ge0} I^j/\mathfrak m I^j$ は三次元の Rees 環を
+$\mathfrak m$ で割った次数一生成の環で，次元は二以下である．
+一般の二つの一次式で割ると高次数部分は零になるので，中山の補題を使えばよい．
+従って $J^j\subset I^j\subset J^{j-a}$ であり，$J$ はパラメータ・イデアルである．
+正則列の随伴次数環の公式より
+\[
+         \operatorname{length}(R/J)=
+                   \lim_{j\to\infty}\frac{2}{j^2}\operatorname{length}(R/I^j).
+\]
+
+完備化し，全次数を優先する単項式順序で最小の単項式を先頭項とする．
+$I$ の先頭単項式に現れない指数の組は $l$ 個である．
+これは十分高い極大イデアルの冪で割って行基本変形をすればよい．
+$I$ の先頭指数 $(u,v)$ から $I^j$ の先頭指数 $(ju,jv)$ が得られ，
+これより成分ごとに大きい指数も先頭指数である．
+よって $I^j$ で残る単項式は，もとの $l$ 個の指数を $j$ 倍して各々に
+$\{0,\ldots,j-1\}^2$ を加えた範囲にある．
+しかも成分ごとの順序で極大の残る指数 $(u,v)$ を一つとると，
+$(u+1,v),(u,v+1)$ は $I$ の先頭指数なので，
+$(ju+s,jv+t)$ で $s+t\ge j$ のものも $I^j$ の先頭指数になる．
+従って長さは $lj^2-j(j-1)/2$ 以下であり，極限をとればよい．
+\end{proof}
+
+\begin{lemma}\label{lem:frob-surface}
+複素数体上で非常に一般の $G\in|kH|$ をとり，$P=G\cap Z$ とする．
+$w=z\sqrt U$ とおけば，$G$ 上の任意の有効因子 $D$ で
+\begin{equation}\label{eq:frob-seshadri}
+                    b_P(D)\le w\,xD .
+\end{equation}
+\end{lemma}
+\begin{proof}
+$kH$ は非常に豊富である \cite[第2部，系1.10]{GP}．
+第\ref{sec:universal-genus}節と同様に，Moishezon の定理と整係数 Lefschetz 定理から
+整曲線 $D$ は $jH|_G$ に数値同値となる（$j\ge1$ は整数）．
+$P$ は長さ $kb$ で，少なくとも $k$ 個の点を台にもつ．
+補題\ref{lem:plane-length}により，$P$ を含む長さ高々 $\alpha kb$ の
+零次元局所完全交差 $P'$ がある．生成点で局所完全交差の場合は $P'=P$ とする．
+
+補題\ref{lem:surface-points}の基点の列での計算から
+\[
+ b_P(D)\le b_{P'}(D),\qquad
+ b_{P'}(D)^2\le\alpha kb\left(2p_a(D)+b_{P'}(D)\right).
+\]
+ここで $2p_a(D)=2+kj(j+k)d$，$xD=kjr^2$ なので，
+$v=b_{P'}(D)/(xD)$ とおけば
+\[
+        v^2\le\alpha U\left(1+\frac{k}{j}+\frac{2}{kj^2d}
+                                       +\frac{v}{jr}\right)
+              \le A_0 U+\alpha U v/r .
+\]
+右端との等式の正の根は $w$ である．加法性により一般の $D$ も従う．
+\end{proof}
+
+\subsection{Frobenius による点の分離}
+次の補題は正標数の曲面上で示す．$\II^{[q]}$ はイデアルの各元の $q$ 乗で生成される
+イデアルであり，$q$ は標数の冪とする．
+\begin{lemma}\label{lem:frob-interpolate}
+標数 $p>0$ の代数閉体上の滑らかな連結射影曲面 $G$ に，
+豊富な Cartier 因子 $L$ と正数 $r$ をとり，$x=L/r$，$c_G=x^2$ とする．
+$K_G=kL$ とし，零次元閉部分スキーム $P$ について
+\[
+ \operatorname{length}P=c_G U,\qquad
+ b_P(D)\le w'\,xD\quad(D\text{ は任意の有効因子}),\qquad w'\ge\sqrt{U}>0
+\]
+と仮定する．$t>w'+U/w'$ とすれば，$q=p^e$，$e\gg0$ に対し，
+$nr/q\ge t$ を満たす全ての整数 $n$ で
+\[
+                   H^1(G,\II_P^{[q]}(nL))=0
+\]
+となる．
+\end{lemma}
+\begin{proof}
+消滅しない $q\to\infty$ と $n=n(q)$ があると仮定する．
+$n\to\infty$ なので，Serre 消滅により $nL$ の切断の
+$\II_P^{[q]}$ による商への制限は全射でない．
+
+\proofstep{最小の障害と階数二の束}
+$\II_P^{[q]}$ の定めるスキームの閉部分スキームで全射性が破れるもののうち，
+長さ最小の $Q$ をとる．$A=(n-k)L$ とおくと，完全列
+\begin{equation}\label{eq:frob-serre}
+                0\longrightarrow\OO_G\longrightarrow V
+                    \longrightarrow\II_Q(A)\longrightarrow0
+\end{equation}
+をもち，左の切断の零スキームが $Q$ である階数二のベクトル束 $V$ がある．
+実際，$H^0(Q,nL)$ 上で大域切断の制限を消す非零の線型形式をとる．
+その核は非零の $\OO_Q$ 部分加群を含まない．含めば，その部分加群で割った真の
+部分スキームでも全射性が破れるからである．従ってこの形式は双対加群を生成する．
+これは $\OO_Q$ から双対加群への乗法による写像が単射であり，両者の長さが等しいことによる．
+Serre 双対性と $\II_Q(A)\subset\OO_G(A)$ の完全列により，この形式は
+\[
+ \operatorname{Ext}^2_G(\OO_Q(A),\OO_G)=H^0(Q,nL)^\vee
+\]
+の元として左の拡大の類から来る．局所化しても双対加群を生成するので
+$\mathcal Ext^1_G(V,\OO_G)=0$ となる．$V$ の射影次元は高々一であるから局所自由であり，
+Fitting イデアルをとれば零スキームも分かる．
+
+\proofstep{半分の捻り}
+$F=\lfloor(n-k)/2\rfloor L$ とおく．Frobenius の平坦性により
+$\operatorname{length}Q\le q^2 c_G U$ であり，
+\[
+ \begin{split}
+ \chi(V(-F))
+   &=\chi(\OO_G(-F))+\chi(\OO_G(A-F))-\operatorname{length}Q\\
+   &=A^2/4-\operatorname{length}Q+O(1)>0
+ \end{split}
+\]
+が十分先で成り立つ．実際，$(n-k)r/q\ge t-o(1)$，$t>2\sqrt U$ であり，
+$F-A/2$ は二通りしかない．
+よって $V(-F)$ または $V(F+K_G-A)$ に非零切断がある．
+後者には $V^\vee=V(-A)$ と Serre 双対性を使った．
+切断から得る直線部分層を飽和させると
+\[
+       0\to\OO_G(A-D)\to V\to\II_W(D)\to0,\qquad
+       xD\le xA/2+O(1)
+\]
+を得る．ここで $W$ は零次元または空である．
+\eqref{eq:frob-serre} の切断の $\OO_G(D)$ での像は非零である．
+零ならば切断は $\OO_G(A-D)$ を通り，$x(A-D)>0$ なので因子に沿って消えてしまう．
+従ってこの像で $D$ を有効にとれ，$Q\subset D$ である．特に $D\ne0$ である．
+
+\proofstep{二つの長さの比較}
+第二 Chern 数の比較と局所交点数から
+\[
+          D(A-D)\le\operatorname{length}Q\le
+                     \min\{q^2 c_G U,\ q b_P(D)\}.
+\]
+実際，各点で $\II_P$ の一般元 $f$ をとると，その $q$ 乗は $\II_Q$ に入る．
+$D$ 上で $f^q$ による商の長さは，各枝での $f$ の消滅位数を
+成分の重複度込みで足したものの $q$ 倍である．
+
+$s=(n-k)r/q$，$y=xD/(q c_G)>0$ とおく．
+Hodge 指数定理 $D^2\le (xD)^2/c_G$ を使うと
+\[
+             y\le s/2+O(1/q),\qquad y(s-y)\le U,\qquad s-y\le w'.
+\]
+従って $s$ は有界であり，部分列をとって $s,y$ の極限を $s_0,y_0$ とすれば
+$s_0\ge t$，$a=s_0-y_0\in[s_0/2,w']$ である．
+$a>\sqrt U$ で $a y_0\le U$ だから
+\[
+                  t\le s_0\le a+U/a\le w'+U/w'
+\]
+となり，矛盾する．
+\end{proof}
+
+\subsection{一つの正標数への移行と三次元での計算}
+\begin{proof}[定理\ref{thm:frobenius-genus}の証明]
+補題\ref{lem:frob-surface}の $G,P$ を使う．$L=H|_G$ とし，
+$w=z\sqrt U$，$t>w+U/w$ を固定する．
+$w'>w$ で $w'/r$ が有理数，$t>w'+U/w'$ となるものを選ぶ．
+
+\proofstep{移すのは豊富性}
+$\pi:\widetilde G=\operatorname{Bl}_P G\to G$ で
+$\II_P\OO_{\widetilde G}=\OO_{\widetilde G}(-E)$ と書く．
+$\pi^*(w x)-E$ は nef である．非収縮曲線では \eqref{eq:frob-seshadri} を使い，
+収縮曲線では $-E$ の相対豊富性を使う．従って
+$\pi^*(w'x)-E$ は豊富である．実際，十分大きい $M$ では
+$\pi^*(Mx)-E$ が豊富であり，両者を凸結合すればよい．
+
+$X,H,Z,G,P$ とこの豊富な有理因子の整数倍を，複素数体に含まれる
+有限生成 $\mathbb Z$ 代数上に広げる．底を縮め，正標数の閉点の幾何学的ファイバーを
+一つとる．このとき $X,G$ の滑らかさと幾何学的連結性，$K_X\simeq\OO_X$，
+$H$ の豊富性，$G\sim kH$，$G$ の方程式が $\OO_Z$ 上非零因子であること，
+$Z$ の Hilbert 多項式，$P=G\cap Z$ および上の豊富性を保てる．
+爆発については $\bigoplus_{j\ge0}\II_P^j/\II_P^{j+1}$ が有限型の代数なので，
+一般自由性により底上平坦にできる．従って各 $\OO_G/\II_P^j$ が平坦となり，
+Rees 環と爆発がファイバーへの制限と可換になる．
+以上では有限表示，平坦化と豊富性の開性を使った．
+正標数で Picard 数一を要求していない．このファイバーでも豊富性から
+$b_P(D)\le w'xD$ が全ての有効因子で成立する．
+
+\proofstep{二次コホモロジーの消滅}
+このファイバー上で同じ記号を用いる．$x|_G$ の二乗は $kr$，$\operatorname{length}P=krU$ である．
+標数の冪 $q=p^e$ に対し $n=\lceil tq/r\rceil$ とする．
+$G$ の方程式は $\OO_X/\II_Z^{[q]}$ 上でも非零因子である．
+実際，元の方程式による単射を平坦な Frobenius で引き戻せば，その $q$ 乗による単射となる．
+従って $\II_Z^{[q]}|_G=\II_P^{[q]}$ である．
+補題\ref{lem:frob-interpolate}により $e\gg0$ では全ての $i\ge1$ で
+\[
+      H^1(G,\II_P^{[q]}((n+ik)L))=0 .
+\]
+$G$ への制限完全列と $i\gg0$ での Serre 消滅から
+$H^2(X,\II_Z^{[q]}(nH))=0$ を得る．
+$H^1(X,\OO_X(nH))=0$ でもあるから
+\[
+                 H^1(X,(\OO_X/\II_Z^{[q]})(nH))=0 .
+\]
+
+\proofstep{元の Euler 標数}
+滑らかな $X$ 上で Frobenius 引き戻しは Chern 指標の第 $j$ 成分を $q^j$ 倍する．
+これは有限局所自由分解と分裂原理から従う．
+$\OO_Z$ の階数と第一 Chern 類は零で，$K_X$ は自明である．よって Riemann--Roch より
+\[
+         0\le\chi((\OO_X/\II_Z^{[q]})(nH))
+                    =q^2 n b-q^3\gamma .
+\]
+$q^3$ で割って極限をとれば $\gamma\le tU$ となる．
+$t$ を $w+U/w$ に近づける．ファイバーは $t$ によって異なってよく，
+$b,\gamma,d$ が同じなので \eqref{eq:frobenius-genus} を得る．
+
+最後に $h=\alpha\sqrt{b/d}$，$M=z+1/z$ とすれば
+\[
+            M^2-hM=A_0+2+1/z^2-h/z<A_0+2+1/A_0 .
+\]
+$\gamma>0$ のとき $0<\gamma\sqrt d/b^{3/2}\le M$ なので，
+二次式の凸性から \eqref{eq:frobenius-degree} が従う．
+\end{proof}
+
+\begin{proof}[系\ref{cor:frobenius-genus}の証明]
+$d>1$ とする．関数 $f(a)=a+2+1/a$ の導関数は $a\ge7$ で $48/49$ 以上である．
+$d\ge b$ のとき，$\alpha=2-1/b$ に対し
+\[
+ A_0\le14-\frac{19}{3b},\qquad f(A_0)\le\frac{225}{14}-\frac6b .
+\]
+\eqref{eq:frobenius-degree} を $\gamma^2$ で割り，$\gamma\ge1$ を用いれば
+\eqref{eq:small-b} を得る．また $b\le d$ では $z^2<14+2z$ なので
+$1<z<1+\sqrt{15}$ であり，$(z+1/z)^2<26$ から \eqref{eq:genus-ratio} が従う．
+$\alpha=1$ の場合には
+\[
+            d<b^2+(64/7+1/(3d))b^3
+\]
+である．従って $d>10b^3$ は，$b\ge2$ なら右辺が $10b^3$ より小さいこと，
+$b=1$ なら右辺が $11$ より小さいことから不可能である．
+$d<b$ では \eqref{eq:small-b} は明らかである．$d=1$ に残るのは $b=1$ での
+\eqref{eq:genus-ratio} であり，\eqref{eq:frobenius-genus} で
+$\alpha=1$，$z^2=37/4+z$ を使えば $\gamma<4$ となる．
+\end{proof}

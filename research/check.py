@@ -311,4 +311,35 @@ for total in range(1,15):
 assert F(1,18)+F(2,81) < F(1,6)
 assert 2*(1+F(C,A))+1 <= 4
 
+# The surface obstruction and normalized length calculation in Section 15.
+# In I^j the j by j rectangle over a maximal standard monomial loses at
+# least j(j-1)/2 monomials in addition to all rectangles outside the staircase.
+for j2 in range(1,36):
+    assert sum(s2+t2 >= j2 for s2 in range(j2) for t2 in range(j2)) == j2*(j2-1)//2
+k2,r2,u2,j2,v2,w2,q2,y2,s2 = symbols("k2 r2 u2 j2 v2 w2 q2 y2 s2")
+Ddeg = k2*j2*r2**2
+p2 = 2+k2*j2*(j2+k2)*r2**3
+assert simplify(k2*r2*u2*(p2+v2*Ddeg)/Ddeg**2
+                - u2*(1+k2/j2+2/(k2*j2**2*r2**3)+v2/(j2*r2))) == 0
+deg2 = q2*k2*r2*y2
+assert simplify((deg2*q2*s2-deg2**2/(k2*r2))/(q2**2*k2*r2)-y2*(s2-y2)) == 0
+assert simplify((w2+1/w2)**2-s2*(w2+1/w2)
+                - (w2**2-s2*w2+2+1/w2**2-s2/w2)) == 0
+assert F(48,49)*F(19,3) >= 6
+assert F(14)+2+F(1,14) == F(225,14)
+assert 1+F(64,7)+F(1,30) < 11 and F(1,2)+F(64,7)+F(1,30) < 10
+def square_bound(z2):
+    return (z2+1/z2)**2
+assert F(97,25)**2 > 15 and square_bound(F(122,25)) < 26
+assert F(18,5)**2 > F(37,4)+F(18,5) and square_bound(F(18,5)) < 16
+# Check the Frobenius RR scaling on complete intersections using the Koszul sum.
+for ell2 in (1,2,3,7):
+    for m2 in (1,2,4,8):
+        for q3 in (2,3,5,9):
+            def line_chi(l2):
+                return d0*R(1,6)*l2**3+c0*R(1,12)*l2
+            chi2 = (line_chi(a0)-line_chi(a0-ell2*q3)-line_chi(a0-m2*q3)
+                    +line_chi(a0-(ell2+m2)*q3))
+            assert expand(chi2-d0*ell2*m2*q3**2*(a0-R(q3*(ell2+m2),2))) == 0
+
 print("Auxiliary equalities and finite checks passed.")
