@@ -29,7 +29,7 @@
 \widowpenalty=6000
 \title{Picard 数一の Calabi--Yau 三次元多様体上の\\曲線の正規化次数と算術種数}
 \author{}
-\date{2026年12月31日\quad v5.2}
+\date{2026年12月31日\quad v5.4}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -47,6 +47,10 @@ $O((b/d^{1/3})^{3/2}+b^2/d)$ で上から抑える．
 また判別式の小さい半安定ベクトル束について，一般曲面上の全ての曲線への制限と
 第三 Chern 数を評価する．第一 Chern 類が数値的に零で正規化した第二 Chern 数が
 十分小さければ，固定した階数で三次元多様体上の全ての曲線への制限も扱う．
+一般の滑らかな射影曲面では，捩れなし層の整曲線の正規化への制限について，
+傾きのずれを判別式と特異点の重複度から評価する．
+これを用いて，任意の階数の傾き半安定な捩れなし層の第三 Chern 指標に対し，
+曲線の種数と同じ二つの冪をもつ一様な上界を得る．
 
 \end{abstract}
 
@@ -152,6 +156,29 @@ $p_a(Z)-1\ll m_0^2 U^3$ である．従って $x c_2(X)\le10^{-12}$ では，
 例えば $B/r$ が有界なら，第\ref{sec:weighted-genus}節の整数係数の二次式は
 絶対値が $Q$ の定数倍以下であり，この定数は $B/r$ の上界のみによる．
 
+第\ref{sec:weighted-restriction}節では一般の滑らかな射影曲面上の
+捩れなし層を整曲線の正規化に引き戻す．特異点の爆発の後，旗の各段に
+異なる厚みを与えて基本変換を行う．特に $X$ 上の半安定な捩れなし層 $V$ で
+$c_1(V)\equiv0$，$Hc_2(V)\le d$ ならば，非常に一般の $G\in|8H|$ 上の
+任意の整曲線 $B$ の正規化への制限を捩れで割った束について
+\[
+              \left(\sum_i\mu_i^2\right)^{1/2}\le
+                          \tfrac{13}2\sqrt{x c_2(V)}\,xB
+\]
+となる．ここで $\mu_i$ は重複度を含む Harder--Narasimhan 傾きである．
+
+\proofstep{定理\ref{thm:rank-free}，系\ref{cor:rank-free}}
+$V$ を傾き半安定な捩れなし層，$c_1(V)\equiv\rk(V)\lambda H$ とし，
+$z_i=[e^{-\lambda H}\ch V]_i$，$K=-xz_2$ とする．このとき
+\[
+                \int_X z_3\le \tfrac{13}2 K^{3/2}+2 K^2/r .
+\]
+反射的なら左辺に絶対値を付けられる．
+階数や傾きの分母に依存しない．$K\le r^2$ の場合には第二項は不要となる．
+特に $c=Hc_2(X)$ とすると，$b_3\ne4$ のとき
+$d\le\max\{1,c,144c^3/(4-b_3)^2\}$ を得る．
+$c$ を $b_3$ から評価する問題は残る．
+
 \proofstep{先行研究との関係}
 Z.~Liu \cite[定理1.4]{ZL} および Di Gennaro--Rapagnetta--Sabatino \cite{DRS,DRS2} は，
 射影三次元多様体上の高次数の曲線に対する Castelnuovo 型評価を研究している．
@@ -164,7 +191,7 @@ $mH$ が非常に豊富なら $b^2/(2d)+b/2$ に $m^{8/3}d$ の明示的な定�
 鍵は最小反例の構造層の切断数を一に限り，含む因子の素成分を交わりの次数の比で選ぶことである．
 Frobenius を使う点は \cite[\S1.3，\S4]{LLPZ} と共通する．
 同論文では標数を大きくし，傾斜安定性のもとで Frobenius 引き戻しの傾きを評価する．
-本稿で扱うのは曲線のイデアルであり，一つの正標数で一般曲面に切ったイデアルの
+第\ref{sec:frobenius-genus}節で扱うのは曲線のイデアルであり，一つの正標数で一般曲面に切ったイデアルの
 Frobenius 冪に関する消滅を証明する．
 Musta\c{t}\u{a}--Schwede \cite[\S2，命題2.12]{MS} は滑らかな点の被約な有限集合で
 Frobenius によるジェット分離と通常の Seshadri 定数を比較した．
@@ -180,9 +207,17 @@ Xu \cite[第7，8節]{Xu} は対称微分の行列式の高重複度集合を作
 対称微分の行列式を使わずに多点での評価を行う．
 第\ref{sec:small-discriminant}節では，同じグラフ上の消滅を一般の半安定束に使うため，
 対称冪の大域切断のうち独立なものの割合と重みの一次絶対モーメントを比較する．
-ここでの Chern 数の主張は，傾き半安定な局所自由層と小さい判別式を対象とする．
+同節の Chern 数の主張は傾き半安定な局所自由層と小さい判別式を対象とする．
+第\ref{sec:frobenius-chern}節では，捩れなし層の射影化上で豊富性を正標数に移し，
+非分裂拡大の最後の商を調べることで局所自由性と判別式の制約を外す．
 Li--Liu--Perry--Zhao \cite[定理1.1]{LLPZ} の傾斜安定性（tilt stability）に対する
 三次元多様体と偏極に依存する定数をもつ不等式とは，仮定と一様性が異なる．
+Langer \cite[定理3.1]{La04} は一般の切断への制限の傾きの二乗偏差を抑え，
+同論文の定理5.2は正規な因子への制限の安定性を基本変換で調べる．
+第\ref{sec:weighted-restriction}節では曲面上の任意の特異曲線を許し，
+正規化の上で指定した旗を Frobenius により曲線の厚みに引き戻す．
+これは一般の切断に曲線を動かせない場合にも使え，
+層が局所自由でない点での補正も含む．
 Xu の論文で対象とする版は \arx{2611.30618v3} である．\ref{sec:det}で必要な対称微分の構成を階数一に限って証明し，点付き曲線の族と全単項式の重みを使って係数を改める．
 二重構造を余法束の直線商から作る Ferrand の構成，および一般点で局所平面的な多重構造の濾過と四重までの局所形には，B\u{a}nic\u{a}--Forster \cite[\S\S1--4]{BF} がある．
 局所平面的な多重構造の大域的な延長は Drézet \cite{Dre} が扱う．
@@ -1136,6 +1171,8 @@ $h=4$，$Z\ne R$ なら $\II_{R/Z}$ は $B$ 上階数一の捩れなし層であ
 \input{sections/normalized-schemes}
 \input{sections/frobenius-genus}
 \input{sections/one-layer}
+\input{sections/weighted-restriction}
+\input{sections/frobenius-chern}
 
 \appendix
 \section{階数一における対称微分の行列式の構成}\label{sec:det}
@@ -1293,6 +1330,9 @@ V.~Di Gennaro, A.~Rapagnetta and P.~Sabatino,
 \bibitem{DRS2}
 V.~Di Gennaro, A.~Rapagnetta and P.~Sabatino,
 \emph{The genus of a curve on Calabi--Yau threefolds}, \arx{2610.25065v3}.
+\bibitem{La04} A.~Langer, \emph{Semistable sheaves in positive characteristic},
+Ann. of Math. \textbf{159} (2004), 251--276,
+\href{https://doi.org/10.4007/annals.2004.159.251}{doi:10.4007/annals.2004.159.251}.
 \bibitem{LLPZ} C.~Li, Z.~Liu, A.~Perry and X.~Zhao,
 \emph{Generalized Bogomolov--Gieseker inequalities via Frobenius}, \arx{2610.18595v1}.
 \bibitem{Langer} A.~Langer, \emph{Intersection theory and Chern classes on normal varieties}, \arx{2210.08766v4}.

@@ -402,4 +402,50 @@ for d3 in (1,5,14,1024,2048,65537):
             for val3 in (-4,0,2*n3//3):
                 assert (2*n3*b3-val3+n3)//(2*n3) == b3
 
+# Weighted elementary transforms. Compare the successive changes to the
+# formula with signed orders, including an initial negative twist.
+t4,m4,h4,c4,l4,a4,b4,k4 = symbols("t4 m4 h4 c4 l4 a4 b4 k4")
+def modification_cost(order4):
+    return -order4*a4+R(1,2)*order4**2*t4
+for low4 in range(-5,6):
+    for high4 in range(low4,7):
+        incremental4 = modification_cost(low4)
+        incremental4 -= sum(a4-(j+R(1,2))*t4 for j in range(low4,high4))
+        assert expand(incremental4-modification_cost(high4)) == 0
+# Subtract the RR estimate, isolating the contribution of each weight.
+delta4 = m4**2*l4-c4-t4
+upper4 = (b4-m4*h4)**2*l4/2
+lower4 = -m4*l4*h4*a4+h4**2*delta4/2
+assert expand(upper4-lower4-(b4**2*l4/2
+              -m4*l4*h4*(b4-a4)+(c4+t4)*h4**2/2)) == 0
+# Majorization after subtracting ordered vanishing orders.
+for beta4 in product(range(-2,3),repeat=3):
+    if list(beta4) != sorted(beta4,reverse=True):
+        continue
+    for hh4 in ((-2,0,2),(-2,-2,-2),(0,0,0),(0,1,3)):
+        max4 = tuple(b-h for b,h in zip(beta4,hh4))
+        for i4,j4 in product(range(6),repeat=2):
+            test4 = (max4[0]-i4,max4[1]+i4-j4,max4[2]+j4)
+            if test4[0] >= test4[1] >= test4[2]:
+                assert sum(x*x for x in test4) <= sum(x*x for x in max4)
+# The squared coefficient in the restriction estimate.
+assert 2*8**2 < 12**2
+assert 37*F(65,64) < (F(13,2)-F(3,16))**2
+# The last quotient in Section 18, including errors in the upper tail.
+v4,s4,D4 = symbols("v4 s4 D4")
+assert expand(2*(s4**2-2*D4-a4**2)-(s4+a4)**2
+              -((s4-a4)**2-4*(D4+a4**2))) == 0
+assert expand(s4**2-2*D4-(v4**2+(s4+a4-v4)**2+a4**2)
+              -2*((v4-a4)*(s4-v4)-D4-a4**2)) == 0
+def ratio4(w4):
+    return 4*w4+2+1/(4*w4)
+assert ratio4(F(37,4))*F(17,16) < F(13,2)**2
+assert ratio4(F(37,4))*F(65,64) < (F(13,2)-F(1,8))**2
+assert ratio4(F(43,6))*F(37,36) < (6-F(1,6))**2
+assert F(11,8) < 2 and F(41,4) < 2*F(13,2)
+assert 2**3 < 4**2 and F(17,4) < 4*F(11,2)
+# Leading coefficient of the section count on a fixed flag.
+for n4 in range(0,90):
+    assert sum((i4+1)*(n4-i4) for i4 in range(n4+1)) == comb(n4+2,3)
+
 print("Auxiliary equalities and finite checks passed.")

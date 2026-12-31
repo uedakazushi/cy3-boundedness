@@ -1,0 +1,328 @@
+% !TeX root = ../cy3-boundedness.tex
+\section{曲面上の捩れなし層と特異曲線への制限}\label{sec:weighted-restriction}
+
+この節では一般の滑らかな複素射影曲面 $G$ で，任意の整曲線の正規化への制限を調べる．
+傾きの差を評価するために，Frobenius 引き戻しの中で曲線に沿う消滅位数を
+旗の各段ごとに独立に指定する．特に，階数によらない評価を得る．
+
+\subsection{曲線上の旗と重み}
+$L$ は $G$ 上の豊富な Cartier 因子，$W$ は階数 $R$ の捩れなし層，
+$C=c_1(W)/R$ とし，
+\[
+      \mu_L(U)=\frac{L c_1(U)}{L^2\rk U},\qquad
+      \ch_i^C(U)=[e^{-C}\ch(U)]_i
+\]
+と書く．曲面では $\ch_2$ とその次数を区別しない．以下，Harder--Narasimhan
+傾きは階数による重複を込め，広義単調減少に並べる．
+$W$ のそれから $\mu_L(W)$ を引いたものを $\beta_1,\ldots,\beta_R$ とし，
+\begin{equation}\label{eq:wr-energy}
+    P=\frac12\sum_i\beta_i^2-\frac{\ch_2^C(W)}{L^2}
+     =\frac12\sum_i\beta_i^2+
+          \frac{c_1(W)^2/(2R)-\ch_2(W)}{L^2}
+\end{equation}
+とおく．$P\ge0$ は各半安定商への Bogomolov 不等式と Hodge 指数定理による．
+
+整曲線 $B\subset G$ の正規化を $f:\Sigma\to G$ とし，
+$f^*W$ を捩れで割った束の通常の Harder--Narasimhan 傾き $\mu_i$ に対し
+\[
+     a_i=\frac{\mu_i-CB}{LB},\qquad m=\frac{LB}{L^2}
+\]
+とする．曲線が滑らかになるまで特異点の爆発を繰り返し，各中心での
+狭義変換の重複度を $r_j\ge2$ とおく．
+\begin{equation}\label{eq:wr-curve}
+      w_B=\frac{m^2 L^2-B^2+\sum_j r_j^2}{2m^2 L^2}\ge0 .
+\end{equation}
+$W$ が局所自由でない点での追加の爆発はこの和に含めない．
+
+\begin{theorem}\label{thm:weighted-restriction}
+実数 $h_i$ は $h_1\le\cdots\le h_R$，$h_R-h_1\le1$，$\sum_i h_i^2\le1$
+を満たし，$\mu_i$ が等しい添字では同じ値をとるとする．このとき
+\begin{equation}\label{eq:weighted-restriction}
+          m\sum_i h_i(\beta_i-a_i)\ \le\ P+m^2 w_B\sum_i h_i^2 .
+\end{equation}
+$W$ が $B$ に沿って局所自由なら，$\sum_i h_i^2\le1$ は不要である．
+\end{theorem}
+
+例えば $W$ が半安定で，$B$ が滑らかかつ $B\equiv mL$，$W$ は $B$ に沿い
+局所自由なら，正の偏差の総和も負の偏差の絶対値の総和も $P/m$ 以下となる．
+ここでは $w_B=0$ であり，負の偏差にだけ重み一を与えればよい．
+特異曲線でも，重みを連続的に変えることで次の評価が得られる．
+
+\begin{corollary}\label{cor:wr-slopes}
+$0<y\le m$ とする．このとき
+\begin{equation}\label{eq:wr-nef}
+               a_R\ge\beta_R-P/y-w_B y .
+\end{equation}
+$0<y\le m/\sqrt2$ なら，さらに
+\begin{equation}\label{eq:wr-norm}
+           \left(\sum a_i^2\right)^{1/2}
+                \le\left(\sum\beta_i^2\right)^{1/2}+P/y+w_B y .
+\end{equation}
+\end{corollary}
+\begin{proof}
+最小傾きの重複度を $l$ とし，その $l$ 個に $y/(m\sqrt l)$，
+それ以外に零を与えると，右辺の $P/y+w_B y$ を $\sqrt l$ で割ることもできる．
+第二式では $\|a\|_2\ne0$ として $h_i=-ya_i/(m\|a\|_2)$ とする．
+$a_1-a_R\le\sqrt2\,\|a\|_2$ と Cauchy--Schwarz の不等式を使えばよい．
+\end{proof}
+
+\subsection{標数によらず使う二次の上界}
+次に，正標数での議論の準備をする．$\pi:Y\to G$ は点の爆発の合成
+（恒等射を許す），$N=\pi^*L$ とする．この段落では標数を問わない．
+$N$ による傾きは $L$ と同じ規約で計算する．$N$ が nef で十分である．
+実際，固定した捩れなし層は十分正の直線束の直和に埋め込めるので，
+部分層の傾きは上に有界で，しかも離散的である．
+最大傾きで最大階数の飽和部分層を順にとれば Harder--Narasimhan 濾過を得る．
+
+\begin{lemma}\label{lem:wr-rr}
+$Y,N$ と有理因子 $C'$ を固定し，$U$ は $Y$ 上の捩れなし層で階数は $R'$ 以下とする．
+$U$ の $N$ による傾きから $q C'N/N^2$ を引いたものを $b_i$ とすれば，
+全ての整数 $q$ に対して
+\begin{equation}\label{eq:wr-rr}
+      \frac{\ch_2^{qC'}(U)}{N^2}
+                       \le \frac12\sum_i b_i^2+O_{Y,N,C',R'}(1) .
+\end{equation}
+誤差は $U,q$ によらない．
+\end{lemma}
+\begin{proof}
+加法性により半安定な商について示せばよい．
+まず，最大傾きが有界なとき切断数が有界であることを確認する．
+切断の像 $J$ が階数 $s>0$ ならば，$s$ 本の一般点で独立な切断のうちの
+$s-1$ 本との外積を全通りとることで $J\hookrightarrow(\det J)^{\oplus s}$ を得る．
+$(\det J)N$ は上に有界である．$|aN|$ の滑らかな整曲線を一つ固定して
+その曲線に沿う消滅で濾過すると，負次数になれば切断はなく，
+それまでの各段も曲線上で次数に一を足した数で抑えられる．
+ここで $a$ は $aL$ が非常に豊富になるよう選べばよい．
+半安定で平均傾きの絶対値が有界なら，双対の半安定性と Serre 双対性で
+$h^2$ も有界となり，従って $\chi$ は上に有界である．
+
+半安定商を再び $U$ とし，$b=\mu_N(U)-q C'N/N^2$ とする．
+Riemann--Roch の多項式を有理捻り
+\[
+               T=K_Y/2-qC'-bN
+\]
+で評価する．固定した有限個の整因子の係数ごとに切り上げと切り捨てを行い，
+$T$ をその凸結合として書ける．各整捻り後の傾きは絶対値が有界である．
+また $\chi(U(T))$ とこれらの Euler 標数の同じ凸結合との差は
+二次項だけから来て有界である．従って
+\[
+ \chi(U(T))=\ch_2^{qC'}(U)-\tfrac12\rk(U)b^2N^2
+                   +\rk(U)\bigl(\chi(\OO_Y)-K_Y^2/8\bigr)
+\]
+が上に有界となる．この操作によって，$c_1(U)$ の $N$ に垂直な成分の有界性を
+仮定する必要もなくなる．
+\end{proof}
+
+\subsection{固定した曲線の傾きの利用}
+標数 $p>0$ で絶対 Frobenius の $e$ 回の反復による引き戻しを
+$F^{q*}$ と書く（$q=p^e$）．次は Langer \cite[系2.5の証明]{La04} の
+曲線上の議論である．
+\begin{lemma}\label{lem:wr-frob-curve}
+滑らかな射影曲線 $A$ 上の階数 $s$ のベクトル束 $M$ について
+\[
+      q^{-1}\mu_{\max}(F^{q*}M)
+             \le\mu_{\max}(M)+\frac{(s-1)(2g(A)-2)_+}{p-1}.
+\]
+\end{lemma}
+\begin{proof}
+一回の引き戻しで，隣り合う異なる傾きの差が $(2g(A)-2)_+$ を超える最初の段で切る．
+その段までの部分束は標準接続で保たれる．実際，商に $\Omega_A^1$ を掛けた束への
+第二基本形式は傾きにより零となる．この部分束は下の部分束の引き戻しである．
+一般点では枠を下からとると，部分空間の行簡約形の係数の微分が全て零となり，
+それらは関数体の $p$ 乗に属する．飽和によって曲線全体で主張が従う．
+従ってその平均は $p\mu_{\max}(M)$ 以下で，最初の傾きとの差は
+$(s-1)(2g(A)-2)_+$ 以下である．該当する段がないときは全体の平均を使う．
+この評価を反復して得る等比数列を足せばよい．
+\end{proof}
+
+標数零に戻り，$G$ の有限個の点での爆発で得た $Y$ 上に，
+それらの点の外で $W$ と一致する捩れなし層 $W'$ をとる．
+$c_1(W')N=c_1(W)L$ である．
+十分大きい $a$ に対し滑らかな $A\in|aL|$ を，爆発の像と各層の特異点を避け，
+$W$ の Harder--Narasimhan 商が全て半安定に制限されるように選ぶ．
+これには Mehta--Ramanathan の定理 \cite{MR} を用いる．
+$A$ とその引き戻しを同一視する．
+
+この曲面，曲線，層，曲線上の濾過を有限生成 $\Z$ 代数上に広げる．
+底を縮めて，各幾何学的ファイバー上で曲線上の商の半安定性を保てる．
+実際，固定した束を一様に十分正の直線束の直和に埋めれば，
+不安定化する部分束の次数には上下界があり，有限個の相対 Quot スキームの固有性を使える．
+以下，このような正標数のファイバーで
+$F^{q*}W'$ の $N$ による Harder--Narasimhan 傾きを $q$ で割り，
+$\mu_L(W)$ を引いたものを $\eta_i$ とする．このとき
+\begin{equation}\label{eq:wr-polygon}
+  \sum_{i\le j}\eta_i\le\sum_{i\le j}\beta_i+O(1/p)\quad(1\le j\le R),
+                   \qquad \sum_i\eta_i=\sum_i\beta_i=0 .
+\end{equation}
+実際，飽和部分層は $A$ に単射のまま制限される．商が捩れなしだからである．
+$A$ 上で上記の旗の各商の Frobenius 引き戻しに補題\ref{lem:wr-frob-curve}を適用し，
+部分束をこの旗で切ると，階数 $j$ に対する上界は
+大きい方から $j$ 項の和に誤差を加えたものとなる．
+曲線と曲面の傾きの間の係数は $aL^2$ である．
+折れ点以外は右辺の折れ線の凹性を使う．
+誤差定数は $e$ と標数によらない．$W'$ に局所自由性を仮定するのは $A$ の近傍だけでよい．
+
+\subsection{層の特異点と曲線の特異点}
+\begin{proof}[定理\ref{thm:weighted-restriction}の証明]
+まず標数零で $\pi:Y\to G$ を，$B$ の狭義変換 $T$ が滑らかで，
+\[
+       W'=\operatorname{im}\bigl(\pi^*W\to\pi^*W^{\vee\vee}\bigr)
+\]
+が局所自由となるように選ぶ．先に $B$ の特異点を爆発し，次いで極大小行列式の
+定めるイデアルの引き戻しを可逆にする．後者では，各段で固定因子を除いた後の
+基点だけを爆発する．実際，最初に十分正に捻り，このイデアルを生成する線形系をとると，
+固定因子を除いた系の自己交点数は非負で，基点を爆発するたびに少なくとも一減る．
+イデアルが可逆なら，局所でこれを生成する一つの小行列式をとり，
+Cramer の公式を使えば対応する $R$ 列で $W'$ が自由に生成される．
+$W'|_T$ は $f^*W$ を捩れで割った束である．
+
+\proofstep{追加の爆発の費用}
+例外曲線の各段からの全引き戻しを $E_j$ とし，
+$\det W'=\pi^*\det W(-\sum_j e_j E_j)$ と書く．
+$e_j$ は固定因子を除いた小行列式のイデアルの中心での位数で非負である．
+$T$ が滑らかになった後にその上で行う爆発の数を $M$ とすると，
+それらの中心で $e_j\ge1$ なので
+\[
+       M\le\sum_j e_j,\qquad T^2=B^2-\sum_{r_j\ge2}r_j^2-M .
+\]
+$Q=\pi^*W^{\vee\vee}/W'$ について $c_1(Q)=\sum e_j E_j$，
+$K_Y=\pi^*K_G+\sum E_j$，$E_i E_j=-\delta_{ij}$ である．
+$R^1\pi_* W'=0$ である．実際，局所的に $W'$ は自明束の商で，
+$R^1\pi_*\OO_Y=0$，ファイバーの次元は一以下だからである．
+従って $\pi_*Q$ は $W^{\vee\vee}/W$ の商であり，
+$\chi(Q)\le\operatorname{length}(W^{\vee\vee}/W)$．よって
+\[
+   \ch_2(Q)=\chi(Q)+K_Y c_1(Q)/2
+                \le\operatorname{length}(W^{\vee\vee}/W)-M/2 .
+\]
+$C'=\pi^*C$ として
+\begin{equation}\label{eq:wr-sing}
+                   \ch_2^{C'}(W')\ge\ch_2^C(W)+M/2 .
+\end{equation}
+$W$ が $B$ に沿って局所自由なら $M=0$ である．
+
+\proofstep{曲線の厚みへの旗の引き戻し}
+\eqref{eq:wr-polygon} のためのデータに，爆発，$T$，$W'$ と
+$W'|_T$ の Harder--Narasimhan 旗を加えて正標数に移す．
+交点数，旗の商の階数と次数，局所自由性も保つ．
+$T$ 上でこの旗が半安定商をもつことは正標数では不要である．
+標数 $p$ を固定して $q=p^e$ とし，整数 $s_i=\lfloor qh_i\rfloor$ をとる．
+すると $0\le s_i-s_1\le q$ である．$qT$ から $Y$ への $q$ 乗写像は
+$T$ を経由するから，$F^{q*}W'|_{qT}$ には $T$ 上の旗の引き戻しがある．
+$F^{q*}W'(-s_1 T)$ の中で，この旗の第 $i$ 座標に
+さらに $s_i-s_1$ 以上の消滅位数を課した層を $J$ とする．
+すなわち $T$ 上で旗に適合する局所枠を近傍に延ばし，その Frobenius 引き戻しの
+第 $i$ 要素に局所方程式の $s_i$ 乗を掛けて生成する．
+負の $s_i$ には極を許す．枠変換で遅い段へ移す成分は法 $qT$ で零であるから
+この定義は枠によらない．
+
+\proofstep{第二 Chern 指標}
+この構成から
+\begin{equation}\label{eq:wr-j}
+ \ch_2^{qC'}(J)= q^2\ch_2^{C'}(W')-
+                  q(LB)\sum_i s_i a_i+\frac{T^2}2\sum_i s_i^2 .
+\end{equation}
+実際，最初の一様な捻り後，整数 $j=s_1,\ldots,s_R-1$ の順に $s_i>j$ の
+各項の位数を一ずつ増す．その段で除く層は $T$ 上の旗の対応する末尾の商の
+Frobenius 引き戻しに $-jT$ を掛けたものになる．
+曲面への押し出しの $\ch_2^{qC'}$ は各添字当たり
+$q(\mu_i-CB)-(j+1/2)T^2$ であり，総和をとると \eqref{eq:wr-j} となる．
+
+\proofstep{傾きの折れ線}
+$J$ の $N$ に関する傾きを $q$ で割り，$\mu_L(W)$ を引いたものを $\nu_i$ とする．
+\[
+      \sum_{i\le j}\nu_i
+        \le \sum_{i\le j}\left(\eta_i-m\,s_i/q\right)
+        \le \sum_{i\le j}\left(\beta_i-m\,s_i/q\right)+O(1/p).
+\]
+実際，階数 $j$ の部分層の行列式を $\bigwedge^j F^{q*}W'$ の中で見ると，
+$T$ の一般点での位数は小さい方から $j$ 個の $s_i$ の和以上となる．
+他の素因子では極がない．従って $F^{q*}W'$ の中での飽和との次数差により
+第一の不等式が従う．$J$ の濾過の折れ点以外は再び凹性を使う．
+$j=R$ では誤差なしに等号である．全ての $\nu_i$ は両端の評価から有界である．
+二つの列の差にその和を掛けて部分和をとると
+\[
+               \sum_i\nu_i^2\le\sum_i(\beta_i-ms_i/q)^2+O(1/p)
+\]
+となる．ここでは $\nu_i+\beta_i-ms_i/q$ が広義単調減少であることを使った．
+
+\proofstep{二つの極限}
+補題\ref{lem:wr-rr}を $J$ に使い，\eqref{eq:wr-sing} と \eqref{eq:wr-j} を代入する．
+まずこの標数で $e\to\infty$ とすれば
+\[
+ \frac{\ch_2^C(W)+M/2}{L^2}-m\sum h_i a_i+\frac{T^2}{2L^2}\sum h_i^2
+      \le \frac12\sum(\beta_i-mh_i)^2+O(1/p) .
+\]
+補題\ref{lem:wr-rr}の定数に標数についての一様性は要らない．
+底を縮めた後にも任意に大きな標数の幾何学的ファイバーがあるので，次に $p\to\infty$
+とする．整理すると
+\[
+  m\sum h_i(\beta_i-a_i)
+       \le P+m^2 w_B\sum h_i^2+\frac{M}{2L^2}\left(\sum h_i^2-1\right).
+\]
+最後の項は非正であり，これで定理が従う．
+\end{proof}
+
+\subsection{三次元多様体の一般切断への応用}
+第\ref{sec:small-discriminant}節の三次元多様体の記号に戻る．
+今度は $V$ を $X$ 上の傾き半安定な捩れなし層とし，局所自由性を要求しない．
+$u=u_V$ とする．$k\ge8$，または $d>1$ かつ $k\ge6$ とし，
+非常に一般の $G\in|kH|$，$L=H|_G$，$W=V|_G$ をとる．
+$kH$ の非常豊富性と $\Pic G$ の捩れを除いた生成元が $L$ であることは
+補題\ref{lem:frob-surface}と同じである．
+$W$ は捩れなしであり，$\mu_L(W)=\lambda$ である．
+
+\begin{proposition}\label{prop:wr-threefold}
+\[
+       \sigma=u^2/k,\qquad A_1=u^2+\sigma^2,\qquad
+                         w=1+k+\frac{2}{kd}
+\]
+とおく．上記の $W$ と $G$ 上の全ての整曲線 $B$ について
+\begin{equation}\label{eq:wr-beta}
+     \sum_i(\beta_i)_+=\sum_i(-\beta_i)_+\le\sigma,\qquad
+                     P\le A_1,\qquad w_B\le w .
+\end{equation}
+従って，$0<y\le1$ とすれば，$\PP_G(W)$ 上で普遍商の第一 Chern 類 $\xi$ は
+\begin{equation}\label{eq:wr-taut}
+         \xi+\left(-\lambda+\sigma+A_1/y+w y\right)L
+                                      \quad\text{が nef}
+\end{equation}
+となる．$u\le1$，$k=8$ ならば，正規化への制限を捩れで割った束について
+\begin{equation}\label{eq:wr-six}
+            \left(\sum_i(\mu_i-\lambda HB)^2\right)^{1/2}
+                             \le \frac{13}2\sqrt{K_V}\,xB .
+\end{equation}
+\end{proposition}
+\begin{proof}
+$W$ の傾きが $\lambda$ より小さい部分からなる末尾の商を $Q$，階数を $l$ とする．
+$Q=0$ ならば $\beta_i=0$ である．それ以外では補題\ref{lem:restriction-discriminant}の
+基本変換を用いる．$J=\ker(V\to Q)$ では $V(-kH)\subset J\subset V$ であり，
+$J$ の傾きを $\lambda-\alpha_i$ とすれば $0\le\alpha_i\le k$，
+$\sum\alpha_i=lk$ である．従って
+\[
+    -u^2+\frac{lk^2}2+k\sum(-\beta_i)_+
+       =\frac{H\ch_2^{\lambda H}(J)}d\le\frac12\sum\alpha_i^2
+       \le\frac{lk^2}2 .
+\]
+第一式は $G$ からの押し出し，最初の不等式は各半安定商への Bogomolov 不等式による．
+$\sum\beta_i^2\le2\sigma^2$ と $-\ch_2^C(W)=u^2 L^2$ から $P\le A_1$ を得る．
+さらに $B\equiv mL$ で $m\ge1$ は整数である．算術種数の変化より
+\[
+      \sum r_j^2\le2\sum r_j(r_j-1)
+                     \le4p_a(B)=4+2m(m+k)L^2
+\]
+だから，$w_B\le1+k/m+2/(m^2kd)\le w$ である．
+
+系\ref{cor:wr-slopes}を用いれば，任意の $B$ で $a_R\ge-\sigma-A_1/y-wy$ を得る．
+$\PP_G(W)=\operatorname{Proj}_G(\operatorname{Sym}W)$ のファイバー上で $\xi$ は豊富である．
+他の曲線の正規化では，上記の束の有限被覆への引き戻しから直線商が得られる．
+標数零での有限被覆による半安定性の保存から \eqref{eq:wr-taut} が従う．
+最後の主張では $w\le37/4$，$\sigma=u^2/8$ とし，
+$y=\sqrt{A_1/w}\le1/\sqrt2$ を使う．$u>0$ の場合
+\[
+             \|a\|_2\le\sqrt2\,\sigma+2\sqrt{w A_1}
+               \le \left(\frac{\sqrt2}{8}+\sqrt{37\cdot65/64}\right)u
+               <\frac{13}2 u .
+\]
+$u=0$ の場合は $y\downarrow0$ とすればよい．
+\end{proof}

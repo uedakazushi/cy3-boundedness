@@ -1,0 +1,249 @@
+% !TeX root = ../cy3-boundedness.tex
+\section{階数によらない第三 Chern 指標の上界}\label{sec:frobenius-chern}
+
+第\ref{sec:frobenius-genus}節の消滅を一般の階数に拡張する．
+$V$ は $X$ 上の傾き半安定な捩れなし層，階数は $R$ とする．
+第\ref{sec:small-discriminant}節と同じく $c_1(V)\equiv R\lambda H$，
+$z_i=\ch_i^{\lambda H}(V)$，
+\[
+             K=-xz_2,\qquad u=\sqrt K/r,\qquad
+             J=\int_X z_3
+\]
+とおく．$K\ge0$ である．
+
+\begin{theorem}\label{thm:rank-free}
+$R$，$\lambda$ の分母，$K$ に制限を課さずに
+\begin{equation}\label{eq:rank-free}
+               J\le \frac{13}{2}K^{3/2}+2 K^2/r .
+\end{equation}
+$u\le1$ ならば $J\le(13/2)K^{3/2}$，さらに $d>1$ ならば $J\le6K^{3/2}$
+とできる．$u\to\infty$ での上界は $K^2/r+O(d u^{10/3})$ である．
+
+$V$ が反射的なら，これらの上界を $M$ として
+\begin{equation}\label{eq:rank-free-dual}
+   \operatorname{length}\mathcal Ext^1_X(V,\OO_X)-M\le J\le M
+\end{equation}
+となる．特に $|J|\le M$ である．
+\end{theorem}
+
+$V=\II_Z$ なら $J=p_a(Z)-1$，$K=xZ$ である．従って
+\eqref{eq:rank-free} は定理\ref{thm:frobenius-genus}と同じ二つの冪を含む．
+一般の捩れなし層では零次元の商をとってその核に移ると $K$ を変えずに
+$J$ を小さくできるので，下界に関する条件は必要である．
+
+\begin{corollary}\label{cor:rank-free}
+$c_1(V)\equiv0$，$c_V=Hc_2(V)$ とする．$J>0$ なら
+\[
+                  d\le\max\{1,c_V,36c_V^3/J^2\}.
+\]
+特に $c=Hc_2(X)$ とすれば
+\begin{equation}\label{eq:rank-free-cy}
+       b_3\ne4\quad\Longrightarrow\quad
+                  d\le\max\{1,c,144c^3/(4-b_3)^2\}.
+\end{equation}
+また，$d>\max\{1,c_V,36c_V^3\}$ なら $J\le0$ であり，
+反射的な $V$ は局所自由で $J=0$ である．これらの結論は階数が動いても成り立つ．
+\end{corollary}
+\begin{proof}
+$d\ge c_V$ ならば $u\le1$ である．$d>1$ のとき定理から
+$J\le6c_V^{3/2}/\sqrt d$ を得る．
+$T_X$ と $\Om$ は半安定であり，第三 Chern 指標の次数は
+それぞれ $(4-b_3)/2$，$-(4-b_3)/2$ である．
+最後に $J=\chi(V)$ は整数である．反射的なら双対にも適用し，
+定理の証明末尾で示す $V$ と $V^\vee$ の第三 Chern 指標の次数の和
+$\operatorname{length}\mathcal Ext^1_X(V,\OO_X)$ が非負であることを使えば，
+両方の次数とこの長さが零となる．
+滑らかな三次元多様体上の反射層は射影次元が高々一なので，この消滅で局所自由となる．
+\end{proof}
+
+\subsection{曲面上の一次コホモロジー}
+以下の補題では，固定した滑らかな射影曲面 $G$ と豊富な Cartier 因子 $L$ に
+対し $K_G=kL$ とする．標数は任意である．
+正整数 $q$ を無限大に送り，$G$ 上の捩れなし層 $U$ を $q$ ごとに動かす．
+$U$ の $L$ に対する傾きを $q$ で割った数を $s+\delta_i$ とし，
+$s$ をその平均とする．
+
+\begin{lemma}\label{lem:rank-free-vanish}
+階数の上界と，$a,D_0\ge0$，$T>a+\sqrt{D_0+a^2}$，
+$t>T+(D_0+a^2)/(T-a)$ を固定する．
+\begin{equation}\label{eq:rank-free-conditions}
+ \begin{gathered}
+    s\ge t,\quad \sum_i(\delta_i)_+\le a,\qquad
+          \ch_2^{qsL}(U)\ge -q^2L^2D_0 ,\\
+    \xi_U-q(s-T)L\quad\text{は}\quad\PP_G(U)\text{ 上 nef}
+ \end{gathered}
+\end{equation}
+ならば，十分大きい $q$ で $H^1(G,U(K_G))=0$ となる．
+ここで $\xi_U$ は普遍商の第一 Chern 類である．$s$ の上界は不要である．
+\end{lemma}
+\begin{proof}
+Serre 双対性から，消滅が破れれば非分裂拡大
+\[
+              0\longrightarrow\OO_G\longrightarrow E
+                  \longrightarrow U\longrightarrow0
+\]
+がある．$E$ の傾きを $q$ で割った数を $s-v_i$ と書く．
+\[
+       \sum_i v_i=s,\qquad \sum_i(-v_i)_+\le a .
+\]
+実際，傾き $qs$ を超える部分層の次数の超過分は，$U$ への像については
+仮定で抑えられ，$\OO_G$ との共通部分は増加に寄与しない．
+また $E$ は捩れなしなので補題\ref{lem:wr-rr}を $C'=0$ として使える．
+$\ch_2(E)=\ch_2(U)$ であるから
+\[
+   \frac12\sum(s-v_i)^2\ge
+     \frac{\ch_2(U)}{q^2 L^2}-O(q^{-2})
+       \ge\frac12\rk(U)s^2-D_0-O(q^{-2}) .
+\]
+従って $\sum v_i^2\ge s^2-2D_0-O(q^{-2})$ となる．
+
+\proofstep{最後の商は階数一}
+$v=\max v_i$ とする．$\sum (v_i)_+\le s+a$ であり
+\[
+       v(s+a)+a^2\ge s^2-2D_0-O(q^{-2}).
+\]
+仮定から $s-a\ge t-a>2\sqrt{D_0+a^2}$ なので，
+$v>(s+a)/2$ が十分大きい $q$ で一様に成り立つ．
+よって最後の商の階数は一である．さらに
+\[
+     s^2-2D_0-O(q^{-2})\le v^2+(s+a-v)^2+a^2,
+        \qquad (v-a)(s-v)\le D_0+a^2+O(q^{-2}).
+\]
+ここで $v>T$ でなければならない．実際 $v-a>(s-a)/2$ で，
+関数 $h\mapsto h+(D_0+a^2)/(h-a)$ は $h>a+\sqrt{D_0+a^2}$ で増加する．
+$v\le T$ なら $s\le T+(D_0+a^2)/(T-a)+O(q^{-2})$ となり矛盾する．
+
+\proofstep{有効因子上での矛盾}
+最後の商を $\II_Z(D)$ と書く．$Z$ は零次元または空であり，
+$LD/L^2=q(s-v)<q(s-T)$ である．
+$\OO_G$ からこの商への射は非零である．さもなければこの商は
+$U$ の商であり，その傾きが $q(s-a)$ より小さいことに矛盾する．
+この射を与える切断の零因子を $D$ としてよい．
+$D=0$ ならば $Z$ は空で拡大が分裂するので，$D\ne0$ である．
+
+$U$ から $\II_Z(D)/\OO_G$ への全射と，そこから $\OO_D(D)$ への包含により，
+$D$ の各整成分 $B$ の正規化上で，$U$ の引き戻しから $\OO_B(D)$ の
+引き戻しへの非零射を得る．実際，$B$ の一般点では $Z$ は空であり，
+$D$ が非被約でも $\OO_D(D)$ への射はそこで全射である．
+この射の像は直線商なので，nef 性から $DB\ge q(s-T)LB$ となる．
+重複度込みで足すと
+\[
+        q(s-T)LD\le D^2\le (LD)^2/L^2=q(s-v) LD
+\]
+となり，$v>T$ に反する．
+\end{proof}
+
+\subsection{一般切断での閾値}
+命題\ref{prop:wr-threefold}の $k,\sigma,A_1,w$ を用い，
+$0<y\le1$ に対して
+\[
+       b_y=A_1/y+w y,\qquad
+       T_y=\sigma+b_y,\qquad
+       t_y=T_y+A_1/b_y
+\]
+とおく．$b_y>\sqrt{A_1}$ であり，$A_1=0$ のときもこの記号を使える．
+\begin{proposition}\label{prop:rank-free-formula}
+上記の任意の $k,y$ について
+\begin{equation}\label{eq:rank-free-formula}
+                         J\le d u^2 t_y .
+\end{equation}
+\end{proposition}
+\begin{proof}
+非常に一般の $G\in|kH|$ を固定する．$L=H|_G$，$W=V|_G$ とする．
+$t>t_y$ をとる．補題\ref{lem:rank-free-vanish}で $D_0=u^2$ として，
+$a>\sigma$ と $T>T_y$ を十分近くとれば，同補題の $t$ の条件を満たす．
+さらに $T$ は有理数としてよい．命題\ref{prop:wr-threefold}から
+$\xi_W+(T-\lambda)L$ は豊富である．実際，$\xi_W$ は相対的に豊富なので
+十分大きい係数の $L$ を加えると豊富であり，その類と \eqref{eq:wr-taut} の
+凸結合をとればよい．
+
+\proofstep{広げるデータ}
+\eqref{eq:wr-polygon}のための $G$ 上の曲線と，別に $X$ 上の旗
+$X\supset S\supset A$ を固定する．$S$ は $|jH|$，
+$A$ は $|jH|_S$ の一般元で，$V|_S$ は捩れなし，
+$A$ は $V$ の特異点を避け，$V|_A$ は半安定とする．
+十分大きい $j$ と Mehta--Ramanathan の定理を使えばよい．
+補題\ref{lem:wr-frob-curve}の後と同様に，これらのデータ，
+$X,H,G,V$ と上記の豊富性を有限生成 $\Z$ 代数上に広げる．
+射影化は対称代数で作るので基底変換と可換である．
+底を縮めて曲線上の半安定性，捩れなし性と制限完全列を保つ．
+後者については正の捻りの直和への単射とその商の平坦性を保てばよい．
+$X,G$ の滑らかさ，$K_X\simeq\OO_X$ と $V$ の Hilbert 多項式も保つ．
+$X$ の Todd 類の項を含めた Euler 標数から $J$ を取り出す際は，
+$Hc_2(X)$ と $c_1(V)\equiv R\lambda H$ が保たれることも使う．
+前者は $\OO_X$ の Hilbert 多項式で定まり，後者は捩れを消す正の整数倍での
+直線束の同型を広げておけばよい．
+
+\proofstep{二次コホモロジーの消滅}
+十分大きい正標数 $p$ の一つの幾何学的ファイバー上で
+\[
+      q=p^e,\qquad n=\lceil q(t-\lambda)\rceil,\qquad
+      V_q=F^{q*}V(nH)
+\]
+とする．$G$ 上で $U_i=F^{q*}W((n+(i-1)k)L)$，$i\ge1$ とおく．
+平均の規約は $s=\lambda+(n+(i-1)k)/q\ge t$ となる．
+\eqref{eq:wr-polygon} と \eqref{eq:wr-beta} から
+$\sum(\delta_j)_+\le\sigma+O(1/p)\le a$ である．
+また $\ch_2^{qsL}(U_i)=-q^2 L^2u^2$ である．
+上記の豊富類を Frobenius で引き戻し，捻りを移すと
+$\xi_{U_i}-q(s-T)L$ は nef となる．
+従って補題\ref{lem:rank-free-vanish}から，
+$e\gg1$ で全ての $i\ge1$ について
+\[
+                  H^1(G,V_q(iG)|_G)=H^1(G,U_i(K_G))=0 .
+\]
+制限完全列と Serre 消滅から $H^2(X,V_q)=0$ を得る．
+
+\proofstep{三次の主要項}
+$V_q|_A$ の通常の最大傾きは補題\ref{lem:wr-frob-curve}により
+$q(t+O(1/p)+O(1/q))j^2d$ 以下である．
+括弧内の上界を $t'$ とする．$S,A$ への制限完全列を順に使い，
+$A$ 上で最大傾きより多くの点への評価を使う．これにより
+\[
+ \begin{split}
+      h^0(X,V_q)
+        &\le R\sum_{\substack{h,l\ge0\\j(h+l)\le qt'}}
+                \bigl(1+(qt'-j(h+l))j^2d\bigr)\\
+        &\le R d q^3(t')^3/6+O(q^2).
+ \end{split}
+\]
+ここで $V_q$ と $V_q|_S$ が捩れなしであることから十分負の捻りで切断がない．
+一方 Frobenius の平坦性，Riemann--Roch および $n/q+\lambda\to t$ により
+\[
+      \lim_{e\to\infty}\frac{\chi(V_q)}{q^3}
+                         =Rdt^3/6-du^2t+J .
+\]
+二次コホモロジーの消滅から $\chi(V_q)\le h^0(X,V_q)$ である．
+先に $e\to\infty$，次に $p\to\infty$ とすると
+$Rdt^3/6$ が両辺で消え，$J\le d u^2 t$ となる．
+$t\downarrow t_y$ として結論を得る．
+\end{proof}
+
+\begin{proof}[定理\ref{thm:rank-free}の証明]
+$u=0$ の場合は命題\ref{prop:rank-free-formula}で直ちに従う．
+$0<u\le2$ で $k=8$ とすると，$A_1\le17u^2/16<w$ なので $y=\sqrt{A_1/w}$ として
+\[
+      t_y=\sigma+\left(2\sqrt w+\frac1{2\sqrt w}\right)\sqrt{A_1}
+                 \le u^2/8+(13/2)u .
+\]
+実際，$w\le37/4$ を用いた．$u\le1$ では $A_1\le65u^2/64$ から
+$t_y\le(13/2)u$ となる．$d>1$ かつ $u\le1$ のときは
+$k=6$ として $w\le43/6$，$A_1\le37u^2/36$ から $t_y\le6u$ である．
+
+$2<u\le4$ では $k=8$，$y=1$ とし，
+$t_y\le\sigma+A_1+w+1\le11u^2/8+41/4$ を得る．
+$u>4$ では $k=\max(8,\lceil u^{4/3}\rceil)$，$y=1$ から
+\[
+          t_y\le u^2+2u^{4/3}+u^{2/3}+17/4 .
+\]
+いずれも $2u^2+(13/2)u$ 以下である．
+$du^3=K^{3/2}$，$du^4=K^2/r$ に注意すると，全ての上界が従う．
+
+$V$ が反射的ならば $V^\vee$ も半安定で同じ $K$ をもつ．
+導来双対の Chern 指標で奇数次の符号が変わり，高次の層 $\mathcal Ext$ で
+残りうるものは零次元の $\mathcal Ext^1$ のみだから
+\[
+        \int_X z_3(V^\vee)=-J+\operatorname{length}\mathcal Ext^1_X(V,\OO_X)
+\]
+となる．双対にも上界を適用すればよい．
+\end{proof}
