@@ -1,0 +1,179 @@
+% !TeX root = ../boundary-periods.tex
+\section{平滑化の枝の Zariski 接空間}\label{sec:branch-tangent}
+
+第\ref{sec:link}節の設定に戻り，特異点が孤立するとする．
+個々の点のトーリック性や局所完全交叉性は仮定しない．
+$X$ を被約な解析的既約成分 $B$ 上の一般の平滑ファイバーとし，
+$n=h^{2,1}(X)$ とする．$B$ の次元は $n$ である．
+実際，$X$ は strict Calabi--Yau であり，
+滑らかな点の変形には障害がなく，十分高い完全線型系での
+横断切片は抽象変形を与える．ここで $H^1(\OO_X)=H^2(\OO_X)=0$
+は半連続性から従い，$\chi(\OO_X)=0$ と双対性から $h^0(\omega_X)=1$，
+従って評価写像を中心から延ばして $\omega_X\simeq\OO_X$ を得る．
+
+記号 $W_M,W_F,w_M,w_F,s$ は第\ref{sec:exterior-three}節のものとする．
+補題\ref{lem:three-sum}と補題\ref{lem:exterior-hodge}は
+境界の階数の仮定なしに成り立つ．
+$\widehat U_p$ を特異点の小さい Stein 近傍の対数的特異点解消，
+$E_p$ をその被約例外因子とする．Du Bois 不変量
+\[
+       \beta_p=b^{1,1}(Z,p)
+          =h^1\big(\widehat U_p,\Omega^1_{\widehat U_p}(\log E_p)(-E_p)\big)
+\]
+を用いる．$-\!E_p$ の捩りは重要である．
+また $w_p=\dim\ker\big(H^3(F_p)\to H^3(L_p)\big)$ とする．
+
+\begin{theorem}\label{thm:branch-tangent}
+上の設定で
+\begin{equation}\label{eq:branch-tangent}
+              0\le\dim T_0B-n\le\sum_p\left(\beta_p-\frac{w_p}2\right).
+\end{equation}
+特に右辺が零ならば，$B$ は滑らかである．
+\end{theorem}
+
+まず非正規であってもよい被約な枝の上で周期を微分する．
+
+\begin{lemma}\label{lem:branch-periods}
+任意の $v\in T_0B$ に対して $Z^\circ$ 上の滑らかな閉形式
+$\alpha=\alpha^{3,0}+\alpha^{2,1}$ があり，
+\[
+      [\alpha^{2,1}]=\iota_v\Omega\ \text{ in }\ H^1(Z^\circ,\Omega^2_{Z^\circ}),
+       \qquad [\alpha]|_L\in I_M\cap I_F .
+\]
+ここで符号は Kodaira--Spencer 類の規約と合わせる．
+\end{lemma}
+\begin{proof}
+$B$ 上の相対双対化層の生成元を $\Omega$ から延ばす．
+実際，近くの全ファイバーで Gorenstein 性，
+$H^1(\OO)=H^2(\OO)=0$ と $\chi(\OO)=0$ が保たれるから，
+被約な底に対する基底変換と評価写像が使える．
+正則部分の上で $v$ を滑らかな $(1,0)$ ベクトル場に持ち上げ，
+補題\ref{lem:toric-ks}と同じ相対座標の計算で
+最初の等式を満たす $\alpha$ を得る．
+ここで持ち上げとは，族の中心上で各点の Zariski 接空間の元を
+滑らかにとることである．射が滑らかな部分では局所的に底との積なので，
+底が特異でも相対座標を使える．
+
+$L$ の近くでリンクの三次元のサイクルの周期は，
+$B$ 上で原点を含めて正則な関数となる．
+この点を接空間のために詳しく述べる．
+リンク近くの中心の点 $x$ で，周囲の複素射影空間内の複素法方向に沿って
+近くのファイバーと交わらせる．法方向を $x$ について滑らかにとれば，
+陰関数定理により，局所的に $x$ について滑らかで
+底について正則な点の族を得る．実際，法方向で微分が可逆となるだけの
+本数の方程式をとり，底の埋め込み空間に延ばして解ける．
+解が $B$ 上で貼り合わさるのは一意性による．
+この写像で相対三形式を引き戻して固定したサイクル上で積分する．
+コンパクトな台で一の分割を用いれば各積分は底の周囲に正則に延びる．
+その $v$ 方向の微分は $\alpha$ の周期である．持ち上げの変更は
+完全形式を加えるだけである．
+
+滑らかなファイバーの開集合でこれらの周期の与える
+$H^3(L)$ の元は $I_F$ に属する．
+リンクを中心から連続に同一視しているので
+補題\ref{lem:link-sum}の最後の議論によりこの部分空間は一定である．
+その零化空間の線型関係は $B$ が被約だから関数の関係であり，
+$T_0B$ の全ての元で微分できる．従って $[\alpha]|_L\in I_F$ となる．
+$I_M$ に入ることは $\alpha$ が $Z^\circ$ 全体で定義されることから従う．
+\end{proof}
+
+\begin{proof}[定理\ref{thm:branch-tangent}の証明]
+\proofstep{対数形式に持ち上がらない方向}
+$E=\bigcup_p E_p$ とし，
+$\mathcal G=\Omega^2_{\widehat Z}(\log E)$ と書く．
+局所コホモロジーの列と補題\ref{lem:link-global}から
+\[
+             H^1(\widehat Z,\mathcal G)\longrightarrow T^1_Z
+                \xrightarrow{\delta}\bigoplus_p H^2_{E_p}(\widehat U_p,\mathcal G)
+\]
+は完全である．右の各項の次元は双対性により $\beta_p$ である．
+ここで Friedman--Laza \cite[定理2.1(i)，(iv)とその証明]{FLd}
+の局所コホモロジーと双対性を用いた．同定理では次元三で
+孤立した標準 Gorenstein 特異点であれば局所完全交叉を必要としない．
+
+\proofstep{対数形式に持ち上がる方向}
+$v\in T_0B\cap\ker\delta$ とする．
+$\iota_v\Omega$ を表す $\mathcal G$ の一次類は，
+対数 de Rham 複体の Hodge スペクトル系列の一段目での退化により
+$F^2 H^3(Z^\circ)$ の元に持ち上がる．
+$Z^\circ$ 上の代表を $\gamma^{3,0}+\gamma^{2,1}=\gamma$ とし，
+補題\ref{lem:branch-periods}の $\alpha$ と比較する．
+$\alpha^{2,1}-\gamma^{2,1}=\bar\partial\xi$ と書けるので
+$\alpha-\gamma-d\xi$ は正則三形式である．
+これは正規性と $\omega_Z\simeq\OO_Z$ により $\Omega$ の定数倍であり，
+リンク上の類は零である．従って
+\[
+             [\gamma]|_L=[\alpha]|_L\in I_M\cap I_F .
+\]
+
+$F^2 H^3(Z^\circ)$ でリンク上の値を $I_F$ に限った空間の次元は
+高々 $w_M/2+s$ である．実際，制限の核は
+補題\ref{lem:exterior-hodge}と Hodge フィルトレーションの厳密性から
+$F^2 W_M$ である．さらに $\Omega$ が張る一次元は
+$H^1(Z^\circ,\Omega^2_{Z^\circ})$ で零に写る．
+ここで写像は $F^2$ から $\operatorname{Gr}^2_F$ を経由して
+対数形式の一次類を制限するものである．従って
+\[
+                   \dim(T_0B\cap\ker\delta)\le w_M/2-1+s .
+\]
+これに $\sum_p\beta_p$ を足し，
+$2n+2=w_M+\sum_p w_p+2s$ を使うと \eqref{eq:branch-tangent} を得る．
+\end{proof}
+
+\begin{corollary}\label{cor:beta-zero}
+定理\ref{thm:main}の各 $j\in\mathcal B$ で中心ファイバーの
+特異点が孤立し，その平滑化で
+\[
+                            \sum_p\beta_p\le w_F/2
+\]
+とする．このとき $J_{E_j}=0$ であり，$R(S)\le C_g$ である．
+特に全ての点で $\beta_p=0$ ならば適用できる．
+また，$\sum_p\beta_p=1$ かつある $w_p>0$ でも適用できる．
+\end{corollary}
+\begin{proof}
+定理\ref{thm:branch-tangent}と系\ref{cor:toric-ratio}の証明を使う．
+後者の例では定理\ref{thm:two-remaining}から $w_F=2$ となる．
+\end{proof}
+
+$\beta_p$ は中心の芽から決まるが，$w_p$ には平滑化の枝の情報が入る．
+\eqref{eq:branch-tangent} の証明では，
+正規化された曲線での最初の非零の変形だけを調べると不十分である．
+尖点のような枝ではそのような向きが Zariski 接空間を張らないことがあるため，
+補題\ref{lem:branch-periods}で被約な底の関数を直接微分した．
+
+\begin{corollary}\label{cor:branch-mixed}
+個々の特異点で次のいずれかを仮定する．
+\begin{enumerate}
+ \item 局所完全交叉である．
+ \item $\beta_p=0$ である．
+ \item $\dim T^1_p=b_3(L_p)$ である．
+\end{enumerate}
+このとき $B$ は滑らかである．第三の条件は平滑化できる孤立トーリック
+特異点，および滑らかな次数五の del Pezzo 曲面の反標準錐で満たされる．
+\end{corollary}
+\begin{proof}
+第三の条件は第二の条件を導く．実際，
+\cite[定理2.1(ii)]{FLd} の次元公式と
+\cite[系10.2]{Ima} により
+\[
+           \dim T^1_p=\beta_p+b^{2,1}(Z,p)+b_3(L_p)
+\]
+である．トーリックな場合は系\ref{cor:toric-link-rank}，
+次数五の反標準錐では Wuebben \cite[命題3.1，補題3.3]{Wue} により
+それぞれ第三の等号が成り立つ．
+
+局所完全交叉では $\beta_p=w_p/2$ である．
+実際，$s_i=\dim\operatorname{Gr}^i_F H^3(F_p)$ とすると
+\cite[定理4.5，注意4.7]{FLh} で
+$s_0=s_3=0$，$s_1=\beta_p$ となる．
+ここで有理特異点なので $b^{0,2}=\ell^{0,2}=\ell^{0,3}=0$，
+また \cite[系1.8]{FLd} の双対により $b^{1,2}=0$ を用いた．
+$\ell^{i,j}=\dim\operatorname{Gr}^i_F H^{i+j}(L_p)$ である．
+さらに \cite[命題2.11]{FLh} の混合 Hodge 構造の完全列で
+$H^3(F_p)\to H^3(L_p)$ は全射で，
+$s_2-s_1=\ell^{1,1}-\ell^{1,2}=b_3(L_p)$ である．
+最後の等号には \cite[系10.2]{Ima} とリンクの双対性を使った．
+従って $w_p=s_1+s_2-b_3(L_p)=2\beta_p$ となる．
+全ての場合で $\beta_p-w_p/2\le0$ となり，
+定理\ref{thm:branch-tangent}から結論を得る．
+\end{proof}

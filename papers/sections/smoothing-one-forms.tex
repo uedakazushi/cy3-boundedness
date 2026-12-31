@@ -1,0 +1,204 @@
+% !TeX root = ../boundary-periods.tex
+\section{全空間の反射的一形式による評価}\label{sec:smoothing-one-forms}
+
+第\ref{sec:branch-tangent}節の $B$ の中で一変数の平滑化
+$f:\mathcal Z\to\Delta$ を選ぶ．
+$\mathcal Z$ は中心の孤立特異点を除き滑らかで，
+Gorenstein かつ正規である．$w$ を円板の座標とする．
+$\mathcal D=(\Omega^1_{\mathcal Z/\Delta})^{**}$ とし，
+各 $p$ について
+\[
+  q_p=\dim\operatorname{coker}
+           \big(\mathcal D|_Z\longrightarrow\Omega_Z^{[1]}\big)_p ,
+              \qquad \Omega_Z^{[1]}=(\Omega_Z^1)^{**}
+\]
+とおく．射は正則部分への制限で定まる．全空間の $p$ における
+Du Bois 不変量 $b^{1,1}(\mathcal Z,p)$ を $\widetilde\beta_p$ と書き，
+滑らかな点では零とする．
+
+\begin{theorem}\label{thm:total-space}
+$b_2(X)=1$ の下で
+\begin{equation}\label{eq:total-space}
+ \begin{aligned}
+  0\le\dim T_0B-n
+      &\le \sum_p(\beta_p-w_p/2)\\
+      &=\sum_p\big(q_p-b_2(F_p)\big)
+        \le\sum_p\widetilde\beta_p .
+ \end{aligned}
+\end{equation}
+従って一つでも $\widetilde\beta_p=0$ が全点で成り立つ平滑化があれば
+$B$ は滑らかである．このとき必ず $q_p=b_2(F_p)$ が各点で成り立つ．
+\end{theorem}
+
+\begin{lemma}\label{lem:chi-difference}
+$\displaystyle \sum_p q_p=b_2(F)+\sum_p\beta_p-w_F/2$ である．
+\end{lemma}
+\begin{proof}
+\proofstep{二次と三次の制限}
+$H^1(L)=0$ である（\cite[補題10.3]{Ima} と双対性）．
+$H^2(X)$ は超平面類で生成され，各 $F_p$ ではこの類は零である．
+実際，$F_p$ 全体を一つのアフィン座標近傍にとれる．
+従って Mayer--Vietoris 列で
+\[
+     H^2(F)\longrightarrow H^2(L)\ \text{は単射},\qquad
+     \dim\ker\big(H^2(M)\to H^2(L)\big)=1 .
+\]
+さらに $H^2_c(Z^\circ)\simeq H^2(M,L)$ は
+$H^1(L)=0$ から上の一次元の核に同型である．
+これは $H^2(Z)$ に一致し，超平面類で生成されるから型 $(1,1)$ である．
+補題\ref{lem:link-sum}から
+\begin{equation}\label{eq:im-m}
+              \dim I_M-s=\dim H^3(L)/I_F=\dim K_F=b_2(F).
+\end{equation}
+
+\proofstep{中心上の Euler 標数}
+$\mathcal A=\Omega^1_{\widehat Z}(\log E)(-E)$ とする．
+$\pi_*\mathcal A=\Omega_Z^{[1]}$ である．実際，
+\cite[定理1.4]{GKKP} により正則部分の一形式は解消に正則に延びる．
+各例外成分への制限も零である．これは有理特異点で
+$H^1(E_p,\OO_{E_p})=0$ であることと，
+制限が交叉上で一致することから従う．より詳しくは，
+一致する各成分上の正則一形式の組は
+単純正規交叉の Hodge 分解で $\operatorname{Gr}^1_F H^1(E_p)$ を与え，
+$H^1(E_p)=0$ である（\cite[補題10.3の証明]{Ima}）．
+各成分に制限すると零になる正則一形式の層が $\mathcal A$ であることは
+正規交叉の座標でわかる．
+
+$R^1\pi_*\mathcal A$ は各点で長さ $\beta_p$ で，
+$R^2\pi_*\mathcal A=0$ は
+\cite[定義1.4，系1.8]{FLd} と双対性による．
+$H^0(\widehat Z,\mathcal A)=0$ であり，双対性と
+$H^0(\widehat Z,\Omega^2_{\widehat Z}(\log E))=0$ により
+$H^3(\widehat Z,\mathcal A)=0$ でもある．二形式については正則部分に
+制限して補題\ref{lem:central}を使った．
+コンパクト台の対数 de Rham 複体から $h^1(\mathcal A)=1$，
+Serre 双対性と通常の対数 de Rham 複体から
+\[
+   h^2(\mathcal A)
+      =\dim\operatorname{Gr}^2_F H^3(Z^\circ)=w_M/2-1+\dim I_M .
+\]
+最後の等号は補題\ref{lem:exterior-hodge}と
+\cite[系10.2]{Ima} による．従って
+\[
+      \chi(\Omega_Z^{[1]})=\chi(\mathcal A)+\sum_p\beta_p
+                        = w_M/2-2+\dim I_M+\sum_p\beta_p .
+\]
+
+\proofstep{平滑化との比較}
+$\mathcal D$ は捩れをもたないので円板上平坦である．
+また $\mathcal D|_Z\to\Omega_Z^{[1]}$ は単射である．
+実際，正則部分で零になる切断の持ち上げは
+全空間から中心の特異点を除いた部分で $w$ で割れ，
+商は反射性により全空間に延びる．従って
+\[
+            \chi(\Omega_Z^{[1]})-\sum_p q_p
+                      =\chi(\Omega^1_X)=n-1 .
+\]
+\eqref{eq:im-m} と $2n+2=w_M+w_F+2s$ を代入して結論を得る．
+\end{proof}
+
+\begin{corollary}\label{cor:all-tangent}
+被約な枝をとる前の一次変形空間について
+\begin{equation}\label{eq:all-tangent}
+                   \dim T^1_Z=n+\sum_p q_p
+\end{equation}
+である．従って $T_0 B$ は $T^1_Z$ の中で少なくとも $b_2(F)$ の
+余次元をもつ．
+\end{corollary}
+\begin{proof}
+上の証明で $\pi_*\mathcal A=\Omega_Z^{[1]}$，
+$h^1(\widehat Z,\mathcal A)=1$ であるから，
+Leray スペクトル系列の端の単射で
+$h^1(Z,\Omega_Z^{[1]})\le1$ となる．
+超平面の第一 Chern 類は正則部分の中の完全交叉曲線に
+制限しても非零なので等号である．また $h^0(\Omega_Z^{[1]})=0$，
+Serre 双対性と $H^0(Z,T_Z)=0$ から $h^3(\Omega_Z^{[1]})=0$ である．
+一方 $\Omega_Z^1\to\Omega_Z^{[1]}$ の核と余核は有限個の点に台をもつので，
+\[
+      H^2(Z,\Omega_Z^{[1]})^\vee
+          =H^2(Z,\Omega_Z^1)^\vee
+          \simeq\operatorname{Ext}^1(\Omega_Z^1,\OO_Z)=T^1_Z .
+\]
+これで \eqref{eq:all-tangent} が従い，
+後半は定理\ref{thm:branch-tangent}と補題\ref{lem:chi-difference}による．
+\end{proof}
+
+\begin{lemma}\label{lem:total-link}
+点ごとに $q_p\le b_2(F_p)+\widetilde\beta_p$ である．
+\end{lemma}
+\begin{proof}
+$p$ の全空間での小さい Stein 近傍を $Y$ とし，
+$Y^*=Y\setminus\{p\}$，$Z^*=Z\cap Y^*$ と書く．
+$Y^*$ では $w$ での乗法と制限で完全列
+\[
+   0\longrightarrow\Omega^1_{Y^*/\Delta}\xrightarrow{w}
+     \Omega^1_{Y^*/\Delta}\longrightarrow\Omega^1_{Z^*}\longrightarrow0
+\]
+を得る．$\mathcal D$ の反射性と Stein 近傍上のコヒーレント層の
+高次コホモロジーの消滅から
+\[
+  q_p=\dim\ker\big(w:H^1(Y^*,\Omega^1_{Y^*/\Delta})
+                        \to H^1(Y^*,\Omega^1_{Y^*/\Delta})\big).
+\]
+全空間の深さは四なので $H^i(Y^*,\OO)=0$，$i=1,2$，であり，
+上の群は $H^1(Y^*,\Omega^1_{Y^*})$ と同型である．
+
+\proofstep{四次元の対数形式}
+$Y$ が滑らかなら上の一次コホモロジーは零である．
+そうでなければ対数的特異点解消 $\widehat Y$ と例外因子 $G$ をとる．
+\cite[定理1.2]{FLd} で
+$H^2_G(\widehat Y,\Omega^1_{\widehat Y}(\log G))=0$ である．
+従って対数一形式の一次コホモロジーが $H^1(Y^*,\Omega^1_{Y^*})$ に
+全射する．これを $G$ に制限する列と \cite[定義1.4]{FLd} により
+\[
+          q_p\le h^1(Y^*,\Omega^1_{Y^*})
+             \le \widetilde\beta_p+\dim\operatorname{Gr}^1_F H^2(Y^*)
+             \le \widetilde\beta_p+b_2(Y^*).
+\]
+
+\proofstep{全空間のリンク}
+$b_2(Y^*)\le b_2(F_p)$ を確認する．
+$Y$ を十分小さい球で切り，さらに $|w|<\epsilon$ に限った
+穴あき近傍を $Y^*_\epsilon$ とする．
+$H^2(Y^*)\to H^2(Y^*_\epsilon)$ は単射である．
+実際，さらに小さい球への制限が局所錐構造により同型である．
+$Y^*_\epsilon$ 内の $Z^*$ は連結な滑らかな主因子なので，
+$H^0(Z^*)$ からの Gysin 写像は零であり，
+\[
+                  H^2(Y^*_\epsilon)\longrightarrow
+                           H^2(Y^*_\epsilon\setminus Z^*)
+\]
+も単射である．右の空間を計算する族は穴あき円板上の
+局所自明なファイバー束で，ファイバーは $F_p$ の内部である．
+実際，球の境界まで含めると十分小さい $\epsilon$ に対し
+境界でも沈め込みであり，固有な族に局所自明性を使える．
+$H^1(F_p)=0$ は $H^1(X)=H^1(L)=0$ と Mayer--Vietoris 列による．
+従って円周上のファイバー束のコホモロジー列により
+$H^2(Y^*_\epsilon\setminus Z^*)$ は $H^2(F_p)$ に単射で写る．
+\end{proof}
+
+\begin{proof}[定理\ref{thm:total-space}の証明]
+定理\ref{thm:branch-tangent}と補題\ref{lem:chi-difference}，
+補題\ref{lem:total-link}を合わせる．全ての $\widetilde\beta_p$ が
+零なら全て等号となり，補題\ref{lem:total-link}でも
+各点で等号である．
+\end{proof}
+
+\begin{corollary}\label{cor:total-lci}
+定理\ref{thm:main}の各 $j\in\mathcal B$ で，
+$Z$ の特異点が孤立し，与えられた枝の一つの一変数平滑化の
+全空間について各特異点で $b^{1,1}(\mathcal Z,p)=0$ とする．
+このとき $R(S)\le C_g$ である．
+\end{corollary}
+\begin{proof}
+定理\ref{thm:total-space}で枝の滑らかさを得る．
+後は系\ref{cor:toric-ratio}の証明と同じである．
+\end{proof}
+
+例えば全空間が局所完全交叉なら，
+次元四で $1+1<4-1$ なので
+\cite[定理2.9]{FLh} によりこの消滅が成り立つ．
+また，$\Omega_Z^1\to\Omega_Z^{[1]}$ が全射であれば
+$\mathcal D|_Z\to\Omega_Z^{[1]}$ も全射で $q_p=0$ である．
+全点でこうなれば \eqref{eq:total-space} から $b_2(F)=0$ と
+枝の滑らかさの両方が従う．

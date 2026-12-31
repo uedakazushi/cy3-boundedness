@@ -1,0 +1,121 @@
+% !TeX root = ../boundary-periods.tex
+\section{境界の一般点での三次交叉形式の分解}\label{sec:exterior-three}
+
+この節では再び特異点が孤立しない場合も許す．
+$Z$ は第\ref{sec:canonical-divisor}節で $j\in\mathcal B$ に対して
+得た一般の中心ファイバーとする．$Z^\circ$ のコンパクトな部分 $M$ を，
+境界 $L$ をもつ多様体で，$Z^\circ$ がその内部と微分同相となるように
+とる．具体的には，射影的な対数的特異点解消
+$\pi:\widehat Z\to Z$ で，例外因子 $E$ の小さい正則近傍の内部を除く．
+$E$ は単純正規交叉因子で，正則部分の上は変えない．
+例えば $E$ の定義切断の滑らかな Hermite 計量でのノルムの
+十分小さい正の正則値で切ればよい．局所的に座標の積の絶対値に
+正の滑らかな関数を掛けたものであり，零に十分近く零でない所には
+臨界点がない．$Z$ が滑らかなら $M=Z$ としてよい．
+近くの平滑ファイバー $X$ で $M$ を同一視し，
+補集合の閉包を $F$ とする．第\ref{sec:link}節と同じく
+$X=M\cup_L F$，$V=M,F$ について $K_V,I_V$ をそれぞれ
+二次，三次のリンクへの制限像とする．さらに
+\[
+   W_V=\ker\big(H^3(V)\longrightarrow H^3(L)\big),\qquad
+   w_V=\dim W_V,\qquad s=\dim(I_M\cap I_F)
+\]
+とおく．この節では $F$ は Stein 空間とは限らず，
+$K_M\cap K_F$ が零である必要もない．
+
+\begin{lemma}\label{lem:three-sum}
+$W_V$ は自然な非退化交代形式をもち，
+\begin{equation}\label{eq:three-sum}
+                        b_3(X)=w_M+w_F+2s .
+\end{equation}
+また $H^3(M,L)\to H^3(X)$ の像の次元は $w_M+s$ である．
+\end{lemma}
+\begin{proof}
+$W_V$ は $H^3(V,L)\to H^3(V)$ の像である．
+対のうち一方を相対類に持ち上げて積分すれば，
+Poincaré--Lefschetz 双対性から非退化な交代形式を得る．
+Mayer--Vietoris 列は
+\[
+ 0\longrightarrow H^2(L)/(K_M+K_F)\longrightarrow H^3(X)
+     \longrightarrow H^3(M)\times_{H^3(L)} H^3(F)\longrightarrow0
+\]
+を与える．左の項の双対は $K_V^\perp=I_V$ により $I_M\cap I_F$ であり，
+右の項は $W_M\oplus W_F$ で割ると $I_M\cap I_F$ となる．
+これで \eqref{eq:three-sum} が従う．
+最後の像は切除と対の列で $H^3(X)\to H^3(F)$ の核である．
+上の完全列の右の項では $W_M$ に対応するので次元は $w_M+s$ である．
+\end{proof}
+
+\begin{lemma}\label{lem:exterior-hodge}
+$W_M$ は制限により
+\[
+           W=\ker\big(H^3(\widehat Z)\longrightarrow H^3(E)\big)
+\]
+と同一視できる．特に重さ三の純 Hodge 構造をもち，
+$h^{3,0}(W_M)=1$ である．
+\end{lemma}
+\begin{proof}
+$W$ は $H^3_c(Z^\circ)$ の像であり，$H^3(M)$ に制限すると
+像はちょうど $W_M$ である．
+$W$ は混合 Hodge 構造の射の核であり，純な部分 Hodge 構造である．
+有理特異点と $H^1(Z,\OO_Z)=0$ から $H^1(\widehat Z)=0$ である．
+従って $H^3(\widehat Z)$ は全て原始的で，その交叉形式は
+$W$ に制限しても非退化である．
+一方，$Z^\circ$ に制限して零となる元は，コンパクト台の類との
+対が零なので $W$ に直交する．これで単射性も従う．
+$\omega_Z$ の生成元は標準特異点なので $\widehat Z$ 上に延び，
+正規性で $\widehat Z$ の全ての正則三形式はこの定数倍である．
+その類は $W$ に属する．実際，各成分の上での三形式は零であり，
+$H^3(E)$ から各成分の三次コホモロジーの直和への制限の核は
+単純正規交叉の重みスペクトル系列により重さ二以下である．
+\end{proof}
+
+\begin{theorem}\label{thm:two-remaining}
+$D_j A^{n-1}>0$，$Nv_0=0$ の下で，
+第\ref{sec:canonical-divisor}節のモデルの一般の中心において
+\begin{equation}\label{eq:two-remaining}
+                     w_M\ge 2n,\qquad w_F+2s\le2 .
+\end{equation}
+従って $(w_F,s)$ は $(0,0),(0,1),(2,0)$ のいずれかである．
+このモデルの法方向のモノドロミーは，
+$H^3(X)$ の次元 $w_M+s$ の部分空間上で恒等である．
+\end{theorem}
+\begin{proof}
+\proofstep{中心の族の解消}
+$w=0$ 上の一般の点の近くで，中心の族だけを同時に解消できる．
+実際，この底の一般点上で射影的な対数的特異点解消をとり，
+必要なら底の有限エタール被覆に移って各成分を分離し，
+解消と例外因子を開集合上に広げる．
+一般滑らかさにより，解消の族と例外因子の各交叉は底の上で滑らかである．
+ここで法方向を含む族の同時解消は仮定しない．
+このような対は局所的に微分同相で自明である．
+各点で相対正規交叉の座標を用い，例外因子の各成分に接する
+底のベクトル場の持ち上げを一の分割で貼ればよい．
+従って補題\ref{lem:exterior-hodge}の核は局所系をなす．
+
+\proofstep{体積形式の変化}
+$\Omega_{0,y}$ の引き戻しは解消の族の相対正則三形式である．
+実際，極の有無は水平因子については一般ファイバーで確かめられ，
+底を縮めれば垂直な極因子はない．
+その類を $\sigma(y)$ とすると，$\sigma(y)$ は上の核に入り，
+\eqref{eq:central-metric} により
+\[
+          \sqrt{-1}\,Q(\sigma,\bar\sigma)=|a(0,y)|^2H(y)
+\]
+である．ここで $a(0,y)$ は補題\ref{lem:top-metric}の単元を表す．
+右辺の負の対数の複素 Hessian は
+第\ref{sec:canonical-divisor}節の初めの議論で正定値である．
+従って $\sigma,\nabla_{\partial_{y_i}}\sigma$，$2\le i\le n$，
+は一次独立である．実際，ある方向の微分が $\sigma$ の定数倍ならば
+その方向で Hessian は零になる．
+これらは Griffiths 横断性で $F^2W$ に入り，複素共役とは独立だから
+$w_M\ge2n$ となる．$b_3(X)=2n+2$ と補題\ref{lem:three-sum}から
+残りの二次元に関する主張を得る．
+最後に，$M$ は正則部分のコンパクト部分であり，法方向の円板全体で
+その近傍を自明化できる．従って $H^3(M,L)$ からの像は固定される．
+\end{proof}
+
+特異点が孤立する場合には $w_F$ は各 $F_p$ の交叉形式の階数の和である．
+特に零でない階数をもつ点は高々一つで，そのとき階数は二，
+$I_M\cap I_F=0$ である．一方，$I_{F_p}$ の次元の和そのものには
+この議論から二という上界は出ない．

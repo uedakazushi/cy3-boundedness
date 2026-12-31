@@ -1025,4 +1025,18 @@ for blocks30,expected30 in [([(1,0),(0,1),(1,1)],(1,2)),([None,None],(2,1))]:
     assert (3*k30-h1res30.rank(),3*k30-h2res30.rank())==expected30
     assert expected30==(n30-k30-2,k30-1) and sum(expected30)==n30-3==3
 
+# Secs. 12-14 in the boundary manuscript. Let k_X = dim(K_M intersect K_F).
+# Before using b2(X)=1, check the dimension of the fiber product and connecting image.
+l31,km31,kf31,kx31,wm31,wf31,beta31 = symbols("l31 km31 kf31 kx31 wm31 wf31 beta31")
+im31,iff31 = l31-km31,l31-kf31
+s31 = l31-(km31+kf31-kx31)
+kernel31 = wm31+im31+wf31+iff31-(l31-kx31)
+assert expand(kernel31-(wm31+wf31+s31))==0
+n31 = (kernel31+s31)/2-1
+assert expand(wm31/2-1+s31+beta31-n31-(beta31-wf31/2))==0
+# For b2(X)=1 and isolated singularities one has k_X=0 and k_F=b2(F).
+chi31 = wm31/2-2+im31+beta31
+q31 = (chi31-(n31-1)).subs(kx31,0)
+assert expand(q31-kf31-(beta31-wf31/2))==0
+
 print("Auxiliary equalities and finite checks passed.")

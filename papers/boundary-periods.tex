@@ -24,7 +24,7 @@
 \widowpenalty=6000
 \title{Calabi--Yau 三次元多様体の変形空間の境界と\\Weil--Petersson 計量の下界}
 \author{}
-\date{2026年12月31日\quad v1.1}
+\date{2026年12月31日\quad v1.2}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -40,6 +40,8 @@ Kodaira--Spencer 類と体積形式の縮約の Hodge ノルムで上から評�
 この平均は第三 Betti 数だけで抑えられる．
 特に中心ファイバーの特異点がすべて孤立し，個々の特異点が
 局所完全交叉または解析的にトーリックである場合に適用できる．
+より一般に孤立特異点では，平滑化の枝の接空間の次元と枝の次元の差を，
+一変数平滑化の全空間の Du Bois 不変量で評価する．
 \end{abstract}
 
 \section{序論}\label{sec:main}
@@ -154,6 +156,28 @@ Altmann \cite[(8.1)]{Alt} はトーリックな点での半普遍族の
 平滑ファイバーの第二 Betti 数が一であることから，
 選んだ局所の枝の上で大域変形の方程式の微分が一次独立であることを示す．
 
+関連して Wuebben \cite[定理A，B]{Wue} は，
+節点，滑らかな次数五，六，七の del Pezzo 曲面または
+$\PP^1\times\PP^1$ の反標準錐が混在する場合に，
+リンクの関係式で平滑化可能性を判定し，所定の射影条件の下で
+選んだ局所の枝の逆像の滑らかさを示している．
+同論文の定理Bでは平滑ファイバーの第二 Betti 数に仮定はない．
+本稿では $b_2(X)=1$ の平滑化が与えられたときに，
+他の孤立特異点を含む場合も扱う．
+
+第\ref{sec:exterior-three}節では特異点が孤立しない場合を含め，
+境界の一般点で特異集合の外側の三次交叉形式の階数が
+少なくとも $2n$ になることを示す．
+孤立特異点に対する定理\ref{thm:branch-tangent}と
+定理\ref{thm:total-space}では，Friedman--Laza \cite[定理2.1]{FLd}
+が与える対数形式による一次変形の記述を用いる．
+局所の平滑化の枝を決定しなくても，大域の被約な枝の接空間の次元と
+枝の次元の差は，一変数平滑化の四次元の全空間の
+Du Bois 不変量 $b^{1,1}$ の和で上から抑えられる．
+この上界は中心の特異点での $b^{1,1}$ から平滑化部分の
+三次交叉形式の階数の半分を引いた和を経由する．
+上界が零になる場合に定理\ref{thm:main}を適用できる．
+
 上記の正規化の条件が一般に成り立つことや，
 $R(S)$ を抑えた場合の $d$ の上界までは得ていない．
 
@@ -211,6 +235,9 @@ $R(S_i)$ は有界であり，指定した点での第一極小値には
 \input{sections/toric-link}
 \input{sections/toric-filling}
 \input{sections/isolated-branches}
+\input{sections/exterior-three}
+\input{sections/branch-tangent}
+\input{sections/smoothing-one-forms}
 
 \begin{thebibliography}{99}
 \bibitem{Alt}
@@ -219,6 +246,13 @@ K.~Altmann, \emph{The versal deformation of an isolated toric Gorenstein singula
 \bibitem{Fri}
 R.~Friedman, \emph{Unobstructed deformations for singular Calabi--Yau varieties},
 \arx{2506.09857v3}.
+\bibitem{FLd}
+R.~Friedman and R.~Laza,
+\emph{Deformations of singular Fano and Calabi--Yau varieties}, \arx{2203.04823v7}.
+\bibitem{FLh}
+R.~Friedman and R.~Laza,
+\emph{The higher Du Bois and higher rational properties for isolated singularities},
+\arx{2207.07566v4}.
 \bibitem{Fuj}
 O.~Fujino, \emph{Semi-stable minimal model program for varieties with trivial canonical divisor},
 \arx{1010.2577v2}.
@@ -244,6 +278,9 @@ Invent.\ Math.\ \textbf{22} (1973), 211--319.
 \bibitem{Tos}
 V.~Tosatti, \emph{Families of Calabi--Yau manifolds and canonical singularities},
 \arx{1311.4845v3}.
+\bibitem{Wue}
+B.~J.~Wuebben, \emph{Smoothing Calabi--Yau threefolds with nodes and del Pezzo cone points},
+\arx{2610.35915v1}.
 \bibitem{Short}
 \emph{Calabi--Yau 三次元多様体の変形と短い整三次類をもつ部分の体積}，
 本研究の独立稿，\href{https://github.com/uedakazushi/cy3-boundedness/blob/main/papers/short-classes.tex}{\texttt{papers/short-classes.tex}}．
