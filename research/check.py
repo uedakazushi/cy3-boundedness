@@ -832,4 +832,20 @@ inv20 = 1/(mass20**2*(2+(p20/q20)**2))
 assert simplify(inv20*p20**2/R20**6 - p20**2/(2*q20**2+p20**2))==0
 assert simplify(V20/(4*w20**2*(r20/R20)**6)*p20**2/R20**6 - 2*period2_20)==0
 
+# Signs in the descent to the nerve, Section 52. Models of the weighted
+# Hodge-star relation and the three self-dual two-forms, Sections 53–54.
+sign21 = 1
+for j21 in range(1,6):
+    sign21 *= (-1)**j21
+    assert sign21 == (-1)**(j21*(j21+1)//2)
+gamma21 = {(1,2):1,(3,4):1}
+L21 = hodge_star19(5,{k:t19*v for k,v in gamma21.items()})
+assert exterior_product(S19,gamma21) == L21
+assert exterior_product(A19,A19)=={k:2*t19*w for k,w in hodge_star19(5,S19).items()}
+for two21 in (gamma21,A19,B19):
+    assert hodge_star19(4,two21)==two21
+assert not exterior_product(A19,gamma21)
+assert not exterior_product(B19,gamma21)
+assert exterior_product(gamma21,L21)=={(1,2,3,4,5):2*t19}
+
 print("Auxiliary equalities and finite checks passed.")

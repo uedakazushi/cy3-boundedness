@@ -1,6 +1,6 @@
 # Calabi–Yau 三次元多様体の有界性　研究方針
 
-2026-12-31　v7.5　[再生成方法と資料一覧](../README.md) ｜ [作業指示](../AGENTS.md)
+2026-12-31　v7.6　[再生成方法と資料一覧](../README.md) ｜ [作業指示](../AGENTS.md)
 
 ## 本研究の方針
 
@@ -48,6 +48,7 @@
 - [短い整三次類稿第35節](../papers/sections/bounded-frame.tex) は直径一の計量について、枠の共変微分の二乗平均を各半径で抑える。[第36節](../papers/sections/final-circle.tex) と [第37節](../papers/sections/circle-euler.tex) は三つの円周の上で最後の円周束を作り、Euler 類が零なら二つの整周期の面積を下から評価する。[定理38.2](../papers/sections/circle-powers.tex) は本質次元二、$D\lambda_1$ に正の下界があり、$b_3=2$ または定理18.1の $r=1$ の点なら、$d=o(D^8)$ のとき四つの円周は全て異なる尺度で現れ、$e_{13}\ne0$ かつ $e_{23}=0$ となることを示す。
 - [短い整三次類稿第39節](../papers/sections/three-lines.tex) は三次元のユークリッド部分空間を含む拡大極限を平坦な商に限る。[第40節](../papers/sections/interior-forms.tex) と [定理41.1](../papers/sections/boundary.tex) は空でない境界をもつ滑らかなコンパクト極限を一次元と二次元に限る。[第42節](../papers/sections/measured-coordinates.tex) の双 Lipschitz 座標がある場合、[定理43.1](../papers/sections/algebraic-products.tex) で密度が $L^3$ なら実次元四と五を排除する。[定理44.1](../papers/sections/singular-extrema.tex) は実次元三で密度が $L^p$、$p>3$ なら、境界があるか、向き付け不可能か、正則な球の類が有理係数で消えるとき、内部に非ユークリッド的な拡大極限が必要になることを示す。
 - [短い整三次類稿第45節](../papers/sections/uniform-balls.tex) は全ての中心で共通の半径の球と、それより大きい半径の一つの球の次元と整類を比較する。[第46節](../papers/sections/reconstruction.tex) と [第47節](../papers/sections/smooth-current.tex) は Fefferman らの再構成定理による多様体上に閉形式を作る。[定理48.1・48.4](../papers/sections/common-radius.tex) は全ての中心で同時にユークリッド球に近い半径を一次元・四次元・五次元で排除し、三次元でも $h^{2,1}>0$ なら一つの変形点で全ての半径について排除する。系48.5の次数への応用には全ての中心で使える半径の存在と二次元の排除が必要である。
+- [短い整三次類稿第49節](../papers/sections/orbifold-density.tex) と [定理50.2](../papers/sections/form-energy.tex) は鏡のない有限群の商で測度の密度と平行形式の制限を上の正規球の全体に延長する。[定理51.1](../papers/sections/orbifold-three.tex) は三次元のコンパクトな Riemann 軌道体への収束で鏡を排除し、正則点の小球の三次類の周期に閉多様体と同じ漸近式を与える。[命題52.1](../papers/sections/orbifold-pullback.tex) で閉形式を神経複体のコサイクルを経て元の多様体に移し、[定理53.1](../papers/sections/orbifold-products.tex) と [定理54.1](../papers/sections/five-rigidity.tex) は Picard 数一で四・五次元の軌道体を排除する。[系53.2](../papers/sections/orbifold-products.tex) で次数発散かつ $b_3$ 有界なら軌道体の極限は区間、二次元、向き付け可能な三次元に限られる。
 - [nef 類の独立稿](../papers/nef-classes.tex) 定理1.1–1.3では変形の鎖を選んで全ファイバーで一つの整 nef 類を保ち、非偏極変形型の有限性と射影的有界性を同値にする。負の極端半直線の独立性と次数の積の総和の上界も得た。特定の経路を固定した移動は主張しない。幾何学的可約な場合への応用だけに Li I の変形型有限性を使う。Li I・II の主要結果は単連結かつ $b_2\ge3$ での外部入力である。
 - [Li 検証資料](li-review.tex) は両論文の初版の全節を対象にした読解と補足。I の Type III 収縮の数値条件等は引用先への依存を残す。新しい版への適用には再照合が必要である。
 
@@ -58,7 +59,7 @@
 1. **単連結の場合の直交類。** $b_3\le B$ で各 $X$ について一つの $n\ge8192$ で $\tau_n\le F(B)n^{3/2}$ を得る。大きな $n$ での曲線の実現だけでは、最小次数に既に $\sqrt d$ を含む。別の十分条件は $s_n\le F(B)n^{3/2}$ が各 $X$ で任意に大きい $n$ に対して成り立つこと。使えるのは剰余区間内の一点でよい。固定した $n$ での余有限性は高さの閾値の上界を与えない。$b_3=2$ では曲面だけを動かす。固定した切断次数での別経路は $\lambda_{8192}$ と [第9節](../papers/sections/pencil.tex) の $R_\theta$ である。
 2. **低次数の部分スキームの構成。** $d$ が発散する列で、$\chi(\mathcal O_Z)<0$ かつ $HZ=o(d^{1/3})$ の一次元閉部分スキームを探す。最小の種数一の台だけを厚くしても負にはならない（系11.10）。固定した $n=8192$ での系13.3は、交点数二つと符号条件での代替になる。主稿定理19.1では曲面の次数を一に固定できる。次は $|H|$ の滑らかな曲面上で小さい類が曲線の差になる条件を調べる。さらに三次元内の曲線を厚くした基本変換により、一般曲面に含まれない曲線での傾きを調べる。
 3. **普遍被覆での除外範囲。** 被覆が階数三以上のとき、ファイブレーションを持つ双有理模型の有界次数の偏極を戻したとき、三乗の負の発散を排除する。[整構造ノート](rank-one.md) 第6節の不変な半直線と第二 Chern 類を使い、変換された偏極の第二 Chern 数の上界を調べる。II 型収縮の除外では残る I 型・III 型を区別する。
-4. **計量からの別経路。** [系13.2](../papers/sections/prescribed.tex) で第二から第 $g$ 極小値を指定した点の Yukawa 結合の下界を調べる。別に [定理12.1](../papers/sections/scales.tex) の範囲だけで積分比を抑える。[系18.9](../papers/sections/all-scales.tex) で比較定数を部分列に依存させ、[系17.7](../papers/sections/circle.tex) の積領域を直径発散から得る問題を調べる。開区間への崩壊なら、円の方向の検出と積計量との比較が課題。実二次元の非可換な場合の一部と、実三次元でファイバー類が有理係数で零になる場合が残る。[定理48.4](../papers/sections/common-radius.tex) と系18.8で同じ変形点を選べるかを調べる。[定理43.1](../papers/sections/algebraic-products.tex) の密度と双 Lipschitz 座標の条件を緩め、[定理44.1](../papers/sections/singular-extrema.tex) に残る特異点と異なる次元の共存を調べる。[定理38.2](../papers/sections/circle-powers.tex) の後に残る第一・第三方向の捩れ、および尺度への条件を外す可能性を調べる。剛性的な場合は変形を使えない。
+4. **計量からの別経路。** [系13.2](../papers/sections/prescribed.tex) で第二から第 $g$ 極小値を指定した点の Yukawa 結合の下界を調べる。別に [定理12.1](../papers/sections/scales.tex) の範囲だけで積分比を抑える。[系18.9](../papers/sections/all-scales.tex) で比較定数を部分列に依存させ、[系17.7](../papers/sections/circle.tex) の積領域を直径発散から得る問題を調べる。開区間への崩壊なら、円の方向の検出と積計量との比較が課題。実二次元の非可換な場合の一部と、実三次元でファイバー類が有理係数で零になる場合が残る。[定理48.4](../papers/sections/common-radius.tex) と系18.8で同じ変形点を選べるかを調べる。[定理43.1](../papers/sections/algebraic-products.tex) の密度と双 Lipschitz 座標の条件を緩め、[定理44.1](../papers/sections/singular-extrema.tex) に残る特異点と異なる次元の共存を調べる。有限群の商を越える場合の閉形式の積と、三次元で測度の密度を一定にする条件も調べる。[定理38.2](../papers/sections/circle-powers.tex) の後に残る第一・第三方向の捩れ、および尺度への条件を外す可能性を調べる。剛性的な場合は変形を使えない。
 5. **階数一般の稿の公表準備。** [nef ノート](nef.md) に沿い、極端半直線の次数評価、nef でない集合の閉性、解析的な鎖からの移行、Lutz との関係を重点的に再検査する。
 
 ## 共通の研究・保存原則と許可

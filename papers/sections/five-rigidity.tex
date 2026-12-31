@@ -1,0 +1,134 @@
+% !TeX root = ../short-classes.tex
+\section{五次元の閉一形式の長さと Kähler 形式の制限}\label{sec:five-rigidity}
+
+この節では，五次元の軌道体の排除から変形点の選択を外す．
+第\ref{sec:orbifold-products}節の二周期の議論は Picard 数を用いず，
+三次コホモロジーに対する制約を与える．ここでは別に，
+二次コホモロジーに対する制約を得る．
+
+\begin{theorem}\label{thm:five-rigidity}
+Picard 数一では，第\ref{sec:smooth-limit}節の極限が五次元の
+コンパクトな Riemann 軌道体となることはない．
+$D_i$ の発散も $b_3$ の上界も必要ない．
+\end{theorem}
+
+\begin{lemma}\label{lem:weighted-ricci}
+第\ref{sec:interior-forms}節の滑らかな部分で $\rho$ が滑らかならば
+\[
+                    \mathrm{Ric}_\mu:=\mathrm{Ric}-\nabla^2\log\rho\ge0 .
+\]
+\end{lemma}
+\begin{proof}
+第\ref{sec:form-energy}節で用いた
+\eqref{eq:bochner-signed} の非負性から直接確認する．
+任意の滑らかな座標関数 $f$ で，対応する $u=u_t$ に対し，
+$l_t=\Delta_\mu u\to\Delta_\mu f$ が内側で一様に成り立つ．
+実際，$v=u-f-t\Delta_\mu f$ は内側で
+$(1-t\Delta_\mu)v=t^2\Delta_\mu^2 f$ を満たし，$|v|\le C t$ である．
+補題\ref{lem:form-energy}と同じ切断 $\psi$ を使えば，
+$C_1t^2+C t\psi$ とその負で比較して，さらに内側で
+$|v|\le C_1 t^2$ が従う．
+
+よって任意の非負の滑らかな切断 $\chi$ に対し，
+\eqref{eq:bochner-signed} でこの $f$ に対応する項は極限で
+\[
+      0\le\int\chi\left(
+        \tfrac12\Delta_\mu |df|^2-\langle df,d\Delta_\mu f\rangle
+                       \right)d\mu
+       =\int\chi\big(|\nabla^2 f|^2+
+                         \mathrm{Ric}_\mu(\nabla f,\nabla f)\big)\,d\mu
+\]
+となる．最後の等式は通常の Bochner 公式に
+$\Delta_\mu-\Delta=\langle d\log\rho,d\,\cdot\,\rangle$ を代入すればよい．
+被積分関数は各点で非負であり，任意の点の正規座標で
+$\nabla^2 f=0$，$\nabla f$ を任意の単位ベクトルにできる．
+\end{proof}
+
+\begin{proposition}\label{prop:five-split}
+五次元のコンパクトな Riemann 軌道体への収束を仮定し，
+第\ref{sec:orbifold-products}節の $S,L,A,B$ をとる．
+このとき $\rho$ は一定であり，向きを選んだ各正規球で
+$S$ は平行である．さらに $P_\kappa$ を計量で二形式とみた
+$\gamma$ は軌道体の通常の閉二形式である．
+ここでは Picard 数の条件は必要ない．
+\end{proposition}
+\begin{proof}
+\proofstep{重み付きの余閉性}
+鏡は系\ref{cor:half-space}により存在しない．
+向きを選んだ正規球の上で，補題\ref{lem:density-products}の正規形から
+\begin{equation}\label{eq:five-weight}
+      |S|=\rho,\qquad \rho\,*S=\tfrac12 A\wedge A,\qquad
+      L=S\wedge\gamma .
+\end{equation}
+実際，同補題の記号で $S=\rho e$，
+$\gamma=ab+cd$ である．$S$ は閉じていて
+\[
+                     d(\rho\,*S)=0
+\]
+でもある．前者は定理\ref{thm:orb-extension}，後者は
+$A$ の閉性と局所平滑化による．
+
+\proofstep{密度の滑らかさ}
+各正規球で $S=df$ とおけば，$f$ は $C^{1,1/2}$ 級であり，
+$\rho$ は正の Lipschitz 関数だから
+\[
+        \operatorname{div}(\rho\nabla f)=0,\qquad
+        \Delta f=-\langle d\log\rho,df\rangle\in L^\infty_{\mathrm{loc}} .
+\]
+従って $f\in W^{2,q}_{\mathrm{loc}}$，$1<q<\infty$ である．
+$\rho=|df|$ を用いると，ほとんど全ての点で
+\begin{equation}\label{eq:five-p}
+                 \Delta f+\frac{\nabla^2 f(\nabla f,\nabla f)}{|df|^2}=0 .
+\end{equation}
+これは $df$ を係数に入れたとき，一様楕円的で
+係数が H\"older 連続な線型方程式である．
+従って内部 Schauder 評価と反復により $f$ は滑らかである．
+最初の $C^{2,\alpha}$ への移行は，例えば小球で線型化した係数を
+固定し滑らかな境界値で Dirichlet 問題を解き，
+境界値を $f$ の値に一様近似すればよい．
+$W^{2,q}$，$q>5$ の強解の最大値原理と内部評価により
+内側で $f$ と同じ解を得る．よって $\rho$ も滑らかである．
+
+\proofstep{平行な一形式}
+補題\ref{lem:weighted-ricci}は正則部分で使え，上の正規球の全ての点に
+連続性で延ばせる．$\Delta_\mu f=0$ だから
+\[
+         \tfrac12\Delta_\mu\rho^2
+           =|\nabla S|^2+\mathrm{Ric}_\mu(S^\sharp,S^\sharp)\ge0 .
+\]
+$\rho^2$ は向きによらない．コンパクトな軌道体での最大点を
+上の正規球に移せば強最大値原理を使える．
+従って最大値をとる点の集合は開かつ閉で，$\rho$ は一定であり，
+$\nabla S=0$ となる．
+
+\proofstep{残りの二形式}
+$E=S^\sharp/\rho$ は上の正規球で平行な単位ベクトル場であり，
+その局所流は等長変換である．
+$\iota_E A=\iota_E B=0$ かつ $dA=dB=0$ だから，
+Cartan の公式で $A,B$ はこの流で不変である．
+連続な形式に対しては流れの座標で係数の分布微分が零となることを使う．
+$E^\perp$ を $E$ と正規球の向きで向き付けると，
+\[
+                         \gamma,\quad A/\rho,\quad B/\rho
+\]
+は $\Lambda^2_+(E^\perp)$ の互いに直交する長さ $\sqrt2$ の三元である．
+これは再び補題\ref{lem:density-products}の正規形から分かる．
+従って $E$ の流れは $\gamma$ も保つ．実際，残りの直線は
+$A,B$ と計量から定まり，符号は連続性で決定される．
+よって $\mathcal L_E\gamma=0$ である．他方，
+$dL=0$ と \eqref{eq:five-weight} から $S\wedge d\gamma=0$ である．
+$\iota_E\gamma=0$ より $\iota_E d\gamma=0$ でもあるから
+$d\gamma=0$ を得る．これは向きに依存せず，軌道体の通常の閉形式である．
+\end{proof}
+
+\begin{proof}[定理\ref{thm:five-rigidity}の証明]
+命題\ref{prop:orb-pullback}を $\beta=\gamma$ に適用する．
+$\alpha_i(c)^3=0$ であり，Picard 数一より
+$[\alpha_i(c)]=0$ となる．
+一方で $\gamma$ は $\kappa$ の制限そのものであるから，
+\[
+          I_\kappa(c)=\int_O\gamma(P_\kappa)\,d\mu
+                      =\int_O|\gamma|^2\,d\mu=2
+\]
+となり矛盾する．
+\end{proof}

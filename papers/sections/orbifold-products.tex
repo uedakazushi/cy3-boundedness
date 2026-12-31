@@ -1,0 +1,153 @@
+% !TeX root = ../short-classes.tex
+\section{四次元と五次元の軌道体への収束}\label{sec:orbifold-products}
+
+この節でも第\ref{sec:smooth-limit}節の多様体と計量を用いる．
+$Y$ はコンパクトな Riemann 軌道体とする．
+この節と次節で Picard 数一を課さない箇所では，
+$K_X\simeq\OO_X$，$H^1(X,\OO_X)=H^2(X,\OO_X)=0$ を保ち，
+体積 $1/6$ の任意の Ricci 平坦 K\"ahler 計量を用いて
+$D_i,h_i,V_i$ を同様に定義する．
+命題\ref{prop:interior-forms}，第\ref{sec:orbifold-density}節，
+第\ref{sec:form-energy}節，命題\ref{prop:orb-pullback}は
+Picard 数の仮定を用いずそのまま成り立つ．
+
+\begin{theorem}\label{thm:orb-four-five}
+次が成り立つ．
+\begin{enumerate}
+  \item Picard 数一ならば $\dim_\R Y=4$ は起こらない．
+  \item $\dim_\R Y=5$ とする．十分先で全ての $X_i$ の任意の連結二重被覆の
+  第一 Betti 数が零ならば，ある点の固定部分群に向きを反転する元がある．
+  被覆の条件を課さなくても，$D_i\to\infty$ であれば，
+  部分列で整三次類 $u_i,v_i$ をとり，
+  ある $C<\infty$ と $c>0$ に対し
+  \begin{equation}\label{eq:orb-area}
+     Q(u_i,v_i)=0,\qquad
+     \|u_i\|+\|v_i\|\le C D_i^{-3},\qquad
+     a_{\Omega_i}(u_i,v_i)\ge c D_i^{-6}
+  \end{equation}
+  とできる．特に $b_3$ が有界で各 $X_i$ が $b_3=2$ または
+  定理\ref{thm:all-scales}の $r=1$ の点ならば，
+  $D_i\to\infty$ のとき五次元も起こらない．
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\proofstep{鏡と閉形式}
+$k=4,5$ では鏡の一般点での接錐は系\ref{cor:half-space}に反する．
+従って鏡がなく，第\ref{sec:orbifold-density}節から
+第\ref{sec:form-energy}節までの結果を使える．
+部分列で連続な閉形式
+\[
+  L=\lambda_\kappa,\quad S=\lambda_{\kappa^2/2},\quad
+  A=\lambda_{\operatorname{Re}\Theta},\quad B=\lambda_{\operatorname{Im}\Theta}
+\]
+をとる．向きに値をもつこれらの形式は，正則点で
+補題\ref{lem:density-products}の $t=\rho$ の関係を満たす．
+またこれらのうち二つの積は通常の閉形式である．
+閉性には正規球内での一様な平滑化を使えばよい．
+
+\proofstep{四次元}
+$\beta=A\wedge B+SL$ に命題\ref{prop:orb-pullback}を用いると，
+$\alpha_i(c)^3=0$ なので $[\alpha_i(c)]=0$ となる．
+従って $I_\kappa(c)=0$ だが，
+\[
+            I_\kappa(c)=\int_O (A\wedge B+SL)\wedge L
+                         \ \ge\ \int_O\rho^3\,dV>0
+\]
+であり矛盾する．
+
+\proofstep{五次元で向きを反転する元}
+連結二重被覆の第一 Betti 数に関する条件を課す．
+どの点でも固定部分群が向きを保つと仮定する．
+このとき $O$ の向き付け二重被覆は $Y$ の通常の二重被覆に延びる．
+実際，正規球で向きを選ぶとその商の正則部分に向きが定まる．
+各共通部分での向きの比較は，その中の任意の点について，
+小さい正規球の商の正則部分が連結であることから局所的に一定の
+符号に延長される．符号の積の関係も稠密性で残る．
+
+$Y$ の任意の連結二重被覆および $Y$ 自身の基本群は
+$\R$ への非零の準同型をもたない．
+これを確かめるため，まず十分先で
+$\pi_1(X_i)\to\pi_1(Y)$ の全射を作る．
+$Y$ は小さい正規球の商で被覆でき，各々は動径方向の縮小で可縮である．
+よってある $\epsilon>0$ 以下の直径の閉路は可縮である．
+誤差 $\epsilon/100$ 未満の稠密な近似対応で，$X_i$ の閉路を
+直径 $\epsilon/100$ 未満の部分に分けて分点を移し，最短測地線で結ぶ．
+基点の像は一つに固定する．細分や対応点の変更で生じる小さい閉路は
+可縮なので，得られる類はこれらによらない．
+ホモトピーも同じ細かさに分割すれば，準同型を得る．逆に $Y$ の閉路を
+同じように分割して $X_i$ に移し戻せば，元の閉路とホモトピックであり，
+これで全射となる．指数二の部分群についてもその逆像から全射になる．
+よって第一 Betti 数についての仮定から主張が従う．
+
+向き付け二重被覆の各成分上で，$S$ は通常の閉一形式である．
+各正規球で $C^1$ 級の原始関数をとり，群不変にして商に降ろせる．
+従って道に沿うこれらの値の差の和が定まり，基本群についての主張から
+これは大域的な原始関数を与える．
+その最大点の上の正規球で微分が零になる．
+ところが補題\ref{lem:density-products}の五次元の表示から
+$|S|=\rho>0$ は特異点を含めて成り立つ．これは矛盾である．
+
+\proofstep{五次元での二つの周期}
+ここからは被覆の条件を使わず，向きの反転も許して $\beta_1=S\wedge A,\ \beta_2=S\wedge B$ を使う．
+命題\ref{prop:orb-pullback}をそれぞれに適用し，
+$I_{\operatorname{Re}\Theta},I_{\operatorname{Im}\Theta}$ の値の組を二つ並べると，
+\eqref{eq:five-product} により
+\[
+                      2\left(\int_O\rho^3\,dV\right)
+                                 \begin{pmatrix}1&0\\0&1\end{pmatrix}
+\]
+となる．各被覆のコサイクルの空間は有限個の整数係数の同次一次方程式で
+定まるから，有理コサイクルは実コサイクルの中で稠密である．
+行列式が非零のまま，有理係数で近似して各行で分母を払う．
+これらの整コサイクルを固定する．
+
+得られる閉三形式の整類を $u_i,v_i$ とする．
+点ごとの長さの上界と調和代表の最小性から
+$\|u_i\|+\|v_i\|\le C\sqrt{V_i}$ である．
+また $\Theta_i$ の位相は適宜選んでよく，
+$*\Theta_i$ は $\Theta_i$ の絶対値一の定数倍なので，
+\eqref{eq:orb-pull} より
+\[
+          a_{\Omega_i}(u_i,v_i)/V_i
+\]
+は上記の整係数での二行の行列式の絶対値の $1/8$ 倍に収束する．
+従って $V_i=1/(6D_i^6)$ より面積の下界を得る．
+$D_i\to\infty$ なら $|Q(u_i,v_i)|\le\|u_i\|\|v_i\|\to0$ なので
+十分先でこの整数は零である．
+
+$b_3=2$ では独立な二つの整類が交叉零とはなれず，
+$b_3\ge4$ で所定の点ならば系\ref{cor:area-power}から
+$a_{\Omega_i}(u_i,v_i)=o(D_i^{-6})$ となり，
+いずれも矛盾する．
+\end{proof}
+
+\begin{corollary}\label{cor:orb-limit}
+Picard 数一，$b_3$ 有界，原始次数の発散する列を考える．
+直径を一にした測度付き集積極限がコンパクトな Riemann 軌道体ならば，
+区間，二次元の軌道体，または向き付け可能な三次元の軌道体である．
+第三の場合には最短格子ベクトルについて
+$\lambda_1(X_i)=O(D_i^{-3})$ である．さらに $b_3\ge4$ で定理\ref{thm:all-scales}の $r=1$ の点を選んだ部分では，
+ある $c>0$ に対し
+\[
+    \lambda_2(X_i)\ge c,\qquad \eta_i\ge cD_i^{3/64}\omega_i,\qquad
+                                R(S_i)\ge cD_i^6
+\]
+が十分先で必要である．
+\end{corollary}
+\begin{proof}
+第6節から $D_i\to\infty$ となる．本質次元六は
+定理\ref{thm:torus-scales}により，四と五は定理\ref{thm:orb-four-five}と次節の定理\ref{thm:five-rigidity}により
+排除される．一次元のコンパクトな連結軌道体で円周は
+補題\ref{lem:limit-one-form}に反する．
+三次元では定理\ref{thm:orb-three}で非零の整三次類が得られる．
+一つの固定した小さい正規球でこの類を計算すれば，
+定理\ref{thm:common-radius}の最後のノルムの上界の証明と同じく，
+そのノルムは $O(\sqrt{V_i})$ である．
+また周期の絶対値がノルムの一定割合以上なので，
+$b_3\ge4$ で指定した点を選んだときには \eqref{eq:power-small} は起こり得ない．
+従って \eqref{eq:power-large} を得る．
+$R(S_i)$ の評価は定理\ref{thm:band-general}と
+$\lambda_1\ge c\Lambda_*$ による．
+ここでの評価はその集積極限に収束する部分列上のものである．
+\end{proof}

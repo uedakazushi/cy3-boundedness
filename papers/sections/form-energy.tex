@@ -1,0 +1,186 @@
+% !TeX root = ../short-classes.tex
+\section{滑らかな部分での微分の積分評価}\label{sec:form-energy}
+
+以下は命題\ref{prop:interior-forms}で，平行形式の極限を
+特異点に近いところまで扱うための評価である．
+$P_\phi$ は極限で得られた多重ベクトルとし，計量との同一視で
+微分形式ともみる．
+
+\begin{lemma}\label{lem:form-energy}
+滑らかな部分で，座標と計量について次の上界があるとする．
+計量行列と逆行列，計量の一階微分，密度 $\rho$ とその逆数，
+および $|d\rho|$ は一定の数 $B$ 以下である．
+このとき $P_\phi$ は局所的に $W^{1,2}$ に入り，
+座標内にコンパクトな台をもつ任意の滑らかな非負関数 $\chi$ について
+\begin{equation}\label{eq:form-energy}
+                 \int\chi|\nabla P_\phi|^2\,dV
+                      \le C(B)\int(\chi+|d\chi|)\,dV .
+\end{equation}
+定数は座標の大きさに依存しない．
+\end{lemma}
+
+ここで座標は一つの滑らかな開集合全体で一対一であるとする．
+特異点までの距離が小さいときは，近くの多くの小座標に分けて
+そのたびに切断の微分を払うことは避けたい．
+以下では弱不等式を局所的に証明した後でも，右辺の微分に関する項を
+\emph{符号を付けた一つの分布}として足せることも示す．
+
+\begin{proof}
+\proofstep{Ricci 平坦計量の Bochner 公式}
+座標関数を $f^b$ とし，固定した一つの成分
+\[
+             T=P_\phi(df^{b_1},\ldots,df^{b_p})
+\]
+を考える．複素数値なら実部と虚部を別に扱う．
+まず任意の一点の近くの十分小さい強凸球で考える．
+座標関数からその中心の値を引き，球の内側半分を保って外側で
+零に切断すれば，$Y$ 上の Lipschitz 定数は $C(B)$ 以下にできる．
+実際，半径を $a$ とすれば値が $O_B(a)$ であり，切断の微分は $O(1/a)$
+以下にとれる．命題\ref{prop:interior-forms}と同じく，この関数と，
+Lipschitz 定数が $C'(B)$ 以下の近似 $f_i^b$ から
+$u_i^b-t\Delta_{h_i}u_i^b=f_i^b$ を作る．
+極限を $u^b$，対応する成分を $T_t$ とする．
+切断部分と離れた任意の内側で
+\[
+   u\longrightarrow f\ \text{in }C^1,\qquad
+   \Delta_\mu u^b\rightharpoonup\Delta_\mu f^b,\qquad
+   \limsup_{t\downarrow0}\|\Delta_\mu u^b\|_\infty\le C(B).
+\]
+最後の一様上界を確かめる．コンパクト集合を含む少し大きい領域に
+$0\le\psi\le1$ をとり，集合の近くで零，領域の境界近くで一とする．
+$|\Delta_\mu f^b|\le C(B)$ である．
+まず内側で $|u^b-f^b|\le C' t$ は同命題の証明にある．
+この $C'$ は領域に依存してよい．従って
+$t(C(B)+1+C'\psi)$ とその負が十分小さい $t$ で上下の障壁になる．
+実際，$tC'|\Delta_\mu\psi|\le1$ とすればよい．
+これで $\Delta_\mu u^b=(u^b-f^b)/t$ の上界が従う．
+弱収束は $C^1$ 収束と部分積分により，局所 $L^\infty$ の弱星収束でもある．
+
+$t$ を小さく固定して，$\chi$ を座標 $u$ の関数として近似し，
+$X_i$ 上に対応する切断関数 $\chi_i$ をとる．
+まず $\chi=\psi_1(u)$ が座標 $u$ の滑らかな非負関数の場合に
+$\chi_i=\psi_1(u_i)$ とする．
+必要な近傍の境界で零延長できるように台を選ぶ．
+$G_i^{ab}=\langle du_i^a,du_i^b\rangle$，
+$G_t^{ab}=\langle du^a,du^b\rangle$ とする．
+$\Delta u_i^b$ を $l_i^b$，$\Delta_\mu u^b$ を $l_t^b$ と書く．
+各 $b$ について Bochner 公式を二度部分積分すると
+\begin{align*}
+       \int\chi_i|\nabla^2u_i^b|^2\,d\mu_i
+       =\int\left(\tfrac12 G_i^{bb}\Delta\chi_i+
+                  \chi_i(l_i^b)^2+l_i^b\langle du_i^b,d\chi_i\rangle
+                                                    \right)d\mu_i .
+\end{align*}
+右辺では $l_i^b\to l_t^b$ は一様であり，$\Delta\chi_i$ も $G_i,l_i$
+と $u_i$ の関数で書ける．第\ref{sec:smooth-limit}節の二乗の収束から，
+極限は
+\begin{equation}\label{eq:bochner-signed}
+    I_{b,t}(\chi)=\int\left(-\tfrac12\langle dG_t^{bb},d\chi\rangle+
+                 \chi(l_t^b)^2+l_t^b\langle du^b,d\chi\rangle\right)d\mu
+\end{equation}
+となる．ここで $u$ は局所的に $W^{2,q}$，$q<\infty$ なので部分積分できる．
+$u$ が広い領域で座標にならないときも，小さい領域で得た
+\eqref{eq:bochner-signed} は $\chi$ について線型である．
+
+\proofstep{極限の成分の弱微分}
+$T_i=\phi_i(\nabla u_i^{b_1},\ldots,\nabla u_i^{b_p})$ とおく．
+まず $t>0$ は固定する．
+$T_i$ は局所的に $T_t$ に二乗平均で収束する．
+これは第\ref{sec:smooth-limit}節の強収束の証明と，近似写像を
+替えても \eqref{eq:interior-forms} が変わらないことによる．
+詳しくは，$u_i$ を $u$ の逆写像で戻す近似写像を使い，
+$du^{b_1}\wedge\cdots\wedge du^{b_p}$ に台の小さい任意の係数を掛けた
+試験形式を使えば，弱極限が $T_t$ であると分かる．
+連続な形式も一様近似で使える．
+
+$\chi$ を上と同じものとし，$W_i=\sum_b w_b(u_i)\nabla u_i^b$，
+$W=\sum_b w_b(u)\nabla u^b$ を滑らかな係数 $w_b$ で作る．
+$\operatorname{div}_\mu W=\rho^{-1}\operatorname{div}(\rho W)$ と書く．
+$\operatorname{div}(\chi_i W_i)$ は上と同じ収束で扱えるので，
+部分積分と Cauchy--Schwarz 不等式により
+\begin{equation}\label{eq:weak-component}
+  \left|\int T_t\operatorname{div}_\mu(\chi W)\,d\mu\right|^2
+        \le C(B)\sum_b I_{b,t}(\chi)\int\chi |W|^2\,d\mu .
+\end{equation}
+実際，$|dT_i|^2\le C|du_i|^{2p-2}\sum_b|\nabla^2u_i^b|^2$ である．
+また $|du_i|\le C'(B)$ は命題\ref{prop:parallel-limit}と同じく
+最大値原理と $f_i$ の Lipschitz 定数の選び方による．
+
+$u$ とその逆は $C^{1,\alpha}$ で局所的に $W^{2,q}$ であるから，
+任意の滑らかな場をこの $W$ の形で局所的に $W^{1,2}$ 近似できる．
+同様に $\chi$ は $C^1$ 近似で任意の非負の滑らかな切断を使える．
+初めに小領域で $\chi$ を一にして
+\eqref{eq:weak-component} の双対性から $T_t\in W^{1,2}_{\mathrm{loc}}$ を得る．
+次に部分積分して $\chi\,d\mu$ に関する二乗可積分な場の稠密性を使うと
+\[
+               \int\chi |dT_t|^2\,d\mu
+                          \le C(B)\sum_b I_{b,t}(\chi).
+\]
+左右が $\chi$ について線型なので一の分割で足せる．
+
+\proofstep{座標関数に戻す極限}
+$t\downarrow0$ のとき $T_t\to T$ は内側で一様である．
+$G_t^{bb}\to |df^b|^2$ は一様であり，その微分は
+$u$ の局所 $W^{2,q}$ 評価により弱収束する．
+従って弱微分の二乗ノルムの下半連続性により
+\begin{equation}\label{eq:form-energy-signed}
+   \int\chi |dT|^2\,d\mu
+    \le C(B)\sum_b\int\left(
+            \chi C(B)+\left\langle
+             (\Delta_\mu f^b)\,df^b-\tfrac12 d|df^b|^2,d\chi
+            \right\rangle\right)d\mu .
+\end{equation}
+ここでは \eqref{eq:bochner-signed} の二乗の項だけを上界で置き換えた．
+この式では座標を切断した場所に依存する項は全て消えている．
+同じ $f^b$ を使う範囲で小球ごとの式を一の分割で足すとき，
+$d\chi$ の係数が共通なので，一の分割を微分する項は相殺する．
+座標成分の微分から共変微分への移行に加わる項は一様有界であり，
+$d\mu$ と $dV$ は比較できるので \eqref{eq:form-energy} が従う．
+\end{proof}
+
+\subsection{有限群の商での延長}
+
+\begin{theorem}\label{thm:orb-extension}
+第\ref{sec:orbifold-density}節の $\widetilde U$ に鏡がないとする．
+命題\ref{prop:interior-forms}の $P_\phi$ は，上に引き戻すと
+$\widetilde U$ の内側で $1/2$-H\"older 連続に延長できる．
+全ての点で一つの等長埋め込みによる表示が成り立つ．
+従って，点を固定する群の各元は，その点で得られた
+$\kappa_0,\Theta_0$ およびそれらの積の制限を全て保つ．
+また，向きを一つ選んで
+$\lambda_\phi=\rho\,\iota_{P_\phi}dV$ とおくと，これは
+上で分布の意味で閉じており，群の各元の引き戻しで
+その行列式が掛かる．
+\end{theorem}
+\begin{proof}
+正規座標を一つ固定し，上で正則点の小さい近傍に限れば
+商への射影が等長となる．その範囲で上の正規座標を下で用い，
+命題\ref{prop:orb-density}で一様な $B$ をとる．
+\eqref{eq:form-energy-signed} の右辺の $d\chi$ の係数は
+上で固定した座標と密度だけで決まる．
+従って局所的な不等式は，上の $\widetilde U\setminus\Sigma$ に
+コンパクトな台をもつ任意の非負関数について，一の分割で足せる．
+これで \eqref{eq:form-energy} も同じ定数で使える．
+
+$\Sigma$ の幅 $\delta$ の近傍で零，幅 $2\delta$ の外で一となり，
+微分が $C/\delta$ 以下の切断を掛ける．
+固定部分空間は有限個で余次元二以上なので，
+切断の微分の $L^1$ ノルムは $O(\delta)$ である．
+よって \eqref{eq:form-energy} で $\delta\to0$ とすると，
+内側の半径 $r$ の球について
+\[
+                 \int_{B(y,r)\setminus\Sigma}|\nabla P_\phi|^2\,dV
+                                           \le C r^{k-1}
+\]
+となる．ここでは半径 $2r$ の球に台をもつ通常の切断を併用した．
+$P_\phi$ 自身は有界であり，同じ切断で部分積分して，
+特異集合に分布微分の余分な項がないことが分かる．
+従って $W^{1,2}$ への延長があり，$\lambda_\phi$ の閉性も同じ方法で従う．
+球上の Poincaré 不等式により，$P_\phi$ の各成分の平均からの
+二乗平均の平方根は $C\sqrt r$ 以下である．
+半径を半分ずつにして平均の差を足し，二点の距離の二倍の球を
+比較すれば，所要の H\"older 連続性を得る．
+
+等長埋め込みの空間のコンパクト性により全ての点での同時の表示が残る．
+正則部分での群による変換則は連続性により延長後も成り立つ．
+\end{proof}

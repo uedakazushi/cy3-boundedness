@@ -27,7 +27,7 @@
 \widowpenalty=6000
 \title{Calabi--Yau 三次元多様体の変形と\\短い整三次類をもつ部分の体積}
 \author{}
-\date{2026年12月31日\quad v2.9}
+\date{2026年12月31日\quad v3.0}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -87,6 +87,13 @@ $\epsilon^{1/18}$ と次元および第三 Betti 数で決まる係数を掛け�
 変形の次元が正ならば，一つの変形点で，全ての中心の球が
 実一次元，三次元，四次元または五次元のユークリッド球に
 一様に十分近いような半径を全て排除できる．
+また有限群による商特異点の近くで測度の密度と平行形式の成分を調べる．
+三次元のコンパクトな Riemann 軌道体への収束ならば，鏡映による境界はなく，
+軌道体は向き付け可能であり，正則点の小球から作った整類の周期について
+滑らかな場合と同じ漸近式が成り立つ．
+Picard 数一では四次元および五次元のコンパクトな Riemann 軌道体への
+収束を排除する．五次元での排除には，重み付きで調和な一形式と
+四次元部分空間上の自己双対二形式を用いる．
 \end{abstract}
 
 \section{主定理}
@@ -350,6 +357,30 @@ Fefferman--Ivanov--Kurylev--Lassas--Narayanan \cite[定理1]{FIKLN} は，
 （定理\ref{thm:uniform-comparison}）と合わせて，
 定理\ref{thm:common-deform}で変形点を選ぶ．
 このとき，異なるファイバーで半径の比に制約はない．
+
+第49節から第51節では，共通の半径が使えない場合のうち，
+特異点が局所的に有限群の商である場合を調べる．
+$\mathrm{CD}(0,N)$ の中点の不等式を商をとる前の測地線に沿って延長し，
+鏡映のない特異点で測度の密度を正の Lipschitz 関数として延長する．
+さらに，Bochner 公式を用いて，平行形式の成分を制御する局所的な不等式を
+特異点の近傍で足し合わせる．これで，鏡映のない商特異点では
+定理\ref{thm:orb-extension}の連続性が得られ，
+三次元のコンパクトな Riemann 軌道体について
+定理\ref{thm:orb-three}の周期の式を証明できる．
+
+第52節では有限開被覆のコサイクルと一の分割を使い，
+軌道体上の閉形式をもとの多様体上へ移す．
+有限開被覆の神経複体上で有理係数による近似を使うと，
+積分に対する開条件を保って整周期の形式を得られる．
+第53節ではこれにより，五次元の Riemann 軌道体への崩壊において，
+二つの整三次類のノルムと周期が張る面積を直径の冪で評価する．
+従って，第一極小値が小さい場合にも
+系\ref{cor:area-power}で選んだ点ではこの崩壊を排除できる．
+第54節では，五次元の軌道体上で K\"ahler 形式の制限が閉じることを証明する．
+重み付きで調和な一形式が平行になることを確かめ，
+その流れが四次元部分空間の自己双対形式を保つことを使う．
+この結果，Picard 数一では Betti 数や変形点に条件を課さずに
+五次元も排除できる．
 
 \section{余体積の微分}
 $\nabla=D+\theta+\theta^*$ は平坦接続の Hodge 分解で，$D$ は型を保つ計量接続である．
@@ -763,6 +794,12 @@ $H^1(\OO_X)=H^2(\OO_X)=0$ から偏極が延長する．切断は小平消滅に
 \input{sections/reconstruction}
 \input{sections/smooth-current}
 \input{sections/common-radius}
+\input{sections/orbifold-density}
+\input{sections/form-energy}
+\input{sections/orbifold-three}
+\input{sections/orbifold-pullback}
+\input{sections/orbifold-products}
+\input{sections/five-rigidity}
 \begin{thebibliography}{99}
 \bibitem{BC}
 Y.~Brunebarbe and B.~Cadorel,
