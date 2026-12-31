@@ -27,7 +27,7 @@
 \widowpenalty=6000
 \title{Calabi--Yau 三次元多様体の変形と\\短い整三次類をもつ部分の体積}
 \author{}
-\date{2026年12月31日\quad v2.1}
+\date{2026年12月31日\quad v2.2}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -62,6 +62,10 @@ $\epsilon^{1/18}$ と次元および第三 Betti 数で決まる係数を掛け�
 一方，極限が滑らかな閉三次元多様体ならば，この類の周期を
 極限確率測度の密度の最小値を使って評価し，非零となることを示す．
 また滑らかな閉四次元・五次元多様体への収束は起こらない．
+最後に，極限が特異でも，本質次元が二以上のときは，ほとんど全ての点の近くで
+中心を選び，さらに小さい尺度での極限がユークリッド空間と平坦トーラスの積になることを示す．
+本質次元二で第三 Betti 数が有界なら，調和三形式の二乗の積分を使い，
+変形を選んで四つのトーラス方向が同じ尺度で現れることを排除する．
 \end{abstract}
 
 \section{主定理}
@@ -225,6 +229,22 @@ Honda \cite[定理1.2，1.3]{Honda} は Ricci 曲率に下界のある多様体�
 向きの類の引き戻しが非零の周期をもつことを示す（定理\ref{thm:smooth-limit}）．
 系\ref{cor:no-smooth-three}は第20節の結果と組み合わせ，極限の本質次元が
 全て三ならば，滑らかな閉多様体が一つもないことを示す．
+
+第22節では，発散零のベクトル場の流れを用いる．
+Kapovitch--Wilking \cite[補題2.1，命題3.6，補題3.7]{KW} は調和関数の
+勾配の流れから直積分解を得て，さらに発散零の場の流れの距離の歪みを
+多数の尺度で評価した．Gigli--Rigoni \cite[定理1.5，3.24，4.8]{GR} は
+$\mathrm{RCD}^*(0,N)$ 空間で一次のコホモロジーの次元が $N$ のとき，
+調和ベクトル場から可換な等長変換を構成し，平坦トーラスであることを示した．
+ここでは収束前の多様体で，勾配とは限らない発散零の場が
+正規直交枠に近く，共変微分の二乗積分が零に近づくと仮定する．
+極限は非コンパクトでもよく，次元が落ちてもよい．
+流れの可換性を部分積分で，推移性を距離関数の近似で示し，
+定理\ref{thm:flat-frame}で極限を平坦な商として記述する．
+第23節ではこの結果を複素一次独立な二方向から作る六つの場に適用する．
+さらに調和三形式の二乗和を体積と比較して，球の体積が零に近づく場合にも
+周期の面積の評価を適用し，系\ref{cor:missing-scale}で本質次元二の極限に
+異なる尺度の崩壊が必要になることを示す．
 
 \section{余体積の微分}
 $\nabla=D+\theta+\theta^*$ は平坦接続の Hodge 分解で，$D$ は型を保つ計量接続である．
@@ -611,6 +631,8 @@ $H^1(\OO_X)=H^2(\OO_X)=0$ から偏極が延長する．切断は小平消滅に
 \input{sections/fiber-class}
 \input{sections/regular-balls}
 \input{sections/smooth-limit}
+\input{sections/flat-frames}
+\input{sections/torus-scales}
 \begin{thebibliography}{99}
 \bibitem{BC}
 Y.~Brunebarbe and B.~Cadorel,
@@ -641,9 +663,17 @@ J.~Dai and G.~Liu,
 \bibitem{Dem}
 J.-P.~Demailly, \emph{Analytic Methods in Algebraic Geometry},
 \href{https://www-fourier.univ-grenoble-alpes.fr/~demailly/manuscripts/analmeth_book.pdf}{著者公開版}.
+\bibitem{GR}
+N.~Gigli and C.~Rigoni,
+\emph{Recognizing the flat torus among $\mathrm{RCD}^*(0,N)$ spaces via the study of the first cohomology group},
+\arx{1705.04466v1}.
 \bibitem{Honda}
 S.~Honda, \emph{Ricci curvature and $L^p$-convergence},
 \arx{1212.2052v4}.
+\bibitem{KW}
+V.~Kapovitch and B.~Wilking,
+\emph{Structure of fundamental groups of manifolds with Ricci curvature bounded below},
+\arx{1105.5955v2}.
 \bibitem{KM}
 D.~Y.~Kleinbock and G.~A.~Margulis,
 \emph{Flows on homogeneous spaces and Diophantine approximation on manifolds},

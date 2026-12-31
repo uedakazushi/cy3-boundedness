@@ -1,0 +1,280 @@
+% !TeX root = ../short-classes.tex
+\section{発散零のベクトル場と平坦な極限}\label{sec:flat-frames}
+
+前節で仮定した極限全体の滑らかさを用いず，正則点の近くをさらに拡大する．
+複素一次独立な二方向を使えるとき，二つの調和関数の勾配と平行形式から，
+ほとんど正規直交する六つの発散零のベクトル場が得られる．
+その極限を調べるため，まず Riemann 多様体について次の主張を示す．
+
+\begin{theorem}\label{thm:flat-frame}
+$(M_i,o_i)$ は $N$ 次元の連結な閉 Riemann 多様体で $\mathrm{Ric}\ge0$ とする．
+体積を $B(o_i,1)$ の体積で割って $m_i$ とし，中心付き測度付き
+Gromov--Hausdorff 極限を $(Z,o,m)$ とする．$R_i\to\infty$ とし，
+$B(o_i,R_i)$ に滑らかな発散零のベクトル場 $A_{i,1},\ldots,A_{i,N}$ があり，
+長さが一様有界で，任意の固定した $R<\infty$ について
+\begin{equation}\label{eq:flat-frame}
+ \lim_i \int_{B(o_i,R)}
+   \left(\sum_{a,b}|\langle A_{i,a},A_{i,b}\rangle-\delta_{ab}|
+               +\sum_a|\nabla A_{i,a}|^2\right)\,dm_i=0
+\end{equation}
+と仮定する．このときある閉部分群 $G\subset\R^N$ により
+\[
+        Z=\R^N/G=\R^q\times T^l,\qquad q+l\le N
+\]
+と等長に書ける．商にはユークリッド距離からの商距離を入れ，$T^l$ は平坦な
+トーラス，$m$ は体積の正の定数倍である．一点の場合も許す．
+
+さらに部分列で，$L:\R^N\to\R^{q+l}$ を上の商写像の微分とすると，
+局所一様 Lipschitz な実関数 $f_i$ が $f$ に局所一様収束するとき，
+\begin{equation}\label{eq:directional-limit}
+                   (A_{i,a} f_i)m_i
+                  \ \rightharpoonup\ df(L e_a)\,m
+\end{equation}
+がコンパクトな台の連続関数に対して成り立つ．
+ここで $e_a$ は $\R^N$ の標準基底で，$L e_a$ は平行ベクトル場とみる．
+$L$ は核の直交補上で等長な全射である．
+\end{theorem}
+
+結論では $N$ 本の流れのうち，極限で自明になる方向も許している．
+次節では自明になる実部分空間と周期をもつ方向とを区別する．
+証明では，中心付き収束を共通の固有距離空間で実現しておく．
+これは各有界球での近似に従って $Z$ と $M_i$ を貼り合わせ，
+$Z$ を経由して異なる $M_i$ の距離を定めればよい．
+測度の収束はコンパクトな台をもつ連続関数で測る．
+体積比較から $m$ の台は $Z$ 全体である．
+
+\subsection{流れと方向微分}
+
+\begin{lemma}\label{lem:flow-limit}
+部分列で，各 $a$ について $Z$ 上の測度を保つ等長変換の連続な一径数群
+$S_a(t)$ がある．その軌道は一様 Lipschitz である．
+局所 Lipschitz 関数 $f$ に対し
+\[
+      D_a f=\lim_{t\to0}\frac{f\circ S_a(t)-f}{t}
+\]
+が局所 $L^2$ で定まり，定理\ref{thm:flat-frame}の $f_i$ について
+$(A_{i,a} f_i)m_i\rightharpoonup (D_a f)m$ となる．
+\end{lemma}
+\begin{proof}
+$A_{i,a}$ の流れを $S_{i,a}(t)$ とする．初点が属する有界な球と有界な時間区間を
+固定すれば，十分先では流れは定義され，体積を保つ．
+必要ならさらに大きい球の外で場を切り，流れ自体を全域で定める．
+速さの上界は変えない．
+
+\proofstep{流れによる距離の変化}
+任意の固定した $T,R>0$ について，$B_i=B(o_i,R)$ とおくと
+\begin{equation}\label{eq:average-distortion}
+ \int_{B_i^2}\sup_{|t|\le T}
+ \left|d(S_{i,a}(t)x,S_{i,a}(t)y)-d(x,y)\right|
+                                  \,dm_i(x)dm_i(y)\longrightarrow0 .
+\end{equation}
+実際，距離は時刻について Lipschitz であり，ほとんど全ての二点と時刻で，
+第一変分から微分の絶対値は移動後の二点を結ぶ最短測地線に沿う
+$|\nabla A_{i,a}|$ の線積分以下である．移動後の二点は固定した大きい球に入り，
+それぞれの分布は $m_i$ 以下である．補題\ref{lem:positive-sets}の
+極座標による評価をこの球上で用いると，二点で積分した値は
+さらに大きい球での $|\nabla A_{i,a}|$ の積分の定数倍以下である．
+球の $m_i$ 測度は一様有界なので \eqref{eq:flat-frame} から結論が従う．
+
+各有理数 $t$ について $x\mapsto(x,S_{i,a}(t)x)$ による $m_i$ の押し出しの
+極限を同時にとる．速さの上界と局所的な体積保存から両周辺測度は $m$ である．
+\eqref{eq:average-distortion} により，台のどの二点をとっても，
+各々の第一成分の間の距離と第二成分の間の距離は等しい．
+従って台は $Z$ の等長全単射 $S_a(t)$ のグラフである．
+二時刻の写像を組にして同じ議論を用いれば
+$d(S_a(t)x,S_a(s)x)\le C|t-s|$ となる．
+また三点 $x,S_{i,a}(t)x,S_{i,a}(s+t)x$ の分布の極限は，後二点が
+$S_a(s)$ のグラフに入るので，群法則も従う．
+連続延長により全ての実時刻で同じ結論を得る．
+この議論は，任意の固定した実時刻についても押し出しが対応する
+グラフ上の測度に収束することを示す．
+
+\proofstep{微分の弱収束}
+$f\circ S_a(t)$ は時刻について各点で局所 Lipschitz である．
+ほとんど全ての時刻でほとんど全ての点で微分できるから，
+群法則と測度保存性で時刻零でもほとんど全ての点で微分できる．
+一様な差商の上界により局所 $L^2$ でも収束する．
+
+$A_{i,a}f_i$ は局所有界であり，部分列で測度の弱極限を $w\,m$ とする．
+コンパクトな台をもつ連続関数 $\psi$ を共通空間に延長して使う．
+流れに沿って積分し変数を移すと
+\[
+ \int\psi (f_i\circ S_{i,a}(t)-f_i)\,dm_i
+        =\int_0^t\int (\psi\circ S_{i,a}(-s))\, A_{i,a}f_i\,dm_i\,ds .
+\]
+固定した $s$ で $\psi\circ S_{i,a}(-s)$ は $\psi\circ S_a(-s)$ の
+連続延長と比べて局所 $L^1$ で収束する．実際，近似前のグラフ上の測度に関して
+両者の差の絶対値を積分すればよい．従って両辺で極限をとれ，
+$t$ で割り $t\to0$ として $w=D_a f$ を得る．
+局所的に定義した関数にも，台の近くで延長して適用できる．
+\end{proof}
+
+以下 $Df=(D_1 f,\ldots,D_N f)$ とおく．流れの測度保存性から
+$D_a$ は一方がコンパクトな台をもつ Lipschitz 関数の間で反対称である．
+また $f_j\to f$ が局所一様で，局所的に共通の Lipschitz 定数をもてば，
+$D_a f_j$ は $D_a f$ に局所 $L^2$ 弱収束する．
+これは反対称性と Lipschitz 試験関数の稠密性による．
+
+\subsection{近似による強収束}
+
+\begin{lemma}\label{lem:recover-frame}
+コンパクトな台をもつ任意の Lipschitz 関数 $f$ に対して，さらに部分列上で，
+一様 Lipschitz な滑らかな $u_i$ で $f$ に局所一様収束し，
+$A_{i,a}u_i$ が $D_a f$ に局所 $L^2$ 強収束するものがある．
+ここで強収束とは任意のコンパクトな台をもつ非負連続関数 $\chi$ について
+弱収束に加えて
+\[
+                 \int\chi |A_{i,a}u_i|^2\,dm_i
+                            \longrightarrow \int\chi |D_a f|^2\,dm
+\]
+が成り立つこととする．この場合，有界な球上で一様有界な弱収束列との積も
+極限の積に弱収束する．
+\end{lemma}
+\begin{proof}
+最後の性質は，極限の $D_a f$ を連続関数で局所 $L^2$ 近似し，
+その関数の連続延長と $A_{i,a}u_i$ との差の二乗を展開して従う．
+
+$f$ を Lipschitz 延長し，固定した大きさの球の中に台をもつ
+一様 Lipschitz な滑らかな関数 $f_i$ で近似する．
+前節と同じく $u_{i,t}-t\Delta u_{i,t}=f_i$ を解く．
+$\|u_{i,t}\|_\infty$ と $\|du_{i,t}\|_\infty$ は $t,i$ によらず有界で，
+\begin{equation}\label{eq:resolvent-est}
+ \int |u_{i,t}-f_i|^2\,dm_i\le t\int|df_i|^2\,dm_i\le C t,\qquad
+ \int|\nabla^2u_{i,t}|^2\,dm_i\le\int|\Delta u_{i,t}|^2\,dm_i\le C/t .
+\end{equation}
+$t$ を固定し，部分列で $u_{i,t}$ の局所一様極限を $u_t$ とする．
+補題\ref{lem:flow-limit}による $A_{i,a}u_{i,t}$ の弱収束は
+局所 $L^2$ 強収束でもある．実際，\eqref{eq:flat-frame} と
+\eqref{eq:resolvent-est} によりこのスカラー関数の微分の二乗積分が
+各有界球上で有界である．命題\ref{prop:parallel-limit}の証明と同じく，
+球上の Poincaré 不等式から半径 $r$ の球での平均との差の
+二乗積分は $O_t(r^2)$ である．ここでは極限の滑らかさは要らない．
+体積比較から極限でも
+$m(B(x,r+\epsilon))\le(1+\epsilon/r)^N m(B(x,r))$ であり
+正の半径の球面の測度は零だから，平均は局所一様に収束する．
+$r\downarrow0$ で極限の平均が元の関数に局所 $L^2$ 収束することは，
+連続関数での近似と，体積比較による平均作用素の一様な局所 $L^2$ 上界からも従う．
+
+$t\downarrow0$ の列を固定し，上記の部分列はこの列で共通にとる．
+\eqref{eq:resolvent-est} より $u_t\to f$ は局所一様である．
+$D u_t\to Df$ が局所 $L^2$ 強収束となることを示す．
+非負でコンパクトな台をもつ Lipschitz 関数 $\chi$ を共通空間でとり，
+$u=u_{i,t}$ と略記する．部分積分により
+\[
+ \int\chi\langle df_i,du\rangle\,dm_i
+   =\int\chi\left(|du|^2+\frac{|f_i-u|^2}{t}\right)dm_i
+                -\int(f_i-u)\langle d\chi,du\rangle\,dm_i .
+\]
+最後の項は $O_\chi(\sqrt t)$ である．
+$A_{i,a}$ を用いて両辺の微分の内積を成分の積の和に移せる．実際，
+$A$ をこれらを列にもつ正方行列とすれば
+$|AA^t-1|_{\mathrm{HS}}=|A^tA-1|_{\mathrm{HS}}$ であり，
+誤差は \eqref{eq:flat-frame} と微分の上界で零に近づく．
+$t$ を固定したまま $i\to\infty$ とし，左辺では弱収束と強収束を使うと
+\[
+     \int\chi |Du_t|^2\,dm
+            \le\int\chi\langle Df,Du_t\rangle\,dm+O_\chi(\sqrt t).
+\]
+$Du_t$ は $Df$ に局所弱収束しているから，所要の強収束となる．
+有界球ごとの連続試験関数の可算稠密集合を用い，対角列をとればよい．
+\end{proof}
+
+\subsection{可換性と推移性}
+
+\begin{lemma}\label{lem:flow-commute}
+$S_a(t)$ は互いに可換である．また $Z$ 上の局所 Lipschitz 関数 $f$ が
+$|Df|\le b$ をほとんど至る所で満たせば，$f$ は $b$-Lipschitz である．
+\end{lemma}
+\begin{proof}
+\proofstep{可換性}
+コンパクトな台をもつ Lipschitz 関数 $f,g$ に対して
+\begin{equation}\label{eq:flow-commute}
+              \int D_a f\, D_b g\,dm=\int D_b f\, D_a g\,dm
+\end{equation}
+となる．実際，$f$ には補題\ref{lem:recover-frame}の $u_i$ を，
+$g$ には固定した球内に台をもつ一様 Lipschitz な滑らかな近似 $g_i$ を使う．
+$M_i$ 上で差の積分は発散零により
+$-\int u_i[A_{i,a},A_{i,b}]g_i\,dm_i$ となり，
+\eqref{eq:flat-frame} から零に収束する．左辺と右辺はそれぞれ強収束と
+弱収束の積で極限に移れる．
+
+$U_a(t)f=f\circ S_a(t)$ とし，実 $L^2$ 内積を用いて
+$\langle D_bU_a(t)f,U_a(t)g\rangle$ を微分する．
+$D_b$ を第一因子から第二因子に移せば，微分は
+\[
+ -\langle D_a U_a(t)f,D_b U_a(t)g\rangle
+          +\langle D_b U_a(t)f,D_a U_a(t)g\rangle=0
+\]
+である．ここでは差を二項に分け，第一因子を差商にした項でだけ
+$D_b$ を移す．$U_a(t)$ の差商は強収束し，$D_b U_a(t)g$ は
+$t$ に関して弱連続である．最後は \eqref{eq:flow-commute} による．
+従って $D_b U_a(t)f=U_a(t)D_b f$ である．
+$U_b(-s)U_a(t)U_b(s)f$ を $s$ で微分すれば一定となるので，
+二つの流れは可換である．等式は連続関数と $m$ の台の性質で全点に移る．
+
+\proofstep{距離との比較}
+任意の二点 $x,y$ とその間の最短測地線が全て入る十分大きい球内だけで
+$f$ を考え，外側で切って補題\ref{lem:recover-frame}を使う．
+球の少し内側で
+\[
+                       \int (|du_i|-b)_+\,dm_i\longrightarrow0
+\]
+となる．実際，前補題の行列の等式で $|du_i|$ は
+$\big(\sum_a|A_{i,a}u_i|^2\big)^{1/2}$ で局所 $L^1$ 近似でき，
+各成分には強収束を使える．より明示的には，$(D_a f)_a$ を
+連続ベクトル値関数で $L^2$ 近似し，値を長さ $b$ 以下の球に射影してよい．
+$x,y$ に収束する二点の半径 $\epsilon$ の球からそれぞれ一点を選ぶ．
+二球とも測度に正の下界があるので，補題\ref{lem:positive-sets}の
+極座標の議論から，二点を結ぶ最短測地線に沿う $(|du_i|-b)_+$ の
+積分が零に近づくようにできる．
+局所一様収束を使い，その後 $\epsilon\to0$ とすると
+$|f(x)-f(y)|\le b\,d(x,y)$ を得る．
+\end{proof}
+
+\begin{proof}[定理\ref{thm:flat-frame}の証明]
+可換性により $S(v)=\prod_a S_a(v_a)$ は $\R^N$ の作用となる．
+$U(v)f=f\circ S(v)$ とおくと，コンパクトな台をもつ Lipschitz 関数で
+\[
+             \left.\frac{d}{dt}\right|_{t=0}U(tv)f
+                                      =\sum_a v_a D_a f
+\]
+が $L^2$ で成り立つ．積の差を一つずつ取り，等長変換の引き戻しの
+強連続性を使えばよい．
+
+\proofstep{移動距離の上界}
+$f$ が $1$-Lipschitz ならば $|Df|\le1$ がほとんど至る所で成り立つ．
+実際，共通空間への $1$-Lipschitz 延長を $M_i$ に制限し，
+任意の $v\in\mathbb Q^N$ について
+\[
+             \left|\sum_a v_a A_{i,a}f_i\right|
+                            \le\left|\sum_a v_a A_{i,a}\right|
+\]
+で \eqref{eq:flat-frame} と補題\ref{lem:flow-limit}を用いればよい．
+従って $|f(S(v)x)-f(x)|\le |v|$ が成り立つ．
+ここでは有界な時間と初点に制限して $f$ を外側で切り，
+$t\mapsto U(tv)f$ を $L^2$ で積分してから連続性で全点に移す．
+距離関数を用いて $d(x,S(v)x)\le |v|$ となる．
+
+\proofstep{移動距離の実現}
+$x$ を固定し，$0<\epsilon<1$ について
+\[
+        f_\epsilon(y)=\inf_{v\in\R^N}
+                \big\{ |v|+\epsilon^{-1}d(y,S(v)x)\big\}
+\]
+とおく．これは $\epsilon^{-1}$-Lipschitz であり，
+$|f_\epsilon(S(w)y)-f_\epsilon(y)|\le|w|$ である．
+従って可算稠密な $w$ についての方向微分から
+$|D f_\epsilon|\le1$ がほとんど至る所で成り立つ．
+補題\ref{lem:flow-commute}によって $f_\epsilon(y)\le d(x,y)$ である．
+$\epsilon\downarrow0$ とし，最小化する $v$ の収束部分列をとれば，
+$y=S(v)x$ かつ $|v|\le d(x,y)$ を得る．
+
+これで作用は推移的で，$o$ の固定部分群を $G$ とすれば
+$\R^N/G\to Z$ は等長全単射である．$\R^N$ の閉部分群は
+線型部分空間とその直交補内の離散部分群の直和である．
+実際，最大の線型部分を除いても零に集積すれば，
+零に近づく非零元の方向の極限をとり，その整数倍を使ってさらに直線が得られる．
+離散部分群はその実包の格子なので主張の直積表示を得る．
+$m$ は平行移動不変であり，体積の定数倍となる．
+補題\ref{lem:flow-limit}の $D_a$ はこの表示では $L e_a$ 方向の微分である．
+\end{proof}

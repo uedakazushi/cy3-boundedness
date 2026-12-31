@@ -709,4 +709,18 @@ K13 = Matrix([[0,r13,-q13],[-r13,0,p13],[q13,-p13,0]])
 P13 = Matrix([p13,q13,r13])
 assert expand((G13+I*K13).det()-G13.det()+(P13.T*G13*P13)[0]) == 0
 
+# Unit complex volume form, horizontal restrictions, and period factors,
+# Sections 21 and 23. The real coframe is e1, Je1, e2, Je2, e3, Je3.
+theta14 = exterior_product(*({(i,):1,(i+1,):I} for i in [1,3,5]))
+assert len(theta14) == 8 and all(abs(v)==1 for v in theta14.values())
+assert contraction(3,contraction(1,theta14)) == {(5,):1,(6,):I}
+a14,b14,c14,d14,p14,q14 = symbols("a14 b14 c14 d14 p14 q14")
+two14 = {(1,2):a14,(1,3):b14,(1,4):c14,(2,3):d14,(2,4):p14,(3,4):q14}
+star14 = {(3,4):a14,(2,4):-b14,(2,3):c14,(1,4):d14,(1,3):-p14,(1,2):q14}
+assert exterior_product(two14,two14) == exterior_product(star14,star14)
+D14,r14,V14,m14 = symbols("D14 r14 V14 m14",positive=True)
+assert simplify(D14**6*(1/(6*D14**6))/8)==R(1,48)
+assert simplify((V14*m14/r14**6)**2/(8*V14/r14**6)
+                - V14*m14**2/(8*r14**6))==0
+
 print("Auxiliary equalities and finite checks passed.")

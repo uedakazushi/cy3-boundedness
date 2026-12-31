@@ -1,0 +1,322 @@
+% !TeX root = ../short-classes.tex
+\section{正則点を拡大したときのトーラスと整周期}\label{sec:torus-scales}
+
+$X_i,D_i,h_i,\mu_i,V_i$ は第\ref{sec:smooth-limit}節の記号とする．
+本節では直径一の測度付き極限 $(Y,\mu)$ は特異でもよく，境界も許す．
+球の半径は特に断らない限り $h_i$ で測り，$\mu_i$ による体積比を
+\[
+        B_i(x,r)=\frac{\mu_i(B(x,2r))}{\mu_i(B(x,r))}
+\]
+とおく．各 $X_i$ 上の調和実三形式の $L^2$ 正規直交基底を $(\zeta_{i,j})_j$ とし，
+\begin{equation}\label{eq:harmonic-mass}
+  d\gamma_i=\sum_j|\zeta_{i,j}|^2_{h_i}\,dV_{h_i},
+               \qquad \gamma_i(X_i)=b_3(X_i)
+\end{equation}
+と定める．この測度は基底によらない．
+
+\begin{theorem}\label{thm:torus-scales}
+$b_3(X_i)$ は有界であり，$(X_i,h_i,\mu_i)$ は本質次元 $k$ の
+$(Y,\mu)$ に収束するものとする．$D_i\to\infty$ ならば $k<6$ である．
+$2\le k\le5$ の場合，$\mu$ に関してほとんど全ての $y\in Y$ で，
+部分列上に $x_i\to y$ と半径 $a_i\downarrow0$ を選んで次を満たせる．
+\begin{enumerate}
+ \item 距離を $a_i$ で割り，$x_i$ を中心に測度を正規化した極限は $\R^k$ である．
+ また，ある $C<\infty$ について
+ \begin{equation}\label{eq:mass-ratio}
+    \gamma_i(B(x_i,r))\le C\mu_i(B(x_i,r))\qquad(0<r\le a_i)
+ \end{equation}
+ が成り立つ．
+ \item 任意の $r_i=o(a_i)$ に対し，距離を $r_i$ で割った
+ $x_i$ での全ての中心付き測度付き集積極限は
+ \begin{equation}\label{eq:intermediate}
+                   \R^q\times T^l,\qquad k\le q\le q+l\le6
+ \end{equation}
+ の形であり，トーラスは平坦，測度は体積の定数倍である．
+ ここでは単位球の測度を一にする．
+ \item 任意の $k<\theta<6$ に対し，十分大きい $i$ では
+ $B_i(x_i,r_i)=2^\theta$ となる $r_i=o(a_i)$ がある．
+ $\theta$ が整数でなければ，この尺度で \eqref{eq:intermediate} の
+ $q,l$ は $q<\theta<q+l$ を満たす．
+ 特に $k<\theta<k+1$ ならば $q=k$ で $l\ge1$ である．
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}\label{thm:first-torus}
+定理\ref{thm:torus-scales}で $k=2$ とする．上記の中心と半径を以下の証明のように選び，
+$r_i=o(a_i)$ で \eqref{eq:intermediate} の極限が $q=2$，$l\ge1$ を満たすとする．
+水平な二方向を $e_1,e_2$ とする $\R^6=\C^3$ の標準実ユニタリ枠を用いると，
+トーラスの接空間はある部分空間
+\[
+        E\subset\langle Je_1,Je_2,e_3,Je_3\rangle_\R,\qquad \dim E=l
+\]
+と等長に同一視できる．$W=\langle e_3,Je_3\rangle_\R$，
+$p_i=\mu_i(B(x_i,r_i))$ とし，
+\[
+                       b_i=\frac{\sqrt{V_i}\,p_i}{r_i^3}
+\]
+とおく．$b_i\to0$ である．$\mathcal L$ を $T^l$ の周期格子とし，
+$\xi\in\mathcal L^*$ を整周期の平行一形式とする．
+$\xi^\sharp\in E$ をその計量双対と書く．
+部分列で，準同型 $v_i:\mathcal L^*\to H^3(X_i,\Z)$ があり，
+固定した $c>0$，$C'<\infty$ に対して
+\begin{align}
+       \|v_i(\xi)\|&\le C'b_i|\xi|,\label{eq:scale-bound}\\
+       \lim_i\frac{Q(v_i(\xi),\Omega_i)}{b_i}
+           &=c\big(\langle e_3,\xi^\sharp\rangle
+                  +\sqrt{-1}\langle Je_3,\xi^\sharp\rangle\big)
+                      \label{eq:scale-period}
+\end{align}
+が成り立つ．ここでは単位正則三次形式の位相を選んでいる．
+
+$b_3=2$ の場合，または $b_3\ge4$ で各 $X_i$ を
+定理\ref{thm:all-scales}の $r=1$ の変形点でとった場合には
+\begin{equation}\label{eq:small-torus}
+        \rk(\operatorname{pr}_W|_E)\le1,\qquad l\le3 .
+\end{equation}
+特に $l=3$ なら $E$ は $Je_1,Je_2$ の両方を含む．
+\end{theorem}
+
+\subsection{各尺度での平均を抑える中心}
+
+\begin{proof}[定理\ref{thm:torus-scales}の証明]
+\proofstep{本質次元六の場合}
+$D_i\to\infty$ で $k=6$ と仮定する．
+正則点で十分小さい固定した尺度 $r$ をとれば，十分先で
+命題\ref{prop:horizontal}の証明と同じく，$r^{-2}h_i$ について
+六成分の分裂写像 $u$ とコンパクトな台をもつ最高次形式
+$\alpha=\chi(u)\,du_1\wedge\cdots\wedge du_6$ を作れる．
+分裂写像の存在と近似は \cite[命題1.4，補題2.8]{BPS} による．
+$\chi$ は積分一の非負関数であり，$\int_{X_i}\alpha$ は整数である．
+これは境界で $\chi$ の台を避ける写像の局所次数による．
+この整数は非零である．実際，$F$ を $u$ の符号付き Jacobian とすれば，
+$F^2$ は Gram 行列式で一に平均で近く，$|dF|^2$ の平均も小さいので，
+$F$ 自身が一か負一に二乗平均で近い．一方で $\chi(u)$ は一様有界で
+平均に正の下界がある．これらの誤差は $r$ を小さくしてから $i$ を
+大きくすれば任意に小さくできる．
+ところが $|\alpha|_{r^{-2}h_i}\le C$ なので
+$1\le|\int_{X_i}\alpha|\le C V_i/r^6\to0$ となる．
+
+\proofstep{調和形式の測度}
+以下 $2\le k\le5$ とする．共通のコンパクト空間で
+$\gamma_i$ の弱収束部分列をとり，極限を $\gamma$ と書く．
+$\mu$ に関してほとんど全ての $y$ で
+\[
+                \sup_{0<s\le1}
+                \frac{\gamma(B(y,s))}{\mu(B(y,s))}<\infty
+\]
+である．実際，比が $M$ を超える球から交わらない部分族を選んで
+五倍の球で中心を覆うと，体積比較により例外集合の測度は
+$5^6\gamma(Y)/M$ 以下である．
+同時に $\Delta_k(y,s)\to0$ となる点 $y$ を固定する．
+$y_i\to y$ をとり，十分ゆっくり $a_i\downarrow0$ として
+\begin{equation}\label{eq:at-base-scale}
+       \Delta_k(y_i,a_i)\to0,\qquad
+       \gamma_i(B(y_i,5a_i))\le C_y\mu_i(B(y_i,5a_i))
+\end{equation}
+とできる．各段階で $\gamma$ が球面に質量をもたない半径を選んで
+弱収束を使う．
+
+\proofstep{二つの方向の選択}
+距離を $a_i$ で割った計量で $B(y_i,5)$ 上に $k$ 成分の
+誤差が零に近づく分裂写像をとり，勾配を $u_{i,1},\ldots,u_{i,k}$ と書く．
+以下，ベクトルと平行形式は，計量を変えたときに正規直交枠での成分が
+同じになるように移す．分裂写像の各関数は距離と同じ倍率で変える．
+勾配の Gram 行列は単位行列に平均で近づく．また
+$\kappa_i(u_{i,a},u_{i,b})$ は一様有界で，その微分の二乗平均は零に近づくので，
+$B(y_i,2)$ で部分列上それぞれ定数に二乗平均で収束する．
+$k=2$ ならば命題\ref{prop:horizontal}からこの定数は零である
+（半径一での結論と体積比較を用いる）．
+$k\ge3$ ならば極限の交代行列に関して直交する二つの実正規直交ベクトルがある．
+実際，第一の単位ベクトルへの通常の直交条件と交代形式での直交条件を
+同時に課せばよい．よって分裂写像に一定の直交変換を施して，
+最初の二つについて $\kappa_i(u_{i,1},u_{i,2})\to0$ とできる．
+
+次の六つの場を，この順に $\R^6$ の
+$e_1,e_2,Je_1,Je_2,e_3,Je_3$ に対応させる．
+\begin{equation}\label{eq:su-frame}
+  u_{i,1},\quad u_{i,2},\quad Ju_{i,1},\quad Ju_{i,2},\quad
+  \operatorname{Re} Z_i,\quad\operatorname{Im} Z_i,\qquad
+  Z_i=\Theta_i(u_{i,1},u_{i,2},\,\cdot\,)^\sharp .
+\end{equation}
+$\sharp$ は複素線型に延長する．いずれも発散零である．
+初めの二つは調和性による．残りは，平行な交代形式の縮約に発散を
+とると対称な Hessian との縮約になって消えるためである．
+この六つの場を列とする写像を $A_i:\R^6\to T X_i$ とする．
+最初の二つが正規直交かつ Kähler 形式について直交する場合には
+$A_i$ はユニタリ枠で，さらに標準の正則三次形式を保つ．
+従って一様有界性と連続性から，$|A_i^t A_i-1|$ の平均は零に近づく．
+$\sum_b|\nabla u_{i,b}|^2$ の平均も零に近づき，
+$|\nabla A_i|^2$ はこの和の定数倍以下である．
+さらに $A_i^t u_{i,b}$ の微分も二乗平均で零に近づく．従って
+$B(y_i,1)$ 上で，部分列で $A_i^t u_{i,b}$ は定ベクトル $w_b$ に
+二乗平均で収束し，$w_1=e_1,w_2=e_2$ で全ての $w_b$ は正規直交する．
+
+\proofstep{中心を少し動かす}
+再び半径を元の $h_i$ で測る．
+$B(y_i,a_i/4)$ に $x_i$ をとり，\eqref{eq:mass-ratio} に加え，
+$B(x_i,s)$，$0<s\le a_i/2$ の全てで
+\begin{equation}\label{eq:frame-all-scales}
+ \mathop{\mathrm{Av}}_{B(x_i,s)}
+ \left(|A_i^t A_i-1|+\sum_b|A_i^t u_{i,b}-w_b|^2
+                        + a_i^2\sum_b|\nabla_{h_i}u_{i,b}|^2\right)=o(1)
+\end{equation}
+が $s$ に一様に成り立つようにできる．
+実際，\eqref{eq:at-base-scale} と先の五倍被覆の議論により，
+\eqref{eq:mass-ratio} の $C$ を十分大きくして，除く点の割合を
+$1/3$ 未満とできる．\eqref{eq:frame-all-scales} に対しても，
+括弧内の $B(y_i,a_i)$ 上の平均の平方根を閾値として同じ議論を用いると，
+除く割合は零に近づく．$x_i$ の $a_i$ の尺度での極限も $\R^k$ となる．
+
+\proofstep{小さい尺度の極限}
+$r_i=o(a_i)$ とすると，$r_i^{-2}h_i$ では勾配の共変微分の長さに
+$r_i$ が掛かる．従って \eqref{eq:frame-all-scales} と体積比較により
+定理\ref{thm:flat-frame}の仮定が成り立つ．
+任意の集積極限は同定理の形である．
+分裂写像の各成分を $x_i$ で零となるようにし，距離とともに尺度を変えたものの
+局所一様極限を $f^b$ とする．
+\eqref{eq:directional-limit} と \eqref{eq:frame-all-scales} により
+\[
+                        L^t\nabla f^b=w_b .
+\]
+従って $\nabla f^b=Lw_b$ は定ベクトルであり，互いに正規直交する．
+$f^b$ は大域的に定義された実関数なので，これらのベクトルはトーラス成分に直交する．
+実際，局所的に微分が一定の Lipschitz 関数はアフィンであり，周期方向の
+微分は零である．よって $q\ge k$ を得る．
+
+\proofstep{体積比を指定する}
+各 $i$ で $\lim_{r\downarrow0} B_i(x_i,r)=2^6$ であり，
+任意の固定した $t>0$ に対して $B_i(x_i,t a_i)\to2^k$ となる．
+従って $0<r\le a_i$ での $B_i(x_i,r)=2^\theta$ の最大解 $r_i$ をとれば，
+$r_i=o(a_i)$ である．実際，$r_i/a_i$ に正の部分極限があれば
+その半径でも体積比は $2^k$ に収束する．
+極限 \eqref{eq:intermediate} では，半径一から二への体積比は
+$2^q$ 以上 $2^{q+l}$ 以下である．下界はユークリッド成分だけを
+二倍にすればよく，上界は平坦多様体の体積比較である．
+体積比は収束するので結論を得る．
+\end{proof}
+
+\subsection{小さい球上の類の調和射影}
+
+\begin{lemma}\label{lem:harmonic-mass}
+\eqref{eq:mass-ratio} のもとで，$B(x_i,A r_i)$ に台をもつ
+閉三形式 $\alpha_i$ を考える．$A\ge1$ は固定し，$r_i=o(a_i)$ とする．
+$|\alpha_i|_{h_i}\le M r_i^{-3}$ なら
+\begin{equation}\label{eq:harmonic-mass-bound}
+        \|[\alpha_i]\|\le C_A M b_i,\qquad
+        b_i=\frac{\sqrt{V_i}\,\mu_i(B(x_i,r_i))}{r_i^3}
+                \le \sqrt{\omega_6\,\mu_i(B(x_i,r_i))}\longrightarrow0 ,
+\end{equation}
+ただし $\omega_6$ はユークリッド六次元単位球の体積である．
+\end{lemma}
+\begin{proof}
+$U_i=B(x_i,A r_i)$ とおくと，調和射影の二乗ノルムは
+\[
+    \sum_j\left|\int_{U_i}\langle\alpha_i,\zeta_{i,j}\rangle\,dV_{h_i}\right|^2
+      \le\gamma_i(U_i)\int_{U_i}|\alpha_i|^2\,dV_{h_i}
+      \le C M^2 r_i^{-6}V_i\mu_i(U_i)^2 .
+\]
+体積比較で $\mu_i(U_i)\le A^6\mu_i(B(x_i,r_i))$ となる．
+また $V_i\mu_i(B(x_i,r_i))\le\omega_6r_i^6$ であり，
+極限の $\mu$ は $y$ に原子をもたないので，
+$\mu_i(B(x_i,r_i))\to0$ となる．
+\end{proof}
+
+この補題で $\gamma_i$ を使わずに調和代表の最小性だけを使うと，
+$b_i$ の代わりに $\sqrt{V_i\mu_i(B(x_i,r_i))}/r_i^3$ が現れる．
+これは \eqref{eq:intermediate} の極限で $q+l=6$ のときには，
+上の体積比較だけでは零に近づくとはいえない．
+
+\subsection{トーラスの方向が与える周期}
+
+\begin{proof}[定理\ref{thm:first-torus}の証明]
+\proofstep{トーラスへの写像}
+計量を $h'_i=r_i^{-2}h_i$ とし，測度を $m_i=\mu_i/p_i$ とする．
+部分列で定理\ref{thm:flat-frame}を使い，極限を $\R^2\times T^l$ と書く．
+中心を $(0,0)$ とし，分裂写像の二成分を前の証明のように
+尺度を変えてまとめたものを $f_i$ と書く．
+その極限 $f$ はユークリッド成分への射影としてよい．
+実際，$L^t\nabla f^1=e_1$，$L^t\nabla f^2=e_2$ である．
+$L^t$ によりトーラスの接空間は $\R^6$ の中の $e_1,e_2$ に直交する
+部分空間 $E$ と等長に同一視できる．
+
+$A>4+2\operatorname{diam}T^l$ を固定する．
+$h'_i$ での半径 $A$ の球に，滑らかで一様 Lipschitz な写像 $P_i$ を
+$T^l$ への射影 $P$ に一様収束するようにとれる．
+実際，トーラスをユークリッド空間に埋め，$P$ の各成分を
+共通空間に Lipschitz 延長する．少し大きい球で制限して一様 Lipschitz に
+平滑化し，管状射影で戻せばよい．
+半径 $A$ の球の境界付近では十分先で $|f_i|>2$ である．
+$\chi$ は $\R^2$ の単位開球にコンパクトな台をもつ非負の滑らかな関数で，
+積分一とする．
+\[
+              \alpha_i(\xi)=
+           \chi(f_i)\,df_i^1\wedge df_i^2\wedge P_i^*\xi
+\]
+を半径 $A$ の球から零延長する．
+$\chi(z)dz_1\wedge dz_2$ の与える相対整類を $f_i$ で引き戻し，
+$P_i^*[\xi]$ と積をとって切除すれば，整係数で準同型 $v_i$ が定まり，
+実係数での代表が $\alpha_i(\xi)$ である．
+$|\alpha_i(\xi)|_{h'_i}\le C|\xi|$ なので，補題\ref{lem:harmonic-mass}から
+\eqref{eq:scale-bound} を得る．
+
+\proofstep{周期の極限}
+$h'_i$ に合わせた平行正則三次形式を $\Theta'_i$ とする．
+$*\Theta'_i$ は $\Theta'_i$ の絶対値一の定数倍で，
+その $L^2$ ノルムは $\sqrt{8V_i}/r_i^3$ である．
+従って単位正則三次形式の位相を適当に選べば
+\begin{align*}
+ \frac{Q(v_i(\xi),\Omega_i)}{b_i}
+  &=\frac{1}{\sqrt8}\int\chi(f_i)
+            (P_i^*\xi)(A_i e_3+\sqrt{-1}A_i Je_3)\,dm_i\\
+  &\longrightarrow\frac{1}{\sqrt8}\int_{\R^2\times T^l}
+            \chi(f)\,(P^*\xi)(L e_3+\sqrt{-1}L Je_3)\,dm .
+\end{align*}
+第一式には \eqref{eq:su-frame} を使った．
+第二式は $\xi$ を局所的に関数の微分として，
+\eqref{eq:directional-limit} を一の分割とともに使えばよい．
+係数は一様収束し，積分の台は共通の有界球の内部に入る．
+$c=\int\chi(f)\,dm/\sqrt8$ とすれば \eqref{eq:scale-period} が従う．
+
+\proofstep{面積の比較}
+射影の階数が二ならば，格子は実空間を張るから
+$\xi,\xi'\in\mathcal L^*$ を選び，二つの右辺を実一次独立にできる．
+よって $a_{\Omega_i}(v_i(\xi),v_i(\xi'))$ は $b_i^2$ の正の定数倍以上であり，
+余体積は $O(b_i^2)$ である．
+$g\ge2$ では系\ref{cor:area-power}により面積は $O(b_i^{2+1/128})$ 以下なので
+矛盾する．定数は $b_3$ の上界を用いて一様にとれる．
+$g=1$ では二つの類は共通の二形式を因子にもつので交叉数は零であり，
+階数二の交代非退化空間で一次独立にはなれない．
+従って \eqref{eq:small-torus} を得る．
+\end{proof}
+
+\begin{corollary}\label{cor:missing-scale}
+$b_3$ に上界を固定した Picard 数一の場合に $d$ が発散する列があれば，
+変形を選び，部分列で $D_i\to\infty$ として以下のいずれかが成り立つ．
+\begin{enumerate}
+ \item 直径一の測度付き極限の本質次元は $1,3,4,5$ のいずれかである．
+ \item その本質次元は二である．ほとんど全ての点で，部分列上に
+ 定理\ref{thm:torus-scales}の中心と半径がとれ，
+ $B_i(x_i,r_i)=2^{5/2}$ となる任意の $r_i=o(a_i)$ について
+ \begin{equation}\label{eq:missing-scale}
+         \frac{V_i\mu_i(B(x_i,r_i))}{r_i^6}\longrightarrow0 .
+ \end{equation}
+ さらに $B_i(x_i,s_i)=2^{11/2}$ を満たす $s_i=o(r_i)$ が存在する．
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+$g\ge2$ では各族で定理\ref{thm:all-scales}の $r=1$ の点をとり，
+$g=1$ では変形せず，第6節を用いる．本質次元二の場合，
+$r_i$ の尺度での集積極限は $\R^2\times T^l$ で $l\le3$ となる．
+この極限では小さい $t>0$ に対して半径 $t$ の球の測度が
+$t^{2+l}$ の正の定数倍である．もし \eqref{eq:missing-scale} が成り立たなければ，
+部分列で体積比較と $V_i\mu_i(B(x_i,tr_i))\le\omega_6(tr_i)^6$ から
+この測度が $O(t^6)$ となり，矛盾する．
+さらにこの極限でどの正の半径での体積比も $2^5$ 以下なので，
+$0<s\le r_i$ での $B_i(x_i,s)=2^{11/2}$ の最大解をとれば，
+$s_i/r_i\to0$ である．
+\end{proof}
+
+ここでは実二次元の極限の上で，四つのトーラス方向が同じ尺度で現れることを除いた．
+異なる尺度で順に現れる方向から，同じ二次元の底に対する独立な周期を作る問題は残る．
+また系\ref{cor:no-smooth-three}は全ての変形での次元の仮定を使うため，
+この系で選んだ変形だけに三次元の極限が現れる場合には直接使えない．
