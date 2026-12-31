@@ -1,0 +1,1062 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hmargin=23mm,vmargin=23mm]{geometry}
+\usepackage[unicode,pdfusetitle,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\theoremstyle{definition}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\renewcommand{\proofname}{証明}
+\newcommand{\proofstep}[1]{\par\addvspace{.35\baselineskip}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\II}{\mathcal I}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Om}{\Omega_X^1}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\DeclareMathOperator{\mult}{mult}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\Pic}{Pic}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\renewcommand{\labelenumi}{\textup{(\arabic{enumi})}}
+\clubpenalty=6000
+\widowpenalty=6000
+\title{Picard 数一の Calabi--Yau 三次元多様体上の\\曲線の正規化次数と算術種数}
+\author{}
+\date{2026年12月31日\quad v3.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+原始偏極 $H$ の三乗を $d$ とし，整曲線の $H$ 次数を $d^{1/3}$ で割った量を考える．
+この量が有界ならば，三次元多様体も動かして算術種数が一様に有界であり，
+十分小さければ算術種数は高々一であることを示す．
+証明には Xu の対称微分の行列式と，曲線の特異点の寄与を残した Hodge 指数不等式を用いる．
+さらに，正規化次数が十分小さい整曲線のうち，滑らかで余接束の制限が半安定な楕円曲線を除くものの個数を一様に抑える．この楕円曲線も固定した三次元多様体上では有限本であり，さらにそれらに沿う Seshadri 定数を漸近的に決定する．
+低次数の局所平面的な非被約曲線にも算術種数の評価を拡張し，滑らかな低次数曲線の法束を制限する．
+\end{abstract}
+
+\section{主結果}
+$X$ は複素数体上の滑らかな連結射影三次元多様体で
+\[
+ K_X\simeq\OO_X,\qquad H^1(X,\OO_X)=H^2(X,\OO_X)=0,\qquad \rho(X)=1
+\]
+を満たすとする．$\Pic(X)$ の捩れを除いた群の正の生成元を表す豊富な因子を $H$ とする．
+整曲線とは既約かつ被約な閉曲線をいう．以下
+\[
+ d=H^3,\quad r=d^{1/3},\quad x=H/r,\quad
+ u=u(\Gamma)=x\cdot\Gamma,\qquad
+ C_0=1600,\quad C=8C_0,\quad A=12C
+\]
+とおく．従って $x^3=1$ であり，すべての素因子 $S$ は $S\equiv Mx$，$M\ge r$ を満たす．
+
+\begin{theorem}\label{thm:genus}
+任意の実数 $U>0$ に対し，$u(\Gamma)\le U$ である整曲線の算術種数は $U$ のみに依存する定数で上から抑えられる．
+さらに $u(\Gamma)\le 1/A$ ならば $p_a(\Gamma)\le1$ である．
+\end{theorem}
+
+\begin{corollary}\label{cor:reduce}
+$X$ の任意の集まりについて，$d$ の有界性と
+\[
+ a(X)=\min\{H\cdot\Gamma\mid \Gamma\subset X\ \text{は整曲線},\ p_a(\Gamma)\ge2\}
+\]
+の有界性は同値である．具体的には
+\[
+                 r/A<a(X)\le16d.
+\]
+\end{corollary}
+\begin{proof}
+下界は定理から従う．J.~Liu \cite{JL} により $|4H|$ は自由であり，豊富性から定める射は有限である．
+一般の二元の共通部分は Bertini の定理と豊富因子の連結性により滑らかな整曲線である．
+次数は $16d$，随伴公式による種数は $1+64d$ である．
+\end{proof}
+
+\begin{theorem}\label{thm:count}
+$u(\Gamma)\le 1/A$ である整曲線のうち，滑らかな楕円曲線で $\Om|_\Gamma$ が半安定であるものを除くと，残る曲線の個数は
+$18\cdot16^4 C^3$ 以下である．特にこの範囲の有理曲線には，特異なものも含め，同じ上界がある．
+\end{theorem}
+
+ここで数えるのは異なる像であり，写像の多重被覆や仮想重複度を数えない．
+系\ref{cor:reduce}を $b_3(X)\le B$ の範囲に適用できる．
+さらに第\ref{sec:multi}節では，連結な被約曲線の正規化次数の和が $1/(1536C)$ 以下なら算術種数は一以下であることを示す．
+第\ref{sec:ell}節では，定理\ref{thm:count}で除いた楕円曲線が他の低次数曲線と会わないことを示し，固定した $X$ での有限性を得る．それらを同時に吹き上げた空間の nef 性を調べ，正規化次数の和が零に近づくときの法方向のジェット分離の漸近式を与える．
+第\ref{sec:all}節では Voisin の整 Hodge 類の定理から，個々の $X$ で十分大きな全整数が滑らかな整曲線の次数として現れることを示す．ただし $a(X)$ の上界を $B$ から得る問題は未解決である．
+
+第\ref{sec:thick}節では，$xZ\le1/(1536C)$ の下で，局所平面的な純一次元曲線，および双対化層が nef な局所完全交差曲線にも $p_a(Z)\le1$ を示す．
+特に $u\le1/(3072C)$ の滑らかな楕円曲線では余接束の制限は自動的に半安定であり，滑らかな有理曲線の法束の直線成分の次数は高々二となる．
+
+\proofstep{先行研究との関係}
+Z.~Liu \cite{ZL} および Di Gennaro--Rapagnetta--Sabatino \cite{DRS,DRS2} は，
+射影三次元多様体上の高次数の曲線に対する Castelnuovo 型評価を研究している．
+固定した偏極に関する大次数での鋭い主要項と，$d$ を動かして $H\cdot\Gamma=O(d^{1/3})$ とする領域では，必要な一様性が異なる．
+本稿では後者で主に整曲線を扱い，偏極が非常に豊富であることを仮定しない．
+Xu \cite[第7，8節]{Xu} は対称微分の行列式の高重複度集合を作り，nef かつ big な類の収縮曲線を評価した．
+以下ではこの行列式を，曲線に沿って大きな重複度を持つ素因子の選択とその重複度の上界の双方に使う．
+さらに，射影束に持ち上げた曲線の記号冪と一般切断上の多点での消滅により，収縮を仮定せずに個数を評価する．
+対象とする版は \arx{2611.30618v3} である．\ref{sec:det}で必要な対称微分の構成を階数一に限って証明し，点付き曲線の族と全単項式の重みを使って係数を改める．
+滑らかな曲線を台とする局所平面的な多重曲線の自然な濾過については Drézet \cite{Dre} を参照されたい．
+ここでは三次元多様体内での例外因子の交点形式を用い，このような多重曲線の法束の被約曲線への制限も調べる．
+Fernandez-Caballero \cite{FC} も Xu の議論を用い，主に Picard 数二以上で nef 境界を研究している．
+
+\section{行列式と曲線上の微分}
+$f:\Sigma\to X$ を整曲線 $\Gamma$ の正規化とし，$f^*\Om$ の Harder--Narasimhan 傾きを重複度込みで
+$\lambda_1\ge\lambda_2\ge\lambda_3$ とする．
+$b=-\lambda_3$，$\theta=\max(\lambda_1,b)$ とおく．総和は零なので $0\le b\le\theta\le2b$ である．
+以下，曲線上での対称冪の最大傾きの計算には，標数零で半安定束のテンソル積が半安定であることを使う．
+
+\begin{lemma}[Xu の行列式の階数一での評価]\label{lem:xu}
+$r\ge A$ とし，$\gamma=1/(6C)=1/(48C_0)$ とおく．ある有効因子 $D\equiv M_0 x$，$M_0>0$ が存在して，
+\[
+ b\ge 4C_0 u\quad\Longrightarrow\quad
+ \Gamma\subset W:=\{p\in X:\mult_p D\ge\gamma M_0\}.
+\]
+$\dim W\le1$ である．十分大きな $l$ に対して一般の $G\in|lH|$ をとると，$V=\Om,T_X$ のいずれに対しても，一次元商を表す $\pi:\PP(V|_G)\to G$ 上で
+\[
+ \xi+C\pi^*x\ \text{は nef},\qquad
+ 0\le k:=c_2(X)x\le 96C_0^2=\tfrac32 C^2,
+\]
+ただし $\xi$ は普遍商の第一 Chern 類である．
+\end{lemma}
+\begin{proof}
+\ref{sec:det}の構成によって，$T\equiv j\beta x$，$0<\beta\le C_0$ である因子と
+$\Sym^j\Om(T)$ の階数 $R=\binom{j+2}{2}$ 本の一般点で独立な切断をとる．
+その行列式の零因子を $D$ とすれば $M_0=Rj\beta$ である．
+$b\ge4C_0u$ ならば $T\cdot\Gamma\le jb/4$ なので付録のグラフに沿う評価により，各点での重複度は $Rj/48\ge\gamma M_0$ となる．
+どの素成分の係数も $M_0/r<\gamma M_0$ なので $W$ は曲面を含まない．
+
+$G$ は $W$ の曲線成分を含まないように選べる．その上の整曲線では $b\le4C_0u$ であり，最大傾きも $2b$ 以下である．
+曲線の有限被覆で傾きは次数倍されるから普遍商で判定すればよい．
+余接束については $4C_0$ で足りるので
+\[
+ 0\le\frac{1}{lr}\int_{\PP(\Om|_G)}(\xi+4C_0\pi^*x)^4
+ =96C_0^2-k .
+\]
+下界は Ricci 平坦計量による Chern--Weil 公式からも従う．
+\end{proof}
+
+\begin{lemma}\label{lem:symbol}
+滑らかな多様体 $Y$ 内の整曲線 $B$ の正規化を $h:F\to Y$，記号冪を $\II_B^{(w)}$ とする．
+$N_h^*=\ker(h^*\Omega_Y^1\to\Omega_F^1)$ とおくと，
+\[
+ \II_B^{(w)}/\II_B^{(w+1)}
+       \lhook\joinrel\longrightarrow h_*\Sym^w N_h^*
+\]
+という単射があり，余核の台は有限集合である．また，直線束 $L$ の切断が $B$ に沿って一般点でちょうど $w$ 次消えるとき，この先頭項の $p\in B$ の上での零点の総次数は
+\[
+                 (\mult_p(\sigma)-w)\mult_p B
+\]
+以上である．ここで $\sigma$ はもとの切断である．
+\end{lemma}
+\begin{proof}
+局所方程式の $w$ 階微分を $w!$ で割って $B$ に制限する．
+低階の微分は稠密開集合で零なので被約な $B$ 上で零であり，座標や自明化の変更で先頭項はテンソルとして変換する．
+$h^*\Omega_Y^1/N_h^*$ は直線束であるから，滑らかな部分での余法方向への所属は正規化全体に延びる．
+一般点で核は次の記号冪であり，記号冪の定義から全体でも同じである．
+$p$ で各係数は極大イデアルの $\mult_p(\sigma)-w$ 乗に属する．
+各枝に引き戻した極大イデアルの位数の和は一般超平面との局所交点数 $\mult_p B$ である．
+\end{proof}
+
+\begin{proposition}\label{prop:surface}
+$r\ge A$ とする．任意の整曲線 $\Gamma$ に対して素因子 $S\equiv Mx$ が存在し，
+$s=\mult_\Gamma S>0$，$t=s/M$ とおくと
+\[
+   \frac1t\le L(u):=6C+3\sqrt u+3(4Cu)^{1/3}.
+\]
+一方，$\Gamma$ を含むすべての素因子について
+\[
+ s(s-1)u\le M(M+C),\qquad
+ t\le \max\{1/r,\sqrt{3/u}\}.
+\]
+\end{proposition}
+\begin{proof}
+$b\ge4C_0u$ ならば補題\ref{lem:xu}の $D$ の素成分から $t\ge\gamma$ のものをとれる．
+実際，重複度と数値類の係数はともに加法的である．
+それ以外のとき $b<4Cu$ を用いる．$M'=lr$，$l\to\infty$ とし，
+\[
+ \eta=\frac1{3(\sqrt u+b^{1/3})},\qquad a=\lceil\eta M'\rceil
+\]
+とおく．$lH$ の切断に $\Gamma$ に沿って $a$ 次の消滅を課す条件数は，補題\ref{lem:symbol}により
+\begin{align*}
+ &\le\sum_{w=0}^{a-1} h^0(\Sigma,\Sym^w N_f^*\otimes f^*\OO_X(lH))\\
+ &\le\sum_{w=0}^{a-1}(w+1)(1+M'u+2bw)
+ = (M')^3\left(\frac{u\eta^2}{2}+\frac{2b\eta^3}{3}\right)+O((M')^2).
+\end{align*}
+二番目の不等式には，最大傾きが $M'u+2bw$ 以下であることから，これを超える最小整数個の点への評価が単射になることを用いた．
+括弧内は $1/18+2/81$ 以下で $1/6$ より小さく，Riemann--Roch と小平消滅により非零切断がある．
+その零因子から $t\ge\eta$ の素成分を選ぶ．
+
+上界のため，一般の $G\in|lH|$ を十分大きな $l$ でとる．$B=S\cap G$ は整曲線で，
+$G$ は $\Gamma$ に滑らかな点で横断的に交わる．
+$S$ の方程式の一階微分は $B$ の正規化上で $\Om(S)$ の非零切断を与える．
+$G\cap\Gamma$ の各点で $\mult_p B\ge s$ であり，微分の係数は少なくとも $s-1$ 次消える．
+従って枝ごとの位数を足し，補題\ref{lem:xu}の最大傾きの評価を使うと
+\[
+ s(s-1)\,G\cdot\Gamma\le (M+C)x\cdot B .
+\]
+$G\cdot\Gamma=lru$，$x\cdot B=lrM$ である．$s\ge2$ なら $s^2\le2s(s-1)$ を，$s=1$ なら $M\ge r$ を用いればよい．
+\end{proof}
+
+\section{特異点を含む種数の評価}
+\begin{proposition}\label{prop:index}
+$\Gamma\subset S\equiv Mx$，$s,t$ は命題\ref{prop:surface}と同じ意味とする．
+$\Gamma$ の狭義変換が滑らかになるまでその特異点で周囲の三次元多様体を順次吹き上げる．
+各中心での $\Gamma,S$ の狭義変換の重複度をそれぞれ $n_i,b_i$ とし，
+$v_i=b_i/s$，$g=g(\Sigma)$ とおく．このとき
+\begin{equation}\label{eq:index}
+ 2g-2+\sum_i n_i(v_i+n_i/v_i-2)
+              \le \frac{u}{t}+tu^2,\qquad
+ p_a(\Gamma)-g\le\sum_i\binom{n_i}{2}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+点の爆発の合成を $Y\to X$ とし，各例外因子の全変換を $P_i$，$\Gamma$ の滑らかな狭義変換を $F$ とする．
+一般点での重複度の上半連続性から $b_i\ge s$．また
+\[
+ P_iF=n_i,\quad K_Y\equiv 2\sum_iP_i,\quad
+ \deg N_{F/Y}=2g-2-2\sum_i n_i .
+\]
+さらに $F$ を吹き上げ，例外因子を $E$ とする．この三次元多様体上で $S$ の狭義変換は
+$Mx-\sum_i b_iP_i-sE$ に数値同値である．引き戻しの記号は省いた．
+この整曲面の解消に $x,P_i,E$ を引き戻して $a,p_i,e$ と書く．全変換を用いたので $P_i^3=1$ で相異なる点爆発の混合項は消える．
+$E^2$ の押し出しは $-F$，$E^3=-\deg N_{F/Y}$ なので
+\begin{gather*}
+ a^2=M,\quad ap_i=0,\quad p_ip_j=-\delta_{ij}b_i,\quad ae=su,\quad p_ie=sn_i,\\
+ e^2=-Mu+\sum_i b_i n_i+s\left(2g-2-2\sum_i n_i\right).
+\end{gather*}
+Hodge 指数定理により
+\[
+ 0\ge\left(e-\frac{su}{M}a+\sum_i\frac{sn_i}{b_i}p_i\right)^2
+     = e^2-\frac{s^2u^2}{M}+\sum_i\frac{s^2n_i^2}{b_i}.
+\]
+代入して $s$ で割ると第一の不等式となる．
+
+第二の不等式は点爆発一回で示せばよい．被約な完備曲線局所環を $R$，その極大イデアルを $\mathfrak m$，重複度を $n$ とする．
+一般の線型パラメータ $z$ を選ぶと，すべての接方向が $z$ のチャートにあり，爆発は
+$R'=R[\mathfrak m/z]$ で表される．これは正規化の中にあり，$R$ と同様に $\mathbb C[[z]]$ 上階数 $n$ の有限自由加群である．
+$n$ 次元代数 $R'/zR'$ は一次座標の $z$ に対する比で生成される．
+次数以下の単項式の張る空間は安定すれば全体となるので，次数順に
+$\deg f_j\le j$ となる単項式基底 $f_0,\ldots,f_{n-1}$ をとれる．
+これを持ち上げた自由基底に対し $z^jf_j\in R$ だから，
+$\operatorname{length}(R'/R)\le\sum_{j=0}^{n-1}j$ である．
+この長さが算術種数の減少量である．特異点では正に減るので操作は有限回で終わる．
+\end{proof}
+
+\begin{proof}[定理\ref{thm:genus}の証明]
+まず $r\ge A$ とする．命題\ref{prop:surface}で選んだ $S$ に対し，\eqref{eq:index} より
+\begin{equation}\label{eq:bound}
+ 2g-2+\sum_i2n_i(\sqrt{n_i}-1)
+ \le B(u):=uL(u)+\sqrt3\,u^{3/2}+u^2/A.
+\end{equation}
+$n_i\ge2$ より $\sum_i n_i^{3/2}\le (B(u)+2)/(2-\sqrt2)$ である．従って
+\[
+ p_a(\Gamma)\le \frac{B(u)+2}{2}
+      +\frac12\left(\frac{B(u)+2}{2-\sqrt2}\right)^{4/3}.
+\]
+$u\le 1/A$ なら $H\cdot\Gamma\ge1$ により自動的に $r\ge A$ であり，$B(1/A)<1$ である．
+従って $g\le1$．$g=1$ なら特異点はなく，$g=0$ なら $4(\sqrt2-1)>3/2$ および $6(\sqrt3-1)>3$ により重複度二の点が無限近点を含めて高々一つある．
+\eqref{eq:index} より $p_a(\Gamma)\le1$ となる．
+
+最後に $r<A$ の場合には $16H$ が非常に豊富であることを使う．
+実際 $|4H|$ が定める有限射を $h:X\to\PP^N$ とすると，$h_*\OO_X$ は小平消滅により $4$-正則である．
+従って $16H$ の切断は各スキーム論的ファイバー上の切断をすべて与える．
+異なる像をもつ二点および像上で非零となる接方向は $\OO_{\PP^N}(4)$ からの引き戻しで分離できるので主張を得る．
+$16H$ での次数は $16ru\le16AU$ 以下であり，平面への一般射影で得る平面曲線の算術種数が上界となる．
+\end{proof}
+
+
+\begin{corollary}\label{cor:ses}
+絶対定数 $\delta>0$ が存在し，任意の $p\in\Gamma$ に対して
+\[
+ \frac{x\cdot\Gamma}{\mult_p\Gamma}<\delta\quad\Longrightarrow\quad
+ u(\Gamma)\le1/A.
+\]
+従ってこの不等式を満たす曲線は定理\ref{thm:genus}および定理\ref{thm:count}の小次数の結論に従う．
+\end{corollary}
+\begin{proof}
+$n=\mult_p\Gamma$ とする．$r<A$ なら $16H$ の非常に豊富性により $u/n\ge1/(16A)$ である．
+$r\ge A$，$u/n<1/(32C)$ とし，$t\ge\gamma$ を満たす素因子を探す．
+$b\ge4C_0u$ なら補題\ref{lem:xu}を使う．残りの場合には，$M'=lr$，$l\gg1$ に対し，$p$ で $M'/2$ 以上の重複度を持つ $|lH|$ の元をとる．
+これは一点でのジェットの長さと Riemann--Roch の比較による．
+$\Gamma$ に沿うその重複度を $w$ とする．補題\ref{lem:symbol}の先頭項について
+\[
+ (M'/2-w)n\le M'u+2bw,\qquad
+ \frac{w}{M'}\ge\frac{n/2-u}{n+2b}\ge\frac14 .
+\]
+従って素成分をとればよい．$s\ge\gamma r\ge2$ なので命題\ref{prop:surface}より $u\le U_0:=3/\gamma^2$．
+\eqref{eq:bound} から $n\le N_0:=1+((B(U_0)+2)/(2-\sqrt2))^{2/3}$ となる．
+よって $\delta=\min\{1/(16A),1/(32C),1/(AN_0)\}$ ととれる．
+\end{proof}
+
+\section{負の商をもつ曲線の個数}
+この節では $r\ge A$ とする．$\theta$ は第2節で定めた傾きであり，
+\[
+                    \mathcal E=\{\Gamma:\theta(\Gamma)\ge4Cu(\Gamma)\}
+\]
+とおく．$2b\ge\theta$ なので $\mathcal E$ は補題\ref{lem:xu}の $W$ に含まれる曲線の有限集合である．以下でその大きさを $X$ によらずに評価する．
+
+\begin{lemma}\label{lem:points}
+$l$ を十分大きく，$G\in|lH|$ を一般に選び，$P=G\cap\bigcup_{\Gamma\in\mathcal E}\Gamma$ を相異なる点の集合とする．すべての整曲線 $B\subset G$ に対して
+\[
+                 \sum_{p\in P}\mult_pB\le 13C\,x\cdot B .
+\]
+\end{lemma}
+\begin{proof}
+$B\not\subset D$ なら $D$ と交わらせれば定数 $1/\gamma$ でよい．
+$B\subset D$ のとき，$D$ のある素成分 $S$ に対して $B=G\cap S$ である．
+有限個の $S$ に同時に Bertini の定理を適用し，一般点が他の成分と $S$ の特異点を避けるようにした．
+$D$ における $S$ の係数を $a$ とすると $a\le M_0/r$．
+$D$ の方程式の $a$ 階微分を $B$ の正規化に制限すると
+$\Sym^a\Om(D)$ の非零切断となる．補題\ref{lem:symbol}と同じ位数の計算と補題\ref{lem:xu}より
+\[
+ (\gamma M_0-a)\sum_{p\in P}\mult_p B\le (M_0+aC)x\cdot B.
+\]
+$(1+C/r)/(\gamma-1/r)\le13C$ から従う．
+\end{proof}
+
+各 $\Gamma\in\mathcal E$ に $V=\Om,T_X$ のいずれかを割り当て，正規化上で次数 $-q_\Gamma=-\theta(\Gamma)$ の直線商をとる．
+実際，最小傾きが $-\theta$ の側で最終商の階数が二以上なら反対側に $-2\theta$ 以下の傾きが現れるので不可能である．
+従って $q_\Gamma$ は正の整数である．以下 $V$ を固定し，これに割り当てた集合を $\mathcal E_V$ とする．
+$\pi:Y=\PP(V)\to X$，$\OO_Y(\xi)$ を普遍商とし，直線商が定める持ち上げを
+$\widehat f:\Sigma\to Y$，像を $\widehat\Gamma$ とする．これは像の正規化である．
+
+\begin{lemma}\label{lem:chi}
+$\widehat\Gamma$ の $\ell$ 次記号冪で定まる閉部分スキームを $Z_{\Gamma,\ell}$，
+$Q_\Gamma=\pi_*\OO_{Z_{\Gamma,\ell}}(m\xi)$ とおく．
+$m\ge\ell-1$ なら自然な射
+\[
+ \Sym^m V\longrightarrow \bigoplus_{\Gamma\in\mathcal E_V} Q_\Gamma
+\]
+の余核は零次元以下であり，さらに
+\begin{equation}\label{eq:chi}
+ \chi(X,Q_\Gamma(nH))
+ \le\sum_{w=0}^{\ell-1}\binom{w+3}{3}
+      (1-g-mq_\Gamma+nH\cdot\Gamma+wq_\Gamma).
+\end{equation}
+\end{lemma}
+\begin{proof}
+$\pi$ は各 $Z_{\Gamma,\ell}$ 上で固有かつ準有限なので有限である．
+$\Gamma$ の一般点の近傍で商を座標商にとると，持ち上げた曲線のイデアルは底の二つの法座標とファイバーの二つのアフィン座標で生成される．
+ファイバー座標に関して次数 $\ell-1$ までの単項式が相対次数 $m$ の切断で与えられる．
+異なる曲線は一般点では交わらないので余核の主張が従う．
+
+$K_Y\equiv-3\xi$ から $\deg\widehat f^*\Omega_Y^1=3q_\Gamma$．
+$\Omega_\Sigma^1$ への像は $f^*\Om$ からの像を含み，後者は次数 $-b$ 以上の直線商である．
+従って $N_{\widehat f}^*$ は階数四，次数 $4q_\Gamma$ 以下である．
+記号冪による各商に補題\ref{lem:symbol}を適用すると余核は有限長であり，Euler 標数は正規化側の方が大きいか等しい．
+$\Sym^w N_{\widehat f}^*$ の平均傾きは $wq_\Gamma$ 以下なので，曲線上の Riemann--Roch より \eqref{eq:chi} を得る．
+\end{proof}
+
+\begin{lemma}\label{lem:vanish}
+正整数 $n$ に対し
+\[
+ m=\lfloor nr/(2C)\rfloor,\qquad \ell=\lfloor m/16\rfloor
+\]
+とし，補題\ref{lem:chi}の射の核を $\mathcal F$ とする．十分大きな $n$ で
+$H^2(X,\mathcal F(nH))=0$ となる．
+\end{lemma}
+\begin{proof}
+補題\ref{lem:points}の $G$ を固定する．記号冪の定義から $Z_{\Gamma,\ell}$ に埋め込まれた成分はなく，$G$ の方程式は各 $Q_\Gamma$ 上で非零因子である．
+よって射の像についても同じで，次の包含がある．
+\[
+ \II_{P,G}^\ell\otimes\Sym^m(V|_G)
+       \ \subset\ \mathcal F|_G\ \subset\ \Sym^m(V|_G).
+\]
+これは $\operatorname{Tor}_1^{\OO_X}(\OO_G,\operatorname{im})=0$ を用いて核の完全列を制限したものである．
+左の包含には，各点がただ一つの曲線上の滑らかな横断点であり，底のその曲線のイデアルの $\ell$ 乗が $Q_\Gamma$ を零にすることを使った．
+横断的な点では $\II_\Gamma\OO_G$ はその点の極大イデアルである．各商は有限集合上に台をもつ．
+
+$\tau:\widetilde G\to G$ を $P$ の爆発，$E$ を例外曲線の和とする．
+$\PP(\tau^*(V|_G))$ 上で引き戻しの記号を省き，普遍商の類も $\xi$ と書く．
+$i\ge1$ に対して
+$m\xi+nH+iG-\ell E$ から標準因子を引くと
+\[
+ (m+3)(\xi+Cx)+\bigl(nr-(m+3)C\bigr)x-(\ell+1)E+(i-1)G
+\]
+を得る．$n$ が十分大きければ $nr-(m+3)C>13C(\ell+1)$ である．
+補題\ref{lem:points}により $13Cx-E$ は nef であり，$x-\epsilon E$ は十分小さな $\epsilon>0$ で豊富である．
+従って上式の第一項以外の和は底上の豊富類の引き戻しとなる．第一項は nef かつ相対豊富なので全体は豊富である．
+小平消滅を適用し，射影束および点の爆発について押し出す．
+$\tau_*\OO(-\ell E)=\II_{P,G}^\ell$ で高次順像は零だから，左の部分層を $nH+iG$ で捻ったものの一次コホモロジーは消える．従って
+\[
+                 H^1(G,\mathcal F|_G(nH+iG))=0\qquad(i\ge1).
+\]
+$\mathcal F$ は捩れなしなので，制限完全列により二次コホモロジーは $G$ でさらに捻ったものに単射で写る．
+$n$ を固定して Serre 消滅を使えば結論を得る．
+同じ証明で $P=\varnothing$ とすれば $H^2(X,\Sym^mV(nH))=0$ も従う．
+\end{proof}
+
+\begin{proposition}\label{prop:weighted}
+$\displaystyle\sum_{\Gamma\in\mathcal E}q_\Gamma
+          \le 12\cdot16^4 C k$ である．
+\end{proposition}
+\begin{proof}
+補題\ref{lem:vanish}と同じ $m,\ell$ を用いる．補題\ref{lem:chi}の射の像を経由し，余核が有限長であることを使うと
+\[
+ h^1(X,\Sym^m V(nH))\ge
+       \sum_{\Gamma\in\mathcal E_V}h^1(X,Q_\Gamma(nH))
+       \ge-\sum_{\Gamma\in\mathcal E_V}\chi(X,Q_\Gamma(nH)).
+\]
+$nH\cdot\Gamma=nru\le(m+1)q_\Gamma/2$ である．
+従って \eqref{eq:chi} の括弧は十分大きな $m$ で $-mq_\Gamma/3$ 以下である．
+$\sum_{w<\ell}\binom{w+3}{3}=\binom{\ell+3}{4}$ から
+\[
+ \liminf_{n\to\infty}\frac{h^1(X,\Sym^m V(nH))}{m^5}
+ \ge \frac{1}{72\cdot16^4}\sum_{\Gamma\in\mathcal E_V}q_\Gamma .
+\]
+
+逆向きには Xu \cite[補題8.1，式(8.2)]{Xu} の計算をこの場合に行う．
+$R_m=\binom{m+2}{2}$ とすると付録の \eqref{eq:flag} から
+$h^0(X,\Sym^m V(nH))/R_m\le n^3d/6+O_{X,H}(n^2)$ である．
+$c_1(V)=0$ を用いて，余次元三まで
+\[
+ \sum_{m\ge0}\ch(\Sym^m V)z^m=
+ \frac1{(1-z)^3}\left(1-\frac{z c_2(V)}{(1-z)^2}
+       +\frac{z(1+z)c_3(V)}{2(1-z)^3}\right).
+\]
+これは $\prod_{\nu=1}^3(1-z\exp y_\nu)^{-1}$ の対数を
+Chern 根 $y_\nu$ について三次まで展開して戻せば得られる．係数を取り Riemann--Roch を使うと
+\[
+ \frac{\chi(X,\Sym^m V(nH))}{R_m}
+ =\frac{n^3d}{6}
+ +\frac{n(1-m(m+3))}{12}c_2(X)H
+ +\frac{m(m+3)(2m+3)}{120}\int_X c_3(V).
+\]
+二次コホモロジーの消滅と $n/m\to 2C/r$ から
+\[
+ \limsup_{n\to\infty}\frac{h^1(X,\Sym^m V(nH))}{m^5}
+       \le\frac{Ck}{12}-\frac1{120}\int_X c_3(V).
+\]
+両方の $V$ について加えると第三 Chern 類は相殺し，所望の評価となる．
+\end{proof}
+
+\begin{proof}[定理\ref{thm:count}の証明]
+$u\le 1/A$ なら $r\ge A$ である．
+$f^*\Om$ が半安定でなければ，命題\ref{prop:weighted}の前に述べた直線商の議論により $\theta\ge1>4Cu$ である．
+また正規化が有理曲線なら微分の像の次数は $-2$ 以下なので $b\ge2$．
+従って $\mathcal E$ の外では，定理\ref{thm:genus}により正規化の種数も算術種数も一で，曲線は滑らかである．
+結論は $q_\Gamma\ge1$ と補題\ref{lem:xu}から従う．
+\end{proof}
+
+\section{低次数の曲線の交わり}\label{sec:multi}
+$r\ge A$ とし，相異なる整曲線 $\Gamma_i$ と素因子 $S\equiv Mx$ に対し
+\[
+ u_i=x\Gamma_i,\quad U=\sum_i u_i,\quad
+ t_i=\mult_{\Gamma_i}S/M,\quad g_i=g(\widetilde\Gamma_i)
+\]
+とおく．$t_i=0$ も許す．$\gamma=1/(6C)$ とする．
+
+\begin{lemma}\label{lem:many}
+点を順次吹き上げて各曲線を滑らかにし（既に滑らかな成分の共有点を含めてもよい），その後，曲線の狭義変換を添字順に吹き上げる．
+点の中心 $a$ における各曲線および曲面の狭義変換の重複度を $n_{ia}$ および $Mb_a$ とする．
+$i<j$ に対して第 $i$ 曲線の例外因子の全変換と，第 $j$ 曲線を吹き上げる直前のその狭義変換との交点数を $m_{ij}$ とおく．
+$0\le z_i\le1$ ならば
+\begin{align}
+ &\sum_i(2g_i-2)t_i z_i^2
+ +\sum_a\left[b_a\sum_i n_{ia}z_i^2+
+   \frac{(\sum_i n_{ia}t_i z_i)^2}{b_a}-2\sum_i n_{ia}t_i z_i^2\right]\notag\\
+ &\quad+\sum_{i<j}m_{ij}\left[(t_i-t_j)z_j^2+2t_jz_i z_j\right]
+ \ \le\ \sum_i u_i z_i^2+\left(\sum_i t_i u_i z_i\right)^2 .\label{eq:many}
+\end{align}
+$b_a=0$ の分数は零とする．$U\le1$ なら右辺は $5U$ 以下である．
+\end{lemma}
+\begin{proof}
+$S$ の最終狭義変換の解消上，$x$，点の例外因子，曲線の例外因子の全変換をそれぞれ $a_0,p_a,e_i$ とする．交点形式を $M$ で割って書くと
+\begin{gather*}
+ a_0^2=1,\quad a_0 p_a=0,\quad p_ap_b=-\delta_{ab}b_a,\qquad
+ a_0e_i=t_i u_i,\quad p_ae_i=t_i n_{ia},\quad e_i e_j=t_j m_{ij}\quad(i<j),\\
+ e_i^2=-u_i+\sum_a(b_a-2t_i)n_{ia}+
+              (2g_i-2)t_i+\sum_{j<i}(t_j-t_i)m_{ji}.
+\end{gather*}
+実際，曲線を吹き上げても以前の二因子の全変換の曲面上の積は射影公式により変わらない．
+新しい例外因子との積は中心への制限で決まり，自己交点には
+$\deg N=2g_i-2-2\sum_an_{ia}-\sum_{j<i}m_{ji}$ を用いる．
+$\sum_i z_ie_i$ から $a_0$ と $b_a>0$ の $p_a$ たちの方向の成分を引いて Hodge 指数定理を使えば \eqref{eq:many} となる．
+$b_a=0$ なら $n_{ia}t_i=0$ である．
+
+命題\ref{prop:surface}の一階微分の零点を全曲線と一般切断の交点で同時に足すと
+$\sum_i s_i(s_i-1)u_i\le M(M+C)$，$s_i=Mt_i$ を得る．
+従って $U\le1$ なら $\sum_i t_i^2 u_i\le2(1+C/M)+U/M^2\le4$ であり，Cauchy--Schwarz で最後の主張が従う．
+\end{proof}
+
+\begin{proposition}\label{prop:reduced}
+$Z$ を連結な被約純一次元曲線とする．$xZ\le\gamma/256$ ならば $p_a(Z)\le1$ である．
+\end{proposition}
+\begin{proof}
+$U=xZ$ とする．各成分は定理\ref{thm:genus}により滑らかな楕円曲線または有理整曲線で，有理整曲線の特異点は高々一つの二重点であり一回の点爆発で解消する．
+任意に指定した成分に対し $t_i\ge\gamma$ となる $S$ がある．
+実際，$b\ge4C_0u_i$ では補題\ref{lem:xu}を，それ以外では命題\ref{prop:surface}の構成の $\eta\ge\gamma$ を使う．
+
+\proofstep{一点での制約}
+\eqref{eq:many} の各点の角括弧は相加相乗平均により
+\[
+     2\sum_i n_{ia}t_i z_i\left(\sqrt{\sum_j n_{ja}z_j^2}-z_i\right)
+\]
+以上である．また $z_i$ の降順に曲線を吹き上げれば $m_{ij}$ の係数は非負である．
+一点で会う成分を取り出し，その点を最初に吹き上げる．そこでの重複度を $n_i$ とし
+$z_i=n_i/(n_i+1-g_i)$ とおくと，左辺全体は
+\[
+             2\sum_i n_i t_i z_i\left(\sqrt{\sum_j n_jz_j^2}-1\right)
+\]
+以上となる．楕円曲線が別の成分と会う場合，有理曲線の二重点を別の成分が通る場合，相異なる五つの成分が会う場合，根号内はそれぞれ少なくとも
+$1+1/4,\ 8/9+1/4,\ 5/4$ である．
+一成分で $t_i\ge\gamma$ とすればいずれも $5U$ を超え，矛盾する．
+
+\proofstep{成分を除く操作}
+算術種数二以上の反例の中で成分数最小のものをとる．成分数は二以上で，全成分が有理的である．
+成分自体の特異点と，曲線全体の局所埋め込み次元が三の点を，狭義変換についても同様に順次吹き上げる．
+これは各回で正規化との構造層の長さの差が減るから有限回で終わる．
+残りの交点ではすべての枝が局所的に一つの滑らかな曲面上に載る．
+その曲面上の滑らかな一成分を周囲で吹き上げても曲面は変わらず，例外因子は曲面上でその成分に制限される．
+従って以後の $m_{ij}$ は残った局所平面交点数の和である．添字が逆のときも対称に定める．
+
+$z_i=1$ とし $k_a=\sum_i n_{ia}$ とおけば，左辺の下界は $\sum_i t_i w_i$ となる．ただし
+\[
+           w_i=-2+\sum_{j\ne i}m_{ij}+
+                         \sum_a2n_{ia}(\sqrt{k_a}-1).
+\]
+単独の二重点の寄与は $4(\sqrt2-1)$ で，他成分への接続からさらに一以上ある．
+複数の滑らかな成分が会う非平面の点では $k_a=3,4$ のいずれかである．実際，二つの滑らかな枝は局所的に滑らかな曲面に載る．
+一方の枝のイデアルの二つの座標生成元を他方に制限し，位数が大きい方から小さい方の適当な倍を引けば，線型項の消えない共通の方程式を得る．
+四重点の各寄与は二，三重点では $2(\sqrt3-1)$ である．
+従って負の $w_i$ がありうるのは，滑らかな成分が一つの平面単純交点だけで接続する場合と，非平面三重点だけで接続し最初の爆発で他の枝から分離する場合に限る．
+
+後者の三重点の完備局所環を $R$，極大イデアルを $\mathfrak m$ とし，一般の線型パラメータを $y$ とする．
+$R/yR$ は長さ三，埋め込み次元二なので極大イデアルの平方は零である．
+$y\notin\mathfrak m^2$ から $\mathfrak m^2=y\mathfrak m$ となり，
+爆発環 $B=R[\mathfrak m/y]$ は $\mathfrak m/y$ に等しい．
+有限完備半局所環 $B$ は分離した枝の因子と残りとの直積に分かれる．従って $\mathfrak m=yB$ は分離した滑らかな枝の成分だけで $y$，他の成分で零となる元を含む．
+この枝と残りとの交点の長さは一である．
+どちらの場合も当該成分を除いても残りは連結で，和の構造層の完全列から算術種数は変わらない．最小性に反する．
+
+\proofstep{等号の場合}
+従って全 $w_i\ge0$ である．正なら少なくとも $2\sqrt3-3$ であり，その成分で $t_i\ge\gamma$ として矛盾する．
+すべて零なら，連結性により，各成分の平面交点数の合計が二である場合か，一つの非平面四重点に四成分が集まり最初の爆発で互いに分離する場合となる．
+前者では成分数と対ごとの交点数の総和が等しく，平面曲線の和の種数公式から $p_a=1$ である．
+
+後者では四つの接線は相異なる．三次元を張れば，命題\ref{prop:index}の爆発環の単項式基底は次数 $0,1,1,2$ 以下に選べる．
+実際 $B/yB$ は四つの点の関数環で，一次までの比の値が三次元を張る．
+従って正規化との長さの差は四以下，算術種数は $4-4+1=1$ 以下である．
+最後に接線が同一平面を張るとき，点爆発を省いて滑らかな第一成分から直接吹き上げる．
+他の三成分は第一成分の法空間に同じ方向を定めるので，爆発後に同一点を通る．
+よって $m_{12},m_{13},m_{14},m_{23},m_{24}$ はすべて一以上である．
+この順序で \eqref{eq:many} を $z_i=1$ に適用すると全係数が非負で，第一成分の係数は一以上であり，やはり矛盾する．
+\end{proof}
+
+\section{楕円曲線の分離と法方向のジェット}\label{sec:ell}
+\begin{proposition}\label{prop:sep}
+$E$ を $\Om|_E$ が半安定な滑らかな楕円曲線，$v=xE\le1/A$，
+$T=(3v)^{-1/2}$ とする．$E$ と会う他の整曲線 $\Gamma$ は
+\[
+                              x\Gamma\ge T/128
+\]
+を満たす．
+\end{proposition}
+\begin{proof}
+$E$ では $b=0$ なので命題\ref{prop:surface}の条件数の比較で任意の $\eta<T$ を使える．
+$E$ に沿って $t_1\ge T/2$ となる素因子を選ぶ．
+$u=x\Gamma<T/128$ と仮定する．$E$ と $\Gamma$ の交点の一つを最初に吹き上げ，
+補題\ref{lem:many}を $z_1=1,z_2=1/2$ で適用する．
+最初の点の寄与には命題\ref{prop:reduced}の相加相乗平均を使う．他の点および曲線間の寄与は非負で，$2g_2-2\ge-2$ より左辺は少なくとも
+\[
+              (\sqrt5-2)t_1+(\sqrt5/2-1)t_2 .
+\]
+他方，$T\le\sqrt{r/3}$ なので $s_i=1$ の場合も含めて $t_i^2u_i\le3$ であり，右辺は $7(v+u)$ 以下である．
+$v<T/128$ なので $7(v+u)<14T/128<(\sqrt5-2)T/2$ となり矛盾する．
+\end{proof}
+
+\begin{corollary}\label{cor:fixed}
+固定した $X$ について，$u\le1/A$ の整曲線は有限本である．
+\end{corollary}
+\begin{proof}
+定理\ref{thm:count}の除外した楕円曲線だけを扱えばよい．
+無限本あれば次数が有界で，滑らかさと半安定性は開条件なので，Hilbert スキーム内の滑らかな開曲線を基底とする相異なるそのような曲線の族がある．
+命題\ref{prop:sep}により各二本は交わらない．
+$N_{E/X}$ は半安定な $T_X|_E$ の次数零の商なので半安定であり，変形に対応する非零切断はどこにも零点を持たない．
+従って普遍族の評価は一般ファイバー全体に沿ってはめ込みである．
+基底を Hilbert スキーム内で閉じ正規化して固有な族をとる．
+有限個の境界のファイバーの各曲線成分の正規化次数は元の次数以下であり，命題\ref{prop:sep}により一般ファイバーの像には会わない．
+孤立点の像も一般ファイバーを避ける．従って評価は一般ファイバーの各点の近傍で，像への同型である．
+実際，固有写像のその点の逆像は一点で，その近くで複素解析的な局所埋め込みなので他の枝は現れない．
+像の整曲面 $S$ は $E$ に沿って滑らかで $N_{E/S}\simeq\OO_E$ となる．
+法束の完全列より $SE=0$．これは $S$ が豊富であることに反する．
+\end{proof}
+
+\begin{theorem}\label{thm:jets}
+相異なる滑らかな楕円曲線 $E_i$ で $\Om|_{E_i}$ が半安定なものの空でない有限集合をとり，
+$v_i=xE_i$，$V=\sum_i v_i$ とおく．$V\to0$ のとき，各 $E_i$ は互いに交わらない．
+それらを同時に吹き上げた射を $\nu:Y\to X$，例外因子を $F_i$ とする．ある絶対定数 $K_0$ について，十分小さい $V$ で
+\begin{align*}
+ \{a_i\ge0:\ 3\textstyle\sum v_i a_i^2\le(1-K_0 V^{1/4})^2\}
+ &\ \subset\ \{a_i\ge0:\ \nu^*x-\textstyle\sum a_iF_i\ \text{は nef}\}\\
+ &\ \subset\ \{a_i\ge0:\ 3\textstyle\sum v_i a_i^2\le1\}.
+\end{align*}
+特に $Z=\bigcup E_i$ に沿う Seshadri 定数は
+\[
+              (1-O(V^{1/4}))(3V)^{-1/2}
+               \le \varepsilon(x;Z)\le(3V)^{-1/2}
+\]
+を満たす．誤差は曲線の本数によらない．
+\end{theorem}
+\begin{proof}
+非交差は命題\ref{prop:sep}より従う．$\deg N_{E_i/X}=0$ から
+$(\nu^*x-\sum a_iF_i)^3=1-3\sum v_i a_i^2$ なので右の包含が従う．
+$F_i$ 上で $-F_i$ は半安定な次数零の余法束の普遍商であり nef である．
+残る曲線を，少なくとも一つの $E_i$ に会う整曲線 $\Gamma$ の狭義変換とし，
+$u=x\Gamma$，$l_i=\deg\bigl((\II_{E_i}\OO_\Sigma)^{-1}\bigr)$ とおく．
+ここで $\II_{E_i}\OO_\Sigma$ は正規化上の像イデアルで，$l_i$ は狭義変換と $F_i$ の交点数である．
+命題\ref{prop:sep}から $u\ge(3V)^{-1/2}/128$ である．
+
+$3\sum v_i a_i^2<1$ を満たす非負の重みをとる．命題\ref{prop:surface}の条件数の議論を各 $E_i$ で加えると，
+ある有効因子 $D'\equiv Mx$ が各 $E_i$ に沿って $Ma_i$ 以上の位数を持つ．
+実際 $b=0$ であり，条件数の三次の係数は高々 $\sum v_i a_i^2/2<1/6$ となる．
+$w=\mult_\Gamma D'$，$\tau=w/M$ とおく．
+命題\ref{prop:surface}の上界を素成分ごとに使い，$1/r\le V$ を使うと
+\[
+              \tau\le \delta:=\max\{V,\sqrt{384\sqrt{3V}}\}.
+\]
+十分小さい $V$ では $\delta<\gamma$．このとき $\theta(\Gamma)\le Cu$ である．
+実際，これに反すれば $b>4C_0u$ なので，補題\ref{lem:xu}により $\Gamma$ に沿って比が $\gamma$ 以上の素因子が存在し，上の上界と矛盾する．
+
+$D'$ の $w$ 階微分は $E_i$ のイデアルの少なくとも
+$\max\{\lceil Ma_i\rceil-w,0\}$ 乗に属する．これは滑らかな中心では通常冪と記号冪が一致し，一回の微分で位数が高々一しか下がらないためである．
+正規化上の非零の先頭項の消滅と最大傾きを比較すると，
+\[
+             \sum_i a_i l_i\le (1+C\delta)u+\delta\sum_i l_i .
+\]
+左辺の重みについての上限は $P=(\sum_i l_i^2/(3v_i))^{1/2}$ であり，
+$\sum_i l_i\le\sqrt{3V}P$ である．よって
+$P\le (1+C\delta)u/(1-\sqrt{3V}\delta)$ となる．
+$\delta=O(V^{1/4})$ なので左の包含を得る．
+\end{proof}
+
+\begin{corollary}
+定理\ref{thm:jets}の状況で，$j$ を $j+1<r\varepsilon(x;Z)$ となる正整数とする．
+$H$ 自身の切断から $\OO_X/\II_Z^j$ への制限
+\[
+ H^0(X,H)\longrightarrow H^0(X,\OO_X(H)\otimes\OO_X/\II_Z^j)
+\]
+は全射で，右辺の次元は $rVj(j+1)/2$ である．
+$j$ を許される最大の整数とすると，この次元と $h^0(X,H)$ の比は $V\to0$ で一に収束する．
+\end{corollary}
+\begin{proof}
+$F=\sum_i F_i=K_Y$ と書けば $\nu^*H-(j+1)F$ は豊富である．
+小平消滅と爆発の順像公式により $H^1(X,\II_Z^j(H))=0$．
+各 $E_i$ 上の第 $w$ 次の商は半安定な余法束の対称冪を $H$ で捻ったものであり，
+一次コホモロジーが消え，切断数は $(w+1)rv_i$ となる．和が次元を与える．
+最後に $j\sim r/\sqrt{3V}$ であり，補題\ref{lem:xu}から
+$h^0(X,H)=r^3/6+O(r)$ である．
+\end{proof}
+
+\section{整係数の曲線類と実現される次数}\label{sec:all}
+Voisin の定理が与える次数の最大公約数に関する結論と，
+系\ref{cor:reduce}で必要とする実現次数の小ささとの関係を述べる．
+
+\begin{proposition}\label{prop:all}
+$X$ ごとに，すべての十分大きな整数は $X$ 上の種数二以上の滑らかな整曲線の $H$ 次数となる．
+この性質を持つ最小の正の閾値を $c(X)$ とすると，$X$ の任意の集まりについて
+\[
+              c(X)\ \text{が有界}\quad\Longleftrightarrow\quad
+              H^3\ \text{が有界}
+\]
+である．
+\end{proposition}
+\begin{proof}
+指数完全列と Poincaré 双対性により，$H$ と交点数一を持つ整四次コホモロジー類が存在する．
+$H^2(X,\OO_X)=0$ と Hard Lefschetz によりこれは Hodge 類である．
+Voisin \cite[定理2]{Voi} により，従って整数係数の一次元サイクル
+$Z=\sum a_i\Gamma_i$ で $HZ=1$ となるものがある．
+
+この段階では相殺がありうる．まず互いに交わらない滑らかな曲線の差に置き換える．
+滑らかな射影多様体上の有限局所自由分解により
+$\sum a_i[\OO_{\Gamma_i}]=[E]-[F]$ と書く．
+両束の階数は等しく，第一 Chern 類は有理係数で一致する．
+台の余次元が二なので Chern 指標の余次元二の項は有理コホモロジーで
+$[Z]=c_2(F)-c_2(E)$ である．
+同じ自明束を加えて階数 $h\ge2$ とし，ともに同じ十分高い豊富な束で捻って大域生成にしても差は変わらない．
+各束の一般の $h-1$ 本の切断が一次従属となる軌跡は第二 Chern 類を表す滑らかな曲線である．
+実際，点ごとの評価は全射で，行列の階数 $h-2$ の層は滑らかで余次元二，それ以下は余次元六以上であり，一般滑らかさと退化軌跡の公式を使えばよい．
+同じ次元計算で二つの軌跡は互いに交わらない．これらを $C_F,C_E$ と書く．連結性は不要である．
+
+両者を含む十分高次の滑らかな曲面 $S$ をとる．
+実際，その和のイデアルを十分捻れば大域生成となり，基点集合外では Bertini の定理が使える．
+曲線上では一次の法方向が二次元で，その両方が消える点を一般の切断は持たない．
+$L=H|_S$，$D=C_F-C_E$ とおくと $LD=1$ である．
+$e=L^2$ とし，$0\le j<e$ のそれぞれについて
+\[
+                    |jD+mL| \qquad (m\gg 1)
+\]
+は非常に豊富で，一般の元は次数 $j+me$ の滑らかな整曲線となる．
+種数は随伴公式により $m$ の正の二次式である．これで第一の主張が従う．
+
+$c(X)$ が有界ならば $a(X)\le c(X)$ なので系\ref{cor:reduce}が使える．
+逆に $d$ が有界とする．$16H$ による完全埋め込みの次数は有界で，非退化性により射影空間の次元も有界である．
+$h^0(16H)$ と $d$ から Riemann--Roch により $c_2(X)H$ が決まるので Hilbert 多項式も有限通りである．
+これらの Hilbert スキーム上で滑らかな連結ファイバーに制限する．
+$b_1=0,b_2=1$ と $\OO(1)$ の自由部分での可除度 $16$ は連結成分上一定であり，
+$K_X\simeq\OO_X$ という条件は $K_X$ とその逆の双方に非零切断があるという構成可能条件である．
+従って対象は有限型の基底上で扱える．
+
+各ファイバーにおける上の $S,C_F,C_E$ の組を相対旗 Hilbert スキームでパラメータ付けする．
+$S$ が滑らかな整曲面で二曲線がその上の互いに交わらない有効 Cartier 因子である条件と，
+$\OO_X(1)\cdot(C_F-C_E)=16$ は構成可能である．
+必要に応じて平坦な局所閉部分に層別しておく．Hilbert 多項式を動かすと可算個の構成可能な像が基底の複素点を覆う．
+非可算体上の既約多様体は真の閉集合の可算和で覆えないので，各既約成分で一つの像が稠密開集合を含み，残りに Noether 帰納法を用いて有限個で足りる．
+これらの有限型の族上で $L$ の代わりに相対的に定義される $16L$ を使う．
+剰余の法は $H\cdot(16L)=16e$ であり，有限通りである．
+相対的に十分高く捻ることで $jD+m(16L)$ に共通の閾値 $m_0$ を選べる．
+随伴公式の係数も各連結な平坦族で一定だから種数の条件も一様に課せる．
+\end{proof}
+
+この証明では，整サイクルの表示の複雑さと，それを滑らかな曲線へ移すための捻りの大きさを Betti 数から制御できていない．
+特に，すべての十分大きな次数が現れることだけから最初の実現次数の一様上界は従わない．
+
+\section{非被約曲線と法束}\label{sec:thick}
+この節では $\gamma=1/(6C)$，$\epsilon=\gamma/256$ とする．
+非被約曲線については $xZ$ を基本サイクルに対する次数，$p_a(Z)=1-\chi(\OO_Z)$ とする．
+$0<xZ\le\epsilon$ ならば $r\ge A$ であり，各被約成分 $C_i$ に対し
+命題\ref{prop:surface}により $\mult_{C_i}S/M\ge\gamma$ となる素因子 $S\equiv Mx$ がある．
+実際，補題\ref{lem:xu}を使う場合にはその行列式の成分をとり，残りの場合は同命題の $\eta$ が $\gamma$ 以上である．
+
+\begin{theorem}\label{thm:lci}
+$xZ\le\epsilon$ を満たす純一次元閉部分スキーム $Z\subset X$ が次のいずれかを満たせば，$p_a(Z)\le1$ である．
+\begin{enumerate}
+\item $Z$ は局所完全交差であり $\omega_Z$ は nef である．
+\item $Z$ は局所平面的である．すなわち各点での埋め込み次元が二以下である．
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\proofstep{例外因子と次数}
+まず (1) を仮定し，$[Z]=\sum_i m_i[C_i]$，$u_i=xC_i$，$U=\sum_i m_i u_i$，
+$d_i=\deg(\omega_Z|_{C_i})$ とする．$p_a(Z)>1$ ならば
+$\sum_i m_i d_i=2p_a(Z)-2>0$ である．これは直線束の Euler 標数の差が基本サイクルとの交点数であることと双対性による．
+$d_i\ge0$ なので，$d_i>0$ となる一成分に対して上記の $S$ を選ぶ．
+
+$\nu:Y\to X$ を $Z$ の爆発，$E$ を $\II_Z\OO_Y=\OO_Y(-E)$ で定まる因子とする．
+正則埋め込みなので $E=\PP_Z(\II_Z/\II_Z^2)$ であり $-E$ はこの上の普遍商を与える．
+各 $C_i$ 上への制限を $F_i$ とし，サイクルとして
+\[
+       [\nu^*S]=[S']+\sum_i k_i [F_i]
+\]
+と書く．$S'$ は狭義変換である．$k_i$ は $F_i$ の一般点での局所方程式による商の長さで，$k_i\ge\mult_{C_i} S$ である．
+実際，その方程式は局所環の極大イデアルの $\mult_{C_i} S$ 乗に属し，この一次元局所環では極大イデアルの連続する冪は真に減少する．
+随伴公式と射影束の公式より
+\[
+     E^2F_i=-d_i,\qquad xEF_i=-u_i,\qquad
+     \nu_* E^2=-[Z].
+\]
+従って $x^2S'=M$，$xES'=\sum_i k_i u_i$，$E^2S'=-MU+\sum_i k_i d_i$ である．
+$S'$ の解消で Hodge 指数定理を適用して
+\begin{equation}\label{eq:lci}
+      \sum_i \frac{k_i}{M}d_i
+         \le U+\left(\sum_i \frac{k_i}{M}u_i\right)^2
+\end{equation}
+を得る．ここでは $Y$ の正規性を仮定せず，Cartier 因子 $E$ と各サイクルとの積を用いた．
+
+\proofstep{横断切断に現れる交点数}
+自由な系 $|4H|$ の一般元 $G$ をとる．各 $C_i$ との交点は相異なる $4ru_i$ 個の滑らかな横断点である．
+$B=S\cap G$ は整曲線である．実際，$S$ の解消上で制限した系は自由で像が二次元なので，Bertini の定理を使える．$B$ は完全交差なので埋め込まれた点を持たない．
+$p\in G\cap C_i$ の近傍で $\II_Z$ を生成する二元 $f,g$ を選ぶ．$G$ 上の局所的な曲線束 $f-\lambda g$ の二つの一般元の交点数は $m_i$，一般元と $B$ の交点数は $k_i$ である．
+
+後者を詳しく説明する．$C_i\not\subset S$ なら一般の $G$ は $C_i\cap S$ を避け，$k_i=0$ である．そこで $C_i\subset S$ とし，$C_i$ の一般点の近傍で $f,g$ を固定する．
+爆発のアフィンチャートは $f-Tg=0$ である．$F_i$ の一般点での長さは，従って係数体に不定元 $T$ を添加したときの $S$ と $f-Tg=0$ の交わりの $C_i$ における係数である．
+この交わりは一般点で一次元の完全交差であるから，$C_i$ の一般の滑らかな点で横断的に切ればこの係数が長さになる．
+具体的には，他の成分と交わる点を除けば，一般切断の方程式は非零因子であり，重複度の結合公式で長さを計算できる．
+この計算は $T$ と $G$ をともに一般にとってよい．実際，$C_i\times\mathbb A^1$ 上で除く閉集合は高々一次元であり，一般の $G$ で切ればその像はパラメータ直線上有限である．
+同様に $Z$ 自体の横断切断の長さは $m_i$ である．
+
+$p$ 上でこの曲線束の基点を順次吹き上げ，無限近点を含む中心 $a$ での曲線束の重複度を $n_a$，$B$ の狭義変換の重複度を $s_a$ と書く．
+このとき
+\[
+            m_i=\sum_{a\mapsto p} n_a^2,\qquad
+            k_i=\sum_{a\mapsto p} n_a s_a .
+\]
+実際，二つの一般元の交点数は各回 $n_a^2$ ずつ減るため基点は有限回でなくなる．その後は異なる二元は交わらず，一般元は $B$ の狭義変換と例外集合との有限個の交点を避ける．
+よって
+\[
+ \frac{k_i^2}{m_i}\le\sum_{a\mapsto p}s_a^2
+           \le 2\sum_{a\mapsto p}s_a(s_a-1)+m_i .
+\]
+全点を合わせた $\sum_a s_a(s_a-1)$ は曲面上の点爆発の種数公式から $2p_a(B)$ 以下である．
+$2p_a(B)-2=4rM(M+4r)$ なので，
+\[
+       \sum_i u_i\frac{k_i^2}{m_i}
+          \le \frac{4p_a(B)}{4r}+U
+          =2M(M+4r)+1/r+U\le12M^2 .
+\]
+Cauchy--Schwarz によって \eqref{eq:lci} の右辺は $13U$ 以下となる．
+左辺は $\gamma$ 以上なので矛盾する．
+
+\proofstep{局所平面的な場合}
+(2) の反例があれば，その純一次元の部分曲線のうち $\chi(\OO_Z)<0$ を満たすもので次数最小のものを改めて $Z$ とする．
+各点で滑らかな曲面上の Cartier 因子になるので $Z$ は局所完全交差である．
+各 $C_i$ について
+\[
+      J_i=\mathcal Hom_Z(\OO_{C_i},\OO_Z)
+          \simeq \omega_{C_i}\otimes(\omega_Z|_{C_i})^{-1}
+\]
+とおく．これは有限射の双対性による．$J_i$ は $\II_{C_i/Z}$ の零化イデアルであり，$\OO_Z/J_i$ は $\II_{C_i/Z}$ の自己準同型層に入るので零または純一次元である．
+$J_i$ は $C_i$ 上階数一だから商の次数は下がり，最小性より $\chi(\OO_Z/J_i)\ge0$．
+従って $p_a(C_i)-1-d_i=\chi(J_i)<0$，すなわち $d_i\ge p_a(C_i)\ge0$ である．(1) に反する．
+\end{proof}
+
+\begin{corollary}\label{cor:normal}
+滑らかな整曲線 $B$ が $u=xB\le\epsilon/2$ を満たすとする．
+$B$ が楕円曲線ならば $N_{B/X}$ と $\Om|_B$ は半安定である．
+有理曲線ならば $N_{B/X}\simeq\OO(a)\oplus\OO(-2-a)$，$-1\le a\le2$ である．
+\end{corollary}
+\begin{proof}
+任意の直線部分束 $P\subset N_{B/X}$ をとる．
+$\II_B\to P^\vee$ の核が定める二重曲線 $R$ は局所的に $(y,z^2)$ という方程式をもち，
+$\chi(\OO_R)=2-2g(B)-\deg P$ である．
+定理\ref{thm:lci} (2) から $\deg P\le 2-2g(B)$ を得る．
+楕円曲線では余法完全列において両端が次数零の半安定束である．有理曲線では直線束への分解を用いればよい．
+\end{proof}
+
+\begin{proposition}\label{prop:thick}
+$B\simeq\PP^1$ とし，$B$ を台とする局所平面的な純一次元曲線 $R$ が
+$p_a(R)=1$，$xR\le\epsilon$ を満たすとする．
+このとき $N_{R/X}|_B$ は自明束であり，$B$ を台とする任意の一次元閉部分スキーム $Z$ について，重複度によらず $p_a(Z)\le1$ である．
+\end{proposition}
+\begin{proof}
+\proofstep{中心の列}
+$R$ の重複度を $h\ge2$ とする．局所的には $B=(y,z)$，$R=(y,z^h)$ と書ける．
+$J=\II_{B/R}$，$J/J^2=\OO_B(-a)$ とすれば $J^j/J^{j+1}=\OO_B(-ja)$（$0\le j<h$）である．
+よって $0=\chi(\OO_R)=h-ah(h-1)/2$，すなわち
+$(h,a)=(2,2),(3,1)$ のいずれかである．また随伴公式により $\deg(N_{R/X}|_B)=0$ である．
+
+$X_0=X$，$B_0=B$ とし，$X_i$ 上の $B_i$ を吹き上げて $X_{i+1}$ を作り，例外因子とその全変換を $E_i$ と書く．
+$0\le i<h$ に対して，$B_i$ は座標 $(y/z^i,z)$ をともに零にした曲線である．
+実際，$X_i$ 上で $\II_R$ から例外因子の積 $\OO(-\sum_{j<i}E_j)$ を取り除いたイデアルは
+$(y/z^i,z^{h-i})$ で，このチャート外では単位イデアルとなる．従って中心は大域的に定まり，各 $B_i$ は $B$ に同型である．
+$i<h-1$ では $B_{i+1}\subset E_i$ は法方向のうち $z$ の方向を表し，対応する法束の直線部分束は $\OO_B(a)$ である．
+実際，この方向に制限した $z$ の一次係数の変換は $J/J^2$ のものと同じである．
+よって $E_jB_i=a$（$j<i<h$）であり，最後の残余イデアルの余法束をとると
+\[
+ N_{B_{h-1}/X_{h-1}}\simeq N_{R/X}|_B\otimes\OO_B(-(h-1)a).
+\]
+ここでは $\II_R$ の引き戻しの二つの生成元が共通の例外因子を除いて $B_{h-1}$ の正則な二つの方程式を与えることを使った．
+
+$N_{R/X}|_B$ に次数 $b\ge1$ の直線部分束があると仮定する．
+$E_{h-1}$ 内の対応する切断を $B_h$ とすれば，
+$E_{h-1}B_h=b-2$，$E_jB_h=a$（$j<h-1$）である．$B_h$ も吹き上げる．
+
+\proofstep{交点形式}
+$u=xB$ とし，$t_0=\mult_B S/M\ge\gamma$ となる素因子 $S\equiv Mx$ をとる．
+各中心 $B_i$ における $S$ の狭義変換の重複度を $Mt_i$ とする．
+例外因子の一般ファイバーへの狭義変換の制限は次数 $Mt_i$ の零でない斉次式であるから，
+$t_0\ge t_1\ge\cdots\ge t_h\ge0$ である．
+最終狭義変換の解消上で，交点形式を $M$ で割って書き，$x,E_i$ の制限を $x,e_i$ と略記する．
+補題\ref{lem:many}と同じ射影公式を各段階で使うと，
+\begin{gather*}
+ x^2=1,\qquad xe_i=t_i u,\qquad e_je_i=t_i(E_jB_i)\quad(j<i),\\
+ e_i^2=-u-2t_i+\sum_{j<i}(t_j-t_i)(E_jB_i).
+\end{gather*}
+実際，$K_{X_i}=\sum_{j<i}E_j$ なので $\deg N_{B_i/X_i}=-2-\sum_{j<i} E_jB_i$ である．
+$F=\sum_{i<h}e_i$ とおくと $(h-1)a=2$ より
+\[
+ F^2=-hu,\quad Fe_0=-u-a\sum_{1\le i<h}(t_0-t_i),\quad
+ Fe_h=bt_h,\quad e_h^2\ge-u+bt_{h-1}-(2+b)t_h .
+\]
+最後の不等式では $\sum_{j<h-1}a t_j\ge 2t_{h-1}$ を用いた．
+
+Hodge 指数定理より $Q(v,w)=((xv)(xw)-vw)/t_0$ は半正定値である．
+$z_i=t_i/t_0$，$\eta=u/t_0+t_0u^2$ とする．
+命題\ref{prop:surface}により $\eta\le 1/256+\sqrt3\, u^{3/2}<1/200$ である．
+従って
+\[
+ Q(F,F)\le h^2\eta,\quad Q(e_0,e_0)=2+\eta,\quad
+ a(1-z_{h-1})\le Q(F,e_0)\le h\sqrt{\eta(2+\eta)}<1/3.
+\]
+$z_{h-1}>2/3$ となる．$w=bz_h$ とおけば
+\[
+ 0\le Q(e_h,e_h)\le\eta+3w-2b/3,\qquad
+ -Q(F,e_h)\ge(1-3\eta)w.
+\]
+第一式より $w>1/5$ だが，Cauchy--Schwarz により
+$(1-3\eta)^2 w^2\le9\eta(\eta+3w)$ となり，矛盾する．
+これで $N_{R/X}|_B$ の半安定性，従って自明性が従う．
+
+\proofstep{任意の重複度}
+$\OO_Z$ を $\II_R$ の冪で濾過する．台の条件により有限濾過である．
+各商 $V$ は $\Sym^k N_{R/X}^*$ の商だから $V_0=V/JV$ は $B$ 上で大域生成される．
+$V_j=J^j V/J^{j+1} V$ は $V_0(-ja)$ の商であり，階数 $r_j$ は非増加である．
+$V_j(ja)$ が大域生成されるので，捩れも含めて $\chi(V_j)\ge(1-ja)r_j$ である．
+$h=2$ なら右辺の和は $r_0-r_1$，$h=3$ なら $r_0-r_2$ となり，いずれも非負である．
+従って $\chi(\OO_Z)\ge0$ を得る．
+\end{proof}
+
+特に系\ref{cor:normal}の有理曲線で $a=2$ ならば，その証明の二重曲線に命題\ref{prop:thick}を適用できる．
+$a\le0$ ならば $\II_B$ の冪による各商が大域生成されるので，同じく台が $B$ である任意の $Z$ に対し $p_a(Z)\le1$ となる．
+滑らかな楕円曲線の場合も，各商が次数零の半安定束の商なので結論は同じである．
+一方，$a=1$ の有理曲線で上記の三重曲線が存在しない場合を含む一般の非被約曲線については，この議論だけでは結論できない．
+
+
+\appendix
+\section{階数一における対称微分の行列式の構成}\label{sec:det}
+
+ここでは Xu \cite[第7.1--7.3節]{Xu} の方法を用いて補題\ref{lem:xu}の入力を証明する．
+必要なジェットを点付き曲線の族から直接得る．対角線の記号で二つの階数の不足分を同時に評価し，グラフに沿う消滅ではすべての行の寄与を足す．
+$r\ge A$ を仮定する．
+
+\subsection{非常に一般の点での分離}
+非常に一般の点 $p$ で
+\begin{equation}\label{eq:vg}
+                    \varepsilon(H;p)\ge r/3
+\end{equation}
+を示す．反対ならば，整曲線とその上の点の対 $(B,p)$ の既約族で，点が $X$ を覆い，
+$H\cdot B=h$，$\mult_p B=m$ が一定，$h/m<r/3$ となるものがある．
+実際，Hilbert スキームは可算個の有限型の部分からなり，重複度で層別できる．以下「覆う」は支配的であることを意味する．
+
+まずこの族の一般の曲線について，任意の $\sigma\in H^0(X,kH)\setminus\{0\}$ と任意の $z\in B$ に対し
+\begin{equation}\label{eq:move}
+          \mult_B\sigma\ \ge\ \mult_z\sigma-\frac{kh}{\mult_zB}
+\end{equation}
+である．曲線のパラメータを滑らかな開集合に制限し，正規化の滑らかな固有族とその支配的な評価写像をとる．
+これは一般ファイバーの正規化を広げ，一般平坦性と一般滑らかさを使えばよい．
+各一般ファイバーの一般点で評価の微分は全射である．従って曲線の余法空間からファイバーの余法空間への写像は一般点で単射で，後者の束は自明である．
+$w=\mult_B\sigma$ とすると，引き戻した切断のファイバーに沿う $w$ 次の先頭項は，次数 $kh$ の直線束の切断の組であり，少なくとも一つは非零である．
+各枝で $w$ 階微分の係数の位数は補題\ref{lem:symbol}の計算と同じ下界を持つ．
+この次数を比較して \eqref{eq:move} を得る．ここまでの一般性は $\sigma,k,z$ に依存しない．
+
+$2h/m+1<\lambda<r$ とし，指定した一点で重複度 $k\lambda$ 以上を持つ非零の $kH$ の切断を $k\gg1$ でとる．
+これは $\lambda^3<d$ による．どの素因子もその係数は $k$ 以下だから，重複度が $k$ を超える集合は高々一次元である．
+$m\ge2$ なら一般の標点から始める．\eqref{eq:move} により一本目の曲線全体で重複度が少なくとも $k(\lambda-h/m)$ になる．
+標点の像が含む開集合とこの曲線との交わりで次の標点を動かす．各曲線の特異点は有限なので相異なる二本目の曲線が無限にあり，どれも全体で重複度が $k$ を超え，矛盾する．
+
+$m=1$ のときは，Hilbert スキーム内の相異なる良い曲線の族 $T$ に移って，その全普遍曲線を考える．
+一点に無限本が集まればそこから始めればよい．それ以外では普遍曲線から $X$ への評価は準有限である．
+次数が二以上なら一般の一本目上を動かしてこれに会う別の曲線を無限本とれる．この場合 \eqref{eq:move} の損失は各回高々 $kh$ で十分である．
+次数一なら，普遍曲線は整で $X$ は正規なので Zariski の主定理により評価は開埋め込みとなる．
+$T$ は曲面であり，その上の非零の有効 Cartier 因子の逆像の $X$ での閉包は，因子の外の点上の固有なファイバーと交わらない．
+これは $\rho=1$ により非零の有効因子が豊富であることに反する．以上で \eqref{eq:vg} が従った．
+
+$q=\lfloor kr/3\rfloor-3$ とおく．一点の爆発 $\nu$ と例外因子 $E$ に対し
+$k\nu^*H-(q+2)E$ が豊富である．小平消滅で $kH$ はその点で $q-1$ 次までのジェットを分離する．
+固定した $k$ についてこの条件は開なので一般点でも成立する．
+
+\subsection{評価の階数と対角線の先頭項}
+$V=\Om$ または $T_X$ とし，$W\subset H^0(X,\Sym^i V(tH))$ の一般点での評価の階数を $s$ とする．
+$t\ge1$ に対し
+\begin{equation}\label{eq:flag}
+             \dim W\le s\bigl(dt^3/6+O_{X,H}(t^2)\bigr)
+\end{equation}
+であり，誤差は $i,s,W$ によらない．
+Yau の定理 \cite{Yau} と Hermite--Einstein 計量の傾斜半安定性から $V$ は半安定である．
+Mehta--Ramanathan の制限定理 \cite{MR} により，固定した十分大きく割り切れる $a$ で一般の $(aH,aH)$ 完全交差曲線 $B$ 上に $V$ は半安定に制限され，対称冪も同様である．
+$W$ の評価像の捻りを戻して飽和させた層を $\mathcal U\subset\Sym^i V$ とする．
+$\mathcal U$ と商の非局所自由な場所は余次元二以上だから，$B$ をこれらを避けるように選べる．
+$B$ に沿う消滅位数 $w$ の商は $H^0(B,\mathcal U((t-aw)H)|_B)$ の $w+1$ 個の直和に入る．
+$\mathcal U|_B$ は半安定束の部分束なので，$t-aw<0$ では零であり，残りを点への評価で抑えると
+\[
+ \dim W\le s\sum_{0\le aw\le t}(w+1)((t-aw)a^2d+1).
+\]
+濾過の共通部分は一般点での Krull 交叉定理で零である．和の主要項が \eqref{eq:flag} を与える．
+
+対角線を $\Delta_X$ と書き，$t=41k$ とし，
+\[
+ W_i=H^0(X\times X,(\OO_X(40kH)\boxtimes\OO_X(kH))\otimes\II_{\Delta_X}^i),
+ \qquad R_i=\binom{i+2}{2},\quad N=\sum_{i<q}R_i
+\]
+とおく．$W_i/W_{i+1}$ は対角線の先頭項で $H^0(X,\Sym^i\Om(tH))$ に入り，この像の一般評価階数を $s_i$ とする．
+$h_l=h^0(X,lH)$ と書く．第一因子の一般点で $W_q$ を評価すると第二因子上の切断に $N$ 個の独立な条件が入る．
+評価像から一般点で単射となる $h_k-N$ 個の固定座標への射影をとれば，
+$W_q$ 自身が $H^0(X,40kH)^{\oplus(h_k-N)}$ に単射で写る．
+一般点での値が零なら切断は零だからである．従って
+\[
+ h_{40k}N\le\sum_{i<q}\dim(W_i/W_{i+1}),\qquad
+ \frac1N\sum_{i<q}(R_i-s_i)\le1-(40/41)^3+o(1)
+\]
+を得る．第二式に \eqref{eq:flag} を用いた．
+
+$i/q$ が $[0.88,1)$ と $[0.48,0.635]$ にある各範囲で，それぞれ $1-s_i/R_i$ が最小の添字 $j,p$ を選び，不足率を $\alpha,\delta$ とする．
+重み $R_i$ の和をとった直前の式より
+\[
+ (1-0.88^3)\alpha+(0.635^3-0.48^3)\delta
+       \le1-(40/41)^3+o(1).
+\]
+右辺の極限は $0.48^2(1-0.88^3)$ と $(0.635^3-0.48^3)/2$ の双方より小さい．
+よって $k$ が十分大きければ $\alpha R_j/R_p+2\delta<1$ である．
+
+$n=j-p$ とおく．$\Om$ の一般ファイバー $U$ 上で体積形式により
+\[
+        u^j\otimes v^p\otimes w^p\longmapsto u^n\det(u,v,w)^p
+\]
+を偏極する．この写像で上の三つの評価像 $V_j,V_p,V_p$ を掛けると $\Sym^n U$ 全体を張る．
+実際，像を消す非零の $\varphi\in\Sym^n U^*$ があれば，
+$c_\varphi(u^j)=\varphi(u^n)u^p$ に対して三重線型形式 $\det(u,v,w)^p$ は
+$c_\varphi(V_j)\times V_p\times V_p$ で消える．
+$c_\varphi$ は非零多項式による乗法の双対だから全射であり，第一空間の余次元は高々 $\alpha R_j$ である．
+$U$ に Hermite 計量を選ぶ．この三重線型形式を一つのスロットについて線型写像とみたとき，その Gram 作用素は $\mathrm{SU}(3)$ 不変性と $\Sym^p U$ の既約性からスカラーである．
+従って各スロットで余次元 $c$ の空間に制限して失うノルムの二乗の比は $c/R_p$ である．
+各空間に適合する正規直交基底を別々に選ぶと，三つの制限で失う比は高々 $\alpha R_j/R_p+2\delta<1$．矛盾である．
+
+以上から $\Sym^n\Om(T)$，$T=3tH\equiv n\beta x$ は一般点で生成される．
+$n\ge0.245q$ より $\beta=123kr/n\le1600=C_0$ となる．
+
+\subsection{グラフの近傍での消滅}
+$R=R_n$ 本の一般点で独立な切断を固定する．$f:\Sigma\to X$ は正規化，
+$V=f^*\Om$，$\ell=T\cdot\Gamma\le nb/4$，$b=-\mu_{\min}(V)>0$ とする．
+$\Sigma\times X$ でグラフのイデアルを $I$ とし，切断を第二射影で引き戻す．
+$V$ の Harder--Narasimhan 旗に適合した局所枠をグラフの近傍に延ばし，各枠の重みを対応する傾きとする．
+対称冪で重みが指定値以上の単項式は部分束をなし，同じ重みの次数付き商はその傾きの半安定束である．
+
+重み $w$ の係数は
+\[
+             w<\tau_a:=-\ell-3ba\quad\Longrightarrow\quad
+                         I^{a+1}\text{ に属する}
+\]
+ことを $a\ge0$ について帰納法で示す．重み $\tau_a$ 以上の部分束で割った商を $Q_a$ とする．
+$a=0$ は $Q_0\otimes f^*\OO_X(T)$ の最大傾きが負であることによる．
+次の段階では対象係数は既に $I^a$ に属し，その先頭項は
+\[
+              Q_a\otimes f^*\OO_X(T)\otimes\Sym^a V
+\]
+の切断に貼り合わさる．実際，枠変換を因子ごとに展開すると，重みを下げる因子を $v$ 個含む項は $I^v$ に入る．
+$1\le v\le a$ なら，変換前の重み $w'$ は $w'\le w+3bv<\tau_{a-v}$ を満たす．
+各傾きが $[-b,2b]$ にあるからである．帰納法で係数は $I^{a-v+1}$ に入る．
+$v>a$ の項も消え，重みを下げない項はグラフ上での商の変換を与える．
+ここで $I^a/I^{a+1}=\Sym^a V$ を使った．
+上の束の最大傾きは $\tau_a+\ell+2ba=-ba$ より小さいので，切断は零である．
+
+従って行列式の消滅位数は，各行について $(-nb/4-w)_+/(3b)$ を足したもの以上である．
+ここで $y_+=\max(y,0)$ と書いた．和は上二つの傾きの交換で不変な凸関数なので，両者を平均 $b/2$ に替えると小さくなるか等しい．
+重み $-b$ の枠の指数を $i$ とすれば，一行の寄与の下界はこの平均化後に $(i-n/2)_+/2$ となる．
+$R$ 個の単項式を一様に選ぶと $i$ の確率は $(n-i+1)/R$ である．これは密度 $2(1-z)$ の $z\in[0,1]$ を選んでから二項分布 $\mathrm{Bin}(n,z)$ で $i$ を選ぶのと同じであることがベータ積分で分かる．
+従って条件付き Jensen 不等式から一行当たりの平均は
+\[
+       \frac n2\int_{1/2}^1 (z-1/2)\,2(1-z)\,dz=\frac n{48}
+\]
+以上である．各 $\{y\}\times X$ に制限すると $I$ は $f(y)$ の極大イデアルに移る．
+これで行列式の各点での重複度 $Rn/48$ が示された．
+
+\begin{thebibliography}{99}
+\bibitem{Dre} J.-M.~Drézet, \emph{Primitive multiple schemes}, \arx{2004.04921}.
+\bibitem{FC} D.~Fernandez-Caballero, \emph{The nef boundary and rational curves on Calabi--Yau threefolds}, \href{https://hexagonmath.org/2612.03790v1}{Hexagon 2612.03790v1}.
+\bibitem{MR} V.~B.~Mehta and A.~Ramanathan, \emph{Semistable sheaves on projective varieties and their restriction to curves}, Math. Ann. \textbf{258} (1982), 213--224.
+\bibitem{Yau} S.-T.~Yau, \emph{On the Ricci curvature of a compact Kähler manifold and the complex Monge--Ampère equation, I}, Comm. Pure Appl. Math. \textbf{31} (1978), 339--411.
+\bibitem{DRS}
+V.~Di Gennaro, A.~Rapagnetta and P.~Sabatino,
+\emph{On the genus of a curve in a projective $3$-fold}, \arx{2601.17852}.
+\bibitem{DRS2}
+V.~Di Gennaro, A.~Rapagnetta and P.~Sabatino,
+\emph{The genus of a curve on Calabi--Yau threefolds}, \arx{2610.25065}.
+\bibitem{JL}
+J.~Liu, \emph{Note on quasi-polarized canonical Calabi--Yau threefolds},
+C.~R. Math. Acad. Sci. Paris \textbf{358} (2020),
+\href{https://doi.org/10.5802/crmath.55}{doi:10.5802/crmath.55}, \arx{1809.00481}.
+\bibitem{ZL}
+Z.~Liu, \emph{Castelnuovo bound for curves in projective $3$-folds}, \arx{2407.20161}.
+\bibitem{Voi}
+C.~Voisin, \emph{On integral Hodge classes on uniruled or Calabi--Yau threefolds},
+\arx{math/0412279}.
+\bibitem{Xu}
+K.~Xu, \emph{Picard ranks and Hodge numbers of Calabi--Yau varieties},
+\arx{2611.30618v3}, 15 December 2026.
+\end{thebibliography}
+\end{document}

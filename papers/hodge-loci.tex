@@ -1,0 +1,435 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hmargin=23mm,vmargin=23mm]{geometry}
+\usepackage[unicode,pdfusetitle,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\theoremstyle{definition}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\renewcommand{\proofname}{証明}
+\newcommand{\proofstep}[1]{\par\addvspace{.35\baselineskip}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\II}{\mathcal I}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Om}{\Omega_X^1}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\DeclareMathOperator{\mult}{mult}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\Pic}{Pic}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\renewcommand{\labelenumi}{\textup{(\arabic{enumi})}}
+\clubpenalty=6000
+\widowpenalty=6000
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\title{三次元多様体上の曲面の Hodge 軌跡と\\偏極の次数の漸近公式}
+\author{}
+\date{2026年12月31日\quad v3.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+偏極三次元多様体の高い完全線形系に属する滑らかな曲面上で，
+因子類の原始部分の負の自己交点数と，その類が Hodge 類にとどまる軌跡の局所次元の二倍との和を考える．
+この和の最小値の三次の係数が偏極の次数の十二分の一となることを示す．
+最小化の際には三次元多様体への押し出しを任意の整係数の代数的一次元サイクルの類に指定できる．
+下界は切断の積の定める曲面の族から，上界は二項の局所自由分解をもつ行列式曲面から従う．
+Calabi--Yau の場合には有効な下界を与え，また押し出しを固定した横断的な類について，負の自己交点数が十分大きければ偶奇だけが制約となることを示す．
+\end{abstract}
+
+\section{結果}
+$X$ を複素数体上の滑らかな連結射影三次元多様体，$H$ を豊富な因子とし，$d=H^3$ とする．
+$S\in|nH|$ を滑らかな元，$i:S\hookrightarrow X$ を包含とし，$L=H|_S$，$e=L^2=nd$ とおく．
+$D\in\Pic S$ に対し，その第一 Chern 類を同じ文字で表し，
+\[
+       \Delta(D)=\frac{(DL)^2}e-D^2
+           =-\left(D-\frac{DL}{e}L\right)^2\ge0
+\]
+とおく．$S$ の近傍で $D$ を平行移動し，型 $(1,1)$ にとどまる完全線形系内の解析的集合の芽を $\mathcal H_D$ とする．
+$h(D)=\dim_S\mathcal H_D$ は被約な芽の局所複素次元である．また
+\[
+ t(D)=\dim\ker\left(T_S|nH|\xrightarrow{\ \mu_D\ }H^2(S,\OO_S)\right)
+\]
+と書く．$\mu_D$ は Kodaira--Spencer 類と $D$ の縮約であり，$h(D)\le t(D)$ である．
+三つの量は $D$ に $L$ の整数倍を加えても変化しない．
+
+\begin{theorem}\label{thm:main}
+$Z$ を $X$ 上の整係数の一次元サイクルとする．押し出しの等式を $H^4(X,\Q)$ で課し，
+\[
+ M_n(Z)=\min_{S,D:\ i_*D=[Z]}\bigl(\Delta(D)+2h(D)\bigr)
+\]
+とおく．十分大きなすべての $n$ について集合は空でなく，
+\[
+                 M_n(Z)=\frac{H^3}{12}n^3+O_{X,H}(n^2).
+\]
+$h$ を $t$ に置き換えても同じ結論が成り立つ．両側の誤差定数を $Z$ によらずとれる．ただし $n$ の閾値は $Z$ に依存してよい．
+\end{theorem}
+
+\begin{theorem}\label{thm:cy}
+$K_X\simeq\OO_X$，$H^1(X,\OO_X)=H^2(X,\OO_X)=0$ とし $c=c_2(X)H$ とおく．すべての $S,D$ について
+\begin{equation}\label{eq:cy}
+   \Delta(D)+2h(D)\ \ge\
+     \left(\frac{n^2}{12}-2n-4\right)nd+\frac{nc}{6}-2 .
+\end{equation}
+特に $n\ge50$ で $DL=0$，$h(D)=0$ ならば
+$-D^2>\dim|nH|/4$ である．
+\end{theorem}
+
+\proofstep{位置づけ}
+Grimm--Monnee \cite[予想3，式(4.7)--(4.8)]{GM} は整 Hodge 類のノルムと軌跡の孤立性の関係を問うた．
+定理\ref{thm:cy}の最後の主張は，ここでの完全線形系の滑らかな部分上の原始二次コホモロジーに対して同予想の形の評価を与える．
+この偏極形式は交点形式の負である．Long \cite{Long} は一般の偏極整 Hodge 構造の変動について重さだけに依存する定数への反例を述べている．
+本稿では因子の線形系を使うので，任意の変動や特異な D7 因子に関する主張はしない．後者については Bena--Brodie--Graña \cite{BBG} を参照されたい．
+
+Feyzbakhsh--Thomas \cite[定理1.1]{FT} は安定性に関する仮定の下で，直交する非自明な類の負の自己交点数に $n$ について線形の下界を与えた．
+本稿の三次評価には軌跡の次元が入る．Voisin \cite[命題1，2]{Voi} の無限小変動による整 Hodge 類の構成や Mason \cite{Mas} の稠密性の結果とも，ノルムを定量化する点で異なる．
+行列式とその上の直線束の構成は五次三次元多様体に関する Gaiotto ほか \cite{GG}，トーリック完全交差に関する Gaiotto--Huang \cite{GH} に現れる．
+$\PP^3$ の行列式曲面の Noether--Lefschetz 成分と次元については Leal--Lozano Huerta--Vite \cite{LLV} がある．
+ここでは任意の滑らかな三次元多様体で押し出しを指定し，線形系全体で成り立つ下界と同じ主要項を実現するためにこの構成を用いる．
+
+\begin{theorem}\label{thm:cofinite}
+定理\ref{thm:cy}の仮定の下で，$n$ を十分大きく固定し，$|nH|$ の滑らかな元のなす空間の空でない任意の解析的開集合 $U$ と，$\alpha\in H^4(X,\Z)/\mathrm{tors}$ をとる．
+$N\equiv nH\alpha\pmod 2$ となる十分大きいすべての整数 $N$ に対して，
+\[
+ S\in U,\qquad D\in\Pic S,\qquad i_*D=\alpha\pmod{\mathrm{tors}},\qquad
+      -D^2=N,\qquad t(D)=0
+\]
+となる組がある．さらに $i^*H^2(X,\Z)$ と $D$ の生成する格子は $H^2(S,\Z)/\mathrm{tors}$ の原始部分格子にとれる．
+$N$ の閾値は $(X,H,n,U,\alpha)$ に依存してよい．
+\end{theorem}
+
+Tayou--Tholozan \cite[定理1.7，第6.1節]{TT} は重さ二の変動について，交点行列を指定した原始部分格子の Noether--Lefschetz 軌跡の等分布を扱っている．
+定理\ref{thm:cofinite}では周囲の三次元多様体から来る類との交点をすべて指定する．
+Voisin の開錐内で整格子の二つの双曲平面を用いて平方を調整する直接証明を与える．等分布は必要としない．
+一般の二次形式については，Sardari \cite[定理1.2]{Sar} が局所条件の下，五変数以上で法を固定したとき半径 $N^{-1/(4+\delta)}$ の規模での強近似を証明している（$\delta>0$）．
+系\ref{cor:rate}では中心を横断的な有理方向に限り，整双曲平面を用いて指数 $1/4$ での近似とその最適性を直接示す．
+
+
+\section{積から得られる Hodge 軌跡}
+\begin{lemma}\label{lem:product}
+$A=D+kL$，$B=nL-A$ とし，$a=h^0(S,A)$ と $b=h^0(S,B)$ がともに正とする．このとき
+\[
+                     h(D)\ge a+b-1-h^1(X,\OO_X).
+\]
+\end{lemma}
+\begin{proof}
+切断の積の集合は $H^0(S,nL)$ 内で次元 $a+b-1$ の閉錐となる．
+実際，$S$ は豊富性と滑らかさにより整であり，射影化した積写像は超平面束を $\OO(1,1)$ に引き戻すので有限である．
+$H^0(X,nH)$ の制限の像 $W$ の余次元は高々 $h^1(X,\OO_X)$ である．
+従って錐と $W$ との交わりの原点での次元は右辺以上である．
+
+$S$ の方程式を $s$ とし，$W$ からの線型な持ち上げ $\sigma$ を固定する．
+$uv\in W$ が非零の積ならば $s+z\sigma(uv)$ で定まる pencil は $S$ 上の $u$ の零因子をスキームとして含む．
+原点近くの滑らかな曲面にこの固定曲線は相対有効 Cartier 因子を定める．
+実際，積族として平坦で，各ファイバーでは滑らかな曲面上の純一次元の Cohen--Macaulay 部分スキームである．
+零因子が空なら類は自明である．よって $A$，従って $D$ はこの pencil 上で型 $(1,1)$ にとどまる．
+局所座標 $w\mapsto[s+\sigma(w)]$ で Hodge 軌跡の局所方程式を斉次展開すれば，各項が上の交錐で消える．従ってその芽全体が $\mathcal H_D$ に含まれる．
+\end{proof}
+
+\begin{proof}[定理\ref{thm:cy}の証明]
+$K=K_S=nL$ とする．完全列と Riemann--Roch により
+$\chi(\OO_S)=n^3d/6+nc/12$ で，$A=D+kL$ に対し
+\begin{equation}\label{eq:rr}
+ \chi(A)= R+\frac e2\left(\frac{AL}{e}-\frac n2\right)^2,\qquad
+ R=\frac{n^2e}{24}+\frac{nc}{12}-\frac{\Delta(D)}2 .
+\end{equation}
+ある $k$ で $A,K-A$ の双方に非零切断があれば，補題\ref{lem:product}と Serre 双対性から
+$h(D)\ge\chi(A)-1\ge R-1$ となる．
+
+以下そのような $k$ はないとする．$R\le0$ なら結論は明らかなので $R>0$ とする．
+$h^0(A)>0$ となる最小の $k$ を選ぶ．$j=4$ とし $B'=K-A+jL$ とおく．
+$h^0(K-A)=h^0(A-jL)=0$ より，$A,B'$ の二次コホモロジーは消え，式\eqref{eq:rr}より両者に非零切断がある．
+J.~Liu \cite{JL} により $|jH|$ は自由で，$|jL|$ の滑らかな整曲線 $T$ がとれる．
+両切断空間の $T$ への制限は単射で，制限した束は互いに標準束に関する残余となる．従って
+\[
+ 2R+\frac{j^2e}{4}
+ \le\chi(A)+\chi(B')\le h^0(T,A|_T)+h^0(T,B'|_T)
+ \le g(T)+1=\frac{j(n+j)e}{2}+2 .
+\]
+左辺は二つの平方の和を最小化したもので，右辺には Clifford の定理を使った．
+整理すれば \eqref{eq:cy} を得る．最後の主張は $c\ge0$ と
+$\dim|nH|=n^3d/6+nc/12-1$ および $n^2/24-2n-4\ge1/6$ から従う．
+\end{proof}
+
+\section{一般の三次元多様体での下界}
+以下，誤差の定数は $(X,H)$ だけに依存する．
+$\Delta(D)\le n^3d/12$ と仮定してよい．$J=jH$ と $J-K_X$ がともに非常に豊富となる $j$ を固定する．
+$A=D+kL$，$y=AL/e$ とおく．$0\le y\le n+j+1$ の範囲で一様に
+\begin{equation}\label{eq:general}
+ \chi(A)=\frac{n^3d}{24}-\frac{\Delta(D)}2
+             +\frac e2(y-n/2)^2+O(n^2).
+\end{equation}
+実際，$\chi(\OO_S)=n^3d/6+O(n^2)$ である．
+$K_S=nL+K_X|_S$ の後項との交点は，$A=yL+A_0$ と分解して評価する．
+$L^\perp$ 上の負の交点形式に関する Cauchy--Schwarz により
+$\bigl|A_0\cdot (K_X|_S)\bigr|\le\sqrt{\Delta(D)\Delta(K_X|_S)}=O(n^2)$ である．
+ここで $\Delta(K_X|_S)=O(n)$ を用いた．
+
+$y\in[n+j,n+j+1)$ となる $k$ では $(K_S-A)L<0$ であり，\eqref{eq:general} は十分大きい $n$ に対して正である．
+従って $h^0(A)>0$ となる最小の $k$ は $0\le y<n+j+1$ の範囲にある．
+この $k$ を使い，$B=nL-A$ とおく．
+$T\in|jL|$ を滑らかな整曲線とする．$h^0(A-jL)=0$ から $a=h^0(A)\le h^0(T,A|_T)=O(n^2)$．
+同じく
+\[
+ h^2(A)=h^0(B+K_X|_S)\le h^0(B+jL)
+     \le h^0(B)+h^0(T,(B+jL)|_T)=b+O(n^2).
+\]
+曲線上では次数の正の部分に一を加えれば切断数の上界になる．
+$b>0$ なら補題\ref{lem:product}を使い，$b=0$ なら $a=O(n^2)$ を使うと，
+いずれも $\chi(A)\le h(D)+O(n^2)$．これと \eqref{eq:general} で下界が従う．
+
+
+\section{押し出しを指定する行列式曲面}
+\begin{lemma}\label{lem:def}
+$P$ を $S$ 上の直線束とすると
+\[
+             t(P)\le\dim\Ext_X^1(i_*P,i_*P).
+\]
+\end{lemma}
+\begin{proof}
+一次の埋め込み変形 $\xi$ に沿う $P$ の延長障害は $\mu_P(\xi)$ である．
+実際，局所自明化の差を表す導分を $\kappa_{ij}$，$P$ の推移関数を $g_{jk}$ とすると，
+推移関数を局所自明化で持ち上げたときの三重交差での誤差は，符号を除き
+$\kappa_{ij}(g_{jk})/g_{jk}$ である．これは単元の完全列の境界であり，消滅すれば直線束が延びる．
+延長した束を押し出せば $i_*P$ の一次変形となり，
+局所大域完全列の射
+$\Ext^1_X(i_*P,i_*P)\to H^0(S,N_{S/X})$ で $\xi$ に写る．
+これは局所方程式 $f$ の一項の関係式を $f+\epsilon g$ に置き換えると局所 $\Ext^1$ で $g\bmod f$ を与えることによる．
+$T_S|nH|$ は法束の切断空間に単射で写るから結論を得る．
+\end{proof}
+
+\begin{proof}[定理\ref{thm:main}の上界の証明]
+$Z=\sum b_i C_i$ と書き，$\sum b_i[\OO_{C_i}]\in K_0(X)$ を $[F]-[E]$ と表す．
+滑らかさにより有限局所自由分解がとれる．両束の階数は等しく，行列式は余次元二の外で同型なので全体でも同型である．
+共通の行列式の逆を両辺に加え，必要なら自明束も加えて，階数を $p>0$，行列式をともに自明とする．
+Chern 指標の余次元二の項から $\ch_2(F)-\ch_2(E)=[Z]$ である．
+
+$n$ の偶奇を $\alpha\in\{0,1\}$ とし，$X$ 上の $H$ による捻りを整数で書く．
+$(X,H)$ のみで決まる十分大きい整数 $b_0$ と，$E,F$ にも依存してよい十分大きい整数 $b$ をとり，$b_j\in\{b_0,b_0+1\}$ を用いて
+\[
+ \mathcal A=E(\alpha-b)\oplus\bigoplus_j\OO_X(\alpha-b_j),\qquad
+ \mathcal B=F(b)\oplus\bigoplus_j\OO_X(b_j)
+\]
+とおく．
+\[
+             n=p(2b-\alpha)+\sum_j(2b_j-\alpha)
+\]
+とできる．偶数なら二で割って連続する二整数を使い，奇数なら互いに素な二奇数を使えば，十分大きいすべての $n$ が得られる．
+$\mathcal A^\vee\otimes\mathcal B$ の直和因子の型は有限個である．直線束同士の項は $b_0$ を十分大きく，残りはさらに $b$ を十分大きくしてすべて大域生成にできる．
+一般の準同型 $\mathcal A\to\mathcal B$ は行列の階数が二以上落ちる余次元四の部分に当たらず，階数が一落ちる滑らかな層に横断する．
+実際，準同型の全空間と $X$ との積上で評価は各点で全射であり，層の逆像に一般滑らかさを適用できる．
+行列式は $\OO_X(nH)$ の切断なので零因子 $S$ は空でなく，余核は局所的に一つの方程式による巡回加群となる．従って
+\begin{equation}\label{eq:res}
+       0\longrightarrow\mathcal A\longrightarrow\mathcal B
+          \longrightarrow i_*P\longrightarrow0
+\end{equation}
+を得る．ここで $S$ は滑らかで $P$ はその上の直線束である．
+
+$\ch_2(i_*P)=[Z]+\alpha n H^2/2$ である．これは各対で
+$b_j^2-(\alpha-b_j)^2=\alpha(2b_j-\alpha)$ となることから従う．
+一方，閉埋め込みの Riemann--Roch は同じ類を $i_*c_1(P)-n^2H^2/2$ と書く．そこで
+\[
+              D=c_1(P)-\frac{n+\alpha}{2}L
+\]
+とすれば $i_*D=[Z]$ となる．$z=H[Z]$ とおく．さらに
+\begin{align*}
+ \int_X\ch_3(i_*P)
+ &=\frac{c_1(P)^2}2-\frac n2 c_1(P)L+\frac{n^2e}6\\
+ &=\frac{D^2}2+\frac{\alpha z}2+\frac{\alpha^2e}8+\frac{n^2e}{24}.
+\end{align*}
+左辺は \eqref{eq:res} に現れる束が固定有限種類の直和で，項数が $O(n)$ であるため $O(n)$ となる．従って
+\[
+                  \Delta(D)=\frac{n^3d}{12}+O(n).
+\]
+最後に $t(D)=t(P)$ に補題\ref{lem:def}を適用する．
+\eqref{eq:res} の二項複体の自己準同型複体を使えば，超コホモロジーのスペクトル系列で総次数一の項は
+\[
+ H^2(\mathcal B^\vee\otimes\mathcal A),\quad
+ H^1(\mathcal A^\vee\otimes\mathcal A\oplus\mathcal B^\vee\otimes\mathcal B),\quad
+ H^0(\mathcal A^\vee\otimes\mathcal B)
+\]
+だけである．各次元は同じ有限性から $O(n^2)$ である．
+特に補充した直線束同士の項は $O_{X,H}(n^2)$ であり，$E,F$ が関与する項は $O_{X,H,Z}(n)$ である．
+よって $n$ の閾値を $Z$ に応じて選べば，上界の二次の誤差定数は $Z$ に依存しない．なお $DL=z$ が固定されているので最小値の存在は $\Delta\ge0$ と値の離散性から従う．
+\end{proof}
+
+\section{横断的な類の自己交点数}
+\begin{proof}[定理\ref{thm:cofinite}の証明]
+\proofstep{開錐}
+Voisin \cite[命題1の証明，命題2]{Voi} により，十分大きな $n$ と一般の $S$ について
+$\mu_\lambda$ が全射となる複素 $(1,1)$ 類 $\lambda$ がある．
+随伴公式と $H^1(X,\OO_X)=0$ により両空間は同次元であり，行列式の非消滅は実類でも達成される．
+このような $S$ を $U$ にとり，小さな単連結近傍で二次コホモロジーを平行移動で同一視する．
+実 $(1,1)$ 類の束から $H^2(S,\mathbb R)$ への写像はこの点で局所微分同相である．
+実際，ファイバー方向では包含で，その余空間への微分は $\mu_\lambda$ の実線型化である．
+従って $U$ 内で型 $(1,1)$ となり $\mu$ が同型になる類の集合は開錐を含む．
+
+$\Lambda=H^2(S,\Z)/\mathrm{tors}$ とし，$T=i^*H^2(X,\Z)$ の $\Lambda$ での像とする．
+整係数 Lefschetz 超平面定理による $H_2(S,\Z)\to H_2(X,\Z)$ の全射性から，
+$T$ は原始的であり，$i_*w=\alpha$ を満たす $w\in\Lambda$ がある．以下，捩れは除いて考える．
+$T$ は Hard Lefschetz により非退化で，すべての元が全域で Hodge 類にとどまる．
+従って開錐は $T_{\mathbb R}$ 方向に飽和できる．その $T^\perp$ との交わりに非零整ベクトル $v$ をとる．
+Hodge 指数定理により $v^2<0$ である．
+
+\proofstep{平方を調整する四つのベクトル}
+$P=T+\Z v$，$a=\rk P$ とする．$P^\perp$ は直交する二つの整双曲平面を含む．
+これを示すため，まず
+\[
+ b_2(S)=n^3d+nc-2,\qquad b_2^+(S)=1+2p_g(S)=n^3d/3+nc/6-1
+\]
+に注意する．前者は接束の完全列と $b_1(S)=0$ から従う．
+$a=b_2(X)+1$ は固定なので，$n$ が十分大きければ $P^\perp$ の正負指数はともに $a+5$ 以上である．
+不定値有理二次形式に関する Meyer の定理で有理双曲平面を順次取り出せば，$P^\perp$ の中に階数 $a+2$ の全等方格子 $I$ がとれる．飽和して $\Lambda$ で原始的にしておく．
+
+$\Lambda$ はユニモジュラーなので，$I$ の基底と双対に対をなす $a+2$ 本の整ベクトルをとれる．
+それらの張る自由群から $P^\vee$ への交点による写像の核は原始的で階数二以上である．
+核の基底の二元 $f_1,f_2$ を選び，全体の基底に延長し，対応する双対基底を $I$ でとって最初の二元を $e_1,e_2$ とする．
+$K_S=nL\in T$ は特性元なので $f_i^2$ は偶数である．
+$f_i$ から $(f_i^2/2)e_i$ を引き，さらに $f_2$ から $(f_1 f_2)e_1$ を引けば
+\[
+        e_i e_j=f_i f_j=0,\qquad e_i f_j=\delta_{ij}
+\]
+を得る．これら四元はすべて $P^\perp$ に入る．張られる格子はユニモジュラーなので，$w$ からそこへの直交射影を引いても整で，押し出しは変わらない．以後この $w$ を使う．
+
+\proofstep{すべての大きな値の実現}
+任意の $D$ に対して $D^2\equiv nLD\bmod 2$ なので偶奇の条件は必要である．
+条件を満たす正整数 $N$ に対し
+\[
+ m=\left\lfloor\sqrt{N/(-v^2)}\right\rfloor,\qquad
+ R=\frac{-N-(w+mv)^2}{2}\in\Z
+\]
+とすれば $R=O(\sqrt N)$ である．$A=\lceil\sqrt{|R|+1}\rceil$ として $R=AB+C$，$0\le C<A$ と割り算をする．
+\[
+              D_N=w+mv+A e_1+B f_1+C e_2+ f_2
+\]
+は $i_*D_N=\alpha$，$D_N^2=-N$ を満たす．$D_N e_2=1$ かつ $e_2\perp T$ より，$T+\Z D_N$ は原始的である．
+固定した任意のユークリッドノルムで
+\[
+              D_N/m=v+O(N^{-1/4})
+\]
+だから十分大きな $N$ では $D_N$ が上の開錐に入る．Lefschetz の $(1,1)$ 定理によって，これが求める因子類を与える．
+\end{proof}
+
+
+\begin{corollary}\label{cor:rate}
+前の証明の記号で，$S_0\in U$ 上に $v\in T^\perp$ が型 $(1,1)$ で $\mu_v$ が同型となる非零整類として与えられたとする．
+$q=-v^2$ とする．定理\ref{thm:cofinite}の組を，局所座標と平行移動による自明化で
+\[
+       \|S_N-S_0\|+\left\|\frac{D_N}{\sqrt N}-\frac v{\sqrt q}\right\|
+                    =O(N^{-1/4})
+\]
+となるようにとれる．類の項については，すべての許される大きな $N$ に対して $o(N^{-1/4})$ とすることはできない．
+\end{corollary}
+\begin{proof}
+$v$ で実 $(1,1)$ 類の束からの局所逆写像をとる．前の証明の $D_N/m$ にこれを適用し，逆写像の局所 Lipschitz 性と $m/\sqrt N=1/\sqrt q+O(N^{-1/2})$ を使えばよい．
+逆に，指定された偶奇の整数の中には $\sqrt{Nq}$ と整数との距離が $1/4$ 以上になるものが無限にある．実際，隣り合う項の平方根の差は零に収束する．
+この部分列では $D^2=-N$ の任意の整類について
+\[
+  \left|\left(\frac D{\sqrt N}-\frac v{\sqrt q}\right)^2\right|
+          =\frac{2|\sqrt{Nq}+Dv|}{\sqrt{Nq}}\ge\frac{1}{2\sqrt{Nq}} .
+\]
+交点形式の絶対値は固定したノルムの二乗の定数倍以下なので結論が従う．
+曲面だけの近似速度についての下界ではない．
+\end{proof}
+
+
+\section{原始偏極の次数との関係}
+定理\ref{thm:cy}の仮定に加え $\rho(X)=1$ で，$H$ が自由部分の生成元とする．
+指数完全列と Poincaré 双対性により $H$ との交点数一の整四次類が存在し，Hard Lefschetz により型 $(2,2)$ である．
+Voisin \cite[定理2]{Voi} によりその類を表す整係数の一次元サイクルが存在する．
+従って定理\ref{thm:main}での押し出しの条件は $DL=1$ と書ける．
+\begin{corollary}
+上の仮定の下で
+\[
+ H^3=12\lim_{n\to\infty}\frac1{n^3}
+ \min_{\substack{S\in|nH|\ {\mathrm{smooth}}\\ D\in\Pic S,\ DL=1}}
+                  \left(\frac1{nd}-D^2+2h(D)\right).
+\]
+特に $b_3(X)\le B$ での $H^3$ の有界性は，各 $X$ について任意に大きな $n$ で
+$DL=1$ かつ $-D^2+2h(D)\le F(B)n^3$ を満たす組が存在することと同値である．
+\end{corollary}
+ここで $n$ の取り始めは $X$ に依存してよい．また一方向だけなら各 $X$ で一つの $n\ge50$ と一つの組があれば \eqref{eq:cy} で十分である．
+行列式による構成の主要項は $d$ 自身に比例しているため，この構成だけでは所要の $F(B)$ は得られない．
+
+\proofstep{横断的な次数一の類}
+定理\ref{thm:cofinite}により，十分大きい各 $n$ に対し，$DL=1$ かつ $t(D)=0$ となる曲面が解析的に稠密に存在する．
+この条件の下でも $-D^2$ は $N\equiv n\pmod 2$ を満たす十分大きい整数 $N$ をすべてとれる．
+従って Riemann--Roch により
+$\chi(i_*\OO_S(D))=\chi(\OO_S)-(N+n)/2$ は十分小さいすべての整数をとる．
+しかし \eqref{eq:cy} によりその負の自己交点数は少なくとも $n^3d/12-O_X(n^2)$ である．
+またこの類が整曲線 $C$ で表されるなら，$C$ を含む変形がすべて核に入ることから
+\[
+ \dim |nH|\le h^0(C,\OO_C(nH))\le n+1 .
+\]
+従って大きな $n$ では横断的な次数一の類を整曲線として採用することもできない．
+
+\begin{proposition}\label{prop:rigid}
+この節の三次元多様体について
+\[
+ m(X)=\min\{-D^2:\ n\ge50,\ S\in|nH|\ \mathrm{smooth},\
+                      DL=1,\ t(D)=0\}
+\]
+とおく．この最小値は存在し，
+\[
+           m(X)\ \ge\ \frac{15650}{3}d-2-\frac1{50d}
+\]
+となる．任意の集まりについて $m(X)$ の有界性と $d$ の有界性は同値である．
+また $t(D)=0$ は $i_*\OO_S(D)$ が三次元球面対象であることと同値である．
+\end{proposition}
+\begin{proof}
+集合が空でないことは直前の議論による．\eqref{eq:cy} で $h(D)=0$，$DL=1$ とし，$n=50$ で下から抑えれば数値評価が従う．
+ここで $50(50^2/12-100-4)=15650/3$ である．
+
+逆に $d$ が有界なら $16H$ は非常に豊富であり次数も有界なので，対象は有限型の族に収まる．
+実際，$|4H|$ による有限射で $\OO_X$ を押し出すと小平消滅により $4$-正則である．
+従って $16H$ は各スキーム論的ファイバー上の切断をすべて与え，底の $\OO(4)$ からの引き戻しと合わせて長さ二の部分スキームを分離する．
+非退化性で射影空間の次元は有界であり，$h^0(16H)$ と $d$ で Hilbert 多項式は決まる．
+滑らかな連結ファイバーの上で $b_1,b_2$ と偏極の可除度は局所定数，標準束の自明性は標準束とその逆の非零切断の存在で判定できるので，有限型の基底に制限できる．
+
+$n$ を $16$ の倍数に限っても各 $X$ で組が存在する．
+このとき $|nH|$ の相対線形系を使い，$D$ は相対有効 Cartier 因子二つの差で表示する．
+これらは可算個の有限型の旗 Hilbert スキームの局所閉部分でパラメータ付けできる．
+必要なら基底を層別し，$16LD=16$ と $D^2$ の値を固定する．
+$t(D)=0$ は構成可能である．実際，相対的な直線束の推移関数の対数微分で得る第一 Chern 類と法束完全列の境界の縮約は，コホモロジーと基底変換が成立する各層でベクトル束の射を与える．
+従って基底はこれらのパラメータ空間の構成可能な像で可算被覆される．
+複素数体の非可算性から各既約成分で一つの像が稠密開集合を含み，Noether 帰納法によって有限個で足りる．これが $m(X)$ の上界を与える．
+
+最後に補題\ref{lem:def}における法束への射の像は，ちょうど直線束が延長する変形である．
+局所的には，方程式 $f$ による巡回加群の平坦な一次変形は中山の補題により巡回であり，
+平坦性より関係式のイデアルも $f$ の持ち上げ一本で生成される．
+従って変形した台は Fitting イデアルで貼り合わさり，層はその上で可逆である．
+$H^1(S,\OO_S)=0$ および $T_S|nH|=H^0(N_{S/X})$ により
+$\dim\Ext^1_X(i_*\OO_S(D),i_*\OO_S(D))=t(D)$ となる．
+自己準同型はスカラーだけであり，Serre 双対性により所望の同値を得る．
+\end{proof}
+
+\proofstep{Betti 数との接点}
+横断的な組で $X$ も動かすと，$D$ の Hodge 条件を満たす局所変形の次元は
+\[
+             h^{2,1}(X)=(b_3(X)-2)/2
+\]
+となる．実際，Bogomolov--Tian--Todorov の定理により $X$ の局所変形空間は滑らかであり，$H^1(\OO_X)=H^2(\OO_X)=0$ により偏極は一意に延びる．
+小平消滅により完全線形系は局所的に射影束になる．
+相対的な $H^2(S,\OO_S)$ への平坦類の射影のファイバー方向微分が同型なので，陰関数定理により Hodge 軌跡は局所的に底の上のグラフとなる．
+これは局所的な変形の自由度を決めるが，$-D^2$ の大きさは制限しない．本稿では $m(X)$ の $b_3(X)$ による上界を得ていない．
+
+\begin{thebibliography}{99}
+\bibitem{BBG} I.~Bena, C.~Brodie and M.~Graña, \emph{D7 Moduli Stabilization: The Tadpole Menace}, \arx{2112.00013}.
+\bibitem{FT} S.~Feyzbakhsh and R.~P.~Thomas, \emph{An application of wall-crossing to Noether--Lefschetz loci}, with an appendix by C.~Voisin, \arx{1912.01644}.
+\bibitem{GG} D.~Gaiotto, M.~Guica, L.~Huang, A.~Simons, A.~Strominger and X.~Yin, \emph{D4-D0 Branes on the Quintic}, \arx{hep-th/0509168}.
+\bibitem{GH} D.~Gaiotto and L.~Huang, \emph{D4-branes on Complete Intersection in Toric Variety}, \arx{hep-th/0612295}.
+\bibitem{GM} T.~W.~Grimm and J.~Monnee, \emph{Finiteness Theorems and Counting Conjectures for the Flux Landscape}, \arx{2311.09295}.
+\bibitem{LLV} M.~Leal, C.~Lozano Huerta and M.~Vite, \emph{The Noether--Lefschetz locus of surfaces in $\PP^3$ formed by determinantal surfaces}, \arx{2303.09028}.
+\bibitem{JL} J.~Liu, \emph{Note on quasi-polarized canonical Calabi--Yau threefolds}, \arx{1809.00481}.
+\bibitem{Long} C.~D.~Long, \emph{The Generalized Tadpole Conjecture of Grimm and Monnee: Sharp Bounds and Counterexamples}, \href{https://hexagonmath.org/2612.02826v1}{Hexagon 2612.02826v1}.
+\bibitem{Mas} E.~Mason, \emph{Density of Noether--Lefschetz loci for surfaces in Fano and Calabi--Yau threefolds}, \href{https://doi.org/10.1007/s10231-025-01621-9}{doi:10.1007/s10231-025-01621-9}.
+\bibitem{Sar} N.~T.~Sardari, \emph{Optimal strong approximation for quadratic forms}, \arx{1510.00462}.
+\bibitem{TT} S.~Tayou and N.~Tholozan, \emph{Equidistribution of Hodge loci II}, \arx{2103.15717}.
+\bibitem{Voi} C.~Voisin, \emph{On integral Hodge classes on uniruled or Calabi--Yau threefolds}, \arx{math/0412279}.
+\end{thebibliography}
+\end{document}

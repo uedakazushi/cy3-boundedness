@@ -1,0 +1,506 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hmargin=23mm,vmargin=23mm]{geometry}
+\usepackage[unicode,pdfusetitle,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\theoremstyle{definition}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\renewcommand{\proofname}{証明}
+\newcommand{\proofstep}[1]{\par\addvspace{.35\baselineskip}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\X}{\mathcal X}
+\newcommand{\B}{\mathcal B}
+\newcommand{\D}{\mathcal D}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\sZ}{\mathcal Z}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Sp}{Sp}
+\DeclareMathOperator{\Exc}{Exc}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\renewcommand{\labelenumi}{\textup{(\arabic{enumi})}}
+\clubpenalty=6000
+\widowpenalty=6000
+\title{Calabi--Yau 三次元多様体の nef 類と変形型の射影的有界性}
+\author{}
+\date{2026年12月31日\quad v2.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+滑らかな射影的 strict Calabi--Yau 三次元多様体の各非偏極変形型は射影的に有界である。
+より詳しくは、任意の整 nef 類を、変形の経路を選んで同じ変形型の任意の多様体上の nef 類に移せる。
+途中でもこの類を nef に保てる。滑らかな射影族で一つのファイバー上 nef な線束が与えられたとき、各ファイバーでこの線束に関して負の極端半直線の本数と、それらを張る滑らかな有理曲線の次数を交点数と Picard 数で抑える。これにより nef となる軌跡が Zariski 開であることが従う。
+証明では、曲線上の族の全空間をフロップして特殊ファイバーの同型類を保ち、
+その上の一つの非負整数を減少させる。例外曲面の分類は用いない。
+応用として、変形型ごとに整係数周期写像のファイバーの大きさを一様に抑える。
+\end{abstract}
+
+\section{変形に沿って何が保たれるか}
+
+以下、三次元多様体 $X$ は複素数体上滑らか、連結、射影的で、
+\[
+ K_X\simeq\OO_X,\qquad H^1(X,\OO_X)=H^2(X,\OO_X)=0
+\]
+を満たすものとする。これを strict Calabi--Yau 三次元多様体と呼ぶ。
+単連結性は仮定しない。変形型は、同型と、この範囲で連結複素多様体上の
+固有正則沈め込みのファイバーを取り替える操作で生成される同値類とする。
+指数完全列により $\Pic(X)=H^2(X,\Z)$ である。線束は加法的に書く。
+変形の鎖に沿う平行移動には同型による同一視も含める。
+
+\begin{theorem}\label{th:trans}
+同じ変形型に属する $X,Y$ と $X$ 上の nef 線束 $D$ を与える。
+$X$ から $Y$ への変形の鎖を選んで、$c_1(D)$ を $Y$ 上の nef 線束の第一 Chern 類に移せる。
+各族に線束を持たせ、継ぎ目で対を同型にし、全ファイバーで線束を nef にできる。
+初めに big ならば全ファイバーで big でもある。
+\end{theorem}
+
+平行移動は三重積と相対接束の $c_2$ を保つ。定理を両方向に用いると
+\[
+ \mathcal S(X)=\{(D^3,c_2(X)D)\mid D\in\Pic(X)\ \text{nef}\},\qquad
+ \delta(X)=\min_{\substack{D\in\Pic(X)\ \mathrm{nef}\\D^3>0}} D^3
+\]
+は変形不変である。$\delta$ は豊富な線束の存在により定義される。
+鎖は $D$ に依存してよい。一つの平行移動が nef 錐全体を移すとは主張しない。
+
+\begin{theorem}\label{th:bd}
+strict Calabi--Yau 三次元多様体の任意の集まりについて、次の三条件は同値である。
+\begin{enumerate}
+\setlength{\itemsep}{0pt}
+\item 非偏極変形型が有限個しか現れない。
+\item $\delta$ が上に有界である。
+\item 射影的に有界である。すなわち有限型基底上の相対的な非常に豊富な線束を備えた
+有限個の射影族があり、各元はいずれかのファイバーと同型である。族に他の元が現れてもよい。
+\end{enumerate}
+\end{theorem}
+
+\newpage
+次の結果が、三乗が零の境界でも途中の nef 性を保つ鍵である。
+
+\begin{theorem}\label{th:open}
+$\X\to S$ を連結な滑らかな準射影多様体上の strict Calabi--Yau 三次元多様体の滑らかな射影族、
+全空間上の線束 $H,D$ をそれぞれ相対豊富、あるファイバー上で nef とする。交点数はファイバー上で取り、
+\[
+   N=H^3,\quad M=H^2D,\quad
+   B=M-\max\{1,\lceil (N^2D^3)^{1/3}\rceil\}
+\]
+とおく。
+\begin{enumerate}
+\item 各 $s\in S$ で、閉曲線錐 $\overline{\mathrm{NE}}(\X_s)$ の $D_s$ 負の極端半直線はどれも
+滑らかな有理曲線 $\ell$ で張られ、
+\[
+                  (H_s\ell)(-D_s\ell)\le B
+\]
+となるように選べる。特に $B\le0$ なら $D$ は全ファイバーで nef である。
+\item $\tau(s)=\min\{t\ge0\mid D_s+tH_s\text{ は nef}\}$ は Zariski 位相で上半連続である。
+その値は零および正整数 $p,q$ で $pq\le B$ を満たす $p/q$ に限られる。
+特に $D_s$ が nef となる点の集合は Zariski 開である。
+\end{enumerate}
+\end{theorem}
+
+\proofstep{先行研究との関係.}
+一般の固有族では、一点で nef な線束は可算個の真閉部分集合を除いて nef である
+\cite[命題1.4.14、注意1.4.15]{Laz}。定理\ref{th:open}では三次元の特殊ファイバーの収縮を用いて、
+負の曲線の検出に必要な Hilbert 多項式を有限個に絞る。
+基本的な仮定は一つの線束があるファイバーで nef なことであり、
+nef 錐の局所定常性や線束の半豊富性は仮定しない。
+
+Wilson \cite[\S\S1--2]{W} は有界性の議論でモジュライの一般点に帰着している。
+特殊点まで同じ次数の豊富な類を追う際には nef 錐の跳びが問題になる。
+Lutz \cite[命題4.11、定理4.15(1)]{Lu} は非常に一般の変形で nef かつ big な類を
+全空間のフロップで中心の nef 錐に移す。これは本稿の big の場合に最も近い結果である。
+Li \cite[補題4.3の証明、補題5.2]{Li0} には big な可動類を扱う交点数の降下と、
+ファイバー次元が高々一の局所解析的な双有理射に対する中心の比較がある。
+以下では任意の滑らかな代数曲線上で有理曲線の変形次元を用いて中心を比較し、
+整係数の降下により big でない境界にも同じ議論を適用する。
+Brown--Wemyss \cite[命題9.14、注意9.17]{BW} の局所例と
+\cite[13頁脚注2]{Lu2} を踏まえ、例外因子の像が滑らかな曲線であることは仮定しない。
+各段階で補助的な豊富な類を取り直す一方、降下を測る豊富な類は初めの中心に固定する。
+
+\section{一つのファイバー上でのフロップ}
+
+$T$ を滑らかな連結代数曲線、$\X\to T$ を上記の三次元多様体の滑らかな射影族とし、
+$b\in T$, $V=\X_b$ と書く。この節では $\Pic(\X)\to\Pic(V)$ が全射と仮定する。
+必要に応じて $T$ を $b$ のまわりで縮小する。
+相対標準束は各ファイバーで自明なので、基底変換と評価写像によりその順像の引き戻しである。特に $K_{\X}$ は底から来る。
+
+\begin{lemma}\label{lem:one}
+有効な $\Q$-境界 $\Delta$ に対し $(\X,\Delta)$ を klt とする。
+$g\colon\X\to\sZ$ が $T$ 上の $(K_{\X}+\Delta)$ 負の極端半直線の小収縮で、
+$T\setminus\{b\}$ 上で同型とする。そのフリップを $g^+\colon\X^+\to\sZ$ と書く。
+このとき $\X^+\to T$ は滑らかであり、誘導される双有理写像
+$V\dashrightarrow V^+=\X_b^+$ は $\sZ_b$ 上の同型に延びる。
+$V\to\sZ_b$ の例外集合は一つの素因子 $E$ である。
+収縮曲線を $\ell$ とすると、全空間での線束の狭義変換がこの同型の下で
+$N^1(V)$ に誘導する作用は
+\begin{equation}\label{eq:ref}
+ s(A)=A-2\,\frac{A\cdot\ell}{E\cdot\ell}\,E,\qquad E\cdot\ell<0
+\end{equation}
+である。
+\end{lemma}
+
+\begin{proof}
+\proofstep{中心の正規性.}
+フリップの存在は \cite[系1.4.1]{BCHM} による。両射は余次元一で同型で、
+標準因子と $b$ の引き戻しは三つの空間で底から来る。従ってこれはフロップである。$Z=\sZ_b$ とおくと、$Z,V^+$ は重複度一の素因子で、
+$(\X,V)$, $(\sZ,Z)$, $(\X^+,V^+)$ はクレパントである。
+左の対が plt なので他の二つも plt であり、境界は正規である
+\cite[命題5.51]{KM}。全空間は klt で Cohen--Macaulay だから、これらの
+Cartier ファイバーには埋め込まれた成分もない。正規 Cartier 因子の余次元一の各点で周囲も正則なので、随伴の補正項は零である。従って
+$V\xrightarrow{p} Z \xleftarrow{p^+} V^+$
+は正規多様体間のクレパントな双有理射である。両方とも非自明である。
+実際、$g^+$ が同型なら $\sZ$ は $\Q$-factorial となり、
+$g$ に関して豊富な因子が有理係数で $\sZ$ からの引き戻しとなってしまう。
+両射の例外集合は中心にしかない。
+
+\proofstep{例外曲面.}
+$\Pic(\X)\to\Pic(V)$ の全射性から、$p$ の収縮曲線は $V$ 上でも数値的に比例する。
+錐定理により $g$ が収縮する有理曲線がある。その正規化写像 $u\colon\mathbb P^1\to\X$ について、写像の接空間と障害空間の次元差から
+$\dim_u\Hom(\mathbb P^1,\X)\ge\chi(\mathbb P^1,u^*T_{\X})=4$ を得る。
+近傍の写像も $\sZ$ の豊富な線束の引き戻しに関して次数零なので収縮される。
+像を固定すれば次数の定常性から正規化の自己同型しか動かず、その次元は三である。
+従って $\Exc(p)$ は曲面 $E$ を含む。負性補題と $\rho(V/Z)=1$ により $E\cdot\ell<0$
+であり、全収縮曲線が $E$ に含まれる。よって $\Exc(p)=E$ である。
+
+\proofstep{中心の同型.}
+$Z$ は $\Q$-factorialである。実際、$Z$ の任意の Weil 因子の狭義変換に
+$E$ の有理数倍を足せば $p$ に関し数値的に自明となる。その正の整数倍は $Z$ に降りるので、もとの Weil 因子は $\Q$-Cartier である。
+ここで用いた降下は、$K_V\sim 0$ かつ $p$ が双有理なので相対基底点自由定理を適用し、
+得られた射が $p$ の連結ファイバーを点に送ることから従う。
+従って $p^+$ は小射ではあり得ない。さもないと $p^+$ に関して豊富な因子が
+$\Q$-因子として $Z$ からの引き戻しとなる。
+一方、$Z$ 上のクレパントな例外付値は $E$ だけである。
+実際、$V$ 上で中心の余次元が二以上の付値は $V$ が滑らかなので正の discrepancy を持つ。
+よって $p^+$ も同じ付値だけを取り出し、$V\dashrightarrow V^+$ は余次元一で同型である。
+
+$V^+$ の非常に豊富な因子の狭義変換 $A$ は可動である。
+$E$ は収縮曲線で覆われるから $A\cdot\ell\ge0$ であり、$A$ は $p$-nef である。
+相対基底点自由定理より $A$ は $p$-semiample である。余次元一で同型なので
+両側の相対切断環は一致し、相対 $\operatorname{Proj}$ を取ると $V\to V^+$ は射となる。
+一曲線でも潰せば $\rho(V/Z)=1$ より $E$ を潰すから、この射は同型である。
+$\X^+$ は滑らかな曲線 $T$ 上で平坦であり、中心も滑らかとなったので、族は滑らかである。
+
+\proofstep{反射.}
+両側の中心をこの同型で同一視する。全空間で狭義変換した線束の中心での類は、
+小円板内で一度 $b$ の外に出て、そこで両族を同一視して戻る平行移動で与えられる。
+従ってこの操作は延長の選択に依存せず、捩れを含めて $H^2(V,\Z)$ の自己同型を与える。
+特に変換後の全空間からの Picard 群の制限も全射である。
+$V\setminus E$ 上では線束は変わらず、$s(A)-A$ は $E$ の倍数である。
+$A\cdot\ell=0$ なら全空間への延長は $g$ に関して数値的に自明であり、
+上と同じ降下により $s(A)=A$ が数値的に成立する。
+フリップを定める随伴因子の次数は負から正に変わるため、超平面 $\ell^\perp$ の
+両側は交換される。従って$N^1(V)_{\Z}\simeq H^2(V,\Z)/\mathrm{tors}$ 上の行列式は $-1$ であり、
+$E\notin\ell^\perp$ より $s(E)=-E$ となる。これが \eqref{eq:ref} を与える。
+\end{proof}
+
+特に $s(E)=-E$ と平行移動による三重積と $c_2$ の保存から $E^3=c_2(V)E=0$ となる。
+ここでフロップしたのは四次元の全空間である。三次元多様体自体をフロップすると一般に三重積は変わる。
+
+\begin{proposition}\label{prop:desc}
+$\D\in\Pic(\X)$ が幾何学的一般ファイバーで nef なら、
+$b$ 上に限って有限回の全空間のフロップを行い、中心の同型類を変えずに
+$\D$ の狭義変換を中心上でも nef にできる。
+\end{proposition}
+\begin{proof}
+$V$ の豊富な整因子 $H$ を一つ固定する。
+各段階で中心を $V$ と同一視し、現在の線束とその制限を $\D,D$ と書く。
+$H$ はその都度全空間に延び、縮小すれば相対的に豊富である。
+従って一般ファイバーで計算することにより
+\[
+                         H^2D\in\Z_{\ge0}.
+\]
+$D$ が nef でなければ、現在の族の相対豊富な線束 $\B$ に対し、
+$m\gg0$ で $m\D+\B$ は一般ファイバーで豊富、中心では nef でない。
+$b$ の外で相対豊富となるよう縮小する。一般ファイバーで十分大きい倍数の
+有効因子を取り、その閉包を $G$ とする。すると $G\sim_{\Q,T} k(m\D+\B)$
+となる正整数 $k$ がある。実際、差に現れる垂直因子は底から来る。
+
+小さい有理数 $\epsilon>0$ に対し $(\X,\epsilon G)$ は klt である。
+相対錐・収縮定理 \cite[定理3.7]{KM} により負の極端半直線を一つ収縮する。
+収縮曲線は全て $V$ に含まれ、$G$ との交点が負なので水平因子 $G$ にも含まれる。
+従って例外集合の次元は高々二で収縮は小さく、補題\ref{lem:one} が使える。
+$(mD+\B|_V)\cdot\ell<0$ より $D\cdot\ell<0$ である。$E\cdot\ell<0$ と合わせて
+\[
+                 H^2s(D)=H^2D-2\frac{D\cdot\ell}{E\cdot\ell}\,H^2E<H^2D.
+\]
+一般ファイバーは不変である。従ってこの手続きは有限回で止まる。
+\end{proof}
+
+\begin{lemma}\label{lem:allrays}
+命題\ref{prop:desc}の仮定の下で $D=\D|_V$ とする。
+$\overline{\mathrm{NE}}(V)$ の任意の $D$ 負の極端半直線 $R$ を指定すると、
+補題\ref{lem:one}の収縮で、中心上でちょうど $R$ を収縮するものが存在する。
+\end{lemma}
+\begin{proof}
+命題\ref{prop:desc}と同様に、$\mathcal A=m\D+\B$ が $R$ に負で $b$ の外で相対豊富になるようにし、
+水平有効因子 $G\sim_{\Q,T}k\mathcal A$ をとる。
+$V$ は $G$ の成分でないから $G|_V$ は有効である。
+小さい正の有理数 $\epsilon$ に対して $(V,\epsilon G|_V)$ は klt で、
+その随伴因子は $R$ に負である。従って錐・収縮定理により $V$ 上の半豊富な整因子 $L$ で
+閉曲線錐上の零集合がちょうど $R$ であるものをとれる。
+
+$L$ を全空間の線束 $\mathcal L$ に延ばす。
+小さい有理数 $\delta>0$ に対し $L-\delta\mathcal A|_V$ は豊富である。
+実際、閉曲線錐の $\B$ 次数一のコンパクトな切片で、
+$L$ が零となる点の近傍では $-\mathcal A$ が正であり、残りでは $L$ に正の下界がある。
+従って縮小後、$\mathcal L-\delta\mathcal A$ は相対豊富となる。
+$\mathcal L$ は $b$ の外で相対豊富で、全体で相対 nef である。
+
+相対閉曲線錐上での $\mathcal L$ の零面も $R$ だけである。
+実際、$V$ の曲線の数値空間は制限の全射性により相対数値空間に単射で写る。
+$\mathcal L-\delta\mathcal A$ の次数を一に規格化した相対錐の切片は、
+$V$ の錐の切片と、他のファイバーの規格化した曲線類の閉包との凸包である。
+両者はコンパクトであり、後者では $\mathcal L$ の次数が一以上である。
+よって $R$ は全空間の相対極端半直線である。
+$\epsilon$ を小さくすれば $(\X,\epsilon G)$ も klt であり、
+この対に関して $R$ を収縮できる。例外集合は $V\cap\operatorname{Supp}G$ に含まれるので収縮は小さい。
+\end{proof}
+
+\begin{proposition}\label{prop:degree}
+補題\ref{lem:allrays}の下で、$H$ を $V$ 上の任意の豊富な線束とする。
+$R$ は定理\ref{th:open}(1)の評価を満たす滑らかな有理曲線で張られる。
+\end{proposition}
+\begin{proof}
+指定した収縮に補題\ref{lem:one}を用いる。$p$ の例外曲面 $E$ は $E^3=0$ なので点には潰れない。
+実際、$-E$ は $p$ に関し豊富であり、点に潰れればその $E$ 上の制限が豊富となる。
+被約な像 $C=p(E)$ への射の一般ファイバーを $F$ とする。
+$E$ は整で標数零なので、関数体上のファイバーは幾何学的被約である。従って一般の閉点上で $F$ は被約である。
+$p$ のファイバーは連結で $E$ と交わるものはその中に含まれるから、$F$ は連結である。
+$C$ の滑らかな点の上で $F$ は $E$ の Cartier 因子で、法束は自明である。
+随伴公式により $\omega_F\simeq\OO_F(E)$ となり、
+\[
+                    2p_a(F)-2=E\cdot F<0 .
+\]
+従って $p_a(F)=0$ で $E\cdot F=-2$ である。
+各既約成分 $\ell$ への制限で $H^1(\OO_F)\to H^1(\OO_\ell)$ は全射なので、
+$\ell$ は滑らかな有理曲線である。ここで特殊なファイバーや $C$ の特異点の構造は用いていない。
+
+$F$ の各成分は $R$ 上にあるため、反射は $s(A)=A+(AF)E$ と書ける。
+$s(H)^2s(E)=H^2E$ と $s(E)=-E$ を展開すると
+\[
+              H^2E=(HF)(-HE^2),\qquad 1\le HF\le H^2E
+\]
+となる。実際 $-HE^2$ は正整数である。
+一方、反射後の族で改めて $H$ を相対豊富に延ばすと、
+$H^2s(D)$ はその幾何学的一般ファイバー上で豊富な整類の平方と nef な整類の積となる。
+この nef 類は数値的に非自明である。さもなければ $H^2s(D)=Hs(D)^2=0$ となり、
+$V$ 上の Hodge 指数定理から $s(D)\equiv0$、従って $D\equiv0$ となる。
+同じ指数定理でこの積は正であり、Khovanskii--Teissier の不等式 \cite[定理1.6.1]{Laz} で下から抑えられるので
+\[
+           H^2s(D)\ge \max\{1,\lceil ((H^3)^2D^3)^{1/3}\rceil\}.
+\]
+以上から各成分について、$B$ を定理\ref{th:open}と同じ交点数の式で定めると
+\[
+  (H\ell)(-D\ell)\le(HF)(-DF)\le H^2E(-DF)
+                 = H^2D-H^2s(D)\le B .
+\]
+\end{proof}
+
+\begin{corollary}\label{cor:raycount}
+命題\ref{prop:degree}の状況で $B>0$ とする。
+$D$ 負の極端半直線の本数は
+\[
+              \left(1+\sqrt{2(1+B^2/N)}\right)^{\rho(V)-1}
+\]
+以下である。
+\end{corollary}
+\begin{proof}
+$\lambda_A=-AF/2$ とすると $A-\lambda_A E$ は反射で固定されるので
+$E(A-\lambda_A E)(H-\lambda_H E)=0$ である。
+$\lambda_H=H^2E/(2HE^2)$ と $HE^2\ne0$ より、この式で $\lambda_A$ が全ての $A$ について定まる。
+従って異なる半直線の例外曲面 $E_i$ は相異なる。
+$x_i=H^2E_i$ とすると命題の証明から $1\le x_i\le B$ である。
+$H^2$ に直交する空間の内積 $\langle A,A'\rangle=-HAA'$ で
+$v_i=E_i-(x_i/N)H$ を考えると
+\[
+ \|v_i\|^2=x_i^2/N-HE_i^2\ge x_i^2/N+1,\qquad
+ \langle v_i,v_j\rangle\le x_i x_j/N\quad(i\ne j)
+\]
+となる。後者は $HE_iE_j\ge0$ による。
+従って単位ベクトル $v_i/\|v_i\|$ の相互距離は $\sqrt{2N/(B^2+N)}$ 以上である。
+これらの点を中心とするこの下界の半分の半径の開球は互いに交わらない。
+それらを含む原点中心の半径が一だけ大きい球と体積を比べればよい。
+\end{proof}
+
+\section{変形の鎖と有界性}
+
+\begin{lemma}\label{lem:alg}
+変形型の定義では滑らかな連結代数曲線上の滑らかな射影族だけを使えば十分である。
+そのような族では、滑らかな連結曲線からの有限全射による
+基底変換を行い、全空間から各ファイバーへの Picard 群の制限を全射にできる。
+\end{lemma}
+\begin{proof}
+解析族 $\pi$ の基底を小球に縮める。底は可縮かつ Stein なので、指数完全列と $R^1\pi_*\OO=R^2\pi_*\OO=0$ により
+一点の豊富な線束は延びる。高冪で相対射影埋め込みを取り、Hilbert スキームへの
+正則な分類写像を得る。滑らかで連結かつ上記の消滅を満たす開集合で
+$h^0(K),h^0(-K)\ge1$ を課すと閉条件になり、二切断の積を考えれば
+これは $K\simeq\OO$ と同値である。この局所閉集合の同じ連結成分内の二点は
+既約代数曲線の鎖で結べる。実際、各既約成分の射影閉包で指定点を通る一般超曲面切断を繰り返し、元の開集合に制限すればよい。各曲線を正規化し、元の底で道を有限個の小球に分ければよい。
+
+次に曲線上の族の一点 $a$ で $\Pic(\X_a)$ の有限個の生成元を取る。
+それぞれに相対豊富な線束の高冪を加え、Bertini の定理で滑らかな因子 $B_i$ で表す。
+$H^1(B_i,N_{B_i/\X_a})=0$ は因子の完全列、Kodaira 消滅と $H^2(\OO_{\X_a})=0$
+から従う。従って対応する相対 Hilbert スキームの底上の積はその点で底上滑らかである。
+この点を通る多重切断を取り、その閉包を正規化すれば曲線の有限全射を得る。
+実際、滑らかな点で底を支配する曲線を切り出せ、相対 Hilbert スキームは底上固有である。
+一般点の因子を基底変換後の滑らかな全空間で閉じると Cartier 因子になり、
+指定点の近傍では元の相対 Cartier 因子に一致する。捻りを戻せば生成元が延びる。
+各ファイバーの Picard 群は整係数の第二コホモロジーに等しいので、局所系により
+全ての点でこれらが生成する。
+\end{proof}
+
+\begin{proof}[定理\ref{th:open}の証明]
+$D_a$ が nef となる一点 $a\in S$ を固定する。$D_b$ が nef でない任意の $b$ と $a$ を通る
+既約代数曲線をとる。これは $S$ が既約準射影的なので補題\ref{lem:alg}の証明と同様にできる。
+正規化し、さらに同補題の有限基底変換を行う。各正整数 $m$ について $mD+H$ は $a$ の上で豊富であるから、
+幾何学的一般ファイバーでも豊富となる。従ってそこで $D$ は nef である。
+命題\ref{prop:degree}により (1) の積の評価が得られる。
+系\ref{cor:raycount}の本数の評価も各ファイバーでそのまま成立する。
+
+閉曲線錐を $H_b$ の次数一で切ったコンパクト集合上で $-D_b$ の最大値をとる。
+それが正のとき、最大値は $\tau(b)$ に等しく、一つの極端点で実現される。
+従って (1) で $p=-D_b\ell,\ q=H_b\ell$ とすれば $\tau(b)=p/q$ である。
+特に $B\le0$ ならどのファイバーでも $D$ は nef である。
+
+固定した $c>0$ に対し $\tau(b)\ge c$ は、上記の有限個の $(p,q)$ のうち $p/q\ge c$ のものに対して、
+$H_b$ 次数 $q$、$D_b$ 次数 $-p$、Euler 標数一の一次元閉部分スキームが
+$\X_b$ に存在することと同値である。順方向は滑らかな有理曲線を使う。
+逆方向は一次元基本サイクルに $D_b+\tau(b)H_b$ を交わらせればよい。
+必要なら基底を開集合で覆い、相対非常豊富な $kH$ を用いると、これらの部分スキームは Hilbert 多項式 $kqm+1$ の
+相対 Hilbert スキームでパラメータ付けられる。
+$D$ 次数は構造層を $D$ で捻る前後の Euler 標数の差なので各連結成分で一定である。
+従って $\{b\mid\tau(b)\ge c\}$ は各開集合上で有限個の固有射の像の和であり閉である。
+値が有限個なので零点集合は開である。
+\end{proof}
+
+\begin{proof}[定理\ref{th:trans}の証明]
+補題\ref{lem:alg} により曲線上の一族の二点 $a,b$ を扱えばよい。
+基底変換後、$a$ で与えた nef 線束を $\D$ に延ばす。
+定理\ref{th:open}により、$\D$ は $a$ を含む Zariski 開集合で各ファイバー上 nef である。
+同定理の証明の冒頭と同様に幾何学的一般ファイバーでも nef である。
+命題\ref{prop:desc} を $b$ で用いると、最後の族で $b$ のファイバーは元のものと同型で、
+$\D$ の狭義変換はそこで nef である。
+再び定理\ref{th:open}により、$b$ を含む Zariski 開集合でこの nef 性が保たれる。
+二つの開集合は連結で、共通の $b$ 以外の点を持つ。そこで線束まで一致するので二つの族が対としてつながる。
+三乗はこの鎖で一定であり、初めに big なら全ファイバーで nef かつ big である。
+\end{proof}
+
+\begin{proof}[定理\ref{th:bd}の証明]
+$(1)\Rightarrow(2)$ は定理\ref{th:trans} による。nef 線束の三乗が正であることは
+big であることと同値なので、$(2)\Rightarrow(3)$ は Martinelli--Schreieder--Tasin
+\cite[系10]{MST} を次元三で用いればよい。同系の仮定である klt 性と $K\equiv0$ は自動的に満たされる。
+同じ結論は Birkar \cite[系1.6]{Bi} で境界を零とし $\operatorname{vol}(D)=D^3$ を用いても得られる。
+$(3)\Rightarrow(1)$ には、各基底を平坦な族が得られるよう有限層別し、
+補題\ref{lem:alg} と同じ条件で対象のファイバーを取り出す。
+さらに滑らかな連結層に分ければ、各層は高々一つの変形型を与える。
+\end{proof}
+
+\section{周期と三次形式への応用}
+
+\proofstep{周期.}
+$P(X)$ を $H^3(X,\Z)/\mathrm{tors}$ のカップ積を備えた整偏極 Hodge 構造の同型類とする。
+$H^1(X,\Q)=0$ なので三次コホモロジーは全て原始的であり、偏極は豊富な類の選択によらない。
+Szendrői \cite[定理4.2、系4.3--4.4]{Sz} は、豊富な線束の次数を抑えたときの
+周期の有限性を証明し、変形のどこにも楕円準線織面が現れない場合にこれを非偏極の問題に適用した。
+
+\begin{corollary}\label{cor:per}
+一つの非偏極変形型 $\mathcal T$ に対し整数 $N_{\mathcal T}$ が存在して、任意の $P$ について
+\[
+ \#\bigl(\{X\in\mathcal T\mid P(X)=P\}/{\cong}\bigr)\ \le N_{\mathcal T}
+\]
+となる。同じ上界は、$\mathcal T$ に属して一つの双有理同値類に入る多様体の同型類の個数にも使える。
+\end{corollary}
+
+\begin{proof}
+定理\ref{th:bd} により、有限個の滑らかな連結代数多様体 $S_i$ 上の滑らかな射影族で
+$\mathcal T$ を尽くせる。実際、定理の証明で得た連結層のうち $\mathcal T$ に出会うものを残せばよい。
+三次の格子はユニモジュラーな交代格子だから、全ての族で同じ整シンプレクティック群を使える。
+各 $S_i$ からこの群による周期領域の商への
+周期写像は、Bakker--Brunebarbe--Tsimerman \cite[定理1.1]{BBT} により
+有限型代数写像 $f_i\colon S_i\to W_i$ と閉解析埋め込みの合成に分解する。
+従って周期のファイバーは $f_i$ のファイバーである。
+その既約成分数は \cite[Tag 055A]{Stacks} と Noether 帰納法により一様有界である。
+
+各ファイバーの連結成分上で多様体の同型類は一定である。実際、局所的に標識を取ると、
+周期は離散的な群軌道に入るので局所定数である。体積形式との縮約
+$H^1(T_X)\simeq H^1(\Omega_X^2)$ が周期写像の微分の一成分であるから、
+局所 Torelli により倉西空間への分類写像も局所定数である。
+各 $i$ の上界を足せばよい。
+
+最後に、双有理な $X,Y$ は余次元一で同型である
+（共通解消上で両側の体積形式の零因子が一致する）。
+グラフ閉包とその転置の合成は両方向とも対角類になる。
+実際、$U\subset X$ と $U'\subset Y$ を補集合の次元が高々一の同型開集合とする。
+$X$ 側の合成は、どちらか一方の成分が $U$ に入れば対角対応に一致する。
+従って差は Chow 群の局所化列により $(X\setminus U)^2$ 上の三次元サイクルから来るが、
+そのようなサイクルは零である。$Y$ 側も同様である。従って両者は互いに逆かつ随伴な整係数対応であり、
+$P(X)=P(Y)$ となる。関連する有理係数の比較は \cite[系4.12、注意4.13]{K} を参照。
+\end{proof}
+
+\proofstep{三次形式.}
+$\Lambda=H^2(X,\Z)/\mathrm{tors}$、$F(x)=\int_X x^3$、
+$c(x)=\int_X c_2(X)x$ と置く。次の応用だけは Li の有界性に関するプレプリントの
+主定理を入力とする。
+
+\begin{corollary}[Li の有限性定理を仮定した帰結]\label{cor:li}
+単連結かつ $\operatorname{rk}\Lambda\ge3$ とする。
+$F$ が $\C$ 上可約なら、\cite[定理1.2、9.1]{Li1} の下で、
+$(\Lambda,F,c)$ の同型類を固定したものは標識を忘れて射影的に有界である。
+階数が四以上で $F=\ell Q$、$\ell$ が一次式、$Q|_{\ker\ell}$ が非退化なら $c$ の固定を省ける。
+\end{corollary}
+\begin{proof}
+引用した定理により、各々のデータの下で非偏極変形型は有限個である。
+同論文の定義1.1は本稿の変形型と一致するので定理\ref{th:bd} を適用する。
+\end{proof}
+
+幾何学的既約の場合には \cite[定理1.1]{Li2} が射影的有界性を直接主張する。
+従って両プレプリントの結論を用いれば、単連結で $b_2\ge3$ の向き付き微分同相型を
+固定した場合も射影的に有界となる。実際 $p_1(TX_{\mathbb R})=-2c_2(X)$ である。
+ここで得た有界性は、特定の標識や豊富な線束が全変形で保たれることを要求しない。
+また、$F,c$ から埋め込み次数の上界を計算する問題は残る。
+
+\newpage
+\begingroup
+\small
+\begin{thebibliography}{BCHM}
+\raggedright
+\setlength{\itemsep}{.5\baselineskip}
+\bibitem[BBT]{BBT} B.~Bakker, Y.~Brunebarbe and J.~Tsimerman,
+\emph{O-minimal GAGA and a conjecture of Griffiths}, \arx{1811.12230v3}.
+\bibitem[Bi]{Bi} C.~Birkar, \emph{Geometry of polarised varieties},
+Publ. Math. Inst. Hautes \'Etudes Sci. \textbf{137} (2023), 47--105, \arx{2006.11238v2}.
+\bibitem[BCHM]{BCHM} C.~Birkar, P.~Cascini, C.~D.~Hacon and J.~McKernan,
+\emph{Existence of minimal models for varieties of log general type}, \arx{math/0610203v2}.
+\bibitem[BW]{BW} G.~Brown and M.~Wemyss, \emph{The classification of smooth 3-fold flops}, \arx{2610.31073v1}.
+\bibitem[K]{K} J.~Koll\'ar, \emph{Flops}, Nagoya Math. J. \textbf{113} (1989), 15--36.
+\bibitem[KM]{KM} J.~Koll\'ar and S.~Mori, \emph{Birational geometry of algebraic varieties},
+Cambridge Tracts in Mathematics \textbf{134}, Cambridge University Press, 1998.
+\bibitem[Laz]{Laz} R.~Lazarsfeld, \emph{Positivity in Algebraic Geometry I},
+Ergebnisse der Mathematik und ihrer Grenzgebiete (3) \textbf{48}, Springer, 2004,
+\href{https://www.math.stonybrook.edu/~roblaz/Reprints/Laz.PAG.Chapt1.pdf}{第1章}.
+\bibitem[Li0]{Li0} M.-L.~Li, \emph{Smooth limits of compact K\"ahler manifolds with vanishing first Chern class, II},
+\arx{2611.35598v1}.
+\bibitem[Li1]{Li1} M.-L.~Li, \emph{Boundedness of Calabi--Yau threefolds I: Reducible cup cubic cases},
+\arx{2612.42527v1}.
+\bibitem[Li2]{Li2} M.-L.~Li, \emph{Boundedness of Calabi--Yau threefolds II: Geometrically irreducible cup cubics},
+\arx{2612.44207v1}.
+\bibitem[Lu1]{Lu} W.~Lutz, \emph{The Morrison cone conjecture under deformation}, \arx{2410.05949v3}.
+\bibitem[Lu2]{Lu2} W.~Lutz, \emph{Reflection groups on smooth projective threefolds}, \arx{2610.32450v1}.
+\bibitem[MST]{MST} D.~Martinelli, S.~Schreieder and L.~Tasin,
+\emph{On the number and boundedness of log minimal models of general type}, \arx{1610.08932v5}.
+\bibitem[SP]{Stacks} The Stacks Project Authors, \emph{The Stacks Project},
+\href{https://stacks.math.columbia.edu/tag/055A}{Tag 055A} (2026年12月31日閲覧).
+\bibitem[Sz]{Sz} B.~Szendr\H{o}i, \emph{Some finiteness results for Calabi--Yau threefolds},
+J. London Math. Soc. (2) \textbf{60} (1999), 689--699, \arx{alg-geom/9708011v3}.
+\bibitem[W]{W} P.~M.~H.~Wilson, \emph{Boundedness questions for Calabi--Yau threefolds},
+J. Algebraic Geom. \textbf{30} (2021), 631--684, \arx{1706.01268v8}.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,0 +1,184 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hmargin=23mm,vmargin=23mm]{geometry}
+\usepackage[unicode,pdfusetitle,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\theoremstyle{definition}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\renewcommand{\proofname}{証明}
+\newcommand{\proofstep}[1]{\par\addvspace{.35\baselineskip}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\II}{\mathcal I}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Om}{\Omega_X^1}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\DeclareMathOperator{\mult}{mult}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\Pic}{Pic}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\renewcommand{\labelenumi}{\textup{(\arabic{enumi})}}
+\clubpenalty=6000
+\widowpenalty=6000
+\newcommand{\C}{\mathbb C}
+\newcommand{\GL}{\operatorname{GL}}
+\title{Picard 数一の Calabi--Yau 三次元多様体の\\原始偏極と普遍被覆の整三次形式}
+\author{}
+\date{2026年12月31日\quad v1.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+普遍被覆の整三次形式から，Picard 数一の Calabi--Yau 三次元多様体の原始偏極の次数と基本群の位数の共通の倍数を計算する．
+被覆変換群の作用，第二 Chern 類，豊富錐の指定は不要である．
+証明には三次形式の対数微分の分母に関する整除性と，二つの因子を持つ積上の降下を用いる．
+応用として，有限エタール被覆の一つがファイブレーションを持つ場合の有界性を得る．
+\end{abstract}
+
+\section{主張}
+複素数体上の滑らかな連結射影三次元多様体 $X$ で
+\[
+ K_X\simeq\OO_X,\quad H^1(X,\OO_X)=H^2(X,\OO_X)=0,\qquad \rho(X)=1
+\]
+を満たすものを扱う．$H$ を $\Pic X$ の捩れを除いた群の正の生成元を表す豊富線束，$d=H^3$ とする．
+Oguiso--Sakurai \cite[系0.2]{OS} により $q=|\pi_1(X)|$ は有限である．従って普遍被覆 $p:Y\to X$ は射影的な有限エタール被覆である．単連結性と Serre 双対性より $H^1(Y,\OO_Y)=H^2(Y,\OO_Y)=0$，
+指数完全列と普遍係数定理より $\Lambda=H^2(Y,\Z)=\Pic Y$ は自由である．
+$\Lambda$ 上の対称三重積を $T$，$F(v)=T(v,v,v)$，$r=\rk\Lambda$ とする．
+$F$ の指定には整格子を含め，スカラー倍は同一視しない．
+
+\begin{theorem}\label{thm:cover}
+整三次形式 $F$ から有限回の有理線型代数で正整数 $B_F$ が計算でき，
+\[
+                  d\mid B_F^2,\qquad q\mid B_F^2
+\]
+が成り立つ．さらに $F$ の係数の絶対値をある整基底で $L$ 以下とすれば，
+$d,q$ は $r$ のみに依存する定数 $C_r,e_r$ で $C_r(1+L)^{e_r}$ 以下となる．
+\end{theorem}
+
+\begin{corollary}\label{cor:bounded}
+このような $X$ の集まりに対して次は同値である．
+\begin{enumerate}
+\item $d$ が有界である．
+\item $X$ が射影的に有界である．
+\item $Y$ の整三次形式の同型類が有限個である．
+\end{enumerate}
+特に $Y$ のある滑らかな射影的変形が，正規射影曲線または曲面への連結ファイバーを持つ全射を許すもの全体は射影的に有界である．ここで変形は滑らかな連結基底上の滑らかな射影的 Calabi--Yau 族の鎖による．
+\end{corollary}
+
+\proofstep{既知の結果との関係}
+三次形式と第二 Chern 類を固定する Wilson \cite{W} の問題に関し，Mu-Lin Li \cite{Li1,Li2} は単連結で第二 Betti 数が三以上の場合を扱う．
+ここでは $Y$ が階数一の商を持つことを使い，第二 Chern 類を与えずに商の偏極を評価する．
+単連結かつ階数一なら $F$ の値に既に $d$ が含まれる．従ってこの場合の Betti 数からの有界性は残る．
+Braun \cite[\S4]{Br} は完全交差の自由商の分類で射影表現と同変指数を用いた．
+以下では任意の $Y$ について降下障害の位数と被覆次数を整除関係で結ぶ．
+五次三次元多様体の例は Braun ほか \cite[\S6.1]{BKOS} の既知の自由商を用いる．
+ファイブレーションへの応用では Engel--Filipazzi--Greer--Mauri--Svaldi \cite[系1.2，8.3]{EF} を入力とする．
+
+\section{降下指数と被覆次数}
+$G$ を被覆変換群とする．移送写像より $(\Lambda_{\Q})^G=\Q\,p^*H$ であり，
+$\Lambda^G=\Z A$，$p^*H=kA$ と書く．$k>0$ とし，$A$ は豊富で $\Lambda$ で原始的である．
+\[
+ a=A^3,\qquad g=\gcd\bigl(a,\chi(Y,A)\bigr)
+\]
+とおく．
+\begin{proposition}\label{prop:descent}
+次の整除関係と等式が成り立つ．
+\[
+ k^2\mid q,\qquad q\mid g^2,\qquad qd=k^3a,\qquad d\mid ag .
+\]
+従って $q,d$ はともに $a^2$ を割る．
+\end{proposition}
+\begin{proof}
+各 $\sigma\in G$ に対して $A$ への作用の持ち上げを一つずつ選ぶ．積とのずれはスカラーなので，二次コサイクル $\beta$ が得られる．
+$nA$ の線型化は $[\beta]^n=1$ と同値であり，自由作用に対する降下によりこれは $nA\in p^*\Pic X$ と同値である．
+捩れは $Y$ 上で零になるので，$[\beta]$ の位数は $k$ である．
+捻れ群環 $\C^\beta[G]$ の各単純加群の次元 $j$ は $k$ の倍数である．実際，作用行列の行列式をとると $\beta^j$ は余境界になる．
+射影表現でも射影作用素の共役平均で不変補空間をとれるので，この群環は半単純である．単純加群の次元の平方和が $q$ に等しいことから第一の整除性を得る．
+
+$Y\times Y$ 上で $nA\boxtimes(-nA)$ は二つのずれが相殺するため $G$ の対角作用に関して線型化できる．対角作用は自由なので，商への降下と有限エタール射についての Riemann--Roch から
+\[
+ q\mid \chi(Y,nA)\chi(Y,-nA)=-\chi(Y,nA)^2.
+\]
+最後の等号は Serre 双対性による．$n=1,2$ をとり，Riemann--Roch の等式
+$\chi(Y,2A)-2\chi(Y,A)=a$ を使うと $q\mid g^2$ となる．
+残る等式は交点数の引き戻しである．$k^2\mid q\mid g^2$ より $k\mid g$ であるから，
+$ag/d=(q/k^2)(g/k)$ は整数である．
+\end{proof}
+
+\proofstep{等号を与える五次三次元多様体}
+Fermat 五次 $Y\subset\PP^4$ に，添字 $i\in\Z/5$ の巡回置換と $x_i\mapsto\zeta^i x_i$（$\zeta$ は原始五乗根）を作用させる．射影空間での群は $(\Z/5)^2$ である．
+対角型の非自明元の固定点は座標点で，巡回置換を含む元の固有ベクトルでは全座標の五乗が等しく非零である．よって作用は自由である．
+両生成元の行列式は一で方程式も不変なので，剰余形式は商に降りる．Lefschetz 定理より $Y$ は単連結で $\Pic Y=\Z\OO_Y(1)$ である．
+二つの持ち上げの交換子は原始五乗根であり，五乗線束では関係式を全て満たす．従って $k=5$，
+$a=g=5,\ q=d=25$ となり，二つの上界 $a^2$ は同時に達成される．
+
+\section{対数微分の分母}
+整基底 $e_i$ で $B_i(x)=T(x,x,e_i)=\frac13\partial_i F(x)$ とおく．
+$F=\sum_i x_i B_i$ である．ここでは $F$ は零でない任意の整対称三重積の三次形式でよく，射影三次超曲面に滑らかさや既約性を仮定しない．
+\begin{lemma}\label{lem:log}
+ある $N\ge3$，正整数 $c$ と次数 $N-3$ の整係数斉次多項式 $R_\nu$ が存在して
+\begin{equation}\label{eq:cert}
+       c F^{N-1}=\sum_{|\nu|=N}R_\nu B^\nu
+\end{equation}
+となる．従って $u\in\Z^r$，$F(u)\ne0$ に対して
+$M B_i(u)/F(u)$ が全て整数ならば $F(u)\mid cM^N$ である．
+\end{lemma}
+\begin{proof}
+$F\ne0$ 上の写像 $x\mapsto(B_i(x)/F(x))_i$ のグラフのアフィン閉包 $W$ を考え，後半の座標を $z_i$ と書く．$W$ 上に $F=0$ の複素点があれば，その点を通り一般点がグラフに入る整代数曲線をとれる．例えば指定点を通る一般超平面で次元一まで切れば，境界との交わりはその点の近くで零次元である．曲線を正規化してこの点の上で局所パラメータをとる．すると
+\[
+                    dF/F=3\sum_i z_i\,dx_i
+\]
+の左辺は正の留数をもつが，右辺は正則であり矛盾する．
+従って $F$ は $W$ の座標環の単元で，$1/F$ を $x,z$ の多項式で表せる．係数は有理数でよい．実際，有限個の単項式を選んだ後，分母を払えば係数について有理線型方程式を解く問題となる．
+$x$ に重み一，$z$ に重み負一をつけ，重み $-3$ の部分だけを残す．$\sum_i x_i z_i=1$ を掛けて全項の $z$ 次数を最大値 $N$ に合わせ，$z_i=B_i/F$ を代入すれば \eqref{eq:cert} を得る．最後の主張は両辺を $F^N$ で割ることによる．
+\end{proof}
+
+\begin{proof}[定理\ref{thm:cover}の証明]
+$G$ の $\Lambda$ 上の像を $K$ とし，$m=|K|$ とする．各 $e_i$ に対して $\sum_{\sigma\in K}\sigma e_i=b_i A$，$b_i\in\Z$ と書ける．$A$ の不変性より
+\[
+               m B_i(A)= b_i a .
+\]
+$K$ の法三での還元は単射である．実際，核の非自明な素数位数 $\ell$ の元を $1+3^t P$，$t\ge1$，$P\not\equiv0\bmod3$ と書くと，$\ell$ 乗から一を引いたものの三進位数は二項展開により $t$（$\ell\ne3$）または $t+1$（$\ell=3$）である．
+従って $m$ は $M_r=|\GL_r(\mathbb F_3)|$ を割る．補題\ref{lem:log}より
+\[
+             a\mid B_F:=c M_r^N.
+\]
+命題\ref{prop:descent}を適用する．計算には $N=3,4,\ldots$ と順に \eqref{eq:cert} の $c=1$ での有理解を探し，初めて解けた段階で分母を払えばよい．この方法は基底に依存してよい．最小の $N$ における最小の正の $c$ は整基底変換で不変で，Smith 標準形から求められる．
+
+最後に $r$ を固定する．\eqref{eq:cert} の有理解に必要な $N$ は係数によらず有界である．実際，零形式を除いた係数空間上の各既約閉部分集合で，その関数体上の形式に補題の証明を適用する．曲線の議論は標数零の代数閉体上で通り，線型方程式の解は元の関数体にとれる．従って稠密開集合で同じ $N$ が使え，Noether 帰納法でよい．
+各 $N$ で線型方程式の行列は，絶対値が $L$ 以下の整数 $T(e_i,e_j,e_k)$ を変数とする固定の整係数多項式を成分とする．独立な列で右辺を表し，非零な最大階数の小行列式の絶対値を $c$ にとれるので，行列式の展開から多項式上界が従う．
+\end{proof}
+
+\section{変形型への応用}
+\begin{proof}[系\ref{cor:bounded}の証明]
+$(1)\Rightarrow(2)$ は例えば Martinelli--Schreieder--Tasin \cite[系10]{MST} による．
+$(2)$ の有限型族を平坦化し，滑らかで連結なファイバーを持つ部分を滑らかな連結層に分ける．Ehresmann の定理で基底の各層上で向き付き微分同相型は一定であり，微分同相は普遍被覆の間に持ち上がる．よって $(3)$ となる．$(3)\Rightarrow(1)$ は定理\ref{thm:cover}である．
+最後の主張は，ファイブレーションを持つ Calabi--Yau 三次元多様体の有界性 \cite[定義2.10，系8.3]{EF} と変形に沿う整三次形式の不変性から従う．被覆変換群の作用を変形に沿って延長する必要はない．
+連結な有限エタール被覆の一つがファイブレーションを持てば，普遍被覆との合成の Stein 分解により $Y$ 自身がファイブレーションを持つ．
+\end{proof}
+
+\proofstep{Betti 数の問題}
+$e(Y)=q(4-b_3(X))$ なので $b_3(X)=4$ では Euler 数の比較から被覆次数の情報は得られない．命題\ref{prop:descent}はこの場合も適用できる．
+一方 $r=1$ で $F(x)=a x^3$ のとき \eqref{eq:cert} には必ず $a\mid c$ が必要である．
+従って変数の個数だけからこの計算を一様化することはできない．
+Betti 数を抑えながら $d$ が発散する列があれば，普遍被覆の整三次形式は有限個の同型類を全て離れ，十分先では普遍被覆のどの変形もファイブレーションを持たない．
+この最後の除外を一般の双有理模型に拡張するには，フロップによる整三次形式の変化を別に評価する必要がある．
+
+\begin{thebibliography}{99}
+\bibitem{Br} V.~Braun, \emph{On Free Quotients of Complete Intersection Calabi--Yau Manifolds}, \arx{1003.3235}.
+\bibitem{BKOS} V.~Braun, M.~Kreuzer, B.~A.~Ovrut and E.~Scheidegger, \emph{Worldsheet Instantons and Torsion Curves, Part A: Direct Computation}, \arx{hep-th/0703182}.
+\bibitem{EF} P.~Engel, S.~Filipazzi, F.~Greer, M.~Mauri and R.~Svaldi, \emph{Boundedness of some fibered $K$-trivial varieties}, \arx{2507.00973v1}.
+\bibitem{Li1} M.-L.~Li, \emph{Boundedness of Calabi--Yau threefolds I: Reducible cup cubic cases}, \arx{2612.42527v1}.
+\bibitem{Li2} M.-L.~Li, \emph{Boundedness of Calabi--Yau threefolds II: Geometrically irreducible cup cubics}, \arx{2612.44207v1}.
+\bibitem{MST} D.~Martinelli, S.~Schreieder and L.~Tasin,
+\emph{On the number and boundedness of log minimal models of general type}, \arx{1610.08932v5}.
+\bibitem{OS} K.~Oguiso and J.~Sakurai, \emph{Calabi--Yau threefolds of quotient type}, \arx{math/9909175}.
+\bibitem{W} P.~M.~H.~Wilson, \emph{Boundedness questions for Calabi--Yau threefolds}, \arx{1706.01268v8}.
+\end{thebibliography}
+\end{document}
