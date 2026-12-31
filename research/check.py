@@ -529,4 +529,30 @@ for coeff6 in ((1,1,2),(1,4,17),(4,4,4),(83,22,7)):
         average6 += weight6*square6(xs6)
     assert average6 == square6(vals6)-sum(2*(1+b)*p*(1-p) for b,p in zip(deg6,prob6))
 
+# Multiplier ideals and the failure of separation on a generically lci curve.
+C7 = F(183,20)
+assert 7+F(1,24000)+2+F(1,7) < C7
+def ratio7(y7):
+    return y7*y7/(y7+C7)
+def table7(k7):
+    return {1:F(3,19),2:F(1,4),4:F(1,4)}.get(k7,F(1,3))
+for k7 in range(1,5):
+    costs7 = [sum(comb(ceil((x+2)/table7(k7))+2,3) for x in row7 if x)
+              for row7 in weak_compositions(k7,k7)]
+    assert max(costs7) == (1330,816,680,2600)[k7-1]
+    a7 = isqrt(k7)
+    assert max(costs7)+2 <= F((3*a7*a7-3*a7+1)*8000,6)
+x7 = symbols("x7")
+assert expand(8*(3*x7**2-3*x7+1)-7*(x7**2+2*x7)-(x7-2)*(17*x7-4)) == 0
+assert 6*1000*8 < 7*8000
+assert 10*9**3 < 8000 and ratio7(F(9,20)) > F(63,8000)
+for k7 in range(1,6):
+    assert ratio7(F(63*k7,128)) > (isqrt(k7)*table7(k7))**2
+assert ratio7(F(63*6,128)) > F(6,9)
+assert F(225*8,14) == F(900,7)
+assert 49**3*32 < 2**22 and F(49,16) > 3
+assert expand(32*(3*x7**2-3*x7+1)-6*(x7**2+2*x7)
+              - (90*(x7-1)**2+72*(x7-1)+14)) == 0
+assert F(1,16)/(F(1,4)+12) > F(1,256) and F(37,4)+2+F(1,7) < 12
+
 print("Auxiliary equalities and finite checks passed.")

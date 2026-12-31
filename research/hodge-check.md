@@ -1,6 +1,6 @@
 # 曲面上の Hodge 類の高さと横断性の検証
 
-2026-12-31　v5.6
+2026-12-31　v5.7
 
 対象は [Hodge 軌跡の原稿](../papers/hodge-loci.tex)，[一様な横断性](../papers/sections/uniform.tex)，[局所計数](../papers/sections/local-count.tex)，[次数一の高さ](../papers/sections/height.tex)，[一次式の例外](../papers/sections/pencil.tex)，[完全交差曲線](../papers/sections/curve-sections.tex)，[曲線の差](../papers/sections/signed.tex)，[直交する最短類](../papers/sections/orthogonal.tex)．以下は標数零での数学的検証と文献の適用範囲の比較である．形式証明ではない．主目標との関係は [Picard 数一の研究ノート](rank-one.md) を参照．
 
@@ -91,7 +91,7 @@ Pell 解の分母の最初の値は $2$ で，続く比は $6$ 以下．$r\le1$ 
 
 ### 二倍の偏極での安定商
 
-[第16節](../papers/sections/double-surface.tex) の仮定には滑らかな $S\in|2H|$ の存在を含む．この節では $|2H|$ の自由性や $H$ の射影正規性を用いない．
+[第16節](../papers/sections/double-surface.tex) は滑らかな $S\in|2H|$ を扱う．その上の表示を得る証明では $|2H|$ の自由性も $H$ の射影正規性も用いない．$d\ge8000$ での滑らかな $S$ 自体の存在は [曲線稿系21.2](../papers/sections/primitive-clusters.tex) が与える．特別な Hodge 類の存在は別問題である．
 
 - 第一の安定商 $A$ からの $A\to i_*P$ は三次元上の層の射であり，階数一になっても $A^{\vee\vee}|_S\to P$ の正則射を直接与えない．極を許す有理切断を用い，二種類の部分空間で極と零を別々に検出する．核 $W$ の反射性は $A$ の反射性を仮定せずに，$\mathcal O_X^p/W$ の捩れなし性から出る．
 - $h^0(A)$ による条件だけでは零の側を見落とす．$W$ の包含から得る $p$ 個の切断は，第二の安定商への自明束からの射が余次元一まで全射であることにより一次独立．$\tau$ による捻りは両側で逆である．

@@ -29,7 +29,7 @@
 \widowpenalty=6000
 \title{Picard 数一の Calabi--Yau 三次元多様体上の\\曲線の正規化次数と算術種数}
 \author{}
-\date{2026年12月31日\quad v5.6}
+\date{2026年12月31日\quad v5.7}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -54,6 +54,8 @@ $O((b/d^{1/3})^{3/2}+b^2/d)$ で上から抑える．
 原始的な行列式の拡大に適用し，$b/d$ が半整数で $b=d/2$ または $b\ge64d$ ならば
 算術種数から一を引いた量を $b^2/(2d)+b/2-d/24+(6d)^{2/5}$ 以下とする．
 
+$d\ge8000$ ならば $|H|$ の一般元は滑らか，$|2H|$ は自由，$3H$ は非常に豊富である．
+さらに $kH$ が長さ $k$ 以下の零次元部分スキームを分離しない場合を特徴づける．
 \end{abstract}
 
 \section{主結果}
@@ -211,6 +213,14 @@ $HB_i/4$ 個以下，合計 $d/2^{20}$ 個以下の一般の点を指定すれ�
 これらにより $H$ の切断の部分空間の固定曲線の被約な台の次数を，
 部分空間の余次元の一次式で抑える．
 
+第\ref{sec:primitive-clusters}節では，点の一般性を仮定しない．
+$d\ge8000$ で正整数 $k$ と長さ $k$ 以下の零次元部分スキーム $P$ をとる．
+$kH$ が $P$ を分離しないのは，$HE=p_a(E)=1$ なる整曲線 $E$ があり，
+$P$ がその上で $kH$ に線形同値な Cartier 因子である場合に限る．
+このような $E$ は有限本である．
+一般の $S\in|H|$ が滑らかであること，$|2H|$ が自由であること，
+$3H$ が非常に豊富であることも従う．
+
 \proofstep{先行研究との関係}
 Z.~Liu \cite[定理1.4]{ZL} および Di Gennaro--Rapagnetta--Sabatino \cite{DRS,DRS2} は，
 射影三次元多様体上の高次数の曲線に対する Castelnuovo 型評価を研究している．
@@ -231,6 +241,16 @@ Musta\c{t}\u{a}--Schwede \cite[\S2，命題2.12]{MS} は滑らかな点の被約
 Frobenius によるジェット分離と通常の Seshadri 定数を比較した．
 補題\ref{lem:frob-interpolate}では非被約な零次元中心を許し，
 Reider 型の階数二の拡大と曲面の Riemann--Roch により長さに依存する分離の閾値を得る．
+
+Kawamata \cite[命題4.2]{KaNV} は Gorenstein 標準特異点を許し，$K_X\sim0$，
+$H$ が豊富のときに一般の $S\in|H|$ が半対数標準となることを示した．
+J.~Liu \cite[定理1.2]{JL} は準偏極された標準 Calabi--Yau 三次元多様体で
+$|mH|$ の $m\ge4$ での自由性を示した．本稿では滑らかで Picard 数一，
+原始次数が大きい場合を扱う．Catanese--Franciosi--Hulek--Reid \cite[定理1.1]{CFHR}
+は曲線で点の分離に失敗したときの障害を生成点で Gorenstein な部分曲線に移した．
+第\ref{sec:primitive-clusters}節では Demailly--Ein--Lazarsfeld \cite{DEL}
+の劣加法性を使って，三次元多様体内でこの判定を適用できる曲線の次数を抑える．
+非被約な部分曲線に対しても使える定理\ref{thm:frobenius-genus}がここで必要になる．
 
 Xu \cite[第7，8節]{Xu} は対称微分の行列式の高重複度集合を作り，nef かつ big な類の収縮曲線を評価した．
 以下ではこの行列式を，曲線に沿って大きな重複度を持つ素因子の選択とその重複度の上界の双方に使う．
@@ -1209,6 +1229,7 @@ $h=4$，$Z\ne R$ なら $\II_{R/Z}$ は $B$ 上階数一の捩れなし層であ
 \input{sections/frobenius-chern}
 \input{sections/primitive-extension}
 \input{sections/primitive-sections}
+\input{sections/primitive-clusters}
 
 \appendix
 \section{階数一における対称微分の行列式の構成}\label{sec:det}
@@ -1372,6 +1393,15 @@ Ann. of Math. \textbf{159} (2004), 251--276,
 \bibitem{LLPZ} C.~Li, Z.~Liu, A.~Perry and X.~Zhao,
 \emph{Generalized Bogomolov--Gieseker inequalities via Frobenius}, \arx{2610.18595v1}.
 \bibitem{Langer} A.~Langer, \emph{Intersection theory and Chern classes on normal varieties}, \arx{2210.08766v4}.
+\bibitem{CFHR} F.~Catanese, M.~Franciosi, K.~Hulek and M.~Reid,
+\emph{Embeddings of curves and surfaces}, Nagoya Math. J. \textbf{154} (1999), 185--220,
+\href{https://doi.org/10.1017/S0027763000025381}{doi:10.1017/S0027763000025381}.
+\bibitem{DEL} J.-P.~Demailly, L.~Ein and R.~Lazarsfeld,
+\emph{A subadditivity property of multiplier ideals}, \arx{math/0002035v2}.
+\bibitem{DemAG} J.-P.~Demailly, \emph{Analytic Methods in Algebraic Geometry},
+\href{https://www-fourier.univ-grenoble-alpes.fr/~demailly/manuscripts/analmeth_book.pdf}{著者公開版} (2011).
+\bibitem{KaNV} Y.~Kawamata, \emph{On effective non-vanishing and base-point-freeness},
+\arx{math/0003169v2}.
 \bibitem{JL}
 J.~Liu, \emph{Note on quasi-polarized canonical Calabi--Yau threefolds},
 C.~R. Math. Acad. Sci. Paris \textbf{358} (2020),

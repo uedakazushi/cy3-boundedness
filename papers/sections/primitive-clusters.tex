@@ -1,0 +1,302 @@
+% !TeX root = ../cy3-boundedness.tex
+\section{任意の零次元部分スキームの分離と小さい倍数の自由性}
+\label{sec:primitive-clusters}
+
+この節では正整数 $k$ と $M\equiv kH$ なる直線束をとる．
+$M$ が零次元閉部分スキーム $P$ を分離するとは，
+$H^0(X,M)\to H^0(P,M)$ が全射であることをいう．
+$P$ が被約であることも，一般の点を台とすることも仮定しない．
+
+\begin{theorem}\label{thm:cluster}
+$d\ge8000$ とする．長さ $k$ 以下の $P$ を $M$ が分離しないための必要十分条件は，
+\begin{equation}\label{eq:cluster-exception}
+    HE=1,\qquad p_a(E)=1,\qquad P\subset E,\qquad
+    \OO_E(P)\simeq M|_E
+\end{equation}
+を満たす整曲線 $E$ が存在し，$P$ がその上の有効 Cartier 因子となることである．
+このとき長さはちょうど $k$ である．
+$HE=p_a(E)=1$ の整曲線は有限本で互いに交わらない．
+\end{theorem}
+
+\begin{corollary}\label{cor:cluster}
+$d\ge8000$ のとき，次が成り立つ．
+\begin{enumerate}
+ \item $|H|$ の基点集合は，$HE=p_a(E)=1$ の各整曲線について
+       $\OO_E(p_E)\simeq\OO_E(H)$ となる滑らかな点 $p_E$ を一つずつとったものである．
+       一般の $S\in|H|$ は滑らかである．
+ \item $|2H|$ は自由であり，一般の元は滑らかである．
+       $2H$ が非常に豊富であることと，このような $E$ が存在しないことは同値である．
+ \item $k\ge3$ ならば $M$ は非常に豊富である．
+\end{enumerate}
+\end{corollary}
+(1) は集合としての記述であり，基点スキームが被約であるとは主張しない．
+
+\subsection{三次元の分離の障害を曲線に移す}
+部分空間 $V\subset H^0(X,aH)$ の基底イデアルを $\mathfrak b$ とする．
+有理数 $t>0$ に対し，$\mathcal J(\mathfrak b^t)$ を乗数イデアルと書く．
+\begin{lemma}\label{lem:cluster-curve}
+$a$ は正整数，$0<at<k$ とし，$V$ の共通零点に因子がないとする．
+$\mathcal J(\mathfrak b^t)\subset\II_P$ とする．$M$ が $P$ を分離しなければ，
+純一次元で各成分の生成点で局所完全交差の $B\subset X$ が存在し，
+$b=HB$，$\gamma=p_a(B)-1$ として
+\begin{equation}\label{eq:cluster-obstruction}
+ b\le (at)^2d,\qquad
+ \II_{P\cap B,B}\otimes M|_B\hookrightarrow\omega_B,\qquad
+             kb\le 2\gamma+\operatorname{length}(P\cap B)
+\end{equation}
+となる．最後の不等式が等号なら中央の単射は同型である．
+さらに $M|_B$ は $P\cap B$ を分離しない．
+\end{lemma}
+\begin{proof}
+$\mathfrak j=\mathcal J(\mathfrak b^t)$ とし，その零点スキームを $Z$ とする．
+$Z$ の台は $V$ の共通零点集合に入り，
+$\dim Z\le1$ である．
+$M-taH$ は豊富だから Nadel 消滅 \cite[\S1，p.~6]{DEL} と $K_X\simeq\OO_X$ から
+\[
+         H^1(X,\mathfrak j\otimes M)=0,\qquad
+         H^0(X,M)\twoheadrightarrow H^0(Z,M)
+\]
+を得る．
+
+\proofstep{一次元部分の次数}
+$tq$ が整数になる正整数 $q$ について，乗数イデアルの劣加法性
+\cite[Variant~2.5]{DEL} より
+\[
+                  \mathfrak b^{tq}\subset
+        \mathcal J(\mathfrak b^{tq})\subset\mathfrak j^q .
+\]
+最初の包含は局所生成元を使った可積分性の定義からも分かる．
+$V$ の一般の二切断の交わりを $Y$ とすると，固有交差で $HY=a^2d$ である．
+$Z$ の任意の一次元成分の生成点で，二次元正則局所環 $R$ の中に
+$\II_Y^{tq}\subset\mathfrak j^q$ が成り立つ．
+$q$ を無限大にすると
+\[
+    \operatorname{length}(R/\mathfrak j)\le
+    \lim_{q\to\infty}\frac2{q^2}\operatorname{length}(R/\mathfrak j^q)
+           \le t^2\operatorname{length}(R/\II_Y).
+\]
+左側は補題\ref{lem:plane-length}の証明冒頭の一般の二元を用いる部分
+（剰余体が無限なら十分），右側は正則列の公式による．
+従って一次元部分の次数は $t^2a^2d$ 以下である．
+
+\proofstep{曲線の双対化層}
+$\OO_Z$ の最大の有限長部分層を $\mathcal T$ とし，
+$\OO_{Z_1}=\OO_Z/\mathcal T$ とする．
+$\OO_P$ における $\mathcal T$ の像は大域切断でも $\mathcal T$ から得られるので，
+$Z_1$ は空でなく $H^0(Z_1,M)\to H^0(P\cap Z_1,M)$ は全射でない．
+実際，有限長の層の間の写像 $\mathcal T\to\operatorname{im}(\mathcal T\to\OO_P)$
+の全射性と $H^1(\mathcal T\otimes M)=0$ を使えばよい．
+
+$Z_1$ は Cohen--Macaulay 曲線である．
+Catanese--Franciosi--Hulek--Reid \cite[定理1.1]{CFHR} より，
+生成点で Gorenstein な純一次元部分曲線 $B\subset Z_1$ と
+\eqref{eq:cluster-obstruction} の単射がある．
+同定理ではこの単射が $M|_B\to\omega_B$ に延びないようにとれる．
+Serre 双対性より $M|_B$ は $P\cap B$ を分離しない．
+ここで生成点での Gorenstein 条件は，生成点で局所完全交差であることを意味する．
+実際，二次元正則局所環上の Artin 商の最小自由分解で，最後の階数は
+Koszul 複体で $\operatorname{Tor}_2$ を計算すれば socle の次元一に等しい．
+従ってイデアルは二元生成である．
+単射の余核は有限長であり，Euler 標数を比べると残りの主張を得る．
+\end{proof}
+
+\subsection{点の条件と乗数イデアル}
+\begin{lemma}\label{lem:cluster-series}
+$d\ge8000$，$\operatorname{length} P\le k$ とする．
+$a=\lfloor\sqrt k\rfloor$ とし，$t$ を次のようにとる．
+\[
+   \begin{array}{c|ccccc}
+        k&1&2&3&4&\ge5\\ \hline
+        t&3/19&1/4&1/3&1/4&1/3
+   \end{array}
+\]
+このとき補題\ref{lem:cluster-curve}の仮定を満たす $V$ がある．
+\end{lemma}
+\begin{proof}
+$at<k$ である．$|aH|$ の切断に課す条件の数を
+\begin{equation}\label{eq:cluster-cost}
+              \frac{(3a^2-3a+1)d}6
+\end{equation}
+未満に抑える．$a\ge2$ のとき，この数は
+$h^0(X,aH)-h^0(X,(a-1)H)$ 以下である．
+固定素因子があれば，それを除いた切断の次元は $h^0(X,(a-1)H)$ 以下である．
+ここで Picard 数一と原始性を使い，捩れによる捻りも許して小平消滅と
+Riemann--Roch を用いた．$a=1$ では少なくとも二切断を残す．
+
+$k\le4$ のときは，$P$ の各台での局所の長さを $l$ として位数
+$j_l=\lceil(l+2)/t\rceil$ 以上の消滅を課す．
+一点の爆発で不一致係数は二だから
+$\mathcal J(\mathfrak b^t)\subset\mathfrak m^{l}\subset\II_P$ がその点で成り立つ．
+条件の数は $\sum_l\binom{j_l+2}3$（各点につき一項）以下で，
+$k=1,2,3,4$ の順に最大で $1330,816,680,2600$ である．
+従って \eqref{eq:cluster-cost} の条件が満たされる．
+$a=1$ の場合にも $h^0(X,H)\ge d/6$ から二切断以上が残る．
+
+$k\ge5$ ならば $\II_P^{10}$ に入る条件を課す．
+補題\ref{lem:plane-length}の証明と同じ先頭単項式の議論を三変数で使うと
+\[
+           \operatorname{length}(\OO_X/\II_P^{10})
+                  \le 10^3\operatorname{length} P\le1000k
+\]
+となる．実際，残る指数は $\OO_P$ で残る指数を十倍し，
+$\{0,\dots,9\}^3$ を加えた集合の中にある．
+$a\ge2$，$k\le a^2+2a$ より $7k\le8(3a^2-3a+1)$ なので
+\eqref{eq:cluster-cost} 未満である．
+
+この場合
+$\mathcal J(\mathfrak b^{1/3})\subset\mathcal J(\II_P^{10/3})\subset\II_P$
+が成り立つ．最後の包含を明記する．
+三次元正則局所環で $\II_P$ の一般の三元 $g_1,g_2,g_3$ の生成するイデアルを $I$ とする．
+補題\ref{lem:plane-length}の二元の議論と同じく，Rees 環の次元は四なので，
+高い冪について $\II_P^s=I\II_P^{s-1}$ が成立する．
+対数的特異点解消上の各因子での位数が一致するので乗数イデアルも同じである．
+小さい座標球で $|f|^2|g|^{-2(3+1/3)}$ が局所可積分なら
+$f\in I$ であることは Skoda の割り算定理 \cite[定理12.13]{DemAG} から従う．
+ここで $|g|^2=\sum|g_i|^2$ とし，生成元は三個なので同定理の $m$ は二である．
+解析的な包含から代数的な包含も従う．
+\end{proof}
+
+\subsection{次数一への絞り込み}
+\begin{proof}[定理\ref{thm:cluster}の分離についての主張の証明]
+$M$ が分離しないと仮定し，補題\ref{lem:cluster-series}と
+補題\ref{lem:cluster-curve}を使う．$b\ge2$ なら
+\[
+            y=\gamma/b\ge(k/2)(1-1/b)>0 .
+\]
+定理\ref{thm:frobenius-genus}で $\alpha=1$ とでき，
+$A_0+2+1/A_0<183/20$ なので
+\begin{equation}\label{eq:cluster-number}
+        F(y):=\frac{y^2}{y+183/20}<\frac bd\le (at)^2 .
+\end{equation}
+$b\le9$ は系\ref{cor:frobenius-genus}の $d\le10b^3$ に反する．
+$10\le b\le63$ なら $F(9/20)>63/8000$ である．
+$b\ge64$ では $F(63k/128)>(at)^2$ である．実際，$k=1,\dots,5$ では
+各々 $9/361,1/16,1/9,1/4,4/9$ より大きい．
+$k\ge6$ では $F(63k/128)/k$ は増加し，$k=6$ で $1/9$ を超える．
+いずれも \eqref{eq:cluster-number} に反する．
+
+よって $b=1$，$B=E$ は整曲線であり，$\gamma\le0$ である．
+\eqref{eq:cluster-obstruction} から等号が必要となり，
+$\gamma=0$，$\operatorname{length}(P\cap E)=k$，
+$\II_{P,E}\otimes M|_E\simeq\omega_E$ となる．
+算術種数一の整曲線は $\omega_E\simeq\OO_E$ を満たす．実際，
+非零切断は単射を定め，両辺の Euler 標数は零である．
+従って $P$ は $E$ 上の Cartier 因子で，\eqref{eq:cluster-exception} が成り立つ．
+逆にこの条件下では $h^0(E,M)=k$ で，
+$H^0(E,M)\to H^0(P,M)$ の核は一次元なので全射にならない．
+\end{proof}
+
+\subsection{動く種数一の曲線の排除}
+ここでは次数一に限らない．
+\begin{proposition}\label{prop:cluster-elliptic}
+$900b^3<7d$ なら $HE=b$，$p_a(E)=1$ の整曲線は有限本である．
+さらに次数 $b$ 以下，算術種数一の相異なる整曲線は互いに交わらない．
+\end{proposition}
+\begin{proof}
+二本が交わると和集合の算術種数は二以上になる．
+和集合は被約であり，系\ref{cor:frobenius-genus}に反する．
+各 $E$ は上記の通り Gorenstein なので，滑らかな三次元の中で局所完全交差である．
+これは上で用いた最小自由分解の議論を各閉点で使えばよい．
+実際，Cohen--Macaulay 性から分解の長さは二で，
+最後の階数は双対化層の最小生成元数である．
+
+非零の一次変形 $\II_E/\II_E^2\to\OO_E$ の像を $Q$ とする．
+合成 $\II_E\to Q$ の核の定める二重曲線 $Y$ は生成点で局所完全交差で，
+\[
+              p_a(Y)-1=-\chi(Q)=\operatorname{length}(\OO_E/Q)
+\]
+となる．再び系\ref{cor:frobenius-genus}から $Q=\OO_E$ である．
+従って Hilbert スキーム上の非零の接ベクトルは，曲線の特異点も含めて
+全ての点で零でない法方向の変位を与える．
+
+無限本あれば Hilbert スキーム内に相異なるそのような曲線を与える
+整曲線をとり，閉包の正規化を $T$ とする．
+普遍族 $\mathcal E\to T$ の境界のファイバーも純一次元である．
+実際，零次元部分を除いたときに長さだけ算術種数が上がるので，
+系\ref{cor:frobenius-genus}の任意の重複度での評価
+$d<225b^3/14$ に反する．
+一般のファイバー $E$ は境界のファイバーのどの成分も含まない．
+境界のファイバー $E'$ と交わるなら，
+$\chi(\OO_{E\cup E'})=-\operatorname{length}(E\cap E')<0$ となる．
+
+$H(E\cup E')=2b$ であり，生成点で局所完全交差とは限らないが，
+系\ref{cor:frobenius-genus}の $d<(225/14)(2b)^3$ に反する．
+
+従って評価 $\mathcal E\to X$ は一般のファイバー $E$ の各点で逆像が一点であり，
+接空間上で単射である．実際，接ベクトルの底方向の成分が非零ならば
+$E$ の局所方程式のいずれかで非零の微分を与える．
+これは上で $Q=\OO_E$ を示したことによる．
+底方向の成分が零なら，ファイバーの埋め込みの接写像を用いる．
+評価は固有なのでこのファイバーの近傍で像への同型である．
+より詳しくは，準有限であるところに縮めると有限であり，
+各点のスキーム論的な逆像は被約一点だから中山の補題で従う．
+$\mathcal E$ は整である．これは整な一般ファイバーと平坦性による．
+従って像の整曲面 $S$ 上で $E$ は Cartier 因子で $N_{E/S}\simeq\OO_E$ となる．
+随伴公式から $\omega_E\simeq\OO_E(S)$ となり，$S$ が豊富であることに反する．
+\end{proof}
+
+\begin{proof}[定理\ref{thm:cluster}の残りと系\ref{cor:cluster}の証明]
+命題\ref{prop:cluster-elliptic}を $b=1$ に適用する．
+$HE=p_a(E)=1$ のとき $\OO_E(H)$ の非零切断は定数倍を除き一つで，
+その零点 $p_E$ は長さ一の Cartier 因子であり，滑らかな点である．
+$k=1$ の分離の判定から，この点は基点であり，$E$ 上に他の基点はない．
+特に $H^0(X,H)\to H^0(E,H)$ は零でない．
+一般の切断は $E$ に制限すると $p_E$ で単純に消えるので，
+その定める曲面は $p_E$ で滑らかである．
+有限性と Bertini の定理により (1) が従う．
+
+$k=2$ のときは長さ一の例外がない．
+$E$ が存在すれば $\OO_E(2H)$ の非零切断の零因子が長さ二の例外を与え，
+逆も分離の判定から従う．$k\ge3$ ならば長さ二までの例外はない．
+これで (2)，(3) も示された．
+\end{proof}
+
+\subsection{最小の曲線次数を検出する長さ}
+$e$ を整曲線の $H$ 次数の最小値とする．$M$ が分離しない零次元部分スキームの
+長さの最小値を $s(M)$ と書く．例えば $k\ge2$ なら，$d$ が大きいとき
+$s(M)$ の小さい値から最小次数と，その次数での種数一の有無がともに分かる．
+
+\begin{proposition}\label{prop:cluster-scale}
+正の実数 $L$ が
+\begin{equation}\label{eq:cluster-scale}
+                         2^{22}L\le d,\qquad 80L^3<d
+\end{equation}
+を満たすとする．$s=s(M)\le kL$ なら，分離できない長さ $s$ の各 $P$ に対して，
+$P$ を含む純一次元部分スキーム $B$ があり，
+\[
+           p_a(B)\le1,\qquad
+           ke\le kHB\le s+2(p_a(B)-1)\le s
+\]
+を満たす．特に $k\ge2$ で $e+2/k\le L$ なら
+\[
+       s(M)=
+       \begin{cases}
+           ke &\text{次数 $e$ の算術種数一の整曲線がある場合},\\
+           ke+2 &\text{それ以外}.
+       \end{cases}
+\]
+\end{proposition}
+\begin{proof}
+$a=\lfloor\sqrt k\rfloor$，$t=1/16$ とし，
+$V=H^0(X,\II_P^{49}(aH))$ とする．
+補題\ref{lem:cluster-series}の $k\ge5$ で用いた議論は
+$49t=3+1/16$ なのでここでも使える．実際
+\[
+       49^3s\le \frac{49^3}{2^{22}}kd<\frac{kd}{32}
+                           <\frac{(3a^2-3a+1)d}6 .
+\]
+最後は $k\le a^2+2a$ から従い，$a=1$ でも二切断以上が残る．
+補題\ref{lem:cluster-curve}を使うと，$M|_B$ が $P\cap B$ を分離しないので
+長さの最小性から $P\subset B$ である．
+$b=HB$ として $b/d\le k/256$ である．
+定理\ref{thm:frobenius-genus}で $\alpha=1$ のときは $d=1$ でも
+$A_0+2+1/A_0<12$ であり，$(k/4)^2/(k/4+12)>k/256$ だから
+$\gamma=p_a(B)-1<kb/4$ である．従って $b<2s/k\le2L$ となり，
+系\ref{cor:frobenius-genus}から $\gamma\le0$ を得る．
+
+後半では次数 $e$ の整曲線 $E$ をとると $p_a(E)\le1$ である．
+種数一ならば $M|_E$ の切断の零因子を使い $s(M)\le ke$，
+種数零ならば $E$ 上の $ke+2$ 点から $s(M)\le ke+2$ を得る．
+前半を適用すると $s(M)<ke+2$ の場合は $HB=e$ である．
+最小次数と純性から $B$ は整曲線で，$p_a(B)=1$ が必要となる．
+\end{proof}
