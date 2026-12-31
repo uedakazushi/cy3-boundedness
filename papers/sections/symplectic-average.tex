@@ -1,0 +1,285 @@
+% !TeX root = ../short-classes.tex
+\section{閉二形式による円周座標の貼り合わせ}\label{sec:symplectic-average}
+
+二つの大きい円周の上で，小さい円周の座標を比較したい．
+小さい円周の座標が各点の近傍では定数を除いて決まるとしても，
+定数の選び方には大域的な障害があり得る．
+ここでは Kähler 形式のファイバー上の積分が零でない場合を扱う．
+この閉二形式を使って，定数を保ち，外微分と交換する平均を作る．
+ファイバーが特異な場合も使えるように底で平滑化しておく．
+
+\subsection{底で平滑化した積分}
+
+$P:U\to B$ を向き付けられた六次元多様体から平坦な四次元多様体への
+滑らかな固有写像とし，$B$ はユークリッド空間の平行移動による
+商の連結な開集合とする．$\kappa$ を $U$ 上の滑らかな閉二形式とする．
+$B$ 上のコンパクトな台をもつ滑らかな四形式 $\tau$ に対して
+\begin{equation}\label{eq:average-constant}
+           \int_U P^*\tau\wedge\kappa=K\int_B\tau
+\end{equation}
+となる実定数 $K$ がある．実際，左辺は $H_c^4(B,\R)$ 上で定まる．
+以下 $K\ne0$ とする．
+
+$\psi$ を $\R^4$ 上の非負で滑らかな積分一の関数とし，
+その台を半径 $1/4$ の開球に含める．
+ここでは平坦な商の単射半径を一より大きいとする．
+$P$ による引き戻しの像と積分して定めるカレントの押し出しを用い，
+局所的な滑らかな関数または一形式 $\alpha$ に対し
+\begin{equation}\label{eq:smoothed-average}
+           \mathcal T\alpha =K^{-1}\psi * P_*(\alpha\wedge\kappa)
+\end{equation}
+とおく．$b$ での値には $P^{-1}B(b,1/4)$ での $\alpha$ だけを使う．
+例えば関数では
+\[
+        (\mathcal T\alpha)(b)
+        =K^{-1}\int_U\alpha\,P^*(\psi(b-\cdot)\,dV_B)\wedge\kappa
+\]
+である．一形式ではその各成分を，$dV_B$ を対応する平行単位ベクトルで
+縮約した三形式を使って計算できる．すなわち
+$\int_B(P_*\beta)\wedge\tau=\int_U\beta\wedge P^*\tau$
+を規約とする．従って $\mathcal T\alpha$ は滑らかであり，
+Stokes の公式により
+\begin{equation}\label{eq:commuting-average}
+                  \mathcal T1=1,\qquad d\mathcal T=\mathcal T d .
+\end{equation}
+後者の等式では二形式にも同じ定義を用いる．
+この二つの性質，特にそれらが近似の誤差を含まないことが重要である．
+
+\subsection{二つの大きい円周を含む底}
+
+第\ref{sec:torus-scales}節の $X_i,h_i,V_i,\mu_i,\gamma_i$ を使い，
+$\sigma_i\to0$ として $\widehat h_i=\sigma_i^{-2}h_i$ を用いる．
+この計量の平行形式を $\widehat\kappa_i,\widehat\Theta_i$ とする．
+$\R^6$ に定理\ref{thm:first-torus}の実ユニタリ枠をとり，
+\[
+    H_0=\langle e_1,e_2\rangle_\R,\qquad W=\langle e_3,Je_3\rangle_\R,\qquad
+    U=H_0\oplus E,\quad \dim E=2,\quad E\perp H_0,\quad S=U^\perp
+\]
+とする．$S$ は実二平面であり，ここでは $\kappa_0|_S\ne0$ とする．
+$S$ は $\kappa_0$ により向き付け，$U$ は直交和が複素構造による向きとなるようにする．
+
+$E$ 内の格子 $\Gamma_i$ の最短長が無限大に発散するとし，
+\[
+          B_i=B_{H_0}(0,10)\times(E/\Gamma_i)
+\]
+とおく．$P_i=(f_i,\pi_i):U_i\to B_i$ は開集合 $U_i\subset X_i$ からの
+滑らかな固有写像であり，$\widehat h_i$ に関する微分は一様有界とする．
+以下この節で $X_i$ 上の球と距離はすべて $\widehat h_i$ で測る．
+$B_i(a)=\{b\in B_i:|\operatorname{pr}_{H_0}b|<a\}$，
+$U_i(a)=P_i^{-1}B_i(a)$ とおく．
+
+$T$ を $l=1,2$ の平坦トーラスとし，接空間を $S$ の部分空間
+$E'$ と同一視する．$T$ の格子を $\mathcal L$ とする．
+$B_i(5)$ 上で以下の局所条件を課す．
+\begin{enumerate}
+ \item $A>100+10\operatorname{diam}T$ を固定する．
+ 各 $b_i\in B_i(5)$ で $z_i\in U_i$ を選び，
+ $d(P_i(z_i),b_i)=o(1)$，$P_i^{-1}B(b_i,4)\subset B(z_i,A)$
+ とできる．
+ \item 任意のこのような中心の列で，部分列上で
+ $B(z_i,20A)$ は $\R^4\times T$ の同じ球に測度付きで収束する．
+ 測度は単位球で一にし，極限では体積の定数倍とする．
+ 一様有界な同じ枠 $A_i$ があって，
+ \eqref{eq:flat-frame}，\eqref{eq:directional-limit} がこの球の内側で成り立つ．
+ 極限の $L$ は $U\oplus E'$ への直交射影で，初めの $\R^4$ は $U$ とする．
+ $A_i^*\widehat\kappa_i,A_i^*\widehat\Theta_i$ は
+ $\kappa_0,\Theta_0$ に二乗平均で収束する．
+ \item $B(b_i,4)$ で $b_i$ を原点として平坦座標を使う．
+ $P_i^{-1}B(b_i,4)$ の点の任意の収束列で，$P_i-b_i$ は
+ 極限の $U$ への射影に収束する．逆に $B(z_i,10A)$ の点の収束列で
+ 極限の射影の長さが四未満ならば，十分先で $P_i^{-1}B(b_i,4)$ に入る．
+ さらに $P_i^{-1}B(b_i,4)$ で
+ \begin{equation}\label{eq:base-frame}
+          \mathop{\mathrm{Av}}|dP_i\circ A_i-\operatorname{pr}_U|^2=o(1).
+ \end{equation}
+\end{enumerate}
+二番目の条件では，指定した中心の選び方について全ての $b_i$ の列を考える．
+枠はこれらの球の和集合上で定義しておく．
+ここでは $\sigma_i$ の尺度でさらに小さい方向が消えて $l=1$ となることも許す．
+第三の条件が意味するのは写像とその定義域についての近似であり，
+$P_i$ が劣浸であることを要求しない．
+
+\begin{theorem}\label{thm:average-gluing}
+上の局所条件を仮定する．$M_i=\mu_i(U_i(2))$ とし，
+$\xi\in\mathcal L^*$，$\xi^\sharp\in E'$ とする．
+$\beta\in JS$ を $\operatorname{pr}_S\beta=\xi^\sharp$ となるように定める．
+このとき，滑らかな写像 $\theta_i:U_i(2)\to\R/\Z$ があり，
+\begin{equation}\label{eq:global-angle}
+     |d\theta_i|_{\widehat h_i}\le C_\xi,\qquad
+     \int_{U_i(2)}|A_i^t(d\theta_i)^\sharp-\beta|^2\,d\mu_i=o(M_i)
+\end{equation}
+となる．さらに $\operatorname{pr}_W:JS\to W$ は同型である．
+\end{theorem}
+
+\begin{proof}
+\proofstep{定数と局所的な円周座標}
+$\kappa_0|_S\ne0$ だから $JS\to S$ の直交射影は可逆である．
+また $S\subset JH_0\oplus W$ であり，この直交和に制限した $\kappa_0$ は
+$W$ からの引き戻しである．よって $S\to W$ の直交射影も可逆であり，
+$J$ を作用させて最後の主張が従う．
+
+$P_i$ と $\widehat\kappa_i$ に \eqref{eq:average-constant} を使い，
+得た定数を $K_i$ とする．全ての $b_i\in B_i(5)$ で
+\begin{equation}\label{eq:average-volume}
+       0<c\le\frac{K_i}{\Vol_{\widehat h_i}B(z_i,1)}\le C
+\end{equation}
+が十分先で成り立つ．実際，$\tau=\psi(b_i-\cdot)dV_{B_i}$ をとると，
+$\widehat h_i$ の体積で測った被積分関数は
+$\psi(b_i-P_i)$ に，向きを付けた $S$ における $\kappa_0$ の値を掛けたものに
+平均で近い．向きについては Kähler 形式の三乗を使えばよい．
+これは \eqref{eq:base-frame} と枠についての仮定による．
+さらに局所条件から，単位球で正規化した $\psi(b_i-P_i)$ の積分は
+$\Vol(T)/\Vol_{\R^4\times T}B(0,1)>0$ に収束する．
+従って \eqref{eq:average-volume} を得る．
+特に \eqref{eq:smoothed-average} による作用素 $\mathcal T_i$ は，
+関数と一形式について，$b_i$ での値を $P_i^{-1}B(b_i,1/4)$ 上の
+絶対値の積分を単位球の体積で割った量の定数倍で抑える．
+
+$B_i(2)$ を半径 $1/2$ の球で被覆し，半径を二にしても重複度が
+有界であるようにする．例えば閉包で極大 $1/2$ 分離集合を選べばよい．
+中心を $b_{i,a}$，対応する $X_i$ での中心を $z_{i,a}$ とし，
+半径一の球を $D_a$ と書く．$D_a$ の重なりは平坦座標で凸である．
+各 $B(z_{i,a},16A)$ 上で $\theta_a$ を滑らかな円周値関数とし，
+微分が一様有界で
+\[
+         \mathop{\mathrm{Av}}|A_i^t(d\theta_a)^\sharp-\xi^\sharp|^2=o(1)
+\]
+を満たすようにとれる．実際，\eqref{eq:angle-est} と同じく極限の
+$T$ 上の $\xi$ に対応する円周値関数を近似する．
+以下の誤差は任意の添字の列に対して部分列で確認できるので一様である．
+
+\proofstep{重なりでの平均}
+$D_a\cap D_b\ne\varnothing$ ならば，$z_{i,b}\in B(z_{i,a},A)$ である．
+従って $B(z_{i,a},5A)$ 上で $\theta_a-\theta_b$ は定数から一様に
+$o(1)$ の差しかない．実際，その微分の二乗平均が
+$B(z_{i,a},10A)$ で小さく，Poincaré 不等式と一様 Lipschitz 性を使える．
+よって実数への持ち上げ $g_{ab}$ をとり，$g_{ba}=-g_{ab}$ とする．
+三重の重なりでは $g_{ab}+g_{bc}+g_{ca}$ は対応する逆像上で一定の整数となる．
+この事実は，それぞれが定数から $o(1)$ の差しかないことから従い，
+逆像の連結性は必要ない．ここまでの結論は平滑化に使う半径 $1/4$ だけ
+重なりを拡大した部分の逆像でも有効である．
+
+$D_a$ 上の閉一形式 $\mathcal T_i d\theta_a$ の実原始関数を $h_a$ とする．
+このとき $D_a\cap D_b$ 上で
+\[
+                 c_{ab}=\mathcal T_i g_{ab}-h_a+h_b\bmod\Z
+\]
+は定数である．しかも三重の重なりで $c_{ab}+c_{bc}+c_{ca}=0$ である．
+ともに \eqref{eq:commuting-average} による．
+$\mathcal T_i$ の評価と $\mathcal T_i1=1$ から，逆像上で
+\[
+            g_{ab}-(\mathcal T_i g_{ab})\circ P_i=o(1)
+\]
+が一様に成り立つ．
+
+\proofstep{底の二つの周期}
+$D_a$ は $B_i(2)$ に制限して考える．
+定数の円周値コサイクル $c_{ab}$ は
+$\pi_1(B_i(2))=\Gamma_i$ の円周への準同型を定める．
+底の平行一形式 $\zeta_i$ と各 $D_a$ 上の円周値原始関数 $k_a$ で
+\[
+             dk_a=\zeta_i,\qquad k_a-k_b=c_{ab},\qquad
+             |\zeta_i|\longrightarrow0
+\]
+となるものがある．実際，経路を細分して $c_{ab}$ を足せば，
+三重の重なりの関係によりホモトピーで不変な和を得る．
+この和の符号を $k_a-k_b$ に合わせて，
+$\Gamma_i$ の基底での値を $[-1/2,1/2]$ に持ち上げる．
+第一の基底元は最短とし，第二の基底元はその直交射影が商格子の生成元で，
+第一方向の成分の絶対値が最短長の半分以下になるようにとる．
+二つの長さがともに発散し，なす角の正弦は $\sqrt3/2$ 以上なので，
+この二つの値をもつ平行一形式の長さは零に近づく．
+局所原始関数の差と $c_{ab}$ の差は全ての閉路で和が零であるから，
+出発点からの和により各原始関数の定数を選べる．
+
+\proofstep{貼り合わせとその微分}
+各 $P_i^{-1}D_a$ の上で
+\[
+                   \theta_a-(h_a+k_a)\circ P_i
+\]
+を考える．重なりでの差は $g_{ab}-(\mathcal T_i g_{ab})\circ P_i$
+を円周でみたものであり，一様に $o(1)$ である．
+$D_a$ に従属して微分が一様有界な一の分割を底で選び，
+近い持ち上げを平均して $\theta_i$ が定まる．
+分割を微分した項は一様に $o(1)$ である．
+
+$dh_a=\mathcal T_i d\theta_a$ は一様に，次の平行一形式 $\lambda$ に近づく．
+$U$ の任意の $v$ と $S$ の正の正規直交基底 $s_1,s_2$ に対して，
+\[
+       \lambda(v)=
+       \frac{\big((\xi^\sharp)^\flat\wedge\kappa_0\big)(v,s_1,s_2)}
+                              {\kappa_0(s_1,s_2)} .
+\]
+実際，\eqref{eq:average-volume} の計算で，分子を一形式の押し出しの
+各成分の式に置き換えればよい．平滑化により各成分は積分で評価され，
+近似の誤差は零に近づく．この $\lambda$ を $S$ 上で零とすると
+\[
+              \big((\xi^\sharp)^\flat-\lambda\big)\wedge\kappa_0
+\]
+は $s_1,s_2$ と任意の一ベクトルの上で零となる．
+従って $(\xi^\sharp)^\flat-\lambda$ は $S$ のシンプレクティック直交補上で
+零となり，その双対は $JS$ に入る．$S$ への射影が $\xi^\sharp$ なので，
+これが $\beta$ である．
+
+以上により，貼り合わせた写像の微分は一様有界で，
+各 $P_i^{-1}D_a$ の上で \eqref{eq:global-angle} の誤差の積分が
+$o(\mu_i(B(z_{i,a},1)))$ となる．これを足すとき，
+$\mu_i(B(z_{i,a},1))$ は $\mu_i(P_i^{-1}(D_a\cap B_i(2)))$ の定数倍以下である．
+これは局所条件と $b_{i,a}\in\overline B_i(2)$ から従う．
+被覆の重複度は有界だから \eqref{eq:global-angle} を得る．
+\end{proof}
+
+\subsection{整周期への帰結}
+
+\begin{corollary}\label{cor:average-gluing}
+定理\ref{thm:average-gluing}で，さらに
+\[
+   \gamma_i(U_i(2))\le C M_i,\qquad
+          b_i'':=\frac{\sqrt{V_i}\,M_i}{\sigma_i^3}\longrightarrow0
+\]
+とする．部分列で準同型 $v_i:\mathcal L^*\to H^3(X_i,\Z)$ があり，
+単位正則三次形式の位相を選んで
+\begin{align}
+   \|v_i(\xi)\|&\le C'|\xi| b_i'',\label{eq:average-length}\\
+   \lim_i\frac{Q(v_i(\xi),\Omega_i)}{b_i''}
+          &=c\big(\langle e_3,\beta\rangle
+                 +\sqrt{-1}\langle Je_3,\beta\rangle\big),
+                             \qquad c>0 \label{eq:average-period}
+\end{align}
+となる．従って $\lambda_i\le C'' b_i''$ である．
+$b_3$ が有界で \eqref{eq:small-torus} と同じ点の選択をしていれば，
+$l=1$ である．
+\end{corollary}
+\begin{proof}
+$\mathcal L^*$ の基底について定理\ref{thm:average-gluing}の
+$\theta_i$ をとり，それ以外の元については整数の線型結合をとる．
+$H_0$ の単位球にコンパクトな台をもつ非負の滑らかな関数 $\chi$ を，
+積分一で原点の近傍で正となるように選ぶ．
+$U_i(2)$ からの零延長
+\[
+             \alpha_i=\chi(f_i)\,df_i^1\wedge df_i^2\wedge d\theta_i
+\]
+は整類 $v_i(\xi)$ を表す．ここで $f_i$ は $P_i$ の第一成分であり，
+$E/\Gamma_i$ のコンパクト性と $P_i$ の固有性を使う．
+補題\ref{lem:harmonic-mass}の調和射影の評価から
+\eqref{eq:average-length} を得る．
+$\int\chi(f_i)\,d\mu_i\asymp M_i$ である．
+実際，前の証明の平坦な底の各単位球に対応する体積は
+\eqref{eq:average-volume} によって定数倍で比較でき，
+$\chi$ が正の下界をもつ部分で，全体の被覆の球の数の正の定数倍だけ
+互いに交わらない固定半径の小球がとれる．
+よって部分列で
+\[
+                  c=\lim_i\frac{1}{\sqrt8 M_i}\int\chi(f_i)\,d\mu_i>0
+\]
+とできる．\eqref{eq:base-frame} と \eqref{eq:global-angle} により，
+\eqref{eq:second-period} と同じく $\Theta_0(e_1,e_2,\beta)$ を使って
+\eqref{eq:average-period} を得る．
+$\xi^\sharp\mapsto\beta\mapsto\operatorname{pr}_W\beta$ は単射だから
+非零の整類が得られ，$l=2$ ならば実一次独立な二つの周期の極限が得られる．
+従って最後の主張は定理\ref{thm:second-torus}と同じ面積の比較による．
+\end{proof}
+
+ここで二つの大きい円周を含む底への固有写像 $P_i$ とその局所条件は仮定である．
+定理\ref{thm:torus-flag}だけでは一つの中心での結論しか得られず，
+特に $P_i^{-1}B(b_i,4)$ の全体を一つの球に入れる条件は直ちには従わない．

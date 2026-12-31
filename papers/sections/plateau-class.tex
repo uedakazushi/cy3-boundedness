@@ -1,0 +1,152 @@
+% !TeX root = ../short-classes.tex
+\section{拡大の途中の球の整類を表すトーラス}\label{sec:plateau-class}
+
+前節のトーラスと，それより大きい半径の正則な球から得る整類を比較する．
+実二次元のトーラスが異なる尺度の二方向からなる場合も，
+整数倍をとらずに整類を実現できる．
+
+\begin{theorem}\label{thm:plateau-torus}
+定理\ref{thm:torus-flag}で $0\le j<J$，$q=m_j$，
+$r_{i,j+1}=o(R_i)$，$R_i=o(r_{i,j})$ とする．次のいずれかを仮定する．
+\begin{enumerate}
+ \item $j=J-1$．
+ \item $j=J-2$ かつ $l_{J-1}=1$．
+\end{enumerate}
+対応する定理\ref{thm:last-product}の積領域のトーラス
+$\Sigma_i=\Phi_i(\{0\}\times F_i)$ について
+\begin{equation}\label{eq:plateau-torus}
+                \nu_q(x_i,R_i)=
+                  \{\pm\operatorname{PD}_{X_i}[\Sigma_i]\}
+                                \quad\text{in }H^q(X_i,\Z)
+\end{equation}
+となる．特に $q=4$ の場合は必ず上のいずれかの仮定が成り立つ．
+\end{theorem}
+
+\begin{proof}
+距離と球は $h_i$ に関するものとする．
+$s_i=r_{i,J}$ とする．
+第一の場合は $C_i=\{x_i\}$，第二の場合は
+$C_i$ を前節の閉路の像とおく．どちらも
+$C_i\subset B(x_i,o(R_i))$ である．
+$\delta_i(z)=d(z,C_i)$ とし，$U_j$ の正規直交基底を $u_1,\ldots,u_q$ とする．
+この基底で $\R^q$ の座標を固定する．
+
+\proofstep{全ての中間の半径での極限}
+中心 $z_i\in C_i$ を任意にとり，$s_i\le a_i'\le 8R_i$ で距離を割る．
+部分列上の極限で $U_j$ はユークリッド成分に入る．
+実際，定理\ref{thm:torus-flag}で $x_i$ を中心とすると，
+相続く二つの半径の間の極限が分かる．一方の半径と比が正の定数に
+収束する場合は，その尺度の極限の計量の定数倍をとればよい．
+中心の移動について，$a_i'$ が $r_{i,j+1}$ の正の定数倍以上ならば
+同じ空間内で原点を移すだけであり，
+$a_i'=o(r_{i,j+1})$ ならば第二の場合に限られ，
+命題\ref{prop:framed-transport}を使える．
+
+このとき $C_i$ の局所 Hausdorff 極限と空間全体は次の通りである．
+表の $\ast$ は原点，$\widetilde T$ は $T_J$ の距離を
+$\lim s_i/a_i'$ 倍したものである．
+\[
+\begin{array}{lll}
+ \text{条件}&\text{空間}&\text{集合}\\ \hline
+ r_{i,j+1}=o(a_i') &\R^q &\{\ast\}\\
+ j=J-1,\ a_i'\asymp s_i &\R^q\times\widetilde T
+                                      &\{\ast\}\\
+ j=J-2,\ a_i'\asymp r_{i,J-1} &\R^q\times S^1
+                                      &\{\ast\}\times S^1\\
+ j=J-2,\ s_i=o(a_i'),\ a_i'=o(r_{i,J-1}) &\R^q\times\R
+                                      &\{\ast\}\times\R\\
+ j=J-2,\ a_i'\asymp s_i &\R^q\times\R\times\widetilde T
+                                      &\{\ast\}\times\R\times\{\ast\}
+\end{array}
+\]
+第三行の円周の長さは尺度の比に応じて変える．
+第三行は補題\ref{lem:controlled-loop}の構成，
+最後の二行は命題\ref{prop:framed-transport}から従う．
+最後の二行で閉路の他の部分が入らないことには，
+閉路の時間差と距離の比の評価を使う．
+従って各極限で初めの $q$ 座標への射影を $f$ とすると，
+$C_i$ の極限 $C$ について
+\begin{equation}\label{eq:distance-to-core}
+           |f|\le d(\,\cdot\,,C)\le
+              |f|+(\lim s_i/a_i')\operatorname{diam}T_J .
+\end{equation}
+
+\proofstep{距離に応じた座標}
+$M>10+10\operatorname{diam}T_J$ を固定する．
+$C_i$ 上の任意の $z$ と $Ms_i\le a\le 8R_i$ について，
+$B(z,40a)$ 上で一様 Lipschitz な関数の組
+$f_{z,a}:B(z,40a)\to\R^q$ を
+\begin{align*}
+    \mathop{\mathrm{Av}}_{B(z,40a)}\sum_b
+                |A_i^t\nabla f_{z,a}^b-u_b|^2&=o(1),\\
+     \sup_{C_i\cap B(z,30a)}|f_{z,a}|&=o(a),\\
+     \delta_i-s_i\operatorname{diam}T_J-o(a)
+                 \le |f_{z,a}|&\le\delta_i+o(a)
+                             \quad\text{on }B(z,30a)
+\end{align*}
+となるようにとれる．実際，任意の列で表の極限をとり，
+射影の各座標を Lipschitz 定数 $1+o(1)$ で近似する．
+微分については \eqref{eq:directional-limit} を，
+残りは \eqref{eq:distance-to-core} を使う．
+先に距離を $a$ で割り，関数値にも同じ単位を用いてから，元の単位に戻す．
+有界球上での距離関数の収束には，さらに大きい球で集合を比較すればよい．
+任意の列でこの操作ができるので誤差は一様にとれる．
+
+二つの尺度 $a\ge a'\ge a/2$ で $B(z,3a)$ と $B(z',3a')$ が交われば，
+二つの関数の差は共通部分で一様に $o(a)$ である．
+実際，$B(z,12a)$ は $B(z',40a')$ に含まれる．
+この上で両関数の微分の差は二乗平均で小さい．
+ここで \eqref{eq:flat-frame} による Gram 行列の評価も使う．
+Poincaré 不等式と一様 Lipschitz 性，体積比較から
+$B(z,5a)$ 上の振幅は $o(a)$ となる．
+中心 $z$ で両方の値が $o(a)$ なので結論を得る．
+
+\proofstep{最小の尺度まで延ばす}
+$\delta_i\le 2Ms_i$ では，前節の構成の $f_i$ に $s_i$ を掛けたものを使う．
+ここでは前節の $A$ を $100M+L$ より大きく選んでおく．
+$Ms_i\le\delta_i\le 2Ms_i$ でこの写像は，
+最初の尺度 $a=Ms_i$ の $f_{z,a}$ とそれぞれの $B(z,3a)$ 上で
+$o(a)$ の差しかない．
+実際，上と同じ微分と $C_i$ 上の値の評価は，
+補題\ref{lem:smooth-approx}と前節の貼り合わせにより
+この最小の尺度の写像にも成り立つ．
+
+$Ms_i<\delta_i\le2R_i$ の範囲では
+$a=2^b Ms_i$，$b\ge0$ のうち
+$2a/3<\delta_i<2a$ を満たすものを使う．
+$C_i$ 上の有限個の中心による $B(z,3a)$ でその部分を覆い，
+従属する連続な一の分割で貼り合わせる．
+ただし最初の尺度と前節の写像の貼り合わせを
+$Ms_i<\delta_i< (5/4)Ms_i$ の範囲で済ませておく．
+この範囲では二番目の尺度は不要である．
+重なる二尺度の比は高々二なので，値の差について上の評価を使える．
+特に $Ms_i\le\delta_i\le2R_i$ では，得られる写像 $g_i$ は
+\[
+               \delta_i-s_i\operatorname{diam}T_J-o(\delta_i)
+                        \le|g_i|\le\delta_i+o(\delta_i)
+\]
+を満たし，零点をもたない．
+ここで $g_i$ は $\delta_i\le Ms_i$ ではそのまま前節の写像とする．
+
+\proofstep{整類の一致}
+$\overline B(x_i,R_i)$ はこの定義域に含まれる．この閉球で
+距離を $R_i$ で割ると，$g_i/R_i$ は原点を保つ
+$\R^q$ の単位閉球への誤差 $o(1)$ の近似となる．
+実際，$\delta_i=o(R_i)$ の点では値が零に近づく．
+残りは任意の点の列をとって $\delta_i/R_i$ が正の極限をもつとしてよい．
+使われる各尺度と $R_i$ の比は正の定数に部分収束し，
+関数の極限は \eqref{eq:directional-limit} と中心での値により，
+共通の基底 $u_b$ によるユークリッド座標に定まる．
+従って一の分割の選び方によらず同じ座標に近づく．
+必要なら $g_i(x_i)$ を引く．これは $o(R_i)$ の移動なので，
+その間境界では零点が生じない．
+
+$g_i$ の零点集合は $\Sigma_i$ である．実際，前節の構成で
+$f_i=0$ は $\delta_i<Ms_i$ に入る．これは表の最小の尺度で
+トーラスの直径が $M$ 未満であること，および前節の
+距離の近似による．この近傍では $g_i$ は滑らかな劣浸だから，
+原点の局所向きの類を引き戻して切除すると
+$\operatorname{PD}_{X_i}[\Sigma_i]$ を得る．
+第\ref{sec:regular-balls}節の定義と比べて
+\eqref{eq:plateau-torus} が従う．
+\end{proof}

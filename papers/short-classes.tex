@@ -27,7 +27,7 @@
 \widowpenalty=6000
 \title{Calabi--Yau 三次元多様体の変形と\\短い整三次類をもつ部分の体積}
 \author{}
-\date{2026年12月31日\quad v2.4}
+\date{2026年12月31日\quad v2.5}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -72,6 +72,8 @@ $\epsilon^{1/18}$ と次元および第三 Betti 数で決まる係数を掛け�
 極限の体積密度と全体積で表す．特に本質次元二では，
 体積 $1/6$ の計量の直径 $D$ が発散し，原始次数が $O(D^3)$ なら，
 第三コホモロジーの第一極小値は $o(D^{-1})$ となる．
+反対に，第一極小値と直径の積に正の下界があるときは，
+面積が $o(D^{-1})$ のシンプレクティックな実二次元トーラスを構成する．
 \end{abstract}
 
 \section{主定理}
@@ -269,6 +271,20 @@ $\mathrm{RCD}^*(0,N)$ 空間で一次のコホモロジーの次元が $N$ の�
 第一極小値に対して直径による上界を与える．
 定理\ref{thm:band-general}を合わせると，
 変形を選んだ場合には積分比にも必要条件を得る．
+
+第28節は，Cheeger--Naber \cite[定理2.11]{ChN} に記載された
+調和半径の評価を最後の尺度で使う．閉路に沿った小球の比較を組み合わせて，
+最小の二方向が別々の尺度で現れる場合にも，
+両方の円周を含む積領域を構成する．
+系\ref{cor:small-symplectic}ではその中のトーラスの面積と偏極の次数を比較する．
+第29節の定理\ref{thm:plateau-torus}では，積領域よりはるかに大きな
+尺度で作る第20節の整類を，このトーラスが整数倍をとらずに表すことを示す．
+そこで得る実二次元トーラスが複素曲線であるとは主張しない．
+
+第30節では，小さい円周の座標を二つの大きい円周の上で比較する．
+局所条件を仮定し，Kähler 形式による積分を底で平滑化して，
+微分の評価と整周期を保つ貼り合わせを行う．
+この方法は射影の微分が全ての点で最大階数となることを要しない．
 
 \section{余体積の微分}
 $\nabla=D+\theta+\theta^*$ は平坦接続の Hodge 分解で，$D$ は型を保つ計量接続である．
@@ -661,6 +677,9 @@ $H^1(\OO_X)=H^2(\OO_X)=0$ から偏極が延長する．切断は小平消滅に
 \input{sections/second-torus}
 \input{sections/torus-flag}
 \input{sections/flag-periods}
+\input{sections/last-product}
+\input{sections/plateau-class}
+\input{sections/symplectic-average}
 \begin{thebibliography}{99}
 \bibitem{BC}
 Y.~Brunebarbe and B.~Cadorel,
@@ -674,6 +693,10 @@ E.~Bruè, E.~Pasqualetto and D.~Semola,
 E.~Bruè, E.~Pasqualetto and D.~Semola,
 \emph{Rectifiability of RCD$(K,N)$ spaces via $\delta$-splitting maps},
 \arx{2001.07911v1}.
+\bibitem{ChN}
+J.~Cheeger and A.~Naber,
+\emph{Regularity of Einstein manifolds and the codimension 4 conjecture},
+\arx{1406.6534v10}.
 \bibitem{CN}
 T.~H.~Colding and A.~Naber,
 \emph{Sharp Hölder continuity of tangent cones for spaces with a lower Ricci curvature bound and applications},

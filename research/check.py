@@ -744,4 +744,22 @@ h15,H15,u15,U15 = symbols("h15 H15 u15 U15",positive=True)
 assert simplify((D14**3*h15*H15)**6/(D14**6*h15*H15*u15*U15)**3
                 - (h15*H15/(u15*U15))**3)==0
 
+# Symplectic averaging in Section 30. Express the symplectic plane as
+# the graph of a real map from <e3,Je3> to <Je1,Je2>, without normalizing it.
+a16,b16,c16,d16,u16,v16 = symbols("a16 b16 c16 d16 u16 v16")
+s16 = Matrix([0,a16,0,b16,1,0])
+t16 = Matrix([0,c16,0,d16,0,1])
+J16 = Matrix(6,6,lambda i,j:kap11.get((j+1,i+1),0)-kap11.get((i+1,j+1),0))
+assert t16.dot(J16*s16)==1
+xi16 = u16*s16+v16*t16
+beta16 = -xi16.dot(s16)*J16*t16+xi16.dot(t16)*J16*s16
+assert expand((beta16-xi16).dot(s16))==expand((beta16-xi16).dot(t16))==0
+# beta16 is the corrected covector, xi16-beta16 is the horizontal correction.
+corrected16 = {(j+1,):entry for j,entry in enumerate(beta16)}
+three16 = exterior_product(corrected16,kap11)
+def contract16(x,form):
+    return exterior_sum(*({k:a*v for k,v in contraction(j+1,form).items()}
+                          for j,a in enumerate(x)))
+assert not contract16(t16,contract16(s16,three16))
+
 print("Auxiliary equalities and finite checks passed.")

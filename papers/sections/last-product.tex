@@ -1,0 +1,261 @@
+% !TeX root = ../short-classes.tex
+\section{最小の尺度での積領域とシンプレクティックなトーラス}
+\label{sec:last-product}
+
+定理\ref{thm:torus-flag}の最後のトーラスでは，極限の実次元は六に達する．
+このときは計量の比較を伴う積領域が得られる．
+また，その一つ前のトーラスが円周なら，その方向まで含めた積領域が得られる．
+以下，$B^q(L)$ はユークリッド空間の半径 $L$ の開球である．
+添字 $J$ は定理\ref{thm:torus-flag}の最後の添字を指す．
+
+\begin{theorem}\label{thm:last-product}
+定理\ref{thm:torus-flag}の部分列をとり，$s_i=r_{i,J}$ とする．
+以下の二通りで $q$，平坦トーラス $F_i$ とその接空間の
+$\R^6$ の中での実現 $E$ を定める．
+\begin{enumerate}
+ \item 常に $q=m_{J-1}$，$F_i=T_J$，$E=E_J$ としてよい．
+ \item $J\ge2$，$l_{J-1}=1$ ならば
+ \[
+  q=m_{J-2},\qquad
+  F_i=(\R/L_i\Z)\times T_J,\qquad E=E_{J-1}\oplus E_J,\qquad
+  L_i\sim\Vol(T_{J-1})\,r_{i,J-1}/s_i
+ \]
+ としてもよい．
+\end{enumerate}
+$q$ 次元のユークリッド成分を $E^\perp$ と同一視する．
+任意の固定した $L>0$ について，十分先で滑らかな開埋め込み
+\[
+                \Phi_i:B^q(L)\times F_i\longrightarrow X_i
+\]
+があり，像は $y$ に近づく．$h_i'=s_i^{-2}h_i$，その平行形式を
+$\kappa_i',\Theta_i'$ とし，定理\ref{thm:torus-flag}と同じ位相を使う．
+平坦な積計量 $h_0$ に関して
+\begin{equation}\label{eq:last-product}
+   \sup\left(|\Phi_i^*h_i'-h_0|+
+       |\Phi_i^*\kappa_i'-\kappa_0|+
+       |\Phi_i^*\Theta_i'-\Theta_0|\right)\longrightarrow0
+\end{equation}
+である．標準形式は平行移動不変なので，右の各トーラス上でも意味をもつ．
+\end{theorem}
+
+ここで第二の場合の $L_i$ は発散する．
+そのため $F_i$ の全体を含む領域を得るには，
+半径が一定の球上での滑らかな収束だけでは足りない．
+
+\subsection{平坦な極限上の局所座標}
+
+\begin{lemma}\label{lem:smooth-approx}
+$h_i'$ に関して，中心 $p_i$ で定理\ref{thm:flat-frame}の枠と極限があり，
+極限は $Z=\R^a\times T$，$\dim Z=6$，
+さらに $\Vol_{h_i'}$ が $Z$ の通常の体積に収束するとする．
+枠は \eqref{eq:su-frame} のものであるとする．
+$Z$ の原点を中心とする任意の固定半径 $R$ の球への収束を，
+滑らかな写像
+\[
+                   P_i:B_{h_i'}(p_i,R)\longrightarrow Z
+\]
+で近似できる．これは局所微分同相で，距離の加法的な歪みは $o(1)$，
+さらに
+\begin{equation}\label{eq:last-local}
+ \sup\big(|P_i^*h_0-h_i'|+
+      |P_i^*\kappa_0-\kappa_i'|+
+      |P_i^*\Theta_0-\Theta_i'|+|\nabla dP_i|\big)=o(1).
+\end{equation}
+ここで $T_0Z$ は $L^t$ により $\R^6$ と同一視している．
+$A_i$ を $h_i'$ での枠とすれば，
+\begin{equation}\label{eq:last-frame}
+          \mathop{\mathrm{Av}}_{B_{h_i'}(p_i,R)}
+                       |dP_i\circ A_i-1|^2\longrightarrow0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\proofstep{調和座標での収束}
+$Z$ の十分小さい固定半径の球はユークリッド球である．
+少し大きい有界球の中の任意の中心の列で，同じ半径での
+Gromov--Hausdorff 収束と体積の収束が成り立つ．
+従って Cheeger--Naber \cite[定義2.9，定理2.11]{ChN} に記載された
+調和半径の下界を，距離を固定した定数倍にして適用できる．
+実際，その単位球の体積は $\omega_6$ に収束し，
+半径二の球は $\R^6$ の同じ球に近く，Ricci 曲率は零である．
+この調和座標では，内側で計量に一様な $C^{2,\alpha}$ 評価がある
+\cite[式(2.10)の直後]{ChN}．
+
+よってさらに小さい固定半径の球を有限個とって覆い，部分列で，
+各座標内で計量は $C^2$ で極限計量に収束する．
+これは $Z$ の開集合を座標で書いた計量である．
+実際，各座標の内側で極限への対応をとると，両方向の Lipschitz 評価と
+最短測地線の内側への包含から，極限の局所距離を保つ．
+像は開であり，平坦な局所座標への変換は $C^2$ 級以上である．
+例えば，ユークリッド座標は近くの適当な有限個の点からの距離の二乗の
+差で書ける．調和座標の間の変換写像についても内側で $C^2$ 収束をとれる．
+これは一様な一次微分の上界と，接続の変換式がその二次微分を
+両方の Christoffel 記号と一次微分で与えることから従う．
+以下の構成には固定した半径の球を少し越えた部分までこの被覆を使う．
+
+\proofstep{枠と平行形式の同定}
+これらの局所座標上で，極限の平坦座標の関数を近似列の調和座標に
+同じ関数として移すと，勾配の内積も収束する．
+従って \eqref{eq:directional-limit} と \eqref{eq:flat-frame} から
+その微分と $A_i$ の合成は二乗平均で所定の定ベクトルに近づく．
+ここで平坦座標は $\R^6$ の正規直交基底を使っている．
+$\kappa_i',\Theta_i'$ は平行なので，調和座標では部分列で一様収束する．
+一方，$A_i$ による引き戻しは \eqref{eq:su-frame} により二乗平均で
+$\kappa_0,\Theta_0$ に近づく．これで各平行形式の極限も決まる．
+
+\proofstep{近似写像}
+上で移した平坦座標を $Z$ への写像とみる．
+重なりで，二つの近い持ち上げの差は座標変換の収束により
+$C^2$ で零に近づく．よって調和座標で二次までの微分が有界な
+一の分割を使い，近い持ち上げを平均すればよい．
+必要な平滑化も $C^2$ で誤差が零に近づくように行える．
+極限では平坦座標が平行な微分をもつので \eqref{eq:last-local} が成り立つ．
+また \eqref{eq:last-frame} も従う．
+任意の部分列からこの構成ができるから，誤差を零に近づけられる．
+\end{proof}
+
+\subsection{前の円周の周りでの貼り合わせ}
+
+\begin{proof}[定理\ref{thm:last-product}の証明]
+\proofstep{最小の尺度}
+\eqref{eq:volume-torus} と \eqref{eq:volume-product} から
+\[
+                    \Vol_{h_i'} B_{h_i'}(x_i,1)\sim\alpha_J
+\]
+である．よって $x_i$ での極限は測度を通常の体積にしても
+$Z_J$ である．以下 $h_i'$ で距離を測り，$A>L+5+2\operatorname{diam}T_J$
+を固定する．
+第一の場合には $U_i=B(x_i,A)$ 上で補題\ref{lem:smooth-approx}を使えば，
+$P_i=(f_i,\pi_i):U_i\to\R^q\times T_J$ が得られる．
+$U_i$ の境界からの距離が一以下なら $|f_i|>L+1$ である．
+逆写像の議論は第二の場合と合わせて最後に行う．
+
+\proofstep{閉路とその拡大}
+第二の場合には $r_{i,J-1}$ を単位とした極限は
+$\R^q\times(\R/\ell\Z)$，$\ell=\Vol(T_{J-1})$ である．
+この尺度で \eqref{eq:controlled-initial} が成り立つので，
+補題\ref{lem:controlled-loop}で非負関数を零とし，周期 $l_i\to\ell$ の
+閉路を作る．時間も距離も $t_i=s_i/r_{i,J-1}$ で割り，
+$h_i'$ でのこの閉路を $c_i:\R/L_i\Z\to X_i$，$L_i=l_i/t_i$ とする．
+時間の円周の距離と像の距離の比は一様に一に近づく．
+
+任意の $z_i=c_i(b_i)$ で，命題\ref{prop:framed-transport}により，
+$h_i'$ での極限は作用と通常の体積まで含めて $x_i$ と同じである．
+$\R^{q+1}$ の初めの $q$ 方向を $U_{J-2}$ により定め，最後の方向を
+$E_{J-1}$ 内の閉路の進む単位方向により定める．
+このとき $c_i(b_i+\tau)$ は，$\tau$ の有界な区間で
+$(0,\tau,0)\in\R^q\times\R\times T_J$ に一様に収束する．
+これは同命題の第三の主張であり，$t_i$ 倍の時間区間に適用している．
+
+\proofstep{三種類の座標}
+$U_i=\{z:d(z,c_i)<A\}$，$B=A+5$ とする．
+閉路を時間差が一以上二以下の等間隔に分け，分点の時刻と像を
+$b_{i,a}$，$z_{i,a}$ とする．中心 $z_{i,a}$，半径 $30B$ で
+補題\ref{lem:smooth-approx}を適用する．得られた写像を
+\[
+             P_{i,a}=(f_{i,a},u_{i,a},\pi_{i,a}):
+                 B(z_{i,a},30B)\longrightarrow\R^q\times\R\times T_J
+\]
+とし，$|\tau|\le 12B$ で
+$P_{i,a}(c_i(b_{i,a}+\tau))=(0,\tau,0)+o(1)$ を課す．
+前段により任意の $a=a_i$ について部分列で構成できるので，
+全ての誤差は $a$ によらず零に近づくようにとれる．
+
+$u_{i,a}$ を $b_{i,a}+u_{i,a}\bmod L_i$ に置き換え，
+積 $\R^q\times F_i$ への写像として使う．
+半径 $2B$ の二つの球が交わるとき，両中心の時間差は十分先で $5B$ 未満である．
+従って一方の中心で，二つの写像の値は $o(1)$ の距離にある．
+さらに同じ中心の半径 $8B$ の球で，二つの微分の差は
+\eqref{eq:last-frame} と \eqref{eq:flat-frame} により二乗平均で零に近づく．
+微分の共変微分は \eqref{eq:last-local} で一様に $o(1)$ である．
+従って差は半径 $6B$ の球で一様に $o(1)$ である．
+平坦な積の接空間は平行移動で比較している．
+中心から最短測地線上で積分すれば，写像の値も一様に近づく．
+
+半径 $B$ の球ですでに $U_i$ を覆い，半径 $2B$ でも重複度は
+閉路の距離の比から有界である．よって半径 $2B$ の被覆に従属する，
+二次までの微分が有界な一の分割を選べる．
+実際，補題\ref{lem:smooth-approx}の調和座標で，
+半径 $B$ の球上で一で半径 $2B$ の中に台をもつ関数を作り，
+その和で割ればよい．$F_i$ の単射半径には正の下界があるので，
+近い持ち上げを用いて写像を平均する．分割を微分した項には，
+値または微分の差が因子として現れる．従ってこうして得た
+\[
+                      P_i=(f_i,u_i,\pi_i):U_i\longrightarrow\R^q\times F_i
+\]
+にも \eqref{eq:last-local} が成り立つ．
+また $U_i$ の半径 $2B$ の各球との共通部分では，対応する
+$P_{i,a}$ からの値の差が $o(1)$ となる．
+
+$U_i$ 内で閉路までの距離が $A-1$ 以上なら $|f_i|>L+1$ である．
+実際，最近点で極限をとれば，$\R^q\times\R\times T_J$ での
+第二成分の軸までの距離が $A-1$ 以上となる．
+各 $P_{i,a}$ が距離の近似であり，閉路がこの軸に近いことを用いた．
+
+\proofstep{一枚の被覆}
+どちらの場合も，$P_i$ を $|f_i|<L$ に制限すれば
+$B^q(L)\times F_i$ への固有な局所微分同相である．
+像は空でなく，従って被覆となる．同じ像をもつ二点の距離は
+一様に $o(1)$ である．第一の場合は距離の歪みの評価による．
+第二の場合には各点から閉路への最近点の時刻が，
+対応する $u_i$ から円周の距離で $A+o(1)$ 以内にある．
+よって二つの時刻の差は高々 $2A+o(1)$ である．
+一方の最近点から時刻が二以内の分点をとれば，
+半径 $30B$ のその球で両点を比べられる．
+ここでは $P_i$ はその分点の写像と，半径 $4B$ 以内でも $o(1)$ の差しかない．
+実際，平均に寄与する半径 $2B$ の球の中心は分点から $6B$ 以内にあり，
+同じく二つの微分の差の評価と閉路上の値を使えばよい．
+この有界球では $L_i\to\infty$ なので実座標を円周に移しても距離は変わらない．
+$P_{i,a}$ の距離の歪みの評価から結論が従う．
+
+最後に $|f_i|<L$ の点は $U_i$ の境界から一以上離れている．
+もし同じ像をもつ相異なる二点があれば，これらを結ぶ長さ $o(1)$ の
+最短測地線全体が $U_i$ に入る．その像を平坦な被覆空間に持ち上げると，
+単射半径の下界により両端の値は同じである．
+一方，\eqref{eq:last-local} から弧長パラメータに関する速さが一に近く
+加速度は $o(1)$ だから，これは不可能である．
+従って逆写像があり，それを $\Phi_i$ とすれば \eqref{eq:last-product} が従う．
+像が $y$ に近づくのは，元の $h_i$ で $x_i$ からの距離が
+第一の場合 $O(s_i)$，第二の場合 $O(r_{i,J-1})$ であることによる．
+\end{proof}
+
+\subsection{面積の小さいトーラス}
+
+\begin{corollary}\label{cor:small-symplectic}
+定理\ref{thm:degree-or-period}の仮定で，$D_i\lambda_i$ に正の下界があるとする．
+測度付き極限のほとんど全ての点 $y$ について部分列上に，
+その近くで滑らかに埋め込まれた実二次元トーラス $\Sigma_i$ があり，
+法束は自明で，$\kappa_{X_i}$ の制限はシンプレクティックである．
+その向きについて
+\begin{align}
+   \inf_{\Sigma_i}\frac{\kappa_{X_i}|_{\Sigma_i}}
+                            {dA_{g_{X_i}}}&\longrightarrow1,\label{eq:kaehler-angle}\\
+   0<\frac{H_i[\Sigma_i]}{d_i^{1/3}}
+      &\sim\operatorname{Area}_{g_{X_i}}(\Sigma_i)=o(D_i^{-1}).
+                                                    \label{eq:small-area}
+\end{align}
+さらに \eqref{eq:last-product} の積の中の全てのトーラスに同じ評価が成り立つ．
+\end{corollary}
+\begin{proof}
+定理\ref{thm:degree-or-period}の証明により，初めの二方向の後で
+次元が四に達し，そこまでの空間は $U_0\oplus JU_0$，
+残る二方向は複素直線 $W$ である．
+最後の二方向が一度に現れる場合には定理\ref{thm:last-product}の第一，
+別々の場合には第二を用いる．$q=4$ で $E=W$ となる．
+$\Sigma_i=\Phi_i(\{0\}\times F_i)$ とおく．
+$W$ に複素構造による向きを与えると，$\kappa_0$ はその面積形式であるから，
+\eqref{eq:last-product} により \eqref{eq:kaehler-angle} を得る．
+特に十分先でシンプレクティックである．
+
+\eqref{eq:four-lengths} の記号で
+\[
+   \operatorname{Area}_{g_{X_i}}(\Sigma_i)\asymp D_i^2 h_{i,3}h_{i,4},
+   \qquad
+   \operatorname{diam}_{g_{X_i}|_{\Sigma_i}}\Sigma_i\le C D_i h_{i,3}.
+\]
+$h_{i,3}=o(h_{i,2})$ と \eqref{eq:four-lengths} から
+$h_{i,3}h_{i,4}=o(D_i^{-3})$ である．
+これと $\kappa_{X_i}\in H_i/d_i^{1/3}$ から \eqref{eq:small-area} を得る．
+ここで直径の上界 $C D_i h_{i,3}$ は，二方向の尺度の比が発散する場合には，
+この計量で零に近づくとは限らない．
+\end{proof}
