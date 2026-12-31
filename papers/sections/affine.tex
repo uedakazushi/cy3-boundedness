@@ -92,56 +92,91 @@ $Q\le B^2$ だから $\Phi$ も有界である．よって整数 $Q$ が $q(a)+1
 $a>0$ では $Q=a$ は全ての $u_i$ が一であることと同値であり，最後の主張は種数の加法公式から従う．
 \end{proof}
 
-\begin{corollary}\label{cor:virtual}
-$1\le a$，$n\ge8192$ とする．ある滑らかな $S\in|nH|$ と $D\in\Pic S$ が
+\subsection{有効性を仮定しない種数の評価}
+曲線稿 \cite[第15--16節]{Curves} に合わせ，
 \[
-                    DL=a,\qquad D^2+na>0
+  k_0=\begin{cases}6&d>1,\\8&d=1,\end{cases}\qquad
+  A_1=1+k_0+2/(k_0d),\qquad c_d=A_1+2+1/A_1
+\]
+とし，$G_d(s)=(s^2+\sqrt{s^4+4c_d d s^3})/(2d)$ とおく．
+$S$ 上の $D$ に対し $\Gamma(D)=(D^2+na)/2$ は随伴公式に現れる整数である．
+\begin{corollary}\label{cor:virtual}
+$n\ge8192$ とする．ある滑らかな $S\in|nH|$ と $D\in\Pic S$ が
+\[
+                    DL=a>0,\qquad \Gamma(D)>0
 \]
 を満たせば
-\[
-                   d^{1/3}<25a .
-\]
+\begin{equation}\label{eq:virtual-degree}
+                       d\le10a^3 .
+\end{equation}
 特に $D$ の有効性も，軌跡の次元や他の Hodge 類の情報も必要ない．
-さらに $n\ge8192 a$ なら $d^{1/3}<24a$ であり，このとき $d\ge a$ または $n\ge8192 a^2$ なら
-捩れを除き $D$ 自身を局所平面的な被約曲線で表せる．
+$a\le d$ ならば，さらに $d<16a^3/\Gamma(D)^2$ である．
+
+より一般に $1\le a\le nd/8192$ なら，$\Gamma(D)$ の符号によらず
+\begin{equation}\label{eq:virtual-genus}
+               \Gamma(D)<G_d(a)
+\end{equation}
+が成り立つ．この次数範囲で
+\begin{equation}\label{eq:virtual-reduced}
+          \Gamma(D)\ge -n/4,\qquad n\ge4G_d(a)+32
+\end{equation}
+なら，$D$ は捩れを除いて局所平面的な被約曲線で表せる．
+特に $a\le d$ で $n\ge 16a^{3/2}/\sqrt d+32$ なら，第二の不等式は自動的である．
 \end{corollary}
 \begin{proof}
-まず $d\ge a$ とする．$a\le nd/2$，$\Delta<na+a^2/(nd)<n^2d/4096$ なので定理\ref{thm:signed}を使える．
-$\gamma(Z)=p_a(Z)-1$，$\gamma(0)=0$ と書くと
+$1\le a\le nd/8192$ とする．$\Gamma(D)<-n/4$ なら \eqref{eq:virtual-genus} は自明なので，
+$\Gamma(D)\ge -n/4$ と仮定する．
 \[
-     0<(D^2+na)/2
-       =\gamma(C_+)+\gamma(C_-)-n HC_--C_+C_- .
+             \Delta(D)\le na+n/2+a^2/(nd)<n^2d/4096
 \]
-共通の素成分はないので $C_+C_-\ge0$ であり，少なくとも一方の $\gamma$ は正である．
-$B=H(C_++C_-)<256a/255$ だから，曲線稿 \cite[定理11.1]{Curves} により
+より，定理\ref{thm:signed}の表示を使える．$b_\pm=HC_\pm$ とおけば
 \[
-                       d^{1/3}<24B<25a
+             b_+-b_-=a,\qquad b_++b_-\le (256/255)(a+1/2)<2a .
 \]
-を得る．この段階では $n$ を $a$ に応じて増やす必要はない．
+$\gamma(C)=p_a(C)-1$，$\gamma(0)=0$ とする．
+$C_\pm$ は $X$ の中で局所完全交差であるから，曲線稿 \cite[定理15.1]{Curves} により
+$C_\pm\ne0$ なら $\gamma(C_\pm)<G_d(b_\pm)$ である．
 
-さらに $n\ge8192a$ ならば，同稿 \cite[定理9.1]{Curves} より
+\proofstep{負の部分}
+$c_d<23/2$ であり，$0<s\le2a$ では
 \[
-        \gamma(C_+)+\gamma(C_-)\le B^2/(2d)+13B/2<8a .
+        G_d'(s)\le 2G_d(s)/s
+        \le 2(s/d+4\sqrt{s/d})
+        \le n/2048+\sqrt{n}/8<n/256 .
 \]
-従って $C_-=0$ であり，$D$ は捩れを除いて有効因子 $C_+$ に等しい．
-$HC_+=a$，$\gamma(C_+)>0$ だから同稿 \cite[定理11.1]{Curves} より $d^{1/3}<24a$ を得る．
+最初の不等式は $G_d(s)/s^2$ の単調減少による．$C_+C_-\ge0$ なので
+\begin{align}
+ \Gamma(D)&=\gamma(C_+)+\gamma(C_-)-n b_- -C_+C_-\notag\\
+           &< G_d(a)-(127/128)n b_- .\label{eq:cost-negative}
+\end{align}
+これで \eqref{eq:virtual-genus} を得る．
+\eqref{eq:virtual-reduced} の下で $b_-\ge1$ なら右辺は $-n/4$ より小さくなり，
+矛盾する．従って $C_-=0$ である．
 
-さらに $U=(C_+)_{\mathrm{red}}$，$V=C_+-U$ と書く．
-各成分 $C_i$ の次数を $b_i=HC_i$ とすると，$C_i^2\le-(n-13-b_i/d)b_i$，
-$i\ne j$ で $C_i C_j\le64b_i b_j$ である（同稿第10節）．従って
+\proofstep{重複する成分}
+$V=C_+-(C_+)_{\mathrm{red}}$ とする．
+曲線稿 \cite[定理16.1]{Curves} では，各重複成分を一つずつ被約な台に付け加える際に
+三次元多様体内で厚みの方向を選び直し，その成分と他成分との交点を評価している．
+この定理により
 \[
-      \gamma(C_+)=\gamma(U)+\gamma(V)+UV
-               \le 7a-(n-14-64a)HV .
+             \Gamma(D)=\gamma(C_+)<G_d(a)-(n-2G_d(a)-4)HV .
 \]
-$V\ne0$ なら右辺が負になるので $C_+$ は被約である．
+$HV\ge1$ なら \eqref{eq:virtual-reduced} に反する．従って $V=0$ である．
 
-$d<a$ なら $d^{1/3}<24a$ は自明である．$n\ge8192a^2$ ならこの場合も
-$a\le nd/2$，$\Delta<n^2d/4096$ なので定理\ref{thm:signed}を使える．$Q\ge a+1$ なら
-\[
-              n(Q-a)<\Phi\le77B^2<77(256a/255)^2
-\]
-に矛盾する．従って $Q=a$ である．
+\proofstep{次数の評価}
+$a\le d$ なら $G_d(a)<4a^{3/2}/\sqrt d$ である．実際，
+$(1+\sqrt{1+4c_d})/2<4$ を使えばよい．従って $\Gamma(D)>0$ ならば
+$d<16a^3/\Gamma(D)^2$ となる．また正整数 $\Gamma(D)<G_d(a)$ から
+$d<a^2+c_d a^3$ となり，$d>10a^3$ は曲線稿 \cite[系15.2]{Curves} と同じ数値で不可能である．
+実際，$d>10a^3$ なら $c_d<64/7+1/30$ であり，
+$a\ge2$ なら $a^2+c_d a^3<10a^3$，$a=1$ なら $1+c_d<11$ である．
+$a>d$ のときは \eqref{eq:virtual-degree} は自明である．
 \end{proof}
+
+従って，$n$ は $8192$ に固定しても，$a\le 60d^{1/3}$ かつ $a\le d$ の範囲で
+$\Gamma(D)\ge-n/4$ ならば，捩れを除いて被約な代表がある．
+一方，すべての $a\ge1$ に対し，$n\ge8192a^2$ なら次数範囲と
+$n\ge4G_d(a)+32$ がともに満たされる．
 
 逆に局所平面的な次数 $a$ の被約曲線で算術種数が二以上のものがあれば，
 補題\ref{lem:contain}により $n\ge8192a$ の全てでこの条件を満たす．

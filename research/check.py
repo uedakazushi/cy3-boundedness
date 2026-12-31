@@ -342,4 +342,31 @@ for ell2 in (1,2,3,7):
                     +line_chi(a0-(ell2+m2)*q3))
             assert expand(chi2-d0*ell2*m2*q3**2*(a0-R(q3*(ell2+m2),2))) == 0
 
+# A one-component extension and the weighted intersection identity.
+for degree2 in range(-50,51):
+    assert 2*(degree2//2)+2-degree2 > 0
+    assert -(degree2//2)-1 == ceil(F(-degree2,2))-1
+wts = symbols("w1 w2 w3")
+gg = symbols("g1 g2 g3")
+length_pairs = {(0,1):a0, (0,2):b0, (1,2):c0}
+lhs = 2*sum(w**2*g for w,g in zip(wts,gg))
+lhs += 2*sum(wts[i]*wts[j]*l for (i,j),l in length_pairs.items())
+rhs = 2*(sum(gg)+sum(length_pairs.values()))
+for i,w in enumerate(wts):
+    rhs += (w**2-1)*(2*gg[i]+sum(l for pair,l in length_pairs.items() if i in pair))
+rhs -= sum((wts[i]-wts[j])**2*l for (i,j),l in length_pairs.items())
+assert expand(lhs-rhs) == 0
+for w in range(2,101):
+    assert 2*(w**2-1) <= 3*(w**2-w)
+
+# The genus bound for a line bundle, including the negative part and multiplicity.
+A11 = F(37,4)
+assert A11+2+1/A11 < F(23,2)
+assert 1+4*F(23,2) < 7**2
+assert F(1,8192)+F(1,2*8192)+F(1,8192**3) < F(1,4096)
+assert F(256,255)*F(3,2) < 2
+assert F(1,2048)+F(1,8*90) < F(1,256) and 90**2 < 8192
+assert F(1,4)-F(127,128) < -F(1,4)
+assert 16**2*60**3 < (8192-32)**2
+
 print("Auxiliary equalities and finite checks passed.")

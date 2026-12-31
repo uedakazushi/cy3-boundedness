@@ -29,7 +29,7 @@
 \widowpenalty=6000
 \title{Picard 数一の Calabi--Yau 三次元多様体上の\\曲線の正規化次数と算術種数}
 \author{}
-\date{2026年12月31日\quad v5.1}
+\date{2026年12月31日\quad v5.2}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -44,7 +44,7 @@ $O((b/d^{1/3})^{3/2}+b^2/d)$ で上から抑える．
 この楕円曲線も固定した三次元多様体上では有限本であり，さらにそれらに沿う Seshadri 定数を漸近的に決定する．
 高次数では，任意の $Z$ に対して $p_a(Z)-1\le b^2/(2d)+b/2+\min\{6b,96d\}$ を示す．
 共通の滑らかな曲面に載る整曲線に整数の重みを付けた場合には，種数と交点数の二次式の漸近上界も与える．
-最後に，判別式の小さい半安定ベクトル束について，一般曲面上の全ての曲線への制限と
+また判別式の小さい半安定ベクトル束について，一般曲面上の全ての曲線への制限と
 第三 Chern 数を評価する．第一 Chern 類が数値的に零で正規化した第二 Chern 数が
 十分小さければ，固定した階数で三次元多様体上の全ての曲線への制限も扱う．
 
@@ -147,6 +147,10 @@ $p_a(Z)-1\ll m_0^2 U^3$ である．従って $x c_2(X)\le10^{-12}$ では，
 任意の一次元閉部分スキームに対して $p_a(Z)-1\ll U^3$ となる．
 これらの粗い評価は標数零のみで得られ，点の爆発ごとの特異点の寄与も同時に測る．
 種数については第\ref{sec:frobenius-genus}節で第二 Chern 数の仮定を外し，指数も改善する．
+さらに第\ref{sec:one-layer}節では，滑らかな曲面に載る被約曲線の一成分に
+三次元多様体の中で別の厚みを与え，その成分と残りとの交点数を評価する．
+例えば $B/r$ が有界なら，第\ref{sec:weighted-genus}節の整数係数の二次式は
+絶対値が $Q$ の定数倍以下であり，この定数は $B/r$ の上界のみによる．
 
 \proofstep{先行研究との関係}
 Z.~Liu \cite[定理1.4]{ZL} および Di Gennaro--Rapagnetta--Sabatino \cite{DRS,DRS2} は，
@@ -1131,6 +1135,7 @@ $h=4$，$Z\ne R$ なら $\II_{R/Z}$ は $B$ 上階数一の捩れなし層であ
 \input{sections/all-restrictions}
 \input{sections/normalized-schemes}
 \input{sections/frobenius-genus}
+\input{sections/one-layer}
 
 \appendix
 \section{階数一における対称微分の行列式の構成}\label{sec:det}

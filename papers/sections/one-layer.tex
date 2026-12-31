@@ -1,0 +1,98 @@
+% !TeX root = ../cy3-boundedness.tex
+\section{一成分の厚みを変えたときの交点数}\label{sec:one-layer}
+
+$k=6$（$d>1$），$k=8$（$d=1$）とし，
+\[
+ A_1=1+k+2/(kd),\quad c_d=A_1+2+1/A_1,\quad
+ G_d(b)=\frac{b^2+\sqrt{b^4+4c_d db^3}}{2d}\qquad (b\ge0)
+\]
+とおく．$G_d$ は増加し，$G_d(0)=0$，$b>0$ で $G_d(b)/b$ も増加するから
+$G_d(b_1)+G_d(b_2)\le G_d(b_1+b_2)$ である．
+定理\ref{thm:frobenius-genus}の \eqref{eq:frobenius-degree} により，
+生成点で局所完全交差の任意の一次元閉部分スキーム $Z$ で
+$\gamma(Z)=p_a(Z)-1<G_d(HZ)$ となる．
+特にこれは滑らかな曲面 $S\in|nH|$ 上の有効因子に使える．$\gamma(0)=0$ とする．
+
+\begin{theorem}\label{thm:price}
+$S$ 上の零でない有効因子 $Z$ に対し $b=HZ$，$U=Z_{\mathrm{red}}$，$V=Z-U$ と書く．
+このとき
+\begin{equation}\label{eq:price}
+             \gamma(Z)<G_d(b)-(n-2G_d(b)-4)\,HV .
+\end{equation}
+特に $n\ge 3G_d(b)+4$ ならば，$\gamma(Z)\ge0$ を満たす $Z$ は被約である．
+\end{theorem}
+
+\begin{lemma}\label{lem:add-layer}
+$U$ を $S$ 上の被約な有効因子，$C$ をその一つの整成分とする．
+$X$ に $U$ を含みサイクルが $[U]+[C]$ である純一次元閉部分スキーム $Y$ が存在し，
+生成点で局所完全交差で，
+\begin{equation}\label{eq:add-layer}
+             \gamma(Y)\ge\gamma(U)+
+                    \left\lceil\frac{nHC+UC}2\right\rceil-1
+\end{equation}
+となる．$Y$ が $S$ に含まれることは要求しない．
+\end{lemma}
+\begin{proof}
+$f:\Sigma\to C$ を正規化とし，$g=g(\Sigma)$ とする．余法束の完全列
+\[
+       0\longrightarrow\OO_U(-nH)\longrightarrow\II_{U/X}/\II_{U/X}^2
+                  \longrightarrow\OO_U(-U)\longrightarrow0
+\]
+を $\Sigma$ に引き戻した階数二の束を $W$ とおく．$e=\deg W=-nHC-UC$ である．
+$\Sigma$ 上に次数 $\lfloor e/2\rfloor+g$ の直線束 $M$ をとれば，
+\[
+            \chi(W^\vee\otimes M)=2\lfloor e/2\rfloor+2-e>0 .
+\]
+従って非零射 $W\to M$ がある．$f$ と包含の合成も $f$ と書き，
+対応する $\II_{U/X}\to f_*M$ の像を $F$ とすれば，
+$F$ は $C$ 上の階数一捩れなし層であり，$\chi(F)\le\chi(M)=\lfloor e/2\rfloor+1$ である．
+
+核はイデアルであり，これで定まる $Y$ について
+$0\to F\to\OO_Y\to\OO_U\to0$ となる．従って純性，サイクルの式と
+\eqref{eq:add-layer} が従う．$C$ の生成点では二次元正則局所環の長さ二の商である．
+そのイデアルは一つの正則パラメータと残りのパラメータの二乗で生成できるから，
+生成点で局所完全交差である．
+\end{proof}
+
+\begin{proof}[定理\ref{thm:price}の証明]
+$C$ は $V$ の任意の整成分とし，$U_0$ を $C$ を含む $U$ の連結成分とする．
+被約連結なので $\gamma(U_0)\ge-1$ であり，$U_0 C=UC$ である．
+$U_0$ と $C$ に補題\ref{lem:add-layer}を適用すると，得られる $Y$ の次数は
+$HU_0+HC\le b$ だから
+\[
+          nHC+UC< 2G_d(b)+4.
+\]
+重複度を込めて足し，$HC\ge1$ を使うと $UV\le(2G_d(b)+4-n)HV$ となる．
+$\gamma(Z)=\gamma(U)+\gamma(V)+UV$ と $G_d(HU)+G_d(HV)\le G_d(b)$ から結論を得る．
+\end{proof}
+
+\begin{corollary}\label{cor:weighted-uniform}
+第\ref{sec:weighted-genus}節の記号の下で，$U=\bigcup_i\Gamma_i$ とする．
+$S\in|nH|$ とすれば，$|a_i|\ge2$ である各 $i$ について
+\begin{equation}\label{eq:incidence}
+       2\gamma_i+\sum_{j\ne i}\iota_{ij}<2G_d(B)+4 .
+\end{equation}
+さらに全ての非零整数係数について
+\begin{align}
+     \Phi(\boldsymbol a)&\le 2G_d(B)+(3G_d(B)+6)(Q-B)
+                           -\sum_{i<j}(a_i-a_j)^2\iota_{ij},\label{eq:weighted-uniform}\\
+     |\Phi(\boldsymbol a)|&\le 2G_d(B)+(3G_d(B)+6)(Q-B)+4Q .\notag
+\end{align}
+\end{corollary}
+\begin{proof}
+$Z=\sum|a_i|\Gamma_i$ に対する直前の証明で $C=\Gamma_i$ とすれば，
+$nHC+UC$ は \eqref{eq:incidence} の左辺に等しい．一方
+\[
+      \Phi(\boldsymbol a)=2\gamma(U)
+       +\sum_i(a_i^2-1)\left(2\gamma_i+\sum_{j\ne i}\iota_{ij}\right)
+                -\sum_{i<j}(a_i-a_j)^2\iota_{ij}.
+\]
+$|a_i|\ge2$ なら $a_i^2-1\le 3(a_i^2-|a_i|)b_i/2$ であるから第一の評価を得る．
+第二の評価は $\gamma_i\ge-1$ と
+$|\Phi(\boldsymbol a)|\le\Phi(|\boldsymbol a|)+4Q$ による．
+\end{proof}
+
+特に $B/r$ が有界ならば $G_d(B)$ も有界なので，$|\Phi|\ll Q$ となる．
+また $d>10B^3$ なら，系\ref{cor:frobenius-genus}により上の $Y$ と $U$ の
+算術種数は高々一であり，\eqref{eq:incidence} の左辺は四以下となる．
+従ってこの場合には \eqref{eq:weighted-uniform} の $G_d(B)$ を零に替えてよい．
