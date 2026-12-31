@@ -1,0 +1,205 @@
+% !TeX root = ../short-classes.tex
+\section{積分比によらない評価}\label{sec:angle}
+
+第一極小値そのものの代わりに，短いベクトルの方向を制限する．
+$v\in H^3(X,\R)$ の $(p,q)$ 成分を $v^{pq}$ と書く．
+従って $\|v\|^2=2(\|v^{30}\|^2+\|v^{21}\|^2)$ である．
+
+\begin{theorem}\label{thm:angle}
+第1節の仮定の下で，次の各結論が成り立つ．
+\begin{enumerate}
+ \item $2\le g\le3$ とする．任意の $\tau>0$ に対し，$g,\tau$ だけで決まる
+ $c>0$ があり，ある点で
+ \begin{equation}\label{eq:angle}
+    0\ne v\in\Lambda,\quad \|v\|\le c\quad\Longrightarrow\quad
+                         \|v^{21}\|<\tau\|v\|
+ \end{equation}
+ が全ての $v$ に対して成り立つ．
+ \item $2\le j\le g$，$d_0=\max(0,g-2j)$ とし，
+ $d_0(d_0+1)/2<j$ を仮定する．ただし $j=2$ のときはさらに $g\le4$ とする．
+ このとき $g$ だけに依存する $c>0$ があり，ある点で $\lambda_j\ge c$ となる．
+\end{enumerate}
+\end{theorem}
+
+第一の結論には $b_3=4,6$ が対応する．$v^{21}$ が小さい場合には
+$\|v\|$ の一様正下界は主張しない．第二の結論は例えば
+$g\ge5$ で $j=\lceil g/2\rceil$ に適用できる．
+
+\begin{proof}
+\proofstep{最大点と部分空間}
+いずれかの結論が成り立たないと仮定する．$g$ と第一の場合の $\tau$ を固定する．
+第二の場合には有限個の選択肢から $j$ を固定できる．
+$c_\nu>0$，$c_\nu\to\infty$ として，族の列をとり，その全ての点で，第一の場合には
+\[
+      0\ne v\in\Lambda,\quad
+      \|v\|\le e^{-2gc_\nu},\qquad \|v^{21}\|\ge\tau\|v\|
+\]
+を満たすベクトルがあり，第二の場合には $\lambda_j<e^{-2gc_\nu}$ であるとする．
+第3節の $c=c_\nu,\ b=0$ で，雑音の密度は固定密度の $c_\nu$ 倍への拡大を用い，
+滑らかな最小値 $F_0$ をとる．
+候補となる全ての格子は長さ $e^{-2gc_\nu}$ 以下の全ての整ベクトルを含む．
+実際，一つでも含まなければこれを加え飽和すると，重みを含めた値が少なくとも
+$c_\nu$ 小さくなる．ここでは候補の階数が $g$ でも，最小値は全階数で同じことを使う．
+
+定理\ref{thm:ramification}の $A$ は big である．従ってある正整数 $l$ と
+境界で消える $lA$ の非零切断 $\sigma$ がある．
+$\psi=\log\|\sigma\|^2$ は境界と零点で $-\infty$ に行き，
+それ以外で Levi 形式は $-lm\,\omega$ である．
+よって $F_0\le0$ から $F_0+\psi/(c_\nu lm)$ は内部の滑らかな点で最大となる．
+この点の $\omega$ に関する各単位ベクトル $\xi$ で，\eqref{eq:chain} の方向ごとの式より
+\begin{equation}\label{eq:angle-max}
+        \sum_I p_I L_I(\xi)
+        \le\frac{C_g'}{c_\nu}
+        \left(1+\sum_{I\in\mathcal A_0}|\partial f_I(\xi)|^2\right).
+\end{equation}
+実際 $h_{IJ}=O(1/c_\nu)$ で旗の長さは高々 $g+1$ である．
+
+$p_I\ge 1/(g+1)$ となる一つの候補の実包を $W_\nu$ とし，
+部分列をとりその次元 $k$ を固定する．第一の場合には $k\ge1$，第二の場合には
+$k\ge j$ である．実構造と偏極に適合するユニタリ枠を選び，$\Omega$ を固定し，
+$W_\nu$ は等方空間 $W$ に収束するとしてよい．
+接空間を $H^{2,1}$ と同一視し，$T_\xi=\theta_\xi$，$Y_\xi=(T_\xi)_{12,21}$ とする．
+
+\proofstep{微分の消える方向}
+$P=P_{W_\nu}$ として，各単位ベクトルについて
+\begin{equation}\label{eq:tp}
+       \|T_\xi P\|_{\mathrm{HS}}^2\le 4 L_{W_\nu}(\xi)+10 .
+\end{equation}
+実際 $Y_\xi$ の像が $V_+$ に入るので，その像のベクトルから $W_{\nu,\C}$ までの距離は
+長さの $1/\sqrt2$ 以上である．また $J_\xi=T_\xi-Y_\xi$ は二乗ノルム二であるから
+\[
+   \|Y_\xi P\|_{\mathrm{HS}}^2
+       \le2\|(1-P)Y_\xi P\|_{\mathrm{HS}}^2
+       \le4L_{W_\nu}(\xi)+8 .
+\]
+$Y_\xi,J_\xi$ の像の直交性で \eqref{eq:tp} を得る．
+
+$W_\nu$ より大きい候補の全てについて $\partial f_I$ を消す方向をとると，
+次元は $n-(g-k)=k-1$ 以上である．その中で次元 $k-1$ の空間を
+$K_\nu$ とし，極限を $K$ とする．残りの候補については
+$|\partial f_I(\xi)|^2\le g\|T_\xi P\|_{\mathrm{HS}}^2$ である．
+\eqref{eq:angle-max} と \eqref{eq:tp} より，$K_\nu$ の単位ベクトル上で一様に
+$L_{W_\nu}(\xi)\to0$ となる．以下ではこれと同じ議論を，
+全ての候補の微分を直接 $O(1+\sqrt{L_{W_\nu}(\xi)})$ で抑えられる方向にも用いる．
+
+\proofstep{極限作用}
+一般に $K_\nu$ と同じ消滅性をもつ接部分空間の極限を $D$ とする．
+\eqref{eq:tp} と補題\ref{lem:levi}により，収束する基底について
+$T_\xi|_{W_{\nu,\C}}$ の極限をとると，$W_\C$ を保つ作用
+$T_\xi^0$ が $\xi\in D$ に複素線型に得られる．
+実構造について $\overline{T_\xi}=T_\xi^*$ だから
+$\overline{T_\xi^0}=(T_\xi^0)^*$ である．$p(w)$ を $w^{30}$ の係数とすれば
+\begin{equation}\label{eq:limits}
+   p(T_\xi^0w)=0,\qquad
+   (T_\xi^0w)^{21}=p(w)\xi,\qquad
+   (T_\xi^0w)^{03}=\gamma Q(\xi,w^{12})
+\end{equation}
+となる．$\gamma$ は枠による固定した絶対値一の係数である．$Y_\xi$ 全体の有界性は使わない．
+
+$p|_{W_\C}\ne0$ ならば $p(w)=1$ として $\xi\mapsto T_\xi^0 w$ は
+$D$ から $W_\C\cap\ker p$ への単射である．従って $\dim D\le k-1$ である．
+$D=K$ とすれば等号であり，この核の $21$ 射影は単射である．
+\eqref{eq:limits} より $T_\xi^0$ はこの核を消し，
+$T_\xi^0=(T_\xi^0 w)\otimes p$ である．$\xi\ne0$ ならその随伴の像は
+$p$ が決める固定直線であり，かつ $T_\xi^0$ の像の共役である．
+従って $k-1\le1$ である．
+
+$p|_{W_\C}=0$ ならば $03$ 成分も零であり，等方性から $W_\C$ の $21$ 射影は単射である．
+その像を $E$ とすると \eqref{eq:limits} より
+\begin{equation}\label{eq:ker0}
+                   D\perp E,\qquad \dim D\le n-k.
+\end{equation}
+
+\proofstep{対称三次形式による次元の改善}
+$W_\C$ の $21$ 射影が単射である場合を考える．像を $E$，極限をとる前の像を
+$E_\nu$ とすると，逆のノルムは一様に有界である．
+三次形式 $Y(\xi,u,v)=Q(Y_\xi u,v)$ は対称である．実際，Higgs 場の可積分性により
+$\theta_\xi\theta_u\Omega=\theta_u\theta_\xi\Omega$ であり，残りの対称性は偏極の平坦性による．
+\eqref{eq:tp}から単位ベクトルに対し
+\begin{equation}\label{eq:yuk}
+    |Y(\xi,u,v)|\le C(1+\sqrt{L_{W_\nu}(\xi)})\qquad(u\in E_\nu)
+\end{equation}
+を得る．
+
+まず $p|_{W_\C}=0$ とする．$K\perp E$ より $K_\nu,E_\nu$ と両者の和の直交補
+$Z_\nu$ は一様に有界な射影をもつ直和をなす．
+$z=\dim Z_\nu=g-2k$ である．$E_\nu$ の中で
+\[
+                         Y(\xi,Z_\nu,Z_\nu)=0
+\]
+とすれば残る次元は $k-z(z+1)/2$ 以上である．これが正なら，
+その中の単位ベクトル $\xi$ について $\|Y_\xi\|_{\mathrm{HS}}$ は
+$C'(1+\sqrt{L_{W_\nu}(\xi)})$ で抑えられる．実際，残り二変数の一つが
+$E_\nu$ に入るときは \eqref{eq:yuk} を直接使い，一つが $K_\nu$ に入るときは
+その変数と $\xi$ を交換して使う．
+従って全候補の微分を同じ形で抑えられ，\eqref{eq:angle-max} で
+$L_{W_\nu}(\xi)\to0$ となる．これは極限で $E$ の単位ベクトルが
+\eqref{eq:ker0} を満たすことになり，矛盾する．
+第二の場合は $k\ge j$ と仮定から常に次元が正である．
+第一の場合 $g\le3$ では $k=1$ に限られ，$g=2$ なら $z=0$ で矛盾する．
+
+$g=3,\ k=1$ では一度 $Z_\nu=E_\nu^\perp$ とし，接空間全体で
+$Y(\xi,Z_\nu,Z_\nu)=0$ を課す．これは一条件なので直線をとれ，
+\eqref{eq:yuk} と \eqref{eq:angle-max} よりその直線で $L_{W_\nu}\to0$ である．
+\eqref{eq:ker0} でその極限は $E^\perp$ に等しい．従ってこの直線を新たな
+$K_\nu$ として上の議論を繰り返せる．今度は直和の第三成分の次元は零なので，
+$E_\nu$ の単位ベクトルでの矛盾を得る．
+
+\proofstep{$p$ が非零の場合}
+$k=1$ なら第一の場合で，仮定より $21$ 射影は単射である．
+$k=2$ のときもこれが成り立つことを示す．
+$K$ の単位ベクトル $\xi$ をとり，$y=T_\xi^0w$，$p(w)=1$ とおく．
+$y^{21}=\xi$，$p(y)=0$ なので，等方性により $y^{12}\ne0$．
+さらに $T_\xi^0y=0$ より $\overline{y^{12}}\perp \xi$ である．よって
+$y,\bar y$ の $21$ 射影は独立である．
+
+そこで $Z_\nu=E_\nu^\perp$ とし，接空間全体で $Y(\xi,Z_\nu,Z_\nu)=0$ を課す．
+第一の場合に $k=1$ なら $n\le2$，$k=2$ ならどちらの場合も $2\le n\le3$ なので，
+残る次元は
+\[
+                 n-(n-k)(n-k+1)/2\ge k
+\]
+となる．\eqref{eq:yuk} より再び全候補の微分を抑えられるため，
+$\dim D\ge k$ の極限を得る．これは $\dim D\le k-1$ に反する．
+\end{proof}
+
+\begin{corollary}\label{cor:chart-unconditional}
+$b_3=4,6$ とする．第1節の族で Picard 数が一であるとし，$C\ge1,\ v_*>0$ を固定する．
+このときある点で，$m=2$，
+$\Vol_{g_X}(U)\ge v_*$ の全ての \eqref{eq:chart} について
+$\ell_4$ は $C,v_*$ だけで決まる正定数以上となる．
+特に体積の条件は，固定した $a_*>0$ で $r\ge a_*\operatorname{diam}(X,g_X)$ としてもよい．
+\end{corollary}
+\begin{proof}
+定理\ref{thm:torus}の証明の記号を用いる．
+$\ell_4$ が十分小さいとし，
+\[
+            z_i=\frac{\ell_i}{P}\int_F d\theta_i\wedge\Theta\in\C
+\]
+とおく．補題\ref{lem:parallel}より，任意の位相 $u$ に対し
+$\sum_i\operatorname{Re}(e^{\sqrt{-1}u}z_i)^2$ は一様に正である．
+従って $z_i$ を列とする実 $2\times4$ 行列の二つの特異値には正の下界があり，
+ある $i<j$ で $|\operatorname{Im}(z_i\bar z_j)|\ge c_1>0$ となる．
+
+$v_i=j_!d\theta_i$ とすれば，$\|\Theta\|^2=8\Vol_h(X)=4/(3r^6)$ なので
+単位元 $\Omega$ に対して
+\begin{align}
+ \big|\operatorname{Im}\bigl(Q(v_i,\Omega)\overline{Q(v_j,\Omega)}\bigr)\big|
+      &\ge c_2 r^6 P^2/(\ell_i\ell_j)\nonumber\\
+      &\ge c_3\Vol_{g_X}(U)\|v_i\|\|v_j\| . \label{eq:period-area}
+\end{align}
+ここで $\Vol_{g_X}(U)\le C' r^6 P$ と二つの類のノルムの上界を使った．
+左辺は $|\operatorname{Im}\langle v_i^{30},v_j^{30}\rangle|$ と等しく，
+$Q(v_i,v_j)=0$ より $|\operatorname{Im}\langle v_i^{21},v_j^{21}\rangle|$ にも等しい．
+ゆえに $\|v_j^{21}\|\ge c_3 v_*\|v_j\|$ である．
+一方 $j\ge2$ より $\|v_j\|^2\le C_4\ell_3\ell_4$ なので，
+$\tau=c_3v_*$ に対する定理\ref{thm:angle}の点を選べば所望の下界が従う．
+
+最後に，積の中心の点から $U$ の外へ出る曲線は底で長さ一以上を動くため，
+$U$ は $g_X$ で半径 $r/(2\sqrt C)$ の球を含む．
+Ricci 曲率が零なので Bishop--Gromov 体積比較と $\Vol_{g_X}(X)=1/6$ から従う．
+\end{proof}
+
+この系には $R(S)$ の仮定も，四つの円周の長さの比の仮定もない．
+底が一次元の場合は既に定理\ref{thm:torus}で全ファイバーについて除いた．
+底が三次元で得た $j_!1$ は一本なので \eqref{eq:period-area} の議論は使えない．

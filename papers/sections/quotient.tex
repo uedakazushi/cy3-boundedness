@@ -1,0 +1,145 @@
+% !TeX root = ../short-classes.tex
+\section{消滅周期のある境界への帰納}\label{sec:quotient}
+
+ここでは幾何学的な族という仮定を外し，滑らかな連結準射影的基底 $S$ 上の
+偏極整 Hodge 構造の変動を扱う．重さ三で型は $30,21,12,03$ に限り，
+$h^{3,0}=1$，$h^{2,1}=g-1=\dim S>0$ とする．
+偏極は交代ユニモジュラー，境界モノドロミーは準ユニポテントとし，
+最上段からの Higgs 場が一般点で接空間を $\operatorname{Hom}(F^3,F^2/F^3)$ と
+同一視すると仮定する．以後必要なら同型となる開集合に制限する．
+第1--5節と定理\ref{thm:angle}の証明はこの仮定だけを用いる．
+
+実ベクトル $u,v$ に対し
+\[
+      a_\Omega(u,v)
+        =\big|\operatorname{Im}\bigl(Q(u,\Omega)\overline{Q(v,\Omega)}\bigr)\big|
+\]
+とおく．これは実 $(3,0)+(0,3)$ 平面への射影の面積の半分である．
+$\epsilon,\tau>0$ をとり，一点での条件を
+\begin{equation}\label{eq:pair}
+ \exists\,u,v\in\Lambda,\quad Q(u,v)=0,\qquad
+     0<\|u\wedge v\|\le\epsilon,\qquad
+     a_\Omega(u,v)\ge\tau\|u\wedge v\|
+\end{equation}
+とする．$m=2$ の \eqref{eq:chart} があり $\ell_4$ が十分小さいとき，
+\eqref{eq:period-area} と定理\ref{thm:torus}の証明から
+\begin{equation}\label{eq:pair-chart}
+       \epsilon=C_1\ell_3\ell_4,\qquad
+       \tau=C_2\Vol_{g_X}(U)
+\end{equation}
+で \eqref{eq:pair} が成り立つ．ここで $C_1,C_2>0$ は $C$ だけで決まる．
+
+\begin{lemma}\label{lem:pair}
+\eqref{eq:pair} が成り立つ点では，ある $0\ne w\in\Lambda$ で
+$\|w\|\le2\sqrt{\epsilon}$，$\|w^{21}\|\ge\tau\|w\|$ となる．
+\end{lemma}
+\begin{proof}
+$\Z u+\Z v$ の最短ベクトル $w$ をとる．これを基底に延ばして第二ベクトルから
+$w$ の整数倍を引くと，第二ベクトルの $w$ 方向の成分の長さを $\|w\|/2$ 以下にできる．
+よって $\|u\wedge v\|\ge(\sqrt3/2)\|w\|^2$ となる．
+二次元実包の正規直交基底 $w/\|w\|,w'$ に移れば，面積の比は変わらない．
+$Q(w,w')=0$ より
+$\tau\le a_\Omega(w/\|w\|,w')\le\|w^{21}\|/\|w\|$ である．
+\end{proof}
+
+\subsection{格子を保つ次元の降下}
+命題\ref{prop:rank-one-monodromy}の第三の場合の境界成分で，
+$D_j A^{n-1}>0$ とする．その証明のように大域的にユニポテント化して成分 $D'$ を選び，
+$D'^\circ$ 上で $\operatorname{Gr}^W_3$ の変動をとる．消滅直線の原始整生成元を
+$\delta$ とすれば，その整格子は
+\[
+ \Lambda_0=(\delta^{\perp_Q}\cap\Lambda)/\Z\delta .
+\]
+これは交代ユニモジュラーである．実際，$Q(\delta,\beta)=1$ の整ベクトル $\beta$ をとって
+この双曲対を直交直和として外せばよい．$\delta$ の符号によらず，法方向のモノドロミーが
+商に自明に作用するので，格子は $D'^\circ$ 上で定義される．
+型は $(1,g-2,g-2,1)$ であり，\eqref{eq:tangential} から最上段の Higgs 場は
+一般点で同型である．従って $g\ge3$ ならこの節の仮定を $g-1$ に対して満たす．
+
+\begin{lemma}\label{lem:pair-limit}
+境界成分の一般点に横断的な円板で，中心に近づく列に沿って
+\eqref{eq:pair} が固定した $\epsilon,\tau$ で成り立つならば，
+$\Lambda_0$ に対しても同じ定数で \eqref{eq:pair} が成り立つ．
+\end{lemma}
+\begin{proof}
+\proofstep{計量の極限}
+偏角を有界にして平坦に同一視する．上の直交直和によって $\Lambda_0$ を
+$\Lambda$ の部分格子とみなす．$s=-\log|w|$ として，実辛変換
+\[
+      B_s\delta=\sqrt{s}\,\delta,\qquad B_s\beta=s^{-1/2}\beta,\qquad
+      B_s|_{\Lambda_{0,\R}}=1
+\]
+をとる．$B_s$ で引き戻した Hodge 計量は $\Lambda_{0,\R}$ 上の極限の純 Hodge 計量と
+$\langle\delta,\beta\rangle_\R$ 上のある正定値計量の直交和に収束し，
+引き戻した最上段は前者の最上段に収束する．
+
+実際，Deligne 枠の切断 $v(w)$ は平坦枠では $\exp((\log w)N)v(w)$ であり，
+$N\beta=\gamma\delta$，$\gamma\in\sqrt{-1}\R\setminus\{0\}$ である．
+$F^2$ の延長の枠のうち $w=0$ で $\delta^{\perp_Q}$ に入る先の $n$ 本は，
+平坦枠に移し $B_s^{-1}$ を施すと $\Lambda_{0,\C}$ への射影に収束する．
+実際 $\beta$ 成分は $O(|w|)$，$\delta$ 成分は $O(1+s|w|)$ であった．
+最後の一本は $\beta$ 成分を一としておき，同じ変換後に $1/\sqrt s$ 倍すると
+$\beta-\gamma\delta$ に収束する．
+後者の直線は共役と横断的であり，偏極の符号は極限で保たれる．
+$F^1=(F^3)^{\perp_Q}$ も合わせれば，極限は純 Hodge 構造の直交和である．
+Hodge 計量の連続性から主張が従う．
+
+\proofstep{整係数と面積}
+各点で \eqref{eq:pair} の二つの整ベクトルをとる．
+$B_s^{-1}(u\wedge v)$ は固定した座標で有界である．
+$\beta\wedge\Lambda_0$ 成分は整数を $\sqrt s$ 倍したものなので，十分先で零となる．
+もし $u,v$ のどちらかに $\beta$ 成分があれば，両者の $\Lambda_0$ 成分は従属である．
+$Q(u,v)=0$ から $\delta\wedge\beta$ 成分も消えるので，この場合には $u,v$ は従属となり矛盾する．
+従って $u,v$ はともに $\delta^{\perp_Q}$ に属する．
+
+$\Lambda_0$ に射影した二ベクトルの外積 $p$ は有界な整ベクトルなので部分列上で一定としてよい．
+$p=0$ ならば $u,v$ の実包は $\delta$ を含む．
+この平面の正規直交基底の一方に $\delta/\|\delta\|$ をとると，
+上の計量と最上段の極限から $a_\Omega(u,v)/\|u\wedge v\|\to0$ となり矛盾する．
+よって $p\ne0$ である．$B_s^{-1}(u\wedge v)$ の極限を部分列上でとると，
+それは $p+\delta\wedge z$，$z\in\Lambda_{0,\R}$ の形である．
+直交性からそのノルムは $\|p\|$ 以上であり，最上段への射影の面積は $p$ の分だけである．
+従って射影した整ベクトルの対は等方的で，極限の計量で \eqref{eq:pair} を満たす．
+\end{proof}
+
+\subsection{有限モノドロミーの分岐への帰着}
+一つの変動で，滑らかな射影コンパクト化と単純正規交叉境界を選ぶ．
+$g>3$ で，命題\ref{prop:rank-one-monodromy}の第三の場合に当たる
+$D_j A^{n-1}>0$ の成分があれば，一つを選んで上の $\Lambda_0$ の変動に移る．
+必要な開集合への制限とコンパクト化を各段で行う．
+$g\le3$ となるか，そのような成分がなくなれば止める．
+最後の変動の数をその段の記号で
+\[
+        B_{\mathrm{fin}}=\sum_{\substack{D_j A^{n-1}>0\\ N_j=0}}
+                (\alpha_j-1)_+\,D_j A^{n-1}/A^n
+\]
+とおく．ここで $N_j$ はユニポテント化後の接続の留数である．
+
+\begin{theorem}\label{thm:finite-end}
+初めの $g$ と $\tau>0$ および $M\ge0$ を固定する．
+上の選択の一つで，最後が $g\le3$ であるか $B_{\mathrm{fin}}\le M$ ならば，
+初めの変動の全点で \eqref{eq:pair} が成り立つような $\epsilon$ には
+$g,\tau,M$ だけに依存する正の下界がある．
+途中の第三の場合の消滅周期の位数に制限はない．
+\end{theorem}
+\begin{proof}
+補題\ref{lem:pair-limit}により \eqref{eq:pair} は同じ定数のまま各段で一般点に降りる．
+実際，直交直和と枠の計算は一般点を含む開集合全体で使える．
+さらに \eqref{eq:pair} は変動の定義域で閉条件である．
+実際，ノルムが $\epsilon$ 以下の整外積は局所有限であり，
+等方性，ノルムと面積は外積だけで決まる．従って次の段の基底全体で成り立つ．
+最後が $g\le3$ の場合は補題\ref{lem:pair}と定理\ref{thm:angle}より
+$2\sqrt{\epsilon}>c(g,\tau)$ が従う．
+それ以外では，命題\ref{prop:rank-one-monodromy}の第一の場合の $e_j$ は零で，
+第三の場合の正の交点数をもつ成分はない．
+定理\ref{thm:ramification}で $R(S)$ が一様に抑えられるので，
+補題\ref{lem:pair}と \eqref{eq:one-point} より従う．
+途中の $g$ は初めの $g$ 以下の整数だから，全ての止まり方を通じて正の下界をとれる．
+\end{proof}
+
+従って，$b_3$ を固定して第1節の各族の全ファイバーにおいて
+$m=2$ の積領域が共通の $C$ と正の体積下界で存在し，$\ell_4$ が一様に零に近づく列があれば，
+\eqref{eq:pair-chart} により，どのように上の降下を選んでも十分先で $g\ge4$ の段で止まり，
+そこで $B_{\mathrm{fin}}\to\infty$ が必要となる．
+$B_{\mathrm{fin}}$ は開集合の取り方とコンパクト化にも依存する．
+その小さい選択が存在するという主張は含まない．
