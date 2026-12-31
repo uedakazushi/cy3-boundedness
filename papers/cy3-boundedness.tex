@@ -29,7 +29,7 @@
 \widowpenalty=6000
 \title{Picard 数一の Calabi--Yau 三次元多様体上の\\曲線の正規化次数と算術種数}
 \author{}
-\date{2026年12月31日\quad v4.2}
+\date{2026年12月31日\quad v4.4}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -41,6 +41,7 @@
 低次数の局所平面的な非被約曲線に算術種数の評価を拡張し，滑らかな低次数曲線の法束を制限する．滑らかな有理曲線一つを台とする重複度五以下では局所平面性を外す．
 また任意の次数 $b$ の一次元閉部分スキームに対して，算術種数から一を引いた数を
 $b^2/(2d)+b/2+\min\{6b,96d\}$ 以下に抑える．
+共通の滑らかな曲面に載る整曲線に整数の重みを付けた場合には，種数と交点数の二次式の漸近上界も与える．
 \end{abstract}
 
 \section{主結果}
@@ -97,6 +98,14 @@ $18\cdot16^4 C^3$ 以下である．特にこの範囲の有理曲線には，�
              p_a(Z)-1\le b^2/(2d)+b/2+\min\{6b,96d\}
 \]
 を与える．$b/d$ が有界ならば，重複度によらず種数の上界は $b$ について線形になる．
+第\ref{sec:weighted-genus}節では，$X$ を固定し，滑らかな $S\in|nH|$ に載る
+整曲線 $\Gamma_i$ の符号付き和 $D=\sum a_i\Gamma_i$ を考える．
+$Q=\sum a_i^2H\Gamma_i$，$B=\sum |a_i|H\Gamma_i$ とすれば，$Q\to\infty$ のとき
+\[
+                |D^2+nQ|\le B^2/d+o_{X,H}(Q^2).
+\]
+正負の両方がある場合には上側をさらに改善する．
+この評価を用いると，曲面上の整 Hodge 類の負の自己交点数が $n$ の倍数からどれだけ離れるかを測れる．
 
 \proofstep{先行研究との関係}
 Z.~Liu \cite[定理1.4]{ZL} および Di Gennaro--Rapagnetta--Sabatino \cite{DRS,DRS2} は，
@@ -1057,6 +1066,7 @@ $h=4$，$Z\ne R$ なら $\II_{R/Z}$ は $B$ 上階数一の捩れなし層であ
 \end{proof}
 
 \input{sections/all-genera}
+\input{sections/weighted-genus}
 
 \appendix
 \section{階数一における対称微分の行列式の構成}\label{sec:det}
@@ -1213,6 +1223,7 @@ V.~Di Gennaro, A.~Rapagnetta and P.~Sabatino,
 \emph{The genus of a curve on Calabi--Yau threefolds}, \arx{2610.25065v3}.
 \bibitem{LLPZ} C.~Li, Z.~Liu, A.~Perry and X.~Zhao,
 \emph{Generalized Bogomolov--Gieseker inequalities via Frobenius}, \arx{2610.18595v1}.
+\bibitem{Langer} A.~Langer, \emph{Intersection theory and Chern classes on normal varieties}, \arx{2210.08766v4}.
 \bibitem{JL}
 J.~Liu, \emph{Note on quasi-polarized canonical Calabi--Yau threefolds},
 C.~R. Math. Acad. Sci. Paris \textbf{358} (2020),

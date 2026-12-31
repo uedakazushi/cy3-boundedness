@@ -1,0 +1,186 @@
+% !TeX root = ../cy3-boundedness.tex
+\section{共通の滑らかな曲面に載る曲線の種数と交点}\label{sec:weighted-genus}
+
+この節では $(X,H)$ を固定する．$T\equiv H$ なる素因子が二つ以上あれば $p_X=1$，
+一つなら $p_X=2$ とおく．$h^0(X,H)=d/6+c_2(X)H/12$ は正の整数で，$|H|$ の元は素因子である．
+従ってこれで全ての場合を尽くし，$d>6$ なら $p_X=1$ である．
+
+相異なる整曲線 $\Gamma_i$ が共通の滑らかな曲面 $S\subset X$ に含まれるとする．
+$b_i=H\Gamma_i$，$\gamma_i=p_a(\Gamma_i)-1$，
+$\iota_{ij}=\operatorname{length}(\Gamma_i\cap\Gamma_j)$（$i\ne j$）とおく．
+これは $S$ 上の交点数である．非零の整数 $a_i$ を与えて
+\begin{gather*}
+ B_+=\sum_{a_i>0}a_i b_i,\qquad B_-=\sum_{a_i<0}|a_i| b_i,\qquad
+ B=B_++B_-,\qquad Q=\sum_i a_i^2 b_i,\\
+ \Phi(\boldsymbol a)=2\sum_i a_i^2\gamma_i+2\sum_{i<j}a_i a_j\iota_{ij}
+\end{gather*}
+とおく．例えば $S\in|nH|$ なら随伴公式から
+\[
+       \left(\sum_i a_i\Gamma_i\right)^2=-nQ+\Phi(\boldsymbol a).
+\]
+被約な和の算術種数では現れない重み $a_i^2$ を扱うことが目的である．
+
+\begin{theorem}\label{thm:weighted-genus}
+常に $|\Phi(\boldsymbol a)|\le64B^2+13Q$ である．さらに $Q\to\infty$ で
+\begin{align}
+  |\Phi(\boldsymbol a)| &\le B^2/d+o_{X,H}(Q^2),\label{eq:absolute-phi}\\
+  \Phi(\boldsymbol a)&\le
+      \frac{\max(B_+,B_-)^2+p_X^{-1}\min(B_+,B_-)^2}{d}
+       +o_{X,H}(Q^2).\label{eq:signed-phi}
+\end{align}
+誤差は曲面，成分数，係数の選択に一様である．
+\end{theorem}
+
+\subsection{有界な次数の素因子}
+同じ係数の成分をまとめるために，被約な曲線の種数を二次形式で近似する．
+正規曲面上の Weil 因子の交点には Mumford の数値的引き戻しを用いる．
+固定した正規曲面については Langer \cite[第1.2節，定理3.12，4.4]{Langer} の
+Riemann--Roch と局所項の評価を参照されたい．以下では，正規でない素因子も含む有界な族に
+必要な一様性を明記するため，階数一の場合を直接議論する．
+
+\begin{lemma}\label{lem:bounded-surface}
+正整数 $J$ を固定する．素因子 $T\equiv jH$，$j\le J$ の正規化を $\bar T$，
+その射影的解消を $\pi:Y\to\bar T$ とする．$H$ の引き戻しを $H_Y$ と書く．
+$U\subset T$ が被約純一次元で，どの成分も $T$ の特異集合に含まれないとする．
+$\bar T$ での狭義変換 $\bar U$ の $Y$ への数値的引き戻しを $U^\#$ とすれば
+\[
+      H_Y U^\#=HU=b,\qquad
+      2\gamma(U)=(U^\#)^2+O_{X,H,J}(b).
+\]
+引き戻しは成分に関して加法的である．
+\end{lemma}
+\begin{proof}
+\proofstep{族の準備}
+一次と二次の構造層のコホモロジーが消えるので，$T$ は有限個の完全線形系に属する．
+整な元のなす有限型の基底を有限個に層別し，必要なら各層を全射な有限型の基底で取り替えると，
+正規化，射影的解消およびその例外曲線を族で選べる．ここで解消は正規曲面の滑らかな部分の上で
+同型で，例外曲線 $E_i$ は滑らかで単純正規交差をなすようにする．
+
+実際，各既約な基底の幾何学的生成点でこのデータを選び，有限拡大上に降ろして開集合上に広げる．
+正規化については有限性，稠密開集合上の同型，ファイバーの幾何学的正規性を保てばよい．
+解消については射影性とファイバーの滑らかさ，例外曲線の交わりとそれ以外での同型を保つ．
+これらは generic flatness，滑らかさ・幾何学的正規性の開性と構成可能性により，
+開集合を縮小して実現できる．残りには Noether 帰納法を適用する．
+従って例外曲線の交点行列と種数は有限通りである．また $T$ の一次元特異集合の次数も有界である．
+以下で必要な一様な評価は，このように選んだ各族で示せばよい．
+数値的引き戻しの平方はさらに吹き上げても変わらないから解消の選択には依存しない．
+
+\proofstep{正規化}
+$\nu:\bar T\to T$ の導手イデアルを十分大きな $kH$ で捩ると，大域切断で生成される．
+$k$ は族に共通にとれる．実際，族の有限射に対する
+$\nu_*\OO_{\bar T}/\OO_T$ の零化イデアルを相対的に生成すれば，その各ファイバーへの像が
+ファイバーの導手に含まれ，正規化が同型である開集合上では単位イデアルである．
+この議論では各ファイバーの滑らかな部分の上で族の有限射が同型になるようにしておく．
+従って $U$ の各生成点で消えない導手の切断を選ぶと
+\[
+             \OO_U\lhook\joinrel\longrightarrow \nu_*\OO_{\bar U}
+               \lhook\joinrel\longrightarrow \OO_U(kH)
+\]
+を得る．後者は導手の切断を掛ける写像であり，$\bar U$ で消える切断の積は
+$U$ の各生成点で零となるので確かに定まる．これより $|\gamma(U)-\gamma(\bar U)|\le kb$ である．
+
+\proofstep{例外集合での補正}
+狭義変換に例外曲線の有理一次結合を加えて全ての $E_i$ と直交させたものが $D=U^\#$ である．
+例外曲線の交点行列は負定値で非対角成分が非負だから，その逆行列の成分は非正である．
+従って有効因子の数値的引き戻しは有効である．$Z=\lceil D\rceil$ とすると
+\[
+             \pi_*\OO_Y(-Z)=\OO_{\bar T}(-\bar U)=\II_{\bar U/\bar T}.
+\]
+実際，$\bar U$ 上で消える正則関数の零因子から $\bar U$ を引き，有効性を使って引き戻せばよい．
+逆向きには正規性を使う．$Z-D$ は例外集合上にあり係数は $[0,1)$ に入る．
+特に $|ZE_i|$ は一様有界である．
+
+$\operatorname{length}R^1\pi_*\OO_Y(-Z)$ も一様有界である．
+例外曲線がある場合に，各 $E_i$ と負に交わる正整係数の例外因子 $R$ を交点行列から選ぶ．
+$-R$ は $\pi$ 豊富である．$s\gg0$ では $R^1\pi_*\OO_Y(-Z-sR)=0$ だから，
+制限完全列により必要な上界は
+\[
+                \sum_{s\ge0} h^1(R,\OO_R(-Z-sR))
+\]
+で与えられる．$R$ を重複を込めて成分ごとに取り去れば，各商は $E_i$ 上の次数が
+$s-O(1)$ 以上の直線束となる．従って双対性により一様に有限個の項しか寄与せず，
+各項は有界である．$Z=0$ にも同じ議論が使える．よって Leray と $Y$ 上の Riemann--Roch から
+\[
+        2\gamma(\bar U)=Z^2+K_YZ+O(1)=D^2+K_YD+O(1).
+\]
+
+\proofstep{一次の項}
+$|K_YD|=O(b)$ を確認する．$Y$ 上に族の相対的に非常に豊富な因子 $P$ をとる．
+$H_Y$ は nef かつ big だからある $h$ について $hH_Y-P$ は有効である．
+$h$ は生成点で選んで広げ，有限層別により共通にとれる（必要なら $H_Y$ の自由な倍数を足す）．
+$\widetilde U$ を狭義変換とすると
+\[
+            P\widetilde U\le h b+P(hH_Y-P)
+\]
+である．実際，選んだ有効因子に含まれる成分には被約性を使い，残りには交点の非負性を使う．
+ある共通の $k'$ で $k'P\pm K_Y$ と $k'P-E_i$ を豊富にできるので，
+$|K_Y\widetilde U|$ と $E_i\widetilde U$ は $O(b)$ である．
+交点行列の逆を用いると $D-\widetilde U$ の係数も $O(b)$ となり，主張を得る．
+\end{proof}
+
+\subsection{係数と素因子の分離}
+\begin{proof}[定理\ref{thm:weighted-genus}の証明]
+\proofstep{粗い評価と大きい係数}
+$\iota_{ij}\le64b_i b_j$ である．実際，$8H$ による埋め込みの一般の平面への射影で
+$\Gamma_i$ の像の次数は $8b_i$ 以下であり，その方程式を引き戻せばよい．
+射影は $\Gamma_j$ の一点の像が $\Gamma_i$ の像の外にあるようにとれる．
+定理\ref{thm:all-genera}と $\gamma_i\ge-1$ による $2|\gamma_i|\le b_i^2/d+13b_i$
+を合わせれば粗い評価が従う．
+
+正整数 $M$ を固定する．$|a_i|>M$ なる成分の $|a_i|b_i$ の和は $Q/M$ 以下だから，
+それらを含む全ての項の絶対値の和は
+\begin{equation}\label{eq:large-coeff}
+                           128Q^2/M+13Q
+\end{equation}
+以下である．また
+$|\Phi(\boldsymbol a)|\le\Phi(|\boldsymbol a|)+4Q$
+だから，\eqref{eq:signed-phi} を証明すれば \eqref{eq:absolute-phi} も従う．
+
+\proofstep{台を分ける}
+残りの成分の被約和 $U$ を含む次数 $t=O_{X,H}(\sqrt Q)$ の因子をとる．
+実際，$t=\lceil\sqrt{12Q/d}\rceil+1$ なら
+\[
+       h^0(X,tH)\ge t^3d/6>(t+1)Q\ge h^0(U,tH)
+\]
+である．この因子の相異なる素成分を $T_\alpha\equiv j_\alpha H$ と順に並べ，
+各曲線をそれを含む最初の素成分に割り当てる．異なる組の間の $\iota_{ij}$ の和は
+$\sum_\alpha j_\alpha Q\le t Q$ 以下である．実際，後の組の曲線は $T_\alpha$ に含まれず，
+$T_\alpha|_S$ はその組に割り当てた曲線の被約和を含むので，まとめて交点を評価できる．
+$S=T_\alpha$ なら後の組は空である．よって組の間の寄与は $O_{X,H,M}(Q^{3/2})$ である．
+
+\proofstep{一つの組}
+$T=T_\alpha$，$j=j_\alpha$ とする．この組の被約和の次数を $b$，
+正負の部分の重複を込めた次数を $B_{\alpha,+},B_{\alpha,-}$ と書く．
+$j>2M^2$ では両符号間の項を捨てて各符号を別々に評価する．
+例えば正の部分の被約和を $U_+$，その次数を $b_+$ とすれば，補題\ref{lem:prime-genus}より
+\[
+   \Phi(\boldsymbol a_+)\le M^2(2\gamma(U_+)+2b_+)
+    \le M^2\{b_+^2/(jd)+(2j+6)b_+\}
+    \le B_{\alpha,+}^2/(2d)+M^2(2j+6)b_+ .
+\]
+最初の評価には被約和の種数の加法公式と $\gamma_i\ge-1$ を使った．
+最後の誤差を全ての組と両符号で足しても $O_{X,H,M}(Q^{3/2})$ である．
+
+$j\le2M^2$ では，まず $T$ の特異集合に含まれる成分を除く．
+その被約和の次数は有界であるから，粗い評価と同じ方法で除いた項の寄与は
+$O_{X,H,M}(b)$ である．残りを符号付きの係数ごとにまとめ，各係数 $u$ の被約和を $U_u$ とする．
+$U_u$ と $U_u+U_w$（$u\ne w$）に補題\ref{lem:bounded-surface}を適用すれば，この部分の寄与は
+\[
+                  \left(\sum_u u\, U_u^\#\right)^2+O_{X,H,M}(b)
+\]
+となる．実際，二つの和の間の交点数は
+$\gamma(U_u+U_w)-\gamma(U_u)-\gamma(U_w)$ であり，係数は高々 $2M$ 通りである．
+$H_Y^2=jd$ なので Hodge 指数定理からこの平方は
+\[
+            \frac{(B_{\alpha,+}-B_{\alpha,-})^2}{jd}+O_{X,H,M}(b)
+\]
+以下である．ここで除いてあった成分を戻すときも，符号付き次数の変化は有界である．
+
+\proofstep{総和}
+$j=1$ の組の寄与の主要項は $B_{\alpha,+}^2/d$ と $B_{\alpha,-}^2/d$ の大きい方以下，
+$j\ge2$ の組のそれは $(B_{\alpha,+}^2+B_{\alpha,-}^2)/(2d)$ 以下である．
+$j=1$ の素因子が一つならば，一方の符号にしか係数 $1/d$ は現れない．
+各符号で平方和を和の平方で抑えれば \eqref{eq:signed-phi} の主要項を得る．
+従って超過分を $Q^2$ で割った上極限は \eqref{eq:large-coeff} より $128/M$ 以下である．
+$M$ は任意だから結論を得る．
+\end{proof}

@@ -1,5 +1,6 @@
 """Check auxiliary identities in both manuscripts. Python 3.10+ and SymPy."""
 from fractions import Fraction as F
+from itertools import product
 from math import ceil, comb, gcd, isqrt
 from sympy import symbols, Rational as R, expand, simplify
 
@@ -167,9 +168,13 @@ for L, a0, b0 in [(8,F(3,4),F(6,5)), (64,F(7,20),3), (256,F(7,20),11)]:
     assert 1-a0-F(65,64*L) > (F(64,m0) if L==8 else F(1,2)+F(6,m0))
 
 # m=8^{-1}n.  Products lift in degree 2k with all minors of degree 4k < m.
-for M0 in range(m0, m0+16):
+for n1 in range(8*m0,8*m0+128):
+    M0 = F(n1,8)
     k0 = 4*((M0-1)//16)
     assert 4*k0 < M0 and 5*(k0-1) >= M0
+    center = (M0+1)//2
+    assert 0 <= min(center,M0-center)
+    assert max(center,M0-center)+F(1,16) <= M0/2+1
 assert F(1,65536)+F(18,m0**2) < F(1,30000) < F(1,800)
 assert F(8*comb(11,3)*5,30000) == F(22,100)
 n0 = 8*m0
@@ -181,4 +186,39 @@ assert F(128,255)*(1+F(1,2048*n0))+F(2*128,255*n0) < F(51,100)
 p, q = symbols("p q")
 n = p*q
 assert expand(n*(n+1-p-q)-(n-p)*(n-q)) == 0
+
+# Weighted genera.  Grouping by signed weight and passing to the two signs.
+for a1,a2,a3 in product(range(-4,5),repeat=3):
+    B0 = abs(a1)+2*abs(a2)+3*abs(a3)
+    Q0 = a1**2+2*a2**2+3*a3**2
+    deg0 = a1+2*a2+3*a3
+    assert abs(deg0) <= B0 <= Q0 <= B0**2 and (deg0-Q0)%2 == 0
+    assert (deg0 == Q0) == all(i0 in (0,1) for i0 in (a1,a2,a3))
+    # One block of numerical degree one, remaining two blocks of degree >= 2.
+    b_pos, b_neg = (B0+deg0)//2, (B0-deg0)//2
+    assert (2*a1**2+(2*a2)**2+(3*a3)**2
+            <= 2*max(b_pos,b_neg)**2+min(b_pos,b_neg)**2)
+assert 77*F(256,255)**2 < 8192
+assert F(1,8192)+F(1,8192)**3 < F(1,4096)
+
+# Congruence windows: do all rounding with integers.
+def ceil_root_ratio(numerator,denominator):
+    z0 = isqrt(numerator//denominator)
+    return z0 + int(z0*z0*denominator < numerator)
+
+for d0 in (1,2,3,5,6,7,13,101,1000):
+    for n1 in (10**6*d0-1,10**6*d0,10**6*d0+1,10**8*d0+17):
+        q0 = ceil_root_ratio(n1,4*d0)
+        defect = q0*(q0+1)*d0-F(q0*q0*d0,n1)
+        assert F(n1,4) <= defect <= F(3*n1,4)
+        assert n1 >= 64*q0*d0+4
+        for p0 in (1,2):
+            l0 = p0*ceil_root_ratio(n1,2*d0*p0*(1+p0))
+            shift = l0*d0*(1+p0+l0+l0//p0)
+            N0 = 2*n1*l0*d0-shift
+            assert n1 >= 128*l0*d0+4
+            assert F(n1,2) <= shift <= F(2*n1,3)
+            assert F(4*n1,3) <= N0%(2*n1) <= F(3*n1,2)
+            assert N0 > 0 and N0%2 == 0
+            assert F(2*p0,p0+1) == F(1,2)*4/(1+F(1,p0)) <= F(4,3)
 print("Auxiliary equalities and finite checks passed.")

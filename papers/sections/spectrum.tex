@@ -1,0 +1,123 @@
+% !TeX root = ../hodge-loci.tex
+\section{二乗長の剰余からの次数の復元}\label{sec:spectrum}
+
+$S\in|nH|$ の滑らかな元とその上の $D\in\Pic S$ を全て動かし，次の二量を考える．
+\begin{align*}
+ r_n(X,H)&=\min\{\Delta(D):\operatorname{dist}(\Delta(D),n\Z)\ge n/4\},\\
+ s_n(X,H)&=\min\{N>0: DL=0,\ -D^2=N,\quad
+                   2jn-N\in[n/2,2n/3]\ \text{となる}\ j\in\Z\ \text{がある}\}.
+\end{align*}
+後者は通常の剰余で $N\bmod 2n\in[4n/3,3n/2]$ と同じ条件である．
+$p_X$ は曲線稿 \cite[第10節]{Curves} の記号で，$H$ と数値的に同値な素因子が二つ以上あれば一，
+一つだけなら二である．特に $d>6$ なら一である．
+
+\begin{theorem}\label{thm:spectrum}
+全ての十分大きい $n$ で両方の最小値は存在し，
+\begin{equation}\label{eq:spectrum}
+    \boxed{\displaystyle
+      \lim_{n\to\infty}\frac{4r_n(X,H)^2}{n^3}=d,\qquad
+      \lim_{n\to\infty}\frac{s_n(X,H)^2}{n^3}=\frac{2p_X}{p_X+1}\,d .}
+\end{equation}
+いずれも Hodge 軌跡の次元，Picard 数 $\rho(S)$，類の原始性を条件に含めない．
+\end{theorem}
+
+\subsection{二乗長の範囲}
+\begin{lemma}\label{lem:bands}
+$(X,H)$ を固定し，$n\to\infty$ に沿って $\Delta=\Delta(D)=O(n^{3/2})$ とする．
+$D$ に $L$ の整数倍を加えて $a=DL$ が $|a|\le nd/2$ を満たすとする．
+このときある整数 $Q\ge |a|$ があり
+\begin{gather}
+    Q\equiv a\pmod 2,\qquad Q=\Delta/n+O(1),\label{eq:q-range}\\
+    |\Delta-nQ|\le \frac{\Delta^2}{n^2 d}+o(n),\label{eq:band}\\
+   a=0\quad\Longrightarrow\quad
+    nQ-\Delta\le \frac{1+p_X^{-1}}{4d}\frac{\Delta^2}{n^2}+o(n).\label{eq:band-zero}
+\end{gather}
+\end{lemma}
+\begin{proof}
+$\Delta=0$ の場合は $L$ の原始性により $a=0$ だから $Q=0$ とする．
+それ以外では十分大きい $n$ に対し定理\ref{thm:signed}の表示から組 $\mathcal C$ を得る．
+その $Q,B,\Phi$ をとれば $Q\equiv a\pmod2$，$|a|\le B\le Q$，
+\[
+       B\le\frac{256\Delta}{255n}=O(\sqrt n),\qquad
+       \Delta=nQ-\Phi+\frac{a^2}{nd}.
+\]
+従って \eqref{eq:rough-phi} より $(n-13)Q\le\Delta+64B^2$ なので
+$Q=O(\sqrt n)$，$\Phi=O(n)$ となり，\eqref{eq:q-range}を得る．
+曲線稿 \cite[定理10.1]{Curves} により
+\[
+       |\Phi|\le B^2/d+o(n),\qquad
+       a=0\ \Longrightarrow\ \Phi\le (1+p_X^{-1})B^2/(4d)+o(n).
+\]
+実際 $a=0$ なら正負の次数の和はそれぞれ $B/2$ である．
+ここで $Q$ が有界な部分列には粗い評価で十分である．
+$B\le Q$，$Q^2=(\Delta/n)^2+O(\sqrt n)$，$a^2/(nd)=O(1)$ を代入すれば結論を得る．
+\end{proof}
+
+\begin{proof}[定理\ref{thm:spectrum}の証明]
+\proofstep{全ての類に対する上界}
+$T\in|H|$ をとり，$q=\lceil\sqrt{n/(4d)}\rceil$ とする．
+十分大きい $n$ では一般の $G\in|qH|$ は滑らかで，$\Gamma=T\cap G$ は整曲線である．
+ここでは素因子 $T$ に非常に豊富な系の Bertini の定理を使った．
+$\Gamma$ は局所平面的で $H\Gamma=qd$ なので，補題\ref{lem:contain}により
+これを含む滑らかな $S\in |nH|$ がある．$D=\Gamma$ とすると随伴公式より
+\[
+        nqd-\Delta=q(q+1)d-\frac{q^2d}{n}
+           =n/4+O_{X,H}(\sqrt n).
+\]
+左辺は $q\le n$ なら $n/4$ 以上である．従って十分大きい $n$ で剰余の条件を満たし，
+$\limsup r_n/n^{3/2}\le\sqrt d/2$ となる．$\Delta$ は $(nd)^{-1}\Z$ に入るので
+集合が空でなければ最小値が存在する．
+
+\proofstep{直交する類に対する上界}
+$p=p_X$ と書く．$T_1\equiv H$，$T_2\equiv pH$ なる相異なる素因子をとる．
+$p=2$ の場合は，$h^0(X,2H)=2h^0(X,H)+d\ge3$ であり，
+$|2H|$ の素でない元は唯一の $T_1$ を二倍したものしかないので選べる．
+\[
+             l=p\left\lceil\frac1p\sqrt{\frac{n}{2d(1+1/p)}}\right\rceil
+\]
+とし，$T_1$ を $|lH|$ で，$T_2$ を $|(l/p)H|$ で一般に切る．
+十分大きい $n$ では，得られる $\Gamma_1,\Gamma_2$ は局所平面的な整曲線で互いに交わらない．
+実際，$\Gamma_1\cap T_2$ は有限で，第二の切断はそれを避けられる．
+次数はいずれも $ld$ である．再び補題\ref{lem:contain}で滑らかな $S$ に載せて
+$D=\Gamma_1-\Gamma_2$ とすれば
+\[
+       DL=0,\qquad 2nld-N=(1+p)ld+(1+1/p)l^2d
+         \in[n/2,2n/3]
+\]
+を十分大きい $n$ で満たす．実際，二次の項だけで $n/2$ 以上で，右辺の式は
+$n/2+O_{X,H}(\sqrt n)$ である．よって
+$\limsup s_n^2/n^3\le 2pd/(p+1)$ となる．
+
+\proofstep{下界}
+以上から両方の最小値に補題\ref{lem:bands}を適用できる．第一の最小値では
+$n/4\le|r_n-nQ|$ と \eqref{eq:band} を合わせればよい．
+第二の最小値では $Q$ が偶数なので
+\[
+              nQ-s_n\ge n/2\qquad\text{または}\qquad
+              nQ-s_n\le -4n/3
+\]
+である．前者では \eqref{eq:band-zero}，後者では \eqref{eq:band} より，それぞれ
+\[
+      \frac{s_n^2}{n^3}\ge\frac{2p}{p+1}\,d-o(1),\qquad
+      \frac{s_n^2}{n^3}\ge\frac43 d-o(1) .
+\]
+$p\le2$ であるから，いずれの場合も所要の下界を得る．
+\end{proof}
+
+\begin{corollary}\label{cor:spectrum}
+$b_3(X)\le B_3$ を満たす任意の集まりで次の二条件は同値である．
+\begin{enumerate}
+\item $d$ が有界である．
+\item ある $F(B_3)$ があり，各 $X$ について任意に大きい $n$ で，滑らかな $S\in |nH|$ と整 Hodge 類 $D$ が
+\[
+       DL=0,\quad 0<-D^2\le F(B_3)n^{3/2},\quad
+       (-D^2)\bmod 2n\in[4n/3,3n/2]
+\]
+を満たす．
+\end{enumerate}
+第二の条件からは $d\le F(B_3)^2$ が従う．
+\end{corollary}
+実際，個々の $X$ で定理\ref{thm:spectrum}の極限をとればよい．
+$n$ の閾値や誤差の $X$ に関する一様性を仮定しない．
+十分大きい全ての偶数が実現されるという定理\ref{thm:cofinite}は，
+$n$ を固定して自己交点数を動かすものであり，この $n^{3/2}$ での上界を与えない．

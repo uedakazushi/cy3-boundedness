@@ -1,0 +1,128 @@
+% !TeX root = ../hodge-loci.tex
+\section{押し出しを固定した最小値の一次式}\label{sec:affine}
+
+この節以降では $n$ は全ての十分大きい整数を動く．条件を課すのは整 Hodge 類の交点数だけである．
+$\mathcal C$ を，$X$ 上の相異なる整曲線 $\Gamma_i$ と非零の整数 $u_i$ の空でない有限組で，
+被約な台が局所平面的なものとする．すなわち各点で台の埋め込み次元は二以下とする．
+\[
+    b_i=H\Gamma_i,\quad a(\mathcal C)=\sum u_i b_i,\quad
+    B(\mathcal C)=\sum |u_i|b_i,\qquad Q(\mathcal C)=\sum u_i^2 b_i .
+\]
+さらに $\iota_{ij}=\operatorname{length}(\Gamma_i\cap\Gamma_j)$ として
+\[
+   \Phi(\mathcal C)=2\sum_i u_i^2(p_a(\Gamma_i)-1)+
+                        2\sum_{i<j}u_i u_j\iota_{ij}
+\]
+とおく．台を含む滑らかな $S\in|nH|$ があれば $D=\sum u_i\Gamma_i$ は
+\begin{equation}\label{eq:affine}
+           DL=a(\mathcal C),\qquad -D^2=nQ(\mathcal C)-\Phi(\mathcal C)
+\end{equation}
+を満たす．右辺は $S$ の選択によらない．
+
+\begin{lemma}\label{lem:contain}
+局所平面的な純一次元被約曲線 $U\subset X$ は，$n\ge64HU+4$ なら
+ある滑らかな $S\in|nH|$ に含まれる．
+\end{lemma}
+\begin{proof}
+$8H$ で射影空間に埋め込み，$b=8HU$ とする．
+$\II_{U/\PP^r}(b)$ が大域切断で生成されることを示す．$U$ の外の点では，
+一般の平面射影でその点の像を $U$ の像から外し，像の方程式を引き戻せばよい．
+
+$p\in U$ を固定する．一般の線形射影による $f:U\to V\subset\PP^2$ は
+被約な平面曲線 $V$ への有限双有理射で，$f(p)$ の近傍で同型となる．
+実際，各成分の一般点と $p$ のそれぞれについて，その点を通る割線の和集合と
+その点の埋め込み接空間は次元二以下なので射影中心を避けられる．
+従ってこれらの点でファイバーは被約な一点となり，有限性と中山の補題で同型が従う．
+ここで $\deg V=b$ である．
+
+導手イデアル $\mathcal J=\mathcal{H}om_V(f_*\OO_U,\OO_V)$ は $V$ 上のイデアルで，
+$f_*\OO_U$ のイデアルでもある．有限射の双対性と $\omega_V=\OO_V(b-3)$ から
+\[
+        \mathcal J(b-1)=f_*\omega_U(2).
+\]
+$\omega_U(2)$ は $p$ で生成される．実際 $U$ は Gorenstein で，
+$p$ を通り成分を含まない超平面で切れば，$H^1(U,\omega_U(1))=H^0(U,\OO_U(-1))^\vee=0$ である．
+従って $f(p)$ で消えない $\mathcal J(b-1)$ の切断 $P$ を選べる．
+射影に用いない各座標 $z$ について $Pz$ は $V$ 上の $\OO_V(b)$ の切断 $Q_z$ となる．
+$P,Q_z$ とも平面上の斉次多項式に持ち上がる．$Pz-Q_z$ と $V$ の方程式はいずれも次数 $b$ であり，
+$P\ne0$ のところでは射影のグラフを定めるから $p$ で所要の生成を与える．
+
+従って $X$ 上で $\II_U(8bH)$ は大域切断で生成される．
+$n-8b\ge4$ なので \cite[定理1.2]{JL} より $\II_U(nH)$ も同様である．
+$U$ の外では Bertini を使う．滑らかな点での特異性は二条件であり，
+有限個の特異点でも埋め込み次元が二以下なので少なくとも一条件を課す．
+従って一般の元は至る所滑らかである．
+\end{proof}
+
+\begin{theorem}\label{thm:affine}
+$a\in\Z$ を固定し
+\[
+ \begin{split}
+  q(a)&=\min_{a(\mathcal C)=a} Q(\mathcal C),\qquad
+  f(a)=\max_{\substack{a(\mathcal C)=a\\ Q(\mathcal C)=q(a)}}\Phi(\mathcal C),\\
+  l_n(a)&=\min\{-D^2:S\in|nH|\ \text{滑らか},\
+              D\in\Pic S,\ DL=a,\ \Delta(D)>0\}
+ \end{split}
+\]
+とする．$q(a), f(a)$ は有限で，十分大きい全ての $n$ について
+\[
+                       l_n(a)=n q(a)-f(a).
+\]
+特に $a>0$ に対して $q(a)=a$ は，次数 $a$ の局所平面的な被約曲線の存在と同値である．
+このとき $f(a)$ はそのような曲線の $2p_a-2$ の最大値である．
+\end{theorem}
+\begin{proof}
+曲線稿 \cite[第7節]{Curves} により，十分大きい $n$ を選べば滑らかな $S\in |nH|$ 上に $DL=1$ の類がある
+（定理\ref{thm:cofinite}を使ってもよい）．
+その整数倍を $S$ 上の因子として表せば $a\ne0$ に対する組が得られる．
+$a=0$ では同じ滑らかな曲面上の同次数の二つの相異なる滑らかな切断曲線の差をとればよい．
+よって $q(a)$ は存在する．補題\ref{lem:contain}によって共通の滑らかな曲面をとれるから
+曲線稿 \cite[定理10.1]{Curves} の粗い評価
+\begin{equation}\label{eq:rough-phi}
+                 |\Phi|\le64B^2+13Q
+\end{equation}
+により $f(a)$ も存在する．その組を補題\ref{lem:contain}で実現すれば
+$l_n(a)\le nq(a)-f(a)$ となる．
+
+逆に最小値を達成する組をとる．交点数は整数で Hodge 指数定理から下に有界だから最小値は存在する．
+$\Delta=O_{X,H,a}(n)$ より，十分大きい $n$ で定理\ref{thm:signed}を適用できる．
+従って \eqref{eq:affine} の表示をもち，$B$ は有界である．
+$Q\le B^2$ だから $\Phi$ も有界である．よって整数 $Q$ が $q(a)+1$ 以上なら先の上界に反する．
+従って $Q=q(a)$ となり，$\Phi\le f(a)$ より等式を得る．
+$a>0$ では $Q=a$ は全ての $u_i$ が一であることと同値であり，最後の主張は種数の加法公式から従う．
+\end{proof}
+
+\begin{corollary}\label{cor:virtual}
+$1\le a$，$n\ge8192a$ とする．ある滑らかな $S\in|nH|$ と $D\in\Pic S$ が
+\[
+                    DL=a,\qquad D^2+na>0
+\]
+を満たせば
+\[
+                   d^{1/3}\ <\ \frac{256}{255}\,19660800\,a .
+\]
+特に $D$ の有効性も，軌跡の次元や他の Hodge 類の情報も必要ない．
+$n\ge8192 a^2$ なら捩れを除き $D$ 自身を局所平面的な被約曲線で表せる．
+\end{corollary}
+\begin{proof}
+$\Delta<na+a^2/(nd)<n^2d/4096$ なので定理\ref{thm:signed}を使える．
+$\gamma(Z)=p_a(Z)-1$，$\gamma(0)=0$ と書くと
+\[
+     0<(D^2+na)/2
+       =\gamma(C_+)+\gamma(C_-)-n HC_--C_+C_- .
+\]
+よって一方の有効因子の算術種数は二以上である．
+両方とも滑らかな曲面上にあるので局所平面的で，次数の和は $256a/255$ 未満である．
+曲線稿 \cite[定理8.1]{Curves} より所要の不等式を得る．
+さらに $n\ge8192a^2$ とする．$Q\ge a+1$ なら
+\[
+              n(Q-a)<\Phi\le77B^2<77(256a/255)^2
+\]
+に矛盾する．従って $Q=a$ である．
+\end{proof}
+
+逆に局所平面的な次数 $a$ の被約曲線で算術種数が二以上のものがあれば，
+補題\ref{lem:contain}により $n\ge8192a$ の全てでこの条件を満たす．
+特に各 $B_3$ について，$b_3(X)\le B_3$ のもとで $d$ の有界性を示すには，
+一つでも $a\le F(B_3)$ と $n\ge8192a$ で系\ref{cor:virtual}の数値条件を実現すればよい．
+逆向きには $|4H|$ の二元の一般の完全交差曲線（次数 $16d$）を使える．
