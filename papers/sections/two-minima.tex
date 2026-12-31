@@ -1,0 +1,229 @@
+% !TeX root = ../short-classes.tex
+\section{第三 Betti 数が四のときの二つの極小値}\label{sec:two-minima}
+
+$g=2$ とする．第\ref{sec:quotient}節冒頭の一般の変動でよい．
+$\omega$ に関する単位方向での $21\to12$ 成分のノルムを $y$ とする．
+$\eta=(2+y^2)\omega$ である．
+以下 $v$ は各点の最短の非零整ベクトルを表す．
+\[
+       \lambda=\lambda_1,\qquad
+       t=\|v^{21}\|^2/\|v\|^2,\qquad \Lambda_*=\sup_{s\in S}\lambda(s).
+\]
+最短の選択が複数ある点では $t$ が最大のものとする．
+
+\begin{theorem}\label{thm:two-minima}
+絶対定数 $C>8$ があり，$0<r\le1/10$ に対し，$\Lambda_*\le r/C$ ならば
+\begin{equation}\label{eq:two-int}
+   \int_S (1+t y^2)\omega
+      \le \frac{C}{r^2}\int_{\{r\le\lambda_2\le3r\}}\lambda^2\eta .
+\end{equation}
+さらに同じ仮定で，次の全てを満たす点がある．
+\begin{equation}\label{eq:two-point}
+    r\le\lambda_2\le3r,\qquad
+    \lambda\ge\Lambda_*/C,\qquad
+    \frac{\|v^{21}\|}{\|v\|}\le C\frac{\lambda}{r},\qquad
+    y\ge\frac{r}{C\lambda}.
+\end{equation}
+\end{theorem}
+
+\begin{corollary}\label{cor:improved-moment}
+同じ $g=2$ の仮定で
+\[
+      \Lambda_*\ge c\, R(S)^{-1/2},\qquad
+      \frac{1}{V}\int_S\lambda^{-q}\omega\le C_q R(S)\quad(0<q<2/5).
+\]
+従って定理\ref{thm:decay}の体積評価の指数を任意の $q<2/5$，$q>0$ に
+取り替えてよい．係数は $q$ に依存する．
+\end{corollary}
+
+第一極小値が一様に小さい場合，第二極小値を一つの指定した範囲に限っても
+Hodge 計量の積分には下界がある．特に $r$ を固定すれば
+\eqref{eq:two-point} では最短の整ベクトルが実直線を決め，この直線が
+$H^{3,0}\oplus H^{0,3}$ に近づく速さを長さにより評価できる．
+
+\subsection{階数二での微分評価}
+単位方向を固定する．実等方平面とその中の実直線に対して，
+対数余体積の一階微分を $U_2,U_1$，Levi 形式を $L_2,L_1$ とする．
+$t$ は直線を張る任意の非零ベクトルの成分の比の二乗とする．
+
+\begin{lemma}\label{lem:rank-two-slope}
+\begin{align*}
+    L_1&\ge \tfrac7{16}(\tfrac12+t y^2),&
+    |U_1|^2&\le\tfrac{25}{14}L_1,\\
+    L_2&\ge 1-y+y^2/2,&
+    |U_2|^2&\le5 L_2,\qquad
+    |U_2-2U_1|\le1+y/2 .
+\end{align*}
+\end{lemma}
+\begin{proof}
+直線の実単位元を $u$ とする．$\|Tu\|^2=1/2+t y^2$ であり
+\[
+  |U_1|\le 2\sqrt{t(1/2-t)}+ty,\qquad
+  |U_1|^2\le(5t-8t^2)\|Tu\|^2\le\tfrac{25}{32}\|Tu\|^2.
+\]
+補題\ref{lem:levi}の $L_1=2(\|Tu\|^2-|U_1|^2)$ より従う．
+
+平面の複素化は $V_+$ から $V_-$ へのユニタリ写像 $D$ のグラフである．
+$T$ の $V_+\to V_-$ 部分 $J$ はユニタリ，逆向きの $Y$ は階数高々一である．
+平面への射影を $P$ とすると
+\[
+  \|TP\|_{\mathrm{HS}}^2=1+y^2/2,\qquad
+  \|PTP\|_{\mathrm{HS}}^2=\tfrac14\|J+DYD\|_{\mathrm{HS}}^2
+       \le (2+y^2+2y)/4 .
+\]
+従って $L_2=2(\|TP\|_{\mathrm{HS}}^2-\|PTP\|_{\mathrm{HS}}^2)$ に所望の下界を得る．
+$u$ を実正規直交基底 $u,w$ に延ばす．各基底元に対し $J$ の対角成分の絶対値は
+$2\sqrt{t(1/2-t)}\le1/2$ である（各々の $t$ を用いる）．
+両者の $21$ 成分の二乗長の和は $1/2$ なので，
+$T$ の二つの対角成分の和と差の絶対値は $1+y/2$ 以下となる．
+$(1+y/2)^2\le5(1-y+y^2/2)$ より従う．
+\end{proof}
+
+\subsection{二つの長さが離れるときの重み}
+$0\le q<2/5$ を固定する．
+局所的に実直線と実平面の旗を平坦に動かし，各々の固定した枠の対数余体積を
+$f_1,f_2$ とする．以下では $\mathcal L$ で単位方向の Levi 形式を表す．
+
+\begin{lemma}\label{lem:rank-two-profile}
+滑らかな関数 $\phi$ があり，$s=f_2-2f_1$ として
+\[
+    G=f_1+\phi(s),\qquad
+    \mathcal L G-q|\partial G|^2\ge c_q L_1
+\]
+が成り立つ．ここで $c_q>0$ である．さらに $\phi'\equiv1/2$ が $s\le1$ で成り立ち，
+$s\ge0$ では $|\phi|+|\phi'|+|\phi''|\le C_q e^{-2s}$ とできる．
+\end{lemma}
+\begin{proof}
+$p=\phi'\in(0,1/2]$，$D=U_2-2U_1$ と書くと，左辺は
+\begin{equation}\label{eq:rank-two-profile}
+  (1-2p)L_1+pL_2-q|U_1+pD|^2+p'|D|^2 .
+\end{equation}
+$p'$ の項を除くと，一階微分を $U_1,U_2/2$ の凸結合とみて，
+補題\ref{lem:rank-two-slope}から
+\[
+      (1-5q/2)\big((1-2p)L_1+p L_2\big)
+\]
+以上である．$L_2\ge c(1+y^2)$，$L_1\le1+y^2$ だから，任意の $p_0>0$ に対し，
+$p\in[p_0,1/2]$ で $|p'|$ が十分小さければよい．
+
+\proofstep{指数二の選択}
+$p$ が小さいところでは $p'\ge-2p+Kp^2$ とする．
+$K$ は大きい定数で，$0<p\le p_0$，$Kp_0\le1$ とする．
+$q<2/5<14/25$ より，ある $c_1>0$ と $C_1$ で
+\[
+  (1-2p)L_1-q|U_1+pD|^2\ge c_1 L_1-C_1p^2(1+y^2)
+\]
+である．ここでは $p_0$ に $q$ だけによる上界を課した．一方，
+\begin{align*}
+ pL_2+p'|D|^2
+  &\ge p\bigl(1-y+y^2/2-(2-Kp)(1+y/2)^2\bigr)\\
+  &\ge -p-3py+(K/4)p^2 y^2 .
+\end{align*}
+従って $K$ を十分大きくとり，次に $p_0$ を十分小さくすれば，
+$3py$ を二次項と定数で評価して \eqref{eq:rank-two-profile} は
+$c_1 L_1/2$ 以上となる．ここで $L_1\ge7/32$ を使った．
+
+以上の条件を満たす滑らかな非増加関数 $p$ を，$s\le1$ で $1/2$，
+十分大きい $s$ で $p'=-2p+Kp^2$ として選べる．例えば $p_0/2$ まで十分ゆっくり下げ，
+いったん定数にした後，$p'=(-2p+Kp^2)\chi(s)$ で $0$ から $1$ へ滑らかに
+変化する $\chi$ を使う．前半での下降速度は $p\ge p_0/2$ で必要な限り小さく選ぶ．
+最後の方程式は $1/p$ について線型なので $p=O_q(e^{-2s})$ である．
+$\phi(s)=-\int_s^\infty p(u)\,du$ とすればよい．
+\end{proof}
+
+\subsection{第二極小値を指定した切断}
+\begin{lemma}\label{lem:two-trunc}
+$0<r\le1/10$ とする．開集合 $\{\lambda< r/4\}$ に滑らかな関数 $G_r$ があり
+\begin{align}
+     &|G_r-\log\lambda|\le C_q,\qquad
+       |\partial G_r|^2+|\mathcal L G_r|\le C_q(2+y^2),\nonumber\\
+     &\mathcal L G_r-q|\partial G_r|^2
+       \ge c_q(1+ty^2)-C_q\frac{\lambda^2}{r^2}
+                  \mathbf1_{\{r\le\lambda_2\le3r\}}(2+y^2).
+       \label{eq:two-trunc}
+\end{align}
+\end{lemma}
+\begin{proof}
+$\lambda_2<3r$ なら長さ $3r$ 未満の全ての整ベクトルは互いに $Q$ 直交する．
+従って唯一の実平面を張り，対応する原始格子は局所的に一定である．
+その対数余体積を $f_2$，$f_1=\log\lambda$ とする．
+最短ベクトル $v$ を平面内の格子の基底に延ばし，第二のベクトルに $v$ の整数倍を
+加えて $v$ 方向の成分を長さ $\lambda/2$ 以下にすれば
+\[
+    (\sqrt3/2)\lambda_2\le u=\exp(f_2-f_1)\le\lambda_2 .
+\]
+実際，$v$ に独立なベクトルの直交成分は少なくとも $u$ で，
+上の基底の第二ベクトルの二乗長は $u^2+\lambda^2/4$ 以下である．
+
+$[0,1]$ に値をとり $(-\infty,0]$ で一，$[\log2,\infty)$ で零の
+滑らかな関数 $\zeta$ を用いて
+\[
+     G_r=f_1+\zeta(\log(u/r))\,\phi\big(\log(u/\lambda)\big)
+\]
+とし，$\lambda_2\ge3r$ の側では $G_r=f_1$ とする．重なる近傍で両者は一致する．
+最短直線が一意でない点では $u\le\lambda<r/4$ だから，その近傍では
+$G_r=f_2/2+\mathrm{const}$ となり滑らかである．
+$\zeta=1$ の部分では補題\ref{lem:rank-two-profile}を適用し，
+$\zeta=0$ の部分では補題\ref{lem:rank-two-slope}を使う．
+$r\le u\le2r$ では $\phi$ とその二階までの導関数が $O_q(\lambda^2/r^2)$ である．
+$f_i$ の一階微分と二階微分に補題\ref{lem:levi}を使うと，
+この部分だけで \eqref{eq:two-trunc} の誤差が生じる．
+また $u/\lambda\ge\sqrt3/2$ なので関数値の差も有界である．
+\end{proof}
+
+\begin{proof}[定理\ref{thm:two-minima}の証明]
+$q=0$ で補題\ref{lem:two-trunc}を使う．$G_r$ は $S$ 全体にあり，
+補題\ref{lem:boundary}と同じ切断関数を用いれば Levi 形式の積分は零である．
+従って \eqref{eq:two-int} が従う．
+
+第\ref{sec:angle}節と同じく境界で $-\infty$ に行き，零点の外で Levi 形式が
+$-\omega$ である関数 $\psi_0$ をとる．$G_r+\varepsilon\psi_0$ の最大点で
+$\mathcal L G_r\le\varepsilon$ となる．$\psi_0$ は上に有界で，
+零点の外が稠密だから，$\varepsilon\downarrow0$ で最大点での $G_r$ は
+$\sup_S G_r$ に近づく．従って十分小さい $\varepsilon$ で
+$\lambda\ge c\Lambda_*$ である．さらに \eqref{eq:two-trunc} より，そこで
+$r\le\lambda_2\le3r$ であり，$\Lambda_*/r$ の上界を十分小さくとれば
+\[
+                    1+t y^2\le C'\lambda^2 y^2/r^2 .
+\]
+定数をまとめると \eqref{eq:two-point} を得る．
+\end{proof}
+
+\begin{proof}[系\ref{cor:improved-moment}の証明]
+$r=1/10$ とする．\eqref{eq:two-int} より最初の主張が従う．
+次に $0<q<2/5$ を固定し，$\lambda<r/4$ の部分で \eqref{eq:two-trunc} を使う．
+$G_r$ が十分小さい定数 $a_q$ 以下でのみ一階微分が非零となり得る関数
+$W(G_r)$ を作り，他の部分では定数とする．具体的に，$\zeta_0$ を
+$(-\infty,a_q-1]$ で一，$[a_q,\infty)$ で零，$0\le\zeta_0\le1$ の滑らかな関数とし，
+\[
+     W'(x)=\zeta_0(x)\,\frac{e^{-qx}}{1+e^{-qx}/M},\qquad M>1
+\]
+とおく．$|G_r-\log\lambda|\le C_q$ なので $a_q$ は $q$ だけに依存させてよい．
+$W'$ と $W''$ は各 $M$ で有界だから再び $\mathcal L W(G_r)$ の積分は零である．
+$W''\ge-qW'-C'_q\mathbf1_{\{a_q-1\le x\le a_q\}}$ であり，
+$W'(G_r)\lambda^2\le C''_q$ なので，
+\eqref{eq:two-trunc} より $\int W'(G_r)\,\omega\le C'''_q\int\eta$ を得る．
+$M\to\infty$ として単調収束を用いれば，残りの部分では $\lambda$ に正の下界があるので
+所望の評価となる．
+\end{proof}
+
+\begin{corollary}\label{cor:band}
+Picard 数一で $b_3=4$ とし，各ファイバーに $m=3$，
+$[\kappa_X|_F]=0$ の \eqref{eq:chart} が共通の比較定数と $\ell\le u$ で
+存在するとする．$0<r\le1/10$ を一つ固定する．$u$ が十分小さいとき
+\[
+       \frac1V\int_{\{r\le\lambda_2\le3r\}}\eta\ge c_r u^{-3}
+\]
+である．さらにあるファイバーでは，この範囲の $\lambda_2$ で
+$y\ge c_r u^{-3/2}$ となり，そのような全ての積領域で
+$w=j_!1$ は非零かつ $\|w^{21}\|/\|w\|\le C_r u^{3/2}$ となる．
+定数は $r$ と比較定数だけに依存する．
+\end{corollary}
+\begin{proof}
+定理\ref{thm:torus}の証明から $0<\|j_!1\|\le C'u^{3/2}$ である．
+\eqref{eq:two-int} に代入し，さらに \eqref{eq:two-point} の点をとる．
+$C'u^{3/2}<r$ ならば，この点で全ての $j_!1$ は最短直線に属する．
+\end{proof}
+
+従ってこの場合には積分比 $R(S)$ 全体が発散しても，一つの固定範囲で
+上の増大が起こらなければ十分である．この局所化した積分の一様上界は未解決である．

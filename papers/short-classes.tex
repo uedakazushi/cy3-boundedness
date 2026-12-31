@@ -27,7 +27,7 @@
 \widowpenalty=6000
 \title{Calabi--Yau 三次元多様体の変形と\\短い整三次類をもつ部分の体積}
 \author{}
-\date{2026年12月31日\quad v1.3}
+\date{2026年12月31日\quad v1.4}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -35,7 +35,8 @@ Calabi--Yau 三次元多様体の変形空間で，Hodge ノルムが $\epsilon$
 その Weil--Petersson 体積は，Hodge 計量と Weil--Petersson 計量の混合積分に
 $\epsilon^{1/18}$ と次元および第三 Betti 数で決まる係数を掛けた値以下であることを示す．
 証明には原始部分格子の対数余体積の Levi 形式を使う．
-階数への重みを変化させ，異なる重みで最小になる部分格子の包含関係により，
+第三 Betti 数が四のときは，任意の正の指数 $q<2/5$ に対しても同様の評価が成り立つ．
+一般の場合は階数への重みを変化させ，異なる重みで最小になる部分格子の包含関係により，
 大きい重みにおける全積分を小さい重みでの一つの積分で抑える．
 さらに Picard 数一の場合，実二次元の球上でトーラスの各方向がつぶれる積領域があれば，
 そこで独立な二つの整三次類を作ってノルムの積を評価する．
@@ -123,6 +124,9 @@ $H^{3,0}\oplus H^{0,3}$ に近い点の存在を積分比によらず示す．
 全ての $g\ge2$ で，短い整ベクトルが張る実空間全体が $H^{3,0}\oplus H^{0,3}$ と
 $H^{2,1}\oplus H^{1,2}$ のどちらか一方に近い点を得る（定理\ref{thm:dichotomy}）．
 これにより二つの類を使う崩壊の排除では境界の分岐への仮定が不要になる．
+第11節では $g=2$ の場合に二つの極小値の比で重みを決め，体積評価を強める．
+さらに第一極小値が全体で小さいとき，第二極小値を指定した範囲に入れながら
+Yukawa 結合の大きさと最短直線の方向を同じ点で評価する．
 
 \section{余体積の微分}
 $\nabla=D+\theta+\theta^*$ は平坦接続の Hodge 分解で，$D$ は型を保つ計量接続である．
@@ -498,6 +502,7 @@ $H^1(\OO_X)=H^2(\OO_X)=0$ から偏極が延長する．切断は小平消滅に
 \input{sections/angles}
 \input{sections/quotient}
 \input{sections/period-weights}
+\input{sections/two-minima}
 \begin{thebibliography}{99}
 \bibitem{BC}
 Y.~Brunebarbe and B.~Cadorel,

@@ -599,4 +599,12 @@ def ranks9(g9):
     return [k9 for k9 in range(1,g9+1) if comb(max(0,g9-1-2*k9)+1,2) >= k9]
 assert [ranks9(g9) for g9 in range(2,8)] == [[],[],[1],[1],[1],[1,2]]
 
+# The optimal elementary bounds used in the two-minima interpolation.
+T9,Y9,p9,K9 = symbols("T9 Y9 p9 K9",nonnegative=True)
+assert expand(F(25,32)-(5*T9-8*T9**2)-8*(T9-F(5,16))**2) == 0
+assert expand(5*(1-Y9+Y9**2/2)-(1+Y9/2)**2-(3*Y9-4)**2/4) == 0
+assert simplify(p9*(1-Y9+Y9**2/2-(2-K9*p9)*(1+Y9/2)**2)
+                +p9+3*p9*Y9-K9*p9**2*Y9**2/4-K9*p9**2*(1+Y9)) == 0
+assert F(25,14) < F(5,2) and F(2,5) < F(14,25) and F(16,3) < 9
+
 print("Auxiliary equalities and finite checks passed.")
