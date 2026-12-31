@@ -1,0 +1,57 @@
+% !TeX root = ../boundary-periods.tex
+\section{孤立した局所完全交叉とトーリック特異点の混在}\label{sec:isolated-branches}
+
+\begin{theorem}\label{thm:isolated-branches}
+第\ref{sec:link}節の設定で，$Z$ の特異点が各点ごとに
+局所完全交叉であるか，解析的にトーリックであるとする．
+このとき $b_2(X)=1$ の平滑化を含む被約な解析的既約成分 $B$ は滑らかである．
+\end{theorem}
+\begin{proof}
+局所完全交叉の点では局所変形は障害をもたないので
+$T_0C_p=T^1_p$ である．残る点の集合を $\Sigma$ とし，
+$T^1_{\mathrm{loc}}$ から $\bigoplus_{p\in\Sigma}T^1_p$ への射影を
+$\pi_\Sigma$ とする．補題\ref{lem:toric-link}の写像の直和を
+$\Sigma$ 以外で零としたものを
+\[
+                c_\Sigma:H^3(L)\longrightarrow
+                                \bigoplus_{p\in\Sigma}T^1_p
+\]
+とすれば，これは全射である．
+補題\ref{lem:link-global}と \eqref{eq:toric-link} により
+$c_\Sigma(I_M)\subset\pi_\Sigma(\operatorname{im}\rho_1)$ となる．
+命題\ref{prop:toric-filling}により
+$c_\Sigma(I_F)=\bigoplus_{p\in\Sigma}T_0C_p$ である．
+ゆえに補題\ref{lem:link-sum}から
+\[
+             \pi_\Sigma(\operatorname{im}\rho_1)+
+                  \bigoplus_{p\in\Sigma}T_0C_p=\bigoplus_{p\in\Sigma}T^1_p .
+\]
+これは \eqref{eq:transversality} を意味する．
+各 $C_p$ は滑らかなので補題\ref{lem:transversality}が使える．
+\end{proof}
+
+\begin{corollary}\label{cor:toric-ratio}
+定理\ref{thm:main}の各 $j\in\mathcal B$ で，
+$Z$ の特異点が全て孤立し，それぞれが局所完全交叉または解析的に
+トーリックであるとする．このとき
+\[
+               R(S)\le n(n+3)+nm(n+1),\qquad
+               \sup_S\lambda_1\ge c_g/\sqrt{C_g}.
+\]
+\end{corollary}
+\begin{proof}
+中心の近くで与えられた族を含む解析的な枝 $B$ をとる．
+一般の平滑ファイバーでは $H^2(X,\OO_X)=0$ かつ
+$\rho(X)=1$ なので $b_2(X)=1$ である．
+定理\ref{thm:isolated-branches}によりこの枝は滑らかである．
+正規化は解析化と両立し，局所的に解析的な枝の正規化の非交和となる．
+従ってこの枝の上での微分は，滑らかな部分空間の包含の微分であり
+単射である．ゆえに $J_{E_j}=0$ となり，
+定理\ref{thm:main}を適用できる．
+\end{proof}
+
+ここでは異なる平滑化の枝どうしが交わることも，
+変形空間全体が非被約であることも排除していない．
+また $b_2(X)=1$ を用いたのは補題\ref{lem:link-sum}である．
+定理\ref{thm:isolated-branches}では，より一般に
+$H^2(X)\to H^2(L)$ が零という条件で同じ証明が使える．

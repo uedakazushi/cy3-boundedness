@@ -1,4 +1,4 @@
-"""Check auxiliary identities for the main, Hodge locus and short class manuscripts. Python 3.10+ and SymPy."""
+"""Check auxiliary identities for the main, Hodge locus, short class and boundary manuscripts. Python 3.10+ and SymPy."""
 from fractions import Fraction as F
 from itertools import combinations, product
 from math import ceil, comb, gcd, isqrt
@@ -1002,5 +1002,27 @@ for h29 in range(1,4):
             total29 = sum(2**(a29*(h29+1)-b29)
                           for a29 in range(j29+1) for b29 in range(a29,depth29+1))
             assert 2**(h29*j29) <= total29 <= 4*2**(h29*j29)
+
+# Boundary manuscript, Sec. 10. Restrictions for the two fillings of Altmann's Q6.
+# Each overlap has coordinates (torus 1, torus 2, circle around -a_j).
+# A segment with vector (x,y) contributes the character (-y,x)
+# to its torus. Its circle coefficient can be eliminated using the base.
+for blocks30,expected30 in [([(1,0),(0,1),(1,1)],(1,2)),([None,None],(2,1))]:
+    k30 = len(blocks30)
+    n30 = sum(2 if v30 else 3 for v30 in blocks30)
+    seg30 = sum(v30 is not None for v30 in blocks30)
+    h1res30 = Matrix.zeros(3*k30,2+k30+seg30)
+    h2res30 = Matrix.zeros(3*k30,1+2*k30)
+    t30 = 2+k30
+    for j30,edge30 in enumerate(blocks30):
+        base30 = 3*j30
+        h1res30[base30,0] = h1res30[base30+1,1] = h1res30[base30+2,2+j30] = 1
+        if edge30:
+            h1res30[base30,t30],h1res30[base30+1,t30] = -edge30[1],edge30[0]
+            t30 += 1
+        h2res30[base30,0] = h2res30[base30+1,1+2*j30] = h2res30[base30+2,2+2*j30] = 1
+    assert h1res30.rank()==h1res30.cols and h2res30.rank()==h2res30.cols
+    assert (3*k30-h1res30.rank(),3*k30-h2res30.rank())==expected30
+    assert expected30==(n30-k30-2,k30-1) and sum(expected30)==n30-3==3
 
 print("Auxiliary equalities and finite checks passed.")

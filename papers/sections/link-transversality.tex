@@ -1,0 +1,140 @@
+% !TeX root = ../boundary-periods.tex
+\section{孤立特異点のリンクと横断性}\label{sec:link}
+
+これ以降，$Z$ は連結な正規射影三次元多様体，$\omega_Z\simeq\OO_Z$，
+$H^1(Z,\OO_Z)=0$ で，特異点は全て孤立した標準特異点とする．
+$Z$ の十分高い完全線型系による埋め込みと
+第\ref{sec:branch-differential}節の横断切片 $T$ をとる．
+解析的な芽を考え，$T_{\mathrm{red}}$ の一つの既約成分 $B$ 上で
+一般のファイバー $X$ が滑らかで $b_2(X)=1$ とする．
+$Z$ の各特異点 $p$ の半普遍変形の基底を $S_p$ とし，
+切片上の族から定まる写像の一つを
+\[
+                   f:T\longrightarrow S_{\mathrm{loc}}=\prod_p S_p
+\]
+とする．$f(B)$ を含む $(S_{\mathrm{loc}})_{\mathrm{red}}$ の
+既約成分 $C=\prod_p C_p$ をとる．各 $C_p$ 上の一般の点で
+局所ファイバーは滑らかである．
+$Z$ の一次変形空間を $T^1_Z$，解析的な芽 $(Z,p)$ の一次変形空間を
+$T^1_p$，$T^1_{\mathrm{loc}}=\bigoplus_p T^1_p$ と書く．
+
+\begin{lemma}\label{lem:transversality}
+$C$ が滑らかで，制限写像 $\rho_1:T^1_Z\to T^1_{\mathrm{loc}}$ について
+\begin{equation}\label{eq:transversality}
+                      \operatorname{im}\rho_1+T_0 C=T^1_{\mathrm{loc}}
+\end{equation}
+ならば，$B$ は滑らかである．
+\end{lemma}
+\begin{proof}
+Serre 双対性で $H^2(Z,\OO_Z)=0$ である．
+$Z$ は有理特異点をもつので，補題\ref{lem:central}と同じく
+$H^0(Z,T_Z)=0$ となる．
+特に変形関手はpro-表現可能である
+（\cite[補題3.2，系3.11]{Fri}）．
+$T$ の完備局所環はこの関手をpro-表現する．実際，
+系\ref{cor:lci}の証明で用いた線束と切断の持ち上げは，
+抽象変形が与えられれば常にできる．$H^1(Z,\OO_Z)=0$ により
+線束の持ち上げは同型を除いて一意で，完全線型系の基底のとり方は
+中心で恒等の射影変換だけ異なる．この作用の方向を横断切片で
+一意に除けることは，軌道に沿う座標に陰関数定理を使えばわかる．
+中心で恒等の微小自己同型もない．
+
+$\Lambda$ を $S_{\mathrm{loc}}$ の完備局所環，
+$r_0=\dim\ker\rho_1,\ s_0=\dim\operatorname{coker}\rho_1$ とする．
+Gross \cite[定理1.16，定理2.2，注意2.17]{Gross} を用いる．
+ここで大域の変形には上のpro-表現可能性があり，局所の変形関手は
+孤立特異点なのでhull $\Lambda$ をもつ．標準特異点の三次元の場合に
+定理2.2が定理1.16の仮定を与える
+（\cite[定理3.8，3.10]{Fri} も参照）．
+定理1.16の証明で $\Lambda$ からの写像を $f$ が誘導するものにとると，
+\[
+  \widehat{\OO}_{T,0}=R/J,\qquad R=\Lambda[[x_1,\ldots,x_{r_0}]]
+\]
+と書け，$s_0$ 元で生成される $J'\subset J$ があり，
+$\sqrt{J'}=\sqrt J$，$J'$ と $J$ の一次の部分は等しい．
+$J\subset\mathfrak m_\Lambda R+\mathfrak m_R^2$ であり，
+$J$ の一次の部分は $\operatorname{im}\rho_1$ の零化空間である．
+
+$C$ のイデアルを $I_C$ とする．\eqref{eq:transversality} により
+$J'$ の上の生成元の微分は $R/I_C R$ 上で一次独立である．
+この環は正則だから，$R/(I_C R+J')$ も正則で，
+$J'\subset J\subset\sqrt{J'}$ により $J$ を使っても同じ環となる．
+従って $f^{-1}(C)$ は滑らかな芽である．
+$B$ はその中にあり，$T_{\mathrm{red}}$ の既約成分なので
+この芽に一致する．
+\end{proof}
+
+\proofstep{リンクの二つの側}
+$L_p$ を $p$ のリンク，$L=\coprod_p L_p$ とする．
+$Z$ から各点の小さい開錐近傍を除いたものを $M$，
+平滑化 $X$ でこれらの近傍を埋める部分を $F=\coprod_p F_p$ とする．
+外側のコンパクト部分での微分同相による自明化で
+\[
+                     X=M\cup_L F,\qquad M\simeq Z^\circ=Z_{\mathrm{reg}}
+\]
+と書ける．以下，コホモロジーの係数体を $\C$ とする．
+$V=M,F$ について
+\[
+       K_V=\operatorname{im}\big(H^2(V)\to H^2(L)\big),\qquad
+       I_V=\operatorname{im}\big(H^3(V)\to H^3(L)\big)
+\]
+とおく．
+
+\begin{lemma}\label{lem:link-sum}
+$K_M\cap K_F=0$，従って
+\begin{equation}\label{eq:link-sum}
+                       I_M+I_F=H^3(L).
+\end{equation}
+各 $I_{F_p}=\operatorname{im}(H^3(F_p)\to H^3(L_p))$ は
+$C_p$ 上の一般の平滑化で計算してよい．
+\end{lemma}
+\begin{proof}
+Mayer--Vietoris 列により $K_M\cap K_F$ は $H^2(X)$ の制限像である．
+$b_2(X)=1$ だからこの群は射影埋め込みの超平面類で生成され，
+各リンクの近くでこの線束は自明である．
+各 $V$ について対の長完全列と Poincaré--Lefschetz 双対性から
+$H^2(L)$ と $H^3(L)$ の対の下で $I_V=K_V^\perp$ である．
+これで \eqref{eq:link-sum} が従う．
+
+最後に $C_p$ の十分小さい代表上でリンクの近傍を自明化する．
+中心でリンク付近は滑らかで境界に横断的だから，
+局所座標で法方向に射影して中心のリンクと同一視できる．
+滑らかな局所ファイバーの上では，境界を含めて固有な沈め込みに
+よる局所自明性を使えば $I_{F_p}$ は一定である．
+この開集合は既約な芽での稠密な開集合であり，必要なら代表を縮めて
+連結にとれる．特に $f(B)$ の $C_p$ への射影の稠密性は要らない．
+\end{proof}
+
+\begin{lemma}\label{lem:link-global}
+$U_p$ は $p$ の小さい Stein 近傍から $p$ を除いたものとし，
+$\Omega$ は $\omega_Z$ の生成元とする．縮約により
+\[
+        T^1_Z\simeq H^1(Z^\circ,\Omega^2_{Z^\circ}),\qquad
+        T^1_p\simeq H^1(U_p,\Omega^2_{U_p})
+\]
+となり，$\rho_1$ は制限で与えられる．
+$I_M$ の任意の元は，$Z^\circ$ 上の滑らかな閉形式
+$\alpha=\alpha^{3,0}+\alpha^{2,1}$ の制限で表せる．特に
+各 $U_p$ 上の $[\alpha^{2,1}]$ の組は $\operatorname{im}\rho_1$ に属する．
+\end{lemma}
+\begin{proof}
+被約で一般点で滑らかなので，一次変形は
+$\operatorname{Ext}^1(\Omega^1,\OO)$ で与えられる．
+実際，余接複体の負一次のコホモロジーは捩れで，
+$\OO$ への準同型は零である．
+$\Omega^1$ の局所自由分解に $\mathcal Hom(-,\OO)$ を施すと，
+各項で孤立点を台とする局所コホモロジーは深さ三により三次未満で消える．
+従って一次の $\operatorname{Ext}$ は点を除いても同じである．
+これと $\Omega$ による縮約で最初の主張を得る．
+
+$H^3(Z^\circ)\to H^3(L)$ は混合 Hodge 構造の射で，
+各点が有理特異点なので $\operatorname{Gr}^a_F H^3(L)$ は
+$a=2$ 以外で消える
+（Imagi \cite[系10.2，命題10.4の証明]{Ima}）．
+従って Hodge フィルトレーションについての厳密性から
+$F^2H^3(Z^\circ)$ の制限像が $I_M$ である．
+単純正規交叉の例外因子をもつ射影的な特異点解消上の
+対数 de Rham 複体の二次以上の部分と Dolbeault 分解を用い，
+$Z^\circ$ に制限すれば，所要の代表が得られる．
+閉性から $\bar\partial\alpha^{2,1}=0$ である．
+\end{proof}

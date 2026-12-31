@@ -24,7 +24,7 @@
 \widowpenalty=6000
 \title{Calabi--Yau 三次元多様体の変形空間の境界と\\Weil--Petersson 計量の下界}
 \author{}
-\date{2026年12月31日\quad v1.0}
+\date{2026年12月31日\quad v1.1}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -38,7 +38,8 @@ Kodaira--Spencer 類と体積形式の縮約の Hodge ノルムで上から評�
 標準特異点をもつ中心ファイバーの変形空間の枝をとる．
 その正規化写像の微分が指定した境界の一般点で単射ならば，
 この平均は第三 Betti 数だけで抑えられる．
-特に中心ファイバーの特異点がすべて孤立した局所完全交叉のときに使える．
+特に中心ファイバーの特異点がすべて孤立し，個々の特異点が
+局所完全交叉または解析的にトーリックである場合に適用できる．
 \end{abstract}
 
 \section{序論}\label{sec:main}
@@ -121,7 +122,8 @@ $E_j$ の一般点において単射ならば
                    \sup_S\lambda_1\ge c_g/\sqrt{C_g}.
 \]
 特に各 $j$ について $Z$ が滑らかであるか，
-特異点が全て孤立した局所完全交叉であればこの結論が成り立つ．
+特異点が全て孤立し，各点で局所完全交叉または
+解析的にトーリックであればこの結論が成り立つ．
 \end{theorem}
 
 \proofstep{証明の要点と既存の結果}
@@ -138,9 +140,20 @@ Tosatti \cite[定理1.1--1.2]{Tos} は一変数で有限距離と
 本稿ではさらに，その体積形式と変形の縮約のノルムに下界を与える．
 定理\ref{thm:wp-slice}では射影計量の調和代表を用い，
 特異集合の近くを曲線で切って，正則部分上で一次変形を検出する．
-ここでは孤立特異点も局所完全交叉も仮定しない．
-これらの追加条件を使うのは，Friedman \cite[定理1.6]{Fri} により
-横断切片そのものを滑らかとできる場合である．
+この評価には孤立特異点も局所完全交叉も仮定しない．
+
+孤立した局所完全交叉だけならば，Friedman \cite[定理1.6]{Fri}
+により横断切片そのものを滑らかとできる．
+第\ref{sec:link}--\ref{sec:isolated-branches}節では，
+さらにトーリックな孤立特異点を許して一つの枝の滑らかさを示す．
+Gross \cite[定理1.16，2.2]{Gross} は局所変形の基底の上で
+大域変形の被約空間を記述するのに必要な方程式の数を与え，
+Altmann \cite[(8.1)]{Alt} はトーリックな点での半普遍族の
+各成分を Minkowski 分解で記述した．
+ここではリンクの両側の三次コホモロジーをこれらの変形の接空間に写し，
+平滑ファイバーの第二 Betti 数が一であることから，
+選んだ局所の枝の上で大域変形の方程式の微分が一次独立であることを示す．
+
 上記の正規化の条件が一般に成り立つことや，
 $R(S)$ を抑えた場合の $d$ の上界までは得ていない．
 
@@ -160,6 +173,8 @@ $R(S)$ を抑えた場合の $d$ の上界までは得ていない．
 \eqref{eq:main} を得る．微分が単射ならば $J_{E_j}=0$ なので
 $l_j\ge1$ により対応する項は零である．
 最後に \eqref{eq:lambda-input} と系\ref{cor:lci}を使う．
+トーリックな孤立特異点を許す部分は
+後の系\ref{cor:toric-ratio}で示す．
 \end{proof}
 
 \begin{corollary}\label{cor:diameter}
@@ -192,7 +207,15 @@ $R(S_i)$ は有界であり，指定した点での第一極小値には
 ここでの二式はいずれも直径の発散に伴って必要な原始次数の下界である．
 剛性的な場合には変形を用いたこの議論は適用できない．
 
+\input{sections/link-transversality}
+\input{sections/toric-link}
+\input{sections/toric-filling}
+\input{sections/isolated-branches}
+
 \begin{thebibliography}{99}
+\bibitem{Alt}
+K.~Altmann, \emph{The versal deformation of an isolated toric Gorenstein singularity},
+\arx{alg-geom/9403004v2}.
 \bibitem{Fri}
 R.~Friedman, \emph{Unobstructed deformations for singular Calabi--Yau varieties},
 \arx{2506.09857v3}.
@@ -203,6 +226,12 @@ O.~Fujino, \emph{Semi-stable minimal model program for varieties with trivial ca
 D.~Greb, S.~Kebekus, S.~J.~Kovács and T.~Peternell,
 \emph{Differential forms on log canonical spaces},
 \arx{1003.2913v4}.
+\bibitem{Gross}
+M.~Gross, \emph{Deforming Calabi--Yau threefolds},
+\arx{alg-geom/9506022v2}.
+\bibitem{Ima}
+Y.~Imagi, \emph{Deformations of Compact Calabi--Yau and Fano Varieties with Isolated Singularities},
+\arx{2609.00758v1}.
 \bibitem{Kaw}
 M.~Kawakita, \emph{Inversion of adjunction on log canonicity},
 \arx{math/0511254v2}.
