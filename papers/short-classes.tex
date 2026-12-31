@@ -27,7 +27,7 @@
 \widowpenalty=6000
 \title{Calabi--Yau 三次元多様体の変形と\\短い整三次類をもつ部分の体積}
 \author{}
-\date{2026年12月31日\quad v1.8}
+\date{2026年12月31日\quad v1.9}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -50,9 +50,13 @@ $\epsilon^{1/18}$ と次元および第三 Betti 数で決まる係数を掛け�
 冪零多様体の有限商に対しても二つの独立な周期を得る．
 さらに，四次元多様体上の円周束がつぶれる場合に，調和関数の流束と
 四次元の交叉形式を用いて同様の評価を導く．
-最後に，一つの変形点で，任意の二つの整三次類の周期が張る面積を
+一つの変形点で，任意の二つの整三次類の周期が張る面積を
 二つの類の余体積の $1+\epsilon_g$ 乗の定数倍で上から評価する．
 ここで $\epsilon_g=1/256$ とでき，定数は第三 Betti 数だけに依存する．
+さらに底が実三次元であれば，直径で正規化した空間で
+ファイバーが十分小さい二つの写像の整類を，符号を除いて同一視する．
+これにより，底とファイバー間の距離の一様な比較の下で，
+有理係数で非零のファイバー類を持つこの種の崩壊を変形で排除する．
 \end{abstract}
 
 \section{主定理}
@@ -186,6 +190,16 @@ Sun--Zhang \cite[定理1.2]{SZ} は，複素射影空間の Calabi--Yau 超曲�
 このために，隣り合う二つの射影の差を，最短直線の最上段からの距離と比較する．
 系\ref{cor:area-geometry}では，この点において第7節と第14--17節で扱った
 いくつかの積領域の体積を評価する．
+
+第19節では底が実三次元の場合に，一つのファイバーの整類を使う．
+Colding--Naber \cite[定理1.2，補題1.11，定理1.12]{CN} は Ricci 曲率に下界のある
+多様体の極限空間で，ほとんど全ての二点を正則な内部をもつ極限最短測地線で結び，
+その内部の小球を比較した．ここではこの測地線に沿って，近似する多様体上で
+小球から作った整類を比較する．その結果，定義域が離れている場合も
+二つの局所的な写像のファイバー類が符号を除いて一致する（定理\ref{thm:coherent-fiber}）．
+これを変形に沿って用いると，ファイバー類が有理係数で非零である限り，
+その周期の大きさに仮定を置かずに系\ref{cor:diameter-three}の次数の有界性を得る．
+実際の直径発散から同系の仮定を導く問題は残る．
 
 \section{余体積の微分}
 $\nabla=D+\theta+\theta^*$ は平坦接続の Hodge 分解で，$D$ は型を保つ計量接続である．
@@ -569,11 +583,16 @@ $H^1(\OO_X)=H^2(\OO_X)=0$ から偏極が延長する．切断は小平消滅に
 \input{sections/interval}
 \input{sections/circle}
 \input{sections/all-scales}
+\input{sections/fiber-class}
 \begin{thebibliography}{99}
 \bibitem{BC}
 Y.~Brunebarbe and B.~Cadorel,
 \emph{Hyperbolicity of varieties supporting a variation of Hodge structure},
 \arx{1707.01327v1}.
+\bibitem{CN}
+T.~H.~Colding and A.~Naber,
+\emph{Sharp Hölder continuity of tangent cones for spaces with a lower Ricci curvature bound and applications},
+\arx{1102.5003v2}.
 \bibitem{Conti}
 D.~Conti, \emph{SU(3)-holonomy metrics from nilpotent Lie groups},
 \arx{1108.2450v1}.
