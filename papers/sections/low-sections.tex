@@ -1,0 +1,218 @@
+% !TeX root = ../cy3-boundedness.tex
+\section{小さい倍数での一般切断と定数の改善}\label{sec:low-sections}
+
+第\ref{sec:primitive-clusters}節で得た切断の分離を使い，
+非常に豊富とは限らない $2H$，さらに条件を付けて $H$ 自身で
+一般切断の Picard 群を調べる．この節では次のいずれかを仮定する．
+\begin{equation}\label{eq:low-k}
+  \begin{array}{ll}
+        k=2,& d\ge8000,\\
+        k=1,& d\ge25000\quad\text{かつ}\quad |H|\text{ が自由}.
+  \end{array}
+\end{equation}
+
+\begin{theorem}\label{thm:low-nl}
+非常に一般の $G\in|kH|$ は滑らかで，$\Pic G$ を捩れで割った群は
+$L=H|_G$ で生成される．
+\end{theorem}
+
+\subsection{微分の階数と特異な切断}
+$\varphi:X\to\PP^N$ を $|kH|$ の定める有限射とする．
+\begin{lemma}\label{lem:low-rank}
+$X$ 内の有限個の互いに交わらない曲線を除くと，
+$\varphi$ の各ファイバーは被約一点である．
+さらに $d\varphi$ の階数は全ての点で一以上であり，有限個の点の外で二以上である．
+\end{lemma}
+\begin{proof}
+$k=2$ の場合，分離できない長さ二のスキーム $P$ は
+定理\ref{thm:cluster}で挙げた次数一の整曲線の一つに含まれる．
+その曲線は命題\ref{prop:cluster-elliptic}の条件を満たす．
+
+$k=1$ の場合も，分離できない長さ二の $P$ をとる．
+その台の各点で，その点における長さを $l$ として，位数 $7(l+2)$ 以上の消滅を
+$H$ の切断に課す．条件の数は最大 $\binom{30}3=4060$ であり，
+$h^0(X,H)\ge25000/6$ だから，補題\ref{lem:cluster-series}と同じく
+補題\ref{lem:cluster-curve}を $a=1,t=1/7$ で用いることができる．
+従って $b=HB\le d/49$，$2\gamma\ge b-2$ となる $B$ が得られる．
+$b\ge32$ なら \eqref{eq:cluster-number} の $F$ について
+$F(\gamma/b)\ge F(15/32)>1/49$ となる．
+$3\le b\le31$ なら $F(\gamma/b)\ge F(1/6)>31/25000$ となる．
+どちらも矛盾だから $b\le2$ である．
+$\gamma$ は整数であり，系\ref{cor:frobenius-genus}も使えば $\gamma=0$ を得る．
+$|H|$ が自由なので系\ref{cor:cluster}から $b=1$ は除かれる．
+よって $b=2$，$P\subset B$ であり，$B$ の真の非空な純部分曲線は
+次数一の滑らかな有理曲線である．従って $B$ も命題\ref{prop:cluster-elliptic}の条件を満たす．
+
+両方の場合に，分離できない $P$ は有限個の互いに交わらない
+局所完全交差曲線 $B$ の一つに含まれる．さらに
+\eqref{eq:cluster-obstruction} の等号および $\omega_B\simeq\OO_B$ から
+$P$ は $B$ 上の Cartier 因子である．これでファイバーについての主張が従う．
+$d\varphi$ の核の非零ベクトルは，対応する長さ二のスキームが分離されないので，
+$B$ の接空間に入る．$P$ が Cartier であることから，この点で
+$B$ の埋め込み次元は二以下である．実際，長さ二の局所環では
+極大イデアルが単項である．従って $d\varphi$ の階数は一以上である．
+さらに $B$ の各被約成分の一般の点では，有限射で標数零なので，
+その成分の接線上で $d\varphi$ が零でない．
+従ってこの点で核は高々一次元である．
+\end{proof}
+
+\begin{proof}[定理\ref{thm:low-nl}の証明]
+$|kH|$ の特異な元の集合を $\mathcal D$，その補集合を $U$ とする．
+$\varphi$ の像の開部分と同型になる $X$ の開集合を $X^\circ$ とし，
+補集合が前補題の曲線の和集合となるようにとる．
+ある点 $P$ で特異となる超平面切断の条件数は $1+\rk d\varphi_P$ である．
+よって $X\setminus X^\circ$ に特異点をもつ切断の集合は余次元二以上である．
+一方 $X^\circ$ 上では特異点と切断の入射は次元 $N-1$ の既約な射影空間束となる．
+従って $\mathcal D$ の余次元一の成分はあっても一つである．
+
+\proofstep{不変部分}
+$G$ を滑らかな一つの切断とし，$H^2(G,\Q)$ 上の $U$ のモノドロミーを考える．
+滑らかな切断の普遍族は，全切断の普遍族 $\mathcal G$ を滑らかなコンパクト化にもつ．
+実際，$\mathcal G$ は $X$ 上の射影空間束である．
+従って Deligne の不変部分の定理 \cite[定理4.1.1(ii)]{DelII} より
+\[
+       H^2(G,\Q)^{\pi_1(U)}
+        =\operatorname{im}\bigl(H^2(\mathcal G,\Q)\to H^2(G,\Q)\bigr)
+        =\Q L .
+\]
+最後に射影束公式を使った．$|kH|$ の超平面類は $G$ 上では零であり，
+$H^2(X,\Q)=\Q H$ である．他方，随伴公式と $H^1(X,\OO_X)=0$ から
+$h^{2,0}(G)=h^0(X,kH)-1>0$ である．よってモノドロミーは自明でない．
+射影空間から余次元二以上の閉部分集合を除いても単連結なので，
+$\mathcal D$ はちょうど一つの余次元一の成分をもつ．
+
+\proofstep{一般の特異切断}
+この成分の一般の点 $[s]$ の上で，上記の入射の射影は有限かつ不分岐である．
+これは次元の一致と標数零による．
+特異点 $P$ における $s$ の二次項は非退化である．
+実際，$s(P)=0$，$ds(P)=0$ を $s$ を固定して微分すれば，
+射影の微分の核が Hessian の核となる．
+また動く $s$ に対して最初の式を微分すると，
+この成分の接超平面は $\dot s(P)=0$ である．
+従って特異点が複数あればそれらの $\varphi$ での像はすべて一致する．
+$P\in X^\circ$ なので，ただ一つの通常二重点しかない．
+
+\proofstep{消滅サイクルと Hodge 類}
+$U$ の基本群はこの余次元一の成分の一般の滑らかな点のまわりの
+小円で正規生成される．実際，射影空間でループを張る円板を摂動して，
+余次元二以上の例外集合を避け，この成分と横断的に交わらせればよい．
+これらの局所モノドロミーは共役であり，Picard--Lefschetz の反射である．
+局所的には $\sum_{i=1}^3 z_i^2=t$ で，$t>0$ での実球面 $\delta$ の
+自己交差数は $-2$，一周すれば対蹠写像によって向きが変わる．
+ここで局所ファイバーは球面の余接円板束で，
+実球面の法束の向きは複素構造による接束からの向きと逆である．
+この近傍の外の族は円板上自明だから，切除と相対双対性により
+モノドロミーと恒等写像の差の像は $\Q\delta$ に入る．
+よって作用は $v\mapsto v+(v\cdot\delta)\delta$ となる．
+
+従ってこれらの $\delta$ は $L^\perp$ を張り，その上の表現は既約である．
+実際，張る空間の直交補は不変部分に等しい．
+$L^\perp$ の非零不変部分空間に属する非零ベクトルは
+どれかの $\delta$ と直交しない．反射との差をとればその $\delta$ が部分空間に入り，
+共役性より全ての $\delta$ が入る．
+
+非常に一般の $G$ で $L^\perp$ に非零の有理 Hodge 類はない．
+実際，局所的に一定な各有理類について Hodge 条件は解析的閉条件である．
+普遍被覆上で恒等的に Hodge 類であるものの空間はモノドロミー不変であり，
+$h^{2,0}(G)>0$ と既約性から零となる．可算性により，ある $G$ で Picard 数は一である．
+代数的な意味での非常に一般の主張も従う．
+実際，余分な類があれば十分多くの $L$ を加えて有効因子で表される．
+そのような因子 $D$ では $(DL)^2-L^2D^2>0$ である．
+相対 Hilbert スキームの因子の開部分で，この数は随伴公式と Hilbert 多項式から決まる．
+その像が稠密なら Zariski 開集合を含み，既に示した解析的な主張と矛盾する．
+従って可算個の真の代数的閉集合を除けばよい．
+最後に整係数 Lefschetz 定理より $L$ は捩れを除いて原始的である．
+\end{proof}
+
+\subsection{種数と第二 Chern 数への帰結}
+\begin{corollary}\label{cor:low-genus}
+定理\ref{thm:frobenius-genus}で，$k$ を \eqref{eq:low-k} の通り選べる．
+特に $X$ 内の一次元閉部分スキームで $b=HZ$，$p_a(Z)\ge2$ ならば次の表の
+上界が成り立つ．
+\[
+ \begin{array}{c|cc}
+    &\text{任意の }Z & \text{生成点で局所完全交差の }Z\\ \hline
+  k=2 & 6d<49b^3-5b^2 & 3d\le16b^3+3b^2\\
+  k=1 & 4d<25b^3+b^2  & 2d\le9b^3+2b^2
+ \end{array}
+\]
+\end{corollary}
+\begin{proof}
+補題\ref{lem:frob-surface}で使った $kH$ の性質は，
+非常に一般の切断の滑らかさと Picard 群の結論，および $Z$ の各被約成分と
+一般の滑らかな点で横断的に交わることである．
+後者は有限射を定める自由な系と標数零から従う．
+特に $P$ の台の点数の下界 $k$ も変わらない．
+従って定理\ref{thm:low-nl}を使えば，
+\eqref{eq:frobenius-genus} と \eqref{eq:frobenius-degree} がそのまま得られる．
+ここでは第\ref{sec:primitive-clusters}節に先立って証明した
+$k=6$ の場合から，分離の結果を経て一般切断の次数を下げている．
+
+$\gamma\ge1$ より
+\[
+ d<\alpha b^2+
+  \left((k+1)\alpha+2+\frac1{(k+1)\alpha}\right)b^3
+                                    +\frac{2\alpha b^3}{kd}.
+\]
+$\alpha=2-1/b$ のときは $1/\alpha\le1/2+1/(2b)$ を使う．
+$k=2,1$ の順に表の左欄の上端を $T$ とすると
+$d<T-b+4b^3/(kd)$ であり，$d\ge T$ なら末項が $b$ より小さく矛盾する．
+$\alpha=1$ のときは表の右欄の上端を $T$ として
+$d<T+2b^3/(kd)$ を得る．$d>T$ とすると
+$2b^3/(kd)<1/(k+1)$ であり，$(k+1)d$ と $(k+1)T$ の整数性に反する．
+\end{proof}
+
+\begin{proposition}\label{prop:low-chern}
+$c=Hc_2(X)$ とし，$b_3\ne4$ とする．
+\eqref{eq:low-k} のそれぞれの場合に
+\begin{align}
+     k=2:\qquad d&\le\max\left\{\frac c2,\
+                    \frac{81c^3}{2(4-b_3)^2}+\frac{64}{243}\right\},
+                     \label{eq:low-two}\\
+     k=1:\qquad d&\le\max\left\{c,\
+                    \frac{361c^3}{12(4-b_3)^2}+\frac{256}{361}\right\}.
+                     \label{eq:low-one}
+\end{align}
+\end{proposition}
+\begin{proof}
+$c<kd$ とする．$V=T_X$ または $\Om$，$u^2=c/d$ とする．
+非常に一般の $G$ について命題\ref{prop:wr-threefold}の証明を用いる．
+ここでも $G$ をとるのに必要な性質は定理\ref{thm:low-nl}から従う．
+$W=V|_G$ に対し，\eqref{eq:wr-beta} の
+$\sum(\beta_i)_+\le u^2/k<1$ の左辺は整数である．
+実際，正の傾きの部分の第一 Chern 類の $L$ に関する係数である．
+従って $W$ は半安定，$\beta_i=0$，$P=u^2$ とできる．
+
+$\sum_i a_i=0$ なので，定理\ref{thm:weighted-restriction}で最小傾きの
+重複度を $l$，$0<y\le1$ とし，最後の $l$ 個の重みを $y/(ml)$，
+残りを零とした上で，全ての重みから $y/(3m)$ を引く．
+和の左辺は $-ya_3$，重みの二乗和は
+$(1/l-1/3)y^2/m^2$ となる．従って
+\[
+           a_3\ge -u^2/y-w' y,\qquad
+        w'=\frac23\left(1+k+\frac2{kd}\right).
+\]
+$u>0$ なら $y=u/\sqrt{w'}\le1$ とすると，
+$\PP_G(W)$ 上で $\xi+2\sqrt{w'}\,uL$ は nef となる．
+$u=0$ のときも極限で従う．
+
+命題\ref{prop:rank-free-formula}の証明で，$\sigma=0$，
+$A_1=u^2$，$T_y=2\sqrt{w'}\,u$ とできる．実際，ここで使うのは
+$W$ の半安定性，直前の nef 性，および固定した旗に関する評価であり，
+大きい次数の切断を使う旗は $G$ とは独立に選べる．
+$u>0$ なら $T_y>u$ であり，補題\ref{lem:rank-free-vanish}で
+$T$ を $T_y$ に上から近づける．$u=0$ では $T>0$ を任意に小さくする．
+$V$ の二つの選択を用いれば，
+\[
+     \frac{|4-b_3|}2\le
+               \left(2\sqrt{w'}+\frac1{2\sqrt{w'}}\right)\frac{c^{3/2}}{\sqrt d}.
+\]
+$w_0=2(k+1)/3$，$D_0=16w_0+8+1/w_0$ と書くと
+\[
+        (4-b_3)^2 d\le(16w'+8+1/w')c^3
+               \le\left(D_0+\frac{64}{3kd}\right)c^3 .
+\]
+$d>D_0c^3/(4-b_3)^2$ のときのみ考えれば，最後の補正項を
+$(4-b_3)^2$ で割った値は $64/(3kD_0)$ 未満である．
+$D_0=81/2,361/12$ をそれぞれ代入して結論を得る．
+\end{proof}

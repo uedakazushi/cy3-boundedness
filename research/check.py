@@ -555,4 +555,31 @@ assert expand(32*(3*x7**2-3*x7+1)-6*(x7**2+2*x7)
               - (90*(x7-1)**2+72*(x7-1)+14)) == 0
 assert F(1,16)/(F(1,4)+12) > F(1,256) and F(37,4)+2+F(1,7) < 12
 
+# Low-degree sections, including the change of the flag weight for rank three.
+assert max(comb(30,3),2*comb(23,3)) == 4060
+assert 6*4062 < 25000
+assert ratio7(F(15,32)) > F(1,49) and ratio7(F(1,6)) > F(31,25000)
+assert 900*2**3 < 7*8000
+for l8 in range(1,4):
+    weights8 = [-F(1,3)]*(3-l8)+[F(1,l8)-F(1,3)]*l8
+    assert sum(weights8) == 0 and max(weights8)-min(weights8) <= 1
+    assert sum(x8*x8 for x8 in weights8) == F(1,l8)-F(1,3) <= F(2,3)
+b8,d8 = symbols("b8 d8",positive=True)
+for k8 in (1,2):
+    small8 = (F(25,4)*b8**3+b8**2/4 if k8 == 1
+              else F(49,6)*b8**3-5*b8**2/6)
+    lci8 = (F(9,2) if k8 == 1 else F(16,3))*b8**3+b8**2
+    a8 = 2-1/b8
+    assert simplify(a8*b8**2+((k8+1)*a8+2+(1+1/b8)/(2*(k8+1)))*b8**3
+                    - small8+b8) == 0
+    assert simplify(b8**2+(k8+3+F(1,k8+1))*b8**3-lci8) == 0
+    assert min(F(25,4),F(49-5,6)) > F(4,k8)
+    assert 2*(k8+1) < k8*(k8+3+F(1,k8+1))
+    w08 = F(2*(k8+1),3)
+    D08 = 16*w08+8+1/w08
+    assert D08 == (F(361,12) if k8 == 1 else F(81,2))
+    assert F(64,3*k8)/D08 == (F(256,361) if k8 == 1 else F(64,243))
+    w8 = w08+4/(3*k8*d8)
+    assert simplify(4*ratio4(w8)-D08-64/(3*k8*d8) - (1/w8-1/w08)) == 0
+
 print("Auxiliary equalities and finite checks passed.")

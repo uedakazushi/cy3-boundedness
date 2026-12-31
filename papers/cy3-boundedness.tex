@@ -29,7 +29,7 @@
 \widowpenalty=6000
 \title{Picard 数一の Calabi--Yau 三次元多様体上の\\曲線の正規化次数と算術種数}
 \author{}
-\date{2026年12月31日\quad v5.7}
+\date{2026年12月31日\quad v5.8}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -56,6 +56,7 @@ $O((b/d^{1/3})^{3/2}+b^2/d)$ で上から抑える．
 
 $d\ge8000$ ならば $|H|$ の一般元は滑らか，$|2H|$ は自由，$3H$ は非常に豊富である．
 さらに $kH$ が長さ $k$ 以下の零次元部分スキームを分離しない場合を特徴づける．
+これから $|2H|$ の非常に一般の切断の Picard 数が一であることも従う．
 \end{abstract}
 
 \section{主結果}
@@ -220,6 +221,22 @@ $P$ がその上で $kH$ に線形同値な Cartier 因子である場合に限�
 このような $E$ は有限本である．
 一般の $S\in|H|$ が滑らかであること，$|2H|$ が自由であること，
 $3H$ が非常に豊富であることも従う．
+
+第\ref{sec:low-sections}節では，$d\ge8000$ ならば $2H$ が非常に豊富でなくても
+$|2H|$ の非常に一般の切断の Picard 数が一であることを示す．
+さらに $d\ge25000$ で $|H|$ が自由なら $|H|$ 自身でも同じである．
+特異な切断を与える超平面と $\varphi_{|kH|}$ の微分の階数を調べ，
+Deligne の不変部分の定理 \cite[定理4.1.1(ii)]{DelII} を使う．
+この小さい倍数を一般切断にとると，曲線と第二 Chern 数から $d$ を評価する
+定数が改善する．例えば $d\ge8000$ なら
+\[
+ \begin{aligned}
+       p_a(Z)\ge2 &\ \Longrightarrow\ 6d<49b^3-5b^2,\\
+       b_3\ne4 &\ \Longrightarrow\
+          d\le\max\left\{c/2,\frac{81c^3}{2(4-b_3)^2}+\frac{64}{243}\right\}.
+ \end{aligned}
+\]
+ここで $b=HZ$，$c=Hc_2(X)$ である．
 
 \proofstep{先行研究との関係}
 Z.~Liu \cite[定理1.4]{ZL} および Di Gennaro--Rapagnetta--Sabatino \cite{DRS,DRS2} は，
@@ -1230,6 +1247,7 @@ $h=4$，$Z\ne R$ なら $\II_{R/Z}$ は $B$ 上階数一の捩れなし層であ
 \input{sections/primitive-extension}
 \input{sections/primitive-sections}
 \input{sections/primitive-clusters}
+\input{sections/low-sections}
 
 \appendix
 \section{階数一における対称微分の行列式の構成}\label{sec:det}
@@ -1396,6 +1414,9 @@ Ann. of Math. \textbf{159} (2004), 251--276,
 \bibitem{CFHR} F.~Catanese, M.~Franciosi, K.~Hulek and M.~Reid,
 \emph{Embeddings of curves and surfaces}, Nagoya Math. J. \textbf{154} (1999), 185--220,
 \href{https://doi.org/10.1017/S0027763000025381}{doi:10.1017/S0027763000025381}.
+\bibitem{DelII} P.~Deligne, \emph{Théorie de Hodge, II},
+Publ. Math. IHÉS \textbf{40} (1971), 5--57,
+\href{https://www.numdam.org/item/PMIHES_1971__40__5_0/}{Numdam}.
 \bibitem{DEL} J.-P.~Demailly, L.~Ein and R.~Lazarsfeld,
 \emph{A subadditivity property of multiplier ideals}, \arx{math/0002035v2}.
 \bibitem{DemAG} J.-P.~Demailly, \emph{Analytic Methods in Algebraic Geometry},
