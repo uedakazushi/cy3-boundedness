@@ -1,0 +1,222 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hmargin=23mm,vmargin=23mm]{geometry}
+\usepackage[unicode,pdfusetitle,colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\theoremstyle{definition}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\renewcommand{\proofname}{証明}
+\newcommand{\proofstep}[1]{\par\addvspace{.35\baselineskip}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\tr}{tr}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\clubpenalty=6000
+\widowpenalty=6000
+\title{Calabi--Yau 三次元多様体の変形空間の境界と\\Weil--Petersson 計量の下界}
+\author{}
+\date{2026年12月31日\quad v1.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+正規な三次元多様体を中心とする射影族で，正則部分に正則ベクトル場が
+なく体積形式が正則部分で退化しないとき，埋め込みの変形から
+射影変換の方向を除いた接ベクトルの長さを，
+Kodaira--Spencer 類と体積形式の縮約の Hodge ノルムで上から評価する．
+この評価を用い，Picard 数一の Calabi--Yau 三次元多様体の
+全変形方向を含む族で，Hodge 計量の Weil--Petersson 計量に関する跡の
+平均を調べる．同型類で割った基底を用い，有限距離で現れる
+標準特異点をもつ中心ファイバーの変形空間の枝をとる．
+その正規化写像の微分が指定した境界の一般点で単射ならば，
+この平均は第三 Betti 数だけで抑えられる．
+特に中心ファイバーの特異点がすべて孤立した局所完全交叉のときに使える．
+\end{abstract}
+
+\section{序論}\label{sec:main}
+
+\subsection{二つの計量と原始偏極}
+
+複素数体上で滑らかな連結準射影多様体 $S$ とその上の滑らかな射影族をとる．
+各ファイバー $X$ は連結な三次元多様体で
+\[
+    \omega_X\simeq\OO_X,\qquad H^1(X,\OO_X)=H^2(X,\OO_X)=0,\qquad
+    \rho(X)=1
+\]
+とする．最初の二条件を満たすものを strict Calabi--Yau 三次元多様体と呼ぶ．
+$H$ は捩れを除いた Picard 群の正の生成元，$d=H^3$ とする．
+第三 Betti 数 $b_3$ の上界から $d$ の上界を得る問題を考える．
+ここでは $b_3>2$ の場合に，変形によって短い整三次類を避けるための
+十分条件を与える．
+
+$n=\dim S=h^{2,1}(X)>0$，$g=b_3/2=n+1$ とし，
+一般点で Kodaira--Spencer 写像が同型であるとする．
+三次の Hodge 構造の変動について，$\Omega$ を単位 $(3,0)$ 元，
+$\theta$ を Higgs 場とし，\cite[第1節]{Short} と同じく
+\[
+      \omega(v)=\|\theta_v\Omega\|^2,\qquad
+      \eta(v)=\|\theta_v\|_{\mathrm{HS}}^2
+\]
+をそれぞれ Weil--Petersson 計量と Hodge 計量とする．
+対応する $(1,1)$ 形式の規約は
+$\alpha=(\sqrt{-1}/2\pi)\sum\alpha_{a\bar b}\,dz_a\wedge d\bar z_b$ である．
+一般点での同型が成り立つ開集合に限り
+\[
+      V=\int_S\omega^n,\qquad
+      R(S)=\frac1V\int_S(\tr_\omega\eta)\omega^n
+           =\frac{n\int_S\eta\wedge\omega^{n-1}}{V}
+\]
+とおく．$0<V<\infty$，$2n\le R(S)<\infty$ である．
+三次の整コホモロジーから捩れを除いた格子の
+Hodge ノルムについての第一極小値を $\lambda_1(X)$ とする．
+\cite[定理12.1]{Short} により
+\begin{equation}\label{eq:lambda-input}
+                       \sup_S\lambda_1\ge c_g R(S)^{-1/2}
+\end{equation}
+である．$c_g>0$ は $g$ だけによる．
+
+\subsection{主結果}
+
+$S$ を縮小し，同型なファイバーを同一視した滑らかな基底 $U$ をとる．
+$Y$ は $U$ の滑らかな射影コンパクト化で，
+$D=Y\setminus U$ は単純正規交叉因子とする．
+第\ref{sec:coarse-hodge}節で $m=\operatorname{lcm}\{a:\varphi(a)\le2g\}$
+に対して，最上段の $m$ 乗を延長した nef かつ big な線束 $A$ を作る．
+ここで $\varphi$ は Euler 関数である．
+$D$ の素成分 $D_j$ のうち，
+$D_j A^{n-1}>0$ で，ユニポテント化後のモノドロミーの対数が
+極限の最上段で零になるものを考える．この二条件を満たす添字の集合を
+$\mathcal B$ と書く．
+
+各 $j\in\mathcal B$ で法方向の有限被覆をとり，
+$D_j$ の一般点の近くで標準特異点をもつ中心ファイバー $Z$ を得る．
+十分高い完全線型系で埋め込み，射影変換の軌道に横断的な
+Hilbert スキームの切片の中で，族の像を含む被約な既約成分 $P$ をとる．
+正規化 $\widetilde P\to P$ 上で，$D_j$ の上の族から来る素因子を $E$ とする．
+$J_E$ は正規化写像の微分の最大小行列式の共通の消滅位数，
+$l$ は $\widetilde P\dashrightarrow Y$ の $E$ での分岐指数とする．
+これらの構成は第\ref{sec:canonical-divisor}節と
+第\ref{sec:branch-differential}節で行う．
+
+\begin{theorem}\label{thm:main}
+上の設定で $C_g=n(n+3)+nm(n+1)$ とおく．
+各 $j\in\mathcal B$ に対応する一つの選択を $E_j,l_j$ と書くと，
+\begin{equation}\label{eq:main}
+       R(S)\le C_g+nm\sum_{j\in\mathcal B}
+                  \left(\frac{1+J_{E_j}}{l_j}-1\right)_+
+                           \frac{D_j A^{n-1}}{A^n}.
+\end{equation}
+従って各 $j\in\mathcal B$ で正規化写像の微分が
+$E_j$ の一般点において単射ならば
+\[
+                   R(S)\le C_g,\qquad
+                   \sup_S\lambda_1\ge c_g/\sqrt{C_g}.
+\]
+特に各 $j$ について $Z$ が滑らかであるか，
+特異点が全て孤立した局所完全交叉であればこの結論が成り立つ．
+\end{theorem}
+
+\proofstep{証明の要点と既存の結果}
+\cite[定理5.2]{Short} は対数 Kodaira--Spencer 写像の
+行列式の消滅位数を用いて $R(S)$ を評価する．
+この位数は単に底の座標を冪に替えても増える．
+本稿では同型類による基底で計算し，
+さらに横断切片の正規化を通る二つの写像に微分を分ける．
+これにより，族を得るための有限被覆の次数が大きくても，
+上界の誤差には正規化の微分と $Y$ への写像の分岐だけが残る．
+
+Tosatti \cite[定理1.1--1.2]{Tos} は一変数で有限距離と
+標準特異点をもつモデルの存在を結び，正則体積形式のノルムを評価した．
+本稿ではさらに，その体積形式と変形の縮約のノルムに下界を与える．
+定理\ref{thm:wp-slice}では射影計量の調和代表を用い，
+特異集合の近くを曲線で切って，正則部分上で一次変形を検出する．
+ここでは孤立特異点も局所完全交叉も仮定しない．
+これらの追加条件を使うのは，Friedman \cite[定理1.6]{Fri} により
+横断切片そのものを滑らかとできる場合である．
+上記の正規化の条件が一般に成り立つことや，
+$R(S)$ を抑えた場合の $d$ の上界までは得ていない．
+
+\input{sections/regular-kodaira}
+\input{sections/boundary-volume}
+\input{sections/coarse-hodge}
+\input{sections/canonical-divisor}
+\input{sections/branch-differential}
+
+\section{積分比と直径への帰結}
+
+\begin{proof}[定理\ref{thm:main}の証明]
+命題\ref{prop:ratio-order}で $D_j A^{n-1}>0$ のものだけをとる．
+そのうち $j\notin\mathcal B$ では
+第\ref{sec:canonical-divisor}節の初めの議論で $e_j=0$ だから，
+上界の和に寄与しない．残りでは定理\ref{thm:branch-order}を用いて
+\eqref{eq:main} を得る．微分が単射ならば $J_{E_j}=0$ なので
+$l_j\ge1$ により対応する項は零である．
+最後に \eqref{eq:lambda-input} と系\ref{cor:lci}を使う．
+\end{proof}
+
+\begin{corollary}\label{cor:diameter}
+第1節の族の列で $b_3$ は有界とし，それぞれで定理\ref{thm:main}の
+右辺の和が有界であるとする．
+\cite[定理18.1]{Short} の $r=1$ の点を選び，
+体積 $1/6$ の Ricci 平坦計量の直径 $D_i$ が発散するとする．
+\begin{enumerate}
+ \item 直径一に直したときの測度付き極限の本質次元が二であれば
+ \[
+                    d_i\ge c\,D_i^{12}/(\log D_i)^3 .
+ \]
+ \item 同じく閉区間への収束で，一形式のうち
+ 関数の勾配とその $J$ 倍に直交する部分での
+ Hodge Laplacian の第一固有値が直径一の計量で有界ならば
+ \[
+                 d_i(\log D_i)^{9/2}/D_i^{12}\to\infty .
+ \]
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+$R(S_i)$ は有界であり，指定した点での第一極小値には
+\eqref{eq:lambda-input} と \cite[定理18.1]{Short} により
+一様な正の下界がある．
+第一の主張は \cite[定理87.2]{Short} から従う．
+第二の主張に反すれば比が有界な部分列があるが，
+\cite[定理86.2]{Short} によりその上で第一極小値が零に収束し矛盾する．
+\end{proof}
+
+ここでの二式はいずれも直径の発散に伴って必要な原始次数の下界である．
+剛性的な場合には変形を用いたこの議論は適用できない．
+
+\begin{thebibliography}{99}
+\bibitem{Fri}
+R.~Friedman, \emph{Unobstructed deformations for singular Calabi--Yau varieties},
+\arx{2506.09857v3}.
+\bibitem{Fuj}
+O.~Fujino, \emph{Semi-stable minimal model program for varieties with trivial canonical divisor},
+\arx{1010.2577v2}.
+\bibitem{GKKP}
+D.~Greb, S.~Kebekus, S.~J.~Kovács and T.~Peternell,
+\emph{Differential forms on log canonical spaces},
+\arx{1003.2913v4}.
+\bibitem{Kaw}
+M.~Kawakita, \emph{Inversion of adjunction on log canonicity},
+\arx{math/0511254v2}.
+\bibitem{KK}
+J.~Kollár and S.~J.~Kovács, \emph{Log canonical singularities are Du Bois},
+\arx{0902.0648v4}.
+\bibitem{Schmid}
+W.~Schmid, \emph{Variation of Hodge structure: the singularities of the period mapping},
+Invent.\ Math.\ \textbf{22} (1973), 211--319.
+\bibitem{Tos}
+V.~Tosatti, \emph{Families of Calabi--Yau manifolds and canonical singularities},
+\arx{1311.4845v3}.
+\bibitem{Short}
+\emph{Calabi--Yau 三次元多様体の変形と短い整三次類をもつ部分の体積}，
+本研究の独立稿，\href{https://github.com/uedakazushi/cy3-boundedness/blob/main/papers/short-classes.tex}{\texttt{papers/short-classes.tex}}．
+\end{thebibliography}
+\end{document}

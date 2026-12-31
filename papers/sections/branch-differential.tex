@@ -1,0 +1,146 @@
+% !TeX root = ../boundary-periods.tex
+\section{正規化の微分の消滅位数}\label{sec:branch-differential}
+
+命題\ref{prop:canonical-divisor}の場合を考える．
+得られた族を相対的に豊富な線束の十分高い冪の完全線型系で埋め込む．
+底を縮小して切断の束を自明化すると，Hilbert スキームへの写像が定まる．
+一般の中心ファイバーを $Z\subset\PP^N$ とする．
+
+\begin{lemma}\label{lem:branch}
+$[Z]$ で第\ref{sec:regular-kodaira}節の横断切片 $T$ をとる．
+\eqref{eq:local-cover} の被覆の上で族の埋め込みを局所的に射影変換し，
+$T$ への正則写像 $\phi$ を得る．
+$\phi$ の像の Zariski 閉包 $P$ は $T_{\mathrm{red}}$ の
+次元 $n$ の既約成分であり，$w=0$ の像の閉包は
+$P$ の素因子となる．ここでは写像を一点の近くの連結な開集合に制限して考える．
+\end{lemma}
+\begin{proof}
+\proofstep{横断切片}
+$Z$ は線型非退化で，補題\ref{lem:central}により正則部分上に
+非零の正則ベクトル場をもたない．従って射影変換による安定化群は有限である．
+実際，点ごとに $Z$ を固定する射影変換は，固有空間を考えると
+$Z$ が既約で線型非退化なので自明である．
+よって $a=\dim\mathrm{PGL}_{N+1}$ とすると，$a$ 個の
+切片の方程式の射影変換の方向での微分は可逆である．
+この方程式を単位元に近い射影変換について解けば $\phi$ を得る．
+同じ議論により，Hilbert スキームの解析的な芽は，群の単位元の芽と
+$T$ の芽の積である．陰関数定理は，切片の方程式と群作用の合成を
+周囲に延長して群変数だけについて用いる．
+
+\proofstep{二つの階数}
+$w\ne0$ の一般点で合成の Kodaira--Spencer 写像は同型なので
+$\phi$ は階数 $n$ である．
+一方，その像の点で切片の Zariski 接空間は
+$H^1(X_w,T_{X_w})$ に単射である．
+実際，法束の切断からこの群への写像の核は
+$H^0(X_w,T_{\PP^N}|_{X_w})$ の像であり，
+定理\ref{thm:wp-slice}の最後と同じ Euler 完全列で射影変換から来る．
+切片は近傍でこの方向に横断的である．
+これで像の閉包が次元 $n$ の既約成分であることが分かる．
+$w=0$ での階数は，系\ref{cor:boundary-rank}と
+第\ref{sec:canonical-divisor}節の初めの議論から一般点で $n-1$ である．
+中心が特異なら，その像は特異なファイバーを表す閉部分に入る．
+中心も滑らかな場合を含め，$\phi$ は代数的なエタール近傍で定まる．
+実際，射影変換についての上の方程式は代数的で，
+群変数での微分が可逆だから，解の空間はもとの基底上エタールである．
+よって $w=0$ の像の閉包の次元は $n-1$ 以下であり，主張が従う．
+\end{proof}
+
+$P$ の正規化を $\nu:\widetilde P\to P$ とし，$\phi$ を
+$\widetilde P$ に持ち上げて $\widetilde\phi$ とする．
+この持ち上げは正規化の普遍性による．$w=0$ の像の閉包を $E$ とすれば，
+$\nu$ の有限性から $E$ は $\widetilde P$ 上の素因子である．
+その一般点の近くでは $\widetilde P$ も $E$ も滑らかである．
+横断切片の周囲の滑らかな空間の座標を $x_1,\ldots,x_b$ とし，
+\begin{equation}\label{eq:jac-order}
+  J_E=\min_{|I|=n}
+             \operatorname{ord}_E \nu^*(dx_{i_1}\wedge\cdots\wedge dx_{i_n})
+\end{equation}
+とおく．これは $K_{\widetilde P}$ の局所枠に関する非負の整数であり，
+$\bigwedge^n\Omega_P^1$ の像の位数だから周囲の座標によらない．
+$J_E=0$ はこの枝で正規化写像の微分が一般点で単射であることと同値である．
+
+補題\ref{lem:coarse}の後の議論により有理写像
+\[
+                         F:\widetilde P\dashrightarrow Y
+\]
+がある．実際，$w\ne0$ で $\phi$ の像にある点のファイバーは
+もとの族に同型で，それらの点は $P$ に稠密である．
+$Y$ は固有だから $F$ は $E$ の一般点で正則である．
+合成 $F\circ\widetilde\phi$ は \eqref{eq:local-cover} と一致する．
+従って $E$ は $D_j$ を支配し，それぞれの法方向の分岐指数を
+\[
+           r=\operatorname{ord}_{w=0}\widetilde\phi^* E,\qquad
+           l=\operatorname{ord}_E F^*D_j
+\]
+とおけば $h=rl$ である．$F$ の特別なファイバーや他の枝での
+分岐は用いない．
+
+\begin{theorem}\label{thm:branch-order}
+以上の設定で
+\begin{equation}\label{eq:branch-order}
+                   e_j\le r(1+J_E),\qquad
+                   \alpha_j\le(1+J_E)/l
+\end{equation}
+である．特に $J_E=0$ ならば $\alpha_j\le1$ である．
+\end{theorem}
+\begin{proof}
+\proofstep{切片での行列式}
+$w=0$ の一般点で $\widetilde\phi$ の接方向の階数は $n-1$ である．
+$E$ の局所方程式の引き戻しは $w^r$ の単元倍であるから，
+$\det d\widetilde\phi$ の位数は $r-1$ である．
+従って $\phi$ の通常の微分の $n$ 次小行列式の最小の消滅位数は
+\[
+                           q=r-1+rJ_E .
+\]
+この位数を与える小行列式の先頭係数が零でない一般の $y$ を固定する．
+補題\ref{lem:central}と補題\ref{lem:volume}によって
+定理\ref{thm:wp-slice}を使える．
+埋め込みに用いた射影変換は中心まで正則に定まる．
+各列のベクトルは法方向に限らず接方向も含めて
+$T$ の接ベクトルとなり，その抽象変形は与えられた族のものと同じである．
+よってこの横断曲線上の各点で，$n$ 方向すべてを使って
+\begin{equation}\label{eq:jac-lower}
+                \det(\omega_{\alpha\bar\beta}(w,y))\ge c |w|^{2q}
+\end{equation}
+となる．ここで $c>0$ はこの曲線に依存してよい．
+実際，正の下界がなければ反例の点列で
+\eqref{eq:slice-bound} と Gram 行列式の比較に反する．
+
+\proofstep{Hodge 束での行列式}
+他方で $\omega$ は単位最上段に作用する Higgs 場の計量である．
+$w\partial_w,\partial_{y_2},\ldots,\partial_{y_n}$ での行列式の位数は
+定義により $e_j$ である．$\partial_w$ に直すと位数が一減る．
+Deligne 枠とその双対の Hodge ノルムは対数の冪で抑えられ，
+延長した Hodge 部分束とその商でも同様であるから
+\[
+              \det(\omega_{\alpha\bar\beta}(w,y))
+                    \le C |w|^{2(e_j-1)}(1+|\log|w||)^{C'}
+\]
+である．\eqref{eq:jac-lower} と合わせれば $e_j-1\le q$ であり，
+$h=rl$ で割って結論を得る．
+\end{proof}
+
+\begin{corollary}\label{cor:lci}
+$Z$ が滑らか，または特異点が全て孤立した局所完全交叉ならば
+$J_E=0$ である．より一般に，$Z$ の抽象変形が障害をもたなければ同様である．
+\end{corollary}
+\begin{proof}
+滑らかならば Bogomolov--Tian--Todorov の定理を使う．
+特異点が孤立した局所完全交叉ならば
+Friedman \cite[定理1.6]{Fri} を使う．
+$Z$ は Gorenstein で双対化層が自明，特異点は標準なので
+Kollár--Kovács \cite[定理1.4]{KK} により Du Bois である．
+射影的な特異点解消では $\partial\bar\partial$ 補題が成り立ち，
+$H^1(\OO_Z)=0$ は補題\ref{lem:central}から従う．
+従っていずれも抽象変形には障害がない．
+
+このとき Hilbert スキームも $[Z]$ で滑らかである．
+実際，Artin 環の小拡大でまず抽象変形を持ち上げ，
+$H^2(\OO_Z)=0$ により埋め込みの線束を持ち上げる．
+線束は十分高い冪で $H^1(Z,\OO_Z(1))=0$ だから，
+座標を与える切断も持ち上がる．
+これで閉埋め込みを得る．実際，射は固有かつ準有限であり，
+有限射の構造層への全射性は中山の補題による．
+従って横断切片も滑らかで，正規化はここで同型である．
+\end{proof}
