@@ -1,0 +1,137 @@
+% !TeX root = ../short-classes.tex
+\section{角座標から作る一形式とその外微分}\label{sec:angle-connection}
+
+第\ref{sec:controlled-centres}節の $O$ で局所的に
+$\Gamma_1^*$ の一つの連続な切断 $\xi$ をとる．
+$w=\xi^\sharp\in E_1$ は $E_1$ の計量で双対をとったベクトルである．
+平坦トーラス $T_1$ の対応する角座標の微分を近似したい．
+異なる小球で角座標自体の加法定数を合わせる必要はない．
+ここで必要な性質は，貼り合わせた一形式の外微分が
+底の二形式の引き戻しとなることである．
+
+$f$ を前節の座標とし，その像の内側に相対コンパクトな小球 $U$ をとる．
+少し広いところで $\Gamma_1$ の連続な基底と
+第\ref{sec:surface-lattice}節の $\mathcal A$ の局所枠を使えるとする．
+$u_{i,a}=f_i(z_{i,a})$ とし，補題\ref{lem:bad-balls}の球を使って
+\[
+          U_i=U\setminus\bigcup_a\overline B(u_{i,a},L t_{i,a})
+\]
+とする．以下，逆像はこの座標領域の逆像とし，$f_i$ は
+$U$ の少し外まで固有となるように制限しておく．
+$L$ は十分大きく固定する．
+
+\begin{proposition}\label{prop:angle-connection}
+$f_i^{-1}(U_i)$ 上の滑らかな実一形式 $\zeta_i$ と
+$U_i$ 上の滑らかな実二形式 $K_i$ で
+\begin{equation}\label{eq:angle-curvature}
+          |\zeta_i|\le C,\qquad d\zeta_i=f_i^*K_i
+\end{equation}
+となるものがある．さらに $F_i=f^{-1}\circ f_i$ とすると
+\begin{equation}\label{eq:angle-component}
+          \int_{f_i^{-1}(U_i)}
+          |\zeta_i^\sharp-\mathcal A_i(F_i(x),x)w(F_i(x))|^2
+                                          \,d\mu_i(x)\longrightarrow0 .
+\end{equation}
+ここで $\mathcal A_i(y,x):\mathcal A_y\to T_xX_i$ は，
+第\ref{sec:surface-lattice}節の局所枠で，点 $y$ における係数を固定し，
+$x$ での $\nabla f_i^a,J,\Theta_i$ を使って作る六列の写像である．
+$K_i$ に一様な上界は課さない．
+\end{proposition}
+
+\begin{proof}
+\proofstep{底の被覆}
+$\R^k$ の格子 $r_i\Z^k$ の各点で半径 $C_0r_i$ の開球 $B_a$ をとる．
+$C_0$ は次元で決まる十分大きい定数である．
+$U_i$ に交わる球だけを残し，その上に台をもつ一の分割 $b_a$ を
+$U_i$ で使う．重複度には一様な上界があり，$|db_a|\le C/r_i$ とできる．
+添字 $a$ はここからこの格子点を表す．
+$t_{i,b}\ge r_i$ だから，$L$ を初めから十分大きくすれば，
+各 $B_a$ の逆像の全体が $G_i$ に入る．
+実際，$G_i$ の外の点の像が $B_a$ にあれば，補題\ref{lem:bad-balls}より，
+そこから距離 $2C_0 r_i$ 以内の $U_i$ の点も，半径を増した除外球に入ってしまう．
+
+逆像が空でなければ，そこに点 $x_a$ を選ぶ．
+系\ref{cor:good-preimage}から逆像は $B(x_a,C_1r_i)$ に含まれ，
+$B_a,B_b$ が重なるとき，両方の点があれば $d(x_a,x_b)\le C_1r_i$ となる．
+$C_1$ は二つの評価のために十分大きくとる．
+
+\proofstep{角座標}
+$A$ を $10(C_1+1)$ より大きく，内側での $T_1$ の直径の
+十倍よりも大きくとる．
+$B(x_a,2Ar_i)$ 上に滑らかな $\R/(r_i\Z)$ 値の関数 $\theta_a$ を
+\begin{equation}\label{eq:angle-approximation}
+ \begin{split}
+ |d\theta_a|&\le C,\\
+ \mathop{\mathrm{Av}}_{B(x_a,2Ar_i)}
+   |(d\theta_a)^\sharp-\mathcal A_i(F_i(x),x)w(F_i(x))|^2&=o(1)
+ \end{split}
+\end{equation}
+と選ぶ．右辺は球によらず一様である．
+これは命題\ref{prop:controlled-centres}を $s_i=r_i$ で用い，
+補題\ref{lem:marked-maps}の最初の近似の構成を使えばよい．
+詳しくは，任意の中心の列で $x_a\to p$ としたとき，
+$r_i$ を単位にした極限
+$\mathcal H_p\times T_1(p)$ 上の $\xi(p)$ の角座標を近似する．
+微分は局所持ち上げについて \eqref{eq:directional-limit} と
+Lipschitz 定数の上界から二乗平均で近似できる．
+値の単位を $r_i$ 倍して戻す．
+$F_i(x)$ はこの球で一様に $p$ に近づくから，
+$w$ と枠を作る係数の連続性によって \eqref{eq:angle-approximation} を得る．
+これがどの列でも部分列をとって可能なので，一様に選べる．
+
+\proofstep{重なりでの定数}
+$B_a$ と $B_b$ が交わり，両方の点があれば，
+$\theta_a-\theta_b$ は $B(x_a,3C_1r_i)$ の全体で，
+一つの定数から $\R/(r_i\Z)$ において一様に $o(r_i)$ 以内である．
+実際，そうでない列があれば，上と同様に $r_i$ を単位として
+$x_a$ の周りで極限をとる．両関数を $r_i$ で割った極限が定まり，
+\eqref{eq:angle-approximation} と \eqref{eq:directional-limit} から
+その微分はともに $\xi(p)$ の平行一形式である．
+ここでは二つの大きい球の内部に共通の少し広い球をとれる．
+極限のその球は連結なので差は定数となり，矛盾する．
+
+従って，$f_i^{-1}(B_a\cap B_b)$ の全体で
+\[
+       g_{ab}=\theta_a-\theta_b-\text{定数}\pmod {r_i},
+       \qquad g_{ba}=-g_{ab},\qquad
+       |g_{ab}|=o(r_i)
+\]
+となる実数値の滑らかな持ち上げがある．$g_{aa}=0$ とする．
+三つ重なるところでは
+\begin{equation}\label{eq:angle-constant}
+               g_{ab}+g_{bc}+g_{ca}=C_{abc}
+\end{equation}
+が一つの実定数となる．実際，左辺は $r_i$ を法として一定で，
+絶対値が $o(r_i)$ だからである．逆像の連結性は使っていない．
+三重の逆像が空の場合には右辺を零と定める．
+
+\proofstep{貼り合わせ}
+次の二式で，右辺の $b_b$ は $f_i$ による引き戻しも同じ記号で書く．
+各 $B_a$ の逆像で閉一形式
+\[
+           \omega_a=d\theta_a-d\Big(\sum_b b_b g_{ab}\Big)
+\]
+を定め，$\zeta_i=\sum_a b_a\omega_a$ とおく．
+逆像が空の添字の項は引き戻し後は不要である．
+$dg_{ab}=d\theta_a-d\theta_b$ より
+\[
+       \omega_a=\sum_b b_b\,d\theta_b-\sum_b g_{ab}\,db_b,
+       \qquad
+       \omega_a-\omega_b=\sum_c C_{abc}\,db_c .
+\]
+従って
+\[
+      d\zeta_i=\sum_{a,b} b_b\, db_a\wedge(\omega_a-\omega_b),
+      \qquad
+      K_i=\sum_{a,b,c} C_{abc}\, b_b\, db_a\wedge db_c
+\]
+とすれば \eqref{eq:angle-curvature} の等式が成り立つ．
+最後の $K_i$ の式は底の関数で定義する．
+
+一方，$\omega_a$ の第一の表示の補正項 $\sum_b g_{ab}\,db_b$ は
+重複度の上界と $|df_i|\le C$ により一様に $o(1)$ である．
+従って $\zeta_i$ は一様有界である．
+球の総数は $O(r_i^{-k})$，各 $B(x_a,2Ar_i)$ の測度は
+命題\ref{prop:controlled-centres}と体積比較から $O(r_i^k)$ なので，
+\eqref{eq:angle-approximation} を足して \eqref{eq:angle-component} を得る．
+\end{proof}

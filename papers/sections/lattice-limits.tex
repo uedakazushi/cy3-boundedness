@@ -87,14 +87,14 @@ $r_i$ を単位にしたとき定理\ref{thm:flat-frame}の仮定と結論を満
 \eqref{eq:displacement-test} を得る．この式を可算稠密な $v$ で知れば，
 $G$ が一意に決まる．
 
-\subsection{一つの中心での四つの長さ}
+\subsection{一つの中心での長さ}
 
 補題\ref{lem:dense-centres}の各 $y\in D$ で，
 定理\ref{thm:torus-flag}の第 $j$ 段の格子 $\Gamma_j(y)$ の
 各逐次極小値に $r_{i,j}(y)$ を掛ける．
-得られた四つの長さを，今度は大きい順に
+$n=6-k$ とおき，得られた $n$ 個の長さを，今度は大きい順に
 \begin{equation}\label{eq:surface-lengths}
-        R_{i,1}(y)\ge R_{i,2}(y)\ge R_{i,3}(y)\ge R_{i,4}(y)>0
+        R_{i,1}(y)\ge \cdots\ge R_{i,n}(y)>0
 \end{equation}
 と書く．同じ段の中では定数倍の違いがあり得る．
 これらは極限格子から定義する数であり，もとの多様体に
@@ -104,8 +104,8 @@ $G$ が一意に決まる．
 $y$ を固定し，任意の $s_i\to0$ を単位にして部分列上で
 定理\ref{thm:flat-frame}の商の閉部分群 $G$ をとる．このとき
 \begin{equation}\label{eq:four-recovery}
-       \ell_{5-a}(G)=\lim_i R_{i,a}(y)/s_i\quad(1\le a\le4),
-                \qquad \ell_5(G)=\ell_6(G)=\infty .
+       \ell_{n+1-a}(G)=\lim_i R_{i,a}(y)/s_i\quad(1\le a\le n),
+                \qquad \ell_b(G)=\infty\quad (n<b\le6).
 \end{equation}
 \end{lemma}
 \begin{proof}
@@ -115,10 +115,10 @@ $y$ を固定し，任意の $s_i\to0$ を単位にして部分列上で
 小さい段の方向は全て零に移る．二段の中間または最後より小さい場合は
 定理\ref{thm:torus-flag}の第二の主張そのものである．
 
-初めの $a_i$ 以上の尺度でも，極限は常に水平な $\R^2$ になるように
+初めの $a_i$ 以上の尺度でも，極限は常に水平な $\R^k$ になるように
 $a_i$ を十分ゆっくり零に近づけておく．
 実際，中心は $y$ に近づき，極限はその近くで滑らかであるから，
 共通空間での Hausdorff 距離および中心の近似誤差を $o(a_i)$ にできる．
-二つの勾配と枠については固定した半径までの共変微分の平均の上界と
+$k$ 個の勾配と枠については固定した半径までの共変微分の平均の上界と
 中心での収束を使えばよい．これで全ての部分列について同じ結論を得る．
 \end{proof}

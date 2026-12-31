@@ -860,4 +860,36 @@ assert simplify((s17*v17)**2/prod17 - (s17/u17)*(v17/r17))==0
 assert simplify(prod17/r17**4-(u17/r17)*(s17/r17)*(v17/r17))==0
 assert simplify(prod17/u17**3-r17*(s17/u17)*(v17/u17))==0
 
+# The curvature formula from angular lifts, Section 61.
+# Three functions summing to 1 and an antisymmetric family g_ab.
+p23,q23 = symbols("p23 q23")
+b23 = [p23,q23,1-p23-q23]
+db23 = [{(1,):1},{(2,):1},{(1,):-1,(2,):-1}]
+g23 = {(j,k):symbols(f"g23_{j}{k}") for j,k in combinations(range(3),2)}
+g23.update({(k,j):-x for (j,k),x in list(g23.items())})
+g23.update({(j,j):0 for j in range(3)})
+def curv23(j,k,l):
+    return g23[j,k]+g23[k,l]+g23[l,j]
+for j,k in product(range(3),repeat=2):
+    for p in range(2):
+        assert expand(sum((g23[k,l]-g23[j,l]-curv23(j,k,l))
+                          *db23[l].get((p+1,),0) for l in range(3)))==0
+K23 = exterior_sum(*(exterior_product({():b23[k]*curv23(j,k,l)},db23[j],db23[l])
+                     for j,k,l in product(range(3),repeat=3)))
+assert expand(K23[1,2] + 2*curv23(0,1,2)) == 0
+
+# Totally real normal form and the imaginary part in (Section 62).
+# H has columns e1,e2,te3+uJe1; Jb is corrected to its vertical projection.
+t23,u23,x23,y23,z23 = symbols("t23 u23 x23 y23 z23", real=True)
+H23 = Matrix.hstack(Matrix.eye(6)[:,0],Matrix.eye(6)[:,2],
+                   Matrix([0,u23,0,0,t23,0]))
+w23 = J16*H23*Matrix([x23,y23,z23])-H23*Matrix([-u23*z23,0,u23*x23])
+assert all(simplify(e.subs(t23**2,1-u23**2))==0
+           for e in (H23.T*w23).applyfunc(expand))
+im23 = {k:v.as_real_imag()[1] if hasattr(v,"as_real_imag") else 0
+        for k,v in theta14.items()}
+pair23 = [contract16(H23[:,(j+2)%3],contract16(H23[:,(j+1)%3],
+                       contract16(w23,im23)))[()] for j in range(3)]
+assert pair23 == [t23*x23,t23*y23,t23*z23]
+
 print("Auxiliary equalities and finite checks passed.")

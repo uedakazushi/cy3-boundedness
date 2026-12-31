@@ -1,0 +1,62 @@
+% !TeX root = ../short-classes.tex
+\section{滑らかな閉三次元多様体への収束の排除}\label{sec:closed-three}
+
+第\ref{sec:smooth-limit}節では，三次元の滑らかな閉極限を仮定し，
+向きの類から非零の周期を得た．ここではその非零性を使う．
+
+\begin{theorem}\label{thm:closed-three}
+Picard 数一の第6節の多様体の列で，直径一にした Ricci 平坦計量が
+滑らかな閉三次元 Riemann 多様体に Gromov--Hausdorff 収束することはない．
+第三 Betti 数の上界，原始次数の発散，変形の選択を要しない．
+\end{theorem}
+\begin{proof}
+そのような極限 $Y$ があれば，確率測度をつけて収束部分列をとる．
+定理\ref{thm:smooth-limit}とその証明により $Y$ に向きを選べ，
+\eqref{eq:interior-primitive} で
+\[
+                            |s|=\min_Y\rho>0
+\]
+である．補題\ref{lem:limit-one-form}の証明により
+$\pi_1(X_i)\to\pi_1(Y)$ は十分先で全射である．
+Oguiso--Sakurai \cite[系0.2]{OS} によれば，
+ここでの $X_i$ は Picard 数一なので基本群が有限である．
+従って $Y$ の普遍被覆 $\widehat Y$ はコンパクトである．
+
+$O=Y$ とし，定理\ref{thm:surface-lattice}を使う．
+$\widehat Y$ では最初の双対格子の任意の一点での非零元を
+大域的な連続切断 $\xi$ に延ばせる．実際，格子の階数は正であり，
+局所基底の間の変換が局所定数だから，単連結性によって
+道に沿う延長が一意である．
+定理\ref{thm:dual-closed}により $\widehat Y$ 上で
+$\psi_{\phi,\xi}$ は連続で至る所で非零の閉一形式である．
+補題\ref{lem:limit-one-form}の最後と同じく，この形式には
+大域的な $C^1$ 級の原始関数があり，最大点での微分が零となる．
+これは矛盾である．
+\end{proof}
+
+\begin{corollary}\label{cor:closed-degree}
+Picard 数一とし，$b_3\le B$ を満たす多様体について，
+$b_3=2$ ならばその多様体，$b_3\ge4$ ならば
+その多様体の変形を与える第1節の族で定理\ref{thm:all-scales}の $r=1$ の点を一つ選ぶ．
+このとき次が成り立つ．
+\begin{enumerate}
+ \item 選んだ点の列で体積 $1/6$ の計量の直径が発散すれば，
+ 直径一にした任意の集積極限は滑らかな閉 Riemann 多様体ではない．
+ \item 特に，この選択で原始次数が発散するどの列にも，
+ 直径一で滑らかな閉 Riemann 多様体に収束する部分列がある，
+ という追加仮定の下では，原始次数は有界である．
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+第一の主張では測度付き収束部分列をとり，定理\ref{thm:smooth-limit}で
+次元一，四，五，六を，定理\ref{thm:closed-three}で次元三を，
+系\ref{cor:surface-exclusion}で次元二を排除する．
+次元零は直径一と連結性から起こらない．
+第二の主張は第6節の変形の構成，原始次数の変形不変性と，
+Dai--Liu \cite[系1.9]{DL} による直径の発散を用いれば従う．
+\end{proof}
+
+この系の追加仮定は一般には得られていない．
+特に，直径一での極限に境界や特異点がある場合，
+局所的な閉一形式をコンパクトな単連結空間上に延ばして
+最大点をとる議論はそのままでは使えない．

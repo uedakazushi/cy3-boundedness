@@ -1,0 +1,125 @@
+% !TeX root = ../short-classes.tex
+\section{双対格子から得られる閉一形式}\label{sec:dual-closed}
+
+$O$ の向きを局所的に選ぶ．$\phi_0$ を実 $k$ 形式とし，
+$\mathcal A$ の特殊ユニタリ枠で同じ成分をもつものとする．
+$X_i$ 上の対応する平行形式を使うが，その成分には
+$i$ に依存して零に近づく修正を許す．
+$w=\xi^\sharp$ に対し
+\begin{equation}\label{eq:dual-form}
+       \psi_{\phi,\xi}=\rho\, *_O j^*(\iota_w\phi_0)
+\end{equation}
+とおく．$*_O$ は $O$ の計量の Hodge 作用素で，
+$j$ は $\mathcal H\to\mathcal A$ の包含を表す．
+$\xi$ には $\Gamma_1^*$ の連続な局所切断の定数係数の実一次結合を許す．
+
+\begin{lemma}\label{lem:closed-test}
+前節の座標で $U$ の少し外まで，任意のコンパクトな台をもつ
+滑らかな $k$ 形式 $\gamma$ について
+\begin{equation}\label{eq:annihilate-top}
+                         \int_{X_i} f_i^*\gamma\wedge *\phi_i=0
+\end{equation}
+となる平行 $k$ 形式 $\phi_i$ があり，特殊ユニタリ枠での成分が
+$\phi_0$ の成分に収束するとする．
+このとき $f^{-1}(U)$ で $\psi_{\phi,\xi}$ は分布の意味で閉じている．
+\end{lemma}
+\begin{proof}
+線型性により $\xi$ は双対格子の元としてよい．
+$U_i$ にコンパクトな台をもつ滑らかな $(k-2)$ 形式 $\eta$ をとる．
+命題\ref{prop:angle-connection}の $\zeta_i$ を用いると
+\[
+  \int_{X_i}\zeta_i\wedge f_i^*d\eta\wedge *\phi_i
+     =\int_{X_i} f_i^*(K_i\wedge\eta)\wedge *\phi_i=0 .
+\]
+積分する形式は逆像から零延長する．
+最初は Stokes の公式，次は \eqref{eq:annihilate-top} による．
+$K_i$ の係数の大きさによらず右辺が厳密に消えることが重要である．
+
+今度は $U$ にコンパクトな台をもつ $\eta$ を固定する．
+$B(u_{i,a},2Lt_{i,a})$ で零，$B(u_{i,a},3Lt_{i,a})$ の外で一となる
+$[0,1]$ 値の切断関数の全ての積を $\chi_i$ とする．
+各因子の微分は $C/t_{i,a}$ 以下にできる．
+上の式を $\chi_i\eta$ に用いる．
+$d\chi_i$ を含む項の積分を $V_i$ で割った絶対値は
+\[
+      C\sum_a\frac{1}{t_{i,a}}\,
+        \mu_i\big(G_i\cap f_i^{-1}(B(u_{i,a},3Lt_{i,a}))\big)
+             \le C'\sum_a t_{i,a}^{k-1}\longrightarrow0
+\]
+である．ここで $f_i^{-1}(U_i)\subset G_i$，
+\eqref{eq:angle-curvature}，\eqref{eq:good-preimage} と
+補題\ref{lem:bad-balls}を使った．
+
+他方，$\chi_i$ が一でない部分の逆像の測度は零に近づく．
+\eqref{eq:angle-component} によって，残った項では
+$\zeta_i^\sharp$ を $\mathcal A_i(F_i(x),x)w(F_i(x))$ に替えてよい．
+これは $U$ の逆像で一様有界であり，そこで $f_i^*\chi_i$ を外してよい．
+$\nabla f_i^a$ の各成分を同じ枠で測ると，
+補題\ref{lem:surface-chart}から極限の対応する成分に二乗平均で収束する．
+実際，枠の Gram 行列が単位行列に収束し，残りの勾配の枠との内積は
+同補題の内積と平行形式の値で表せる．
+全ての成分の一様有界性から，結局
+\[
+         0=\int_{f^{-1}(U)}
+               \big\langle f^*d\eta,j^*(\iota_w\phi_0)\big\rangle\,d\mu
+           =\int_{f^{-1}(U)} f^*d\eta\wedge\psi_{\phi,\xi}
+\]
+を得る．$f$ は $C^1$ 級座標なので，これで分布の意味での閉性が従う．
+例えば滑らかな座標での試験形式を関数とその微分の積の和に書き，
+各関数を $f$ 座標で $C^1$ 近似すればよい．
+\end{proof}
+
+\begin{theorem}\label{thm:dual-closed}
+定理\ref{thm:surface-lattice}の設定で次が成り立つ．
+\begin{enumerate}
+ \item $k=2$ ならば $\psi_{\kappa,\xi}$ は閉じている．
+ \item $k=3$ で \eqref{eq:interior-primitive} の $s\ne0$ とする．
+ $\theta=s/|s|$ とし，$\phi_0=\operatorname{Im}(\bar\theta\Theta_0)$ とすれば
+ $\psi_{\phi,\xi}$ は閉じている．
+ 各点で
+ \[
+                  E_1^*\longrightarrow T^*O,\qquad
+                              \xi\longmapsto\psi_{\phi,\xi}
+ \]
+ は単射である．
+\end{enumerate}
+いずれも第三 Betti 数の上界は不要である．
+\end{theorem}
+\begin{proof}
+$k=2$ では $\phi_i=\kappa_i$ でよい．実際，
+$f_i^*\gamma$ の零延長は閉二形式で自乗が零だから，
+Picard 数一より実コホモロジー類は零である．
+
+$k=3$ とする．局所座標 $f$ は向きを保つようにしておく．
+$U$ の少し外までの連結な座標球で積分一のコンパクトな台をもつ
+滑らかな実三形式 $\gamma_0$ をとる．
+\[
+      s_i=V_i^{-1}\int_{X_i} f_i^*\gamma_0\wedge *\Theta_i
+                        \longrightarrow s
+\]
+である．ここで星は複素線型に延長し，
+収束には補題\ref{lem:surface-chart}を使った．
+コンパクトな台をもつ最高次形式の積分が零なら同じくコンパクトな台をもつ
+形式の外微分であるから，$\gamma_0$ を $\gamma$ に替えると
+左の値はちょうど $s_i\int\gamma$ となる．従って
+\[
+             \phi_i=\operatorname{Im}
+                   \big((\overline{s_i}/|s_i|)\Theta_i\big)
+\]
+とすれば十分先で \eqref{eq:annihilate-top} が成り立つ．
+以上で両方の場合の閉性は補題\ref{lem:closed-test}から従う．
+
+単射性を示す．各点で
+$\Theta_0|_{\mathcal H}=(s/\rho)dV_O$ だから
+$\mathcal H$ の実基底は複素一次独立である．
+従って一意に
+\[
+              w=a+Jb,\qquad a,b\in\mathcal H
+\]
+と書ける．$\Theta_0$ の複素線型性から
+\begin{equation}\label{eq:phase-pairing}
+       j^*(\iota_w\phi_0)=(|s|/\rho)\,\iota_b dV_O,
+                              \qquad \psi_{\phi,\xi}=|s|b^\flat .
+\end{equation}
+$b=0$ ならば $w\in\mathcal H\cap\mathcal V=0$ なので $\xi=0$ である．
+\end{proof}

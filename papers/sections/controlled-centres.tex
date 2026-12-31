@@ -1,0 +1,174 @@
+% !TeX root = ../short-classes.tex
+\section{最初のトーラスの尺度までの一様な比較}\label{sec:controlled-centres}
+
+第\ref{sec:surface-centres}節から第\ref{sec:surface-lattice}節までの
+設定に戻る．$2\le k\le5$ とし，第三 Betti 数の上界は置かない．
+$f_i,f$ は補題\ref{lem:surface-chart}の一つの座標であり，
+以下ではその相対コンパクトな内側で考える．
+$X_i$ で座標を使う範囲は，共通空間内でこの内側に収束する範囲とする．
+必要なときは少し広げ，$f_i$ の逆像が境界に達しないようにする．
+これは $f$ が座標で，$f_i$ が一様に収束するためである．
+
+定理\ref{thm:surface-lattice}の共通の最初の半径を $r_i=r_{i,1}$ とする．
+$r_i$ の尺度でトーラスが見えるための条件を，調和座標の Hessian の
+平均だけで与える．これにより，この条件を満たさない点の像を，
+半径の $(k-1)$ 乗の和が零に近づく球で覆うことができる．
+
+\subsection{半径に下限を設けた平均の条件}
+
+\[
+     \mathcal E_i= \sum_{a=1}^k|\nabla^2 f_i^a|^2,\qquad
+     0<\beta<\alpha=1/2
+\]
+とおく．
+十分小さい固定半径 $b>0$ をとる．点 $z\in X_i$ と
+$r_i\le s\le b$ について，次の条件を考える．
+\begin{equation}\label{eq:controlled-centre}
+    \mathop{\mathrm{Av}}_{B(z,t)}\mathcal E_i\le t^{-2+\beta}
+                                               \qquad(s\le t\le b).
+\end{equation}
+$s=r_i$ でこの条件を満たす点の集合を $G_i$ とする．
+特に $r_i$ より小さい半径には条件を課さない．
+
+\begin{proposition}\label{prop:controlled-centres}
+$z_i\to p\in O$，$r_i\le s_i\to0$ とし，$z_i,s_i$ で
+\eqref{eq:controlled-centre} が成り立ち，$r_i/s_i\to\tau\in[0,1]$ とする．
+$T_\tau=E_1(p)/(\tau\Gamma_1(p))$ とし，$\tau=0$ のときは
+一点を表すものと約束する．その体積は一点なら一とする．
+距離を $s_i$ で割った中心付き極限は
+\begin{equation}\label{eq:controlled-limit}
+          Z_\tau=\mathcal H_p\times T_\tau,\qquad
+        \frac{\mu_i(B(z_i,s_i))}{s_i^k}\longrightarrow
+              \rho(p)\frac{\Vol_{Z_\tau}(B(0,1))}{\Vol(T_\tau)}
+\end{equation}
+となる．ここで商の作用は $\mathcal A_p$ 内の表示に従う．
+$(f_i-f_i(z_i))/s_i$ は水平成分への射影と $df_p$ の合成に
+局所一様に収束する．
+\end{proposition}
+\begin{proof}
+\proofstep{勾配の成分}
+点 $p$ で正規化した第\ref{sec:surface-lattice}節の枠 $A_i$ を使う．
+$A_i^t A_i$ と $A_i^t\nabla f_i^a$ の各成分を $w_i$ とすれば，
+$|dw_i|^2\le C \mathcal E_i$ である．
+$s_i\le t\le b/2$ で，$B(z_i,t)$ 上の $w_i$ の平均からの差の
+二乗平均の平方根は，Poincaré 不等式により $C t^{\beta/2}$ 以下である．
+半径 $t$ と $t/2$ の球の平均の差も同じ評価を満たす．
+固定半径での補題\ref{lem:surface-chart}の収束を用い，
+半径を半減するときの誤差を足してから固定半径を零に近づける．
+すると $B(z_i,Ls_i)$ 上で $w_i$ が $p$ での対応する値に
+二乗平均で収束する．ここで $L>0$ は任意に固定でき，
+$L<1$ の場合は体積比較でよい．
+従って \eqref{eq:flat-frame} を満たし，
+\eqref{eq:directional-limit} から，商が決まれば関数の極限も決まる．
+
+\proofstep{比較する中心}
+まず $y\in D$ を固定して $x_i(y)$ を中心とすれば，
+\eqref{eq:controlled-limit} で $p$ を $y$ に替えた式が成り立つ．
+実際，$\tau>0$ なら \eqref{eq:volume-torus} の第1段を
+定数倍した半径で用い，$\tau=0$ なら \eqref{eq:volume-gap} の
+$j=0$ と補題\ref{lem:four-recovery}を用いる．
+ここで $a_i$ と同等以上の尺度でも体積の式を使うため，
+$a_i$ の選択時に，共通空間での測度の近さを $o(a_i^k)$ としておく．
+すなわち，任意の集合の測度が，他方での $\epsilon_i$ 近傍の測度に
+$\epsilon_i$ を加えた値以下となるように $\epsilon_i=o(a_i^k)$ をとる．
+これは確率測度の弱収束と $a_i$ を十分ゆっくり小さくできることによる．
+このとき $x_i(y)$ と $y$ の距離も $o(a_i)$ とできるから，
+これらの尺度での体積の式が従う．
+
+$y_j\in D$ を $p$ に近づけ，$d(y_j,p)<\delta_j$，$\delta_j\downarrow0$ とする．
+任意の部分列でさらに $i=i(j)$ を十分大きく選べば，
+$x_i(y_j)$ と $z_i$ は距離 $3\delta_j$ 以下で $s_i=o(\delta_j)$ となり，
+$x_i(y_j)$ での $s_i$ を単位とする極限と体積は
+\eqref{eq:controlled-limit} の右辺を与える．
+ここでは定理\ref{thm:surface-lattice}による格子の連続性を使った．
+作用の収束は同定理の証明と同じく
+\eqref{eq:displacement-test} を用いて対角選択しておく．
+
+\proofstep{道の終点}
+命題\ref{prop:joining-centres}の道を
+$x_i(y_j)$ から $B(z_i,2s_i)$ まで作る．
+$z_i$ 側の球の半径の半減は $s_i$ 以上で打ち切る．
+この側について $s_i\le t\le M\delta_j$ ならば
+\[
+    \mathop{\mathrm{Av}}_{B(z_i,2t)}
+       (\mathcal M_{\delta_j}|\nabla A_i|^2)^{1/2}
+                                      \le C_M t^{-1+\beta/2}.
+\]
+これは \eqref{eq:controlled-centre} を $4t$ およびそれ以上の半径で使い，
+同命題の弱型評価と体積比較を適用すればよい．
+従ってこの側の和は $O(\delta_j^{\beta/2})$ であり，
+反対側は同命題の通りに $i(j)$ を選べばよい．
+これで \eqref{eq:join-integral} が成り立ち，終点で同じ商と作用，
+同じ体積の漸近式が得られる．
+終点と $z_i$ の距離は $2s_i$ 以下なので，極限の中心を変えるだけでよい．
+商は平行移動が推移的で，極限測度も不変であり，
+単位球面の測度は零である．よって $z_i$ でも同じ式が成り立つ．
+任意の部分列から以上の選択ができるので主張を得る．
+\end{proof}
+
+\subsection{座標による像と例外集合}
+
+\begin{corollary}\label{cor:good-preimage}
+内側で，任意の固定した $L>0$ について次の評価がある．
+$r_i\le t\le b$，$x\in G_i$ で $|f_i(x)-f_i(z)|\le Lt$ ならば
+\[
+                        d(x,z)\le C_L t .
+\]
+また $\R^k$ 内の任意の球について
+\begin{equation}\label{eq:good-preimage}
+               \mu_i(G_i\cap f_i^{-1}(B(u,Lt)))\le C_L' t^k .
+\end{equation}
+\end{corollary}
+\begin{proof}
+第一の主張が成り立たなければ，$t_i=o(d(x_i,z_i))$ の列がある．
+$f_i$ の収束と極限での単射性により $s_i=d(x_i,z_i)\to0$ である．
+命題\ref{prop:controlled-centres}を $x_i,s_i$ で使うと $\tau=0$ なので，
+距離一の二点が極限の水平座標で同じ値をとることになり，矛盾する．
+第二の主張はこの逆像の中の一点 $x\in G_i$ をとり，
+第一の主張と \eqref{eq:controlled-limit} および体積比較を使えばよい．
+実際，$t$ が零に近づくときには \eqref{eq:controlled-limit} の右辺は
+$\rho(p)\omega_k$ 以下であり，$t$ に正の下界があれば評価は明らかである．
+\end{proof}
+
+\begin{lemma}\label{lem:bad-balls}
+内側で $G_i$ の補集合を有限個の球 $B(z_{i,a},5t_{i,a})$ で覆い，
+\begin{equation}\label{eq:bad-balls}
+  t_{i,a}\ge r_i,\qquad \max_a t_{i,a}\to0,\qquad
+  \sum_a t_{i,a}^{k-2+\beta}\le C,\qquad
+  \mu_i(B(z_{i,a},5t_{i,a}))\le C t_{i,a}^k
+\end{equation}
+とできる．空の族では最大値を零とする．
+従って $L$ を十分大きく固定すると，像は
+$B(f_i(z_{i,a}),Lt_{i,a})$ の和集合に入り，その半径の
+$(k-1)$ 乗和は零に近づく．これらの球の固定倍の和集合の
+逆像の $\mu_i$ 測度も零に近づく．
+\end{lemma}
+\begin{proof}
+\eqref{eq:surface-hessian} と密度の正の下界から，
+$b$ を十分小さく選べば，任意の $0<\delta<b$ に対して十分先で
+全中心と $\delta\le t\le b$ において
+\eqref{eq:controlled-centre} の不等式が厳密に成立する．
+実際，違反する列があれば，中心と半径を収束させ，
+極限半径の二倍の球で積分を評価する．
+平均の上極限は極限半径 $t_*$ に対して $C t_*^{-2+\alpha}$ 以下となるので，
+$\alpha>\beta$ を使える．
+
+$z\notin G_i$ ならば，不等式に違反する半径の上限を $t(z)$ とする．
+平均の連続性から $t(z)$ で等号となり，$s=t(z)$ について
+\eqref{eq:controlled-centre} が成り立つ．従って
+命題\ref{prop:controlled-centres}により一様に
+\[
+     c t(z)^k\le\mu_i(B(z,t(z)))\le C t(z)^k .
+\]
+実際，$t(z)$ は一様に零に近づき，
+\eqref{eq:controlled-limit} の右辺は内側で正の下界をもつ．
+これは格子の連続性からトーラスの直径に上界があり，
+半径 $1/2$ の球がその体積の一定割合以上を占めるためである．
+
+五倍被覆補題で互いに交わらない $B(z,t(z))$ を選ぶ．
+半径に $r_i$ の下界があるので各 $i$ で有限個である．各球の
+$\mathcal E_i$ の積分は $ct(z)^{k-2+\beta}$ 以上であり，
+総積分が有界だから \eqref{eq:bad-balls} が従う．
+最後の逆像については $G_i$ の外でこの式を，
+$G_i$ の中で \eqref{eq:good-preimage} を用いる．
+\end{proof}

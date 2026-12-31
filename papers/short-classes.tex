@@ -27,7 +27,7 @@
 \widowpenalty=6000
 \title{Calabi--Yau 三次元多様体の変形と\\短い整三次類をもつ部分の体積}
 \author{}
-\date{2026年12月31日\quad v3.1}
+\date{2026年12月31日\quad v3.2}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -100,6 +100,9 @@ Picard 数一では四次元および五次元のコンパクトな Riemann 軌�
 二つの独立な整三次類の周期の面積を下から評価する．
 従って第三 Betti 数が有界なら，一つの変形点を選び，
 滑らかな閉曲面への収束も排除できる．
+さらに最初のトーラスの双対格子から閉一形式を作り，
+滑らかな閉三次元多様体への収束を，変形を選ばず第三 Betti 数にも
+上界を置かずに排除する．
 \end{abstract}
 
 \section{主定理}
@@ -401,6 +404,23 @@ $\mathrm{CD}(0,N)$ の中点の不等式を商をとる前の測地線に沿っ�
 周期が得られる．
 従って第三 Betti 数が有界であれば，定理\ref{thm:all-scales}の点で
 滑らかな閉曲面への収束を排除でき，剛性的な場合も同様の結論を得る．
+
+第60節から第63節では，滑らかな閉三次元多様体への収束を排除する．
+まず第55節から第57節までの比較は実次元二から五の滑らかな開集合で成り立つ．
+調和座標の Hessian の二乗平均に条件を課し，
+命題\ref{prop:controlled-centres}で最初のトーラスと球の測度を
+例外集合の外で一様に調べる．
+命題\ref{prop:angle-connection}では角座標の微分を貼り合わせ，
+外微分が底からの引き戻しになるようにする．
+正則三次形式の位相を各多様体で選び直すと，
+その外微分を含む項は積分で厳密に消える．
+定理\ref{thm:dual-closed}では，最初の双対格子の切断に対応する
+閉一形式を作り，三次元で正則三次形式の水平成分が非零なら
+双対格子の非零元には零点のない閉一形式が対応することを示す．
+定理\ref{thm:closed-three}ではここに Oguiso--Sakurai
+\cite[系0.2]{OS} の基本群の有限性と第21節の周期の非零性を用いる．
+これにより，原始次数の発散する列から系\ref{cor:closed-degree}の点を選ぶと，
+直径一での全ての集積極限が滑らかな閉多様体の範囲を外れる．
 
 \section{余体積の微分}
 $\nabla=D+\theta+\theta^*$ は平坦接続の Hodge 分解で，$D$ は型を保つ計量接続である．
@@ -825,6 +845,10 @@ $H^1(\OO_X)=H^2(\OO_X)=0$ から偏極が延長する．切断は小平消滅に
 \input{sections/surface-lattice}
 \input{sections/period-transport}
 \input{sections/surface-periods}
+\input{sections/controlled-centres}
+\input{sections/angle-connection}
+\input{sections/dual-closed}
+\input{sections/closed-three}
 \begin{thebibliography}{99}
 \bibitem{BC}
 Y.~Brunebarbe and B.~Cadorel,
@@ -884,6 +908,10 @@ D.~Y.~Kleinbock and G.~A.~Margulis,
 \bibitem{Lu}
 Z.~Lu, \emph{On the Hodge metric of the universal deformation space of Calabi--Yau threefolds},
 \arx{math/0505582v1}.
+\bibitem{OS}
+K.~Oguiso and J.~Sakurai,
+\emph{Calabi--Yau threefolds of quotient type},
+\arx{math/9909175v1}.
 \bibitem{SS}
 C.~Sabbah and C.~Schnell, \emph{Degenerating complex variations of Hodge structure in dimension one},
 \href{https://www.math.stonybrook.edu/~cschnell/pdf/papers/VHS-disk.pdf}{2022年6月16日版}.
