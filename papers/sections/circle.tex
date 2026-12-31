@@ -1,0 +1,354 @@
+% !TeX root = ../short-classes.tex
+\section{四次元多様体上の円周束がつぶれる場合}\label{sec:circle}
+
+この節も底は開区間とする．五次元のファイバーを四次元多様体上の円周束とし，
+四次元の部分には Ricci 平坦な K3 曲面を許す．
+前節の Lie 代数の代わりに，区間の両端で異なる値をとる調和関数の
+流束を使って，四次元の交叉形式に関する定値性を導く．
+
+\subsection{設定と結論}
+
+$Y$ を向き付けられた連結閉四次元多様体とし，
+$H^1(Y,\R)=0$，$b_2(Y)\le B$ とする．
+計量 $h_Y$ を入れ，$s=s(Y)$ を次を満たす最小の定数とする．
+$1\le i\le4$ に対して，任意の完全 $i$ 形式 $E$ について
+\[
+             E=d\zeta,\qquad \|\zeta\|_2\le s\|E\|_2
+\]
+となる $\zeta$ がある．これは各次数の完全形式上の Hodge Laplacian の
+最小固有値の逆平方根の最大値である．実際，最小ノルムの原始形式は
+$d^*G E$ で，$G$ を Green 作用素とすると，二乗ノルムは
+$\langle GE,E\rangle_{L^2}$ に等しい．
+任意の形式 $E$ の Hodge 分解を
+\begin{equation}\label{eq:vertical-Hodge}
+         E=\mathcal H E+d\zeta+E',\qquad
+        \|\zeta\|_2\le s\|E\|_2,\quad \|E'\|_2\le s\|dE\|_2
+\end{equation}
+とできる．最後の項は $dE$ の最小ノルムの原始形式である．
+特に関数には平均を除いた Poincaré 不等式が得られる．
+
+$p:F\to Y$ を主 $\R/L\Z$ 束とする．$\tau$ を，円の作用の生成ベクトル場に
+対する値が一の接続形式とし，計量と曲率を
+\[
+       h_F=p^*h_Y+\tau^2,\qquad d\tau=p^*\mathcal F,\qquad
+       K_0=\|\mathcal F\|_{\infty,h_Y}
+\]
+とおく．従って円の長さは $L$ である．以下 $V_Y=\Vol_{h_Y}(Y)$，
+$P=L V_Y$ とする．$F,Y$ において
+$\|\ \|_{\mathrm{av}}$ は $L^2$ ノルムをそれぞれ $\sqrt P,\sqrt{V_Y}$ で割ったものとする．$X,g_X,h=R^{-2}g_X$ には第\ref{sec:torus}節の記号を使う．
+開埋め込みの像を $U$ として
+\begin{equation}\label{eq:circle-chart}
+    (-1,1)\times F\hookrightarrow X,\qquad
+     C^{-1}(dx^2+h_F)\le h\le C(dx^2+h_F)
+\end{equation}
+を仮定する．$\kappa,\Theta$ は $h$ に合わせて正規化する．
+区間の向き，$F$ の向きは必要なら取り直す．
+
+\begin{theorem}\label{thm:circle}
+$C,B$ と $D_0>0$ だけに依存する $c>0,A<\infty$ があり，
+$\mathcal H$ を $Y$ 上の調和射影として
+\begin{equation}\label{eq:circle-small}
+         \delta=L+s+s^2 K_0<c,\qquad
+          s\|\mathcal F-\mathcal H\mathcal F\|_{\mathrm{av}}\le D_0
+\end{equation}
+ならば，ある $u,v\in\Lambda$ について
+\begin{equation}\label{eq:circle-pair}
+ \begin{gathered}
+          Q(u,v)=0,\qquad 0<\|u\|\le A\sqrt L,\qquad 0<\|v\|\le A\sqrt L,\\
+          a_\Omega(u,v)\ge c\Vol_{g_X}(U)\,\|u\|\|v\|
+ \end{gathered}
+\end{equation}
+となる．特に $b_3\ge4$ かつ $\lambda_2^2\le A^2 L$ である．
+\end{theorem}
+
+\begin{corollary}\label{cor:circle}
+$Y$ が Ricci 平坦で，自己双対二形式の束に大域的な平行枠があるならば，
+$s\le2\operatorname{diam}_{h_Y}Y$ である．特に Ricci 平坦 Kähler 計量をもつ
+K3 曲面ならば，\eqref{eq:circle-small} では $s$ を直径の二倍に置き換えられる．
+$g,C,B,D_0$ と $\Vol_{g_X}(U)$ の正の下界を固定すれば，
+系\ref{cor:interval}と同時に，\eqref{eq:circle-small} の第二の条件を満たす
+全ての \eqref{eq:circle-chart} で $\delta$ にも一様正下界を課せる．
+\end{corollary}
+\begin{proof}
+完全 $i$ 形式の正の固有値は $*d^*$ を使って完全 $(5-i)$ 形式にも現れる．
+完全一形式の固有値は関数の正の固有値である．
+非零の完全二形式の自己双対成分は零ではない．実際，反自己双対な閉形式は調和的である．
+従って完全二形式の固有値は自己双対束でも現れる．この束に平行枠があるので
+Hodge Laplacian は各成分で関数の Laplacian となる．
+これは Weitzenböck 公式で零次項が平行な調和枠を消すことから分かる．
+関数の正の第一固有値には定理\ref{thm:coframe}の証明と同じ下界を使えばよい．
+K3 曲面では Kähler 形式と平行な正則二形式の実部と虚部でこの枠を得る．
+最後の主張には \eqref{eq:circle-pair} より
+$\epsilon=A^2L$ で \eqref{eq:pair} を使う．
+\end{proof}
+
+例えば $sK_0\le D_0$ を仮定して $L+s\to0$ とすれば十分である．
+接続の曲率が調和的なら第二の条件は自動的である．
+以下 $O$ の定数は，格子を扱うまでは $C,D_0$ だけに依存する．
+$F,Y$ での積分やノルムは，特に断らない限り $h_F,h_Y$ による．
+$p^*$ は平均二乗の平方根を保つ．
+
+\subsection{円による平均と縮約}
+$Z$ を円作用の生成ベクトル場とする．$F$ 上の形式 $E$ について円作用での平均を
+$\bar E$ とし，
+\[
+                   \mathcal D E=\iota_Z\bar E
+\]
+とおく．これは $Y$ からの引き戻しで，$\mathcal D d=-d\mathcal D$ となる．
+円での平均と $\mathcal D$ は上限も平均二乗の平方根も増やさない．
+ホモトピー公式により
+\begin{equation}\label{eq:circle-average}
+          E-\bar E=d\mathcal B E+\mathcal B dE,\qquad
+       \|\mathcal B E\|_p\le L\|E\|_p\quad(p=2,\infty).
+\end{equation}
+実際，長さ $L$ 以下の円の弧に沿った等長移動について同公式を平均すればよい．
+
+\begin{lemma}\label{lem:circle-Hodge}
+\eqref{eq:circle-small} で $c\le1$ とする．
+$F$ 上の形式 $E$ が $\|E\|_{\mathrm{av}}+\|dE\|_{\mathrm{av}}\le M$ を満たすとする．
+\begin{enumerate}
+ \item $E$ が関数なら，全平均 $m_E$ に対して
+ $\|E-m_E\|_{\mathrm{av}}\le (L+s)M$ である．
+ \item $E$ が一形式なら，$u$ を $\mathcal D E$ の全平均として
+ \begin{equation}\label{eq:circle-lambda}
+       E=u\tau+d\zeta+E',\qquad
+       \|E'\|_{\mathrm{av}}\le C_1 M\delta +D_0|u|,\qquad
+       \|\mathcal D E-u\|_{\mathrm{av}}\le sM .
+ \end{equation}
+ \item $E$ が閉三形式ならば $\mathcal D E=p^*\psi$ は閉じており，
+ $A=\mathcal H\psi$ は $\|A\|_{\mathrm{av}}\le M$ を満たす．任意の閉二形式 $D$ に対して
+ \begin{equation}\label{eq:fiber-int}
+           \int_F p^*D\wedge E=L\int_Y D\wedge A
+ \end{equation}
+ が成り立つ．ここで $F$ は $\tau$ と $Y$ による向きで測る．
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+関数の主張は \eqref{eq:circle-average} の後に $Y$ の Poincaré 不等式を使う．
+一形式では $\bar E=(p^*v)\tau+p^*\mu$ とすると
+\[
+         \|dv\|_{\mathrm{av}}\le M,\quad
+         \|d\mu+v\mathcal F\|_{\mathrm{av}}\le M,\quad
+         \|v-u\|_{\mathrm{av}}\le sM .
+\]
+第二項で完全形式への直交射影をとり，$v=u+(v-u)$ と分ければ
+\[
+         s\|d\mu\|_{\mathrm{av}}\le
+            sM+s^2 K_0 M+s|u|\|\mathcal F-\mathcal H\mathcal F\|_{\mathrm{av}} .
+\]
+$H^1(Y,\R)=0$ なので \eqref{eq:vertical-Hodge} を $\mu$ に使い，
+\eqref{eq:circle-average} と合わせて結論を得る．
+最後の主張は，円での平均が積分を保つことと $\psi$ が閉であることによる．
+\end{proof}
+
+\subsection{調和関数の流束}
+
+\begin{lemma}\label{lem:flux}
+あるファイバー $F=\{x\}\times F$ と，その近くで $h$ に関して調和な実関数 $f$ が存在し，
+このファイバー上で
+\begin{equation}\label{eq:flux}
+    \sup |df|_h\le C_2,\qquad
+    \big\||\nabla df|_h\big\|_{\mathrm{av}}\le C_2,\qquad
+    \left|\int_F *_h df\right|\ge c_2 P
+\end{equation}
+が成り立つ．
+\end{lemma}
+\begin{proof}
+$[-3/4,3/4]\times F$ で両端の値を零と一にした Dirichlet 問題を解く．
+流束の絶対値は各断面で等しく，部分積分により全体の Dirichlet 積分に等しい．
+この積分は計量の比較と各 $x$ 方向の線分での Cauchy--Schwarz 不等式により
+$c_2P$ 以上であり，線型関数との比較で $O(P)$ 以下である．
+
+$|x|\le1/2$ で $|df|_h$ は一様に有界である．
+実際，各点を中心に $C$ だけで定まる半径 $r$ の球を内部にとり，
+$u=\log(1+f)$，$z=|\nabla u|^2$ とする．$0\le f\le1$ であり，
+非正の符号の Laplacian に対して $\Delta u=-z$，
+$\Delta z\ge z^2/3-2\langle\nabla u,\nabla z\rangle$ である．
+中心からの距離を $\rho$ として $b=r^2-\rho^2$ とおくと，
+$\Delta b\ge-12$，$|\nabla b|\le2r$ である．
+$b^2z$ の正の最大点で $\nabla z=-2z\nabla b/b$ を代入すると
+$b^2z\le C_3 r b\sqrt z+C_3 r^2$ となり，中心での評価を得る．
+切断軌跡上では最短線分上で中心を少し動かした点からの距離に動かした長さを足し，
+$\rho$ の上からの支持関数として使い極限をとる．
+
+さらに $\Delta |df|^2=2|\nabla df|^2$ に，$|x|\le1/2$ に台をもち
+$|x|\le1/4$ で一の切断関数の二乗を掛け，部分積分して
+$\int_{|x|\le1/4}|\nabla df|^2\,dV_h\le C_4 P$ を得る．
+計量の比較と Fubini の定理で一つのファイバーを選べばよい．
+\end{proof}
+
+\begin{proposition}\label{prop:circle-definite}
+補題\ref{lem:flux}のファイバー上で
+$\phi=\operatorname{Re}(e^{\sqrt{-1}\theta}\Theta)$ に対し，
+補題\ref{lem:circle-Hodge}で $E=\phi|_F$ に対応する二形式を $A_\theta$ とする．
+$\delta$ が十分小さければ，全ての $\theta\in\R$ で
+\begin{equation}\label{eq:definite}
+      \|A_\theta\|_{\mathrm{av}}\le C_5,\qquad
+             \left|\int_Y A_\theta\wedge A_\theta\right|\ge c_5 V_Y .
+\end{equation}
+\end{proposition}
+\begin{proof}
+上界は直ちに従う．以下，$A=A_\theta$ とし，
+$f$ の勾配を $v$，$Jv$ の計量双対を $\lambda$，$\iota_{Jv}\phi$ を $\rho$ と書く．
+$\phi'=\operatorname{Im}(e^{\sqrt{-1}\theta}\Theta)$ とする．
+六次元の空間上で次の恒等式が成り立つ．
+\begin{equation}\label{eq:flux-algebra}
+  \begin{aligned}
+     \lambda\wedge\kappa^2/2&=*df, & \phi\wedge\rho&=2*df,\\
+     \lambda\wedge\phi&=-df\wedge\phi', &
+     \lambda\wedge\rho&=|df|^2\phi-df\wedge\iota_v\phi .
+  \end{aligned}
+\end{equation}
+例えば $v$ が単位ベクトルならば，その双対 $e^1$ と $\lambda=e^2$ を最初の二つとする
+ユニタリ実余標構で，位相を合わせて
+$\phi=e^1(e^{35}-e^{46})-e^2(e^{36}+e^{45})$ と書けばよい．
+ここでは $h$ の長さと Hodge 作用素を使った．
+
+\proofstep{一形式の円方向の平均}
+以下，式をファイバーに引き戻して用いる．
+$\lambda,\rho,\iota_v\phi,|df|^2$ の上限と外微分の平均二乗の平方根は
+\eqref{eq:flux} と平行性により有界である．
+$\lambda=u\tau+d\zeta+E'$ を \eqref{eq:circle-lambda} でとる．
+$\kappa$ が閉であることと第一の恒等式により
+\[
+            M:=\int_F *df,\qquad
+          c_2 P\le |M|\le C_6 (|u|+\delta) P .
+\]
+従って $|u|$ に正の下界がある．
+
+\proofstep{平均と外積の交換}
+同次数の形式の差が $d\gamma+\nu$ で
+$\|\gamma\|_{\mathrm{av}}+\|\nu\|_{\mathrm{av}}=O(L+s)$ のとき記号 $\simeq$ を使う．
+この関係は円での平均，$\mathcal D$，および上限が有界な閉形式との外積で保たれる．
+\eqref{eq:circle-average} より $\lambda\simeq\bar\lambda$，
+$\phi\simeq\bar\phi$ である．また $m$ を $f$ の全平均とすると，
+$\lambda\wedge\phi=-d((f-m)\phi')\simeq0$ である．
+$\lambda$ のみを平均で置き換えてから全体を平均すれば
+\[
+         0\simeq\overline{\lambda\wedge\phi}
+                      \simeq\bar\lambda\wedge\bar\phi .
+\]
+ここで $\mathcal D$ を作用させる．$\mathcal D\phi=p^*\psi$ として，
+\[
+             0\simeq(\mathcal D\lambda)\bar\phi-
+                         \bar\lambda\wedge p^*\psi
+               \simeq u\phi-\lambda\wedge p^*\psi .
+\]
+最後は \eqref{eq:circle-lambda} の最後の評価と，
+$p^*\psi$ が閉で上限が有界であることによる．
+この計算では調和代表 $A$ の上限を必要としない．
+
+\proofstep{自己交差数}
+$\simeq$ で結ばれる三形式に $\rho$ を掛けて積分すれば，
+部分積分と外微分の評価により差は $O((L+s)P)$ である．
+従って \eqref{eq:flux-algebra} を使って
+\begin{align*}
+     2u M&=\int_F\lambda\wedge p^*\psi\wedge\rho+O((L+s)P)\\
+          &=m_2\int_F p^*\psi\wedge\phi+O((L+s)P)\\
+          &=m_2 L\int_Y A\wedge A+O((L+s)P)
+\end{align*}
+を得る．ここで $m_2$ は $|df|^2$ の全平均である．
+第二式では補題\ref{lem:circle-Hodge}により $|df|^2$ を平均で置き換え，
+$df$ は $d(f-m)$ として微分を $\iota_v\phi$ に移した．
+最後の式は \eqref{eq:fiber-int} と $[\psi]=[A]$ による．
+$m_2$ は有界であり，$|uM|$ には $P$ の正の定数倍の下界があるので主張を得る．
+\end{proof}
+
+\subsection{四次元の交叉形式と格子}
+
+\begin{lemma}\label{lem:intersection-short}
+階数 $b\le B$ のユークリッド格子 $\Gamma$ に対称ユニモジュラー整形式 $I$ があり，
+$I$ による実空間から双対への同型が等長とする．
+$A_1,A_2\in\Gamma_\R$ について，全ての $a^2+b'^2=1$ に対し
+\[
+   A=a A_1+b'A_2,\qquad \|A\|\le C_0,\qquad |I(A,A)|\ge c_0>0
+\]
+とする．このとき $B,C_0,c_0$ だけによる定数 $C_1,c_1>0$ と
+$u_1,u_2\in\Gamma$ があり，
+\[
+        0<\|u_i\|\le C_1,\qquad
+             |\det(I(u_i,A_j))_{i,j=1,2}|\ge c_1\|u_1\|\|u_2\|
+\]
+となる．
+\end{lemma}
+\begin{proof}
+補題\ref{lem:scale-height}の方法で基底 $v_i$ を選び，
+直交化した長さを $s_i$，双対基底を $v_i^*$ とする．すると
+$\|v_i\|\le C_2 s_i$，$\|v_i^*\|\le C_2/s_i$ とできる．
+実際，$v_i/s_i$ が作る行列は有界で行列式の絶対値が一である．
+$I$ で $v_i^*$ に移るベクトルを $w_i$ とするとこれは整で，
+$\|w_i\|\le C_2/s_i$ である．従って $s_i>2C_2$ のものに対応する $w_i$ は，
+互いの $I$ による内積も自己交差数も絶対値が一未満の整数なので，等方空間を張る．
+\[
+       A'=\sum_{s_i\le2C_2} I(v_i,A)w_i
+\]
+とおけば $I(A-A',A-A')=0$ である．従って
+$c_0\le2C_0\|A'\|+\|A'\|^2$ である．
+これより $s_i\le2C_2$ に限った行列 $(I(v_i,A_j)/s_i)_{i,j}$ は
+二つの特異値に正の下界をもつ．二次小行列式の二乗和をとれば，
+絶対値に正の下界をもつ小行列式があり，その二行で主張を得る．
+\end{proof}
+
+\begin{proof}[定理\ref{thm:circle}の証明]
+$\Gamma=H^2(Y,\Z)/\mathrm{tors}$ を調和二形式で表し，$L^2$ 内積を入れる．
+交叉形式 $I$ は Poincaré 双対性によりユニモジュラーで，
+Hodge 作用素が等長なので補題\ref{lem:intersection-short}の仮定を満たす．
+\[
+       D_1=A_0/\sqrt{V_Y},\qquad D_2=A_{-\pi/2}/\sqrt{V_Y}
+\]
+とする．ここで右辺の添字は命題\ref{prop:circle-definite}の位相を表す．
+$\theta$ に対し $A_\theta/\sqrt{V_Y}=\cos\theta\, D_1-\sin\theta\, D_2$
+なので \eqref{eq:definite} により同補題を適用できる．
+得られた二つの調和形式 $u_i$ に対して $v_i=j_!p^*u_i$ とおくと，
+\[
+       \|v_i\|^2\le C_3 L\|u_i\|^2,\qquad
+       Q(v_i,\Omega)=c_3 R^3 L\sqrt{V_Y}\, I(u_i,D_1+\sqrt{-1} D_2)
+\]
+となる．第二式は向きと位相を合わせて \eqref{eq:fiber-int} を使ったものである．
+また $\Vol_{g_X}(U)\le C_4 R^6 L V_Y$ である．
+従って補題の行列式の下界が \eqref{eq:circle-pair} を与える．
+\end{proof}
+
+この場合には，四次元の計量が変化して二次の Hodge 格子の第一極小値が
+零に近づくことを許している．一方，接続の曲率と四次元の微分形式の
+原始形式をとる作用素との積の評価は \eqref{eq:circle-small} に残っている．
+
+\subsection{原始次数への帰着}
+
+\begin{corollary}\label{cor:diameter-charts}
+$g\ge1$ を固定し，$X$ のある集合を考える．各 $X$ は第6節と同じ仮定を満たし
+$b_3=2g$ とする．定数 $a>0,C,B,D_0$ を固定する．
+各 $X$ について第1節の族を選ぶ（$g=1$ のときは $X$ 自身を使う）．
+次の条件を仮定すると，この集合で原始次数は有界である．
+
+選んだ族の任意のファイバーの列で，正規化された $g_X$ の直径 $D_X$ が
+無限大に発散すれば，部分列上で $R\ge a D_X$，比較定数が $C$ 以下の
+次のいずれかの積領域がとれる．
+\begin{enumerate}
+  \item $m=1$ の \eqref{eq:nil-chart} で $l\to0$．
+  \item \eqref{eq:circle-chart} で $b_2(Y)\le B$，
+  $s\|\mathcal F-\mathcal H\mathcal F\|_{\mathrm{av}}\le D_0$，$\delta\to0$．
+  \item $m=2$ の \eqref{eq:nil-chart} で $l\to0$，かつ
+  $\dim D=0$，または $\dim D=1$ で $[\kappa_X|_F]=0$．
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+いずれの積領域も，底の中心の上の一点から外に出るのに
+$g_X$ の長さで $R/\sqrt C$ 以上を要する．これは半径一未満の閉球と
+コンパクトなファイバーの積の像がコンパクトであることによる．
+従って Bishop--Gromov 比較より
+\[
+          \Vol_{g_X}(U)\ \ge\
+               \tfrac16\min\{1,a/(2\sqrt C)\}^6 .
+\]
+$g\ge2$ ならば系\ref{cor:all-pairs}で違反する二つの類の存在を排除する点を
+各族から選ぶ．ここで $\tau$ は上の体積下界と
+定理\ref{thm:nil-two}，\ref{thm:interval}，\ref{thm:circle}で決まる
+三つの正の定数の最小値とする．$g=1$ では独立な等方的二つの類は存在しない．
+もし原始次数が発散すれば，第6節で使った Dai--Liu の結果により，
+選んだ点でも $D_X$ が発散する．ところが上記三条件のどれからも
+\eqref{eq:pair} が $\epsilon\to0$ で従う．これは矛盾である．
+\end{proof}
+
+この系は $R(S)$ の上界を必要としない．一方，計量の極限が区間に同相であることだけから
+第一，第二の場合のいずれかが生じるとは主張していない．

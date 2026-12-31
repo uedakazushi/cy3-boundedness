@@ -634,4 +634,58 @@ aL,bL,zL,wL = symbols("aL bL zL wL",positive=True)
 assert simplify(aL*bL*zL*wL/(aL*bL) - zL*wL) == 0
 assert simplify(aL*bL*zL*wL/(wL/(f11*zL))/wL - f11*aL*bL*zL**2/wL) == 0
 
+# Five-dimensional hypersurfaces and flux identities, Sections 16 and 17.
+# Use one-based indices and sparse exterior powers.
+def exterior_product(*forms):
+    result = {():1}
+    for form in forms:
+        temp = {}
+        for i,x in result.items():
+            for j,y in form.items():
+                if set(i).intersection(j):
+                    continue
+                k = tuple(sorted(i+j))
+                sign = (-1)**sum(a>b for a in i for b in j)
+                temp[k] = temp.get(k,0)+sign*x*y
+        result = {k:expand(v) for k,v in temp.items() if expand(v) != 0}
+    return result
+
+def exterior_sum(*forms):
+    out = {}
+    for form in forms:
+        for i,v in form.items():
+            out[i] = out.get(i,0)+v
+    return {i:expand(v) for i,v in out.items() if expand(v) != 0}
+
+def contraction(i,form):
+    return {tuple(x for x in k if x!=i): (-1)**k.index(i)*v
+            for k,v in form.items() if i in k}
+
+def exterior_diff(derivatives,form):
+    return exterior_sum(*(exterior_product(d,contraction(i,form))
+                          for i,d in derivatives.items()))
+
+p11,q11 = symbols("p11 q11")
+hypo = {4:{(1,2):a11}, 5:{(1,4):f11,(1,2):b11,(1,3):p11,(2,3):q11}}
+assert all(not exterior_diff(hypo,d) for d in hypo.values())
+om11 = {(i,j):symbols(f"s{i}{j}") for i,j in combinations(range(1,6),2)}
+dom11 = exterior_diff(hypo,om11)
+# The centre pairs trivially with the commutator. Two more components vanish.
+assert dom11[1,2,4].subs(om11[4,5],0) == f11*om11[2,5]
+assert dom11[1,3,4].subs(om11[4,5],0) == f11*om11[3,5]
+assert dom11[1,2,3].subs({om11[2,5]:0,om11[3,5]:0}) == -a11*om11[3,4]-q11*om11[1,5]
+# Fix a unit real gradient, allowing all phases of the complex volume form.
+co11,si11 = symbols("co11 si11",real=True)
+phi11 = {(1,3,5):co11,(1,4,6):-co11,(2,3,6):-co11,(2,4,5):-co11,
+         (1,3,6):-si11,(1,4,5):-si11,(2,3,5):-si11,(2,4,6):si11}
+kap11 = {(1,2):1,(3,4):1,(5,6):1}
+phi_im11 = {k:v.subs({co11:si11,si11:-co11},simultaneous=True) for k,v in phi11.items()}
+rho11 = contraction(2,phi11)
+assert not exterior_sum(exterior_product({(2,):1},phi11),
+                        exterior_product({(1,):1},phi_im11))
+assert exterior_product({(2,):1},kap11,kap11) == {(2,3,4,5,6):2}
+assert exterior_product(phi11,rho11) == {(2,3,4,5,6):2*co11**2+2*si11**2}
+assert exterior_sum(exterior_product({(2,):1},rho11),
+                    exterior_product({(1,):1},contraction(1,phi11))) == phi11
+
 print("Auxiliary equalities and finite checks passed.")

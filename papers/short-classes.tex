@@ -27,7 +27,7 @@
 \widowpenalty=6000
 \title{Calabi--Yau 三次元多様体の変形と\\短い整三次類をもつ部分の体積}
 \author{}
-\date{2026年12月31日\quad v1.6}
+\date{2026年12月31日\quad v1.7}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -46,6 +46,10 @@ $\epsilon^{1/18}$ と次元および第三 Betti 数で決まる係数を掛け�
 周期の差を使い，短い整ベクトルが張る空間の方向を制限する．
 さらに同じ底の上で冪零多様体の有限商がつぶれる積領域を扱い，
 非可換な場合にも少なくとも一つの短い整三次類を構成する．
+底が実一次元ならば，超曲面の両側に延びるコホモロジー類を調べ，
+冪零多様体の有限商に対しても二つの独立な周期を得る．
+さらに，四次元多様体上の円周束がつぶれる場合に，調和関数の流束と
+四次元の交叉形式を用いて同様の評価を導く．
 \end{abstract}
 
 \section{主定理}
@@ -147,6 +151,28 @@ Wang \cite[定理B]{Wang} は Ricci 曲率の下界と直径の上界をもち�
 余標構に楕円方程式を適用して，Kähler 形式と正則三次形式の垂直な不変成分を同時に求める．
 底が実二次元ならば，少なくとも一つの整三次類の長さをファイバーの直径で上から評価し，
 さらに $(3,0)$ 成分の比を領域の体積の平方根の定数倍で下から評価できる．
+
+第16節は底が実一次元の場合を扱う．
+Conti--Salamon \cite[定理20]{CS} は五次元の冪零 Lie 代数で
+不変な hypo 構造を許すものを分類し，Conti \cite[定理15]{Conti} は
+そのような不変構造自体を分類した．hypo 構造は
+$\mathrm{SU}(3)$ ホロノミーをもつ六次元多様体の実超曲面に自然に入る．
+本稿では各ファイバーの構造に左不変性を仮定しておらず，平均で得られる二形式と
+三形式が同じ構造を与えるのは極限においてである．
+さらにコンパクトな $X$ の $H^1,H^2$ を使い，
+閉一形式の積の原始形式を超曲面の片側で作ることで，交換子代数の次元を一に絞る．
+その結果，直径が小さい五次元のファイバー上で二つの独立な周期を求められる
+（定理\ref{thm:interval}）．
+
+第17節では，五次元のファイバーが四次元多様体上の円周束の場合を調べる．
+Sun--Zhang \cite[定理1.2]{SZ} は，複素射影空間の Calabi--Yau 超曲面が
+二つの滑らかな超曲面の横断的な和に退化する同論文の族について，
+直径で正規化した計量の区間への収束と，正則な部分のファイバーが
+二成分の交わりの上の円周束になることを示した．三次元ではこの交わりは K3 曲面である．
+本稿の定理\ref{thm:circle}ではこの種のファイバーとの積に比較できる
+局所計量に対し，円の長さと四次元の微分形式の原始形式に関する条件の下で
+二つの独立な短い整三次類を得る．与えられた代数的退化は使わない．
+これらの積領域の存在を直径と Betti 数から導くことは未解決である．
 
 \section{余体積の微分}
 $\nabla=D+\theta+\theta^*$ は平坦接続の Hodge 分解で，$D$ は型を保つ計量接続である．
@@ -527,11 +553,19 @@ $H^1(\OO_X)=H^2(\OO_X)=0$ から偏極が延長する．切断は小平消滅に
 \input{sections/prescribed}
 \input{sections/nil-coframe}
 \input{sections/nil-periods}
+\input{sections/interval}
+\input{sections/circle}
 \begin{thebibliography}{99}
 \bibitem{BC}
 Y.~Brunebarbe and B.~Cadorel,
 \emph{Hyperbolicity of varieties supporting a variation of Hodge structure},
 \arx{1707.01327v1}.
+\bibitem{Conti}
+D.~Conti, \emph{SU(3)-holonomy metrics from nilpotent Lie groups},
+\arx{1108.2450v1}.
+\bibitem{CS}
+D.~Conti and S.~Salamon, \emph{Generalized Killing Spinors in Dimension 5},
+\arx{math/0508375v2}.
 \bibitem{DL}
 J.~Dai and G.~Liu,
 \emph{Holomorphic functions, limits and deformation finiteness for noncollapsed Kähler manifolds},
@@ -552,6 +586,9 @@ C.~Sabbah and C.~Schnell, \emph{Degenerating complex variations of Hodge structu
 \bibitem{Schmid}
 W.~Schmid, \emph{Variation of Hodge structure: the singularities of the period mapping},
 Invent.\ Math.\ \textbf{22} (1973), 211--319.
+\bibitem{SZ}
+S.~Sun and R.~Zhang, \emph{Complex structure degenerations and collapsing of Calabi--Yau metrics},
+\arx{1906.03368v3}.
 \bibitem{Wang}
 J.~Wang, \emph{Fibrations and nilpotent collapsing structure},
 \arx{2611.23726v1}.

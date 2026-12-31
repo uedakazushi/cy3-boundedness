@@ -1,0 +1,285 @@
+% !TeX root = ../short-classes.tex
+\section{底が実一次元のときの二つの周期}\label{sec:interval}
+
+底が開区間であれば，五次元のファイバーは $X$ を二つに分ける．
+この事実と Picard 数一の条件を使うと，非可換な場合にも
+第\ref{sec:quotient}節の面積の評価を得られる．
+
+\begin{theorem}\label{thm:interval}
+$m=1$ として \eqref{eq:nil-chart} を仮定する．
+$C$ だけに依存する $c>0,A<\infty$ があり，$l<c$ ならば
+$D=[\mathfrak n,\mathfrak n]$ は中心に含まれる直線で，
+ある $u,v\in\Lambda$ に対し
+\begin{equation}\label{eq:interval}
+ \begin{gathered}
+    Q(u,v)=0,\qquad 0<\|u\|\|v\|\le A K l^2,\qquad\\
+    a_\Omega(u,v)\ \ge\ c\Vol_{g_X}(U)\,\|u\|\|v\|
+ \end{gathered}
+\end{equation}
+が成り立つ．従って $b_3\ge4$ であり，$\lambda_1\lambda_2\le A K l^2$ である．
+\end{theorem}
+
+\begin{corollary}\label{cor:interval}
+$g=b_3/2$，$C_*\ge1$ と $v_*>0$ を固定する．
+Picard 数一の $X$ の射影変形を一つ選び，$C\le C_*$，
+$\Vol_{g_X}(U)\ge v_*$ を満たす $m=1$ の全ての \eqref{eq:nil-chart} で，
+有限被覆の直径 $l$ に $g,C_*,v_*$ だけで決まる正の下界をもたせることができる．
+$g\ge2$ なら第1節の任意の族の中で点を選べ，系\ref{cor:all-pairs}の
+$m=2$ のトーラスの場合も同時に満たせる．
+\end{corollary}
+\begin{proof}
+$g=1$ ならば定理\ref{thm:interval}だけで従い，このときは体積下界も不要である．
+$g\ge2$ ならば \eqref{eq:interval} により
+$\epsilon=A K l^2$，$\tau=c v_*$ で \eqref{eq:pair} が成り立つ．
+補題\ref{lem:nil-bracket}と系\ref{cor:all-pairs}を使えばよい．
+複数の条件を満たすには，$\tau$ のうち小さい方を使う．
+\end{proof}
+
+\subsection{核と交換子代数}
+定理の証明を通じて，$l\to0$ となる列を考える．部分列をとり，
+定理\ref{thm:coframe}の点で
+\[
+    \sigma=\mathcal A_x\kappa,\qquad \beta=\mathcal A_x\Theta,\qquad
+    \sigma\to\omega_0,\qquad \beta\to\beta_0
+\]
+とする．$\omega_0,\beta_0$ は極限の $\mathrm{SU}(3)$ 構造の
+実超平面 $V$ への制限である．
+$\sigma,\beta$ は閉じた左不変形式である．以下，$h_F$ の正規直交基底を
+必要な部分空間に合わせて選び，その双対の共変ベクトルを大文字，
+基底ベクトルを対応する小文字で書く．外積の記号を一部省略する．
+Lie 代数の部分空間の次元は一定とし，それらの極限も同じ文字で表す．
+括弧の階数が極限で保たれることは仮定しない．
+
+\begin{lemma}\label{lem:characteristic}
+$\ker\omega_0=\R\xi$ は $D$ の極限に含まれる．
+$V/\R\xi$ には複素構造が入り，$\omega_0$ はその Kähler 形式の引き戻しとなる．
+$\xi$ を消す一次独立な実共変ベクトル $L,M$ について
+\[
+        LM\beta_0=0\quad\Longleftrightarrow\quad
+        \langle L,M\rangle_\R\subset (V/\R\xi)^*
+                   \ \text{が複素直線である}.
+\]
+また，任意の左不変一形式 $\zeta$ に対して各項で $d\zeta\wedge\beta=0$ である．
+\end{lemma}
+\begin{proof}
+系\ref{cor:linear-part}の証明から $\kappa^2$ の制限は有限被覆上でも完全である．
+$\operatorname{Ann} D$ は閉じた左不変一形式の空間なので，
+その任意の単位元 $L$ で $L\wedge\mathcal A_x(\kappa^2)=0$ となる．
+極限で $L\omega_0^2=0$ となり，$\omega_0^2$ は非零で
+その核は $\omega_0$ と同じ直線なので，$\xi\in D$ が従う．
+実際，単位法線を $n_0$ とすると $\xi=Jn_0$ ととれ，
+$\R\xi$ の $V$ 内の直交補は複素二次元である．
+$\beta_0$ は $\xi$ の計量双対とこの補空間の正則体積形式との外積の定数倍である．
+従って $LM\beta_0=0$ は $L,M$ の $(0,1)$ 成分が複素一次従属であることに等しい．
+最後の式は $d(\zeta\wedge\beta)$ が最高次の左不変形式で，積分が零であることによる．
+\end{proof}
+
+特に $\operatorname{Ann}D$ の極限の中で三次元の部分空間 $U_3$ をとれば，
+\begin{equation}\label{eq:surj-forms}
+      \bigwedge\nolimits^2 U_3\ \longrightarrow\ \C,\qquad
+              E\longmapsto E\wedge\beta_0
+\end{equation}
+は実線型な全射である．ここで最高次の形式を固定した体積形式の係数で表す．
+実際，正則体積形式の位相を任意に変えた実部は実四次元で非退化であり，
+双対の二ベクトルについても同様である．その等方空間の次元は二以下である．
+あるいは $U_3$ に入る複素直線はただ一つであることと，
+三次元では全ての二形式が分解可能であることから従う．
+
+\begin{lemma}\label{lem:derived}
+十分先では $\dim D=1$，または次の形だけが残る．
+$\dim D=2$，$D=\langle z,w\rangle$，$[\mathfrak n,D]=\R w$ で，
+正規直交余標構 $X_1,X_2,T,Z,W$ を選び
+\begin{equation}\label{eq:hypo2}
+ dX_1=dX_2=dT=0,\qquad dZ=a X_1X_2,\qquad
+ dW=f X_1Z+b X_1X_2+p X_1T+q X_2T,\qquad afq\ne0
+\end{equation}
+とできる．後者では $\R\xi=\R w$ が極限で成り立ち，
+$\sigma(t,z)\ne0$ である．
+\end{lemma}
+\begin{proof}
+$\dim D=0$ は系\ref{cor:linear-part}で除かれた．可換化の次元は二以上なので
+$\dim D\le3$ である．$\mathfrak n_1=\mathfrak n$，
+$\mathfrak n_{i+1}=[\mathfrak n,\mathfrak n_i]$ とおく．
+
+\proofstep{交換子代数が三次元の場合}
+$\operatorname{Ann}D=\langle X_1,X_2\rangle$ とする．
+$D/\mathfrak n_3$ は可換化の外積の像で，非零なので一次元である．
+従って $\dim\mathfrak n_3=2$ で，
+$D$ の中で $\mathfrak n_3$ に直交する単位元 $z$ に対し
+$dZ$ は $X_1X_2$ の非零倍となる．補題\ref{lem:characteristic}より $X_1,X_2$ は
+極限で複素直線を張る．よってその共通の核 $D$ では $\omega_0$ の階数は二であり，
+制限の核は $\R\xi$ である．
+
+一方，$\sigma$ は中心と $D$ の組に対して零となる．
+従って $\mathfrak n_3$ が中心に含まれると $\sigma|_D=0$ となり矛盾する．
+残る場合には $\mathfrak n_4$ は中心に入る直線で，その極限は $\R\xi$ に一致する．
+$\mathfrak n_3$ で $\mathfrak n_4$ に直交する単位元 $w$ に対し，
+\[
+                  dW=b X_1X_2+L Z,\qquad 0\ne L\in\langle X_1,X_2\rangle
+\]
+となる．実際，$W$ は $\mathfrak n_4$ を消し，$[\mathfrak n,D]$ は
+$\mathfrak n_3$ 全体を張る．
+従って $(L/|L|)Z\beta=0$ である．極限で $Z$ は $\xi$ を消すので，
+補題\ref{lem:characteristic}から $Z$ は $X_1,X_2$ の張る複素直線に入ることになり，
+矛盾する．
+
+\proofstep{交換子代数が二次元の場合}
+$\mathfrak n_3=0$ ならば二次元の完全二形式の空間が
+$\bigwedge^2\operatorname{Ann}D$ に入る．その部分空間の極限をとれば，
+補題\ref{lem:characteristic}と \eqref{eq:surj-forms} の核が一次元であることに反する．
+従って $\mathfrak n_3=\R w$ は中心の直線である．
+$dZ$ は三次元の $\operatorname{Ann}D$ 上の非零の二形式であり，
+$dW$ に現れる $Z$ との外積の係数を $f X_1$ と書くと $f\ne0$ となる．
+$d^2W=0$ なので $X_1\,dZ=0$ である．これで $q$ の条件を除き
+\eqref{eq:hypo2} の形になる．
+
+$\sigma$ の閉性を $(x_1,x_2,z)$，$(x_1,z,t)$ に使うと
+$\sigma(w,x_2)=\sigma(w,t)=0$ を得る．ここで $\sigma(w,z)=0$ も用いた．
+一方，極限で $X_1,X_2$ は複素直線を張るから，
+その共通の核 $\langle t,z,w\rangle$ 上で $\omega_0$ の階数は二である．
+従ってその制限の核は $\R w=\R\xi$ で，$\sigma(t,z)$ は零から離れる．
+最後に $(x_1,x_2,t)$ での閉性から
+$|a\sigma(z,t)|=|q\sigma(w,x_1)|$ なので $q\ne0$ も従う．
+\end{proof}
+
+\subsection{超曲面の片側に延びる一形式}
+
+\begin{lemma}\label{lem:no-hypo2}
+補題\ref{lem:derived}の \eqref{eq:hypo2} の場合は起こらない．
+\end{lemma}
+\begin{proof}
+\proofstep{線型部分}
+まずこの場合には有限群の線型部分は十分先で自明である．
+実際，その任意の元の列の極限を考える．
+各項で $D,\mathfrak n_3$ を保つ直交変換なので $Z$ を符号を除いて保ち，
+$dZ=a X_1X_2$ より $\langle X_1,X_2\rangle$ を保つ．
+極限は定理\ref{thm:coframe}から $\mathrm{SU}(3)$ に入り，
+単位法線と $\xi$ を固定する．従って $V/\R\xi$ 上では
+$\mathrm{SU}(2)$ に属する．$\langle X_1,X_2\rangle$ はその双対の複素直線であるから
+この二平面上での行列式は正である．
+$dZ=a X_1X_2$ により各項でこの行列式は $Z$ 上の符号に等しいから，
+$a$ が零に近づく場合も極限は $Z$ を固定する．
+$Z(\xi)=0$ なので，$\mathrm{SU}(2)$ の元が非零の実共変ベクトルを固定し，恒等となる．
+系\ref{cor:linear-part}と同様にこれで線型部分の自明性が従う．
+従ってこの場合 $F$ 自身を格子による商と考える．
+
+\proofstep{両側の一次コホモロジー}
+$H^1(F,\R)=\langle[X_1],[X_2],[T]\rangle$ である．
+実際，$W$ に対応する中心円で割ると $dZ=aX_1X_2$ の四次元冪零多様体で，
+補題\ref{lem:invariant-model}の証明が適用できる．ここで中心直線と格子との
+交わりに非零元があるのは，格子を可換化に射影した像が実線型に全体を張り，
+三重交換子で $\R w$ の非零元が得られるためである．
+この円で割った群への格子の射影は，円方向の基本区間に移せるので離散的である．
+同じ補題の議論は二次でも使える．$\sigma(t,z)\ne0$ かつ $[t,z]=0$ より
+$\sigma$ は完全でない．従って $[\kappa|_F]\ne0$ である．
+
+ここから実係数を使う．$F$ は連結で両側をもち，$H^1(X)=0$ より $X$ を二つに分ける．
+実際，補集合が連結なら交叉数一の閉曲線をとれる．
+両側の閉包を $M_+,M_-$ とする．Mayer--Vietoris 完全列によると
+\begin{align*}
+  H^1(M_+)\oplus H^1(M_-)&\ \xrightarrow{\ \sim\ }\ H^1(F),\\
+  H^2(X)&\ \longrightarrow H^2(M_+)\oplus H^2(M_-)
+                              \longrightarrow H^2(F)
+\end{align*}
+である．第一行の全射性には $H^2(X)=\R[\kappa]$ と $[\kappa|_F]\ne0$ を使う．
+また第二行から，各 $H^2(M_\pm)\to H^2(F)$ は単独で単射である．
+実際，一方を零とする組が $X$ から来れば，その $F$ への制限が零なので
+$X$ の類も零である．
+
+\proofstep{二形式の積分}
+\[
+          I(E)=\int_F E\wedge\Theta\qquad(E\in H^2(F))
+\]
+とおく．$\Theta$ は $X$ 全体で閉じているから，Stokes の定理により
+$I$ はいずれの片側から来る類に対しても零である．
+一方，外積写像との合成 $\bigwedge^2 H^1(F)\to\C$ については，
+$I(X_1T),I(X_2T)$ が実一次独立で，核は $X_1X_2$ の張る直線である．
+ここで一形式とその類を同じ記号で表した．実際，ファイバーの体積で割った積分は
+$\beta$ との外積の係数であり，極限で \eqref{eq:surj-forms} が成り立つ．
+また $X_1X_2$ は既に各項で完全である．
+従って，少なくとも二次元ある方の片側の一次コホモロジーの像は
+ちょうど $\langle[X_1],[X_2]\rangle$ となる．その側を $M$ とする．
+
+$X_1,X_2$ を $M$ 上の閉一形式 $\widehat X_1,\widehat X_2$ に延長する．
+境界上の完全形式の差は，その原始関数をカラー近傍で延長して補正できる．
+上記の単射性より $\widehat X_1\widehat X_2$ は $M$ 上で完全である．従って
+\[
+           d\widehat Z=a\,\widehat X_1\widehat X_2,\qquad
+  [\widehat Z|_F-Z]=r[X_1]+s[X_2]+u[T]
+\]
+となる $\widehat Z$ と実数 $r,s,u$ がある．
+$\widehat X_1\widehat Z$ は閉形式なので，その制限に $I$ を適用すると
+\[
+          0=I(X_1Z)+u I(X_1T)
+            =(u-p/f)I(X_1T)-(q/f)I(X_2T)
+\]
+を得る．最後の等式は \eqref{eq:hypo2} による．これは
+$q/f\ne0$ と実一次独立性に反する．
+\end{proof}
+
+\subsection{中心が含む短い円と二つの整類}
+
+\begin{proof}[定理\ref{thm:interval}の証明]
+補題\ref{lem:derived}と補題\ref{lem:no-hypo2}により，$D$ は中心に入る直線である．
+有限群の線型部分の核で先に割り，残る有限被覆を $\widehat F\to F$ とする．
+$\widehat F$ は格子による商で，その直径は $l$ 以下である．
+以下 $P=\Vol_{h_F}(\widehat F)$ と取り直す．
+
+\proofstep{被覆次数}
+第\ref{sec:nil-periods}節の可換化の議論は，$D$ が中心の直線ならば
+五次元でも同様である．実際，格子の二元の交換子で $D$ の格子が生じ，
+可換化 $\mathfrak a=\mathfrak n/D$ への射影も格子となる．
+被覆群の線型部分はその四次元の格子を保つ．直交変換であり
+$D$ が括弧で張られるので，可換化上の作用は忠実である．
+従って被覆次数は $|\mathrm{GL}(4,\mathbb F_3)|$ 以下である．
+実際，三を法として恒等の整数行列が非自明な有限位数ならば，冪をとり素数位数 $p$
+としてよい．$1+3^sB$，$s\ge1$，$B\not\equiv0\bmod 3$ と書いて
+$p$ 乗を展開すると，恒等行列との差は $p\ne3$ なら $3^{s+1}$，
+$p=3$ なら $3^{s+2}$ で割り切れない．
+
+\proofstep{短い円}
+可換化の格子の基底 $a_1,\ldots,a_4$ と双対一形式 $\eta_i$ を
+\eqref{eq:nil-lattice} のように選ぶ．$D$ 方向の円の長さを $L$ とすれば
+\[
+     P=L\prod_i l_i,\qquad L\le C_1 K l^2,\qquad
+     l_i\le2l,\qquad l_{i+1}\ge(\sqrt3/2)l_i .
+\]
+ここで $L$ の上界は，括弧が非零となる二元 $a_i,a_j$ の持ち上げの
+群交換子を使う．各 $l_i\eta_i$ は一様に有界で，極限で四つは
+$\operatorname{Ann}D$ の基底となる．
+
+\proofstep{周期の選択}
+$2\le i<j\le4$ に対して
+\[
+     E_{ij}=\eta_i\wedge\eta_j,\qquad
+     Z_{ij}=\frac{l_i l_j}{P}\int_{\widehat F} E_{ij}\wedge\Theta
+\]
+とする．この三つの複素数の作る二行三列の実行列の二次小行列式の絶対値の
+最大値は一様に正である．実際，$\widehat F$ での不変成分は初めの有限被覆での
+ものに等しく，極限で $l_i\eta_i$ のうち $i=2,3,4$ の張る三次元の空間に
+\eqref{eq:surj-forms} を使える．
+最大値を与える二組を，順序を許して $(i,j),(i,k)$ と書く．
+このとき
+\begin{equation}\label{eq:interval-size}
+           \frac{P}{l_i^2 l_j l_k}=L\frac{l_1}{l_i}\le C_2 L .
+\end{equation}
+ここで一番短い方向を初めから選択肢に入れなかったことを使った．
+
+有限被覆の移送を $q_*$ とし，$u_{ij}=j_! q_*E_{ij}$ とする．
+これは整類であり，移送の代表は局所的に各シート上の形式の和をとればよい．
+被覆次数は有界なので \eqref{eq:nil-norm} と同様に
+\[
+          \|u_{ij}\|\le C_3\frac{\sqrt P}{l_i l_j},\qquad
+        Q(u_{ij},\Omega)=\pm c_0 R^3\frac{P}{l_i l_j} Z_{ij} .
+\]
+ここで $\Omega$ の位相を $\Theta$ に合わせた．
+また $\Vol_{g_X}(U)\le C_4 R^6 P$ である．
+従って $u=u_{ij},v=u_{ik}$ とすれば，
+\eqref{eq:interval-size} と小行列式の下界から \eqref{eq:interval} を得る．
+交叉数は共通の底の一形式をもつので零である．
+以上は任意の列からの部分列で示したので，一様な定数を選べる．
+\end{proof}
+
+五次元の場合に使ったのは，開区間との積領域一つである．
+底全体を通じたファイブレーションの存在は仮定していない．ファイバーがつぶれてもこの領域の体積も零に近づくならば，
+\eqref{eq:interval} からは周期の面積比の一様な下界は従わない．
