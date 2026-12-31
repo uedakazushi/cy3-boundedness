@@ -1,0 +1,494 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hmargin=23mm,vmargin=23mm]{geometry}
+\usepackage[unicode,pdfusetitle,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\theoremstyle{definition}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\renewcommand{\proofname}{証明}
+\newcommand{\proofstep}[1]{\par\addvspace{.35\baselineskip}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\WP}{\mathrm{WP}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\covol}{covol}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\sat}{sat}
+\DeclareMathOperator{\Vol}{Vol}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\clubpenalty=6000
+\widowpenalty=6000
+\title{Calabi--Yau 三次元多様体の変形と\\短い整三次類をもつ部分の体積}
+\author{}
+\date{2026年12月31日\quad v1.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+Calabi--Yau 三次元多様体の変形空間で，Hodge ノルムが $\epsilon$ 未満の非零の整三次類をもつ部分を考える．
+その Weil--Petersson 体積は，Hodge 計量と Weil--Petersson 計量の混合積分に
+$\epsilon^{1/18}$ と次元および第三 Betti 数で決まる係数を掛けた値以下であることを示す．
+証明には原始部分格子の対数余体積の Levi 形式を使う．
+階数への重みを変化させ，異なる重みで最小になる部分格子の包含関係により，
+大きい重みにおける全積分を小さい重みでの一つの積分で抑える．
+\end{abstract}
+
+\section{主定理}
+複素数体上の滑らかな連結準射影多様体 $S$ と，滑らかな射影族 $\pi:\mathcal X\to S$ をとる．
+各ファイバー $X$ は連結三次元で
+$K_X\simeq\OO_X$，$H^1(X,\OO_X)=H^2(X,\OO_X)=0$ とする．
+\[
+          n=\dim S=h^{2,1}(X)>0,\qquad g=n+1=b_3(X)/2 .
+\]
+Kodaira--Spencer 写像が一般点で同型であると仮定する．
+同型でない閉部分を除く．除いた部分の積分への寄与は零である．
+$\Lambda=R^3\pi_*\Z/\mathrm{tors}$ は階数 $2g$ の局所系で，交叉形式 $Q$ は交代ユニモジュラーである．
+三次は全て原始的なので，Hodge ノルム
+$\|a\|^2=\int_X a\wedge *a$ は Kähler 類によらない．
+第一逐次極小値を
+\[
+               \lambda(s)=\min_{0\ne a\in\Lambda_s}\|a\|
+\]
+と書く．
+
+単位 $(3,0)$ 元を $\Omega$，Higgs 場を $\theta$ とする．二つの Hermite 形式と
+それらの $(1,1)$ 形式を同じ文字で表し，規約を
+\[
+ \omega(\xi)=\|\theta_\xi\Omega\|^2,\qquad
+ \eta(\xi)=\|\theta_\xi\|_{\mathrm{HS}}^2,\qquad
+ \alpha=\frac{\sqrt{-1}}{2\pi}\sum\alpha_{i\bar j}\,dz_i\wedge d\bar z_j
+\]
+とする．$\omega$ は Weil--Petersson 形式で，$\eta$ は周期領域から引き戻した Hodge 計量である．
+以下
+\[
+     V=\int_S\omega^n,\qquad
+     R(S)=\frac{1}{V}\int_S(\tr_\omega\eta)\omega^n
+          =\frac{n\int_S\eta\wedge\omega^{n-1}}{\int_S\omega^n}
+\]
+とおく．両積分は有限で $V>0$，$R(S)\ge2n$ である．
+
+\begin{theorem}\label{thm:decay}
+$0<\epsilon\le1$ に対して
+\begin{equation}\label{eq:decay}
+  \frac1V\int_{\{\lambda\le\epsilon\}}\omega^n
+       \ \le\ C_g R(S)\epsilon^{\delta_g}
+\end{equation}
+が成り立つ．ここで $\delta_g=1/18$，$C_g=g$ とできる．
+従って
+\begin{equation}\label{eq:one-point}
+     \lambda(s)\ \ge\ (2C_g R(S))^{-1/\delta_g}
+\end{equation}
+を満たす点の体積は少なくとも $V/2$ である．
+\end{theorem}
+
+\proofstep{比較と適用範囲}
+Kleinbock--Margulis \cite[定理5.2]{KM} は，ユークリッド空間の球から格子空間への写像で，
+各部分格子の余体積関数の劣位集合に対する一様な評価と上限の下界を仮定し，
+短いベクトルをもつ部分の測度を評価した．
+本稿でも全ての階数の原始部分格子を使う．ここでは複素構造の全変形方向を使って
+等方部分格子の余体積の Levi 形式に下界を与え，基底全体での積分により
+\eqref{eq:decay} を導く．個々の余体積関数に定量的非発散の仮定を置かない．
+一方，因子 $R(S)$ が入るので，第三 Betti 数を固定した全ての族について
+第一極小値の一様正下界をもつ点が得られたわけではない．
+
+Lu \cite[定理1.1--1.2，第3節]{Lu} は Calabi--Yau 三次元多様体の変形空間上の
+Hodge 計量と Weil--Petersson 計量，Ricci 形式との関係を示した．
+本稿の $R(S)$ は $2n$ に Yukawa 結合の二乗ノルムの Weil--Petersson 平均を足した量である．
+点ごとの上界は必要ない．
+
+\section{余体積の微分}
+$\nabla=D+\theta+\theta^*$ は平坦接続の Hodge 分解で，$D$ は型を保つ計量接続である．
+局所的に平坦な実部分空間 $W\subset\Lambda_\R$ に対し，
+平坦な実枠の平行体の体積の対数を $f_W$ とする．枠の変更は定数しか変えない．
+$P=P_W$ を $W_\C$ への Hodge 直交射影とし，$T=\theta_\xi$ とする．
+
+\begin{lemma}\label{lem:levi}
+$L_W=\partial\bar\partial f_W$ の係数行列とすると
+\begin{align*}
+    \partial f_W(\xi)&=-\tr(PT),\\
+    L_W(\xi)&=\|(1-P)TP\|_{\mathrm{HS}}^2+\|(1-P)T^*P\|_{\mathrm{HS}}^2
+                 =\|[T,P]\|_{\mathrm{HS}}^2 .
+\end{align*}
+\end{lemma}
+\begin{proof}
+外冪で枠の積を $u$，$N=\|u\|^2$ とし，外冪への導分も $T$ と書く．
+内積を第一変数線型とすれば，平坦性と $D''\theta=0$ により
+\[
+ \partial_\xi N=-2\langle Tu,u\rangle,\qquad
+ \partial_{\bar\xi}\partial_\xi N=2\bigl(\|Tu\|^2+\|T^*u\|^2\bigr).
+\]
+$\frac12\log N$ に移ると，二次微分では $u$ 方向の成分が両項から除かれる．
+点で枠を正規直交化すれば，残るのは一つの因子を $W_\C^\perp$ に写す成分の二乗和である．
+\end{proof}
+
+\begin{lemma}\label{lem:trace}
+$W$ が $Q$ に関して等方的で実次元 $k\ge1$ ならば
+\begin{equation}\label{eq:positive}
+   \ell_W:=\tr_\omega L_W\ge p,\qquad
+   \ell_W\ge\frac{3k}{8g},\qquad p=\|P_W\Omega\|^2,
+\end{equation}
+が成り立つ．
+\end{lemma}
+\begin{proof}
+$\xi_\nu$ を $\omega$ に関する正規直交基底とすれば
+$v_\nu=\theta_{\xi_\nu}\Omega$ は $H^{2,1}$ の正規直交基底である．
+$T_\nu=\theta_{\xi_\nu}$ の $30\to21$ と $12\to03$ の二ブロックは，
+それぞれ $v_\nu$ とその双対であり，後者の係数の絶対値は一である．
+実際，これは偏極の平坦性と Hodge--Riemann の関係から従う．残りのブロックは
+$21\to12$ の $Y_\nu$ である．従って $\tr_\omega\eta=2n+\sum_\nu\|Y_\nu\|_{\mathrm{HS}}^2$．
+
+\proofstep{二つのブロックの比較}
+$p=P_{30,30}$，$U=P_{21,21}$ とおく．
+$P$ は実なので $k=2p+2\tr U$ である．
+$V_+=H^{3,0}\oplus H^{1,2}$，$V_-=H^{2,1}\oplus H^{0,3}$ とおけば，
+$iQ(v,\bar v)$ は両者で異符号であり，絶対値は各々の Hodge ノルムの二乗である．
+従って $W_\C$ から $V_\pm$ への直交射影はともに長さを $1/\sqrt2$ 倍する．
+特に $P\Omega$ の $V_-$ 成分の二乗長は $p/2$ である．
+
+$[T_\nu,P]$ の $30$ 行は $-P_{30,*}T_\nu$ であり，
+その $30$ 列と $12$ 列の成分の二乗和を $\nu$ について足すと
+$\|P_{30,21}\|^2+n|P_{30,03}|^2\ge p/2$ である．
+同様に $03$ 列の $30$ 行と $12$ 行からも $p/2$ 以上を得る．
+さらに $21,30$ ブロックは $(p-U)v_\nu$ であり，
+$03,12$ ブロックは共役と転置を除いて同じノルムをもつ．
+これらは互いに異なる成分である．従って補題\ref{lem:levi}により
+\[
+ \ell_W\ge p+2\|U-p\,\mathrm{id}\|_{\mathrm{HS}}^2
+ \ge p+\frac{2(k/2-gp)^2}{n}
+ \ge \frac{k}{2g}-\frac{n}{8g^2}\ge\frac{3k}{8g}.
+\]
+\end{proof}
+
+\begin{lemma}\label{lem:subspace}
+$W$ は実等方部分空間とし，零空間も許す．実部分空間 $U\subset W$，$r=\dim U>0$ に対し
+\[
+   |\partial f_U|_\omega^2\le r\,B_W(P_U),\qquad
+   B_W(P_W)\le18\ell_W
+\]
+となる半正定値 Hermite 行列上の非負線型汎関数 $B_W$ がある．
+\end{lemma}
+\begin{proof}
+前補題の証明の記号を用い，$T_\nu=Y_\nu+J_\nu$ と分け，$\mathcal J$ を $V_\pm$ 上の符号 $\pm1$ の作用素とする．
+$Y_\nu$ の像は $V_+$，$J_\nu$ の像は $V_-$ に入る．
+$\mathcal J U_\C$ は $W_\C$ に直交するので
+\[
+ \tr(T_\nu P_U)
+    =\tr\bigl(\mathcal J(1-P_W)T_\nu P_U\bigr)+2\tr(J_\nu P_U).
+\]
+第一項の絶対値の二乗は $r\|(1-P_W)T_\nu P_U\|_{\mathrm{HS}}^2$ 以下である．
+また $P_U$ は実で $U$ は等方的だから
+\[
+   \sum_\nu|\tr(J_\nu P_U)|^2\le4\|(P_U)_{30,21}\|^2
+      \le 2\|P_U\Omega\|^2 .
+\]
+従って二項の二乗和の二倍で評価すれば，次の選択が使える．
+\[
+   B_W(P)=2\sum_\nu\tr\bigl(P T_\nu^*(1-P_W)T_\nu\bigr)
+             +16\langle P\Omega,\Omega\rangle .
+\]
+実際，$W\ne0$ なら $B_W(P_W)\le2\ell_W+16p\le18\ell_W$ である．零空間なら自明である．
+\end{proof}
+
+\section{重みを変えたときの包含関係}
+$c>0$ を固定する．原始部分格子 $I\subset\Lambda$ に，$j=\rk I$ として
+\[
+ f_I=\log\covol(I),\qquad d_j=\min(j,2g-j),\qquad
+ f_{I,b}=f_I+c\,j(2g-j)+b\,d_j,\qquad b\ge0
+\]
+を対応させる．零格子の余体積は一とする．
+$Q$ に関する直交補を $I^{\perp_Q}$ とすれば $f_{I^{\perp_Q},b}=f_{I,b}$ である．
+実際，$Q$ は $\Lambda$ をその双対格子に等長に同一視する．
+$I$ が原始的なので，制限は $\Lambda/I^{\perp_Q}$ の商計量と $I^\vee$ の双対計量との等長同型であり，
+$\Lambda$ の余体積は一である．従って最小値を求めるには階数 $0$ から $g$ まででよい．
+
+各点で全階数の最小値を $m_b$ とし，階数 $g$ 以下で $f_{I,b}\le m_b+c/4$ のものの集合を
+$\mathcal A_b$ とする．外冪格子の離散性により，これらの候補は局所有限である．
+\begin{lemma}\label{lem:flags}
+$\mathcal A_b$ は等方部分格子の旗である．さらに
+\[
+        I\in\mathcal A_b,\quad J\in\mathcal A_t,\quad t\ge b+c
+           \quad\Longrightarrow\quad J\subset I .
+\]
+\end{lemma}
+\begin{proof}
+$i=\rk I$，$j=\rk J$，$r=\rk(I\cap J)$ とおくと
+\begin{align*}
+ f_{I,b}+f_{J,t} \ \ge\ &
+ f_{\sat(I+J),b}+f_{I\cap J,t}\\
+ &+2c(i-r)(j-r)+(t-b)(d_j-d_r).
+\end{align*}
+実際，交わりを除いて直交射影した後の二つの枠の体積の積は，
+結合した枠の体積以上である．格子の飽和では体積が増えない．残りは階数の二次式の展開と $d_j$ の凹性から従う．
+$t=b$ では最小値から $c/4$ 以内の二格子は全階数を通じて比較可能である．
+特に $I$ は $I^{\perp_Q}$ と比較可能であり，$i\le g$ なら $I\subset I^{\perp_Q}$ となる．
+$t\ge b+c$，$j\le g$ では $r<j$ なら最後の項だけで $c$ 以上となり，矛盾する．
+\end{proof}
+
+\proofstep{滑らかな最小値}
+階数 $0,\ldots,g$ の各部分格子に，$[-c/8,c/8]$ に台をもつ平均零の同じ滑らかな密度の
+独立な雑音を加え，$f_{I,b}$ と雑音の和の最小値の期待値を $F_b$ とする．
+局所的に有限個の変数の最小値の畳み込みだから滑らかで，モノドロミーに依存しない．
+各点では $\mathcal A_b$ の項だけが微分に寄与する．局所的に $F_b=\varphi((f_{I,b})_I)$ と書き
+\[
+         p_I=\varphi_I,\qquad h_{IJ}=\varphi_{IJ}\quad(I\ne J)
+\]
+とする．$p_I$ は $I$ が最小になる確率なので $p_I\ge0,\ \sum p_I=1$ である．
+他の一変数を増やすと $p_I$ は減少しないから $h_{IJ}\ge0$ である．
+定数の平行移動により Hessian の各行の和は零となる．
+$L_I,\ell_I,P_I$ は $I_\R$ に対する先の記号を用いる．連鎖律から
+\begin{align}
+ \tr_\omega\partial\bar\partial F_b
+       &= A(b)-D(b),\qquad A(b)=\sum_I p_I\ell_I,\label{eq:chain}\\
+ D(b)&=\sum_{I<J} h_{IJ}\,|\partial f_I-\partial f_J|_\omega^2,\nonumber\\
+ -\partial_b P(b)&=\sum_{I\subsetneq J}h_{IJ}(j-i)(P_J-P_I),\qquad
+        P(b)=\sum_I p_I P_I .\label{eq:slope}
+\end{align}
+ここで $i=\rk I,\ j=\rk J$，和は異なる二格子の対を一回ずつとる．
+$\tr_\omega\partial\bar\partial$ は係数行列の縮約を表す．
+最後の式では候補は一つの旗をなし，各候補の $\partial_b f_{I,b}$ は階数に等しいことを使った．
+$P(b)$ は半正定値行列の順序で単調減少し，$0\le P(b)\le1$ である．
+
+\begin{lemma}\label{lem:loss}
+点ごとに次が成り立つ．
+\[
+   \int_0^\infty D(t)\,dt\le\tr_\omega\eta,\qquad
+   \int_{b+c}^\infty D(t)\,dt\le18 A(b) \quad(b\ge0).
+\]
+\end{lemma}
+\begin{proof}
+$h_{IJ}>0$ のとき $I,J$ は時刻 $t$ での候補である．$I\subsetneq J$ としてよい．
+$P_J-P_I$ は $U=J_\R\cap I_\R^\perp$ への階数 $j-i$ の直交射影であり，
+補題\ref{lem:levi}の一階の式で $\partial f_J-\partial f_I=\partial f_U$ である．
+ここで $U$ はその点で定め，微分の計算では平坦に延長する．
+まず $B(P)=\sum_\nu\tr(P T_\nu^* T_\nu)$ とすると
+$|\partial f_U|_\omega^2\le (j-i)B(P_U)$ だから
+\[
+   D(t)\le B(-\partial_t P(t)),\qquad
+   \int_0^\infty D(t)\,dt\le B(1)=\tr_\omega\eta .
+\]
+次に $t\ge b+c$ では補題\ref{lem:flags}より，時刻 $b$ の候補 $K$ の全てに対して
+$U\subset J_\R\subset W=K_\R$ である．補題\ref{lem:subspace}より
+$D(t)\le B_W(-\partial_t P(t))$ を得る．
+$P(b+c)\le P_W$ なので積分は $B_W(P_W)\le18\ell_K$ 以下である．
+時刻 $b$ の確率で平均すればよい．
+\end{proof}
+
+\section{積分と減衰率}
+
+\begin{lemma}\label{lem:boundary}
+$\omega,\eta$ は閉形式で，$S$ の滑らかな射影コンパクト化の単純正規交叉境界において
+局所的に積 Poincaré 計量の定数倍で抑えられる．また各 $b\ge0$ で
+\begin{equation}\label{eq:stokes}
+       \int_S A(b)\,\omega^n=\int_S D(b)\,\omega^n<\infty .
+\end{equation}
+\end{lemma}
+\begin{proof}
+\proofstep{曲率と上界}
+Hodge 束 $F^3$ と $\det F^2$ の第一 Chern 形式はそれぞれ
+$\omega,\eta-2\omega$ である．実際 $D^2=-[\theta,\theta^*]$ で各段の曲率の跡を足すと，
+切断した段から次の段へのブロックの二乗ノルムだけが残る．
+また $F^2$ の行列式の計量は段階商の行列式の計量の積である．
+これで閉性が従う．
+
+曲率による上界を確認する（\cite[第2.1節]{BC} も参照）．
+正則円板上で $T=\theta_{\partial_z}$ は Hodge の段階商の直和の自己準同型束の正則切断である．
+その曲率は $\operatorname{ad}(-[T,T^*])$ であるから，$T\ne0$ の点で
+\[
+ \partial_z\partial_{\bar z}\log\|T\|_{\mathrm{HS}}^2
+ \ \ge\ \frac{\|[T,T^*]\|_{\mathrm{HS}}^2}{\|T\|_{\mathrm{HS}}^2}
+ \ \ge\ c(g)\|T\|_{\mathrm{HS}}^2 .
+\]
+最後はノルム一の冪零行列のコンパクト性と，正規な冪零行列が零であることによる．
+Ahlfors--Schwarz の補題を境界座標ごとの穿孔円板の普遍被覆と通常の円板に適用する．
+境界を $z_1\cdots z_r=0$ とすれば，小さい多重円板で
+\[
+  2\omega\le\eta\le C\,\omega_P,\qquad
+  \omega_P=\sum_{i\le r}\frac{|dz_i|^2}{|z_i|^2\log^2|z_i|}
+                     +\sum_{i>r}|dz_i|^2 .
+\]
+ここでは対角成分の和で半正値行列を評価した．$\omega_P$ の体積は有限である．
+
+\proofstep{境界項}
+補題\ref{lem:levi}から $|\partial f_I(\xi)|\le\sqrt g\,\|\theta_\xi\|_{\mathrm{HS}}$，
+$0\le L_I(\xi)\le 2\|\theta_\xi\|_{\mathrm{HS}}^2$ である（$\rk I\le g$）．
+$h_{IJ}$ は一つの雑音の密度の上限以下であり，旗の長さは $g+1$ 以下である．
+従って $A(b),D(b)$ は $\tr_\omega\eta$ の定数倍で抑えられ，
+$\partial F_b$ は $\omega_P$ で有界である．
+
+境界の各成分の標準切断を $\sigma_i$ とし，滑らかな計量で
+$\|\sigma_i\|^2<e^{-1}$ とする．
+$\rho=\sum_i\log(-\log\|\sigma_i\|^2)$ は固有で，一階微分と複素 Hessian は
+各座標で $\omega_P$ に関して有界である．滑らかな $\chi$ を $[0,1]$ で一，$[2,\infty)$ で
+零となるようにとり，$\chi_u=\chi(\rho/u)$ とおく．
+$\chi_u$ の一階微分と複素 Hessian はともに $O(1/u)$ である．
+$\chi_u\partial\bar\partial F_b\wedge\omega^{n-1}$ の積分を部分積分すれば，
+絶対値は有限個の座標での $\omega_P$ の体積の和の $O(1/u)$ 倍以下となる．
+$u\to\infty$ として \eqref{eq:chain} より \eqref{eq:stokes} を得る．
+\end{proof}
+
+\begin{proof}[定理\ref{thm:decay}の証明]
+$a(t)=\int_S A(t)\omega^n$，$U(b)=\int_b^\infty a(t)\,dt$ とする．
+補題\ref{lem:loss}，\ref{lem:boundary}と Tonelli の定理より
+\[
+       U(0)\le V R(S),\qquad U(b+c)\le 18 a(b).
+\]
+$Z(b)=U(b)+\frac1{18}\int_b^{b+c}U(t)\,dt$ は絶対連続で，ほとんど至る所
+\[
+  Z'(b)=-a(b)+\frac{U(b+c)-U(b)}{18}
+       \le-\frac{U(b)}{18}\le-\frac{Z(b)}{18+c}.
+\]
+従って $U(b)\le(1+c/18)VR(S)\exp(-b/(18+c))$ である．
+
+$\epsilon=e^{-r}$，$r>18$ とし，$2gc<r-18$ とする．$\lambda\le\epsilon$ ならば
+$r-2gc-18\le b\le r-2gc$ の全てで階数一のある格子の $f_{I,b}$ は
+$-r+(2g-1)c+b\le-c$ である．零格子は候補に入らないので $A(b)\ge3/(8g)$ が従う．
+長さ $18$ の区間で積分すると
+\[
+  \int_{\{\lambda\le\epsilon\}}\omega^n
+     \le \frac{8g}{54} U(r-2gc-18)
+     \le \frac{8g}{54}(1+c/18)VR(S)\exp\left(-\frac{r-2gc-18}{18+c}\right).
+\]
+左辺は $c$ によらない．$c\downarrow0$ とすれば $8e/54<1$ なので所望の式となる．
+$0\le r\le18$ では $gR(S)\ge2g n\ge4$ により \eqref{eq:decay} は自明である．
+\end{proof}
+
+\begin{corollary}
+$0<q<\delta_g$ ならば
+\[
+  \frac1V\int_S\max(1,\lambda^{-q})\,\omega^n
+       \le 1+\frac{q C_g R(S)}{\delta_g-q}.
+\]
+\end{corollary}
+\begin{proof}
+$\lambda<1$ の点で $\lambda^{-q}-1=q\int_\lambda^1 t^{-1-q}\,dt$ と書き，
+積分順序を交換して \eqref{eq:decay} を用いる．
+\end{proof}
+
+\section{積分比の計算}
+
+有限エタール被覆をとっても $R(S)$ は不変である．以下，必要ならそのような被覆を施し，
+滑らかな射影コンパクト化 $\bar S$ と単純正規交叉境界 $D$ をとり，
+局所モノドロミーをユニポテントとする．実際，十分大きい素数を法として局所系を
+自明化してからコンパクト化すればよい．モノドロミー定理により局所モノドロミーは
+準ユニポテントだから，特性多項式の各係数の絶対値は二項係数で抑えられ，
+$(x-1)^{2g}$ との合同から等号を得る．
+
+Deligne 延長内の Hodge 部分束を $\bar F^p$ と書く．部分束としての延長には
+Schmid \cite{Schmid} の多変数の冪零軌道定理を使う．線束の記号を加法的に用い，
+\[
+            L=\bar F^3,\qquad M=\det\bar F^2,\qquad G=2L+M
+\]
+とおく．対数 Higgs 場から得られる
+\begin{equation}\label{eq:logks}
+       T_{\bar S}(-\log D)\otimes L\longrightarrow\bar F^2/\bar F^3
+\end{equation}
+の行列式の零因子を $E$ とする．
+
+\begin{proposition}\label{prop:ratio}
+\begin{align*}
+      V&= L^n,\qquad
+      R(S)=n\,\frac{G L^{n-1}}{L^n}\\
+          &= n(n+3)+n\frac{(E-K_{\bar S}-D)L^{n-1}}{L^n}
+          \ \le\ n(n+3)+n\frac{E L^{n-1}}{L^n}.
+\end{align*}
+従って \eqref{eq:logks} が余次元一で同型ならば定理\ref{thm:decay}で
+$R(S)$ を $n(n+3)$ で置き換えられる．また $\theta$ の $21\to12$ 成分が恒等的に零なら
+直接 $R(S)=2n$ となる．
+\end{proposition}
+\begin{proof}
+\proofstep{積分と交点数}
+$L,G$ の Hodge 計量と滑らかな計量の比の対数を $u$ とする．局所的に
+$|u|=O(1+\rho)$ である．実際，平坦ベクトルの対数ノルムの一階微分は
+補題\ref{lem:levi}の一階の式と同じ計算で $\omega_P$ に関し有界である．
+偏角を有界にとり，各半径を固定値から順に動かすと，経路長は $O(1+\rho)$ となる．
+これは平坦枠の計量と逆計量の上界を与える．平坦枠と Deligne 枠の基底変換と逆変換は
+$\log z_i$ の多項式である．部分束の枠は境界上でも一次独立なので同じ評価が成り立つ．
+
+$dd^c=(\sqrt{-1}/2\pi)\partial\bar\partial$ とする．
+Hodge 計量または滑らかな計量の第一 Chern 形式 $n-1$ 個の積を $\beta$ とすれば
+\[
+       \int_S\chi_v\, dd^c u\wedge\beta
+           =\int_S u\, dd^c\chi_v\wedge\beta\longrightarrow0 .
+\]
+右辺では補題\ref{lem:boundary}の評価と $1+\rho$ の $\omega_P^n$ に関する可積分性を用いた．
+左辺にも優収束を適用できる．従って積の中の計量を一つずつ滑らかなものに取り替えられる．
+$L,G$ の第一 Chern 形式は $\omega,\eta$ だから最初の二式を得る．
+\eqref{eq:logks} の行列式をとると
+$M-L=nL-(K_{\bar S}+D)+E$ が従う．
+
+\proofstep{対数標準類}
+周期写像の微分は開集合上で単射である．
+従って Brunebarbe--Cadorel \cite[定理1.1]{BC} により $K_{\bar S}+D$ は big である．
+有効因子 $B$ に対し $B L^{n-1}\ge0$ を確認すればよい．
+滑らかな計量 $h$ と $B$ の標準切断 $\tau$ をとる．固定した $a>0$ について
+$\log(\|\tau\|_h^2+a)$ は滑らかだから，上と同じ部分積分でその $dd^c$ と
+$\omega^{n-1}$ の積の積分は零となる．一方
+\[
+ dd^c\log(\|\tau\|_h^2+a)
+    \ \ge\ -\frac{\|\tau\|_h^2}{\|\tau\|_h^2+a}\,c_1(\OO(B),h).
+\]
+従って $a\to0$ として優収束により $B L^{n-1}\ge0$ となる．
+\end{proof}
+
+$E L^{n-1}/L^n$ はコンパクト化や基底の取り方にも依存する．
+この数に一様な上界を得たわけではない．特に，開集合上で通常の Kodaira--Spencer 写像が
+同型という仮定だけで $E$ を落としてはならない．
+
+\section{原始偏極の次数との関係}
+Picard 数が一であるとし，捩れを除いた正の生成元を $H$，$d=H^3$ とする．
+$x=H/d^{1/3}$ を Kähler 類とする Ricci 平坦計量をとる．その体積は $1/6$ である．
+$d$ は向き付き微分同相型だけで決まる．実際，$H^2(X,\Z)/\mathrm{tors}$ は階数一であり，
+その生成元の三乗の絶対値が $d$ である．
+従って Dai--Liu \cite[定理1.8，系1.9]{DL} の微分同相型有限性を用いると，
+$d\to\infty$ ならばこの計量の直径は発散する．これは各 $X$ をその滑らかな射影変形で
+任意に置き換えても成り立つ．
+
+\begin{corollary}\label{cor:conditional}
+$g\ge2$ を固定し，Picard 数一で $b_3=2g$ の多様体について次の二条件を仮定する．
+\begin{enumerate}
+ \item 各多様体の変形をパラメータづける第1節の族を選んで，$R(S)$ を一様に抑えられる．
+ \item 上記の正規化の下で直径が発散する全ての列に沿って $\lambda\to0$ となる．
+\end{enumerate}
+このとき $d$ は有界である．
+\end{corollary}
+\begin{proof}
+$d\to\infty$ の列があれば各族から \eqref{eq:one-point} を満たすファイバーを一つとる．
+第一条件で $\lambda$ には正の一様下界があるが，直径は発散するので第二条件に反する．
+\end{proof}
+
+ここで族自体は十分高い偏極で埋め込んだ Hilbert スキームから得られる．
+実際，Bogomolov--Tian--Todorov の定理により抽象変形は障害をもたず，
+$H^1(\OO_X)=H^2(\OO_X)=0$ から偏極が延長する．切断は小平消滅により延長でき，
+埋め込みの変形から抽象変形への写像は滑らかである．
+従って Kodaira--Spencer 写像の核に横断的な次元 $n$ の滑らかな代数的切断をとれる．
+系\ref{cor:conditional}で未解決なのは第一条件の数値評価と，第二条件での
+整数係数の短い三次類の構成である．$g=1$ の剛性的な場合は変形の議論の対象外である．
+
+\newpage
+\begin{thebibliography}{99}
+\bibitem{BC}
+Y.~Brunebarbe and B.~Cadorel,
+\emph{Hyperbolicity of varieties supporting a variation of Hodge structure},
+\arx{1707.01327v1}.
+\bibitem{DL}
+J.~Dai and G.~Liu,
+\emph{Holomorphic functions, limits and deformation finiteness for noncollapsed Kähler manifolds},
+\arx{2612.26793v2}.
+\bibitem{KM}
+D.~Y.~Kleinbock and G.~A.~Margulis,
+\emph{Flows on homogeneous spaces and Diophantine approximation on manifolds},
+\arx{math/9810036v1}.
+\bibitem{Lu}
+Z.~Lu, \emph{On the Hodge metric of the universal deformation space of Calabi--Yau threefolds},
+\arx{math/0505582v1}.
+\bibitem{Schmid}
+W.~Schmid, \emph{Variation of Hodge structure: the singularities of the period mapping},
+Invent.\ Math.\ \textbf{22} (1973), 211--319.
+\end{thebibliography}
+\end{document}
