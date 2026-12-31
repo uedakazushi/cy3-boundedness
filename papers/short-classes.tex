@@ -27,7 +27,7 @@
 \widowpenalty=6000
 \title{Calabi--Yau 三次元多様体の変形と\\短い整三次類をもつ部分の体積}
 \author{}
-\date{2026年12月31日\quad v2.0}
+\date{2026年12月31日\quad v2.1}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -59,6 +59,9 @@ $\epsilon^{1/18}$ と次元および第三 Betti 数で決まる係数を掛け�
 有理係数で非零のファイバー類を持つこの種の崩壊を変形で排除する．
 また族の列で全ての測度付き集積極限の本質次元が三ならば，
 正則点の小球から作った三次類は，すべての変形点で有理係数で零になる．
+一方，極限が滑らかな閉三次元多様体ならば，この類の周期を
+極限確率測度の密度の最小値を使って評価し，非零となることを示す．
+また滑らかな閉四次元・五次元多様体への収束は起こらない．
 \end{abstract}
 
 \section{主定理}
@@ -211,6 +214,17 @@ Bruè--Pasqualetto--Semola \cite[命題1.4，1.6，定理2.6]{BPS} は
 同じ次元の球で近似できる点に移る．これを用いて一つの族の全点で三次類を比較し，
 系\ref{cor:ball-degree}で，次数が発散し全ての集積極限の本質次元が三ならば，
 正則点で選ぶ三つの方向が複素直線を含む配置に近づくことを示す．
+
+第21節では極限が滑らかな閉 Riemann 多様体の場合を調べる．
+Honda \cite[定理1.2，1.3]{Honda} は Ricci 曲率に下界のある多様体の極限で
+テンソルの収束を扱い，計量の強収束と非崩壊の関係や，関数の勾配の強収束の条件を示した．
+ここでは平行形式を近似座標の勾配に代入したスカラー量を扱い，
+その極限の連続性までを直接証明する．さらにその量に極限測度の密度を掛けて
+閉形式を作り，極限の位相と Picard 数一の条件を使う．
+これにより閉四次元・五次元の滑らかな極限を排除し，閉三次元の場合には
+向きの類の引き戻しが非零の周期をもつことを示す（定理\ref{thm:smooth-limit}）．
+系\ref{cor:no-smooth-three}は第20節の結果と組み合わせ，極限の本質次元が
+全て三ならば，滑らかな閉多様体が一つもないことを示す．
 
 \section{余体積の微分}
 $\nabla=D+\theta+\theta^*$ は平坦接続の Hodge 分解で，$D$ は型を保つ計量接続である．
@@ -596,6 +610,7 @@ $H^1(\OO_X)=H^2(\OO_X)=0$ から偏極が延長する．切断は小平消滅に
 \input{sections/all-scales}
 \input{sections/fiber-class}
 \input{sections/regular-balls}
+\input{sections/smooth-limit}
 \begin{thebibliography}{99}
 \bibitem{BC}
 Y.~Brunebarbe and B.~Cadorel,
@@ -626,6 +641,9 @@ J.~Dai and G.~Liu,
 \bibitem{Dem}
 J.-P.~Demailly, \emph{Analytic Methods in Algebraic Geometry},
 \href{https://www-fourier.univ-grenoble-alpes.fr/~demailly/manuscripts/analmeth_book.pdf}{著者公開版}.
+\bibitem{Honda}
+S.~Honda, \emph{Ricci curvature and $L^p$-convergence},
+\arx{1212.2052v4}.
 \bibitem{KM}
 D.~Y.~Kleinbock and G.~A.~Margulis,
 \emph{Flows on homogeneous spaces and Diophantine approximation on manifolds},

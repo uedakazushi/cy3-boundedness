@@ -1,0 +1,395 @@
+% !TeX root = ../short-classes.tex
+\section{滑らかな閉多様体への収束}\label{sec:smooth-limit}
+
+Picard 数一の第6節の多様体 $X_i$ をとり，
+\[
+ D_i=\operatorname{diam}_{g_{X_i}}X_i,\qquad
+ h_i=D_i^{-2}g_{X_i},\qquad
+ V_i=\Vol_{h_i}(X_i)=\frac{1}{6D_i^6},\qquad
+ \mu_i=V_i^{-1}\,dV_{h_i}
+\]
+とおく．$\kappa_i,\Theta_i$ は $h_i$ に対する第\ref{sec:torus}節の平行形式とする．
+本節では，距離空間としての極限が境界のない滑らかな Riemann 多様体であることを仮定する．
+極限測度には仮定を置かない．変形を用いる最後の系以外は $b_3=2$ も許す．
+
+\begin{theorem}\label{thm:smooth-limit}
+$(X_i,h_i,\mu_i)$ が測度付き Gromov--Hausdorff 収束し，その極限を
+滑らかな閉 Riemann 多様体 $Y$ と確率測度 $\mu$ の組とする．
+$\mu=\rho\,dV_Y$ で，$\rho$ は正の Lipschitz 関数である．
+$k=\dim_\R Y$ とする．
+\begin{enumerate}
+ \item $k=1,4,5$ は起こらない．$D_i\to\infty$ ならば $k=6$ も起こらない．
+ \item $k=3$ ならば $Y$ は向き付け可能である．
+ 連続な Gromov--Hausdorff 近似写像 $F_i:X_i\to Y$ が存在し，
+ どのように選んでも，向きの類の引き戻し $v_i\in H^3(X_i,\Z)$ は
+ 十分先で非零の周期をもち，
+ \begin{equation}\label{eq:smooth-period}
+  \lim_{i\to\infty}D_i^3|Q(v_i,\Omega_i)|
+       =\frac{\min_Y\rho}{\sqrt{48}},\qquad
+  \limsup_{i\to\infty}D_i^3\|v_i\|
+       \le\left(6\int_Y \rho^{-1}\,dV_Y\right)^{-1/2}
+ \end{equation}
+ を満たす．ここで $\Omega_i$ は Hodge ノルム一の正則三次形式である．
+\end{enumerate}
+\end{theorem}
+
+証明には，極限の余接空間を実六次元の空間に等長に入れ，
+$\kappa_i,\Theta_i$ に対応する形式をこの部分空間に制限して使う．
+この制限の意味を以下で与える．$k=2$ についても Kähler 形式の制限は
+至る所で零になるが，これだけでは矛盾を得ない．
+
+\subsection{密度と Dirichlet 積分}
+
+全空間を共通のコンパクト距離空間 $Z$ に等長に入れ，$X_i$ は $Y$ に
+Hausdorff 収束し，$\mu_i$ は $\mu$ に弱収束するものとする．
+関数の一様収束とは，極限の連続関数を $Z$ に連続に延長して一様に比べることとする．
+この条件は延長によらない．
+
+\begin{lemma}\label{lem:smooth-density}
+定理\ref{thm:smooth-limit}の密度の主張が成り立つ．
+\end{lemma}
+\begin{proof}
+$p\in Y$ の十分小さい凸な正規近傍で，$p$ から $z$ への最短測地線上の
+比 $t\in(0,1)$ の点を $C_{p,t}(z)$ とする．コンパクト集合 $E$ に対して
+\begin{equation}\label{eq:radial-mass}
+                   \mu(C_{p,t}E)\ge t^6\mu(E)
+\end{equation}
+となる．実際，$X_i$ では $p_i\to p$ を選び，切断跡を除いて同じ写像をとると，
+補題\ref{lem:positive-sets}の極座標の議論でこの不等式が成り立つ．
+$C_{p,t}E$ の任意の閉近傍を与えると，$E$ の十分小さい開近傍と $X_i$ の共通部分は
+十分先でこの閉近傍に移る．これは極限での最短測地線の一意性による．
+開集合と閉集合での弱収束の不等式を使い，閉近傍を縮めればよい．
+
+体積零の小さいコンパクト集合 $E$ について，$t=1/2$ とし，
+$p$ を近くの開球で体積に関して積分する．固定した $w$ が $C_{p,1/2}E$ に
+入るには $\exp_w(-\exp_w^{-1}p)\in E$ が必要である．
+近傍を小さくとれば左辺は $p$ について局所微分同相なので，
+Fubini の定理により \eqref{eq:radial-mass} の左辺の積分は零である．
+よって $\mu$ は体積に関して絶対連続である．
+
+小さい $a>0$ を一様に固定し，密度 $\rho$ の二つの Lebesgue 点 $z,w$ で
+$0<d(z,w)<a/2$ とする．$z$ から $w$ への最短測地線を長さ $a$ まで延長して
+終点を $p$ とすれば，$t=1-d(z,w)/a$ で $C_{p,t}(z)=w$ となる．
+$z$ で縮む閉球に \eqref{eq:radial-mass} を用いると
+\[
+        \rho(w)\,|\det d(C_{p,t})_z|\ge t^6\rho(z).
+\]
+像は半径が定数倍の球に含まれ，体積の比は正の定数に収束するからである．
+行列式は一様に $1+O(1-t)$ である．二点を交換して逆の比較も得るので，
+連結性と全質量一により全 Lebesgue 点で正であり，
+$\log\rho$ はこれらの点で局所一様 Lipschitz となる．連続延長して結論を得る．
+\end{proof}
+
+\begin{lemma}\label{lem:dirichlet-limit}
+$X_i$ 上の一様 Lipschitz な関数 $w_i$ が $Y$ 上の $w$ に一様に収束し，
+$|dw_i|^2\mu_i$ が測度 $\xi$ に弱収束すれば，$\xi\ge |dw|^2\mu$ である．
+また $Y$ 上の任意の Lipschitz 関数 $w$ に対して，一様収束し，
+Dirichlet 積分も収束する Lipschitz 関数列を選べる．
+\end{lemma}
+\begin{proof}
+$p_i\to p$ とし，$p$ の小さい凸な正規近傍で考える．ほとんど全ての $z\in X_i$ で
+\[
+ \left|\frac{w_i(z)-w_i(C_{p_i,t}z)}{1-t}\right|^2
+ \le\frac{d(z,p_i)^2}{1-t}
+       \int_t^1 |dw_i|^2(C_{p_i,s}z)\,ds .
+\]
+極座標でほとんど全ての動径上で微分できることを使った．
+上の近傍内に台をもつ非負連続関数を $Z$ 上の非負連続関数 $\psi$ に延長し，
+両辺を $\psi\,d\mu_i$ で積分する．右辺の積分では
+$\psi(z)d(z,p_i)^2$ を移動後の点での値に置き換える誤差は $t\uparrow1$ で
+$i$ によらず $o(1)$ である．押し出し測度は $s^{-6}\mu_i$ 以下である．
+左辺では $t$ を固定して $i\to\infty$ とすると，極限の測地線の一意性で
+$Y$ での同じ積分に収束する．その後で $t\uparrow1$ とすると
+\[
+       |dw_z(\exp_z^{-1}p)|^2\,d\mu(z)\le d(z,p)^2\,d\xi(z)
+\]
+を得る．可算稠密な $p$ を使い，$\mu$ に関する密度を比べて
+全方向で上限をとれば最初の結論となる．
+
+逆向きは，まず $w$ が滑らかな場合を考える．
+$|dw|$ の振幅が $\epsilon$ 以下の小さい凸球の有限被覆と，従属する
+一の分割をとる．各球上の $w$ をその球での $|dw|$ の上限を
+Lipschitz 定数として $Z$ に延長する．一の分割も Lipschitz 延長し，
+球の中に台をもつという条件を $Y$ 上で保つよう，台の十分小さい
+$Z$ 内の近傍で切り，非負にして総和で割る．これで $Y$ の近傍の一の分割となる．
+局所的な延長をこの分割で足して $X_i$ に制限すると，一様に $w$ に収束し，
+Dirichlet 積分の上極限は $\int_Y(|dw|+\epsilon)^2\,d\mu$ 以下である．
+実際，分割を微分する項では，各点で一つの延長の値を共通に引け，
+重なる台の上で延長どうしの差は一様に零に近づく．被覆を固定した段階では
+分割の Lipschitz 定数は固定されている．
+一般の $w$ は局所平滑化で Lipschitz 定数を有界に保って
+一様かつ $H^1$ で滑らかな関数で近似できる．
+$\epsilon\downarrow0$ とともに対角列をとり，前半を使えばよい．
+\end{proof}
+
+\subsection{平行形式の制限と閉形式}
+
+$\R^6$ 上の第\ref{sec:torus}節の標準形式を $\kappa_0,\Theta_0$ とし，
+それら，その実部・虚部，および $\kappa_0^2/2,\kappa_0^3/6$ の一つを $\phi_0$ と書く．
+$X_i$ で対応する平行 $p$ 形式を $\phi_i$ とする．
+$Y$ 上で $dV_Y$ は体積測度のほか，局所的に向きを選んだときの体積形式も表す．
+
+\begin{proposition}\label{prop:parallel-limit}
+部分列で，一様 Lipschitz な $C^1$ 級の Gromov--Hausdorff 近似写像
+$F_i:X_i\to Y$ と，点ごとの線型等長埋め込み $j_y:T_y^*Y\to\R^6$ をとれる．
+任意の滑らかな $p$ 形式 $\beta$ について
+\begin{align}
+   \lim_i\int_{X_i}|F_i^*\beta|^2\,d\mu_i
+       &=\int_Y|\beta|^2\,d\mu,\label{eq:form-norm}\\
+   \lim_i\frac{1}{V_i}\int_{X_i}F_i^*\beta\wedge *\phi_i
+       &=\int_Y\beta(P_\phi)\,d\mu,\qquad
+           P_\phi(y)=j_y^*\phi_0\in\bigwedge\nolimits^p T_yY .
+                    \label{eq:parallel-projection}
+\end{align}
+$P_\phi$ は連続であり，向き付け二重被覆上で
+\begin{equation}\label{eq:closed-density}
+                   \lambda_\phi=\rho\,\iota_{P_\phi}dV_Y
+\end{equation}
+は分布の意味で閉じた連続な $(k-p)$ 形式である（$p\le k$）．
+ここで $\beta\wedge\iota_{P_\phi}dV_Y=\beta(P_\phi)dV_Y$ の規約を用いる．
+$j_y$ 自身の連続性は要求しない．
+\end{proposition}
+\begin{proof}
+\proofstep{楕円方程式による近似}
+固定した滑らかな埋め込み $f:Y\to\R^L$ の各成分を Lipschitz 延長して
+$X_i$ に制限し，滑らかに近似したものを $f_i$ とする．
+一様に $f$ に収束し，$|df_i|$ は一様有界となるようにする．
+各 $X_i$ 上での平滑化では有限個の座標で計量とユークリッド計量を
+係数二で比較し，畳み込みの半径を一の分割の微分に応じて小さくできる．
+$t>0$ に対して，非正の符号の Laplace 作用素を使い，各成分ごとに
+\[
+                       u_i-t\Delta_{h_i}u_i=f_i
+\]
+を解く．最大値原理と Bochner 公式で
+$\|u_i\|_\infty,\|du_i\|_\infty$ は $i,t$ によらず有界である．
+実際，スカラー成分について $|du_i|^2$ の最大点で
+$\langle du_i,du_i-df_i\rangle\le0$ となる．$t$ を固定すれば
+$\Delta_{h_i}u_i$ とその微分も一様有界である．
+
+一様収束部分列の極限 $u$ は
+\[
+           \int_Y (|u-f|^2+t|du|^2)\,d\mu
+\]
+の唯一の最小元であり，Dirichlet 積分は収束する．
+実際，補題\ref{lem:dirichlet-limit}の第一の主張で下極限を，
+第二の主張と $X_i$ 上での最小性で上極限を評価する．
+滑らかな関数は $H^1$ で稠密なので，最小性は $H^1$ 全体について従う．
+同じ議論は任意の実線型結合に適用できる．従って
+\begin{equation}\label{eq:gram-limit}
+ G_i^{ab}\mu_i:=\langle du_i^a,du_i^b\rangle\mu_i
+      \ \rightharpoonup\ G^{ab}\mu:=\langle du^a,du^b\rangle\mu .
+\end{equation}
+極限で $\Delta_\mu=\Delta_Y+\langle d\log\rho,d\,\cdot\,\rangle$ とすると
+$u-t\Delta_\mu u=f$ である．$u-f$ の方程式に弱最大値原理を使い，
+各成分で $\|u-f\|_\infty\le t\|\Delta_\mu f\|_\infty$ となる．
+$\rho$ が正の Lipschitz 関数で，$u$ の Lipschitz 定数も一様有界だから
+$\|\Delta_Yu\|_\infty$ も $t$ によらず有界である．
+滑らかな閉多様体の Laplace 作用素の $W^{2,q}$ 評価と Sobolev 埋め込みにより，
+$0<\alpha<1$ に対し $q>k/(1-\alpha)$ をとると $u$ は $C^{1,\alpha}$ で一様有界で，
+$t\downarrow0$ で $f$ に $C^1$ 収束する．
+
+以下，$t$ を十分小さく固定する．$u$ は双 Lipschitz な $C^{1,\alpha}$ 埋め込みである．
+$f(Y)$ の管状近傍から $Y$ への射影を $\Psi$ とし，
+$g=\Psi\circ u$ とおくと，$g$ は恒等写像に $C^1$ で近い微分同相である．
+$\Phi=g^{-1}\circ\Psi$ として $F_i=\Phi\circ u_i$ とおく．
+$\Phi\circ u=\mathrm{id}_Y$ により $F_i$ は所要の近似写像となる．
+
+\proofstep{スカラー成分の強収束}
+$T_i$ は $G_i^{ab}$ または
+\[
+                 \phi_i(\nabla u_i^{a_1},\ldots,\nabla u_i^{a_p})
+\]
+の実部または虚部とする．いずれも一様有界であり，平行性から
+\[
+      |dT_i|^2\le C\sum_a|\nabla^2 u_i^a|^2,\qquad
+      \int_{X_i}\sum_a|\nabla^2 u_i^a|^2\,d\mu_i\le C
+\]
+である．後者は積分した Bochner 公式による．
+部分列で有限個のこれらの成分全てについて $T_i\mu_i\rightharpoonup T\mu$ とする．
+このとき $T_i^2\mu_i\rightharpoonup T^2\mu$ でもある．
+
+実際，半径 $r$ の球での平均を $A_{i,r}$ とすると，
+命題\ref{prop:horizontal}の証明で使った球上の Poincaré 不等式から
+\[
+       \int |T_i-A_{i,r}T_i|^2\,d\mu_i\le Cr^2 .
+\]
+例えば左辺を，距離 $r$ 未満の二点での差の二乗を平均したもので抑える．
+初点を半径 $r$ の球で覆い，各球では二点とも同心の半径 $2r$ の球に入る．
+体積比較により分母の体積は定数倍で比較でき，
+半径 $4r$ に拡大しても重複度が有界な被覆を使える．
+一方，$r>0$ を十分小さく固定すると球面は極限で測度零なので，
+$A_{i,r}T_i$ は $Y$ 上での平均 $A_rT$ に一様に収束する．
+これは任意の収束する中心の列について，$|T_i|$ の上界で境界付近の積分を
+抑えればよい．$A_rT$ は連続で，$r\downarrow0$ で $T$ に $L^2$ 収束する．
+従って二乗の主張が従い，二つの異なる成分の積についても同様である．
+
+\proofstep{極限成分の連続性}
+$y\in Y$，$x_i\to y$ とし，小さい $r>0$ を固定する．
+$(u_i-u(y))/r$ の滑らかな非負切断関数 $\chi_i$ を，
+十分先で $B(x_i,2r)$ 上一で台が $B(x_i,Cr)$ に入るようにとる．
+実際，$u$ の双 Lipschitz 性と $u_i$ の一様収束を使える．
+$|\Delta_{h_i}\chi_i|\le Cr^{-2}$ である．Bochner 公式から各成分について
+\[
+ \int\chi_i|\nabla^2u_i^a|^2\,d\mu_i
+ \le\frac12\int (G_i^{aa}-G^{aa}(y))\Delta_{h_i}\chi_i\,d\mu_i
+                        + C\int\chi_i\,d\mu_i .
+\]
+前段の二乗の収束と \eqref{eq:gram-limit} により，
+$B(x_i,Cr)$ における $G_i^{aa}-G^{aa}(y)$ の二乗積分の上極限は
+$C' r^{k+2\alpha}$ 以下である．ここで $G^{aa}$ の $\alpha$-Hölder 連続性を使った．
+従って上式の右辺の上極限は $C''r^{k-2+\alpha}$ 以下である．
+球上の Poincaré 不等式に戻ると
+\[
+  \frac{1}{\mu(B(y,r))}\int_{B(y,r)}|T-A_rT(y)|^2\,d\mu\le C r^\alpha .
+\]
+半径を半分にしたときの平均の差は $O(r^{\alpha/2})$ となり，
+等比級数を足すと連続関数 $A_rT$ は一様に収束する．
+その極限を $T$ の代表元にとる．
+
+\proofstep{同時に実現する部分空間}
+各 $y$ に対し，部分列上で $x_i\to y$ を，全ての成分が同時に
+$T_i(x_i)\to T(y)$ を満たすように選べる．
+実際，各成分について $\int|T_i-T\circ F_i|^2\,d\mu_i\to0$ であり，
+$y$ の任意の近傍は正の測度をもつ．
+$x_i$ で $\kappa_i,\Theta_i$ を標準形にする等長枠により
+$\nabla u_i^a(x_i)$ を $\R^6$ のベクトルとみて，部分列で極限をとる．
+Gram 行列は $G^{ab}(y)$ に収束し，$du^a(y)$ は $T_y^*Y$ を張る．
+従って極限ベクトルは共通の線型等長埋め込み $j_y$ による $du^a(y)$ の像である．
+$\phi_i$ について得た極限成分は $j_y^*\phi_0$ の $du^a(y)$ 上での値であり，
+連続性と局所的な基底の選択により $P_\phi$ は連続となる．
+
+$F_i=\Phi\circ u_i$ に連鎖律を使い，$\Phi\circ u=\mathrm{id}_Y$ と
+各成分の収束を用いると \eqref{eq:form-norm}，\eqref{eq:parallel-projection} が従う．
+ここで Gram 行列の高次の積も一様有界性と $L^2$ 収束から収束する．
+$\beta$ が完全形式ならば \eqref{eq:parallel-projection} の左辺は
+$*\phi_i$ の閉性から零である．$F_i$ は $C^1$ で滑らかな写像で近似してよい．
+向きを選んだ座標近傍内でコンパクトな台をもつ形式の外微分を
+$\beta$ にとれば \eqref{eq:closed-density} の閉性を得る．
+\end{proof}
+
+\subsection{極限の閉形式に対する制約}
+
+\begin{lemma}\label{lem:limit-one-form}
+$Y$ およびその任意の連結二重被覆の第一 Betti 数は零である．
+向き付け二重被覆上で分布の意味で閉じた連続な実一形式は，
+各連結成分上に零点をもつ．
+\end{lemma}
+\begin{proof}
+十分大きい $i$ で $F_{i*}:\pi_1(X_i)\to\pi_1(Y)$ は全射である．
+実際，任意の基点付き閉路を，像の直径が十分小さい区間に分割する．
+分点を $X_i$ で近似し最短測地線で結ぶと，その像は元の閉路に
+$Y$ の単射半径未満の誤差で一様に近い．基点には固定した点とその像を使える．
+従って二つの閉路は基点を保ってホモトピックである．
+連結二重被覆を引き戻しても連結で，被覆の基本群についても全射となる．
+
+$X_i$ の第一 Betti 数は零である．その連結二重被覆に非零の調和実一形式
+$\zeta$ があると，Bochner 公式から平行であり，被覆変換で符号が変わる．
+従って $\zeta\wedge J^*\zeta$ は $X_i$ に降りる非零の平行二形式となる．
+その類は非零で自乗が零だから $H^2(X_i,\R)=\R H$ に反する．
+
+連続な閉一形式は局所座標で畳み込みにより滑らかな閉一形式で近似できるので，
+小球上での原始関数の値を一点で固定して極限をとると $C^1$ 級の原始関数がある．
+第一 Betti 数が零なら大域的にも原始関数があり，最大点で微分が消える．
+\end{proof}
+
+\begin{proof}[定理\ref{thm:smooth-limit}の証明]
+任意の部分列から命題\ref{prop:parallel-limit}の部分列をとる．
+直径が一なので $k>0$ であり，等長埋め込みにより $k\le6$ である．
+
+\proofstep{一次元と五次元}
+$k=1$ の閉多様体は円周で，補題\ref{lem:limit-one-form}と矛盾する．
+$k=5$ なら $\lambda_{\kappa^2/2}$ は閉一形式であり，
+補題\ref{lem:linear}からその長さは至る所で $\rho>0$ となり，同じ補題に反する．
+
+\proofstep{二次元と四次元}
+$k<6$ のとき，$Y$ 上の閉二形式 $\beta$ は三乗が零なので，
+$X_i$ への引き戻しは実コホモロジーで零である．
+$k=2$ では局所的に任意の二形式を使えるので
+\eqref{eq:parallel-projection} により $P_\kappa=0$ である．
+
+$k=4$ とする．向き付け二重被覆の一成分で，
+閉一形式 $\lambda_{\operatorname{Re}\Theta}$ には零点がある．
+従って補題\ref{lem:linear}により，そこで
+$|\lambda_{\kappa^2/2}|=\rho>0$ である．
+$\lambda_{\kappa^2/2}$ は閉じた零形式だから定数であり，
+向きを変えると符号が変わるので $Y$ は向き付け可能である．
+向きを固定すると $Y$ 上で
+\[
+      \lambda_\kappa\wedge\lambda_\kappa
+           =2\rho\,\lambda_{\kappa^2/2}\,dV_Y .
+\]
+実際，$P_{\kappa^2/2}=P_\kappa\wedge P_\kappa/2$ であり，
+四次元の二形式の自乗は Hodge 星作用素で変わらない．
+従って左辺の積分は非零である．
+一方，先の引き戻しの消滅と \eqref{eq:parallel-projection} から
+任意の滑らかな閉二形式 $\beta$ に対して
+$\int_Y\beta\wedge\lambda_\kappa=0$ となる．
+ここで $\lambda_\kappa$ を滑らかな閉形式で一様近似して $\beta$ に使えば矛盾する．
+近似には，接空間を至る所で張る有限個の滑らかなベクトル場の流れを合成し，
+引き戻しを時間変数の滑らかな近似単位で平均すればよい．
+時間変数についての写像が原点付近で劣浸なので積分核は滑らかであり，
+引き戻しと平均は分布的な閉性を保つ．
+
+\proofstep{六次元}
+$k=6$ ならば $\lambda_{\kappa^3/6}$ は絶対値 $\rho$ の定数であり，
+やはり $Y$ は向き付け可能である．積分一の最高次形式 $\tau$ について
+$V_i^{-1}\int_{X_i}F_i^*\tau$ がこの非零定数に収束する．
+分子は整数であり，$V_i\to0$ ならば矛盾する．
+
+\proofstep{三次元と周期}
+$k=3$ のとき，向き付け二重被覆の一成分で $\lambda_\Theta$ は複素定数 $s$ で，
+補題\ref{lem:linear}により
+\[
+                         |s|^2+|\lambda_\kappa|^2=\rho^2 .
+\]
+閉一形式 $\lambda_\kappa$ の零点があるので $|s|=\min_Y\rho>0$ となる．
+従って $Y$ は向き付け可能である．向きを固定し，
+$Y$ 上の積分一の三形式 $\tau$ をとる．
+$*\Theta_i$ は $\Theta_i$ の絶対値一の定数倍であり，
+$\Theta_i$ の $L^2$ ノルムは $\sqrt{8V_i}$ である．従って
+\[
+ D_i^3|Q(v_i,\Omega_i)|
+ =\frac{1}{\sqrt{48}}\left|\frac{1}{V_i}\int_{X_i} F_i^*\tau\wedge *\Theta_i\right|
+                       \ \longrightarrow\ \frac{|s|}{\sqrt{48}} .
+\]
+また調和代表の最小性と \eqref{eq:form-norm} から
+\[
+   \limsup_i D_i^6\|v_i\|^2\le\frac16\int_Y|\tau|^2\,d\mu .
+\]
+右辺では $\rho^{-1}dV_Y$ を積分一に正規化したものを，積分を保って滑らかに近似すればよい．
+これで \eqref{eq:smooth-period} となる．
+
+連続近似写像自体は元の全列でも，大きい $i$ で固定した埋め込み $f$ の
+Lipschitz 延長と管状射影で作れる．別の連続近似写像の列 $F'_i$ をとると，
+部分列で $Y$ の等長全単射 $I$ があり，
+$\sup_{X_i}d_Y(F'_i,I\circ F_i)\to0$ となる．
+実際，$(F_i,F'_i)$ の像の Hausdorff 極限は両射影が全射で，
+二点の第一成分と第二成分の距離が等しくなる．
+従って十分先で二つの写像は $I$ を除いてホモトピックで，
+引き戻した向きの類は符号を除いて一致する．
+以上の議論は任意の部分列から適用でき，右辺は最初の測度付き極限だけで決まる．
+\end{proof}
+
+\begin{corollary}\label{cor:no-smooth-three}
+Picard 数一で，第1節の族の列について，任意の部分列で任意に変形点を選んだとき，
+直径一にした Ricci 平坦計量の測度付き集積極限は全て本質次元三であるとする．
+このとき，これらの極限の中に滑らかな閉 Riemann 多様体は一つもない．
+\end{corollary}
+\begin{proof}
+そのような極限 $Y$ があれば，定理\ref{thm:smooth-limit}の $k=3$ の場合となる．
+$y\in Y$ を固定し，$x_i\in X_i$ を $F_i(x_i)\to y$ となるようにとる．
+十分小さい半径 $r>0$ を固定すると，十分先で $\Delta_3(x_i,r)<\sigma$ となる．
+実際，$Y$ は滑らかで $\rho$ は正で連続である．
+この球で $\exp_{F_i(x_i)}^{-1}\circ F_i$ は，正規直交基底で同一視すれば，
+半径に対して $O(r^2)+o_i(1)$ の誤差の近似写像である．
+像の稠密性は，境界付近の点を予め内側に少し動かして近似すればよい．
+その全零点 $F_i^{-1}(F_i(x_i))$ は球の内側にあり，
+切除から $\nu_3(x_i,r)=\{\pm v_i\}$ となる．
+これは定理\ref{thm:ball-deform}と \eqref{eq:smooth-period} に反する．
+\end{proof}
+
+従って，$h^{2,1}>0$ として，各変形型で第1節の族を一つ選ぶとき，
+$d$ が発散する列の全ての変形の測度付き集積極限が滑らかな閉多様体ならば，
+その中には必ず実二次元の極限がある．実際，第6節から $D_i\to\infty$ なので
+定理\ref{thm:smooth-limit}から二次元と三次元だけが残り，上の系を使える．
+境界をもつ場合や特異点を含む場合の除外はこの議論からは従わない．
