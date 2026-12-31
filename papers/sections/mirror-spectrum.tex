@@ -1,0 +1,194 @@
+% !TeX root = ../short-classes.tex
+\section{鏡をもつ軌道曲面と第一固有値}\label{sec:mirror-spectrum}
+
+\begin{theorem}\label{thm:mirror-gap}
+Picard 数一の下で，直径一の計量の極限が鏡をもつ
+二次元のコンパクトな Riemann 軌道体ならば
+\[
+                         \liminf_i\sigma_1(X_i,h_i)>0 .
+\]
+密度が鏡に近づくときの正の下界を仮定しない．
+第三 Betti 数の上界と変形の選択も不要である．
+\end{theorem}
+
+正則部分を $O$ とする．第\ref{sec:orbifold-three}節と同じく $O$ は連結で，
+命題\ref{prop:orb-density}より $\mu(Y\setminus O)=0$ である．
+$O$ 上で $\mu=\rho\,dV$ とし，$\mathcal H$，$\mathcal W$ は
+第\ref{sec:surface-lattice}節のものとする．
+特に $\mathcal H$ は K\"ahler 形式の制限が零になる二平面で，
+$\mathcal H\oplus J\mathcal H\oplus\mathcal W$ は直交和である．
+
+\subsection{二つの水平な場}
+
+$\sigma_1\to0$ とし，$L^2$ ノルム一の第一固有場 $B_i$ をとる．
+補題\ref{lem:one-eigen}より $B_i,JB_i$ は一様有界であり，
+発散は零で，$\int|\nabla B_i|^2\,d\mu_i\to0$ である．
+$|B_i|^2\to1$ が二乗平均で成り立つ．
+
+\begin{lemma}\label{lem:horizontal-killing}
+部分列上で $O$ に滑らかな Killing 場 $P,Q$ と
+$\mathcal W$ の局所可測な成分 $w$ があり，
+特殊ユニタリ枠での $B_i$ の極限は
+\begin{equation}\label{eq:almost-horizontal}
+                B=P-JQ+w,\qquad |P|^2+|Q|^2+|w|^2=1
+\end{equation}
+である．すなわち $B_i,JB_i$ の水平成分は $P,Q$ に収束する．
+収束は補題\ref{lem:surface-chart}の調和座標から作る枠の中で
+局所的な二乗平均による．$\operatorname{div}(\rho P)=\operatorname{div}(\rho Q)=0$
+である．
+\end{lemma}
+
+\begin{proof}
+\proofstep{成分の収束}
+補題\ref{lem:surface-chart}の $f_i,f$ を使う．
+$B_i f_i^a,(JB_i) f_i^a$ と
+$\Theta_i(\nabla f_i^1,\nabla f_i^2,B_i)$ は一様有界で，
+微分の二乗積分は内側で有界である．
+従って同補題の成分の強収束と同じく，部分列で局所的な
+二乗平均収束が成り立つ．座標は可算個でよい．
+極限をそれぞれ $P f^a,Q f^a$ と
+$\Theta_0(\nabla f^1,\nabla f^2,w)$ と書く．
+二つの座標組の勾配の間の全ての内積が極限の値に収束するので，
+座標の変更でこれは同じ $P,Q,w$ を定める．
+実際，各点での二つの勾配を，別の組の勾配の一次結合で表す係数を
+対応する点で使えば，差の長さの二乗平均が零に近づく．
+また $P_\kappa=0$ により，二つの勾配を極限で正規直交化すると
+\eqref{eq:su-frame} は極限で正規直交枠になる．
+以上で \eqref{eq:almost-horizontal} を得る．
+発散零の条件は $f_i$ のコンパクトな台をもつ関数で試験して極限に移す．
+
+\proofstep{計量の微分}
+$f$ を座標として $G^{ab}=\langle df^a,df^b\rangle$，
+$G_i^{ab}=\langle df_i^a,df_i^b\rangle$ とおく．
+座標の像にコンパクトな台をもつ滑らかな関数 $\chi$ を使う．
+$B_i G_i^{ab}$ と
+\[
+  \langle d(B_i f_i^a),df_i^b\rangle+
+  \langle d(B_i f_i^b),df_i^a\rangle
+\]
+の差の絶対値は $C|\nabla B_i|$ 以下である．
+$\chi(f_i)$ を掛けて積分し，左は $B_i$ の発散零，右は
+$f_i$ の調和性を用いて部分積分する．全ての成分の二乗平均収束から
+\begin{equation}\label{eq:weak-killing}
+ \int G^{ab}P(\chi(f))\,d\mu
+  =\int \big((P f^a)\langle d(\chi(f)),df^b\rangle+
+             (P f^b)\langle d(\chi(f)),df^a\rangle\big)\,d\mu
+\end{equation}
+となる．
+
+これが Killing 方程式を与えることを詳しく述べる．
+$f,f^{-1}$ は局所的に $C^1\cap W^{2,q}$，$q<\infty$ である．
+この座標での測度の係数を $m=\rho/\sqrt{\det G}$ とする．
+$m,G$ は局所的に $W^{1,q}$，$m>0$ であり，
+$\partial_b(m P^b)=\partial_b(mG^{ba})=0$ である（反復添字を和とする）．
+後者は $\Delta_\mu f^a=0$ である．
+従って \eqref{eq:weak-killing} は
+\[
+       P^c\partial_c G^{ab}
+                  =G^{cb}\partial_c P^a+G^{ca}\partial_c P^b
+\]
+を分布の意味で与える．
+ここで有界関数の微分への $W^{1,q}$ 係数の乗算は，
+$q>2$ として試験関数に係数を移して定める．
+実際，\eqref{eq:weak-killing} はコンパクトな台をもつ
+$W^{1,q}$ 試験関数にも成り立ち，$m$ で割った関数を使える．
+積の微分則から，滑らかなもとの座標に戻したときにも
+逆計量の Lie 微分が零となる．
+この座標変換は $P$ を局所有界な滑らかな場で
+$L^q$ 近似し，係数と試験関数を先に微分して極限に移しても確認できる．
+滑らかな座標では Killing 方程式を跡により $\operatorname{div}P=0$ とし，
+さらに発散をとると，主部が通常の Laplacian の楕円型方程式を得る．
+よって内部正則性から $P$ は滑らかである．$Q$ も同様である．
+\end{proof}
+
+\subsection{二形式の境界での試験}
+
+\begin{lemma}\label{lem:mirror-test}
+\eqref{eq:almost-horizontal} で $w=0$，$P\wedge Q=0$ である．
+\end{lemma}
+\begin{proof}
+$X_i$ の実二形式として次の三つを考える．
+\[
+  T_i=\iota_{B_i}\operatorname{Re}\Theta_i,\qquad
+      \iota_{B_i}\operatorname{Im}\Theta_i,\qquad
+      B_i^\flat\wedge(J B_i)^\flat .
+\]
+それぞれ一様有界で，$\|\nabla T_i\|_2\to0$ である．
+正則部分での水平な制限の極限を $T$ と書く．
+初めの二つは $\Theta_0(w,\,\cdot\,,\,\cdot\,)|_\mathcal H$ の実部と虚部，
+最後は $P^\flat\wedge Q^\flat$ である．
+
+任意の一様有界な関数 $a_i,b_i$ で微分も一様有界ならば
+\[
+        \int\langle da_i\wedge db_i,T_i\rangle\,d\mu_i
+                    =\int\langle a_i db_i,d^* T_i\rangle\,d\mu_i\to0 .
+\]
+滑らかな内部と鏡の一般点の近くで，台を小さい近傍にとった滑らかな
+$a,b$ の近似にこの式を使う．このとき
+\begin{equation}\label{eq:mirror-pair}
+                  \int_O\langle da\wedge db,T\rangle\,d\mu=0
+\end{equation}
+を得る．実際，台が内側であれば補題\ref{lem:horizontal-killing}の座標で
+極限に移せる．
+任意の一様 Lipschitz 近似を使っても同じである．
+内側の切断関数を掛け，二つの近似の差を項ごとに部分積分すれば，
+誤差は関数の一様誤差に，切断の微分の上界と $\|d^*T_i\|_1$ を
+用いた定数を掛けて抑えられる．
+鏡まで台を許すときも Lipschitz 延長で一様近似しておき，
+まずこの議論を内側で使い，鏡の近くの測度を零に近づければよい．
+後者の誤差には切断の微分は現れない．
+
+向きを選んだ内部で $\rho *_O T$ は分布の意味で一定である．
+実際，\eqref{eq:mirror-pair} で $b$ を $a$ の台上で座標関数にすればよい．
+鏡の一般点の半円板では境界まで台を許すから，この定数は零である．
+ここでは $\int da\wedge db=\int_{\partial}a\,db\ne0$ となるように，
+境界で $b$ を座標，$a$ をその内側の区間に台をもつ
+非負の非零関数としてとれる．
+$O$ は連結なので，全体で三つの $T$ は零である．
+$\Theta_0(e_1,e_2,\,\cdot\,)$ は $\mathcal W$ と $\C$ を実線型に同一視するから，
+結論が従う．
+\end{proof}
+
+\begin{proof}[定理\ref{thm:mirror-gap}の証明]
+\proofstep{平行な方向}
+前の二補題により，至る所で $|P|^2+|Q|^2=1$，$P\wedge Q=0$ である．
+$P$ が消えない範囲で $Q=bP$ とすると，Killing 方程式から
+$db\otimes P^\flat+P^\flat\otimes db=0$ なので $db=0$ である．
+従って両者の長さは局所一定である．$Q$ が消えない範囲も同様で，
+$O$ は連結だから，一方を定数倍して大域的な長さ一の Killing 場 $Z$ を得る．
+二次元で $\nabla Z$ は交代的であり，像は $Z$ と直交する．
+従って $\nabla Z=0$ である．
+
+\proofstep{鏡への接線}
+$\operatorname{div}(\rho Z)=0$ であり，
+さらに鏡の一般点まで台を許した試験関数 $a$ に対して
+\begin{equation}\label{eq:mirror-flux}
+                          \int_O Z(a)\,d\mu=0
+\end{equation}
+となる．これは $B_i,JB_i$ の発散零を，前補題と同じ近似と
+部分積分で極限に移せばよい．
+正規球で，平行な $Z$ は正則な一つの領域の閉包まで連続に延びる．
+実際，座標での一階微分は接続係数で抑えられ，領域は局所的に扇形である．
+平行性の式から境界でも滑らかになる．
+もし鏡の一般点で横断的なら，必要なら符号を変えて，
+鏡の短い区間から $Z$ の流れに沿った片側の座標を入れられる．
+$Z(\rho)=0$ が内側で成り立つから，この座標で $\rho$ は流れに沿って
+正の定数であり，体積の係数も一定である．
+従って境界で正の値をもつ非負の試験関数を使うと
+\eqref{eq:mirror-flux} に反する．よって $Z$ は鏡に接する．
+
+\proofstep{有限群の作用と最後の矛盾}
+二つ以上の鏡のある点では，領域の両辺に接する同じ単位ベクトルが
+頂点に必要になり，矛盾する．鏡のない特異点では，
+正規球の中心を除いた円板に $Z$ を持ち上げる．
+半径 $r$ 以内の二点を長さ $O(r)$ の道で結べるから
+やはり中心に連続に延びる．これは中心を固定する非自明な回転が
+単位ベクトルを保つことに反する．
+残る空間は滑らかなコンパクトな境界付き曲面である．
+$Z^\flat$ はその上の閉一形式で，基本群の全射
+$\pi_1(X_i)\to\pi_1(Y)$ により完全である．
+実際，小さい近傍での可縮性を使う補題\ref{lem:limit-one-form}の議論は
+境界付きでも同じである．
+原始関数の最大点では内点なら微分が零になり，境界点なら接線上で
+微分が零になる．いずれも $Z^\flat(Z)=1$ に反する．
+\end{proof}

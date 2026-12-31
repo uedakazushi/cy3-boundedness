@@ -1,0 +1,158 @@
+% !TeX root = ../short-classes.tex
+\section{先に現れるトーラスの一方向を除いた整類}\label{sec:interval-flag}
+
+この節は定理\ref{thm:interval-frame}にも定理\ref{thm:torus-flag}にも使える．
+二つの異なる段階 $a<j$ をとり，間にいくつの段階があってもよい．
+第 $a$ 段階の平坦トーラス $T_a$ の格子の任意の原始ベクトルの
+方向に沿って，第 $j$ 段階の尺度の小球を一周させる．
+$T_a$ が円周である必要はない．
+
+\begin{proposition}\label{prop:remove-direction}
+上記の二つの定理のいずれかで \eqref{eq:mass-ratio} も成り立つとする．
+第 $j$ 段階について命題\ref{prop:flag-periods}の
+$q=m_{j-1}$，$U=U_{j-1}$，$E=E_j$，$\mathcal L$ を使う．
+第 $a$ 段階の格子の原始ベクトルを $\ell w$，$|w|=1$ とし，
+$\mathbf u'$ を $U\cap w^\perp$ の正規直交基底の外積とする．
+\[
+    b\ge0,\qquad p=q-1+b\in\{2,3,4\},\qquad
+    N_i'=\frac{P_{i,j-1}}{r_{i,a}}r_{i,j}^{b}
+\]
+とする．$\Xi\in\bigwedge^b\mathcal L^*$ に対して，部分列上で
+整 $p$ 次類 $z_i(\Xi)$ があり，次が成り立つ．
+\begin{enumerate}
+ \item $p=2$ かつ Picard 数一ならば
+ $\kappa_0(\mathbf u'\wedge\Xi^\sharp)=0$ である．
+ \item $p=3$ ならば，ある $c>0$ があり，
+ 命題\ref{prop:flag-periods}と同じ位相で
+ \begin{equation}\label{eq:remove-direction}
+     \|z_i(\Xi)\|\le C|\Xi|\frac{\sqrt{V_i}}{N_i'},\qquad
+     \lim_i\frac{N_i'}{\sqrt{V_i}} Q(z_i(\Xi),\Omega_i)
+                    =c\,\Theta_0(\mathbf u'\wedge\Xi^\sharp).
+ \end{equation}
+ \item $p=4$ かつ Picard 数一ならば，
+ $(\kappa_0^2/2)(\mathbf u'\wedge\Xi^\sharp)\ne0$ のとき
+ $d_i\ge c'D_i^{12}(N_i')^3$ である．
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\proofstep{長い方の閉路}
+$R_i'=r_{i,a}$，$s_i=r_{i,j}$，$\epsilon_i=s_i/R_i'\to0$ とする．
+初めに $R_i'$ を単位とし，球を $B'$，測度を
+$m_i=\mu_i/\mu_i(B(x_i,R_i'))$ とする．
+$x_i$ を中心に，\eqref{eq:controlled-initial} が成り立つ．
+十分大きい固定した $A>10+4\operatorname{diam}T_j$ に対して
+\[
+             P_i(z)=\frac{\gamma_i(B'(z,(A+3)\epsilon_i))}
+                              {\mu_i(B'(z,(A+3)\epsilon_i))}
+\]
+とする．各固定球での $m_i$ による積分は，
+\eqref{eq:tube-measures} の直前と同じく Fubini の定理と
+\eqref{eq:mass-ratio} により有界である．
+
+補題\ref{lem:controlled-loop}で，
+第一の極限の円周の代わりに $T_a$ 内の
+$t\mapsto tw\bmod\Gamma_a$ を使う．ここで $\Gamma_a$ は $T_a$ の格子である．
+この場合にも周期 $\ell_i\to\ell$ の閉路で，
+同補題の始点の条件と \eqref{eq:controlled-loop} を満たし，
+さらにパラメータの差と距離が上下から一定倍で比較できるものがある．
+変更点を示す．
+
+同補題の「始点までの道」はそのまま使える．
+次に $A_i w$ の流れで時間 $\ell-\delta$ だけ進む．
+極限の各始点を通る上の軌道への確率収束，および $H_i,P_i$ の
+線積分の期待値の評価も変わらない．
+$\delta$ を $T_a$ の単射半径の十分小さい正の割合以下にすれば，
+終点から始点までは極限で長さ $\delta$ の一意な短い測地線である．
+従って \eqref{eq:closing-arc} により二線分で閉じられる．
+接ベクトルの比較に用いる角座標は，この二線分の近くでの
+$w$ 方向の実座標に替える．詳しくは固定した大きい球の有限被覆で，
+その内側に二線分が一緒に入るような小さい座標球を使い，
+各座標球の内側で \eqref{eq:angle-est} の実座標での評価を用いる．
+これらの球での微分の誤差を零延長して足したものを
+\eqref{eq:closing-arc} で評価する．
+$\delta$ を固定して先に $i$ を大きくし，最後に $\delta$ を零に近づければ，
+同補題と同じく閉路全体で速度の係数を一様に $w+o(1)$ にできる．
+
+パラメータの差が正の値に収束するときの距離の下界は，
+原始性による極限の閉測地線の単純性から従う．
+差が零に近づくときは，その差を単位とし，
+命題\ref{prop:framed-transport}の第二，第三の主張を使う．
+補題\ref{lem:inner-split}によって $w$ は既にこの尺度の極限で
+ユークリッド方向である．従って距離とパラメータの差の比は一に近づく．
+この適用は定理\ref{thm:torus-flag}を得てから行っており，
+補題\ref{lem:inner-split}の証明には，閉路の構成のうち
+始点までの道しか使っていない．
+
+\proofstep{短い方の尺度の座標}
+閉路の $A\epsilon_i$ 近傍を $U_i'$ とし，$M_i=\mu_i(B(x_i,s_i))$ とする．
+閉路の各点を中心として距離をさらに $\epsilon_i$ で割ると，
+命題\ref{prop:framed-transport}により
+極限は作用も含めて $U\times T_j$ であり，閉路は $w$ 方向の直線になる．
+また式 \eqref{eq:tube-measures} の二つの評価と同じく
+\begin{equation}\label{eq:remove-measure}
+                   \mu_i(U_i')+\gamma_i(U_i')\le C M_i/\epsilon_i
+\end{equation}
+となる．ここからはこの小さい尺度を使う．
+
+命題\ref{prop:transverse-period}での横断的な実座標二つを
+$U\cap w^\perp$ の $q-1$ 座標に替え，
+$T_j$ の指標格子の基底全てに同じ角座標の構成を用いる．
+これで $U_i'$ 上に微分が一様有界な写像
+\[
+                   F_i:U_i'\to\R^{q-1},\qquad
+                   \Pi_i:U_i'\to T_j
+\]
+が得られる．実際，パラメータの差が新しい単位で一から二の間となるように
+閉路を分けて，分点での半径 $30(A+4)$ の球で
+各座標を中心で零にした近似をとる．
+半径 $10(A+4)$ の球内に入る閉路上で全ての座標が $o(1)$ になる．
+これは距離によるパラメータの差の上界と $w$ 軸への収束による．
+よって重なる半径 $2(A+4)$ の球で対応する座標の差の振幅と値は
+命題\ref{prop:transverse-period}の証明の通りに零に近づく．
+一の分割による貼り合わせは一様に有界な重複度で行える．
+微分の対応する枠の成分からの二乗誤差の積分は，
+各球で $o(M_i)$ となり，全体で $o(M_i/\epsilon_i)$ になる．
+補正した枠 \eqref{eq:modified-frame} を用いる場合にも，
+この範囲で補正項は一様に零に近づくので標準の平行形式を使える．
+
+$\R^{q-1}$ の単位球に台をもつ非負の滑らかな関数 $\chi$ を，
+積分一で原点の近くで正となるように選ぶ．
+$U_i'$ の境界付近で $|F_i|>2$ であり，
+\[
+            \int_{U_i'}\chi(F_i)\,d\mu_i\asymp M_i/\epsilon_i .
+\]
+前者は極限の軸からの距離が $A$ のときの
+$T_j$ の直径の上界，後者の下界は軸上に中心をもつ
+互いに素な小球を使う．
+
+\proofstep{積分の尺度}
+$z_i(\Xi)$ を
+\[
+           \alpha_i=\chi(F_i)\,dF_i^1\wedge\cdots\wedge dF_i^{q-1}
+                                      \wedge\Pi_i^*\Xi
+\]
+の零延長の表す整類とする．
+$\mathbf u'$ の向きになるように実座標を選ぶ．
+元の計量で $|\alpha_i|\le C|\Xi|s_i^{-p}$ であり，
+\eqref{eq:volume-torus} により
+\[
+     \frac{M_i}{\epsilon_i s_i^p}
+        \asymp\frac{R_i' s_i^{q-1-p}}{P_{i,j-1}}=\frac1{N_i'} .
+\]
+従って，部分列上で $p$ 次の平行形式 $\phi_i$ に対して
+\[
+    N_i'\int\langle\alpha_i,\phi_i\rangle\,d\mu_i
+             \longrightarrow c_0\,\phi_0(\mathbf u'\wedge\Xi^\sharp),
+                 \qquad c_0>0 .
+\]
+複素形式には双線型に延長する．
+$p=2$ ならば $\alpha_i^2=0$ であり，Picard 数一により
+$\phi_i=\kappa_i$ に対する左辺は零である．
+$p=3$ ならば \eqref{eq:remove-measure} と補題\ref{lem:harmonic-mass}により
+ノルムの主張が得られる．
+正則三次形式または $\kappa_i^2/2$ の場合の係数は，
+命題\ref{prop:flag-periods}と同じく，積分に
+$\sqrt{V_i}/\sqrt8$ または $d_i^{1/3}/(6D_i^4)$ を掛ければよい．
+後者は整数なので最後の主張も得る．
+\end{proof}

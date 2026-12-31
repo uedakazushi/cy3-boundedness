@@ -1,0 +1,130 @@
+% !TeX root = ../short-classes.tex
+\section{共変微分の小さい一形式の個数}\label{sec:one-spectrum}
+
+以下では，直径一の計量 $h_i$ のもとで一形式の Hodge Laplacian
+$\Delta_1=d^*d+dd^*$ を考える．関数の $\Delta=\operatorname{div}\nabla$ と
+違い，$\Delta_1$ の固有値は非負である．
+実重複度を含め小さい順に
+\[
+                   \sigma_1\le \sigma_2\le\sigma_3\le\cdots
+\]
+とする．$H^1(X,\R)=0$ なので全て正である．
+これは整三次類の極小値 $\lambda_j$ とは異なる．
+Ricci 平坦性から，実一形式とベクトルを同一視して
+\begin{equation}\label{eq:one-rayleigh}
+   \Delta_1=\nabla^*\nabla,\qquad
+   \int(|dB|^2+|d^*B|^2)\,d\mu_i=\int|\nabla B|^2\,d\mu_i
+\end{equation}
+である．以下，$B$ がベクトルの場合も外微分をこの意味で用いる．
+$J$ は平行なので固有空間を保ち，各固有値の実重複度は偶数である．
+
+\begin{theorem}\label{thm:third-eigen}
+複素次元三で $K_X\simeq\OO_X$，$H^1(X,\R)=0$ とする．
+任意の直径一の Ricci 平坦 K\"ahler 計量について，絶対定数 $c>0$ があり
+\[
+                              \sigma_3\ge c
+\]
+となる．Picard 数と第三 Betti 数に条件はない．
+\end{theorem}
+
+\subsection{固有場の評価}
+
+実平行三形式 $\Phi=\operatorname{Re}\Theta,\operatorname{Im}\Theta$ に対し，
+局所正規直交枠 $(e_a)$ を使い
+\begin{equation}\label{eq:cross-operator}
+   \langle C_\Phi B,U\rangle
+               =\sum_a\Phi(e_a,\nabla_{e_a} B,U)
+               =\tfrac12\sum_{a,b}dB(e_a,e_b)\Phi(e_a,e_b,U)
+\end{equation}
+とおく．定義は枠によらない．$\Theta$ は特殊ユニタリ枠で
+$\Theta_0$ となる正規化である．
+\begin{lemma}\label{lem:one-eigen}
+$\Delta_1 B=\sigma B$ ならば
+\[
+     \operatorname{div}(C_\Phi B)=0,\qquad
+     \Delta_1 C_\Phi B=\sigma C_\Phi B .
+\]
+また
+\[
+     \|B\|_\infty\le C_M\|B\|_2,\qquad
+     \|C_\Phi B\|_\infty\le C_M\sqrt\sigma\,\|B\|_2
+                                 \qquad(0\le\sigma\le M)
+\]
+である．ここで $L^2$ には確率測度を使う．
+$\sigma$ が十分小さければ $B,JB$ はともに発散零である．
+\end{lemma}
+\begin{proof}
+発散は $d^2B=0$ の平行三形式との縮約である．
+固有値の主張では $d$ が Hodge Laplacian と可換であることを使う．
+二形式の Weitzenböck 公式で Ricci テンソルの項は零であり，
+残る零次項は曲率作用素の定数倍である．すなわち二形式 $\alpha$ に対し
+正規直交成分で $\sum_{a,b}R_{uvab}\alpha_{ab}$ の定数倍である．
+これは $d^*d+dd^*$ の二つの混合微分を交換し，
+第一 Bianchi 恒等式を使ったものである．
+K\"ahler 曲率は最初の二変数で $(1,1)$ 型であり，
+$\iota_U\Phi$ は $(2,0)+(0,2)$ 型なので，
+\eqref{eq:cross-operator} の縮約でこの項は消える．
+縮約は $\nabla^*\nabla$ と可換だから主張を得る．
+
+$B\ne0$ とし，$v=|B|^2/\|B\|_\infty^2$ とすると
+$0\le v\le1$，$\max v=1$，$\Delta v\ge-2M$ である．
+熱作用素 $P_t$ に対し，
+\[
+              P_t v\ge v-2Mt,\qquad |dP_t v|^2\le1/(2t)
+\]
+となる．後式は $s\mapsto P_s((P_{t-s}v)^2)$ の一階微分が
+$2P_s|dP_{t-s}v|^2$ で，Bochner 公式により二階微分が非負であることによる．
+$t=1/(8+8M)$ とすれば，最大点のまわりの半径 $c_M>0$ の球で
+$P_t v\ge1/2$ となる．直径一での体積比較と積分の保存より
+$\int v\,d\mu_i\ge c_M'>0$ である．
+これを $C_\Phi B$ にも使い，
+\eqref{eq:one-rayleigh} と $|C_\Phi B|\le C|\nabla B|$ で上界を得る．
+最後に $d^*B,d^*(JB)$ は平均零の関数で，
+零でなければ $-\Delta$ の固有値 $\sigma$ をもつ．
+直径一での Poincaré 不等式によりこれは小さい $\sigma$ では不可能である．
+\end{proof}
+
+\subsection{枠の発散が一様に零に近づく場合}
+
+\begin{lemma}\label{lem:almost-divergence}
+定理\ref{thm:flat-frame}で，発散零の仮定を，各固定した有界球で
+$\sup|\operatorname{div} A_{i,a}|\to0$ に替えてもよい．
+\end{lemma}
+\begin{proof}
+補題\ref{lem:flow-limit}の証明で，有界な時刻と始点に対して，
+軌道を含む大きい固定球上で発散を評価すれば，
+流れの体積 Jacobian は $1+o(1)$ である．
+従って \eqref{eq:average-distortion} の評価では移動後の分布を
+$(1+o(1))m_i$ で上から抑えられ，逆の流れでも同じ評価があるから
+グラフの極限の両周辺測度は $m$ である．
+方向微分の弱収束のための変数変換にも $o(1)$ の誤差しかない．
+極限では測度が保存されるので $D_a$ は反対称である．
+補題\ref{lem:recover-frame}の証明は同じである．
+補題\ref{lem:flow-commute}で \eqref{eq:flow-commute} を得る部分積分の
+追加項は，発散に，有界な関数と一様有界な方向微分を掛けて
+有界球上で積分するので零に収束する．
+以後は極限の作用の性質のみを使う．
+\end{proof}
+
+\begin{proof}[定理\ref{thm:third-eigen}の証明]
+反対に $\sigma_3\to0$ となる列をとる．
+直径一での測度付き収束部分列を選ぶ．
+二つの実固有場 $B_i,C_i$ を，$B_i,JB_i,C_i,JC_i$ が
+$L^2$ 正規直交するように選べる．
+これらの場は一様有界，発散零であり，共変微分の二乗積分は零に近づく．
+その内積は微分の二乗積分が零に近づくから，
+Poincaré 不等式により Gram 行列は単位行列に二乗平均で近づく．
+
+\eqref{eq:su-frame} で最初の二つの場に $B_i,C_i$ を使う．
+最後の二つの場の発散は，$\Phi_i=\operatorname{Re}\Theta_i,\operatorname{Im}\Theta_i$
+に対し，それぞれ
+\[
+  \operatorname{div}\big(\Phi_i(B_i,C_i,\,\cdot\,)^\sharp\big)
+       =\langle C_{\Phi_i}B_i,C_i\rangle-\langle C_{\Phi_i}C_i,B_i\rangle
+\]
+となる．補題\ref{lem:one-eigen}で右辺は一様に零に近づく．
+六つの場は \eqref{eq:flat-frame} を満たすから，補題\ref{lem:almost-divergence}により
+極限は平坦トーラスである．コンパクトで直径一なのでその次元は正である．
+ところが補題\ref{lem:limit-one-form}の基本群の全射により，
+$H^1(X_i,\R)=0$ に反する．
+\end{proof}

@@ -1,8 +1,14 @@
 # Calabi–Yau 三次元多様体の有界性
 
-2026-12-31　研究一式 v8.0　[研究方針](research/PLAN.md) から再開する。正本はこのリポジトリの `main`。
+2026-12-31　研究一式 v8.1　[研究方針](research/PLAN.md) から再開する。正本はこのリポジトリの `main`。
 
 複素数体上の滑らかな連結射影三次元多様体で $K_X\simeq\mathcal O_X$、$H^1(\mathcal O_X)=H^2(\mathcal O_X)=0$ を仮定する。主問題は **Picard 数が一のとき、$b_3$ の上界から原始豊富類 $H$ の次数 $H^3$ の上界を導けるか**。一般の場合は未解決である。単連結性を必要とする主張には個別に明記する。
+
+**一形式の固有値と区間への収束。** 直径一での一形式の Hodge Laplacian の固有値を実重複度込みで $\sigma_j$ とする。[定理77.1](papers/sections/one-spectrum.tex) は $\sigma_3$ に絶対的な正の下界を与える。[定理78.1](papers/sections/mirror-spectrum.tex) は Picard 数一で鏡をもつ軌道曲面への収束ならば $\liminf\sigma_1>0$ とする。鏡の上での密度の下界も第三 Betti 数の上界も使わない。
+
+関数の勾配とその $J$ 倍全てに直交する部分の第一固有値を $\tau$ とする。$b_3$ が有界で、剛性的ならそのまま、それ以外なら [定理18.1](papers/sections/all-scales.tex) の $r=1$ の点を選ぶ。直径一で閉区間に収束すれば、[定理81.1](papers/sections/interval-directions.tex) から
+$$\min\{\tau^{-1},\ D^{3/5}\lambda_1,\ D^{6/5}/d\}\to0.$$
+$D$ は体積 $1/6$ での直径、$\lambda_1$ は整三次類の第一極小値である。$\tau$ が有界なら [定理79.1](papers/sections/interval-frame.tex) で五つの縮む方向が得られる。[命題80.1](papers/sections/interval-flag.tex) で先に現れるトーラスの一方向を除いて整類を作ると、第三の方向は区間の接方向の $J$ 倍に限られる。$\tau$ の発散も、この配置での原始次数の発散も排除できていない。
 
 **直径一での軌道体の極限。** $b_3$ は有界、剛性的な場合はそのまま、それ以外は [定理18.1](papers/sections/all-scales.tex) の $r=1$ の点を選ぶ。原始次数が発散すれば、[系76.2](papers/sections/surface-orbifold.tex) により直径一での集積極限がコンパクトな Riemann 軌道体ならば **閉区間か鏡映による境界をもつ実二次元の軌道体** である。直径の発散に Dai–Liu 系1.9を使う。一般の極限が有限群の商で局所的に記述されるかどうか、また上の二つの可能性を排除できるかは未解決である。
 

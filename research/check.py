@@ -941,4 +941,33 @@ V26 = r26*u26*s26*v26
 assert simplify(V26/r26**4-A26**3*B26**2*C26)==0
 assert simplify(V26/(r26*u26)**2-A26*B26**2*C26)==0
 
+# Sections 77-81. Contraction of the two real three-forms, the
+# divergence correction and the three-dimensional subspace test in C^2.
+e27 = [Matrix.eye(6)[:,j] for j in range(6)]
+re27 = {k:v.as_real_imag()[0] for k,v in theta14.items()}
+im27 = {k:v.as_real_imag()[1] for k,v in theta14.items()}
+for x,y in combinations(e27,2):
+    Cr = Matrix([eval24(re27,x,y,z) for z in e27])
+    Ci = Matrix([eval24(im27,x,y,z) for z in e27])
+    assert J16*Cr==Ci
+    for z in e27:
+        assert eval24(theta14,z,y,x)+eval24(theta14,x,y,z)==0
+a27,b27,c27,d27,p27,q27,r27,s27 = symbols(
+                      "a27 b27 c27 d27 p27 q27 r27 s27", real=True)
+v27 = Matrix([0,0,a27,b27,c27,d27])
+w27 = Matrix([0,0,p27,q27,r27,s27])
+R27 = eval24(re27,e27[0],v27,w27)
+I27 = eval24(im27,e27[0],v27,w27)
+K27 = eval24(kap11,v27,w27)
+assert expand(R27**2+I27**2+K27**2-v27.dot(v27)*w27.dot(w27)+v27.dot(w27)**2)==0
+assert expand(eval24(kk22,e27[0],v27,w27,e27[1])-K27)==0
+psi27 = exterior_sum(exterior_product({():a27},contract16(e27[0],re27)),
+                     exterior_product({():b27},contract16(e27[0],im27)))
+assert expand(exterior_product(psi27,psi27)[3,4,5,6]-2*(a27**2+b27**2))==0
+# With V=P_5, each gap h_j/h_{j+1} contributes nonnegatively
+# to (P_q)^5/V^q, strictly positively at j=q.
+for q in (2,3):
+    for j in range(1,5):
+        assert 5*min(j,q)-q*j>0
+
 print("Auxiliary equalities and finite checks passed.")

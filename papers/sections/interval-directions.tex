@@ -1,0 +1,144 @@
+% !TeX root = ../short-classes.tex
+\section{区間への収束で最初の三方向に課される条件}\label{sec:interval-directions}
+
+\begin{theorem}\label{thm:interval-directions}
+Picard 数一，$b_3$ 有界で，直径一の極限が閉区間であるとする．
+さらに $\sup_i\tau_i<\infty$ であり，$b_3=2$ の場合はそのまま，
+それ以外では定理\ref{thm:all-scales}の $r=1$ の点をとる．
+定理\ref{thm:interval-frame}で \eqref{eq:mass-ratio} も成り立つようにし，
+五つの半径を重複度込みで
+\[
+           r_i\ge u_i\ge s_i\ge t_i\ge v_i,\qquad
+           r_i u_i s_i t_i v_i\asymp V_i=\frac1{6D_i^6}
+\]
+と書く．このとき次が成り立つ．
+\begin{enumerate}
+ \item $s_i=o(u_i)$，$t_i=o(s_i)$ である．
+ 最初の二方向の張る平面 $A$ は
+ $L=\langle e_1,Je_1\rangle^\perp$ に含まれ，
+ 第三の方向は $\R Je_1$ である．
+ \item $a,b$ を $A$ の正規直交基底とする．
+ $\Theta_0(e_1,a,b)\ne0$ ならば
+ $\lambda_1(X_i)\le C\sqrt{V_i}/(r_i u_i)$ であり，
+ $\kappa_0(a,b)\ne0$ ならば $d_i\ge cD_i^{12}(r_i u_i s_i)^3$ である．
+ \item 部分列の選択によらず
+ \begin{equation}\label{eq:interval-diameter}
+                 \min\left\{D_i^{3/5}\lambda_1(X_i),
+                                 \frac{D_i^{6/5}}{d_i}\right\}\to0 .
+ \end{equation}
+\end{enumerate}
+\end{theorem}
+
+$\tau_i$ は $\operatorname{div}B=\operatorname{div}(JB)=0$ を課した
+第\ref{sec:interval-frame}節の固有値である．
+上界を課さずに書けば，閉区間への収束で，定理と同じ変形の選択により
+\begin{equation}\label{eq:interval-three-terms}
+        \min\left\{\tau_i^{-1},\ D_i^{3/5}\lambda_1(X_i),
+                                      \ D_i^{6/5}/d_i\right\}\to0
+\end{equation}
+となる．
+
+\begin{proof}
+\proofstep{直ちに使える整類}
+命題\ref{prop:flag-periods}は，
+定理\ref{thm:interval-frame}の枠でも同じ形で成り立つ．
+実際，\eqref{eq:modified-frame} の補正は使う各球で一様に零に近づき，
+\eqref{eq:flag-weight} は \eqref{eq:volume-torus} だけによる．
+$p=q+b=2$ でも，その証明で得た $\alpha_i$ は閉二形式で自乗零である．
+従って Picard 数一では
+\begin{equation}\label{eq:flag-two-zero}
+                    \kappa_0(\mathbf u\wedge\Xi^\sharp)=0
+\end{equation}
+となる．特に最初のトーラスの方向 $E_1$ は $L$ に含まれる．
+
+以下，整三次類 $z_i$ に対し正数 $h_i'\to0$ があり，
+$\|z_i\|\le C h_i'$，$Q(z_i,\Omega_i)/h_i'\to z$ であるとき，
+$z$ をその正規化した周期と呼ぶ．有限個を同時に考え，
+各々の $h_i'$ は異なってもよいが，$\Omega_i$ は全てで同じものを使う．
+正規化した周期は全て同じ実直線上にある．
+実際，二つが実一次独立ならば，二つの整類の周期の面積は
+ノルムの積の正の定数倍以上である．
+交叉数は十分先で零の整数なので $b_3=2$ では矛盾し，
+他の場合は \eqref{eq:area-power} に反する．
+
+$L$ 上で複素二形式
+\[
+                  \Psi(v,w)=\Theta_0(e_1,v,w)
+\]
+を使う．$L$ の任意の実三次元部分空間では，
+$\operatorname{Re}\Psi,\operatorname{Im}\Psi$ の制限は一次独立である．
+実際，この二つの非零実一次結合は $L$ 上の非退化な交代形式で，
+実三次元の等方部分空間はない．
+
+\proofstep{第一，第二の方向}
+$l_1\ge2$ ならば，$E_1$ の双対格子の基底の任意の二元で
+命題\ref{prop:flag-periods}を $q=1$，$p=3$ として使える．
+ノルムは $O(\sqrt{V_i}/r_i^2)=O(\sqrt{r_i})$ 以下で，
+正規化した周期は $\Psi$ の対応する値の正の定数倍である．
+従って $l_1\le2$ である．$l_1=2$ ならば $A=E_1$ としてよい．
+
+$l_1=1$ なら $u_i=o(r_i)$ とし，$E_1=\R a$，$|a|=1$ と書く．
+命題\ref{prop:remove-direction}を第二の段階で
+$q=2$，$w=a$，$p=2$ として使うと $E_2\subset L$ となる．
+また命題\ref{prop:flag-periods}を $q=2$，$p=3$ で，
+命題\ref{prop:remove-direction}を $q=2$，$w=a$，$p=3$ で使う．
+これらはそれぞれ $\Psi(a,E_2)$ と $\Psi(E_2,E_2)$ を与える．
+ここで後者は $E_2$ が一次元なら不要であり，
+各々で格子の基底を使って有限個の値を考える．
+ノルムの上界の係数は
+\[
+      \frac{\sqrt{V_i}}{r_i u_i}\le C\frac{u_i}{\sqrt{r_i}},
+           \qquad
+      \frac{\sqrt{V_i}}{u_i^2}\le C\sqrt{r_i}
+\]
+で，両方とも零に近づく．
+従って $E_1\oplus E_2$ の次元も二以下である．
+よって $l_2=1$ で，$A=E_1\oplus E_2$ となる．
+どちらの場合も $s_i=o(u_i)$ であり，
+$\Psi(a,b)\ne0$ なら $\lambda_1$ の主張が従う．
+
+\proofstep{第三の方向}
+$s_i$ で現れるトーラスの方向を $E$ とする．
+このとき $q=3$，$U=\R e_1\oplus A$ である．
+$A$ の中で一次独立な二つの単位ベクトル $w$ を，
+前の格子の原始ベクトルの方向にとる．
+最初が二次元なら同じ格子の二元を，初めに円周が二つなら
+それぞれの格子の生成元を使う．
+各々について命題\ref{prop:remove-direction}を $p=3$ で用いれば，
+$w'\in A$ を $w$ に直交する単位方向として，
+\[
+                   \Theta_0(e_1,w',E)
+\]
+の値も正規化した周期と同じ実直線に入る．
+実際，$N_i'$ は $u_i s_i$ またはその定数倍以上であり，
+\[
+          \frac{V_i}{(u_i s_i)^2}\le C\frac{r_i t_i v_i}{u_i s_i}
+                                         \le C r_i\to0 .
+\]
+二つの $w'$ は $A$ を張る．従って $E$ のある元の $L$ への射影 $z$ が
+非零ならば，$z\perp A$ であり，
+$\Psi$ の $A+\R z$ 上の全ての値が同じ実直線に入ることになる．
+これは実三次元での一次独立性に反する．
+よって $E=\R Je_1$，$t_i=o(s_i)$ である．
+次の段階で命題\ref{prop:flag-periods}を $q=p=4$ で用いると，
+\[
+              (\kappa_0^2/2)(e_1,a,b,Je_1)=\kappa_0(a,b)
+\]
+であるから $d_i$ の主張も従う．
+
+\proofstep{直径だけを残す}
+$|\Psi(a,b)|^2+\kappa_0(a,b)^2=1$ であり，
+少なくとも一つの評価を使える．
+$r_i u_i$ と $r_i u_i s_i$ は，それぞれ
+$V_i^{2/5}$ と $V_i^{3/5}$ に対して比が無限大に発散する．
+実際，前者は $s_i/u_i\to0$，後者は $t_i/s_i\to0$ で，
+大きい方の幾何平均を小さい方の幾何平均で割った比が発散する．
+これで \eqref{eq:interval-diameter} は任意の部分列のさらに部分列で得られ，
+全体でも従う．最後に \eqref{eq:interval-three-terms} に反する部分列では
+$\tau_i$ が有界なので同じ結論が矛盾を与える．
+\end{proof}
+
+この議論は区間上の開集合がトーラスや冪零多様体の積になることを
+仮定しない．一方，五つの半径の細分だけでは，第三の方向を
+含む閉路を二方向同時に動かすことはできない．
+また $\mathcal K_i$ の固有値の発散を排除できていない．

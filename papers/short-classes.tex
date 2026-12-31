@@ -27,7 +27,7 @@
 \widowpenalty=6000
 \title{Calabi--Yau 三次元多様体の変形と\\短い整三次類をもつ部分の体積}
 \author{}
-\date{2026年12月31日\quad v3.4}
+\date{2026年12月31日\quad v3.5}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -111,6 +111,11 @@ Picard 数一では四次元および五次元のコンパクトな Riemann 軌�
 第三 Betti 数が有界で変形を選んだとき，剛性的な場合も含め，
 直径一での三次元のコンパクトな Riemann 軌道体および
 鏡のない二次元のコンパクトな Riemann 軌道体への収束を排除する．
+直径一の計量の一形式の第三固有値には絶対的な正の下界がある．
+鏡をもつ軌道曲面への収束では第一固有値も零から離れる．
+区間への収束では，関数の勾配とその複素構造による像に直交する部分で
+固有値が有界ならば，区間の内側で五つのトーラス方向を比較して，
+原始次数と整三次類の第一極小値に必要条件を与える．
 \end{abstract}
 
 \section{主定理}
@@ -465,6 +470,29 @@ Ambrosio--Honda \cite[系4.12]{AH} の調和近似で，
 定理\ref{thm:all-scales}の点を選び，剛性的ならそのままとすれば，
 直径一での集積極限がコンパクトな Riemann 軌道体である場合に
 残るのは閉区間と鏡をもつ二次元の軌道体である．
+
+第77節以降では，残った二種類の極限について一形式の固有値を調べる．
+まず Ricci 平坦計量を直径一に直す．一形式の Hodge Laplacian の
+第三固有値が零に近づくと，二つの固有場と複素構造および
+正則三次形式から六つの場が得られる．
+第22節の流れの議論で，極限が平坦トーラスとなり矛盾する．
+鏡をもつ二次元の軌道体への収束では，
+一つの固有場でも，対応する固有値が零に近づけば，
+二つの水平な Killing 場が得られる．
+正則三次形式の縮約など三つの二形式を鏡の近くで試験すると，
+そこから長さ一定の平行な場を作れるので，やはり矛盾する．
+
+区間への収束の場合，関数の勾配とその $J$ 倍に直交する部分に
+有界な固有値があれば，第二の方向にその固有場を使う．
+平行三形式と区間の調和座標との縮約から作る場に
+発散を消す補正を加え，第26節のトーラスを得る．
+第80節では先に現れるトーラスの一つの閉測地線に沿って，
+さらに小さい尺度の小球を運び，正規化した周期を比較する．
+定理\ref{thm:interval-directions}では，変形を選ぶと，
+最初の二方向と第三の方向の尺度は分かれ，第三の方向は区間方向の
+$J$ 倍であることを示す．
+区間の場合に残る固有値と原始次数の条件は
+\eqref{eq:interval-three-terms} である．
 
 \section{余体積の微分}
 $\nabla=D+\theta+\theta^*$ は平坦接続の Hodge 分解で，$D$ は型を保つ計量接続である．
@@ -906,6 +934,11 @@ $H^1(\OO_X)=H^2(\OO_X)=0$ から偏極が延長する．切断は小平消滅に
 \input{sections/flat-cylinder}
 \input{sections/transverse-period}
 \input{sections/surface-orbifold}
+\input{sections/one-spectrum}
+\input{sections/mirror-spectrum}
+\input{sections/interval-frame}
+\input{sections/interval-flag}
+\input{sections/interval-directions}
 \begin{thebibliography}{99}
 \bibitem{AH}
 L.~Ambrosio and S.~Honda,

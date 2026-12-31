@@ -1,0 +1,128 @@
+% !TeX root = ../short-classes.tex
+\section{区間の上で一形式の固有場から作る枠}\label{sec:interval-frame}
+
+直径一での測度付き極限が閉区間 $[0,1]$ となる場合を考える．
+区間の内部には一つしか座標がない．そこで，次の空間を使って，
+定理\ref{thm:torus-flag}のための二つ目の方向を得る．
+\[
+       \mathcal K_i=\{B:\operatorname{div} B=\operatorname{div}(JB)=0\},
+       \qquad
+       \tau_i=\min_{0\ne B\in\mathcal K_i}
+                 \frac{\int|\nabla B|^2\,d\mu_i}{\int|B|^2\,d\mu_i} .
+\]
+ここでは滑らかな実ベクトル場をとる．$\mathcal K_i$ は関数の勾配と
+その $J$ 倍の全てに $L^2$ 直交する部分である．
+$\Delta_1$ の各固有空間への射影で保たれ，
+$\tau_i$ はこの部分での最初の固有値である．
+実際，勾配とその $J$ 倍には関数の固有空間からの直交分解がある．
+また，\eqref{eq:cross-operator} の像は $\mathcal K_i$ に入る．
+$J C_{\operatorname{Re}\Theta}=C_{\operatorname{Im}\Theta}$ は
+$\Theta$ の複素線型性による．台の小さい場にこの作用素を使えば
+零でない像もある．補題\ref{lem:one-eigen}より，$\sigma_1\to0$ なら
+十分先で $\tau_i=\sigma_1$ である．
+
+\begin{theorem}\label{thm:interval-frame}
+区間への収束で $\sup_i\tau_i<\infty$ とする．
+ある空でない開区間 $I\subset(0,1)$ の各点 $y$ で，
+部分列上に定理\ref{thm:torus-flag}の結論を $k=1$ として得る．
+すなわち $U_0=\R e_1$ とし，五つのトーラス方向が，
+次元を重複度として数えて合計五つの半径で現れる．
+さらに $\mu$ に関してほとんど全ての $y\in I$ では
+\eqref{eq:bounded-frame} を満たすようにでき，
+$b_3$ が有界なら \eqref{eq:mass-ratio} も同時に課せる．
+$\tau_i\to0$ ならば $I=(0,1)$ としてよい．
+\end{theorem}
+
+\begin{proof}
+\proofstep{区間と固有場の長さ}
+測度は内部で $\rho\,dt$，$\rho$ は正の局所 Lipschitz 関数で，
+両端には質量がない．前者は命題\ref{prop:interior-forms}の密度の議論，
+後者は端点の接錐が半直線になることと \cite[定理2.3，注意2.5]{BPS} による．
+$\mathcal K_i$ の固有場 $B_i$ を，固有値 $\tau_i$，$\|B_i\|_2=1$ としてとる．
+補題\ref{lem:one-eigen}により $B_i$ は一様有界で
+$\int|\nabla B_i|^2\,d\mu_i\le C$ である．
+
+区間の内側の任意の小区間で，補題\ref{lem:surface-chart}の調和座標
+$f_i\to f$ を一成分で使う．その証明はこの場合にも成り立つ．
+ここで $\rho f'$ は零でない定数で，$f$ は $C^{1,1}$ 級である．
+$|B_i|^2,B_i f_i,(JB_i) f_i$ の各成分は有界で微分の二乗積分が
+内側で有界である．従って補題\ref{lem:horizontal-killing}の最初と同じく
+局所的な二乗平均収束を課せる．各極限には連続な代表がある．
+実際，$\mu_i$ に関する Poincaré 不等式から，
+固定した半径 $a$ の球での極限の平均振動は内側で一様に
+$C a/\sqrt a$ 以下である．ここで球の測度は $a$ と定数倍で比較でき，
+微分の二乗積分には内側全体の上界を使った．
+半径を半減して足せば，平均の極限が連続な代表を与える．
+
+$|B_i|^2$ の極限を $b^2$，$b\ge0$ とする．
+両端の近傍における質量の損失は一様有界性で除けるから
+$\int b^2\,d\mu=1$ である．従ってある空でない開区間 $I$ で $b>0$ となる．
+$\tau_i\to0$ ならば Poincaré 不等式で $b=1$ である．
+また $B_i f_i,(JB_i) f_i$ の極限はともに零である．
+実際，一方の極限を $l$ とし，$\chi$ を座標の像の内側に
+コンパクトな台をもつ試験関数とする．$\chi$ の原始関数を $f_i$ と合成し，
+小区間の両側にそれぞれ異なる定数を許して延長できる．
+これは極限が閉区間で，合成が座標近傍の左右でそれぞれ一定になるからである．
+$B_i,JB_i$ の発散零から
+$\int\chi(f) l\,d\mu=0$ を得る．
+
+\proofstep{選ぶ点での平均}
+内側で $|df_i|^2$ も連続関数 $|f'|^2$ に二乗平均で収束する．
+任意の $y\in I$ で，$y$ に収束する中心を次のようにとる．
+\[
+       \mathcal E_i=|\nabla^2 f_i|^2+|\nabla B_i|^2+
+                \sum_{\Phi_i} |\nabla(C_{\Phi_i} B_i)|^2
+\]
+とおく．和は正則三次形式の実部と虚部についてとる．
+$\mathcal E_i$ の積分は内側で有界である．最後の項には
+補題\ref{lem:one-eigen}と \eqref{eq:one-rayleigh} を用いた．
+まず各 $y$ において，第二の方向を得るためにこの積分の有界性を使う．
+半径 $a\downarrow0$ を選び，$i$ を十分大きくして
+$y$ に対応する半径 $a$ の球で，測度が $a$ と比較でき，
+上の四つの成分の $y$ での値からの二乗平均誤差が零に近づくようにする．
+その中に中心 $x_i$ を選べば，極大不等式により
+\[
+        \sup_{0<t\le a}\mathop{\mathrm{Av}}_{B(x_i,t)}
+                    \mathcal E_i\le C'/a
+\]
+とできる．同時に中心での成分の誤差も零に近づけられる．
+このとき $a_i=a$ を十分ゆっくり零に近づけ，
+$\Delta_1(x_i,a_i)\to0$，
+$\mu_i(B(x_i,a_i))\sim 2a_i\rho(y)$ を課す．
+ここで二変数の $\Delta_1(x_i,a_i)$ は
+第\ref{sec:regular-balls}節の距離の記号である．
+一方，$\mathcal E_i\mu_i$ の局所弱極限をとり，
+その $\mu$ に関する上微分が有限である点では $\int_{B(x_i,3a)}\mathcal E_i\,d\mu_i=O_y(a)$
+とできるので，平均の上界に $C_y$ を使える．
+測度の微分定理によりこの条件は $\mu$ に関してほとんど全ての点で成り立つ．
+$b_3$ が有界ならば $\gamma_i$ も加えて同様に選び，
+この場合 \eqref{eq:mass-ratio} も得る．
+
+\proofstep{発散の補正}
+$f_i$ は $x_i$ で零とし，$|f'(y)|$ で割っておく．
+$B_i$ は $b(y)$ で割る．$\nabla f_i,B_i$ を
+\eqref{eq:su-frame} の最初の二つの方向に使い，
+最後の二つの場はそれぞれ
+\begin{equation}\label{eq:modified-frame}
+            \Phi_i(\nabla f_i,B_i,\,\cdot\,)^\sharp+ f_i C_{\Phi_i} B_i
+\end{equation}
+とする．この場は発散零である．実際，第一項の発散は
+$-\langle\nabla f_i,C_{\Phi_i} B_i\rangle$ である．
+他の四つも発散零であり，全ての場は一様有界である．
+$A_i$ をこれらの場から作ると $|\nabla A_i|^2\le C_y(1+\mathcal E_i)$
+であり，$B(x_i,L a_i)$ 上で補正項は各固定 $L$ に対し $O_{y,L}(a_i)$ である．
+
+中心では $A_i^t A_i\to1$ である．
+命題\ref{prop:bounded-frame}と同じく，半径を半減しながら
+Poincaré 不等式を使うと，中心での値からの二乗平均誤差は，
+各 $t\le a_i/2$ で $O_y(t^2/a_i)$ 以下である．
+従って \eqref{eq:frame-all-scales} と，$a_i^2|\nabla A_i|^2$ の
+全ての同心球での平均が零に近づくことが従う．
+定理\ref{thm:torus-scales}の証明の「小さい尺度の極限」以後を
+一つの実調和関数で使え，$q\ge1$ となる．
+定理\ref{thm:torus-flag}では，$j=0$ のときに
+\eqref{eq:plateau-density} の証明で使う調和関数が一つになる．
+第\ref{sec:frame-transport}節の適用には補正した発散零の枠を使えばよく，
+他に $k$ の下界は必要ない．
+これで所要の半径と体積の式を得る．
+\end{proof}
