@@ -1,0 +1,96 @@
+% !TeX root = ../short-classes.tex
+\section{四次元と五次元での閉形式の積}\label{sec:algebraic-products}
+
+\begin{theorem}\label{thm:bilipschitz-four-five}
+Picard 数一で，第\ref{sec:measured-coordinates}節の $M$ と
+$w\in L^3(M,dV_{g_0})$ があるとする．このとき $k=4,5$ は起こらない．
+\end{theorem}
+
+この定理で，$Y$ の距離が局所的に滑らかな Riemann 計量で与えられる
+開集合の存在は仮定していない．また $w$ に正の下界も仮定しない．
+
+\begin{lemma}\label{lem:density-products}
+\eqref{eq:pointwise-density} で
+\[
+   L=\Lambda_\kappa,\quad S=\Lambda_{\kappa^2/2},\quad
+   A=\Lambda_{\operatorname{Re}\Theta},\quad
+   B=\Lambda_{\operatorname{Im}\Theta}
+\]
+とする．次の等式は選んだ向きで成り立つ．
+\begin{enumerate}
+ \item $k=4$ であれば
+ \begin{equation}\label{eq:four-product}
+     A\wedge B+S L=t^2 j^*\kappa_0,\qquad
+     (A\wedge B+S L)\wedge L=t^3|j^*\kappa_0|_g^2\,dV_g,\qquad
+                        |j^*\kappa_0|_g^2\ge1 .
+ \end{equation}
+ \item $k=5$ であれば
+ \begin{equation}\label{eq:five-product}
+      S\wedge A\wedge A=S\wedge B\wedge B=2t^3 dV_g,\qquad
+                             S\wedge A\wedge B=0 .
+ \end{equation}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+$k=4$ ならば，補題\ref{lem:linear}と同じく正規直交基底を
+$e_1,Je_1,e_2,z Je_2+\sqrt{1-z^2}e_3$ に対応させる．
+双対基底を $a,b,c,d$ として，外積記号を略す．
+この向きで $j^*\kappa_0=ab+zcd$，$S=tz$，$L=t(cd+zab)$ であり，
+$A,B$ は一定の回転を除き $t\sqrt{1-z^2}$ を $b,-a$ に掛けたものとなる．
+よって $A B=t^2(1-z^2)ab$ から \eqref{eq:four-product} を得る．
+
+$k=5$ ならば $e_1,Je_1,e_2,Je_2,e_3$ に対応させ，
+双対基底を $a,b,c,d,e$ とする．
+この向きで $S=te$，$A,B$ は回転を除いて
+$t(ac-bd),t(ad+bc)$ である．これで \eqref{eq:five-product} となる．
+いずれの場合も向きを替えると $S,L,A,B$ と体積形式が符号を変えるので
+そのまま成り立つ．
+\end{proof}
+
+\begin{proof}[定理\ref{thm:bilipschitz-four-five}の証明]
+\proofstep{積の閉性}
+$L,S,A,B$ は $N$ に零延長したものが閉じていて，$L^3$ に入る．
+それらの二つの外積も閉じていて $L^{3/2}$ に入る．
+実際，局所的に平滑化すれば，各形式は強収束し，積も強収束する．
+以下，向きに値をもつ最高次の形式は $M$ 上で積分できる．
+\eqref{eq:four-product}，\eqref{eq:five-product} の右辺の密度
+$t^3dV_g$ は $w^3dV_{g_0}$ と一様な正の定数倍で比較できる．
+特に対応する左辺の積分は厳密に正である．
+ここでは $g$ を可測に選ぶ必要はなく，左辺の可測な密度の
+点ごとの上下界だけを用いる．
+
+\proofstep{四次元}
+$M$ の近傍の任意の滑らかな閉二形式 $\beta$ について，
+$[F_i^*\beta]^3=0$ であるから Picard 数一より $[F_i^*\beta]=0$ である．
+従って \eqref{eq:measured-coordinates} より
+\[
+                           \int_N\beta\wedge L=0 .
+\]
+$\beta=A\wedge B+S L$ も向きの選択によらない閉二形式なので，
+滑らかな閉形式で $L^{3/2}$ 近似してこの式を使える．実際，
+$M$ の近くで接空間を張る有限個のコンパクトな台をもつ滑らかな場の
+流れを合成し，その引き戻しを時間変数の滑らかな近似単位で平均する．
+第\ref{sec:smooth-limit}節と同様に外微分と交換して平滑化し，
+$L^{3/2}$ での収束は，作用素の一様な有界性と滑らかな形式の稠密性による．
+これで \eqref{eq:four-product} の積分に矛盾する．
+
+\proofstep{五次元}
+$\widehat M$ を向き付け二重被覆とし，$\widehat N$ も同様とする．
+$\widehat M$ の各連結成分で第一 Betti 数は零である．
+実際，$\pi_1(X_i)\to\pi_1(N)$ は十分先で全射である．
+$N$ は $M$ に変形収縮し，$M$ の閉路は，その分点を $X_i$ で近似して
+短い最短測地線で結ぶことにより $F_i$ の像の閉路で一様に近似できる．
+$N$ の中で十分近い閉路はホモトピックなのでよい．
+よって連結二重被覆も含む補題\ref{lem:limit-one-form}の証明を使える．
+
+$\widehat N$ で $S$ は閉一形式であり，
+先ほどの平滑化で $L^3$ 近似する．
+近似した滑らかな閉一形式は $\widehat M$ の十分小さい襟を含む近傍で
+完全である．$A\wedge A$ は $\widehat M$ に台をもつ
+$L^{3/2}$ の閉形式だから，この完全形式との積の積分は零である．
+従って
+\[
+                        \int_{\widehat N}S\wedge A\wedge A=0 .
+\]
+これは \eqref{eq:five-product} に矛盾する．
+\end{proof}

@@ -1,0 +1,140 @@
+% !TeX root = ../short-classes.tex
+\section{境界のある極限}\label{sec:boundary}
+
+第\ref{sec:smooth-limit}節において閉多様体を仮定した理由の一つは，
+閉一形式の原始関数の極値を使うことであった．
+実三次元では，境界のある場合にも原始関数の境界値を決めることができる．
+
+\begin{theorem}\label{thm:boundary}
+Picard 数一とする．第\ref{sec:smooth-limit}節の極限 $Y$ が，
+空でない境界のあるコンパクトな滑らかな Riemann 多様体の長さ距離をもつなら，
+実次元は一または二である．
+\end{theorem}
+
+第三 Betti 数の上界と $D_i$ の発散は仮定しない．
+三次元の場合については次の少し一般の形で示す．
+
+\begin{proposition}\label{prop:boundary-three}
+Picard 数一の下で，次の条件を全て満たす測度付き極限は存在しない．
+\begin{enumerate}
+ \item 距離空間 $Y$ は，空でない境界のあるコンパクトな連結滑らかな
+ 三次元多様体 $M$ に双 Lipschitz 同相である．
+ $M$ には補助的な滑らかな Riemann 計量を一つとる．
+ \item この同相写像で同一視したとき，$O=\operatorname{int} M$ は
+ 局所的に滑らかな Riemann 計量 $g$ の距離をもつ．
+ \item $O$ 上の密度 $\rho=d\mu/dV_g$ はある $p>3$ に対し
+ $L^p(O,dV_g)$ に入る．
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\proofstep{境界の測度と近似写像}
+$\mu(\partial M)=0$ である．実際，境界点を拡大したときのどの中心付き
+極限も三次元の半空間と双 Lipschitz 同相である．
+これは補助計量での拡大と同時に極限をとり，同相写像と逆写像の
+一様な Lipschitz 評価を用いればよい．
+半空間の境界点の局所ホモロジーは全て零なので，
+そのような極限はユークリッド空間ではない．
+従って \cite[定理2.3，注意2.5]{BPS} で主張を得る．
+$O$ では $g$ は補助計量と一様に比較でき，命題\ref{prop:interior-forms}を使える．
+
+$M$ に外側の襟を加えた開多様体を $N$ とする．
+$M$ の近傍をユークリッド空間に埋め込んで成分の Lipschitz 延長と
+管状射影を使い，一様 Lipschitz な滑らかな写像 $F_i:X_i\to N$ で，
+$M$ への同一視に一様収束するものをとる．
+$M$ の近傍で定義された任意の滑らかな形式 $\beta$ に対し，
+\eqref{eq:interior-forms} が成り立つ．実際，内側で切断して同式を用いた後，
+切断で生じる積分の誤差を境界に近い部分の測度の定数倍で抑えられる．
+$F_i$ の微分の上界と $\mu(\partial M)=0$ を使っている．
+
+\proofstep{二つの形式の積分}
+$O$ の小さい座標球にコンパクトな台をもつ三形式は，
+$N$ に零延長すると完全である．実際，$N$ は境界をもつ連結な
+$M$ とホモトピー同値なので $H^3(N,\R)=0$ である．
+従って \eqref{eq:interior-forms} で $\phi=\Theta$ として
+$P_\Theta=0$ を得る．
+また $M$ の近傍で定義された滑らかな閉二形式 $\beta$ について，
+十分先で $F_i^*\beta$ は閉じていて二乗が零である．従って Picard 数一により
+実コホモロジーで零である．
+これで \eqref{eq:compact-annihilate} が，$O$ にコンパクトな台をもつという
+条件なしに，これら全ての $\beta$ について成り立つ．
+
+$N$ の向き付け二重被覆を $\widehat N$ とし，
+$M,O$ の逆像をそれぞれ $\widehat M,\widehat O$ とする．
+$\widehat O$ 上の $\lambda_\kappa$ を $\widehat N$ に零延長した一形式を
+$\lambda$ と書く．
+系\ref{cor:interior-primitive}の証明と同じく，二枚の和を用いれば
+$\widehat M$ の近傍で定義された任意の滑らかな閉二形式 $\alpha$ に対し
+\begin{equation}\label{eq:boundary-annihilate}
+         \int_{\widehat O}\alpha\wedge\lambda=0,\qquad
+         |\lambda|_g=\rho>0\quad\text{on }\widehat O
+\end{equation}
+となる．第二式は $P_\Theta=0$ と補題\ref{lem:linear}による．
+
+\proofstep{境界での原始関数の値}
+$\lambda$ は補助計量について $L^p$ に入り，
+\eqref{eq:boundary-annihilate} で完全な二形式を使うと
+$\widehat N$ 全体で分布の意味で閉じている．
+局所的に連続な $W^{1,p}$ 級の原始関数が存在する．
+実際，小さい座標球で畳み込んだ閉一形式の原始関数を平均零にして，
+Poincaré 不等式と $p>3$ に対する Sobolev 埋め込みを使えば，
+$W^{1,p}$ かつ一様に収束する．
+従って道に沿う局所原始関数の値の差の和が定まり，
+端点を固定したホモトピーで不変である．
+
+この和は任意の閉路で零である．さらに，$\widehat N\setminus\widehat M$
+の任意の二点を結ぶ道でも零である．実際，摂動して滑らかな埋め込みとし，
+系\ref{cor:interior-primitive}と同様に，管状近傍で法円板方向に
+積分一の二形式をとる．道の場合は両端の近くで切断するが，
+切断する部分は $\widehat M$ の外にとれるので，
+これはやはり \eqref{eq:boundary-annihilate} に使える．
+この積分は上の和に等しい．これをみるには，管状近傍を道の方向に
+有限分割し，それぞれで局所原始関数を使う．
+ほとんど全ての平行な道で，原始関数の制限は絶対連続であり，
+その微分は一形式のその方向の成分である．これは平滑化と Fubini の定理，
+一次元の Sobolev 空間での基本定理による．
+平行な道では和が共通である．実際，閉路では自由ホモトピーを使い，
+端点がある場合には，端点の移動中は $\lambda=0$ であることを使う．
+円板で平均して主張が従う．
+
+従って各連結成分で $\lambda=df$ と書け，$f$ は連続，
+$\widehat N\setminus\widehat M$ で一つの定数，従って境界全体でもその定数である．
+$\widehat O$ では $f$ は $C^1$ 級であり，
+\eqref{eq:boundary-annihilate} より微分はどこでも非零である．
+ところがこのような関数はコンパクトな $\widehat M$ の内部に
+最大点または最小点をもつので矛盾する．
+\end{proof}
+
+\begin{proof}[定理\ref{thm:boundary}の証明]
+次元が四以上なら境界点での拡大極限が半空間になるので，
+系\ref{cor:half-space}に反する．次元は六以下である．
+実際，直径一での体積比較から，半径 $r<1$ の互いに交わらない球は
+$r^{-6}$ 個以下であり，滑らかな内点の近傍で球を並べればよい．
+
+三次元の場合，命題\ref{prop:boundary-three}の密度の条件を確認する．
+$\rho$ は内部で連続なので，境界の近くでの上界で十分である．
+滑らかな内向き法線の襟をとり，境界からの距離が $a/4$ 未満の内点 $z$ に対し，
+同じ法線上で境界から距離 $a$ の点を $p$ とする．
+$a$ は十分小さい定数である．
+$z$ の近くでは $p$ に向けて中点に移す写像 $C_{p,1/2}$ が
+滑らかであり，Jacobian は一様有界である．
+実際，計量を滑らかに延長した座標近傍内で正規近傍を使え，
+$z$ ごとに近傍を十分小さくすれば，その点から $p$ までの最短測地線は
+全て内部に入る．中点は境界から少なくとも $a/2$ 離れる．
+従って \eqref{eq:radial-mass} を $z$ で縮む小球に適用し，
+\[
+      \rho(z)\le 2^6 |\det d(C_{p,1/2})_z|\,\rho(C_{p,1/2}z)\le C
+\]
+を得る．境界での正の下界は必要ない．
+これで命題\ref{prop:boundary-three}を適用できる．
+\end{proof}
+
+\begin{corollary}\label{cor:all-smooth-boundary}
+$b_3\ge4$ で第1節の族の列をとり，原始次数が発散し，
+全ての変形点の列の測度付き集積極限が本質次元三ならば，
+境界の有無を問わず，その中に滑らかなコンパクト Riemann 多様体はない．
+\end{corollary}
+\begin{proof}
+境界が空なら定理\ref{thm:smooth-limit}と定理\ref{thm:ball-deform}の
+矛盾であり，境界があれば定理\ref{thm:boundary}による．
+\end{proof}

@@ -786,4 +786,27 @@ assert simplify((prod17/s17)*(1/v17)-r17*u17)==0
 assert simplify((r17**2*u17)**2*u17/r17-(r17*u17)**3)==0
 assert simplify(D14**2*(r17*u17)**F(3,2)-d17**F(1,2)/D14**4)==0
 
+# Hodge-star identities on four- and five-planes, Section 43.
+def hodge_star19(n,form):
+    out = {}
+    for k,v in form.items():
+        complement = tuple(j for j in range(1,n+1) if j not in k)
+        out[complement] = (-1)**sum(i>j for i in k for j in complement)*v
+    return out
+z19,t19,b19 = symbols("z19 t19 b19")
+kap19 = {(1,2):1,(3,4):z19}
+L19 = hodge_star19(4,kap19)
+S19 = hodge_star19(4,{(1,2,3,4):z19})
+A19 = hodge_star19(4,{(1,3,4):b19})
+B19 = hodge_star19(4,{(2,3,4):b19})
+beta19 = exterior_sum(exterior_product(A19,B19),exterior_product(S19,L19))
+assert {k:v.subs(b19**2,1-z19**2) for k,v in beta19.items()} == kap19
+assert exterior_product(kap19,L19) == {(1,2,3,4):1+z19**2}
+S19 = hodge_star19(5,{(1,2,3,4):t19})
+A19 = hodge_star19(5,{(1,3,5):t19,(2,4,5):-t19})
+B19 = hodge_star19(5,{(1,4,5):t19,(2,3,5):t19})
+assert not exterior_product(S19,A19,B19)
+for form19 in (A19,B19):
+    assert exterior_product(S19,form19,form19) == {(1,2,3,4,5):2*t19**3}
+
 print("Auxiliary equalities and finite checks passed.")

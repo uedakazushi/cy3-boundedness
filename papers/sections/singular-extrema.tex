@@ -1,0 +1,127 @@
+% !TeX root = ../short-classes.tex
+\section{三次元で極値をとり得る点}\label{sec:singular-extrema}
+
+$M$ が三次元の場合，前々節で得た一形式は可測であり，
+原始関数が最大点をもつだけでは，そこでの一形式の値は決まらない．
+ここでは，一つの点で極値をとったとき，その点の周りで拡大した
+原始関数の分布微分を使う．
+
+\begin{theorem}\label{thm:singular-extrema}
+第\ref{sec:measured-coordinates}節で $k=3$，$w\in L^p(M,dV_{g_0})$，
+$p>3$ とし，Picard 数は一とする．次の少なくとも一つを仮定する．
+\begin{enumerate}
+ \item $\partial M\ne\varnothing$．
+ \item $M$ は向き付け不可能である．
+ \item 任意の固定した $b>0$ について，十分先で
+ \eqref{eq:good-ball} の全ての球の $\nu_3$ は有理係数で零である．
+\end{enumerate}
+このとき $M$ の内部に，$Y$ の距離に関する拡大極限の一つが
+ユークリッド空間でない点が存在する．
+$M$ が境界のない向き付け可能な多様体であれば，そのような点は二点以上ある．
+\end{theorem}
+
+\begin{proof}
+\proofstep{向きに値をもつ零形式}
+$\Lambda_\Theta=0$ を示す．この零形式は零延長も含めて閉じているので，
+第一または第二の仮定があれば従う．
+第三の場合で，$M$ が閉じていて向き付け可能とする．
+$z$ をユークリッド接錐をもつ点 $x$ の座標とし $z(x)=0$ とする．
+\eqref{eq:zoom-forms} の証明の列 $r_j,i(j)$ と $G,G_i,u_i$ を使う．
+ただし各 $r_j$ を先に固定し，$b=r_j/2$ とした第三の仮定が成り立つまで
+$i(j)$ を大きくしておく．
+$x$ の近似点を中心とした半径 $r_j$ の球は十分先で
+\eqref{eq:good-ball} を満たす．
+
+$r_j$ を単位にすると $G_i$ は単位球で $G\circ u_i$ に一様に近く，
+$G$ は原点を固定する双 Lipschitz 同相写像である．
+従って $z$ 座標の原点を使って計算する $F_i$ による
+$M$ の向きの類の引き戻しは，符号を除いてこの球の $\nu_3$ である．
+実際，原点の逆像は単位球内に限られ，球面で原点を避けて
+$G_i$ から $G\circ u_i$ に線型に移れる．
+$G$ は原点での相対整類の生成元を生成元に移し，
+$u_i$ は中心で零にとれて補題\ref{lem:compare-balls}を使える．
+よってこの引き戻しは有理係数で零である．
+\eqref{eq:measured-coordinates} に $M$ の積分一の三形式を使えば，
+定数である $\Lambda_\Theta$ は零になる．
+
+\proofstep{原始関数}
+向き付け二重被覆を前と同様に $\widehat M,\widehat N$ とする．
+命題\ref{prop:measured-coordinates}と Picard 数一の仮定により，
+\eqref{eq:boundary-annihilate} の第一式が
+$\lambda=\Lambda_\kappa$ について成り立つ．
+補助計量で $\lambda\in L^p$ である．
+第\ref{sec:boundary}節と同じ管状近傍の議論により，$\lambda=df$ となる
+連続な $W^{1,p}$ 級関数 $f$ があり，境界があれば各連結成分で
+境界全体で一つの値をとる．
+\eqref{eq:pointwise-density} と $\Lambda_\Theta=0$ および
+補題\ref{lem:linear}より，ほとんど至る所で
+\[
+                    c w\le |df|_{g_0}\le Cw .
+\]
+よって $f$ は各成分で定数ではない．
+
+\proofstep{極値をとる点の周りでの評価}
+$\widehat M$ の内部の極値点をとり，その像を $x$ とする．
+境界がある場合にも，最大点と最小点の少なくとも一方は内部にとれる．
+$x$ の全ての拡大極限がユークリッド空間と仮定する．
+このとき，体積比較によるコンパクト性と
+\eqref{eq:zoom-forms} の証明の測度の一意性から，
+$M_x(r)=\mu(B(x,r))$ とすると
+\[
+             M_x(r/2)/M_x(r)\longrightarrow 2^{-3}.
+\]
+従って，十分小さい $r$ に対し
+\begin{equation}\label{eq:point-growth}
+          M_x(t)\le C(t/r)^{5/2} M_x(r)\qquad(0<t\le r).
+\end{equation}
+以下，$x$ の座標 $z$ を選び，$f$ をその一枚の上の関数として書く．
+向きは固定する．$B_t^z=\{|z|<t\}$ とすると
+\[
+          \int_{B_t^z}|df|_{g_0}\,dV_{g_0}\le C' M_x(t)
+\]
+である．実際，双 Lipschitz 性と測度の倍加性を使えばよい．
+従って $B_t^z$ と $B_{t/2}^z$ での $f$ の座標 Lebesgue 平均の差は
+Poincaré 不等式から $C'' M_x(t)/t^2$ 以下となる．
+\eqref{eq:point-growth} で半径を半減して足し，$f$ の連続性を使うと
+\[
+       \mathop{\mathrm{Av}}_{B_r^z}|f-f(x)|\le C''' M_x(r)/r^2
+\]
+を得る．この左辺の平均からの振動にも同じ Poincaré 不等式を使った．
+
+\proofstep{極値と両立しない極限}
+$r_j\downarrow0$ に対して
+\[
+         f_j(a)=\frac{r_j^2}{M_x(r_j)}
+                       \left(f(z^{-1}(r_j a))-f(x)\right)
+\]
+とする．先の評価と倍加性により，$f_j$ は各固定した球で
+$L^1$ 有界であり，極値点の近くでの符号が保たれる．
+部分列で分布としての極限 $f_\infty$ をとれる．
+\eqref{eq:zoom-forms} の記号で，
+$\Lambda_\Theta=0$ から $j_0^*\Theta_0=0$ である．
+実際，$\R^3$ の双 Lipschitz 同相写像 $G$ によるコンパクトな台をもつ
+三形式の引き戻しの積分は，符号を除いてもとの積分である．
+よって $\eta=*j_0^*\kappa_0$ は長さ一の定数係数一形式となる．
+
+再び \eqref{eq:zoom-forms} から，コンパクトな台をもつ二形式 $\beta$ に対して
+\[
+             \int_{\R^3}\beta\wedge df_\infty
+                        =\pm c_3'\int_{\R^3}G^*\beta\wedge\eta .
+\]
+左辺は分布としての記号であり，符号は座標の向きによる．
+$\eta=d\ell$ と線型関数で書けば，変数変換から
+\[
+                    f_\infty=\pm c_3'\ell\circ G^{-1}+\text{定数}
+\]
+である．ここでは双 Lipschitz 同相写像の Jacobian の符号が
+ほとんど至る所で一定であることを使った．
+実際，微分可能で微分が可逆な点では局所次数がその符号である．
+右辺は正負の両方の値をとる連続関数であり，分布の符号に反する．
+これで内部の極値点の像は所要の点であると分かる．
+$M$ が閉じていて向き付け可能なら，一枚で最大点と最小点の二点をとれる．
+\end{proof}
+
+特に計量が内部で連続な正定値 Riemann 計量の長さ距離であれば，
+内部では全ての拡大極限がユークリッド空間である．
+一方，特異な点で距離錐をはじめとする非ユークリッド的な拡大極限がある場合，
+その点が極値点になる可能性はこの議論では残る．

@@ -1,0 +1,166 @@
+% !TeX root = ../short-classes.tex
+\section{極限の滑らかな開集合と平行形式}\label{sec:interior-forms}
+
+第\ref{sec:smooth-limit}節の $X_i,h_i,\mu_i$ の極限を $Y,\mu$ とし，
+$Y$ の開集合 $O$ が $k$ 次元の滑らかな Riemann 多様体であるとする．
+その距離は局所的に $Y$ の距離と一致する．
+$Y\setminus O$ にはこの節では条件を課さない．
+$\phi_0,\phi_i$ は命題\ref{prop:parallel-limit}と同じ対である．
+
+\begin{proposition}\label{prop:interior-forms}
+$O$ では $\mu=\rho\,dV_O$ であり，$\rho$ は正の局所 Lipschitz 関数である．
+部分列をとると，$O$ において点ごとの線型等長埋め込み
+$j_y:T_y^*O\to\R^6$ があり，$P_\phi=j_y^*\phi_0$ は連続である．
+向き付け二重被覆では
+\[
+                       \lambda_\phi=\rho\,\iota_{P_\phi}dV_O
+\]
+は $p=\deg\phi\le k$ のとき分布の意味で閉じている．
+
+より詳しく，$p$ 形式 $\beta$ は $O$ にコンパクトな台をもつ滑らかな形式とする．
+台の近くで恒等写像に一様収束する一様 Lipschitz な近似写像 $F_i$ に対し
+\begin{equation}\label{eq:interior-forms}
+         \lim_i\frac1{V_i}\int_{X_i}F_i^*\beta\wedge *\phi_i
+                    =\int_O\beta(P_\phi)\,d\mu
+\end{equation}
+が成り立つ．左辺では，$X_i,Y$ を共通空間に入れ，
+台の固定した開近傍で写像を定めておき，境界の近くで消える引き戻しを
+零延長する．このような近似写像は常に作れる．
+\end{proposition}
+
+\begin{proof}
+\proofstep{近似写像によらないこと}
+密度は補題\ref{lem:smooth-density}の局所的な証明による．
+コンパクト集合の近くでの近似写像はその近傍を平坦な空間に滑らかに埋め込み，
+成分ごとに Lipschitz 延長して管状射影をとればよい．
+$X_i$ 上で必要な近似は，微分の一様な上界を保って滑らかにできる．
+
+\eqref{eq:interior-forms} の左辺は，
+近似写像を変更しても $o(1)$ の違いしか生じない．
+実際，一の分割で座標近傍に台をもつ形式に限り，
+被積分関数の最初の因子を
+\[
+                         h_{i,0}\,dh_{i,1}\wedge\cdots\wedge dh_{i,p}
+\]
+の形の有限和にする．$h_{i,0}$ は台を小さくとった係数で，
+残りは座標の引き戻しを必要な領域から延長したものとする．
+係数の変更は一様誤差で抑えられる．残る因子を一つずつ替えるとき，
+$*\phi_i$ の閉性と Stokes の公式で微分を係数に移すと，
+再び一様誤差で抑えられる．この議論は滑らかな近似によって
+Lipschitz 関数にも適用できる．
+従って以下では，計算する座標近傍ごとに適した近似写像を選べばよい．
+
+\proofstep{局所的な極限方程式}
+$O$ の座標を内側で与えるコンパクトな台をもつ滑らかな関数を
+$Y$ 上で零延長して $f$ とする．成分ごとに
+命題\ref{prop:parallel-limit}のように滑らかな近似 $f_i$ と
+\[
+                         u_i-t\Delta_{h_i}u_i=f_i
+\]
+をとる．最大値原理により $u_i$ と微分は $i,t$ によらず一様有界である．
+$t>0$ を固定し，一様収束部分列の極限を $u$ とする．
+$O$ の内部では
+\begin{equation}\label{eq:local-gram}
+      u-t\Delta_\mu u=f,\qquad
+      |du_i|^2\mu_i\rightharpoonup |du|^2\mu .
+\end{equation}
+
+これを示すため，$O$ の中に閉包をもつ小さい凸な座標球 $B$ をとる．
+$w$ を $B$ の境界の近くで $u$ に一致する Lipschitz 関数とする．
+補題\ref{lem:dirichlet-limit}の証明は $B$ の少し大きい球の中で使える．
+特に $w$ は境界の少し外まで $u$ で延長でき，
+一様 Lipschitz な近似 $w_i$ を $B$ の Dirichlet 積分が収束するようにとれる．
+被覆と一の分割はこの閉球についてとればよい．
+$B$ に対応する $X_i$ の領域は，例えば中心を近似した点の同じ半径の球とする．
+球面の極限測度は零である．
+
+幅 $\delta$ の境界近傍で $w=u$ とし，この領域で $w_i$ を
+$u_i$ につなぐ．切断関数の微分の項は $\delta$ を固定して
+$i\to\infty$ とすれば一様に零に近づく．
+その他の項による積分の誤差の上極限は境界近傍の測度の定数倍以下である．
+$u_i$ の最小性で，球内の
+$|u_i-f_i|^2+t|du_i|^2$ の積分の上極限は，
+$\delta\downarrow0$ として
+$\int_B(|w-f|^2+t|dw|^2)\,d\mu$ 以下となる．
+補題\ref{lem:dirichlet-limit}の下極限の評価も局所的である．
+$w=u$ で積分の収束を得て，コンパクトな台をもつ変分で
+極限の方程式を得る．任意のこのような球を使えば
+\eqref{eq:local-gram} が従う．
+
+\proofstep{座標の確保}
+内側のコンパクト集合では $|u-f|\le C t$ である．
+実際，集合内の $y$ を中心とする固定した小さい正規球において，
+$A t+B'd(y,\cdot)^2$ とその負を，上下からの障壁に用いる．
+先に $B'$ を境界での比較が成り立つようにとる．
+$\Delta_\mu d(y,\cdot)^2$ と $\Delta_\mu f$ は一様有界なので，
+$A$ を十分大きくして $1-t\Delta_\mu$ に対する弱最大値原理を使える．
+従って通常の Laplace 作用素について $|\Delta_O u|$ は内側で一様有界である．
+内部 $W^{2,q}$ 評価により，$t\to0$ で $u$ は $f$ に内側で
+$C^1$ 収束し，固定した $t$ では $C^{1,\alpha}$ 級である．
+よって $t$ を十分小さく固定し，$f$ の初めの $k$ 個の成分が
+座標であるところで，さらに近傍を小さくすれば，
+対応する $u$ の成分を座標にできる．
+
+\proofstep{すべての平行形式の同時の極限}
+\eqref{eq:local-gram} は任意の実線型結合に対して成り立つので，
+Gram 行列に \eqref{eq:gram-limit} を使える．
+$t$ は固定したから $\Delta_{h_i}u_i$ とその微分は一様有界である．
+従って命題\ref{prop:parallel-limit}のスカラー成分の強収束と
+連続性の証明を，この近傍の内側で適用できる．
+そこで用いる切断関数は $u$ が座標である範囲で作り，
+少し大きい座標近傍の境界の近くでは零となるようにして零延長する．
+初めの $k$ 成分の逆座標写像と $u_i$ の同じ成分を合成したものが
+近似写像となる．これで同命題の最後の点ごとの議論により，
+同一の $j_y$ と，連続な $P_\phi$ が得られる．
+可算被覆で対角列をとる．初めの近似写像の比較と
+$\mu$ の台が全体であることから，重なりで $P_\phi$ は一致する．
+これで \eqref{eq:interior-forms} を得る．局所的に完全な試験形式を
+使うときには，原始形式も同じ近傍にコンパクトな台をもつものをとる．
+Stokes の公式より $\lambda_\phi$ の閉性が従う．
+\end{proof}
+
+\subsection{三次元の開集合での原始関数}
+
+\begin{corollary}\label{cor:interior-primitive}
+Picard 数を一，$k=3$ とする．
+$O$ の向き付け二重被覆の各連結成分上で，
+複素定数 $s$ と実 $C^1$ 級関数 $f$ があり，
+\begin{equation}\label{eq:interior-primitive}
+           \lambda_\Theta=s,\qquad
+           \lambda_\kappa=df,\qquad |df|^2+|s|^2=\rho^2
+\end{equation}
+となる．さらに $\nu_3$ が定理\ref{thm:ball-class}の球で
+任意の固定した $b>0$ について十分先で有理係数で零なら，$s=0$ である．
+\end{corollary}
+\begin{proof}
+$\lambda_\Theta$ は閉じた零形式だから定数である．
+長さの等式は補題\ref{lem:linear}による．
+$O$ 上のコンパクトな台をもつ滑らかな閉二形式 $\beta$ をとる．
+近似写像での引き戻しの零延長は閉二形式であり，二乗が零である．
+従って Picard 数一より実コホモロジーで零となる．
+命題\ref{prop:interior-forms}により
+\begin{equation}\label{eq:compact-annihilate}
+                           \int_O\beta(P_\kappa)\,d\mu=0 .
+\end{equation}
+向き付け二重被覆上のコンパクトな台をもつ閉二形式をとり，
+二枚の値を足して $\beta$ とすれば，左辺はその形式と
+$\lambda_\kappa$ との外積の被覆上の積分になる．
+よって $\lambda_\kappa$ の閉路での積分は全て零である．
+実際，滑らかな閉路は三次元では摂動で埋め込みにでき，
+その向き付けた法円板束は自明である．
+積表示で円板方向に積分一のコンパクトな台をもつ二形式を用いれば，
+外積の積分は閉路での積分になる．ここでは連続な閉一形式が局所的に
+$C^1$ 級の原始関数をもつことを補題\ref{lem:limit-one-form}と同様に使う．
+これで $f$ を得る．
+
+最後の仮定の下で，$O$ の小さい正規球で
+$\Delta_3<\sigma/2$ となる半径を一つ固定する．
+その座標で原点近くに台をもつ積分一の三形式の引き戻しの零延長は，
+実係数で符号を除いて $\nu_3$ を表す．
+実際，半径で割った正規座標の歪みは，半径を小さくすれば
+補題\ref{lem:compare-balls}を使える範囲に入る．
+$\Delta_3$ については密度の正値性と連続性を使い，
+その後で $i$ を大きくすればよい．
+従って \eqref{eq:interior-forms} の左辺が零であり，右辺は符号を除いて
+$s$ である．
+\end{proof}

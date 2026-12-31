@@ -1,0 +1,157 @@
+% !TeX root = ../short-classes.tex
+\section{双 Lipschitz 座標での平行形式の極限}\label{sec:measured-coordinates}
+
+滑らかな開集合では，第\ref{sec:interior-forms}節により平行形式の各成分の
+連続性まで得られた．次に，極限の計量の微分可能性を仮定せず，
+双 Lipschitz な座標において，ほとんど全ての点での代数的関係を求める．
+そのためには第\ref{sec:interior-forms}節の Stokes の公式による比較と，
+一点を中心とする拡大の極限を組み合わせる．
+
+第\ref{sec:smooth-limit}節の $X_i,h_i,V_i,\mu_i,\phi_i$ を使う．
+極限 $Y$ が，滑らかな補助計量 $g_0$ を備えたコンパクトな連結
+$k$ 次元多様体 $M$ に双 Lipschitz 同相であるとする．境界を許す．
+以下この同相写像で同一視し，
+\[
+                           \mu=w\,dV_{g_0},\qquad w\in L^1(M)
+\]
+と仮定する．$M$ に外側の襟を加えたものを $N$ とし，
+境界が空なら $N=M$ とする．
+第\ref{sec:boundary}節と同様の一様 Lipschitz な滑らかな近似写像
+$F_i:X_i\to N$ を用いる．
+
+\begin{proposition}\label{prop:measured-coordinates}
+部分列で，$p=\deg\phi\le k$ について，$M$ に台をもつ
+$N$ 上の向きに値をもつ $(k-p)$ 形式 $\Lambda_\phi$ があり，
+$|\Lambda_\phi|_{g_0}\le C w$，$d\Lambda_\phi=0$ となる．
+向きに値をもつとは，向き付け二重被覆上で被覆変換により符号を変える
+ことを意味し，閉性は分布の意味である．
+$M$ の近傍の任意の滑らかな $p$ 形式 $\beta$ に対し
+\begin{equation}\label{eq:measured-coordinates}
+       \int_N\beta\wedge\Lambda_\phi
+         =\lim_i\frac{1}{V_i}\int_{X_i}F_i^*\beta\wedge *\phi_i .
+\end{equation}
+さらに，ほとんど全ての $x\in M$ で，$g_0$ と一様に比較可能な
+$T_x M$ 上の内積 $g$ と，線型等長埋め込み $j:(T_xM,g)\to\R^6$ があり，
+同じ $g,j$ で全ての $\phi$ について
+\begin{equation}\label{eq:pointwise-density}
+    \Lambda_\phi(x)=t *_g j^*\phi_0,\qquad
+                  t=w(x)\frac{dV_{g_0}}{dV_g}
+\end{equation}
+が成り立つ．ここで Hodge 星作用素は選んだ向きに関するものである．
+$g$ の連続性も一意性も主張しない．
+\end{proposition}
+
+\subsection{一点での拡大と試験形式}
+
+\begin{proof}
+\proofstep{弱極限と閉性}
+$F_i$ の微分の一様な上界から，\eqref{eq:measured-coordinates} の右辺は
+部分列で，$M$ に台をもち各成分の全変動が $C\mu$ 以下のカレントに収束する．
+従って所要の形式で書ける．完全な試験形式で Stokes の公式を使えば
+零延長も含めて閉性を得る．
+
+\proofstep{座標を固定した拡大}
+内部の座標 $z$ をとり，$z(x)=0$ とする．
+$x$ で，距離を $r_j\downarrow0$ で割り，
+測度を $\mu(B(x,r_j))$ で割るとユークリッド空間と
+その単位球で一となる測度に収束するとする．
+ここで $B(x,r_j)$ は $Y$ での球である．
+このような接錐は $k$ 次元である．実際，座標 $z/r_j$ は部分列で
+極限から $\R^k$ への双 Lipschitz 同相写像 $G$ に収束する．
+像が全体になるのは，$z$ の像が原点の固定した近傍を含み，
+逆写像も一様 Lipschitz であるためである．
+従って次元の不変性を用いればよい．
+この拡大での測度の収束は，距離空間の極限がユークリッド空間なら
+部分列で自動的に成り立つ．実際，体積比較で測度付き極限をとり，
+\cite[定理1.4]{Gigli} の分裂を繰り返せば，測度は体積の定数倍となる．
+
+以下，$\beta$ は $\R^k$ 上の滑らかなコンパクトな台をもつ $p$ 形式である．
+$z/r_j$ で引き戻した形式は座標近傍から零延長する．
+$c_k'=1/\omega_k$ とする．このとき，さらに部分列で
+一つの線型等長埋め込み $j_0:\R^k\to\R^6$ があり，
+\begin{equation}\label{eq:zoom-forms}
+    \lim_j \frac{r_j^p}{\mu(B(x,r_j))}
+                     \int_N (z/r_j)^*\beta\wedge\Lambda_\phi
+          = c_k'\int_{\R^k} G^*\beta\wedge *j_0^*\phi_0 .
+\end{equation}
+右辺の向きは標準のものを用い，左辺では向きに値をもつ形式を積分する．
+この式に $x$ での密度の微分定理はまだ必要ない．
+
+\proofstep{分裂写像を使った計算}
+$j$ を固定してから $i=i(j)$ を十分大きくとり，\eqref{eq:measured-coordinates}
+で左辺を計算する．対角列で，$x$ を近似する中心において
+$h_i'=r_j^{-2}h_i$ と $m_i=\mu_i/\mu(B(x,r_j))$ が測度付きで
+$\R^k,c_k'\mathcal L^k$ に収束し，$G_i=z\circ F_i/r_j$ が
+一様 Lipschitz で局所一様に $G$ に収束するようにできる．
+$z$ を使うのはもとの座標近傍の内側に限る．
+極限をとる試験形式は最初に可算稠密な族に限っておける．
+実際，固定したコンパクトな台ごとに，左辺の絶対値は
+$|\Lambda_\phi|_{g_0}\le C w$ と体積比較から一様ノルムの定数倍以下である．
+
+$h_i'$ での平行形式を $\phi_i'=r_j^{-p}\phi_i$ とすると，
+左辺を計算する積分は
+\begin{equation}\label{eq:zoom-test}
+                \int\langle G_i^*\beta,\phi_i'\rangle_{h_i'}\,dm_i
+\end{equation}
+となる．ここでは実内積を複素双線型に延長する．
+\cite[命題1.4，補題2.8]{BPS} で，半径の発散する球に
+$k$ 成分の分裂写像 $u_i$ をとり，固定した球ごとに
+誤差が零に近づき，極限でユークリッド座標となるようにする．
+各固定半径で，その座標は直交変換を除いて決まる．
+部分列と直交変換により，$G_i$ の極限の定義に使った座標と一致させる．
+$k\le6$ は体積比較による．
+第\ref{sec:torus-scales}節と同じく，平行性と Poincaré 不等式から
+\[
+          \phi_i'(\nabla u_i^{a_1},\ldots,\nabla u_i^{a_p})
+\]
+は部分列上で各固定した球で定数に二乗平均で収束する．
+これらの定数は，同時に $j_0^*\phi_0$ の成分として実現できる．
+実際，Gram 行列とこれら有限個の成分が同時に極限に近い点を選び，
+その点の特殊ユニタリ枠で勾配の極限をとればよい．
+
+$G$ を通常の畳み込みで平滑化して $G^\delta$ とする．
+\eqref{eq:zoom-test} の $G_i$ を $G^\delta\circ u_i$ に替える誤差は
+$O_\beta(\delta)+o_i(1)$ である．実際，両者は大きい固定半径の球内で
+一様 Lipschitz かつその誤差で一様に近い．
+球の境界近くで両者とも $\beta$ の台を避けるようにできる．
+これは $G$ の双 Lipschitz 性による．$G_i$ の使われるもとの座標近傍における
+逆像全体も，対角列を選ぶときに $F_i$ の一様誤差を $o(r_j)$ にしておけば
+その球に入る．従って命題\ref{prop:interior-forms}の証明の最初の
+Stokes の公式を使える．
+置き換えた後の積分は，先ほどの成分の収束により
+\[
+                     c_k'\int_{\R^k}(G^\delta)^*\beta\wedge *j_0^*\phi_0
+\]
+に収束する．$\delta\to0$ として \eqref{eq:zoom-forms} を得る．
+Lipschitz 写像の平滑化の微分が局所的に各有限指数で強収束することを用いた．
+
+\proofstep{ほとんど全ての点での同定}
+$w(x)>0$ で，座標表示した測度の密度と $\Lambda_\phi$ の成分の
+Lebesgue 点であり，ユークリッド接錐をもつ点を考える．
+\cite[定理2.3，注意2.5]{BPS} により $w>0$ のほとんど全ての点でよい．
+$w_z$ を $z$ 座標での Lebesgue 測度に関する密度とする．
+座標での球の両側の比較から，部分列で
+$A=\lim_j\mu(B(x,r_j))/r_j^k\in(0,\infty)$ とできる．
+測度の収束と \eqref{eq:zoom-forms} により
+\[
+ \begin{split}
+      G_*(c_k'\mathcal L^k)&=A^{-1} w_z(0)\mathcal L^k,\\
+      \int_{\R^k}\beta\wedge\Lambda_\phi(x)
+           &=A c_k'\int_{\R^k}G^*\beta\wedge *j_0^*\phi_0 .
+ \end{split}
+\]
+左辺では決めた座標での一定係数の形式を使っている．
+従って $G$ が微分可能なほとんど全ての $a\in\R^k$ において，
+$B=dG_a$ とおくと，任意の $p$ 次交代形式 $\beta_0$ について
+\[
+       \beta_0\wedge\Lambda_\phi(x)
+          =w_z(0)\langle B^*\beta_0,j_0^*\phi_0\rangle\,dz .
+\]
+これは $\beta$ を $\beta_0$ と試験関数の積にとり，
+$G$ が一対一であることを用いたものである．
+同じ一点 $a$ で全ての式を満たせる．
+$B$ を等長にするように $g$ をとり，$j=j_0 B^{-1}$ とすれば
+\eqref{eq:pointwise-density} が従う．
+$w=0$ の部分ではほとんど至る所で全ての $\Lambda_\phi$ が零なので，
+任意の等長埋め込みを使える．
+\end{proof}

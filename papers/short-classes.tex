@@ -27,7 +27,7 @@
 \widowpenalty=6000
 \title{Calabi--Yau 三次元多様体の変形と\\短い整三次類をもつ部分の体積}
 \author{}
-\date{2026年12月31日\quad v2.7}
+\date{2026年12月31日\quad v2.8}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -62,6 +62,11 @@ $\epsilon^{1/18}$ と次元および第三 Betti 数で決まる係数を掛け�
 一方，極限が滑らかな閉三次元多様体ならば，この類の周期を
 極限確率測度の密度の最小値を使って評価し，非零となることを示す．
 また滑らかな閉四次元・五次元多様体への収束は起こらない．
+三次元ユークリッド空間が距離を保って入る拡大極限は平坦な商になることを示す．
+空でない境界をもつ滑らかなコンパクト多様体が極限なら，
+実次元は一または二に限られる．
+また四次元と五次元では，極限がコンパクト多様体に双 Lipschitz 同相で
+測度の密度がその座標で $L^3$ に入る場合も排除する．
 さらに，第三 Betti 数が有界なら，本質次元が二から五の特異な極限でも，ほとんど全ての点の近くで
 中心を選び，さらに小さい尺度での極限がユークリッド空間と平坦トーラスの積になることを示す．
 本質次元二では調和三形式の二乗の積分を使い，
@@ -312,6 +317,21 @@ Euler 類が零ならば，曲率の原始関数を二乗平均で抑えて
 その結果，定理\ref{thm:anisotropic-degree}で，二つの大きい方向の
 尺度の比と，原始次数が直径の八乗より遅く増大する場合に残る
 Euler 類の成分とを求める．
+
+第39節では，Gigli の分裂定理 \cite[定理1.4]{Gigli} と
+第22節を使って，三次元ユークリッド空間から距離を保つ写像がある場合に，
+拡大極限全体の平坦性を得る．特に四次元以上の半空間を一様に排除する．
+第40節では，第21節の平行形式の制限を，極限の滑らかな開集合だけで定める．
+第41節では，境界のある滑らかな三次元多様体への収束を排除する．
+境界成分が複数あっても，その間を結ぶ道の近くに台をもつ閉二形式を使い，
+向き付け二重被覆上の原始関数が境界でとる値を比較する．
+
+第42節から第44節では，極限の計量に滑らかさを仮定せず，
+コンパクト多様体への双 Lipschitz 同相写像を用いる．
+閉形式の積の恒等式から，密度の三乗が可積分なら
+実次元四と五を排除できる．実次元三では，定理\ref{thm:singular-extrema}の
+条件の下で原始関数の極値点を拡大すると，ユークリッド空間以外の
+拡大極限が必要になる．
 
 \section{余体積の微分}
 $\nabla=D+\theta+\theta^*$ は平坦接続の Hodge 分解で，$D$ は型を保つ計量接続である．
@@ -715,6 +735,12 @@ $H^1(\OO_X)=H^2(\OO_X)=0$ から偏極が延長する．切断は小平消滅に
 \input{sections/final-circle}
 \input{sections/circle-euler}
 \input{sections/circle-powers}
+\input{sections/three-lines}
+\input{sections/interior-forms}
+\input{sections/boundary}
+\input{sections/measured-coordinates}
+\input{sections/algebraic-products}
+\input{sections/singular-extrema}
 \begin{thebibliography}{99}
 \bibitem{BC}
 Y.~Brunebarbe and B.~Cadorel,
@@ -749,6 +775,9 @@ J.~Dai and G.~Liu,
 \bibitem{Dem}
 J.-P.~Demailly, \emph{Analytic Methods in Algebraic Geometry},
 \href{https://www-fourier.univ-grenoble-alpes.fr/~demailly/manuscripts/analmeth_book.pdf}{著者公開版}.
+\bibitem{Gigli}
+N.~Gigli, \emph{The splitting theorem in non-smooth context},
+\arx{1302.5555v2}.
 \bibitem{GR}
 N.~Gigli and C.~Rigoni,
 \emph{Recognizing the flat torus among $\mathrm{RCD}^*(0,N)$ spaces via the study of the first cohomology group},
