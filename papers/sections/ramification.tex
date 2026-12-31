@@ -1,0 +1,201 @@
+% !TeX root = ../short-classes.tex
+\subsection{境界での零点の位数と分岐}\label{sec:ramification}
+
+次に，対数 Kodaira--Spencer 写像の行列式が境界で消える場合も含めて評価する．
+ここでは有限被覆をとる\emph{前}の $S$ と，その滑らかな射影コンパクト化 $Y$ を使い，
+$D=Y\setminus S=\sum D_j$ を単純正規交叉因子とする．
+$S$ 上では Kodaira--Spencer 写像が同型とする．
+
+$m$ を全ての $D_j$ の局所モノドロミーの固有値の位数の公倍数とする．
+例えば円分多項式の次数から Euler の関数 $\varphi$ を使って
+$m=\operatorname{lcm}\{a\ge1:\varphi(a)\le2g\}$ とできる．
+局所的に各境界座標を $z_i=w_i^m$ としてユニポテント化した上で，
+\eqref{eq:logks} の行列式が $D_j$ の逆像の一般点で消える位数を $e_j$ とする．
+$\alpha_j=e_j/m$ は $m$ によらない．実際，さらに冪根をとると，
+対数微分の枠の変換は可逆であり，ユニポテントな標準延長はそのまま引き戻される．
+
+\begin{theorem}\label{thm:ramification}
+$Y$ 上に，$S$ 上で $(F^3)^{\otimes m}$ に一致する nef かつ big な線束 $A$ があり，
+$V=A^n/m^n$ である．さらに
+\begin{align}
+ R(S)&=n(n+3)+nm\,\frac{\bigl(-K_Y+\sum_j(\alpha_j-1)D_j\bigr)A^{n-1}}{A^n}
+              \label{eq:ratio-ram}\\
+ &\le n(n+3)+nm(n+1)+nm\sum_j(\alpha_j-1)_+
+                       \frac{D_j A^{n-1}}{A^n} .\nonumber
+\end{align}
+特に $D_j A^{n-1}>0$ の各境界成分で $e_j\le m$ ならば，
+$R(S)$ は第三 Betti 数だけで抑えられる．全てのモノドロミーがユニポテントで
+$e_j\le1$ なら $R(S)\le 2n(n+2)$ である．
+\end{theorem}
+\begin{proof}
+\proofstep{行列式の降下}
+局所的な冪根被覆の上で，命題\ref{prop:ratio}の $L,G$ に対応する線束を $L',G'$ と書く．
+被覆変換群はユニポテントな標準延長と Hodge 部分束に作用する．
+各点の安定化群の各元の位数は $m$ を割るので，$mL',mG'$ のファイバーに自明に作用する．
+従ってこれらは下の座標近傍に降りる．実際，中心で零でない局所枠を平均すれば
+縮小した多重円板で不変な枠を得る．被覆の中心では全ての境界座標が零である．
+
+降下した枠の Hodge ノルムと逆ノルムは開集合上で対数の冪で抑えられる．
+これは命題\ref{prop:ratio}の証明の評価を被覆上で使えばよい．
+異なる座標近傍の間の枠の変換とその逆も対数の冪で抑えられ，
+従って境界を越えて正則に延びる．このようにして $mL',mG'$ から
+$Y$ 上の線束 $A,B$ を得る．命題\ref{prop:ratio}と同じ部分積分より
+\[
+                     A^n=m^n V,\qquad BA^{n-1}=m^n V R(S)/n .
+\]
+対数標準束はこの被覆で対数標準束に引き戻される．
+ゆえに対数 Kodaira--Spencer 写像の行列式の $m$ 乗は
+$B-(n+3)A+m(K_Y+D)$ の切断に降りる．$D_j$ の係数は
+$m e_j/m=e_j$ である．これで \eqref{eq:ratio-ram} を得る．
+
+\proofstep{正値性と随伴束}
+$A$ の Hodge 計量は $Y$ 上で半正の曲率カレントをもつ特異計量に延びる．
+実際，局所重みに任意の $\epsilon>0$ について $\epsilon\sum_i\log|z_i|$ を加えると，
+対数の冪によるノルムの評価から局所的に上に有界となり，多重劣調和関数として延長できる．
+$\epsilon\downarrow0$ での局所 $L^1$ 収束から従う．同じ評価から全ての正整数冪の
+乗数イデアルが自明である．非常に豊富な線束 $P$ をとれば，
+Nadel の消滅定理 \cite[定理5.11]{Dem} により
+\[
+        H^i(Y,K_Y+lP+sA)=0\qquad (i>0,\ l\ge1,\ s\ge0).
+\]
+従って Castelnuovo--Mumford 正則性により $K_Y+(n+1)P+sA$ は大域生成される．
+$s\to\infty$ として $A$ は nef であり，$A^n>0$ だから big である．
+
+Kawamata--Viehweg の消滅定理 \cite[(6.26)]{Dem} により
+$s\ge1$ で $h^0(Y,K_Y+sA)=\chi(Y,K_Y+sA)$ である．右辺は Riemann--Roch により
+次数 $n$ の非零多項式なので，$1\le s\le n+1$ のいずれかで切断がある．従って
+\[
+                         -K_Y A^{n-1}\le(n+1) A^n
+\]
+となる．これと $D_j A^{n-1}\ge0$ を使えば結論を得る．
+\end{proof}
+
+\proofstep{位数の局所判定}
+一成分の一般点で被覆上の座標を $(w,y_2,\ldots,y_n)$ とし，ユニポテントな
+Deligne 枠で平坦接続を $d+N\,dw/w$ と書く．$N$ は冪零である．
+$L'$ の正則枠を $v=v_0(y)+w v_1(y)+\cdots$ と書けば，$e_j$ は
+\begin{equation}\label{eq:det-test}
+ v\wedge(w\partial_w+N)v\wedge\partial_{y_2}v\wedge\cdots\wedge\partial_{y_n}v
+\end{equation}
+の消える位数である．実際，最初の $v$ があるので残りの因子は $L'$ を法としてよく，
+$\bar F^2$ は部分束である．
+特に $v_0,\partial_{y_2}v_0,\ldots,\partial_{y_n}v_0$ が一般点で独立であり，
+その張る空間を $W$ とすると次が成り立つ．
+\begin{itemize}
+ \item $Nv_0\notin W$ ならば $e_j=0$．
+ \item $Nv_0=0$ が成分上で恒等的に成り立ち，$v_1\notin W$ ならば $e_j=1$．
+ 実際，$(1+N)v_1\notin W$ である．特に $Nv_1\ne0$ で十分である．
+\end{itemize}
+この判定では，開集合上での局所 Torelli だけから境界での条件を推論できない．
+例えば局所パラメータを $w=t^b$ に取り替えれば消える位数は $b$ 倍になる．
+定理\ref{thm:ramification}で重要なのは，余分な分岐の寄与を抑えた基底を選べるかどうかである．
+
+\subsection{上界に寄与する境界成分}
+\begin{proposition}\label{prop:rank-one-monodromy}
+$D_j A^{n-1}>0$ と仮定する．上の局所被覆で，次のいずれかが成り立つ．
+\begin{enumerate}
+ \item $Nv_0\ne0$ であり，$e_j=0$．
+ \item $N=0$．このとき $e_j$ は延長した最上段の周期写像 $[v]$ の
+ 通常の微分の最大小行列式の共通の消滅位数に一を加えたものである．
+ \item $Nv_0=0$，$\rk N=1$，$N^2=0$．
+ $\delta$ を $\operatorname{im}N$ を張る非零の平坦な実ベクトルとすれば
+ \[
+                     e_j=\operatorname{ord}_{w=0} Q(v,\delta).
+ \]
+\end{enumerate}
+特に定理\ref{thm:ramification}の最後の和には第二，第三の場合だけが寄与しうる．
+\end{proposition}
+
+\begin{proof}
+\proofstep{境界上の最上段の変動}
+まず大域的に境界モノドロミーをユニポテントとしてよいことを説明する．
+第5節の初めの有限被覆をとり，そのコンパクト化を解消して $Y$ への射を得る．
+$D_j$ を支配する成分を一つ選ぶ．$A$ の引き戻しはこの空間上の標準延長の最上段の
+$m$ 乗に等しい．実際，両者の局所枠の間の変換とその逆は対数の冪で抑えられる．
+選んだ成分との交点数は射影公式により正である．その一般点では法方向で冪根をとる被覆であり，
+局所被覆との共通細分で比較できる．以下で示す接方向の独立性と $N$ の階数は，
+さらに分岐被覆をとっても変わらない．消滅位数の計算は元の局所被覆上で行う．
+
+ユニポテント化後の成分を $D'$，他成分を除いた部分を $D'^\circ$ とする．
+$W_\bullet$ を中心三のモノドロミー重みフィルトレーションとする．
+極限混合 Hodge 構造の定理 \cite[定理6.16]{Schmid}，\cite[第38--39項]{SS} により，
+各 $\operatorname{Gr}^W_i$ には重さ $i$ の偏極可能な純 Hodge 構造が入り，
+$N$ は定数因子を除いて型 $(-1,-1)$ をもつ．
+$D'^\circ$ 上でこれらは偏極変動をなす．実際，法座標を単元倍したときの
+$\exp(cN)$ は重みの段階商に自明に作用する．
+$F^p\cap W_i$ の階数は一定である．各階数は上半連続であり，
+$p=1,2,3$ にわたる和は Hodge 対称性から
+$\sum_{a\le i} a\dim\operatorname{Gr}^W_a/2$ に等しいためである．
+接方向の Griffiths 横断性は延長した対数接続から従い，偏極には原始分解を使える．
+
+$F^3$ は階数一であり，極限でただ一つの $\operatorname{Gr}^W_{3+l}$ に射影される
+（$0\le l\le3$）．その像は型 $(3,l)$ である．
+この段階商の変動の最上段を $D'$ に標準延長した線束を $L_0$ とする．
+他の境界の周りのモノドロミーもユニポテントである．
+全体の最上段の標準延長 $L'$ から自然な非零の射
+\[
+                           L'|_{D'}\longrightarrow L_0
+\]
+がある．実際，交叉点でも対数モノドロミーは可換なので，
+$D'$ に対応する $W_\bullet$ は同時 Deligne 枠で定数の部分空間で与えられる．
+$L'|_{D'}$ の像は $W_{3+l}$ に入り，その段階商への射影は他成分を越えて正則である．
+稠密開集合上で $L_0$ に入るので，延長した部分束にも入る．
+境界の交叉点でこの射が同型であることは必要ない．
+
+従って $L_0$ は big である．なぜなら $L'|_{D'}$ は nef で最上交点数が正であるからである．
+$L_0$ 自身も最上段であるから定理\ref{thm:ramification}の証明と同じく nef で，
+その最上交点数は $D'^\circ$ 上の曲率形式の最上冪の積分である．
+ここで使った曲率上界と対数の冪による計量評価は任意の重さの偏極変動に同じ証明で適用できる．
+よって $D'^\circ$ 上でこの最上段の微分は一般点で単射である．
+$\dim D'=0$ ではこの結論は自明である．すなわち
+\begin{equation}\label{eq:tangential}
+                 v_0,\ \partial_{y_2}v_0,\ldots,\partial_{y_n}v_0
+      \quad\text{の $\operatorname{Gr}^W_{3+l}$ への像は一次独立である．}
+\end{equation}
+
+\proofstep{残る次元}
+$Nv_0\ne0$ ならば $Nv_0\in W_{1+l}$ であるから \eqref{eq:tangential} と
+\eqref{eq:det-test} より $e_j=0$ となる．
+$Nv_0=0$ ならば $l=0$ である．実際，$l>0$ では $N^l$ が
+$\operatorname{Gr}^W_{3+l}$ から $\operatorname{Gr}^W_{3-l}$ への同型となる．
+$N=0$ のときは \eqref{eq:det-test} から $w$ を括り出せば第二の主張を得る．
+
+そこで $Nv_0=0$，$N\ne0$ とする．$\operatorname{Gr}^W_3$ 上の $F^2$ は
+\eqref{eq:tangential} から次元 $n$ 以上である．Hodge 対称性でこの段階商は
+次元 $2n$ 以上となる．全体は次元 $2n+2$ であり，中心三の重みの対称性により，
+残りは $\operatorname{Gr}^W_4$ と $\operatorname{Gr}^W_2$ が各一次元に限る．
+実際，より長い Jordan ブロックは重み四または五以上の最上段をもつ．
+長さ三なら重み五と一の一次元の実の純 Hodge 構造を要し，奇数重さなので不可能である．
+長さ四以上なら重み三の外で二次元を超える．従って $\rk N=1$，$N^2=0$ である．
+
+\proofstep{一つの周期}
+$N$ は交叉形式に関して歪対称なので $Nv=f\delta$ と書けば，
+$f$ は $Q(v,\delta)$ の非零定数倍である．$f$ が恒等的に零ならば
+\eqref{eq:det-test} の全因子は $\ker N=\delta^{\perp_Q}$ に入る．
+開集合でこれらは $F^2$ を張るので，$F^2$ が Lagrange 部分空間であることから
+実ベクトル $\delta$ を含むことになり，$F^2\cap\overline{F^2}=0$ に反する．
+従って $b=\operatorname{ord}_{w=0}f$ は有限で正である．
+
+重み四の商は型 $(2,2)$ であり，$F^2$ の延長の中に $Nu|_{w=0}\ne0$ の局所切断 $u$ がある．
+\eqref{eq:tangential} により $v,\partial_{y_i}v,u$ は一般点近くで延長の枠をなす．
+\[
+        (w\partial_w+N)v=a v+\sum_{i=2}^n b_i\partial_{y_i}v+c u
+\]
+と書けば全係数は $w=0$ で消え，$e_j=\operatorname{ord}_{w=0}c$ である．
+両辺に $N$ を作用させると，左辺は $(w\partial_w f)\delta$ で位数 $b$，
+右辺の $cu$ 以外の項の像は位数 $b+1$ 以上である．従って $e_j=b$ を得る．
+\end{proof}
+
+\proofstep{通常二重点での十分条件}
+第三の場合の $\delta$ が通常二重点の消滅球の Poincaré 双対に比例し，局所方程式が
+$\sum_{i=1}^4 z_i^2=w^a$ であり，枠 $v$ の表す三次形式がこの近傍で
+\[
+          \operatorname{Res}\frac{u(z,w)\,dz_1\wedge\cdots\wedge dz_4}
+                                      {\sum z_i^2-w^a},
+                    \qquad u(0,0)\ne0
+\]
+と書けるとする．このとき $e_j=a$ である．実際，正の実数 $w$ に対し実の消滅球で
+$z=w^{a/2}x$ とおけば，周期は $w^a$ と，極限が $u(0,0)$ の非零定数倍である積分の積となる．
+単位実球面では留数は向きの符号を除き体積形式の半分である．
+$\delta$ は $N$ で消えるのでこの周期には Deligne 枠に移したときの対数項はない．
+これは局所方程式と枠の表示を仮定した判定であり，すべての境界の分類を仮定しない．

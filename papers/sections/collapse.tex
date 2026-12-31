@@ -1,0 +1,207 @@
+% !TeX root = ../short-classes.tex
+\section{局所的なトーラス崩壊と整三次類}\label{sec:torus}
+
+ここでは一つの多様体上の第一極小値を上から評価する．
+$X$ は第6節と同じく Picard 数一とし，$b_3=2$ も許す．
+$g_X$ を $x$ に属する Ricci 平坦計量，$\kappa_X$ をその Kähler 形式とする．
+$r>0$ は任意で，$h=r^{-2}g_X$ とする．
+$1\le m\le3$，$k=6-m$，
+$0<\ell_1\le\cdots\le\ell_k=\ell$ とし，開埋め込み
+\begin{equation}\label{eq:chart}
+  U=B^m(1)\times(\R/\Z)^k\hookrightarrow X,\qquad
+  C^{-1}h_0\le h|_U\le C h_0,\qquad
+  h_0=\sum_i dx_i^2+\sum_j\ell_j^2 d\theta_j^2
+\end{equation}
+を仮定する．$x_i$ は単位球の座標である．比較は二次形式としてのもので，
+座標での計量の微分には仮定を置かない．$F$ はトーラスファイバーとする．
+$\lambda_1=\lambda,\lambda_2$ は $H^3$ の自由整格子の第一，第二逐次極小値である．
+
+\begin{theorem}\label{thm:torus}
+$C$ だけで決まる $a>0$ と $A<\infty$ があり，$\ell<a$ ならば次が成り立つ．
+\begin{enumerate}
+ \item $m=1$ は起こらない．
+ \item $m=2$ ならば $b_3\ge4$ であり，独立な等方的整三次類二つがとれる．特に
+ \[
+      \lambda_1^2\le A\ell_3\ell_4,\qquad
+      \lambda_1\lambda_2\le A\ell_3\ell_4,\qquad
+      \lambda_2^2\le A\,\ell_2\ell_3\ell_4/\ell_1 .
+ \]
+ \item $m=3$ ならば次の少なくとも一方が成り立つ．
+ \[
+      \lambda_1^2\le A\ell_1\ell_2\ell_3,\qquad
+      [\kappa_X|_F]\ne0\ \text{かつ}\ d^{1/3}r^2\ell_2\ell_3\ge a .
+ \]
+ とくに $H^2(X,\R)\to H^2(F,\R)$ が零ならば第一の評価が成り立つ．
+\end{enumerate}
+\end{theorem}
+$m=2$ では三次形式の周期の独立性を仮定しない．
+$\ell\to0$ のとき，二本のノルムの積が零に収束しても，上の評価からは第二極小値の零への収束が直ちに従わない
+という点に注意する．ここから直径の発散に伴う \eqref{eq:chart} の存在は主張しない．
+
+\subsection{平行形式のファイバー上の周期}
+$P=\prod_j\ell_j$ とおく．体積は $h$ で測る．閉形式 $\phi$ に対して，
+積表示の平行移動で $F$ 上のコホモロジー類を表す定係数形式を $[\phi]_F$ と書き，
+その長さ $|[\phi]_F|_0$ を $h_0$ の垂直成分で測る．
+すなわち成分は，各座標部分トーラスでの周期を対応する $\ell_j$ の積で割ったものである．
+これらの周期は底の点によらない．
+
+\begin{lemma}\label{lem:parallel}
+$X$ 上の $h$ に関する平行形式 $\phi_1,\ldots,\phi_q$ の各ノルムが $M$ 以下であり，
+各点で全ての実 $k$ 次元部分空間 $V\subset T X$ について
+\[
+                        \sum_s|\phi_s|_V^2\ge1
+\]
+が成り立つとする．左辺は $V$ に制限した形式の二乗ノルムの和を表す．
+このとき $C,q,M$ だけで決まる $c>0$ に対して
+\[
+              \ell+\sum_s |[\phi_s]_F|_0^2\ge c .
+\]
+\end{lemma}
+\begin{proof}
+以下の定数は $C,q,M$ だけに依存する．
+
+\proofstep{底の関数の平滑化}
+$B^m(3/4)$ 上で $x_i$ に等しく，$B^m(1)$ 内にコンパクトな台をもつ滑らかな関数を
+$U$ 上に引き戻し，零延長して $u_i$ とする．
+$\|du_i\|_\infty=O(1)$，$\int_X |du_i|^2=O(P)$ である．
+熱方程式 $\partial_t f=\Delta_h f$ で $u_i$ を固定した小時間 $t$ だけ平滑化して $f_i$ を得る．
+$\Delta_h$ は非正の符号とする．すると
+\begin{equation}\label{eq:heat}
+ \|df_i\|_\infty=O(1),\qquad \|f_i-u_i\|_\infty=O(\sqrt t),\qquad
+ \int_X|\nabla df_i|^2=O(P/t).
+\end{equation}
+実際，Bochner 公式より
+$(\partial_s-\Delta_h)|df|^2=-2|\nabla df|^2$ である．
+$|\Delta_h f|^2\le6|\nabla df|^2$ より
+$|df|^2+(s/3)|\Delta_h f|^2$ に最大値原理を適用し，時間積分すれば最初の二式を得る．
+また $\int|\nabla df|^2=\int|\Delta_h f|^2$ は時間について非増加であり，
+$[0,t]$ での積分は初期 Dirichlet 積分の半分以下である．
+
+$\xi=df_1\wedge\cdots\wedge df_m$ とおく．$0\le\chi\le1$ は底の
+$B^m(1/2)$ 内に台を持ち恒等的に零でない固定の滑らかな関数とする．
+$\tau=\bigwedge_j\ell_j d\theta_j$ として，積の向きで
+\[
+         \int_U\chi\,\xi\wedge\tau=P\int_{B^m}\chi\,dx+O(\sqrt t\, P).
+\]
+実際，各 $df_i$ を順に $dx_i$ で置き換え，差を $\chi$ に部分積分して
+\eqref{eq:heat} を使えばよい．従って $t>0$ を十分小さく固定すると
+\begin{equation}\label{eq:lower}
+                    \int_U\chi\,|\xi|^2\,dV_h\ge c_1 P
+\end{equation}
+となる．以下 $c_1>0$ も一様である．
+
+\proofstep{ファイバーでの平均}
+$\phi$ を上の平行形式の一つとする．上線でファイバーの平行移動による平均を表す．
+\[
+           \|f_i-\bar f_i\|_\infty=O(\ell),\qquad
+           \phi-\bar\phi=d\zeta,\quad\|\zeta\|_\infty=O(\ell).
+\]
+二つ目は，平行移動を長さ $O(\ell)$ の線分に沿った移動で恒等写像と結び，
+閉形式へのホモトピー公式を平均すればよい．平行移動の微分は $h_0$ について等長である．
+$\bar\phi$ の純垂直成分は $[\phi]_F$ に等しい．
+従って $\gamma=\xi\wedge\phi$ に対し
+\[
+   \gamma=d\bar f_1\wedge\cdots\wedge d\bar f_m\wedge[\phi]_F+d\beta,
+                    \qquad \|\beta\|_\infty=O(\ell).
+\]
+ここでは各因子を順に平均で置き換え，他の因子の閉性を用いた．最初の項のノルムは
+$O(|[\phi]_F|_0)$ である．一方 \eqref{eq:heat} と $\nabla\phi=0$ から
+$\int_U|\nabla\gamma|^2=O(P)$ が従う．$\chi\gamma$ との内積を積分し，
+$d\beta$ については微分を $\chi\gamma$ に移すと
+\begin{equation}\label{eq:avg}
+       \int_U\chi\,|\gamma|^2\,dV_h
+              \le C_1 P\bigl(|[\phi]_F|_0^2+\ell\bigr).
+\end{equation}
+実際，最初の項の寄与は左辺の半分と $O(P|[\phi]_F|_0^2)$ の和以下であり，
+残りは $\|\beta\|_\infty\int_U|d^*(\chi\gamma)|=O(\ell P)$ 以下である．
+
+$\xi\ne0$ の点では $V=\bigcap_i\ker df_i$ とすれば
+$|\xi\wedge\phi_s|^2=|\xi|^2|\phi_s|_V^2$ となる．
+従って \eqref{eq:avg} を足して \eqref{eq:lower} と比較すれば結論を得る．
+\end{proof}
+
+\subsection{Kähler 形式と正則三次形式}
+$\kappa=r^{-2}\kappa_X$ とおき，平行な正則三次形式 $\Theta$ を，
+ユニタリ実余標構で
+\[
+        \kappa=\sum_{j=1}^3 e_j^*\wedge (Je_j)^*,\qquad
+        \Theta=\bigwedge_{j=1}^3\bigl(e_j^*+\sqrt{-1}(Je_j)^*\bigr)
+\]
+と書けるようにとる．
+
+\begin{lemma}\label{lem:linear}
+$V$ が実五次元ならば $|\kappa^2/2|_V^2=1$．実四次元なら任意の実数 $u$ に対し
+\[
+       |\kappa^2/2|_V^2+|\operatorname{Re}(e^{\sqrt{-1}u}\Theta)|_V^2=1 .
+\]
+実三次元ならば $|\kappa|_V^2+|\Theta|_V^2=1$ である．
+\end{lemma}
+\begin{proof}
+五次元の場合は $V$ が直交する複素二次元部分と実直線の和であることから従う．
+四次元の場合，$V$ は複素直線を含み，適当なユニタリ標構で
+\[
+            V=\langle e_1,Je_1,e_2,zJe_2+\sqrt{1-z^2}\, e_3\rangle_\R
+\]
+と書ける．二つの項はそれぞれ $z^2,1-z^2$ となる．ここで標構の変更による
+$\Theta$ の位相は任意の $u$ での式に影響しない．三次元の場合，実正規直交基底
+$v_1,v_2,v_3$ をとると $|\Theta(v_1,v_2,v_3)|^2$ は複素 Gram 行列の行列式であり，
+$1-\sum_{i<j}\kappa(v_i,v_j)^2$ となる．
+\end{proof}
+
+\begin{proof}[定理\ref{thm:torus}の証明]
+\proofstep{ファイバーからの整類}
+$\alpha$ を $B^m$ 上の積分一の固定したコンパクト台の最高次形式とし，ファイバーの整形式
+$\eta$ に対し $\alpha\wedge\eta$ を $X$ に零延長した類を $j_!\eta$ と書く．
+Thom 同型により，これは実係数に移した整数係数の類である．
+$\eta$ が次数 $2-m$ のとき $j_!\eta$ は自乗零の二次類である．
+$H^2(X,\R)=\R H$，$H^3=d>0$ なのでこの類は零である．
+従って $m\le2$ なら
+\[
+     \int_F\eta\wedge\kappa^2=\pm\int_X (j_!\eta)\wedge\kappa^2=0,
+               \qquad [\kappa^2]_F=0
+\]
+となる．最後はファイバー上の Poincaré 双対性による．
+$m=1$ の場合は補題\ref{lem:parallel}と補題\ref{lem:linear}から $\ell$ に正の下界を得る．
+
+\proofstep{底が二次元の場合}
+同じ二補題を $\kappa^2/2$ と $\operatorname{Re}(e^{\sqrt{-1}u}\Theta)$ に適用すれば，
+$\ell$ が十分小さいとき，任意の $u$ で後者の垂直周期の長さは一様に正である．
+とくに $[\operatorname{Re}\Theta]_F,[\operatorname{Im}\Theta]_F$ は実一次独立である．
+よって
+\[
+           \int_X (j_!d\theta_i)\wedge\Theta
+                       =\pm\int_F d\theta_i\wedge\Theta\quad(1\le i\le4)
+\]
+の右辺のうち，ある二つは実一次独立である．対応する二つの整三次類は独立で，
+共通の因子 $\alpha$ をもつので交叉数は零である．従って $b_3\ge4$ である．
+三次の Hodge ノルムは計量の定数倍で変わらない．調和代表の最小性から
+\[
+                   \|j_!d\theta_i\|^2\le C_2 P/\ell_i^2
+\]
+となる．選んだ二添字を $i<j$ とすると，ノルムの積は
+$C_2P/(\ell_i\ell_j)\le C_2\ell_3\ell_4$ 以下であり，大きい方の二乗も
+$C_2P/\ell_1^2$ 以下である．
+
+\proofstep{底が三次元の場合}
+補題\ref{lem:parallel}と補題\ref{lem:linear}を
+$\kappa,\operatorname{Re}\Theta,\operatorname{Im}\Theta$ に適用する．
+$[\kappa]_F=0$ ならば小さい $\ell$ で $\int_F\Theta\ne0$ となる．
+従って $j_!1$ は非零の整三次類で，$\|j_!1\|^2\le C_2 P$ である．
+一方，$[\kappa]_F\ne0$ ならば，ある座標二次元トーラス $T_{ij}\subset F$ において
+\[
+    1\le\left|\int_{T_{ij}}H\right|
+        =d^{1/3}r^2\left|\int_{T_{ij}}\kappa\right|
+        \le C_3 d^{1/3}r^2\ell_i\ell_j .
+\]
+これで最後の主張も従う．
+\end{proof}
+
+例えば，$g\ge2$ を固定し，$d$ の発散する列で，各変形型の第1節の族を選んだとする．
+その全ファイバーに $m=2$ の \eqref{eq:chart} が共通の $C$ と
+$\ell\le\epsilon\to0$ で存在すれば，定理\ref{thm:decay}と定理\ref{thm:torus}より
+\[
+                1\le gR(S)(\sqrt A\,\epsilon)^{1/18}
+\]
+が十分先で必要になる．同じことは，$m=3$ で $[\kappa_X|_F]=0$ の場合にも
+$\epsilon$ を $\epsilon^{3/2}$ に置き換えて成り立つ．
+この議論に必要なチャートの存在と $R(S)$ の評価は未解決である．

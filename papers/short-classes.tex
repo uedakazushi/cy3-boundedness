@@ -27,7 +27,7 @@
 \widowpenalty=6000
 \title{Calabi--Yau 三次元多様体の変形と\\短い整三次類をもつ部分の体積}
 \author{}
-\date{2026年12月31日\quad v1.0}
+\date{2026年12月31日\quad v1.1}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -37,6 +37,8 @@ $\epsilon^{1/18}$ と次元および第三 Betti 数で決まる係数を掛け�
 証明には原始部分格子の対数余体積の Levi 形式を使う．
 階数への重みを変化させ，異なる重みで最小になる部分格子の包含関係により，
 大きい重みにおける全積分を小さい重みでの一つの積分で抑える．
+さらに Picard 数一の場合，実二次元の球上でトーラスの各方向がつぶれる積領域があれば，
+そこで独立な二つの整三次類を作ってノルムの積を評価する．
 \end{abstract}
 
 \section{主定理}
@@ -100,7 +102,15 @@ Kleinbock--Margulis \cite[定理5.2]{KM} は，ユークリッド空間の球か
 Lu \cite[定理1.1--1.2，第3節]{Lu} は Calabi--Yau 三次元多様体の変形空間上の
 Hodge 計量と Weil--Petersson 計量，Ricci 形式との関係を示した．
 本稿の $R(S)$ は $2n$ に Yukawa 結合の二乗ノルムの Weil--Petersson 平均を足した量である．
-点ごとの上界は必要ない．
+点ごとの上界は必要ない．第5節では対数 Kodaira--Spencer 写像の行列式の零点を使って
+この平均を評価し，境界で一位までの零点を許す条件を与える．
+上界に寄与する境界でユニポテント化したモノドロミーの対数が非零なら，
+その階数は一であり，問題となる位数は一つの周期の消える位数に一致する．
+
+第6節では，原始偏極の次数への条件付きの応用を述べる．
+第7節では変形を離れて一つの多様体上で，短い整三次類を作る十分条件を与える．
+局所的にファイバーの小さい積領域があるとき，平行形式のファイバー上の周期を
+熱方程式と平行移動による平均を使って調べる．
 
 \section{余体積の微分}
 $\nabla=D+\theta+\theta^*$ は平坦接続の Hodge 分解で，$D$ は型を保つ計量接続である．
@@ -440,6 +450,8 @@ $E L^{n-1}/L^n$ はコンパクト化や基底の取り方にも依存する．
 この数に一様な上界を得たわけではない．特に，開集合上で通常の Kodaira--Spencer 写像が
 同型という仮定だけで $E$ を落としてはならない．
 
+\input{sections/ramification}
+
 \section{原始偏極の次数との関係}
 Picard 数が一であるとし，捩れを除いた正の生成元を $H$，$d=H^3$ とする．
 $x=H/d^{1/3}$ を Kähler 類とする Ricci 平坦計量をとる．その体積は $1/6$ である．
@@ -470,7 +482,7 @@ $H^1(\OO_X)=H^2(\OO_X)=0$ から偏極が延長する．切断は小平消滅に
 系\ref{cor:conditional}で未解決なのは第一条件の数値評価と，第二条件での
 整数係数の短い三次類の構成である．$g=1$ の剛性的な場合は変形の議論の対象外である．
 
-\newpage
+\input{sections/collapse}
 \begin{thebibliography}{99}
 \bibitem{BC}
 Y.~Brunebarbe and B.~Cadorel,
@@ -480,6 +492,9 @@ Y.~Brunebarbe and B.~Cadorel,
 J.~Dai and G.~Liu,
 \emph{Holomorphic functions, limits and deformation finiteness for noncollapsed Kähler manifolds},
 \arx{2612.26793v2}.
+\bibitem{Dem}
+J.-P.~Demailly, \emph{Analytic Methods in Algebraic Geometry},
+\href{https://www-fourier.univ-grenoble-alpes.fr/~demailly/manuscripts/analmeth_book.pdf}{著者公開版}.
 \bibitem{KM}
 D.~Y.~Kleinbock and G.~A.~Margulis,
 \emph{Flows on homogeneous spaces and Diophantine approximation on manifolds},
@@ -487,6 +502,9 @@ D.~Y.~Kleinbock and G.~A.~Margulis,
 \bibitem{Lu}
 Z.~Lu, \emph{On the Hodge metric of the universal deformation space of Calabi--Yau threefolds},
 \arx{math/0505582v1}.
+\bibitem{SS}
+C.~Sabbah and C.~Schnell, \emph{Degenerating complex variations of Hodge structure in dimension one},
+\href{https://www.math.stonybrook.edu/~cschnell/pdf/papers/VHS-disk.pdf}{2022年6月16日版}.
 \bibitem{Schmid}
 W.~Schmid, \emph{Variation of Hodge structure: the singularities of the period mapping},
 Invent.\ Math.\ \textbf{22} (1973), 211--319.

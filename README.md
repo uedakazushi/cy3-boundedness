@@ -1,6 +1,6 @@
 # Calabi–Yau 三次元多様体の有界性
 
-2026-12-31　研究一式 v4.5　[研究方針](research/PLAN.md) から再開する。正本はこのリポジトリの `main`。
+2026-12-31　研究一式 v4.6　[研究方針](research/PLAN.md) から再開する。正本はこのリポジトリの `main`。
 
 複素数体上の滑らかな連結射影三次元多様体で $K_X\simeq\mathcal O_X$、$H^1(\mathcal O_X)=H^2(\mathcal O_X)=0$ を仮定する。主問題は **Picard 数が一のとき、$b_3$ の上界から原始豊富類 $H$ の次数 $H^3$ の上界を導けるか**。一般の場合は未解決である。単連結性を必要とする主張には個別に明記する。
 
@@ -21,7 +21,7 @@ $$ n^2H^3/4096 < \lambda_n \le (n-8)(n-n/8)H^3 . $$
 | [主稿](papers/cy3-boundedness.tex) | 正規化次数からの算術種数評価、低次数曲線の配置と多重構造。滑らかな有理曲線上の重複度五までを含む。第9節は全次数の種数評価、第10節は整数の重みを付けた曲線の種数と交点の漸近評価。付録で Xu の対称微分の構成を階数一で証明する。 |
 | [普遍被覆と整三次形式](papers/cover-cubic.tex) | 被覆上の三重積から商の原始次数と基本群の位数を評価する。被覆上の半豊富性、II 型収縮の除外、三重積の変化、被覆が階数二のときの変形と双有理写像を扱う。 |
 | [曲面の Hodge 軌跡](papers/hodge-loci.tex) | Hodge 軌跡の局所次元を含む漸近公式、局所計数、一様横断性、次数一の高さ。第10–14節は曲線への制限、判別式の小さい類の一意な曲線表示、直交する最短類、固定した次数での一次式、二乗長の剰余を扱う。 |
-| [変形と短い整三次類](papers/short-classes.tex) | $n=h^{2,1}>0$ の全変形方向を含む代数族で、第一極小値 $\lambda\le\epsilon$ の点の Weil–Petersson 体積比を $(n+1)R(S)\epsilon^{1/18}$ で抑える。$R(S)$ は Hodge 計量の跡の平均。原始次数への応用は追加仮定付き。 |
+| [変形と短い整三次類](papers/short-classes.tex) | $n=h^{2,1}>0$ の全変形方向を含む代数族で、第一極小値 $\lambda\le\epsilon$ の点の Weil–Petersson 体積比を $(n+1)R(S)\epsilon^{1/18}$ で抑える。$R(S)$ は Hodge 計量の跡の平均。[第5節](papers/sections/ramification.tex) は境界の零点と階数一のモノドロミー、[第7節](papers/sections/collapse.tex) はトーラス崩壊の積領域を扱う。原始次数への応用は追加仮定付き。 |
 | [nef 類と変形型](papers/nef-classes.tex) | 任意の Picard 数での整 nef 類の移動、負の極端半直線の独立性と次数評価、非偏極変形型の有限性と射影的有界性の同値。 |
 | [Li I・II の証明の検討と補足](research/li-review.tex) | [I](https://arxiv.org/abs/2612.42527v1)・[II](https://arxiv.org/abs/2612.44207v1) 初版の全節を扱う独立の検証ノート。原文の論証、参照の訂正、補足、外部入力を区別する。 |
 
