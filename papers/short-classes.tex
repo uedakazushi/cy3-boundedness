@@ -27,7 +27,7 @@
 \widowpenalty=6000
 \title{Calabi--Yau 三次元多様体の変形と\\短い整三次類をもつ部分の体積}
 \author{}
-\date{2026年12月31日\quad v2.6}
+\date{2026年12月31日\quad v2.7}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -75,6 +75,9 @@ $\epsilon^{1/18}$ と次元および第三 Betti 数で決まる係数を掛け�
 変形を選んだ場合と剛性的な場合には，原始次数が $O(D^6)$ でも同じ結論を得る．
 反対に，第一極小値と直径の積に正の下界があるときは，
 面積が $o(D^{-1})$ のシンプレクティックな実二次元トーラスを構成する．
+この下界の下で，先の変形点または剛性的な場合に，原始次数が $o(D^8)$ ならば，
+四つの円周が互いに異なる尺度で現れ，最後の円周束の Euler 類が
+二つの指定した方向で非零となることを示す．
 \end{abstract}
 
 \section{主定理}
@@ -298,6 +301,17 @@ $\mathrm{RCD}^*(0,N)$ 空間で一次のコホモロジーの次元が $N$ の�
 第一極小値が直径の逆数より速く減少することを示す．
 定理\ref{thm:all-scales}の点と剛性的な場合には，次数の上界を
 直径の六乗の定数倍に緩められる．
+
+第35節から第38節では，さらに小さく拡大して最後の円周を調べる．
+固定した球で選んだ調和座標の Hessian の二乗平均を使い，
+尺度に条件を課して三次元トーラスと正方形の積への劣浸を得る．
+枠の一形式を円作用で平均して接続を作り，Euler 数を評価する．
+Euler 類が零ならば，曲率の原始関数を二乗平均で抑えて
+最後の円周に対応する整周期を得る．この周期には，
+第三の円周の周期と組み合わせて系\ref{cor:area-power}を使える．
+その結果，定理\ref{thm:anisotropic-degree}で，二つの大きい方向の
+尺度の比と，原始次数が直径の八乗より遅く増大する場合に残る
+Euler 類の成分とを求める．
 
 \section{余体積の微分}
 $\nabla=D+\theta+\theta^*$ は平坦接続の Hodge 分解で，$D$ は型を保つ計量接続である．
@@ -697,6 +711,10 @@ $H^1(\OO_X)=H^2(\OO_X)=0$ から偏極が延長する．切断は小平消滅に
 \input{sections/two-coordinate-slice}
 \input{sections/two-large-circles}
 \input{sections/diameter-power}
+\input{sections/bounded-frame}
+\input{sections/final-circle}
+\input{sections/circle-euler}
+\input{sections/circle-powers}
 \begin{thebibliography}{99}
 \bibitem{BC}
 Y.~Brunebarbe and B.~Cadorel,

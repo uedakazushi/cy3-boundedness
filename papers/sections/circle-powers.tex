@@ -1,0 +1,92 @@
+% !TeX root = ../short-classes.tex
+\section{最初の二方向の尺度の比と次数}\label{sec:circle-powers}
+
+前節で最後の円周束を使うための条件 \eqref{eq:final-cost} は，
+$v_i$ が小さすぎると破れる．一方，そのときは第三の円周から得た
+\eqref{eq:third-length} の右辺がさらに小さくなる．
+これらを合わせると，次の評価では \eqref{eq:final-cost} を仮定する必要がない．
+
+\begin{proposition}\label{prop:anisotropic-length}
+命題\ref{prop:bounded-frame}で $k=2$ とし，\eqref{eq:small-torus} と
+同じ点を選んだとする．$s_i=o(u_i)$，$\kappa_0|_S\ne0$ および
+\eqref{eq:bounded-log} を仮定する．このとき
+\begin{equation}\label{eq:anisotropic-length}
+                v_i\le C r_i s_i,\qquad
+                \lambda_i^2\le C r_i^2 u_i .
+\end{equation}
+\end{proposition}
+\begin{proof}
+定理\ref{thm:two-large}と第\ref{sec:bounded-frame}節から
+$v_i=o(s_i)$，$\lambda_i^2\le C r_i u_i v_i/s_i$ である．
+$v_i/(r_i s_i)\to\infty$ となる部分列があれば，その上で
+$r_i u_i s_i/v_i\to0$ となる．従って定理\ref{thm:circle-euler}を
+使うことができ，矛盾する．これで二式を得る．
+\end{proof}
+
+\begin{theorem}\label{thm:anisotropic-degree}
+定理\ref{thm:diameter-power}の第二の主張と同じく，Picard 数一，
+$b_3$ 有界，$D_i\to\infty$，本質次元二とし，
+$b_3=2$ または定理\ref{thm:all-scales}の $r=1$ の点を用いる．
+$\liminf D_i\lambda_i>0$ と仮定する．
+命題\ref{prop:bounded-frame}による正則点と部分列で四つの半径をとる．
+\begin{enumerate}
+ \item 次の下界が成り立つ．
+ \begin{equation}\label{eq:anisotropic-degree}
+      d_i\ge c D_i^{12}
+               \min\left\{\frac{u_i}{r_i}\lambda_i^4,
+                                  \frac1{(\log D_i)^6}\right\}.
+ \end{equation}
+ 特に最初に二方向が同じ尺度で現れる場合は $d_i\ge c'D_i^8$ である．
+ \item $d_i=o(D_i^9)$ ならば，定理\ref{thm:final-circle}の束が存在し，
+ $(e_{i,13},e_{i,23})\ne(0,0)$ である．
+ さらに $d_i=o(D_i^8)$ ならば，
+ \begin{equation}\label{eq:single-euler}
+       \frac{u_i}{r_i}\le C\frac{d_i}{D_i^8}\longrightarrow0,\qquad
+                      e_{i,13}\ne0,\qquad e_{i,23}=0
+ \end{equation}
+ が十分先で成り立つ．
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+まず $d_i=o(D_i^{12}/(\log D_i)^6)$ となる部分列を考える．
+定理\ref{thm:degree-or-period}の証明と同じく
+\begin{equation}\label{eq:euler-degree-input}
+         E=JH_0,\quad S=W,\quad s_i=o(u_i),\quad
+         P_i:=r_i u_i\le C d_i^{1/3}/D_i^4 .
+\end{equation}
+$s_i^2\ge s_i v_i\asymp D_i^{-6}/P_i$ より
+$1+\log(u_i/s_i)\le C\log D_i$ だから \eqref{eq:bounded-log} が成り立つ．
+従って命題\ref{prop:anisotropic-length}から
+\[
+             \frac{u_i}{r_i}\lambda_i^4\le C r_i^3 u_i^3
+                                           \le C'\frac{d_i}{D_i^{12}} .
+\]
+\eqref{eq:anisotropic-degree} で左辺と右辺の定数を除いた量の比が
+零に近づく部分列があれば，その上でここまでの議論が使えて矛盾する．
+$r_i=u_i$ の場合の主張は $\lambda_i\ge c_0/D_i$ から従う．
+
+次に $d_i=o(D_i^9)$ とすれば $P_i=o(D_i^{-1})$ である．
+定理\ref{thm:two-large}により $v_i=o(s_i)$ であり，
+\[
+      \frac{s_i}{v_i}\le C P_i/\lambda_i^2\le C' D_i^2 P_i,\qquad
+      P_i s_i/v_i\le C' D_i^2 P_i^2\to0 .
+\]
+これで \eqref{eq:final-cost} を得るから，
+定理\ref{thm:final-circle}と定理\ref{thm:circle-euler}を使える．
+さらに $d_i=o(D_i^8)$ ならば，上の第一の評価と $u_i\le\sqrt{P_i}$ から
+\[
+         |e_{i,23}|\le C u_i s_i/v_i
+                  \le C' D_i^2 P_i^{3/2}
+                  \le C''\sqrt{d_i}/D_i^4\to0 .
+\]
+整数であるから十分先で零であり，$e_{i,13}\ne0$ となる．
+二つの半径の比については \eqref{eq:anisotropic-degree} または
+その証明中の不等式を使えばよい．
+\end{proof}
+
+本節の $d_i=o(D_i^8)$ の場合に強制されるのは，
+四つの方向が順に別々の尺度で現れ，第三と第一の円周の上で
+最後の円周束が非自明になることである．
+第一と第二の円周に関する $e_{i,12}$ が零とは限らない．
+また $\liminf D_i\lambda_i>0$ は Betti 数から得られた条件ではない．

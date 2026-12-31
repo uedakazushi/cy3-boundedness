@@ -1,0 +1,128 @@
+% !TeX root = ../short-classes.tex
+\section{元の尺度での枠の共変微分}\label{sec:bounded-frame}
+
+最後の円周に関する整数を調べるには，
+第\ref{sec:two-coordinate-slice}節の $\epsilon_i/a_i$ を有界にしておくとよい．
+このため，小さくなる球で改めて選んだ調和関数の代わりに，
+固定した球の調和関数を制限する．
+
+\begin{proposition}\label{prop:bounded-frame}
+定理\ref{thm:torus-flag}の $2\le k\le5$ の場合に，
+$\mu$ に関してほとんど全ての $y$ で，部分列と $x_i,a_i$ および
+$k$ 個の調和関数を同定理のように選ぶ際，
+さらに $C_y<\infty$ があって
+\begin{equation}\label{eq:bounded-frame}
+       \sup_{0<t\le a_i}
+         \mathop{\mathrm{Av}}_{B(x_i,t)}
+           \left(|\nabla A_i|^2+\sum_{b=1}^k|\nabla u_{i,b}|^2\right)
+                         \le C_y
+\end{equation}
+とできる．ここで計量は直径一の $h_i$，
+$u_{i,b}$ は調和関数の勾配である．
+$C_y$ が異なる点や異なる極限について一様であることは主張しない．
+\end{proposition}
+
+\begin{proof}
+\proofstep{固定した球での選択}
+極限の正則点 $y_0$ で，十分小さい固定した $R>0$ をとり，
+$y_{i,0}\to y_0$ とする．
+$B(y_{i,0},5R)$ に $k$ 成分の分裂写像 $f_i$ をとり，
+勾配の Gram 行列を $G_i$ とする．
+\cite[命題1.4]{BPS} により，$R$ が十分小さければ十分先で
+\[
+   |df_i|\le C,\qquad \mathop{\mathrm{Av}}_{B(y_{i,0},R)}|G_i-1|<1/16,
+   \qquad \int_{B(y_{i,0},4R)}|\nabla^2 f_i|^2\,d\mu_i\le C_R
+\]
+とできる．$R$ と $2R$ で極限測度が球面に質量をもたないようにしておく．
+$\gamma_i$ の全質量も有界である．
+極大不等式と上の第二の評価により，$B(y_{i,0},R)$ の中に，
+この球の測度の半分以上をもつ集合 $G_i'$ があり，
+$x\in G_i'$ で
+\begin{equation}\label{eq:bounded-maximal}
+ |G_i(x)-1|\le1/2,\qquad
+ \sup_{0<t\le R}
+       \frac{\gamma_i(B(x,t))+\int_{B(x,t)}|\nabla^2 f_i|^2\,d\mu_i}
+            {\mu_i(B(x,t))}\le C_R'
+\end{equation}
+とできる．実際，球の測度は正の値に収束するから，十分大きい定数を
+一つ選べる．
+
+部分列で $\mu_i|_{G_i'}$ の弱極限をとると $\mu$ 以下であり，
+その台は $\overline B(y_0,R)$ に含まれる．
+従って $B(y_0,R)$ の中で $\mu$ 測度がこの球の測度の半分以上である
+可測集合の各点 $y$ に対して，$x_i\in G_i'$，$x_i\to y$ とできる．
+このような可測集合を合わせて，ほとんど全ての点を扱える．
+実際，これらの集合の可算和の測度の上限は一つの可算和で達成される．
+もしその補集合が正の測度をもてば，補集合の密度一の正則点を
+$y_0$ にとり，$R$ を十分小さくすれば，測度を増やすことができて矛盾する．
+ここで測度の微分定理には体積比較による倍加性を用いた．
+
+\proofstep{縮小と正規化}
+こうして得た $y$ を正則で $\rho(y)$ が正かつ有限となる点に限る．
+$x_i$ で値を引き，左から $G_i(x_i)^{-1/2}$ を掛けて
+$f_i$ を取り直す．この行列のノルムは一様有界である．
+新しい Gram 行列をなお $G_i$ と書くと，
+\[
+       \mathop{\mathrm{Av}}_{B(x_i,t)}|G_i-1|^2\le C_R'' t^2
+                                   \qquad(0<t\le R/2).
+\]
+実際，$|dG_i|\le C|\nabla^2 f_i|$ と Poincaré 不等式から，
+半径 $t$ と $t/2$ の球での平均の差が $C_R'''t$ 以下となる．
+半径を半減しながら和をとり $G_i(x_i)=1$ を使う．
+また平均からの差に同じ不等式を使えばよい．
+
+$a_i\to0$ を十分ゆっくり選べば，
+$\Delta_k(x_i,a_i)\to0$ と
+$\mu_i(B(x_i,a_i))\sim\rho(y)\omega_k a_i^k$ が成り立つ．
+距離を $a_i$ で割ると，半径五の球上で $f_i/a_i$ は誤差の零に近づく
+分裂写像である．すなわち勾配の一様な上界，Gram 行列の平均の評価，
+Hessian の二乗平均の評価がそろう．
+第\ref{sec:torus-scales}節と同じく，最初の二つの勾配について
+Kähler 形式の値が極限で零となるように直交変換して，
+\eqref{eq:su-frame} の枠を作る．$k=2$ での零は
+命題\ref{prop:horizontal}による．
+部分列で $A_i^t u_{i,b}(x_i)$ の極限を $w_b$ とすれば，
+その成分と $A_i^t A_i$ にも先の Poincaré 不等式と半径を半減する議論を使える．
+特に平均で零に近づく Kähler 形式の値は $x_i$ でも零に近づく．
+従って \eqref{eq:mass-ratio}，\eqref{eq:frame-all-scales} と
+\eqref{eq:bounded-frame} が同時に成り立つ．以降は
+定理\ref{thm:torus-flag}までの証明をそのまま使える．
+\end{proof}
+
+\subsection{最後の尺度までの比較}
+
+以下 $k=2$ で命題\ref{prop:bounded-frame}の選択を用いる．
+$r_i,u_i,s_i,v_i$ は第\ref{sec:two-coordinate-slice}節の四つの半径で，
+$s_i=o(u_i)$ とする．条件
+\begin{equation}\label{eq:bounded-log}
+             \sqrt{r_i u_i}\left(1+\log\frac{u_i}{s_i}\right)\to0
+\end{equation}
+を課すと，\eqref{eq:log-width} を仮定しなくても
+命題\ref{prop:good-slice}と定理\ref{thm:two-large}の結論がそれぞれの
+他の仮定の下で成り立つ．実際，\eqref{eq:slice-frame} と
+\eqref{eq:slice-gradient}--\eqref{eq:slice-cost} の $\epsilon_i/a_i$ を
+一定の $C_y'$ に替えれば，証明の同じ箇所で必要な和が零に近づく．
+このとき選んだ $b_i$ について
+\begin{equation}\label{eq:bounded-slice}
+     \int_{B(x_i,20A_0r_i)\cap\{|F_i-b_i|<t\}}
+           |\nabla A_i|^2\,d\mu_i\le C_y'' t^2\qquad(t>0)
+\end{equation}
+も成り立つ．
+
+\begin{corollary}\label{cor:final-comparison}
+\eqref{eq:bounded-log} に加えて
+\begin{equation}\label{eq:final-cost}
+               v_i=o(s_i),\qquad r_i u_i s_i/v_i\longrightarrow0
+\end{equation}
+とする．命題\ref{prop:good-slice}の第二，第三の主張と
+補題\ref{lem:angular-carry}において，$t_i$ の下限を
+$s_i$ から $v_i$ に変更できる．
+\end{corollary}
+\begin{proof}
+\eqref{eq:four-profile} に $v_i\le t\le s_i$ で
+$p_i(t)=t^5/(r_i u_i s_i)$ を加える．証明は同じである．
+この区間における \eqref{eq:slice-cost} の和では，半径 $t$ ごとに
+$t^2/\sqrt{p_i(t)}=\sqrt{r_i u_i s_i/t}$ が現れる．
+幾何級数により追加の和は $\sqrt{r_i u_i s_i/v_i}$ の定数倍以下である．
+従って \eqref{eq:final-cost} の下で結論が従う．
+\end{proof}

@@ -1,0 +1,155 @@
+% !TeX root = ../short-classes.tex
+\section{三つの円周の上の最後の円周束}\label{sec:final-circle}
+
+本節では系\ref{cor:final-comparison}の仮定を置き，
+第\ref{sec:two-large-circles}節の $S$ が
+$\kappa_0|_S\ne0$ を満たすとする．
+$s_i,v_i$ の尺度で現れる円周の長さを，それぞれの極限で
+$\ell_3,\ell_4$ とする．$S$ の正の正規直交基底 $w_3,w_4$ を，
+この二つの方向にとる．
+$\beta\in JS$ を $\operatorname{pr}_S\beta=w_3$ で定める．
+次の平坦な三次元トーラスと，その上に二座標を加えた底を使う．
+\[
+       Y_i'=Y_i\times(\R/s_i\ell_3\Z),\qquad
+       B_i'=(-v_i,v_i)^2\times Y_i'.
+\]
+記号 $F_i,b_i,Y_i,\pi_i$ は第\ref{sec:two-large-circles}節と同じである．
+二座標は $H_0$ の正規直交基底で書く．
+
+\begin{theorem}\label{thm:final-circle}
+十分大きい $i$ で，$X_i$ の開集合
+\[
+       U_i'=\{z\in B(x_i,A_0r_i/2): F_i(z)-b_i\in(-v_i,v_i)^2\}
+\]
+の上に，第三の円周座標 $\theta_{i,3}$ を選んで
+\[
+       Q_i=(F_i-b_i,\pi_i,\theta_{i,3}):U_i'\longrightarrow B_i'
+\]
+を滑らかな固有全射かつ劣浸で，ファイバーが連結な円周となるようにできる．
+$B_i'$ の接空間を $U\oplus\R$ とし，
+\[
+       L_3:\R^6\longrightarrow U\oplus\R,\qquad
+             x\longmapsto(\operatorname{pr}_U x,\langle\beta,x\rangle)
+\]
+とおく．$h_i$ と底の平坦計量について一様に
+\begin{equation}\label{eq:final-derivative}
+    |A_i^t A_i-1|+|dQ_i\circ A_i-L_3|+ v_i|\nabla dQ_i|=o(1)
+\end{equation}
+となり，ファイバーの長さは一様に $(\ell_4+o(1))v_i$ である．
+さらに
+\begin{equation}\label{eq:final-mass}
+   \mu_i(U_i')\asymp v_i^2,\qquad
+   \gamma_i(U_i')\le C v_i^2,\qquad
+   \mathop{\mathrm{Av}}_{U_i'}|\nabla A_i|^2\le C .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\proofstep{第三の円周座標}
+まず $s_i$ を単位にする．$M>10$ を任意に固定する．
+$|F_i-b_i|<M s_i$ で，定理\ref{thm:average-gluing}の構成を，
+$s_i$ の尺度の円周の指標格子の生成元
+$\xi^\sharp=w_3/\ell_3$ について行い，値を $\ell_3$ 倍する．
+このとき円周の周期は $\ell_3$ である．
+実際，第\ref{sec:two-large-circles}節の証明で
+$|F_i-b_i|/s_i$ に課す上限 $5,10$ を $M+5,M+10$ に替えても，
+固定した定数なので，最小点による近似と \eqref{eq:two-circle-width} は
+同様に得られる．これに応じて第\ref{sec:symplectic-average}節の
+球の被覆を $B_{H_0}(0,M)\times(s_i^{-1}Y_i)$ にとれる．
+局所条件で必要な球の半径，底の小球の重複度と一の分割の微分の上界は
+$M$ によらずとれる．平行一形式 $\zeta_i$ を選ぶ段階でも
+トーラスの格子は同じである．
+
+この円周値関数の微分は一様有界であり，各被覆球の逆像で
+\eqref{eq:global-angle} の証明が与える二乗平均の誤差は一様に $o(1)$ である．
+従って $|F_i-b_i|\le C s_i$，$C<M$ の中心においても，
+固定半径の球がこの範囲の内側に入る限り同じ二乗平均の収束がある．
+実際，球の像が交わる被覆球は有界個であり，それぞれの逆像は
+\eqref{eq:two-circle-width} によりもとの球の定数倍の球に入る．
+体積比較を用いればよい．
+$M$ を十分ゆっくり発散させると，任意の固定した $C$ と半径について
+この結論を使える．各中心で極限は $\R^4\times(\R/\ell_3\Z)$ で，
+関数は平行移動を除いて
+\[
+                 (y,z)\longmapsto z+\langle\beta,y\rangle
+                                             \pmod{\ell_3}
+\]
+となる．これは \eqref{eq:directional-limit} を局所的な持ち上げに使えば分かる．
+
+補題\ref{lem:smooth-characters}を，周期一にしてから適用する．
+平滑化後にもとの尺度と長さに戻したものを $\theta_{i,3}$ とする．
+このとき微分の上界は $C$，Laplacian の絶対値の上界は $C/s_i$ である．
+補題\ref{lem:angular-carry}の証明を $w_i=s_i$，$w=\beta$ として
+系\ref{cor:final-comparison}と合わせる．ここでは極限の円周値関数が
+ユークリッド成分にも依存するが，平行な微分をもつことしか使わない．
+これで $v_i\le t_i=o(s_i)$，
+$|F_i(z_i)-b_i|\le C t_i$ のとき，$t_i$ を単位とした
+$z_i$ での $Q_i$ の極限は，中心での値を引くと $L_3$ の定める写像になる．
+この主張では $Q_i$ を $U_i'$ の外にも同じ式で定義している．
+特に $v_i=o(t_i)$ ならば極限は $\R^5$ からの線型同型である．
+
+\proofstep{逆像の幅}
+$|F_i-b_i|\le C v_i$ の二点で $Q_i$ の像の距離が $C v_i$ 以下ならば，
+二点の距離は $O_C(v_i)$ である．実際，\eqref{eq:two-circle-width} により
+まず $O(s_i)$ である．$s_i$ を単位にした極限で上の写像と
+$U$ への射影を合わせると単射なので，距離は $o(s_i)$ となる．
+もし $v_i$ の有界倍でなければ，その距離で割った極限で
+先ほどの線型同型の単射性に反する．
+また $U_i'$ は空でない．実際，$|F_i-b_i|$ の最小値は
+第\ref{sec:two-large-circles}節から $o(s_i)$ で，
+$B(x_i,A_0r_i/2)$ の内側で達成される．最小値が $v_i$ の正の定数倍以上なら，
+その値と $v_i$ の大きい方で割り，最小点で系\ref{cor:final-comparison}を
+用いる．極限の $H_0$ への全射性に反するので，最小値は $o(v_i)$ である．
+
+\proofstep{滑らかな収束と微分}
+$z_i\in U_i'$ で $v_i$ を単位にすると，
+系\ref{cor:final-comparison}から極限は
+$\R^5\times(\R/\ell_4\Z)$ であり，
+定理\ref{thm:torus-flag}と同系で通常の体積も収束する．
+補題\ref{lem:smooth-approx}の調和座標と局所写像を使う．
+この座標では，中心での値を引いた $Q_i/v_i$ は
+極限の線型射影に内側で $C^2$ 収束する．
+$F_i$ については調和性と内部評価による．
+特に $A_i$ はこれらの勾配と平行形式で作ったので，
+\eqref{eq:last-frame} に対応する収束も局所一様となる．
+
+円周座標について内部評価を詳しく述べる．円周座標を作った
+尺度を $t_i^*\in\{r_i,u_i,s_i\}$ とし，その単位で
+補題\ref{lem:smooth-characters}の複素関数を $u$ とする．
+$v_i$ の単位で $\delta_i=v_i/t_i^*$ とおくと，
+$|du|\le C\delta_i$，
+$\Delta u=\delta_i^2(u-(1+\lambda)\chi_i^0)$ である．
+右辺の括弧内は一様有界かつ一様 Lipschitz である．
+従って $(u-u(z_i))/\delta_i$ は各固定した球の内側で
+一様な $C^{2,\alpha}$ 評価を満たす．
+$|u|>1/2$ なので，偏角の差を $\delta_i$ で割ったものも同じ評価をもつ．
+先ほどの極限の同定から $C^2$ 収束が従う．
+従って \eqref{eq:final-derivative} が成り立つ．
+
+\proofstep{円周と測度}
+$L_3$ の核は $\R w_4$ であるから，$Q_i$ は十分先で劣浸である．
+固有性は第\ref{sec:two-large-circles}節の球の境界での評価による．
+従って像は開かつ閉であり，全射である．
+一つのファイバーの任意の一点を中心とすれば，幅の評価によって
+$v_i$ を単位とする一定半径の球内にファイバー全体が入る．
+少し大きい半径で補題\ref{lem:smooth-approx}の近似を使うと，
+極限の円周を含む固定した細い管の中で積座標をとれる．
+実際，内側の管における近似写像の逆像から管への写像は固有な
+局所微分同相で，局所座標内での単射性と加法的歪み $o(1)$ から一枚である．
+中心の像を通るので全射となる．
+$Q_i$ の上の収束により，ファイバーはこの管の内側にあり，
+各円周座標の値で，残り五変数に関して原点に近い解がちょうど一つある．
+これは線型同型に $C^1$ で近いことと陰関数定理による．
+よってファイバーは円周上の $C^1$ で小さいグラフとなり，長さの評価を得る．
+以上は任意の中心の列についての議論なので一様である．
+
+劣浸の五次の Jacobian は \eqref{eq:final-derivative} から一様に一に近づく．
+実際 $w_3$ の係数が一であり，$\beta-w_3\in U$ である．
+余面積公式と長さの評価より
+\[
+          V_i\mu_i(U_i')\asymp v_i\Vol(B_i')\asymp v_i^2 r_i u_i s_i v_i .
+\]
+従って \eqref{eq:volume-product} から質量の両側の評価を得る．
+\eqref{eq:slice-mass} と \eqref{eq:bounded-slice} から
+\eqref{eq:final-mass} の残りの主張が従う．
+\end{proof}

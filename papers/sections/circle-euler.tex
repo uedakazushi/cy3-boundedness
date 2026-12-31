@@ -1,0 +1,219 @@
+% !TeX root = ../short-classes.tex
+\section{円周束の Euler 類と二つの整周期}\label{sec:circle-euler}
+
+定理\ref{thm:final-circle}の仮定と構成を用いる．
+$Y_i'$ の周期格子に，長さがそれぞれ $r_i,u_i,s_i$ と比較できる
+基底 $a_{i,1},a_{i,2},a_{i,3}$ を選ぶ．初めの二つは $Y_i$ から，
+第三は最後に加えた円周からとる．$r_i=u_i$ のときは固定した
+$T_1$ の基底を拡大縮小して用いるので，二つのなす角の正弦には正の下界がある．
+以下，$Q_i$ のファイバーは $A_i w_4$ に近い単位接ベクトルで向き付ける．
+弧長を全長で割った座標での平行移動により，これは構造群が
+$\R/\Z$ の主円周束である．
+
+\begin{theorem}\label{thm:circle-euler}
+整数 $e_{i,ab}$ を，$a_{i,a},a_{i,b}$ の張る二次元トーラス上での
+この束の Euler 数とする．
+\begin{enumerate}
+ \item ある $C$ に対して
+ \begin{equation}\label{eq:euler-size}
+   |e_{i,12}|\le C r_i u_i/v_i,\qquad
+   |e_{i,13}|\le C r_i s_i/v_i,\qquad
+   |e_{i,23}|\le C u_i s_i/v_i .
+ \end{equation}
+ 十分先では，$e_{i,13}=e_{i,23}=0$ ならば $e_{i,12}=0$ である．
+ \item Euler 類が零になる部分列では，二つの整三次類 $c_{i,3},c_{i,4}$ を
+ 作ることができ，
+ \begin{equation}\label{eq:euler-circle-pair}
+ \begin{gathered}
+     \|c_{i,3}\|\le C\sqrt{V_i}/s_i,\qquad
+     \|c_{i,4}\|\le C\sqrt{V_i}/v_i,\\
+     a_{\Omega_i}(c_{i,3},c_{i,4})\ge c\,V_i/(s_i v_i)
+                                                   \qquad(c>0)
+ \end{gathered}
+ \end{equation}
+ が十分先で成り立つ．
+\end{enumerate}
+従って \eqref{eq:small-torus} と同じ点の選択の下では，
+十分先で $(e_{i,13},e_{i,23})\ne(0,0)$ であり，$v_i\le C r_i s_i$ となる．
+\end{theorem}
+
+最後の類の長さの上界 $\sqrt{V_i}/v_i$ は零に近づくとは限らない．
+ここで必要なのは二つの長さの積である．
+
+\subsection{枠を平均して作る接続}
+
+\begin{lemma}\label{lem:circle-connection}
+$h_i^*=\ell_4 v_i$ とおく．
+$Q_i$ の接続一形式 $\eta_i$ を，円周での積分を一とする規約で選び，
+底の閉二形式 $K_i$ に対して
+\begin{equation}\label{eq:circle-curvature}
+   \sup_{U_i'}|h_i^*\eta_i-(A_i w_4)^\flat|=o(1),\qquad
+   d(h_i^*\eta_i)=Q_i^*K_i,\qquad
+   \mathop{\mathrm{Av}}_{B_i'}|K_i|^2\le C
+\end{equation}
+とできる．最後の平均は底の平坦計量でとる．
+\end{lemma}
+\begin{proof}
+円作用を $\varphi_{i,t}$，その生成場を $T_i$ とする．
+$|T_i|=(1+o(1))h_i^*$ である．
+$v_i$ の単位で，任意の点を中心にファイバーの近くの積座標をとると，
+この作用は最後の円周の平行移動に $0\le t\le1$ で一様に
+$C^1$ 収束する．実際，前節の証明の $C^2$ 収束から，
+$Q_i$ と円周座標を合わせた局所座標では，計量が $C^1$ で
+一定の計量に収束し，円周方向は極限で単位かつ他の方向と直交する．
+円周方向の長さ密度を積分し全周の長さで割れば，作用を記述する座標変換も
+$C^1$ で収束する．定義域の境界に近い場合も，前節のより広い範囲での
+座標の収束を使える．
+
+$\alpha_i=(A_i w_4)^\flat$ とし，
+$\bar\alpha_i=\int_0^1\varphi_{i,t}^*\alpha_i\,dt$ とする．
+先ほどの収束と前節の枠の局所一様収束から
+\[
+  \sup|\bar\alpha_i-\alpha_i|=o(1),\qquad
+  m_i:=\bar\alpha_i(T_i)=(1+o(1))h_i^* .
+\]
+作用の微分と逆の微分の一様な上界および \eqref{eq:final-mass} から
+\[
+       \mathop{\mathrm{Av}}_{U_i'}|d\bar\alpha_i|^2
+          \le C \mathop{\mathrm{Av}}_{U_i'}|d\alpha_i|^2\le C' .
+\]
+$\eta_i=\bar\alpha_i/m_i$ とおくと円作用で不変であり，$\eta_i(T_i)=1$ となる．
+Cartan の公式から $dm_i=-\iota_{T_i} d\bar\alpha_i$ なので
+$|d(h_i^*\eta_i)|\le C|d\bar\alpha_i|$ である．
+$d\eta_i$ は不変で $T_i$ による縮約が零だから，底の形式から来る．
+\eqref{eq:final-derivative} とファイバーの長さの評価を用いて
+余面積公式で底に移せば \eqref{eq:circle-curvature} を得る．
+\end{proof}
+
+\begin{proof}[定理\ref{thm:circle-euler}の第一の主張の証明]
+符号の規約を固定して $[K_i/h_i^*]$ が実係数に移した Euler 類である．
+実際，底の二次元トーラスを平行四辺形に切って切断をとり，
+その切断上で $d\eta_i$ を積分すると，向かい合う辺の貼り合わせ関数の
+持ち上げの両端での差の符号付き和を得る．これは Euler 数であり，整数である．
+平行移動した各トーラスで積分は同じだから
+\[
+           h_i^* e_{i,ab}
+               =\mathop{\mathrm{Av}}_{B_i'} K_i(a_{i,a},a_{i,b}) .
+\]
+よって補題\ref{lem:circle-connection}から \eqref{eq:euler-size} が従う．
+
+次に $\kappa_i$ を $h_i$ の Kähler 形式とし，
+$\sigma_i$ をファイバー上での $\kappa_i$ の積分とする．
+これは底の閉一形式であり
+\begin{equation}\label{eq:euler-kahler}
+      [\sigma_i]\smile[K_i]=0,\qquad
+      \left|\int_{a_{i,3}}\sigma_i\right|
+               \sim \ell_3 s_i h_i^*\,\kappa_0(w_3,w_4)>0 .
+\end{equation}
+第一式は $\kappa_i\wedge Q_i^*K_i=d(\kappa_i\wedge h_i^*\eta_i)$
+をファイバーで積分すればよい．第二式では，底の第三の円周の単位接ベクトルは
+$L_3$ の下で $w_3$ の像であり，$w_3\perp w_4$ である．
+従って \eqref{eq:final-derivative} より，その水平な持ち上げは
+$A_i w_3$ に一様に近い．向き付けた円周の単位接ベクトルは
+$A_i w_4$ に一様に近いので，長さの評価と合わせて第二式を得る．
+$e_{i,13}=e_{i,23}=0$ ならば，第一式を $Y_i'$ 上で評価して
+$e_{i,12}\int_{a_{i,3}}\sigma_i=0$ なので，主張が従う．
+\end{proof}
+
+\subsection{曲率から一形式を戻すこと}
+
+\begin{lemma}\label{lem:primitive-torus}
+$B_i'$ 上の滑らかな閉二形式 $K$ の二乗積分が有限で，
+三つの基本トーラスでの積分が零であるとする．
+このとき $d\zeta=K$ となる滑らかな一形式を
+\[
+                \|\zeta\|_{L^2(B_i')}\le C r_i\|K\|_{L^2(B_i')}
+\]
+となるようにとれる．ここでは $K$ が閉包まで滑らかな場合で十分である．
+\end{lemma}
+\begin{proof}
+まず閉包まで滑らかな場合を考える．
+基底 $a_{i,j}$ により，区間二つと円周三つの直積で，
+各辺の長さが $C r_i$ 以下のものに移す．計量の両方向の比較定数は一様である．
+各座標 $t$ について，形式を $dt\wedge p(t)+q(t)$ と書く．
+$P$ を，区間では $q$ の平均に，円周では形式全体の平均に移す作用素とする．
+$H$ を，区間では $p$，円周では $p$ からその平均を引いたものの，
+$t$ についての平均零の原始関数をとる作用素とする．
+このとき $dH+Hd=1-P$ である．
+また $\|H\|_{L^2\to L^2}\le C r_i$ である．実際，原始関数の任意の
+二点での差は元の関数の絶対値の積分以下である．
+五つの作用素について
+\[
+             \mathcal H=\sum_{j=1}^5 P_1\cdots P_{j-1}H_j
+\]
+とすれば $d\mathcal H+\mathcal H d=1-P_1\cdots P_5$ である．
+最後の平均は $K$ については仮定から零になるので
+$\zeta=\mathcal H K$ でよい．
+
+閉包での仮定を外す場合には，区間での平均を中央半分の滑らかな
+確率密度による平均に変更する．密度は長さの逆数の定数倍以下にとる．
+このとき内点での計算には区間内のコンパクト集合だけが必要であり，
+同じ等式と評価が成り立つ．
+\end{proof}
+
+\begin{proof}[定理\ref{thm:circle-euler}の残りの証明]
+\proofstep{最後の円周の整一形式}
+Euler 類が零であるとする．
+補題\ref{lem:primitive-torus}を $K_i$ に用い，$d\zeta_i=K_i$，
+$\mathop{\mathrm{Av}}_{B_i'}|\zeta_i|^2\le C r_i^2$ とする．
+$h_i^*\eta_i-Q_i^*\zeta_i$ は閉じており，各ファイバーでの積分は
+$h_i^*$ である．閉路での積分を $h_i^*\Z$ を法として考えると，
+底の基本群から $\R/h_i^*\Z$ への準同型が得られる．
+実際，底の閉路はファイバーの連結性から閉路に持ち上がり，
+底で可縮な閉路の持ち上げで閉じているものは，
+円板上での束の自明性からファイバー上の閉路とホモトピックである．
+
+この準同型の $a_{i,j}$ における値を長さ $h_i^*/2$ 以下で持ち上げ，
+対応する周期をもつ平行一形式を底で $\tau_i$ と書く．
+すると $|\tau_i|\le C v_i/s_i=o(1)$ であり，
+\[
+       \xi_{i,4}=\frac{h_i^*\eta_i-Q_i^*(\zeta_i+\tau_i)}{h_i^*}
+\]
+は整周期の閉一形式である．余面積公式と \eqref{eq:circle-curvature} により
+\begin{equation}\label{eq:last-form}
+          \mathop{\mathrm{Av}}_{U_i'}
+            |h_i^*\xi_{i,4}-(A_i w_4)^\flat|^2=o(1).
+\end{equation}
+一方，$\xi_{i,3}=d\theta_{i,3}/(\ell_3 s_i)$ も整周期であり，
+$\ell_3 s_i\xi_{i,3}$ は $(A_i\beta)^\flat$ に一様に近い．
+
+\proofstep{周期の面積}
+$(-1,1)^2$ にコンパクトな台をもつ非負の滑らかな関数 $\chi$ を
+積分一にとり，$f_i=(F_i-b_i)/v_i$ とする．
+$j=3,4$ に対し，$U_i'$ からの零延長
+\[
+        \alpha_{i,j}=\chi(f_i)\,df_i^1\wedge df_i^2\wedge\xi_{i,j}
+\]
+は整三次類 $c_{i,j}$ を表す．
+$m_{i,3}=\ell_3s_i$，$m_{i,4}=h_i^*$ と書くと，
+$\mathop{\mathrm{Av}}_{U_i'}|\alpha_{i,j}|^2\le C/(v_i^4m_{i,j}^2)$ である．
+よって補題\ref{lem:harmonic-mass}の証明と \eqref{eq:final-mass} から
+\[
+    \|c_{i,j}\|^2\le\gamma_i(U_i')\int_{U_i'}|\alpha_{i,j}|^2\,dV_{h_i}
+                       \le C V_i/m_{i,j}^2 .
+\]
+また $p_i=v_i^{-2}\int_{U_i'}\chi(f_i)\,d\mu_i\asymp1$ である．
+これは \eqref{eq:final-mass} の証明と同じ余面積公式による．
+$z_3=\beta$，$z_4=w_4$ とすれば，単位正則三次形式の位相を選んで
+\[
+     \frac{m_{i,j}}{\sqrt{V_i}} Q(c_{i,j},\Omega_i)
+        =\frac{p_i}{\sqrt8}
+             \left(\Theta_0(e_1,e_2,z_j)+o(1)\right).
+\]
+これは \eqref{eq:scale-period} の証明と同じ計算で，
+\eqref{eq:last-form} の二乗平均の誤差には Cauchy--Schwarz の不等式を使う．
+
+ここで $\beta=-Jw_4/\kappa_0(w_3,w_4)$ である．
+実際，右辺は $JS$ に入り，$S$ への射影が $w_3$ である．
+従って $\beta,w_4$ の $W$ への射影は互いに直交し，
+どちらも非零である．後者は $S\to W$ の直交射影が同型であることによる．
+よって二つの複素数の実面積は正の下界をもち，
+\eqref{eq:euler-circle-pair} が従う．
+
+最後に $V_i/(s_i v_i)\asymp r_i u_i\to0$ である．
+従って \eqref{eq:small-torus} と同じ選択をしたとき，
+\eqref{eq:euler-circle-pair} は $b_3\ge4$ なら系\ref{cor:area-power}に反し，
+$b_3=2$ なら二つの類の交叉数が零であって一次独立であることになり矛盾する．
+よって Euler 類は十分先で非零である．
+第一の主張と整数性から $v_i\le C r_i s_i$ を得る．
+\end{proof}

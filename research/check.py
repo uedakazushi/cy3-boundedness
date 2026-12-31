@@ -771,4 +771,19 @@ d17 = D14**12*(r17*u17)**3
 assert simplify(prod17/s17**2-r17*u17*v17/s17)==0
 assert simplify(D14**12*(prod17/s17**2)**3/d17-(v17/s17)**3)==0
 
+# The Euler class relation, area and scale exponents, Sections 35–38.
+E1812,E1813,E1823,x18,y18,z18 = symbols("E1812 E1813 E1823 x18 y18 z18")
+Euler18 = {(1,2):E1812,(1,3):E1813,(2,3):E1823}
+sigma18 = {(1,):x18,(2,):y18,(3,):z18}
+assert exterior_product(sigma18,Euler18) == {(1,2,3):x18*E1823-y18*E1813+z18*E1812}
+# On a symplectic two-plane the corrected vector is -Jw4/kappa(w3,w4).
+w18 = Matrix([0,x18,0,y18,u16,v16])
+beta18 = -J16*w18
+assert beta18.dot(w18) == 0
+assert expand(beta18[4]*w18[5]-beta18[5]*w18[4]) == u16**2+v16**2
+assert simplify(t17**4/(t17**5/(r17*u17*s17))-r17*u17*s17/t17)==0
+assert simplify((prod17/s17)*(1/v17)-r17*u17)==0
+assert simplify((r17**2*u17)**2*u17/r17-(r17*u17)**3)==0
+assert simplify(D14**2*(r17*u17)**F(3,2)-d17**F(1,2)/D14**4)==0
+
 print("Auxiliary equalities and finite checks passed.")
