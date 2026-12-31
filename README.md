@@ -1,13 +1,15 @@
 # Calabi–Yau 三次元多様体の有界性
 
-2026-12-31　研究一式 v8.2　[研究方針](research/PLAN.md) から再開する。正本はこのリポジトリの `main`。
+2026-12-31　研究一式 v8.3　[研究方針](research/PLAN.md) から再開する。正本はこのリポジトリの `main`。
 
 複素数体上の滑らかな連結射影三次元多様体で $K_X\simeq\mathcal O_X$、$H^1(\mathcal O_X)=H^2(\mathcal O_X)=0$ を仮定する。主問題は **Picard 数が一のとき、$b_3$ の上界から原始豊富類 $H$ の次数 $H^3$ の上界を導けるか**。一般の場合は未解決である。単連結性を必要とする主張には個別に明記する。
 
-**区間と直径の対数。** $D$ を体積 $1/6$ での直径、$\lambda_1$ を整三次類の第一極小値とする。下記の閉区間の場合で $D\to\infty$、$\tau$ が有界なら [定理85.1](papers/sections/interval-log.tex) により
-$$d=O\left(\frac{D^{12}}{(\log D)^{12}}\right)\quad\Longrightarrow\quad
-  \lambda_1=O\left(\frac{(\log D)^2}{D^3}\right).$$
-$b_3\ge4$ なら同じときに族の積分比 $R(S)$ に $cD^6/(\log D)^4$ の下界がつく。[第82–83節](papers/sections/direction-slice.tex) で二つの円周を含む領域を選び、[第84節](papers/sections/interval-angle.tex) でその上の次の角度を貼り合わせる。貼り合わせに必要な誤差が小さければ、整二次類の自乗か二つの整三次類の周期から矛盾が出る。
+**区間と直径の対数。** $D$ を体積 $1/6$ での直径、$\lambda_1$ を整三次類の第一極小値とする。下記の閉区間の場合で $D\to\infty$、$\tau$ が有界なら [定理85.1](papers/sections/interval-log.tex) と [定理86.2](papers/sections/one-period.tex) により
+$$d=O\left(\frac{D^{12}}{(\log D)^6}\right)\quad\Longrightarrow\quad
+  \lambda_1=O\left(\frac{\log D}{D^3}\right),$$
+$$d=O\left(\frac{D^{12}}{(\log D)^{9/2}}\right)\quad\Longrightarrow\quad
+  (\log D)^{1/4}\lambda_1\to0.$$
+$b_3\ge4$ なら前者で族の積分比 $R(S)$ に $cD^6/(\log D)^2$ の下界がつき、後者でも $R(S)/\sqrt{\log D}\to\infty$ となる。各半径で別々に誤差の最大値を使うと、誤差の和が半減の回数に比例する。[第83節](papers/sections/direction-slice.tex) は一形式の成分の絶対値の平均と異なる中心での球の重なりを使い、この回数の平方根で抑える。[第84節](papers/sections/interval-angle.tex) で二つの円周の上の次の角度を貼り合わせると、整二次類の自乗か二つの整三次類の周期から矛盾が出る。第86節は二組のうち一組だけに貼り合わせを適用する。
 
 **一形式の固有値と区間への収束。** 直径一での一形式の Hodge Laplacian の固有値を実重複度込みで $\sigma_j$ とする。[定理77.1](papers/sections/one-spectrum.tex) は $\sigma_3$ に絶対的な正の下界を与える。[定理78.1](papers/sections/mirror-spectrum.tex) は Picard 数一で鏡をもつ軌道曲面への収束ならば $\liminf\sigma_1>0$ とする。鏡の上での密度の下界も第三 Betti 数の上界も使わない。
 
@@ -47,7 +49,7 @@ $V$ は全体積、$\mu$ は確率測度、$\omega_3=4\pi/3$、$\Omega$ は Hodg
 $$ d=o(D^6)\quad\Longrightarrow\quad D\lambda_1\longrightarrow0 $$
 を与える。剛性的な $b_3=2$ の場合、または $b_3\ge4$ で [定理18.1](papers/sections/all-scales.tex) の $r=1$ の点を選ぶ場合には
 $$ \min\{D^6/d,\,D\lambda_1\}\longrightarrow0 . $$
-従ってこの選択の下では $d=O(D^6)$ でも $D\lambda_1\to0$。さらに $b_3\ge4$ なら二つの計量の積分比について $R(S)/D^2\to\infty$ が必要になる。逆に第一極小値がその上限の一定割合以上の点で $R(S)$ が有界なら、[系34.3](papers/sections/diameter-power.tex) により $d\ge cD^{12}/(\log D)^6$ が必要である。いずれも $d$ の上界を与えるものではない。
+従ってこの選択の下では $d=O(D^6)$ でも $D\lambda_1\to0$。さらに $b_3\ge4$ なら二つの計量の積分比について $R(S)/D^2\to\infty$ が必要になる。逆に第一極小値がその上限の一定割合以上の点で $R(S)$ が有界なら、[系87.3](papers/sections/surface-log.tex) により $d\ge cD^{12}/(\log D)^3$ が必要である。いずれも $d$ の上界を与えるものではない。
 
 [系28.3](papers/sections/last-product.tex) により、本質次元二で $D\lambda_1$ に正の下界がある場合、面積が $o(D^{-1})$ で Kähler 角が一様に零に近づくシンプレクティックな実二次元トーラスが存在する。[定理29.1](papers/sections/plateau-class.tex) はその双対を拡大の途中の四次元の球から得る整類と同定する。複素曲線であることは示していない。[第30節](papers/sections/symplectic-average.tex) では二つの大きい円周を含む底への固有写像に局所条件を課し、閉二形式で円周座標の差を平均して小さいトーラスの周期を取り出す。
 

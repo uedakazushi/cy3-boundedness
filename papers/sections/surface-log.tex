@@ -1,0 +1,150 @@
+% !TeX root = ../short-classes.tex
+\section{実二次元での直径の対数}\label{sec:surface-log}
+
+第\ref{sec:diameter-power}節と第\ref{sec:circle-powers}節の
+対数の指数も，第\ref{sec:direction-slice}節によって半分にできる．
+この場合は \eqref{eq:bounded-frame} を満たす点を用い，
+半径は $r_i\ge u_i\ge s_i\ge v_i$ の四つとする．
+閉区間のときと同じく $M_i=\log D_i$ とする．
+
+\begin{proposition}\label{prop:surface-cost}
+命題\ref{prop:bounded-frame}で $k=2$ とし，$s_i=o(u_i)$ とする．
+第\ref{sec:bounded-frame}節以降で
+\eqref{eq:bounded-log} を
+\begin{equation}\label{eq:surface-cost}
+               r_i u_i\left(1+\log(u_i/s_i)\right)\to0
+\end{equation}
+に緩めても，定理\ref{thm:two-large}，
+定理\ref{thm:final-circle}，定理\ref{thm:circle-euler}および
+命題\ref{prop:anisotropic-length}の結論が，それぞれの他の仮定の下で成り立つ．
+ここでは \eqref{eq:log-width} は課さない．
+\end{proposition}
+\begin{proof}
+\proofstep{最初の半径での選択}
+命題\ref{prop:good-slice}の第三の主張で，
+和の各項を，中心を $z_i$ とした補題\ref{lem:linear-oscillation}の
+$j_i(2t)$ に替える．この変更で同命題を示す．
+さらに \eqref{eq:final-cost} の場合は $t_i$ の下限を
+$v_i$ としてもよいことを示す．
+いずれの場合も $F_i$ は第\ref{sec:two-coordinate-slice}節の調和関数を
+そのまま用いる．
+
+$B(x_i,20 A_0 r_i)$ 上の $|\nabla A_i|^2$ の積分は
+\eqref{eq:bounded-frame} により $O(r_i^2)$ である．
+$1<p<2$ を固定し，同じ球に限った $|\nabla A_i|^p$ の
+極大関数の $1/p$ 乗を $f_i$ とする．
+その二乗積分も $O(r_i^2)$ である．
+補題\ref{lem:slice-kernel}で
+\[
+      P=r_i u_i,\qquad R=u_i,\qquad S=s_i,\qquad q=4,\quad h=2
+\]
+とし，中心を $\overline B(x_i,A_0 r_i)$ 全体，
+$b$ を半径 $r_i$ の円板全体で考える．
+$|F_i(z)|\le3R$ は課さない．他の二条件
+$|F_i(z)-b|\le C_0 t$，$\mu_i(B(z,2t))\le C_1t^4/P$ は保つ．
+このときも二球が交われば，$F_i$ の微分の上界から，
+$b,b'$ の距離は二球の大きい方の半径の定数倍以下である．
+従って内積の評価は $|b-b'|\le C u_i$ の範囲で同じであり，
+その外では零になる．このため \eqref{eq:slice-kernel} で
+対数の中の比は $u_i/s_i$ のままでよい．
+従って
+\[
+         r_i^{-2}\int_{|b|\le r_i}(\mathcal T f_i)^2\,db
+                       \le C r_i u_i(1+\log(u_i/s_i))\to0 .
+\]
+よって $|b_i|<r_i$ で
+\eqref{eq:slice-mass}，\eqref{eq:bounded-slice}，
+\eqref{eq:two-small-kernel} を同時に課せる．
+
+\proofstep{三つの半径区間}
+\eqref{eq:slice-test} の $z_i,t_i$ に対し，
+$t_i\le t\le r_i$ で二つの中心の体積の比をまず $1/2$ 以上，二以下とする．
+\eqref{eq:four-profile} および系\ref{cor:final-comparison}にある
+体積の関数を用いる．\eqref{eq:slice-gradient} と
+\eqref{eq:slice-maximal} の右辺で $\epsilon_i/a_i$ を一定の定数に替え，
+さらに $t$ を掛けると，順に
+\[
+        C\sqrt{r_i t}\quad(u_i\le t\le r_i),\qquad
+        C\sqrt{r_i u_i}\quad(s_i\le t\le u_i),\qquad
+        C\sqrt{r_i u_i s_i/t}\quad(v_i\le t\le s_i)
+\]
+が使える．最後の区間は \eqref{eq:final-cost} の場合だけ使う．
+固定比で半径を縮めるとき，最初と最後の区間ではこれらの和が零に近づく．
+中間では二乗の和が零に近づく．また $H_i^{(p)}$ の平均と $t$ の積は，
+中間での和が $\mathcal T f_i(b_i)+u_i$ の定数倍以下になる．
+実際，半径 $r_i$ までは $f_i$ が使え，さらに大きい半径では
+$x_i$ に中心を移し \eqref{eq:bounded-frame} によって定数で抑えられる．
+ここでも二進の半径でないときは一つ大きい二進の半径を使う．
+
+従って命題\ref{prop:two-slice}の証明と同様に
+補題\ref{lem:weaker-path}を適用して体積の比の仮定を外せる．
+始点までの道は命題\ref{prop:good-slice}の証明の通りでよい．
+到着点での二乗平均の条件は上記の各区間の評価から従う．
+$F_i$ は枠の最初の二列から決まる．これで同命題の第二の主張までと，
+和の各項を変更した第三の主張を得た．
+和で最大の半径の固定倍が必要なときも
+\eqref{eq:bounded-frame} と体積比較が使える．
+
+\proofstep{角度の比較への適用}
+補題\ref{lem:angular-carry}で系\ref{cor:carry-derivative}の代わりに
+補題\ref{lem:linear-oscillation}の後半を使う．
+これで第\ref{sec:two-large-circles}節の結論と，
+\eqref{eq:final-cost} の場合にはさらに最後の尺度まで
+同じ微分の比較が得られる．
+第\ref{sec:final-circle}節の第三の角度にも同じ変更をする．
+以後は固有写像の微分と測度の評価のみを使うから
+第\ref{sec:circle-euler}節までの主張を得る．
+命題\ref{prop:anisotropic-length}では $v_i/(r_i s_i)\to\infty$ を
+仮定した場合だけ \eqref{eq:final-cost} を必要とするので，
+証明がそのまま適用できる．
+\end{proof}
+
+\begin{theorem}\label{thm:surface-log}
+定理\ref{thm:diameter-power}の設定で，本質次元二とする．
+$\liminf D_i\lambda_i>0$ ならば
+\begin{equation}\label{eq:surface-log-degree}
+            d_i\ge c D_i^{12}\min\{\lambda_i^6,M_i^{-3}\}
+\end{equation}
+である．さらに $b_3=2$ または定理\ref{thm:all-scales}の $r=1$ の
+点を使うとき，同じ仮定で
+\begin{equation}\label{eq:surface-log-asymmetry}
+            d_i\ge c' D_i^{12}
+                      \min\{(u_i/r_i)\lambda_i^4,M_i^{-3}\}
+\end{equation}
+となる．この変形の選択をした場合には $\liminf D_i\lambda_i>0$ を
+課さなくても
+\[
+         d_i=o(D_i^{12}/M_i^3)
+             \quad\Longrightarrow\quad
+       \lambda_i=o\left(D_i^{-1}+d_i^{1/6}D_i^{-2}\right)
+\]
+である．
+\end{theorem}
+\begin{proof}
+最初の二つの不等式には $d_i=o(D_i^{12}/M_i^3)$ の部分列だけを
+調べればよい．$\liminf D_i\lambda_i>0$ とする．
+命題\ref{prop:bounded-frame}を使い，定理\ref{thm:degree-or-period}の
+証明から \eqref{eq:euler-degree-input} を得る．
+$1+\log(u_i/s_i)\le C M_i$ と
+$r_i u_i\le C d_i^{1/3}D_i^{-4}=o(1/M_i)$ によって
+\eqref{eq:surface-cost} が成り立つ．
+従って前命題により \eqref{eq:third-vs-degree} を使えて
+\eqref{eq:surface-log-degree} を得る．
+指定された点ではさらに $v_i=o(s_i)$ となり，
+\eqref{eq:anisotropic-length} によって
+$(u_i/r_i)\lambda_i^4\le C(r_i u_i)^3$ であるから
+\eqref{eq:surface-log-asymmetry} を得る．
+第三の主張に反する部分列では $D_i\lambda_i$ に正の下界があり，
+上の議論が使える．ところが \eqref{eq:third-vs-degree} の
+$\sqrt{v_i/s_i}$ は零に近づき，矛盾する．
+\end{proof}
+
+\begin{corollary}\label{cor:surface-trace}
+系\ref{cor:bounded-trace}で $R(S_i)=o(D_i^2)$ ならば
+\[
+                d_i\ge c\,D_i^{12}/\max\{R(S_i),M_i\}^3 .
+\]
+\end{corollary}
+\begin{proof}
+同系の証明で \eqref{eq:surface-log-degree} を用いる．
+\end{proof}

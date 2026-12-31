@@ -1,9 +1,285 @@
 % !TeX root = ../short-classes.tex
 \section{二つの円周を含む底の逆像}\label{sec:direction-slice}
 
+本節の目標は \eqref{eq:two-scale-cost} の下で
+命題\ref{prop:two-slice}を示すことである．
+異なる中心で同じ半径の球がどれだけ重なるかを用いて，
+半径の個数に対して平方根の損失で比較する．
+
+\subsection{一形式の成分を絶対値の平均で比べる}
+
+第\ref{sec:one-form-decay}節では $|\nabla A_i|$ の二乗平均の平方根を使った．
+ここでは平均をとる前の変化を積分したい．そのために一次の平均と
+二乗平均そのものの和を使えるようにする．まず
+定理\ref{thm:flat-frame}の設定で使うコンパクト性を示す．
+$\Delta=\operatorname{div}\nabla$ とし，
+$B_a=B(o_i,a)$ で単位球の測度を一にする．
+
+\begin{lemma}\label{lem:scalar-lone}
+定理\ref{thm:flat-frame}の仮定の下で
+$u_i$ を $B_1$ 上の滑らかな実関数とし，
+$\int_{B_1}|u_i|\,dm_i\le1$ とする．$B_{1/2}$ にコンパクトな台をもつ
+滑らかな $\varphi$ に対して
+\[
+       \left|\int u_i\Delta\varphi\,dm_i\right|
+              \le\epsilon_i(\|\varphi\|_\infty+\|d\varphi\|_\infty),
+               \qquad \epsilon_i\to0
+\]
+ならば，部分列で $u_i$ は $B_{1/3}$ の内側で
+極限の調和関数に局所 $L^1$ 強収束する．
+\end{lemma}
+\begin{proof}
+\proofstep{熱作用素での近似}
+$P_t$ を各閉多様体の熱作用素とする．$\mathrm{Ric}\ge0$ なので
+\[
+   |dP_t f|\le P_t |df|,\quad
+   \|dP_t f\|_\infty\le (2t)^{-1/2}\|f\|_\infty,\quad
+   \|\Delta P_t f\|_\infty\le (N/t)^{1/2}\|df\|_\infty .
+\]
+第一は Bochner 公式を $u=P_t f$ の $(|du|^2+\delta)^{1/2}$ に使い
+$\delta\downarrow0$ とする．第二，第三はそれぞれ
+$u^2+2t|du|^2$，$N|du|^2+t(\Delta u)^2$ の最大値原理による．
+従って，$B_{1/3}$ 上で一，$B_{1/2}$ にコンパクトな台をもち，
+一階微分と Laplacian が一様有界な滑らかな切断関数 $\chi_i$ がある．
+実際，少し内側と外側に余裕をとった距離の切断関数の滑らかな
+Lipschitz 近似に，小さい固定時間の熱作用素を使う．
+第三の不等式を時間で積分すれば関数値の一様誤差を小さくできるので，
+最後に実変数の滑らかな関数と合成すればよい．
+
+$w_i=\chi_i u_i$ を零延長する．積の公式から
+$|\int w_i\Delta\varphi\,dm_i|\le C(\|\varphi\|_\infty+\|d\varphi\|_\infty)$
+が全多様体上の試験関数に対して成り立つ．$\varphi$ に $P_t f$ を使い，
+$t$ を零から $s\le1$ まで積分し $\|f\|_\infty\le1$ で上限をとると
+\[
+                   \|P_s w_i-w_i\|_1\le C\sqrt{s}
+\]
+を得る．
+
+\proofstep{固定時間でのコンパクト性}
+$s>0$ を固定する．$x,y\in B_1$ とすると
+\[
+             |P_s f(x)|^2\le e^{d(x,y)^2/(2s)} P_s(f^2)(y).
+\]
+実際 $f>0$ としてよい．$x$ から $y$ へ時間 $s$ の等速最短測地線を
+$\gamma$ とする．$v=P_{s-t}f$ とおくと，
+$P_t(v^2)(\gamma(t))$ の微分は
+$2P_t(|dv|^2)+dP_t(v^2)(\dot\gamma)$ である．
+先の第一の評価と平方完成により
+$-|\dot\gamma|^2 P_t(v^2)/2$ 以上なので，主張が従う．
+$y$ で積分して $\sup_{B_1}|P_s f|\le C_s\|f\|_2$ となる．
+従って双対によって $\|P_s w_i\|_2\le C_s$ であり，
+時間 $s/2$ からの熱作用素のスペクトル表示を使えば
+$\|dP_s w_i\|_2\le C_s'$ でもある．
+補題\ref{lem:one-form-decay}の証明と同じく球平均で近似すれば，
+$P_s w_i$ は部分列で局所 $L^2$ 強収束する．
+$s\downarrow0$ の列で対角化し，先の $L^1$ 誤差を使うと
+$w_i$ が局所 $L^1$ 強収束する．
+
+\proofstep{極限の方程式}
+極限を $w$ とする．極限の平坦な商 $Z$ 上で
+$B(o,1/3)$ にコンパクトな台をもつ滑らかな $\varphi$ をとる．
+$\varphi-\Delta_Z\varphi$ の一様 Lipschitz な滑らかな近似 $f_i$ を
+球内に台をもつようにとる．$(1-\Delta)v_i=f_i$ を閉多様体上で解けば，
+$v_i,dv_i,\Delta v_i$ は一様有界で，
+$v_i,\Delta v_i$ はそれぞれ $\varphi,\Delta_Z\varphi$ に局所一様収束する．
+実際，補題\ref{lem:smooth-characters}の証明のように
+\eqref{eq:directional-limit} と平坦座標での試験関数を使うと，
+$v_i$ の極限は $Z$ 上の有界解であり，一意性を使える．
+$\chi_i v_i$ で仮定を試験する．$\chi_i$ の微分を含む項は
+$\varphi$ の台から離れており一様有界である．この領域で
+$dv_i$ は局所 $L^2$ で零に収束する．これは $v_i$ 自身の一様収束と
+$\Delta v_i$ の上界から部分積分による．
+ここで $\chi_i$ の外側も必要になるので，最初の切断関数による
+$L^1$ 強収束を，$B_{1/2}$ の任意の固定した内側で用いておく．
+すると $u_i$ の一様可積分性でこれらの誤差は消え，
+$\int w\Delta_Z\varphi\,dm=0$ となる．
+\end{proof}
+
+補題\ref{lem:one-form-decay}と同じく $\beta_i$ を閉一形式とし，
+$|\beta_i|\le C_0$，$|\operatorname{div}\beta_i|\le B_i$ とする．
+枠の長さの上界も $C_0$ とする．ここでは
+\[
+ \begin{split}
+  U_i&=A_i^t\beta_i,\qquad
+  a_i(t)=\min_v\mathop{\mathrm{Av}}_{B_t}|U_i-v|,\\
+  j_i(t)&=t\mathop{\mathrm{Av}}_{B_t}|\nabla A_i|
+                +t^2\mathop{\mathrm{Av}}_{B_t}|\nabla A_i|^2
+ \end{split}
+\]
+とおく．この補題の間，$a_i$ は半径を，$U_i$ は開集合を表さない．
+
+\begin{lemma}\label{lem:linear-oscillation}
+定理\ref{thm:flat-frame}の仮定に加え Ricci 平坦とする．
+$N,C_0$ だけによる $0<\tau<1/8$ と $C<\infty$ を選んで，
+十分先で
+\begin{equation}\label{eq:linear-oscillation}
+                   a_i(\tau)\le\tfrac12 a_i(1)+C(j_i(1)+B_i)
+\end{equation}
+とできる．特に系\ref{cor:carry-derivative}で
+$\tau$ は本補題でとり，和の各項 $t h_i(t)$ を $j_i(2t)$ に
+替えても同じ結論を得る．このとき $2t$ が上端を超える項には
+上端の固定倍まで枠を定義しておく．
+\end{lemma}
+
+\begin{proof}
+\proofstep{成分の Laplacian}
+$E_i=a_i(1)>0$，$j_i(1)+B_i=o(E_i)$ とする．
+$|U_i-v_i|$ の平均を最小とする $v_i$ は有界である．
+$G_i=A_i^t A_i$ の $B_{3/4}$ 上の平均を $\bar G_i$ とし
+$p_i=\bar G_i^{-1}v_i$ とおく．$\bar G_i\to1$ である．
+$W_i=\beta_i-A_i p_i$ とすると
+\[
+     \int_{B_{3/4}}|W_i|^2\,dm_i
+         \le C\int_{B_{3/4}}(|U_i-v_i|+|G_i-\bar G_i|)\,dm_i
+         \le C'E_i .
+\]
+実際，$|G_i-\bar G_i|$ が小さい所では $A_i^t$ の逆が有界であり，
+残りでは $W_i$ の一様有界性を使う．
+最後の不等式では $B_{3/4}$ を $B_1$ 内の小さい固定半径の球で覆い，
+一次の Poincaré 不等式を使った．平均の差は原点への最短測地線に沿って
+重なる球の鎖で評価でき，球の個数と各球の測度の逆数は体積比較で有界である．
+
+Ricci 平坦性と $\beta_i$ の閉性により，
+コンパクトな台をもつ一形式 $Y$ に対し
+\[
+       \int\langle\nabla\beta_i,\nabla Y\rangle\,dm_i
+                   =\int(\operatorname{div}\beta_i)
+                              (\operatorname{div}Y)\,dm_i .
+\]
+$W_i$ に切断関数の二乗を掛けて試験すると
+\[
+       \int_{B_{1/2}}|\nabla\beta_i|^2\,dm_i
+                    \le C(E_i+j_i(1)+B_i^2)=O(E_i)
+\]
+である．次に一列 $A_{i,b}$ と $B_{1/2}$ に台をもつ $\varphi$ に対して
+$Y=\varphi A_{i,b}$ を使う．$U_i^b=\langle\beta_i,A_{i,b}\rangle$ の
+微分を展開すると
+\[
+ \begin{split}
+  \left|\int U_i^b\Delta\varphi\,dm_i\right|
+   &\le C(B_i+j_i(1))\|d\varphi\|_\infty
+        +\|\varphi\|_\infty\int_{B_{1/2}}|\nabla\beta_i|\,|\nabla A_i|\,dm_i\\
+   &\le o(E_i)(\|d\varphi\|_\infty+\|\varphi\|_\infty).
+ \end{split}
+\]
+最後の積には $O(E_i)^{1/2}o(E_i)^{1/2}$ を使う．
+
+\proofstep{尺度を変える}
+従って $(U_i-v_i)/E_i$ に補題\ref{lem:scalar-lone}を成分ごとに適用できる．
+極限の調和関数は $B(o,1/4)$ 上で絶対値の積分が一以下である．
+補題\ref{lem:one-form-decay}の最後と同じく平坦な被覆に移り，
+内側の勾配を $L^1$ ノルムで評価すると
+$\limsup_i a_i(\tau)/E_i\le C_N\tau$ である．
+$\tau$ を十分小さくし，同補題と同じ対角列の議論で
+\eqref{eq:linear-oscillation} が従う．
+距離を $t$ で割ると誤差は $C(j_i(t)+tB_i)$ である．
+体積比較で $j_i(t)\le C_N j_i(2t)$ であり，
+隣り合う半径での最小化ベクトルの差を評価し和をとると，
+全ての半径で $U_i$ が同じベクトルに平均で近い．
+一様有界性と \eqref{eq:flat-frame} から
+$\beta_i$ 自身についての二乗平均の主張に戻れる．
+\end{proof}
+
+\subsection{二方向を残すときの積分評価}
+
+以下では第\ref{sec:two-directions}節の記号に戻す．
+半径を半分ずつ小さくして得られる評価を，異なる中心の間でも比較する．
+このとき二方向を残すことが $q=h+2$ として効く．
+
+\begin{lemma}\label{lem:slice-kernel}
+$i$ を固定し添字から省く．$C_0,C_1$ を固定し，
+$S\le t=2^{-a}R\le R$，$a\ge0$ の各半径を考える．
+$|b|\le R$ について，
+\[
+   \mathcal T f(b)=\sum_t P t^{1-q}
+                       \sup_z\int_{B(z,2t)}|f|\,d\mu
+\]
+とおく．上限は
+\[
+ \begin{gathered}
+       z\in\mathcal U,\quad |F(z)|\le 3R,\quad |F(z)-b|\le C_0t,\qquad
+       \mu(B(z,2t))\le C_1 t^q/P
+ \end{gathered}
+\]
+となる中心についてとり，ないときは零とする．
+このとき $H$ 上の Lebesgue 測度に対し，
+\begin{equation}\label{eq:slice-kernel}
+       \int_{|b|\le R}(\mathcal T f(b))^2\,db
+             \le C P(1+\log(R/S))\int |f|^2\,d\mu .
+\end{equation}
+定数は固定した二つの数と補題\ref{lem:two-coarse}の定数による．
+\end{lemma}
+
+\begin{proof}
+各中心で $B(z,2t)$ の指示関数に $Pt^{1-q}$ を掛ける．
+二つの $b,b'$ と $t\le s$ でとったこの関数の
+$L^2(d\mu)$ 内積は小さい方の球の測度から
+\[
+                       C P t s^{1-q}
+\]
+以下である．内積が正ならば $|b-b'|\le C's$ でもある．
+実際 $s$ が $R$ の小さい固定倍以下ならば
+二つの中心を結ぶ長さ $4s$ 以下の測地線で
+$|F|\le 5R$ が保たれ，\eqref{eq:two-laplace} を使える．
+それ以上では $|b|,|b'|\le R$ だけでよい．
+従って各半径で任意に一つずつとった関数（零も許す）の和を
+$K_b$ と書けば，$t$ から先に足して
+\[
+                   \langle K_b,K_{b'}\rangle
+                 \le C''P\max\{S,|b-b'|\}^{-h}
+\]
+を得る．ここで $h\ge1$ である．右辺の $b'$ についての積分は
+$C'''P(1+\log(R/S))$ 以下である．
+
+上限をとるときの可測性のため，各 $t$ で許される中心のうち
+$b$ によらない三条件を満たすものの可算稠密集合をとる．
+$|F(z)-b|\le C_0t$ を $|F(z)-b|<(C_0+1)t$ に緩めれば，
+球での積分の連続性から，この集合だけを使っても
+もとの上限以上になる．有限個に限れば最大化する中心を
+$b$ について可測にとれる．また，もとの上限自体もコンパクト集合での
+最大値であり，上半連続である．
+任意の非負な $g$ に対し $2g(b)g(b')\le g(b)^2+g(b')^2$ を用いれば
+\[
+            \left\|\int K_b\,g(b)\,db\right\|_2^2
+               \le C P(1+\log(R/S))\int g^2\,db .
+\]
+$|f|$ と内積をとり，有限集合を増やして主張を得る．
+\end{proof}
+
+\begin{lemma}\label{lem:weaker-path}
+命題\ref{prop:framed-transport}で
+\eqref{eq:controlled-path} に使う $H_i$ を，$1<p<2$ として
+\[
+                H_i^{(p)}=(\mathcal M_{R_i}|\nabla A_i|^p)^{1/p}
+\]
+に替える．この補題の $R_i$ は同命題の極大作用素の半径の上限である．
+このとき同命題の第一の主張の体積比の結論はそのまま成り立つ．
+また，到着点 $c_i(t_i)$ で全ての固定した $M>0$ に対し
+\[
+          s_i^2\mathop{\mathrm{Av}}_{B(c_i(t_i),Ms_i)}
+                                  |\nabla A_i|^2\to0
+\]
+を別に仮定すれば，その到着点について
+定理\ref{thm:flat-frame}の適用と第二の主張が従う．
+\end{lemma}
+\begin{proof}
+同命題の証明で道上の Gram 行列の収束には点での $|\nabla A_i|$ が使える．
+「流れの良い部分」の極大関数の平均には
+$L^p$ の極大不等式を用いればよい．
+従って「距離の比」まで同じ証明が使え，体積比を得る．
+到着点の $s_i$ 時間以内には $s_i H_i^{(p)}=o(1)$ の点がある．
+そこで Gram 行列の平均と点の値の差には
+一次の Poincaré 不等式と半径の半減を用いる．
+従って到着点の $Ms_i$ の球で Gram 行列が平均で単位行列に近い．
+追加仮定と合わせると \eqref{eq:flat-frame} となり，
+二つの中心の間で \eqref{eq:transport-intertwine} を得る議論も変わらない．
+\end{proof}
+
+\subsection{底の全体での比較}
+
 前節の記号を使い，
 \begin{equation}\label{eq:two-scale-cost}
-                \sqrt{L_i R_i}\left(1+\log\frac{R_i}{S_i}\right)\to0
+                L_i R_i\left(1+\log\frac{R_i}{S_i}\right)\to0
 \end{equation}
 を仮定する．この条件には，$L_i$ と $R_i$ の間に現れた
 トーラスの周期は入らない．
@@ -34,15 +310,38 @@ $\R^4$ は $\R^q$ に替え，K\"ahler 形式に関する条件は課さない�
 \end{proposition}
 
 \begin{proof}
-\proofstep{球からの積分と中心の条件}
+\proofstep{中心の選択}
 \eqref{eq:two-pushed} の左辺の測度を $F_i$ で $H$ に押し出す．
-極大不等式により，$|b_i|<R_i$ で
+$|b|\le R_i$ の球の体積の $3/4$ 以上の部分で，極大不等式により
 \begin{equation}\label{eq:two-push}
  (\mu_i+\gamma_i+\mathcal E_i\mu_i)
-     \{|F_i-b_i|<t,\ |F_i|\le4R_i\}
+     \{|F_i-b|<t,\ |F_i|\le4R_i\}
                    \le C (L_i R_i/P_i)t^h\qquad(t>0)
 \end{equation}
-とできる．ここで $q=h+2$ を使った．
+である．$1<p<2$ を固定して
+\[
+ f_i=\big(\mathcal M(|\nabla A_i|^p
+                     \mathbf 1_{\{|F_i|\le4R_i\}})\big)^{1/p}
+\]
+とおく．指示関数の外では零延長し，半径に上限を設けない．
+$\mathcal M$ の $L^{2/p}$ 有界性と \eqref{eq:two-pushed} から
+\[
+                   \int f_i^2\,d\mu_i\le C L_i R_i^{q-1}/P_i .
+\]
+この有界性は体積比較と五倍被覆による弱型評価を，
+各高さの半分を超える部分に適用し，分布関数を積分すれば従う．
+従って \eqref{eq:slice-kernel} は
+\[
+    R_i^{-h}\int_{|b|\le R_i}(\mathcal T f_i(b))^2\,db
+                      \le C L_i R_i(1+\log(R_i/S_i))\to0
+\]
+を与える．よって $|b_i|<R_i$ で \eqref{eq:two-push} とともに，
+任意の固定した $C_0,C_1$ に対して
+\begin{equation}\label{eq:two-small-kernel}
+                          \mathcal T f_i(b_i)=o(1)
+\end{equation}
+とできる．すなわち二つの定数を十分ゆっくり発散させてよい．
+
 $S_i\le t_i\le R_i$ とし，
 $|F_i(z_i)-b_i|\le C_0 t_i$，$|F_i(z_i)|\le3R_i$ とする．
 以下，$C_0$ は固定する．このとき，$t_i$ を単位とした
@@ -52,72 +351,76 @@ $t_i/R_i$ が正の値に収束するときは補題\ref{lem:two-coarse}によ�
 以下 $t_i=o(R_i)$ とする．
 
 \proofstep{短い道の費用}
-\eqref{eq:provisional-volume} と同様に，まず
+まず
 \[
-       \mu_i(B(z_i,t))\ge \tfrac12\mu_i(B(x_i,t))
-                              \qquad (t_i\le t\le R_i)
+       \tfrac12\le\frac{\mu_i(B(z_i,t))}{\mu_i(B(x_i,t))}
+                       \le2\qquad (t_i\le t\le R_i)
 \]
 を仮定する．補題\ref{lem:two-coarse}の $z_i'$ で
 $H_i(z_i')\le\eta_i/R_i$，$\eta_i\to0$ と書く．
 $H_i$ は第\ref{sec:frame-transport}節の $L_i$ を単位とした
-比較に使うものである．すなわち，もとの距離では
-半径の上限は $L_i$ の十分ゆっくり発散する倍数であり，
-$\mathcal E_i$ の極大関数の平方根を使う．
-補題の道の最後から $z_i$ へ，長さ $O(R_i)$ で線積分の小さい道を足す．
+比較に使うものである．もとの距離では
+半径の上限は $L_i$ の十分ゆっくり発散する倍数である．
+補題の道の最後から $z_i$ の近くへ，長さ $O(R_i)$ で
+$H_i^{(p)}$ の線積分の小さい道を足す．
 
-小さい固定した $\delta>0$ を選ぶ．
+小さい固定した $\delta>0$ に対し，
 $t_i\le t\le\delta R_i$ で \eqref{eq:two-volume} と \eqref{eq:two-push} により
-\[
-  \left(\mathop{\mathrm{Av}}_{B(z_i,t)}|\nabla A_i|^2\right)^{1/2}
-                   \le C_{0}'\sqrt{L_i R_i}/t .
-\]
+\begin{equation}\label{eq:two-maximal}
+          t^2\mathop{\mathrm{Av}}_{B(z_i,2t)}|\nabla A_i|^2
+                                         \le C_0' L_i R_i .
+\end{equation}
 ここで $F_i$ の微分の上界から使う球を $|F_i|\le4R_i$ に入れる．
-半径が $\delta R_i$ 以上ならば，中心を $z_i'$ に移し，
-同心球との体積比較で $C_\delta\eta_i/R_i$ の上界が使える．
+$B(z_i,2t)$ 上で，$\delta R_i$ 以下の半径なら
+$H_i^{(p)}$ の上限をとる各項は $f_i$ 以下，それ以上ならば
+中心を $z_i'$ に移し，体積比較で $C_\delta\eta_i/R_i$ 以下となる．
 極大作用素の上限に近い半径では，もとの零延長を使うか，
 $x_i$ の近くの大きい球での \eqref{eq:bounded-frame} により
 $\eta_i$ を $O(R_i)$ だけ増やせばよい．
-従って \eqref{eq:slice-maximal} の証明と同じく，
-小さい半径では弱型評価を使って
-\begin{equation}\label{eq:two-maximal}
-     \mathop{\mathrm{Av}}_{B(z_i,2t)}H_i
-           \le C_0''\left(\frac{\sqrt{L_iR_i}}{t}+
-                               \frac{\eta_i}{R_i}\right)
-                                  \qquad(t_i\le t\le R_i)
-\end{equation}
-となる．
+従って \eqref{eq:two-small-kernel} と仮定した上下の体積比により，
+$t=2^{-a}R_i$ について
+\[
+       \sum_{t_i\le t\le R_i} t
+           \mathop{\mathrm{Av}}_{B(z_i,2t)}H_i^{(p)}
+                  \le C(\mathcal T f_i(b_i)+\eta_i)=o(1) .
+\]
+ここで $t\ge\delta R_i$ では $z_i'$ を中心とする
+$O(R_i)$ の球での $H_i$ の平均が $C H_i(z_i')$ 以下であることを使った．
+これは小さい半径では極大不等式の弱型評価から，
+大きい半径では中心を移すことから従う．
 
 $z_i'$ から $B(z_i,R_i)$ の無作為な点までは，
 補題\ref{lem:controlled-loop}の「始点までの道」の構成で
 $H_i$ の線積分の期待値が $O(\eta_i)$ の道をとれる．
-実際，$z_i'$ の周りの $O(R_i)$ 以下の球では
-$H_i$ の平均が $C H_i(z_i')$ 以下となる．
-また最初の点の確率分布は $z_i'$ を中心とする
-$R_i$ の固定倍の球の等確率分布の定数倍以下である．
 以後，$z_i$ を中心とし半径を半減させながら独立に点をとり，
-同じく最短測地線で結ぶ．
-\eqref{eq:two-maximal} の右辺に $Ct$ を掛けて足すと，
-半径 $t_i$ までの費用の期待値は
-\[
-            C\left(\eta_i+\sqrt{L_iR_i}
-                               (1+\log(R_i/S_i))\right)=o(1)
-\]
-である．命題\ref{prop:good-slice}の証明のように，
-さらに十分ゆっくり発散する回数の半減を加えれば，
-$z_i$ から距離 $o(t_i)$ の点まで達する．
-$x_i$ からの道全体に沿って枠はほとんど正規直交し，
-命題\ref{prop:framed-transport}によって求める一致が従う．
-体積の下界の仮定は，破れたときに比が $1/2$ になる最大の半径へ移し，
-同じ結論を使えば外せる．
+同じく最短測地線で結ぶ．前の和の評価から，
+半径 $t_i$ の定数倍までの $H_i^{(p)}$ の線積分の期待値は $o(1)$ である．
+体積比較により最後の半径での評価から，
+さらに十分ゆっくり発散する回数の半減を加えてもよい．
+このようにして $z_i$ から距離 $o(t_i)$ の点まで達する．
+$x_i$ からの道全体に沿って枠はほとんど正規直交するので
+\eqref{eq:controlled-path} の速度に関する条件も成り立つ．
+到着点において補題\ref{lem:weaker-path}の二乗平均の条件は，
+\eqref{eq:two-maximal} を $t_i$ の固定倍に用い，体積比較をすれば従う．
+従って同補題によって求める一致が従う．
+最初の体積比の仮定は，破れたときに比が $1/2$ または $2$ になる
+最大の半径へ移し，同じ結論を使えば外せる．
+実際，$t_i$ が増えるので $|F_i(z_i)-b_i|$ の条件は保たれる．
 
 \proofstep{微分の維持}
-上の証明で，$t_i\le t\le R_i$ の各半径の
-$\mathcal E_i$ の平均の平方根に $t$ を掛け，
-任意の固定比で半径を小さくしながら足した値も零に近づく．
+$t_i\le t\le\delta R_i$ を任意の固定比で半減と同様に小さくするとき，
+\[
+  \sum_t\left(t\mathop{\mathrm{Av}}_{B(z_i,2t)}|\nabla A_i|
+              +t^2\mathop{\mathrm{Av}}_{B(z_i,2t)}|\nabla A_i|^2\right)
+                  \le C\left(\mathcal T f_i(b_i)
+                        +L_iR_i(1+\log(R_i/S_i))\right)\to0 .
+\]
+実際，第一項では一つ大きい二進の半径と比較し
+$|\nabla A_i|\le f_i$ を使い，第二項では \eqref{eq:two-maximal} を使う．
 $t_i$ で測った $Q_i$ は，原点を移して局所持ち上げを使うと，
 極限では $U$ への射影になる．
 実際，$R_i$ の尺度で補題\ref{lem:two-coarse}の第二の主張を使い，
-$dQ_i$ の各成分に系\ref{cor:carry-derivative}を使う．
+$dQ_i$ の各成分に補題\ref{lem:linear-oscillation}の後半を使う．
 初めに $R_i^*=o(R_i)$ を $t_i=o(R_i^*)$ かつ $R_i^*/R_i$ が
 十分ゆっくり零に近づくように選び，その半径までの平均の収束を
 対角列で確保する．

@@ -15,10 +15,10 @@ $\kappa_0|_A\ne0$ と $\kappa_0|_C\ne0$ は同値である．
 \begin{align}
  \Theta_0(e_1,a,b)\ne0
       &\ \Longrightarrow\
-          \liminf_i\sqrt{r_i u_i}\log(u_i/s_i)>0,\label{eq:interval-first-cost}\\
+          \liminf_i r_i u_i\log(u_i/s_i)>0,\label{eq:interval-first-cost}\\
  \kappa_0(a,b)\ne0
       &\ \Longrightarrow\
-          \liminf_i\sqrt{r_i s_i}\log(s_i/t_i)>0 .\label{eq:interval-second-cost}
+          \liminf_i r_i s_i\log(s_i/t_i)>0 .\label{eq:interval-second-cost}
 \end{align}
 特に二つの積がともに零に近づくことはない．
 \end{theorem}
@@ -90,7 +90,7 @@ $d\mu_i$ で積分し $\int\chi(f_i)\,d\mu_i$ で割ると
 
 \proofstep{最初の一方向と第三の方向を使う}
 次に $\kappa_0(a,b)\ne0$ とし，
-$\sqrt{r_i s_i}\log(s_i/t_i)\to0$ となる部分列を考える．
+$r_i s_i\log(s_i/t_i)\to0$ となる部分列を考える．
 命題\ref{prop:two-slice}で，今度は $j$ を $t_i$ の段階とする．
 定理\ref{thm:interval-directions}の証明でとった二つの独立な方向 $w\in A$
 それぞれに対し，$w'\in A$ を直交する単位ベクトルとする．

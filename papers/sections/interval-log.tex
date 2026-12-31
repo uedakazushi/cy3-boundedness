@@ -15,22 +15,22 @@ $b_3=2$ ならそのまま，それ以外なら定理\ref{thm:all-scales}の
 $r=1$ の点を選ぶ．次が成り立つ．
 \begin{enumerate}
  \item $\sup_i\tau_i<\infty$ かつ
- $d_i=O(D_i^{12}/M_i^{12})$ ならば
+ $d_i=O(D_i^{12}/M_i^6)$ ならば
  \begin{equation}\label{eq:interval-log}
-                    \lambda_1(X_i)=O\left(\frac{M_i^2}{D_i^3}\right).
+                    \lambda_1(X_i)=O\left(\frac{M_i}{D_i^3}\right).
  \end{equation}
  このとき定理\ref{thm:interval-directions}の点を
  \eqref{eq:bounded-frame} も課してとれば，$A$ は
- $L$ 内の Lagrange 平面であり，$r_i u_i\ge c/M_i^2$ である．
+ $L$ 内の Lagrange 平面であり，$r_i u_i\ge c/M_i$ である．
  \item $\sup_i\tau_i<\infty$ かつ
- $D_i^3\lambda_1(X_i)/M_i^2\to\infty$ ならば
+ $D_i^3\lambda_1(X_i)/M_i\to\infty$ ならば
  \begin{equation}\label{eq:interval-large-degree}
-                   \frac{d_i M_i^{12}}{D_i^{12}}\longrightarrow\infty .
+                   \frac{d_i M_i^6}{D_i^{12}}\longrightarrow\infty .
  \end{equation}
  このとき同じ選択による $A$ は複素直線であり，
- $r_i s_i\ge c/M_i^2$ である．
+ $r_i s_i\ge c/M_i$ である．
  \item $\sup_i\tau_i<\infty$ だけを追加したときも，
- 同じ選択で $r_i u_i\ge c/M_i^2$ となる．
+ 同じ選択で $r_i u_i\ge c/M_i$ となる．
 \end{enumerate}
 ここで半径の下界の定数はその選択と部分列に依存してよい．
 \end{theorem}
@@ -39,15 +39,15 @@ $r=1$ の点を選ぶ．次が成り立つ．
 五つの半径の積が $D_i^{-6}$ と定数倍で比較でき，全て一以下だから，
 $\log(u_i/s_i),\log(s_i/t_i)\le 6M_i+O(1)$ である．
 従って $\Theta_0(e_1,a,b)\ne0$ ならば
-\eqref{eq:interval-first-cost} により $r_i u_i\ge c/M_i^2$ となり，
+\eqref{eq:interval-first-cost} により $r_i u_i\ge c/M_i$ となり，
 定理\ref{thm:interval-directions}の第二の主張で
 \eqref{eq:interval-log} を得る．
 $\kappa_0(a,b)\ne0$ ならば，
-\eqref{eq:interval-second-cost} により $r_i s_i\ge c/M_i^2$ である．
-特に $r_i u_i\ge c/M_i^2$ であり，さらに
+\eqref{eq:interval-second-cost} により $r_i s_i\ge c/M_i$ である．
+特に $r_i u_i\ge c/M_i$ であり，さらに
 \[
-          (r_i u_i s_i) M_i^4
-              =(r_i s_i M_i^2)^2\,\frac{u_i}{r_i s_i}\to\infty .
+          (r_i u_i s_i) M_i^2
+              =(r_i s_i M_i)^2\,\frac{u_i}{r_i s_i}\to\infty .
 \]
 ここでは $s_i=o(u_i)$ である．従って
 $d_i\ge c'D_i^{12}(r_i u_i s_i)^3$ から
@@ -66,10 +66,10 @@ $|\Theta_0(e_1,a,b)|^2+\kappa_0(a,b)^2=1$ より
 \begin{corollary}\label{cor:interval-hodge}
 前定理の第一の場合に $b_3\ge4$ とし，第1節の族を $S_i'$ と書けば
 \[
-                       R(S_i')\ge c\,\frac{D_i^6}{(\log D_i)^4}
+                       R(S_i')\ge c\,\frac{D_i^6}{(\log D_i)^2}
 \]
 である．特に $R(S_i')$ に上界もあれば，
-$d_i=O(D_i^{12}/(\log D_i)^{12})$ の下で閉区間に収束するには
+$d_i=O(D_i^{12}/(\log D_i)^6)$ の下で閉区間に収束するには
 $\tau_i\to\infty$ が必要である．
 \end{corollary}
 \begin{proof}

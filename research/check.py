@@ -987,6 +987,20 @@ r28,u28,s28,t28,v28,L28,M28 = symbols("r28 u28 s28 t28 v28 L28 M28",positive=Tru
 V28 = r28*u28*s28*t28*v28
 assert simplify(V28*(L28*t28**2/(r28*u28*t28**3))**2
                -L28**2*s28*v28/(r28*u28*t28))==0
-assert simplify((r28*s28*M28**2)**2*u28/(r28*s28)-r28*u28*s28*M28**4)==0
+P28 = r28*u28*s28
+assert simplify((r28*s28*M28)**2*u28/(r28*s28)-P28*M28**2)==0
+# Equalities in the estimate with just the shorter pair (Sec. 86).
+assert simplify((u28*s28)**3/P28**2-u28*s28/r28**2)==0
+assert simplify((r28*s28*M28)**2*u28/s28-r28*P28*M28**2)==0
+assert simplify((P28/r28**2)/(P28**3*M28**4)-(r28*P28*M28**2)**(-2))==0
+
+# Inner products of the averaging kernels in Sec. 83, h=q-2.
+# Sum all dyadic (t,s) with t<=s and s >= distance, dropping fixed constants.
+for h29 in range(1,4):
+    for depth29 in (0,5,16):
+        for j29 in range(depth29+1):
+            total29 = sum(2**(a29*(h29+1)-b29)
+                          for a29 in range(j29+1) for b29 in range(a29,depth29+1))
+            assert 2**(h29*j29) <= total29 <= 4*2**(h29*j29)
 
 print("Auxiliary equalities and finite checks passed.")

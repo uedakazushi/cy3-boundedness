@@ -27,7 +27,7 @@
 \widowpenalty=6000
 \title{Calabi--Yau 三次元多様体の変形と\\短い整三次類をもつ部分の体積}
 \author{}
-\date{2026年12月31日\quad v3.6}
+\date{2026年12月31日\quad v3.7}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -117,8 +117,8 @@ Picard 数一では四次元および五次元のコンパクトな Riemann 軌�
 固有値が有界ならば，区間の内側で五つのトーラス方向を比較して，
 原始次数と整三次類の第一極小値に必要条件を与える．
 特にこの固有値が有界で区間に収束する場合に，
-所定の変形の下で $d=O(D^{12}/(\log D)^{12})$ ならば
-$\lambda_1=O((\log D)^2/D^3)$ となる．
+所定の変形の下で $d=O(D^{12}/(\log D)^6)$ ならば
+$\lambda_1=O((\log D)/D^3)$ となる．
 \end{abstract}
 
 \section{主定理}
@@ -501,10 +501,19 @@ $J$ 倍であることを示す．
 さらに小さい尺度でその全体を同時に調べる．
 二つの間に別のトーラスが現れるときも，第一の円周の
 管状近傍を使えば，その中間の周期を比較の条件から外せる．
+この比較で半径を順に半減するとき，一形式の成分を絶対値の平均で評価し，
+異なる中心の球の重なりを用いる．これにより半減の回数の平方根に
+比例する誤差で比較できる．
 第84節で最初と第三，第二と第三の二組について作る整周期を比較すると，
 区間の場合に必要な尺度の比が得られる．
 定理\ref{thm:interval-log}により，前の一形式の固有値が有界ならば，
-$d=O(D^{12}/(\log D)^{12})$ から $\lambda_1=O((\log D)^2/D^3)$ が従う．
+$d=O(D^{12}/(\log D)^6)$ から $\lambda_1=O((\log D)/D^3)$ が従う．
+さらに一組だけの周期から，定理\ref{thm:interval-wider}では
+$d=O(D^{12}/(\log D)^{9/2})$ の範囲でも
+$(\log D)^{1/4}\lambda_1\to0$ を得る．
+実二次元で二方向を比べるときにも同じ積分評価が適用でき，
+定理\ref{thm:surface-log}で \eqref{eq:log-bound} と
+\eqref{eq:anisotropic-degree} の対数の指数を六から三に下げる．
 
 \section{余体積の微分}
 $\nabla=D+\theta+\theta^*$ は平坦接続の Hodge 分解で，$D$ は型を保つ計量接続である．
@@ -955,6 +964,8 @@ $H^1(\OO_X)=H^2(\OO_X)=0$ から偏極が延長する．切断は小平消滅に
 \input{sections/direction-slice}
 \input{sections/interval-angle}
 \input{sections/interval-log}
+\input{sections/one-period}
+\input{sections/surface-log}
 \begin{thebibliography}{99}
 \bibitem{AH}
 L.~Ambrosio and S.~Honda,
