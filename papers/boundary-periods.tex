@@ -24,7 +24,7 @@
 \widowpenalty=6000
 \title{Calabi--Yau 三次元多様体の変形空間の境界と\\Weil--Petersson 計量の下界}
 \author{}
-\date{2026年12月31日\quad v1.2}
+\date{2026年12月31日\quad v1.3}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -42,6 +42,13 @@ Kodaira--Spencer 類と体積形式の縮約の Hodge ノルムで上から評�
 局所完全交叉または解析的にトーリックである場合に適用できる．
 より一般に孤立特異点では，平滑化の枝の接空間の次元と枝の次元の差を，
 一変数平滑化の全空間の Du Bois 不変量で評価する．
+また各特異点の局所の平滑化成分に沿って接空間の極限をとると，
+平滑ファイバーの第二 Betti 数が一であることから，
+その直和と大域の一次変形の制限像が局所の一次変形空間を張る．
+これにより，選んだ局所成分が全て滑らかなら
+対応する大域の枝の滑らかさが従う．
+局所の各成分の接錐がその各既約成分の一般点で被約ならば，
+境界の一般点で正規化の微分の単射性を得る．
 \end{abstract}
 
 \section{序論}\label{sec:main}
@@ -178,6 +185,29 @@ Du Bois 不変量 $b^{1,1}$ の和で上から抑えられる．
 三次交叉形式の階数の半分を引いた和を経由する．
 上界が零になる場合に定理\ref{thm:main}を適用できる．
 
+第\ref{sec:limiting-tangents}--\ref{sec:smoothing-transverse}節では
+平滑化成分の次元に関する Greuel--Looijenga の公式
+\cite[定理2.31，2.41]{Gre} と局所双対性を用いる．
+定理\ref{thm:limit-transverse}は
+局所の平滑化成分の接空間の極限に対して大域の一次変形が
+横断的であることを示す．双対の側で，四次元の全空間の対数一形式を
+三次元の中心に制限し，さらにリンクに移すことが鍵である．
+定理\ref{thm:branch-by-local}により，大域の枝の接空間の次元と
+枝の次元の差は，同じ差を局所の各枝について足したもの以下となる．
+特に各点で選択した局所の被約な平滑化成分が滑らかなら
+系\ref{cor:local-criterion}で $R(S)\le C_g$ を得る．
+
+さらに定理\ref{thm:mult-product}で大域の枝の重複度を
+局所の枝の重複度の積で上から評価する．
+境界の一般点ではこの大域の重複度が $1+J_E$ である．
+定理\ref{thm:normal-tangent}では接空間の極限への横断性を
+接錐の上で用い，局所の枝の接錐が正規なときにも
+$J_E=0$ を得る．
+
+定理\ref{thm:generic-tc}では，
+境界での三次交叉形式の次元と各局所の接空間の極限を合わせることで，
+接錐の仮定を各成分の一般点での被約性に弱める．
+
 上記の正規化の条件が一般に成り立つことや，
 $R(S)$ を抑えた場合の $d$ の上界までは得ていない．
 
@@ -238,6 +268,12 @@ $R(S_i)$ は有界であり，指定した点での第一極小値には
 \input{sections/exterior-three}
 \input{sections/branch-tangent}
 \input{sections/smoothing-one-forms}
+\input{sections/limiting-tangents}
+\input{sections/log-link-transversality}
+\input{sections/smoothing-transverse}
+\input{sections/branch-multiplicity}
+\input{sections/normal-tangent-cones}
+\input{sections/fixed-local-planes}
 
 \begin{thebibliography}{99}
 \bibitem{Alt}
@@ -260,6 +296,9 @@ O.~Fujino, \emph{Semi-stable minimal model program for varieties with trivial ca
 D.~Greb, S.~Kebekus, S.~J.~Kovács and T.~Peternell,
 \emph{Differential forms on log canonical spaces},
 \arx{1003.2913v4}.
+\bibitem{Gre}
+G.-M.~Greuel, \emph{Deformation and smoothing of singularities},
+\arx{1903.03661v1}.
 \bibitem{Gross}
 M.~Gross, \emph{Deforming Calabi--Yau threefolds},
 \arx{alg-geom/9506022v2}.

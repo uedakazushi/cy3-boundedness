@@ -1,0 +1,96 @@
+% !TeX root = ../boundary-periods.tex
+\section{局所の平滑化成分による大域の枝の評価}\label{sec:smoothing-transverse}
+
+\begin{theorem}\label{thm:branch-by-local}
+第\ref{sec:link}節の設定で，局所の各被約な平滑化成分 $C_p$ について
+\begin{equation}\label{eq:local-bound}
+           0\le \dim T_0B-n
+               \le \sum_p\big(\dim T_0 C_p-\dim C_p\big).
+\end{equation}
+特に各 $C_p$ が滑らかならば $B$ は滑らかであり，
+局所の成分の積のスキーム論的逆像 $f^{-1}(C)$ も $B$ と一致する．
+ほかの局所成分や局所変形空間全体の滑らかさは必要ない．
+\end{theorem}
+\begin{proof}
+大域の枝 $B$ において原点を通り，原点以外では平滑ファイバーを与える
+正則弧をとる．各点で誘導される平滑化は $C_p$ を通る．
+従って命題\ref{prop:limiting-tangents}と系\ref{cor:all-tangent}から
+\[
+              \dim T^1_Z=n+\sum_p(\tau_p-c_p') .
+\]
+一方，各 $C_p$ で滑らかな点を通る弧を独立にとれば，
+定理\ref{thm:limit-transverse}で
+$\operatorname{im}\rho_1+T_0C=T^1_{\mathrm{loc}}$ を得る．
+従って
+\[
+  \dim T_0 f^{-1}(C)
+      =\dim T^1_Z-\dim T^1_{\mathrm{loc}}+\dim T_0 C
+      =n+\sum_p(\dim T_0 C_p-c_p').
+\]
+$B\subset f^{-1}(C)$ であり $\dim B=n$ だから，
+\eqref{eq:local-bound} が従う．右端が零なら $f^{-1}(C)$ の
+次元と埋め込み次元が等しく，この芽は滑らかで $B$ に一致する．
+\end{proof}
+
+\begin{corollary}\label{cor:local-criterion}
+定理\ref{thm:main}の各 $j\in\mathcal B$ において，
+選んだ中心の特異点が孤立し，一般の平滑化に対応する各点の
+局所の被約な平滑化成分が滑らかならば
+\[
+                   R(S)\le C_g,\qquad
+                   \sup_S\lambda_1\ge c_g/\sqrt{C_g}.
+\]
+\end{corollary}
+\begin{proof}
+定理\ref{thm:branch-by-local}により選んだ大域の枝は滑らかである．
+後は系\ref{cor:toric-ratio}と同じである．
+\end{proof}
+
+定理\ref{thm:branch-by-local}には Gross の方程式の個数の評価を
+使っていない．定理\ref{thm:isolated-branches}でのトーリックな場合には，
+局所変形空間の各成分の線型性だけを Altmann から用いて
+系\ref{cor:local-criterion}を適用することもできる．
+第\ref{sec:toric-link}--\ref{sec:toric-filling}節の計算は，
+どの局所の周期がその成分の接空間を与えるかを具体的に記述する．
+
+\begin{proposition}\label{prop:global-nash}
+$B$ の滑らかな点で平滑ファイバーを与える点から
+原点に近づく弧をとる．各局所での像が原点以外で $C_p$ の
+滑らかな点にあるとする．このとき $B$ の接空間の極限は
+\[
+                           \rho_1^{-1}\big(\bigoplus_p\Lambda_p\big)
+\]
+と一致する．さらに $\operatorname{im}\rho_1+\bigoplus_p\Lambda_p
+=T^1_{\mathrm{loc}}$ は，局所の各成分の原点での接錐の
+被約な既約成分の一般の滑らかな点での接空間を
+$\Lambda_p$ としたときにも成り立つ．
+\end{proposition}
+\begin{proof}
+第一の主張の包含は $f$ の微分をとり，極限に移ればよい．
+実際，写像を周囲の滑らかな空間の間の写像に延ばせば，
+接空間の極限はそれぞれ原点での Zariski 接空間に入り，
+$df_0$ の制限は $\rho_1$ である．右辺の次元は
+定理\ref{thm:limit-transverse}と
+$\dim T^1_Z=n+\sum_p(\tau_p-c_p')$ から $n$ である．
+
+第二の主張について，局所の一成分 $C_p$ の次元を $c_p'$ とし，
+原点を中心にブローアップする．例外因子の被約な各成分は
+射影化した接錐の成分である．ブローアップの正規化で
+その一成分の上の素因子をとり，一般点での座標を
+$(t,y_2,\ldots,y_{c_p'})$ とする．
+周囲のベクトル空間の原点を中心とする座標で元の空間への写像は
+\[
+                       x=t^m u(t,y),\qquad u(0,y)\ne0
+\]
+と書ける．$y\mapsto[u(0,y)]$ は例外因子の被約成分に
+一般に有限で，標数零だから一般点で階数 $c_p'-1$ である．
+従って $y$ を一般に固定した弧に沿う接空間の極限は
+\[
+           \langle u(0,y),\partial_{y_i}u(0,y)\ (2\le i\le c_p')\rangle
+\]
+となる．実際，$\partial_t x$ を $t^{m-1}$，$\partial_{y_i}x$ を
+$t^m$ で割った極限をとればよい．弧は原点を除き
+滑らかな点で平滑ファイバーを与えるようにとれる．
+これは被約な接錐成分の一般点での接空間であるから，
+定理\ref{thm:limit-transverse}を使える．
+\end{proof}

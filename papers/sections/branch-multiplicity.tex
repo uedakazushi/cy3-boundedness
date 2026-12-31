@@ -1,0 +1,151 @@
+% !TeX root = ../boundary-periods.tex
+\section{局所の成分の重複度と正規化の微分}\label{sec:branch-multiplicity}
+
+局所の平滑化成分が特異な場合に
+定理\ref{thm:limit-transverse}を用いる．
+解析的な芽 $(V,o)$ の Hilbert--Samuel 重複度を
+$\operatorname{mult}_o V$，スキームとしての接錐を
+$\operatorname{TC}_o V=\operatorname{Spec}\operatorname{gr}_{\mathfrak m_o}
+\OO_{V,o}$ とする．この節では第\ref{sec:link}節の記号を使い
+\[
+    V=T^1_{\mathrm{loc}},\qquad A_0=\operatorname{im}\rho_1\subset V,\qquad
+    r_0=\dim\ker\rho_1,\qquad s_0=\operatorname{codim}_V A_0,\qquad
+    K=\prod_p\operatorname{TC}_0 C_p
+\]
+とおく．各 $S_p$ はその接空間に最小埋め込みを選んでおく．
+$C=\prod_p C_p$ の次元を $c_0$ とすると，
+$n=r_0+c_0-s_0$ である．
+$K=\operatorname{TC}_0 C$ は台が純次元 $c_0$ の錐である．
+実際，積での次数付き環は各因子の次数付き環のテンソル積であり，
+接錐の台の次元の主張は原点のブローアップの例外因子が
+純余次元一であることから従う．
+
+\begin{lemma}\label{lem:cone-intersection}
+$K\cap A_0$ の各既約成分の次元は $c_0-s_0$ である．
+\end{lemma}
+\begin{proof}
+$K_{\mathrm{red}}$ の各既約成分 $K'$ について
+その滑らかな点での接空間の極限 $H$ は全て
+\[
+                              H+A_0=V
+\]
+を満たす．実際，積の各因子で一般の点の接空間は
+命題\ref{prop:global-nash}の証明によって局所の平滑化の枝の接空間の
+極限となる．このような極限全体は Grassmann 多様体の閉集合なので，
+さらに極限に移っても定理\ref{thm:limit-transverse}を使える．
+ここで横断性自体を極限で保たれる条件としたわけではない．
+
+$K'\cap A_0$ の被約な既約成分を $W$ とする．
+$K'$ の滑らかな点から接空間への写像のグラフの閉包をとり，
+その解消を $P$，$K'$ への固有射を $\pi$ とする．
+$x\in P$ の表す平面を $H_x$ とすると
+$d\pi(T_xP)\subset H_x$ である．実際，稠密な開集合上のこの包含は
+普遍商束への合成が零という閉条件である．
+$u\in W$ を一般にとれば，$\pi(x)=u$ となる全ての $x$ について
+\[
+                            T_u W\subset H_x\cap A_0
+\]
+である．これを見るには $\pi^{-1}(W)_{\mathrm{red}}$ を有限個の
+滑らかな局所閉集合に層別し，各層で $W$ の滑らかな開集合への射が
+滑らかになるように，支配しない層の像と臨界値を避ければよい．
+従って $\dim W\le c_0-s_0$ であり，
+逆向きは $s_0$ 本の線型方程式で切っていることから従う．
+\end{proof}
+
+\begin{theorem}\label{thm:mult-product}
+各点で選んだ局所の被約な枝の重複度により
+\begin{equation}\label{eq:mult-product}
+                        \operatorname{mult}_0 B
+                               \le\prod_p\operatorname{mult}_0 C_p
+\end{equation}
+が成り立つ．
+\end{theorem}
+\begin{proof}
+\proofstep{有限射}
+$f:T\to S_{\mathrm{loc}}$ に $r_0$ 個の関数を加えて
+$V\times\C^{r_0}$ への埋め込みをとる．実際，$\ker\rho_1$ 上で
+その微分が同型となるようにとれば接空間で単射になるので，
+解析的な閉埋め込みとなる．
+原点での接空間は $A_0\times\C^{r_0}$ である．
+従って $T$ 上零となる $s_0$ 個の正則関数 $G_i$ で
+一次の部分がこの線型空間を定義するものがある．
+これらの関数を被約既約な芽 $C\times\C^{r_0}$ に制限し，
+その局所環を $R$ とする．
+補題\ref{lem:cone-intersection}により
+$K\times\C^{r_0}$ で $G_i$ の一次の部分の共通零点集合は次元 $n$ である．
+従ってさらに $n$ 本の一般の線型形式 $y_i$ を加えれば
+接錐での一次の部分の共通零点は原点だけになる．
+よって $(G,y)$ は有限な正則写像の芽
+\[
+                C\times\C^{r_0}\longrightarrow \C^{s_0+n}
+\]
+を与え，その次数は $\operatorname{mult}_0(C\times\C^{r_0})$ である．
+実際，$Q=(G,y)$ の生成元の一次の部分が次数付き環で
+パラメータ系をなすから，十分大きい $k$ に対し
+$\mathfrak m_R^{k+1}=Q\mathfrak m_R^k$ が中山の補題で従う．
+従って $Q$ と $\mathfrak m_R$ に関する重複度は等しい．
+$Q$ に関する重複度は，正則な底の局所環を $D$ として，
+有限 $D$ 加群 $R$ の階数に等しい．
+
+\proofstep{部分空間での次数}
+$B$ は $C\times\C^{r_0}$ の被約既約な部分空間で，
+$G=0$ の空間に有限に写り，次元からこの空間を支配する．
+この制限の次数は上の有限射の次数以下である．
+実際，$B$ を定める素イデアルを $\mathfrak p\subset R$ とし，
+$R/\mathfrak p$ の元でその商体を
+$\operatorname{Frac}(D/(G))$ 上生成するものを一つ選ぶ．
+これは標数零での原始元の定理によりとれる．
+$R$ への持ち上げの $\operatorname{Frac}(D)$ 上の最小多項式は，
+整性と $D$ の正規性から $D$ に係数をもち，次数は
+$\operatorname{rank}_D R$ 以下である．これを $(G)$ で割って
+選んだ元の満たすモニック多項式を得る．
+一方，$B$ 上の $y$ による次数は $(y)$ に関する重複度であり，
+$\operatorname{mult}_0 B$ 以上である．
+次数付き環の Hilbert 級数の積をとれば
+$\operatorname{mult}_0(C\times\C^{r_0})=\prod_p\operatorname{mult}_0 C_p$
+なので \eqref{eq:mult-product} が従う．
+\end{proof}
+
+\begin{lemma}\label{lem:divisor-mult}
+第\ref{sec:branch-differential}節で，$E$ の一般点での正規化に
+対応する被約な解析的既約成分を $B$ とすれば
+\[
+                        1+J_E=\operatorname{mult}_0 B .
+\]
+また $\operatorname{TC}_0 B$ の台は線型空間である．
+この主張には特異点の孤立性を要しない．
+\end{lemma}
+\begin{proof}
+正規化の元の点とその像を一般にとり，それらを原点とする．
+正規化の素因子上で像への階数は $n-1$ だから，周囲の空間の座標の
+$n-1$ 個を正規化上の接方向の座標 $y$ に使える．
+他の座標から $E$ 上での値を $y$ の関数として引けば，
+正規化写像は
+\[
+                  (t,y)\longmapsto (y,x_i=t^\mu a_i(t,y))
+\]
+と書ける．ここで $\mu$ は全ての $x_i$ の消滅位数の最小値であり，
+一般点をとっているので $a_1(0,0)\ne0$ としてよい．
+単元の根を吸収すれば $x_1=t^\mu$ となる．
+微分の最大小行列式の最小の位数は $\mu-1$ である．
+また $B$ の極大イデアルは正規化上で $(y,t^\mu)$ を生成する．
+正規化は有限で階数一なので，重複度はこのパラメータ系の重複度
+$\mu$ と等しい．
+最後に $x_i-a_i(0,0)x_1=o(\|(y,x)\|)$ であるから，
+接錐の台は一つの $n$ 次元線型空間に含まれ，次元から一致する．
+\end{proof}
+
+\begin{corollary}\label{cor:mult-ratio}
+定理\ref{thm:main}の各 $j\in\mathcal B$ で中心の特異点が孤立するとし，
+対応する局所の平滑化成分の重複度の積を $\mu_j$ とする．
+滑らかな中心では $\mu_j=1$ とする．このとき
+\[
+              R(S)\le C_g+nm\sum_{j\in\mathcal B}
+                     \left(\frac{\mu_j}{l_j}-1\right)_+
+                              \frac{D_j A^{n-1}}{A^n}.
+\]
+\end{corollary}
+\begin{proof}
+補題\ref{lem:divisor-mult}と定理\ref{thm:mult-product}から
+$1+J_{E_j}\le\mu_j$ である．これを \eqref{eq:main} に代入する．
+\end{proof}

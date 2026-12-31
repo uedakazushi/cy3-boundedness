@@ -1,0 +1,120 @@
+% !TeX root = ../boundary-periods.tex
+\section{局所の平滑化に沿った接空間の極限}\label{sec:limiting-tangents}
+
+第\ref{sec:link}節の $S_p,C_p,B$ をとる．
+この節では一つの孤立特異点 $p$ で，局所の半普遍族を正則弧
+$\gamma:(\Delta,0)\to(C_p,0)$ に引き戻して平滑化を得る．
+全空間の小さい Stein 代表を $Y$ とし，$Y^*=Y\setminus\{p\}$，
+$U_p=Z\cap Y^*$ と書く．
+$\gamma$ は大域の平滑化から来る必要はない．
+$Y^*$ 上の相対余接束を $\mathcal V$，相対接束を $\mathcal W$ とする．
+$Y$ から定めた第\ref{sec:smoothing-one-forms}節の次元を
+$q_p(\gamma)$ と書く．以下の二つの像を比較する．
+\begin{align*}
+  \Lambda_p(\gamma)
+   &=\operatorname{im}\big(H^1(Y^*,\mathcal W)
+                      \longrightarrow H^1(U_p,T_{U_p})=T^1_p\big),\\
+  P_p(\gamma)
+   &=\operatorname{im}\big(H^1(Y^*,\mathcal V)
+                      \longrightarrow H^1(U_p,\Omega^1_{U_p})\big).
+\end{align*}
+
+\begin{lemma}\label{lem:punctured-duality}
+次元 $d\ge3$ の Gorenstein 局所環 $R$ と，
+閉点を除いた部分で局所自由な反射的有限加群 $D$ をとる．
+$R$ は複素数体上の滑らかな点または孤立特異点の解析的あるいは代数的局所環とする．
+$U$ を閉点を除いた部分とし，そこに定まる束を $\mathcal E$ とする．
+双対化加群の自明化を固定すると，$1\le i\le d-2$ に対して
+\begin{equation}\label{eq:punctured-duality}
+            H^i(U,\mathcal E)^\vee
+                \simeq H^{d-1-i}(U,\mathcal E^\vee)
+\end{equation}
+である．ここで解析的な場合，コホモロジーは十分小さい
+Stein 近傍から閉点を除いた部分でとる．対は積と縮約の後に局所トレースをとるもので，
+両辺は有限次元であり，$R$ の作用は互いに転置である．
+\end{lemma}
+\begin{proof}
+まず $\operatorname{Spec}R$ で考える．
+$H^i(U,\mathcal E)=H^{i+1}_{\mathfrak m}(D)$ の双対は
+局所双対性により $\operatorname{Ext}_R^{d-1-i}(D,R)$ である．
+この $\operatorname{Ext}$ は閉点に台をもつので有限長であり，
+局所双対は剰余体上の双対でよい．また自由分解の双対の各項で
+台付きコホモロジーは $d$ 次未満で零だから，
+$1\le j\le d-2$ に対して
+\[
+            \operatorname{Ext}_R^j(D,R)
+                   \xrightarrow{\sim} H^j(U,\mathcal E^\vee)
+\]
+である．これは局所双対性の積による表示と両立する．
+すなわち右辺での積を $H^{d-1}(U,\OO)=H^d_{\mathfrak m}(R)$ に送り，
+局所トレースを施す．
+
+解析的局所環についても，解析的 Stein 近傍で同じ自由分解と
+深さによる計算をすれば，両辺の次数のコホモロジーを
+局所環の $\operatorname{Ext}$ と同一視できる．
+従ってこの場合も局所環のスペクトルで対を計算してよい．
+特に有限長の各群の比較は制限と両立する．
+代数的な芽とその解析化も，有限長の $\operatorname{Ext}$ を
+同じ完備局所環で計算することで比較できる．
+\end{proof}
+
+\begin{proposition}\label{prop:limiting-tangents}
+$\tau_p=\dim T^1_p$，$c_p'=\dim C_p$ とおく．
+局所双対性 \eqref{eq:punctured-duality} で
+\begin{equation}\label{eq:local-plane}
+  \Lambda_p(\gamma)^\perp=P_p(\gamma),\qquad
+  \dim\Lambda_p(\gamma)=c_p',\qquad
+  \dim P_p(\gamma)=q_p(\gamma)=\tau_p-c_p' .
+\end{equation}
+さらに $\gamma(t)$ が $t\ne0$ で $C_p$ の滑らかな点にあるとき，
+$\Lambda_p(\gamma)$ は $T_{\gamma(t)}C_p$ の Grassmann 多様体での
+極限と一致する．特に $\Lambda_p(\gamma)\subset T_0C_p$ である．
+\end{proposition}
+\begin{proof}
+\proofstep{局所双対性}
+$Y$ は次元四の Gorenstein 空間である．
+$U_p$ への制限の列を $Y^*$ 上で使い，
+有限長加群 $N$ での $w$ の核と余核が同次元であることを用いる．
+ここで $w$ は平滑化の底の座標，$N[w]$ は $w$ 倍の核を表す．
+補題\ref{lem:total-link}の初めの議論より
+\[
+     \dim P_p(\gamma)=\dim H^1(Y^*,\mathcal V)/w
+                     =\dim H^1(Y^*,\mathcal V)[w]=q_p(\gamma).
+\]
+同じ制限の列で
+\[
+           T^1_p/\Lambda_p(\gamma)
+                          \simeq H^2(Y^*,\mathcal W)[w]
+\]
+であり，右辺の次元も \eqref{eq:punctured-duality} により
+$q_p(\gamma)$ である．
+両方の像を対にすると，積は $H^2(Y^*,\OO)=0$ からの制限だから
+零である．この議論は，補題\ref{lem:punctured-duality}の証明に従い
+制限と積を局所環のスペクトル上で計算しても同じである．
+これで直交補空間の等号を得た．
+
+\proofstep{平滑化成分の次元}
+Greuel--Looijenga の次元公式
+（Greuel \cite[定義2.30，定理2.31，2.41]{Gre}）により，
+孤立特異点の平滑化であるから
+\[
+           c_p'=\dim\operatorname{coker}
+                         \big((T_{Y/\Delta})_p\to (T_Z)_p\big).
+\]
+相対接層と中心の接層は反射的なので，この余核は制限の列により
+$H^1(Y^*,\mathcal W)[w]$ である．
+従って $c_p'=\dim H^1(Y^*,\mathcal W)/w=\dim\Lambda_p(\gamma)$ となる．
+特に $q_p(\gamma)$ は同じ平滑化成分の中では弧によらない．
+
+\proofstep{接空間の極限}
+$C_p$ の滑らかな点を通る弧については，
+\cite[注意2.39，補題2.40]{Gre} の説明に沿って次のように確認できる．
+$C_p$ を滑らかな空間に埋め込み，その方程式の微分の
+$\gamma$ 上での核をとる．これは円板上で自由な加群であり，
+商も捩れをもたない．従って原点での値が極限の $c_p'$ 次元平面を与える．
+各切断 $v(t)$ は $\gamma+\epsilon v$，$\epsilon^2=0$ によって
+$C_p$ 内の弧の一次変形を与え，半普遍族を引き戻せば $Y^*$ の
+円板上の一次変形を与える．その Kodaira--Spencer 類の制限が
+$v(0)$ なので，極限の平面は $\Lambda_p(\gamma)$ に含まれる．
+次元が等しいから一致する．
+\end{proof}

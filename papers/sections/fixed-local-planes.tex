@@ -1,0 +1,149 @@
+% !TeX root = ../boundary-periods.tex
+\section{各局所成分の接空間の極限に共通する部分}\label{sec:fixed-local-planes}
+
+第\ref{sec:log-link-transversality}節の証明では，
+$P_p(\gamma_p)$ に属することの代わりに，
+その元が $D_p$ に属しリンクへの値が $K_{F_p}$ に属することだけを
+使った．このことから局所の接錐の形をさらに制限できる．
+\[
+       D'_p=\lambda_p^{-1}(K_{F_p})\subset D_p,\qquad
+       J_p=(D'_p)^\perp\subset T^1_p,\qquad J=\bigoplus_p J_p
+\]
+とおく．$J_p$ はこの節での部分空間であり，
+正規化の微分の消滅位数 $J_E$ とは区別する．
+
+\begin{theorem}\label{thm:fixed-planes}
+第\ref{sec:link}節の設定で
+\begin{equation}\label{eq:fixed-planes}
+            J_p\subset\Lambda_p(\gamma_p),\qquad A_0+J=V
+\end{equation}
+である．非負整数 $\delta_p=\dim C_p-\dim J_p$ は
+\begin{equation}\label{eq:delta-identity}
+       \delta_p=\beta_p+b_2(F_p)-q_p,\qquad
+       \sum_p\delta_p=w_F/2
+\end{equation}
+を満たす．従って定理\ref{thm:two-remaining}の一般の境界では，
+全ての $\delta_p$ が零か，一点だけが一で他は零となる．
+\end{theorem}
+\begin{proof}
+補題\ref{lem:local-log-one}の包含 $P_p\subset D'_p$ と
+命題\ref{prop:limiting-tangents}により最初の包含と $\delta_p\ge0$ を得る．
+定理\ref{thm:limit-transverse}の証明で $P_p$ を $D'_p$ に置き換えると，
+全く同じく $\bigoplus_p D'_p$ と $(\operatorname{im}\rho_1)^\perp$ の
+共通部分が零になる．これで $A_0+J=V$ となる．
+\eqref{eq:dp} と $H^2(F_p)\to H^2(L_p)$ の単射性で
+$\dim D'_p=\beta_p+b_2(F_p)$ であり，
+$\operatorname{codim}_{T^1_p}\Lambda_p=q_p$ だから
+$\delta_p$ の式を得る．和は補題\ref{lem:chi-difference}で計算できる．
+\end{proof}
+
+\begin{lemma}\label{lem:linear-components}
+$\delta_p\le1$ ならば，$\operatorname{TC}_0 C_p$ の
+被約な各既約成分は $J_p$ を含む線型空間である．
+$\delta_p=0$ ならその台は $J_p$ に一致する．
+\end{lemma}
+\begin{proof}
+被約な既約成分を $K'$ とする．
+命題\ref{prop:global-nash}の証明と
+定理\ref{thm:fixed-planes}により，$K'$ の一般点での接空間は
+$J_p$ を含む．従って $J_p$ の各定数ベクトル場による微分は
+$K'$ の被約イデアルを保つ．多項式の Taylor 展開から $K'$ は
+$J_p$ に沿う平行移動で保たれる．
+よって $J_p$ の補空間をとれば，$K'$ は $J_p$ と，
+その補空間の中の次元 $\delta_p$ の被約既約な錐との積である．
+後者は原点または直線である．
+\end{proof}
+
+\begin{theorem}\label{thm:generic-tc}
+定理\ref{thm:main}の $j\in\mathcal B$ で中心の特異点が孤立するとする．
+局所の各平滑化成分 $C_p$ の接錐が，その各既約成分の一般点で被約ならば
+$J_{E_j}=0$ である．従って全ての $j\in\mathcal B$ で
+この条件が成り立てば $R(S)\le C_g$ である．
+\end{theorem}
+\begin{proof}
+補題\ref{lem:linear-components}により，
+$K=\prod_p\operatorname{TC}_0 C_p$ の被約な各成分は
+$J$ を含む線型空間である．
+$W$ を $K\cap A_0$ の一つの被約な既約成分とする．
+$W$ の一般点が，与えられた一つの線型空間の中で特別な場所に
+ある可能性を考慮する必要がある．
+
+まず $\delta_p=0$ の点では，接錐の台は一つの線型空間である．
+仮定から $\operatorname{mult}_0 C_p=1$ なので
+$C_p$ は滑らかであり，接錐そのものが線型空間となる．
+ここで重複度一からの滑らかさは，接錐の台に横断的な一般線型射影が
+次数一の有限射を与え，像が滑らかで $C_p$ が被約既約であることによる．
+従って全ての $\delta_p$ が零なら結論が従う．
+
+ちょうど一つの $\delta_{p_*}$ が一なら，
+$W$ は $K$ のある被約成分 $H$ と $A_0$ の交わりである．
+\eqref{eq:fixed-planes} により
+$H\cap A_0$ は $H/J$ に全射する．
+ここで商は一次元である．
+従って $W$ の一般点 $u$ は $J$ の外にある．
+異なる線型成分の交わりは $J$ だから，$u$ を含む線型成分は一つしかない．
+
+\proofstep{接錐の埋め込まれた成分}
+$u$ での $K$ の台は滑らかであり，一般点での被約性から
+$\operatorname{mult}_u K=1$ である．
+ここで，台の滑らかさだけから $K$ の正規性を結論しないよう，
+原点のブローアップを使う．$u\ne0$ であるから，
+$C$ の原点のブローアップで $[u]$ における例外因子
+$\operatorname{Proj}\operatorname{gr}_{\mathfrak m}\OO_{C,0}$ も，
+その台は滑らかで重複度は一である．
+この因子は被約で純次元のブローアップの上で有効 Cartier 因子である．
+従ってブローアップ自体の $[u]$ での重複度は高々一である．
+実際，例外因子上で一般のパラメータ系をとり，その持ち上げに
+因子の方程式を加えると，非零因子で割る重複度の公式から
+重複度一のパラメータ系となる．
+よってブローアップはここで滑らかである．
+その上の例外因子は重複度一の超曲面なのでやはり滑らかである．
+これで $K$ は $u$ でスキームとして滑らかとなる．
+定理\ref{thm:normal-tangent}を適用して結論を得る．
+\end{proof}
+
+\begin{proposition}\label{prop:unique-limit}
+$\delta_p=0$ とする．$C_p$ が余次元一で正則であれば，
+$C_p$ は原点で滑らかである．
+従って上記の境界で各 $C_p$ が余次元一で正則であり，しかも
+$w_F=0$ ならば，接錐についての仮定なしに $J_E=0$ である．
+\end{proposition}
+\begin{proof}
+定理\ref{thm:fixed-planes}により，全ての平滑点からの接空間の極限は
+$J_p$ である．ここで平滑ファイバーを与える点は稠密な開集合なので，
+その点だけからの極限をとれば十分である．
+補題\ref{lem:linear-components}で接錐の台も $J_p$ である．
+従って $J_p$ への線型射影で $J_p$ 上恒等なものを選ぶと，
+$C_p$ 上で有限な射の芽となる．原点に十分近い滑らかな点では
+微分が同型である．実際，そうでなければ同型にならないような
+接空間の極限がある．
+
+$J_p$ の小球を底とする有限な代表で，$C_p$ の特異集合の像は
+仮定から余次元二以上である．これを除くと底は単連結である．
+例えば任意の閉路を小球の中で埋める実二次元の円板を，
+像の各滑らかな層と横断的になるように動かせばよい．
+射はそこで有限被覆となり，被覆空間は既約な芽の十分小さい代表から
+真の解析的部分集合を除いたものなので連結である．
+従って次数一であり，正規な底への有限双有理射だから同型である．
+最後の主張は定理\ref{thm:fixed-planes}と
+系\ref{cor:local-criterion}の証明から従う．
+\end{proof}
+
+\proofstep{接錐の重複度が残る例}
+線型な横断性だけでは足りないことを，解析的な芽の例で確かめる．
+$\C^3$ で
+\[
+                 xy=z^3,\qquad x^2-y^3=z^5
+\]
+の二つの曲面を考え，いずれも $z=0$ で切る．
+これらは孤立超曲面特異点なので正規である．
+両者で接空間の極限は全て $z$ 軸を含む．
+実際，第一の曲面では $|x|+|y|\ge2|z|^{3/2}$，
+第二の曲面では $|x|+|y|^2\ge c|z|^{10/3}$ なので，
+勾配の最後の成分は他の成分の大きさの和に対し無視できる．
+従って切る平面は全ての極限に横断的である．
+第一の曲面の接錐は二平面の被約な和であり，切り口は二つの滑らかな枝をもつ．
+第二の曲面の接錐は二重平面であり，切り口の正規化は
+$t\mapsto(t^3,t^2,0)$ で，原点で微分が消える．
+これらは解析的な切り口の例であり，ここで扱う平滑化成分として
+実現されることは主張しない．

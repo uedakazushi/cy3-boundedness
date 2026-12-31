@@ -1,0 +1,152 @@
+% !TeX root = ../boundary-periods.tex
+\section{対数一形式と接空間の極限への横断性}\label{sec:log-link-transversality}
+
+第\ref{sec:link}節の設定で，大域の枝 $B$ に対応する局所の枝 $C_p$
+を固定する．特異点ごとに前節の平滑化の弧 $\gamma_p$ を選ぶ．
+$F_p$ のリンクへの制限像は補題\ref{lem:link-sum}で見たように
+選び方によらない．
+$\Lambda_p=\Lambda_p(\gamma_p)$，$P_p=P_p(\gamma_p)$ と略記する．
+
+\begin{theorem}\label{thm:limit-transverse}
+任意の上記の選択に対して
+\begin{equation}\label{eq:limit-transverse}
+                    \operatorname{im}\rho_1+\bigoplus_p\Lambda_p
+                                  = T^1_{\mathrm{loc}} .
+\end{equation}
+特に，局所の被約な平滑化成分の滑らかな所から原点に近づいたときの
+接空間の極限を各点で独立に選んでも，その直和に大域の一次変形の
+制限像を足せば局所の一次変形空間全体を得る．
+\end{theorem}
+
+\begin{lemma}\label{lem:local-annihilator}
+補題\ref{lem:punctured-duality}の対を，$\omega_Z$ の固定した生成元を
+用いて各点でとる．このとき
+\[
+  (\operatorname{im}\rho_1)^\perp=
+      \operatorname{im}\left(H^1(Z^\circ,\Omega^1_{Z^\circ})
+                          \longrightarrow\bigoplus_p H^1(U_p,\Omega^1_{U_p})\right).
+\]
+\end{lemma}
+\begin{proof}
+$\mathcal H=\Omega_Z^1$ とする．深さ三と局所双対性により
+\[
+   (T^1_Z)^\vee=H^2(Z,\mathcal H),\qquad
+   (T^1_p)^\vee=H^2_p(Z,\mathcal H)
+                    \simeq H^1(U_p,\Omega^1_{U_p}).
+\]
+第一の等号は Serre 双対性であり，第二の台付きコホモロジーは
+まず代数的にとってよい．局所の $\operatorname{Ext}^1$ でも
+$\mathcal H$ をその二重双対で置き換えてよい．
+実際，核と余核は点に台をもち，それらから $\OO$ への
+$\operatorname{Ext}$ は三次未満で消える．
+制限の双対は台を忘れる射
+\[
+                   \bigoplus_p H^2_p(Z,\mathcal H)\to H^2(Z,\mathcal H)
+\]
+である．これは局所双対性と Serre 双対性のトレースの両立性である．
+具体的には $\operatorname{Ext}^1(\mathcal H,\OO_Z)$ の元と
+台付き二次類の積をとってから台を忘れて三次のトレースをとると，
+各点への制限との積の局所トレースの和を得る．
+従って台付きコホモロジーの列でこの射の核が求める像である．
+解析的にも同じ列が使える．実際，中央の台付き二次は
+各点の穴あき近傍での一次の群であり，補題\ref{lem:punctured-duality}の
+比較で代数的な群と一致し，右の二次は射影性で一致する．
+\end{proof}
+
+局所の対数一形式の一次類でリンクへの制限を考える．
+良い解消 $\widehat U_p$ 上で
+\[
+          D_p=H^1\big(\widehat U_p,
+                           \Omega^1_{\widehat U_p}(\log E_p)\big)
+\]
+とおく．$H^1(U_p,\Omega^1_{U_p})$ への射は単射である．
+実際，\cite[定理1.2]{FLd} により
+$H^1_{E_p}(\widehat U_p,\Omega^1_{\widehat U_p}(\log E_p))=0$ である．
+また自然な完全列
+\begin{equation}\label{eq:dp}
+  0\longrightarrow H^1\big(\widehat U_p,\Omega^1_{\widehat U_p}(\log E_p)(-E_p)\big)
+  \longrightarrow D_p\xrightarrow{\lambda_p} H^2(L_p)\longrightarrow0
+\end{equation}
+がある．実際，\cite[補題2.3(iii)]{FLh} で
+$H^1(L_p)=0$，$H^2(L_p)=\operatorname{Gr}^1_F H^2(L_p)$
+（\cite[系10.2，補題10.3]{Ima} と双対性）を用い，
+末尾にくる $b^{1,2}$ が \cite[系1.8]{FLd} の双対により零であることを使う．
+従って $D_p$ の像と $\lambda_p$ は解消の選び方によらない．
+実際，共通の解消に引き戻すと，穴あき近傍での単射性と
+$\dim D_p=\beta_p+b_2(L_p)$ の不変性から同じ部分空間になる．
+リンクへの射は例外因子に制限した対数 de Rham 複体の射による
+（\cite[補題2.3，注意2.4]{FLh}）．
+
+\begin{lemma}\label{lem:local-log-one}
+$P_p\subset D_p$ であり，$\lambda_p(P_p)\subset K_{F_p}$ である．
+\end{lemma}
+\begin{proof}
+前節の $Y$ に対し，中心の狭義変換 $\widehat U_p$ と例外因子 $G$ が
+合わせて単純正規交叉になるよう，$p$ の外を変えずに
+$\widehat Y\to Y$ をとる．
+補題\ref{lem:total-link}の証明と同じく
+\[
+  H^1(\widehat Y,\Omega^1_{\widehat Y}(\log G))
+        \longrightarrow H^1(Y^*,\Omega^1_{Y^*})
+        \xrightarrow{\sim} H^1(Y^*,\mathcal V)
+\]
+の合成は全射である．狭義変換に制限すれば
+$\Omega^1_{\widehat U_p}(\log E_p)$ の一次類となるので $P_p\subset D_p$
+である．
+
+$Y$ のリンクを $L_Y$ とする．次の図式は可換である．
+\[
+ \begin{array}{ccc}
+ H^1(\widehat Y,\Omega^1_{\widehat Y}(\log G))
+                 &\longrightarrow&\operatorname{Gr}^1_F H^2(L_Y)\\
+ \downarrow &&\downarrow\\
+ D_p &\xrightarrow{\lambda_p}&H^2(L_p).
+ \end{array}
+\]
+実際，対数複体をそれぞれ $G$ と $E_p$ に制限したものの間の
+引き戻しはフィルトレーションを保ち，通常のコホモロジーでは
+$U_p\hookrightarrow Y^*$ による射である．
+\cite[補題2.3(ii)--(iv)]{FLh} の対数複体での表示により，
+上の図式はその一次の段階商への制限である．
+特に右の射の像は通常の $H^2(Y^*)\to H^2(L_p)$ の像に含まれる．
+$L_p$ は $Y^*$ の中で近くの平滑ファイバーの境界に動かせるので，
+この像は $K_{F_p}$ に含まれる．
+\end{proof}
+
+\begin{proof}[定理\ref{thm:limit-transverse}の証明]
+\proofstep{大域の対数一形式}
+命題\ref{prop:limiting-tangents}と補題\ref{lem:local-annihilator}により，
+$H^1(Z^\circ,\Omega^1_{Z^\circ})$ の元 $\eta$ の制限 $\eta_p$ が
+全て $P_p$ に入るとき，$\eta_p=0$ を示せばよい．
+補題\ref{lem:local-log-one}により各 $\eta_p$ は $D_p$ に入る．
+従って $\eta$ は
+$H^1(\widehat Z,\Omega^1_{\widehat Z}(\log E))$ の元
+$\widehat\eta$ に持ち上がる．実際，$Z^\circ$ と
+各 $E_p$ の近傍で一次類の制限が一致するから，
+層コホモロジーの Mayer--Vietoris 列を用いればよい．
+
+対数 Hodge スペクトル系列の退化と
+$H^0(\widehat Z,\Omega^2_{\widehat Z}(\log E))=
+ H^2(\widehat Z,\OO_{\widehat Z})=0$ により
+\[
+            H^1(\widehat Z,\Omega^1_{\widehat Z}(\log E))
+                          =\operatorname{Gr}^1_F H^2(Z^\circ)=H^2(M).
+\]
+この同一視の下で $\widehat\eta$ をリンクに制限した類は
+$(\lambda_p(\eta_p))_p$ である．ここでも例外因子への対数複体の制限を
+用いた．従ってこの組は $K_M$ に属する一方で，
+補題\ref{lem:local-log-one}から $K_F$ にも属する．
+
+\proofstep{超平面類}
+補題\ref{lem:link-sum}によりその組は零である．
+補題\ref{lem:chi-difference}の証明で見たように，
+$H^2(M)$ でリンクに制限して零の類は超平面類の定数倍である．
+従って $\eta$ は対応する線束の第一 Chern 類の定数倍であり，
+各 $U_p$ 上で線束が自明なので $\eta_p=0$ である．
+この最後の段階で \eqref{eq:dp} の核に残りうる成分も消える．
+
+これで \eqref{eq:limit-transverse} を得た．
+任意の極限の平面は接空間を与える写像のグラフの閉包で
+曲線選択を使えば，平滑ファイバーを与える稠密開集合からの
+正則弧で実現できる．従って最後の主張も従う．
+\end{proof}

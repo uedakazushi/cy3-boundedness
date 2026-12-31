@@ -1039,4 +1039,21 @@ chi31 = wm31/2-2+im31+beta31
 q31 = (chi31-(n31-1)).subs(kx31,0)
 assert expand(q31-kf31-(beta31-wf31/2))==0
 
+# Secs. 15-20 in the boundary manuscript. For a collection of singularities,
+# sum tau, c, q, beta and b2, keeping a single notation for the sums.
+tau32,c32,rank32 = symbols("tau32 c32 rank32")
+q32 = tau32-c32
+beta32 = wf31/2+q32-kf31
+J32 = tau32-beta32-kf31
+assert expand(c32-J32-wf31/2)==0
+r32 = n31+q32-rank32
+s32 = tau32-rank32
+assert expand(r32+c32-s32-n31)==0
+assert expand(r32+J32-s32-(n31-wf31/2))==0
+# The two analytic sections at the end of Sec. 20.
+t32 = symbols("t32")
+assert F(3,2)<2 and F(10,3)<4
+assert expand((t32**3)**2-(t32**2)**3)==0
+assert [diff(t32**a,t32).subs(t32,0) for a in (3,2)]==[0,0]
+
 print("Auxiliary equalities and finite checks passed.")
