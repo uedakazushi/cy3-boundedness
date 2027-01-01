@@ -1,0 +1,126 @@
+% !TeX root = ../limit-duality.tex
+\section{本質次元三での曲率の発散}\label{sec:curvature-obstruction}
+
+\begin{lemma}\label{lem:weighted-phase}
+第\ref{sec:planar-energy}節の設定で，
+第\ref{sec:complex-character}節の $z,\alpha,j_*$ があるとする．
+このとき $\alpha=0$ がほとんど至る所で成り立つ．
+第\ref{sec:fifth-periods}節の $r'=1$ の場合の
+$z',\alpha',j'=0$ があるときも同じである．
+\end{lemma}
+\begin{proof}
+共通に $z,\alpha,j_*$ と書く．命題\ref{prop:angular-cubic-integrability}，
+\eqref{eq:complex-character-length}と命題\ref{prop:fifth-weight}により
+\[
+           w^{-1/3}(|\alpha|+|j_*|)\in L^{5/2}(m).
+\]
+実際 $r=1$ なら $|j_*|\le Q$ で，
+$r=2$ の指標と第五の指標では $j_*=0$ である．
+定理\ref{thm:planar-energy}に $\gamma=2/3$ を使うと
+\begin{equation}\label{eq:weighted-phase-error}
+                   |S|(|\alpha|+|j_*|)\in L^1(m)
+\end{equation}
+を得る．
+
+$Z=(\arctan z)\alpha$，$g=(1+z^2)^{-1}|\alpha|^2$ とし，
+前節の $\chi_\delta$ と，
+$[0,1]$ で一，$[2,\infty)$ で零の滑らかな切断 $\psi$ を用いて
+\[
+                       U=\chi_\delta(w)\psi(|\alpha|/N)Z
+\]
+とする．符号を替えてもこの場は不変である．
+命題\ref{prop:planar-div}と同じ辺上の微分を使えば，
+$U$ は有界で二つの試験の閾値の上で
+補題\ref{lem:planar-integration}の微分の条件を満たす．
+実際，$\chi_\delta(w)$ の微分についても前節の最後の証明を使える．
+補題\ref{lem:complex-character}より $D(Z)=g$ であり，
+$|\nabla\alpha|\le C |S|(|\alpha|+|j_*|)$ である．
+$|s\chi_\delta'(s)|\le C$ ととれば，切断関数二つを微分する項は
+絶対値で
+\[
+     C(\boldsymbol 1_{w\le2\delta}+\boldsymbol 1_{|\alpha|\ge N})
+                                    |S|(|\alpha|+|j_*|)
+\]
+以下である．従って $D(U)$ は可積分である．
+\eqref{eq:planar-integration}で $N\to\infty$，$\delta\downarrow0$ とし，
+\eqref{eq:weighted-phase-error} を使うと $\int g\,dm=0$ を得る．
+よって $\alpha=0$ である．
+\end{proof}
+
+\begin{lemma}\label{lem:third-motion}
+\eqref{eq:first-normal}の下で，固定した全ての熱試験について
+$\sup_i\int T_{i,a}^3\,dm_i<\infty$ とする．
+このとき \eqref{eq:motion-log}を仮定せずに
+定理\ref{thm:angular-motions}の結論が成り立つ．
+\end{lemma}
+\begin{proof}
+補題\ref{lem:motion-fourth}の \eqref{eq:motion-maximal}の証明は
+四乗の上界を使わない．従って各枠で $\Psi_i$ は
+$L^3(m_i)$ において一様有界である．
+補題\ref{lem:motion-control}の辺に沿う上界を三乗にも使えば，
+ほとんど全ての標本で
+$\sum_j\int_{B_{i,j}}(t_i\Psi_i)^3\,d\mu_i\le C t_i^2$
+とできる．
+補題\ref{lem:motion-small}の証明で四乗を三乗に替えると，
+各半径で $T_r$ の三乗と $U_r$ の $3/2$ 乗の期待値が
+$C r\int |f|^3\,d\mu$ 以下となる．実際，$r^3$ に対し
+球の質量の下界により $r^{-4}$，確率により $r^2$ の因子が加わる．
+従って全半径の和についても
+\[
+     \mathbf E\left(\sum_r T_r f\right)^3+
+       \mathbf E\left(\sum_r U_r f\right)^{3/2}
+                           \le C'\int |f|^3\,d\mu .
+\]
+小区間について加えても右辺は $O(t_i^2)$ となるので，
+命題\ref{prop:uniform-motion}の証明の最初の上界が得られる．
+以下，定理\ref{thm:angular-motions}までの証明がそのまま使える．
+\end{proof}
+
+\begin{theorem}\label{thm:curvature-obstruction}
+系\ref{cor:remaining-dimensions}の変形点で $d_i\to\infty$ とする．
+本質次元三の集積極限を与える部分列では，
+定理\ref{thm:fifth-periods}と同じ外部入力の下で，
+直径一の計量に対し
+\begin{equation}\label{eq:curvature-obstruction}
+      \int_{X_i}|\operatorname{Rm}(X_i)|^{3/2}\,dm_i\to\infty,
+            \qquad D_i^4c_i/d_i^{1/3}\to\infty,
+            \qquad d_i=o(D_i^{12}c_i^3)
+\end{equation}
+が成り立つ．小球の質量についての追加仮定はない．
+\end{theorem}
+\begin{proof}
+第一式に反する部分列があれば，\eqref{eq:curvature-assumption}の下で考える．
+定理\ref{thm:horizontal-zero}と命題\ref{prop:complex-angular-plane}から
+$C=0$，$r\le2$ である．
+補題\ref{lem:weighted-phase}を最初の指標に用いると，
+定理\ref{thm:planar-rank}の最後と同じく
+$r=1$，$A=\R\nu$ となる．
+
+そこで命題\ref{prop:second-angular-data}の第二の格子をとる．
+二つの実一次独立な極限の周期が得られないとすると，
+定理\ref{thm:fifth-periods}の証明により $r'=1$ で，
+原始関数 $z'$ と $|\alpha'|=wQ'/Q>0$ が得られる．
+これも補題\ref{lem:weighted-phase}と矛盾する．
+よって正の確率でそのような二つの周期が得られる．
+定理\ref{thm:critical-curvature}と補題\ref{lem:third-motion}により，
+その標本において二つの釣り合いを同時に近似列で実現でき，
+系\ref{cor:fifth-obstruction}に反する．これで第一式を得る．
+第二式は確率測度での Hölder 不等式と
+\cite[補題88.1]{Short} の Chern--Weil の式による．
+第三式は第二式と同値である．
+\end{proof}
+
+\begin{corollary}\label{cor:remaining-curvature}
+同じ変形点で $d_i\to\infty$，
+$d_i\ge c D_i^{12} c_i^3$ を満たす定数 $c>0$ があるとする．
+このとき直径一での測度付き集積極限の本質次元は一または二に限られる．
+特に $c_i$ が有界であれば $D_i=O(d_i^{1/12})$ でこの結論を得る．
+\end{corollary}
+\begin{proof}
+系\ref{cor:remaining-dimensions}と定理\ref{thm:curvature-obstruction}による．
+\end{proof}
+
+系\ref{cor:chern-small-three}の第一の条件とこの最後の条件を区別しておく．
+小球の質量の条件があれば $c_i$ の上界だけでよい．
+その条件を課さないとき，本節の議論では直径の上界も使う．
+いずれも全ての崩壊を排除するものではない．

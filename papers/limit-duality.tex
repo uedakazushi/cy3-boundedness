@@ -29,7 +29,7 @@
 \widowpenalty=6000
 \title{非崩壊 RCD 空間の双対性と\\Calabi--Yau 三次元多様体の崩壊極限}
 \author{}
-\date{2027年1月1日\quad v2.6}
+\date{2027年1月1日\quad v2.7}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -66,6 +66,8 @@ Hausdorff 次元 $3/2$ を超えることを示す．
 さらに小球の質量についての条件の下で，第四と第五の長さの間に必要な
 隔たりを，二つの実一次独立な角座標の周期から導く．
 第二 Chern 数との交点数が有界ならば，この場合を排除できる．
+小球の条件を使わない評価として，本質次元三なら，
+直径一にした計量の曲率の $3/2$ 乗の平均が発散することを示す．
 \end{abstract}
 
 \section{序論}\label{sec:intro}
@@ -316,6 +318,18 @@ $d_i\ge c D_i^{12}(\log D_i)^{-3}$ という必要条件に直す．
 定理\ref{thm:fifth-chern}により，$c_i=H_i c_2(X_i)$ と $n_i$ の比は
 $1/t_i$ について少なくとも指数関数的に増加する．
 
+第\ref{sec:critical-curvature}--\ref{sec:curvature-obstruction}節では，
+小球の条件なしに \eqref{eq:curvature-obstruction}を得る．
+定理\ref{thm:critical-curvature}は Ricci 平坦な閉多様体で，
+曲率の $3/2$ 乗積分から熱流の Hessian の三乗積分と
+その微分の $3/2$ 乗積分を抑える．
+これにより六次元の接続の曲率の式を極限で使える．
+垂直方向でその式の右辺の交換子が括弧から来る項と一致する場合には，
+回転は一方向に限られる．この場合の発散の符号と小球上の密度の評価から，
+垂直な接続に密度の任意の正の冪での二乗積分の上界を得る．
+第\ref{sec:curvature-obstruction}節ではこの上界で発散を積分し，
+二つの角座標の尺度の比に新たな仮定を置かずに移動を行う．
+
 \input{sections/cocycle-passage}
 \input{sections/thick-loops}
 \input{sections/maximal-density}
@@ -384,6 +398,11 @@ $1/t_i$ について少なくとも指数関数的に増加する．
 \input{sections/local-choices}
 \input{sections/hessian-peaks}
 \input{sections/fifth-chern}
+\input{sections/critical-curvature}
+\input{sections/weak-connection}
+\input{sections/one-rotation}
+\input{sections/planar-energy}
+\input{sections/curvature-obstruction}
 
 \begin{thebibliography}{99}
 \bibitem{AH} L. Ambrosio and S. Honda,

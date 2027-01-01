@@ -1513,4 +1513,29 @@ def motion_curvature53():
     assert simplify((6*D**4*t*n/q)**3-d)==0
 motion_curvature53()
 
+# Limit duality, Sections 70–74. Elementary exponents and a general
+# su(2) block on the complex two-plane perpendicular to W.
+def critical_curvature54():
+    x,y,q = symbols("x54 y54 q54", real=True)
+    A = Matrix([[0,-q,y,-x],[q,0,-x,-y],[-y,x,0,-q],[x,y,q,0]])
+    J = Matrix([[0,-1,0,0],[1,0,0,0],[0,0,0,1],[0,0,-1,0]])
+    assert A+A.T==Matrix.zeros(4)
+    assert A*J==J*A and (A*J).trace()==0
+    h = Matrix([x,y,q,0])
+    a = Matrix([x,y,0,0])
+    nu = Matrix([0,0,0,1])
+    l2 = x**2+y**2+q**2
+    assert -A*nu==h and A*A==-l2*Matrix.eye(4)
+    B = A-nu*h.T
+    dh = (A*nu*h.T-A*B).applyfunc(expand)
+    assert dh==(l2*Matrix.eye(4)-2*h*h.T).applyfunc(expand)
+    assert expand(dh[:2,:2].trace()+2*q*q)==4*q*q
+    assert expand((2*h.T*dh*a)[0]+2*l2*(x*x+y*y))==0
+    # Young and Hölder exponents in the third-order integral.
+    assert R(3,4)*R(2,3)==R(3,4)*R(1,3)+R(1,4)==R(1,2)
+    assert R(1,3)+R(2,3)*R(1,2)==R(2,3)
+    assert R(2,5)+R(1,2)<1
+    assert 3-4+2==1
+critical_curvature54()
+
 print("Auxiliary equalities and finite checks passed.")

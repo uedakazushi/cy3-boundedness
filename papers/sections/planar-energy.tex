@@ -1,0 +1,151 @@
+% !TeX root = ../limit-duality.tex
+\section{平面での部分積分と接続の二乗積分}\label{sec:planar-energy}
+
+\eqref{eq:curvature-assumption}と第\ref{sec:one-rotation}節の
+仮定を保つ．本節の目的は次の重みつきの上界である．
+
+\begin{theorem}\label{thm:planar-energy}
+全ての $\gamma>0$ に対して
+\begin{equation}\label{eq:planar-energy}
+                 \int_Y w^\gamma |S|^2\,dm
+                      \le C_\gamma\int_Y w^\gamma |\mathcal R|\,dm
+\end{equation}
+が成り立つ．ここで $S$ は第\ref{sec:weak-connection}節の
+垂直方向の接続である．
+\end{theorem}
+
+\subsection{密度の閾値と発散}
+
+第\ref{sec:planar-test}節の $Y_1,Y_2$ を用いる．
+$\mathcal L$ に値をとる場 $U$ の微分について，
+\[
+        D(U)=\tr_{\mathcal H}\nabla U+\langle h,U\rangle
+                              =\operatorname{div}_{\mathcal L}U
+\]
+と書く．右辺は平面についての跡であり，$\nabla_\xi\xi=a$ を使った．
+以下では各試験の閾値の上で，辺に沿う絶対連続性を備えた微分を使う．
+
+\begin{lemma}\label{lem:planar-integration}
+$U\in L^\infty(\mathcal L)$ で，ある $\delta>0$ について
+$w\le\delta$ では $U$ とその微分がほとんど至る所で零とする．
+任意の二つの試験と正の閾値 $|b_{12}|>\delta'$ の上で，
+$U$ はほとんど全ての辺の該当区間に沿って絶対連続であり，
+その微分の長さには $L^{3/2}$ の上界があるとする．
+このとき $D(U)\in L^1$ ならば
+\begin{equation}\label{eq:planar-integration}
+                               \int_Y D(U)\,dm=0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+\proofstep{二つの試験の上での発散}
+$Y_1,Y_2$ は大域的に発散零で，$|b_{12}|>\delta'$ において
+$|\nabla Y_i|\le C_{\delta'}A_{12}$ である．
+命題\ref{prop:planar-div}の証明のように，
+少し小さい閾値で滑らかに切って $U=c_1Y_1+c_2Y_2$ と表す．
+切断後の係数は有界で，辺上で微分した値には速度の
+$C_{\delta'}(A_{12}+|\nabla U|)$ 倍の上界がある．
+従って有界な $W^{1,2}$ 関数 $\varphi$ が
+$|b_{12}|\le\delta'$ で零なら
+\begin{equation}\label{eq:planar-local}
+              \int\langle d\varphi,U\rangle\,dm
+                            +\int\varphi D(U)\,dm=0
+\end{equation}
+となる．ここで $\sum_j dc_j(Y_j)=D(U)$ を用いた．
+実際，$D(Y_j)=0$ は各点の三つの勾配の枠上で成り立つ
+\cite[(20.18)]{XLi} と大域的な発散零からも従う．
+
+この部分積分で指数 $3/2$ を使う点を補足する．
+\cite[補題20.9]{XLi} の証明の一乗での線分不等式と
+Lebesgue 点での平均の差の和から，微分の上界を $G$ として
+\[
+        |c_j(x)-c_j(y)|
+             \le C d(x,y)(\mathcal M G(x)+\mathcal M G(y))
+\]
+を得る．$\mathcal M G\le l$ の上から $Cl$-Lipschitz に延長し，
+もとの上界で切る．各延長の微分はその集合上で局所性により整合し，
+外では $Cl$ 以下である．
+$\mathcal M G\in L^{3/2}$ より外での微分の $3/2$ 乗積分は零に近づく．
+微分の同定にも同補題の証明を使える．すなわち半径を $r$ 以下に限る
+極大関数で小球ごとに同じことを行い，$r\downarrow0$ で
+微分の長さは $C G$ 以下となる．
+熱試験の有理一次結合を引いて同じ評価を使えば，
+辺上の微分を与えた余ベクトルと一致する．
+従って延長の微分は $L^{3/2}$ で収束し，
+$\varphi$ と延長の積を用いた $Y_j$ の部分積分で極限がとれる．
+
+\proofstep{閾値が使えない部分の除去}
+定理\ref{thm:frame-cutoff}の最初の段落において
+内積の代わりに $b_{12}$，重みの代わりに一を使う．
+各 $b_{12}$ の精密値が相対的に連続となるコンパクト集合 $K$ があり，
+除く開球で一となる切断関数の値と微分の一乗積分の総和が
+任意に小さくなるようにできる．
+$w_*$ は上半連続であるから
+\[
+          F=K\cap E_{\mathcal L}\cap\{w_*\ge\delta\}
+\]
+はコンパクトである．$F$ 上で
+$\lambda(B_s)\le C m(B_s)/s$ を満たす有限正測度は零である．
+実際，定理\ref{thm:entropy-gap}を $p=1$ で使うと，
+そのような測度に関してほとんど全ての点で $w_*=0$ となる．
+従って同じ Hahn--Banach の議論で，
+$F$ の開近傍で一となる Lipschitz 切断の値と微分の一乗積分を
+ともに任意に小さくできる．
+
+この近傍を除いた $K\cap\{w_*\ge\delta\}$ は，
+有限個の正の閾値で覆える．定理\ref{thm:frame-cutoff}の
+最後の段落の分割と切断 $\sigma_l,\zeta_j$ を用い，
+\eqref{eq:planar-local}を $\varphi=\sigma_l\zeta_j$ について加える．
+$j\to\infty$ とし $\zeta_j\downarrow\zeta$ とすると，
+$\zeta>0$ かつ $w>\delta$ のところで分割の和は一だから，
+その微分の和はほとんど至る所で零となる．
+他方 $d\zeta_j$ との積分は $U$ の上界により一様に小さい．
+$\int(1-\zeta)\,dm$ も小さいので $D(U)$ の可積分性から結論を得る．
+\end{proof}
+
+\subsection{二つの切断の順序}
+
+\begin{proof}[定理\ref{thm:planar-energy}の証明]
+$\chi_\delta$ を $[0,\delta]$ で零，$[2\delta,\infty)$ で一の
+滑らかな非減少関数とする．$M>0$ に対して
+\[
+      P_M=(1+|h|^2/M^2)^{-1},\qquad
+                       U=\chi_\delta(w)w^\gamma P_M a
+\]
+とおく．$w$ の上界と $|a|\le |h|$ よりこれは有界である．
+
+\proofstep{二つの試験での正則性}
+$|b_{12}|>\delta'$ の上で
+$|a|+|q|\le C_{\delta'} A_{12}$ である．
+定理\ref{thm:critical-curvature}と弱収束から
+$A_{12}\in L^3$ である．従って \eqref{eq:rotation-control}から
+この上で $S\in L^3$ となり，
+\eqref{eq:density-derivative}により $\nabla h,\nabla a$ は
+$L^{3/2}$ の上界をもつ．辺に沿う絶対連続性は
+補題\ref{lem:connection-compactness}と
+命題\ref{prop:weak-curvature}による．
+各辺の各時刻の近くでは三つの勾配の枠を使い，
+上界だけを二つの試験で評価している．
+また $d\log w=h^\flat$ の辺上の式から $U$ の微分も
+固定した $\delta,M$ ごとに $L^{3/2}$ の上界をもつ．
+
+\proofstep{発散と符号}
+$\chi_\delta$ を微分して得る項は
+$\chi_\delta'(w)w^{1+\gamma}P_M |a|^2$ で非負である．
+他の項は
+\[
+         \chi_\delta(w)w^\gamma P_M
+            \left(\operatorname{div}_{\mathcal L}a+\gamma|a|^2
+                        -\frac{d|h|^2(a)}{M^2+|h|^2}\right)
+\]
+である．絶対値の上界に $C_{\gamma,\delta}P_M(|S|^2+|\mathcal R|)$ を使え，
+\eqref{eq:rotation-control}から $P_M|S|^2\le C(M^2+|\mathcal R|)$
+だから，大域的に可積分である．
+補題\ref{lem:planar-integration}と \eqref{eq:coercive-density}により
+\[
+        c_\gamma\int\chi_\delta(w)w^\gamma P_M |S|^2\,dm
+              \le C_\gamma\int w^\gamma|\mathcal R|\,dm .
+\]
+右辺は $M,\delta$ に依存しない．$M\to\infty$，
+次いで $\delta\downarrow0$ として，$w>0$ がほとんど至る所で
+成り立つことから \eqref{eq:planar-energy}を得る．
+\end{proof}

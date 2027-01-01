@@ -1,0 +1,88 @@
+% !TeX root = ../limit-duality.tex
+\section{曲率の 3/2 乗積分による端点評価}\label{sec:critical-curvature}
+
+ここからは小球の質量の下界や \eqref{eq:small-fast-set} を課さずに，
+本質次元三のときに発散しなければならない曲率の積分を調べる．
+まず次の解析的評価を示す．
+
+\begin{theorem}\label{thm:critical-curvature}
+$(M,g)$ を次元 $n\ge2$ の閉 Ricci 平坦多様体，
+$\mu$ をその体積測度を全質量一にしたものとする．
+滑らかな実数値関数 $u$ に対して
+\[
+       |du|+|\Delta u|+|d\Delta u|\le L,\qquad
+                  \int |\nabla^2\Delta u|\,d\mu\le L
+\]
+とする．$n,L$ だけに依存する $C$ により
+\begin{equation}\label{eq:critical-curvature}
+   \int \left(|\nabla^2u|^3+|\nabla^3u|^{3/2}\right)\,d\mu
+            \le C\left(1+\int |\operatorname{Rm}|^{3/2}\,d\mu\right)
+\end{equation}
+が成り立つ．
+\end{theorem}
+
+\begin{proof}
+$T=\nabla^2u$，$H=(1+|T|^2)^{1/2}$ とし，
+\[
+               W^2=|\nabla T|^2-|dH|^2\ge0
+\]
+とおく．$T/H$ で粗い Laplacian を試験しても，
+直接現れるのは $|\nabla T|^2/H$ の全体ではなく $W^2/H$ である．
+そこで先に
+\begin{equation}\label{eq:critical-direction}
+          |\nabla T|\le C\big(W+|\operatorname{Rm}|+1\big)
+\end{equation}
+を示す．
+
+三階のテンソル $P$ に，最初の二変数の反対称化と最後の二変数の
+縮約を組にして与える線型写像を $\mathcal D$ とする．
+一形式 $b$ と対称二形式 $U$ に対し
+\[
+                  |\mathcal D(b\otimes U)|\ge c_n |b|\,|U|
+\]
+である．実際，両因子の長さを一にしてコンパクト性を使う．
+最初の二変数で対称なら $U$ の各列は $b$ に平行で，対称性から
+$U$ は $b\otimes b$ の倍数となる．縮約が零ならその倍数も零である．
+また
+\[
+      |\nabla T-dH\otimes(T/H)|^2
+             =W^2-|dH|^2/H^2\le W^2 .
+\]
+$\mathcal D(\nabla T)$ の反対称成分は曲率と $du$ の積，
+縮約は $d\Delta u$ だから，
+$|dH|\,|T|/H\le C(W+|\operatorname{Rm}|+1)$ となる．
+これで \eqref{eq:critical-direction}を得る．
+
+以下，積分は全て $\mu$ でとり
+\[
+      A=\int H^3,\qquad E=1+\int|\operatorname{Rm}|^{3/2},
+                   \qquad P=\int W^2/H
+\]
+とおく．Ricci 平坦性と微分の交換により
+$|\nabla^*\nabla T|\le C|\operatorname{Rm}|\,|T|+|\nabla^2\Delta u|$
+である．従って
+\begin{equation}\label{eq:critical-test}
+       P=\int\langle\nabla T,\nabla(T/H)\rangle
+             \le C\big(1+\int|\operatorname{Rm}|H\big)
+             \le C E^{2/3} A^{1/3}.
+\end{equation}
+さらに \eqref{eq:critical-direction}と Hölder 不等式から
+\[
+        \int|\nabla T|^{3/2}\le C(E+P^{3/4}A^{1/4})
+                             \le C(E+E^{1/2}A^{1/2}).
+\]
+最後に $H|T|^2$ の一つの $T$ を $\nabla du$ として部分積分する．
+$\int H$ は積分した Bochner 公式により有界だから，
+\[
+      A\le C+C\int H|\nabla T|
+              \le C+C A^{1/3}\left(\int|\nabla T|^{3/2}\right)^{2/3}.
+\]
+右辺で $A/2$ を分けると $A\le C(E+E^{1/2}A^{1/2})$，
+従って $A\le C'E$ である．$\nabla T$ の評価も従う．
+\end{proof}
+
+この定理は各固定した熱試験 $u_{i,a}$ に適用できる．
+正時刻の平滑化で微分の一様上界があり，
+$\Delta u_{i,a}$ の Hessian の二乗積分は
+$\|\Delta^2 u_{i,a}\|_2^2$ と一致し，熱時間を固定して有界である．
+ここで体積は確率測度に規格化しており，非崩壊性を使っていない．

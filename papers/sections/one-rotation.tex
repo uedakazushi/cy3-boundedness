@@ -1,0 +1,139 @@
+% !TeX root = ../limit-duality.tex
+\section{垂直な二方向の曲率が消える場合の回転}\label{sec:one-rotation}
+
+本質次元三で $C=0$ とする．
+$\mathcal H=\mathcal L\oplus\R\xi$，
+$\mathcal V=\mathcal W\oplus\R\nu$，$\nu=-J\xi$ である．
+第\ref{sec:complex-character}節の記号で
+$a=h_{\mathcal L}$ とする．
+この $a$ は $\xi$ の符号によらない．
+
+\begin{lemma}\label{lem:one-rotation}
+\eqref{eq:angular-connection} と
+$S_v\in\mathfrak{su}(3)$ を仮定し，
+$[v,z]=S_vz-S_zv$ が垂直に値をとり，
+$[[v,z],u]=0$ であるとする．
+$[S_v,S_z]=S_{[v,z]}$ が全ての $v,z\in\mathcal V$ で成り立ち，
+$S\ne0$ ならば，
+\begin{equation}\label{eq:one-rotation}
+  [v,z]=0,\qquad S_v=\langle v,\nu\rangle A,\qquad
+      A|_{\mathcal W}=0,\qquad A^2=-|h|^2\Pi_{\mathcal W^\perp},
+                 \qquad h=-A\nu
+\end{equation}
+である．$\mathcal W^\perp$ は $\mathcal E$ の中でとる．
+\end{lemma}
+\begin{proof}
+$\mathfrak{su}(3)$ 上の随伴不変内積で
+\[
+       |[S_v,S_z]|^2=\langle [S_{[v,z]},S_v],S_z\rangle=0
+\]
+となる．$b=[v,z]$ とおくと $S_b=0$ である．
+$[u,b]=0$ より $S_u b=0$ だから
+$\langle b,S_vz-S_zv\rangle=0$ で $b=0$ となる．
+
+可換な反 Hermite 行列をユニタリ基底で同時に対角化し，
+対角成分を $\sqrt{-1}\,\beta_j(v)$ とする．
+$\sum_{j=1}^3\beta_j=0$ であり，少なくとも二つの実一次形式が非零である．
+$\beta_j\ne0$ なら
+$\beta_j(v)z_j=\beta_j(z)v_j$ から，
+$\mathcal V$ の第 $j$ 座標への像は実一次元以下である．
+従って複素直線 $\mathcal W$ のその座標への射影は零である．
+よって共通の固定空間はちょうど $\mathcal W$ であり，
+その直交補上の二つの一次形式は符号が反対である．
+$z\in\mathcal W$ なら $S_z\nu=S_\nu z=0$ なので，
+この直交補での二つの一次形式は $z$ で零である．
+従って $A=S_\nu$ として主張の形を得る．
+$A\nu$ は水平であり，
+$\langle h,X\rangle=\sum_v\langle S_vX,v\rangle=-\langle X,A\nu\rangle$
+である．和は垂直の正規直交基底にわたる．
+ゆえに二つの固有値の絶対値は $|h|$ である．
+\end{proof}
+
+我々の場合，$[[v,z],u]=0$ は $\mathfrak B$ が対称で
+階数一以下であることによる．実際，階数一ならその像はある単位ベクトル $b$
+で張られ，$b\times u$ は $b$ と直交する．
+
+\subsection{密度の勾配と平面内の発散}
+
+$\operatorname{div}_{\mathcal L}a$ は $\nabla a$ の
+$\mathcal L$ についての跡を表す．
+\eqref{eq:complex-geometry}により
+\[
+     \tr_{\mathcal H}\nabla a+\langle h,a\rangle
+                    =\operatorname{div}_{\mathcal L}a
+\]
+である．右辺は平面に射影した二つの試験から得る発散に対応する．
+
+\begin{lemma}\label{lem:density-derivative}
+\eqref{eq:curvature-assumption}の下で，
+$X$ を水平，$v$ を垂直の正規直交基底の元として
+\begin{equation}\label{eq:density-derivative}
+    \nabla_X^{\mathcal E}h
+         =-\sum_v\mathcal R(X,v)v
+             +\sum_v S_{H(X)v}v-\sum_v S_v B_v X .
+\end{equation}
+特に $|\nabla h|+|\nabla a|\le C(|\mathcal R|+|S|^2)$ である．
+代数的に右辺の $\mathcal R$ を零とし，
+補題\ref{lem:one-rotation}の形を代入すると
+\begin{align}
+        \nabla_X h&=|h|^2 X-2\langle h,X\rangle h,\label{eq:flat-density}\\
+   \operatorname{div}_{\mathcal L} a
+          &=4\langle h,\xi\rangle^2,\qquad
+             d|h|^2(a)=-2|h|^2|a|^2 .
+                                               \label{eq:flat-density-plane}
+\end{align}
+\end{lemma}
+\begin{proof}
+$h=-\sum_v S_v v$ である．実際，水平成分は
+\eqref{eq:angular-connection}による．垂直成分を $u$ と対にすると
+$\sum_v\langle S_v u,v\rangle=\sum_v\langle[v,u],v\rangle=0$
+である．括弧の二重の積が零だから，この随伴作用の跡も零である．
+この式を微分すると，垂直基底の $\nabla^\perp$ による微分は
+直交性で相殺し，$\nabla_X^{\mathcal E} v$ の水平成分が $B_v X$ である．
+従って \eqref{eq:mixed-curvature}から \eqref{eq:density-derivative}を得る．
+$\nabla\xi$ の上界には \eqref{eq:complex-geometry}を使う．
+
+\eqref{eq:one-rotation}のとき
+$H(X)\nu=\langle h,X\rangle\nu$，
+$B_\nu X=A X-\langle h,X\rangle\nu$ だから，
+右辺の二つの和は $\langle h,X\rangle A\nu-A B_\nu X$ となる．
+これが \eqref{eq:flat-density}を与える．
+この場合括弧が零で $q=\langle h,\xi\rangle$ だから，
+$E\in\mathcal L$ について $\nabla_E\xi=-\langle h,\xi\rangle E$ である．
+従って $\nabla_E a$ の平面への射影は
+\[
+      \big(|h|^2+\langle h,\xi\rangle^2\big)E
+                              -2\langle a,E\rangle a
+\]
+となる．跡をとると \eqref{eq:flat-density-plane}の第一式が従う．
+第二式は \eqref{eq:flat-density}を $X=a$ で用いる．
+\end{proof}
+
+\begin{proposition}\label{prop:coercive-density}
+任意の $\gamma>0$ について，ある $c_\gamma,C_\gamma>0$ により
+全ての $M>0$ で
+\begin{align}
+ |S|^2&\le C\big(\min\{|h|^2,|a|^2+q^2\}+|\mathcal R|\big),                    \label{eq:rotation-control}\\
+ \operatorname{div}_{\mathcal L}a+\gamma|a|^2
+             -\frac{d|h|^2(a)}{M^2+|h|^2}
+             &\ge c_\gamma|S|^2-C_\gamma|\mathcal R| .      \label{eq:coercive-density}
+\end{align}
+\end{proposition}
+\begin{proof}
+項は $S$ の長さを一とした有限次元の計算に帰着する．
+正規化するときは $\mathcal R$ を $|S|^2$，
+$M$ を $|S|$ で割る．$|S|=0$ は
+\eqref{eq:density-derivative}から直接従う．
+$\mathcal R$ が零に近づく列の集積点では，
+\eqref{eq:vertical-curvature}と補題\ref{lem:one-rotation}により
+$|h|^2=|a|^2+q^2=1/4$ である．ここで $A$ は実四次元で同じ大きさの回転を与える．
+また \eqref{eq:flat-density-plane}により第二式の左辺は
+$4\langle h,\xi\rangle^2+\gamma |a|^2$ 以上である．
+$M$ は $[0,\infty]$ の中で収束させてよい．
+従って正規化後 $|\mathcal R|$ が十分小さければ両主張が従う．
+それ以外では
+\[
+     \frac{|d|h|^2(a)|}{M^2+|h|^2}\le2|\nabla h|
+\]
+と補題\ref{lem:density-derivative}を使えばよい．
+\end{proof}

@@ -1,0 +1,152 @@
+% !TeX root = ../limit-duality.tex
+\section{六次元の弱い接続の曲率}\label{sec:weak-connection}
+
+第\ref{sec:angular-data}節の本質次元三の設定に戻る．
+この節から第\ref{sec:curvature-obstruction}節まで
+\begin{equation}\label{eq:curvature-assumption}
+           \sup_i\int_{X_i}|\operatorname{Rm}(X_i)|^{3/2}\,dm_i<\infty
+\end{equation}
+と仮定する．常に直径一での曲率である．
+このとき可測な六次元空間において接続自体をもう一度微分できる．
+
+\subsection{枠の成分の極限}
+
+$F_{i,b}$ は熱試験の勾配と平行テンソルで作る
+\cite[第20.2節]{XLi} の六つの場で，Gram 正規化の前のものとする．
+$F_b$ はその極限である．Gram 行列の行列式が一定以上であるところで
+この枠を用いる．$F_{i,b}$ は一様有界で，
+定理\ref{thm:critical-curvature}と積の微分により，各固定した枠で
+\[
+             \|\nabla F_{i,b}\|_3+\|\nabla^2 F_{i,b}\|_{3/2}\le C .
+\]
+特に
+\begin{equation}\label{eq:connection-coefficient}
+       A_{i,abc}=\langle\nabla_{F_{i,a}}F_{i,b},F_{i,c}\rangle
+\end{equation}
+について $\|A_{i,abc}\|_3+\|d A_{i,abc}\|_{3/2}\le C$ である．
+
+\begin{lemma}\label{lem:connection-compactness}
+部分列をとり，\eqref{eq:connection-coefficient}の成分は
+$L^2$ 強収束し，極限は
+$A_{abc}=\langle\nabla^{\mathcal E}_{F_a}F_b,F_c\rangle$ である．
+その微分について
+\begin{equation}\label{eq:coefficient-lift}
+   d A_{i,abc}(F_{i,e})\rightharpoonup d A_{abc}((F_e)_{\mathcal H})
+                                       \quad\text{in }L^{3/2}
+\end{equation}
+が成り立つ．ここで $A_{abc}$ には熱試験の一次結合で
+値と微分をともに $L^{3/2}$ で近似できる微分を使う．
+ほとんど全ての辺に沿って，その微分は絶対連続な代表の微分を与える．
+\end{lemma}
+
+\begin{proof}
+\proofstep{強収束}
+$g_i=A_{i,abc}$ とおく．固定した正の $\tau$ に対して
+$P_\tau^i g_i$ は一様有界かつ一様 Lipschitz である．
+また
+\[
+      \|g_i-P_\tau^i g_i\|_1\le C\sqrt\tau\,\|dg_i\|_1 .
+\]
+実際，絶対値一以下の関数に熱流をかけて $0$ から $\tau$ まで微分し，
+部分積分と $C/\sqrt t$ の勾配上界を用いればよい．
+$L^3$ 上界との補間と $\tau\downarrow0$ で $L^2$ の強収束部分列を得る．
+極限は第\ref{sec:angular-data}節の弱収束で指定されている．
+この操作は可算個の枠と成分で同時にできる．
+
+\proofstep{スカラーの微分}
+$g$ を強極限とする．$\|dP_\tau^i g_i\|_{3/2}\le\|dg_i\|_{3/2}$ であり，
+固定した正の時間での熱流の Sobolev 強収束により，
+$\|dP_\tau g\|_{3/2}\le C$ を得る．
+従って $\tau\downarrow0$ で $L^{3/2}$ 弱極限をとり，
+凸結合により $P_\tau g$ の値と微分をともに $L^{3/2}$ で強収束させられる．
+各項を \cite[系13.5の証明]{XLi} の熱試験の一次結合で
+$W^{1,2}$ 近似してよい．
+得た微分を $dg$ と書く．
+その一意性には，熱試験 $f$ と有界 Lipschitz 関数 $\varphi$ で
+$\varphi\nabla f$ に対して部分積分してから，
+熱試験の勾配の張る空間がほとんど至る所で全接空間となることを使う．
+また値と微分で収束の速い部分列をとると，辺の有界圧縮から，
+ほとんど全ての辺上で $W^{1,1}([0,1])$ 収束し，
+両端でも値が収束する．熱試験での微分の式は極限にも移る．
+
+\proofstep{垂直な微分が残らないこと}
+$\varphi_i$ を固定した熱試験の持ち上げとする．
+$\operatorname{div}F_{i,e}$ は熱試験の Laplacian または零で，
+その極限は $(F_e)_{\mathcal H}$ の $m$ に関する発散となる．
+実際，熱試験との部分積分を極限に移し，その稠密性を使える．
+また $d\varphi_i(F_{i,e})$ の強収束は勾配内積と平行形式の収束である．
+従って
+\[
+ \begin{split}
+       \lim_i\int\varphi_i\,dg_i(F_{i,e})\,dm_i
+         &=-\int g\operatorname{div}_m(\varphi(F_e)_{\mathcal H})\,dm\\
+         &= \int\varphi\,dg((F_e)_{\mathcal H})\,dm .
+ \end{split}
+\]
+第二式には前段の近似を使った．
+$\varphi$ として正時刻の熱流で近似した有界関数を用いられ，
+左辺の被積分関数の微分の部分には $L^{3/2}$ 上界がある．
+これで \eqref{eq:coefficient-lift}が従う．
+\end{proof}
+
+\subsection{垂直な引数をもつ曲率}
+
+曲率の符号を
+$R(U,V)=[\nabla_U,\nabla_V]-\nabla_{\nabla_U V-\nabla_V U}$
+とする．以下 $S$ は $v\mapsto S_v$，$|S|$ はこの写像の
+Hilbert--Schmidt ノルムである．
+その水平微分を
+\[
+             (\widetilde\nabla_X S)_v
+               =\nabla^{\operatorname{End}\mathcal E}_X(S_v)
+                             -S_{\nabla^\perp_X v}
+\]
+と定める．
+
+\begin{proposition}\label{prop:weak-curvature}
+$\mathcal E$ 上に $L^{3/2}$ の曲率テンソル $\mathcal R$ があり，
+ほとんど至る所で垂直な $v,z$ と水平な $X$ に対し
+\begin{align}
+          \mathcal R(v,z)&=[S_v,S_z]-S_{[v,z]},
+                                                \label{eq:vertical-curvature}\\
+          (\widetilde\nabla_X S)_v
+                  &=\mathcal R(X,v)-S_{H(X)v}   \label{eq:mixed-curvature}
+\end{align}
+となる．第二式はほとんど全ての辺の上での速度に代入してもよい．
+\end{proposition}
+\begin{proof}
+Gram 行列式の切断を掛けた六つの場の枠で，近似列の曲率の各成分の
+$L^{3/2}$ 弱極限をとる．内積行列と枠の変換は閾値の上で
+一様有界で，任意の有限指数で強収束する．
+従って \eqref{eq:curvature-assumption}の曲率の長さの弱極限を
+共通の上界として，これらの成分は $\mathcal E$ 上で一つのテンソルを与える．
+
+近似列の $R(F_{i,a},F_{i,b})F_{i,c}$ と $F_{i,d}$ の内積を書くと，
+\[
+    F_{i,a} A_{i,bcd}-F_{i,b} A_{i,acd}
+\]
+のほかに，係数 $A_i$ の二次式に逆 Gram 行列を掛けた項だけが現れる．
+これは内積を微分し，括弧を二つの共変微分の差として書けば分かる．
+補題\ref{lem:connection-compactness}で微分の極限をとれ，
+二次式は $L^1$ 強収束する．
+従って極限でも同じ曲率の式が成り立つ．
+水平と垂直の射影は，三つの固定した熱勾配と逆 Gram 行列で書ける．
+切断を掛けたこれらの係数は同様に微分できる．
+任意の引数に対して曲率の式を使う際には，枠を定数係数で組み合わせた
+式に線型性を用いればよい．
+
+特に $\nabla^{\mathcal E}_v$ はスカラー係数には零で，
+枠には $S_v$ で作用するので，垂直な二引数で
+\eqref{eq:vertical-curvature}となる．一つだけが垂直なら，
+\eqref{eq:angular-connection}より
+$\nabla^{\mathcal E}_X v-\nabla^{\mathcal E}_v X
+=\nabla^\perp_X v-H(X)v$ である．
+$\nabla_X^{\mathcal E}(\nabla_v^{\mathcal E} F_b)$ の式から
+$\nabla_v^{\mathcal E}(\nabla_X^{\mathcal E} F_b)$ を引くと
+$\nabla^{\operatorname{End}\mathcal E}_X(S_v)$ の作用が残る．
+これで \eqref{eq:mixed-curvature}を得る．
+各枠と射影は該当する閾値の上で辺に沿って絶対連続であり，
+係数の微分には同補題の最後の主張を使える．
+辺に沿っては有限個の枠を使ってよく，
+ほとんど至る所の等式を速度に使えることは有界圧縮による．
+\end{proof}
