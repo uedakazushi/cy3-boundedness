@@ -1,0 +1,48 @@
+% !TeX root = ../surface-characters.tex
+\section{第一の円周が法線方向にある場合}
+\label{sec:the-longest-circle-and-a-signed-potential}
+
+\begin{proposition}\label{prop:the-longest-circle-and-a-signed-potential}
+$J\cH\subset E$，$\dim A=1$，$A\subset J\cH$ ならば
+\begin{equation}\label{eq:the-longest-circle-and-a-signed-potential}
+               \dim_{\HH}(Y\setminus\mathcal R_2)\ge7/23 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+$\Lambda^*$ の生成元を $Ja$ とし，$g=F(o\otimes Ja)$ とおく．
+辺上で $\nabla_X a=-C_Xa$，
+$Xg=w\langle Ra,X\rangle$ である．ここで
+\[
+                       V=(\arctan g) Ra/w
+\]
+は向きの変更，生成元の変更で不変となる．
+$X\mapsto \nabla_X a$ は対称なので $Ra$ の水平の発散は零である．
+従って $Ra/w$ の測度に関する跡は零であり，
+\begin{equation}\label{eq:the-flux-from-a-single-circle}
+            \tr\nabla V+\langle h,V\rangle
+                            =\frac{|a|^2}{1+g^2}>0 .
+\end{equation}
+
+$\phi=|a|$ とし，$S=1+\phi+w^{-1}$ とする．
+系\ref{cor:three-lengths-for-the-normal-plane}から $S$ の
+二乗は可積分である．
+$|d\log S|\le |C|+|h|$ であり，$S\le M$ では
+$|V|\le C_M$，$|\nabla V|\le C_M(1+|C|+|h|)$ である．
+従って補題\ref{lem:transferring-flux-to-the-area-measure}の条件が成立する．
+
+$w^{1-x}|V|\le(\pi/2)w^{-x}\phi$ である．
+$y=w^{-x}\phi$ とおくと辺上の微分は
+補題\ref{lem:shifting-the-weight-of-a-normal-direction}で
+$e=a/\phi$，$\varepsilon=-1$，$\rho=-x$ であり，
+$B(v)=0$ である．
+前節と同様に切断した微分の積分の式が得られるので，
+\eqref{eq:two-weight-ranges}の二行目を使える．
+従って定理\ref{thm:nonremovable-sets-for-a-positive-divergence}で
+$p_0\uparrow39/16$ とすると，
+$2-39/23=7/23$ を得る．
+\end{proof}
+
+この場合 $j|_E=0$ も許される．
+従って第二の指標の周期を使わずとも，
+長さの離れた二つの円周がちょうど $J\cH$ を張る場合に
+特異集合の下界が得られる．

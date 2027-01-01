@@ -1,0 +1,52 @@
+% !TeX root = ../surface-characters.tex
+\section{正の発散と除けない集合の次元}
+\label{sec:nonremovable-sets-for-a-positive-divergence}
+
+\begin{theorem}\label{thm:nonremovable-sets-for-a-positive-divergence}
+補題\ref{lem:transferring-flux-to-the-area-measure}の条件で，
+$f>0$ がほとんど至る所で成立し，$p_0>2$ について
+\begin{equation}\label{eq:moment-for-the-area}
+       \int_Y |w V|^{p_0}\,d\nu
+                      =\int_Y w^{p_0-1}|V|^{p_0}\,dm<\infty
+\end{equation}
+とする．このとき
+\[
+           \HH^{\,2-p_0/(p_0-1)}(Y\setminus\mathcal R_2)>0 .
+\]
+\end{theorem}
+\begin{proof}
+$l=p_0/(p_0-1)$，$\alpha=2-l$ とする．
+結論に反するとして補題\ref{lem:a-pointwise-exhaustion-in-the-heat-frames}の
+$K$ をとる．この $K$ に対して $S\le M$ が $m$ に関して
+ほとんど至る所で成り立つよう $M$ を定める．
+$M$ は $\epsilon$ に依存してよい．
+定理\ref{thm:loss-of-rank-for-two-heat-gradients}のように
+$K$ 上で和が一となる有限個の枠の切断 $\sigma_j$ をとる．
+
+補集合の開球のうち最初の $k$ 個で一，その二倍球の外で零となる
+切断の最大値を一から引いて $\zeta_k$ とする．
+定理\ref{thm:area-without-the-volume-density}と $m(B_r)\le Cr^2$ より
+\begin{equation}\label{eq:the-cutoff-in-area}
+      \int |d\zeta_k|^l\,d\nu+\int(1-\zeta_k)\,dm
+                                \le C\sum_j r_j^{2-l}<C\epsilon .
+\end{equation}
+$\zeta_k\downarrow\zeta$ とすれば $\zeta$ は $K$ の外で零である．
+
+ここで \eqref{eq:localized-trace-for-area}に
+$\eta=\sigma_j\zeta_k$ を用いて足す．
+$M$ を固定したまま $k\to\infty$ とすると，
+左辺は $\int\zeta f\,dm$ に収束する．実際，有限個の閾値の上では
+$f_M$ は可積分で，$K$ 上では $f_M=f$ である．
+右辺で $d\sigma_j$ から来る項は積分の中で極限をとることができ，
+総和は零となる．$d\zeta_k$ の項に限り，
+\eqref{eq:moment-for-the-area}と \eqref{eq:the-cutoff-in-area}を用いる．
+切断は全て $[0,1]$ 値で，$\sum\sigma_j\le1$ とできるから
+\[
+       \int\zeta f\,dm\le (C\epsilon)^{1/l}
+                          \left(\int |w V|^{p_0}\,d\nu\right)^{1/p_0}.
+\]
+この右辺には $M$ が含まれない．
+他方で左辺は $\int\min(f,1)\,dm-C\epsilon$ 以上であり，
+$\epsilon\downarrow0$ で矛盾する．
+ここでは $f$ の全体での可積分性も不要である．
+\end{proof}

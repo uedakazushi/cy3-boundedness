@@ -1,6 +1,6 @@
 # Calabi–Yau 三次元多様体の有界性　研究方針
 
-2027-01-01　v21.0　[再生成方法と資料一覧](../README.md) ｜ [作業指示](../AGENTS.md)
+2027-01-01　v21.1　[再生成方法と資料一覧](../README.md) ｜ [作業指示](../AGENTS.md)
 
 ## 本研究の方針
 
@@ -15,7 +15,7 @@
 5. **曲率の $7/5$ 乗平均の発散。** [テンソルの近似稿定理82.1](../papers/sections/seven-fifths-divergence.tex) は同じ変形点で直径一の $\int|\mathrm{Rm}|^{7/5}d\mu_i\to\infty$ を示す。[同稿定理63.1](../papers/sections/surface-seven-fifths.tex) は二次元の極限で密度一定性と平坦性を示し、[反射の流束](../papers/sections/surface-flux-low.tex)、[三つの閉二形式の台](../papers/sections/surface-first-mark.tex)、[第二の指標が反転する閉路](../papers/sections/surface-low-graph.tex) で円板を排除する。 [定理88.1](../papers/sections/covering-volume-divergence.tex) は球の普遍被覆での体積比が一様に小さくなる領域を与え、[命題89.1](../papers/sections/covering-rank-criterion.tex) は短い閉路の群の階数の低下を示す。[曲率の拡大極限稿定理27.1](../papers/sections/isolated-quotient-limit.tex) は Picard 数一なら局所の正規被覆が非崩壊のとき非自明な孤立平坦商への収束を除く。[同稿定理28.1](../papers/sections/local-cover-energy.tex) はこの被覆で曲率の二乗積分が小さいときの正則性を示す。
 6. **閉区間以外での第一極小値。** 三次コホモロジーの Hodge ノルムの第一極小値を $\lambda_1$ とする。[極限双対性稿定理100.1と系100.3](../papers/sections/fourth-minimum.tex) は、指定した点で $d=O(D^6)$ かつ $\liminf D\lambda_1>0$ ならば極限が閉区間であることを示す。[同稿定理105.1](../papers/sections/diameter-branches.tex) は閉区間以外で $d=o(D^{12}/\log^3(2+c))$ ならば $\lambda_1=o(D^{-1}+d^{1/6}/D^2)$ を与える。三次元では [円筒上の写像](../papers/sections/cylinder-characters.tex) と [第五の長さの周期](../papers/sections/fifth-spacing.tex)、二次元では [短い整三次類稿第91節](../papers/sections/surface-chern.tex) を使う。
 7. **本質次元三の除外。** [トーラスの変化稿定理91.1](../papers/sections/excluding-three-dimensional-limits.tex) は、指定した変形点で外部入力の下に極限の本質次元を一、二に絞る。三を仮定し、[極限双対性稿定理168.1](../papers/sections/exclude-tilted-circle.tex) で第一の円周の方向を決定する。[曲率の拡大極限稿定理81.1](../papers/sections/classification-at-the-first-radius.tex) で二つの調和座標の等位面に沿う極限を分類する。[トーラスの変化稿定理40.1](../papers/sections/a-fixed-pair-of-integral-characters.tex) で最後の二つの長さが近い場合も格子を評価し、[同稿定理71.1](../papers/sections/a-single-character-all-around-the-circle.tex) で第五の長さの指標を第一の円周に沿ってつなぐ。[定理100.1](../papers/sections/closing-the-collection-of-integral-motions.tex) で得る二つの整三次類の周期の面積が変形点での上界と矛盾する。Xingying Li の第9、18–23節など引用した結果に依存する。
-8. **本質次元二の指標。** [曲面の指標稿定理1.1](../papers/sections/surface-characters-setting.tex) は、最初の二方向を含む格子の空間が水平二平面の $J$ 倍に等しくない場合、最短線に沿う水平な微分を与える。[同稿定理11.1](../papers/sections/the-linear-equations-for-horizontal-fields.tex) では閉二形式の三重積と、整三次類の周期面積の上界を使う。曲率の積分上界を仮定しない。[同稿定理1.2](../papers/sections/surface-characters-setting.tex) は第一のトーラスがこの $J$ 倍を含むとき二次元 Euclid 正則点の補集合の Hausdorff 次元が $1/2$ 以上となることを示す。
+8. **本質次元二の指標。** [曲面の指標稿定理1.1](../papers/sections/surface-characters-setting.tex) は、最初の二方向を含む格子の空間が水平二平面の $J$ 倍に等しくない場合、最短線に沿う水平な微分を与える。[同稿定理11.1](../papers/sections/the-linear-equations-for-horizontal-fields.tex) では閉二形式の三重積と、整三次類の周期面積の上界を使う。曲率の積分上界を仮定しない。[同稿定理1.3、1.4](../papers/sections/surface-characters-setting.tex) は、二次元 Euclid 正則点の補集合が Hausdorff 次元 $7/23$ 以上で二次元測度零となることを示す。後者と [面積の収束](../papers/sections/convergence-of-area-under-changing-the-scale.tex) は本質次元二のコンパクトな $\mathrm{RCD}(0,6)$ 空間に適用できる。
 
 [結果索引](results.md) に各稿の数値評価と証明箇所を、[整構造ノート](rank-one.md) に点検と障害を記す。階数一般については [nef 類の稿](../papers/nef-classes.tex)、Li I・II の初版については [検証資料](li-review.tex) を参照。外部結果への依存は [原稿一覧](../README.md) と各稿に示す。
 
@@ -27,7 +27,7 @@
 2. **低次数の部分スキームの構成。** $d$ が発散する列で、$\chi(\mathcal O_Z)<0$ かつ $HZ=o(d^{1/3})$ の一次元閉部分スキームを探す。最小の種数一の台だけを厚くしても負にはならない（系11.10）。固定した $n=8192$ での系13.3は、交点数二つと符号条件での代替になる。主稿定理19.1では曲面の次数を一に固定できる。次は $|H|$ の滑らかな曲面上で小さい類が曲線の差になる条件を調べる。さらに三次元内の曲線を厚くした基本変換により、一般曲面に含まれない曲線での傾きを調べる。
 3. **普遍被覆での除外範囲。** 被覆が階数三以上のとき、ファイブレーションを持つ双有理模型の有界次数の偏極を戻したとき、三乗の負の発散を排除する。[整構造ノート](rank-one.md) 第6節の不変な半直線と第二 Chern 類を使い、変換された偏極の第二 Chern 数の上界を調べる。普遍被覆自体に相対 Picard 数一の因子収縮がある場合は解決した。小収縮を経て初めて因子収縮が現れる場合、どこまで同じ方法が使えるか調べる。階数二では両端が小収縮になる場合に、フロップの前後の三乗と第二 Chern 数を比較する。
 4. **変形の境界。** [境界稿第6節](../papers/sections/branch-differential.tex) で $1+J_E\le l$ を確かめる。孤立特異点では第20節の $\delta_p=0$ のとき局所の枝が余次元一で正則か、$\delta_p=1$ のとき接錐の線型成分に重複がありうるかを調べる。特異曲線については一般の横断型が $A_1$ 以外の場合や曲線同士の交点で、局所の平滑化方向の数とリンクの周期を調べる。正規化の微分の消滅を許すなら、式 (2) の重み付き和を第三 Betti 数で抑える。
-5. **計量からの別経路。** [曲面の指標稿定理19.1](../papers/sections/loss-of-rank-for-two-heat-gradients.tex) で残る特異点への流束を、そこを通る角座標の運搬と密度の変化から調べる。第一が円周のときは第二の格子を使って同じ発散の式を得る。閉区間では第一の長さにおける曲率の積分上界なしに両端の反射と周期を調べる。
+5. **計量からの別経路。** [曲面の指標稿定理1.3](../papers/sections/surface-characters-setting.tex) で必要となる正の次元の特異集合について、面積の収束と密度の対数を使って接空間を決める。特に位相的な内点の特異点と境界での反射を分ける。閉区間では第一の長さにおける曲率の積分上界なしに両端の反射と周期を調べる。
 6. **階数一般の稿の公表準備。** [nef ノート](nef.md) に沿い、極端半直線の次数評価、nef でない集合の閉性、解析的な鎖からの移行、Lutz との関係を重点的に再検査する。
 
 ## 共通の研究・保存原則と許可

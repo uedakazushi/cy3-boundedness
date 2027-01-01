@@ -1,0 +1,90 @@
+% !TeX root = ../surface-characters.tex
+\section{法線方向の重みの選び方}
+\label{sec:shifting-the-weight-of-a-normal-direction}
+
+\eqref{eq:moment-for-the-area}では $w$ の冪が入るため，
+$V$ の長さと $w$ を別々に評価するより，
+$w^{1-1/p_0}|V|$ に直接連鎖律を使う方がよい．
+
+\begin{lemma}\label{lem:inhomogeneous-shifted-moment}
+$y\ge0$ は可測でほとんど至る所有限とする．
+補題\ref{lem:an-estimate-with-a-shifted-trace}の
+\eqref{eq:surface-two-linear-terms}と $A(v)$ の評価を仮定し，
+$|B(v)|\le b_0|dv|$，$b_0\in L^{p_0}$，$p_0>2$ とする．
+$L-c<2/p_0$ ならば $y\in L^{p_0}$ である．
+\end{lemma}
+\begin{proof}
+$a=p_0/2$ とし，$\chi(s)=(1+s)^a/(1+(1+s)^a/N)$ による
+同補題の端点未満の証明を使う．
+$\theta=La/(1+ca)<1$ であり，
+\eqref{eq:surface-shifted-variance}の最後の項を
+\[
+           a\|F\|_2^{1-1/a}\|b_0\|_{2a}\|dv\|_2
+\]
+で置き換えればよい．有界な $\chi'$ ではグラフノルムの近似が使える．
+\end{proof}
+
+\begin{lemma}\label{lem:shifting-the-weight-of-a-normal-direction}
+$J\cH\subset E$ とし，前補題の積分の式で
+\[
+       A(v)=\varepsilon C(\nabla v,e,e)+\rho\langle h,\nabla v\rangle ,
+                   \qquad \varepsilon\in\{1,-1\}
+\]
+とする．$e$ は可測な単位水平ベクトルで，符号を問わない．
+$x=1/p_0$，$d=\rho+\varepsilon/2$ とすると，
+$b_0\in L^{p_0}$ の下で次の範囲では $y\in L^{p_0}$ となる．
+\begin{equation}\label{eq:two-weight-ranges}
+ \begin{array}{c|c}
+         d& p_0\\ \hline
+       1/2-x&2<p_0<4\sqrt3-3\\
+      -1/2-x&2<p_0<39/16
+ \end{array}
+\end{equation}
+\end{lemma}
+\begin{proof}
+\eqref{eq:two-square-completions}の $\alpha,\delta$ によって
+\[
+          A(v)=\tfrac\varepsilon2(\alpha+\delta)+dt
+\]
+と表せる．従って前補題で
+\[
+              c=d/6,\qquad L=1/4+\sqrt{1/12+d^2/9}
+\]
+を使える．実際，$\alpha/2$ が $1/4$ を与え，
+$\varepsilon\delta/2+d(t-\tau/6)$ には重み二と六の
+Cauchy--Schwarz 不等式を使う．
+$2x-1/4+d/6$ は表の範囲では正で，
+\[
+   (2x-1/4+d/6)^2-1/12-d^2/9
+          =\begin{cases}
+              (39x^2-6x-1)/12& (d=1/2-x),\\
+              x(39x-16)/12& (d=-1/2-x)
+            \end{cases}
+\]
+も正である．これで $L-c<2x$ が分かる．
+\end{proof}
+
+\begin{corollary}\label{cor:area-flux-for-the-full-first-plane}
+$J\cH\subset A$ ならば
+\begin{equation}\label{eq:area-flux-for-the-full-first-plane}
+             \dim_{\HH}(Y\setminus\mathcal R_2)\ge\frac{7-\sqrt3}{8}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+定理\ref{thm:a-field-with-constant-divergence-in-the-frames}の $Z$ を
+$V$ とし，$U$ をその証明での向きに依存する場とする．
+$S=1+|Z|$ は補題\ref{lem:transferring-flux-to-the-area-measure}の
+条件を満たし，$f=2$ である．
+$y=w^{-x}|U|=w^{1-x}|Z|$ の辺上の微分は
+$e=U/|U|$，$\varepsilon=1$，$\rho=-x$ の形で，残りの項の長さは
+$w^{1-x}$ 以下である．
+零点では $e$ は任意にとり，残りの項を零とする．
+切断した微分の式を積分するには，
+命題\ref{prop:integrability-of-a-transported-length}と同様に
+各閾値で二乗可積分な上界を使い，
+命題\ref{prop:scalar-integration-on-a-collapsed-surface}を適用する．
+\eqref{eq:two-weight-ranges}の一行目により
+\eqref{eq:moment-for-the-area}を得る．
+定理\ref{thm:nonremovable-sets-for-a-positive-divergence}で
+$p_0\uparrow4\sqrt3-3$ とすればよい．
+\end{proof}

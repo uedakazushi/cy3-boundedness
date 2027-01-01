@@ -140,3 +140,47 @@ $2/3$ 以上である．
 $J\cH\subset E$ であってもこの定理の仮定を満たさない．
 符号をもつ一本の勾配が得られる場合は
 定理\ref{thm:signed-gradients-and-levels-on-a-surface}で扱う．
+
+\subsection{長さの比によらない特異集合の大きさ}
+$\mathcal R_2$ を全ての接空間が二次元 Euclid 空間である点の集合とする．
+第\ref{sec:a-local-poisson-estimate-for-mean-zero-data}節以降では
+極限測度 $m$ を密度で割った面積で流束を測る．
+Han \cite[定理3.3]{Han} の改良 Bochner 不等式，
+\cite[命題9.3，定理11.2，補題11.7]{XLi} の球の比較と熱エントロピー，
+密度の方向微分を使う．
+定理\ref{thm:area-without-the-volume-density}の小球での面積の上界は，
+本質次元二のコンパクトな $\mathrm{RCD}(0,6)$ 空間に対するものである．
+
+\begin{theorem}\label{thm:surface-dimension-without-conditions-on-the-scales}
+定理\ref{thm:surface-characters}の設定で
+\begin{equation}\label{eq:surface-dimension-without-conditions-on-the-scales}
+  \dim_{\HH}(Y\setminus\mathcal R_2)\ \ge\
+  \begin{cases}
+        (7-\sqrt3)/8 & (J\cH\subset A),\\
+        7/23 & (J\cH\subset E,\ J\cH\not\subset A),\\
+        (19-\sqrt{105})/16 & (J\cH\not\subset E).
+  \end{cases}
+\end{equation}
+従って，常に $7/23$ 以上である．
+\end{theorem}
+
+これには密度の正の下界を仮定しない．
+第\ref{sec:transferring-flux-to-the-area-measure}--\ref{sec:nonremovable-sets-for-a-positive-divergence}節で
+閾値上での正の跡から次元の下界への移行を示し，
+第\ref{sec:shifting-the-weight-of-a-normal-direction}--\ref{sec:lower-bounds-for-every-surface-limit}節で
+第一の円周の向きと第二の格子の階数に応じて場を構成する．
+
+\begin{theorem}\label{thm:area-of-a-two-dimensional-ricci-limit}
+本質次元二，直径一のコンパクトな $\mathrm{RCD}(0,6)$ 空間では
+全ての球で $\HH^2(B_r)\le C r^2$ であり，
+$\HH^2(Y\setminus\mathcal R_2)=0$ である．
+\end{theorem}
+
+この主張は定理\ref{thm:area-without-the-volume-density}と
+命題\ref{prop:hausdorff-area-of-the-nonregular-set}を合わせたものである．
+全測度部分から空間全体への移行には \cite[命題9.12(1)]{XLi} の
+同じ本質次元での対数密度の収束が重要となる．
+定理\ref{thm:convergence-of-area-under-changing-the-scale}は
+距離の尺度を変えたときの面積の収束も与える．
+これらの面積の結論では本質次元二と曲率次元条件の六を使っており，
+任意の次元の組についての結論は主張しない．

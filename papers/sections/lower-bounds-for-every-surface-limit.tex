@@ -1,0 +1,55 @@
+% !TeX root = ../surface-characters.tex
+\section{全ての二次元極限に対する下界}
+\label{sec:lower-bounds-for-every-surface-limit}
+
+\begin{proposition}\label{prop:lower-bounds-for-every-surface-limit}
+$J\cH\not\subset E$ ならば
+\[
+             \dim_{\HH}(Y\setminus\mathcal R_2)\ge
+                                    \frac{19-\sqrt{105}}{16}.
+\]
+\end{proposition}
+\begin{proof}
+この場合は $\dim E=2$，$j|_E\ne0$ なので
+定理\ref{thm:signed-gradients-and-levels-on-a-surface}で
+生成元 $b$ を使える．$K=k(b)$，$g=G(b)$，$\phi=|K|$ とし，
+$V=(\arctan g)K$ とすれば \eqref{eq:the-positive-scalar-trace}の
+正の跡を得る．$S=1+\phi$ とすると，
+$\phi\in L^{2,\infty}$，$|d\log S|\le |C|$，
+$S\le M$ で $|V|\le C_M$，$|\nabla V|\le C_M(1+|C|)$ である．
+
+$w^{1-x}|V|\le(\pi/2)y$，$y=w^{1-x}\phi$ とおく．
+$e=JK/\phi$ とし，命題\ref{prop:integrability-of-a-transported-length}の
+証明を
+\[
+                  P=(1-x)\Pi_\cV-P_e,\qquad
+                  c=(3-2x)/5
+\]
+として用いる．$B(v)=0$ であり，$L=|P-cI|$ とすれば
+\[
+       (2x+c)^2-L^2
+           =(2x+c)^2-(x+c)^2-3(1-x-c)^2-2c^2
+           =\tfrac25(2x^2+9x-3) .
+\]
+従って $2<p_0<(9+\sqrt{105})/6$ では $x=1/p_0$ に対して
+$2x>L-c$ である．補題\ref{lem:inhomogeneous-shifted-moment}により
+$y\in L^{p_0}$ となる．
+定理\ref{thm:nonremovable-sets-for-a-positive-divergence}を使って
+$p_0$ をこの範囲の上端に近づければよい．
+\end{proof}
+
+\begin{proof}[定理\ref{thm:surface-dimension-without-conditions-on-the-scales}の証明]
+$J\cH\subset E$ の場合，$J\cH\subset A$ ならば
+系\ref{cor:area-flux-for-the-full-first-plane}が適用できる．
+そうでなければ $\dim A=1$ だから，
+命題\ref{prop:the-longest-circle-and-a-signed-potential}か
+命題\ref{prop:two-components-on-the-second-torus}を用いる．
+$J\cH\not\subset E$ の場合は本節の命題を使う．
+これで全ての場合を尽くす．
+\end{proof}
+
+この結果は二次元の極限において，全点が正則である場合や
+非正則点が高々可算の場合を除く．
+一方，境界を含む位相曲面の可能性は排除していない．
+また，最後の二つの長さの比を仮定せずに得た下界であるが，
+その比の有界性を結論するものでもない．

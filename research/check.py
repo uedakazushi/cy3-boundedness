@@ -3536,4 +3536,33 @@ def check_surface_trace_estimates():
     assert 2-R(3,2) == R(1,2) and 2-R(4,3)==R(2,3)
 check_surface_trace_estimates()
 
+# Surface characters §§21–30. Integrated Bochner, the three exponent
+# intervals, and the resulting exponents for Hausdorff measure.
+def check_surface_area_exponents():
+    from sympy import sqrt
+    t, s, x = symbols("t s x")
+    assert expand((s-t)**2/2 + t**2/4-s**2
+                  - R(3,4)*((t-2*s/3)**2-R(10,9)*s**2))==0
+    assert simplify(6/(sqrt(10)+2) - (sqrt(10)-2)) == 0
+    assert sqrt(10)-2>1
+    dplus, dminus = R(1,2)-x, -R(1,2)-x
+    c = (3-2*x)/5
+    f1 = (2*x-R(1,4)+dplus/6)**2-R(1,12)-dplus**2/9
+    f2 = (2*x-R(1,4)+dminus/6)**2-R(1,12)-dminus**2/9
+    f3 = (2*x+c)**2-(x+c)**2-3*(1-x-c)**2-2*c**2
+    assert expand(12*f1-(39*x**2-6*x-1)) == 0
+    assert expand(12*f2-x*(39*x-16)) == 0
+    assert expand(5*f3-2*(2*x**2+9*x-3)) == 0
+    for i,(f,p,delta) in enumerate(((f1,4*sqrt(3)-3,(7-sqrt(3))/8),
+                                    (f2,R(39,16),R(7,23)),
+                                    (f3,(9+sqrt(105))/6,(19-sqrt(105))/16))):
+        assert p>2 and delta>=R(7,23)
+        assert simplify(f.subs(x,1/p)) == 0
+        assert simplify(diff(f,x).subs(x,1/p))>0 and diff(f,x,2)>0
+        assert simplify(2-p/(p-1)-delta)==0
+        if i<2:
+            assert simplify((2*x-R(1,4)+(dplus,dminus)[i]/6).subs(x,1/p))>0
+    assert R(39,16)+1<4
+check_surface_area_exponents()
+
 print("Auxiliary equalities and finite checks passed.")

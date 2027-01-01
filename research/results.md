@@ -32,6 +32,12 @@ $d=H^3$、$c=Hc_2(X)$、$D$ は $H/d^{1/3}$ の Ricci 平坦計量の直径と�
 
 ## 曲率の上界を課さない二次元の極限
 
+**長さの比を仮定しない特異集合の次元。** [曲面の指標稿定理1.3、1.4](../papers/sections/surface-characters-setting.tex) を参照。選んだ変形点の列の二次元極限では、二次元 Euclid 正則点の補集合は Hausdorff 次元が少なくとも $7/23$ で、二次元 Hausdorff 測度は零である。下界は第一のトーラスが水平二平面の $J$ 倍を含むとき $(7-\sqrt3)/8$、最初の二方向を含む空間 $E$ もこれを含まないとき $(19-\sqrt{105})/16$ となる。高々可算の特異点だけをもつ極限は除かれる。境界をもつ曲面は一般に残る。
+
+[定理23.1](../papers/sections/area-without-the-volume-density.tex) は本質次元二のコンパクトな $\mathrm{RCD}(0,6)$ 空間で面積を抑える。Han の改良 Bochner 不等式、Xingying Li の密度の方向微分と熱エントロピーを用い、[命題22.1](../papers/sections/reverse-holder-estimates-for-the-density.tex) で密度の逆数の小球での逆 Hölder 不等式を示す。[命題31.1](../papers/sections/hausdorff-area-of-the-nonregular-set.tex) で面積の評価を球全体に移す。[定理32.1](../papers/sections/convergence-of-area-under-changing-the-scale.tex) で、尺度を変えた場合にも本質次元二が保たれれば面積が収束し、一次元になれば消える。ここでも Xingying Li の本質次元が同じ場合の対数密度の収束を用いる。
+
+[補題25.1](../papers/sections/a-pointwise-exhaustion-in-the-heat-frames.tex) は除く球の半径の冪和を抑えて、残した閉集合で密度の下界と熱勾配の階数を回復する。[定理26.1](../papers/sections/nonremovable-sets-for-a-positive-divergence.tex) では、流束を面積で積分して特異集合の次元を下から抑える。[系27.3](../papers/sections/shifting-the-weight-of-a-normal-direction.tex)、[命題28.1](../papers/sections/the-longest-circle-and-a-signed-potential.tex)、[命題29.1](../papers/sections/two-components-on-the-second-torus.tex)、[命題30.1](../papers/sections/lower-bounds-for-every-surface-limit.tex) で、第一の円周の方向、第二の格子の次元、周期の実位相に応じて正の発散を与える場を選ぶ。
+
 **二次元 Euclid 正則点の外側の大きさ。** [曲面の指標稿定理1.2](../papers/sections/surface-characters-setting.tex) は第一のトーラスの方向が水平二平面の $J$ 倍を含むとき、正則点の補集合の Hausdorff 次元が $1/2$ 以上、密度に正の本質的下界があれば $2/3$ 以上となることを示す。[定理18.1](../papers/sections/a-field-with-constant-divergence-in-the-frames.tex) の一価の場は枠上で発散二であり、長さは弱三乗、密度を掛けた長さは弱四乗の評価を満たす。[定理19.1](../papers/sections/loss-of-rank-for-two-heat-gradients.tex) で特異点を囲む球の費用に正の下界を得る。境界のある曲面はこれだけでは除外できない。
 
 [命題13.1](../papers/sections/scalar-integration-on-a-collapsed-surface.tex) によりスカラーの熱勾配の方向の微分を積分する。[補題14.1](../papers/sections/an-estimate-with-a-shifted-trace.tex) では跡を引いて Poisson 方程式を解き、熱半群の上界で端点の誤差も抑える。[命題15.1](../papers/sections/integrability-of-a-transported-length.tex) は符号を除いて運ばれる指標の長さを評価する。最初の二方向を含む $E$ が水平面の $J$ 倍を含む場合、[補題16.1](../papers/sections/the-normal-plane-and-the-last-complex-line.tex) は垂直な最後の複素直線での二固有値を決め、[命題17.1、系17.2](../papers/sections/two-parts-of-the-ambient-hessian.tex) は密度の逆数の弱四乗評価を与える。[定理20.1](../papers/sections/signed-gradients-and-levels-on-a-surface.tex) は符号をもつ一本の勾配のときに成立する評価である。

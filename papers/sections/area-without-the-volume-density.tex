@@ -1,0 +1,89 @@
+% !TeX root = ../surface-characters.tex
+\section{極限測度を密度で割った面積}
+\label{sec:area-without-the-volume-density}
+
+$m$ に関する全測度の二次元可算整流可能な集合上での面積を
+\[
+                             d\nu=w^{-1}\,dm
+\]
+と書く．すなわち，その集合への $\HH^2$ の制限である．
+測度零の補集合の $\HH^2$ を先に仮定しない．
+
+\begin{theorem}\label{thm:area-without-the-volume-density}
+直径一，全質量一，本質次元二のコンパクトな
+$\mathrm{RCD}(0,6)$ 空間で，\cite[命題9.3，定理11.2，補題11.7]{XLi}
+を用いる．全ての $x\in Y$，$0<r\le1$ と
+$0<q<\sqrt{10}-2$ に対して
+\begin{equation}\label{eq:area-without-the-volume-density}
+           \|w^{-1}\|_{q,B_r(x)}
+                 \le C_q\,\frac{r^2}{m(B_r(x))},\qquad
+           \nu(B_r(x))\le C r^2 .
+\end{equation}
+さらに本稿の崩壊で $J\cH\subset E$ ならば第一の式は $0<q<4$
+で成り立つ．
+\end{theorem}
+\begin{proof}
+\proofstep{跡の評価}
+一般の場合は $T(v)=\Delta v-\tr\nabla^2 v$ と定義する．
+Han \cite[定理3.3]{Han} の改良 Bochner 不等式において，
+局所次元はほとんど至る所二である．従って積分により
+\[
+       \tfrac12\|\Delta v-T(v)\|_2^2+\tfrac14\|T(v)\|_2^2
+             \le\|\nabla^2 v\|_2^2+\tfrac14\|T(v)\|_2^2
+             \le\|\Delta v\|_2^2 .
+\]
+まず熱試験に適用し，グラフノルムで近似する．
+平方完成すると
+\[
+                 \|T(v)-\tfrac23\Delta v\|_2
+                              \le\tfrac{\sqrt{10}}3\|\Delta v\|_2 .
+\]
+前二節の証明には $\mathrm{RCD}(0,6)$ の倍加性，線分不等式，
+スペクトルギャップ，及び \cite[補題11.7]{XLi} の
+$W=\log w$ の方向微分の式を使える．
+従って命題\ref{prop:reverse-holder-estimates-for-the-density}が
+$2/(L+b)=6/(\sqrt{10}+2)=\sqrt{10}-2$ で成立する．
+本稿の $J\cH\subset E$ のときには
+\eqref{eq:surface-shift-h}から $(b,L)=(1/6,1/3)$ を使える．
+
+\proofstep{小さい冪から球の質量へ}
+\cite[(9.2)，第11.5節]{XLi} より，球 $B=B_r(x)$ である一定の
+$\delta_0>0$ に対して
+\[
+     \frac{1}{m(B)^2}\int_{B\times B}
+               \exp(\delta_0|W(y)-W(z)|)\,dm(y)dm(z)\le C .
+\]
+ここでは等半径の球の質量の対数の差を，半径を零に近づけて
+$|W(y)-W(z)|$ に用いる．Jensen の不等式により
+$\|w^{-1}\|_{\delta,B}\le C_\delta e^{-W_B}$，
+$0<\delta\le\delta_0$ である．
+さらに同氏の (11.6) と第11.5節の平均との比較により
+\[
+        W_B\ge P_{r^2}W(x)-C
+               \ge \log(m(B)/r^2)-C' .
+\]
+従って $\delta<q$ として前節の右辺を $2B$ で抑えれば第一の評価を得る．
+半径が $1/2$ を超える場合は全体での同じ小さい冪の評価と
+倍加性を用いればよい．実際，半径一の球は全測度をもち，
+その中心での上の下界を使える．
+$\sqrt{10}-2>1$ なので特に $q=1$ を使って面積の評価を得る．
+\end{proof}
+
+\begin{corollary}\label{cor:reverse-holder-for-area}
+$\nu$ は倍加測度である．また任意の球 $B$ と可測集合 $I\subset B$ に対し，
+ある $c>0$ と $C<\infty$ があって
+\begin{equation}\label{eq:reverse-holder-for-area}
+       \frac{\nu(I)}{\nu(B)}
+                 \le C\left(\frac{m(I)}{m(B)}\right)^c .
+\end{equation}
+\end{corollary}
+\begin{proof}
+$1<q<\sqrt{10}-2$ をとる．$W$ の球での平均振動の上界から
+$|W_{4B}-W_B|\le C$ である．前二節の比較により
+\[
+         \|w^{-1}\|_{q,2B}\le C e^{-W_{4B}}
+              \le C' e^{-W_B}\le C'\nu(B)/m(B).
+\]
+最後は Jensen の不等式である．
+これで倍加性が従い，$I$ に Hölder 不等式を使えばよい．
+\end{proof}

@@ -1,0 +1,55 @@
+% !TeX root = ../surface-characters.tex
+\section{第一の周期が非零で第二のトーラスが二次元の場合}
+\label{sec:two-components-on-the-second-torus}
+
+\begin{proposition}\label{prop:two-components-on-the-second-torus}
+$J\cH\subset E$，$\dim A=1$，$A\not\subset J\cH$ ならば
+\[
+                 \dim_{\HH}(Y\setminus\mathcal R_2)\ge7/23 .
+\]
+\end{proposition}
+\begin{proof}
+この場合 $\dim E=3$ で $\dim A'=2$ である．
+$j|_A\ne0$ だから，補題\ref{lem:surface-vector-formula}の
+$k:\cB\otimes\R\to\cH$ は同型である．従って
+\[
+                    G(b)=\langle U,k(b)\rangle
+\]
+により一価の水平ベクトル場 $U$ を定められる．
+辺上で二つの独立な $b$ を運ぶと，$k(b)$ は線型の微分方程式に従い，
+独立性は全時刻で保たれる．従って $U$ は辺上で絶対連続で，
+\eqref{eq:surface-characters}から
+\[
+                   \nabla_X U=X+C_XU
+\]
+である．$V=w^{-2}U$ とすれば
+\begin{equation}\label{eq:two-components-on-the-second-torus}
+          \tr\nabla V+\langle h,V\rangle
+                =w^{-2}(2+\tr C_U-\langle h,U\rangle)=2w^{-2}>0 .
+\end{equation}
+最後の消去に補題\ref{lem:the-normal-plane-and-the-last-complex-line}を用いた．
+
+まず $|U|\in L^{3,\infty}$ である．
+実際，$e=U/|U|$ とすると，
+$X|U|=|U| C(X,e,e)+\langle X,e\rangle$ である．
+零では $e$ を任意にとり，内積の項を零にする．
+命題\ref{prop:integrability-of-a-transported-length}の最後の評価と同じく
+$P_{Je}$ によって結論を得る．
+$S=1+|U|+w^{-1}$ について，
+$|d\log S|\le 1+|C|+|h|$ であり，$S\le M$ で
+$|V|$ は有界で $|\nabla V|\le C_M(1+|C|+|h|)$ である．
+よって補題\ref{lem:transferring-flux-to-the-area-measure}の条件が成立する．
+
+$y=w^{1-x}|V|=w^{-1-x}|U|$ とする．
+辺上の微分は補題\ref{lem:shifting-the-weight-of-a-normal-direction}の
+$\varepsilon=1$，$\rho=-1-x$ であり，
+残りの項の長さは $b_0=w^{-1-x}$ 以下である．
+$2<p_0<39/16$ なら $p_0(1+x)=p_0+1<4$ だから，
+系\ref{cor:three-lengths-for-the-normal-plane}から $b_0\in L^{p_0}$ となる．
+特に，切断した微分の長さの上界は各閾値で二乗可積分で，
+熱勾配の方向の微分は全体で可積分となる．
+従って命題\ref{prop:scalar-integration-on-a-collapsed-surface}で
+積分の式を得る．
+\eqref{eq:two-weight-ranges}の二行目を用いて
+前節と同じ結論を得る．
+\end{proof}

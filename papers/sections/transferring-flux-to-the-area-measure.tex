@@ -1,0 +1,49 @@
+% !TeX root = ../surface-characters.tex
+\section{面積に関する積分で測る流束}
+\label{sec:transferring-flux-to-the-area-measure}
+
+水平ベクトル場 $V$ が一価で，枠上での跡
+\begin{equation}\label{eq:frame-trace-for-area}
+                   f=\tr\nabla V+\langle h,V\rangle
+\end{equation}
+が正である場合を考える．$V$ は $m$ で二乗可積分とは限らない．
+そこで
+\[
+             \int d\zeta(V)\,dm=\int d\zeta(wV)\,d\nu
+\]
+の右辺を用いる．ここで微分は元の空間の微分であり，
+測度を替えた Sobolev 空間の同定は行わない．
+
+\begin{lemma}\label{lem:transferring-flux-to-the-area-measure}
+辺に沿う微分で定めた一価の可測な $V$ について，
+次の条件を仮定する．
+\begin{enumerate}
+\item ある可測な $S\ge1$ は $m$ に関してある正の冪が可積分である．
+$S$ と $V$ は枠で辺に沿って絶対連続な代表をもち，
+両端とほとんど全ての時刻で指定の値に一致する．
+\item 各枠の正の閾値上で $|d\log S|\le L$，
+$\{S\le M\}$ では $|V|\le C_M,\ |\nabla V|\le C_M L$ である．
+ここで $L\ge1$ は閾値上で二乗可積分とし，
+微分は辺上で速度に作用させる一次形式またはテンソルによる．
+\end{enumerate}
+$\psi$ を一まで一，二以上で零の滑らかな切断とし，
+$V_M=\psi(S/M)V$ とおく．
+一つの枠の正の閾値に局所化した有界な $W^{1,2}$ 試験 $\eta$ について
+\begin{equation}\label{eq:localized-trace-for-area}
+     \int\eta f_M\,dm=-\int d\eta(V_M)\,dm,\qquad
+             f_M=\tr\nabla V_M+\langle h,V_M\rangle
+\end{equation}
+が成り立つ．
+\end{lemma}
+\begin{proof}
+$V_M$ は各枠で有界で，微分の上界はそこで二乗可積分である．
+枠の二つの熱勾配との内積に
+第\ref{sec:scalar-integration-on-a-collapsed-surface}節末の判定法を用い，
+Gram 行列の逆を使って二つの勾配の線型結合に書く．
+少し低い閾値で切っているため，係数は有界 Sobolev 関数にとれる．
+\eqref{eq:surface-test-hessian}の跡の式と発散の積の微分則により
+\eqref{eq:localized-trace-for-area}を得る．
+\end{proof}
+
+以下では $M$ を固定したまま枠の切断を外す．
+$S$ を大きくする集合についても球による被覆が必要となる．

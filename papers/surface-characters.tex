@@ -36,7 +36,7 @@
 \newcommand{\Div}{\operatorname{div}}
 \title{Calabi--Yau 三次元多様体の二次元への崩壊と\\二つの角座標から得られる水平な微分}
 \author{}
-\date{2027年1月1日\quad v1.1}
+\date{2027年1月1日\quad v1.2}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -55,6 +55,10 @@ Picard 数一，第三 Betti 数有界の Calabi--Yau 三次元多様体の列�
 ポテンシャルから枠上で発散が二となる一価の場を作る．
 その長さの弱三乗評価により，二次元 Euclid 正則点の補集合の
 Hausdorff 次元は少なくとも $1/2$ となる．
+さらに，極限測度を密度で割った面積を小球で抑え，
+第一が円周の場合を含めどの長さの比でもこの次元が $7/23$ 以上であることを示す．
+本質次元二のコンパクトな $\mathrm{RCD}(0,6)$ 空間については，
+球全体の面積の上界と尺度変更後の面積の収束を得る．
 \end{abstract}
 \input{sections/surface-characters-setting}
 \input{sections/the-first-two-scales-over-a-surface}
@@ -76,11 +80,33 @@ Hausdorff 次元は少なくとも $1/2$ となる．
 \input{sections/a-field-with-constant-divergence-in-the-frames}
 \input{sections/loss-of-rank-for-two-heat-gradients}
 \input{sections/signed-gradients-and-levels-on-a-surface}
+\input{sections/a-local-poisson-estimate-for-mean-zero-data}
+\input{sections/reverse-holder-estimates-for-the-density}
+\input{sections/area-without-the-volume-density}
+\input{sections/transferring-flux-to-the-area-measure}
+\input{sections/a-pointwise-exhaustion-in-the-heat-frames}
+\input{sections/nonremovable-sets-for-a-positive-divergence}
+\input{sections/shifting-the-weight-of-a-normal-direction}
+\input{sections/the-longest-circle-and-a-signed-potential}
+\input{sections/two-components-on-the-second-torus}
+\input{sections/lower-bounds-for-every-surface-limit}
+\input{sections/hausdorff-area-of-the-nonregular-set}
+\input{sections/convergence-of-area-under-changing-the-scale}
 \begin{thebibliography}{99}
+\bibitem{BPS}
+E. Bruè, E. Pasqualetto and D. Semola,
+\emph{Rectifiability of RCD$(K,N)$ spaces via $\delta$-splitting maps},
+\arx{2001.07911v1}.
 \bibitem{Dual}
 \emph{非崩壊 RCD 空間の双対性と Calabi--Yau 三次元多様体の崩壊極限}，
 \href{https://github.com/uedakazushi/cy3-boundedness/blob/main/papers/limit-duality.tex}
 {\texttt{limit-duality.tex}}，v4.7．
+\bibitem{Han}
+B.-X. Han, \emph{Ricci tensor on $\mathrm{RCD}^*(K,N)$ spaces},
+\arx{1412.0441v4}.
+\bibitem{KL} Y. Kitabeppu and S. Lakzian,
+\emph{Characterization of low dimensional $\mathrm{RCD}^*(K,N)$ spaces},
+\arx{1505.00420v3}.
 \bibitem{Short} \emph{Calabi--Yau 三次元多様体の変形と短い整三次類をもつ部分の体積}，
 \href{https://github.com/uedakazushi/cy3-boundedness/blob/main/papers/short-classes.tex}
 {\texttt{short-classes.tex}}，v4.0．

@@ -1,0 +1,53 @@
+% !TeX root = ../surface-characters.tex
+\section{球に台をもつ右辺の Poisson 方程式}
+\label{sec:a-local-poisson-estimate-for-mean-zero-data}
+
+ここから第一の長さが一つの場合も含めて，
+特異点の集合の大きさに制限を与える．
+極限測度を密度で割った面積を用いるため，まず密度の逆数を
+\emph{各球で}評価する．
+$B=B_r(x)$ とし，$bB=B_{br}(x)$，
+\[
+       \|f\|_{p,B}=\left(\frac{1}{m(B)}\int_B |f|^p\,dm\right)^{1/p},
+        \qquad f_B=\frac{1}{m(B)}\int_B f\,dm
+\]
+と書く．$p>0$ とし，$p<1$ ではノルムの性質を要しない．
+無添字の領域は全体である．
+
+\begin{lemma}\label{lem:a-local-poisson-estimate-for-mean-zero-data}
+$D\in L^2(m)$ が $B$ の外で零，$\int D\,dm=0$ なら，
+$\Delta v=D$ の解は
+\begin{equation}\label{eq:the-local-poisson-estimate}
+         \|dv\|_2\le C r \, m(B)^{1/2}\|D\|_{3/2,B}
+\end{equation}
+を満たす．
+\end{lemma}
+\begin{proof}
+球上の Sobolev 不等式
+\[
+       \|v-v_B\|_{3,B}\le C r\|dv\|_{2,10B}
+\]
+を使う．定数を確認するため，六次元の倍加性と Poincaré 不等式からの
+導出を記す．$E=\|dv\|_{2,10B}$，
+$M$ を $|dv|\boldsymbol 1_{10B}$ の極大関数とする．
+中心 $z\in B$ で半径を $2r$ から半減し，平均の差を足す．
+$B$ での平均と最初の平均の差は $CrE$ 以下である．
+$0<s\le2r$ での一項は
+\[
+              Cs\,\min\{M(z),(r/s)^3 E\}
+\]
+以下である．実際，線分不等式からの一次の Poincaré 不等式を使い，
+二つ目には $m(B_s(z))\ge c(s/r)^6m(10B)$ を用いればよい．
+$M(z)>E$ のとき境目を $r(E/M(z))^{1/3}$ にとると，
+ほとんど至る所で
+\[
+               |v(z)-v_B|\le Cr(E+E^{1/3}M(z)^{2/3})
+\]
+である．$M(z)\le E$ のときも同様で，極大作用素の二乗積分の
+上界により所望の不等式を得る．Lipschitz 関数から
+$W^{1,2}$ 関数への移行には近似を使える．
+
+解の存在はスペクトルギャップによる．
+$\|dv\|_2^2=-\int_B (v-v_B)D\,dm$ に Hölder 不等式と
+上記の評価を用いれば \eqref{eq:the-local-poisson-estimate}を得る．
+\end{proof}

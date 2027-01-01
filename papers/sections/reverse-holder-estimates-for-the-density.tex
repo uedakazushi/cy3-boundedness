@@ -1,0 +1,72 @@
+% !TeX root = ../surface-characters.tex
+\section{密度の逆数の逆 Hölder 不等式}
+\label{sec:reverse-holder-estimates-for-the-density}
+
+$W=\log w$ と書き，$T(v)=\langle h,\nabla v\rangle$ とする．
+\eqref{eq:surface-test-hessian}より熱試験に対して
+$T(v)=\Delta v-\tr\nabla^2 v$ である．これを $\Delta$ の
+グラフノルムで延長する．
+
+\begin{proposition}\label{prop:reverse-holder-estimates-for-the-density}
+$b\ge0$，$L>0$ に対し
+\begin{equation}\label{eq:surface-trace-operator}
+           \|T(v)-b\Delta v\|_2\le L\|\Delta v\|_2
+\end{equation}
+とする．任意の $0<q<2/(L+b)$ と $0<\delta<q$ に対して
+\begin{equation}\label{eq:surface-reverse-holder}
+               \|w^{-1}\|_{q,B}\le C_{q,\delta}\|w^{-1}\|_{\delta,2B}
+\end{equation}
+である．定数は球によらない．
+\end{proposition}
+\begin{proof}
+\proofstep{局所化による誤差}
+$y=w^{-1}$，$a=q/2$，
+$F=y^a/(1+y^a/N)$，$G=aF/(1+y^a/N)$ とする．
+$\log w$ の有界で導関数有界な関数なので，
+\cite[補題11.7，(11.15)の証明]{XLi} より有界 Lipschitz 関数
+$\eta$ を用いて
+\[
+     \int\eta(F-bG)\Delta v\,dm
+        =\int\eta G(T(v)-b\Delta v)\,dm-\int F\langle d\eta,dv\rangle\,dm .
+\]
+実際 $dF(\nabla v)=-G T(v)$ である．
+この式は固定した $N,\eta$ ごとに $v\in D(\Delta)$ まで成立する．
+$U=F-bG$ とすると
+\[
+      (1-ba)F\le U\le F,\qquad LG\le\theta U,\qquad
+                            \theta=La/(1-ba)<1 .
+\]
+
+$1\le s<t\le2$ とし，$\eta$ は $sB$ で一，$tB$ の外で零，
+$0\le\eta\le1$，$|d\eta|\le 2/((t-s)r)$ を満たすようにとる．
+\[
+             \Delta v=D=\eta U-(\eta U)_{tB}\boldsymbol 1_{tB}
+\]
+を解き，$M=m(tB)$ と書く．上式と
+補題\ref{lem:a-local-poisson-estimate-for-mean-zero-data}により
+\[
+   \|D\|_2^2\le\theta\|\eta U\|_2\|D\|_2+
+                      \frac{CM}{t-s}\|F\|_{2,tB}\|F\|_{3/2,tB}.
+\]
+$\|D\|_2\le\|\eta U\|_2$ で，二乗の差は
+$M(\eta U)_{tB}^2\le M\|F\|_{3/2,tB}^2$ である．
+従って倍加性と $1-\theta>0$ により
+\begin{equation}\label{eq:surface-first-local-interpolation}
+     \|F\|_{2,sB}^2\le \frac{C'}{t-s}\|F\|_{2,tB}\|F\|_{3/2,tB}.
+\end{equation}
+
+\proofstep{低い冪との補間}
+$0<d<3/2$ とする．
+$1/(3/2)=\alpha/d+(1-\alpha)/2$ で $0<\alpha<1$ を定める．
+Hölder 不等式と \eqref{eq:surface-first-local-interpolation}により
+\[
+       M_s\le C(t-s)^{-1/2} M_t^{1-\alpha/2}\|F\|_{d,2B}^{\alpha/2},
+                    \qquad M_s=\|F\|_{2,sB}.
+\]
+$s_j=2-2^{-j}$ の隣り合う値でこれを反復する．
+固定した $N$ では $M_{s_j}\le N$ で，
+$\sum_{j\ge0}(j+1)(1-\alpha/2)^j<\infty$ だから
+$\|F\|_{2,B}\le C_d\|F\|_{d,2B}$ となる．定数は $N$ に依存しない．
+$ad\le\delta$ を満たすように $d$ をとり，$N\to\infty$ として
+\eqref{eq:surface-reverse-holder}を得る．
+\end{proof}

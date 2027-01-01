@@ -1,0 +1,115 @@
+% !TeX root = ../surface-characters.tex
+\section{正則点の上で枠と長さを同時に切る}
+\label{sec:a-pointwise-exhaustion-in-the-heat-frames}
+
+\begin{lemma}\label{lem:a-pointwise-exhaustion-in-the-heat-frames}
+$0<\alpha<1$ とし，$\HH^\alpha(Y\setminus\mathcal R_2)=0$ とする．
+補題\ref{lem:transferring-flux-to-the-area-measure}の $S$ と
+任意の $\epsilon>0$ に対して閉集合 $K\subset\mathcal R_2$ で，
+次の性質をもつものが存在する．
+\begin{enumerate}
+\item $Y\setminus K$ は $\sum r_j^\alpha<\epsilon$ なる
+開球 $B_{r_j}$ の可算な合併である．
+\item 熱試験の Gram 成分は $K$ 上に相対的に連続な精密値をもち，
+各点である二勾配の Gram 行列式が正である．
+\item $K$ 上で $S$ は $m$ に関して本質的に有界である．
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\proofstep{正則点の集合を固定する}
+$Y\setminus\mathcal R_2$ をまず半径の $\alpha$ 乗和が
+$\epsilon/2$ 未満の開球で覆う．
+$0<\gamma<\alpha$ とし，この外側では各点 $x$ で
+\[
+                 m(B_s(x))\ge c(x,\gamma)s^{2+\gamma}
+                                  \quad (0<s<1)
+\]
+である．実際，正則性から測度を球の質量で正規化したときの
+接空間は平面に定数倍の Lebesgue 測度をつけたものである．
+従って半径の半減での質量比が $1/4$ に近づき，各点で
+十分小さい半径から反復すればよい．まず各点の下界を用い，後で近傍での下界を示す．
+
+\proofstep{可算なスカラーの精密値}
+$W^{1,2}$ スカラー $b$ ごとに
+\[
+                      \int_{B_{3s}(x)}|db|^2\,dm>A s^\alpha
+                                     \quad(0<s<1/100)
+\]
+となる球から，定理\ref{thm:loss-of-rank-for-two-heat-gradients}の証明と
+同様に選んで開球を除く．半径の $\alpha$ 乗和の追加は
+$C\|db\|_2^2/A$ 以下である．
+残った正則点 $x$ で，平均から精密値への二乗平均平方根の誤差は
+\[
+                  C_x\sqrt A\,s^{(\alpha-\gamma)/2}
+\]
+以下である．これは前段の下界を用いた Poincaré 不等式と
+半径を半減する和による．
+この段階では点ごとの精密値だけを用いる．
+
+熱試験，局所調和試験の Gram 成分と，グラフノルム近似における
+勾配の差の長さをとる．定理\ref{thm:loss-of-rank-for-two-heat-gradients}の
+証明の指数 $1-l/2$ を $(\alpha-\gamma)/2$ に替え，
+$2\epsilon'<(\alpha-\gamma)/2$ を用いれば，各点である二つ組の
+Gram 行列式の精密値が正である．近似列では上のように
+$A_k=2^{-2k}$ とした誤差に $C_x$ が掛かるが，固定した $x$ で
+$k\to\infty$ とするため十分である．
+
+Gram 行列式の正の閾値による $[0,1]$ 値の滑らかな切断を
+$\sigma$ とする．有理な閾値を使い，任意の正の精密値について
+その近傍で一となるものを含める．上の除外を行うスカラーには
+初めから次の二種も入れておく．
+\begin{equation}\label{eq:the-two-protected-scalars}
+     b_w=\frac{\sigma}{1+\log(C_0/w)},\qquad
+     b_S=\frac{\sigma}{1+\log S},\qquad C_0>\|w\|_\infty .
+\end{equation}
+これらは補題\ref{lem:transferring-flux-to-the-area-measure}の仮定，
+$h$ の閾値上の二乗可積分性と
+第\ref{sec:scalar-integration-on-a-collapsed-surface}節末の判定法で
+$W^{1,2}$ に属する．除く費用の総和を $\epsilon/2$ 未満とする．
+
+\proofstep{長さと密度の精密値}
+残った閉集合を $K$ とする．$x\in K$ を固定し，
+$\sigma(x)=1$ となる枠をとる．
+$b_w(x),b_S(x)$ はともに正である．
+例えば $b_S(x)=0$ なら，$s$ が十分小さいとき
+$B_s(x)$ の過半で
+\[
+             \sigma\ge 1/2,\qquad b_S\le C'_x s^{(\alpha-\gamma)/2}
+\]
+となる．そこで $S$ は $\exp(c_x s^{-(\alpha-\gamma)/2})$ 以上となり，
+球の質量の下界と $S$ のある正の冪の可積分性に反する．
+$b_w$ については定理\ref{thm:area-without-the-volume-density}による
+$w^{-1}$ の可積分性を使う．
+
+\proofstep{近くの中心での質量を回復する}
+$W=\log w$ とする．どの球 $B=B_s(z)$ についても
+\begin{equation}\label{eq:the-mean-recovers-area-scale}
+    (b_w)_B\ge d>0
+                   \quad\Longrightarrow\quad m(B)\ge c_d s^2
+                           \qquad(0<s\le1)
+\end{equation}
+である．実際，$b_w$ は一以下だから球の一定割合で
+$b_w\ge d/2$ となり，そこで $W$ に下界がある．
+\cite[(9.2)，第11.5節]{XLi}の $W$ の平均振動の上界から
+$W_B\ge-C_d$ である．一方，同氏の (11.6) と熱平均との比較から
+$W_B\le\tfrac12\log(m(B)/s^2)+C_Y$ なので
+\eqref{eq:the-mean-recovers-area-scale}を得る．
+
+$d=b_w(x)/4$ とする．十分小さい $s_0$ をとれば
+$z\in K\cap B_{s_0}(x)$ に対して
+$(b_w)_{B_{s_0}(z)}\ge 2d$ である．
+実際，$B_{2s_0}(x)$ の精密値との二乗平均偏差と倍加性による．
+いま半径 $s$ で平均が $d$ 以上なら，半径を半減したときの差は
+\eqref{eq:the-mean-recovers-area-scale}と除外したエネルギーの閾値から
+$C_d\sqrt{A}\,s^{\alpha/2}$ 以下である．
+$s_0$ からの二進の和を $d$ 未満にすれば，
+全ての半減した半径で平均が $d$ 以上であり，従って
+$m(B_s(z))\ge c'_d s^2$ が $0<s\le s_0$ で成立する．
+
+これでこの近傍の $K$ 上で，全ての固定したスカラーについて
+精密値までの和に一様な上界が得られる．
+重なる球の比較で精密値が相対的に連続である．
+特に $x$ の近傍で $b_S$ に正の下界があり，
+\eqref{eq:the-two-protected-scalars}により $S$ に本質的上界がある．
+コンパクト性で有限個の近傍を使えば結論を得る．
+\end{proof}

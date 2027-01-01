@@ -1,0 +1,66 @@
+% !TeX root = ../surface-characters.tex
+\section{正則点の外の面積}
+\label{sec:hausdorff-area-of-the-nonregular-set}
+
+面積に関する議論を補足する．
+$Z$ は完備な本質次元二の $\mathrm{RCD}(0,6)$ 空間で，
+測度を $\mathfrak m$，二次元整流可能な全測度部分での密度を
+$\omega$ とする．
+
+\begin{proposition}\label{prop:hausdorff-area-of-the-nonregular-set}
+$\nu_Z=\omega^{-1}\mathfrak m$ が局所有限であれば，
+\cite[命題9.12(1)]{XLi} の下に
+\begin{equation}\label{eq:hausdorff-area-of-the-nonregular-set}
+                  \HH^2=\nu_Z,\qquad
+                   \HH^2(Z\setminus\mathcal R_2)=0
+\end{equation}
+である．特に定理\ref{thm:area-without-the-volume-density}では
+$\HH^2(B_r(x))\le C r^2$ が球全体に対して成り立つ．
+\end{proposition}
+\begin{proof}
+\proofstep{二次元の接空間がある点}
+点 $z$ の接空間で本質次元二のものがあるとする．
+対応する半径 $r_i\to0$ で距離を $r_i$，
+測度を $\mathfrak m(B_{r_i}(z))$ で割ると，
+新しい密度は
+\[
+             \omega_i=\frac{r_i^2}{\mathfrak m(B_{r_i}(z))}\,\omega
+\]
+である．\cite[命題9.12(1)]{XLi} によって，単位球で規格化した
+位置の結合で $\log\omega_i$ は接空間の対数密度に $L^1$ 収束する．
+従って Jensen の不等式から
+\begin{equation}\label{eq:one-nonvanishing-area-ratio}
+  \limsup_{r\downarrow0}\frac{\nu_Z(B_r(z))}{r^2}
+       \ \ge\ \liminf_i\frac{1}{\mathfrak m(B_{r_i}(z))}
+             \int_{B_{r_i}(z)}\omega_i^{-1}\,d\mathfrak m>0 .
+\end{equation}
+二次元整流可能な正則点の全測度集合の外側は $\nu_Z$ 零集合である．
+この外側で \eqref{eq:one-nonvanishing-area-ratio}を満たす点は
+$\HH^2$ 零集合となる．実際，左辺が $1/j$ より大きい点をとり，
+$\nu_Z$ が任意に小さい開近傍内で比が $1/j$ より大きい
+任意に小さい球から互いに素なものを選び，五倍球で覆う．
+半径の二乗和は開近傍の測度の $25j$ 倍以下である．
+局所有限性により有界部分ずつでこの議論を行える．
+
+\proofstep{全ての接空間が一次元の点}
+接空間の本質次元は Bruè--Pasqualetto--Semola
+\cite[定理2.6]{BPS} の下半連続性から二以下である．
+点から延びる非定数の最短線があるので，接空間は一点ではない．
+本質次元一の接空間は Kitabeppu--Lakzian \cite[定理1.1]{KL}
+により，直線または半直線である．ここで接空間には基点からの
+半直線があり，コンパクトな一次元空間にはならない．
+
+全ての接空間が一次元である点の集合を $D$ とする．
+任意の $0<\epsilon<1/10$ に対して，各 $z\in D$ で
+十分小さい半径 $r$ の球は $C/\epsilon$ 個以下の
+半径 $\epsilon r/2$ の球で覆える．
+実際，反対なら該当する半径で接空間をとり，
+直線または半直線での被覆を戻せば矛盾する．
+この性質が $r<1/j$ で成立する点に分ける．各部分で
+小球の中心をその部分の点に置き直し，半径を $\epsilon r$ とすれば，
+同じ被覆を反復できる．
+従って次元は $\log(C/\epsilon)/\log(1/\epsilon)$ 以下であり，
+$\epsilon\downarrow0$ とすると $\dim_{\HH}D\le1$ である．
+以上で全測度集合の外側は $\HH^2$ 零集合である．
+その集合の上での密度の定義により結論を得る．
+\end{proof}

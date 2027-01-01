@@ -1,0 +1,61 @@
+% !TeX root = ../surface-characters.tex
+\section{尺度を変えたときの面積の収束}
+\label{sec:convergence-of-area-under-changing-the-scale}
+
+\begin{theorem}\label{thm:convergence-of-area-under-changing-the-scale}
+$Y_i$ を直径一，全質量一，本質次元二のコンパクトな
+$\mathrm{RCD}(0,6)$ 空間とする．$z_i\in Y_i$，$0<r_i\le1$ とし，
+\[
+    \left(Y_i,r_i^{-1}d_i,\mathfrak m_i,z_i\right)
+               \longrightarrow (Z,d_Z,\mathfrak m,z),\qquad
+            \mathfrak m_i=\frac{m_i}{m_i(B_{r_i}(z_i))}
+\]
+が基点つき測度つき Gromov--Hausdorff 収束であるとする．
+ここでの $r_i$ は任意で，第\ref{sec:surface-characters-setting}節の
+短い長さの列とは関係しない．
+\cite[命題9.12(1)]{XLi} の下に，共通空間での実現の中で
+\[
+         r_i^{-2}\HH^2_{d_i}\ \longrightarrow\
+           \begin{cases}
+             \HH^2_{d_Z}&(\dim_{\mathrm{ess}}Z=2),\\
+             0&(\dim_{\mathrm{ess}}Z=1)
+           \end{cases}
+\]
+が有界な台の連続関数に対して成り立つ．
+\end{theorem}
+\begin{proof}
+本質次元は一か二である．実際，\cite[定理2.6]{BPS}と
+直径の下界を使う．定理\ref{thm:area-without-the-volume-density}の
+第一の評価の定数は，固定した $q<\sqrt{10}-2$ に対して一様である．
+ここで \cite[(11.6)]{XLi} では $N(t,x)$ と球の質量の比較及び
+$G(t,x)\ge N(t,x)-C$ の側だけを使った．
+空間に依存する上界 $G(t,x)\le N(t,x)/2+C_Y$ は
+同定理の証明には使わない．
+
+本質次元二の場合，$\omega_i$ を尺度変更後の $\mathfrak m_i$ の
+密度とする．固定した $R\ge1$ に対し新しい単位の半径 $R$ の球で，
+$1<q<\sqrt{10}-2$ ならば
+\[
+ \|\omega_i^{-1}\|_{q,B_R(z_i)}
+                  \le C_q R^2/\mathfrak m_i(B_R(z_i))\le C_q R^2 .
+\]
+元の単位で $Rr_i>1$ なら全空間での評価を使っている．
+\cite[命題9.12(1)]{XLi}により球上で位置を結合すると，
+$\omega_i^{-1}$ は極限の密度の逆数 $\omega^{-1}$ に確率収束する．
+従って一様可積分性から $L^1$ 収束する．
+球の質量も収束するので，連続関数を掛けた積分に移れる．
+このとき $\omega^{-1}\mathfrak m$ は局所有限となり，
+前節の命題から極限の全体での面積を得る．
+
+本質次元一の場合には \cite[定理1.1]{KL} によって，
+極限の半径 $R+1$ の球は $C_R/\epsilon$ 個の
+半径 $\epsilon$ の球で覆える．
+従って十分先で $Y_i$ の新しい単位の半径 $R$ の球は
+同じ個数の半径 $2\epsilon$ の球で覆える．
+前節の面積上界の和は $C'_R\epsilon$ 以下であり，
+$\epsilon\downarrow0$ として結論を得る．
+\end{proof}
+
+とくに固定した本質次元二の空間で，中心を動かしながら
+二次元の接空間に近づく場合にも，規格化した面積は消えない．
+この収束では，確率測度 $m_i$ を面積と同一視していない．
