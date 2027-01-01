@@ -1,0 +1,66 @@
+% !TeX root = ../signed-development.tex
+\section{第二の円周を局所的に加えること}\label{sec:small-phase}
+
+ここから第\ref{sec:assembled-strip}節までは
+$q=1$，$u_i=o(r_i)$ とする．
+$T_1,T_2$ はともに円周であり，
+長さはその段の単位で $\ell_1,\ell_2$ とする．
+値の空間を
+\begin{equation}\label{eq:second-target}
+ B_i^2=\R_x\times(\R_y\times r_iT_1\times u_iT_2)/\{\pm1\}
+                             \longrightarrow B_i^1
+\end{equation}
+と広げる．射影は最後の円周を忘れる．
+固定点の像の集合を $\Sigma_i^2$ とする．
+
+第一の写像に対し \eqref{eq:wide-band}の中の目標値 $q_i^1$ をとり，
+距離 $o(u_i)$ 以内の像をもつ $z_i^1$ を
+命題\ref{prop:first-width}で選ぶ．
+この点を中心に長さ $u_i$ での
+第\ref{sec:odd-replacement}節の $G_{i,2}^0$ をとる．
+半径は $u_i$ の十分大きい固定倍とする．
+この関数と長さ $r_i$ での組の同じ符号を使って，
+命題\ref{prop:sample-convergence}で
+$b=s_i$ の写像 $P_i^2$ をとる．
+また $b=u_i$ の写像もとっておく．
+
+\begin{lemma}\label{lem:small-phase}
+$u_i$ を単位とする極限で，$P_i^2$ の座標の極限は
+底の極限から $B_i^2$ の極限への，平坦な積の等長写像または
+その同時反転による商での等長写像である．
+この主張は近似をとった球の内側についてのものである．
+特に $P_i^2$ は，$x_i=c_i$ の切り口を使うとき，
+$\Sigma_i^1$ の近くでも局所的に余分な枝を生じない．
+\end{lemma}
+\begin{proof}
+$\mathrm{dist}(q_i^1,\Sigma_i^1)/u_i$ が発散する場合，
+定理\ref{thm:no-extra-branch}で二軌道である．
+一方の軌道で $P_i^1$ の極限は実三座標である．
+命題\ref{prop:paired-values}で
+$G_{i,2}^0$ はその軌道上で残る一つの円周の原始指標を表す．
+よって合わせた極限は等長となる．
+
+この比が有界ならば同じ定理で一軌道である．
+$P_i^1$ の極限を与える三座標のうち $x$ は固定，
+残りの二座標は反転する．
+$G_{i,2}^0$ は円周の原始指標であり，対合は複素共役に移る．
+従って平坦な積の全ての座標が得られ，
+被覆側では対合の作用が \eqref{eq:second-target}の作用に移る．
+これで商についても等長性が従う．
+ここでの同じ符号を使った収束には，
+二つの関数の組に命題\ref{prop:paired-values}を同時に使った．
+従って第二の角だけを独立に反転する曖昧さはない．
+最後に命題\ref{prop:sample-convergence}によって，
+全ての点については $b=u_i$ の写像，
+$x_i=c_i$ では $P_i^2$ そのものを使える．
+\end{proof}
+
+次の比較のため，目標値 $q_i^1$ から $M u_i$ 以下の距離にある
+部分を考える．$M$ は固定する．
+その逆像は命題\ref{prop:first-width}によって
+$z_i^1$ から $(M+\diam T_2+o(1))u_i$ 以内にある．
+従って $G_{i,2}^0$ をとる球の半径を，この上界より
+十分大きくしておけばよい．
+ここで第一の座標の値を読むとき，$P_i^1$ と
+$P_i^2$ の射影の違いは，系\ref{cor:sample-rules}により
+$u_i$ の単位で $o(1)$ である．

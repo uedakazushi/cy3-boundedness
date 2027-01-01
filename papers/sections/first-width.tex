@@ -1,0 +1,70 @@
+% !TeX root = ../signed-development.tex
+\section{第一のトーラスの逆像の幅}\label{sec:first-width}
+
+前節と同じ球を用いる．$x_i$ の原点は球の中心の値にとる．
+中心での $|y|$ の近似値を $d_i$ とする．
+正確には $r_i$ での等長な近似を選び，
+そこでの中心の絶対値を元の単位に戻したものである．
+以下では
+\begin{equation}\label{eq:wide-band}
+              |x|\le 4r_i,\qquad \big||y|-d_i\big|\le4r_i
+\end{equation}
+の目標値を使う．角には制限を置かない．
+この範囲の近くの逆像は半径 $Lr_i$ の球内にとり，
+その球の境界から固定された正の余裕をもつ．
+これは $r_i$ の単位での極限の等長性による．
+
+\begin{lemma}\label{lem:exact-slice}
+$x_i$ が長さ $t_i$ の拡大で，中心値を引いて割った後に，
+平坦な積またはその商の $x$ 座標へ局所一様収束するとする．
+$(c_i-x_i(z_i))/t_i\to c^*$ とする．
+極限で $x=c^*$ を満たす任意の内点は，
+$x_i=c_i$ の点の列の極限である．
+\end{lemma}
+\begin{proof}
+所定の点から $x$ の正負に $\delta$ ずつ動いた点を近似する．
+その二点を結ぶ最短線は，十分先では所定の点の
+$4\delta$ 近傍にあり，中間値の定理により
+$x_i=c_i$ を通る．$\delta$ を零に近づければよい．
+\end{proof}
+
+\begin{proposition}\label{prop:first-width}
+\eqref{eq:wide-band}で $x=c_i$ とする．
+$q=2$ の場合は命題\ref{prop:defect-potential}の残る値とする．
+$q=1$ のときは任意の値でよい．
+\begin{enumerate}
+ \item この範囲の任意の点に，$x_i=c_i$ の点での $P_i^1$ の値が
+ $o(b_i^0)$ 以内に達する．
+ \item この範囲で，像の距離が $C b_i^0$ 以下の任意の二点に対し，
+ 元の距離は
+ \begin{equation}\label{eq:first-width}
+                 (C+\diam T'+o(1))b_i^0
+ \end{equation}
+ 以下である．$T'$ は長さ $b_i^0$ に現れる次のトーラスとする．
+ ここでは像の範囲を $b_i^0$ の固定倍だけ広げてもよい．
+\end{enumerate}
+$q=1$ の場合には，第一の主張で $x$ を指定せず，
+$x_i$ を含む全写像の像を使うこともできる．
+\end{proposition}
+\begin{proof}
+任意の目標値までの距離の下限 $D_i$ はまず $o(r_i)$ である．
+実際，$r_i$ の極限の等長性，
+補題\ref{lem:exact-slice}と命題\ref{prop:sample-convergence}を使う．
+もし $D_i$ が $b_i^0$ の正の定数倍以上なら，
+下限との差が $o(b_i^0)$ の点をとり，
+$\max(D_i,b_i^0)$ で拡大する．
+定理\ref{thm:no-extra-branch}により極限の写像は全射であり，
+その値の $x$ 座標も保つ．
+よって再び補題\ref{lem:exact-slice}と
+命題\ref{prop:sample-convergence}により下限に反する．
+連続性や最小点の存在は用いない．
+
+第二の主張では，まず元の距離は $o(r_i)$ である．
+$b_i^0$ との比が無限大に近づけば，
+その距離で割った極限の二点は距離一で，
+定理\ref{thm:no-extra-branch}の等長性に反する．
+従って長さ $b_i^0$ の極限で比較できる．
+平坦な積の射影では \eqref{eq:first-width}は明らかである．
+両側を対合で割るときも，値の側で最短になるように
+片方の持ち上げを選んでから，忘れたトーラスの距離を加えればよい．
+\end{proof}

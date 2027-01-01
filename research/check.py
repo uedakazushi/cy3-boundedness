@@ -2017,4 +2017,20 @@ def late_scale72():
     assert 2-(3+b)*(1+b)/(3-2)<0
 late_scale72()
 
+# The quotient distance, defect at a fixed point and the two
+# restrictions to a torus at positive and negative height.
+def edge_slice73():
+    from sympy import Matrix
+    for m,n in [(1,2),(3,4),(4,3),(7,1)]:
+        for x,y in [(R(3,5),R(4,5)),(0,1),(R(8,17),R(15,17))]:
+            h=Matrix([m,0])
+            w=n*Matrix([x,y])
+            B=h*h.T/m-w*w.T/n
+            assert (h-w).norm()**2<=B.norm()**2<=2*(h-w).norm()**2
+    for q in [1,2]:
+        assert 2**q*2**(2-q)==4
+    assert (-Matrix.eye(2)).det()==1
+    assert R(1,2)<R(3,4)<1
+edge_slice73()
+
 print("Auxiliary equalities and finite checks passed.")

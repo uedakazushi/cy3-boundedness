@@ -1,0 +1,82 @@
+% !TeX root = ../signed-development.tex
+\section{反転の中心を含む球の存在}\label{sec:regular-lifts}
+
+ここまでの比較に使う球が，実際に反転の固定点を含むモデルを
+もつようにとれることを示す．
+$\Gamma_i^0$ を $X_i$ 上の任意の正測度で
+$\Gamma_i^0(X_i)\le C$ を満たすものとする．
+応用では \cite[第12節]{Mirror} の調和三形式の質量の和を用いる．
+
+\begin{proposition}\label{prop:regular-lifts}
+第\ref{sec:late-direction}節の辺に近づく点 $o_i'$ をとり，
+長さ $r_i$ での極限が
+\[
+              \R_x\times(\R_y\times T_1)/\{\pm1\}
+\]
+で，中心を $x=y=0$ かつトーラスの原点とできる．
+任意の固定した $L$ で
+\[
+                       \Gamma_i^0(B_{Lr_i}(o_i'))\to0
+\]
+ともできる．
+第\ref{sec:late-direction}--\ref{sec:assembled-strip}節の全ての比較は，
+経路の $L r_i$ 近傍を $B_{Lr_i}(o_i')$ に替えて適用できる．
+特に第\ref{sec:first-width}節では $d_i=0$ としてよい．
+\end{proposition}
+
+\begin{proof}
+\proofstep{辺上の点}
+共通の空間で $\Gamma_i^0$ の弱極限をとる．
+定理\ref{thm:edge-collision}の極限の反射点は，
+この測度の原子でないように選べる．
+実際，一つの点の半径 $\delta$ の球を時刻区間の内側で通れば，
+単位速なので半径 $2\delta$ の球内に
+少なくとも $\delta$ の時間留まる．
+Liouville 測度での平均滞在時間の上極限は
+平坦な境界点の近傍では $C\delta^2$ 以下である．
+従って通過確率の上極限は $C\delta$ 以下である．
+境界の小さい閉区間に限れば，この定数は共通である．
+可算個の原子の各々に対して避ける小球をとり，
+半径の和を十分小さくして，初めの有限個に対して除外した後，
+対角列をとる．反射時刻は両端から固定された正の距離だけ離れる．
+従って定理\ref{thm:edge-collision}の選択と両立する．
+反射点を $p$ と書く．$p$ に収束する任意の中心の，
+半径が零に近づく球では $\Gamma_i^0$ の質量は零に近づく．
+
+\proofstep{大きい長さからの比較}
+定理\ref{thm:edge-half-period}の証明と同様に，経路上で $p$ に
+近づく点 $z_i$ をとり，$r_i=o(a_i')$，
+$a_i'\to0$ で，長さ $a_i'$ での拡大が
+境界点を中心とする半平面となるようにする．
+第\ref{sec:nested-cost}節の第一の場合で $d_i'=a_i'$，
+$\ell=1$ とし，命題\ref{prop:half-transition}を
+$b_i^0=r_i$ で用いる．
+ここで $h_i=o(r_i)$ であり，$r_i=o(t_i)$，$t_i=o(a_i')$ の範囲で
+$W=\R^2$，対合があれば $x$ 方向の直線を固定する．
+従って同命題の第二条件が成り立ち，第一条件は破れる．
+よって $B_{C a_i'}(z_i)$ のある点で，
+$r_i$ の単位に一軌道の極限が得られる．
+この極限で $Je$ は見えず，$x$ 以外の方向は全て反転する．
+従って対合に固定点があり，その像の一つを近似する点を
+$o_i'$ とする．もとの中心からの距離は $O(r_i)$ である．
+固定点を原点に選べば主張の表示となる．
+この議論は $h_i=v_i=o(s_i)$ でも，
+$b_i^0=r_i$ で止めたため成立する．
+
+\proofstep{さらに小さい長さ}
+第\ref{sec:late-direction}節以後で経路への近さを使うのは，
+補題\ref{lem:late-good}で定理\ref{thm:near-the-path}の
+比較を行うところである．
+今度はその比較の上の長さを $a_i'$ とする．
+$b\le t\le r_i$ では，\eqref{eq:late-good}の右辺を
+$r_i$ から $a_i'$ に替えると大きくなる．
+$r_i\le t\le a_i'$ では，$p_i(t)\asymp t^2$ により，
+新しい右辺は $c/a_i'$ 以上である．
+従って $W_i^+$ の積分の大域上界で十分である．
+これで体積の比較，平坦な積の表示と
+\eqref{eq:scale-lift}が全て使える．
+熱核の上界に用いる $t K_t$ の評価は，
+$t\le r_i$ で \eqref{eq:late-good}と大域上界から
+元の $C r_i^{1/4}(t/r_i)^{\beta/4}$ のままである．
+以上で以後の証明に必要な仮定は全て満たされる．
+\end{proof}
