@@ -1,0 +1,77 @@
+% !TeX root = ../signed-development.tex
+\section{極限上の可換な微分}\label{sec:limit-derivations}
+
+\begin{proposition}\label{prop:limit-derivations}
+$\tA$ に実線型な微分 $\partial_1,\ldots,\partial_n$ が定まり，
+\begin{align}
+ \partial_j[f_{I,t}]&=[f_{(j,I),t}],&
+             \partial_j\partial_k&=\partial_k\partial_j ,
+                                          \label{eq:limit-derivations}\\
+ \partial_j(w\circ\iota)&=\sigma_j(\partial_j w)\circ\iota,&
+                \int_{\tZ}\partial_j w\,d\tm&=0\qquad(w\in\tA)
+                                           \label{eq:skew-derivations}
+\end{align}
+が成立する．さらに全ての $w\in\tA$ と $A<\infty$，$1\le q\le\infty$ について
+\begin{equation}\label{eq:analytic-derivations}
+       \sum_{l=0}^\infty\frac{A^l}{l!}
+       \max_{j_1,\ldots,j_l}
+       \|\partial_{j_1}\cdots\partial_{j_l}w\|_{L^q(\tm)}<\infty .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\proofstep{多項式の微分}
+まず各生成元，その対合による引き戻しと，
+これらの有限個の多項式表示について微分を定める．
+\eqref{eq:limit-derivations}の第一式と
+\eqref{eq:skew-derivations}の第一式を指定し，
+積は Leibniz の規則で微分する．
+この規則の結果を表す列は，もとの表示を表す列に
+$D_j$ を作用させたものと $\sim$ の意味で等しい．
+
+実際，局所の $\nu$ を使って $w$ を $w^0+w^1$ と $w^0-w^1$ で読むと，
+$\sigma_j=1$ のときは両方に $A_j$ での微分を施し，
+$\sigma_j=-1$ のときは後の成分の微分にだけ負号を加える．
+これは $T$ が二つの読みに対してそれぞれ $1,-1$ で働くためである．
+この計算で $\nu,\chi$ の微分で生じる項は，係数の切断を含めて
+$C Y_i$ 以下である．また，積における $\chi$ の冪の違いは，
+局所四乗積分が有界な各生成元の微分に $C(1-\chi)$ を掛けたもの
+以下である．対合には接成分の符号の反転を使える．
+生成元自身では命題\ref{prop:analytic-words}を使い，
+積の他の因子が一様有界であることから上の主張を得る．
+
+\proofstep{関係式と積分}
+もとの表示の値が零なら，その代表列 $w$ は $w\sim0$ である．
+いまの規則で得た微分の代表列 $v$ は一様有界で，
+局所的に微分の二乗積分が有界である．
+任意の固定した切断 $\eta$ に対し，
+$\int\eta^2\langle v,D_jw\rangle\,dm_i$ は
+微分を $v$ と切断および係数に移せば零に近づく．
+従って $\int\eta^2|v|^2\,dm_i\to0$ となり，
+\eqref{eq:pair-norm}で $\partial_j$ が関係式を保つことが分かる．
+二つの微分の可換性は，生成元に対しては
+命題\ref{prop:analytic-words}の交換による．
+交換子が微分であることから全ての多項式に従う．
+
+次に $\partial_j w$ の積分は，代表列のスカラー成分の積分で求められる．
+半径 $R$ の切断 $\eta$ を用いて，
+スカラー成分をとる平行な切断を $\mathbf e=(1,0)$ とすれば，
+\[
+ \left|\int\eta\langle D_jw,\mathbf e\rangle\,dm_i\right|
+            \le C\int (\eta Y_i+|d\eta|)|w|\,dm_i .
+\]
+初めの項は固定した $R$ で消え，後の項は
+第\ref{sec:analytic-words}節の Gaussian 上界から $C'/R$ 以下である．
+極限の $\partial_jw$ の一乗積分の裾も同じく処理できる．
+よって積分は零である．
+
+\proofstep{反復}
+生成元では，$|I|$ 回の微分が既にある場合，
+\eqref{eq:factorial}において $l$ の代わりに $l+|I|$ を使えばよい．
+$l$ に関して固定個数の冪が加わっても
+\eqref{eq:analytic-derivations}は成立する．
+積については $\partial$ を二因子へ分配する二項係数と
+$l!$ を合わせると，一方の $L^\infty$，他方の $L^q$ の
+二つの収束する級数の積で抑えられる．
+これで全ての主張が従う．
+\end{proof}

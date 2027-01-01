@@ -1,0 +1,119 @@
+% !TeX root = ../signed-development.tex
+\section{関数の熱核と距離}\label{sec:scalar-kernel}
+
+$\Delta$ は関数に対する非正の Laplacian とし，
+$\sH_t=e^{t\Delta}$，$p_{i,t}$ を $m_i$ に関する核とする．
+極限でも同じ記号を使う．必要な熱核の性質を記す．
+これによって，極限の微分構造やその上の接続を使わずに
+定理\ref{thm:signed-development}を証明できる．
+
+\begin{lemma}\label{lem:scalar-kernel}
+部分列で，$p_{i,t}$ は $t>0$ のコンパクトな時間区間で
+局所一様に連続な核 $p_t$ に収束する．
+$p_t$ は正，対称で，積分一の半群を与える．
+任意の二点 $x,y\in Z$ について
+\begin{equation}\label{eq:kernel-rate}
+                     \lim_{t\downarrow0}4t\log p_t(x,y)=-d(x,y)^2 .
+\end{equation}
+任意の $f\in C_0(Z)$ で $\|\sH_t f-f\|_\infty\to0$ である．
+ここで $C_0$ は無限遠で零に近づく連続実関数の空間である．
+\end{lemma}
+
+\begin{proof}
+\proofstep{時間と空間を変えた比較}
+近似列の一つで，正の熱方程式の解 $u$ に対して
+$\ell=\log u$ とおく．Li--Yau の評価
+$|\nabla\ell|^2-\partial_t\ell\le n/(2t)$ は，
+$F=-t\Delta\ell$ が
+\[
+   (\Delta+2\nabla\ell\cdot\nabla-\partial_t)F
+           =2t|\nabla^2\ell|^2-F/t\ge(2F^2/n-F)/t
+\]
+を満たすことと最大値原理から従う．
+初期時刻を少し正にずらしてから零に近づければ，核にも使える．
+時刻 $a<b$ を結ぶ定速最短線で積分し
+\begin{equation}\label{eq:heat-harnack}
+ u(a,x)\le u(b,y)(b/a)^{n/2}
+                       \exp\big(d_i(x,y)^2/(4(b-a))\big)
+\end{equation}
+を得る．
+
+\proofstep{上界}
+可測集合 $U,V$ に対し，距離 $D=d_i(U,V)$ とすれば
+\[
+   \int_U\sH_t\one_V\,dm_i
+                 \le \sqrt{m_i(U)m_i(V)}\,e^{-D^2/(4t)} .
+\]
+実際，$w=\sH_t\one_V$ とし $\psi=d_i(\cdot,V)$ とすれば，
+$\int e^{2\lambda\psi}w^2\,dm_i$ の微分は部分積分と平方完成で
+その $2\lambda^2$ 倍以下である．
+$\lambda=D/(2t)$ とし Cauchy--Schwarz の不等式を使えばよい．
+固定した $0<\epsilon<1/4$ に対し，核の両変数に
+\eqref{eq:heat-harnack}を時間差 $\epsilon t$ ずつで使い，
+$U=B_{\sqrt{\epsilon t}}(x)$，$V=B_{\sqrt{\epsilon t}}(y)$ で平均して
+\begin{equation}\label{eq:sharp-gaussian}
+ p_{i,t}(x,y)\le \frac{C_n}{\sqrt{m_i(U)m_i(V)}}
+    \exp\left(-\frac{(d_i(x,y)-2\sqrt{\epsilon t})_+^2}
+                          {4(1+2\epsilon)t}\right)
+\end{equation}
+を得る．特に $x$ が有界な範囲で $0<t\le1$ ならば，
+$\epsilon$ を固定して体積比較で
+\[
+             p_{i,t}(x,y)\le
+             C t^{-n/2}(1+d_i(x,y))^n e^{-c d_i(x,y)^2/t} .
+\]
+同じ形の上界は $t$ に任意の固定した上限を置いても使える．
+
+\proofstep{下界}
+$\Delta d_i(x,\cdot)^2\le 2n$ の距離比較を使うと
+$\sH_t d_i(x,\cdot)^2(x)\le 2nt$ である．
+従って半径 $2\sqrt{nt}$ の球に質量の少なくとも半分が入り，
+半群と Cauchy--Schwarz の不等式から
+$p_{i,2t}(x,x)\ge 1/(4m_i(B_{2\sqrt{nt}}(x)))$ となる．
+ここから \eqref{eq:heat-harnack}を時刻 $\epsilon t,t$ で使えば
+\[
+        p_{i,t}(x,y)\ge
+      \frac{\epsilon^{n/2}}{4 m_i(B_{\sqrt{2n\epsilon t}}(x))}
+              \exp\left(-\frac{d_i(x,y)^2}{4(1-\epsilon)t}\right).
+\]
+
+\proofstep{極限}
+熱核は正の時間で，空間の各変数に関して局所一様に Lipschitz である．
+実際，時間を半分に分け，核の上界と
+$2s|\nabla\sH_s f|^2\le\sH_s(f^2)$ を使う．
+後者は Bochner 公式から
+$\sH_a|\nabla\sH_{s-a} f|^2$ の単調性を積分して従う．
+時間の微分についても，両端に時間の三分の一ずつをとり，
+中の $L^2$ 作用素で $\|\Delta\sH_{t/3}\|_{2\to2}\le C/t$ を使える．
+核の行の二乗積分は対角の値で上から抑えられる．
+従って部分列で局所一様収束があり，Gaussian 上界と球の質量の
+多項式上界により半群，対称性と全質量が保たれる．
+上の両側評価で，各固定した有界範囲の小球の体積は
+半径の $n$ 乗の定数倍以上，一様な定数以下である．
+よって極限に移し，$t\downarrow0$ の後に $\epsilon\downarrow0$ とすると
+\eqref{eq:kernel-rate}を得る．
+また距離の二乗の平均の上界は極限に残るので，
+一様連続性により最後の主張が従う．
+\end{proof}
+
+\subsection{スカラーのコンパクト性}
+有界な領域での二乗強収束は，共通の距離空間の連続関数によって
+極限と列の両方を二乗平均で近似できることとする．
+一様有界な関数列で，各固定球で微分の二乗積分が有界なら，
+部分列で局所的な二乗強収束がある．
+実際，固定した球の少し外側で切断し，$f_i$ をその結果とすれば，
+$\|f_i-\sH_t f_i\|_2\le\sqrt t\,\|\nabla f_i\|_2$ である．
+固定した $t$ での一様 Lipschitz 上界を使い，対角列をとればよい．
+さらに局所的に $\limsup_i\int\psi|\nabla f_i|^2\,dm_i
+\le C^2\int\psi\,dm$ が任意の非負なコンパクト台の連続関数で
+成立し，領域の内部で同じ $C$ を使える場合，
+極限には局所的な Lipschitz 代表がある．
+これには，領域の内部での Poincaré 不等式を使う．
+実際，球 $B$ 上での平均振動は
+$C_n\operatorname{rad}(B)(\av_{2B}|\nabla f_i|^2)^{1/2}$ 以下で，
+これは Ricci 曲率非負の場合の測地線分の積分不等式による．
+この不等式自体は二点間の最短線を半分ずつ積分し，一方の点を極とする
+極座標の体積密度の比較を使えば得られる．
+極限に移し，両端で半径を半減する球の平均の差を足して，
+稠密な Lebesgue 点での Lipschitz 上界を得る．
+連続代表は台が全体であることから一意である．

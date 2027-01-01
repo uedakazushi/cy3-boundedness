@@ -1,0 +1,85 @@
+% !TeX root = ../signed-development.tex
+\section{軌道上の Gaussian 積分}\label{sec:gaussian-orbits}
+
+$\R^n$ 上の熱核を
+$\gamma_t(v)=(4\pi t)^{-n/2}\exp(-|v|^2/(4t))$ と書く．
+
+\begin{proposition}\label{prop:gaussian-orbits}
+$Z$ の関数の熱流は，任意の $w\in\tZ$，$t>0$ について
+\begin{equation}\label{eq:gaussian-orbits}
+                 p_t(\pi w,\cdot)\,m
+                     =\big(v\mapsto\pi S_v w\big)_*(\gamma_t\,dv)
+\end{equation}
+を満たす．
+\end{proposition}
+
+\begin{proof}
+$\mathcal G_t=\int\gamma_t(v)T_v\,dv$ とする．
+これは $L^2(\tm)$ と $C_0(\tZ)$ の縮小半群である．
+出発点の偶の入力を一つとり，スカラーを $f$，
+その制限を用いた列を $f_i$ と書く．
+正の有理数 $a$ において
+$u_a=(\sH_a f)\circ\pi=[f_{\varnothing,a}]$ とする．
+$a_0>0$ を固定し，有理数 $a\ge a_0$ と正の有理数 $b$ に対し
+\begin{equation}\label{eq:gaussian-increment}
+              \|u_{a+b}-\mathcal G_bu_a\|_2\le C_{a_0,f} b^2
+\end{equation}
+を示す．
+
+まず，スペクトル分解で
+\[
+       \|\bP_{a+b}f_i-\bP_a f_i+bL\bP_a f_i\|_2
+                            \le C b^2 a^{-2}\|f_i\|_2
+\]
+である．\eqref{eq:word-laplacian}で最後の項を替えられる．
+実際，固定した球の内側で二乗平均の誤差が消えるから，
+\eqref{eq:pair-norm}を切断とともに使ってから球を広げれば，
+\[
+       \Big\|u_{a+b}-u_a-b\sum_j\partial_j^2 u_a\Big\|_2
+                                   \le C_{a_0,f} b^2
+\]
+を得る．
+次に $v\mapsto T_v u_a$ の三次までの Taylor 展開を使う．
+$T_v$ の等長性と \eqref{eq:factorial}から，
+剰余の $L^2$ ノルムは $C_{a_0,f}|v|^4$ 以下である．
+一次と三次の項の積分は零で，
+$\int v_jv_k\gamma_b(v)\,dv=2b\delta_{jk}$ である．
+従って $\mathcal G_b u_a$ にも同じ評価が成り立ち，
+\eqref{eq:gaussian-increment}が従う．
+
+固定した正の有理数 $t$ に対し $b=t/N$ とし，
+$\mathcal G_b$ の縮小性で $N$ 段の誤差を足すと
+\[
+              \|u_{a+t}-\mathcal G_tu_a\|_2
+                              \le C_{a,f} t^2/N .
+\]
+従って二つは一致する．双方は連続なので各点で一致する．
+$a\downarrow0$ の一様極限をとり，入力の稠密性と時間の連続性を使えば
+任意の $f\in C_0(Z)$ と $t>0$ に対し
+$(\sH_t f)\circ\pi=\mathcal G_t(f\circ\pi)$ となる．
+これが \eqref{eq:gaussian-orbits}である．
+\end{proof}
+
+\begin{corollary}\label{cor:orbit-distance}
+任意の $w\in\tZ$ と $y\in Z$ に対して
+\begin{equation}\label{eq:orbit-distance}
+               d(\pi w,y)=\min\{|v|:\pi S_v w=y\}.
+\end{equation}
+特にどの軌道も $Z$ の全体に射影される．
+\end{corollary}
+\begin{proof}
+空でない開球 $U=B_\rho(y)$ に対して，
+$\lim_{t\downarrow0}4t\log\int_U p_t(\pi w,z)\,dm(z)$ は
+$-d(\pi w,U)^2$ である．
+実際，第\ref{sec:scalar-kernel}節の上下界は有界な範囲で一様で，
+下界には $U$ の中で距離の下限に近い小球を使えばよい．
+一方，\eqref{eq:gaussian-orbits}の右辺では，
+$\pi S_v w\in U$ となる開集合で同じ計算を行う．
+大きな球の外は通常の Gaussian 積分で任意の指数の上界をとれる．
+二つの結果を合わせると
+\[
+                 d(\pi w,U)=\inf\{|v|:\pi S_v w\in U\} .
+\]
+$\rho\downarrow0$ として，有界な $v$ の収束部分列をとり，
+作用の連続性を使えば最小値の主張を得る．
+\end{proof}

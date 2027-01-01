@@ -1,0 +1,106 @@
+% !TeX root = ../signed-development.tex
+\section{各点で二つ以下の値をもつ関数}\label{sec:two-values}
+
+\subsection{関数の積と二つの符号}
+$E$ の切断 $w=(a,V)$ に対して
+\[
+       w^0=a,\qquad w^1=\langle V,\nu\rangle
+\]
+と書く．$w^1$ は局所的な選択に依存する．
+この選択を変えたとき $w^0+w^1$ と $w^0-w^1$ は入れ替わる．
+極限での大域的な関数の積は，近似列では
+\begin{equation}\label{eq:pair-product}
+       w\cdot z=\chi\big(w^0 z^0+w^1 z^1,\,
+                                  (w^0 z^1+w^1 z^0)\nu\big)
+\end{equation}
+で表す．右辺は滑らかであり，$\chi$ の台の外では零とする．
+$(w^0,0)$ と $(0,\chi w^1\nu)$ をそれぞれ偶部分，奇部分と呼ぶ．
+$Bw\sim w$ の場合には和は $w$ と $\sim$ の意味で等しい．
+
+\subsection{極限のグラフ}
+出発点として，共通の空間のコンパクト台の連続関数から来る
+可算個の偶の入力をとり，$Z$ の $C_0(Z)$ において稠密にする．
+必要なら第\ref{sec:analytic-words}節の仮定を満たす
+別の可算個の入力も加える．
+有理数 $t>0$ と全ての $I$ での \eqref{eq:analytic-word}と，
+その偶部分と奇部分を考える．
+有限個ずつの積には \eqref{eq:pair-product}を用いる．
+各出力は一様有界であり，$Bw\sim w$ である．
+偶部分と奇部分の微分の二乗積分は各固定球で有界で，
+同じことはこれらの積にも成り立つ．
+
+\begin{lemma}\label{lem:pair-graph}
+部分列で，次の性質をもつ局所コンパクト可算基の距離空間 $\tZ$，
+連続な固有全射 $\pi:\tZ\to Z$，および連続な対合 $\iota$ がある．
+\begin{enumerate}
+ \item 各ファイバーは対合の一つの軌道である．
+ $m$ を各ファイバーで一様に分けた測度 $\tm$ は台が $\tZ$ 全体である．
+ \item 上記の各出力 $w$ には $[w]\in C_0(\tZ)$ が対応し，
+ 偶部分と奇部分は対合に関する偶部分と奇部分を与える．
+ 有限和と積はこの対応で関数の和と積になる．
+ さらに，このような $w,z$ と任意のコンパクト台の連続関数 $\psi$ で
+ \begin{equation}\label{eq:pair-norm}
+     \lim_i\int\psi\langle w,z\rangle\,dm_i
+                    =\int (\psi\circ\pi)[w][z]\,d\tm .
+ \end{equation}
+ $\psi=1$ としてもよい．
+ \item これらの関数から作る実代数 $\tA$ は $C_0(\tZ)$ に稠密である．
+ また $f_{I,t}$ の極限の上限ノルムと $L^q(\tm)$ ノルムは
+ 命題\ref{prop:analytic-words}の上界の固定定数倍以下である．
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\proofstep{積の連続代表}
+可算個の基本の出力を $w_\lambda$ とする．
+そのスカラー $w_\lambda^0$ と，内積
+$\chi^2 w_\lambda^1w_\mu^1$ は，
+局所的に二乗強収束するように一斉に部分列をとれる．
+いずれの極限も局所 Lipschitz 代表をもつ．
+実際，系\ref{cor:word-range}と命題\ref{prop:analytic-words}より，
+各 $\nabla w_\lambda$ は一様有界なテンソルと，
+局所二乗積分で消えるテンソルに分けられる．
+$\chi$ と $\nu$ を微分した項は $C Y_i$ 以下であるから，
+同じ分解がこれらのスカラーの微分にも成り立つ．
+第\ref{sec:scalar-kernel}節の最後の議論を使えばよい．
+極限の連続な値を順に $a_\lambda,c_{\lambda\mu}$ とする．
+任意の有限集合の上で，$c_{\lambda\mu}$ は非負対称で階数一以下である．
+実際，これらは二次小行列式と符号で書ける条件であり，
+二乗強収束と一様有界性からほとんど至る所で成立し，
+従って全ての点で成立する．
+
+\proofstep{二つの持ち上げ}
+$z\in Z$ で全ての関係
+\[
+                         b_\lambda b_\mu=c_{\lambda\mu}(z)
+\]
+を満たす実数列を考える．全てが零なら一つ，
+そうでなければ全体の符号だけ異なる二つである．
+$(z,(b_\lambda))$ の集合を $\tZ$ とし，各 $b_\lambda$ の一様上界を
+用いて可算個のコンパクトな区間の積と $Z$ の直積の部分空間とする．
+これは閉部分空間であり，射影 $\pi$ は固有，
+符号を一斉に変える $\iota$ は連続である．
+$[w_\lambda]=a_\lambda\circ\pi+b_\lambda$ とおく．
+極限の測度は，コンパクト台の連続関数を対合で平均して
+$Z$ に下ろしてから積分することで定められ，台は全体である．
+実際，軌道で一定な連続関数は固有全射により連続な関数として下り，
+非負で非零の連続関数の平均は非負で非零になる．
+
+\proofstep{代数とノルム}
+偶部分と奇部分はそれぞれ $a_\lambda$ と $b_\lambda$ を与える．
+積のスカラー成分および二つの積の内積の極限は，
+奇部分の因子が偶数個の項だけを残して計算できる．
+ここで $1-\chi$ による違いは局所二乗平均で消え，
+$\nu$ に垂直な接成分の誤差も $Bw_\lambda\sim w_\lambda$ で消える．
+従って \eqref{eq:pair-norm}が従い，
+関数として一致する条件は $\sim$ による一致と同じである．
+\eqref{eq:factorial}と
+$|w^0\pm w^1|\le\sqrt2 |w|$ から無限遠での減衰，
+大域の積分と全ての $q$ の上界も従う．
+
+空リストでの偶の関数は $\sH_t f$ の引き戻しを含む．
+補題\ref{lem:scalar-kernel}により，これらの一様閉包は
+$C_0(Z)$ の引き戻しを含む．
+同じ点の上の異なる二点は $b_\lambda$ のいずれかで区別される．
+よって Stone--Weierstrass の定理により $\tA$ は稠密である．
+\end{proof}

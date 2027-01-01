@@ -1,0 +1,85 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hmargin=23mm,vmargin=23mm]{geometry}
+\usepackage[unicode,pdfusetitle,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\theoremstyle{definition}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\renewcommand{\proofname}{証明}
+\newcommand{\proofstep}[1]{\par\addvspace{.35\baselineskip}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\HC}{\check H_c}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\DeclareMathOperator{\RCD}{RCD}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\AVR}{AVR}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Lip}{Lip}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\clubpenalty=6000
+\widowpenalty=6000
+\newcommand{\Rm}{\operatorname{Rm}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\av}{\operatorname{Av}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\sH}{\mathsf H}
+\newcommand{\bP}{\mathsf P}
+\newcommand{\tZ}{\widetilde Z}
+\newcommand{\tm}{\widetilde m}
+\newcommand{\tA}{\mathcal A}
+\DeclareMathOperator{\osc}{osc}
+\title{符号の不定性をもつ平行枠と\\熱流による平坦な商への展開}
+\author{}
+\date{2027年1月1日\quad v1.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+Ricci 平坦多様体の列で，正規直交枠が一部の方向の同時反転を除いて
+局所的に定まり，枠の微分の四乗積分と曲率の二乗積分が
+固定した各球で零に近づく場合を考える．
+枠を使えない部分は，微分の四乗積分が零に近づく切断で除けるとする．
+このとき測度付き極限は，ユークリッド空間と平坦トーラスの積，
+またはそのアフィンな対合による商である．
+近似列で領域全体の二重被覆の存在は仮定しない．
+関数と接ベクトル場の熱流を同時に用い，
+時間平均を挟んだ微分の反復から，極限上の二つ以下の値をもつ
+関数と連続な平行移動の作用を構成する．
+さらに，曲率の二乗平均が有界な Calabi--Yau 三次元多様体の
+二次元への崩壊で，平坦な境界で反射する経路を測地線で近似し，
+その上のどの点をどのように拡大しても上記の分類が使えることを示す．
+\end{abstract}
+
+\input{sections/signed-setting}
+\input{sections/scalar-kernel}
+\input{sections/averaged-derivative}
+\input{sections/heat-direction}
+\input{sections/analytic-words}
+\input{sections/two-values}
+\input{sections/limit-derivations}
+\input{sections/translation-action}
+\input{sections/gaussian-orbits}
+\input{sections/affine-involution}
+\input{sections/edge-frame}
+\input{sections/edge-collision}
+
+\begin{thebibliography}{99}
+\bibitem{XLi} X. Li,
+\emph{The Morrison--Kawamata cone conjecture in dimension three},
+\href{https://hexagonmath.org/2612.03531v2}{Hexagon:2612.03531v2}.
+\bibitem{Short} \emph{Calabi--Yau 三次元多様体の変形と短い整三次類をもつ部分の体積}，
+\href{https://github.com/uedakazushi/cy3-boundedness/blob/main/papers/short-classes.tex}
+{\texttt{short-classes.tex}}，v4.0．
+\bibitem{Mirror} \emph{Ricci 平坦多様体の熱核の交換子と鏡の反射による格子の保存}，
+\href{https://github.com/uedakazushi/cy3-boundedness/blob/main/papers/mirror-lattice.tex}
+{\texttt{mirror-lattice.tex}}，v1.6．
+\end{thebibliography}
+\end{document}

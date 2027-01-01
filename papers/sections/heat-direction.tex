@@ -1,0 +1,108 @@
+% !TeX root = ../signed-development.tex
+\section{微分の挿入位置の変更}\label{sec:heat-direction}
+
+二つの切断の列 $f,g$ について
+$f\sim g$ は，全ての固定した中心球で
+$\|f_i-g_i\|_2\to0$ であることを表す．
+また，$\|f_i\|_\infty+\|f_i\|_2$ が有界な列を有界入力と呼ぶ．
+
+\begin{lemma}\label{lem:word-commutation}
+$t>0$ を固定し，$f$ は有界入力とする．次が成り立つ．
+\begin{align}
+  B\bP_t f&\sim\bP_t Bf ,\label{eq:projected-heat}\\
+  \bP_{t-a}D_j\bP_a f&\sim D_j\bP_t f\qquad (0<a\le t),\label{eq:move-slot}\\
+                  U_j(t)f&\sim D_j\bP_t f .\label{eq:word-derivative}
+\end{align}
+第二の式は $a$ が零から離れれば一様である．
+有界入力 $f\sim g$ に対しては，
+$\bP_t f\sim\bP_t g$，$U_j(t)f\sim U_j(t)g$ である．
+\end{lemma}
+
+\begin{proof}
+最後の主張は \eqref{eq:averaged-derivative}による．
+実際，固定した球で二乗を積分し，
+その十分大きな近傍からの寄与と外の寄与に分ける．
+前者には二乗強収束を，後者には \eqref{eq:sharp-gaussian}と
+大域的な二乗積分の上界を使う．
+同じ議論は二乗積分だけが大域的に有界な入力にも使える．
+
+\proofstep{零階の交換}
+$B$ を半径 $R$ で一，$2R$ で零，$|d\eta|\le C/R$ の
+切断で掛けて $B_R$ とし，$R\ge1$ とする．
+固定球に台をもち $|g_i|\le1$ である任意の試験切断をとる．
+$\langle B_R\bP_u f,\bP_{t-u}g_i\rangle$ を微分して積分する．
+微分の絶対値は $v=\bP_u f,\ w=\bP_{t-u}g_i$ として
+\[
+              C\int|\nabla B_R|(|v|\,|\nabla w|+|\nabla v|\,|w|)\,dm_i
+\]
+以下である．$Y_i$ の項は固定した $R$ に対して
+\eqref{eq:signed-small}により時間積分が零に近づく．
+実際 $v,w$ は一様有界で，
+$\|\nabla v\|_2,\|\nabla w\|_2$ の上界は
+$C u^{-1/2},C(t-u)^{-1/2}$ である．
+切断を微分した部分は大域の二乗積分で $O(1/R)$ となる．
+$B_R$ を $B$ に戻す際は，試験の台の外からの熱流の寄与を
+先ほどの Gaussian 上界で処理する．
+$i\to\infty$ の後 $R\to\infty$ とすれば，
+局所一乗平均で差が零に近づき，一様有界性から
+\eqref{eq:projected-heat}を得る．
+
+\proofstep{一階の交換}
+同様に，係数を切った $D_{j,R}=\eta D_j$ を
+$B_R$ の代わりに使い，$a\le u\le t$ で積分する．
+微分に現れる $[L,D_{j,R}]$ は
+\eqref{eq:derivative-curvature}と一回の部分積分により，
+\begin{equation}\label{eq:word-bracket}
+\begin{split}
+  \big|\langle[L,D_{j,R}]v,w\rangle\big|
+ \le C\int_{B_{2R}}\big\{&
+        (Y_i+C/R)(|\nabla v|\,|\nabla w|+|\nabla^2v|\,|w|)\\
+               &+|\Rm|\,|\nabla v|\,|w|\big\}\,dm_i .
+\end{split}
+\end{equation}
+係数の二階微分を含む項では，一つの微分を
+$\nabla v$ と $w$ の積に移した．
+Lipschitz 切断については近似して同じ評価を得る．
+$Y_i|\nabla v|\,|\nabla w|$ に指数 $4,4,2$ を使えば，
+補題\ref{lem:word-regularity}と \eqref{eq:signed-small}により
+時間積分は零に近づく．
+他の項では $w$ の一様上界と $L^2$ の評価が使える．
+$C/R$ の項の時間積分の上極限は $C'/R$ 以下である．
+ここで $\|\nabla^2v\|_{L^2(B_{2R})}$ の上極限が $R$ によらない
+上界をもつことを用いた．
+
+端点 $u=a$ で切断を戻す誤差は，$\|\nabla\bP_a f\|_2$ が有界で，
+固定した試験の台から距離 $R/2$ 以上の部分への
+$\bP_{t-a}g_i$ の二乗積分が一様に小さいので消える．
+これは熱流の支配性と \eqref{eq:sharp-gaussian}による．
+従って \eqref{eq:move-slot}の差は局所一乗平均で零に近づく．
+右辺は局所 $L^4$ 有界で，左辺も同様である．
+実際，$\nabla\bP_a f$ の固定した大球内での部分には
+局所四乗上界と熱流の縮小性を使い，球外の部分には
+大域二乗上界と，試験の台での一様な核の減衰を使う．
+時間 $t-a$ が零のとき球外の寄与はない．
+従って二乗平均での結論を得る．
+$a$ について平均して \eqref{eq:word-derivative}が従う．
+\end{proof}
+
+\begin{corollary}\label{cor:word-range}
+$f$ が有界入力で $Bf\sim f$ ならば，
+$\bP_t f,\ U_j(t)f$ も同じ条件を満たす．
+これらの出力 $w$ について
+\begin{equation}\label{eq:gradient-range}
+             (1-B)\nabla w\sim0,\qquad
+       \nabla w-\sum_j B_j^\flat D_j w\sim0
+\end{equation}
+が成り立つ．ここで $B_j^\flat$ は
+$E\to T^*M\otimes E$ となるように \eqref{eq:signed-operator}の
+接添字を下げたものである．
+\end{corollary}
+\begin{proof}
+$\bP_t$ については \eqref{eq:projected-heat}を使う．
+$BD_j=\chi D_j$ だから，局所四乗上界と
+\eqref{eq:word-derivative}で $U_j(t)$ についても従う．
+$\|(1-B)\nabla w\|_2^2$ を固定した切断を入れて部分積分する．
+$(1-B)w\sim0$，$\|\nabla B\|_{L^4}\to0$ と
+補題\ref{lem:word-regularity}から第一式を得る．
+第二式は $\sum_j B_j^\flat D_j w=\chi^2\Pi\nabla w$ による．
+\end{proof}

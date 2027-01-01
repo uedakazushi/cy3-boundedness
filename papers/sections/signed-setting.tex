@@ -1,0 +1,95 @@
+% !TeX root = ../signed-development.tex
+\section{平坦な商と符号の作用}\label{sec:signed-setting}
+
+Ricci 曲率が非負の多様体の列で，一様有界な発散零の枠が
+二乗平均で平行かつ正規直交に近づくとき，
+\cite[定理22.1]{Short} は枠の流れを用いて，
+極限にユークリッド空間の推移的な等長作用を構成する．
+Calabi--Yau 三次元多様体の崩壊では，二次元の極限に境界がある場合，
+半平面の法線とともに反転する複数の方向が現れる．
+このとき枠を一価にして同じ議論を用いるには，
+まず近似列での向きの選択と，選択できない部分を通る
+距離の比較が必要となる．
+
+別の方法として，Xingying Li \cite[第18節]{XLi} の
+熱流に方向微分を挿入する方法では，
+平坦な商の平行移動部分群を熱核の対角で検出する．
+\cite[第1--9節]{Mirror} は関数と接束の熱流を用い，
+法線の符号によらない挿入と交換子の評価により，
+境界の反射が内点で得た格子を保つことを示した．
+本稿では，平坦な商であること自体を熱流の微分から導く．
+
+\subsection{仮定}
+$(M_i,g_i,o_i)$ は次元 $n$ の連結な閉 Ricci 平坦多様体の列とする．
+体積を $B_1(o_i)$ の体積で割ったものを $m_i$ とし，
+測度付きの pointed Gromov--Hausdorff 収束
+\[
+               (M_i,d_i,o_i,m_i)\longrightarrow(Z,d,o,m)
+\]
+を仮定する．以下，収束を実現する共通の固有距離空間で比較する．
+体積比較により $m$ の台は $Z$ 全体である．
+$\sigma_1,\ldots,\sigma_n\in\{1,-1\}$ を固定し，
+$R=\operatorname{diag}(\sigma_1,\ldots,\sigma_n)$ とする．
+$\epsilon(1)=0,\ \epsilon(-1)=1$ とする．
+次のデータを仮定する．
+\begin{enumerate}
+ \item 滑らかな切断関数 $0\le\chi_i\le1$ がある．
+ その台の開近傍の局所座標域で，滑らかな単位ベクトル場 $\nu_i$ と
+ 滑らかな正規直交枠 $A_{i,1},\ldots,A_{i,n}$ がある．
+ 重なりでの表示の変換は，局所定数 $\varepsilon\in\{1,-1\}$ により
+ \[
+     \nu_i\longmapsto\varepsilon\nu_i,\qquad
+        A_{i,j}\longmapsto\varepsilon^{\epsilon(\sigma_j)}A_{i,j}
+ \]
+ である．$\nu_i$ が枠の一つでもよい．
+ \item
+ $Y_i=|d\chi_i|+\chi_i(|\nabla\nu_i|+\sum_j|\nabla A_{i,j}|)$ とし，
+ 台の外では零とおく．任意の固定した $L<\infty$ について
+ \begin{equation}\label{eq:signed-small}
+      \int_{B_L(o_i)}
+          \left(1-\chi_i+Y_i^4+|\Rm_i|^2\right)\,dm_i\longrightarrow0 .
+ \end{equation}
+\end{enumerate}
+大域的な $\nu_i$ や枠，座標域の一様な大きさ，
+および枠の発散が恒等的に零であることは仮定しない．
+
+\begin{theorem}\label{thm:signed-development}
+上の仮定の下で，ある閉部分群 $G\subset\R^n$ により，
+$W=\R^n/G$ を平行移動群による距離商とすると，次のいずれかが成立する．
+\begin{enumerate}
+ \item $Z$ は $W$ と等長である．
+ \item $RG=G$ で，$a+Ra\in G$ を満たす $a\in\R^n$ があり，
+ $Z$ は $W$ を等長写像
+ \begin{equation}\label{eq:affine-involution}
+                          [x]\longmapsto[Rx+a]
+ \end{equation}
+ で割った距離商と等長である．
+\end{enumerate}
+$W$ はユークリッド空間と平坦トーラスの積である．
+$m$ はこの積の体積を押し出したものの正の定数倍である．
+次元零の因子と一点の空間も許す．
+\end{theorem}
+
+\subsection{証明の構成}
+関数と接ベクトルの直和で，実数と $\nu_i$ を交換する行列を考える．
+この行列と $A_{i,j}$ の双方が符号を変えるとき，
+それらの積は大域的に定まる．この一階微分に正の時間を配分し，
+熱流を両側に置いて平均する．
+第\ref{sec:averaged-derivative}節の半群の積分により，
+この挿入一つの費用は熱時間の逆平方根である．
+第\ref{sec:heat-direction}節と第\ref{sec:analytic-words}節で，
+時間が正の範囲の交換と，順序を入れ替える操作を正当化する．
+
+これらの反復から第\ref{sec:two-values}節で
+$\tZ\to Z$ を構成する．各ファイバーは二点以下で，
+符号を変える対合の一つの軌道である．
+第\ref{sec:limit-derivations}節と第\ref{sec:translation-action}節では，
+反復微分に対する Taylor 級数を用いて $\tZ$ に $\R^n$ を作用させる．
+第\ref{sec:gaussian-orbits}節では作用に沿う Gaussian 積分が
+$Z$ の熱流であることを示す．
+第\ref{sec:affine-involution}節で，
+この積分の短時間の減衰から商距離を得る．
+第\ref{sec:edge-frame}節と第\ref{sec:edge-collision}節では
+曲率の二乗平均が有界な場合の Calabi--Yau 三次元多様体に戻り，
+辺の反射を通る道の上で，任意の拡大が
+定理\ref{thm:signed-development}の仮定を満たすようにする．

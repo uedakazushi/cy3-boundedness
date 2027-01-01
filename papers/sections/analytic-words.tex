@@ -1,0 +1,109 @@
+% !TeX root = ../signed-development.tex
+\section{反復した微分の評価}\label{sec:analytic-words}
+
+有界入力 $f$ で $Bf\sim f$ かつ台が一つの固定した球に含まれるものを
+出発点とする．
+順序付きのリスト $I=(j_1,\ldots,j_l)$ と $t>0$ に対し
+\begin{equation}\label{eq:analytic-word}
+       f_{I,t}=U_{j_1}(t/l)\cdots U_{j_l}(t/l)f,\qquad
+                         f_{\varnothing,t}=\bP_t f
+\end{equation}
+と定める．
+
+\begin{proposition}\label{prop:analytic-words}
+次が成り立つ．
+\begin{enumerate}
+ \item 作用素の積の各 $U$ の時間を任意の固定した正の数とし，
+ 途中や両端に $\bP$ を加えても，時間の和が $t$，方向の順が $I$ なら
+ 出力は $f_{I,t}$ と $\sim$ の意味で等しい．
+ \item $D_j f_{I,t}\sim f_{(j,I),t}$ であり，
+ $I$ の順序を変えても同じ列を与える．また
+ \begin{equation}\label{eq:word-laplacian}
+                         \sum_j f_{(j,j),t}\sim -L\bP_t f .
+ \end{equation}
+ \item $l>0$ で
+ \begin{equation}\label{eq:factorial}
+                    |f_{I,t}|^2
+             \le (3l/(2t))^l\,\sH_t |f|^2 .
+ \end{equation}
+ 特に $t$ を固定すれば，どの有限な $A$ についても
+ \[
+            \sum_{l=0}^\infty\frac{A^l}{l!}
+                  \max_{|I|=l}\|f_{I,t}\|_q
+ \]
+ は $1\le q\le\infty$ の各 $q$ で $i$ によらず有界である．
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\proofstep{時間の配分}
+補題\ref{lem:word-commutation}により，
+有界入力 $g$ について
+\[
+     \bP_a U_j(b)g\sim U_j(a+b)g\sim U_j(b)\bP_a g
+                \qquad(a,b>0)
+\]
+である．初めの比較では
+$U_j(b)g-D_j\bP_b g$ の大域の二乗積分の上界を用いる．
+左に別の作用素が付けば，有界入力間の $\sim$ を保つ．
+各 $U$ に十分小さい同じ正の時間を残し，
+残りを全て左端に移すと第一の主張が従う．
+
+$D_j f_{I,t}$ の計算には，
+まず $f_{I,t}$ の左端に $t$ より小さい正の時間の
+$\bP$ を入れた表示を使う．
+実際，二つの表示の差は局所二乗平均で消え，
+各々の勾配と二階微分には局所二乗上界があるので，
+切断を掛けた部分積分で差の勾配も局所二乗平均で消える．
+左端の $D_j\bP_a$ を $U_j(a)$ に替えればよい．
+
+\proofstep{二つの方向の交換}
+正の熱時間のある出力を $w=f_{I,t}$ とする．
+係数の可換性により
+\[
+           |D_jD_k w-D_kD_j w|
+               \le C_n(Y_i|\nabla w|+|\Rm_i|\,|w|).
+\]
+従ってこの差は局所的に二乗平均で消える．
+この式で $D_k w$ を $f_{(k,I),t}$ に替えたとき，
+差そのものは $\sim$ の意味で零であるが，
+その微分については次の弱い比較で十分である．
+任意の固定球内に台をもち，値と一階微分の二乗積分と値の上限が
+一様有界な切断との内積をとる．
+$D_j$ を一回部分積分で移して，係数の微分には
+\eqref{eq:signed-bounds}を使えば，積分の差は零に近づく．
+従って $f_{(j,k,I),t}-f_{(k,j,I),t}$ がこの弱い意味で消える．
+この差自身に切断を掛けたものを試験にできるので，
+$\sim$ の意味での等しさを得る．
+残りの $U$ を左から掛け，隣接する二つの交換を繰り返せばよい．
+
+\proofstep{二乗和}
+同様に，$w=\bP_t f$ とすると，
+\[
+              \left|\sum_j D_jD_j w+B^2 L w\right|
+                           \le C_n Y_i|\nabla w| .
+\]
+ここでは $\sum_j B_j^k B_j^a=g^{ka}B^2$ を用いた．
+上と同じ弱い比較で $\sum_j f_{(j,j),t}$ と $-B^2 L w$ を比較できる．
+$Lw=\bP_{t/2}L\bP_{t/2}f$ の勾配の二乗積分は有界である．
+また $\|(1-B)Lw\|_{L^2_{\mathrm{loc}}}\to0$ となる．
+実際，固定した切断を入れて $Lw$ の一階微分を残す形で
+$\langle Lw,(1-B)^2 Lw\rangle$ を部分積分すると，
+\eqref{eq:gradient-range}と $Y_i,\nabla w$ の局所四乗評価を使える．
+従って $B^2 Lw$ を $Lw$ に替えてよい．
+さらに $Lw$ 自体は
+\[
+              |Lw|^2\le \sH_{t/2}|L\bP_{t/2}f|^2
+\]
+であり，\eqref{eq:sharp-gaussian}から局所一様有界でもある．
+従って二つの差に切断を掛けて試験でき，
+\eqref{eq:word-laplacian}を得る．
+
+\proofstep{時間平均の反復}
+\eqref{eq:averaged-derivative}を繰り返すと
+\eqref{eq:factorial}が直ちに従う．
+$\sH_t |f|^2$ の平方根は，各固定した $t>0$ で，出発点の台からの
+距離について Gaussian 減少し，
+\eqref{eq:sharp-gaussian}と体積比較から全ての $L^q$ に一様に入る．
+$l!\ge(l/e)^l$ より級数の結論を得る．
+\end{proof}

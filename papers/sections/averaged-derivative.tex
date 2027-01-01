@@ -1,0 +1,102 @@
+% !TeX root = ../signed-development.tex
+\section{時間平均をとった方向微分}\label{sec:averaged-derivative}
+
+以下，必要のない限り $i$ を省略する．
+$E=\R\oplus TM$，$L=\nabla^*\nabla$，$\bP_t=e^{-tL}$ とする．
+$L$ と半径の記号は文脈により区別する．
+実際に使う二成分を次で取り出す．
+\[
+    T(a,V)=(\langle V,\nu\rangle,a\nu),\qquad
+             \Pi=T^2,\qquad B=\chi\Pi .
+\]
+$T$ は符号を変える．各方向の一階作用素を
+\begin{equation}\label{eq:signed-operator}
+  D_j f=B_j^k\nabla_k f,\qquad
+  B_j^k=\begin{cases}
+     \chi A_j^k\Pi &(\sigma_j=1),\\
+     \chi A_j^k T &(\sigma_j=-1)
+  \end{cases}
+\end{equation}
+とする．上付き $k$ は接ベクトルの成分であり，縮約をとる．
+$B,B_j$ は大域的に定まり，
+\begin{equation}\label{eq:signed-bounds}
+ |D_j f|\le|\nabla f|,\qquad
+ |B|\le1,\qquad |\nabla B|+\sum_j|\nabla B_j|\le C_n Y
+\end{equation}
+となる．行列のノルムには作用素ノルムを使った．
+$B_j^k$ 同士は添字によらず可換で自己共役である．
+
+\begin{proposition}\label{prop:averaged-derivative}
+$t>0$ に対して
+\[
+           U_j(t)=\frac3t\int_{t/3}^{2t/3}
+                               \bP_{t-u}D_j\bP_u\,du
+\]
+とおく．このとき
+\begin{equation}\label{eq:averaged-derivative}
+      |\bP_t f|^2\le \sH_t |f|^2,\qquad
+          |U_j(t)f|^2\le\frac{3}{2t}\sH_t |f|^2 .
+\end{equation}
+さらに $U_j(t)=\bP_{t/4}W_j(t)$ と書けて，
+$|W_j(t)f|^2\le\frac{3}{2t}\sH_{3t/4}|f|^2$ である．
+\end{proposition}
+\begin{proof}
+$0\le u\le t$ として
+\[
+       \frac d{du}\sH_{t-u}|\bP_u f|^2
+                                =-2\sH_{t-u}|\nabla\bP_u f|^2 .
+\]
+第一の不等式は積分すれば従う．第二の不等式は，
+時間平均の Jensen の不等式，
+第一の不等式および \eqref{eq:signed-bounds}から従う．
+左端の熱時間を $t/4$ 短くしても，
+積分は長さ $t/3$ の区間で，$0\le u\le3t/4$ の範囲に含まれる．
+従って同じ評価が使える．
+\end{proof}
+
+\subsection{正の熱時間での微分}
+$\|f_i\|_\infty+\|f_i\|_2\le C$ とする．
+$u_i=\bP_t f_i$ について，$t$ が正のコンパクト区間内にあれば
+$\|u_i\|_\infty,\|\nabla u_i\|_2,\|L u_i\|_2$ は一様有界である．
+これは \eqref{eq:averaged-derivative}とスペクトル分解による．
+さらに次の上界がある．
+
+\begin{lemma}\label{lem:word-regularity}
+上記の設定で，任意の固定した $a\ge1$ について
+\[
+           \limsup_i\int_{B_a(o_i)}
+               (|\nabla^2u_i|^2+|\nabla u_i|^4)\,dm_i\le C'
+\]
+となる．$C'$ は $a$ によらない．
+また $[L,\nabla]$ は，両辺の束に対応する接続の Laplacian を用いると
+\begin{equation}\label{eq:derivative-curvature}
+                     |L\nabla u-\nabla L u|\le C_n|\Rm|\,|\nabla u|
+\end{equation}
+を満たす．
+\end{lemma}
+\begin{proof}
+\eqref{eq:derivative-curvature}は二つの微分を順に交換して得られる．
+曲率の微分の項は接続の曲率の発散であり，
+縮約した第二 Bianchi 恒等式と Ricci 平坦性により零である．
+
+$B_a$ で一，$B_{2a}$ の外で零で，$0\le\eta\le1$，
+$|d\eta|\le C/a$ の Lipschitz 切断を用いる．
+$X=\|\eta\nabla^2u_i\|_2$，$Z=\|\eta|\nabla u_i|^2\|_2$ とし，
+$u=u_i$ と略記する．
+$\int\eta^2|\nabla u|^4$ の一つの微分を部分積分すると
+\[
+          Z^2\le C_n\|u\|_\infty
+                  Z(X+\|\,|d\eta|\,|\nabla u|\,\|_2).
+\]
+また $X^2$ を部分積分して \eqref{eq:derivative-curvature}を使い，
+$\nabla Lu$ の微分をもう一度移すと，
+\[
+ X^2\le C_n(\|Lu\|_2^2+\|\,|d\eta|\,|\nabla u|\,\|_2^2)
+                +\tfrac12 X^2+C_n\|\Rm\|_{L^2(B_{2a})}Z .
+\]
+\eqref{eq:signed-small}から主張を得る．
+\end{proof}
+
+以下で用いる固定個数の $\bP_t,U_j(t)$ の積の出力には，
+正の時間を固定すれば，上の全ての上界がある．
+実際，左端では正の時間の熱流を一つ取り出せる．

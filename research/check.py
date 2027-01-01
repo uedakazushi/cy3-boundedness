@@ -1,4 +1,4 @@
-"""Check auxiliary identities for the main, Hodge locus, short class, boundary, limit duality and mirror lattice manuscripts. Python 3.10+ and SymPy."""
+"""Check auxiliary identities for the main, Hodge locus, short class, boundary, limit duality, mirror lattice and signed development manuscripts. Python 3.10+ and SymPy."""
 from fractions import Fraction as F
 from itertools import combinations, product
 from math import ceil, comb, gcd, isqrt
@@ -1876,5 +1876,30 @@ def relative_sweep65():
     assert -rev*Matrix([p,q])==Matrix([p,-q])
     assert rev*Matrix([0,1])==Matrix([0,1])
 relative_sweep65()
+
+# Signed directions on scalar + normal, and affine quotient distances.
+def signed_action66():
+    from sympy import Matrix, eye
+    P,T = Matrix.diag(1,1,0),Matrix([[0,1,0],[1,0,0],[0,0,0]])
+    U=Matrix.diag(1,-1,1)
+    assert T**2==P and U*T*U==-T and P*T==T*P==T
+    for sign in [1,-1]:
+        v=Matrix([[1,sign,0]])
+        assert v*P==v and v*T==sign*v
+    a,b,c,d=symbols("a66 b66 c66 d66")
+    for sign in [1,-1]:
+        assert expand((a+sign*b)*(c+sign*d)-(a*c+b*d+sign*(a*d+b*c)))==0
+    refl=Matrix.diag(1,1,-1,-1,-1,-1)
+    u,v,w=[Matrix(symbols(f"{name}66_0:6")) for name in "uvw"]
+    def affine(y):
+        return refl*y+w
+    assert affine(affine(u))==u+(eye(6)+refl)*w
+    assert affine(u+v)==affine(u)+refl*v
+    q=u-affine(v)
+    assert expand(q.dot(q)-(affine(u)-v-(eye(6)+refl)*w).dot(
+        affine(u)-v-(eye(6)+refl)*w))==0
+    assert R(11,10)/R(9,10)<R(5,2)
+    assert 4*(1-R(1,3))==R(8,3)
+signed_action66()
 
 print("Auxiliary equalities and finite checks passed.")

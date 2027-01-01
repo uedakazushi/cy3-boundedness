@@ -1,0 +1,101 @@
+% !TeX root = ../signed-development.tex
+\section{平坦な辺の近傍の枠}\label{sec:edge-frame}
+
+ここからは \cite[第8節]{Mirror} の設定を用いる．
+$X_i$ は標準束が自明で $h^1(\mathcal O)=h^2(\mathcal O)=0$，
+Picard 数一の滑らかな複素射影三次元多様体である．
+Ricci 平坦計量を直径一にし，その体積による確率測度を $\mu_i$ とする．
+$\int|\Rm_i|^2\,d\mu_i\le C$ とし，
+測度付き Gromov--Hausdorff 極限の本質次元が二であるとする．
+平坦な境界点の周りで固定した半円板をとり，
+$x,y$ を Euclid 座標，$y\ge0$ とする．
+極限の測度は面積の定数倍である．
+$e=\partial_x,\ n=\partial_y$ を内点での水平ベクトルとする．
+$J$ を複素構造，$\Omega_i$ をユニタリ余枠に関して
+三つの複素座標微分の外積となる平行三形式とする．
+極限での水平面が Kähler 形式について等方的であることと，
+水平ベクトルへの強収束の意味は同節に従う．
+
+\begin{lemma}\label{lem:edge-frame}
+半径を縮め，半円板に収束する球 $U_i$ をとる．
+その上で $x$ に局所一様かつ Sobolev 強収束する調和関数 $x_i$ と，
+第\ref{sec:signed-setting}節の第一条件を満たすデータをとれる．
+\[
+ A=(a,Ja,\nu,J\nu,
+      \operatorname{Re}\Omega_i(a,\nu,\cdot)^\sharp,
+      \operatorname{Im}\Omega_i(a,\nu,\cdot)^\sharp),\qquad
+ R=\operatorname{diag}(1,1,-1,-1,-1,-1)
+\]
+とでき，$a=\nabla x_i/|\nabla x_i|$ である．
+このとき $U_i$ 上で
+\begin{align}
+ &\chi_i\to1,\qquad
+       \chi_i\nu_i\otimes\nu_i\to n\otimes n\quad\text{in } L^2 ,
+                         \label{eq:edge-limits}\\
+ &\sup|\nabla x_i|\le C,\quad
+     Z_i=Y_i+|\nabla^2 x_i|,\quad
+    \int Z_i^2\,d\mu_i\to0,\qquad\int Z_i^4\,d\mu_i\le C .
+                         \label{eq:edge-powers}
+\end{align}
+$\chi_i$ は球の外を使って全体に滑らかに延長でき，
+その台の近傍で局所枠を定められる．
+\end{lemma}
+
+\begin{proof}
+\proofstep{接線座標}
+\cite[第12節冒頭]{Mirror} の調和置換を，半円板における
+$x$ に用いる．極限で置換の差は外側で零なので，円弧での跡が零になる．
+直径に沿う部分では境界条件を課さない．
+この空間に対し $x$ は調和である．実際，直径での外向き微分が零で，
+偶延長してもよい．従って同じエネルギー比較ができる．
+一様な内部勾配上界と Bochner 公式で，さらに内側で
+$\sup|\nabla x_i|\le C,\ \int|\nabla^2x_i|^2\,d\mu_i\to0$ である．
+また $\nabla x_i$ は接続の意味で調和だから
+補題\ref{lem:word-regularity}の証明の局所評価を使える．
+固定切断を使い，$\|\Rm_i\|_2\le C$ により
+$\int|\nabla^2 x_i|^4\,d\mu_i\le C$ を得る．
+
+\proofstep{射影の近似と四乗上界}
+\cite[補題8.1]{Mirror} の対称二階テンソルを $Q_i$ と書く．
+$Q_i$ は一様有界で，内側の固定球で
+$Q_i\to n\otimes n$，$\nabla Q_i\to0$ が二乗強収束で成立する．
+以下の操作により，内球で同じ結論を保ち，
+微分の四乗積分に一様な上界をもたせる．
+上の固定球に台をもち，内球で一の滑らかな切断 $\eta_i$ を
+$|d\eta_i|+|\Delta\eta_i|\le C$ ととる．
+例えば二つの球の間で余裕をもたせて Lipschitz 切断をとり，
+関数の熱流を十分小さい一定時間かける．距離の二乗平均の評価で
+一様に元に近く，勾配評価と，スペクトル分解および熱核上界による
+Laplacian の一様評価をもつ．最後に値に滑らかな切断を施せばよい．
+
+$L=\nabla^*\nabla$ として全体で
+\[
+                 Q'_i=(1+L)^{-1}\big((\eta_i-\Delta\eta_i)Q_i\big)
+\]
+とおく．最大値原理で $\sup |Q'_i|\le C$ であり，
+$\|LQ'_i\|_2\le C$ である．一方，任意の試験テンソル $F$ に対して
+\[
+  \langle(1+L)(\eta_iQ_i-Q'_i),F\rangle_{L^2}
+   =\int \left(\eta_i\langle\nabla Q_i,\nabla F\rangle
+             -\langle\nabla_{\nabla\eta_i}Q_i,F\rangle\right)\,d\mu_i .
+\]
+従って $\|\eta_iQ_i-Q'_i\|_{W^{1,2}}\to0$ である．
+補題\ref{lem:word-regularity}の計算は
+対称二階テンソルにも，接続の曲率の発散が零なのでそのまま使える．
+切断を一とし，$LQ'_i$ の上界を使って
+$\|\nabla Q'_i\|_4\le C$ を得る．
+
+\proofstep{正規直交化}
+$(\nabla x_i,Q'_i)$ が
+\[
+  \{(a,\nu\otimes\nu): |a|=|\nu|=1,\quad
+                       \nu\perp a,Ja\}
+\]
+の十分小さい管状近傍にある部分で，第一成分を正規化し，
+$Q'_i$ の最大固有直線を $\{a,Ja\}^\perp$ に直交射影する．
+像の単位ベクトル $\nu$ を局所的にとる．
+これらの操作の微分に一様上界があり，得た枠は正規直交である．
+管状近傍のさらに内側に台をもち，中心集合の近くで一の
+不変な滑らかな切断を $\chi_i$ とすればよい．
+空間変数にも外側で切断を掛ける．
+\end{proof}

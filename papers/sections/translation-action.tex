@@ -1,0 +1,59 @@
+% !TeX root = ../signed-development.tex
+\section{平行移動の作用}\label{sec:translation-action}
+
+\begin{theorem}\label{thm:translation-action}
+$\tZ$ に $\tm$ を保つ連続な $\R^n$ の作用 $S_v$ があり，
+$w\in\tA$ に対して，$S_{t e_j}$ による引き戻しの
+$t=0$ での微分は $\partial_jw$ である．また
+\begin{equation}\label{eq:sign-action}
+                         \iota S_v=S_{Rv}\iota .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+$\partial_v=\sum v_j\partial_j$ として
+\[
+              T_v w=\sum_{l=0}^\infty\frac{\partial_v^l w}{l!}
+\]
+と定める．命題\ref{prop:limit-derivations}により，
+$v$ が有界な範囲で一様に $C_0(\tZ)$ と各 $L^q$ で絶対収束する．
+Leibniz の規則と積分の消滅から
+\[
+             T_v(wz)=(T_v w)(T_v z),\qquad
+                  \int T_v w\,d\tm=\int w\,d\tm .
+\]
+特に全ての正整数 $a$ について
+$\|T_v w\|_{2a}=\|w\|_{2a}$ である．
+これらの連続関数は $L^2$ に属し，測度の台は全体であるから，
+$a\to\infty$ とすると一様ノルムが等しい．
+従って $T_v$ は $C_0(\tZ)$ 上の等長な代数準同型に延びる．
+
+$\tA$ 上で $T_uT_v=T_{u+v}$ である．
+実際，内側の級数の有限和に $T_u$ を施し，
+\eqref{eq:analytic-derivations}で二つの級数を一つにまとめれば，
+微分の可換性から従う．よって $C_0$ 上でも互いに逆があり，
+$v$ に関して強連続である．
+$C_0$ の零でない実指標は点での評価だから，
+ある同相写像 $S_v$ で $T_v w=w\circ S_v$ となる．
+これは一点コンパクト化で定数を加え，
+指標の核の関数が共通零点をもつことからも分かる．
+実際，そうでなければ有限個の二乗の和が可逆となってしまう．
+作用の連続性は強連続性と $C_0$ の分離性から従い，
+\eqref{eq:sign-action}は \eqref{eq:skew-derivations}による．
+
+最後に測度の不変性を確認する．
+$\tA$ の一様稠密性だけでは，非コンパクトな場合の積分の一致を
+直ちには与えない．任意の $w\in\tA$ に対して，
+二つの有限測度
+\[
+                       w^2\,\tm,\qquad w^2\,(S_v)_*\tm
+\]
+は $\tA$ の全ての関数との積分が一致する．
+従って有限測度として一致する．各点で零でない $w$ があり，
+可算個で開被覆をとれるので，$\tm=(S_v)_*\tm$ である．
+\end{proof}
+
+以下，$T_v$ は $L^2(\tm)$ 上でも強連続な等長作用とする．
+これは，$C_0$ のコンパクト台の部分の稠密性と作用の連続性から従う．
+特に $\tA$ での $v$ に関する微分は，$C_0$ と $L^2$ の双方で
+収束する級数の微分で与えられる．
