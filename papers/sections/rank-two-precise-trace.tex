@@ -1,0 +1,41 @@
+% !TeX root = ../limit-duality.tex
+\section{二本の勾配が残る点での容量に関する跡}\label{sec:rank-two-precise-trace}
+
+第\ref{sec:vanishing-on-faces}節の $u$ と $U_3$ を用いる．
+$u$ は終端矢印の式を含めて選んだ関数である．
+以下，容量は $W^{1,2}$ の全ノルムによる．
+第\ref{sec:zero-rank-setting}節の可算な熱試験の族と
+各精密代表を用いる．
+
+\begin{lemma}\label{lem:rank-two-precise-trace}
+$Y\setminus U_3$ において容量零の集合を除き，$u(x)>0$ で
+一つでも勾配の長さの精密値が正ならば，
+\begin{equation}\label{eq:critical-precise-point}
+          x\in E_{\mathcal L},\qquad
+          \operatorname{Av}_{B_r(x)}\log w=o(\log(1/r)).
+\end{equation}
+ここでは定理\ref{thm:vanishing-on-faces}と
+定理\ref{thm:sublinear-log-density}の外部入力を用いる．
+\end{lemma}
+\begin{proof}
+容量零の集合を除けば，全ての Gram 成分および $B$ への代入の
+精密値が存在し準連続代表に一致する．補題\ref{lem:heat-bracket-transfer}
+の第一段の Bochner 公式から，各熱試験の $A_v$ について
+\eqref{eq:one-heat-little}を得る．
+実際，この式だけなら $B$ への代入の消滅は必要なく，
+$|\nabla v|^2$ の精密値を両時刻での極限に使えばよい．
+その精密値は零であってもよい．
+
+二つの勾配の Gram 行列の精密値が正定値になるならば，
+命題\ref{prop:two-splittings}の証明を
+\eqref{eq:one-heat-little}で行える．
+実際，二本の分裂のほかには \eqref{eq:log-test-limit}の
+右辺の局所一乗での消滅だけが必要であり，
+$A_v$ の減少の速さは用いない．
+半空間への拡大があれば命題\ref{prop:half-space-primitive}より
+$u(x)=0$ である．なければ Euclid 正則点だから
+\cite[系13.5]{XLi} により容量零の集合を除いて $x\in U_3$ となる．
+従って仮定の点では二つずつの面積は全て零であり，
+$B$ への代入も全て零となる．
+残る主張は定理\ref{thm:sublinear-log-density}である．
+\end{proof}

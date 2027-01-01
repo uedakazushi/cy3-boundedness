@@ -1,0 +1,59 @@
+% !TeX root = ../limit-duality.tex
+\section{密度の小さい部分を分けた切断の費用}\label{sec:weighted-cutoff-cost}
+
+\begin{lemma}\label{lem:weighted-cutoff-cost}
+前節の設定を保つ．$n\ge1$ は可測で，ある $\beta>0$ について
+\begin{equation}\label{eq:weighted-cutoff-moment}
+                   \int n^2(1+(wn)^\beta)\,dm<\infty
+\end{equation}
+とする．$v$ は可算族の一つである．
+$Y\setminus U_3$ のうち $u|\nabla v|_*>0$ である部分に集中し，
+容量零の集合に質量を与えず，かつ全ての小さい球で
+\begin{equation}\label{eq:weighted-cutoff-cost}
+                \lambda(B_r(y))\le\frac{C}{r}\int_{B_{2r}(y)}n\,dm
+\end{equation}
+を満たす有限正測度 $\lambda$ は零である．
+\end{lemma}
+
+\begin{proof}
+$\lambda$ に関してほとんど全ての点 $x$ で
+補題\ref{lem:rank-two-precise-trace}と
+\eqref{eq:rare-small-density}を使える．$0<a<1$ を一つ固定し，
+$\delta>0$ を \eqref{eq:rare-small-density}からとる．
+$\nu=n^2(1+(wn)^\beta)m$ として，
+定理\ref{thm:fast-density-set}の証明の小球の比較から
+$\nu(B_{2r}(x))\le C_x\lambda(B_{10r}(x))$ も
+ほとんど全ての点で成立する．$D(r)=\lambda(B_r(x))/m(B_r(x))$ と書く．
+
+\proofstep{二つの積分指数}
+$B_{2r}(x)$ を $w<(2r)^a$ の部分とその補集合に分ける．
+第一の部分では $n^2$ と測度の上界を使い，
+第二の部分では $w^\beta n^{2+\beta}$ を使う．
+\eqref{eq:weighted-cutoff-cost}と倍加性から
+\begin{equation}\label{eq:two-cost-powers}
+ D(r)\le C_x\left(
+          r^{-1+\delta/2}D(10r)^{1/2}
+               + r^{-1-a\beta/(2+\beta)}D(10r)^{1/(2+\beta)}\right).
+\end{equation}
+第二項の $r$ の指数の符号は，$w^{-\beta/(2+\beta)}$ の
+上界を使うため負である．
+
+\proofstep{二より小さい一つの指数}
+\[
+       p=\max\left\{2-\delta,\,
+                      \frac{2+\beta+a\beta}{1+\beta}\right\}<2 .
+\]
+$D_0(r)=r^p D(r)$ とすれば，
+$D_0(r)\le C'_x(1+D_0(10r)^{1/2})$ である．
+従って固定した半径の範囲から小さい方に反復して $D_0$ は有界となる．
+定数と半径の閾値をそろえて可算個に分ければ，
+制限した各測度には \eqref{eq:face-measure}を使える．
+中心がその部分の外であっても，部分に交わる球なら
+部分の点に中心を移し半径を二倍すればよい．
+定理\ref{thm:vanishing-on-faces}により
+$u|\nabla v|_*=0$ となるので，正の測度の部分はない．
+\end{proof}
+
+ここでは正の $\beta$ がどれほど小さくてもよい．
+$\beta=0$ とすると第二項から出る指数が二となるため，
+第一項の改善だけでは結論を得られない．

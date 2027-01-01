@@ -1,0 +1,37 @@
+% !TeX root = ../limit-duality.tex
+\section{直径の大きい列での本質次元の制限}\label{sec:three-collapse-consequences}
+
+\begin{corollary}\label{cor:three-collapse-consequences}
+系\ref{cor:remaining-dimensions}の変形点をとり，
+定理\ref{thm:normal-circle-degree}の外部入力を用いる．
+$d_i\to\infty$ で
+\begin{equation}\label{eq:exclude-three-test}
+       \sup_i c_i<\infty\qquad\text{または}\qquad
+           d_i=o\big(D_i^{12}/(N_i^*)^3\big)
+\end{equation}
+ならば，直径一での全ての集積極限の本質次元は一または二である．
+特に次のどの条件でも同じ結論を得る．
+\begin{enumerate}
+ \item $d_i=O(D_i^{12-\delta})$ となる $\delta>0$ がある．
+ \item $D_i/(d_i^{1/12}(\log(2+d_i))^{1/4})\to\infty$ である．
+ \item $b_3(X_i)=4$ かつ $c_i$ は有界である．
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+\cite[系1.9]{DL} により $D_i\to\infty$ である．
+系\ref{cor:remaining-dimensions}の残る三つの本質次元のうち，
+三は \eqref{eq:exclude-three-test}の下では
+\eqref{eq:normal-circle-degree}に反する．
+列挙した条件の最初の二つは系\ref{cor:normal-circle-size}に反する．
+第三は $b_3=4$ でも第二 Chern 数の発散が必要であるためである．
+\end{proof}
+
+\subsection{何が残るか}
+
+以上の評価は次数を直径で下から抑える．
+直径が大きいときに直径一の極限が三次元になること自体は示していない．
+また \eqref{eq:normal-circle-exp}は，例えば第四の長さが
+直径の対数の逆数と同程度のとき，二つの長さに冪の隔たりを許す．
+指数関数の下界のみからは第二 Chern 数の発散を排除できない．
+Betti 数の上界から次数の上界を得るには，
+この集中の排除と，なお一，二次元の極限の検討が必要である．

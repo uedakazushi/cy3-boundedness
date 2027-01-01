@@ -1,0 +1,56 @@
+% !TeX root = ../limit-duality.tex
+\section{三次元への崩壊における最初の円周の決定}\label{sec:exclude-tilted-circle}
+
+\begin{theorem}\label{thm:exclude-tilted-circle}
+系\ref{cor:remaining-dimensions}の変形点で本質次元三とし，
+定理\ref{thm:three-degree-threshold}，
+定理\ref{thm:tilted-square-integrability}，
+命題\ref{prop:critical-product-trace}の外部入力を用いる．
+このとき，最初のトーラスは円周で，ほとんど至る所で
+\begin{equation}\label{eq:exclude-tilted-circle}
+                  A=\R\nu,\qquad \nu=-J\xi
+\end{equation}
+が成り立つ．従って $Q=w/L$ は正の定数である．
+ここで $L$ は第四の長さの単位での円周の長さである．
+\end{theorem}
+
+\begin{proof}
+定理\ref{thm:three-degree-threshold}の第二の場合を仮定する．
+最初の円周の向きつきの原始指標で
+第\ref{sec:complex-character}節の $z,\alpha$ をとり，
+$Z=(\arctan z)\alpha$，$g=|\alpha|^2/(1+z^2)$ とする．
+第\ref{sec:tilted-covectors}節の規格化での指標を $\lambda$ とすれば，
+ある固定定数 $c_0>0$ について
+\[
+                    |\alpha|/w=c_0|\lambda_{\mathcal W}| .
+\]
+定理\ref{thm:tilted-square-integrability}により
+$n=1+(\pi/2)|\alpha|/w$ に対し
+\eqref{eq:weighted-cutoff-moment}が成立する．
+実際，$w$ は有界で $w|\lambda_{\mathcal W}|\le\sqrt R$ だから，
+\eqref{eq:tilted-strong}の $\epsilon$ に対し
+$\beta=2\epsilon$ を使えばよい．
+
+可算族の任意の熱試験 $v$ をとる．
+補題\ref{lem:transverse-divergence}の枠上の計算は
+$|\alpha|/w\in L^2$ で既に成立する．
+実際，$g/w\le w(|\alpha|/w)^2$ が可積分であり，
+枠での二つの切断を外す誤差はいずれも $|K_v|$ と
+二乗可積分な係数の積で抑えられた．
+従って $S=u|\nabla v|$ とし，$K_v,G_v$ に
+命題\ref{prop:critical-product-trace}を適用できる．
+これにより \eqref{eq:global-angular-test}が成立する．
+$U=u^2/2$ の熱流も初めから可算族に加えておく．
+定理\ref{thm:global-angular-trace}の最後と同じく，
+その時刻を零に近づけると $\int u^2 g\,dm=0$ である．
+従って $\alpha=0$ となり，第二の場合に矛盾する．
+
+第一の場合の $Q$ の主張は \eqref{eq:angular-one-form}の $j$ の
+絶対値が原始指標で $w/L$ に等しいことによる．
+\end{proof}
+
+従って \eqref{eq:circle-endpoint}で特定した可積分指数の境目は，
+仮定した配置の中で矛盾を導くための条件である．
+その指数をもつ実際の崩壊例を主張しているわけではない．
+この証明では，第一の円周の向きを決めるまでは
+第五の長さでの二つの独立な周期の存在を仮定していない．

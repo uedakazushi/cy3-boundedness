@@ -27,6 +27,10 @@ $d=H^3$、$c=Hc_2(X)$、$D$ は $H/d^{1/3}$ の Ricci 平坦計量の直径と�
 
 ## 二次元極限の密度とテンソルの近似
 
+**三次元の極限における第一の円周と次数。** [極限双対性稿定理168.1](../papers/sections/exclude-tilted-circle.tex) は第一の円周の方向が $-J\xi$ であることを示す。$\xi$ は水平三平面内の複素直線の単位法線である。[同稿定理169.1](../papers/sections/normal-circle-degree.tex) と [系170.1](../papers/sections/three-collapse-consequences.tex) は、選んだ変形点で本質次元三なら
+$$ c_i\to\infty,\qquad d_i\ge c_*D_i^{12}/N_i^3,\qquad N_i=\min\{\log(2+c_i),\log(2+D_i)\} $$
+を与える。$b_3=4$ を含み、整三次類の第一極小値の下界や特異集合の次元条件は要らない。第四と第五の長さに $s_i\le t_i\exp(-a/t_i)$ が必要であり、整四次類と偏極の正の交叉数 $n_i$ に対して $d_i\asymp n_i^3D_i^{12}t_i^3$、$c_i/n_i\ge t_i^{-1}\exp(a/t_i)$ となる。定数は列に依存してよい。同稿定理154.1の重み付き二乗評価と定理164.1の対数平均から [二本の勾配が残る点](../papers/sections/rank-two-precise-trace.tex)、[密度の小さい部分での費用](../papers/sections/weighted-cutoff-cost.tex)、[発散の延長](../papers/sections/critical-product-trace.tex) を経て、同稿定理148.1の第二の場合を排除し、同稿定理147.1を使う。以下の傾いた円周についての結論はこの背理法の中間結果である。
+
 **勾配が一本残る点での密度の減少。** [極限双対性稿定理164.1](../papers/sections/sublinear-log-density.tex) では、熱試験の Gram 成分と水平 Kähler 形式の値が精密値をもち、後者が全て零で一本の勾配は残る点で、密度の対数平均が $o(\log(1/r))$ となることを示した。特に任意の $a>0$ で球内の $w<r^a$ の部分の割合は半径の正の冪以下の定数倍となる。二次元に落ちた拡大で [二つの跡の二乗](../papers/sections/missing-trace-energy.tex) を Bochner 公式で抑え、[一次元の端での積分](../papers/sections/interval-log-derivative.tex)、同稿定理159.1、[半径による三つの場合](../papers/sections/three-scale-alternatives.tex) と [隣接する半径での差の和](../papers/sections/shifts-of-log-averages.tex) を使う。
 
 **回転の固定点と一点での勾配の値。** [極限双対性稿定理159.1](../papers/sections/no-full-transverse-tangent.tex) は、熱試験の組による水平 Kähler 形式の値が全て零で一本の勾配が残る点で、三次元のままその勾配の横方向成分が零に近づく拡大を排除した。[二つの Hessian の熱核による評価](../papers/sections/heat-bracket-transfer.tex) により [拡大の基点が回転の共通固定点となること](../papers/sections/fixed-point-at-a-single-center.tex) を導く。Bruè–Deng 定理1.3、[固定点の近くの周期](../papers/sections/periods-near-fixed-points.tex) と [単位速度の流れに対する矛盾](../papers/sections/unit-speed-obstruction.tex) を使う。この点での熱試験の精密値を仮定し、特異集合に載せた測度の増大率を仮定しない。

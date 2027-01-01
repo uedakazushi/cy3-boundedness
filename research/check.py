@@ -2728,4 +2728,17 @@ def lost_trace_on_interval():
 
 lost_trace_on_interval()
 
+def cutoff_density_powers():
+    b, eta, a, t, D, n, c = symbols("b eta a t D n c", positive=True)
+    p1 = 2-eta
+    p2 = (2+b+a*b)/(1+b)
+    assert simplify(p1-1+eta/2-p1/2) == 0
+    assert simplify(p2-1-(a*b+p2)/(2+b)) == 0
+    assert simplify(2-p2-b*(1-a)/(1+b)) == 0
+    d = 6**3*D**12*t**3*n**3/c**3
+    assert simplify(6*D**4*t*n/d**R(1,3)-c) == 0
+    assert simplify((D**12/t**3)**R(1,12)*t**R(1,4)-D) == 0
+
+cutoff_density_powers()
+
 print("Auxiliary equalities and finite checks passed.")

@@ -1,0 +1,61 @@
+% !TeX root = ../limit-duality.tex
+\section{本質次元三における次数と第二 Chern 数の下界}\label{sec:normal-circle-degree}
+
+\begin{theorem}\label{thm:normal-circle-degree}
+$X_i$ は第\ref{sec:horizontal-tests}節の Calabi--Yau 三次元多様体で
+$b_3(X_i)$ が有界とする．系\ref{cor:remaining-dimensions}のように
+変形点を選び，体積 $1/6$ での直径を $D_i\to\infty$ とする．
+直径一で本質次元三の極限をとり，
+定理\ref{thm:exclude-tilted-circle}と
+定理\ref{thm:second-angular-rank}の外部入力を用いる．
+このとき $d_i=H_i^3$，$c_i=H_ic_2(X_i)$ について
+\begin{gather}
+       c_i\to\infty,\qquad \liminf_i t_i N_i^*>0,\qquad
+       d_i\ge c_*\,\frac{D_i^{12}}{(N_i^*)^3},\nonumber\\
+       N_i^*=\min\{\log(2+c_i),\log(2+D_i)\}                      \label{eq:normal-circle-degree}
+\end{gather}
+である．$t_i,s_i$ は直径一での第四，第五の長さである．
+また定理\ref{thm:hessian-peaks}の
+\eqref{eq:many-large-centres}と \eqref{eq:peak-ball}が成立する．
+これらの結論には小球の質量の下界，特異集合の次元，
+整三次類の第一極小値の下界のいずれも追加しない．
+
+最初の円周の整指標でとった正の交叉数を $n_i$ とすれば，
+命題\ref{prop:integral-angle}の部分列である $a>0$ により
+\begin{align}
+    &s_i\le t_i e^{-a/t_i},\qquad
+       c_i/n_i\ge t_i^{-1} e^{a/t_i},                            \label{eq:normal-circle-exp}\\
+    &\frac{6D_i^4t_i n_i}{d_i^{1/3}}\to Q>0,\qquad
+     d_i\ge a n_i^3\frac{D_i^{12}}
+                 {\min\{\log(2+c_i/n_i),\log(2+D_i)\}^3}.       \label{eq:normal-circle-integral}
+\end{align}
+定数は列に依存してよい．
+\end{theorem}
+\begin{proof}
+定理\ref{thm:exclude-tilted-circle}により
+定理\ref{thm:three-degree-threshold}の第一の場合である．
+よって \eqref{eq:normal-circle-degree}を得る．
+さらに定理\ref{thm:second-angular-rank}を使えるので，
+第五の長さで二つの独立な極限の周期が存在し，
+Hessian の集中の結論と \eqref{eq:chern-angle-growth}が成立する．
+$Q$ が原始指標での $j$ の絶対値だから
+\eqref{eq:normal-circle-integral}の極限も従う．
+最後に \eqref{eq:normal-circle-exp}から
+$t_i\log(2+c_i/n_i)$ は零から離れ，
+\eqref{eq:normal-circle-degree}より $t_i\log(2+D_i)$ も零から離れる．
+極限の式に使って $a$ を必要なら小さくすれば所要の下界を得る．
+\end{proof}
+
+\begin{corollary}\label{cor:normal-circle-size}
+同じ仮定で
+\[
+ D_i=O\big(d_i^{1/12}(\log(2+d_i))^{1/4}\big),\qquad
+ \frac{d_i}{D_i^{12-\delta}}\to\infty\quad\text{for every }\delta>0.
+\]
+\end{corollary}
+\begin{proof}
+\eqref{eq:normal-circle-degree}の下界で $N_i^*$ を
+$\log(2+D_i)$ に替えれば第二式は直ちに従う．
+特に $d_i\ge D_i$ となるから，対数の中の $D_i$ を $d_i$ に替えて
+十二乗根をとれば第一式を得る．
+\end{proof}

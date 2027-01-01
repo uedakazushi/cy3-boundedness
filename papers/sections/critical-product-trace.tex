@@ -1,0 +1,73 @@
+% !TeX root = ../limit-duality.tex
+\section{重み付きの二乗評価で発散の式を延ばす}\label{sec:critical-product-trace}
+
+\begin{proposition}\label{prop:critical-product-trace}
+補題\ref{lem:weighted-cutoff-cost}の外部入力と
+\eqref{eq:weighted-cutoff-moment}を仮定する．
+$S=u|\nabla v|$ とする．$|K|\le nS$，$G\in L^1$ であり，
+各三つ組の正の Gram 閾値で切断した有界 Sobolev 関数 $\varphi$ に対して
+\[
+                       \int\varphi G\,dm=-\int d\varphi(K)\,dm
+\]
+であれば，$\int G\,dm=0$ となる．
+\end{proposition}
+\begin{proof}
+\proofstep{容量零の集合を見ない測度を作る}
+$Y\setminus U_3$ のうち $S_*>0$ の部分のコンパクト集合 $C_1$ をとる．
+この集合を除く切断を作るため，今回は初めから
+\[
+  P(f)=\inf\left\{\int n\big(|b|+|db|\big)\,dm:
+                b\in\operatorname{Lip}(Y),\ b|_{C_1}\ge f\right\}
+                 \qquad(f\in C(C_1))
+\]
+とおく．これは有限な劣線型汎関数で非正関数を零にする．
+$P(1)>0$ ならば Hahn--Banach と Riesz の定理により
+$C_1$ に台をもつ非零有限正測度 $\lambda$ で
+$\int f\,d\lambda\le P(f)$ が成立するものがある．
+半径 $r$ で一，$2r$ の外で零，勾配の上界 $1/r$ の切断に
+この不等式を使えば \eqref{eq:weighted-cutoff-cost}を得る．
+
+さらに $n\in L^2$ なので，全ての Lipschitz 関数 $b$ について
+\[
+                 \int |b|\,d\lambda
+                    \le\sqrt2\|n\|_2\,\|b\|_{W^{1,2}} .
+\]
+従って $\lambda$ は容量零の集合に質量を与えない．
+実際，容量零のコンパクト集合のある開近傍で一で，
+$W^{1,2}$ ノルムが任意に小さい $[0,1]$ 値の関数をとる．
+小さい正時刻の熱流を作用させるとノルムは増えず，
+コンパクト集合の全点で値が $1/2$ 以上の Lipschitz 関数が得られる．
+これは開近傍の補集合まで正の距離があり，Gaussian 上界を使えるからである．
+コンパクト集合での主張と内側正則性から結論を得る．
+従って補題\ref{lem:weighted-cutoff-cost}に矛盾し，$P(1)=0$ である．
+値を二倍して $[0,1]$ に切断すれば，
+$C_1$ の開近傍で一となる Lipschitz 関数 $c$ で
+$\int n(c+|dc|)\,dm$ がいくらでも小さいものを得る．
+
+\proofstep{枠の外を除く}
+$\delta>0$ を固定し命題\ref{prop:vanishing-product-cutoff}の
+$\rho(S)$ を試験に用いたい．
+$S$ と全ての Gram 成分が精密代表に一致し相対的に連続となる
+コンパクト集合 $C_0$ をとる．除く開集合は準連続性により
+容量がいくらでも小さくてよい．従って，そこで一となる
+$[0,1]$ 値の Sobolev 切断 $c_0$ は
+$\int n(c_0+|dc_0|)\,dm$ がいくらでも小さいものにとれる．
+ここでは $n\in L^2$ を用いる．
+$C_1=C_0\cap\{S_*\ge\delta\}\setminus U_3$ に第一段を適用し，
+$\zeta=(1-c-c_0)_+$ とおく．
+$C_0\cap\{S_*\ge\delta\}$ から $c$ が一の開近傍を除いた
+コンパクト部分で有限個の Gram 閾値による分割を使える．
+$\zeta\rho(S)$ に分割を掛けて試験し，和をとる．
+分割の総和は $\zeta\rho(S)>0$ で一だから，その微分は消える．
+
+$\int n(1-\zeta+|d\zeta|)\,dm$ は任意に小さくとれ，
+$n\ge1$，$S$ は有界，$n|dS|$ は可積分である．
+従って固定した $\delta$ で
+$\int\rho(S) G\,dm=-\int\rho'(S)dS(K)\,dm$ を得る．
+右辺は $\delta\le S\le2\delta$ 上の $Cn|dS|$ の積分以下で，
+$\delta\downarrow0$ で零に近づく．
+$\{S=0\}$ に制限した $G$ が零であることは
+命題\ref{prop:vanishing-product-cutoff}の証明の最後と同じく，
+各枠で $1-\rho(S)$ を掛けた試験を使えばよい．
+以上より主張が従う．
+\end{proof}
