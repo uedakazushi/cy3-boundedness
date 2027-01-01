@@ -1,0 +1,52 @@
+% !TeX root = ../frame-development.tex
+\section{水平微分の極限}\label{sec:horizontal-derivation}
+
+多項式の上で，$\partial_j$ は
+$W_{\ell,t}(f)$ の添字 $I$ の成分を
+$W_{\ell+1,t}(f)$ の添字 $(j,I)$ の成分に替える微分とする．
+和と積には線型性と Leibniz の規則で延ばす．
+$\partial_v=\sum v_j\partial_j$ とする．
+
+\begin{proposition}\label{prop:frame-derivation}
+$\partial_j$ は $\tA$ 上に定まり，互いに可換な微分となる．
+$P\in\tA$ に対し，$R_g p=p g$ として
+\begin{equation}\label{eq:frame-calculus}
+       \int\partial_j P\,d\tm=0,\qquad
+       \partial_{g v}(P\circ R_g)=(\partial_v P)\circ R_g .
+\end{equation}
+さらに $1\le q\le\infty$，$a<\infty$ に対し
+\begin{equation}\label{eq:frame-entire}
+   \sum_{l=0}^\infty \frac{|a|^l}{l!}
+       \max_{j_1,\dots,j_l}
+            \|\partial_{j_1}\cdots\partial_{j_l}P\|_{L^q(\tm)}
+                                               <\infty .
+\end{equation}
+\end{proposition}
+\begin{proof}
+$\cF_i$ 上で $H_{i,j}$ の積分は零である．
+実際，滑らかな関数 $h$ に対し，底の各点で
+$\int h(p)\,p e_j$ を枠の確率で積分したベクトル場を作ると，
+その発散は $H_{i,j}h$ の枠での平均である．
+これは各点で平行な延長を一階までとって計算すれば分かる．
+
+定数項のない多項式 $P$ について，$H_{i,j}P(b_i)$ と
+$(\partial_j P)(b_i)$ の差は局所二乗平均で消える．
+基点からの距離で作った第\ref{sec:tensor-gradient}節の切断を入れ，
+上の発散の積分に \eqref{eq:frame-int} を使う．
+切断を微分した項は $2\|P(b_i)\|_1/R$ 以下だから，
+$i\to\infty$ の後 $R\to\infty$ として積分零を得る．
+もし $P$ が $\cF$ で零なら，$P\partial_jP$ にこれを適用して
+$\int|\partial_j P|^2\,d\tm=0$ を得る．
+連続性により微分は $\tA$ に定まる．
+命題\ref{prop:tensor-sequences}の対称性と \eqref{eq:frame-int} より，
+微分は座標上で可換であり，従って全体でも可換である．
+$R_g$ との関係は，$p g$ での $v$ 方向が $p$ での $g v$ 方向であること，
+または座標での計算で従う．
+
+一つの座標に対する \eqref{eq:frame-entire} は，
+最初の $\ell$ を固定して \eqref{eq:tensor-taylor} の平方根の係数
+$(3(\ell+l)/(2t))^{(\ell+l)/2}$ と $l!$ を比べればよい．
+各 $q$ について Gaussian 減衰も一様に使える．
+積には一因子を $L^q$，他を $L^\infty$ とし，
+Leibniz の規則で各級数の積を使えば従う．
+\end{proof}

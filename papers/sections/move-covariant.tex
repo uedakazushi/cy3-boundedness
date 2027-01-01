@@ -1,0 +1,53 @@
+% !TeX root = ../frame-development.tex
+\section{共変微分と熱流の交換}\label{sec:move-covariant}
+
+$h_i\sim h'_i$ で全ての固定球において差の二乗積分が
+零に近づくことを表す．
+
+\begin{lemma}\label{lem:move-frame}
+$t>0$，$f$ を有界入力とする．$0<a_0<t$ に対し $a_0\le a\le t$ で一様に
+\begin{equation}\label{eq:move-frame}
+  \bP^{k+1}_{t-a}\nabla\bP^k_a f\sim \nabla\bP^k_t f,\qquad
+                         U_k(t)f\sim\nabla\bP^k_t f .
+\end{equation}
+また $\bP^k_t,U_k(t)$ は，大域的に $L^2$ 有界な列の間の
+$\sim$ を保つ．
+\end{lemma}
+\begin{proof}
+最後の主張には \eqref{eq:tensor-avg} を用いる．
+固定球で二乗を積分し，十分大きな球の外の入力の寄与に対し
+\eqref{eq:frame-upper} と大域 $L^2$ 上界を使えばよい．
+
+固定球に台をもつ任意の $|g_i|\le1$ の試験切断をとる．
+$s\in[a,t]$，$v=\bP^k_s f$，$w=\bP^{k+1}_{t-s}g_i$ とし，
+前節の $\eta$ を用いて，$\langle\eta\nabla v,w\rangle_{L^2}$ を
+$s$ で微分する．積の微分を一回部分積分し
+\eqref{eq:frame-commutator} を用いると，絶対値は
+\begin{equation}\label{eq:frame-error}
+ C\int_{B_{2R}}\left\{
+       |\Rm|\,|\nabla v|\,|w|+
+       R^{-1}\left(|\nabla v|\,|\nabla w|+|\nabla^2 v|\,|w|\right)
+                                      \right\}dm_i
+\end{equation}
+以下である．$\eta$ は Lipschitz 近似で扱い，
+試験はまず滑らかなものに限ってよい．
+第一の項の積分は $\|w\|_\infty\le1$ と
+命題\ref{prop:tensor-gradient}により固定した $R$ で一様に零に近づく．
+$\|\nabla w\|_2\le C(t-s)^{-1/2}$ で，
+$\|w\|_2+\|w\|_3\le C$ である．最後の項に前節末の分解を用いれば，
+\eqref{eq:frame-error} の時間積分の上極限は $C'/R$ 以下となる．
+
+$R$ を試験の台の半径の二倍より大きくとる．
+$s=t$ の端では $\eta$ は不要である．$s=a$ の端でも
+$\|\nabla\bP^k_a f\|_2$ が有界で，$B_R$ 外の $w$ の
+$L^2$ ノルムは \eqref{eq:tensor-avg} と \eqref{eq:frame-upper} により
+一様に小さくできる．$i\to\infty$ の後 $R\to\infty$ とすれば，
+双対性で第一式の差が局所 $L^1$ で消える．
+
+第一式の右辺は局所 $L^3$ 有界である．
+左辺も，$\nabla\bP^k_a f$ を大きな球とその外に分けると，
+前者には $L^3$ 縮小性，後者には大域の $L^2$ 上界と
+\eqref{eq:tensor-avg}，\eqref{eq:frame-upper} が使える．
+時刻 $t-a$ が零なら外の寄与はない．従って局所 $L^2$ での収束を得る．
+最後に $a$ を平均する．
+\end{proof}

@@ -1,0 +1,74 @@
+% !TeX root = ../frame-development.tex
+\section{座標の勾配を合わせる}\label{sec:marked-gradients}
+
+\begin{proposition}\label{prop:mark-frame}
+$h_i$ を拡大する球上の滑らかな関数とし，$h_i$ は $Z$ 上の
+連続関数 $h$ に局所一様収束するとする．
+$h\circ q$ は滑らかで，$\nabla h_i$ は各固定球で $L^2$ 有界とする．
+このとき任意のコンパクト台の連続関数 $\chi$ を共通の空間でとり，
+任意の多項式 $P$ に対し，
+\begin{equation}\label{eq:frame-weak-grad}
+ \int(\chi\circ\pi_i)P(b_i)\, H_{i,j}(h_i\circ\pi_i)\,d\tm_i
+   \longrightarrow\int(\chi\circ\pi)P\,\partial_j(h\circ\pi)\,d\tm .
+\end{equation}
+さらに局所的に測度として
+$|\nabla h_i|^2m_i\to |\partial(h\circ\pi)|^2m$ であれば，
+$dh_i$ の成分は $\partial(h\circ\pi)$ に局所二乗強収束する．
+右辺のノルムは $K$ 不変なので $Z$ 上の関数とした．
+$h_i$ が調和であればこの測度収束は自動的に成り立つ．
+\end{proposition}
+\begin{proof}
+初めに $\chi$ の $Z$ での制限が，$q$ で引き戻すと滑らかであるとする．
+定理\ref{thm:recover-frame}を階数零に使い，$\chi\circ\pi$ と
+微分を近似する関数 $\chi_i$ をとる．
+$\chi_i$ は台を含む固定球の一つ外側で距離切断を掛けてよい．
+切断の微分の掛かる部分で $\chi_i$ は二乗平均で消えるからである．
+$\chi_i-\chi|_{M_i}$ の局所二乗平均も消える．これは
+\eqref{eq:frame-int} と多項式による近似から従う．
+従って左辺で $\chi$ を $\chi_i$ に替えてよい．
+水平微分を $\chi_i P(b_i)$ 側に移して極限をとると，
+\[
+                  -\int (h\circ\pi)
+                      \partial_j((\chi\circ\pi)P)\,d\tm
+\]
+となる．これは $S_v$ の不変性により右辺に等しい．
+一般の $\chi$ は，$q$ による引き戻しに台の小さい動径核を
+畳み込んで一様近似する．この近似は $Z$ 上の関数として行い，
+共通の空間に台を少し広げて連続に延長する．
+$Z$ 上での誤差の上界は，固定球での近似列の上極限も抑える．
+よって \eqref{eq:frame-weak-grad} が従う．
+二乗の測度の収束があれば，多項式による近似と差の二乗の展開から
+強収束を得る．
+
+最後に $h_i$ が調和とする．
+上の $\chi_i$ に対し，調和性により
+\[
+         \int\chi_i|\nabla h_i|^2\,dm_i
+                  =-\int h_i\langle d\chi_i,dh_i\rangle\,dm_i .
+\]
+この左辺で $\chi_i$ を $\chi$ に替えるには，
+$h_i$ の局所一様上界から得る調和関数の局所勾配上界を使う．
+この上界は下に示す．
+右辺は弱い比較と強い比較によって極限に移る．
+同様に $\int\langle d\varphi_i,dh_i\rangle\,dm_i=0$ を
+$\varphi=(\chi h)\circ\pi$ を近似する切断に使えば，
+$-\int (h\circ\pi)\langle\partial(\chi\circ\pi),\partial(h\circ\pi)\rangle\,d\tm
+=\int(\chi\circ\pi)|\partial(h\circ\pi)|^2\,d\tm$ である．
+一様近似で全ての $\chi$ に結論を得る．
+\end{proof}
+
+\subsection{調和関数の局所勾配上界}
+半径二の球上の調和関数 $w$ で $|w|\le1$ とする．
+$r$ を中心からの距離，$\eta=(4-r^2)^2$ とすると，
+$|d\eta|^2\le C\eta$，$\Delta\eta\ge-C_n$ である．
+$\Delta|\nabla w|^2=2|\nabla^2 w|^2$ を使うと，
+$\Delta(\eta|\nabla w|^2+A w^2)\ge (2A-C_n')|\nabla w|^2$
+となる．従って大きい定数 $A$ をとると，最大値原理で
+単位球上の勾配が有界である．
+切断点で最大をとるときは，中心を最短線に沿い微小量だけ進めて
+距離にその量を加えた上側の支持関数を使い，
+同じ点で最大をとる下側の滑らかな試験に替えればよい．
+
+特に系\ref{cor:frame-lines}の直線の高さに収束する調和関数の勾配は，
+定理\ref{thm:recover-frame}によるその直線の定ベクトルの近似と
+局所二乗平均で一致する．ここでベクトルと一形式は計量で同一視した．

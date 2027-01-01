@@ -1,0 +1,69 @@
+% !TeX root = ../frame-development.tex
+\section{序論}\label{sec:frame-setting}
+
+$(M_i,g_i,o_i)$ を $n$ 次元の閉連結 Ricci 平坦多様体の列とし，
+$m_i=dV_{g_i}/\operatorname{Vol}_{g_i}(B_1(o_i))$ とする．
+$(M_i,d_i,m_i,o_i)$ は $(Z,d,m,o)$ に
+指点付き測度 Gromov--Hausdorff 収束するとする．
+以下，局所とは基点を中心とする任意の固定半径の球上での意味とする．
+体積比較により，各固定球の質量は上下に有界で，
+極限は固有距離空間，$m$ の台は全体である．
+$K\le O(n)$ を閉部分群とし，各 $M_i$ 上で正規直交枠の束が
+平行な $K$ 束 $\cF_i$ に簡約されているとする．
+$K=O(n)$ は常に使える．
+
+\begin{theorem}\label{thm:frame-development}
+全ての $R>0$ に対して
+\begin{equation}\label{eq:small-curvature-frame}
+                  \int_{B_R(o_i)}|\Rm_i|^{3/2}\,dm_i\longrightarrow0
+\end{equation}
+とする．$G=\R^n\rtimes K$ の閉部分群 $\Gamma$，等距離同型
+\[
+               Z=\Gamma\backslash\R^n,\qquad
+               q:\R^n\longrightarrow Z,\quad q(0)=o
+\]
+が存在する．各 $(a,g)\in G$ の作用は $x\mapsto a+gx$ である．
+$\Gamma\backslash G$ 上に右 $G$ 不変な Radon 測度があり，
+$[v,g]\mapsto q(v)$ による像が $m$ である．
+極限の関数の熱流は，$x\in\R^n$，$t>0$ に対して
+\begin{equation}\label{eq:quotient-heat}
+   (\sH_t f)(q(x))=\int_{\R^n}f(q(x+v))\gamma_t(v)\,dv,\qquad
+   \gamma_t(v)=(4\pi t)^{-n/2}e^{-|v|^2/(4t)}
+\end{equation}
+で与えられる．
+\end{theorem}
+
+$\Gamma$ の離散性も，回転部分の有限性も主張していない．
+特に，この意味の商は一般に平坦な軌道体とは限らない．
+$G$ の閉部分群は $\R^n$ に固有に作用し，軌道は閉じている．
+上の測度は $\Gamma$ が非コンパクトな場合にも意味をもつ．
+
+\subsection{既存の結果との関係}
+Xingying Li \cite[命題10.3]{XLi} は，拡大する球上で
+長さと発散が一様有界な $n$ 本の滑らかなベクトル場が存在し，
+その Gram 行列が単位行列に，微分が零に局所二乗平均で
+収束するとき，平行移動による商と Haar 測度を得ている．
+そこでは \eqref{eq:small-curvature-frame} は要らない．
+別稿 \cite[定理1.1]{Signed} では，微分の四乗積分と
+曲率の二乗積分に小ささを課して，共通の符号をもつ枠を扱った．
+その動機は，原始偏極の次数が発散する Calabi--Yau 三次元多様体で
+二次元の極限の境界の反射を調べることにあった．
+同稿定理128.1の追加仮定の下では，残る極限は閉区間である．
+区間の方向 $e$ が分かっても，$e,Je$ の直交補空間には
+$SU(2)$ の自由度が残り，共通の符号の仮定を直ちには使えない．
+
+本稿では，近似列で平行に近い枠を探す段階を省き，枠全体を
+試験関数の変数に加える．直接には枠の束上の体積比較がないので，
+熱流で作ったテンソルを枠で評価し，全ての積の
+$K$ 平均を底で極限に移す．その結果，各点で一つの $K$ 軌道が得られる．
+別稿 \cite[第3--9節]{Signed} の時間平均と Taylor 級数を使うが，
+一回の微分のたびにテンソルの階数を増やす．
+曲率との積の処理には \cite[定理70.1]{Dual} の
+Hessian の方向の評価を一般のテンソルの勾配に移す．
+指数 $3/2$ はこの積を一乗で制御できる指数である．
+Calabi--Yau 三次元多様体の Betti 数の有界性だけから
+原始偏極の次数の有界性を得る問題は未解決である．
+
+第\ref{sec:tensor-inputs}--\ref{sec:marked-gradients}節では，
+得られた商で回転により保たれるテンソルを近似列で実現し，
+直線の方向を調和関数の勾配と照合する．

@@ -1,0 +1,90 @@
+% !TeX root = ../frame-development.tex
+\section{局所平行テンソルの近似}\label{sec:recover-tensors}
+
+$\cF_i$ 上の成分関数 $h_i$ が $\cF$ 上の連続関数 $h$ に
+局所二乗強収束するとは，各固定球で $h$ を座標の多項式 $P$ で
+一様に任意の精度で近似でき，同時に
+$\|h_i-P(b_i)\|_{L^2(\tm_i)}$ のその球での上極限を任意に小さくできる
+こととする．多項式の選択の自由は \eqref{eq:frame-int} により，
+球を少し広げて切断を使うことで扱える．
+同じ定義をテンソルの各成分について使う．
+各階数のテンソルの成分は常に枠を使って読む．
+
+\begin{theorem}\label{thm:recover-frame}
+第\ref{sec:tensor-inputs}節の入力を用いる．
+$\cF$ 上でコンパクトな台をもつ滑らかな同変関数 $F$ に対し，
+$M_i$ 上に一様有界な滑らかなテンソル $u_i$ があり，
+\begin{equation}\label{eq:recovered}
+ \begin{aligned}
+       u_i&\longrightarrow F, & \nabla u_i&\longrightarrow\partial F,\\
+       L_k u_i&\longrightarrow -\tr_{12}\partial^2 F, &
+       \nabla L_k u_i&\longrightarrow -\partial(\tr_{12}\partial^2 F)
+ \end{aligned}
+\end{equation}
+と局所二乗強収束する．
+特に $\Gamma$ の線型部分が固定する定テンソル $A$ に対し，
+全ての固定球でその成分に収束する一様有界な $u_i$ をとれ，
+\begin{equation}\label{eq:local-constant}
+              \|\nabla u_i\|_{L^3(B_R)}\longrightarrow0 .
+\end{equation}
+さらに $\int_{B_R}|\Rm_i|^2\,dm_i\to0$ が全ての固定球で成り立てば
+\begin{equation}\label{eq:local-constant-four}
+               \|\nabla u_i\|_{L^4(B_R)}
+                 +\|\nabla^2 u_i\|_{L^2(B_R)}\longrightarrow0 .
+\end{equation}
+\end{theorem}
+\begin{proof}
+\proofstep{微分を含む近似}
+まず前節で追加した入力について，正の有理数 $t$ を固定し
+$u_i=\bP^k_t f_i$ とする．\eqref{eq:recovered} で $F$ を $\cG_t F$
+に替えた主張が成り立つ．初めの三つは
+命題\ref{prop:tensor-sequences}と命題\ref{prop:input-heat}による．
+最後は $\tr_{12}W_{2,t}+L_k u_i\sim0$ の微分をとればよい．
+実際，両項の粗い Laplacian は大域 $L^2$ 有界である．
+前者には平行な縮約と \eqref{eq:tensor-energy}，
+後者には固定した正の熱時間におけるスペクトル分解を使う．
+従って切断と部分積分で差に対応する勾配も消える．
+
+一般の $F$ は前節で追加した入力の極限関数によって一様近似できる．
+実際，台を含む球を固定して一つ広い閉球の上で，
+第\ref{sec:compact-orbits}節の稠密性と係数の有理近似を使い，
+$K$ 平均と切断を行う．最近点射影の半径は
+$\|F\|_\infty$ より大きな共通の整数にできる．
+従って近似列での上限も共通にとれる．
+$t$ を固定すれば，$\cG_t$ の後の三階までの微分の差は
+Gaussian 核の微分の $L^1$ ノルムを使って一様に小さくできる．
+さらに $\cG_t F$ 自身は三階微分まで一様に $F$ に収束する．
+これは各階の微分が $C_0(\cF)$ に属し，平行移動の作用が
+強連続であることによる．正の有理数 $t$ を零に近づけ，
+その各々で入力の近似精度を決めてから，固定球を広げる対角列で
+\eqref{eq:recovered} を得る．
+
+\proofstep{定テンソル}
+$A$ は有界な同変関数を与える．指定した固定球の少し外まで
+$A$ に等しい滑らかな同変関数を作るには，
+底の距離切断を $q$ で引き戻し，$\R^n$ 上で
+小さい台の動径的な滑らかな核と畳み込んで $A$ に掛ければよい．
+$A$ のノルムで決まる上限を保ちつつ再び対角列をとる．
+各固定球で $\nabla u_i,L_k u_i,\nabla L_k u_i$ は
+全て二乗平均で零に近づく．
+
+命題\ref{prop:tensor-gradient}の証明を切断の台を固定して繰り返す．
+$A$ と積分の記号が重なるので，同命題の積分を $A_i,P_i,E_i$ と書く．
+\eqref{eq:tensor-p} において定数項の由来となった
+$\|\nabla L_k u_i\|_2\|T\|_2$，$\int |d\eta|^2|T|^2$，
+$\|L_k u_i\|_2\|T\|_2$ は切断の台で消える．
+$A_i$ は有界，$E_i\to0$ だから $P_i\to0$ である．
+$A_i$ の部分積分でも切断の微分と $|L_k u_i|$ の項が消え，
+従って $A_i\to0$ である．これが \eqref{eq:local-constant} を与える．
+
+\proofstep{二乗の曲率}
+$X_i=\|\eta\nabla^2 u_i\|_2$，$Y_i=\|\eta|\nabla u_i|^2\|_2$
+とする．$\int\eta^2|\nabla u_i|^4$ で一つの微分を移せば
+$Y_i\le C(X_i+o(1))$ となる．また
+\eqref{eq:frame-commutator} を $\eta^2 T$ で試験すると
+\[
+          X_i^2\le o(1)+o(1)X_i+
+                         C\|\Rm_i\|_{L^2(\supp\eta)}Y_i .
+\]
+よって両方とも消える．
+\end{proof}

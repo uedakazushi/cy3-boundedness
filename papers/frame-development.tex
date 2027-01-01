@@ -1,0 +1,90 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hmargin=23mm,vmargin=23mm]{geometry}
+\usepackage[unicode,pdfusetitle,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\theoremstyle{definition}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\renewcommand{\proofname}{証明}
+\newcommand{\proofstep}[1]{\par\addvspace{.35\baselineskip}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\HC}{\check H_c}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\DeclareMathOperator{\RCD}{RCD}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\AVR}{AVR}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Lip}{Lip}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\clubpenalty=6000
+\widowpenalty=6000
+\newcommand{\Rm}{\operatorname{Rm}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\av}{\operatorname{Av}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\sH}{\mathsf H}
+\newcommand{\bP}{\mathsf P}
+\newcommand{\tZ}{\widetilde Z}
+\newcommand{\tm}{\widetilde m}
+\newcommand{\tA}{\mathcal A}
+\DeclareMathOperator{\osc}{osc}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\qF}{\mathfrak p}
+\newcommand{\Id}{\mathrm{Id}}
+\title{曲率の積分が小さい Ricci 平坦多様体の\\枠の上での熱流とユークリッド運動群}
+\author{}
+\date{2027年1月1日\quad v1.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+閉 Ricci 平坦多様体の列で，各固定球における
+曲率の $3/2$ 乗平均が零に近づくとき，測度付き極限を
+ユークリッド運動群の閉部分群による商として表す．
+ホロノミー群を含む固定したコンパクト群があれば，商を与える
+等長変換の線型部分をその群の中にとれる．
+近似列での枠の存在も，球の体積の一様な下界も仮定しない．
+全ての階数のテンソルの接続の熱流に対して，平均した微分を
+反復する．これを枠で評価した同時分布の台を使って極限の空間を作り，
+その上の微分を積分して平行移動の作用を得る．
+さらに，極限の商で一定なテンソルを，近似列上で微分の三乗平均が
+消えるテンソルに戻し，直線の座標の勾配と比較する．
+\end{abstract}
+
+\input{sections/frame-setting}
+\input{sections/tensor-heat}
+\input{sections/tensor-gradient}
+\input{sections/move-covariant}
+\input{sections/tensor-sequences}
+\input{sections/compact-orbits}
+\input{sections/horizontal-derivation}
+\input{sections/horizontal-action}
+\input{sections/frame-quotient}
+\input{sections/tensor-inputs}
+\input{sections/recover-tensors}
+\input{sections/marked-gradients}
+
+\begin{thebibliography}{99}
+\bibitem{XLi} X. Li,
+\emph{The Morrison--Kawamata cone conjecture in dimension three},
+\href{https://hexagonmath.org/2612.03531v2}{Hexagon:2612.03531v2}.
+\bibitem{Dual} \emph{非崩壊 RCD 空間の双対性と Calabi--Yau 三次元多様体の崩壊極限}，
+\href{https://github.com/uedakazushi/cy3-boundedness/blob/main/papers/limit-duality.tex}
+{\texttt{limit-duality.tex}}，v3.2．
+\bibitem{Signed} \emph{符号の不定性をもつ平行枠と熱流による平坦な商への展開}，
+\href{https://github.com/uedakazushi/cy3-boundedness/blob/main/papers/signed-development.tex}
+{\texttt{signed-development.tex}}，v2.3．
+\end{thebibliography}
+\end{document}

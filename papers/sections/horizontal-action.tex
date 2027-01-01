@@ -1,0 +1,70 @@
+% !TeX root = ../frame-development.tex
+\section{平行移動と熱流}\label{sec:horizontal-action}
+
+\begin{theorem}\label{thm:horizontal-action}
+$\cF$ 上に $\tm$ を保つ連続な $\R^n$ の作用 $S_v$ が存在し，
+\begin{equation}\label{eq:frame-action}
+       S_v(p g)=(S_{gv}p)g,\qquad
+       P(S_v p)=\sum_{l=0}^\infty\frac{\partial_v^l P(p)}{l!}
+                            \quad(P\in\tA)
+\end{equation}
+である．また任意の $p\in\cF$，$t>0$ について
+\begin{equation}\label{eq:frame-projected}
+       p_t(\pi p,\cdot)\,m=(v\mapsto\pi S_v p)_*(\gamma_t(v)\,dv).
+\end{equation}
+\end{theorem}
+\begin{proof}
+\proofstep{微分の積分}
+\eqref{eq:frame-action} 右辺の作用素を $T_v$ とする．
+\eqref{eq:frame-entire} により有界な $v$ の範囲で $C_0$ と
+各 $L^q$ で一様に絶対収束し，積を保ち，\eqref{eq:frame-calculus}
+より積分を保つ．従って各正整数 $a$ に対し
+$\|T_v P\|_{2a}=\|P\|_{2a}$ である．
+$a\to\infty$ とすれば $\tm$ の台と連続性から一様ノルムも等しい．
+よって $T_v$ は $C_0(\cF)$ 上の等長な代数準同型に延びる．
+$T_uT_v P$ を内側の有限和で近似してから，
+\eqref{eq:frame-entire} と微分の可換性により和をまとめると
+$T_uT_v=T_{u+v}$ を得る．稠密性から強連続でもある．
+
+$C_0$ の零でない実指標は点での評価であるから，
+$T_v P=P\circ S_v$ となる連続な作用を得る．
+実際，指標には必要に応じて一点コンパクト化で単位元を加えると，
+その核の関数が共通零点をもつ．なければ有限個の二乗和が可逆となる．
+作用の連続性は強連続性と $C_0$ による位相の決定から分かる．
+$K$ との関係は \eqref{eq:frame-calculus} より従う．
+$P\in\tA$ に対し，二つの有限測度 $P^2\,\tm$ と $P^2\,(S_v)_*\tm$ は
+$\tA$ の全ての元との積分が一致し，従って一致する．
+各点で零でない $P$ があるので $\tm$ は不変である．
+このため $T_v$ は $L^2$ 上でも強連続な等長作用となる．
+
+\proofstep{関数の熱流}
+$\cG_t=\int\gamma_t(v) T_v\,dv$ とおく．
+これは $C_0$ と $L^2$ の縮小半群である．
+初めに選んだスカラー入力の一つを $f$ とし，
+正の有理数 $a$ に対し $u_a=(\sH_a f)\circ\pi$ とする．
+$u_a$ は $W_{0,a}(f)$ に対応する座標である．
+正の有理数 $b$ に対し
+\begin{equation}\label{eq:frame-step}
+             \|u_{a+b}-\cG_bu_a\|_2\le C b^2 a^{-2}
+\end{equation}
+が成り立つ．実際，近似列でスペクトル分解を使うと
+\[
+      \|\sH_{a+b} f_i-\sH_a f_i+bL_0\sH_a f_i\|_2
+                               \le C b^2 a^{-2}\|f_i\|_2 .
+\]
+固定球で \eqref{eq:trace-frame} を使い，切断を掛けて
+\eqref{eq:frame-int} で極限に移してから球を広げると，
+$\|u_{a+b}-u_a-b\sum_j\partial_j^2 u_a\|_2\le C b^2 a^{-2}$ を得る．
+一方，$T_v u_a$ の三次までの Taylor 展開の剰余は
+$L^2$ で $C |v|^4 a^{-2}$ 以下である．
+これは \eqref{eq:tensor-taylor} を $\ell=4$ で積分し，
+\eqref{eq:frame-int}，$T_v$ の等長性を使えばよい．
+一次と三次の項の平均は零で，二次の項の平均は
+$b\sum_j\partial_j^2 u_a$ である．従って \eqref{eq:frame-step} が従う．
+
+正の有理数 $t$ を固定し $b=t/N$ とし，$N$ 段の誤差を足すと
+$\|u_{a+t}-\cG_tu_a\|_2\le C a^{-2}t^2/N$ となる．
+従って両者は各点で一致する．$a\downarrow0$ として
+一様収束を使い，入力の稠密性と時間の連続性を使えば
+\eqref{eq:frame-projected} を得る．
+\end{proof}

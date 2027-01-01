@@ -1,0 +1,92 @@
+% !TeX root = ../frame-development.tex
+\section{勾配の三乗積分}\label{sec:tensor-gradient}
+
+\begin{proposition}\label{prop:tensor-gradient}
+\eqref{eq:tensor-energy}を満たす滑らかな $E_k$ の切断 $u_i$ について，
+\eqref{eq:small-curvature-frame} の下で
+\begin{equation}\label{eq:frame-critical}
+ \sup_{R\ge1}\limsup_{i\to\infty}
+ \int_{B_R(o_i)}\left\{
+   |\nabla u_i|^3+
+   \min\left(|\nabla^2u_i|^2,|\nabla^2u_i|^{3/2}\right)
+      \right\}dm_i\le C'' .
+\end{equation}
+定数は $n,k$ と \eqref{eq:tensor-energy} の上界による．
+\end{proposition}
+\begin{proof}
+$T=\nabla u$，$H=(1+|T|^2)^{1/2}$，
+$W^2=|\nabla T|^2-|dH|^2$ とする．
+交換公式と Ricci 平坦性から
+\begin{equation}\label{eq:frame-commutator}
+           |L_{k+1}T-\nabla L_k u|\le C_k|\Rm|\,|T|.
+\end{equation}
+実際，二回の微分の交換で現れる曲率の微分は
+$E_k$ の接続の曲率の発散であり，縮約した第二 Bianchi 恒等式で消える．
+
+\proofstep{方向の評価}
+$T^*M\otimes T^*M\otimes E_k$ から，最初の二添字の
+反対称化と縮約を組にした写像を $\cD$ とする．
+一形式 $b$，$E_k$ に値をとる一形式 $A$ に対し
+\[
+         |\cD(b\otimes A)|^2
+           =|b\wedge A|^2+|A(b^\sharp)|^2=|b|^2|A|^2 .
+\]
+$\cD(\nabla T)$ は曲率を $u$ に作用させたものと $-L_k u$ の組である．
+$|\nabla T-dH\otimes T/H|\le W$ を用いると，$|T|\ge1$ の部分で
+$|dH|\le C(W+|\Rm|+|L_k u|)$ となる．
+$|T|\le1$ なら $|\nabla T|\le\sqrt2 W$ なので，全体で
+\begin{equation}\label{eq:tensor-direction}
+              |\nabla T|\le C(W+|\Rm|+|L_k u|)
+\end{equation}
+を得る．
+
+\proofstep{重みを付けた部分積分}
+$R\ge1$ とし，$\eta$ を $B_R$ で一，$B_{2R}$ の外で零，
+$0\le\eta\le1$，$|d\eta|\le 2/R$ の切断とする．
+\[
+      A=\int\eta^2 H|T|^2,\qquad P=\int\eta^2 W^2/H,\qquad
+           E=\int_{B_{2R}}(|\Rm|^{3/2}+|\Rm|).
+\]
+各 $R$ を固定すれば $E\to0$ である．
+$\langle\nabla T,\nabla(T/H)\rangle=W^2/H$ より，
+\eqref{eq:frame-commutator} を $\eta^2T/H$ で試験すると
+\[
+ P\le C+C E^{2/3} A^{1/3}
+                +2\int\eta |d\eta|\,|\nabla T|\,|T|/H .
+\]
+第一項に $\|\nabla L_k u\|_2\|T\|_2$，
+第二項に $|T|^2/H\le|T|$ を使った．
+最後の積分には \eqref{eq:tensor-direction} を使う．
+$W$ の寄与は $P/2+C\int|d\eta|^2|T|^2/H$ 以下，
+$|\Rm|$ の寄与は $CE$ 以下，$|L_k u|$ の寄与は有界である．
+従って
+\begin{equation}\label{eq:tensor-p}
+                      P\le C(1+E+E^{2/3}A^{1/3}).
+\end{equation}
+
+次に $A$ の一つの $T=\nabla u$ を部分積分して
+\[
+ A\le C\int\eta^2 |u| H|\nabla T|
+            + C\int\eta |d\eta|\,|u| H|T|.
+\]
+第二項は $\|u\|_2,\|u\|_\infty,\|T\|_2$ を使って有界である．
+第一項に \eqref{eq:tensor-direction} を代入する．
+$W$ の項は $\int\eta^2 |u|^2 H^3\le C(1+A)$ より
+$C\sqrt{P(1+A)}$ 以下である．$|L_k u|$ には
+$\|u H\|_2\le C$ を，$|\Rm|$ には Hölder の不等式を使い
+\[
+           A\le C\left(1+\sqrt{P(1+A)}+ E^{2/3}(1+A)^{1/3}\right)
+\]
+を得る．\eqref{eq:tensor-p} と合わせると $A+P\le C'(1+E)$ である．
+
+\proofstep{二階微分}
+$|T|\le1$ では $|\nabla T|^2\le 2W^2$ を使う．
+$|T|>1$ の部分の質量は有界で，ここでは \eqref{eq:tensor-direction}
+と $\int_{\{|T|>1\}}\eta^2 W^{3/2}\le C P^{3/4}A^{1/4}$ を使える．
+これで \eqref{eq:frame-critical} を得た．
+\end{proof}
+
+定数項を大きな球の体積倍しないことが，次節の切断の誤差に必要である．
+とくに二階微分については，局所 $L^{3/2}$ 上界に加え，
+$L^2$ 有界な部分と $L^{3/2}$ 有界な部分の和を，
+球に依存しない上極限の上界でとれる．

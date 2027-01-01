@@ -1,0 +1,62 @@
+% !TeX root = ../frame-development.tex
+\section{階数を増やす反復}\label{sec:tensor-sequences}
+
+有界入力 $f$ の台が一つの固定球に含まれるとする．
+$\ell\ge1$，$t>0$ に対し
+\[
+ W_{\ell,t}(f)=U_{k+\ell-1}(t/\ell)\cdots U_k(t/\ell)f,\qquad
+ W_{0,t}(f)=\bP^k_t f
+\]
+とする．文脈によって $f,t$ を省く．
+\begin{proposition}\label{prop:tensor-sequences}
+\begin{enumerate}
+\item $\ell$ 個の $U$ と任意個の $\bP$ を，添字の合う順に
+正の時間の和が $t$ になるように掛けた出力は，$W_{\ell,t}$ に
+$\sim$ である．
+\item $\nabla W_{\ell,t}\sim W_{\ell+1,t}$ が成り立ち，
+$W_{\ell,t}$ は左の $\ell$ 個の添字に関し $\sim$ の意味で対称である．
+最初の二添字を縮約すると
+\begin{equation}\label{eq:trace-frame}
+                  \tr_{12} W_{2,t}\sim -L_k\bP^k_t f .
+\end{equation}
+\item $\ell\ge1$ に対し
+\begin{equation}\label{eq:tensor-taylor}
+            |W_{\ell,t}|^2\le (3\ell/(2t))^\ell\,\sH_t|f|^2 .
+\end{equation}
+固定した $t$ で右辺の熱流は，基点からの距離について
+一様な Gaussian 減衰をもつ．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+補題\ref{lem:move-frame}により，任意の有界入力に対して
+\[
+          \bP^{j+1}_a U_j(b)\sim U_j(a+b)\sim U_j(b)\bP^j_a
+                           \qquad(a,b>0)
+\]
+である．$\nabla\bP^j_b$ との比較には大域 $L^2$ 上界を使う．
+各 $U$ に小さい共通の時間を残し，他の熱時間を左端に移せる．
+従って第一項が従う．二つの表示の差を $h$ とすれば，
+$h\sim0$ と \eqref{eq:tensor-energy} の $L_k$ に対応する粗い
+Laplacian の上界により，切断を入れた部分積分で $\nabla h\sim0$
+である．左端に正の熱時間をとった表示に
+\eqref{eq:move-frame} を用いると微分の主張を得る．
+
+最初の二添字の交換と縮約には一回の弱い比較を使う．
+$W_{\ell+2}$ は $\nabla^2 W_\ell$ と，
+固定球に台をもち上限と一階微分の $L^2$ ノルムが有界な
+任意の切断との積分の差が消えるという意味で一致する．
+実際，$\nabla W_{\ell+1}\sim W_{\ell+2}$ を使ってから，
+一つの微分を試験に移す．
+$\nabla^2 W_\ell$ の初めの二つの添字の反対称部分は
+$C_{k,\ell}|\Rm|\,|W_\ell|$ 以下で局所一乗平均が消える．
+従って $W_{\ell+2}$ の反対称部分自身に切断を掛けて試験すると，
+その局所二乗平均も消える．後ろの添字の置換は，左から $U$ を掛ける
+操作と可換である．これは平行な置換が接続の熱流と可換なことによる．
+従って全ての隣接交換ができる．
+$\ell=0$ での縮約には同じ試験を使う．
+$L_k\bP^k_t f$ は \eqref{eq:tensor-energy} に加えて，
+$\bP^k_{t/2}L_k\bP^k_{t/2} f$ と書き \eqref{eq:tensor-avg} を用いると
+局所一様有界でもある．よって差を切って試験できる．
+最後の項は \eqref{eq:tensor-avg} の反復と
+\eqref{eq:frame-upper} による．
+\end{proof}

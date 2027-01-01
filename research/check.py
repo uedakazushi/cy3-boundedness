@@ -1,4 +1,4 @@
-"""Check auxiliary identities for the main, Hodge locus, short class, boundary, limit duality, mirror lattice and signed development manuscripts. Python 3.10+ and SymPy."""
+"""Check auxiliary identities for the main, Hodge locus, short class, boundary, limit duality, mirror lattice, signed development and frame development manuscripts. Python 3.10+ and SymPy."""
 from fractions import Fraction as F
 from itertools import combinations, product
 from math import ceil, comb, gcd, isqrt
@@ -2153,5 +2153,29 @@ def common_level79():
         assert T.det()==1
         assert T*Matrix([1,0])==Matrix([1,0])
 common_level79()
+
+def frame_derivative80():
+    # Rank-one symbol in the local tensor estimate, one target component.
+    for n in (2,3,4,6):
+        b=symbols("b80_0:"+str(n))
+        a=symbols("a80_0:"+str(n))
+        wedge=sum((b[j]*a[k]-b[k]*a[j])**2 for j,k in combinations(range(n),2))
+        contraction=sum(b[j]*a[j] for j in range(n))
+        assert expand(wedge+contraction**2-sum(t*t for t in a)*sum(t*t for t in b))==0
+    # P <= C(1+E+E^(2/3) A^(1/3)); the powers after dividing by A.
+    assert R(2,3)+R(1,3)==1
+    assert (1+R(1,3))/2-1==-R(1,3)
+    assert R(3,4)*2==R(3,2) and -R(3,4)+R(1,4)*3==0
+    from sympy import Matrix, eye
+    g=Matrix([[0,-1,0],[1,0,0],[0,0,1]])
+    h=Matrix([[1,0,0],[0,0,-1],[0,1,0]])
+    assert g*h!=h*g
+    x,y,z=[Matrix(symbols(name+"_0:3")) for name in ("x80","y80","z80")]
+    for k in [g,h,g*h,h*g]:
+        assert k.T*k==eye(3)
+        assert x+k*y-x==k*y
+        assert (x-k*y)+k*y==x
+        assert ((x+k*y)+k*g*z)-(x+k*(y+g*z))==Matrix.zeros(3,1)
+frame_derivative80()
 
 print("Auxiliary equalities and finite checks passed.")

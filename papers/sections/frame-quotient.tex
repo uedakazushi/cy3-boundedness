@@ -1,0 +1,65 @@
+% !TeX root = ../frame-development.tex
+\section{距離と商の同定}\label{sec:frame-quotient}
+
+\begin{lemma}\label{lem:frame-distance}
+$p\in\cF$ と $y\in Z$ に対して
+\[
+           d(\pi p,y)=\min\{|v|:\pi S_v p=y\}.
+\]
+\end{lemma}
+\begin{proof}
+$U=B_\rho(y)$ とする．\eqref{eq:frame-projected} の両辺の
+$U$ 上の質量の対数を $4t$ 倍し，$t\downarrow0$ とする．
+左辺は \eqref{eq:frame-short-time} と $m$ の台から
+$-d(\pi p,U)^2$ に収束する．
+右辺は $-\inf\{|v|^2:\pi S_v p\in U\}$ に収束する．
+実際，開集合上の Gaussian 積分で，下界には下限に近い点の小球，
+上界には原点を中心とする球の外の積分を使えばよい．
+$\rho\downarrow0$ とし，有界な $v$ の収束部分列をとると結論を得る．
+\end{proof}
+
+\begin{proof}[定理\ref{thm:frame-development}の証明]
+$\cF$ 上の右作用を $p\cdot(v,g)=(S_v p)g$ とする．
+\eqref{eq:frame-action} により
+$(v,g)(w,h)=(v+gw,gh)$ に対応する．
+$p_0\in\pi^{-1}(o)$ を固定する．
+補題\ref{lem:frame-distance}と $K$ 軌道の性質から，
+$\cF$ は $p_0$ の一つの $G$ 軌道である．
+$\Gamma$ を $p_0$ の固定部分群とすると，これは閉じており
+\[
+             \Gamma\backslash G\longrightarrow\cF,\qquad
+                        [v,g]\longmapsto(S_v p_0)g
+\]
+は連続な全単射である．
+さらに $\pi$ での像が有界なら $v$ を有界な範囲にとれるので，
+逆も連続である．従って $\tm$ が必要な不変測度を与える．
+
+$q(x)=\pi S_xp_0$ とおく．
+$q(x)=q(y)$ となるのはある $g\in K$ に対し
+$(S_xp_0)g=S_y p_0$ となるときであり，
+これは $(x-gy,g)\in\Gamma$ を意味し，逆も成り立つ．
+従って $q$ のファイバーは $\Gamma$ 軌道である．
+補題\ref{lem:frame-distance}を $S_xp_0$ で使うと商の距離が得られ，
+\eqref{eq:frame-projected} を同じ点で使うと
+\eqref{eq:quotient-heat} を得る．
+\end{proof}
+
+\begin{corollary}\label{cor:frame-lines}
+$Z=\R^j\times Y$ と等距離に分解するとする．このとき $q$ の
+$\R^j$ 成分は，原点の選択を除いて，直交射影である．
+$\Gamma$ の線型部分はこの $j$ 次元部分空間を各点で固定し，
+平行移動成分はその直交補空間に属する．
+特に $n=6$，$K=SU(3)$，$j\ge1$ の場合，一つの単位方向 $e$ をとると
+線型部分は $e,Je$ を固定し，残りの実四次元に $SU(2)$ の
+標準表現で作用する．
+\end{corollary}
+\begin{proof}
+任意の単位の一次元成分を $h$ とし，$h(0)=0$ とする．
+これは $1$-Lipschitz で，補題\ref{lem:frame-distance}により
+どの $R>0$ に対しても長さ $R$ の点で値 $R,-R$ をとる．
+両点の距離は $2R$ 以上なので，対蹠点である．
+$R\to\infty$ とし，正の点の方向の極限を $u$ とすると，
+両方の点からの Lipschitz 不等式で $h(x)=\langle u,x\rangle$ となる．
+任意の単位線型結合について同じことがいえるので，
+線型写像の随伴は等長である．残りは $q$ の不変性による．
+\end{proof}

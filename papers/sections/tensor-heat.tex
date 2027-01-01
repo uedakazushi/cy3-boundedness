@@ -1,0 +1,53 @@
+% !TeX root = ../frame-development.tex
+\section{テンソルの熱流と平均微分}\label{sec:tensor-heat}
+
+関数の熱流を $\sH_t$ と書き，核を $m_i$ についてとる．
+以下 \cite[補題2.1と第2節末]{Signed} のスカラーの結果を用いる．
+同節の証明は Ricci 非負と体積の規格化だけを使う．
+すなわち，部分列で核は正の時刻で局所一様に連続な正の核
+$p_t(x,y)$ に収束し，対称な確率半群を定める．
+この極限も $\sH_t$ と書く．$C_0(Z)$ の各元で時刻零における
+一様収束があり，有界な点の範囲で一様に
+\begin{equation}\label{eq:frame-short-time}
+                4t\log p_t(x,y)\longrightarrow -d(x,y)^2
+                          \qquad(t\downarrow0)
+\end{equation}
+である．$x$ が有界で $0<t\le T$ なら，近似列で
+\begin{equation}\label{eq:frame-upper}
+  p_{i,t}(x,y)\le C_T t^{-n/2}(1+d_i(x,y))^n
+                         \exp(-c_T d_i(x,y)^2/t).
+\end{equation}
+定数は $x$ の範囲にも依存する．
+極限の同定は，以下でこの収束部分列を固定して行う．
+
+添字 $i$ を適宜省く．$E_k=(T^*M)^{\otimes k}$，
+$L_k=\nabla^*\nabla$，$\bP^k_t=e^{-tL_k}$ とする．
+$E_0$ は自明な実直線束で $\bP^0_t=\sH_t$．
+$\nabla$ による添字は左端に付ける．$t>0$ に対し
+\begin{equation}\label{eq:tensor-insertion}
+      U_k(t)=\frac3t\int_{t/3}^{2t/3}
+                  \bP^{k+1}_{t-a}\nabla\bP^k_a\,da
+\end{equation}
+とする．$f$ は $E_k$ の切断である．次の二つは $k$ に一様である．
+\begin{equation}\label{eq:tensor-avg}
+      |\bP^k_t f|^2\le\sH_t|f|^2,\qquad
+         |U_k(t)f|^2\le\frac3{2t}\sH_t|f|^2 .
+\end{equation}
+実際，
+$\frac d{da}\sH_{t-a}|\bP^k_a f|^2=-2\sH_{t-a}|\nabla\bP^k_a f|^2$
+を積分し，後者にはさらに Jensen の不等式を使う．
+また $U_k(t)=\bP^{k+1}_{t/4}V_k(t)$ であり，
+$V_k(t)$ には第二の上界で右辺の $\sH_t$ を
+$\sH_{3t/4}$ に替えたものが使える．
+実際，$[t/3,2t/3]\subset[0,3t/4]$ である．
+
+$\|f_i\|_2+\|f_i\|_\infty\le C$ となる列を有界入力と呼ぶ．
+積分の測度は $m_i$ とする．$u=\bP^k_t f$ に対し，
+$t$ が正のコンパクト区間にあれば，スペクトル分解により
+\begin{equation}\label{eq:tensor-energy}
+    \|u\|_\infty+\|u\|_2+\|\nabla u\|_2+
+                      \|L_k u\|_2+\|\nabla L_k u\|_2\le C'
+\end{equation}
+である．有界入力に対する有限個の $\bP,U$ の積の出力についても，
+各時間を正に固定すれば，最も左の正の熱時間を使って
+\eqref{eq:tensor-energy}が成り立つ．
