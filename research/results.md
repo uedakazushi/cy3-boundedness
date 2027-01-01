@@ -27,6 +27,10 @@ $d=H^3$、$c=Hc_2(X)$、$D$ は $H/d^{1/3}$ の Ricci 平坦計量の直径と�
 
 ## 二次元極限の密度とテンソルの近似
 
+**等位面ごとに固定した整数基底。** [トーラスの変化稿定理40.1](../papers/sections/a-fixed-pair-of-integral-characters.tex) は同稿定理29.1の下でさらに例外の値を除き、固定した小球にある等位面の全体で一つの基底を用いる。二つの指標の周囲での微分にそれぞれ第五、第六の長さを掛けると、その長さと逆数は規格化した面積で全ての有限の正の指数について定数と比較できる。定数からの差の積分は零に近づく。
+
+[定理41.1](../papers/sections/small-divergence-in-the-gauss-curvature.tex) は $K=\operatorname{div}W+q$ で $\int(|W|^2+|q|)$ が小さい平面型の曲面で等周不等式を与える。[命題46.1](../papers/sections/the-distortion-of-all-characters.tex) は全ての一次類の長さの比を同時に評価し、[命題49.1](../papers/sections/one-integer-basis-for-the-whole-region.tex) はこれを周囲での微分の長さに移す。指標の向きと異なる等位面での比較が残る。
+
 **商曲面の格子の変化の消滅。** [トーラスの変化稿定理29.1](../papers/sections/a-planar-region-in-the-quotient.tex) は同稿定理20.1の仮定の下で例外の値をさらに除き、周囲の固定した小球にある全ての点を含む商曲面の内在的な距離球で、格子の変化の二乗積分が零に近づくことを示す。[系39.1](../papers/sections/a-disk-with-small-lattice-energy.tex) は同じ領域の Gauss 曲率を発散と誤差で表す。
 
 [命題32.1](../papers/sections/a-degree-one-map-of-the-base.tex) は平面の円板への次数一の写像を与え、[補題33.1](../papers/sections/almost-all-chords-of-the-base.tex) は線分の逆像からほとんどの点対での内在的な距離の収束を示す。[補題35.1](../papers/sections/strong-convergence-of-distance-differentials.tex) で距離を用いた切断の微分を比較し、[命題37.1](../papers/sections/the-euler-term-for-intrinsic-balls.tex) で距離球の Euler 標数の項を使う。長さの対数の勾配の評価を、固定した一次類の長さ自体の積分評価に移す課題が残る。

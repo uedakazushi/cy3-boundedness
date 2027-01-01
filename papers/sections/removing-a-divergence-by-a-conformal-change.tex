@@ -1,0 +1,39 @@
+% !TeX root = ../torus-variation.tex
+\section{発散を消す共形変換}
+\label{sec:removing-a-divergence-by-a-conformal-change}
+
+\begin{proof}[定理\ref{thm:small-divergence-in-the-gauss-curvature}の証明]
+補題\ref{lem:filling-the-boundary-in-the-surface}によって
+滑らかな円板 $E\Subset D$ で示せばよい．
+$\Delta u=\operatorname{div}W$，$u|_{\partial E}=0$ として，
+$\tilde g=e^{2u}g$ とおく．このとき
+\[
+          \tilde K\,d\tilde A=q\,dA,\qquad
+      \int_E |du|^2_{\tilde g}\,d\tilde A
+         =\int_E |du|_g^2\,dA=\int_E\langle du,W\rangle\,dA\le\delta .
+\]
+最後には Cauchy--Schwarz 不等式を使った．
+境界の長さは変わらない．
+
+$\tilde g$ では曲率の正の部分の積分が $\delta$ 以下なので，
+補題\ref{lem:the-positive-part-in-a-disk}により
+$E$ 自身と $E$ に相対コンパクトに含まれる全ての円板で
+等周不等式の定数を $4\pi-2\delta$ とできる．
+従って $E$ 内の全ての滑らかな相対コンパクトな領域にも
+同じ定数が使える．$\delta\le1$ とし，
+系\ref{cor:a-dirichlet-tail-from-isoperimetry}を $\tilde g$ で
+$v=-u$，$p=2$ として使うと
+\begin{align*}
+     \operatorname{area}_g E
+        &=\int_E e^{-2u}\,d\tilde A
+              \le (1+C\sqrt\delta)\operatorname{area}_{\tilde g}E\\
+        &\le\frac{1+C\sqrt\delta}{4\pi-2\delta}
+                                 \operatorname{length}_g(\partial E)^2 .
+\end{align*}
+定数を替えて \eqref{eq:small-divergence-in-the-gauss-curvature}を得る．
+\end{proof}
+
+特に系\ref{cor:a-disk-with-small-lattice-energy}の $D_i$ では，
+十分先で補題\ref{lem:a-dirichlet-tail-from-isoperimetry}を
+$I=1$ として任意の滑らかな相対コンパクトな領域上で使える．
+この定数は領域の位置や小ささによらない．

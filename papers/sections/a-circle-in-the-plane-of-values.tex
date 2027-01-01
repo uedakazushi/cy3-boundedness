@@ -1,0 +1,39 @@
+% !TeX root = ../torus-variation.tex
+\section{平面の円周の逆像から一つの境界を選ぶ}
+\label{sec:a-circle-in-the-plane-of-values}
+
+定理\ref{thm:a-planar-region-in-the-quotient}の設定に戻る．
+ここでも $V_i$ は商曲面から平面への写像であり，
+$r_1$ は同定理の固定半径である．$c_0=r_1/1000$ とおく．
+
+\begin{lemma}\label{lem:a-circle-in-the-plane-of-values}
+滑らかな円板 $E_i\Subset D_i$ を
+\begin{equation}\label{eq:a-circle-in-the-plane-of-values}
+    B_i\cap F(c_0)\subset E_i,\qquad
+      \operatorname{length}(\partial E_i)\le C,\qquad
+             \int_{\partial E_i}\sqrt{\mathcal P_i}\,dl\to0
+\end{equation}
+とできる．
+\end{lemma}
+\begin{proof}
+$r_1/4<t<r_1/2$ とし，$\{|V_i|=t\}$ を考える．
+\eqref{eq:distance-in-the-outer-coordinates}と
+\eqref{eq:a-planar-region-in-the-quotient}により
+$\{|V_i|\le r_1/2\}$ は $D_i$ のコンパクト部分に含まれる．
+$|dV_i|\le2$ だから，余面積公式からこの区間での
+長さの積分は $2\operatorname{area}D_i\le C$ であり，
+$\sqrt{\mathcal P_i}$ の線積分の積分は
+$2\int_{D_i}\sqrt{\mathcal P_i}\,dA\to0$ 以下である．
+従って一つの正則値 $t_i'$ を選び，全体の長さを一様有界，
+後者の線積分を零に近づくようにできる．
+
+$\{|V_i|<t_i'\}$ の中で $z_i$ を含む成分をとる．
+\eqref{eq:distance-in-the-outer-coordinates} と
+補題\ref{lem:short-paths-for-the-extrinsic-distance}から，
+$B_i\cap F(c_0)$ はこの成分に含まれる．
+実際，$z_i$ は十分先で $F(c_0)$ にあり，
+道は $F(20c_0)$ の中にとれる．
+この成分の境界は有限個の滑らかな単純閉曲線からなるので，
+補題\ref{lem:filling-the-boundary-in-the-surface}のように，
+$D_i$ の中で外側の一曲線の囲む円板を使えばよい．
+\end{proof}

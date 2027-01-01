@@ -1,0 +1,29 @@
+% !TeX root = ../torus-variation.tex
+\section{一様な上界と下界}
+\label{sec:subpower-distortion-of-the-lattice}
+
+\begin{proof}[定理\ref{thm:a-fixed-pair-of-integral-characters}の残りの証明]
+$y\in F(c)$ とし，$s=\pi(y)$ とすると，
+$s\in B_i\cap F(c_0/2)$ である．
+補題\ref{lem:a-small-ball-for-the-distortion}により，
+一様に $\omega_i\to0$ を選び，
+\[
+       \operatorname{area}\{s'\in E_i:d_i^*(s')\ge d_i^*(s)-\omega_i\}
+                                \ge c'h_i^2\ge c'\rho_i^2
+\]
+とできる．従って \eqref{eq:the-distortion-tail}で
+$t\uparrow d_i^*(s)-\omega_i-\epsilon_i$ とすると，
+この上限が正でない場合も含めて
+\[
+          d_i^*(s)\le\omega_i+\epsilon_i+
+               \sqrt{\alpha_i\log(C/\rho_i^2)}
+                                =o(\sqrt{\log(1/\rho_i)}) .
+\]
+これで $L_i$ にも同じ上界を得る．
+$b_{i,j}$ とその逆数の有界性から
+\eqref{eq:a-fixed-pair-of-integral-characters-sup}が従う．
+\end{proof}
+
+この評価は等位面ごとに一つの基底で成り立つ．
+異なる等位面の基底の比較や，長さを保つ変換による
+向きの変化の制限には，さらに議論が必要である．

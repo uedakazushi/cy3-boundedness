@@ -1,0 +1,62 @@
+% !TeX root = ../torus-variation.tex
+\section{全ての一次類の長さの比}
+\label{sec:the-distortion-of-all-characters}
+
+$\partial E_i$ の任意の一点 $s_i^*$ を固定し，$s\in E_i$ で
+\begin{equation}\label{eq:the-distortion-of-all-characters}
+         d_i^*(s)=\sup_{\xi\ne0}
+             \left|\log\frac{\ell_\xi(s)}{\ell_\xi(s_i^*)}\right|
+\end{equation}
+とする．
+
+\begin{proposition}\label{prop:the-distortion-of-all-characters}
+$\epsilon_i,\alpha_i\ge0$ を零に近づくようにとり，
+全ての $t>0$ で
+\begin{equation}\label{eq:the-distortion-tail}
+    \operatorname{area}\{s\in E_i:d_i^*(s)>\epsilon_i+t\}
+                     \le \operatorname{area} E_i\,e^{-t^2/\alpha_i}
+\end{equation}
+とできる．従って全ての固定した $p>0$ に対し
+\begin{equation}\label{eq:all-orders-for-the-distortion}
+                 \int_{E_i}(e^{p d_i^*}-1)\,dA\to0 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+第\ref{sec:variations-of-a-fixed-character}節の道に沿う評価により，
+$d_i^*$ の任意の二点での差の絶対値はその二点を結ぶ道に沿う
+$\sqrt{\mathcal P_i}$ の積分以下である．
+$\xi$ は単位円上に限ってよく，$d_i^*$ は各 $i$ で
+$\overline E_i$ 上 Lipschitz で，
+$|dd_i^*|^2\le\mathcal P_i$ がほとんど至るところ成り立つ．
+境界での上限は $\epsilon_i=\int_{\partial E_i}\sqrt{\mathcal P_i}\,dl$
+以下である．
+$\alpha_i=\int_{D_i}\mathcal P_i\,dA$ として
+補題\ref{lem:a-dirichlet-tail-from-isoperimetry}を
+$d_i^*-\epsilon_i$ に用いればよい．
+$\operatorname{area}E_i$ は有界だから
+系\ref{cor:a-dirichlet-tail-from-isoperimetry}で最後の式も従う．
+\end{proof}
+
+\begin{corollary}\label{cor:all-orders-for-the-area}
+\begin{equation}\label{eq:all-orders-for-the-area}
+       \frac{f_i(s_i^*)}{A_i}\to1,\qquad
+           \int_{E_i}\left(\exp\big(p|\log(f_i/A_i)|\big)-1\right)dA\to0
+                                  \qquad(p>0).
+\end{equation}
+\end{corollary}
+\begin{proof}
+二つの計量の余ベクトルの全ての長さの比から行列式を比較して，
+\[
+                \left|\log\frac{f_i(s)}{f_i(s_i^*)}\right|
+                                                     \le2 d_i^*(s)
+\]
+となる．$E_i$ の面積には一様な正の下界がある．
+実際，$|V_i|<c_0/2$ の逆像を含み，命題\ref{prop:a-degree-one-map-of-the-base}に
+よりその面積は $\pi(c_0/2)^2$ に近づく．
+また $D_i\subset O_i$ なので
+\eqref{eq:small-area-log-on-the-base}と
+\eqref{eq:all-orders-for-the-distortion}から，
+$|\log(f_i/A_i)|+d_i^*$ の零に近づく点を $E_i$ にとれる．
+これで第一式が従い，最後の主張にも
+\eqref{eq:all-orders-for-the-distortion}を使えばよい．
+\end{proof}

@@ -1,0 +1,54 @@
+% !TeX root = ../torus-variation.tex
+\section{商曲面で測った長さと周囲での微分}
+\label{sec:the-length-of-the-marked-character}
+
+$G_i(s)$ を $\hat g_F^0$ での軌道の平坦計量とする．
+ここで $G_i(s)$ は $T_0$ 上の計量を表し，
+\cite[定理129.1]{Peaks}の点の集合 $G_i$ とは区別する．
+その直径を $d_i^{\mathrm{tor}}(s)$ とおく．
+
+\begin{proposition}\label{prop:the-length-of-the-marked-character}
+$s\in E_i$，$y=\Phi(s,z)$，$\xi\ne0$ に対し，一様に
+\begin{align}
+     |\xi\,d\Theta(y)|_{\hat g_i}
+                &=(1+o(1))\frac{f_i(s)}{A_i}\ell_\xi(s),
+                  \label{eq:the-length-of-the-marked-character}\\
+     f_i(s)&=(1+o(1))U_i(y),\qquad
+     d_i^{\mathrm{tor}}(s)\asymp R_i(y)
+                  \label{eq:the-two-scales-on-an-orbit}
+\end{align}
+である．第一式は周囲の計量で成り立つ．
+\end{proposition}
+\begin{proof}
+$\bar g_i$ での $s,y$ の距離は $o(1)$ である．
+従って $y$ の積表示を用いた
+命題\ref{prop:averaging-along-the-whole-level}から
+$G_i(s)$ は $h_i^2 g_{0,y}$ と $1+o(1)$ 倍で比較できる．
+この比較は $\Theta^0$ と $\Theta$ が同じ周期の同型を与えるため，
+同じ行 $\xi$ で使える．
+特に第\ref{sec:local-norms-for-one-fixed-torus}節の調和代表の
+比較により，$\hat g_i$ の単位で
+\[
+      \ell_\xi(s)=(1+o(1))h_i^{-1}|\xi L_y|
+                 =(1+o(1))\|\lambda_y(\xi)\|_y,\qquad
+       f_i(s)=(1+o(1))\operatorname{area}_{\hat g_i}\Sigma_y .
+\]
+最後の面積は $(1+o(1))U_i(y)$ であり，このトーラスの直径は
+$R_i(y)$ と比較できる \cite[命題131.1とその証明]{Peaks}．
+\cite[定理132.1]{Peaks}を中心 $y$ で用いて第一式を得る．
+\end{proof}
+
+\begin{lemma}\label{lem:a-small-ball-for-the-distortion}
+$s\in B_i\cap F(c_0/2)$ ならば，内在球 $B^B_{h_i/100}(s)$ は
+$E_i$ に含まれ，面積は $c' h_i^2$ 以上である．この球で
+$d_i^*$ の振動は一様に $o(1)$ である．
+\end{lemma}
+\begin{proof}
+第\ref{sec:averaging-along-the-whole-level}節の $x=s$ での切り口の
+座標をとる．$|v|<1/4$ の部分は $F(c_0)$ にあり，
+$h_i^{-2}\hat g_B$ はこの座標で平坦計量に一様に近づく．
+よって球はこの部分に含まれ，$|v|<1/200$ の部分を含む．
+同じ範囲で軌道の計量は $h_i^2 g_{0,s}$ と
+$1+o(1)$ 倍で比較できるから，全ての行について同時に
+$\log\ell_\xi$ の振動は $o(1)$ である．
+\end{proof}

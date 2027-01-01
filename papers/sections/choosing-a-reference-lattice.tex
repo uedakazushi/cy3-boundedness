@@ -1,0 +1,52 @@
+% !TeX root = ../torus-variation.tex
+\section{基準の格子の直径}
+\label{sec:choosing-a-reference-lattice}
+
+\begin{lemma}\label{lem:choosing-a-reference-lattice}
+さらに面積が零に近づく例外集合を値の平面で除けば，
+全ての許される $p_i$ で
+\begin{equation}\label{eq:choosing-a-reference-lattice}
+                        d_i^{\mathrm{tor}}(s_i^*)\asymp\rho_i
+\end{equation}
+が成り立つ．
+\end{lemma}
+\begin{proof}
+\cite[第114節]{Peaks}の熱核対角値から定めた $Z_i$ と
+$\hat g_i$ の単位球で規格化した測度 $\mu_i$ を使う．
+$\bar Z_i=\av_{B_2(o_i)} Z_i\,d\mu_i$ とおく．
+同稿補題114.1により $\bar Z_i\le C$ であり，
+\[
+              \int_{B_2(o_i)}|Z_i-\bar Z_i|\,d\mu_i\to0 .
+\]
+これは同稿系115.1の証明での固定半径の場合である．
+中心 $o_i$ 自身では，$t_i$ の単位での測度つきの極限が
+三次元 Euclid 空間と円周の積となることから
+同稿命題113.1を直接使える．
+
+$|Z_i-\bar Z_i|\mathbf 1_{B_2(o_i)}$ の中心つき球平均の上限が
+一を超える開集合を $Y_i$ とする．倍加性からくる弱型評価により
+$\mu_i(Y_i)=o(1)$ である．$y\in G_i\setminus Y_i$ ならば
+$B_{R_i(y)}(y)\subset B_2(o_i)$ 上の $Z_i$ の平均は $C+1$ 以下なので，
+\cite[命題119.1]{Peaks}により $R_i(y)\asymp\rho_i$ である．
+また補題\ref{lem:calibrated-volume-at-the-outer-radius}から
+$\operatorname{vol}_{\hat g_i}(Y_i\cap B_{1/2}(o_i))=o(A_i)$ である．
+$|du_i|$ は有界なので，余面積公式と Markov の不等式で
+例外の値を除き，
+\[
+              \operatorname{vol}_{\hat g_F}(F(r_*)\cap Y_i)=o(A_i)
+\]
+とできる．この条件は同じ値の全ての中心で成り立つように，
+先に半径 $1/2$ の球の全体を使って課す．
+
+$|V_i|<c_0/4$ の部分は $E_i$ に含まれ，面積に正の下界がある．
+命題\ref{prop:the-distortion-of-all-characters}から，
+この部分で面積が零に近づく集合を除いて $d_i^*(s)=o(1)$ である．
+残った部分の上の軌道の全体は $F(r_*)$ にあり，
+$f_i\ge(1-o(1))A_i$ と二つの計量の比較から，
+四次元体積は $c'A_i$ 以上である．従ってその中に $y\notin Y_i$ がある．
+$s=\pi(y)$ とおくと，\eqref{eq:the-two-scales-on-an-orbit}から
+$d_i^{\mathrm{tor}}(s)\asymp\rho_i$ である．
+全ての行の長さの比が $1+o(1)$ なので，
+二つの平坦計量の間の恒等写像は両方向に $1+o(1)$ の
+Lipschitz 定数をもつ．これで \eqref{eq:choosing-a-reference-lattice}を得る．
+\end{proof}

@@ -1,0 +1,41 @@
+% !TeX root = ../torus-variation.tex
+\section{Gauss 曲率の発散が小さい場合の等周不等式}
+\label{sec:small-divergence-in-the-gauss-curvature}
+
+次の曲面に完備性は仮定しない．
+
+\begin{theorem}\label{thm:small-divergence-in-the-gauss-curvature}
+$D$ は連結，向きづけられた非コンパクトな滑らかな Riemann 曲面で，
+$H^1(D;\R)=0$ とする．Gauss 曲率が
+\[
+                 K=\operatorname{div}W+q,\qquad
+                \delta=\int_D(|W|^2+|q|)\,dA
+\]
+と表され，$W,q$ は滑らかとする．
+絶対定数 $\delta_0>0$，$C<\infty$ があり，
+$\delta\le\delta_0$ ならば滑らかな境界をもつ任意の相対コンパクトな
+開集合 $E\Subset D$ について
+\begin{equation}\label{eq:small-divergence-in-the-gauss-curvature}
+               4\pi\operatorname{area} E\le
+                            (1+C\sqrt\delta)\operatorname{length}(\partial E)^2 .
+\end{equation}
+\end{theorem}
+
+\begin{lemma}\label{lem:filling-the-boundary-in-the-surface}
+この等周不等式は，閉包が滑らかな閉円板である開集合で示せば十分である．
+\end{lemma}
+\begin{proof}
+$D$ の滑らかな単純閉曲線は必ず一方にコンパクトな円板を囲む．
+実際，環状近傍で法座標のみに依存する一形式を，二つの端の近くで零，
+横断の積分一としてとり，外で零延長する．
+$H^1_c(D;\R)=0$ なのでコンパクト台の原始関数をもつ．
+従って曲線は分離し，その一方は相対コンパクトである．
+コンパクトな側の種数が正なら内部に交点数一の二曲線がとれ，
+$H_1(D;\R)=0$ に反する．境界は一成分なので円板である．
+
+$E$ の各連結成分の境界曲線のうち，一つはその円板に成分全体を含む．
+実際，曲線が互いに交わらないので，それらの囲む円板は入れ子か互いに
+交わらず，極大の円板の全ての外側は連結で相対コンパクトでない．
+従って各成分で外側の一曲線だけを使って等周不等式を適用し，
+二乗和が和の二乗以下であることを使えばよい．
+\end{proof}

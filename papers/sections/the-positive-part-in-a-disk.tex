@@ -1,0 +1,54 @@
+% !TeX root = ../torus-variation.tex
+\section{円板での曲率の正の部分}
+\label{sec:the-positive-part-in-a-disk}
+
+\begin{lemma}\label{lem:the-positive-part-in-a-disk}
+$E$ を滑らかなコンパクトな Riemann 円板の内部とし，
+$M=\int_E K^+\,dA<2\pi$ とする．このとき
+\begin{equation}\label{eq:the-positive-part-in-a-disk}
+                (4\pi-2M)\operatorname{area} E
+                             \le\operatorname{length}(\partial E)^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+ここで使う Huber 型の評価を示しておく．
+$\Delta v=K$，$v|_{\partial E}=0$ として，
+$g_0=e^{2v}g$ は平坦で，境界の長さは変わらない．
+平坦計量に関する量には添字零を付ける．
+円板上で平行な正規直交余標構を積分して平面への局所等長写像
+$(x,y)$ を得る．従って任意の滑らかな部分領域 $E'$ について，
+$E$ 自身も含め
+\begin{equation}\label{eq:flat-disk-with-immersed-boundary}
+      \operatorname{area}_0 E'
+        =\frac12\int_{\partial E'}(x\,dy-y\,dx)
+                      \le\frac{\operatorname{length}_0(\partial E')^2}{4\pi}
+\end{equation}
+となる．実際，向きを合わせ，境界各成分で $x,y$ の平均を引き，
+弧長パラメータの周期関数に対する Wirtinger の不等式と
+Cauchy--Schwarz 不等式を用いればよい．
+展開した境界が単純であることは要らない．
+
+$K^+e^{-2v}$ を正の滑らかな関数 $b$ で上から一様近似し，
+全積分を $M_b=\int_E b\,dA_0<2\pi$ とする．
+$-\Delta_0 F=b$，$F|_{\partial E}=0$ とすれば，
+$-\Delta_0(-v)=K e^{-2v}$ なので $F\ge-v$ かつ $F\ge0$ である．
+$A(s)=\operatorname{area}_0\{F>s\}$ とおく．
+正則値 $s>0$ で余面積公式，発散定理と
+\eqref{eq:flat-disk-with-immersed-boundary}により
+\[
+    4\pi A(s)\le(-A'(s))\int_{\{F=s\}}|\nabla^0 F|\,dl_0
+                         \le(-A'(s))M_b .
+\]
+従って $A(s)\le A(0)\exp(-4\pi s/M_b)$ である．
+実際，$A$ の分布微分の特異部分は非正だから，
+ほとんど全ての $s$ での不等式を積分してよい．
+よって
+\begin{align*}
+      \operatorname{area} E
+          &\le\int_E e^{2F}\,dA_0
+            = \operatorname{area}_0 E+\int_0^\infty 2e^{2s}A(s)\,ds\\
+          &\le\frac{2\pi}{2\pi-M_b}\operatorname{area}_0 E
+            \le\frac{\operatorname{length}(\partial E)^2}{4\pi-2M_b}.
+\end{align*}
+$M_b\downarrow M$ として結論を得る．
+\end{proof}

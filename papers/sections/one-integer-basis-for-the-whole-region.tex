@@ -1,0 +1,58 @@
+% !TeX root = ../torus-variation.tex
+\section{等位面の内側で一つの整数基底を使う}
+\label{sec:one-integer-basis-for-the-whole-region}
+
+\begin{proposition}\label{prop:one-integer-basis-for-the-whole-region}
+各実行ベクトル $\xi\ne0$ に対して
+\[
+           h_{i,\xi}(y)=\frac{|\xi\,d\Theta(y)|_{\hat g_i}}
+                                    {\ell_\xi(s_i^*)},\qquad
+           L_i(y)=\sup_{\xi\ne0}|\log h_{i,\xi}(y)|
+\]
+とおく．全ての $p>0$ に対して
+\begin{equation}\label{eq:one-integer-basis-for-the-whole-region}
+              \frac1{A_i}\int_{\pi^{-1}E_i}
+                       (e^{p L_i}-1)\,dV_{\hat g_F}\to0
+\end{equation}
+である．
+\end{proposition}
+\begin{proof}
+$s=\pi(y)$ に対して
+\eqref{eq:the-length-of-the-marked-character}と
+系\ref{cor:all-orders-for-the-area}の証明から
+\[
+          L_i(y)= d_i^*(s)+o(1),\qquad
+          f_i(s)/A_i\le(1+o(1))e^{2d_i^*(s)}
+\]
+である．第一式では面積の因子と長さの比を合わせた．
+実際，基準点での余ベクトルの内積に関する正規直交軸を選び，
+$s$ での余ベクトルの長さが各軸で $x,y'$ 倍となり軸がなお直交するとする．
+面積の比は $1/(xy')$ である．従ってこの比を掛けた後の
+長さの比の両極値は $1/y',1/x$ であり，絶対値をとった対数の上限は
+$d_i^*(s)$ のままである．残る誤差は $f_i(s_i^*)/A_i\to1$ と
+\eqref{eq:the-length-of-the-marked-character}による．
+
+$A_i^{-1}dV_{\hat g_F}$ は $\Phi$ で引き戻すと
+$(1+o(1))(f_i/A_i)\,dA\,dz$ である．ここで $dz$ は
+$T_0$ 上の Haar 確率測度である．従って
+\eqref{eq:all-orders-for-the-distortion}を指数 $p+2$ について
+使えば主張が従う．
+\end{proof}
+
+\begin{proof}[定理\ref{thm:a-fixed-pair-of-integral-characters}の積分評価の証明]
+基準点 $s_i^*$ の平坦トーラスの直径は $\rho_i$ と比較でき，
+面積は $(1+o(1))A_i\asymp\rho_i\zeta_i$ である．
+従って \cite[定理142.1の証明]{Peaks}と同様に，
+最短格子ベクトルを第二ベクトルとする簡約基底の双対
+$\xi_{i,1},\xi_{i,2}$ をとると，
+\[
+            b_{i,1}=\rho_i\ell_{\xi_{i,1}}(s_i^*)\asymp1,\qquad
+            b_{i,2}=\zeta_i\ell_{\xi_{i,2}}(s_i^*)\asymp1 .
+\]
+$c=c_0/4$ とする．軌道の直径は一様に $o(1)$ なので
+$F(c)\subset\pi^{-1}E_i$ である．
+$H_{i,j}/b_{i,j}=h_{i,\xi_{i,j}}$ だから，各差の絶対値は
+$C(e^{L_i}-1)$ 以下である．$p\ge1$ ならば
+$(e^{L_i}-1)^p\le e^{p L_i}-1$ より結論を得る．
+$0<p<1$ には，一乗の評価と規格化体積の有界性を使えばよい．
+\end{proof}

@@ -1,0 +1,42 @@
+% !TeX root = ../torus-variation.tex
+\section{同じ二つの整一次類での評価}
+\label{sec:a-fixed-pair-of-integral-characters}
+
+以下，$\hat g_i$ の単位を使い，$\Theta$ は
+\cite[定理132.1]{Peaks}の $\mathcal O_i$ 上のトーラス値写像とする．
+その制限を平滑化した $\Theta^0$ が，第\ref{sec:one-action-along-the-level}節の
+作用の角座標である．
+$\Phi$ の像 $\mathcal W_i$ から商曲面 $B_i$ への射影を $\pi$ とする．
+$\ell_\xi$ は第\ref{sec:variations-of-a-fixed-character}節の通り，
+$\hat g_F^0$ の各軌道での一定の行ベクトル $\xi$ の長さである．
+
+\begin{theorem}\label{thm:a-fixed-pair-of-integral-characters}
+定理\ref{thm:a-planar-region-in-the-quotient}と同じ仮定の下で，
+さらに面積が零に近づく例外集合を値の平面で除く．
+ある $c>0$ を固定して，各 $p_i$ に対し，
+一つの $\Z^2$ の基底 $\xi_{i,1},\xi_{i,2}$ を選び，次を得る．
+$y\in F(c)$ として
+\[
+       H_{i,1}(y)=\rho_i|\xi_{i,1}\,d\Theta(y)|_{\hat g_i},\qquad
+       H_{i,2}(y)=\zeta_i|\xi_{i,2}\,d\Theta(y)|_{\hat g_i}
+\]
+とする．微分は周囲の六次元空間のものである．
+$0<C_1^{-1}\le b_{i,j}\le C_1$ をとり，任意の固定した $p>0$ について
+\begin{equation}\label{eq:a-fixed-pair-of-integral-characters}
+        \frac1{A_i}\int_{F(c)}\sum_{j=1}^2
+            \left( |H_{i,j}-b_{i,j}|^p+
+                   |H_{i,j}^{-1}-b_{i,j}^{-1}|^p\right)dV_{\hat g_F}
+                                         \longrightarrow0 .
+\end{equation}
+さらに
+\begin{equation}\label{eq:a-fixed-pair-of-integral-characters-sup}
+             \sup_{y\in F(c),\,j=1,2}|\log H_{i,j}(y)|
+                                         =o(\sqrt{\log(1/\rho_i)}) .
+\end{equation}
+\end{theorem}
+
+\cite[定理142.1]{Peaks}では，各中心で二つの行を選び直していた．
+ここでの二つの行は等位面の上で固定する．
+証明には，系\ref{cor:a-disk-with-small-lattice-energy}の曲率表示から
+一様な等周不等式を得て，格子の長さの対数に対する
+二乗積分の評価を長さの評価に移す段階がある．

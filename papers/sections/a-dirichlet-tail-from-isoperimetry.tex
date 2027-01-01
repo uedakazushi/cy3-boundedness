@@ -1,0 +1,47 @@
+% !TeX root = ../torus-variation.tex
+\section{等周不等式と境界で零になる関数}
+\label{sec:a-dirichlet-tail-from-isoperimetry}
+
+\begin{lemma}\label{lem:a-dirichlet-tail-from-isoperimetry}
+$E$ はコンパクトな閉包をもつ滑らかな領域で，
+滑らかな境界をもつ任意の $E'\Subset E$ について
+$I\operatorname{area}E'\le\operatorname{length}(\partial E')^2$，
+$I>0$ とする．$\overline E$ 上の滑らかな関数 $v$ が
+$\partial E$ 上で $v\le0$，$\int_E |dv|^2\,dA\le\alpha$ ならば
+\begin{equation}\label{eq:a-dirichlet-tail-from-isoperimetry}
+       \operatorname{area}\{v>s\}\le
+              \operatorname{area}E\ \exp(-I s^2/\alpha)\qquad(s>0).
+\end{equation}
+$\alpha=0$ のとき右辺の指数関数は零とする．
+同じ結論は $v$ が Lipschitz であっても成り立つ．
+\end{lemma}
+\begin{proof}
+$A(t)=\operatorname{area}\{v>t\}$，
+$e(t)=\int_{\{v=t\}}|dv|\,dl$ とする．
+正の正則値 $t$ で
+$I A(t)\le -A'(t)e(t)$，また
+$\int_0^\infty e(t)\,dt\le\alpha$ である．
+$A(s)>0$ として，$A$ の単調性と Cauchy--Schwarz 不等式から
+\[
+      \log\frac{\operatorname{area}E}{A(s)}
+                 \ge\int_0^s\frac{I}{e(t)}\,dt
+                 \ge\frac{I s^2}{\alpha}
+\]
+を得る．右辺の途中の積分は全測度の正則値上でとる．
+Lipschitz 関数には境界を越えて Lipschitz に延長し，
+有限個の座標内での平滑化を一の分割で合わせる．
+一様収束かつ一階までの二乗平均収束で近似できるので，
+一様誤差を引いて境界条件を保ち，極限をとればよい．
+\end{proof}
+
+\begin{corollary}\label{cor:a-dirichlet-tail-from-isoperimetry}
+$I\ge1$，$\alpha\le1$ であれば，任意の $p>0$ で
+\begin{equation}\label{eq:small-exponential-integral}
+                 \int_E (e^{p v^+}-1)\,dA
+                              \le C_p\sqrt{\alpha}\operatorname{area}E .
+\end{equation}
+\end{corollary}
+\begin{proof}
+左辺は $p\int_0^\infty e^{ps} A(s)\,ds$ だから，
+前式を用いて $s=\sqrt\alpha\,t$ と置換すればよい．
+\end{proof}

@@ -3375,4 +3375,21 @@ def check_planar_chords():
 
 check_planar_chords()
 
+# Constants in the positive-curvature estimate and character distortion.
+def check_conformal_disk_and_distortion():
+    from sympy import symbols, pi, simplify, Matrix, diag
+    m,x,y,u,v = symbols("m x y u v", positive=True)
+    decay = 4*pi/m
+    assert simplify((1+2/(decay-2))/(4*pi) - 1/(4*pi-2*m)) == 0
+    # In orthonormal axes the lengths of covectors are scaled by x,y.
+    # The fiber area changes by (xy)^(-1); the total length ratio is
+    # between 1/x and 1/y when the reference area is the Kahler area.
+    z = Matrix([u,v])
+    C = diag(x,y)
+    ratio = (C*z).dot(C*z)/(z.dot(z)*C.det()**2)
+    assert simplify(ratio-(u**2/y**2+v**2/x**2)/(u**2+v**2)) == 0
+
+
+check_conformal_disk_and_distortion()
+
 print("Auxiliary equalities and finite checks passed.")
