@@ -1,0 +1,76 @@
+% !TeX root = ../tensor-limits.tex
+\section{曲率の二つの式と正の密度をもつ部分}\label{sec:lower-surface-connection}
+
+\begin{proposition}\label{prop:lower-surface-connection}
+第\ref{sec:limit-tensor-components}節の初めの四項は，
+曲率の指数を $p=7/5$，$S,h,DP$ の指数を $h_0=14/5$
+として成立する．垂直な括弧は冪零であり，
+\begin{align}
+        |S|^2+|\widetilde\nabla S|+|\nabla h|
+                                  &\le C|\cR|,\label{eq:lower-surface-connection}\\
+         \sum_b |B_{v_b}|^2-\tfrac14\sum_{b,c}|[v_b,v_c]|^2
+                                  &=-2|h|^2                       \label{eq:lower-surface-trace}
+\end{align}
+が成り立つ．$v_b$ は垂直正規直交基底である．
+\end{proposition}
+\begin{proof}
+\proofstep{曲率}
+$\Rm_i$ は各枠の閾値で $L^p$ 弱収束部分列をもつ．
+枠変換はそこで有界で強収束するので，極限の $\cR$ は
+$\cE$ の一つのテンソルであり，Ricci 縮約，Kähler 対称性と
+第一 Bianchi 恒等式を保つ．
+前節の $F_{i,b}$ について
+$\langle\nabla_{F_{i,a}}F_{i,b},F_{i,c}\rangle$ は $L^{h_0}$ 有界，
+その微分は $L^q$ 有界だから，前節のスカラーの結論を使える．
+\cite[命題71.2]{Dual}の曲率の式で，方向微分の項は $L^q$ 弱収束，
+二つの係数の積は $L^1$ 強収束で極限に移る．
+従って同稿の二つの式
+\[
+            \cR(v,z)=[S_v,S_z]-S_{[v,z]},\qquad
+           (\widetilde\nabla_X S)_v=\cR(X,v)-S_{H(X)v}
+\]
+が成立する．第二式の微分は
+$\widetilde\nabla_X S=\nabla_X^{\operatorname{End}\cE}S
+-S\circ\nabla^\perp_X$ の意味である．
+ここでは各辺で正の閾値の枠に切って計算し，
+前節末の強近似により微分を速度に使える．
+
+\proofstep{垂直方向}
+\cite[命題75.1]{Dual}の四つの長さでの再標本は，
+熱勾配と枠の微分の二乗平均と平坦な拡大極限を用いる．
+各長さでの熱核の変分から
+$[\cV,K_{j-1}]\subset K_j$ となる旗を得て，垂直な三引数の
+第一 Bianchi 恒等式から Jacobi 恒等式を得る．
+この部分は \cite[命題10.3，補題18.2，命題18.4]{XLi}
+を用いるもので，曲率の大きさを使わない．
+従って同じ四次元の冪零性と $\mathfrak{su}(3)$ の計算により
+$|S|^2\le C|\cR|$，特に $S,h,DP\in L^{h_0}$ となる．
+混合曲率とその跡から \eqref{eq:lower-surface-connection}の
+微分の上界を得る．微分の同定には $L^q$ を用いたが，
+この式の右辺には $L^p$ 上界がある．
+\eqref{eq:lower-surface-trace}は
+\cite[定理76.1]{Dual} の第二の等号の代数計算である．
+
+\proofstep{密度と接錐}
+$\log w$ の最短線に沿う微分が $h$ であることは
+\cite[命題75.1]{Dual}の証明の二つの熱勾配による部分に含まれる．
+$h_0>2$ だから \cite[補題20.9]{XLi} により
+$\log w\in W^{1,2}$ で $d\log w=h^\flat$ となる．
+\cite[定理77.1]{Dual}の半径 $r$ の球で質量が $c r^2$ 以上の
+ときの平均の差は $C_c r^{1-2/h_0}=C_c r^{2/7}$ 以下となる．
+従って同定理の半径を小さくする議論と，大きくする議論の
+両方を使え，$O$ は全測度の開集合，$w$ は連続で，
+$O$ の各コンパクト部分で局所一様に $m(B_r)\asymp r^2$ となる．
+
+さらに，この範囲で長さを $r$，測度を $r^2$ で割ると，
+近似列での各固定球における曲率の $p$ 乗積分は
+$C r^{2p-2}=C r^{4/5}$ 以下である．
+拡大した単位の正時刻の有界入力の熱試験 $u_i$ には，
+$|du_i|+|d\Delta u_i|\le C$ および内球で
+$\int|\nabla^2 u_i|^2\le C$ がある．
+従って系\ref{cor:surface-local-inputs}を $du_i$ に用いると
+Hessian の $h_0$ 乗上界がある．
+勾配の内積についても $2/7$ の局所一様な Hölder 評価を得る．
+よって \cite[命題78.1]{Dual}の拡大後の熱試験で
+中心での値が極限に移り，階数と接錐の対応，階数零の局所有限性が従う．
+\end{proof}

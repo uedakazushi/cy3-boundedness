@@ -1,0 +1,58 @@
+% !TeX root = ../tensor-limits.tex
+\section{規格化した法線成分と例外集合}\label{sec:lower-normal-detection}
+
+\begin{proposition}\label{prop:lower-normal-detection}
+補題\ref{lem:normalized-second-jet}と命題\ref{prop:second-jet-detection}
+は \eqref{eq:surface-seven-fifths}の下で成立する．
+\end{proposition}
+\begin{proof}
+\proofstep{二つの勾配}
+$(df_i,c\,dg_i)$ に補題\ref{lem:surface-tensor-inputs}と
+補題\ref{lem:surface-rough-components}を使う．
+一階微分の二乗強収束と $H_i$ による規格化の微分の二乗上界から，
+$H_*^{-1},\cS(f)/H_*,c\cS(g)/H_*$ は $\mathfrak D_2$ に入る．
+従って \eqref{eq:jet-weight}，\eqref{eq:jet-projection} の
+$\bar t,A$ の局所的な結論を得る．
+\eqref{eq:jet-error} は Hessian のブロック表示と積の微分だけを使う．
+
+\proofstep{半平面での値}
+$O$ のコンパクト部分で階数一の点をとり，
+命題\ref{prop:second-jet-detection}の証明の単位で
+$g_0,f_0$ を接線座標と法線座標の二乗の半分の熱流から作る．
+拡大した $Y$ 上の対応する熱試験には，
+命題\ref{prop:lower-surface-connection} の最後の一様性により
+$|dg|>1/2$ を使える．
+このとき，拡大後の表記で
+\begin{equation}\label{eq:lower-normal-detection}
+       \int_{B_5} (|dt|^q+|t|^{h_0}+H_*^{h_0}+|d\bar t|^2)\,dm\le C_K
+\end{equation}
+を得る．実際，近似列の固定倍の球で使う曲率積分は
+$O_K(r^{4/5})$ である．
+系\ref{cor:surface-local-inputs} と枠成分の極限を使い，
+$t$ の微分における積には $h_0/2>q$ を，
+重みで割ったテンソルには同系の二乗上界を用いればよい．
+$|dg|$ の下界は近似列では分母の滑らかな切り詰めで用いる．
+
+$t$ と $H_*$ は局所的に二乗強収束部分列をもつ．
+前者には \eqref{eq:lower-normal-detection} と Poincaré 不等式，
+後者には近似列での
+$|dH_i|\le|\nabla T_i|$ と $q$ 乗上界を用いる．
+小球の平均による一乗近似と $h_0>2$ を使えばよい．
+$t$ の極限は勾配内積の一様収束とその微分の弱収束，
+$H_*$ の極限は
+\[
+            \tfrac12\Delta|du|^2=|\cS(u)|^2+\langle du,d\Delta u\rangle
+\]
+による．この式は近似列から各固定半径で極限に移るときに
+Hessian の二乗強収束を使い，さらに半平面へ移るときには
+左辺の部分積分と $H_*$ を構成する各長さの二乗強収束を使う．
+従って極限は同命題の $t_0,H_{*,0}$ である．
+
+\proofstep{点での検出}
+規格化しても $t_0/H_{*,0}$ には正の下界がある．
+$|d\bar t|^2$ の積分は元の長さと測度に戻しても変わらない．
+従って $c/r\to1$ とする同命題の可算族の選択により
+\eqref{eq:normalized-detection}を得る．その後の被覆では
+この二乗積分の上界と $m(B_s)\asymp s^2$ だけを使うので，
+例外集合の Hausdorff 次元は零以下となる．
+\end{proof}

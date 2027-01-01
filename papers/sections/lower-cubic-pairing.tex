@@ -1,0 +1,47 @@
+% !TeX root = ../tensor-limits.tex
+\section{三次形式と試験の微分の積}\label{sec:lower-cubic-pairing}
+
+\begin{proposition}\label{prop:lower-cubic-pairing}
+補題\ref{lem:surface-tensor-inputs}の極限に対して
+系\ref{cor:heat-cubic-integration} が成立する．
+$V_i$ が全対称な共変三階テンソルであれば，
+\eqref{eq:cubic-source-identity} と \eqref{eq:cubic-source-bound}
+が成立する．
+\end{proposition}
+\begin{proof}
+\eqref{eq:cubic-integration}において，値が $L^4$，微分が $L^q$
+で強収束する $\mathfrak D_2$ の列で極限をとれる．実際
+\[
+            1/p+1/4=27/28<1,\qquad
+                         1/4+1/q=75/76<1 .
+\]
+従って左辺では $DC\in L^p$ を，右辺では $C\in L^4$ を使える．
+補題\ref{lem:lower-test-fourth}の $U_M$ は値が $L^4$ で $DV$ に，
+微分が $L^q$ で $D^2V$ に強収束する．
+これは $D^2V\in L^q$ と
+\[
+          |DU_M-D^2V|\le C' \one_{\{|DV|\ge M\}}|D^2V|
+\]
+による．この式は正の閾値の枠で計算でき，
+$U_M$ 自身の微分の同定は前節で得ている．
+従って $DV$ とその平行な縮約を試験に使える．
+
+また近似列の二つの微分の差は，$L^q$ 弱収束と
+$V_i$ の一様有界性により
+$D_i D_j V-D_j D_i V=\cR_{ij}\cdot V$ を与える．
+補題\ref{lem:critical-codazzi}の点ごとの式は
+\eqref{eq:critical-cubic-data}と混合曲率によるから，
+\eqref{eq:weak-cubic-curl}も成立する．
+$|A|\le C'|C|^2$ と $C\in L^4$ により $A\in L^2$ である．
+従って命題\ref{prop:cubic-source-identity}の二回の部分積分ができ，
+\eqref{eq:cubic-source-identity}を得る．
+右辺を
+\[
+            \|A\|_2\|DV\|_2+
+                  2\|\cR\|_{7/5}\|C\|_4\|V\|_{28}
+\]
+で抑える．$1/p+1/4+1/28=1$ である．
+$V\in\mathfrak D_2$ だから，補題\ref{lem:cubic-size}の
+$W^{1,2}$ スカラーの全ての有限指数での評価を使える．
+以上により \eqref{eq:cubic-source-bound} が成り立つ．
+\end{proof}

@@ -1,0 +1,72 @@
+% !TeX root = ../tensor-limits.tex
+\section{二乗則から得る二つの四乗上界}\label{sec:surface-fourth-powers}
+
+定理\ref{thm:lower-surface-density}により $h=0$ である．
+第\ref{sec:vertical-derivative-cubic}節の記号を再び用いる．
+
+\begin{lemma}\label{lem:lower-vertical-data}
+命題\ref{prop:vertical-derivative-cubic}の表示と
+$\mathfrak D_2$ における $Q$ の近似を得られる．
+\[
+        |DQ|+|C|\le C' |S|,\quad
+        |D^2Q|+|DC|\le C'|\cR|,\qquad
+                                S,\ DQ,\ C\in L^4 .
+\]
+補題\ref{lem:vertical-integration} と
+\eqref{eq:cubic-integration} は $B,F\in\mathfrak D_2$ について
+それぞれの添字の条件の下で成立する．
+\end{lemma}
+\begin{proof}
+垂直な三次元可換イデアルの存在と \eqref{eq:critical-cubic-data}
+は点ごとの代数による．
+ほとんど全ての最短線に沿う括弧の微分には
+命題\ref{prop:lower-surface-connection}の二つの曲率の式を使える．
+$S\in L^{h_0}$ で $h_0>2$ だから線積分の有限性と，
+非可換の場合の $\log|\mu|$ の連続性が得られる．
+実際，このスカラーの微分は $C'|S|$ 以下なので，
+半径を半減したときの平均の差は $O(r^{2/7})$ である．
+従って同命題の証明の無向直線と一定の位相を使える．
+正の閾値では $\xi$ の微分に $L^q$ を用いればよい．
+$Q$ は $P$ と平行テンソルから作られるので $\mathfrak D_2$ に入り，
+微分の表示は \eqref{eq:lower-surface-connection}により
+最初の二つの上界を与える．
+\eqref{eq:vertical-integration}は一方の順序では垂直な発散と
+$|DQ|\in L^2$，$|D^2 Q|\in L^1$ を，
+他方では定理\ref{thm:lower-surface-density}の交換式を使う．
+従って \eqref{eq:cubic-integration} も同じく
+$D\mathcal L,DQ\in L^2$ で成立する．
+
+補題\ref{lem:cubic-size}の二進半径の議論を
+$u=|S|,G=C'|\cR|$，指数 $p=7/5$ に使う．
+ほとんど全ての最短線での絶対連続性と微分の上界は
+\eqref{eq:lower-surface-connection} による．
+平均の差の $L^4$ ノルムは $C r^{1-2/p+1/2}=C r^{1/14}$
+以下なので，$|S|\in L^4$ を得る．
+\end{proof}
+
+\begin{lemma}\label{lem:lower-test-fourth}
+補題\ref{lem:surface-tensor-inputs}の部分列に沿い，
+$T_i$ の二乗強極限を $DV$ とすれば $DV\in L^4$ である．
+\end{lemma}
+\begin{proof}
+各 $M\ge1$ で
+$U_M=\chi(|DV|/M) DV$ は $\mathfrak D_2$ に入る．
+実際，$\chi(|T_i|/M)T_i$ は一様有界で二乗強収束し，
+微分の二乗積分は補題\ref{lem:surface-tensor-inputs}で有界である．
+その極限の微分は補題\ref{lem:surface-rough-components}で同定できる．
+微分の鎖則と \eqref{eq:surface-tensor-inputs}により
+$\|DU_M\|_q\le C$ は $M$ によらない．
+$\mathfrak D_2$ の二乗強近似から $|U_M|\in W^{1,2}$ かつ
+$|d|U_M||\le |DU_M|$ である．
+例えば $\sqrt{\epsilon^2+|U_M|^2}$ を先に近似して
+$\epsilon\downarrow0$ とすればよい．
+このスカラーに補題\ref{lem:cubic-size}の議論を
+指数 $q=19/14$ で使える．
+\[
+                      1-2/q+1/2=1/38>0
+\]
+により $\|U_M\|_4$ は一様有界となり，$M\to\infty$ で結論を得る．
+\end{proof}
+
+この最後の議論は極限のスカラーに対して行ったもので，
+六次元の近似列上で $T_i$ の四乗上界を必要としない．

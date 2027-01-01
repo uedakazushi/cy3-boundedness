@@ -1,0 +1,57 @@
+% !TeX root = ../tensor-limits.tex
+\section{二つの長さの比較と経路の和}\label{sec:surface-low-graph}
+
+\begin{theorem}\label{thm:surface-low-graph}
+第\ref{sec:surface-low-weights}節の仮定を満たす列は存在しない．
+\end{theorem}
+\begin{proof}
+命題\ref{prop:surface-first-mark} により
+$E_1=\R w\subset\cW$，$E_2\subset J\cH$ である．
+補題\ref{lem:second-torus-graph}で
+$\mathcal J\ne0$ となる有限個の係数付き経路をとる．
+この選択には円板の内点における平行移動と，
+定理\ref{thm:surface-flux-low}で示した反射による格子の保存を使える．
+辺に至る経路では，端で \eqref{eq:second-negative-end}
+の指標を用いる．
+
+\proofstep{経路の選択}
+固定した小さい $\delta>0$ に対し，
+定理\ref{thm:reflected-graph-sum} の証明で用いる内球と半円板を
+先に選ぶ．それらについて第\ref{sec:surface-low-paths}節の
+$\sigma_i$ を用いる．
+補題\ref{lem:curve-control-measure}は全質量の上界だけで
+成立するため，内点での有限個の頂点と線分で
+$L_i$ の値と線積分を $C_\delta$ 以下にできる．
+補題\ref{lem:access-to-first-axis}で使う押し出しについても，
+接線の座標の長さ $2t$ の範囲に入る $\sigma_i$ の質量が
+$C_\delta t$ 以下となる中心を選べる．
+ここで必要な低い体積比の点の存在と，$r_i$ の固定倍の球の
+質量の比較は命題\ref{prop:surface-first-mark}による．
+従って \eqref{eq:edge-controlled-base} が従う．
+それ以降の短い経路の選択は $L_i$ の積分の上界，
+球の体積比較と第一の拡大の正則性によるので，
+命題\ref{prop:last-regular-centre}と
+命題\ref{prop:link-around-reflection}の経路をとれる．
+
+\proofstep{帰りの符号}
+長さ $O_\delta(r_i)$ の周回を正の極限長をもつ経路の
+一部として使う．命題\ref{prop:surface-low-signs} により
+この周回の作用は $R^*$ である．
+手前の経路で共役するとき，半円板内の変換は
+$1,R$ に限られる．従って切り口に戻ったとき
+指標は負となる．往路の内点部分を戻る間には
+水平変位も反転するため，経路の和への寄与は二倍となる．
+頂点での指標の釣り合いも保たれる．
+辺に近づく最後の部分の長さは $C\delta+O_\delta(r_i)$ 以下で，
+各歩での $|b_j|$ と用いる指標の長さの上界は
+$\delta$ によらない．よって \eqref{eq:reflected-graph-sum}
+が成立する．
+一方，命題\ref{prop:lower-path-criterion} により
+同じ和は \eqref{eq:must-zero-path} を満たす．
+$C\delta<|\mathcal J|$ とすれば矛盾する．
+\end{proof}
+
+この証明では，第二の長さまで全ての中心で
+\eqref{eq:small-edge-sum}を一様に示す必要はなかった．
+第一の長さでの正則部分を通る経路を選んだ後，
+その経路上の全ての中心について使った．

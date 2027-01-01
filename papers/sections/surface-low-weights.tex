@@ -1,0 +1,49 @@
+% !TeX root = ../tensor-limits.tex
+\section{球と経路の両方に使う測度}\label{sec:surface-low-weights}
+
+ここからは第三 Betti 数が有界で原始次数が発散するとし，
+\cite[系29.2]{Dual}の変形点を用いる．
+\eqref{eq:surface-seven-fifths} を仮定すると
+定理\ref{thm:surface-seven-fifths}によって円板の表のいずれかである．
+平坦な内球と辺の半円板を有限個とる．
+内球では二つの調和近似の勾配で向き付きの印を作り，
+半円板では補題\ref{lem:surface-odd-gradient} の印を使う．
+内球では $H=\{1\}$ とし，$Y_i$ は同じ方法で定める．
+第\ref{sec:two-curvature-measures}節の $B_i$ には，
+使う座標の勾配を切断したものの共変微分の長さも加える．
+本節以降では，この各印での $\beta_i$ と
+$\widehat K_{i,a}$ を次のように定め直す．
+\begin{equation}\label{eq:surface-low-weights}
+   d\beta_i=B_i^{h_0}\,dm_i,\qquad
+        \widehat K_{i,a}(z)^{h_0}=\frac1{V_a(z)}
+           \int(1+d_i(z,w)/a)^{-N_0}\,d\beta_i(w).
+\end{equation}
+\eqref{eq:surface-odd-gradient}の証明から $\beta_i(X_i)\le C$ である．
+ここでは $B_i^4\,dV_i$ の質量の上界を使わない．
+
+\begin{lemma}\label{lem:surface-low-weights}
+補題\ref{lem:regular-ball-volumes} の結論は
+\eqref{eq:surface-low-weights} で成立する．
+その $y_i$ に対し $a\le\delta$ で
+\[
+              \widehat K_{i,a}(y_i)\le C\delta^{-5/7} .
+\]
+\end{lemma}
+\begin{proof}
+正則部分の比較点での全半径での質量と方向の比較には
+\cite[定理23.1，26.1]{Short}と，
+定理\ref{thm:surface-flux-low} の証明における各 $b_{i,j}$ での
+局所二乗近似を使う．
+$\beta_i$ を確率体積測度に対する極大関数の条件に加えるときは，
+その全質量の一様上界により \eqref{eq:reference-maximal}を課せる．
+これはやはり所定の内球の一定割合を残す．
+その上で，内点の調和枠との印の差と調和近似の
+Hessian の二乗平均を小さくする選択は同じである．
+よって補題\ref{lem:regular-ball-volumes}の証明で，
+\eqref{eq:critical-volume-ref} と平行移動の同定を得る．
+最後に \eqref{eq:reference-maximal} と二進環での体積比較により
+$\widehat K_{i,a}(y_i)^{h_0}\le C\delta^{-2}$ となる．
+\end{proof}
+
+次節で積の球の質量 $p_i(t)$，群 $G_*$ は
+\eqref{eq:critical-ball-mass}，\eqref{eq:critical-ref-group}のままである．

@@ -1,0 +1,51 @@
+% !TeX root = ../tensor-limits.tex
+\section{平坦な錐と円板への帰着}\label{sec:lower-orbifold}
+
+\begin{proof}[定理\ref{thm:surface-seven-fifths}の証明]
+\proofstep{内点と境界}
+定理\ref{thm:lower-surface-density}，
+\ref{thm:lower-surface-vanishing} により
+定理\ref{thm:critical-flat-surface}の証明を使う．
+境界での回転角について確認する．
+接線に沿う熱勾配を規格化した $e$ は局所的に $\mathfrak D_2$ に入り，
+$De\in L^{h_0}_{\mathrm{loc}}$ である．
+従って $W=\nabla_e e-(\operatorname{div}e)e$ は同じ指数で局所可積分，
+$\operatorname{div}_m W=0$ は
+定理\ref{thm:lower-surface-density}の交換式による．
+二重化の局所座標での原始関数は
+$W^{1,h_0}_{\mathrm{loc}}$ に入り，$h_0>2$ だから連続である．
+片側への零延長を使えば境界で回転角を零にとれる．
+回転した平行場を境界まで使う際の微分の誤差には
+$|d\alpha|+|De|$ の局所二乗上界が使える．
+従って同定理の平坦な座標と，階数零の点の近くでの
+平坦な錐の表示を得る．
+
+\proofstep{錐角}
+$r_l\downarrow0$ で取った各接錐への対角列では，
+対応する $o_i$ を中心に $r_l$ の球の質量で割った単位で，
+\[
+       \frac{r_l^{2p}}{m_i(B_{r_l}(o_i))}
+              \int_{X_i}|\Rm_i|^p\,dm_i\le C r_l^{4/5}.
+\]
+ここでは $l$ ごとに $i$ を十分大きくしている．
+従って \cite[定理99.1]{Frame} により定理\ref{thm:heat-on-plane-cones}
+の Gaussian による \eqref{eq:flat-cone-heat}がある．
+その後の多項式の議論から，錐角は $2\pi/n$，
+境界の角は $\pi/m$ である．
+第\ref{sec:linear-tangent-plane}節と命題\ref{prop:tangent-plane-group}の
+\eqref{eq:tangent-plane-group}も従う．
+実際，水平面での Kähler 形式の消滅は
+第\ref{sec:surface-rough-components}節と熱勾配の収束を使う．
+平面上の有限群を指定した後，接錐の尺度で近似列の枠を作るには，
+\cite[定理110.2]{Frame}の定テンソルの近似に軌道への射影を使う．
+このとき枠の微分と切断の微分の消滅は $h_0$ 乗である．
+
+\proofstep{変形点}
+最後の仮定の下で \cite[系29.2]{Dual} を使う．
+本質次元三なら同稿定理180.1により曲率の $4/3$ 乗積分が発散する．
+測度が確率だから \eqref{eq:surface-seven-fifths} に反する．
+一次元の円は \cite[系76.2]{Short}に，閉区間は
+\cite[定理120.1]{Frame}に反する．
+従って二次元であり，上で得た平坦軌道体について
+定理\ref{thm:critical-orbifold-disc}の位相と角の数え上げを使える．
+\end{proof}

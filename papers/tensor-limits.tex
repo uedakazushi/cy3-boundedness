@@ -54,9 +54,9 @@
 \newcommand{\cW}{\mathcal W}
 \newcommand{\cN}{\mathcal N}
 \newcommand{\cL}{\mathcal L}
-\title{曲率の 3/2 乗平均が有界な崩壊での\\テンソルの近似と二次元極限}
+\title{曲率の積分が有界な崩壊での\\テンソルの近似と二次元極限}
 \author{}
-\date{2027年1月1日\quad v1.6}
+\date{2027年1月1日\quad v1.7}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -90,6 +90,13 @@ Picard 数一の Calabi--Yau 三次元多様体を直径一で考える．
 予め選んだ変形点での二つの周期の面積の上界に反する．
 従って，第三 Betti 数が有界で原始偏極の三乗が発散するならば，
 この変形点で曲率の $3/2$ 乗平均は無限大に発散する．
+さらに本質次元二で曲率の $7/5$ 乗平均が有界であれば，
+極限が面積の定数倍を測度とする平坦軌道体であることを示す．
+密度の一定性を先に示し，極限上の球の面積を使って
+三次形式と試験テンソルの微分の四乗上界を得る．
+直線の境界での流束の誤差は半径の $9/7$ 乗以下となり，
+経路に沿う二つの長さでの格子も比較できる．これらにより，
+上記の変形点では曲率の $7/5$ 乗平均も無限大に発散する．
 \end{abstract}
 
 \input{sections/limit-tensor-setting}
@@ -154,6 +161,26 @@ Picard 数一の Calabi--Yau 三次元多様体を直径一で考える．
 \input{sections/link-around-reflection}
 \input{sections/reflected-graph-sum}
 \input{sections/curvature-mean-divergence}
+\input{sections/surface-seven-fifths}
+\input{sections/surface-tensor-inputs}
+\input{sections/surface-rough-components}
+\input{sections/lower-surface-connection}
+\input{sections/lower-energy-recovery}
+\input{sections/lower-normal-detection}
+\input{sections/lower-surface-density}
+\input{sections/surface-fourth-powers}
+\input{sections/lower-cubic-pairing}
+\input{sections/lower-surface-vanishing}
+\input{sections/lower-orbifold}
+\input{sections/surface-odd-gradient}
+\input{sections/surface-flux-low}
+\input{sections/surface-low-weights}
+\input{sections/surface-low-volumes}
+\input{sections/surface-first-mark}
+\input{sections/surface-low-paths}
+\input{sections/surface-low-signs}
+\input{sections/surface-low-graph}
+\input{sections/seven-fifths-divergence}
 
 \begin{thebibliography}{99}
 \bibitem{Xu}
@@ -176,7 +203,7 @@ K.~Xu, \emph{Picard ranks and Hodge numbers of Calabi--Yau varieties},
 {\texttt{short-classes.tex}}，v4.0．
 \bibitem{Dual} \emph{非崩壊 RCD 空間の双対性と Calabi--Yau 三次元多様体の崩壊極限}，
 \href{https://github.com/uedakazushi/cy3-boundedness/blob/main/papers/limit-duality.tex}
-{\texttt{limit-duality.tex}}，v3.2．
+{\texttt{limit-duality.tex}}，v4.7．
 \bibitem{Mirror}
 \emph{Ricci 平坦多様体の熱核の交換子と鏡の反射による格子の保存}，
 \href{https://github.com/uedakazushi/cy3-boundedness/blob/main/papers/mirror-lattice.tex}
@@ -184,6 +211,6 @@ K.~Xu, \emph{Picard ranks and Hodge numbers of Calabi--Yau varieties},
 \bibitem{Frame}
 \emph{曲率の積分が小さい Ricci 平坦多様体の枠の上での熱流とユークリッド運動群}，
 \href{https://github.com/uedakazushi/cy3-boundedness/blob/main/papers/frame-development.tex}
-{\texttt{frame-development.tex}}，v1.8．
+{\texttt{frame-development.tex}}，v2.3．
 \end{thebibliography}
 \end{document}

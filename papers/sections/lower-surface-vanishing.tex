@@ -1,0 +1,47 @@
+% !TeX root = ../tensor-limits.tex
+\section{平滑化を戻すときの指数と曲率の消滅}\label{sec:lower-surface-vanishing}
+
+\begin{theorem}\label{thm:lower-surface-vanishing}
+\eqref{eq:surface-seven-fifths} の下で
+$C=0$，$S=0$，$DP=0$，$\cR=0$ である．
+\end{theorem}
+\begin{proof}
+定理\ref{thm:cubic-heat-energy}と同じく，$C$ に値だけが
+二乗強収束する対称三階テンソル $U_i$ を選び，
+$V_i(t)=\bP_{i,t}U_i$，$E_i(t)=\|\nabla\bP_{i,t/2}U_i\|_2^2$
+とする．各固定 $t>0$ で \eqref{eq:limit-heat-bounds} がある．
+可算個の $t\downarrow0$ で同時に部分列をとって
+補題\ref{lem:surface-rough-components}を使うと，
+$L_i V_i(t)$ の二乗弱極限は二階微分の $L^q$ 弱収束により
+$-D_jD_j V(t)$ である．
+$\lim_i E_i(t)=E(t)$ とすれば，
+命題\ref{prop:lower-cubic-pairing}による部分積分と
+\eqref{eq:cubic-source-bound}で
+\[
+     \|DV(t)\|_2^2\le E(t)
+        =\int\langle DC,DV(t)\rangle\,dm
+               \le C_*(\|C\|_2+\sqrt{E(t)})
+\]
+を得る．
+従って $E(t)$ は一様有界となる．
+
+$t\downarrow0$ で $V(t)\to C$ は値の二乗強収束である．
+実際，$C$ を有界な枠の有限和で値だけ近似すれば，その近似には
+微分の二乗上界がある．
+定理\ref{thm:cubic-heat-energy}の対角列の議論を
+補題\ref{lem:surface-rough-components}で使うと，
+$DV(t)$ の二乗弱極限は $DC$ であり，
+$\|DC\|_2^2\le\liminf E(t)$ を得る．
+また，補題\ref{lem:cubic-size}のスカラーの評価で
+$\|V(t)\|_{56}\le C'$ となるから
+$V(t)\to C$ は $L^{28}$ 強収束でもある．
+従って \eqref{eq:cubic-source-identity} で
+$\cR,C,V(t)$ の積の極限をとれる．
+これで \eqref{eq:cubic-energy-inequality}を得る．
+この式から \eqref{eq:critical-cubic-sign}への計算には
+$DC\in L^2$，$C\in L^4$ と上の三つの因子の積の可積分性があればよい．
+従って第\ref{sec:critical-cubic-zero}節の証明が適用できる．
+\end{proof}
+
+$|\Rm_i|$ 自身の弱極限を零としたのではなく，
+符号を保って弱収束した曲率テンソルの消滅を得た．

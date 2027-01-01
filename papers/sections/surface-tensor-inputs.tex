@@ -1,0 +1,49 @@
+% !TeX root = ../tensor-limits.tex
+\section{一次と二次の微分を別々に切る}\label{sec:surface-tensor-inputs}
+
+以下，\eqref{eq:surface-seven-fifths}を仮定する．
+
+\begin{lemma}\label{lem:surface-tensor-inputs}
+\eqref{eq:limit-heat-bounds}を満たす $V_i$ に対し，
+$T_i=\nabla V_i$，$H_i=(1+|T_i|^2)^{1/2}$ とおくと
+\begin{align}
+    \int\big(|T_i|^{h_0}+|\nabla T_i|^q\big)\,dm_i&\le C,\label{eq:surface-tensor-inputs}\\
+    \int_{\{H_i\le M\}}|\nabla T_i|^2\,dm_i
+                   &\le C M^{6/5} \qquad (M\ge1). \label{eq:surface-tensor-bounded}
+\end{align}
+特に $1/H_i,T_i/H_i$ および各固定した $M$ での
+$\chi(|T_i|/M)T_i$ は一様有界で微分の二乗積分も有界である．
+$\chi$ は補題\ref{lem:limit-tensor-components}での切断である．
+\end{lemma}
+\begin{proof}
+\cite[補題110.1]{Frame}の $2<r<3$ での評価を
+$L_i V_i$ に用い，$\|L_i V_i\|_{h_0}\le C$ を得る．
+従って同稿定理107.1，命題108.1を一般のテンソルの指数で適用できる．
+切断は恒等的に一でよい．これで $T_i$ の上界，
+\eqref{eq:surface-tensor-bounded} と
+\[
+         m_i\{|\nabla T_i|>\lambda\}\le C\lambda^{-p}
+                                      \qquad(\lambda\ge1)
+\]
+を得る．$q<p$ なので分布関数を積分すれば
+\eqref{eq:surface-tensor-inputs}となる．
+$1/H_i,T_i/H_i$ の微分は $C H_i^{-1}|\nabla T_i|$ 以下である．
+$2^j\le H_i<2^{j+1}$ の部分で二乗積分をとると
+\eqref{eq:surface-tensor-bounded} により $C2^{-4j/5}$ 以下で，
+和がとれる．最後の切断については $H_i\le 1+2M$ だけを使えばよい．
+\end{proof}
+
+\begin{corollary}\label{cor:surface-local-inputs}
+球に中心をとり，長さと測度の単位を変更した場合を含めて，
+固定した大きい球で
+\[
+       |V_i|+|L_i V_i|\le C,\qquad
+        \int(1+|\nabla V_i|^2+|\Rm_i|^p)\,dm_i\le C
+\]
+ならば，同じ積分の結論が少し小さい同心球で成立する．
+\end{corollary}
+\begin{proof}
+勾配と Laplacian の有界な切断を入れた
+\cite[定理107.1，命題108.1]{Frame}を使う．
+$L_i V_i$ の微分の上界は両方の結論に不要である．
+\end{proof}

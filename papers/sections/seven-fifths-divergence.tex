@@ -1,0 +1,55 @@
+% !TeX root = ../tensor-limits.tex
+\section{原始次数と曲率の 7/5 乗平均の発散}\label{sec:seven-fifths-divergence}
+
+\begin{theorem}\label{thm:seven-fifths-divergence}
+第\ref{sec:limit-tensor-setting}節の代数的仮定の下で，
+$b_3(X_i)$ が有界で原始偏極の三乗が無限大に発散するとする．
+\cite[系29.2]{Dual}の変形点で直径一の Ricci 平坦計量 $g_i$，
+確率体積測度 $m_i$ をとる．このとき
+\begin{equation}\label{eq:seven-fifths-divergence}
+                       \int_{X_i}|\Rm(g_i)|^{7/5}\,dm_i\to\infty .
+\end{equation}
+従って $b_3$ と，この点での曲率の $7/5$ 乗平均の上界を固定すると
+原始偏極の三乗は有界である．
+\end{theorem}
+\begin{proof}
+有界な部分列をとれれば，さらに測度付き収束部分列をとる．
+定理\ref{thm:surface-seven-fifths} の最後の主張と
+定理\ref{thm:surface-low-graph} が矛盾する．
+原始次数は変形で変わらないので，後半も従う．
+\end{proof}
+
+\begin{corollary}\label{cor:seven-fifths-radii}
+同じ発散列に対し，$S_i=|\Rm(g_i)|$，
+$M_i=1+\int S_i^2\,dm_i$ とおく．
+任意の $\epsilon>0$ に対し $\rho_i\to0$，
+$\rho_i\ge M_i^{-5/6}$ をとり
+\begin{equation}\label{eq:seven-fifths-radii}
+      \frac{(1+|\log\rho_i|)^{1+\epsilon}}{\rho_i^{14/5}}\,
+                m_i\{S_i\ge\rho_i^{-2}\}\to\infty
+\end{equation}
+とできる．特に，$b_3$ の上界に加えて，ある $\alpha>14/5$ で
+全ての $0<\rho<1$ について $m\{|\Rm|\ge\rho^{-2}\}\le C\rho^\alpha$
+を一様に課しても原始次数の有界性が従う．
+\end{corollary}
+\begin{proof}
+$S_i>M_i^{5/3}$ の部分では
+$S_i^{7/5}\le S_i^2/M_i$ なので積分は一以下である．
+$S_i<1$ の部分の寄与も一以下である．
+残りを $2^k\le S_i<2^{k+1}$ に分けると
+\[
+    \int S_i^{7/5}\,dm_i
+      \le 2+C_\epsilon\max_{0\le k\le(5/3)\log_2 M_i}
+              (1+k)^{1+\epsilon} 2^{7k/5}\,m_i\{S_i\ge 2^k\}
+\]
+となる．実際 $\sum_{k\ge0}(1+k)^{-1-\epsilon}<\infty$ を使う．
+最大となる整数 $k_i$ は発散し，
+$\rho_i=2^{-k_i/2}$ とすればよい．
+\end{proof}
+
+この結果は，ほとんど全ての点で局所的な曲率上界があるという
+定性的な条件からは得られない．小さい長さでの例外集合の
+確率体積が問題になる．また $M_i$ は
+$1+C_6 D_i^4 c_i/\mathfrak d_i^{1/3}$ である．
+第三 Betti 数の上界だけで \eqref{eq:seven-fifths-radii} を
+排除することは未解決である．

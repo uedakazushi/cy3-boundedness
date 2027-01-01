@@ -1,0 +1,55 @@
+% !TeX root = ../tensor-limits.tex
+\section{境界の長さより小さい流束の誤差}\label{sec:surface-flux-low}
+
+\begin{theorem}\label{thm:surface-flux-low}
+定理\ref{thm:edge-flux-lattice}の結論は
+\eqref{eq:surface-seven-fifths}の下で成立する．
+\end{theorem}
+\begin{proof}
+\proofstep{平坦な内点の比較}
+第\ref{sec:translation-trace-limit}節の $b=b_{i,j}$ と
+内点の近似 $F_i$ をとる．$z_i$ を $m_i$ に従ってとると，
+各固定 $A$ で
+\[
+    \av_{B_{Ab}(z_i)}\left(1-\chi_i+b^2|\nabla F_i|^2+
+                        b^{h_0}(Y_i^{h_0}+|\Rm_i|^p)\right)dm_i
+\]
+は，指定した小さい内球に中心を限った期待値が零に近づく．
+球平均を再び積分すると体積比較で積分の定数倍以下であり，
+最後の括弧には \eqref{eq:surface-odd-gradient} を使う．
+同じ計算で $(b K_{i,b}(z_i))^{h_0}$ の期待値も $O(b^{h_0})$
+である．実際，二進環で半径を $2^l$ 倍すると体積比による費用は
+$2^{6l}$ 以下で，重みは定数倍を除き $2^{-lN_0}$ である．
+必要な場合に $F_i$ は少し外で切っておく．
+従って補題\ref{lem:critical-local-trace}の証明の部分列で
+\cite[定理99.1，系105.1]{Frame}による標識した商が得られる．
+二つの熱勾配と平行テンソルの収束，方向微分の同定を使うと
+平行移動の群は $G_j$ である．
+
+このとき \cite[第43--45節]{Frame} で必要な収束は
+同稿第125節の証明の初めで確認した通り，
+各固定球で曲率の $p$ 乗積分と枠の微分の二乗積分が消えれば使える．
+$F_i$ に近い方の代表を用いた一つの射影もその極限の射影に
+二乗強収束するので，\eqref{eq:critical-trace-slot} と
+\eqref{eq:critical-trace-sum} を得る．
+従って命題\ref{prop:edge-trace-inside}が成立し，
+内点では $Z_{i,b,\xi}$ は法線の近似 $N_i$ に
+\eqref{eq:edge-constant} の $a_\xi$ を掛けたものに近づく．
+
+\proofstep{辺での比較}
+固定した小さい半径 $a$ で，辺の点に近づく $o_i$ を中心とする．
+$V_a(o_i)\to c_*\pi a^2/2$ だから，十分先で $b K_{i,a}(o_i)\le1$
+である．定理\ref{thm:edge-flux-lattice}の試験 $\varphi_i$ を
+\eqref{eq:surface-odd-bound} とともに用いると
+\[
+       \limsup_i\left|\int \langle\nabla\varphi_i,Z_{i,b,\xi}\rangle\,dm_i
+                       \right|\le C_\xi a^{9/7}.
+\]
+一方，内点での比較と境界に沿う部分の質量を零にする操作により，
+絶対値の中の極限は
+$-c_* a_\xi a\int_\R\varphi(|s|)\,ds$ である．
+$9/7>1$ だから $a_\xi=0$ であり，
+\eqref{eq:critical-heat-k}の Fourier 変換の台を比べれば
+$R G_j=G_j$ となる．
+よって $R$ は各 $E_j,\Lambda_j$ も保つ．
+\end{proof}

@@ -1,0 +1,53 @@
+% !TeX root = ../tensor-limits.tex
+\section{二次元極限で法線を含む跡の微分}\label{sec:surface-odd-gradient}
+
+定理\ref{thm:surface-seven-fifths}の初めの仮定の下で，
+第\ref{sec:critical-translation-data}節の記号を使う．
+引き続き $p=7/5$，$h_0=14/5$，$m=c_*\,dA$ とする．
+平坦な内点で \eqref{eq:surface-translation-flag}の格子があり，
+全て平行である．実際，命題\ref{prop:lower-surface-connection}の
+証明で得た旗と，$S=DP=0$ に対する
+命題\ref{prop:critical-translation-data}の変分の証明が使える．
+
+\begin{lemma}\label{lem:surface-odd-gradient}
+半円板上で補題\ref{lem:critical-edge-frame}の
+\eqref{eq:critical-mark-cost}を
+\begin{equation}\label{eq:surface-odd-gradient}
+      Y_i=|d\chi_i|+\chi_i|\nabla A_i|,\qquad
+                         \int Y_i^{h_0}\,dm_i\le C
+\end{equation}
+に替えて，残りの結論が成り立つ．
+また $N_0>22$ を固定して
+\[
+     K_{i,a}(z)^{h_0}=\frac1{V_a(z)}
+         \int (1+d_i(z,w)/a)^{-N_0}(Y_i^{h_0}+|\Rm_i|^p)\,dm_i(w)
+\]
+とおけば，$0<b\le a$，$bK_{i,a}(z)\le1$ のとき
+\eqref{eq:odd-trace} の $Z_{i,b,\xi}$ は
+\begin{equation}\label{eq:surface-odd-bound}
+    |Z_{i,b,\xi}|\le C,\qquad
+     \int_{B_a(z)}|\nabla Z_{i,b,\xi}|\,dm_i
+            \le C_\xi V_a(z) K_{i,a}(z)\le C'_\xi V_a(z)^{9/14}
+\end{equation}
+を満たす．
+\end{lemma}
+\begin{proof}
+定理\ref{thm:lower-surface-density}の $U_i\to P$ の近似で
+$\nabla U_i$ の二乗積分は零に近づく．
+従って $\widehat P_i=\bP_{i,1}U_i$ は同じ強極限をもち，
+補題\ref{lem:surface-tensor-inputs}でその微分の $h_0$ 乗積分は
+一様有界である．
+接線の調和座標近似 $x_i$ では $\nabla^2x_i$ の同じ上界が
+\cite[補題122.1]{Frame}を $dx_i$ に用いて従う．
+調和近似の存在と微分の二乗強収束には，
+スカラーの熱試験による近似と調和置換を用いる．
+境界は面積零であるから，成分の収束は内点での確認で十分である．
+従って補題\ref{lem:critical-edge-frame}の軌道への射影で
+\eqref{eq:surface-odd-gradient}となる．
+
+補題\ref{lem:odd-trace}の証明の各射影ごとの微分の式で，
+\cite[定理111.1]{Frame}を用いる．
+$Y_i$ は球上の平均が $C K_{i,a}(z)$ 以下であり，分母の
+$L_b$ は $V_b^{-1}$ と比較できるので，微分の最初の上界を得る．
+最後は $1-1/h_0=9/14$ と積分の一様上界による．
+\end{proof}

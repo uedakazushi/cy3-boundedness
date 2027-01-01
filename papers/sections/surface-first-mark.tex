@@ -1,0 +1,51 @@
+% !TeX root = ../tensor-limits.tex
+\section{最初の長さの全ての中心と三つの台}\label{sec:surface-first-mark}
+
+\begin{proposition}\label{prop:surface-first-mark}
+第\ref{sec:surface-low-weights}節の仮定の下で
+命題\ref{prop:uniform-first-scale}の表示を得る．
+さらに \eqref{eq:critical-first-line} と
+$E_2\subset J\cH$ が成り立つ．
+\end{proposition}
+\begin{proof}
+\proofstep{全ての中心}
+$t_i\ge c_0 r_i$，$t_i\to0$ とし，半径 $t_i$ から小さい固定半径まで
+$V_a(z_i)\ge p_i(a)/4$ と仮定する．
+この範囲で $p_i(a)\ge c a^2$ なので，
+\[
+      a\widehat K_{i,a}(z_i)\le C a^{2/7},\qquad
+          \sum_{t_i\le a\le\delta}a\widehat K_{i,a}(z_i)\le C'\delta^{2/7}.
+\]
+従って定理\ref{thm:surface-low-volumes}が成立する．
+仮の体積比の下界が破れれば，比が $1/4$ となる最大の半径は
+固定半径での極限から零に近づく．そこでは上の議論によって
+極限が $1/2$ 以上となるから矛盾する．
+これで命題\ref{prop:uniform-first-scale}の最初の二項を得る．
+枠の上での近似には \cite[定理99.1，系105.1，定理110.2]{Frame}
+を用い，定テンソルの近似の微分は $h_0$ 乗で消える．
+重なる内球での印の差にも，微分の $h_0$ 乗上界と球の質量の下界から
+平均振動の上界 $C a^{2/7}$ を使えるので第三項が従う．
+
+\proofstep{第一の指標}
+第\ref{sec:regular-first-windows}--\ref{sec:transport-angular-path}節の
+議論で必要な球の比較は第一の長さの固定倍である．
+具体的には，正則部分の窓での調和近似と
+補題\ref{lem:first-mirror-window}の端の球には，
+\eqref{eq:controlled-ratio}と半円板の測度の表示を使う．
+補題\ref{lem:matching-first-forms}と
+命題\ref{prop:first-intersection-step}で積分を極限に移すときは，
+固定した拡大球での一様 Lipschitz の近似の一様収束と
+微分の二乗強収束を使う．
+従って定理\ref{thm:transport-angular-path}の閉二形式と
+\eqref{eq:angular-path-limit}が得られる．
+定理\ref{thm:surface-flux-low}で辺の反射も各格子を保つから，
+$E_1$ の $J\cH$ への射影が零でないとすれば，
+命題\ref{prop:balanced-flat-graph}で三組の経路をとれる．
+各閉二形式と Kähler 形式の二乗の交点数が非零で，
+三つの台の共通部分が空となり，補題\ref{lem:triple-support}に反する．
+従って $E_1\subset\cW$ である．
+\cite[定理23.2，25.1]{Short}を適用する中心には，
+前節の内点での印の条件を同時に課せる．よって
+第\ref{sec:first-direction-in-line}節と同じく，
+$\dim E_1=1$，$u_i=o(r_i)$，$E_2\subset J\cH$ を得る．
+\end{proof}

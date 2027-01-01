@@ -1,0 +1,52 @@
+% !TeX root = ../tensor-limits.tex
+\section{任意の半径での体積比と向き}\label{sec:surface-low-volumes}
+
+\begin{theorem}\label{thm:surface-low-volumes}
+\eqref{eq:surface-low-weights}で
+\eqref{eq:small-edge-sum} が成り立つ中心と半径について，
+定理\ref{thm:marked-ball-volumes}の結論が成立する．
+平坦な内球では $H=\{1\}$ とし，二つの座標の収束を得る．
+\end{theorem}
+\begin{proof}
+\proofstep{中央値}
+定理\ref{thm:marked-ball-volumes}と同じく $b=t_i$ とする．
+半径 $\delta$ の内球の比較点 $y_i$ では
+\[
+         \sum_{t_i\le a\le\delta} a\widehat K_{i,a}(y_i)
+                                \le C\delta^{2/7}.
+\]
+また，固定した $\delta$ で二中心を含む半径 $10\delta$ の球でも
+十分先で
+\[
+     10\delta\,\widehat K_{i,10\delta}(z_i)
+                           \le C\delta^{1-2/h_0}=C\delta^{2/7}.
+\]
+実際，球の質量の極限は $c\delta^2$ 以上である．
+\cite[定理111.1，系119.1]{Frame}による切り詰めと
+隣り合う中央値の差の評価を使う．
+$1-\chi_i$ の平均は固定球で消え，小さい半径までの変化は
+Poincaré 不等式により同じ和の定数倍以下である．
+従って $\delta$ が十分小さく $i$ が十分大きいとき，
+各半径で $b K_{i,a}\le1$ と切断の平均の小ささを使える．
+この段階では $\delta$ を固定して和の上極限を評価し，
+その後 $\delta\downarrow0$ とする．
+$y_i$ では $b$ の固定倍で $b\widehat K_{i,b}(y_i)\to0$ であり，
+印の条件もあるので，定理\ref{thm:surface-flux-low}の
+証明と同じ跡の極限から \eqref{eq:critical-benchmark} を得る．
+これは $\delta$ によらない．
+以上で $z_i$ での中央値が同じ値に $o(1)$ で近づく．
+内球では最初の式の係数 $2$ は $1$ になる．
+
+\proofstep{平行移動と座標}
+$z_i$ で長さを $b$ で割った各固定球において，
+\eqref{eq:small-edge-sum} から曲率の $p$ 乗平均，
+枠の微分の $h_0$ 乗平均が消える．
+従って \cite[定理99.1，系105.1]{Frame} の商を使える．
+さらに定理\ref{thm:surface-flux-low}で $G_*$ が
+$H$ で保たれるため，定理\ref{thm:marked-ball-volumes}で
+跡の比から群を決め，跡の大きさから \eqref{eq:controlled-ratio}を
+得る部分が使える．
+座標の勾配と切断した枠の対応する列との差の長さは
+微分が $C B_i$ 以下である．従って \eqref{eq:small-edge-sum}により
+その球平均は零に近づき，極限の座標と微分の収束も従う．
+\end{proof}

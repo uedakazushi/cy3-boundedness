@@ -1,0 +1,65 @@
+% !TeX root = ../tensor-limits.tex
+\section{第二の長さで必要になる経路の積分}\label{sec:surface-low-paths}
+
+第\ref{sec:curve-control-measure}節で，
+$\beta_i$ に \eqref{eq:surface-low-weights}を使い
+\[
+       \sigma_i=m_i+\mu_i^3+\sum\beta_i,\qquad
+       L_{i,t}(z)^2=\sup_{a\ge t}\frac{\sigma_i(B_a(z))}{V_a(z)},\qquad
+       L_i(z)=\sup_{t>0}L_{i,t}(z)
+\]
+とする．経路に使う有限個の印について和をとり，
+$\mu_i^3$ の質量は $b_3(X_i)$ なので，$\sigma_i(X_i)$ は有界である．
+平方根を使うのは調和三形式の二乗積分を評価するためであり，
+$\beta_i$ の指数を $h_0$ に下げてもこの点は変わらない．
+
+\begin{lemma}\label{lem:surface-low-paths}
+長さが正の下界をもつ経路で \eqref{eq:path-cost} が成り立てば，
+経路上の全ての点 $z$ と十分小さい全ての $t>0$ に対して
+\begin{equation}\label{eq:surface-low-paths}
+         L_{i,t}(z)\le C/t,\qquad t\widehat K_{i,t}(z)\le C't^{2/7}
+\end{equation}
+となる．また \eqref{eq:cost-discrete} が成り立つ．
+\end{lemma}
+\begin{proof}
+弧長で $t$ 以内の全ての $y$ で $L_{i,t}(z)\le C L_i(y)$ だから
+最初の主張と \eqref{eq:cost-discrete} は補題\ref{lem:cost-all-points}
+と同じである．
+$\beta_i\le\sigma_i$ と二進環での体積比較により
+\[
+       \widehat K_{i,t}(z)^{h_0}\le C L_{i,t}(z)^2 .
+\]
+よって第二の上界を得る．
+\end{proof}
+
+\begin{proposition}\label{prop:lower-path-criterion}
+第\ref{sec:surface-low-weights}節の仮定の下で，
+この $\sigma_i$ を使って命題\ref{prop:regular-path-scales} と
+定理\ref{thm:second-path-criterion} の結論が成り立つ．
+\end{proposition}
+\begin{proof}
+\eqref{eq:surface-low-paths}を二進半径で足すと
+\eqref{eq:small-edge-sum}が，任意の小さい下端半径に対して成立する．
+従って定理\ref{thm:surface-low-volumes}を使える．
+第一の拡大で正則な積の球にいるとき，第二の拡大で
+反射が残らないことは \eqref{eq:controlled-ratio}で
+比が $3/4$ となる最大の半径を用いる同じ証明による．
+これで \eqref{eq:critical-second-measure}と
+命題\ref{prop:regular-path-scales}を得る．
+
+第二の長さで隣り合う歩幅の中心では，印の微分の誤差と
+$1-\chi_i$ の球平均が消えるため，命題\ref{prop:transport-along-small-steps}
+で用いた角座標の比較ができる．
+各歩での整三次類の補正は微分形式の恒等式による．
+また命題\ref{prop:path-period-control} では
+$L_{i,u_i}(z)$ が現れるのは $\mu_i^3$ の平方根の上界によるので，
+このまま \eqref{eq:step-harmonic-mass}を使える．
+従って \eqref{eq:cost-discrete} により
+$\|z_i^1\|\le C\sqrt{V_i}/(r_i u_i)$ である．
+固定した内球では $L_i(z_i)\le C$ となる点を選べて，
+$t\widehat K_{i,t}(z_i)\le C't$ となるから，もう一つの類
+$\|z_i^0\|\le C\sqrt{V_i}/r_i$ も得られる．
+よって補題\ref{lem:two-angular-periods}が使え，
+定理\ref{thm:second-path-criterion} の \eqref{eq:must-zero-path}
+が従う．
+\end{proof}

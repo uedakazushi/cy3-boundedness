@@ -2880,4 +2880,34 @@ def interval_local_powers():
 
 interval_local_powers()
 
+def surface_fourth_powers():
+    p, q = R(7,5), R(19,14)
+    h = 2*p
+    assert R(4,3) < q < p and h > 2
+    assert 1/h + 1/q > 1 and 1/h + 1/q == R(291,266)
+    assert 1-2/p+R(1,2) == R(1,14)
+    assert 1-2/q+R(1,2) == R(1,38)
+    assert 1/p+R(1,4) == R(27,28)
+    assert 1/q+R(1,4) == R(75,76)
+    assert 1/p+R(1,4)+R(1,28) == 1
+    assert 1-2/h == R(2,7)
+    assert h-2 == R(4,5)
+    assert R(6,5)-2 == -R(4,5) and h*(1-1/q) == R(14,19)
+
+surface_fourth_powers()
+
+def lower_edge_flux_and_weight():
+    h = R(14,5)
+    assert 1-1/h == R(9,14)
+    assert 2*(1-1/h) == R(9,7) > 1
+    assert 1-2/h == R(2,7)
+    assert (2-h/2)*R(5,3) == 1
+    assert 2*R(5,6) == R(5,3)
+    assert 3 > h
+    # dyadic moment with radius 2^(-k/2)
+    k = symbols("k",integer=True,positive=True)
+    assert simplify((2**(-k/2))**(-h)-2**(R(7,5)*k)) == 0
+
+lower_edge_flux_and_weight()
+
 print("Auxiliary equalities and finite checks passed.")

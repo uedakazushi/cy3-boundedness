@@ -1,0 +1,49 @@
+% !TeX root = ../tensor-limits.tex
+\section{熱流の微分を切るときの一様誤差}\label{sec:lower-energy-recovery}
+
+第\ref{sec:tensor-energy-recovery}節の $\mathfrak D$ の定義で
+\eqref{eq:recovery-lift}の $p_l\ge3/2$ を $p_l>1$ に替えたものを
+$\mathfrak D'$ とし，さらに $DQ\in L^2$ を課したものを
+$\mathfrak D'_2$ とする．
+
+\begin{theorem}\label{thm:lower-energy-recovery}
+$Q\in\mathfrak D'_2$ ならば $Q$ は近似列上一様有界な
+滑らかなテンソルの値と微分についての二乗強極限である．
+従って $\mathfrak D'_2=\mathfrak D_2$ である．
+ここで後者も \eqref{eq:surface-seven-fifths} の下で
+\eqref{eq:recovery-weak}，\eqref{eq:recovery-lift}により定義する．
+\end{theorem}
+\begin{proof}
+定理\ref{thm:tensor-energy-recovery}と同じく
+$V_i=\bP_{i,t}Q_i$，$T_i=\nabla V_i$ とする．
+$Q_i$ は一様有界で $Q$ に二乗強収束する列であり，
+この段階では微分の収束を課さない．
+$E(t)=\limsup_i\|\nabla\bP_{i,t/2}Q_i\|_2^2$ を実現する部分列で
+補題\ref{lem:surface-rough-components}により
+$T_i\to DV$ が二乗強収束する．
+
+$\int\langle Q_i,L_i V_i\rangle\,dm_i$ で $Q_i$ を
+$Q_i^l$ に替えて部分積分した後，
+$T_i$ の切断に伴う誤差はもう一度部分積分して
+\[
+         C\int_{\{|T_i|\ge M\}}|\nabla T_i|\,dm_i
+              \le C_t M^{-h_0(1-1/q)}
+\]
+以下となる．ここで $Q_i^l$ の上限と
+\eqref{eq:surface-tensor-inputs} を用い，
+$C_t$ は $l$ によらない．切った $T_i$ は有界なので
+$p_l>1$ なら共役指数で強収束する．従って $i\to\infty$ の後
+$l\to\infty$ とし，最後に $M\to\infty$ とできる．
+\eqref{eq:recovery-weak} と $DQ\in L^2$ を順に使って
+\[
+           E(t)=\int\langle DQ,DV\rangle\,dm
+                         \le\|DQ\|_2\sqrt{E(t)}
+\]
+を得る．
+熱試験の枠の有限和による値の近似と $h_0>2$ により
+時刻零への値の収束も定理\ref{thm:tensor-energy-recovery}と同じである．
+従って時刻を十分ゆっくり零に近づければ，微分もノルムの
+上界と補題\ref{lem:surface-rough-components}により二乗強収束する．
+この近似があれば \eqref{eq:recovery-lift} で $p_l=2$ を使えるので，
+最後の等式も得る．
+\end{proof}

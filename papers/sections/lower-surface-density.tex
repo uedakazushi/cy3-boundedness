@@ -1,0 +1,41 @@
+% !TeX root = ../tensor-limits.tex
+\section{低い指数での水平射影と密度}\label{sec:lower-surface-density}
+
+\begin{theorem}\label{thm:lower-surface-density}
+\eqref{eq:surface-seven-fifths} の下で
+$P\in\mathfrak D_2$ となり，\eqref{eq:critical-commutation}が
+全ての $A,B\in\mathfrak D_2$ に対して成立する．
+また $m$ は $\HH^2$ の正の定数倍である．
+\end{theorem}
+\begin{proof}
+命題\ref{prop:projector-at-mirrors}で現れる誤差は
+\[
+          |d\theta_\epsilon||A-\bar t P|
+                \le C\one_{\{\epsilon<|V|<2\epsilon\}}|S|
+\]
+であり，$S\in L^{h_0}\subset L^2$ で二乗積分が消える．
+従って $\bar t P$ は局所的に $\mathfrak D_2$ に入る．
+命題\ref{prop:lower-normal-detection}により，
+定理\ref{thm:surface-projector-lift} での除く球は半径の和を
+いくらでも小さくできる．
+このとき切断の微分は一乗で小さくてよい．
+$DP\in L^2$，$d\log w=h^\flat\in L^2$ でもあるので，
+同定理の証明で $P\in\mathfrak D$ を得る．
+定理\ref{thm:lower-energy-recovery}により二乗強近似ができる．
+
+\eqref{eq:critical-commutation}で近似列の二つの微分の積は
+一乗で強収束し，曲率に掛かる値の積は一様有界で
+$L^{7/2}$ で強収束する．$1/p+2/7=1$ により曲率との積分も収束する．
+従ってこの交換式と命題\ref{prop:critical-commutation}の発散の式が成立する．
+水平射影に対しては第\ref{sec:critical-surface-density}節の最後と
+\eqref{eq:lower-surface-trace} により
+\[
+         0=\int \{|\delta P|^2-D_iP_{jk}D_jP_{ik}
+                     +\cR_{ijkl}P_{jk}P_{il}\}\,dm
+                 =-2\int|h|^2\,dm .
+\]
+よって $\log w$ は一定で，連続性と全台性から $O=Y$ である．
+同節と同じく，測度を定数倍して非崩壊 $\RCD(0,2)$ 空間となる．
+\end{proof}
+
+特に以後，$m(B_r)\asymp r^2$ を $0<r\le1$ で一様に使う．

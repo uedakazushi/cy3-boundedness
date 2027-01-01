@@ -1,0 +1,33 @@
+% !TeX root = ../tensor-limits.tex
+\section{二次元極限で曲率の 7/5 乗平均が有界な場合}\label{sec:surface-seven-fifths}
+
+第\ref{sec:limit-tensor-setting}節の仮定のうち
+\eqref{eq:surface-critical}を次に替える．
+\begin{equation}\label{eq:surface-seven-fifths}
+                       \sup_i\int_{X_i} |\Rm_i|^{7/5}\,dm_i<\infty .
+\end{equation}
+極限の本質次元は二とする．
+
+\begin{theorem}\label{thm:surface-seven-fifths}
+この仮定で $m$ は $\HH^2$ の正の定数倍であり，
+$Y$ は境界を許すコンパクトな平坦軌道体となる．
+六次元の枠で $S=0$，$DP=0$，$\cR=0$ が成り立つ．
+また，第三 Betti 数が有界で原始次数が発散する列の
+\cite[系29.2]{Dual}の変形点であれば，
+極限次元を指定せずに \eqref{eq:surface-seven-fifths}を課した場合も
+定理\ref{thm:critical-orbifold-disc}の表のいずれかに帰着する．
+\end{theorem}
+
+ここでは \cite[第106--110節]{Frame} の二つの微分の評価を使う．
+ただし近似列の曲率の積分は消えると仮定していない．
+\[
+                 p=7/5,\qquad h_0=2p=14/5,\qquad q=19/14
+\]
+を固定する．$4/3<q<p$ である．
+一階の微分には $h_0$，二階の微分には $q$ を使う．
+近似列では $1/h_0+1/q>1$ となるため，二つの微分をそのまま
+掛け合わせることはしない．
+まず水平射影を二乗近似して密度の一定性を得る．
+その後で極限の上の球の質量が一様に半径の二乗と比較できることを
+使い，二階微分の $q$ 乗上界から試験の一階微分を
+$L^4$ に入れる．この順序で三次形式の消滅に進める．

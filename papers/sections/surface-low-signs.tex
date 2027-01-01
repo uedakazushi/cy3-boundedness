@@ -1,0 +1,42 @@
+% !TeX root = ../tensor-limits.tex
+\section{第二の指標に移る反射の符号}\label{sec:surface-low-signs}
+
+\begin{proposition}\label{prop:surface-low-signs}
+前節の経路に対して
+命題\ref{prop:sign-between-first-and-second} が成立する．
+\end{proposition}
+\begin{proof}
+\proofstep{正則な球での符号}
+第一の長さの単位で正則な部分の限られた球において，
+第\ref{sec:sign-between-first-and-second}節の第二座標 $Y$ を
+調和関数で近似する．
+命題\ref{prop:surface-first-mark}と調和置換により，
+選んだ持ち上げに従う向きのもとで微分の成分が二乗強収束する．
+重なりでは両方の微分をまとめ，
+\cite[第75節]{Frame}の $F_-\otimes F_-$ の混合項も用いる．
+開始半径 $R_i=c r_i$ でのテンソルの極限は所定の二つの符号を記録し，
+負の固有空間の成分は零ではない．
+
+\proofstep{小さい半径}
+経路上の点を中心として $u_i\le t\le R_i$ で
+\[
+        t\left(\av_{B_t}
+           (Y_i^{h_0}+|\Rm_i|^p)\,dm_i\right)^{1/h_0}
+                       \le C t\widehat K_{i,t}\le C't^{2/7}
+\]
+となる．最後は補題\ref{lem:surface-low-paths}による．
+二進和は $O(r_i^{2/7})$ だから，
+\cite[補題126.1とその直後]{Frame} の
+同時反転する勾配の比較で，二つの符号の関係は
+$u_i$ の球でも変わらない．
+実際，小さい方の尺度で各固定球の曲率の $p$ 乗積分も消え，
+各調和勾配は平行な単位方向に二乗強収束する．
+このため各歩の第二座標の微分を大きい球で選んだ
+調和近似の微分に合わせられる．
+
+各球の中ではこの取り方で隣り合う符号は一致し，
+球が替わるところでは正則な持ち上げの比較の符号となる．
+従って命題\ref{prop:sign-between-first-and-second}の最後と同じく，
+各中心での座標代表の変更は中間で二回ずつ生じ，
+閉路の符号は持ち上げの符号で決まる．
+\end{proof}
