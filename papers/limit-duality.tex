@@ -29,7 +29,7 @@
 \widowpenalty=6000
 \title{非崩壊 RCD 空間の双対性と\\Calabi--Yau 三次元多様体の崩壊極限}
 \author{}
-\date{2027年1月1日\quad v1.9}
+\date{2027年1月1日\quad v2.0}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -60,6 +60,8 @@ Whitney 形式を使って閉カレントを試験する．応用として，
 Hausdorff 次元を一以下に抑える．
 この場合に変形点を上記のように選んでいれば，
 第四の長さで現れるトーラスの次元は二である．
+さらに水平三平面は Lagrange 平面で，
+測度は三次元 Hausdorff 測度の定数倍となる．
 \end{abstract}
 
 \section{序論}\label{sec:intro}
@@ -238,6 +240,14 @@ Xingying Li \cite[第20節，定理20.1]{XLi} では
 真に小さい尺度になることを示す．
 同氏の拡大極限の構成，角座標の移動，その変分を外部入力とする．
 
+定理\ref{thm:weighted-euler}では，残った二つの角方向での発散に
+二次の周期の原始関数の勾配の長さを掛け，
+水平三平面が Lagrange 平面であることを導く．
+単位トーラス体積あたりの質量と角座標の原始関数の長さとの積に対して，
+二乗を超える可積分性を得ることがこの議論の要点である．
+系\ref{cor:product-obstruction}はさらに一つの因子を掛けた積についての
+必要条件を与える．
+
 \input{sections/cocycle-passage}
 \input{sections/thick-loops}
 \input{sections/maximal-density}
@@ -274,6 +284,9 @@ Xingying Li \cite[第20節，定理20.1]{XLi} では
 \input{sections/angular-growth}
 \input{sections/real-characters}
 \input{sections/period-euler}
+\input{sections/transverse-line}
+\input{sections/weighted-euler}
+\input{sections/lagrangian-three}
 
 \begin{thebibliography}{99}
 \bibitem{AH} L. Ambrosio and S. Honda,

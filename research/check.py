@@ -1346,4 +1346,38 @@ def real_character46():
     assert 6*exponent**2 < (2+exponent)**2
 real_character46()
 
+# Limit duality, Sections 38–40. The transverse derivative, the two
+# factors in the divergence, and the signed curl in a Lagrangian plane.
+def weighted_euler47():
+    from sympy import eye
+    k,s = symbols("k47 s47",real=True)
+    K = Matrix([[0,-k,0],[k,0,0],[0,0,0]])
+    M = Matrix.diag(s,s,1)
+    E = Matrix.diag(1,1,0)
+    assert (-K*K+M.T*E*M-E).applyfunc(lambda x: expand(x).subs(s**2,1-k**2))==Matrix.zeros(3)
+    c,b,Q,dZ = symbols("c47 b47 Q47 dZ47")
+    assert expand(b*Q*(2*c-2*dZ)+b*dZ*Q+b*Q*dZ-2*c*b*Q)==0
+    a,d,e,f,g,h,j = symbols("a47 d47 e47 f47 g47 h47 j47")
+    A = [Matrix([[a,d,e],[d,f,g],[e,g,-a-f]]),
+         Matrix([[d,f,g],[f,h,j],[g,j,-d-h]]),
+         Matrix([[e,g,-a-f],[g,j,-d-h],[-a-f,-d-h,-e-j]])]
+    unit = eye(3)
+    z = Matrix([symbols("z47"),symbols("t47"),0])
+    for sign in (1,-1):
+        n = sign*Q*unit[:,2]
+        w = n.cross(z)
+        assert w.cross(n)==Q**2*z
+        dN,dW = [],[]
+        for i,S in enumerate(A):
+            dN.append(S*n)
+            dz = (2*E-unit)*S*z+c*E[:,i]
+            dw = (S*n).cross(z)+n.cross(dz)
+            assert (dw+S*w-c*n.cross(unit[:,i])).applyfunc(expand)==Matrix.zeros(3,1)
+            dW.append(dw)
+        def curl(col):
+            return sum((unit[:,i].cross(x) for i,x in enumerate(col)),Matrix.zeros(3,1)).applyfunc(expand)
+        assert curl(dN)==Matrix.zeros(3,1) and curl(dW)==2*c*n
+        assert expand(sum((dW[i].cross(n)+w.cross(dN[i]))[i] for i in range(3))-2*c*Q**2)==0
+weighted_euler47()
+
 print("Auxiliary equalities and finite checks passed.")

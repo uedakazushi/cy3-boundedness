@@ -1,0 +1,91 @@
+% !TeX root = ../limit-duality.tex
+\section{二つの角方向に直交する直線}\label{sec:transverse-line}
+
+定理\ref{thm:two-angles}の仮定を保つ．
+ここで $Q=w/L$，$L$ はトーラスの周期格子の余体積である．
+$\mathcal V$ 内で $A$ に直交する単位ベクトルを符号を除いて $n$ とする．
+\begin{equation}\label{eq:line-def}
+            \xi=-Jn,\qquad E=\xi^\perp\cap\mathcal H,\qquad
+            b=|\nabla u|,\qquad g\cdot X=\langle H(X)n,n\rangle
+\end{equation}
+とする．$\xi$ は水平で $M\xi=n$，$K\xi=0$ である．
+実際，$b>0$ では $K\nabla u=0$ であり
+$J\nabla u=M\nabla u$ が $n$ の方向になる．
+$b=0$ では $B=0$ であり $J$ は水平と垂直を入れ替える．
+従って常に $R A=E$ である．
+\eqref{eq:angular-transport}により最短線上で
+\begin{equation}\label{eq:line-diff}
+               \nabla^\perp_X n=\Pi H(X)n,\qquad
+               X\log Q=g\cdot X .
+\end{equation}
+第一式は，運ばれた全ての $\lambda\in A$ に対し
+$\langle n,\lambda\rangle=0$ を微分して得られる．
+$n$ の符号は最短線上の枠の区間で連続に選ぶ．
+これらの式は，零測度集合を除いて，枠上で
+$n\otimes n$ の成分と $\log Q$ の有界な切断の Sobolev 微分を与える．
+実際，右辺の係数は枠上で二乗可積分であり，
+第\ref{sec:angular-growth}節の判定法を適用できる．
+
+\begin{lemma}\label{lem:line-bend}
+$\Pi_E$ を水平空間から $E$ への直交射影とする．
+枠の上で
+\begin{equation}\label{eq:line-bend}
+               \nabla_\xi\xi=\Pi_E g,\qquad
+                  \Pi_E\nabla b=b\Pi_E g
+\end{equation}
+である．左辺の第一式は $\xi$ の符号によらない．
+\end{lemma}
+
+\begin{proof}
+\proofstep{垂直方向の跡}
+\cite[第18.1節，(18.2) の直後]{XLi} により
+$z\mapsto[v,z]$ の垂直空間における跡は零である．
+これは垂直な場の弱い発散が零で，水平方向の跡が $B_v$ の
+交代性から消えることによる．
+\eqref{eq:angular-bracket}より像は $\R n$ に入るから
+$\langle[v,n],n\rangle=0$，すなわち $[v,n]=0$ である．
+従って $\langle S_n n,v\rangle=-\langle n,S_v n\rangle=0$ であり，
+水平成分も計算して
+\[
+                 S_n n=-g,\qquad S_n\xi=Jg,\qquad
+                 B_n\xi=K g,\qquad H(\xi)n=M g
+\]
+となる．$S_n$ が $J$ と可換であることを使った．
+
+\proofstep{直線の微分}
+$\xi=-Jn$ の水平微分をとると，
+\[
+ \nabla_\xi\xi=-K B_n\xi+M^*\Pi H(\xi)n
+              =-K^2 g+M^*\Pi M g=\Pi_E g .
+\]
+実際，$M^* M=I+K^2$，$M^* n=\xi$ である．
+この計算は $\xi\otimes\xi$ を微分し，$\xi$ に作用させても得られる．
+従って符号の分枝の微分は要らない．
+
+\proofstep{原始関数の勾配の長さ}
+$D=\nabla u$ とおく．枠上で $D$ は有界で Sobolev 成分をもつ．
+これは $du=w*_\tau B$，$\tau=w C/c$，$w=c/|C|$ と
+平行形式の評価の微分から従う．さらに $\nabla D$ は対称である．
+この最後の点は $u\in D(\Delta)$ を要求しない．
+実際，試験関数の勾配 $X_1,X_2$ をとり，閾値の上に台をもつ有界
+Sobolev 関数 $\phi$ で
+\[
+   X_1\langle D,X_2\rangle-X_2\langle D,X_1\rangle
+                           -\langle D,\nabla_{X_1}X_2-\nabla_{X_2}X_1\rangle
+\]
+を試す．最初の二項で微分を $\phi X_j$ に移せば
+$D$ に関して $L^2$ 連続である．
+$u$ を $W^{1,2}$ で試験関数により近似し，その Hessian の対称性を
+使うと積分は零となる．小さい閾値で切断してから任意の試験を
+掛けられるので，所望の対称性を得る．
+
+$b>0$ では $D$ が $\xi$ の方向である．従って $X\in E$ に対し
+\[
+    b Xb=\langle\nabla_X D,D\rangle
+         =\langle\nabla_D D,X\rangle=b^2\langle\nabla_\xi\xi,X\rangle .
+\]
+最後の等号は $D\otimes D=b^2\xi\otimes\xi$ を微分し
+$E$ に射影した式でもある．
+$b=0$ では Sobolev 微分の局所性で $\nabla b=0$ であり，
+\eqref{eq:line-bend}を得る．
+\end{proof}

@@ -37,15 +37,15 @@ $\int\phi g\,dm=-\int\langle d\phi,Z\rangle\,dm$ となる．
 \end{proof}
 
 \begin{lemma}\label{lem:reflection}
-$y\ge0$ はほとんど至る所有限とする．
-各試験 $f$ について，$\mathcal E$ の可測な直交射影 $P$ と
-$|b_f|\le C|df|$ により
+$1<p<2/(\sqrt6-1)$ とし，$y\ge0$ はほとんど至る所有限とする．
+ある $A_0\in L^{2p}$ があり，各試験 $f$ について，
+$\mathcal E$ の可測な直交射影 $P$ と $|b_f|\le A_0|df|$ により
 \begin{equation}\label{eq:reflection}
     \int\chi(y)\Delta f\,dm
     =-\int\chi'(y)\big(yP:\mathcal S(f)+b_f\big)\,dm
 \end{equation}
 が成り立つとする．ここで $\chi$ は $\chi,\chi',s\chi'(s)$ が
-$s\ge0$ で有界な任意の $C^1$ 関数とし，$C$ は $f$ によらない．
+$s\ge0$ で有界な任意の $C^1$ 関数とし，$A_0$ は $f$ によらない．
 このとき
 \[
                y\in L^{2p}(m),\qquad 1<p<2/(\sqrt6-1) .
@@ -63,6 +63,8 @@ $D_N=2f_N+g_N$ とすると
                           -2\int\chi'(y)b_f\,dm .
 \]
 反射のノルムは $\sqrt6$ で，$\|g_N\|_2\le p\|D_N\|_2/(2+p)$ である．
+誤差項には $f_N^{1-1/p},A_0,|df|$ に対し
+指数 $2p/(p-1),2p,2$ の Hölder 不等式を使う．
 従って \eqref{eq:angular-hessian}から
 \[
     \left|\int D_N\Delta f\,dm\right|

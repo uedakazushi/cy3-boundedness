@@ -1,0 +1,103 @@
+% !TeX root = ../limit-duality.tex
+\section{角座標の余体積と原始関数の長さ}\label{sec:weighted-euler}
+
+第\ref{sec:transverse-line}節の仮定を保つ．
+
+\begin{lemma}\label{lem:product-growth}
+$Q|U|$ は $1<p<2/(\sqrt6-1)$ に対し $L^{2p}$ に属する．
+\end{lemma}
+\begin{proof}
+命題\ref{prop:angular-growth}で $Q$ と $|U|$ を別々に評価して
+Hölder 不等式を適用すると指数が半分になる．
+ここでは積の微分に直交射影を使って同じ指数を保つ．
+$y=Q|U|$ とおく．$y>0$ で $e=U/|U|$ とすると，
+同命題の証明と \eqref{eq:line-diff}より
+\[
+           Xy=y\big(\langle H(X)n,n\rangle
+                     +\langle H(X)e,e\rangle\big)+cQ\langle R e,X\rangle .
+\]
+$e\perp n$ であり，括弧内で $X=\nabla f$ とすると
+$\R e+\R n$ への直交射影 $P$ による $P:\mathcal S(f)$ となる．
+$y=0$ では微分を零とする．
+補題\ref{lem:reflection}の $\chi(y)$ に対し，
+その最短線上の微分は各枠で $C_\chi(|H|+Q)$ 以下である．
+従って，同じく枠上で微分し，
+補題\ref{lem:angular-global}を $\chi(y)\nabla f$ に使える．
+\eqref{eq:reflection}で $A_0=C' Q$ とでき，
+$Q\in L^{2p}$ だから主張を得る．
+\end{proof}
+
+\begin{theorem}\label{thm:weighted-euler}
+定理\ref{thm:two-angles}の仮定の下で
+\[
+                  B=0,\qquad |C|=1,\qquad w=c
+                      \qquad m\text{-a.e.}
+\]
+である．すなわち水平三平面は Lagrange 平面で，位相を一定に選べる．
+さらに $(Y,d,\HH^3)$ は向き付け可能で境界のない
+非崩壊 $\RCD(0,3)$ 空間である．
+\end{theorem}
+
+\begin{proof}
+\proofstep{二方向での跡}
+$Z=M^*U$ とおくと $Z\in E$ である．
+運んだ指標の基底 $\lambda_1,\lambda_2$ に対し $T_j=R\lambda_j$ は
+$E$ の基底である．定理\ref{thm:two-angles}の
+\eqref{eq:period-euler}は二つの $T_j$ についても成立する．
+両辺を $E$ に射影し，そこで跡をとると
+\[
+          \tr_E\nabla Z+Z\log|T_1\wedge T_2|=2c .
+\]
+外積の長さは $1/(s^2 L)=wQ/c^2$ である．
+実際，$M$ は $\xi$ を $n$ に送り，$E$ 上の二つの特異値が $s$ である．
+従って $Z\log|T_1\wedge T_2|=\langle h+g,Z\rangle$ である．
+ここでも跡の式は最短線上で運んだ基底の微分則による
+点ごとの恒等式である．
+残る一方向の跡は補題\ref{lem:line-bend}から
+$\langle\nabla_\xi Z,\xi\rangle=-\langle g,Z\rangle$ となり，
+\begin{equation}\label{eq:rank-two-euler}
+       \tr\nabla Z+\langle h,Z\rangle=2c-2\langle g,Z\rangle .
+\end{equation}
+
+\proofstep{二つの係数の積}
+$\widehat Z=b Q Z$ とする．$b$ は有界であるから，
+補題\ref{lem:product-growth}よりある $q>2$ で
+$\widehat Z\in L^q$ である．
+\eqref{eq:line-diff}と \eqref{eq:line-bend}から，
+$E$ に沿う方向では $b$ と $Q$ のそれぞれの微分はその関数と
+$g$ の対応する成分との積である．従って
+\begin{equation}\label{eq:weighted-euler}
+                    \operatorname{div}_m\widehat Z=2c b Q .
+\end{equation}
+この計算では $b$ で割らず，その零点も含めた式を用いた．
+
+枠上での弱い発散を確認する．$Z$ について
+$|\nabla Z|\le G|Z|+C$，$G\in L^2$ である．
+従って
+\[
+       |\nabla\widehat Z|
+             \le C\big((G+|g|+|db|)Q|U|+Q\big)
+\]
+は枠上で可積分である．
+$Q$ と $|U|$ のそれぞれに $N$ まで一，$2N$ 以上で零となる
+滑らかな切断を掛けて，成分にスカラーの判定法を適用する．
+固定した $N$ では二乗可積分な微分の上界がある．
+切断の微分の項は $C(|g|+|H|)Q|U|+C Q$ で抑えられ，
+$N\to\infty$ でほとんど至る所零となる．
+よって枠上で \eqref{eq:weighted-euler}は弱い意味で成り立つ．
+右辺は大域的に可積分だから補題\ref{lem:angular-global}より
+$\int 2c b Q\,dm=0$ である．$c,Q>0$ から $b=0$ を得る．
+定理\ref{thm:volume-three}を用いて $B=0$，$|C|=1$，$w=c$ となる．
+
+\proofstep{極限の測度}
+$w$ が定数なので $h=0$ である．実際，枠上で有界な切断を用いた
+$\log w$ の微分が $h$ である．
+\eqref{eq:angular-hessian}より $\Delta f=\tr\nabla^2 f$ が
+グラフノルムの稠密性と Hessian の連続性で全ての $f\in D(\Delta)$ に
+成り立つ．従って \cite[定理2.15(2)]{HS} から非崩壊 $\RCD(0,3)$ を得る．
+境界があれば余次元一の特異層の点で二直線を分裂する非ユークリッドの
+接錐があるが，系\ref{cor:two-lines}がこれを排除する．
+実際，定理\ref{thm:cutoff-three}の証明で見たように
+補正熱エントロピーの極限は全ての点で有限である．
+向き付け可能性には $S_C$ と \cite[定理2.1]{BBP} を使う．
+\end{proof}

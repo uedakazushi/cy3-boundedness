@@ -1,0 +1,83 @@
+% !TeX root = ../limit-duality.tex
+\section{Lagrange 平面と二つの符号つきの場}\label{sec:lagrangian-three}
+
+定理\ref{thm:weighted-euler}の状況で，
+水平空間と垂直空間を $J:\mathcal H\to\mathcal V$ で同一視する．
+$\times$ は向き $\tau$ を用いた水平空間の外積とする．
+
+\begin{proposition}\label{prop:lagrangian-three}
+$B_v=0$，$[\mathcal V,\mathcal V]=0$ である．
+$\mathcal A_X=J^{-1}H(X)J$ とおくと，
+$\langle\mathcal A_X Y,Z'\rangle$ は三変数に関して完全対称で
+跡が零である．$Z=M^*U$，$N=Q\xi$，$W=N\times Z$ とすると
+\begin{align}
+     \nabla_X N &=\mathcal A_X N,\qquad
+     \nabla_X W =-\mathcal A_X W+cN\times X,\label{eq:lagrangian-pair}\\
+     dN^\flat &=0,\qquad dW^\flat=2c *_\tau N^\flat,\qquad
+     \tr\nabla N=\tr\nabla W=0 .\label{eq:lagrangian-curl}
+\end{align}
+これらは枠上で $\xi$ の符号を選んだ計算であり，
+辺上では連続に運んだ符号を用いる．両方の場が同時に符号を変える．
+どちらの長さも $1<p<2/(\sqrt6-1)$ で $L^{2p}$ に属する．
+\end{proposition}
+\begin{proof}
+$\langle B_{JY}X,Z'\rangle$ は $X,Z'$ について交代的である．
+一方，$\langle JY,Z'\rangle=0$ を水平方向に微分し，
+$J$ が平行であることを使うと $Y,Z'$ について対称である．
+従って零である．$S_{JY}X=H(X)JY$ は垂直なので，
+$S_{JY}JX=-\mathcal A_X Y$ は水平である．
+これで垂直な括弧は零となる．また $S_{JY}$ の交代性から
+\[
+                \langle\mathcal A_X Y,Z'\rangle
+                          =\langle\mathcal A_{Z'}Y,X\rangle .
+\]
+$H(X)$ の対称性と $h=0$ から三次形式の主張が従う．
+
+$M=J|_{\mathcal H}$ であるから，$\Xi$ を $\xi$ の張る直線への
+射影として \eqref{eq:line-diff}と命題\ref{prop:angular-growth}の式は
+\[
+      \nabla_X \xi=(I-\Xi)\mathcal A_X\xi,\qquad
+      X\log Q=\langle\mathcal A_X\xi,\xi\rangle,\qquad
+      \nabla_X Z=(I-2\Xi)\mathcal A_X Z+c(I-\Xi)X
+\]
+となる．これより $N$ の式が得られる．
+$W$ については，跡零の対称行列 $D$ に対する
+\[
+             (D N)\times Z+N\times(D Z)=-D(N\times Z)
+\]
+を使う．これで \eqref{eq:lagrangian-pair}を得る．
+交代化と跡により \eqref{eq:lagrangian-curl}も従う．
+符号を固定して微分するには，枠での $\xi\otimes\xi$ の一つの対角成分が
+正の閾値を超える所でその成分の平方根を正に選べばよい．
+このとき長さを切断した各場を前節までと同じく微分できる．
+長さの評価は $|N|=Q$，$|W|=Q|U|$ と
+命題\ref{prop:angular-growth}，補題\ref{lem:product-growth}による．
+\end{proof}
+
+\begin{corollary}\label{cor:product-obstruction}
+定理\ref{thm:two-angles}の状況が起これば，どの $q>2$ に対しても
+\[
+                         |N||W|=Q^2|U|\notin L^q(m).
+\]
+特に $Q$，$|W|$ はともに本質的に非有界である．
+\end{corollary}
+\begin{proof}
+$W\times N=Q^2Z$ の発散は枠上で $2cQ^2$ である．
+実際，\eqref{eq:rank-two-euler}を使い，$Q^2$ の微分で
+$g$ の項を消せばよい．また \eqref{eq:lagrangian-curl}でも同じ式を得る．
+積が $L^q$ に属すればこの発散は枠上で弱い意味で成立する．
+詳しくは $|W|,|N|$ でそれぞれ切断し，枠上で同じ符号を使った
+二つの場の外積を微分する．微分の各項は
+$C(|\mathcal A|\,|W||N|+Q^2)$ 以下で可積分であり，
+切断の微分からの項も同じ上界をもち，ほとんど至る所零に近づく．
+符号の選択は有限個の閾値つきの領域で行い，
+$\xi\otimes\xi$ の対角成分の関数による一の分割を使えばよい．
+積は符号によらないので分割の微分は消える．
+従って補題\ref{lem:angular-global}により $\int 2c Q^2\,dm=0$
+となって矛盾する．
+\end{proof}
+
+二つの場を大域的な一形式とみなして一方の閉性と他方の外微分を
+組み合わせるには，符号と特異集合の両方を扱う必要がある．
+長さの積が可積分というだけでは，切断関数の微分との積分が
+零になるとはいえない．
