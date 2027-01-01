@@ -1,0 +1,46 @@
+% !TeX root = ../tensor-limits.tex
+\section{二次元の点を移す微分形式}\label{sec:horizontal-transgression}
+
+単位円板に台をもち積分一の非負の滑らかな動径関数を $\rho$，
+$dA=dq^1\wedge dq^2$ とする．$b\in\R^2$ について
+\[
+       \tau_b(q)=\rho(q-b)dA,\qquad
+       \lambda_b(q)=-\int_0^1\rho(q-tb)\,\iota_b dA\,dt
+\]
+とおく．$\lambda_b$ の台は $0$ から $b$ への線分の一近傍にあり，
+\begin{equation}\label{eq:plane-transgression}
+         d\lambda_b=\tau_b-\tau_0,\qquad
+    \int_{\R^2} \lambda_b^\sharp\,dA=-I b
+\end{equation}
+である．第一式は平行移動した二形式の $t$ に関する微分を
+積分すればよく，第二式は $(\iota_b dA)^\sharp=I b$ による．
+$\sharp$ は計量によるベクトルへの変換である．
+
+\begin{lemma}\label{lem:angular-transfer}
+長さを $r_i$ で割った球内で，二組の滑らかな写像
+$Q,Q'$ から平面への座標と，二つの閉一形式 $\theta,\theta'$ を
+用いる．$|Q-Q'|=o(1)$ で，$dQ,dQ',\theta,\theta'$ は
+この単位で一様有界とする．
+$\theta'-\theta=d f$，$|f|=o(1)$ とする．
+$|Q|\le2$ または $|Q'|\le2$ の部分は球の内部に相対コンパクトとする．
+このとき
+\[
+     {Q'}^*\tau_0\wedge\theta'-Q^*\tau_0\wedge\theta=dC_i
+\]
+となる滑らかなコンパクト台の二形式 $C_i$ があり，
+拡大した単位で $|C_i|=o(1)$ である．
+\end{lemma}
+\begin{proof}
+$Q_t=Q+t(Q'-Q)$ とし，
+$U=\int_0^1\rho(Q_t)dA(Q'-Q,dQ_t)\,dt$ とおく．
+ホモトピー公式で $dU={Q'}^*\tau_0-Q^*\tau_0$ となる．
+従って $C_i=U\wedge\theta'+fQ^*\tau_0$ とすればよい．
+\end{proof}
+
+$Q'$ の値から定数を引き，直交変換を施して近づける場合も，
+座標をそのように選び直して適用できる．
+特に向きの反転では，対応する二形式の符号を変える．
+二つの角座標 $T,T'$ が $\R/\Z$ に値をとり，加法定数の調整で
+一様に $o(1)$ の差であれば，
+$dT'-dT=df$ の原始関数には差の短い持ち上げを使える．
+実係数の有限個の線型結合にも同じことができる．

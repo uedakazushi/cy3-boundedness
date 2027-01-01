@@ -1,0 +1,40 @@
+% !TeX root = ../tensor-limits.tex
+\section{最初のトーラスの方向と二次類}\label{sec:first-angular-obstruction}
+
+\begin{theorem}\label{thm:first-angular-obstruction}
+定理\ref{thm:critical-orbifold-disc}の仮定の下で，
+最初のトーラスの方向は
+\begin{equation}\label{eq:critical-first-line}
+               E_1\subset\cW,\qquad \dim E_1=1 .
+\end{equation}
+特に $u_i=o(r_i)$ で，第二のトーラスの方向は
+$E_2\subset J\cH$ である．
+\end{theorem}
+
+この定理では \eqref{eq:edge-two-range} を仮定しない．
+最初の長さ $r_i$ よりずっと小さい球での固定点の有無や，
+最小の長さでの円周束の構造は使わない．
+代わりに，水平面を $J$ で移した平面への $E_1$ の射影が非零ならば，
+曲線に沿って局所的な角座標の一形式をつないで，
+Kähler 形式 $\kappa_i$ の二乗と非零の交点数をもつ
+閉二形式を作れることを示す．
+ここで $\kappa_i(A,B)=\langle JA,B\rangle$ とする．
+これを三通り行って，次の事実を使う．
+
+\begin{lemma}\label{lem:triple-support}
+$X_i$ 上の三つの滑らかな実閉二形式 $\eta_1,\eta_2,\eta_3$ が
+\[
+             \int_{X_i}\eta_a\wedge\kappa_i^2\ne0
+                      \qquad(1\le a\le3)
+\]
+を満たすとする．このとき三つの台の共通部分は空でない．
+\end{lemma}
+\begin{proof}
+$H^2(X_i,\mathcal O)=0$ と Picard 数一により
+$H^2(X_i;\R)=\R[\kappa_i]$ である．従って三つの類の積は
+$[\kappa_i]^3$ の非零の実数倍である．
+\end{proof}
+
+閉二形式の構成では，一つの角座標を多様体上で大域的に選ぶ必要はない．
+また三つの台のうち二つが交わる所での局所交点数を求める必要もない．
+まず極限上で必要な係数を決める．

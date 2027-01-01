@@ -1,0 +1,71 @@
+% !TeX root = ../tensor-limits.tex
+\section{一歩の交点数と辺での端の処理}\label{sec:first-intersection-step}
+
+\begin{proposition}\label{prop:first-intersection-step}
+直前の補題と同じ正則な二中心 $z,z'$ で次が成り立つ．
+\begin{enumerate}
+ \item 内点の向きの付いた平坦な座標で，
+       $b=Q_z(z')$ とする．拡大した半径 $3A$ 以内に台をもつ
+       二形式 $\eta$ があって
+       \begin{align}
+           d\eta&=\mathcal T(z',a)-\mathcal T(z,a),\nonumber\\
+            \mathcal P_i(\eta)&=-c_*r_i\langle JI b,a\rangle+o(r_i)
+                                        \label{eq:step-number}
+       \end{align}
+       となる．固定した内球で誤差は一様である．
+ \item 半円板の $a\in E_1^R$ に対して，一方の
+       $\mathcal T$ の符号を選ぶことを許せば，
+       同じ台と微分の式で $|\mathcal P_i(\eta)|\le C r_i$
+       とできる．
+ \item 補題\ref{lem:first-mirror-window}の比が $3/4$ の中心 $z$ と
+       $a\in E_1^R$ に対し，半径 $5M$ の球に台をもち
+       $d\eta=\mathcal T(z,a)$，$|\mathcal P_i(\eta)|\le C r_i$
+       となる二形式をとれる．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\proofstep{一歩の積分}
+$z$ の座標で
+\[
+                   \eta_0=r_i Q_z^*\lambda_b\wedge\theta_z(a)
+\]
+を使う．$|b|\le1+o(1)$ なので台は座標球の内側にある．
+\eqref{eq:plane-transgression}で微分を計算し，
+$z'$ での項に補題\ref{lem:matching-first-forms}を使って
+$\eta_0$ に補正を加えれば所要の $d\eta$ を得る．
+$\eta_0$ は元の単位で $O(1/r_i)$ なので第二項の評価は直ちに従う．
+
+内点では，$b$ の極限をとり，拡大した計量の Kähler 形式と
+$Q_z^*\lambda_b\wedge\theta_z(a)$ の内積の極限を求める．
+積での微分の成分の二乗強収束と $J$ の平行性により，
+極限は $\langle J\lambda_b^\sharp,a\rangle$ である．
+$r_i^{-2}m_i$ の極限は球内で $c_*\,dA\,d\nu_T$ であり，
+台の全ての水平座標についてトーラス全体が球に入る．
+従って，もとの単位での二形式の内積に戻す係数を含めると
+\[
+       \mathcal P_i(\eta_0)=c_*r_i
+             \int_{\R^2}\langle J\lambda_b^\sharp,a\rangle\,dA+o(r_i).
+\]
+これで \eqref{eq:step-number}を得る．
+任意の中心列と $b$ の収束する部分列で得たので誤差は一様である．
+
+\proofstep{辺の商の中で閉じる}
+第三項で $S$ を補題\ref{lem:first-mirror-window}からとる．
+$Q'=S-(0,Y_0)$，$b=(0,-Y_0-3)$ とおく．
+$S^2\ge-o(1)$ なので $(Q')^*\tau_b=0$ であり，
+\[
+          -r_i (Q')^*\lambda_b\wedge\theta^{\mathrm{end}}(a)
+\]
+の微分は $r_i (Q')^*\tau_0\wedge\theta^{\mathrm{end}}(a)$ である．
+$5M$ の球でこの二形式を零延長できる．実際，極限で台の
+どの点にも $|X|\le1$，$0\le |Y|\le Y_0+1$ となる持ち上げがあり，
+中心までの距離は $M+3+\diam T$ 以下である．
+引き戻した $\tau_0$ の台自体は中心から $A/4$ 以内に入る．
+そこで $|Y|$ は一方の持ち上げの平面座標である．
+従って補題\ref{lem:matching-first-forms}の平面座標の比較が使える．
+角座標については整指標の二倍どうしを比較してから
+原始関数も二で割ればよい．補題\ref{lem:angular-transfer}で
+補正し，必要なら全体の符号を変えると主張を得る．
+積分の評価は，元の単位での大きさが $O(1/r_i)$，
+球の質量が $O(r_i^2)$ であることによる．
+\end{proof}

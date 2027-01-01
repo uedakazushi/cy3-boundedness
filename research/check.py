@@ -2498,4 +2498,23 @@ def critical_edge92():
             assert R(t**6,prod(lengths))/mass>=R(t,v0)
 critical_edge92()
 
+def critical_graph93():
+    from sympy import Matrix, eye
+    # Plane transgression orientation and adjoints used for the flux.
+    I=Matrix([[0,-1],[1,0]])
+    x,y,a,b=symbols("x93 y93 a93 b93")
+    w=Matrix([x,y])
+    assert I*w==Matrix([-y,x]) and I.T*I==eye(2)
+    B=Matrix([[a,b],[0,0]])*I
+    assert expand((B.T*B).trace())==a*a+b*b
+    # A balanced graph at the centre of a rectangle.
+    verts=[Matrix([0,-b]),Matrix([a,0]),Matrix([0,b]),Matrix([-a,0])]
+    coeff=[Matrix([1,0]),Matrix([0,1]),Matrix([-1,0]),Matrix([0,-1])]
+    assert sum(coeff,Matrix.zeros(2,1))==Matrix.zeros(2,1)
+    assert sum((I*t).dot(A) for t,A in zip(verts,coeff))==2*(a+b)
+    # A regular window is injective, even in the presence of a glide.
+    assert (1+R(50,10000))**6<R(3,2)
+    assert (1+R(1,100*10000))**6<R(3,2)
+critical_graph93()
+
 print("Auxiliary equalities and finite checks passed.")

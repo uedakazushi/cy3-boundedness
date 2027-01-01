@@ -1,0 +1,68 @@
+% !TeX root = ../tensor-limits.tex
+\section{最初の長さでの全ての中心の比較}\label{sec:uniform-first-scale}
+
+$T=T_1$ とし，$U=\cH\oplus E_1$，$W=\R^2\times T$ とする．
+$W$ のトーラスの確率体積を $d\nu_T$ とする．
+本節から第\ref{sec:first-direction-in-line}節まで，拡大は特に
+断らない限り長さを $r_i$ で割ることをいう．
+枠と拡大後の測度には，補題\ref{lem:regular-ball-volumes}と
+定理\ref{thm:marked-ball-volumes}の表示を使う．
+
+\begin{proposition}\label{prop:uniform-first-scale}
+内点の小さい座標球または直線の辺の半円板をとり，
+その少し内側に収束する任意の中心 $z_i$ をとる．
+拡大したとき，部分列で以下の結論を得る．
+\begin{enumerate}
+ \item 内点では $W$，辺では $W$ または $W$ の対合による商である．
+       後者の線型部分は $R$ の $U$ への制限である．
+       $m_i/r_i^2$ の極限は $c_*\,dA\,d\nu_T$，またはその測度を
+       商に押し出したものの二分の一である．
+ \item 内点では平坦な座標の二つの調和近似を使って
+       枠に向きを付けられる．辺では第\ref{sec:critical-edge-frame}節の
+       印を使える．いずれもこの枠での
+       \cite[定理1.1，11.1]{Frame} の結論が成り立つ．
+ \item 内点で重なる二つの座標に対し，水平座標とともに
+       $J,\Omega$ で平行枠を対応させれば，拡大後の各固定球で
+       その枠は二乗平均で一致する極限をもつ．
+       半円板の印と内点の枠を比べるときには $H$ 軌道で同じである．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\proofstep{最初の長さまでの和}
+$t_i\ge c_0 r_i$，$t_i\to0$，$c_0>0$ とする．
+仮に $a\ge t_i$ で小さい固定半径まで
+$V_a(z_i)\ge p_i(a)/4$ とすると，\eqref{eq:critical-ball-mass}より
+$V_a(z_i)\ge c a^2$ である．
+従って $a\widehat K_{i,a}(z_i)\le C a^{1/3}$ となり，
+\eqref{eq:small-edge-sum}が従う．
+命題\ref{prop:first-slice-at-edge}と同じく，
+比が $1/4$ となる最大の半径を考えればこの仮定は外れる．
+ここでは座標値を選ぶ必要がない．
+よって半円板で定理\ref{thm:marked-ball-volumes}を使え，
+$t_i=r_i$ では $G_*=K_1+\Lambda_1$ である．
+測度の表示は \eqref{eq:controlled-ratio}の証明での $c$ と，
+比較する積で小さいトーラスを確率体積で潰したことによる．
+
+\proofstep{内点での印}
+内点では二つの調和近似の勾配から，補題\ref{lem:critical-edge-frame}
+と同じ軌道への射影で印をとる．
+二つの指定した水平単位ベクトルを固定する $SU(3)$ の元は恒等なので
+$H=\{1\}$ である．
+その近似では $Y_i$ と二つの Hessian の三乗積分が有界である．
+従って定理\ref{thm:marked-ball-volumes}の証明はそのまま使える．
+すなわち比較点では同じ枠で $G_*$ を得て，
+有限群の平均の項は一つ，二つの座標の微分がともに収束し，
+球の質量比は一になる．仮の下界も同じ証明で外れる．
+
+\proofstep{印の比較}
+重なる部分で，二つの印の差の長さを，切断を入れた
+テンソルの組で表す．内点ではその差が二乗強収束で消える．
+微分の三乗積分は有界である．
+従って $c_0 r_i$ 以上の各半径 $a$ で，Poincaré 不等式での
+平均振動は $C a^{1/3}$ 以下である．
+小さい固定半径 $\delta$ の球から縮めて足し，$\delta\downarrow0$
+とすれば，差は各固定拡大球で一乗平均，従って二乗平均でも消える．
+\end{proof}
+
+この証明では $z_i$ の位置に関する条件は，固定した座標近傍の
+少し内側に入ることだけである．この一様性を有限長の経路の細分に用いる．

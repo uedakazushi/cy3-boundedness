@@ -1,0 +1,29 @@
+% !TeX root = ../tensor-limits.tex
+\section{水平面の複素方向の消滅}\label{sec:first-direction-in-line}
+
+\begin{proof}[定理\ref{thm:first-angular-obstruction}の証明]
+命題\ref{prop:critical-translation-data}と
+定理\ref{thm:edge-flux-lattice}により，
+$L=E_1$ が第\ref{sec:balanced-flat-graph}節の仮定を満たす．
+もし $J\cH$ への射影が零でなければ $B$ は非零である．
+命題\ref{prop:balanced-flat-graph}の三つの組に
+定理\ref{thm:transport-angular-path}を使うと，
+各積分が非零の三つの閉二形式が得られる．
+しかも三つの台の共通部分は十分先で空である．
+実際，共通の点があれば，部分列でその極限は三つの経路の像に
+同時に含まれる．よって補題\ref{lem:triple-support}に反する．
+これで $E_1\subset\cW$ が従う．
+
+最後に \cite[定理23.2]{Short}から $E_1$ の
+$\cW$ への射影の階数は一以下である．
+$E_1$ は零でないから一次元で，$u_i=o(r_i)$ となる．
+\cite[定理25.1]{Short}により $E_1\oplus E_2$ についても
+$\cW$ への射影の階数は一以下である．
+$E_2\perp E_1$ なので $E_2\subset J\cH$ を得る．
+\end{proof}
+
+ここで最初の射影の消滅には，整数の三次周期に関する不等式は
+使わなかった．階数一と第二の方向の結論でのみ
+変形点の選択による二つの不等式を使った．
+この方法を第二の長さに用いるには，最初の円周を一周する領域で
+角座標を定め，重なりで最初の指標が加わり得ることを扱う必要がある．

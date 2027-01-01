@@ -1,0 +1,81 @@
+% !TeX root = ../tensor-limits.tex
+\section{係数をもつ経路から閉二形式を作る}\label{sec:transport-angular-path}
+
+\begin{theorem}\label{thm:transport-angular-path}
+第\ref{sec:balanced-flat-graph}節で $L=E_1$ とし，
+一つの係数付きの組 $\mathcal G$ をとる．
+部分列で滑らかな実閉二形式 $\eta_i$ があって，
+\begin{equation}\label{eq:angular-path-limit}
+           \mathcal P_i(\eta_i)\longrightarrow
+                                        -c_*\,\mathcal I(\mathcal G)
+\end{equation}
+となる．共通の空間において $\supp\eta_i$ と経路の像について
+\[
+            \sup_{z\in\supp\eta_i}d(z,\operatorname{im}\mathcal G)\to0
+\]
+とできる．有限個の組について同時に行える．
+\end{theorem}
+\begin{proof}
+\proofstep{短い線分と端の三形式}
+経路の各部分を，両端を結ぶ唯一の最短線がその線分となるように
+短く分ける．実際，内点では平坦な球を，端では半円板を使い，
+途中でその外に出る経路より短くすればよい．
+両端とも辺上の線分はないようにし，辺をもつ線分は
+必要なら係数も同時に反転して，辺に向かうようにする．
+
+各内点の頂点を近似する点を $X_i$ に一つとり，そこでは方向を
+固定した一組の座標で \eqref{eq:point-three-form}を作る．
+同じ頂点に対する全ての係数で，線型に同じ選択を使う．
+二つの端が内点なら，この二点を最短線で結ぶ．
+最短線は長さも含めて指定した線分に収束する．
+実際，極限の最短線の一意性を用いればよい．
+経路全体では自己交差があってもよい．
+
+\proofstep{内点から内点}
+最短線を長さ $r_i$ 以下，最後を除き長さ $r_i$ に分け，
+各端を中心とする．
+内点部分では全ての中心が \eqref{eq:first-regular-test}を満たす．
+平行移動で係数を定め，命題\ref{prop:first-intersection-step}の
+第一項の二形式を足す．
+同じ小さい平坦な球内で一つの調和近似 $f_i=(f_i^1,f_i^2)$ を
+平面座標に用いる．端の頂点で既に選んだ座標には
+補題\ref{lem:matching-first-forms}で取り替えられる．
+従って二形式の微分は端の三形式から始点の三形式を引いたものとなる．
+一歩 $z\to z'$ について
+\[
+                  r_i b=f_i(z')-f_i(z)
+\]
+なので，\eqref{eq:step-number}の主項の和は端点の差で決まる．
+誤差は一歩ごとに一様に $o(r_i)$ で，歩数は $O(1/r_i)$ である．
+従ってこの線分の寄与は \eqref{eq:angular-path-limit}の通りである．
+
+\proofstep{辺に達する線分}
+終点には補題\ref{lem:first-mirror-window} の $q_i$ を使い，
+同様に最短線をとる．
+始点から進んで比が初めて $3/4$ となる点で止める．
+これは球の質量の連続性によってとれ，
+固定した内点部分では比が一に近づくので，その点は線分の
+終点に収束する．従って取り去った長さも零に近づく．
+
+小さい $\delta>0$ を固定し，終点から長さ $\delta$ の部分を除いて
+内点同士の議論を使う．この部分に数個の平坦な球を用いてもよい．
+残る長さ $\delta+o(1)$ の部分は辺の半円板内で扱う．
+係数は $E_1^R$ に属するので，
+補題\ref{lem:matching-first-forms}と
+命題\ref{prop:first-intersection-step}の第二項が使える．
+内点の最後で用いた三形式に合わせて符号を決め，
+各歩の始点で前の終点の項が消えるように順次符号を選ぶ．
+終点に残る一つの三形式は同命題の第三項で消せる．
+従って二形式の微分は始点に置いた三形式の負だけである．
+この部分の積分の絶対値は $C\delta+o(1)$ である．
+ここで $C$ は固定した半円板での定数である．
+内点からの取り替えでの誤差は $\delta$ ごとに零に近づけばよい．
+$\delta\downarrow0$ の対角列により所要の積分を得る．
+
+\proofstep{全ての微分を消す}
+全ての線分に対応する二形式を足せば，内点の各頂点で
+係数の和の条件と三形式の線型性により，微分は正確に消える．
+積分は有限和で \eqref{eq:angular-path-limit}となる．
+各歩および終点の台は最短線の $5Mr_i$ 近傍に限られ，
+最短線の収束と合わせて主張を得る．
+\end{proof}
