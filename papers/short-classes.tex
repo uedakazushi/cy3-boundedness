@@ -27,7 +27,7 @@
 \widowpenalty=6000
 \title{Calabi--Yau 三次元多様体の変形と\\短い整三次類をもつ部分の体積}
 \author{}
-\date{2027年1月1日\quad v3.8}
+\date{2027年1月1日\quad v3.9}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -122,6 +122,10 @@ $\lambda_1=O((\log D)/D^3)$ となる．
 さらに，直径一の計量での曲率の二乗平均から枠の微分の四乗積分を評価する．
 $Hc_2(X)$ と計量の積分比が有界なら，次数が発散する列で選んだ変形点では
 本質次元二の集積極限は現れない．
+また本質次元二の極限で一形式の第一固有値が零に近づくならば，
+極限は球面と同相で，Hopf 不変量から得る三次類の周期は零でない．
+正の次元の変形族の列で，全ての変形の集積極限が本質次元二ならば，
+この固有値は直径一の尺度で一様に正となる．
 \end{abstract}
 
 \section{主定理}
@@ -533,6 +537,19 @@ Xu \cite[定理3.1]{Xu} の階数一の場合を用いる．
 次数の発散する列で選んだ変形点での本質次元二を排除し，
 区間への収束には $\tau$ の発散が必要なことを示す．
 \cite[第22節]{MainCY} の次数評価に残る $b_3=4$ にも適用できる．
+
+第\ref{sec:topological-surface}節から第\ref{sec:hopf-deformation}節では
+極限が本質次元二の場合を調べる．Bruè--Deng
+\cite[定理1.3，1.5，3.3]{BD} による位相曲面の分類と測地線の内点での接錐の記述，
+球面のコンパクト変換群に関する Kerékjártó の定理 \cite[定理1.2]{Kolev}
+を用いる．第一固有値が零に近づくとき，第一固有場と正則三次形式を縮約した
+二形式を，球面への写像の面積形式で試験する．
+全ての積分が零に近づけば，正則点での拡大から得る回転の速さが一定になり，
+固定点の近くの倍加性に反する．よって極限は位相的に球面で，
+Hopf 不変量により定める有理三次類の周期が非零となる．
+この類は二次元の正則な小球で定義して変形に沿って比較できる．
+定理\ref{thm:hopf-deformation}では，変形全体での本質次元を二と仮定すると，
+この仮定の下での第一固有値の一様な下界に至る．
 
 \section{余体積の微分}
 $\nabla=D+\theta+\theta^*$ は平坦接続の Hodge 分解で，$D$ は型を保つ計量接続である．
@@ -990,6 +1007,10 @@ $H^1(\OO_X)=H^2(\OO_X)=0$ から偏極が延長する．切断は小平消滅に
 \input{sections/last-curvature}
 \input{sections/surface-chern}
 \input{sections/interval-chern}
+\input{sections/topological-surface}
+\input{sections/circle-action}
+\input{sections/hopf-period}
+\input{sections/hopf-deformation}
 \begin{thebibliography}{99}
 \bibitem{AH}
 L.~Ambrosio and S.~Honda,
@@ -999,6 +1020,10 @@ L.~Ambrosio and S.~Honda,
 Y.~Brunebarbe and B.~Cadorel,
 \emph{Hyperbolicity of varieties supporting a variation of Hodge structure},
 \arx{1707.01327v1}.
+\bibitem{BD}
+E.~Bruè and Q.~Deng,
+\emph{Topology of two-dimensional collapsed spaces with lower Ricci bounds},
+\arx{2606.19189v1}.
 \bibitem{BPSB}
 E.~Bruè, E.~Pasqualetto and D.~Semola,
 \emph{Rectifiability of the reduced boundary for sets of finite perimeter over RCD$(K,N)$ spaces},
@@ -1054,6 +1079,9 @@ V.~Kapovitch and B.~Wilking,
 D.~Y.~Kleinbock and G.~A.~Margulis,
 \emph{Flows on homogeneous spaces and Diophantine approximation on manifolds},
 \arx{math/9810036v1}.
+\bibitem{Kolev}
+B.~Kolev, \emph{Note sur les sous-groupes compacts d'homéomorphismes de la sphère},
+\arx{math/0304106v3}.
 \bibitem{Lu}
 Z.~Lu, \emph{On the Hodge metric of the universal deformation space of Calabi--Yau threefolds},
 \arx{math/0505582v1}.

@@ -1,0 +1,108 @@
+% !TeX root = ../short-classes.tex
+\section{二次元の小球と変形全体での固有値}\label{sec:hopf-deformation}
+
+第\ref{sec:regular-balls}節で本質次元二の正則点から作った
+$\nu_2$ は有理係数で消えた．ここでは同じ球で
+\eqref{eq:hopf-class} を使い，変形全体にわたる結論を得る．
+
+\begin{theorem}\label{thm:hopf-deformation}
+第1節の $h^{2,1}>0$ の族 $\mathcal X_i\to S_i$ の列で，
+各ファイバーの Picard 数は一とし，直径一の Ricci 平坦 Kähler 計量をとる．
+任意の部分列で任意に変形点を選んだとき，測度付き集積極限が
+全て本質次元二ならば
+\[
+                     \liminf_i\inf_{s\in S_i}
+                               \sigma_1(X_s,h_s)>0 .
+\]
+第三 Betti 数，基本群の位数，積分比に一様上界は仮定しない．
+\end{theorem}
+
+\subsection{二次元の球のホモトピー類}
+
+第\ref{sec:regular-balls}節の $E_2(x,r)<\iota$ を満たす球で
+近似写像 $u:\overline B(x,r)\to\R^2$ をとる．
+$\R^2$ から $S^2$ への次数一の写像 $q_0$ を，
+半径 $1/10$ の円板の外で一定になるようとり，
+$q_0(u/r)$ を球の外で定数に延長する．この写像を $f_{x,r}$ と書き，
+\[
+                       w(x,r)=\mathfrak h(f_{x,r})
+\]
+とおく．$q_0$ は無限遠点を含めた球面からの写像として次数を測る．
+円板外の定数を固定しても相対ホモトピー類は次数で決まる．
+
+\begin{lemma}\label{lem:hopf-balls}
+$\iota$ と近似の誤差の上限を必要なら小さくしておくと，
+$w(x,r)$ は選択によらず，中心・半径・計量に関して $E_2<\iota$ の範囲で
+局所一定である．定理\ref{thm:ball-class}の $m=2$ の結論は，
+$\nu_2$ を $w$ に替えても成立する．
+\end{lemma}
+\begin{proof}
+補題\ref{lem:compare-balls}の証明では二つの近似写像を，
+一方に直交変換を合成した後，半径 $r/2$ の球で線型ホモトピーで結んでいる．
+このホモトピーにおいて，その球の境界の近くでは値の長さは
+$r/4$ より大きい．実際，半径 $r$ を単位として，直交変換以外のずれは
+$1/10+o(1)$ 以下である．従って $q_0$ の合成後には定数で外に延ばす
+ホモトピーが得られる．直交変換による次数の符号は補題\ref{lem:hopf-class}
+で二乗になるため影響しない．第\ref{sec:regular-balls}節冒頭の近い球の
+比較でも，半径の係数と中心の像を少し動かす間に，非定数となる部分を
+共通の球の内側に保てる．これで局所一定性を得る．
+定理\ref{thm:ball-class}の証明で作った道に沿って同じ値となるので，
+最後の主張も従う．
+\end{proof}
+
+\begin{proposition}\label{prop:local-hopf}
+第\ref{sec:topological-surface}節のように本質次元二の空間へ収束し，
+$\sigma_i\to0$ とする．定理\ref{thm:ball-class}の定数を $m=2$ で
+$\sigma_*$ とすると，任意の固定した $b>0$ について，
+十分先では $b\le r\le1,\ \Delta_2(x,r)\le\sigma_*$ を満たす全ての球で
+$w(x,r)\ne0$ である．
+\end{proposition}
+\begin{proof}
+逆に，ある $b>0$ でそのような球の $w$ が零である部分列をとる．
+補題\ref{lem:hopf-balls}から，この部分列上の任意の固定した $b'>0$ に対し，
+十分先で $b'\le r\le1,\ \Delta_2(x,r)\le\sigma_*$ の全ての球で
+$w(x,r)=0$ である（半径の下限に $\min(b,b')$ を用いる）．
+定理\ref{thm:surface-gap}と定理\ref{thm:hopf-period}から
+$Y$ は球面であり，$\mathfrak h(p_i)\ne0$ である．
+
+このとき補題\ref{lem:surface-test}の結論は，
+一様 Lipschitz な滑らかな写像 $f_i$ で $\mathfrak h(f_i)=0$ のものに対して成立する．
+実際，同補題の証明で作ったホモトピーにより
+\[
+                  0=\mathfrak h(f_i)=(\deg q)^2\mathfrak h(p_i)
+\]
+となるので，$\deg q=0$ である．従って $z_i(B_i)$ に関する消滅の
+仮定を用いずに \eqref{eq:surface-test} を得る．
+
+補題\ref{lem:translation-speed}で用いる試験写像は全てこの条件を満たすように
+選べる．実際，そこでの $q_0$ は半径 $1/10$ の外で一定としてよく，
+$j$ が十分大きく固定されていれば，$i$ を大きくしたとき
+$\Delta_2(y_i,r_j)<\sigma_*$ であり，分裂写像の半径 $r_j$ の球への制限は
+所要の誤差以内の近似写像である．半径 $r_j$ と $2r_j$ の間では合成は定数である．
+上の $b'$ を $r_j$ として $w(y_i,r_j)=0$ を使える．
+従って同じ対角列の議論で \eqref{eq:translation-speed} が得られ，
+第\ref{sec:circle-action}節の固定点での矛盾が再び成り立つ．
+\end{proof}
+
+\begin{proof}[定理\ref{thm:hopf-deformation}の証明]
+定理\ref{thm:ball-deform}の証明のように，ある $b_0>0$ があり，
+十分先では全ての変形点で $r>b_0,\ \Delta_2(x,r)<\sigma_*$ の球が存在する．
+また任意の $b>0$ に対し，補題\ref{lem:hopf-balls}により十分先では
+全ての変形点で，半径が $\min(b,b_0)$ 以上の該当する球の $w$ は
+同一点のファイバー上で一致する．いずれも反例のファイバーを選び
+測度付き収束部分列をとれば従う．
+
+従って $w$ は各 $S_i$ 全体で第三コホモロジーの平坦な切断を与える．
+実際，局所的に微分同相で自明化し，厳密な不等式を満たす球の
+中心と半径を近くのファイバーでも使えばよい．
+非零であれば，その Hodge ノルムの対数に対して
+定理\ref{thm:exclude-fiber}の証明の最後の積分が矛盾を与える．
+従って十分先で全ての該当する球で $w=0$ である．
+もし固有値が零に近づく変形点の部分列があれば，その収束部分列に
+命題\ref{prop:local-hopf}を $b=b_0$ で適用して矛盾する．
+\end{proof}
+
+この議論では全ての変形点の極限の本質次元を仮定した．
+同じ族の列で，一部の変形点を選んだときだけ本質次元二の極限が
+得られる場合には，定理\ref{thm:hopf-deformation}の平坦な切断を
+族全体で作れるとは限らない．

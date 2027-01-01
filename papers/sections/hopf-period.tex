@@ -1,0 +1,94 @@
+% !TeX root = ../short-classes.tex
+\section{球面の Hopf 不変量と三次の周期}\label{sec:hopf-period}
+
+$X$ を Picard 数一の第\ref{sec:topological-surface}節の多様体とし，
+滑らかな写像 $f:X\to S^2$ に対し $\alpha=f^*\omega$ とおく．
+$\alpha^2=0$ と $H^2(X,\R)=\R H$ から $[\alpha]=0$ である．そこで
+\begin{equation}\label{eq:hopf-class}
+        d\theta=\alpha,\qquad
+        \mathfrak h(f)=[\theta\wedge\alpha]\in H^3(X,\R)
+\end{equation}
+とおく．これは各三次サイクル上での Hopf 不変量をまとめたものである．
+
+\begin{lemma}\label{lem:hopf-class}
+$\mathfrak h(f)$ は写像のホモトピー類だけで決まり，
+連続写像に対しても定まる．$q:S^2\to S^2$ に対し
+$\mathfrak h(q\circ f)=(\deg q)^2\mathfrak h(f)$ である．
+また $f^*[\omega]\in H^2(X,\Z)$ の位数を $l$ とすると
+（零の場合は $l=1$），
+\[
+              l\,\mathfrak h(f)\in H^3(X,\Z)/\mathrm{tors}
+                                \subset H^3(X,\R) .
+\]
+\end{lemma}
+\begin{proof}
+$d(\theta\wedge\alpha)=0$ で，$\theta$ の変更による差は完全である．
+滑らかなホモトピーでは $X\times[0,1]$ に同じ構成ができるので，
+両端の類は等しい．従って滑らかな近似により連続写像でも定義できる．
+$q^*\omega=k\omega+d\eta$ と書くと，原始形式として $k\theta+f^*\eta$ をとれる．
+積を展開し，$\omega\wedge\eta=\eta\wedge d\eta=0$ と
+$\theta\wedge f^*d\eta=-d(\theta\wedge f^*\eta)$ を使えば $k^2$ 倍となる．
+
+円周を $\R/\Z$ とし，$S^2$ 上の Euler 数 $l$ の円周束
+$\pi:P\to S^2$ に，ファイバー上の積分が一で $d\zeta=l\pi^*\omega$ となる
+接続形式をとる（符号はこの規約で選ぶ）．$P$ 上の $\zeta\wedge\pi^*\omega$
+は積分一の最高次形式である．$f$ による引き戻し円周束は
+整数係数で Euler 類が零だから自明で，$f$ は $P$ に持ち上がる．
+この持ち上げで $\zeta/l$ を引き戻したものを $\theta$ とすれば最後の主張を得る．
+\end{proof}
+
+\begin{theorem}\label{thm:hopf-period}
+第\ref{sec:topological-surface}節で $\sigma_i\to0$ とし，そこで選んだ
+$p_i:X_i\to S^2$ をとる．$v_i=\mathfrak h(p_i)$ とすると，
+ある $c,C>0$ について，十分大きい $i$ で
+\begin{equation}\label{eq:hopf-period}
+   c\,\frac{D_i^{-3}}{\sqrt{\sigma_i}}
+   \ \le\ |Q(v_i,\Omega_i)|\ \le\ \|v_i\|\
+   \le\ C\,\frac{D_i^{-3}}{\sqrt{\sigma_i}} .
+\end{equation}
+特に $l_i$ を補題\ref{lem:hopf-class}の位数，$\lambda_i$ を整三次類の
+第一極小値とすると
+\begin{equation}\label{eq:hopf-gap}
+                 D_i^3\lambda_i\sqrt{\sigma_i}\le C l_i .
+\end{equation}
+ここで $D_i$ は体積 $1/6$ の計量の直径，$\sigma_i$ は直径一での固有値である．
+\end{theorem}
+
+\begin{proof}
+$\alpha_i=p_i^*\omega$ は一様有界である．$d\theta_i=\alpha_i$，
+$d^*\theta_i=0$ とする．以下，一形式はベクトル場と同一視し，
+$L^2$ には $\mu_i$ を用いる．定理\ref{thm:third-eigen}から，
+十分先で第一固有空間は実二次元であり，
+\begin{equation}\label{eq:hopf-decomposition}
+          \theta_i=a_i B_i+\beta_i,\qquad
+    0\le a_i\le C/\sqrt{\sigma_i},\qquad \|\beta_i\|_2\le C
+\end{equation}
+と書ける．ここで $B_i$ は単位第一固有場で $\beta_i$ は第一固有空間に直交する．
+実際，Hodge Laplacian の二次形式の値は $\|\alpha_i\|_2^2\le C$ である．
+
+一方，\eqref{eq:surface-response} で $\alpha_i=d\theta_i$ を部分積分すると
+\[
+    |z_i(B_i)|\le \|\theta_i\|_2\,
+            \|d^*(\iota_{B_i}\Theta_i)\|_2
+                    \le C\|\theta_i\|_2\sqrt{\sigma_i} .
+\]
+命題\ref{prop:surface-response}により $a_i\ge c/\sqrt{\sigma_i}$ である．
+ここで $\Theta_i$ の Hodge 星が絶対値一の定数倍の $\Theta_i$ であり，
+$\Omega_i$ が位相を除いて $\Theta_i/\sqrt{8V_i}$ であることに注意する．
+従って
+\[
+ |Q(v_i,\Omega_i)|
+   =\sqrt{V_i/8}\left|\int\langle\alpha_i,\iota_{\theta_i}\Theta_i\rangle\,d\mu_i\right|
+   =\sqrt{V_i/8}\,|a_i z_i(B_i)+O(1)| .
+\]
+同じ固有場 $B_i$ での積分の下界をもう一度使い，周期の下界を得る．
+他方 $\|\theta_i\wedge\alpha_i\|_{L^2(dV_{h_i})}\le C\sqrt{V_i/\sigma_i}$
+だから，調和代表の最小性と $V_i=1/(6D_i^6)$ より主張を得る．
+最後に $l_i v_i$ は零でない整類である．
+\end{proof}
+
+\eqref{eq:hopf-gap} は小さくなる固有値に対する上界である．
+例えば $H_1(X_i,\Z)$ の位数が有界で $\lambda_i$ に正の下界があれば，
+$\sigma_i\to0$ の部分列では $\sigma_i=O(D_i^{-6})$ を得る．
+実際，普遍係数定理から $l_i$ は $H_1(X_i,\Z)$ の位数を割る．
+この位数の一様有界性は仮定である．

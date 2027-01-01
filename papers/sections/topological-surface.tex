@@ -1,0 +1,161 @@
+% !TeX root = ../short-classes.tex
+\section{本質次元二の極限の位相と二形式}\label{sec:topological-surface}
+
+第\ref{sec:mirror-spectrum}節の結論を，曲面上の計量の滑らかさを
+仮定せずに調べる．$X_i$ は Picard 数一で，直径一の計量 $h_i$ と
+確率測度 $\mu_i$ に関する極限 $(Y,\mu)$ の本質次元を二とする．
+$V_i=\Vol_{h_i}(X_i)$ とし，$\sigma_i=\sigma_1(X_i,h_i)$ と書く．
+この節と次の二節では $b_3$ の上界も，変形点の選択も必要ない．
+
+\begin{theorem}\label{thm:surface-gap}
+$Y$ は $S^2,\ \R P^2,\ D^2$ のいずれかと同相である．
+$Y$ が $\R P^2$ または閉円板 $D^2$ と同相ならば
+\[
+                            \liminf_i\sigma_i>0 .
+\]
+$S^2$ の場合に $\sigma_i\to0$ ならば，以下の命題\ref{prop:surface-response}
+の二形式の積分は絶対値で正の下界をもつ．
+\end{theorem}
+
+\begin{proof}[位相の主張の証明]
+$(Y,\mu)$ はコンパクトな $\mathrm{RCD}(0,6)$ 空間なので，
+Bruè--Deng \cite[定理1.3，1.5(ii)]{BD} より，挙げた三つ以外では
+平坦なトーラス，Klein の壺，Möbius の帯または円柱となる．
+これら四つの場合，補題\ref{lem:limit-one-form}と同じく
+$\pi_1(X_i)\to\pi_1(Y)$ は十分先で全射となる．
+実際，極限を滑らかなコンパクト曲面としてユークリッド空間に埋め込み，
+近似対応の成分を一様近似して近傍からの引き戻しを用いれば連続写像を作れる．
+十分近い二写像のホモトピーも線分をこの近傍から戻せばよく，境界を許す．
+ところが Oguiso--Sakurai \cite[系0.2]{OS} により基本群が有限であるから，
+いずれも起こらない．
+\end{proof}
+
+\subsection{球面への写像の試験}
+
+位相曲面 $Y$ から同じ型の滑らかな標準曲面 $M$ への同相写像を一つ固定する．
+これを一様に十分よく近似する Lipschitz 写像 $p:Y\to M$ をとる．
+また $p$ に一様収束する一様 Lipschitz な滑らかな写像 $p_i:X_i\to M$
+をとる．収束と近似は測度付き収束を実現する共通の距離空間で考える．
+実際，ユークリッド空間への成分ごとの Lipschitz 近似・延長の後，
+$X_i$ 上では滑らかに近似し，管状近傍から射影すればよい．
+閉円板の場合は最初に像を少し内側へ動かす．
+$p$ はもとの同相写像とホモトピックである．
+
+$\sigma_i\to0$ とし，第一固有場 $B_i$ を $\|B_i\|_{L^2(\mu_i)}=1$
+として選ぶ．$\Theta_i$ は $h_i$ に合わせた平行な複素三形式とする．
+積分一の滑らかな面積形式 $\omega$ を $S^2$ に固定し，
+$M=S^2$ のとき
+\begin{equation}\label{eq:surface-response}
+             z_i(B_i)=\int_{X_i}
+           \langle p_i^*\omega,\iota_{B_i}\Theta_i\rangle\,d\mu_i
+\end{equation}
+とおく．対は複素双線型に延長する．それ以外では $z_i(B_i)=0$ とおく．
+
+\begin{proposition}\label{prop:surface-response}
+$\sigma_i\to0$ ならば $\liminf_i|z_i(B_i)|>0$ である．
+\end{proposition}
+
+この命題を次節までに示せば定理\ref{thm:surface-gap}が従う．
+まず，以下では反対に部分列で $z_i(B_i)\to0$ と仮定する．
+補題\ref{lem:one-eigen}と \eqref{eq:one-rayleigh} により，
+$B_i,JB_i$ は一様有界で発散零，$\|\nabla B_i\|_2\to0$ であり，
+$|B_i|^2\to1$ が二乗平均で成り立つ．
+
+\begin{lemma}\label{lem:surface-test}
+任意の一様 Lipschitz な滑らかな $f_i:X_i\to S^2$ について
+\begin{equation}\label{eq:surface-test}
+     \int\langle f_i^*\omega,\iota_{B_i}\Theta_i\rangle\,d\mu_i\to0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+任意の部分列からさらに部分列をとり，$f_i$ の一様極限を $f:Y\to S^2$
+とする．$f$ はある滑らかな $q:M\to S^2$ について $q\circ p$ と
+連続ホモトピーで結べる．実際，もとの同相写像の逆を $f$ に合成して
+滑らかに近似すればよい．このホモトピーを有限個の時刻でとり，
+連続する二写像の一様距離が十分小さくなるようにする．
+中間の写像を，上の $p_i$ と同様の方法で，固定した十分小さい誤差で
+一様 Lipschitz な滑らかな $X_i\to S^2$ に近似する．
+両端に $f_i,q\circ p_i$ を使い，連続する写像を短い測地線で結ぶと，
+各区間で時間・空間両方の微分が一様有界なホモトピーとなる．
+従ってホモトピー公式から
+\[
+              f_i^*\omega=p_i^*q^*\omega+d\beta_i,\qquad
+                            \sup_i\|\beta_i\|_\infty<\infty .
+\]
+$M=S^2$ のとき $q^*\omega=(\deg q)\omega+d\eta$，他の場合は
+$H^2(M,\R)=0$ より $q^*\omega=d\eta$ である．
+$\|d^*(\iota_{B_i}\Theta_i)\|_2\le C\|\nabla B_i\|_2\to0$ なので，
+部分積分により主張の積分は $(\deg q)z_i(B_i)+o(1)$ または $o(1)$ となる．
+\end{proof}
+
+\subsection{正則点での二つの流れ}
+
+補題\ref{lem:flow-limit}の証明を $B_i,JB_i$ の二つに用いる．
+部分列で $Y$ に測度を保つ等長変換の二つの連続な一径数群
+$S_1(t),S_2(t)$ を得る．軌道は一様 Lipschitz である．
+有界な速さ，発散零，共変微分の二乗積分が零に近づくことしか，
+同補題の証明には必要ない．さらにこの二つの群は可換である．
+ここは枠の本数が少ないので補足する．
+
+補題\ref{lem:recover-frame}で $t>0$ を固定したときの $u_{i,t}$ と
+その一様極限 $u_t$ を使う．方向微分の二乗平均での強収束は
+\eqref{eq:resolvent-est} と Poincaré 不等式からのもので，二本でも成り立つ．
+従って補題\ref{lem:flow-commute}の証明の通り，$f$ を $u_t$ とした
+\eqref{eq:flow-commute} が任意の Lipschitz 関数 $g$ について成り立つ．
+$t\downarrow0$ で $u_t\to f$ は一様，$D_a u_t\to D_a f$ は弱収束だから，
+この等式は任意の $f,g$ について従う．同補題の微分の議論により可換性を得る．
+
+\begin{lemma}\label{lem:translation-speed}
+全ての接錐が平面である任意の $y\in Y$ で，任意の $r_j\downarrow0$ について
+距離を $r_j$ で割り，時間を $r_j$ 倍した $S_a(r_j t)$ を考える．
+部分列上で，二つの作用は平面での平行移動 $x\mapsto x+t p_a$ に収束し，
+\begin{equation}\label{eq:translation-speed}
+                           |p_1|^2+|p_2|^2=1 .
+\end{equation}
+収束は位置，時間ともに有界な範囲で一様である．
+\end{lemma}
+\begin{proof}
+\proofstep{拡大と添字の選択}
+有界な速さと等長性から部分列で二つの作用は収束する．
+極限は平面全体で移動距離が各固定時刻に一様有界な等長変換なので平行移動である．
+群法則よりそのベクトルは $tp_a$ と書ける．
+拡大した $Y$ の測度を中心の単位球で正規化すると，極限は平面の
+Lebesgue 測度の定数倍となる（分裂定理 \cite[定理1.4]{Gigli} を二度使う）．
+
+各 $r_j$ について $i$ を十分大きく選んでから $j$ を進める．
+$y$ に対応する $y_i$ を中心とし，$X_i$ の距離と測度を同様に正規化する．
+固定した有界球で，この測度付き近似の誤差，$|B_i|^2-1$ の二乗平均，
+新しい単位での $\nabla B_i$ の二乗平均をいずれも零に近づけられる．
+ここで $B_i,JB_i,\Theta_i$ は拡大前の正規直交成分を保つよう移す．
+さらに各有理時刻 $t$ について，二つの流れのグラフ上の測度が，
+拡大した $Y$ での $S_a(r_j t)$ のグラフ上の測度と同じ極限をもつようにする．
+これは固定した $j$ では補題\ref{lem:flow-limit}の証明によるグラフの収束があり，
+小球の測度は正であるため，可算個の時刻，球，試験関数で対角列をとればよい．
+以下の二形式の試験も同時に課す．
+
+\proofstep{球内の試験写像}
+半径 $r_j$ の単位で $y_i$ のまわりに，誤差が $j\to\infty$ で
+零に近づく二成分の分裂写像 $u_i=(u_i^1,u_i^2)$ をとる．
+これは \cite[命題1.4，補題2.8]{BPS} による．十分大きい固定球でとり，
+中心を零に移す．内側で近似等長写像となり，極限の平面での
+直交座標を与える．滑らかな $q_0:\R^2\to S^2$ を，単位円板の外で一定で，
+$q_0^*\omega=\chi\,dx^1\wedge dx^2$，$\int\chi=1$ となるように選ぶ．
+例えば円板の半径方向を北極から南極まで単調に動かし，外側で一定にする．
+半径二の球内で $f_i=q_0\circ u_i$ とし，外で定数に延長する．
+固定した $j$ ではもとの計量で Lipschitz 定数が $C/r_j$ 以下なので，
+補題\ref{lem:surface-test}を使える．従って拡大した単位，正規化した測度で
+\eqref{eq:surface-test} の積分が $o(1)$ となるよう添字を選べる．
+実際，もとの積分に掛かる係数は $r_j^2/\mu_i(B(y_i,r_j))$ で，
+$j$ ごとに有界である．
+
+\proofstep{枠の成分}
+$U_a=\nabla u_i^a$ とおく．$\kappa_i(U_1,U_2)$ は二乗平均で零に近づく
+（第\ref{sec:torus-scales}節の \eqref{eq:su-frame} の直前と同じ議論）．
+$\Theta_i(U_1,U_2,B_i)$ は一様有界で，微分の二乗積分が零に近づくため，
+部分列で二乗平均で定数に収束する．前の試験と $\int\chi=1$ からこの定数は零である．
+一方で $B_i u_i^a,(JB_i)u_i^a$ も同じくそれぞれ定数に収束し，
+補題\ref{lem:flow-limit}の弱収束の証明とグラフの極限から，
+これは $p_1,p_2$ の第 $a$ 成分である．
+\eqref{eq:su-frame} が極限で正規直交枠となり，$|B_i|^2$ の極限は一だから
+\eqref{eq:translation-speed} を得る．
+\end{proof}

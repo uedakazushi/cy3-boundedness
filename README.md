@@ -1,8 +1,10 @@
 # Calabi–Yau 三次元多様体の有界性
 
-2027-01-01　研究一式 v9.4　[研究方針](research/PLAN.md) から再開する。正本はこのリポジトリの `main`。
+2027-01-01　研究一式 v9.5　[研究方針](research/PLAN.md) から再開する。正本はこのリポジトリの `main`。
 
 複素数体上の滑らかな連結射影三次元多様体で $K_X\simeq\mathcal O_X$、$H^1(\mathcal O_X)=H^2(\mathcal O_X)=0$ を仮定する。主問題は **Picard 数が一のとき、$b_3$ の上界から原始豊富類 $H$ の次数 $H^3$ の上界を導けるか**。一般の場合は未解決である。単連結性を必要とする主張には個別に明記する。
+
+**位相曲面への崩壊。** [短い整三次類稿定理93.1](papers/sections/topological-surface.tex) は直径一の極限の本質次元が二なら、その位相を球面、実射影平面、閉円板に限る。曲面の滑らかさを仮定しない。直径一で一形式の第一固有値 $\sigma_1$ が零に近づくなら球面であり、[定理95.2](papers/sections/hopf-period.tex) は球面への写像の Hopf 不変量で非零の有理三次類を与える。その Hodge ノルムも周期の絶対値も $D^{-3}/\sqrt{\sigma_1}$ と同じ大きさになる。[定理96.1](papers/sections/hopf-deformation.tex) では $h^{2,1}>0$ の第1節の族の列で、全ての変形先の測度付き集積極限が本質次元二なら $\sigma_1$ に変形全体で一様な正の下界がつく。これらには $b_3$ の上界は要らない。異なる次元の極限の共存は排除していない。
 
 **第二 Chern 数を使った崩壊の制限。** $d=H^3,\ c=Hc_2(X),\ N=\log(2+c)$ とし、$H/d^{1/3}$ の Ricci 平坦計量の直径を $D$、第三コホモロジーの Hodge ノルムの第一極小値を $\lambda_1$ とする。$b_3$ 有界、$D\to\infty$ で直径一の測度付き極限をとる。[短い整三次類稿定理91.2](papers/sections/surface-chern.tex) は本質次元二、$\liminf D\lambda_1>0$ ならば $d\ge C D^{12}\min\{\lambda_1^6,N^{-3}\}$ を示す。$\liminf\lambda_1>0$ なら $c\to\infty$ も従う。[第88–89節](papers/sections/fourth-frame.tex) の枠の微分の四乗積分を使う。さらに [定理90.2](papers/sections/last-curvature.tex) で、剛性的または定理18.1で選んだ点で最後の円周束が必要になる範囲を $d=o(D^{12}/(\log D)^3)$ まで広げる。
 
