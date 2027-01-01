@@ -1,0 +1,58 @@
+% !TeX root = ../limit-duality.tex
+\section{第五の周期を実現するための局所条件}\label{sec:local-level-cost}
+
+\begin{proposition}\label{prop:local-level-cost}
+\eqref{eq:local-regular}の集合 $\mathcal U_i(R)$ を使う．
+固定した全ての熱試験の添字 $a$，正整数 $R$，$\epsilon>0$ で
+\begin{equation}\label{eq:local-level-small}
+   m_i\{x\in\mathcal U_i(R):
+             L_{i,a}(B_{Rt_i}(x))>\epsilon\sqrt{t_i}\}=o(t_i)
+\end{equation}
+が成立すれば，定理\ref{thm:angular-motions}の結論を得る．
+\end{proposition}
+\begin{proof}
+定理\ref{thm:local-choices}の証明と同じく，
+近似辺が \eqref{eq:local-level-small}の集合に滞在する時間を
+$t_i$ で割った変数を結合に加える．
+$\epsilon$ は正の有理数でよく，部分列でほとんど確実に零に収束する．
+球を大きくすると $L_{i,a}$ は減らない．
+ある時刻で半径 $Rt_i$ の球の値が $\epsilon\sqrt{t_i}$ を超えれば，
+前後で時刻の差が $t_i$ 以下の区間の各時刻で，半径 $(R+1)t_i$ の
+球について同じことがいえる．
+\eqref{eq:second-growth}を使い $R$ をさらに固定倍に大きくすれば，
+この区間で中心は全て \eqref{eq:local-regular}を満たす．
+その長さは $t_i$ 以上だから，滞在時間の評価に反する．
+従って近似辺の上で一様に $L_{i,a}(B_{Rt_i})=o(\sqrt{t_i})$ となる．
+
+補題\ref{lem:level-step}により各小区間での期待値は一様に $o(1)$ となる．
+\eqref{eq:linear-motion-cost}の和が十分ゆっくり零に近づく閾値を
+超えることを各小区間の事象とし，
+補題\ref{lem:local-choices}で全てを同時に避ける．
+必要な $C_0,c_0$ は有限個ずつ増やしてよい．
+同時に命題\ref{prop:motion-sums}で必要な両端と内部での
+調和三形式の平均の和を制御する．
+補題\ref{lem:linear-motion-cost}と
+第\ref{sec:motion-sums}，\ref{sec:angular-joints}節により，
+第五の周期に対する三条件を得る．
+\end{proof}
+
+\begin{corollary}\label{cor:local-level-lower}
+定理\ref{thm:normal-circle-degree}の仮定の下で，
+有限個の添字の集合 $I_0$，正整数 $R$ と $\epsilon>0$ があり，
+十分大きい $i$ ごとに一つの $a=a(i)\in I_0$ に対し
+\begin{equation}\label{eq:local-level-lower}
+    m_i\{x\in\mathcal U_i(R):
+              L_{i,a}(B_{Rt_i}(x))>\epsilon\sqrt{t_i}\}\ge\epsilon t_i
+\end{equation}
+となる．
+\end{corollary}
+\begin{proof}
+反対ならば，最初の $l$ 個の添字と $R=l,\epsilon=1/l$ を使って，
+全ての添字でこれが成立しない $i=i(l)$ を狭義増加に選べる．
+$\mathcal U_i(R)$ の $R$ に関する単調性と $L_{i,a}$ の単調性から，
+この部分列では \eqref{eq:local-level-small}が成り立つ．
+定理\ref{thm:exclude-tilted-circle}により第一の円周は
+$\R\nu$ である．定理\ref{thm:second-angular-rank}で
+二つの独立な周期が得られる標本に命題\ref{prop:local-level-cost}を用いると，
+系\ref{cor:fifth-obstruction}に反する．
+\end{proof}

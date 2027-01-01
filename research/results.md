@@ -27,6 +27,8 @@ $d=H^3$、$c=Hc_2(X)$、$D$ は $H/d^{1/3}$ の Ricci 平坦計量の直径と�
 
 ## 二次元極限の密度とテンソルの近似
 
+**一つの球の中で必要な高さの数。** [極限双対性稿定理174.1](../papers/sections/many-hessian-levels.tex) は、選んだ変形点で本質次元三のとき、第四の長さ $t$ の定数倍の互いに素な球を $c_0/t^2$ 個以上選び、各球で一つの熱試験の Hessian の長さ $T$ が $2^\ell\le T<2^{\ell+1}$ となる範囲が少なくとも $c_0/t$ 個必要となることを示す。添字は有限個から選び、各 $i$ で全ての球に共通である。$M=\min\{1/s,\sqrt{\mathcal B}\}$、$J=1+\log^+(tM)$ とすると、$\exp(a_0/t)\le 2^\ell<M$ で、各範囲の二乗積分は $c_0^2t/J^2$ 以上となる。[同稿定理175.1](../papers/sections/lorentz-hessian.tex) は $\|T\|_{2,1}\ge c_*/\sqrt t$、任意の $p>1$ で $\int T^2\log^p(2+T)\,dm\ge c_p/t^p$ を与える。[Bochner 公式による一次平均への帰着](../papers/sections/linear-motion-cost.tex)、[指示関数での和](../papers/sections/dyadic-motion-levels.tex)、[局所条件](../papers/sections/local-level-cost.tex) を使う。
+
 **三次元の極限における第一の円周と次数。** [極限双対性稿定理168.1](../papers/sections/exclude-tilted-circle.tex) は第一の円周の方向が $-J\xi$ であることを示す。$\xi$ は水平三平面内の複素直線の単位法線である。[同稿定理169.1](../papers/sections/normal-circle-degree.tex) と [系170.1](../papers/sections/three-collapse-consequences.tex) は、選んだ変形点で本質次元三なら
 $$ c_i\to\infty,\qquad d_i\ge c_*D_i^{12}/N_i^3,\qquad N_i=\min\{\log(2+c_i),\log(2+D_i)\} $$
 を与える。$b_3=4$ を含み、整三次類の第一極小値の下界や特異集合の次元条件は要らない。第四と第五の長さに $s_i\le t_i\exp(-a/t_i)$ が必要であり、整四次類と偏極の正の交叉数 $n_i$ に対して $d_i\asymp n_i^3D_i^{12}t_i^3$、$c_i/n_i\ge t_i^{-1}\exp(a/t_i)$ となる。定数は列に依存してよい。同稿定理154.1の重み付き二乗評価と定理164.1の対数平均から [二本の勾配が残る点](../papers/sections/rank-two-precise-trace.tex)、[密度の小さい部分での費用](../papers/sections/weighted-cutoff-cost.tex)、[発散の延長](../papers/sections/critical-product-trace.tex) を経て、同稿定理148.1の第二の場合を排除し、同稿定理147.1を使う。以下の傾いた円周についての結論はこの背理法の中間結果である。

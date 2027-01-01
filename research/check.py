@@ -2741,4 +2741,20 @@ def cutoff_density_powers():
 
 cutoff_density_powers()
 
+def motion_level_powers():
+    r, h, t, s, V, M, z, J = symbols("r h t s V M z J", positive=True)
+    # L^{3/2} maximal bound and the cut at the square root of the mass h.
+    p = R(3,2)
+    assert simplify((r**(p-2)*h)**(1/p)-r**R(-1,3)*h**R(2,3)) == 0
+    assert simplify((r**R(-1,3)*h**R(2,3)).subs(r,h**R(1,2))-h**R(1,2)) == 0
+    assert simplify((t/s)**R(1,3)*t*(s**R(1,2)/t)**R(2,3)-t**R(2,3)) == 0
+    assert simplify(t*z*M*(M**2/(t*(z*M)**4))**R(1,2)-t**R(1,2)/z) == 0
+    assert simplify(t**(-2)*(t**R(1,2))**2-1/t) == 0
+    assert simplify((t**R(1,2)/J)**2*t**(-2)*J-1/(t*J)) == 0
+    for n in range(1, 31):
+        levels = [R(1, n*4**l) for l in range(1,n+1)]
+        assert sum(4**l*h0 for l,h0 in enumerate(levels,1)) == 1
+
+motion_level_powers()
+
 print("Auxiliary equalities and finite checks passed.")

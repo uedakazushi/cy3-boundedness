@@ -1,0 +1,77 @@
+% !TeX root = ../limit-duality.tex
+\section{一つの球に必要な多数の高さ}\label{sec:many-hessian-levels}
+
+\begin{theorem}\label{thm:many-hessian-levels}
+定理\ref{thm:normal-circle-degree}の仮定の下で，
+ある有限個の熱試験，正整数 $R$，正の定数 $a_0,c_0,C_0$ がある．
+十分大きい $i$ ごとにそのうち一つの熱試験 $u_{i,a}$ をとり，
+互いに素な半径 $Rt_i$ の球を少なくとも $c_0 t_i^{-2}$ 個選べて，
+各球 $B$ で次のことが成り立つ．
+\begin{gather}
+  m_i(B)\asymp t_i^3,\qquad
+  \int_B T_{i,a}^2\,dm_i\le C_0t_i^2,\qquad
+  \int_B T_{i,a}^4\,dm_i\le C_0t_i^2\mathcal B_i, \label{eq:level-ball-size}\\
+  \sum_{\ell\in\mathcal A_i(B)} b_{i,a,\ell}(B)
+                  \ge c_0\sqrt{t_i},\qquad
+                 \#\mathcal A_i(B)\ge c_0/t_i . \label{eq:level-ball-count}
+\end{gather}
+ただし
+\begin{equation}\label{eq:level-ball-set}
+    \mathcal A_i(B)=\left\{\ell:
+       \exp(a_0/t_i)\le 2^\ell<M_i,\quad
+           b_{i,a,\ell}(B)\ge c_0\sqrt{t_i}/J_i\right\}.
+\end{equation}
+従って，それぞれの球で任意に選んだ $c_0/(2t_i)$ 個以下の高さを除いても，
+残った集合の上の二乗積分の和は $c_1t_i/J_i$ 以上となる．
+\end{theorem}
+\begin{proof}
+系\ref{cor:local-level-lower}の集合から，
+互いに素な半径 $Rt_i$ の極大球族をとる．
+三倍球で覆え，その質量は $C_Rt_i^3$ 以下だから，
+少なくとも $c t_i^{-2}$ 個の球がある．
+補題\ref{lem:motion-fourth}により，この族での二乗積分の和は有界であり，
+四乗積分の和は $C\mathcal B_i$ 以下である．
+従って $C_0$ を十分大きく選んで，半数以上の球で
+\eqref{eq:level-ball-size}を満たすようにできる．
+
+各球で $\sum_{\ell\in\mathcal I_i} b_{i,a,\ell}(B)>\epsilon\sqrt{t_i}$ である．
+$2^\ell<\exp(a_0/t_i)$ の部分の和は Cauchy--Schwarz により
+\[
+                (1+a_0/(t_i\log 2))^{1/2}\sqrt{C_0}\,t_i
+\]
+以下である．$a_0$ を固定して十分小さくとれば
+$\epsilon\sqrt{t_i}/4$ 以下となる．
+一方，定理\ref{thm:fifth-chern}により
+$\liminf_i t_i J_i>0$ である．従って
+$\#\mathcal I_i\le C J_i$ となる．
+$b_{i,a,\ell}(B)<c'\sqrt{t_i}/J_i$ の部分の和も，
+$c'$ を十分小さく選べば $\epsilon\sqrt{t_i}/4$ 以下である．
+残りの和は $\epsilon\sqrt{t_i}/2$ 以上だから，
+\eqref{eq:level-ball-size}の二乗の上界でその項数は
+$\epsilon^2/(4C_0 t_i)$ 以上である．
+ここで $c_0$ をこれらの下界に適合するように小さくとる．
+さらに $\sqrt{c_0 C_0/2}<\epsilon/4$ とすれば，
+任意に $c_0/(2t_i)$ 個以下を除いても和は
+$\epsilon\sqrt{t_i}/4$ 以上である．
+もう一度 Cauchy--Schwarz を用い，項数の上界 $C J_i$ を使えば
+二乗積分の下界を得る．
+\end{proof}
+
+\begin{corollary}\label{cor:level-volume}
+各 $\ell\in\mathcal A_i(B)$ に対し
+\[
+       \frac{c t_i}{J_i^2\,4^\ell}
+              \le m_i(B\cap E_{i,a,\ell})
+              \le \frac{C t_i^2}{4^\ell} .
+\]
+また $\sup_i t_iJ_i<\infty$ となる部分列では，
+各球で $c/t_i$ 個以上の高さについて
+$b_{i,a,\ell}(B)^2\asymp t_i^3$ が成り立つ．
+\end{corollary}
+\begin{proof}
+質量は $2^\ell\le T_{i,a}<2^{\ell+1}$ と
+\eqref{eq:level-ball-size}，\eqref{eq:level-ball-set}から従う．
+後半では全ての選んだ高さで $b_{i,a,\ell}(B)^2\ge c t_i^3$ であり，
+総和の上界が $C_0t_i^2$ なので十分大きい定数倍を超えるものは
+半分以下にできる．
+\end{proof}

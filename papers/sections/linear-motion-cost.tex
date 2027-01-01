@@ -1,0 +1,64 @@
+% !TeX root = ../limit-duality.tex
+\section{動く切り口の評価を一次平均に帰着する}\label{sec:linear-motion-cost}
+
+第\ref{sec:hessian-peaks}節では，ある閾値を超える部分での Hessian の
+二乗積分を用いた．ここではその大きさを二倍ごとに分け，
+どれだけ多くの範囲で集中が起こらなければならないかを調べる．
+まず動く切り口に沿って，半径ごとに足すべき量を減らす．
+本節から第\ref{sec:lorentz-hessian}節まで
+定理\ref{thm:normal-circle-degree}の仮定と外部入力を用いる．
+
+\begin{lemma}\label{lem:linear-motion-cost}
+第\ref{sec:uniform-motion}節の小区間で，
+$\Psi_i$ を \eqref{eq:motion-maximal}にとる．
+$d'_i,\mu_i$ の単位で補題\ref{lem:random-motion}の $G_r$ をとる．
+ここで $D_{i,j}$ は \eqref{eq:motion-interpolation}の関数で，
+球の中心は $B_R(o_{i,j})$ に制限する．
+任意の固定した $C_0,c_0>0$ について
+\begin{equation}\label{eq:linear-motion-cost}
+        \max_j\sum_{r}\ \sup_{x\in G_r}
+                     r\mathop{\mathrm{Av}}_{B_r(x)}t_i\Psi_i=o(1)
+\end{equation}
+であれば，命題\ref{prop:cylinder-frames}と
+命題\ref{prop:time-average}の結論を得る．
+和の半径は $\rho_i=s_i/t_i$ から一までの二進半径であり，
+$R$ は各証明に必要な固定半径に余裕をとって選ぶ．
+標本に関する命題\ref{prop:uniform-motion}より前の評価を使うが，
+\eqref{eq:motion-log}は仮定しない．
+\end{lemma}
+
+\begin{proof}
+命題\ref{prop:uniform-motion}の質量の帰納法では
+\eqref{eq:uniform-value}のために必要なのは一次平均だけである．
+すなわち，既に質量の下界をもつ半径の半分の球には倍加性を使い，
+そこでの平均の差を \eqref{eq:linear-motion-cost}によって足す．
+すると熱核の対角の切断によって同じ質量の下界を回復できる．
+従って \eqref{eq:uniform-mass}と \eqref{eq:uniform-value}が成り立つ．
+
+残った二乗平均は，枠自体の共変微分に対するもので足りる．
+直径一の計量で $0<b<1/4$ に対し，
+\begin{equation}\label{eq:bochner-linear-cost}
+       b^2\mathop{\mathrm{Av}}_{B_b} T_{i,a}^2
+            \le C_a b\mathop{\mathrm{Av}}_{B_{2b}}T_{i,a}+C_a b^2 .
+\end{equation}
+実際，$|\nabla u_{i,a}|$，$|\nabla\Delta u_{i,a}|$ は一様有界だから，
+Bochner の公式を $B_b$ で一，$B_{2b}$ の外で零となる
+勾配が $2/b$ 以下の非負切断に対して積分する．
+$|\nabla u_{i,a}|^2$ の Laplacian で一度部分積分すれば，
+$C_a T_{i,a}/b$ の積分と体積の定数倍で抑えられる．
+最後に倍加性を用いた．
+
+$d'_i$ での枠の共変微分は $C t_i\sum_{a\in I}T_{i,a}$ 以下だから，
+$b=t_i r$ として \eqref{eq:bochner-linear-cost}を足すと，
+\eqref{eq:uniform-energy}の二乗の項で $t_i\Psi_i$ を
+$|\nabla E_{i,j}|$ に替えたものが $o(1)$ となる．
+半径一を超える固定倍の項には \eqref{eq:motion-sum}を使う．
+下端の固定倍の範囲では倍加性で大きい半径に移す．
+これで命題\ref{prop:cylinder-frames}の平行移動商への収束と
+閉一形式の振動の減衰に必要な評価が全て揃う．
+命題\ref{prop:time-average}の証明にも追加の二乗平均は要らない．
+\end{proof}
+
+この補題は，極大関数の二乗の球平均をその一次平均から抑える
+逆 Hölder 不等式を使わない．極大関数は熱核に関する試験の
+微分を抑えるときに使い，枠に直接用いるのは Bochner の公式である．

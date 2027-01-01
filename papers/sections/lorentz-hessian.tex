@@ -1,0 +1,84 @@
+% !TeX root = ../limit-duality.tex
+\section{Lorentz ノルムと対数を掛けた積分の下界}\label{sec:lorentz-hessian}
+
+非負関数 $f$ の Lorentz ノルムには
+\[
+                   \|f\|_{2,1}=\int_0^\infty
+                           m_i\{f>h\}^{1/2}\,dh
+\]
+という規格化を使う．
+
+\begin{theorem}\label{thm:lorentz-hessian}
+定理\ref{thm:many-hessian-levels}で選んだ熱試験について
+$T=T_{i,a}$ と書き，$a_0>0$ は同定理の定数とする．
+$T'=T\mathbf1_{\{\exp(a_0/t_i)\le T<2M_i\}}$ とすると
+\begin{equation}\label{eq:lorentz-hessian}
+                   \|T'\|_{2,1}\ge c/\sqrt{t_i} .
+\end{equation}
+さらに $p\ge0$ に対し
+\begin{equation}\label{eq:log-hessian}
+ \int (T')^2(\log(2+T'))^p\,dm_i
+       \ge c_p
+       \begin{cases}
+          1/(t_i J_i^{1-p}) & (0\le p<1),\\
+          1/(t_i\log(2+t_iJ_i)) & (p=1),\\
+          1/t_i^p & (p>1)
+       \end{cases}
+\end{equation}
+である．これは各球で任意の $c_0/(2t_i)$ 個以下の高さの部分を
+さらに除いても成り立つ．
+\end{theorem}
+\begin{proof}
+定理\ref{thm:many-hessian-levels}で選んだ互いに素な球を $B_j$ とする．
+それぞれで $\mathcal A_i(B_j)$ のうち許した個数だけ除いた集合を
+$A_j$ とし，残った $B_j\cap E_{i,a,\ell}$ の合併に $T'$ を制限した
+ものを $f$ とする．同定理の証明より
+$\sum_{\ell\in A_j}b_{i,a,\ell}(B_j)\ge c\sqrt{t_i}$ である．
+各高さでの $L^2$ ノルムを $b_\ell=\|f\mathbf1_{E_{i,a,\ell}}\|_2$
+とすると，球に関する二乗和の三角不等式から
+\[
+ \sum_\ell b_\ell
+          \ge\left(\sum_j
+              \left(\sum_{\ell\in A_j} b_{i,a,\ell}(B_j)\right)^2
+                 \right)^{1/2}
+          \ge c/\sqrt{t_i}.
+\]
+$2^{\ell-1}\le h<2^\ell$ において
+$m_i\{f>h\}^{1/2}\ge b_\ell/2^{\ell+1}$ だから，
+この区間ごとに積分して \eqref{eq:lorentz-hessian}を得る．
+
+一方，$b_\ell>0$ なら $c'/t_i\le\ell\le C'J_i$ である．従って
+\[
+    c/t_i\le\left(\sum_\ell b_\ell\right)^2
+         \le\left(\sum_{c'/t_i\le\ell\le C'J_i}\ell^{-p}\right)
+              \sum_\ell \ell^p b_\ell^2 .
+\]
+右辺の第一因子を積分と比較し，第二因子を
+$\int f^2(\log(2+f))^p\,dm_i$ の定数倍で抑えると
+\eqref{eq:log-hessian}となる．
+\end{proof}
+
+\begin{corollary}\label{cor:lorentz-exclusion}
+系\ref{cor:remaining-dimensions}の変形点で直径が発散する列をとり，
+本質次元三となる任意の部分列に対し
+第\ref{sec:angular-data}節で使う可算な試験族を選べるとする．
+各固定した試験 $a$ で
+\[
+        \|T_{i,a}\|_{2,1}=o(t_i^{-1/2})\qquad\text{または}\qquad
+        \int T_{i,a}^2(\log(2+T_{i,a}))^p\,dm_i=o(t_i^{-p})
+                     \quad\text{となる }p>1\text{ がある}
+\]
+ならば，本質次元は一または二に限られる．
+\end{corollary}
+\begin{proof}
+本質次元三の極限では，定理\ref{thm:many-hessian-levels}の
+有限個の添字のうち一つを部分列で固定できる．
+その添字で定理\ref{thm:lorentz-hessian}に反する．
+\end{proof}
+
+二乗積分が有界というだけでは，二倍ごとの高さでの二乗積分の
+平方根の和には上界がない．例えば互いに素な集合の上で
+$N$ 個の高さ $2^\ell$ をとり，それぞれの測度を
+$4^{-\ell}/N$ にすれば，二乗積分は一でこの和は $\sqrt N$ である．
+従って上の系を適用するには，熱試験の微分の分布に関する
+追加の幾何学的な評価が必要である．

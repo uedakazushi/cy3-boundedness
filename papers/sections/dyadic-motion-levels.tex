@@ -1,0 +1,117 @@
+% !TeX root = ../limit-duality.tex
+\section{二倍ごとに分けた高さと切り口に当たる確率}\label{sec:dyadic-motion-levels}
+
+\begin{lemma}\label{lem:dyadic-motion-levels}
+補題\ref{lem:random-motion}の設定で $\mu$ を倍加測度とし，
+$\mathcal M$ を中心付きの極大作用素とする．
+\[
+                   P_\rho f=\sum_{\rho\le r\le1} T_r f
+\]
+とおく．二進半径について和をとる．このとき
+\begin{align}
+      \mathbf E P_\rho(\mathcal M f)
+                &\le C\rho^{-1/3}\|f\|_{3/2},\label{eq:level-p3}\\
+      \mathbf E P_\rho(\mathcal M\mathbf1_E)
+                &\le C\mu(E)^{1/2} \label{eq:level-atom}
+\end{align}
+が成り立つ．定数は下端 $\rho$ によらない．
+\end{lemma}
+\begin{proof}
+各半径で上限の半分以上を実現する中心を選ぶ．
+補題\ref{lem:random-motion}の証明と同じく，
+固定した点が選んだ球に入る確率は $C r^2$ 以下で，
+選んだ球の質量は $c_0 r^4$ 以上である．
+従って $1<p<\infty$ とし，球上での Jensen の不等式を使えば
+\[
+        \mathbf E (T_r g)^p\le C_p r^{p-2}\int |g|^p\,d\mu .
+\]
+$p=3/2$ にとり，極大作用素の $L^p$ 有界性を用いる．
+期待値について $C r^{-1/3}\|f\|_{3/2}$ を足せば
+\eqref{eq:level-p3}となる．
+指示関数の場合は各項に
+\[
+               C\min\{r,r^{-1/3}\mu(E)^{2/3}\}
+\]
+が使える．$r=\sqrt{\mu(E)}$ で分けて二つの等比級数を足せば
+\eqref{eq:level-atom}を得る．
+\end{proof}
+
+以下，直径一の計量において
+\[
+  M_i=\min\{1/s_i,\sqrt{\mathcal B_i}\},\qquad
+  \mathcal I_i=\{\ell\in\Z_{\ge0}:2^\ell<M_i\},\qquad
+  E_{i,a,\ell}=\{2^\ell\le T_{i,a}<2^{\ell+1}\}
+\]
+とおく．$J_i=1+\log^+(t_i M_i)$ は
+第\ref{sec:motion-curvature}節と同じである．
+球 $B$ について
+\begin{align}
+     b_{i,a,\ell}(B)&=\left(\int_{B\cap E_{i,a,\ell}}
+                                 T_{i,a}^2\,dm_i\right)^{1/2},\\
+     L_{i,a}(B)&=\sum_{\ell\in\mathcal I_i} b_{i,a,\ell}(B)
+                                                       \label{eq:level-cost}
+\end{align}
+とする．高さは元の熱試験の Hessian の長さであり，
+小区間ごとの距離の変更を行う前に分ける．
+
+\begin{lemma}\label{lem:level-step}
+補題\ref{lem:linear-motion-cost}で
+$B=B_{(R+3)t_i}(o_{i,j})$ を直径一でとる．
+小区間の両端で独立に点を選ぶとき，
+\eqref{eq:linear-motion-cost}の $j$ を固定した和の期待値は，
+全ての小区間で一様に
+\begin{equation}\label{eq:level-step}
+                 o(1)+C t_i^{-1/2}\sum_{a\in I}L_{i,a}(B)
+\end{equation}
+以下となる．$I$ は枠に使う有限個の添字である．
+\end{lemma}
+\begin{proof}
+命題\ref{prop:motion-tail}で用いた結合をとる．
+\eqref{eq:motion-sum}と，その証明で
+$\Psi_i^2$ に $\Psi_i^4/\mathcal B_i$ を加えた評価から，
+固定した大きい半径の球 $B$ で
+\begin{equation}\label{eq:level-step-bounds}
+       m_i(B)\asymp t_i^3,\quad
+       \int_B T_{i,a}^2\,dm_i\le C t_i^2,\quad
+       \int_B T_{i,a}^4\,dm_i\le C t_i^2\mathcal B_i .
+\end{equation}
+実際，いずれの積分についても全小区間での和がこの上界をもつ．
+
+極大作用素で $t_i$ 以上の半径を使う部分の寄与は，
+$t_i$ を掛けた後で一様に $O(\sqrt{t_i})$ 以下である．
+これを確認するには，中心 $o_{i,j}$ で
+\cite[(20.10)]{XLi} を $T_{i,a}^2$ に用いて，
+半径 $b$ の球での平均が $C/b$ 以下であることを使う．
+$t_i$ 以上の半径なら $B_{(R+1)t_i}(o_{i,j})$ 内に中心を移しても
+固定倍の拡大と倍加性でよい．直径を超える半径では全積分を使う．
+従って極大作用素の中で $T_{i,a}$ を $B$ に制限してよい．
+値が一未満の部分と \eqref{eq:motion-maximal}の定数の寄与は
+$O(t_i)$ である．
+
+$\mu_i=t_i^{-3}m_i$ を使い，
+$B\cap E_{i,a,\ell}$ に \eqref{eq:level-atom}を適用すると，
+各 $\ell\in\mathcal I_i$ の寄与は
+\[
+       C t_i\,2^\ell\,\mu_i(B\cap E_{i,a,\ell})^{1/2}
+                          \le C t_i^{-1/2} b_{i,a,\ell}(B)
+\]
+以下である．残りは $T_{i,a}\ge M_i$ として上から評価する．
+
+$M_i=\sqrt{\mathcal B_i}$ なら，
+\eqref{eq:level-step-bounds}の四乗の上界を用い，
+$2^\ell$ を $2^j M_i$ に替えた同じ評価で
+\[
+       C t_i\,2^j M_i
+             \left(\frac{\mathcal B_i}{t_i(2^j M_i)^4}\right)^{1/2}
+                  = C\sqrt{t_i}\,2^{-j}\qquad(j\ge0)
+\]
+を足せばよい．$M_i=1/s_i$ ならば，
+\eqref{eq:level-step-bounds}の二乗の上界と
+\eqref{eq:level-p3}により，寄与は
+\[
+       C(t_i/s_i)^{1/3} t_i
+          \left(\sqrt{s_i}\int_B T_{i,a}^2\,d\mu_i\right)^{2/3}
+                      \le C t_i^{2/3}
+\]
+以下である．これで \eqref{eq:level-step}が従う．
+\end{proof}
