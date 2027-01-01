@@ -27,9 +27,9 @@
 \raggedbottom
 \clubpenalty=6000
 \widowpenalty=6000
-\title{非崩壊 RCD 空間の双対性と\\Calabi--Yau 三次元多様体の四次元極限}
+\title{非崩壊 RCD 空間の双対性と\\Calabi--Yau 三次元多様体の崩壊極限}
 \author{}
-\date{2027年1月1日\quad v1.7}
+\date{2027年1月1日\quad v1.8}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -55,6 +55,9 @@ Whitney 形式を使って閉カレントを試験する．応用として，
 密度で重み付けした一乗積分で抑える．これにより，座標球を動かして得られる
 周期の一つの実成分が消えるとき，他の実成分の微分と組み合わせて積分し，
 水平四平面が複素平面となることを導く．
+本質次元三で正則三形式の水平成分が消えない場合には，
+大域的な向きと密度の正の下界を得て，勾配の階数が落ちる集合の
+Hausdorff 次元を一以下に抑える．
 \end{abstract}
 
 \section{序論}\label{sec:intro}
@@ -209,6 +212,17 @@ Xingying Li \cite[定理17.1(1)]{XLi} では三次の第一極小値について
 \cite[系18.2]{Short} によりこの面積の下界を排除する．
 ここでは同じ極限に $\HH^4$ を入れたときの曲率下界を仮定していない．
 
+\subsection{三次元での最高次の形式}
+
+定理\ref{thm:volume-three}は正則三形式の水平成分が正の測度の部分で
+非零ならば，ほとんど至る所で非零となり，その長さと密度の積が
+正の定数であることを示す．座標球の最高次の積分を符号の基準に用いて，
+二形式から大域的な Lipschitz 関数が得られる．
+命題\ref{prop:no-halfspace}は，中心を動かした拡大でも
+半空間と定密度の測度が現れないことを示す．
+定理\ref{thm:cutoff-three}では，その結果を用いて二乗未満の勾配評価をもつ
+切断関数を得る．
+
 \input{sections/cocycle-passage}
 \input{sections/thick-loops}
 \input{sections/maximal-density}
@@ -237,6 +251,9 @@ Xingying Li \cite[定理17.1(1)]{XLi} では三次の第一極小値について
 \input{sections/oriented-increments}
 \input{sections/weighted-differential}
 \input{sections/one-phase}
+\input{sections/volume-three}
+\input{sections/no-halfspace}
+\input{sections/cutoff-three}
 
 \begin{thebibliography}{99}
 \bibitem{AH} L. Ambrosio and S. Honda,

@@ -1,0 +1,116 @@
+% !TeX root = ../limit-duality.tex
+\section{三次元での二乗未満の切断}\label{sec:cutoff-three}
+
+定理\ref{thm:volume-three}の第二の場合を保ち，
+\cite[命題11.8]{XLi} を用いる．
+第\ref{sec:heat-distance}節の可算族について，精密値がどれか一つでも
+存在しないか，全て存在するが階数が三に満たない点の集合を $E_3$ とする．
+
+\begin{theorem}\label{thm:cutoff-three}
+$\dim_{\mathrm H} E_3\le1$ である．
+$1\le p<2$，$\epsilon>0$ とする．三つの関数の組 $a$ とその
+Gram 行列式 $D_a$ を用いて，定理\ref{thm:frame-cutoff}の
+$\sigma_a,\zeta_j$ を最後の不等式を
+\[
+            \sup_j\int_Y\big(1-\zeta_j+|d\zeta_j|^p\big)\,dm<\epsilon
+\]
+に替えてとれる．
+\end{theorem}
+
+\begin{proof}
+\proofstep{精密値の例外}
+任意に $1<\beta<2$ を固定する．勾配内積 $g$ ごとに，
+\[
+                    \int_{B_{3s}(x)}|dg|^2\,dm>A s^\beta,
+                    \qquad 0<s<1/100
+\]
+となる球から互いに素な族を選び五倍球を除く．
+除く球の半径の $\beta$ 乗和は $C_\beta\|dg\|_2^2/A$ 以下である．
+補集合では半径 $s$ の球上の平均二乗振動が $CA s^{\beta-1}$ 以下である．
+ここで球の質量の下界を使った．定理\ref{thm:frame-cutoff}と同じ
+二進半径の比較により，除く球の半径の $\beta$ 乗和をいくらでも小さくして，
+残るコンパクト集合 $K$ で全ての精密値が相対的に連続となるようにできる．
+$n=3$ の Gram 行列の小行列式は $m$ に関してほとんど至る所非負で，
+四次以上の主小行列式は零なので，精密値でも階数は三以下である．
+$F=K\cap E_3$ はコンパクトである．
+
+\proofstep{薄い測度の尺度の選択}
+$1<\alpha<\beta$ を固定する．$F$ に台をもち
+$\lambda(B_s(y))\le C s^\alpha$ なる非零の有限正測度があると仮定する．
+定理\ref{thm:volume-three}から $W$ は有界なので
+\cite[(11.3)--(11.6)]{XLi} によって補正熱エントロピーの
+零時刻での極限は全ての点で有限である．実際，
+$G=P_t W$ が有界で $N\le G+C$，$N\ge 2G-C_Y'$ であり，
+$tI$ も熱流の勾配評価で有界である．
+第\ref{sec:poles-rank}節と同様に，
+コンパクトな正測度部分に制限してこの収束が一様としてよい．
+
+$h_j\downarrow0$ とし，
+\[
+             L_j=\sup_{x\in\supp\lambda,\ 0<s\le h_j}
+                          \lambda(B_s(x))/s^\alpha .
+\]
+$0<L_j<\infty$ である．上限の半分以上となる中心 $x_j$ と半径
+$\rho_j\le h_j$ をとる．$\lambda$ を $B_{\rho_j}(x_j)$ に制限し
+確率測度に直して $\lambda_j$ とおく．これにより
+\begin{equation}\label{eq:subcritical-measure}
+           \lambda_j(B_s(y))\le C_\alpha(s/\rho_j)^\alpha
+                                             \qquad (0<s\le\rho_j)
+\end{equation}
+が任意の中心で成り立つ．実際 $2s\le\rho_j$ では台の点を中心とする
+二倍球を使い，残りでは全質量を使う．
+
+距離を $\rho_j$，$m$ を $\rho_j^3$ で割って拡大極限をとる．
+$\lambda_j$ の弱極限は閉単位球上の確率測度で，
+\eqref{eq:subcritical-measure}により台の Hausdorff 次元は $\alpha$ 以上である．
+一様収束と \cite[命題11.8]{XLi} から，
+この台は全て錐の頂点である．
+補題\ref{lem:pole-span}により二次元ユークリッド空間が等長に入り，
+系\ref{cor:two-lines}から拡大極限は三次元ユークリッド空間である．
+
+\proofstep{平均から精密値まで}
+命題\ref{prop:euclidean-frame}の \eqref{eq:euclidean-heat}は
+中心が動くこの列にもそのまま成り立つ．
+$\rho=\rho_j$ として，そこで選んだ三つの関数の各々について
+$\nu_{a_l}(B_{30\rho}(x_j))=o(\rho)$ である．
+$s=2^{-k}\rho$ に対し，Fubini と \eqref{eq:subcritical-measure}から
+\[
+       \int E_{a_l}(y,s)\,d\lambda_j(y)
+              \le C s^{-1}(s/\rho)^\alpha\nu_{a_l}(B_{12\rho}(x_j))
+              =o(1)\,2^{-k(\alpha-1)} .
+\]
+平方根の和も $o(1)$ なので，同命題の証明の最後と同じく
+精密 Gram 行列が $L^1(\lambda_j)$ で単位行列に近づく．
+$\lambda_j$ が階数三未満の点に集中することに反する．
+
+\proofstep{球被覆への変換}
+従って $F$ は半径の $\beta$ 乗和が任意に小さい有限個の開球で覆える．
+ここで使う測度との双対を明記する．
+定理\ref{thm:frame-cutoff}の Hahn--Banach の議論を
+費用 $\sum b_l s_l^\alpha$ で行うと，この費用が任意に小さい，
+$F$ 上で一以上の有限和 $\sum b_l{\boldsymbol 1}_{B_{s_l}}$ がある．
+$r_k=2^{-k}$，$k\ge1$ とし，$r_k/2<s_l\le r_k$ ごとの和をとる．
+各点では少なくとも一つの $k$ でこの和が $c/k^2$ 以上となる．
+ただし $c>0$ は $\sum c/k^2<1$ で固定する．
+そのような点の中で互いに距離が $2r_k$ を超える極大な有限集合をとると，
+各球がそのうち高々一点を含むため，個数は
+$(k^2/c)\sum_{l:\,r_k/2<s_l\le r_k} b_l$ 以下となる．
+選んだ点に半径 $3r_k$ の開球を置く．
+$\sup_k k^2 r_k^{\beta-\alpha}<\infty$ だから
+この被覆の半径の $\beta$ 乗和も任意に小さくできる．
+最初に除いた開球と合わせて $\HH^\beta(E_3)=0$ を得る．
+
+\proofstep{切断}
+$\beta$ は $1<\beta<3-p$ とする．上の二つの開球族の各球で一，
+その二倍球の外で零の $[0,1]$ 値の切断関数を半径の逆数の
+Lipschitz 定数でとる．関数の積分と勾配の $p$ 乗積分の和は
+半径 $s$ の球一つにつき $C s^{3-p}$ 以下である．
+これらを一つずつ加えた有限族の\emph{最大値}を一から引いて
+$\zeta_j$ とする．最大値の微分はほとんど至る所で最大値をとる
+一つの関数の微分だから，積分の和の上界を使える．
+残ったコンパクト部分で定理\ref{thm:frame-cutoff}の最後と同様に
+有限個の $\sigma_a$ をとればよい．
+\end{proof}
+
+この証明の精密値までの和では $\alpha>1$ が必要である．
+$\HH^1$ 測度の局所有限性や $p=2$ の切断は結論していない．

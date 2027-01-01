@@ -1288,4 +1288,21 @@ def signed_periods44():
             assert expand(value-rhs)==0
 signed_periods44()
 
+# Limit duality, Section 30. Velocity -v in a degree-one bump in three
+# dimensions gives the negative dual, and division by the signed top period
+# removes the orientation choice. The density is measured in the original metric.
+def top_period45():
+    x,y,z,w,c = symbols("x45 y45 z45 w45 c45",real=True)
+    v = Matrix(symbols("v45_0:3"))
+    B = {(2,3):x,(1,3):-y,(1,2):z}
+    G = Matrix([[1,I*z,-I*y],[-I*z,1,I*x],[I*y,-I*x,1]])
+    assert expand(G.det() - 1+x*x+y*y+z*z)==0
+    for eps in (1,-1):
+        moved = contract16(-v,{(1,2,3):eps})
+        increment = w*sum(t*moved.get(k,0) for k,t in B.items())
+        assert expand(increment+eps*w*eval24(hodge_star19(3,B),v))==0
+        assert expand(-c*increment/(eps*c)-w*v.dot(Matrix([x,y,z])))==0
+    assert expand(w**2*(x*x+y*y+z*z+G.det())-w**2)==0
+top_period45()
+
 print("Auxiliary equalities and finite checks passed.")
