@@ -27,6 +27,10 @@ $d=H^3$、$c=Hc_2(X)$、$D$ は $H/d^{1/3}$ の Ricci 平坦計量の直径と�
 
 ## 二次元極限の密度とテンソルの近似
 
+**最初に四次元球から離れる半径での分類。** [曲率の拡大極限稿定理81.1](../papers/sections/classification-at-the-first-radius.tex) は、定理44.1の極限を $\mathbb R^4\times T^j$、$j=1,2$ に限る。$T^j$ は平坦なトーラスで、直径は四次元球からのずれの閾値 $\eta$ の一倍以上64倍以下である。二つの調和座標の像の面積が零に近づく例外を除いて使える。閉路が大きい球で独立に残ることまでは示していない。
+
+[定理73.1](../papers/sections/a-circle-in-the-split-five-limit.tex) は平行な特殊ユニタリ構造をもつ閉六次元多様体の列の点付き極限が本質次元五で二本の直線を分裂し、大きい全ての球が一定の精度で四次元球に近いならば、四次元 Euclid 空間と円周の積になることを示す。[補題76.1](../papers/sections/equality-of-transverse-integrals.tex) の等式と [補題77.1](../papers/sections/measure-detected-by-the-integral.tex) の下界から直交因子の球の測度の二次増大を得て、系72.1と [命題80.1](../papers/sections/the-group-in-a-split-five-limit.tex) の群の分類を使う。
+
 **五次元の密度の対数。** [曲率の拡大極限稿定理64.1](../papers/sections/global-test-on-five-limits.tex) は六次元の平行な特殊ユニタリ構造をもつ閉多様体の列の点付き測度つき極限 $Y$ の本質次元が五なら、密度の対数 $W$ は局所 Sobolev 関数であり $\Delta W\ge |dW|^2$、二直線を分裂すれば $\Delta W\ge2|dW|^2$ であることを示す。Xingying Li 命題14.3の試験関数の条件を、[熱核の積分の評価](../papers/sections/density-entropy-without-diameter.tex)、[勾配の階数](../papers/sections/rank-on-noncompact-five-limits.tex) と [切断の除去](../papers/sections/positive-density-integration.tex) で外す。
 
 [系72.1](../papers/sections/parabolic-orthogonal-factor.tex) は $Y=\mathbb R^2\times Z$ で直交因子の測度が $\sum_{j\ge1}4^j/\mu(B_{2^j})=\infty$ を満たせば、$W$ が一定で $Z$ は測度の定数倍を除き非崩壊 $\mathrm{RCD}(0,3)$ であることを示す。

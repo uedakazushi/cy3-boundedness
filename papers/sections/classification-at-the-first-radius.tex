@@ -1,0 +1,46 @@
+% !TeX root = ../split-peaks.tex
+\section{四次元球から初めて離れる半径での分類}
+\label{sec:classification-at-the-first-radius}
+
+\begin{theorem}\label{thm:classification-at-the-first-radius}
+定理\ref{thm:two-directions-at-first-transition}で
+$\eta>0$ を十分小さい絶対定数とする．
+同定理の任意の点付き極限は，ある平坦なトーラス $T$ で
+\[
+          Y=\R^4\times T,\qquad
+             j=\dim T\in\{1,2\},\qquad
+                     \eta\le\operatorname{diam}T\le64\eta
+\]
+となる．単位球で規格化した測度の極限は Haar 測度に比例する．
+二つの分裂座標の極限は $\R^4$ の二つの正規直交座標にできる．
+$j=1$ では $r_i/\sqrt{s_i l_i}\to\infty$ であり，
+$j=2$ では滑らかな収束と
+\eqref{eq:transition-flat-torus}が成り立つ．
+\end{theorem}
+\begin{proof}
+系\ref{cor:dimension-of-the-first-exit}と
+\eqref{eq:first-transition-exit}を用いる．本質次元五のときは
+$\eta<\eta_1$ として定理\ref{thm:a-circle-in-the-split-five-limit}を
+適用する．本質次元六のときは
+命題\ref{prop:smallest-transition-radius}と
+定理\ref{thm:transition-flat-torus}でよい．
+分裂座標は平行な勾配をもち，トーラスの周期に沿う変化は零である．
+
+$\R^4$ への射影により $d_4(y,1)\le\operatorname{diam}T$ である．
+上界について $b=\min(1,\operatorname{diam}T)$ とし，
+基点から最初の四つの座標方向に距離 $b$ の四点と，
+トーラス内で基点から距離 $b$ の一点をとる．
+五点の間の距離は全て $\sqrt2 b$ である．
+$d_4(y,1)=\eta$ により，基点を含むこの六点の距離を
+$\R^4$ で誤差 $3\eta$ 未満で実現できる．
+$b>64\eta$ とすると，像の基点からの五つのベクトルを $b$ で割ったとき，
+長さの二乗の一との差は $2(3/64)+(3/64)^2<1/10$，
+相互の距離の二乗の二との差は $2\sqrt2(3/64)+(3/64)^2<7/50$ である．
+よって Gram 行列の非対角成分の絶対値は $17/100$ 未満であり，
+狭義対角優位で正定値となる．次元に反するから $b\le64\eta$ で，
+$64\eta<1$ として主張を得る．
+\end{proof}
+
+この定理は指定した二つの座標の例外的な値を除いた上での主張である．
+$j=1$ の場合，ここで見えなかったさらに短い円周がどの範囲まで続くか，
+また $T$ の一次ホモロジーがどこまで保たれるかは，別に調べる必要がある．

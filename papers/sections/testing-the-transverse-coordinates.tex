@@ -1,0 +1,37 @@
+% !TeX root = ../split-peaks.tex
+\section{二つの座標での積分}
+\label{sec:testing-the-transverse-coordinates}
+
+第\ref{sec:co-closed-transverse-forms}，\ref{sec:three-alternating-limit-tensors}節で
+$p=1$ のときに三つの交代形式を作る部分は，
+本質次元が四であることを使わない．
+そこで補題\ref{lem:three-alternating-limit-tensors}を用い，
+三つの評価をまとめて
+\[
+      B(du,dv)=(B_a(\nabla u,\nabla v))_{a=1}^3\in\R^3
+\]
+と書く．$u$ が局所 Lipschitz，$\psi$ が同じ開集合に
+コンパクトな台をもつ Lipschitz 関数ならば
+\begin{equation}\label{eq:integrated-transverse-closure}
+                     \int B(du,d\psi)\,dm=0 .
+\end{equation}
+実際，$u$ を切断し，補題の族 $\mathcal F$ で $W^{1,2}$ 近似すればよい．
+また，$B$ は一方の引数が $x$ のみの関数の微分であれば零となる．
+これは $B_a$ が二つの分裂方向を消すためである．
+
+$\phi$ は $\R^2$ 上の半径 $1/16$ の開球に滑らかなコンパクト台をもつ
+非負の回転対称関数で，Lebesgue 積分は一とする．
+$\xi$ を $\R^2$ 上の任意の非負で滑らかなコンパクト台の積分一の関数とする．
+\begin{equation}\label{eq:testing-the-transverse-coordinates}
+ \mathcal I_h(\xi)=
+ \int_{\R^2\times B_h(z)}\xi(x)\phi(F_h(w))\,
+                     B(dF_h^1,dF_h^2)\,dm(x,w) .
+\end{equation}
+\eqref{eq:transverse-coordinates-at-large-radii}により
+被積分関数は $B_{h/4}(z)$ の外で零である．従って
+\begin{equation}\label{eq:transverse-integral-upper}
+                   |\mathcal I_h(\xi)|\le C h^{-2}\mu(B_h(z))
+\end{equation}
+であり，この上界は $\xi$ によらない．
+積分を $\R^2$ 方向にも行うのは，$B$ の $x$ に対する
+独立性を必要としないようにするためである．

@@ -1,0 +1,41 @@
+% !TeX root = ../split-peaks.tex
+\section{各半径での横方向の調和座標}
+\label{sec:transverse-coordinates-at-large-radii}
+
+$0<\delta<1/100$ とする．$F_h=(F_h^1,F_h^2)$ を
+$Z$ の $B_{8h}(z)$ 上の調和な写像で，$F_h(z)=0$，
+\begin{equation}\label{eq:transverse-coordinates-at-large-radii}
+       \left|\, |F_h(w)-F_h(w')|-d_Z(w,w')/h\,\right|\le\delta
+              \qquad(w,w'\in B_{8h}(z))
+\end{equation}
+を満たすものとする．$Z$ は $\mathrm{RCD}(0,4)$ であり，
+内側の $B_{6h}(z)$ では $h|dF_h|\le C$ である．
+$\R^2\times B_{8h}(z)$ に引き戻しても調和で，
+$x$ 方向の微分は零である
+\cite[定理6.1，系6.2，命題6.6]{Gigli}．
+ここでは積の関数でまず試験し，切断を掛けた有限和で近似すればよい．
+
+\begin{lemma}\label{lem:transverse-coordinates-at-large-radii}
+任意の上記の $\delta$ に対して $\epsilon>0$ があり，
+\begin{equation}\label{eq:four-proximity-for-large-radii}
+                     d_4(y,R)\le\epsilon\qquad(R\ge h)
+\end{equation}
+ならばこのような $F_h$ がある．
+\end{lemma}
+\begin{proof}
+反対に，$\epsilon\to0$ とする列で距離の単位を $h$ に替える．
+$Z$ の測度は $B_1(z)$ の質量を一にしておく．
+部分列で $Z$ の極限を $Z_\infty$ とすると，全ての大きさの閉球での
+近似から $\R^2\times Z_\infty$ は $\R^4$ と等長である．
+従って $Z_\infty$ は平面である．
+実際，$\R^2$ の各切片はアフィンな平面に写り，
+切片の間で同じ座標の点の距離が一定なので，線形部分が共通である．
+原点の像の差はその平面と直交する．
+測度も二度の分裂により平面の Lebesgue 測度の定数倍である．
+
+極限で二つの正規直交座標をとり，
+\cite[系4.12]{AH}により半径九の球で調和な近似をとる．
+内部の勾配評価で半径八の球では一様収束となる．
+中心の値を引けば \eqref{eq:transverse-coordinates-at-large-radii}が得られ，
+矛盾である．
+\end{proof}

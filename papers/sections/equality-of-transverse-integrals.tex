@@ -1,0 +1,49 @@
+% !TeX root = ../split-peaks.tex
+\section{二つの半径での積分の一致}
+\label{sec:equality-of-transverse-integrals}
+
+\begin{lemma}\label{lem:equality-of-transverse-integrals}
+$\delta$ を絶対定数以下とする．$h\le k\le2h$ で，
+両半径にそれぞれ上記の $F_h,F_k$ があるならば，
+全ての $\xi$ に対して同じ符号で
+\[
+                        \mathcal I_h(\xi)=\pm\mathcal I_k(\xi)
+\]
+となる．
+\end{lemma}
+\begin{proof}
+直交変換 $O$ をとり，$B_h(z)$ 上で
+\begin{equation}\label{eq:alignment-of-transverse-coordinates}
+              |F_h-(k/h) O F_k|\le1/32
+\end{equation}
+とできる．実際，これに反するとして $\delta\to0$ とし，
+距離の単位を $h$ に替える．
+閉単位球の極限において二つの写像はいずれも，後者を $k/h$ 倍すると，
+原点を保つ平面への等長埋め込みを与える．
+距離から内積が決まるため両者は直交変換で移り合う．
+コンパクト性で \eqref{eq:alignment-of-transverse-coordinates}が従う．
+
+$0\le s\le1$ について
+\[
+             U=(1-s)F_h+sO F_k
+\]
+とおき，$s$ による微分を点で表す．$h/2\le d_Z(z,w)\le h$ なら
+\[
+              |U(w)|\ge\tfrac12(1/2-\delta)-1/32>1/16 .
+\]
+$B_h(z)$ の外で $B_k(z)$ 内の点でも $\phi(F_k)=0$ である．
+そこで \eqref{eq:testing-the-transverse-coordinates}の $F_h$ を
+$U$ に替えて微分する．被積分関数とその微分は $s$ に一様な可積分上界をもち，
+微分は
+\[
+ \begin{split}
+ &B\big(d(\xi\phi(U)\dot U^1),dU^2\big)
+                     +B\big(dU^1,d(\xi\phi(U)\dot U^2)\big)
+ \end{split}
+\]
+となる．実際，$d\xi$ は消え，$d(\phi(U))$ からは
+交代性で $\partial_s\phi(U)$ の項が残る．
+従って \eqref{eq:integrated-transverse-closure}から積分の微分は零である．
+$s=1$ では，$\phi$ の対称性から元の $\mathcal I_k(\xi)$ の
+$\det O$ 倍であり，これが結論を与える．
+\end{proof}

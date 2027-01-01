@@ -3172,4 +3172,23 @@ def check_density_in_dimension_five():
 
 check_density_in_dimension_five()
 
+# Transverse test under a homotopy, and the five-point estimate of Sections 76,81.
+def check_transverse_test():
+    from sympy import Matrix, symbols, Rational, expand, sqrt
+    U, V, A, C = [Matrix(symbols(p+"0:2")) for p in ("u","v","a","c")]
+    def wedge(v,w):
+        return v[0]*w[1]-v[1]*w[0]
+    w,p,q,s,t = symbols("w p q s t")
+    dw = p*U+q*V
+    derivative = (s*p+t*q)*wedge(U,V) + w*(wedge(A,V)+wedge(U,C))
+    assert expand(derivative-wedge(w*A+s*dw,V)-wedge(U,w*C+t*dw)) == 0
+    eps = Rational(3,64)
+    d, off = Rational(1,10), Rational(7,50)
+    assert 2*eps+eps**2 < d
+    assert 2*sqrt(2)*eps+eps**2 < off
+    assert 4*(2*d+off)/2 < 1-d
+
+
+check_transverse_test()
+
 print("Auxiliary equalities and finite checks passed.")

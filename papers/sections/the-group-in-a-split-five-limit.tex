@@ -1,0 +1,67 @@
+% !TeX root = ../split-peaks.tex
+\section{二本の直線を固定するホロノミー}
+\label{sec:the-group-in-a-split-five-limit}
+
+\begin{proposition}\label{prop:the-group-in-a-split-five-limit}
+補題\ref{lem:the-flat-regular-locus}の群は，
+$\R^5=\R^2\oplus\R^3$ で
+\[
+            (x,w)\longmapsto(x,\varepsilon w+b),
+                            \quad \varepsilon\in\{1,-1\}
+\]
+の形で作用する．従って，ある離散加法部分群
+$\Lambda\subset\R^3$ により，直交因子は
+\[
+           \R^3/\Lambda \quad\text{または}\quad
+                       (\R^3/\Lambda)/\{\pm1\}
+\]
+と等長である．
+\end{proposition}
+\begin{proof}
+前節の $P^{-1}(U)$ は連結である．稠密で連結な $A$ を含む開集合だからである．
+従って分裂座標の引き戻しはアフィンな二座標である．
+$\Gamma$ はその値を保つため，最初の二方向の線形部は恒等で，
+その方向の平行移動成分は零である．
+
+\cite[定理14.1の直後，系14.9の証明]{XLi}により，
+五次元に法線を一本加えると，正則部分のホロノミーは
+$\mathrm{SU}(3)$ に延び，法線は符号を除いて保たれる．
+具体的には，水平な Kähler 形式の核は実直線であり，
+その直交補上に複素構造が決まる．この直線の単位ベクトルの
+符号の変化を $\varepsilon$ とすると，直交補上の複素二形式と
+この直線の余標構との外積である複素体積形式の制限が保たれるため，
+直交補上の複素行列式は $\varepsilon$ である．
+法線にも $\varepsilon$ を作用させればよい．
+各群要素は正則な一つの逆像とその像とを $P^{-1}(U)$ 内で結んで得る
+閉路で調べられる．
+
+固定した二方向が複素一次独立ならば，特殊ユニタリ変換は恒等である．
+複素直線を張るならば，その直交補で $\mathrm{SU}(2)$ の元となり，
+そこにある法線を $\varepsilon$ 倍する．
+複素行列式一により残る複素固有値も $\varepsilon$ である．
+よって横の実三次元で $\varepsilon I$ となる．
+平行移動部分群は離散で，反転を含めば，その一つの不動点に
+原点を移して述べた表示を得る．
+\end{proof}
+
+\begin{proof}[定理\ref{thm:a-circle-in-the-split-five-limit}の証明]
+$|p|<1$ なら既に平行移動による商であり，
+$|p|=1$ なら第二成分の符号を調整して
+命題\ref{prop:quadratic-growth-of-the-orthogonal-factor}を用いる．
+このために $\eta_1$ を同命題の $\epsilon$ 以下とする．
+いずれも密度が一定で，上の分類が使える．
+
+$\Lambda$ の階数を $r$ とすると，大きい半径を単位としたときの
+極限は，それぞれ
+\[
+             \R^{5-r},\qquad \R^2\times(\R^{3-r}/\{\pm1\})
+\]
+である．実際，$\Lambda$ が張る空間のトーラスの直径は
+新しい単位で零に近づき，反転は直交補での反転になる．
+反転の中心は基点から有限距離にあるので，極限では頂点を基点に使う．
+これらの半径十の中心つき閉球で四次元の Euclid 閉球と等長なものは，
+最初の場合の $r=1$ だけである．次元が四で反転があるときは
+中心での四次元 Hausdorff 密度が $1/2$ である．
+有限個の正の距離の最小値よりも $\eta_1$ を小さくすれば，
+\eqref{eq:split-five-at-infinity}から主張が従う．
+\end{proof}

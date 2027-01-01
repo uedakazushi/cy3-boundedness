@@ -1,0 +1,70 @@
+% !TeX root = ../split-peaks.tex
+\section{球の測度を検出する下界}
+\label{sec:measure-detected-by-the-integral}
+
+\begin{lemma}\label{lem:measure-detected-by-the-integral}
+$\delta$ と \eqref{eq:four-proximity-for-large-radii}の $\epsilon$ が
+十分小さければ，$\xi_h(x)=h^{-2}\phi(x/h)$ に対して
+\begin{equation}\label{eq:measure-detected-by-the-integral}
+        |\mathcal I_h(\xi_h)|\ge (2\pi)^{-1}h^{-2}\mu(B_h(z)) .
+\end{equation}
+\end{lemma}
+\begin{proof}
+そうでなければ $\delta,\epsilon\to0$ とする列をとる．
+距離を $h$ で割り，$\mu(B_1(z))=1$ と規格化し直す．
+このとき $x$ も $h$ で割り，$\xi_h(x)\,dx$ は
+新しい座標で $\phi(x)\,dx$ となる．
+二形式は単位枠での係数を変えずに移す．
+すなわち元の計量での $B(du,dv)$ を新しい計量で評価すると
+$h^2$ 倍となる．これは近似列の計量と平行な構造を
+同じ比で規格化してもよい．
+
+列を $Y_j$ と書き，$F_j$ を新しい単位での横の座標とする．
+補題\ref{lem:transverse-coordinates-at-large-radii}の証明により，
+$Z_j$ は $\pi^{-1}\mathcal L^2$ をもつ平面に，
+$Y_j$ は積測度をもつ $\R^4$ に収束する．
+$F_j$ は部分列で，内側において平面の直交座標に一様収束する．
+次の局所収束が肝要である．部分列である単位ベクトル
+$b\in\R^3$ があり，
+\begin{equation}\label{eq:near-constant-three-evaluations}
+      \int_{B_1(y_j)}|B_j(dF_j^1,dF_j^2)-b|^2\,dm_j\to0 .
+\end{equation}
+
+\proofstep{滑らかな近似列での確認}
+各 $j$ の $Y_j$ に収束する六次元多様体で，
+二つの分裂座標の近似に，$F_j$ の調和な近似を加える．
+後者は積に引き戻した調和関数に
+\cite[系4.12]{AH}を半径六の球から半径五の球に使って得る．
+内側では一様な勾配上界がある．
+固定した $j$ で，この近似の二つの勾配に
+補題\ref{lem:co-closed-transverse-forms}の三つの形式を評価すれば，
+その結果は $B_j(dF_j^1,dF_j^2)$ に局所 $L^2$ 強収束する．
+実際，切断した $F_j$ を
+補題\ref{lem:three-alternating-limit-tensors}の $\mathcal F$ で
+$W^{1,2}$ 近似する．その近似誤差の勾配の二乗積分は
+滑らかな側でも \cite[定理4.4，4.6]{AH}で同じ極限となる．
+一つずつ引数を替え，もう一つの勾配の有界性で誤差を抑える．
+二つ目を替えるときは最初の近似を固定してよい．
+$\mathcal F$ 同士では補題の構成で強収束を得ている．
+
+従って半径一での評価の平均と二乗平均の誤差が $1/j$ 以下になるよう，
+滑らかな列を対角にとれる．四つの調和関数はそれぞれ，
+半径四の球で極限の四つの正規直交座標に収束するようにしておく．
+同じ安定性と内部の勾配評価により，
+Gram 行列は内球で単位行列に二乗平均で収束する．
+Bochner の公式で，Hessian の二乗平均は半径二の球で零に近づく．
+実際，Laplacian の有界な切断を使い，
+各勾配の長さの二乗から一を引いて部分積分する．
+このため三つの評価の勾配も同じ球で二乗平均で零に近づく．
+半径一の球で Poincaré 不等式を使うと
+三つの評価は部分列で定数ベクトルに二乗平均で近づく．
+\eqref{eq:transverse-three-squares}によりその長さは一である．
+平均と二乗平均を戻せば
+\eqref{eq:near-constant-three-evaluations}となる．
+
+\proofstep{切断を掛けた積分}
+$\phi(x)\phi(F_j)$ の台は半径一の球の中にある．
+この重みは一様有界で積分は $1/\pi$ に近づく．
+従って \eqref{eq:near-constant-three-evaluations}で
+規格化後の積分は $b/\pi$ に近づき，仮定に反する．
+\end{proof}

@@ -1,0 +1,36 @@
+% !TeX root = ../split-peaks.tex
+\section{直交因子の測度の二次増大}
+\label{sec:quadratic-growth-of-the-orthogonal-factor}
+
+\begin{proposition}\label{prop:quadratic-growth-of-the-orthogonal-factor}
+$p=1$ を仮定する．ある絶対定数 $\epsilon>0$ で，
+\eqref{eq:four-proximity-for-large-radii}が $h=h_0>0$ で
+成り立つならば，全ての $h,k\ge h_0$ について
+\begin{equation}\label{eq:quadratic-growth-of-the-orthogonal-factor}
+                 \frac{\mu(B_h(z))}{h^2}\le
+                      C\frac{\mu(B_k(z))}{k^2}
+\end{equation}
+となる．特に $W$ は一定である．
+\end{proposition}
+\begin{proof}
+まず補題\ref{lem:equality-of-transverse-integrals}，
+\ref{lem:measure-detected-by-the-integral}のために $\delta$ を小さくし，
+次いで $\epsilon$ を後者と
+補題\ref{lem:transverse-coordinates-at-large-radii}のために小さくする．
+$h$ と $k$ を隣接する比が二以下の有限列で結び，
+その各項で $F$ を選ぶ．
+全ての半径で重みを同じ $\xi_h$ に固定すると
+\[
+    (2\pi)^{-1}h^{-2}\mu(B_h(z))
+        \le|\mathcal I_h(\xi_h)|
+         =|\mathcal I_k(\xi_h)|
+        \le C k^{-2}\mu(B_k(z)) .
+\]
+最後に \eqref{eq:transverse-integral-upper}を用いた．
+従って系\ref{cor:parabolic-orthogonal-factor}の級数は発散する．
+\end{proof}
+
+二方向が分裂した状況では，体積の上界に必要なのは
+大きい半径の全てで距離の近似が一定の精度をもつことだけである．
+半径ごとの誤差を加算しないのは，補題\ref{lem:equality-of-transverse-integrals}が
+積分の正確な等式を与えるためである．

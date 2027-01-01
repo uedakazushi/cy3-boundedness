@@ -1,0 +1,45 @@
+% !TeX root = ../split-peaks.tex
+\section{大きい球が四次元球に近い本質次元五の極限}
+\label{sec:a-circle-in-the-split-five-limit}
+
+\begin{theorem}\label{thm:a-circle-in-the-split-five-limit}
+第\ref{sec:flat-four-dimensional-holonomy}節の点付き測度つき極限で，
+$Y$ は本質次元五であり二本の直線を分裂するとする．
+ある絶対定数 $\eta_1>0$ に対し
+\begin{equation}\label{eq:split-five-at-infinity}
+                    \limsup_{R\to\infty} d_4(y,R)<\eta_1
+\end{equation}
+なら，ある長さ $L>0$ の平坦な円周 $S^1_L$ により
+\[
+                 Y=\R^4\times S^1_L,\qquad m=c\,\HH^5
+                        \quad(c>0)
+\]
+と書ける．
+\end{theorem}
+
+ここで $d_4$ は第\ref{sec:integral-radius-in-four-dimensions}節の
+半径の十倍の閉球による距離である．
+この定理では，極限の小さい球の形についての一様性や，
+近似列の曲率の積分上界は仮定しない．
+
+\proofstep{証明の方針}
+$Y=\R^2\times Z$ で，$Z$ の距離が大きい球で平面に近いとき，
+二つの近似座標の面積要素に三つの交代形式を評価し，
+中心の近くの切断を掛けて積分する．
+そのベクトルの長さは，座標を一回り大きい球の座標に替えても
+変わらない．一方，距離の近似が十分良ければ，
+三つの評価はほぼ一つの単位ベクトルになる．
+従ってこの積分で球の測度を半径の二乗で割った量を抑えられる．
+そこで系\ref{cor:parabolic-orthogonal-factor}を使い，
+最後に密度が一定の場合の平坦な商を分類する．
+
+以後，$\R^2$ 座標を $x=(x^1,x^2)$，$Y$ の基点を $y=(0,z)$，
+$Z$ の点を $w$ と書く．測度は $m=\mathcal L^2\otimes\mu$ である．
+分裂座標の近似は，\cite[系4.12]{AH}を内球で用い，
+局所勾配評価と Bochner の公式により
+\eqref{eq:two-coordinate-limits}を満たすようにできる．
+すなわちここでは所与の分裂の二つの勾配を近似する．
+第\ref{sec:co-closed-transverse-forms}節の記号で，
+$|p|<1$ の場合は既に平行移動商である．
+従って直交因子の測度を調べる第\ref{sec:quadratic-growth-of-the-orthogonal-factor}節までは
+$p=1$ として議論する．
