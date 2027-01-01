@@ -1,0 +1,33 @@
+% !TeX root = ../limit-duality.tex
+\section{複素直線を二つの試験で捉えられない点}\label{sec:zero-rank-setting}
+
+第\ref{sec:angular-data}節および第\ref{sec:heat-distance}節の熱試験に，
+有界 Lipschitz 関数の可算な稠密族を正の有理時刻の熱流にかけたものを加える．
+この稠密族は $C(Y)$ で稠密とし，必要な有理線型包も加える．
+$E_{\mathcal L}$ は第\ref{sec:planar-rank}節と同じく，
+この族で $B(\nabla v,\nabla u)$ の精密値が一つでも存在しないか
+全てが零である点の集合とする．$E_0$ は $|\nabla v|$ の精密値が
+一つでも存在しないか全てが零である点の集合とする．
+
+\begin{theorem}\label{thm:zero-rank}
+定理\ref{thm:entropy-gap}と定理\ref{thm:persistence-of-dimension}の
+設定と外部入力に加え，\cite[命題10.3の証明]{XLi} の流れの極限と
+Bruè--Deng \cite[定理1.3]{BD} を用いる．
+$0<p<2$ とし，$E_{\mathcal L}$ に集中する有限正測度 $\lambda$ が
+\[
+                \lambda(B_s(y))\le C\,s^{-p}m(B_s(y))
+                                    \qquad (0<s\le1,\ y\in Y)
+\]
+を満たすとする．このとき $\lambda$ に関してほとんど全ての点で，
+可算族の全ての熱試験の勾配の長さの精密値が存在して零である．
+特に $\lambda$ は $E_0$ に集中する．
+\end{theorem}
+
+初めの条件は複素直線に射影した勾配の二つずつの面積に関するものである．
+結論は射影前の各勾配の長さに関するものである．
+証明は第\ref{sec:vanishing-of-all-tests}節までで行う．
+定理\ref{thm:persistence-of-dimension}の拡大を測度とともに行い，
+一本の実直線に対応する平行な回転を，残る曲面の等長変換として実現する．
+極限の測度の台ではこの変換が全ての点を固定することを示す．
+一方，曲面上の非自明な一径数群の共通固定点は孤立するため，
+積空間での固定点の集合は測度の大きさと両立しない．

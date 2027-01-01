@@ -29,7 +29,7 @@
 \widowpenalty=6000
 \title{非崩壊 RCD 空間の双対性と\\Calabi--Yau 三次元多様体の崩壊極限}
 \author{}
-\date{2027年1月1日\quad v3.7}
+\date{2027年1月1日\quad v3.8}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -420,6 +420,12 @@ Lytchak--Stadler \cite[定理1.1]{LS} の二次元の定理と，
 条件を与える．拡大の途中に二次元が現れる可能性を調べるために，
 平行な回転を用いて水平方向の Hessian の跡を計算する．
 
+第\ref{sec:zero-rank-setting}--\ref{sec:vanishing-of-all-tests}節では
+さらに Bruè--Deng \cite[定理1.3]{BD} の位相曲面の定理を使う．
+熱試験の勾配の複素直線への射影が二方向を張らない集合で，
+球の質量について所定の上界をもつ測度は，
+全ての勾配が消える部分に集中することを示す．
+
 \input{sections/cocycle-passage}
 \input{sections/thick-loops}
 \input{sections/maximal-density}
@@ -544,12 +550,21 @@ Lytchak--Stadler \cite[定理1.1]{LS} の二次元の定理と，
 \input{sections/logarithmic-dimension-drop}
 \input{sections/normal-decay}
 \input{sections/persistence-of-dimension}
+\input{sections/zero-rank-setting}
+\input{sections/moving-splitting-gradient}
+\input{sections/rotated-splitting-flow}
+\input{sections/limits-of-heat-brackets}
+\input{sections/fixed-points-on-surfaces}
+\input{sections/vanishing-of-all-tests}
 
 \begin{thebibliography}{99}
 \bibitem{AKP} S. Alexander, V. Kapovitch and A. Petrunin,
 \emph{Alexandrov geometry: foundations}, \arx{1903.08539v6}.
 \bibitem{AH} L. Ambrosio and S. Honda,
 \emph{Local spectral convergence in $\RCD^*(K,N)$ spaces}, \arx{1703.04939v1}.
+\bibitem{BD} E. Bruè and Q. Deng,
+\emph{Topology of two-dimensional collapsed spaces with lower Ricci bounds},
+\arx{2606.19189v1}.
 \bibitem{BBP} C. Brena, E. Bruè and A. Pigati,
 \emph{Lower Ricci Curvature Bounds and the Orientability of Spaces},
 \arx{2412.19288v1}.

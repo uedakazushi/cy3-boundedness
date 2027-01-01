@@ -1,0 +1,73 @@
+% !TeX root = ../limit-duality.tex
+\section{測度と一本の分裂座標を同時に拡大する}\label{sec:moving-splitting-gradient}
+
+定理\ref{thm:zero-rank}に反し，ある一つの熱試験 $v$ について
+$|\nabla v|$ の精密値が正の集合が正の $\lambda$ 測度をもつとする．
+精密値が存在しない点は無視できる．実際，
+系\ref{cor:one-heat-measure}の積分の評価と Poincaré 不等式を，
+$|\nabla v|$ や $B(\nabla v,\nabla u)$ の微分の二乗に使えばよい．
+後者には \eqref{eq:cost-pair}を使える．
+
+\begin{lemma}\label{lem:moving-splitting-gradient}
+$p<p'<2$ を選ぶ．$x_j\in Y$ と $r_j\downarrow0$ を選び，
+距離を $r_j$，測度を $M_j=m(B_{r_j}(x_j))$ で割った空間を
+$(Y_j,m_j,x_j)$ と書くと，次が成り立つようにできる．
+\begin{enumerate}
+\item 指示した空間は
+$\R\times K=Y_\infty$ に測度も含めて収束し，
+$K$ は本質次元二の $\RCD(0,5)$ 空間である．
+$v$ の勾配の長さの $x_j$ での精密値を $a_j$ とすれば
+$0<c\le a_j\le C$ であり，
+\[
+           v_j=\frac{v-v(x_j)}{r_j a_j},\qquad T_j=\nabla v_j
+\]
+について，$v_j$ は実座標 $l$ に，勾配も局所で強く収束する．
+$Y_j$ の各固定した球で $|\langle T_j,\xi\rangle|$ は平均二乗で
+零に近づく．この内積では両方を同じ拡大単位でとる．
+\item $Y_j$ の閉単位球に確率測度 $\tau_j\ll\lambda$ をとれて，
+\begin{equation}\label{eq:moving-trace}
+   \tau_j(B_s(z))\le C s^{-p'}m_j(B_s(z))\qquad(0<s\le1)
+\end{equation}
+が成立する．これらの極限の確率測度 $\tau$ について
+\[
+               \tau(B_s(z))\le C' s^{3-p'}\qquad (0<s<1/4)
+\]
+である．
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\proofstep{一様に使う評価}
+$\lambda$ を正の測度の部分に制限し確率測度に直す．
+系\ref{cor:one-heat-measure}により，この制限で $a_j$ の両側の上界，
+\eqref{eq:one-heat-energy}，$P(r)$ の両側の上界を共通にできる．
+精密値への平均二乗収束と \eqref{eq:normal-decay}も一様としてよい．
+二進半径について Egorov の定理を用い，他の半径は倍加性を使う．
+補題\ref{lem:record-scales}を非減少量を恒等的に零として適用する．
+これにより $x_j,r_j,\tau_j$ を得る．中心は制限した部分の中にとる．
+
+\proofstep{中心を変えた場合の次元}
+補題\ref{lem:single-splitting-gradient}の勾配の長さの収束と
+$\Delta v_j\to0$ の議論を用いると，極限で $v_j$ は分裂座標になる．
+本質次元が二以下ならば，補題\ref{lem:logarithmic-dimension-drop}の証明が
+$P$ の中心を $x_j$ として適用できる．
+実際，命題\ref{prop:lost-horizontal-trace}では各固定した拡大球での
+勾配の上界，長さと横方向の成分の収束，および
+$\Delta v_j,\nabla\Delta v_j$ の上界が零に近づくことだけを
+$v_j$ に用いた．測度の比較には \eqref{eq:log-osc}を使った．
+従って $P(ur_j)-P(r_j)$ の極限は $\log u+C$ 以下となり，
+任意に小さい固定 $u$ について $P$ の両側の一様上界に反する．
+これで次元は三である．
+
+\proofstep{極限測度の上界}
+極限測度 $m_\infty$ の各有界な球で，小球の質量が
+半径の三乗の定数倍以下であることを確かめる．
+$Y_j$ での三次元密度の対数は
+$W-b(r_j)+P(r_j)$ であり，\eqref{eq:log-upper}を中心 $x_j$ と
+半径 $Rr_j$ に使えば $B_R(x_j)$ 上で一様な上界をもつ．
+任意の小さい球について，これと
+\eqref{eq:log-osc}の第二の評価から $m_j(B_s)\le C_R s^3$ を得る．
+実際，元の単位でその球の $W$ の平均を先の上界で抑えればよい．
+従って \eqref{eq:moving-trace}の右辺にも $C_R s^{3-p'}$ を使え，
+極限での主張が従う．
+\end{proof}

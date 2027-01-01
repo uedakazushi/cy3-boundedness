@@ -27,6 +27,8 @@ $d=H^3$、$c=Hc_2(X)$、$D$ は $H/d^{1/3}$ の Ricci 平坦計量の直径と�
 
 ## 二次元極限の密度とテンソルの近似
 
+**全ての熱試験の勾配が消える部分への集中。** 本質次元三で、熱試験の勾配の複素直線への射影が二方向を張らない集合に集中し、$\lambda(B_s)\le C m(B_s)/s^p$、$0<p<2$ を満たす有限正測度を考える。[極限双対性稿定理126.1](../papers/sections/zero-rank-setting.tex) は、この測度に関してほとんど至る所で全ての試験の勾配の長さの精密値が零となることを示す。[測度と分裂座標の拡大](../papers/sections/moving-splitting-gradient.tex)、[回転した流れ](../papers/sections/rotated-splitting-flow.tex)、[熱試験で検出した固定点](../papers/sections/limits-of-heat-brackets.tex)、[曲面上の固定点の孤立性](../papers/sections/fixed-points-on-surfaces.tex) を使う。外部入力は同稿定理125.1のほか Xingying Li 命題10.3の証明と Bruè–Deng [定理1.3](https://arxiv.org/abs/2606.19189v1)。[同稿系131.2](../papers/sections/vanishing-of-all-tests.tex) では、Hausdorff 次元 $3/2$ 以下の集合の外で一本以上の勾配が残るなら $c\to\infty$、$d\ge c_*D^{12}/\log^3(2+c)$ が従う。
+
 **一本の勾配と拡大極限の本質次元。** 本質次元三で水平三平面に複素直線があり、対数密度の球平均が負の無限大に向かう点を考える。熱試験 $v$ の勾配の長さの精密値が正で $r^2\operatorname{Av}_{B_r}|\mathcal S(v)|^2=O(r^{2a})$、$a>0$ とする。[極限双対性稿定理125.1](../papers/sections/persistence-of-dimension.tex) は、この点の全ての拡大極限が直線と本質次元二の空間の積になることを示す。$\mathcal S$ は持ち上げた Hessian の弱極限である。[横方向の成分と密度の積](../papers/sections/weighted-transverse-component.tex) の微分と [中央値](../papers/sections/logarithmic-balls.tex) により、[横方向の成分が消える](../papers/sections/normal-decay.tex) ことも得る。二次元に落ちる場合の [跡の計算](../papers/sections/lost-horizontal-trace.tex) と [対数平均の変化](../papers/sections/logarithmic-dimension-drop.tex) を使う。Xingying Li 第9、11、18、20節、RCD 空間の分裂と一次元の分類に依存する。
 
 **三次元に必要な次数の下界。** 指定した変形点で本質次元三とする。$t,s$ を直径一での第四、第五の長さとすると、[極限双対性稿定理117.1](../papers/sections/fifth-intersection.tex) と [定理118.1](../papers/sections/cubic-diameter.tex) により

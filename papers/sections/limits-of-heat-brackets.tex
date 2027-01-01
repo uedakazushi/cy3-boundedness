@@ -1,0 +1,70 @@
+% !TeX root = ../limit-duality.tex
+\section{二つの勾配の組の精密値を固定点に移す}\label{sec:limits-of-heat-brackets}
+
+\begin{lemma}\label{lem:limits-of-heat-brackets}
+補題\ref{lem:moving-splitting-gradient}の $\tau$ について
+\[
+                  \supp\tau\subset\bigcap_{a\in\R}\operatorname{Fix}(F_a)
+\]
+が成立する．
+\end{lemma}
+\begin{proof}
+\proofstep{熱試験の近似の選び方}
+$Y_\infty$ で $W^{1,2}$ に稠密な可算族のコンパクト台の
+Lipschitz 関数 $h$ に対し，
+$u=\mathsf P_t^\infty h$ を全ての正の有理時刻 $t$ でとる．
+$Y_j$ において，共通の有界な台で $h$ の一様 Lipschitz な強収束近似を
+とり，時刻 $t$ の熱流を作用させる．
+さらに元の $Y$ の可算族から，入力と時刻を近似してよい．
+実際，固定した $j$ では測度は有限で，元の単位での時刻 $r_j^2t$ は正である．
+入力の一様近似の後，熱流の正時刻での上界と連続性を使えば，
+拡大単位で勾配の一様上界と $L^2$ 強収束，
+Laplacian の $L^2$ 強収束を保てる．
+この近似をした関数を $u_j$ とする．従って
+\[
+      g_j=B_j(T_j,\nabla u_j)
+\]
+は $\tau_j$ に関してほとんど至る所で精密値が零である．
+これは各 $j$ で元の二つの熱試験の組の定数倍であることと
+$\tau_j\ll\lambda$ による．
+
+\proofstep{組の微分と精密値の誤差}
+$\int_{B_5(x_j)}|dg_j|^2\,dm_j\le C$ である．
+$g_{j,s}(z)$ を半径 $s$ の球平均とすると，
+$0<s<1/4$ で Poincaré 不等式と \eqref{eq:moving-trace}により
+\[
+ \begin{split}
+   \int |g_{j,s}-g_{j,s/2}|^2\,d\tau_j
+    &\le C s^2\int
+       \operatorname{Av}_{B_{2s}(z)} |dg_j|^2\,d\tau_j(z)\\
+    &\le C' s^{2-p'} .
+ \end{split}
+\]
+二行目には Fubini と倍加性を用いた．
+精密値までの二進半径の差の和により
+$\|g_{j,s}\|_{L^2(\tau_j)}\le C s^{1-p'/2}$ となる．
+
+\proofstep{連続な代表}
+命題\ref{prop:rotated-splitting-flow}より $g_j$ は $Du$ に強収束する．
+固定 $s$ で中心が収束すれば球平均も収束する．実際，球面が零集合で
+球質量が正だからである．よって極限の球平均は
+$L^2(\tau)$ で $C s^{1-p'/2}$ 以下である．
+一方，測度を保つ等長変換は熱流と可換だから
+\[
+               D\mathsf P_t^\infty h=\mathsf P_t^\infty D h .
+\]
+右辺は連続な代表をもつ．従って $s\downarrow0$ とすると
+$D\mathsf P_t^\infty h=0$ が $\supp\tau$ 上の全点で成立する．
+$\mathsf P_t^\infty$ の局所 $L^2$ から点での評価については，
+全空間の $L^2$ ノルムと熱核の対角の平方根を用いてよい．
+これと $\|Dh\|_2\le C\|dh\|_2$ により，
+固定した正の有理時刻で全ての $h\in W^{1,2}$ に同じ式が従う．
+
+\proofstep{流れの任意の時刻}
+$z\in\supp\tau$ で，$a\mapsto(\mathsf P_t^\infty h)(F_a z)$ は
+$(\mathsf P_t^\infty U_a h)(z)$ として微分できる．
+その微分は $(D\mathsf P_t^\infty U_a h)(z)=0$ である．
+ここで $U_a h\in W^{1,2}$ である．
+従って値は $a$ によらない．コンパクト台の Lipschitz 関数 $h$ で
+有理時刻 $t$ を零に近づければ，$F_a z=z$ を得る．
+\end{proof}

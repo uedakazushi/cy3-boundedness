@@ -1,0 +1,63 @@
+% !TeX root = ../limit-duality.tex
+\section{一本の熱試験が残る場合の排除}\label{sec:vanishing-of-all-tests}
+
+\begin{proof}[定理\ref{thm:zero-rank}の証明]
+補題\ref{lem:moving-splitting-gradient}で得た
+$K$ は本質次元二の $\RCD(0,5)$ 空間である．
+Bruè--Deng \cite[定理1.3]{BD} により境界を許す位相曲面となる．
+命題\ref{prop:rotated-splitting-flow}により非自明な等長変換の
+連続一径数群 $f_a$ があり，補題\ref{lem:limits-of-heat-brackets}から
+\[
+                  \supp\tau\subset\R\times
+                              \bigcap_{a\in\R}\operatorname{Fix}(f_a) .
+\]
+補題\ref{lem:fixed-points-on-surfaces}と可分性から，右辺は高々可算本の
+直線の和集合である．
+しかし $\tau(B_s)\le C s^{3-p'}$ で $3-p'>1$ だから，
+各直線の有界部分を $O(1/s)$ 個の半径 $s$ の球で覆えば
+その $\tau$ 測度は零と分かる．確率測度であることに矛盾する．
+\end{proof}
+
+\begin{corollary}\label{cor:zero-rank-measure}
+定理\ref{thm:fast-density-set}の仮定と定理\ref{thm:zero-rank}の
+外部入力の下で，前者の測度 $\lambda$ は $F_\epsilon\cap E_0$ に
+集中する．特に同定理の Hausdorff 次元の下界は
+$F_\epsilon\cap E_0$ について成り立つ．
+また定理\ref{thm:fifth-periods}で第二の角の周期による矛盾のために
+$F_\epsilon$ の次元を制限する場合も，同じ共通部分の次元で十分である．
+\end{corollary}
+\begin{proof}
+試験の族には第\ref{sec:zero-rank-setting}節の稠密族を含める．
+定理\ref{thm:fast-density-set}の証明で $\lambda$ は
+$p=7/4$ で \eqref{eq:gap-measure}を満たす測度に可算分割された．
+それぞれに定理\ref{thm:zero-rank}を適用できる．
+次元の下界は $\lambda$ の正の測度の部分集合についての評価であった．
+第五の長さで一つの指標を用いる場合も同じ議論である．
+二つの指標を用いる場合にはこの次元条件は用いない．
+\end{proof}
+
+\begin{corollary}\label{cor:one-test-outside}
+同じ外部入力の下で，ある Hausdorff 次元 $3/2$ 以下の集合の外で，
+各点に一つは熱試験の勾配の長さの正の精密値があるとする．
+このとき $r=1$，$A=\R\nu$ がほとんど至る所で成り立つ．
+さらに系\ref{cor:bracket-peaks}の後半と同じく
+\[
+       \liminf_i t_i J_i>0,\qquad
+       c_i\to\infty,\qquad
+       d_i\ge c_1 D_i^{12}/(\log(2+c_i))^3
+\]
+を，定理\ref{thm:hessian-peaks}と
+定理\ref{thm:fifth-chern}の外部入力の下で得る．
+\end{corollary}
+\begin{proof}
+最初の方向については前系の測度が存在すれば，
+全ての勾配の長さの精密値が零の集合に集中し，
+\eqref{eq:critical-dimension}の下界に反する．
+次に，第二の角に二つの実一次独立な極限の周期が出ない場合，
+定理\ref{thm:fifth-periods}の証明で同じくその集合上に
+次元が $3/2$ を超える測度が得られ矛盾する．
+従って系\ref{cor:bracket-peaks}の証明の二つの周期から後の議論を使える．
+\end{proof}
+
+全ての勾配の長さが零となる点の集合自体をここでは排除していない．
+また，最後の系には垂直な括弧の消滅は含まれない．
