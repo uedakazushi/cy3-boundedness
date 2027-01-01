@@ -1,0 +1,47 @@
+% !TeX root = ../frame-development.tex
+\section{同時反転で変わらない成分}\label{sec:sign-components}
+
+$\R^n=P_+\oplus P_-$ を正規直交分解とし，
+残る群を $H=\{I,I_{P_+}\oplus(-I_{P_-})\}$ とする．
+第\ref{sec:finite-twist}節と同じ $\chi,A,Y$ を用いる．
+$A$ はここでは局所枠であり，前節までの二平面を表さない．
+$k$ 個の調和一形式 $\beta^j$ で $|\beta^j|\le C_0$ とし，
+局所的な成分 $F=A^t\beta$ を $k$ 本まとめて一つのベクトルとみなし，
+$F_+,F_-$ に分ける．
+\[
+                Q=\big(\chi,\ \chi F_+,\ \chi F_-\otimes F_-\big)
+\]
+とし，これは零延長で滑らかとする．
+球 $B_t$ 上で $Q$ の平均を $\bar Q_t$ と書き，
+\begin{equation}\label{eq:sign-osc}
+      a(t)=\av_{B_t}|Q-\bar Q_t|,\qquad
+      j(t)=t\left(\av_{B_t}(Y^3+|\Rm|^{3/2})\right)^{1/3}
+\end{equation}
+とおく．各球の単位に移すときは一形式の長さを保つ．
+$|\beta|^2$，$|\nabla\beta|^2$ は $k$ 本での和とする．
+
+\begin{lemma}\label{lem:sign-energy}
+単位球で $\bar\chi_1\ge 7/8$ なら，
+\begin{equation}\label{eq:sign-energy}
+      \int_{B_{4/5}}|\nabla\beta|^2\,dm\le C a(1),\qquad
+      \int_{B_{3/4}}|\nabla\beta|^3\,dm\le C(a(1)+j(1)^3)
+\end{equation}
+である．$m$ は単位球の質量を一にしたものとする．
+\end{lemma}
+\begin{proof}
+$\chi\ge1/2$ なら，$|\beta|^2$ は $Q$ から
+\[
+                  |\chi F_+|^2/\chi^2+
+                           \tr(\chi F_-\otimes F_-)/\chi
+\]
+で計算できる．この式の分母を $\max(\chi,1/2)$ で切り詰めれば
+有界範囲で Lipschitz な関数となる．
+$\chi<1/2$ の集合の質量は $C a(1)$ 以下だから，
+ある定数 $c$ を使って
+$\int_{B_1}||\beta|^2-c|\,dm\le C a(1)$ である．
+$\Delta|\beta|^2=2|\nabla\beta|^2$ に，
+$B_{4/5}$ 上で一，$B_1$ に台をもち Laplacian が一様有界な
+非負の切断を掛けて微分を二つ移せばよい．
+切断は補題\ref{lem:local-linear}と同じ方法でとれる．
+第二の評価は補題\ref{lem:derivative-cubic-small}による．
+\end{proof}

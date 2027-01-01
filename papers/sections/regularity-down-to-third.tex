@@ -1,0 +1,82 @@
+% !TeX root = ../frame-development.tex
+\section{反射点から離れた二座標を第三の長さまで保つ}
+\label{sec:regularity-down-to-third}
+
+定理\ref{thm:slower-interval}の設定で，
+$P=\R z$，$E_2=\R z'$，$z,z'$ は単位とし，
+$A=P\oplus E_2$ である．
+$H$ の作用では $P_+=\langle e,Je\rangle$，$P_-=L$ である．
+第\ref{sec:third-marked-volume}節と同じく
+$B_i=u_i/r_i$，$C_i=s_i/r_i$ とする．
+
+\begin{theorem}\label{thm:regularity-down}
+$C_i\le t_i=o(B_i)$，$|x_i(q_i)-a_i|\le C t_i$ とする．
+$q_i$ を中心とする $B_i$ の尺度の極限
+\eqref{eq:second-affine} で，基点が回転の固定点の像でないとする．
+このとき次が成立する．
+\begin{enumerate}
+ \item 基点の近くの $B_i$ の尺度での平坦な $z,z'$ の
+     座標を，一様 Lipschitz の調和関数 $p_i,w_i$ で近似できる．
+     $r_i$ を単位とした長さに合わせて値を戻す．
+ \item $t_i$ を単位とすると，命題\ref{prop:third-marked-volume}において
+ $H'$ は自明にとれ，極限は
+ \[
+       U_0\quad(t_i/C_i\to\infty),\qquad
+       U_0\times\tau^{-1}T'\quad(t_i/C_i\to\tau<\infty)
+ \]
+ である．
+ $x_i,p_i,w_i$ の値から中心での値を引き $t_i$ で割ると，
+ $e,z,z'$ の実座標に収束する．
+ 全ての微分の成分も二乗強収束する．
+ このとき $z,z'$ の同時反転で枠の代表を選び，$T'$ は
+ 命題\ref{prop:third-full}の共通の格子で表す．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+命題\ref{prop:third-marked-volume} の体積比較と
+\eqref{eq:height-strip} を使う．
+$t_i$ 以上で $B_i$ の小さい固定倍までの全ての半径 $a$ について，
+$V_a(q_i)\ge c a^3$ である．
+実際，$a=o(B_i)$ の任意の列では
+命題\ref{prop:third-marked-volume} により $a^3/B_i$ と比較でき，
+残りは $B_i$ での極限と体積比較による．
+従って \eqref{eq:cone-power} の $q=3$ の場合の計算により
+\[
+                           j_i(a)\le C\epsilon_i a^{1/3}.
+\]
+ここで $j_i(a)$ は \eqref{eq:sign-osc} に
+$\widehat h_i,\chi_i,A_i^0$ を用いたものである．
+とくに所要の二進半径の和は消える．
+
+$B_i$ の尺度の極限で，正則座標球上の $p,w$ を
+補題\ref{lem:local-linear}の調和関数によって近似する．
+この補題で必要な仮定は定理\ref{thm:volume-through-cones}の
+\eqref{eq:cone-weak} と平坦な球の表示で満たされる．
+$\Gamma$ を定める前に有限群の印を含めておく．
+その代表を一つとり，$p,w$ の微分は $z^\flat,(z')^\flat$
+であるとする．$H$ による取り替えでも両方の符号が同時に変わる．
+従ってこの座標球内の小さい同心球で
+$\beta_i=(dp_i,dw_i)$ に対し \eqref{eq:odd-start} が成り立つ．
+実際，二成分の全ての積は $H$ 不変な印と，強収束する微分から
+計算できる．
+
+命題\ref{prop:propagate-oriented}を，初めの半径が
+$B_i$ の小さい固定倍，最後の半径が $t_i$ として使う．
+命題\ref{prop:third-marked-volume}により，平行移動の群は
+$H$ の取り替えを除き所定のもので，命題\ref{prop:third-full}により
+その群は実際に $H$ で保たれている．
+よって $z,z'$ を座標に合わせた表示をとれる．
+残る高さの条件も \eqref{eq:cone-height} から従う．
+\end{proof}
+
+同じ結論は，近似する二座標を固定個数の平坦な球上で
+上記の調和関数により作り，重なりでは両方の値が一様に
+$o(B_i)$ の差となるようにアフィン変換して貼ったときにも使える．
+ここでは変換の線型部分は共通の符号とし，一の分割の微分を
+$O(1/B_i)$ にとる．
+実際，重なりの少し外まで近ければ，二つの調和関数の差の微分は
+内部勾配評価で一様に $o(1)$ である．分割の微分の項も
+$o(1)$ だから，貼った座標は一つの調和近似と微分が一様に近い．
+この比較は $t_i$ の単位でも保たれる．
+なお，$B_i$ の極限の半回転では，$p=0$ であっても
+円周座標が半回転で固定されなければ正則である．

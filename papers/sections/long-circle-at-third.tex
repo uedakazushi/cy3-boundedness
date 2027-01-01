@@ -1,0 +1,78 @@
+% !TeX root = ../frame-development.tex
+\section{第三の長さでの一つの長い円周}\label{sec:long-circle-at-third}
+
+$\nu_i'$ の値 $\lambda\in I_0$ を使う．
+$F=\langle e,z'\rangle$ とし，
+\[
+     G_i'=(f_i^B,\nu_i'-\lambda)/\delta_i,\qquad
+     P_i'=(G_i',\lambda_i'/\delta_i),\quad
+     \mathcal U_i'(a)=\{|G_i'|<a\}\subset\mathcal D_i .
+\]
+$t$ が半径のとき $B_F(0,t)$ は $F$ の球とする．
+ここで長さは $\delta_i$ を単位にし，従って $h_i$ では
+$s_i$ を単位にした．$2D^*/\delta_i$ は $1/C_i$ と比較できる．
+
+\begin{lemma}\label{lem:long-circle-at-third}
+\[
+       P_i':\mathcal U_i'(10)\longrightarrow
+                    B_F(0,10)\times\R/((2D^*/\delta_i)\Z)
+\]
+は滑らかな固有写像で，微分が一様有界である．
+底の $B_F(0,5)$ の部分では次が成り立つ．
+\begin{enumerate}
+ \item 各点は像に一様に $o(1)$ まで近く，
+   半径四の球の逆像全体は，一つの半径 $10+2\diam T'$ の球に入る．
+ \item 近似点での極限は $U_0\times T'$ で，写像は
+     $(e,z',z)$ の順の射影に，微分を含めて収束する．
+ \item 各固定した $0<a\le5$ について
+ \begin{equation}\label{eq:long-circle-mass}
+            m_i(\mathcal U_i'(a))\asymp C_i^2/B_i .
+ \end{equation}
+\end{enumerate}
+以上は $\lambda\in I_0$ で一様である．
+さらに $\lambda=\lambda_i^*$ を選んで
+\begin{equation}\label{eq:long-circle-gamma}
+          \gamma_i(\mathcal U_i'(5))/r_i\le C C_i^2/B_i
+\end{equation}
+とできる．
+\end{lemma}
+\begin{proof}
+固有性と微分の上界は命題\ref{prop:smooth-long-annulus}による．
+定理\ref{thm:pair-full}と同じく，全逆像に対する論法を確認する．
+目標点に対して $B_i$ の単位で距離が $o(1)$ の像があることは
+命題\ref{prop:end-to-end}と一様近似による．
+最初は $\mathcal D_i$ の全体で，$\delta_i$ で割る前の写像を用いる．
+目標点からの最小距離が $\delta_i$ の $o(1)$ 倍でなければ，
+その最小点で，最小距離と $\delta_i$ の大きい方を
+$d_i'$ として \eqref{eq:long-centered} が成り立つ．
+極限の射影は全射なので矛盾する．
+目標の高さが $\delta_i$ の五倍以内なので，十分近い像は
+実際に $\mathcal U_i'(10)$ から来る．
+
+次に像が $O(\delta_i)$ 以内の二点は，
+命題\ref{prop:end-to-end}と補題\ref{lem:annulus-small-pairs}により
+元の距離も $o(1)$ である．
+この距離が $\delta_i$ に比べて発散すれば，距離を $d_i'$ とした
+極限での等長性に反する．
+従って $\delta_i$ の単位で有界であり，
+今度は $\tau=1$ の極限で射影とトーラスの直径を使えば
+第一項の半径の上界を得る．第二項も同時に示された．
+ここでも $P_i'$ 自身は必要な集合の外まで定義されている．
+
+固定した長さごとに区切った底の円周には，
+$1/C_i$ と比較できる個数の点がとれる．
+各々の近くで第一項の逆像の上界と，像を近似する点での
+固定半径の小球の包含を使う．
+対応する球の質量は \eqref{eq:third-slab}から $C_i^3/B_i$
+と比較できる．
+上界では $B_F(0,5)$ も有限個の球で覆い，
+下界では小球を互いに素にとって \eqref{eq:long-circle-mass} を得る．
+
+最後に $\lambda$ について積分すれば，
+各点は高々長さ $10\delta_i$ の範囲で数えられ，
+$|x_i-a_i|<5 C_i$ である．
+従って \eqref{eq:second-slab-mass} から
+$\gamma_i/r_i$ についての積分の上界は
+$C\delta_i C_i=C C_i^2/B_i$ である．
+よって \eqref{eq:long-circle-gamma} を課すことができる．
+\end{proof}

@@ -1,0 +1,51 @@
+% !TeX root = ../frame-development.tex
+\section{符号を除いた平均振動の減衰}\label{sec:oscillation-sign-decay}
+
+\begin{theorem}\label{thm:oscillation-sign-decay}
+第\ref{sec:sign-components}節の単位球で，閉 Ricci 平坦多様体上の
+データを使う．$\bar\chi_1\ge 7/8$，
+$\tr\overline{(\chi F_-\otimes F_-)}_1\ge c_*>0$ とする．
+次元，$k,C_0,c_*$ だけによる $0<\theta<1/8$，
+$\delta>0$ と $C$ があり，
+\begin{equation}\label{eq:sign-decay}
+          a(1)\le\delta\quad\Longrightarrow\quad
+                 a(\theta)\le\tfrac12 a(1)+C j(1)
+\end{equation}
+となる．
+\end{theorem}
+\begin{proof}
+\proofstep{積の方程式}
+各 $Q$ の成分は，$\chi$ 自身を除けば，
+$\beta$ の一つまたは二つのテンソル積と，
+$\chi$ を掛けた枠のテンソルとの内積である．
+枠のテンソルは滑らかに定義され，微分は $C Y$ 以下である．
+従って $B_{1/2}$ にコンパクト台をもつ実関数 $\varphi$ に対し
+\[
+ \left|\int Q\Delta\varphi\,dm\right|
+   \le C\int_{B_{1/2}}\!
+      \left\{Y |d\varphi|+\big(Y|\nabla\beta|+|\nabla\beta|^2\big)
+                              |\varphi|\right\}dm .
+\]
+実際，微分を一つ移し，$\nabla\beta$ が現れた項だけ
+もう一度部分積分して $\nabla^*\nabla\beta=0$ を使えばよい．
+
+\proofstep{反例の規格化}
+$\theta$ を後で次元と $k$ によって決める．
+結論に反する列があれば，
+$a_i(1)=e_i\to0$ かつ
+$a_i(\theta)>\tfrac12 e_i+i j_i(1)$ とできる．
+体積比較と平均の差から $a_i(\theta)\le C_\theta e_i$ だから
+$e_i>0$，$j_i(1)=o(e_i)$ となる．
+従って補題\ref{lem:oscillation-boost}と上の不等式により，
+$w_i=(Q_i-\bar Q_{i,1})/e_i$ の各成分は
+\eqref{eq:weak-laplace-sign} を満たす．
+
+補題\ref{lem:lone-quotient}を用い，ベクトルの成分の和をとると
+\[
+      \limsup_i a_i(\theta)/e_i\le
+                 C_{n,k}\big(\theta s^{-(n+1)/2}+
+                                  \theta^{-n}e^{-c'/s}\big).
+\]
+$s=\theta^{1/(n+1)}$ とすれば十分小さい固定した $\theta$ で
+右辺は $1/2$ より小さくなる．これで矛盾を得る．
+\end{proof}

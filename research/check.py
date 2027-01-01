@@ -2332,4 +2332,39 @@ def cut_cocycle86():
     assert 6*(10**4+2)<10**5
 cut_cocycle86()
 
+
+def long_axis87():
+    from sympy import Matrix
+    # Tail on the sign-ambiguous set and local heat smoothing.
+    assert R(1,3)+R(2,3)==1
+    for n in range(1,10):
+        assert 1-R(n+1,2)*R(1,n+1)==R(1,2)
+    # Product of the two affine involutions and the transverse coordinate.
+    x,y,d,v=symbols("x87 y87 d87 v87",real=True)
+    p=Matrix([x,y])
+    shift=Matrix([2*d,2*v])
+    def reflect_right(t):
+        return shift-t
+    tau=Matrix([[-v/d,1]])
+    assert reflect_right(-p)==p+shift
+    assert tau*shift==Matrix([0])
+    assert simplify(tau*reflect_right(p)+tau*p)==Matrix([0])
+    # Triangle of a potential third direction and the opposed periods.
+    a,b,c,h=symbols("a87 b87 c87 h87",real=True)
+    # z=X_1, z'=aY_1+bX_2, t=c(-bY_1+aX_2)+hY_2.
+    # The three complex values have real and imaginary rows as follows.
+    M=Matrix([[b,a*c,-a*h],[0,h,(a*a+b*b)*c]])
+    minors=[M[:,[j,k]].det() for j,k in ((0,1),(0,2),(1,2))]
+    assert expand(minors[0]-b*h)==0
+    assert expand(minors[1]-b*(a*a+b*b)*c)==0
+    assert expand(minors[2]-a*((a*a+b*b)*c*c+h*h))==0
+    # Conversion from height-mass to the third Hodge norm.
+    r,u,s,V=symbols("r87 u87 s87 V87",positive=True)
+    B=u/r
+    C=s/r
+    assert simplify(C**-1*C**3/B-C**2/B)==0
+    assert simplify(r*C**2/B-s**2/u)==0
+    assert simplify(V**R(1,2)/s**3*(s**2/u)-V**R(1,2)/(u*s))==0
+long_axis87()
+
 print("Auxiliary equalities and finite checks passed.")

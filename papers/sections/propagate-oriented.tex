@@ -1,0 +1,53 @@
+% !TeX root = ../frame-development.tex
+\section{一つの向きが定まる小さい尺度}\label{sec:propagate-oriented}
+
+\begin{proposition}\label{prop:propagate-oriented}
+系\ref{cor:two-odd-gradients}の仮定で $r_i'=o(R_i)$，
+$|F^0_-|>0$ とする．群は $H=\{1,g\}$，$g$ は
+$P_-$ 上で $-I$ とする．
+さらに $\beta_i$ は調和関数 $h_i=(h_i^1,\ldots,h_i^k)$ の
+微分であるとする．
+$r_i'\le t_i=o(R_i)$ なら，$t_i$ を単位とし，中心を $z_i$ として，
+第\ref{sec:finite-heat-space}節の表示を使うと次が成り立つ．
+\begin{enumerate}
+ \item 部分列で有限群の印に加えて $dh_i$ を印として使用でき，
+     $H'$ は自明となる．
+ \item $\R^n$ に戻した極限で
+ \[
+         \frac{h_i-h_i(z_i)}{t_i}
+                \longrightarrow \big(v\longmapsto F^0(v)\big)
+ \]
+ が局所一様に成り立つ．その際 $H$ の元で枠の代表を選び，
+ $F^0$ を $k$ 行の行列として用いる．
+ 微分の成分は二乗強収束し，平行移動の群は $\ker F^0$ に含まれる．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+$t_i$ の任意の固定倍の球で
+\eqref{eq:odd-preservation} と $j_i$ の小ささを使える．
+$r_i'$ より小さい固定倍の球は，$r_i'$ との比が正の下界をもつので，
+一つ大きい球に移せばよい．
+従って曲率と枠について \eqref{eq:small-curvature-frame}，
+\eqref{eq:finite-weak} が成り立つ．
+また補題\ref{lem:sign-energy}によりこの単位で $\nabla\beta_i$ の
+二乗平均は消える．
+従って補題\ref{lem:compact-tensor-input}を $\beta_i$ に使い，
+極限の定テンソルを得る．
+印の値を $A_*$ に合わせた代表で，
+\eqref{eq:odd-preservation} を読むと，
+この定テンソルの成分は $F^0$ またはその同時反転像である．
+実際，$Q$ の各項は $\chi_i=1$ のところでは枠の印と $\beta_i$ から
+連続的に計算でき，$1-\chi_i$ の平均は消える．
+従って必要なら $g$ で代表を替えればよい．
+線型部分はこのテンソルを固定し，$F^0_-\ne0$ だから自明である．
+関数の極限の分布微分を定理\ref{thm:volume-through-cones}の
+証明末尾と同様に読むと，$\R^n$ 上での通常の微分は $F^0$ である．
+原点での値が零なので第二項が従う．
+\end{proof}
+
+この命題の $H'$ は追加の印を使用した後のものなので，
+既にある極限の表示を使うときは，その表示を決める前に
+$dh_i$ の入力を加えておく．
+この追加は定理\ref{thm:twist-diagonal}の跡の計算を変えない．
+実際，有限階数近似に必要な特異ベクトルを含めた後，
+さらに任意の可算個の入力を加えても証明は同じである．

@@ -1,0 +1,54 @@
+% !TeX root = ../frame-development.tex
+\section{球の内部での熱流による振動の評価}\label{sec:oscillation-on-quotient}
+
+\cite[補題83.1]{Short} は一乗積分の上界と弱い Laplacian の
+小ささから，極限の平坦な商での調和関数を得ている．
+ここでは球の外の枠や極限の同定を必要としない，局所的な不等式を使う．
+
+\begin{lemma}\label{lem:lone-quotient}
+閉 Ricci 非負の $n$ 次元多様体で，単位球の質量が一となる
+体積の定数倍を $m$ とする．
+単位球上の実関数 $w$ が $\int_{B_1}|w|\,dm\le1$ を満たし，
+$B_{1/2}$ にコンパクト台をもつ滑らかな $\varphi$ に対して
+\begin{equation}\label{eq:weak-laplace-sign}
+     \left|\int w\Delta\varphi\,dm\right|\le
+                         \epsilon(\|\varphi\|_\infty+\|d\varphi\|_\infty)
+\end{equation}
+とする．$0<\theta<1/8$，$0<s\le1$ に対し
+\begin{equation}\label{eq:lone-sign}
+  \av_{B_\theta}|w-\bar w_\theta|\,dm\le
+   C_n\big(\theta s^{-(n+1)/2}+\theta^{-n}(\epsilon+e^{-c_n/s})\big)
+\end{equation}
+である．$\bar w_\theta$ は球平均である．
+\end{lemma}
+\begin{proof}
+
+$B_{1/3}$ で一，$B_{1/2}$ にコンパクト台をもつ勾配と Laplacian が一様有界な切断 $\eta$
+をとる．任意の $f$ で $B_{1/5}$ に台をもち $\|f\|_\infty\le1$
+とすると，$0<t\le1$ で
+\[
+ \left|\int \eta w\,\Delta \sH_t f\,dm\right|
+          \le C\epsilon(1+t^{-1/2})+C e^{-c/t}.
+\]
+実際，$\eta\sH_t f$ を試験関数に用いる．
+切断の微分の台では，関数の熱核の Gaussian 上界と
+\[
+        2t |d\sH_t f|^2\le\sH_t(f^2)
+\]
+から $\sH_t f$ とその勾配が指数的に小さい．
+$w$ の一乗積分は一以下なので主張が従う．
+時間を積分して双対をとると
+\begin{equation}\label{eq:sign-heat-error}
+        \int_{B_{1/5}}|w-\sH_s(\eta w)|\,dm
+                         \le C\epsilon+C e^{-c'/s}
+                         \qquad(0<s\le1).
+\end{equation}
+また，$\|\eta w\|_1\le1$ と単位球の体積比較より，
+$\|\sH_{s/2}(\eta w)\|_\infty\le C s^{-n/2}$，
+従って $\|d\sH_s(\eta w)\|_\infty\le C s^{-(n+1)/2}$ である．
+これらの定数は次元だけによる．
+球の質量は $m(B_\theta)\ge\theta^n$ である．
+\eqref{eq:sign-heat-error} と熱流を掛けた関数の振動の上界を合わせ，
+最初に熱流の中心での値からの差をとれば
+\eqref{eq:lone-sign} が従う．
+\end{proof}

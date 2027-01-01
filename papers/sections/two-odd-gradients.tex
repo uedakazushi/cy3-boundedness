@@ -1,0 +1,46 @@
+% !TeX root = ../frame-development.tex
+\section{共通の符号を除いた勾配の維持}\label{sec:two-odd-gradients}
+
+\begin{corollary}\label{cor:two-odd-gradients}
+第\ref{sec:sign-components}節の設定で，各 $i$ の同心球
+$B_{R_i}$ 上に一様有界な $k$ 本の調和一形式 $\beta_i$ があるとする．
+固定した成分 $F^0=(F^0_+,F^0_-)$，$F^0_-\ne0$ に対し
+\begin{equation}\label{eq:odd-start}
+   Q^0=(1,F^0_+,F^0_-\otimes F^0_-),\qquad
+                 \av_{B_{R_i}}|Q_i-Q^0|\to0
+\end{equation}
+とする．$0<r_i'\le R_i$ について，
+\[
+         \sum_{\substack{t=2^{-j}R_i,\ j\ge0\\ t\ge r_i'}}
+                           j_i(t)\longrightarrow0
+\]
+ならば
+\begin{equation}\label{eq:odd-preservation}
+       \sup_{r_i'\le t\le R_i}\av_{B_t}|Q_i-Q^0|\longrightarrow0 .
+\end{equation}
+特に $F_i$ の $F^0$ とその同時反転像の集合までの距離は，
+$\chi_i>1/2$ の部分で，球の質量で割る二乗平均で一様に消える．
+\end{corollary}
+\begin{proof}
+$c_*=\frac12|F^0_-|^2$ とし，定理\ref{thm:oscillation-sign-decay}の
+$\theta$ を使う．半径を $R_i$ から比 $\theta$ で縮める．
+$j_i$ の和の仮定は，体積比較で一段大きい二進半径に移せば
+この列でも成り立つ．
+定理を使える間，$t_h=\theta^h R_i$ とすると
+\[
+       \sum_{h=0}^{k'} a_i(t_h)
+                       \le2 a_i(R_i)+2C\sum_{h<k'} j_i(t_h)=o(1).
+\]
+一方，隣り合う球の平均の差は
+$\theta^{-n}a_i(t_h)$ 以下である．
+従って次の半径でも $\bar Q_{i,t}$ は $Q^0$ に近く，平均振動は
+小さい．初めて定理の条件が破れる段階は存在しない．
+間の半径と最後の半径も体積比較で扱える．
+これで \eqref{eq:odd-preservation} を得る．
+最後の主張は \eqref{eq:choose-local-sign} の線型代数と
+全体での一様有界性による．
+\end{proof}
+
+調和関数の勾配は Ricci 平坦なら接続 Laplacian で調和である．
+複数の調和関数をまとめたときに符号を一度だけ選べばよいことが，
+次節で二座標の向きを比較する際に必要となる．

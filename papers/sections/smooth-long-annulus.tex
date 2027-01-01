@@ -1,0 +1,80 @@
+% !TeX root = ../frame-development.tex
+\section{長い円環への滑らかな写像}\label{sec:smooth-long-annulus}
+
+\begin{proposition}\label{prop:smooth-long-annulus}
+$\mathcal D_i$ 上に，$Q_i$ を \eqref{eq:long-annulus} の座標で
+読んだものと一様に $o(1)$ しか違わない滑らかな写像
+\[
+       G_i=(f_i^B,\lambda_i',\nu_i'):
+              \mathcal D_i\longrightarrow
+                    \R\times\R/(2D^*\Z)\times\R
+\]
+がある．$\lambda_i'$ は $x$，$\nu_i'$ は $y$ に対応する．
+微分は一様有界である．
+$|f_i^B|\le3$，$\nu_i'\in\overline I_1$ となる部分は
+定義域内でコンパクトである．
+さらに，この部分で点 $q_i$ をとり
+\begin{equation}\label{eq:long-centered}
+                 \delta_i\le d_i'=o(1),\qquad
+                       |f_i^B(q_i)|=O(d_i')
+\end{equation}
+とする．長さを $d_i'$ で割り，写像の原点を移して値も
+$d_i'$ で割ると，部分列で
+\[
+        U_0\times\tau^{-1}T'\longrightarrow U_0,\qquad
+                       \tau=\lim d_i'/\delta_i ,
+\]
+の直交射影に局所一様収束する．
+$\tau=\infty$ ならトーラスは一点とする．
+$U_0$ の座標は順に $e,z,z'$ であり，その微分は
+定理\ref{thm:regularity-down}の枠に関して二乗強収束する．
+\end{proposition}
+\begin{proof}
+\proofstep{平坦な球を使う}
+命題\ref{prop:end-to-end}と補題\ref{lem:annulus-small-pairs}により，
+$\mathcal D_i$ の各点には，共通の固定半径 $10\epsilon>0$ で
+一つの模型の正則な平坦座標を使える．
+必要なら $\mathcal D_i$ を前節の作り方で取り，その外に
+$y\in(0,\ell/2)$ を保つだけの余裕をとる．
+各球で $x$ を持ち上げ，$x,y$ を滑らかな調和関数に近似する．
+各球の極限では $h^*\to0$ であるから，これらは
+平坦な座標 $p,w$ に定数を加えて共通の符号を掛けたものである．
+端の近くで \eqref{eq:long-annulus} の座標を選ぶ際，
+$p=0$ をまたぐ場合にも，正則な一つの球では平面に持ち上げられる．
+ここで $p$ は絶対値をとる前の実座標を指す．
+従って調和近似は補題\ref{lem:local-linear}の証明で得られる．
+その二つの微分の積が印に合うという
+\eqref{eq:odd-start} の結論も各球で課す．
+
+これらの近似と印を初めの $Q_i$ と同時に選べることを補う．
+各頂点の模型を選ぶとき，$y$ の平行移動に依存する領域を
+前もって指定する必要はない．
+反転の固定点からの距離に正の下界を設け，そこを
+一様に有限個の平坦な小球で覆う．下界は $I_3$ と $-I_3$ の
+距離によって決めておく．
+頂点から $5L_0$ 以内のこの範囲で，$p,w$ の局所持ち上げの
+調和近似と \eqref{eq:odd-start} の誤差の小ささを，
+補題\ref{lem:meeting-tori}の座標選択に加える．
+任意の反例の列で頂点を中心とした極限をとり，
+正則部分の少し広い範囲でこの有限個を構成できるので，
+誤差は一様に消えるようにできる．
+平行移動，共通の符号の変更，$h^*$ 倍の第一座標を引く操作は
+調和性を保ち，極限の印にも合う．
+
+\proofstep{貼り合わせ}
+極大 $\epsilon$ 分離集合をとり，半径 $2\epsilon$ の球の
+微分有界な一の分割で近似を貼り合わせる．
+$2D^*$ の周期の成分は，局所的な持ち上げを比較して
+差を零に近くとる．重なりでの誤差が一様に $o(1)$ なので，
+十分先で三重の重なりでも同じ枝を使える．
+重なりの少し外まで調和な近似の値の差は $o(1)$ であり，
+微分の差も一様に $o(1)$ である．
+第一成分は既にある $f_i^B$ を用いる．
+これで写像と微分の主張が従う．コンパクト性には
+$\overline I_1\subset I_2$ と，高さについての固定した余裕を使う．
+最後に \eqref{eq:long-centered} では定理\ref{thm:regularity-down}を
+$t_i=B_i d_i'$ に使える．
+一つの調和近似との差の微分が一様に消えるので，
+小さい単位でも中心の値を引けば差は局所一様に消える．
+これで所要の射影と微分の収束を得る．
+\end{proof}

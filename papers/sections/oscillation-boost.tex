@@ -1,0 +1,78 @@
+% !TeX root = ../frame-development.tex
+\section{一次の振動より小さい二乗積分}\label{sec:oscillation-boost}
+
+\begin{lemma}\label{lem:oscillation-boost}
+閉 Ricci 平坦多様体の単位球の列で，第\ref{sec:sign-components}節の
+設定を用いる．
+$\bar\chi_1\ge7/8$ かつ
+$\tr\overline{(\chi F_-\otimes F_-)}_1\ge c_*>0$ とする．
+$e_i=a_i(1)>0$，$e_i\to0$，$j_i(1)=o(e_i)$ とすると
+\begin{equation}\label{eq:oscillation-boost}
+                        \int_{B_{1/2}}|\nabla\beta_i|^2\,dm_i=o(e_i) .
+\end{equation}
+\end{lemma}
+\begin{proof}
+\proofstep{符号を決めにくい部分の質量}
+まず
+\begin{equation}\label{eq:small-matrix}
+                 \int_{B_{2/3}}|Q_i-\bar Q_{i,1}|^2\,dm_i=o(e_i)
+\end{equation}
+である．実際，$W_i=(Q_i-\bar Q_{i,1})/\sqrt{e_i}$ は
+単位球で二乗積分が有界であり，一乗積分は消える．
+\eqref{eq:sign-energy} と $|dQ_i|\le C(Y_i+|\nabla\beta_i|)$
+から $B_{3/4}$ での微分の二乗積分は有界である．
+従って $B_{2/3}$ での二乗積分も消える．
+直接には，半径 $\delta<1/100$ の球で覆い，
+二倍球の重複度が有界になるようにとる．
+各球の平均は固定した $\delta$ に対して一様に消え，
+平均からの差の二乗積分の和は Poincaré 不等式で $C\delta^2$
+以下である．最後に $\delta\downarrow0$ とすればよい．
+
+\proofstep{近似テンソル}
+$B_{2/3}$ 内で $|Q_i-\bar Q_{i,1}|\le C e_i$ となる点を一つとる．
+その点で局所的な枠を一つ選び，$F_+,F_-$ の値を $u_i,v_i$ と書く．
+$|v_i|$ は正の下界をもつ．
+小さい固定した $\delta_*>0$ に対し，
+$|Q_i-\bar Q_{i,1}|<\delta_*$ ならば
+$\chi_i>3/4$ であり，
+\begin{equation}\label{eq:choose-local-sign}
+      |F_+-u_i|+\min_{\pm}|F_-\pm v_i|
+                         \le C(|Q_i-\bar Q_{i,1}|+e_i).
+\end{equation}
+実際，$\chi_i$ で割った後，$F_-\otimes F_-$ を $v_i$ に
+作用させれば，符号を除いて $F_-$ を Lipschitz に復元できる．
+$|\langle F_-,v_i\rangle|$ はここで一様に零から離れている．
+
+$\rho$ を $1/2$ 以下で零，$3/4$ 以上で一の切断，
+$\zeta$ を上記の内積の範囲で符号と等しい滑らかな有界奇関数とする．
+$k$ 本の一形式
+\[
+       U_i=\rho(\chi_i)\,A_i
+               \big(u_i,\ \zeta(\langle F_-,v_i\rangle)v_i\big)
+\]
+をとる．ここで $A_i$ は各一形式の添字に作用する．
+反転時に内積と $A_i|_{P_-}$ が同時に符号を変えるので大域的に定まる．
+$D_i=\{|Q_i-\bar Q_{i,1}|\ge\delta_*\}\cap B_{2/3}$ とすると，
+$m_i(D_i)=o(e_i)$ である．
+\eqref{eq:small-matrix} と \eqref{eq:choose-local-sign} から
+\[
+    \int_{B_{2/3}}|\beta_i-U_i|^2\,dm_i=o(e_i),\qquad
+         |\nabla U_i|\le C(Y_i+\one_{D_i}|\nabla\beta_i|)
+                                          \quad\text{on } B_{2/3}.
+\]
+また補題\ref{lem:sign-energy}から
+\[
+   \int_{D_i}|\nabla\beta_i|^2\,dm_i
+       \le m_i(D_i)^{1/3}\left(\int_{B_{3/4}}|\nabla\beta_i|^3\,dm_i
+                                                  \right)^{2/3}
+       =o(e_i).
+\]
+従って $\nabla U_i$ の二乗積分も $o(e_i)$ である．
+$\eta$ を $B_{1/2}$ で一，$B_{2/3}$ に台をもつ切断とし，
+$\nabla^*\nabla\beta_i=0$ を $\eta^2(\beta_i-U_i)$ で試験すると
+\[
+      \int\eta^2|\nabla\beta_i|^2\,dm_i\le
+        C\int_{B_{2/3}}(|\beta_i-U_i|^2+|\nabla U_i|^2)\,dm_i .
+\]
+これが \eqref{eq:oscillation-boost} である．
+\end{proof}

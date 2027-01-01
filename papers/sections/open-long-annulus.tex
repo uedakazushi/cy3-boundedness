@@ -1,0 +1,54 @@
+% !TeX root = ../frame-development.tex
+\section{四つの固定点を避ける円環}\label{sec:open-long-annulus}
+
+$h^*=v^*/D^*$ とおく．$|h^*|=O(B_i)$ である．
+$\mathcal P_i$ に至る二重被覆のトーラスで
+\[
+              (x,w)\longmapsto (x,y=w-h^* x)
+\]
+をとると，平行移動 $(2D^*,2v^*)$ は $(2D^*,0)$ となり，
+残る反転は $(x,y)\mapsto(-x,-y)$ となる．
+従って
+\begin{equation}\label{eq:long-annulus}
+      \R/(2D^*\Z)\times(0,\ell/2)
+           \longrightarrow\mathcal P_i,\qquad (x,y)\mapsto[x,y+h^*x]
+\end{equation}
+は単射である．
+特に $(0,\ell/2)$ に相対コンパクトな固定開区間をとれば，
+$i$ によらず四つの固定点の像から離れた円環を得る．
+一方，$x$ の円周は \eqref{eq:axis-length} の通り発散する．
+
+空でない開区間
+\[
+      I_0\Subset I_1\Subset I_2\Subset I_3\Subset(0,\ell/2)
+\]
+を固定する．
+$Q_i$ は初めと同じく連続性を課さない近似とする．
+$\mathcal V_i(4)$ で \eqref{eq:long-annulus} により
+$Q_i$ の最後の成分の $y$ が $I_2$ に入る部分を含み，
+$\mathcal V_i(5)$ で $y\in I_3$ となる範囲に入る開集合
+$\mathcal D_i$ をとる．
+これには指定した部分の十分小さい固定半径の近傍を使える．
+実際，$f_i^B$ は一様 Lipschitz であり，
+命題\ref{prop:end-to-end}の近距離での比較は
+高さに少し余裕をもって適用できる．
+
+\begin{lemma}\label{lem:annulus-small-pairs}
+$y,y'\in I_3$ かつ
+$\mathcal P_i$ における距離が十分小さい固定定数以下なら，
+平行移動による同一視だけで距離を計算できる．
+その際，$x$ の局所的な差と $y$ の差が $\Delta x,\Delta y$ なら
+距離の二乗は
+\[
+                   (\Delta x)^2+(\Delta y+h^*\Delta x)^2
+\]
+である．
+\end{lemma}
+\begin{proof}
+二重被覆の一方と他方では $y$ の値が
+$I_3$ と $-I_3$ にある．これらの閉包は
+$\R/\ell\Z$ で正の距離をもち，$y$ の Lipschitz 定数は
+二重被覆上で一様有界である．
+よって近い二点では反転による距離は使わず，円周の小さい差を
+一意に実数に持ち上げられる．座標を戻して式を得る．
+\end{proof}

@@ -1,0 +1,53 @@
+% !TeX root = ../frame-development.tex
+\section{調和一形式の微分の三乗と二乗}\label{sec:small-harmonic-derivative}
+
+定理\ref{thm:slower-interval}の残る二つの場合を調べるために，
+反射のため符号を選べない方向にも，調和座標の勾配の
+多くの尺度での比較を行う．
+\cite[補題83.2]{Short} は，枠の各方向の微分自体の平均振動を
+扱っている．二方向が同時に反転する場合には二成分の積を使えるが，
+その Laplacian には Hessian 二つの積が加わる．
+これを平均振動より高い精度で抑える．
+
+\begin{lemma}\label{lem:derivative-cubic-small}
+Ricci 平坦多様体の半径一の球で，$\beta$ は滑らかな一形式，
+$\nabla^*\nabla\beta=0$，$|\beta|\le C_0$ とする．
+$0<r<R\le1$ とし，球は同心で，閉球はコンパクトとする．
+次の評価が成り立つ．
+\begin{equation}\label{eq:derivative-cubic-small}
+       \int_{B_r}|\nabla\beta|^3
+             \le C\int_{B_R} \big(|\nabla\beta|^2+|\Rm|^{3/2}\big).
+\end{equation}
+定数は次元，$C_0$ と $R-r$ による．積分は体積の任意の同じ
+定数倍でよい．
+\end{lemma}
+\begin{proof}
+$T=\nabla\beta$，$H_1=\sqrt{1+|T|^2}$，
+$W_1^2=|\nabla T|^2-|dH_1|^2$ とする．
+命題\ref{prop:tensor-gradient}の証明により
+\[
+       |\nabla T|\le C(W_1+|\Rm|),\qquad
+                    |\nabla^*\nabla T|\le C|\Rm|\,|T|.
+\]
+$B_r$ で一で $B_R$ に台をもつ，微分が有界な切断 $\eta$ をとり，
+\[
+  A=\int\eta^2 |T|^3,\quad P=\int\eta^2 W_1^2/H_1,\quad
+  B=\int_{B_R}|T|^2,\quad E=\int_{B_R}|\Rm|^{3/2}
+\]
+とする．$T$ の方程式を $\eta^2T/H_1$ で試験すると
+\[
+                P\le C\big(B+E^{2/3} A^{1/3}\big).
+\]
+実際，切断の微分の項には
+$\eta W_1 |T|/H_1$ と $\eta |\Rm|\,|T|/H_1$ を使い，
+前者は $P$ の半分と $C B$ で積分を抑え，後者には
+$\eta^3\le\eta^2$ と Hölder の不等式を使う．
+次に $\eta^2 |T|T$ と $\nabla\beta$ の内積を部分積分して
+\[
+  A\le C\left(B+\int\eta^2 |T|(W_1+|\Rm|)\right)
+     \le C\big(B+\sqrt{P(A+B)}+E^{2/3}A^{1/3}\big).
+\]
+二つを合わせて $A\le C'(B+E)$ となる．
+ここでは $A$ に $|T|$ が小さい部分の定数項を入れないため，
+体積に比例する誤差が出ない．
+\end{proof}

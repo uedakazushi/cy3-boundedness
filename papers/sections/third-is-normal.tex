@@ -1,0 +1,57 @@
+% !TeX root = ../frame-development.tex
+\section{初めの四方向は二つの複素直線をなす}\label{sec:third-is-normal}
+
+\begin{theorem}\label{thm:third-is-normal}
+定理\ref{thm:slower-interval}の仮定の下で
+\begin{equation}\label{eq:normal-four-flag}
+    u_i=o(r_i),\qquad s_i=o(u_i),\qquad t_i=o(s_i),\qquad
+               E=\R Je,\qquad A=J A .
+\end{equation}
+すなわち，直径の方向を $e$ とし，
+最初の長さの方向を $z$ とすれば，
+第二の方向は $Jz$，第三の方向は $Je$ である．
+向きは除いている．特にある $c>0$ に対し
+\begin{equation}\label{eq:normal-degree}
+            d_i\ge c D_i^{12}(r_i u_i s_i)^3,\qquad
+                        d_i/D_i^{6/5}\longrightarrow\infty .
+\end{equation}
+\end{theorem}
+\begin{proof}
+$\Psi(z,z')$ と $\Psi(z,E)$ は，それぞれ命題\ref{prop:loop-periods}の
+閉路なしの場合と，第二の円周を外す場合で規格化した周期として
+読める．後者は定理\ref{thm:interval-numeric}の証明で
+第二の長さの組が一次元となった後の計算であり，
+\eqref{eq:second-kernel}は必要としない．
+係数の二乗はそれぞれ $V_i/(r_i u_i)^2$ と
+$V_i/(r_i s_i)^2$ で，いずれも零に近づく．
+さらに命題\ref{prop:one-long-period}により $\Psi(z',E)$ も使え，
+その係数は
+\[
+               \varepsilon_i^2=\frac{V_i}{u_i^2 s_i^2}
+                     \le C\frac{r_i t_i v_i}{u_i s_i}\le C r_i\to0 .
+\]
+従って定理\ref{thm:third-after-plane}の証明冒頭により
+これらの値は同じ実直線に入る．
+もし $E\cap L$ に非零の元 $w$ があれば，
+$\Psi$ の $\langle z,z',w\rangle$ への制限の実部と虚部が
+一次従属となり矛盾する．
+よって \eqref{eq:third-split}より $E=\R Je$ である．
+これで $t_i=o(s_i)$ となり，定理\ref{thm:wedge-on-cap} から
+$A=JA$ が従う．
+
+$\langle e,Je,z,Jz\rangle$ は複素二平面であるから，
+第四の長さの組の直前で補題\ref{lem:open-four}を使い，
+\eqref{eq:normal-degree} の第一式を得る．
+また
+\[
+       \frac{(r_i u_i s_i)^5}{V_i^3}
+                           \ge c'\frac{r_i^2 u_i^2}{s_i^4}\to\infty
+\]
+により第二式が従う．
+任意の部分列から以上の議論を使えるので，長さの比の収束と
+次数の下界は元の列でも成り立つ．
+\end{proof}
+
+特に，定理\ref{thm:interval-numeric}の選択肢のうち，
+次数の下界が常に必要になる．
+これはまだ原始次数の発散を排除する上界ではない．

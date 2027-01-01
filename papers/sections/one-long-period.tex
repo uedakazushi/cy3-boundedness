@@ -1,0 +1,93 @@
+% !TeX root = ../frame-development.tex
+\section{第一の方向を外した整三次類}\label{sec:one-long-period}
+
+\begin{proposition}\label{prop:one-long-period}
+定理\ref{thm:slower-interval}の設定で，$\xi\in\Lambda^*$ とし，
+$\xi$ を $E$ の直交補で零に延ばす．
+$\varepsilon_i=\sqrt{V_i}/(u_i s_i)$ とすると，
+整三次類 $w_i'$ をとって
+\begin{equation}\label{eq:one-long-period}
+       \|w_i'\|\le C\varepsilon_i,\qquad
+       \lim_i Z_i(w_i')/\varepsilon_i
+               =c_3\,\Theta_0(e,z',\xi^\sharp),\qquad c_3>0
+\end{equation}
+とできる．部分列をとり，有限個について同時に行ってよい．
+\end{proposition}
+\begin{proof}
+補題\ref{lem:long-circle-at-third}で $\lambda_i^*$ を使う．
+$P_i'$ の最後の円周の成分を $p_i'$ とする．
+$\xi=\xi_++\xi_-$ を $H$ の二つの固有成分に分ける．
+向きを合わせた指標の微分を比較するため
+\begin{equation}\label{eq:marked-character}
+  \Xi_i=\chi_i A_i^0\xi_+
+        +\chi_i\langle dp_i',A_i^0 z\rangle\,A_i^0\xi_-
+\end{equation}
+を用いる．$A_i^0 z$ はベクトルで，内積の記号は評価も表す．
+右辺は符号を変えても同じである．
+$P_i'$ の局所極限での代表を補題\ref{lem:long-circle-at-third}の
+第二項に合わせると，$\Xi_i$ は $\xi$ に二乗強収束する．
+実際，$\xi_+$ と $z\otimes\xi_-$ はともに $H$ 不変なので，
+印の収束と $dp_i'$ の微分の比較を使えばよい．
+
+\proofstep{円周上の定数の調整}
+長さ $2D^*/\delta_i$ の円周を，中心間隔が一から $1.1$ の等間隔の
+開区間で覆い，各区間の半径を $0.7$ とする．
+$\mathcal U_i'(3)$ 上でその各逆像は，一つの固定半径の球に入る．
+逆像の近くで $\xi$ の指標を滑らかな円周値関数 $\theta_j$ で
+近似でき，微分は一様有界で，$\Xi_i$ との差は二乗平均で消える．
+これは $\tau=1$ での平坦な積の上で指標の正弦と余弦を使い，
+補題\ref{lem:smooth-basic}の証明を適用するものである．
+ここでは長さが十分大きい固定半径の球でこの近似をとり，
+隣接する二つの逆像を一緒にして含む球のさらに二倍まで使える
+ようにする．これは補題\ref{lem:long-circle-at-third}の
+全逆像の上界と，実際の写像の定義域の余裕から従う．
+従って隣り合う関数の差は逆像の重なり全体で一つの定数から
+一様に $o(1)$ まで近い．ここでも正弦と余弦と
+Poincaré 不等式を使う．
+
+区間の個数を $m'$ とする．順に読んだ差の定数の総和を
+$[-1/2,1/2]$ の値に持ち上げ，それを $m'$ で割ったものを
+各定数から引く．この新しい定数の和は円周で零であるから，
+各 $\theta_j$ に一定の角を足し，隣の値との差を
+$1/(2m')+o(1)=o(1)$ 以下にできる．
+三重の重なりがないので，円周の微分有界な一の分割を
+$p_i'$ で引き戻し，近い実持ち上げを平均して円周値関数
+$\theta_i'$ を作る．これで
+\[
+       |d\theta_i'|\le C,\qquad
+       \int_{\mathcal U_i'(2)} |d\theta_i'-\Xi_i|^2\,dm_i
+                                                        =o(C_i^2/B_i).
+\]
+実際，一つの区間の誤差の二乗積分は $o(C_i^3/B_i)$ であり，
+区間数は $O(1/C_i)$ である．
+
+\proofstep{ノルムと周期}
+$F=\langle e,z'\rangle$ にこの順の向きを入れ，単位球内に
+コンパクト台をもち，原点付近で正，積分一の非負の滑らかな
+最高次形式 $\alpha$ をとる．
+\[
+                       (G_i')^*\alpha\wedge d\theta_i'
+\]
+を零延長すれば整三次類 $w_i'$ が得られる．
+実際，コンパクト台の整二次類と通常の整一次類の積で，
+$G_i'$ はこの台に必要な部分で固有である．
+\eqref{eq:long-circle-mass}，\eqref{eq:long-circle-gamma} より
+台の $\mu_i,\gamma_i$ に関する上界は
+$C r_i C_i^2/B_i=C s_i^2/u_i$ である．
+$\mu_i$ については $\alpha$ の係数の積分にも同じ比で下界がある．
+従って調和代表の基底を用いると
+\[
+        \|w_i'\|\le C\sqrt{V_i}\,s_i^{-3}(s_i^2/u_i)
+                                    = C\varepsilon_i .
+\]
+同様に，各固定半径の球で $df_i,dp_i'$ および
+$G_i'$ の第二成分の微分を比較し，上の $\Xi_i$ の近似を用いると，
+正則体積形式との積分内積を $\alpha$ の係数で重み付けして
+平均した値は $\Theta_0(e,z',\xi^\sharp)$ に収束する．
+ここで $df_i$ は第\ref{sec:third-local-angle}節で定めた高さの
+微分，すなわち $G_i'$ の第一成分の微分である．
+\eqref{eq:frame-period}で $\varepsilon_i$ で割った後の係数は
+$\alpha$ の係数の $\mu_i$ 積分に $u_i/(\sqrt8 s_i^2)$ を
+掛けたものであり，部分列で正の定数に収束する．
+これで \eqref{eq:one-long-period} を得る．
+\end{proof}
