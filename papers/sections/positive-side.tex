@@ -1,0 +1,85 @@
+% !TeX root = ../signed-development.tex
+\section{正の側の枠と質量の選択}\label{sec:positive-side}
+
+引き続き定理\ref{thm:edge-obstruction}の仮定を置く．
+以下，$r=r_i,\ u=u_i,\ s=s_i,\ v=v_i$ と略記する．
+$V_i$ は直径一での体積，$\mu_i=dV_i/V_i$ はその確率測度とする．
+実調和三形式の $L^2(dV_i)$ 正規直交基底を $\zeta_{i,j}$ とし，
+\[
+                  \Gamma_i^0=\sum_{j=1}^{b_3}|\zeta_{i,j}|^2\,dV_i
+\]
+で命題\ref{prop:regular-lifts}を使う．
+$r$ での座標の構成には必要な範囲より十分大きい球をとる．
+$Y_i$ は \eqref{eq:character-approximation}の直前の奇の調和関数とする．
+第\ref{sec:edge-frame}節の枠の微分の上界には
+混同を避けるため $Z_i$ を使う．
+
+\subsection{法線の値による符号の選択}
+偶の列 $e,Je$ と，奇の列 $n,Jn,w_1,w_2$ に対して，
+滑らかな束写像 $C_i$ を次のように定める．
+$\kappa:[0,1]\to[0,1]$ は $[0,1/3]$ で零，
+$[2/3,1]$ で一，$\sigma:\R\to[-1,1]$ は奇で $[1/3,\infty)$ で一の
+滑らかな関数とする．
+\begin{equation}\label{eq:positive-frame}
+ C_i b=\begin{cases}
+  \kappa(\chi_i)A_i b& b\ \text{が偶の列のとき},\\
+  \kappa(\chi_i)\sigma(Y_i/r)A_i b& b\ \text{が奇の列のとき}.
+ \end{cases}
+\end{equation}
+いずれも零延長する．$\chi_i>1/4$ で $Y_i$ は滑らかであり，
+積は符号の選択に依らない．
+
+$r$ を単位とする極限への近似写像を，
+第\ref{sec:odd-replacement}節での収束に使ったものにとる．
+$B_{Lr}(o_i')$ の中で，この写像での $|y|$ が
+$2/5$ 以上 $2$ 以下となる部分を $U_i^+$ とする．
+ここでの $y$ は $r$ の単位である．
+近似写像は可測とし，必要なら有限の網を使って選ぶ．
+\begin{lemma}\label{lem:positive-frame}
+このとき
+\[
+            \int_{U_i^+}|\nabla C_i|^2\,d\mu_i=o(1)
+\]
+となる．
+\end{lemma}
+\begin{proof}
+$\mu_i(B_{Lr}(o_i'))\le C_L r^2$ である．
+$\kappa$ と $A_i$ の微分の寄与は，
+\eqref{eq:edge-powers}と Hölder の不等式により $O_L(r)$ である．
+残る寄与は
+\[
+        \frac{C}{r^2}\int_{U_i^+\cap D_i^0\cap\{|Y_i|\le r/3\}}
+                                |\nabla Y_i|^2\,d\mu_i
+\]
+以下である．積分領域の測度は，$|Y_i|/r$ の測度収束により
+$o(r^2)$ となる．\eqref{eq:macroscopic-phase}により，
+$\nabla Y_i$ はこの球で一様有界な場との差の二乗積分が
+$o(r^2)$ である．これで主張を得る．
+\end{proof}
+
+\subsection{二座標での平均}
+命題\ref{prop:sample-convergence}の $b=s$ による第一の組の写像から，
+法線の値の絶対値だけをとり，$y_i^*$ と書く．
+これは可測に球全体で定められる．実際，球上の平均は可測であり，
+埋め込みの像で距離の下限に $s/i$ を加えた値未満の距離にある
+点を，可算稠密集合から番号順にとってもよい．
+誤差 $o(s)$ は全ての収束を保つ．
+収束を使うのは第\ref{sec:scale-values}節の中心に限る．
+
+\begin{lemma}\label{lem:positive-cells}
+$N$ を任意に大きい固定定数とする．
+$|c_i|\le r,\ r/2\le b_i\le3r/2$ で，
+$c_i$ が定理\ref{thm:edge-obstruction}で残した値であり，
+\begin{equation}\label{eq:positive-cells}
+ \int_{U_i^+\cap\{|x_i-c_i|+|y_i^*-b_i|<Ns\}}
+          \big(d\Gamma_i^0+|\nabla C_i|^2\,d\mu_i\big)
+                       =o(s^2/r^2)
+\end{equation}
+となるものをとれる．
+\end{lemma}
+\begin{proof}
+候補の面積は $r^2$ 以上である．実際，除いた区間の長さは
+$o(u)=o(r)$ である．左辺を二つの値で積分すれば，
+各点の寄与は $C_N s^2$ 倍以下だから，
+命題\ref{prop:regular-lifts}と補題\ref{lem:positive-frame}で従う．
+\end{proof}

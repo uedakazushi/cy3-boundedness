@@ -2033,4 +2033,28 @@ def edge_slice73():
     assert R(1,2)<R(3,4)<1
 edge_slice73()
 
+# Rectangular primitive, the norm of a harmonic projection,
+# and the unitary change of the third direction.
+def regular_tube74():
+    from sympy import I, Matrix, sin, cos, pi
+    r,u,s,v=symbols("r74 u74 s74 v74",positive=True)
+    ps=s**4/(r*u)
+    mass=s**2/r**2
+    assert simplify(s**2*mass/ps-u/r)==0
+    assert simplify(s**4*mass/(s**2*r*u*ps)-1/r**2)==0
+    V=r*u*s*v
+    assert simplify(V*s**2*mass/s**6-(u/r)*(v/s))==0
+    z,t=symbols("z74 t74",real=True)
+    for m,n in [(0,2),(1,0),(1,3),(2,-1)]:
+        k=cos(2*pi*(m*z/r+n*t/u))+sin(2*pi*(m*z/r+n*t/u))
+        mean=integrate(k,(z,0,r))/r
+        a=-integrate(mean,(t,0,t))
+        b=integrate(k-mean,(z,0,z))
+        assert simplify(diff(b,z)-diff(a,t)-k)==0
+        assert simplify(b.subs(z,r))==0 and simplify(a.subs(t,u))==0
+    for sign in [1,-1]:
+        ref=Matrix.diag(1,sign,sign)
+        assert ref.det()==1 and (ref*Matrix.diag(1,1,I)).det()==I
+regular_tube74()
+
 print("Auxiliary equalities and finite checks passed.")

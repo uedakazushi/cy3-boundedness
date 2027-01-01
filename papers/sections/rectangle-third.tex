@@ -1,0 +1,107 @@
+% !TeX root = ../signed-development.tex
+\section{長方形での第三，第四の方向}\label{sec:rectangle-third}
+
+\begin{lemma}\label{lem:rectangle-second-minimum}
+系\ref{cor:interval-rectangle}の長方形の場合，
+整三次格子の第二逐次最小値は $\lambda_2\ge c>0$ を満たす．
+\end{lemma}
+\begin{proof}
+系\ref{cor:rectangle-ratio}と同じく，内点で $w_1$ の現れる長さを
+$a_i\in\{r_i,u_i\}$ とする．
+$\widehat\Omega_i$ を $L^2(dV_i)$ ノルム一の正則三形式とすると，
+\cite[定理23.2，25.1]{Short} の指標により，
+\[
+          \|z_i\|\le C\sqrt{V_i}/a_i=o(1),\qquad
+          |Q(z_i,\widehat\Omega_i)|\ge c\sqrt{V_i}/a_i
+\]
+となる整三次類を得る．
+従って，長さ $\|z_i\|$ 以下の整ベクトルの張る複素空間への
+$\widehat\Omega_i$ の射影の長さは正の下界をもつ．
+実際，正則三形式に対する Hodge 内積は交叉形式による評価と
+絶対値が等しい．\cite[定理18.1]{Short} の $r=1$ の
+第一の場合が成立しないので，第二の場合の下界を得る．
+これは \cite[系29.1]{Mirror} のうち内点一つでの議論である．
+\end{proof}
+
+\begin{theorem}\label{thm:rectangle-third}
+系\ref{cor:interval-rectangle}で長方形が現れたとする．
+定理\ref{thm:rectangle-pair}の二方向に続く第三の方向は
+$\R n_2$，第四の方向は $\R w_2$ であり，
+\[
+                           v_i=o(s_i),\qquad h_i=s_i
+\]
+である．ここで $h_i$ は $e_2$ を接線とする辺での長さである．
+\end{theorem}
+\begin{proof}
+逆に第三の段に $w_2$ があるとする．
+命題\ref{prop:mean-circle}の $\varphi$ を使う．
+$Y_i^A$ の $w_1$ の円周の周長を $a_i\ell$ とし，
+$\theta$ をその弧長座標とする．
+$\mathcal U_i(M)$ 上で
+\[
+          \lambda=\frac{\pi^*d\theta}{a_i\ell},\qquad
+          \lambda'=\frac{d\varphi}{s},\qquad
+              f=(F-(c_i,b_i))/s
+\]
+とおく．単位円板の内部に台をもつ滑らかな非負関数 $\psi$ を
+積分一にとり，
+\[
+         \psi(f)\,df^1\wedge df^2\wedge\lambda,\qquad
+         \psi(f)\,df^1\wedge df^2\wedge\lambda'
+\]
+を零延長したものの類を $z_i,z_i'$ とする．
+写像の固有性とトーラスのコンパクト性により台はコンパクトで，
+水平二座標で引き戻すコンパクト台の整二次類と，
+整周期の一形式との積だから，整三次類である．
+
+\proofstep{調和代表の長さ}
+二つの一形式はそれぞれ $a_i,s$ を掛けた後，
+命題\ref{prop:regular-product}と \eqref{eq:mean-circle}により
+二乗平均が有界である．従って零延長した三形式の
+$L^2(dV_i)$ ノルムは，この因子を掛けると
+\[
+                  Cs^{-2}\sqrt{V_i\,s^2}=C\sqrt{V_i}/s
+\]
+以下である．一方，調和三形式の正規直交基底のこの領域での
+二乗積分の和は \eqref{eq:positive-cells}により $o(s^2/r^2)$
+である．各基底との内積をとり，Cauchy--Schwarz の不等式で
+\[
+          a_i\|z_i\|+s\|z_i'\|=o(\sqrt{V_i}/r)
+\]
+を得る．$V_i/(r^2s^2)\asymp uv/(rs)\le1$ かつ $a_i\ge u$ だから，
+いずれのノルムも零に近づく．
+
+\proofstep{二つの周期}
+\eqref{eq:regular-volume}により
+$t_i=s^{-2}\int_{\mathcal U_i(M)}\psi(f)\,d\mu_i\asymp1$ である．
+下界には $\psi$ が正の下界をもつ小円板の上で，
+トーラスに沿って $ru/s^2$ と比較できる個数の互いに交わらない
+小球をとる．$\widehat\Omega_i$ は
+第\ref{sec:edge-frame}節の平行形式を
+$\sqrt{V_i}$ と固定定数で割ったものである．
+命題\ref{prop:regular-product}と \eqref{eq:mean-circle}を用いれば，
+共通の絶対値一の複素数 $\gamma_i$ と固定定数 $c_*>0$ で
+\[
+ \frac1{\sqrt{V_i}}
+   \big(a_i\ell\,Q(z_i,\widehat\Omega_i),\
+           s\ell_3\,Q(z_i',\widehat\Omega_i)\big)
+          = c_* t_i\gamma_i(1,\mathbf i)+o(1)
+\]
+となる．実際，積分内で $dF^1,dF^2$ と
+$a_i\ell\lambda,s\ell_3\lambda'$ の双対を
+$C_i e,C_i n,C_i w_1,C_i w_2$ に替えればよい．
+二つの水平微分は有界で，最後の一つは二乗平均の近似で足りる．
+枠の二通りの選択では $n,w_j$ が同時に反転し，
+評価は不変である．直交する実三方向 $e,n,w_1$ は
+ユニタリ枠を与え，$w_2=Jw_1$ への変更で平行形式の値が
+$\mathbf i$ 倍になる．外積との評価にも Hodge 作用素による
+共通定数しか入らない．
+
+従って二つの類は実係数で独立である．
+これは補題\ref{lem:rectangle-second-minimum}に反する．
+系\ref{cor:rectangle-mark}より残る二段は主張の通りである．
+\end{proof}
+
+この結論には \eqref{eq:bounded-edge-energy}と変形点の選択を
+用いた．残った第三の段では反射が指標を保つので，
+定理\ref{thm:edge-obstruction}の符号による消滅は従わない．

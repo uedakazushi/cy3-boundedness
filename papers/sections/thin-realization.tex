@@ -1,0 +1,49 @@
+% !TeX root = ../signed-development.tex
+\section{滑らかな写像での整数の読み取り}\label{sec:thin-realization}
+
+命題\ref{prop:regular-product}の底を半径 $s$ の球 $D_a$ で覆う．
+中心には極大 $s/2$ 分離集合を使い，必要なら底を先に広げる．
+各点 $a$ に対して，$d(P(z_a),a)=o(s)$ の点をとる．
+第\ref{sec:regular-character}節と同じ $C$ を使い，
+$B_{10Cs}(z_a)$ 上に \eqref{eq:positive-third}を満たす
+$\R/(s\Z)$ 値の滑らかな関数 $\varphi_a$ をとる．
+それには $M$ に対しても前節の構成範囲を十分に広げておく．
+
+\begin{proposition}\label{prop:thin-realization}
+$D_a\cap D_b\ne\varnothing$ ならば，$\varphi_a-\varphi_b$ は
+両中心の $Cs$ 球の和集合で，振幅 $o(s)$ の滑らかな実数値の
+持ち上げ $g_{ab}=-g_{ba}$ をもつ．
+三重の交わりで決まる
+\[
+           g_{ab}+g_{bd}+g_{da}=s n_{abd},\qquad n_{abd}\in\Z
+\]
+の定める類は $H^2(\mathcal B_i(M),\Z)$ で零である．
+\end{proposition}
+\begin{proof}
+\eqref{eq:positive-third}より，二つの微分の差は二乗平均で消える．
+さらに，近い中心での関数を比較するのに十分な共通の球がある．
+実際，命題\ref{prop:regular-product}の幅の評価により，
+中心の距離は $(2+\diam T_3'+o(1))s$ 以下である．
+指数の比に対する Poincaré 不等式と微分の一様上界，
+体積比較から，円周での差は一様に定数の $o(s)$ 以内にある．
+よって持ち上げが存在し，命題\ref{prop:third-on-slice}と
+同じく整数のコサイクルを得る．
+
+底の切り口 $x=c_i$ に制限する．
+これは底へのホモトピー同値を与える部分空間である．
+この切り口に第\ref{sec:third-on-slice}節で用いた球の被覆を
+加えて比較する．後者の中心に対応する点には $x_i=c_i$ が成り立ち，
+前節の写像による像も所定の点の $o(s)$ 以内である．
+これは前節の $\mathcal O_i$ が，切り口の該当する逆像の近傍を
+全て含むことと，第一の主張による．
+後者の局所関数にも \eqref{eq:positive-third}が成り立つ．
+従って二つの被覆の球がこの切り口で交わるとき，
+両方の中心を使った組にも上の計算ができる．
+合わせた被覆の類が，両方の制限と一致する．
+中央のトーラス $y=b_i$ での評価は定理\ref{thm:edge-obstruction}により零で，
+このトーラスへの制限も同型だから主張を得る．
+\end{proof}
+
+ここで得た整数は，滑らかな写像 $P$ が至る所で沈め込みである
+ことを必要としない．以後でもファイバーごとの積分の代わりに，
+底の滑らかな関数を引き戻して全空間で積分する．

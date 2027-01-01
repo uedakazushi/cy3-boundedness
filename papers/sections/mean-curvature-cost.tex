@@ -1,0 +1,99 @@
+% !TeX root = ../signed-development.tex
+\section{平均した接続の曲率の二乗評価}\label{sec:mean-curvature-cost}
+
+$\tau=(C_i n_2)^\flat\wedge(C_i w_2)^\flat$ とする．
+底の向きは \eqref{eq:product-approx}の四列の後に
+$C_i n_2,C_i w_2$ を置いたときの向きに合わせる．
+両方の枠は同じ向きを保つ．
+$\rho$ を $\R^4$ の半径 $1/4$ の球に台をもつ，
+積分一の非負の滑らかな関数とする．
+$\rho_s(z)=s^{-4}\rho(z/s)$ とおく．
+\cite[第26節]{Mirror} に従い
+\begin{equation}\label{eq:thin-average}
+     H=\rho_s*P_*\tau,\qquad
+     \mathcal T\alpha=H^{-1}\rho_s*P_*(\alpha\wedge\tau)
+\end{equation}
+とする．$P_*$ はカレントの押し出しであり，
+畳み込みは底の平坦な座標で行う．
+$\alpha$ は必要となる逆像上で定められていればよい．
+
+\begin{proposition}\label{prop:mean-curvature-cost}
+$G_{ab}=\mathcal T g_{ab}$ とする．
+$D_a$ 上の滑らかな一形式 $\beta_a$ と，
+底の滑らかな閉二形式 $K$ をとって，
+\begin{gather}
+         \beta_a-\beta_b=dG_{ab},\qquad
+         \sup_a\|\beta_a\|_\infty=o(1),\qquad
+         d\beta_a=K,\qquad \int_{Y_i^A}K=0,\label{eq:thin-connection}\\
+         s\sup|K|=o(1),\qquad
+         r^2\av_{\mathcal B_i(M)}
+                 \sup_{d(p,q)<s}|K(p)|^2\,dq=o(1)
+                                           \label{eq:thin-curvature}
+\end{gather}
+とできる．平均の変数は $q$ とし，端では先に広げた底を使う．
+\end{proposition}
+\begin{proof}
+\proofstep{押し出しとの交換}
+命題\ref{prop:regular-product}により，
+$P^*dV_{\mathcal B_i(M)}\wedge\tau$ の体積形式に対する係数は
+一様に有界で，各 $s$ 球で一に二乗平均で近づく．
+従って $\rho$ が正の下界をもつ小球をとれば
+$H\asymp V_i p_i(s)/s^4$ となる．
+よって $\mathcal T1=1$，かつ $\mathcal T$ の値は
+対応する逆像での一乗平均の定数倍以下である．
+\[
+ f(q)=\frac{1}{p_i(s)}
+                 \int_{P^{-1}B_{2s}(q)}|\nabla C_i|\,d\mu_i
+\]
+とおく．$d\tau$ は $C|\nabla C_i|$ 以下であるから，
+外微分と押し出しの可換性により
+\begin{equation}\label{eq:thin-commutator}
+     |d\mathcal T\alpha-\mathcal T d\alpha|(q)
+                           \le C f(q)\sup|\alpha|
+\end{equation}
+を得る．実際，$H^{-1}$ を微分した項も $d\tau$ の
+押し出しで評価される．関数の場合には定数を引いてよい．
+
+\proofstep{二乗の費用}
+\eqref{eq:positive-cells}と \eqref{eq:regular-volume}から
+\[
+       s^2\sup f^2\ \le\
+      \frac{C s^2}{p_i(s)}\,o(s^2/r^2)=o(u/r).
+\]
+同じ Cauchy--Schwarz の不等式を局所的に使い，
+底での積分の順序を交換して
+\[
+ \begin{split}
+ \av_{\mathcal B_i(M)}\sup_{d(p,q)<s} f(p)^2\,dq
+   &\le \frac{C}{s^2ru\,p_i(s)}
+         \int_{\mathcal B_i(M)}
+              \int_{P^{-1}B_{3s}(q)}|\nabla C_i|^2\,d\mu_i\,dq\\
+   &\le \frac{C s^4}{s^2ru\,p_i(s)}\,o(s^2/r^2)=o(r^{-2}).
+ \end{split}
+\]
+ここで必要な外側の逆像も \eqref{eq:positive-cells}に含めてある．
+
+\proofstep{底の一形式}
+$B_a=\mathcal T d\varphi_a$ とする．
+\eqref{eq:positive-third}より，$d\varphi_a\wedge\tau$ は
+各局所的な逆像で二乗平均で零に近づく．
+従って $\sup_a\|B_a\|_\infty=o(1)$ である．
+命題\ref{prop:thin-realization}と \eqref{eq:thin-commutator}から
+\[
+        |dB_a|\le C f,\qquad
+        |dG_{ab}-B_a+B_b|\le o(s) f,\qquad
+        G_{ab}+G_{bd}+G_{da}=s n_{abd}.
+\]
+各 $D_a$ に従属する一の分割を $\xi_a$，
+$|d\xi_a|\le C/s$ とし，
+\[
+          \beta_a=B_a+\sum_d\xi_d(dG_{ad}-B_a+B_d)
+\]
+とおく．$\beta_a-\beta_b=dG_{ab}$ で，
+共通の微分 $K$ に対し $|K|\le C f$ となる．
+実際，分割の微分と掛ける誤差が $o(s) f$ 以下である．
+よって全ての上界を得る．
+最後に $K/s$ の類は局所原始関数の三重の和から，
+符号を除いて上記の整数の実係数の類である．
+命題\ref{prop:thin-realization}により零だから積分も零となる．
+\end{proof}

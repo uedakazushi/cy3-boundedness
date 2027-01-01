@@ -1,0 +1,95 @@
+% !TeX root = ../signed-development.tex
+\section{引き戻しの二乗平均と円周の貼り合わせ}\label{sec:mean-primitive}
+
+\begin{lemma}\label{lem:mean-primitive}
+命題\ref{prop:mean-curvature-cost}の $K$ について，
+$\mathcal B_i(M)$ 上の滑らかな一形式 $\alpha$ を
+\begin{equation}\label{eq:mean-primitive}
+      d\alpha=K,\qquad
+      \av_{\mathcal B_i(M)}\sup_{d(p,q)<s}|\alpha(p)|^2\,dq=o(1),
+           \qquad \av_{\mathcal U_i(M)}|P^*\alpha|^2\,d\mu_i=o(1)
+\end{equation}
+となるようにとれる．
+\end{lemma}
+\begin{proof}
+$\mathcal B_i(M)$ を少し広げた積を使う．
+二つの区間座標で順に，$K$ を
+$dt\wedge a(t)+b(t)$ と書いて $a$ の平均零の原始関数をとる．
+この操作を $\mathcal L$ とすれば，$d\mathcal L+\mathcal Ld$ は
+恒等から $b$ の区間平均を引いた作用素である．
+従って，トーラスの成分を二つの区間で平均した二形式を
+$\overline K$ とすると，$K-\overline K$ の原始形式は
+一様に $C_M s\sup|K|=o(1)$ 以下でとれる．
+
+$Y_i^A$ の直交する二つの弧長座標を $z,t$，周長を
+$L_1\asymp r,L_2\asymp u$ とし，
+$\overline K=k(z,t)\,dz\wedge dt$ と書く．
+$k$ の平均は零で，\eqref{eq:thin-curvature}により
+\[
+       \av_{Y_i^A}\sup_{d(p,q)<s}|k(p)|^2\,dq=o(r^{-2})
+\]
+である．$\bar k(t)=L_1^{-1}\int_0^{L_1} k(z,t)\,dz$ とおくと，
+\[
+   \alpha_0=
+   \bigg(\int_0^z(k(z',t)-\bar k(t))\,dz'\bigg)\,dt
+             -\bigg(\int_0^t\bar k(t')\,dt'\bigg)\,dz
+\]
+は二方向とも周期的で $d\alpha_0=\overline K$ を満たす．
+第一の係数の絶対値は $2\int_0^{L_1}|k(z',t)|\,dz'$ 以下であり，
+第二の係数では積分区間を全体に広げてよい．
+従って半径 $s$ の球で上限をとるときも，
+右辺の $|k|$ を同じ半径での上限に替えればよい．
+Cauchy--Schwarz の不等式から
+\[
+       \av_{Y_i^A}\sup_{d(p,q)<s}|\alpha_0(p)|^2\,dq
+                     \le C(L_1^2+L_2^2)o(r^{-2})=o(1).
+\]
+二つの原始形式の和を $\alpha$ とすればよい．
+最後の評価には底を半径 $s/4$ の球で重複度有界に覆い，
+各球での上限の二乗に \eqref{eq:regular-volume}の上界を掛ける．
+その上限の二乗は，同じ球での
+$\sup_{d(p,q)<s}|\alpha(p)|^2$ の平均以下であり，
+$|dP|\le C$ なので，引き戻しの評価が従う．
+\end{proof}
+
+\begin{proposition}\label{prop:mean-circle}
+$\mathcal U_i(M)$ 上で $\R/(s\Z)$ 値の滑らかな関数 $\varphi$ が
+\begin{equation}\label{eq:mean-circle}
+        \av_{\mathcal U_i(M)}
+              |\nabla\varphi-\ell_3^{-1} C_i w_2|^2\,d\mu_i=o(1)
+\end{equation}
+を満たすようにとれる．
+\end{proposition}
+
+\begin{proof}
+$D_a$ 上で $dh_a=\beta_a-\alpha$ とする．
+$G_{ab}-h_a+h_b\bmod s$ は，局所定数の円周値一次コサイクルである．
+二つの円周の基底に沿う和を絶対値 $s/2$ 以下で実数に持ち上げれば，
+このコサイクルを表す底の平行一形式 $\nu$ と，
+その局所円周値原始関数 $k_a$ を
+\[
+       |\nu|\le C s/u=o(1),\qquad
+       k_a-k_b=G_{ab}-h_a+h_b\bmod s
+\]
+となるようにとれる．ここでは周回に対する値が一致した後で
+局所定数を調整している．
+
+$\varphi_a-(h_a+k_a)\circ P$ の重なる部分での差は
+$g_{ab}-G_{ab}\circ P\bmod s$ である．
+これは $\mathcal T1=1$ と平均の上界，および
+$g_{ab}$ の振幅から，一様に $o(s)$ である．
+特に $\alpha$ や $h_a$ の一様上界は要らない．
+底から引き戻した一の分割で近い持ち上げを平均して
+$\varphi$ を得る．微分では分割の微分が掛かる項は $o(1)$ で，
+他は
+\[
+        P^*(\alpha-\nu)
+             +\sum_a(\xi_a\circ P)(d\varphi_a-P^*\beta_a)
+\]
+である．第一項には \eqref{eq:mean-primitive}を，
+残る項には \eqref{eq:thin-connection}と
+\eqref{eq:positive-third}を使えばよい．
+局所的な平均を全体の平均に直すときは
+\eqref{eq:regular-volume}と被覆の重複度の上界を使う．
+これで \eqref{eq:mean-circle}を得る．
+\end{proof}
