@@ -1694,4 +1694,30 @@ def cubic_square58():
     assert expand((X.dot(X)-a*a)*G.dot(V)-X.dot(V)*(X.dot(G)-a*k1))==0
 cubic_square58()
 
+# Limit duality, Sections 90–95. Rotation and stream vector, permitted
+# positive angles in units of pi and the disc defect equation.
+def flat_disc59():
+    from sympy import cos, pi
+    a,b = symbols("a59 b59")
+    F = Matrix([[0,0],[a,b]])
+    J = Matrix([[0,-1],[1,0]])
+    e = Matrix([1,0])
+    assert F.trace()**2==(F*F).trace()
+    assert F*e-F.trace()*e==J*Matrix([a,b])
+    orders = (2,3,4,6)
+    assert [2*cos(2*pi/n) for n in orders]==[-2,-1,0,1]
+    for m in range(3,20):
+        r = R(2*m+1,m+1)
+        assert 1<r<2 and 2*r-5 < -1
+    sols = []
+    for count in range(3):
+        from itertools import combinations_with_replacement
+        for ords in combinations_with_replacement(orders,count):
+            rem = 2-sum(2-R(2,o) for o in ords)
+            for corners in range(5):
+                if (corners==0 and rem==0) or (corners>0 and R(corners,2)<=rem<corners):
+                    sols.append((ords,corners))
+    assert sols==[((),3),((),4),((2,),2),((3,),1),((4,),1),((2,2),0)]
+flat_disc59()
+
 print("Auxiliary equalities and finite checks passed.")

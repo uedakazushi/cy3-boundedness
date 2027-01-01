@@ -29,7 +29,7 @@
 \widowpenalty=6000
 \title{非崩壊 RCD 空間の双対性と\\Calabi--Yau 三次元多様体の崩壊極限}
 \author{}
-\date{2027年1月1日\quad v3.1}
+\date{2027年1月1日\quad v3.2}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -73,6 +73,8 @@ Hausdorff 次元 $3/2$ を超えることを示す．
 曲率の二乗の平均が有界ならば，半平面の点を許しても密度は一定である．
 このとき六次元の枠での曲率の弱極限と，垂直方向の接続の作用は
 ともに零である．
+変形点を選ぶと，曲率の二乗平均が有界な場合の距離空間は，
+閉区間か，内点の錐点が高々二つの平坦な閉円板に限られる．
 \end{abstract}
 
 \section{序論}\label{sec:intro}
@@ -370,6 +372,15 @@ Hausdorff 次元零以下となることを示す．
 従って三次テンソルは零となり，六次元の接続の垂直方向の作用と
 曲率の弱極限も消える．
 
+第\ref{sec:surface-metric}--\ref{sec:flat-disc}節では
+Lytchak--Stadler \cite[定理1.1]{LS} の二次元の定理と，
+二重化の距離座標，熱勾配を回転させて作る平行枠を使う．
+定理\ref{thm:mirror-parallel}で境界の弧を含む平坦な座標を得て，
+定理\ref{thm:surface-angles}で熱流の三階微分から錐角を制限する．
+平坦な内点で四つの垂直方向の格子の平行性を示し，
+\cite[系76.2]{Short}を用いると，定理\ref{thm:flat-disc}の
+閉区間と平坦な閉円板のリストが残る．
+
 \input{sections/cocycle-passage}
 \input{sections/thick-loops}
 \input{sections/maximal-density}
@@ -458,8 +469,16 @@ Hausdorff 次元零以下となることを示す．
 \input{sections/mirror-flux}
 \input{sections/cubic-approximation}
 \input{sections/cubic-vanishing}
+\input{sections/surface-metric}
+\input{sections/mirror-parallel}
+\input{sections/flat-tips}
+\input{sections/surface-angles}
+\input{sections/interior-rotation}
+\input{sections/flat-disc}
 
 \begin{thebibliography}{99}
+\bibitem{AKP} S. Alexander, V. Kapovitch and A. Petrunin,
+\emph{Alexandrov geometry: foundations}, \arx{1903.08539v6}.
 \bibitem{AH} L. Ambrosio and S. Honda,
 \emph{Local spectral convergence in $\RCD^*(K,N)$ spaces}, \arx{1703.04939v1}.
 \bibitem{BBP} C. Brena, E. Bruè and A. Pigati,
@@ -484,6 +503,8 @@ noncollapsed Kähler manifolds}, \arx{2612.26793v2}.
 \emph{The splitting theorem in non-smooth context}, \arx{1302.5555v2}.
 \bibitem{HS} S. Honda and S. Sun,
 \emph{From almost smooth spaces to RCD spaces}, \arx{2502.20998v2}.
+\bibitem{KKS} V. Kapovitch, C. Ketterer and K.-T. Sturm,
+\emph{On gluing Alexandrov spaces with lower Ricci curvature bounds}, \arx{2003.06242v1}.
 \bibitem{KM} V. Kapovitch and A. Mondino,
 \emph{On the topology and the boundary of $N$-dimensional RCD$(K,N)$ spaces},
 \arx{1907.02614v3}.
@@ -495,6 +516,11 @@ noncollapsed Kähler manifolds}, \arx{2612.26793v2}.
 \bibitem{XLi} X. Li,
 \emph{The Morrison--Kawamata cone conjecture in dimension three},
 \href{https://hexagonmath.org/2612.03531v2}{Hexagon:2612.03531v2}.
+\bibitem{LS} A. Lytchak and S. Stadler,
+\emph{Ricci curvature in dimension 2}, \arx{1812.08225v1}.
+\bibitem{Mi} A. Mitsuishi,
+\emph{Self and partial gluing theorems for Alexandrov spaces with a lower curvature bound},
+\arx{1606.02578v1}.
 \bibitem{MW} A. Mondino and G. Wei,
 \emph{On the universal cover and the fundamental group of an
 $\RCD^*(K,N)$-space}, \arx{1605.02854v2}.

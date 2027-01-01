@@ -1,0 +1,76 @@
+% !TeX root = ../limit-duality.tex
+\section{三階微分による錐角の上界}\label{sec:surface-angles}
+
+\begin{lemma}\label{lem:surface-third}
+定理\ref{thm:cubic-vanishing}の設定で
+$f\in D(\Delta)$ が Lipschitz かつ $\Delta f\in W^{1,2}$ ならば，
+平坦な内点の全体 $Y_{\mathrm{int}}^0$ において
+\[
+    \int_{Y_{\mathrm{int}}^0}
+                  |\nabla\operatorname{Hess} f|^2\,dm
+       \le C\left\{\|d\Delta f\|_2^2+
+                   \|df\|_\infty^2 \limsup_i\int|\operatorname{Rm}(X_i)|^2\,dm_i
+                                                    \right\}.
+\]
+微分には局所 Euclid 座標での弱微分を使う．
+\end{lemma}
+\begin{proof}
+補題\ref{lem:motion-fourth}の四乗の評価を，定数への依存性を残して使う．
+$u$ を近似列上の滑らかな関数，$T=\nabla^2 u$ とすると
+\begin{align*}
+   \|\nabla T\|_2^2 &\le \|d\Delta u\|_2^2
+                    +C\|\operatorname{Rm}\|_2\|T\|_4^2,\\
+   \|T\|_4^2 &\le C\|du\|_\infty\|\nabla T\|_2 .
+\end{align*}
+第一式の主項には $\operatorname{div} T=d\Delta u$ を使った．
+従って二つを合わせて右辺の形で抑えられる．
+
+まず $f$ を固定正時刻の熱試験として，その持ち上げを $u$ とする．
+$\|du\|_\infty$ の上極限は \eqref{eq:uniform-combination}で
+$\|df\|_\infty$ 以下であり，$d\Delta u$ は二乗強収束する．
+$\nabla T$ は補題\ref{lem:tensor-defect}の証明で
+$D\mathcal S(f)$ に二乗弱収束する．
+平坦な内点では，弱い Hessian とその微分の水平成分は
+通常の Euclid 座標のものに一致する．
+実際，熱試験は内点で熱方程式を満たすので滑らかであり，
+勾配が独立な枠の中で成分の微分をとればよい．
+$DP=0$ なので水平成分をとるときに追加項もない．
+よって下半連続性から熱試験で主張を得る．
+
+一般の場合，$P_t f$ に適用する．この熱試験は初期値として
+$f$ を加えて使える．$|dP_t f|\le\|df\|_\infty$，
+$\Delta P_t f=P_t\Delta f$ なので右辺は所要の上界をもつ．
+$t\downarrow0$ で平坦な開集合上の分布の微分の一意性と
+二乗の弱下半連続性を使えばよい．
+\end{proof}
+
+\begin{theorem}\label{thm:surface-angles}
+$\Sigma$ に属する内点の錐角 $\alpha$ と境界点の扇形の角 $\beta$ は
+それぞれ
+\begin{equation}\label{eq:surface-angles}
+                       0<\alpha\le\pi,\qquad 0<\beta\le\pi/2
+\end{equation}
+を満たす．
+\end{theorem}
+\begin{proof}
+補題\ref{lem:flat-tips}の錐座標を $r,\theta$ とする．
+内点なら $\lambda=2\pi/\alpha$，境界点なら
+$\lambda=\pi/\beta$ とする．いずれも $\lambda>1$ である．
+境界のあるときには $\theta=0,\beta$ をその辺とする．
+頂点に近い所で一であり，錐近傍内に台をもつ滑らかな動径の
+切断 $\chi$ で
+\[
+                         f=\chi(r) r^\lambda\cos(\lambda\theta)
+\]
+とおき零延長する．これは Lipschitz であり，頂点近傍では調和である．
+実際，内点の場合は一価で，境界の場合は両辺で法線微分が零である．
+頂点を除く半径 $\epsilon$ の円上の境界項は $O(\epsilon^\lambda)$ である．
+従って $f\in D(\Delta)$ で，$\Delta f$ は切断の変化する部分に台をもち，
+$W^{1,2}$ に入る．
+もし $1<\lambda<2$ なら，平坦な座標での三階微分の長さは，
+頂点の近くで $|\lambda(\lambda-1)(\lambda-2)|r^{\lambda-3}$ の
+正の定数倍となる．これは複素冪の実部を三回微分すれば分かる．
+$\int_0^\epsilon r^{2\lambda-5}\,dr$ は発散するので，
+補題\ref{lem:surface-third}に反する．従って $\lambda\ge2$ である．
+$\lambda=2$ の場合，この三階微分は零であり，排除の対象とはならない．
+\end{proof}

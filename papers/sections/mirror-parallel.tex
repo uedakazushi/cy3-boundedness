@@ -1,0 +1,101 @@
+% !TeX root = ../limit-duality.tex
+\section{半平面の点までの局所等長座標}\label{sec:mirror-parallel}
+
+\begin{theorem}\label{thm:mirror-parallel}
+定理\ref{thm:cubic-vanishing}の仮定の下で，
+$Y\setminus\Sigma$ の各点にはその接錐の頂点近傍と等長な近傍がある．
+すなわち内点で平面，境界で閉半平面であり，後者の境界は直線に対応する．
+\end{theorem}
+\begin{proof}
+\proofstep{正規化した勾配の回転}
+前節の向き付けた座標近傍をとり，熱試験 $g$ に対して
+$|dg|$ に正の下界があるようにする．$e=\nabla g/|dg|$，
+$n=Ie$ とする．$e$ は局所的に $\mathfrak T$ に属し，
+$De$ は局所 $L^4$ である．$DP=0$，$S=0$ なので，
+その微分は水平な引数だけで $n$ 方向に値をとる．
+$e$ の発散を $\operatorname{div} e$ と略記し，
+\[
+                   W=\nabla_e e-(\operatorname{div}e)e
+\]
+とおく．\eqref{eq:projector-div}より発散は $D$ 微分の跡である．
+このとき $\operatorname{div}_m W=0$ が境界を含めて成り立つ．
+実際，\eqref{eq:projector-commutation}で $A=e$，
+$B_{ij,a}=\varphi\,\delta_{ia}e_j$ とすれば，
+$\mathcal R=0$ により
+\[
+       \int\langle d\varphi,W\rangle\,dm
+           =\int\varphi\big\{(\operatorname{div}e)^2-D_i e_j D_j e_i\big\}\,dm=0 .
+\]
+最後の等号は $De$ が階数一以下であることによる．
+局所的な代入には試験 $\varphi$ の台の近傍で一となる切断を
+$A$ に掛ければよい．
+
+補題\ref{lem:stream-function}を $W$ に適用し $W=I\nabla\alpha$ とする．
+内点では，$n$ も局所的に二つの熱勾配の直交化で表せる．
+向きの符号が各座標近傍で定数でよいことには前節の Jacobian の性質を使う．
+$\nabla_X e=\omega(X)n$ とすると
+\[
+              W=\omega(e)n-\omega(n)e,\qquad d\alpha=\omega .
+\]
+従って内点上の正規直交枠
+\[
+           E=(\cos\alpha)e-(\sin\alpha)n,\qquad
+           N_0=IE=(\sin\alpha)e+(\cos\alpha)n
+\]
+はともに平行である．これは枠上での $W^{1,4}$ の積の微分で確認できる．
+
+\proofstep{境界での試験}
+境界があるとき $\alpha$ は境界上零とした．
+このとき $E$ の発散も境界を含めて零である．
+実際，$(\cos\alpha)e$ は一つの勾配だけで
+\eqref{eq:projector-div}を使える．
+$(\sin\alpha)n$ には，$\sin\alpha$ の絶対値が $\epsilon$ 以下で零，
+$2\epsilon$ 以上で元の値，微分の大きさが
+$C|d\alpha|$ 以下となるような切断を使う．
+これは各コンパクト部分で境界を避けるので内点の発散を使える．
+$\epsilon\downarrow0$ で値と微分は局所 $L^2$ で収束する．
+ここでは $|\nabla n|=|\omega|$ が内点の全体で局所四乗上界をもち，
+$\sin\alpha=0$ ではそのスカラーの微分もほとんど至る所零であることを使う．
+よって発散は境界を含めて内点の微分の跡に等しく，零である．
+同様に内点では $N_0$ の発散が零である．
+
+\proofstep{距離の保存}
+補題\ref{lem:stream-function}で $V=E$ に対する原始関数の負を $v$，
+内点で $V=N_0$ に対する原始関数を $u$ とする．
+\[
+                     \nabla v=N_0,\qquad \nabla u=E .
+\]
+近傍は内点部分が単連結な位相円板または半円板に縮めてよい．
+$u$ は内点の局所原始関数の差が定数であることと単連結性により
+内点部分全体に取れる．境界があるとき $v$ は境界上零である．
+内点の局所座標では微分が有界であるため，両者とも局所 Lipschitz である．
+
+中心の十分小さい計量球の内点どうしを結ぶ最短線は，
+上で取った近傍内に含まれ，境界にも達しない．
+後者は \cite[補題7.2]{LS} を，面積密度が一である内点に使えばよい．
+その最短線 $\gamma$ を定速とし，ほとんど全ての対で
+$u\circ\gamma,v\circ\gamma$ がアフィンであることを確認する．
+例えば $E$ を二つの熱勾配の一次結合 $\sum_j a_j\nabla f_j$ で
+局所的に表す．係数は有界で局所 $W^{1,4}$ である．
+最短線に沿っては
+\[
+       (u\circ\gamma)'=\sum_j (a_j\circ\gamma)(f_j\circ\gamma)' .
+\]
+これを微分し \cite[補題11.3]{XLi}を使うと
+$\langle\nabla_{\dot\gamma} E,\dot\gamma\rangle=0$ を得る．
+スカラーの一回微分の式は熱試験による $W^{1,2}$ 近似と
+両端の標本による有界圧縮で得る．
+可算個の座標近傍を用意しておけば，ほとんど全ての対の線上で
+その像を覆う有限個を使える．
+$N_0$ についても同じである．正規直交性によりこの二座標での速度の
+長さは元の速度の長さと等しい．従って $(u,v)$ はほとんど全ての対の
+距離を保つ．連続性から内点の全ての対についてそうであり，
+距離の保存で境界にも一意に延びる．
+
+内点では領域不変性から像は開である．
+境界点を中心としたときは，境界の弧は $v=0$ の直線の区間に移る．
+小さい閉半円板に制限すれば，この区間の内点の近くで像は
+一方の閉半平面の近傍である．実際，閉半円板の残りの周は
+像の中心から離れており，Jordan 曲線定理を使える．
+これで主張が従う．
+\end{proof}

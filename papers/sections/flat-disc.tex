@@ -1,0 +1,72 @@
+% !TeX root = ../limit-duality.tex
+\section{曲率の二乗平均が有界な場合に残る平坦な円板}\label{sec:flat-disc}
+
+\begin{theorem}\label{thm:flat-disc}
+Picard 数一，第三 Betti 数有界，$d_i\to\infty$ とし，
+系\ref{cor:remaining-dimensions}の変形点を用いる．
+直径一にしたとき
+\begin{equation}\label{eq:bounded-normalized-chern}
+                         \sup_i D_i^4 c_i/d_i^{1/3}<\infty
+\end{equation}
+であるとする．このとき測度付き集積極限の距離空間は閉区間または
+次のいずれかの平坦な閉円板に限られる．円板上の測度は定数倍の面積である．
+外周の角を $\beta$，内点の錐角を $\alpha$ とする．
+\begin{enumerate}
+  \item 内点の錐点がなく，鈍角のない Euclid 三角形または長方形．
+  \item 内点の錐点一つで $\alpha=\pi$，外周に角 $\pi/2$ が二つ．
+  \item 内点の錐点一つで $\alpha=2\pi/3$，外周に角 $\pi/3$ が一つ．
+  \item 内点の錐点一つで $\alpha=\pi/2$，外周に角 $\pi/2$ が一つ．
+  \item 内点の錐点二つでともに $\alpha=\pi$，外周には角がない．
+\end{enumerate}
+角のない境界は局所的に直線を境とする半平面である．
+このリストは必要条件であり，列の存在は主張しない．
+\end{theorem}
+\begin{proof}
+\eqref{eq:bounded-normalized-chern}は
+\cite[補題88.1]{Short} の Chern--Weil 公式で
+\eqref{eq:square-curvature}と同値である．
+系\ref{cor:remaining-curvature}で本質次元は一または二に限られる．
+一次元では \cite[定理1.1]{KL} から距離空間は閉区間か円である．
+円は \cite[系76.2]{Short} で除かれる．
+二次元なら定理\ref{thm:surface-constant}，
+\ref{thm:mirror-parallel}および補題\ref{lem:flat-tips}が使える．
+
+境界がなければ系\ref{cor:interior-cones}で
+\cite[系76.2]{Short} に反する．
+境界があれば \cite[定理93.1]{Short} から閉円板である．
+この位相の結論はここでは曲面の分類からも分かる．
+実際，コンパクトな曲面に収束したときには基本群は近似列の
+基本群の商となるので有限であり，境界のあるコンパクト連結曲面で
+そのようなものは閉円板だけである．
+
+内点の錐角を $\alpha_j$，境界の角を $\beta_l$ とすると
+\begin{equation}\label{eq:disc-gauss}
+                 \sum_j(2\pi-\alpha_j)+\sum_l(\pi-\beta_l)=2\pi .
+\end{equation}
+実際，二重化の球面から錐点のまわりの小円板を除く．
+残りは平坦で，除いた各成分の境界の測地曲率の積分は
+その錐角の負である．通常の Gauss--Bonnet 公式を使い，
+境界の角は二重化で $2\beta_l$ となることに注意し，二で割ればよい．
+
+定理\ref{thm:surface-angles}により内点の各項は $\pi$ 以上，
+境界の各項は $\pi/2$ 以上である．
+内点の錐点が二つならばともに $\pi$ で，境界の角はない．
+一つならば境界の項の和は $\alpha_1$ である．
+二項ならともに $\pi/2$ である．一項なら
+$\pi/2\le\alpha_1=\pi-\beta_1<\pi$ であり，
+系\ref{cor:interior-cones}により $2\pi/3$ または $\pi/2$ である．
+下端は外周の角が直角の場合である．これで第二から第五の場合を得る．
+
+内点に錐点がなければ境界の角は三つか四つで，
+四つなら全て直角である．このときは内点の単連結性から
+平面への展開写像が一価である．内点間の最短線は
+\cite[補題7.2]{LS}により内点にとどまり，
+平面の直線分に移るから距離が保たれる．
+従って閉円板全体が凸な平面図形と等長であり，第一の場合を得る．
+\end{proof}
+
+ここで \eqref{eq:bounded-normalized-chern}は
+$d_i\ge c D_i^{12} c_i^3$ となる $c>0$ の存在と同値である．
+第三 Betti 数の上界からこの不等式を導いたわけではない．
+また，第一の場合の三角形について任意の辺の反射による
+格子の保存はまだ得られていない．
