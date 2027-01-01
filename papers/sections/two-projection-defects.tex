@@ -1,0 +1,80 @@
+% !TeX root = ../limit-duality.tex
+\section{二つの線型条件によるノルムの減少}\label{sec:two-projection-defects}
+
+対称行列の空間には Hilbert--Schmidt 内積を用い，
+その双対を同じ空間と同定する．
+\eqref{eq:tilted-linear}の $S_{\nu D}+S_{D'\xi}=0$ と
+\eqref{eq:tilted-constraint}を満たす線型部分空間への直交射影を
+$\Pi$ とする．$S=\mathcal S(v)$ はこの部分空間に入る．
+\[
+        A=\frac{x^2}{R},\qquad B_1=\frac{y^2}{R},\qquad
+        C_1=\frac1R,\qquad U_1=\frac{y^2}{1+y^2},\qquad
+        \tau^2=A+B_1 .
+\]
+この節からの $A$ はこの数であり，最初の指標の張る空間を表さない．
+$A+B_1+C_1=1$ であり，$B_1=(1-A)U_1$ である．
+
+\begin{lemma}\label{lem:two-projection-defects}
+$P=P_\lambda$ とし $E=|(I-\Pi)P|^2$ とおくと
+\begin{equation}\label{eq:two-projection-defects}
+     E=\frac{x^2}{R^2}+\frac{A^2}{2+y^2},
+                  \qquad E\ge\frac12 A(1-U_1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+二つの条件を定める線型関数は
+\[
+ S_{\nu D}+S_{D'\xi},\qquad
+ S_{DD}+S_{D'D'}-y(S_{\nu D'}-S_{D\xi})
+\]
+である．これらは直交し，ノルムの二乗は $1,2+y^2$ である．
+対称行列の非対角成分を一つ読む関数の二乗ノルムは $1/2$ である．
+$P$ における値は $x/R$ と $A$ だから等式を得る．
+$x^2/R^2=A(1-A)/(1+y^2)$ より不等式も従う．
+\end{proof}
+
+\subsection{二つの補正項}
+
+\[
+     L=\log|\lambda|,\qquad
+     M=\tfrac12\log(1+y^2),\qquad
+     N=\tfrac12\log R,\qquad
+     \psi=\frac{xy}{R}
+\]
+とする．前節の式で定めた各 $d_i$ の値を，対称行列上の線型関数と
+みなす．以下，定数は普遍定数である．
+
+\begin{lemma}\label{lem:tilted-linear-functions}
+全体のノルムについて
+\begin{align}
+       |d_1 L|+|d_1M|+|d_1 N|&\le C,\qquad
+        |\psi|+|d_1\psi|+|d_0 M|\le C\tau,                     \label{eq:linear-upper}\\
+                 |\Pi d_0 N|&\le C\tau .                       \label{eq:linear-upper-q}
+\end{align}
+$P$ における値には
+\begin{align}
+       d_0 M(P)&=A U_1,                                        \label{eq:M-P}\\
+       (d_1\psi+\psi d_1 L)(P)
+                         &=B_1(1-2A)-A B_1 C_1                 \label{eq:psi-P}
+\end{align}
+が成り立つ．$d_0 N$ には $I_{\mathcal V}-P$ を使い，
+$I_{\mathcal V}$ は垂直空間への直交射影とする．特に $d_0N(P)=0$ である．
+\end{lemma}
+\begin{proof}
+\eqref{eq:tilted-d0}，\eqref{eq:tilted-d1}から
+$|d_i x|\le C\sqrt R$，$|d_i y|\le C\sqrt{1+y^2}$ である．
+$\sqrt{U_1}\le\tau$ だから微分を展開すれば
+\eqref{eq:linear-upper}を得る．
+$d_0 N$ の二つの表式は $\Pi$ の像で一致する．
+$(x\,d_0 x+y\,d_0 y)/R$ を用いれば
+\eqref{eq:linear-upper-q}が分かる．
+$P$ に対しては $p_1,p_2,e$ にそれぞれ $\xi$ の成分を用いたので
+これらは零である．従って
+\[
+  d_0 y(P)=y A,\quad d_1 x(P)=y(1-A),\quad d_1 y(P)=-x B_1,\qquad
+  d_1 L(P)=xy/R^2 .
+\]
+これで \eqref{eq:M-P}と \eqref{eq:psi-P}を得る．
+$P$ 自身は必ずしも $\Pi$ の像に入らないので，ここでは線型関数を
+どの式で全空間に延長したかが重要である．
+\end{proof}

@@ -1,0 +1,88 @@
+% !TeX root = ../limit-duality.tex
+\section{第一の指標の複素直線成分の二乗可積分性}\label{sec:tilted-square-integrability}
+
+\begin{theorem}\label{thm:tilted-square-integrability}
+定理\ref{thm:three-degree-threshold}の第二の場合とし，
+補題\ref{lem:tilted-covectors}と補題\ref{lem:rotated-path-rule}の
+外部入力を用いる．
+\eqref{eq:tilted-unit}の規格化で，ある普遍定数 $\epsilon>0$ に対して
+\begin{align}
+          |\lambda|(1+y^2)^{2\epsilon} R^{\epsilon/2}
+                              &\in L^{2,\infty}(m),               \label{eq:tilted-weak}\\
+          \int |\lambda_{\mathcal W}|^2
+                       (1+y^2)^{4\epsilon} R^\epsilon\,dm
+                              &<\infty .                          \label{eq:tilted-strong}
+\end{align}
+従って $\lambda_{\mathcal W}$ は二乗可積分である．
+特に \eqref{eq:circle-endpoint}と合わせ，その通常の可積分指数の集合は
+$1\le l<\infty$ の範囲でちょうど $[1,2]$ となる．
+\end{theorem}
+
+\begin{proof}
+\proofstep{二つの積分公式}
+補題\ref{lem:rotated-correction}の $\epsilon$ を十分小さくとり，
+$F=e^H=|\lambda|(1+y^2)^{2\epsilon}R^{\epsilon/2}$ とする．
+$F\le C|\lambda|^{1+5\epsilon}$ は
+$1+y^2\le R=w^2|\lambda|^2$ と $w$ の上界による．
+補題\ref{lem:angular-weak}により $F\in L^1$ とできる．
+$\chi(t)$ と $t\chi'(t)$ が有界な滑らかな関数について
+$F_0=\chi(F)$，$G_0=F\chi'(F)$ とおく．
+命題\ref{prop:scalar-path-rule}を $F_0$ に，
+補題\ref{lem:rotated-path-rule}を $\psi F_0$ に適用して加えると，
+\begin{equation}\label{eq:tilted-test}
+ \int F_0\Delta v\,dm
+   =-\int\big(G_0 d_0H+\epsilon F_0d_1\psi+
+                          \epsilon G_0\psi d_1H\big):\mathcal S(v)\,dm .
+\end{equation}
+実際，左辺の微分の計算で用いる二つのスカラーは
+同時の符号反転に不変であり，各枠で有界 Sobolev 関数に一致する．
+二つの指定した方向での微分はそれぞれ
+$C_\chi|\mathcal S(v)|$ 以下だから，全体でも一乗可積分である．
+$d_0 H$ には \eqref{eq:tilted-P}と \eqref{eq:linear-upper-q}を用いる．
+右辺で線型関数を $\Pi$ で射影してよい．
+
+\proofstep{二乗評価の残り}
+$m\{F=N_0\}=0$ となる $N_0>0$ に対し
+$\chi(t)=\min(t,N_0)$ を滑らかに近似する．
+$F_0=\min(F,N_0)$，$G_0=F\boldsymbol 1_{\{F<N_0\}}$ となる．
+右辺の係数は有界なので \eqref{eq:angular-hessian}で
+\eqref{eq:tilted-test}を $D(\Delta)$ に延長できる．
+$\Delta v=F_0-\bar F_0$，$\bar F_0=\int F_0\,dm$ として，
+\eqref{eq:rotated-correction}と Cauchy--Schwarz 不等式から
+\[
+ \|F_0-\bar F_0\|_2^2
+      \le \int_{\{F<N_0\}} F^2(1-c\tau^2)\,dm+
+                                \tfrac12N_0^2 m\{F>N_0\}.
+\]
+ここでは $\|\mathcal S(v)\|_2\le\|\Delta v\|_2$ を使い，
+$\|F_0-\bar F_0\|_2$ が正のときはその一因子を両辺から消して
+二乗した．従って
+\[
+     c\int_{\{F<N_0\}}F^2\tau^2\,dm+
+                  \tfrac12 N_0^2m\{F>N_0\}\le\bar F_0^2
+                                              \le\left(\int F\,dm\right)^2 .
+\]
+第二項から \eqref{eq:tilted-weak}を得る．また
+$\tau^2=|\lambda_{\mathcal W}|^2/|\lambda|^2$ である．
+第一項で $N_0\to\infty$ として \eqref{eq:tilted-strong}も従う．
+\end{proof}
+
+\begin{corollary}\label{cor:tilted-singular-tail}
+任意の $a>0$ と十分小さい $\delta>0$ に対し
+\[
+    \int_{\{w|\lambda|\ge|\lambda|^a\}}
+                |\lambda_{\mathcal W}|^{2+\delta}\,dm<\infty,\qquad
+    \int_{\{w|\lambda|<|\lambda|^a\}}
+                |\lambda_{\mathcal W}|^{2+\delta}\,dm=\infty .
+\]
+\end{corollary}
+\begin{proof}
+$0<\delta\le 2a\epsilon$ とし，$|\lambda|\ge1$ の部分で
+$|\lambda_{\mathcal W}|^\delta\le|\lambda|^\delta\le R^\epsilon$
+を第一の集合に使う．第二式は \eqref{eq:circle-endpoint}から従う．
+\end{proof}
+
+ここまでで $\mathcal W$ 成分の二乗の評価は得たが，
+\eqref{eq:better-two}のように指数が二を超えることは得ていない．
+命題\ref{prop:vanishing-product-cutoff}の証明では
+$p=2$ のとき精密値の一様な制御をそのまま適用できない．

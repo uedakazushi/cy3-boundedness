@@ -1,0 +1,51 @@
+% !TeX root = ../limit-duality.tex
+\section{回転した微分を足すと得られる不等式}\label{sec:rotated-correction}
+
+\begin{lemma}\label{lem:rotated-correction}
+十分小さい普遍定数 $\epsilon>0$ を固定し，
+\[
+         H=L+\epsilon(4M+N),\qquad
+         \mathcal A=d_0 H+\epsilon(d_1\psi+\psi\,d_1H)
+\]
+とする．ある普遍定数 $c>0$ に対し
+\begin{equation}\label{eq:rotated-correction}
+                   |\Pi\mathcal A|^2\le1-c\tau^2,\qquad
+                   \epsilon^2|\Pi d_1\psi|^2\le 1/2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+$J_0=4d_0 M+d_1\psi+\psi d_1 L$ とおく．
+補題\ref{lem:tilted-linear-functions}から $|J_0|\le C\tau$ であり，
+\[
+ J_0(P)=4AU_1+B_1(1-2A)-A B_1 C_1
+       \ge 4AU_1+B_1-3A U_1=U_1 .
+\]
+ここで $B_1=(1-A)U_1$ を用いた．従って
+$J_0(\Pi P)\ge U_1-C\tau\sqrt E$ である．
+一方，$d_0 N=I_{\mathcal V}-P$ の全体でのノルムには
+$\tau$ の因子がないので，直交する二つの条件を直接使う．
+それぞれ $I_{\mathcal V}$ において値は零と二であり，
+\[
+          d_0 N(\Pi P)=-\frac{2A}{2+y^2}+E\ge-4E .
+\]
+最後の不等式には \eqref{eq:two-projection-defects}を用いた．
+
+$\mathcal A=-P+\epsilon(J_0+d_0N)+\epsilon^2\psi\,d_1(4M+N)$
+と展開する．
+$|\Pi(J_0+d_0N)|\le C\tau$，$|\psi|\le\tau^2/2$ であるから
+\begin{align*}
+ |\Pi\mathcal A|^2
+      &\le 1-E-2\epsilon U_1+C\epsilon\tau\sqrt E
+                        +8\epsilon E+C\epsilon^2\tau^2\\
+      &\le 1-\tfrac12 E-2\epsilon U_1+C'\epsilon^2\tau^2
+\end{align*}
+が十分小さい $\epsilon$ で成り立つ．
+$\tau^2=A(1-U_1)+U_1\le2E+U_1$ より第一の不等式を得る．
+第二の不等式は \eqref{eq:linear-upper}による．
+\end{proof}
+
+補正に含まれる二つの微分の役割を分けると，
+$4d_0M$ は $A U_1$ を与え，$d_1\psi+\psi d_1L$ は
+$A$ が小さいときに $B_1$ を与える．
+さらに $d_0 N$ を加えても射影後の減少を保てる．
+この項により，次節の結論で $w|\lambda|$ の正の冪を残せる．

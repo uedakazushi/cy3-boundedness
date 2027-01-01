@@ -1,0 +1,46 @@
+% !TeX root = ../limit-duality.tex
+\section{回転した勾配による大域的な方向微分}\label{sec:rotated-path-rule}
+
+熱試験 $v$ に対し
+\[
+           T=\nabla v=\beta+\sigma\xi,\qquad Y_v=J\beta ,
+                         \qquad\beta\in\mathcal L
+\]
+とおく．$J$ で回転した全体の勾配の水平成分が $Y_v$ である．
+
+\begin{lemma}\label{lem:rotated-path-rule}
+命題\ref{prop:scalar-path-rule}と同じ設定と外部入力を用いる．
+$U$ は有界可測で各枠で有界 Sobolev 関数に一致するとする．
+枠上の $dU(Y_v)$ が $L^1(m)$ に属すれば
+\begin{equation}\label{eq:rotated-path-rule}
+                              \int dU(Y_v)\,dm=0
+\end{equation}
+である．
+\end{lemma}
+\begin{proof}
+熱試験の滑らかな持ち上げ $v_i$ に対し，$J_i\nabla v_i$ の流れを用いる．
+発散は零，速度は一様有界で，共変微分の長さは
+$|\nabla^2 v_i|$ と等しい．
+従って各時刻の分布は体積確率測度であり，
+補題\ref{lem:regular-heat-paths}の
+\eqref{eq:path-pair}からの証明を同じ $H=|\nabla^2 v_i|$ で使える．
+実際，二点の距離の時間微分に必要なのは，最短線に沿う
+ベクトル場の共変微分の長さの積分による上界である．
+極限の曲線はほとんど確実に全ての時刻で Euclid 正則点を通る．
+
+熱試験 $b$ の曲線上の微分には
+$\langle J_i\nabla v_i,\nabla b_i\rangle$ が現れ，
+これは \cite[第17.2，20.2節]{XLi} の強収束により
+$B(T,\nabla b)=db(Y_v)$ に収束する．
+従って \eqref{eq:scalar-velocity}と同じ積分形の極限と
+有界圧縮による近似で，$b\in W^{1,2}$ に対してもこの微分則が成立する．
+容量零の集合を避けることと \cite[系13.5]{XLi} により，
+命題\ref{prop:scalar-path-rule}のようにほとんど全ての曲線を
+有限個の枠の区間で覆える．その上で $U$ の絶対連続な代表に
+微分則を使って積分する．各時刻の分布が $m$ であるから
+時間区間の長さと \eqref{eq:rotated-path-rule}の左辺の積が零になる．
+\end{proof}
+
+$U$ が初めから全体で Sobolev ならば $S_B$ の閉性を使えばよい．
+ここでの目的は，枠の外への延長で全勾配の一乗や二乗の評価を要さず，
+一方向だけに可積分性を課すことである．

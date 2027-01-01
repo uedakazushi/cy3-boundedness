@@ -2675,4 +2675,41 @@ def alternating_divergence():
 
 alternating_divergence()
 
+def tilted_squares():
+    x,y,a,q,p,r,P,Q,h,k = symbols("x y a q p r P Q h k")
+    L = a+q
+    R = 1+x*x+y*y
+    A, B, C, U = x*x/R, y*y/R, 1/R, y*y/(1+y*y)
+    S, V, W = L+k, P+k, -P+k-2*k/(1+y*y)
+    mixed = r+2*k*y/(1+y*y)
+    assert simplify(V+W-y*(mixed-r)) == 0
+    dx = x*(L-P)-2*y*Q-2*p
+    dy = y*(L+P)-2*r
+    ex = x*(h+Q)-2*y*P+2*r
+    ey = y*(h-Q)-2*p
+    assert simplify(dx-(x*(S-V)-2*y*Q-2*p)) == 0
+    assert simplify(dy-(y*(S-W)-mixed-r)) == 0
+    assert simplify(ex-(x*(h+Q)+y*(W-V)+mixed+r)) == 0
+    norm_entry = S-V-W+2*x*p+2*y*mixed+x*x*V+2*x*y*Q+y*y*W
+    assert simplify((x*dx+y*dy)/R-S+norm_entry/R) == 0
+    E = x*x/R**2+A*A/(2+y*y)
+    assert simplify(x*x/R**2+A*A/(1+y*y)-A*(1-U)) == 0
+    assert simplify(E-A*(1-U)/2-
+                    (x*x/(2*R**2)+A*A*y*y/(2*(1+y*y)*(2+y*y)))) == 0
+    assert simplify(A+B-A*(1-U)-U) == 0
+    # Linear functions at the rank-one projector, using the ambient extensions.
+    x1 = x*(x*y/R)+y*(B-A)+y/R
+    y1 = -y*(x*y/R)
+    assert simplify(x1-y*(1-A)) == 0
+    ell1 = (x*x1+y*y1)/R
+    assert simplify(ell1-x*y/R**2) == 0
+    M0 = y*(y*(C+A)-y/R)/(1+y*y)
+    assert simplify(M0-A*U) == 0
+    psi = x*y/R
+    corr = psi.diff(x)*x1+psi.diff(y)*y1+psi*ell1
+    assert simplify(corr-B*(1-2*A)+A*B*C) == 0
+    assert simplify(4*M0+corr-U-A*(3*(U-B)+(1-C)*B)) == 0
+
+tilted_squares()
+
 print("Auxiliary equalities and finite checks passed.")

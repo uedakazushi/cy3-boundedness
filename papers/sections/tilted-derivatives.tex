@@ -1,0 +1,86 @@
+% !TeX root = ../limit-duality.tex
+\section{二つの方向での座標の微分}\label{sec:tilted-derivatives}
+
+前二節の記号で $S=\mathcal S(v)$，$S_{ab}=S(a,b)$ とする．
+次の量は全て $S$ の線型関数である．
+\[
+  t=\tr_{\mathcal V}S,\qquad
+  e=-\langle Ja,\beta\rangle,\qquad
+  p_1=\langle p,\beta\rangle,\quad p_2=\langle Jp,\beta\rangle,\qquad
+  B_0=S_{DD'} .
+\]
+実際，\cite[系18.5の証明]{XLi} の $B_\nu,B_D,B_{D'}$ の式により
+\begin{equation}\label{eq:tilted-linear}
+               e=-S_{\nu\xi},\qquad
+               p_1=-S_{D'\xi}=S_{\nu D},\qquad p_2=S_{D\xi}.
+\end{equation}
+$S$ の全空間の線型関数としては $p_1=-S_{D'\xi}$ を使う．
+変数の対に施す演算 $d_0,d_1$ は，それぞれ $T$ と $Y_v$ に
+沿う枠上の微分を意味する．
+
+\begin{lemma}\label{lem:tilted-derivatives}
+ほとんど至る所で
+\begin{align}
+    d_0\log w &= t,& d_1\log w &=e,                              \notag\\
+    d_0x&=x(t-S_{DD})-2y B_0-2p_1,
+             &d_0 y&=y(S_{\nu\nu}+S_{DD})-S_{\nu D'}-p_2,
+                                                                  \label{eq:tilted-d0}\\
+    d_1 x&=x(e+B_0)+y(S_{D'D'}-S_{DD})+S_{\nu D'}+p_2,
+             &d_1 y&=y(e-B_0)-2p_1 .                            \label{eq:tilted-d1}
+\end{align}
+また
+\begin{equation}\label{eq:tilted-constraint}
+                   S_{DD}+S_{D'D'}=y(S_{\nu D'}-p_2) .
+\end{equation}
+\end{lemma}
+\begin{proof}
+第\ref{sec:complex-character}節の $P$ を用い $P_1=P\cdot\beta$ と書く．
+\eqref{eq:tilted-bracket}と同節の $H(\xi)$ の式から
+\begin{align*}
+ S_{DD}&=P_1+k\sigma,\qquad B_0=JP\cdot\beta,\\
+ S_{D'D'}&=-P_1+k\sigma-\frac{2k\sigma}{1+y^2},\qquad
+ S_{\nu D'}=p_2+\frac{2k\sigma y}{1+y^2}.
+\end{align*}
+これで \eqref{eq:tilted-constraint}と
+\[
+        2k\sigma y=y(S_{DD}+S_{D'D'})+S_{\nu D'}-p_2
+\]
+を得る．これらの式で $y$ による除算はない．
+
+$\mu$ の運搬式から
+$\langle\nabla_T^\perp D,D'\rangle=-B_0$ である．
+\eqref{eq:angular-transport}の $\mathcal W$ 成分を使うと，
+$w\lambda_{\mathcal W}$ の $\mathcal W$ 内での共変微分は
+\[
+     ((t-k\sigma)I-K(\beta))(xD+yD')-2P_0(\beta)
+\]
+となる．$D,D'$ の回転を入れ，$L=t-k\sigma$ とおけば
+\[
+     d_0 x=x(L-P_1)-2yB_0-2p_1,\qquad
+     d_0 y=y(L+P_1)-2p_2 .
+\]
+ここで $P_1=S_{DD}-k\sigma$ と $2k\sigma y$ の式を使えば
+\eqref{eq:tilted-d0}となる．
+$Y_v=J\beta$ に替えると
+$(L,P_1,B_0,p_1,p_2)$ は $(e,-B_0,P_1,-p_2,p_1)$ となる．
+再び $2k\sigma y$ を消去すれば \eqref{eq:tilted-d1}を得る．
+$\log w$ の式は $h$ との内積である．
+
+これらの微分は符号を運んだ区間上で計算したものである．
+以下で使う量は同時の符号反転に不変で，切断した関数値は有界であり，
+各勾配に沿う微分は $C|S|$ で抑えられる．
+そのような量は三つ組の逆 Gram 行列の上界と
+\cite[補題20.9]{XLi} により，各枠で有界 Sobolev 関数に一致する．
+従って二つの微分則を連鎖律に使える．
+\end{proof}
+
+$|\lambda|=\sqrt R/w$ の対数の第一の微分には
+\begin{equation}\label{eq:tilted-P}
+     d_0\log|\lambda|=-P_\lambda:S,\qquad
+                 P_\lambda=\frac{\lambda\otimes\lambda}{|\lambda|^2}
+\end{equation}
+を使う．第二の微分は
+$d_1\log|\lambda|=(x\,d_1x+y\,d_1y)/R-e$ とする．
+前者を $d_0x,d_0y$ から計算した線型関数と
+\eqref{eq:tilted-P}の右辺は，\eqref{eq:tilted-linear}と
+\eqref{eq:tilted-constraint}を満たす行列の上で一致する．

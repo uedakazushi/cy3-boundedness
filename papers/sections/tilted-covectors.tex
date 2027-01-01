@@ -1,0 +1,88 @@
+% !TeX root = ../limit-duality.tex
+\section{二つの円周から作る垂直な複素直線の実指標}\label{sec:tilted-covectors}
+
+ここから定理\ref{thm:three-degree-threshold}の第二の場合を考える．
+特に $s_i=o(t_i)$，$v_i\le C t_i s_i=o(s_i)$ である．
+最初のトーラスは円周で，$j$ は非零である．
+水平三平面の向きをとったとき，最初の指標を定数倍し
+\begin{equation}\label{eq:tilted-unit}
+                         w\langle\lambda,\nu\rangle=1
+\end{equation}
+としておく．$\lambda$ は実指標であり，水平の向きを逆にすれば
+$\nu$ とともに符号を変える．この節以後，$|\lambda|$ の評価には
+この規格化を使う．最初の円周の整指標の長さとの比は定数である．
+
+\begin{lemma}\label{lem:tilted-covectors}
+命題\ref{prop:second-vertical-character}の外部入力を使う．
+$\mathcal W$ の非零の実ベクトル $\mu$ が符号を除いて可測に定まり，
+ほとんど全ての最短線上で符号を運ぶと
+\begin{equation}\label{eq:tilted-covectors}
+       \nabla_X^\perp\mu=-H(X)\mu,\qquad
+       \mathfrak B\mu=\mathfrak B\lambda=0 .
+\end{equation}
+また $|\mu|$ は弱 $2\sqrt2$ 乗可積分である．
+\end{lemma}
+\begin{proof}
+\proofstep{第一の指標による修正}
+$U_0=\mathcal V\ominus\R\lambda$ とし，
+第五の長さの単位で第二の円周の原始指標を
+$\lambda'=b_2/L_2\in U_0$ とする．
+命題\ref{prop:second-vertical-character}の証明の
+「指標を運ぶ平面」と「直交射影した微分」は，
+最初の指標が $\mathcal W$ に入ることを使わず成立する．
+実際，二つの円周の長さの分離をここでは初めから与え，
+$U_0$ が $\nabla^\perp-H$ で保たれることには
+$\lambda$ に対する \eqref{eq:angular-transport}だけを使う．
+従って垂直な括弧の像は両指標に直交し，
+ある一次形式 $\gamma$ により
+\[
+               \nabla_X^\perp\lambda'+H(X)\lambda'
+                              =\gamma(X)\lambda .
+\]
+この段階で $\gamma$ が零とは限らない．
+
+$b=w\langle\lambda',\nu\rangle$ とする．
+同じ証明で用いた $X=E+\sigma\xi$ に対する恒等式
+\[
+      H(X)\nu-\nabla_X^\perp\nu
+                      =\langle h,X\rangle\nu-\sigma\mathfrak B\nu
+\]
+と \eqref{eq:tilted-unit}より $db(X)=\gamma(X)$ である．
+従って
+\[
+                              \mu=\lambda'-b\lambda
+\]
+は $\mathcal W$ に属し，\eqref{eq:tilted-covectors}を満たす．
+$U_0$ への射影は $\lambda'$ であるから零にならない．
+第二の円周の基底を逆にすると $\mu$ は符号を変える．
+第一の円周の整数倍だけでこの補正ができるとは主張していない．
+
+\proofstep{長さ}
+第一の方向を $\mu$，第二の方向を
+$\widetilde\lambda=\lambda-
+\langle\lambda,\mu\rangle\mu/|\mu|^2$ として
+\eqref{eq:two-orthogonal-characters}の計算を使う．
+実際，直交する二つの長さの対数微分はそれぞれ
+$-H(X)$ のその方向での対角値であり，
+$w|\widetilde\lambda|\ge1$ である．
+この対数微分を枠上で使うには長さの対数の有界な滑らかな切断を使えばよい．
+各勾配の方向の微分は $C|\mathcal S(v)|$ 以下なので
+\cite[補題20.9]{XLi} から枠上の Sobolev 性が従う．
+従って定理\ref{thm:weighted-angular-endpoints}の証明を
+$y_1=|\mu|$，$y_2=|\widetilde\lambda|$ に適用できる．
+これで長さの主張を得る．
+\end{proof}
+
+$D=\mu/|\mu|,\ D'=JD$ とし，実数 $x,y$ を
+\begin{equation}\label{eq:tilted-coordinates}
+        w\lambda=\nu+xD+yD',\qquad R=1+x^2+y^2=w^2|\lambda|^2
+\end{equation}
+で定める．ここで $D$ は垂直な単位方向であり，列の直径には
+添字を付けて $D_i$ と書く．
+二つの基底の選び方を替えても $(x,y)$ が同時に符号を変えるだけである．
+従って $xy$，$x^2$，$y^2$ は大域的に定まる．
+とくに
+\begin{equation}\label{eq:tilted-bracket}
+  \mathfrak B=\frac{2k}{1+y^2}(y\nu-D')\otimes(y\nu-D')
+\end{equation}
+である．これは対称性と \eqref{eq:tilted-covectors}による．
