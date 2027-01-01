@@ -1,0 +1,39 @@
+% !TeX root = ../split-peaks.tex
+\section{全ての中心における小さい冪による上界}
+\label{sec:uniform-bounds-by-small-powers}
+
+\begin{proof}[定理\ref{thm:bounds-for-the-area-weight}の一様上界の証明]
+固定した $p>6$ と $D=1$ に対し，
+\eqref{eq:bounds-for-the-area-weight}を
+$B_{R_i(x)}(x)\subset B_1(o_i)$ に制限すると
+\[
+                 c\,R_i(x)^6 W_i(x)^p
+                             \le\mu_i(B_{R_i(x)}(x)) W_i(x)^p
+                                      \le C_p
+\]
+となる．第一の不等式は六次元の体積比較による．
+$R_i(x)\ge\rho_i/W_i(x)$ を用いると
+\[
+                        W_i(x)^{p-6}\le (C_p/c)\rho_i^{-6}.
+\]
+$6/(p-6)<\epsilon$ とし，$\rho_i\to0$ を使えばよい．
+\end{proof}
+
+\begin{corollary}\label{cor:uniform-bounds-by-small-powers}
+$\rho_i$ の冪で書いた次の関係は $x\in G_i$ で一様に成り立つ．
+\begin{equation}\label{eq:uniform-bounds-by-small-powers}
+        R_i(x)=\rho_i^{1+o(1)},\qquad
+         U_i(x)/A_i=\rho_i^{o(1)},\qquad
+            q_i(x)=(\zeta_i/\rho_i)\rho_i^{o(1)}.
+\end{equation}
+従って，ある固定した $\alpha>0$ で
+$\zeta_i/\rho_i\le\rho_i^\alpha$ なら
+$\sup_{G_i}q_i\to0$ である．
+逆に，ある固定した $c>0$ で $q_i(x_i)\ge c$ となる中心が
+各 $i$ であれば，$\zeta_i=\rho_i^{1+o(1)}$ となる．
+\end{corollary}
+\begin{proof}
+最初の二式には \eqref{eq:area-weight-small-powers}と
+$U_i(x)/A_i\ge c_0>0$ を用いる．
+最後は $A_i\asymp \rho_i\zeta_i$ と $q_i=U_i/R_i^2$ による．
+\end{proof}

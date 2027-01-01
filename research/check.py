@@ -3253,4 +3253,18 @@ def check_character_correction():
 
 check_character_correction()
 
+# The exponents in the heat estimates on the variable-radius sets.
+def check_torus_weight_exponents():
+    from sympy import Rational, symbols, simplify
+    r,u,q,p,a,w = symbols("r u q p a w", positive=True)
+    assert Rational(9,2)-4 == Rational(1,2)
+    assert simplify((u/r)**Rational(9,2)*r**4/u**4-(u/r)**Rational(1,2)) == 0
+    assert simplify((u/w)**6*w**p-u**6*w**(p-6)) == 0
+    assert simplify((u*q)*a/(u*r)**2-q/u*(a/r**2)) == 0
+    for j in range(1,100):
+        assert Rational(6,6*j+1) < Rational(1,j)
+
+
+check_torus_weight_exponents()
+
 print("Auxiliary equalities and finite checks passed.")

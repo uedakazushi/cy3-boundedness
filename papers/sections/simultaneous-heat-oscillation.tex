@@ -1,0 +1,48 @@
+% !TeX root = ../split-peaks.tex
+\section{全ての熱時間の対角値}
+\label{sec:simultaneous-heat-oscillation}
+
+$X$ を閉 Ricci 平坦六次元多様体，$\mu$ を体積の正の定数倍とし，
+$p_t^\mu$ をこの測度に対する熱核とする．
+空でない可算集合 $I\subset(0,\infty)$ と正数 $a_b$，$b\in I$ を用い，
+\[
+            Z(y)=\sup_{b\in I}
+                      |\log(a_b p_{b^2}^\mu(y,y))|
+\]
+とおく．この節ではこれが有限であるとする．
+連続なパラメータを用いるときは稠密な部分集合で上限をとる．
+距離と測度の単位を替えても，熱時間と定数を替えて同じ関数を扱える．
+
+\begin{lemma}\label{lem:simultaneous-heat-oscillation}
+任意の球 $B$ において絶対定数 $c,C>0$ で
+\[
+                       \av_B\exp(c|Z-Z_B|)\,d\mu\le C
+\]
+である．添字 $B$ は平均を表す．
+また $V$ を滑らかなベクトル場，$f=\operatorname{div}V$ とすれば
+\begin{align}
+      p_{b^2}^\mu(y,y)&\asymp 1/\mu(B_b(y)),\qquad
+         |d\log p_{b^2}^\mu(y,y)|\le C/b,                  \label{eq:heat-diagonal-all}\\
+ |V\log p_{b^2}^\mu(y,y)|&\le |f(y)|+
+             C\mathcal M|\nabla V|(y)+C b\|df\|_\infty .
+                                                    \label{eq:heat-diagonal-frame}
+\end{align}
+ここで $\mathcal M$ は中心付きの極大作用素である．
+\end{lemma}
+\begin{proof}
+第一の行は熱核とその勾配の Gaussian 評価であり，
+第二の行は \cite[(20.6)，その直後]{XLi}による．
+ここでの微分は対角関数の微分である．
+二つの熱時間のうち短い方で Gaussian 核に対する平均をとって
+極大作用素で評価し，長い方の体積因子は対角で割って吸収する．
+発散 $f$ の項では短い方の勾配による時間の特異性が
+積分可能であり，上界 $C b\|df\|_\infty$ を得る．
+この議論は距離の単位と体積の定数倍によらない．
+また
+\[
+  |Z(y)-Z(z)|\le C+
+       \sup_{b>0}|\log\mu(B_b(y))-\log\mu(B_b(z))|
+\]
+だから，\cite[命題9.3]{XLi}を $B$ 上の二点に用い，
+Jensen の不等式を使えば平均振動の指数積分を得る．
+\end{proof}

@@ -1,0 +1,62 @@
+% !TeX root = ../split-peaks.tex
+\section{半径に下限を置いた平均の指数積分}
+\label{sec:exponential-moments-at-stopping-balls}
+
+\begin{proposition}\label{prop:exponential-moments-at-stopping-balls}
+任意の固定した $D\ge1$ と $\gamma>0$ に対し，関数
+\[
+       Z^*_{i,D}(y)=
+         \sup_{\substack{x\in G_i,\ R_i(x)\le h\le1\\d_i(x,y)<D h}}
+                                z_i(x,h)
+\]
+は，空集合で零として，
+\[
+             \int_{B_1(o_i)}\exp(\gamma Z^*_{i,D})\,d\mu_i
+                                      \le C_{\gamma,D}
+\]
+を満たす．
+\end{proposition}
+\begin{proof}
+$\lambda>0$ に対し
+\[
+        H_\lambda=\bigcup_{\substack{x\in G_i,\ R_i(x)\le h\le1\\
+                               z_i(x,h)\ge\lambda}} B_{D h}(x)
+\]
+を考える．上限で定めた関数の上側の狭義不等式の集合も開である．
+補題\ref{lem:heat-normalization-at-the-outer-center}と倍加性により，
+ある固定した $\lambda_0$ で $z_i(x,1)<\lambda_0$ が全ての中心で成り立つ．
+
+$\lambda\ge\lambda_0$ とする．該当する各中心 $x$ で
+$z_i(x,h)\ge\lambda$ を満たす最大の半径 $r_x$ をとる．
+平均は正の半径で連続なので，$z_i(x,r_x)=\lambda$ である．
+$B_{D r_x}(x)$ から互いに素な部分族 $B_{D r_j}(x_j)$ を選び，
+すべての球が，その半径の半分以上の選択球と交わるようにする．
+これは半径を二倍ずつに分けて大きい方から極大部分族をとればよい．
+
+$y\in H_{\lambda+1}$ とし，対応する $x,h$ をとる．
+$h\le r_x$ だから，ある $j$ で
+$y\in B_{5D r_j}(x_j)$，$h\le2r_j$ である．
+$B_h(x)$ での $|Z_i-\lambda|$ の平均は一以上である．
+したがって
+\[
+          \mathcal M\big(1_{B_{10D r_j}(x_j)}|Z_i-\lambda|\big)(y)
+                                                              \ge c_D .
+\]
+実際，$B_{(D+1)h}(y)$ を用いて倍加性を使えばよい．
+\eqref{eq:small-oscillation-to-the-torus-radius}と倍加性から
+\[
+  \int_{B_{10D r_j}(x_j)} |Z_i-\lambda|\,d\mu_i
+          \le C_D\epsilon_i(10D)\,\mu_i(B_{D r_j}(x_j)).
+\]
+ここで大球の平均と $\lambda$ の差は，大球の平均振動を
+$B_{r_j}(x_j)$ に制限して抑えた．
+よって極大作用素の弱 $(1,1)$ 評価を各 $j$ に用い，
+互いに素な選択球が $H_\lambda$ に含まれることから
+\[
+                 \mu_i(H_{\lambda+1})
+                     \le C_D'\epsilon_i(10D)\mu_i(H_\lambda).
+\]
+最初の集合は $B_{D+1}(o_i)$ に含まれるので質量が一様有界である．
+十分先で $C_D'\epsilon_i(10D)e^\gamma<1/2$ とすれば，
+整数刻みの和で結論を得る．
+\end{proof}

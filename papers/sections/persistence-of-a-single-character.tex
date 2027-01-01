@@ -1,0 +1,45 @@
+% !TeX root = ../split-peaks.tex
+\section{最後の長さが冪だけ短いときの一つの指標}
+\label{sec:persistence-of-a-single-character}
+
+\begin{theorem}\label{thm:persistence-of-a-single-character}
+定理\ref{thm:bounds-for-the-area-weight}の仮定の下で，
+ある $\alpha>0$ で
+\begin{equation}\label{eq:persistence-of-a-single-character}
+                       l_i/s_i\le(s_i/b_i)^\alpha
+\end{equation}
+とする．
+第\ref{sec:transport-on-a-harmonic-level}節のどの $p_i$ についても，
+等位面の近傍 $\mathcal O_i$ 上に滑らかな円周値関数 $\Theta$ をとり，
+各 $x\in F_i\cap B_{r_*}(p_i)$ で長さ $R_i(x)$ 以下の閉路に
+一の周期をもち，かつ
+\[
+                   \rho_i |d\Theta(y)|\le C\mathcal B_i(y)
+                              \quad(y\in\mathcal O_i)
+\]
+とできる．$\mathcal B_i$ は全ての中心と等位面に共通で，
+任意の有限の正の $p$ について
+$\int_{B_1(o_i)}\mathcal B_i^p\,d\mu_i\le C_p$ を満たす．
+また任意の $\epsilon>0$ で，十分先で
+\[
+                    \sup_{\mathcal O_i}\rho_i |d\Theta|
+                                             \le\rho_i^{-\epsilon}
+\]
+である．
+\end{theorem}
+\begin{proof}
+系\ref{cor:uniform-bounds-by-small-powers}から全ての中心で
+第一の選択が可能である．定理\ref{thm:norms-of-the-transported-characters}と
+系\ref{cor:the-derivative-envelope}で $Q_x$ は符号であり，
+閉路の向きを替えれば周期は一となる．
+一様上界には
+$\rho_i/(p_x R_i(x))\le W_i(x)^2$ と
+\eqref{eq:area-weight-small-powers}を使う．
+\end{proof}
+
+この主張は，一つの等位面に沿う一次類については
+微分に掛ける長さを第五の長さに替えられることを示す．
+直径一の単位に戻せば $\rho_i |d\Theta|_{\hat g_i}=
+s_i |d\Theta|_{g_i}$ である．
+横の二つの調和座標は固定してあり，この段階では
+第一の円周を一周する領域での貼り合わせは行っていない．

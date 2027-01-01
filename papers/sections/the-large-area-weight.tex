@@ -1,0 +1,39 @@
+% !TeX root = ../split-peaks.tex
+\section{面積が大きい場合と半径が小さい場合}
+\label{sec:the-large-area-weight}
+
+以下 $x\in G_i$ とし，$R=R_i(x)$，
+$z=z_i(x,R)$ と略記する．十分先で $R<1$ である．
+\eqref{eq:heat-diagonal-all}により全ての $0<h\le1$ について
+\begin{equation}\label{eq:heat-volume-comparison}
+          \left|\log\frac{\mu_i(B_h(y))}{P_i(h)}\right|
+                                         \le Z_i(y)+C .
+\end{equation}
+一方，命題\ref{prop:stationary-ball-volumes}と
+\eqref{eq:concentration-and-outer-class}によって
+\begin{equation}\label{eq:heat-volume-at-the-torus}
+       \mu_i(B_R(y))\asymp
+                R^4\frac{U_i(x)}{A_i}\qquad(y\in B_R(x)).
+\end{equation}
+ここでは倍加性により球の中心を替えた．
+従って \eqref{eq:heat-volume-comparison}を $h=R$ として平均し，
+\begin{equation}\label{eq:the-large-area-weight}
+   \frac{U_i(x)}{A_i}\max(1,\rho_i/R)\max(1,\zeta_i/R)
+                                               \le C\exp z
+\end{equation}
+となる．
+特に $U_i(x)/A_i\ge c>0$ であることから，
+$U_i(x)/A_i$ と $\rho_i/R$ は共に $C\exp z$ 以下である．
+また，定理\ref{thm:norms-of-the-transported-characters}の
+$D_x$ 上の微分について
+\[
+                 \rho_i |Q_x^{-1}d\Theta|
+                    \le C\,\frac{\rho_i U_i(x)}{R A_i}\le C'\exp z
+\]
+である．これには $R/\rho_i$ の上界は要らない．
+
+$R\ge\rho_i$ のときに
+\eqref{eq:heat-volume-at-the-torus}で使った半径だけでは，
+$R/\rho_i$ の大きさを検出できない．
+次に，同じ $B_R(x)$ の中の多くの点で，
+さらに小さい半径 $\rho_i$ の球を調べる．

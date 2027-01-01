@@ -1,0 +1,55 @@
+% !TeX root = ../split-peaks.tex
+\section{第五の長さとの両向きの比較}
+\label{sec:comparison-with-the-fifth-length}
+
+\begin{proposition}\label{prop:comparison-with-the-fifth-length}
+第\ref{sec:the-large-area-weight}節の略記で
+\begin{equation}\label{eq:comparison-with-the-fifth-length}
+                        W_i(x)\le C\exp(C z)
+\end{equation}
+である．
+\end{proposition}
+\begin{proof}
+$R\ge\rho_i$ のときの $R/\rho_i$ の上界だけが残っている．
+補題\ref{lem:five-gradients-at-the-torus-radius}の
+相対質量 $c$ 以上の部分で $Z_i(y)\le 2z/c$ となる点を選ぶ．
+$z=0$ のときも可能である．$P_i(\rho_i)=\rho_i^4$ だから，
+\eqref{eq:heat-volume-comparison}と
+\eqref{eq:heat-volume-at-the-torus}により，
+\[
+       c'\rho_i^4\exp(-2z/c)
+       \le\mu_i(B_{\rho_i}(y))
+       \le C(\rho_i/R)^{9/2} R^4\,\frac{U_i(x)}{A_i} .
+\]
+従って $(R/\rho_i)^{1/2}\le C'\exp(2z/c)\,U_i(x)/A_i$ である．
+\eqref{eq:the-large-area-weight}と合わせればよい．
+\end{proof}
+
+\begin{proof}[定理\ref{thm:bounds-for-the-area-weight}の積分評価の証明]
+$D$ を必要なら一に増やす．
+$y\in B_{D R_i(x)}(x)$ ならば $z\le Z_{i,D}^*(y)$ である．
+\eqref{eq:comparison-with-the-fifth-length}を用いて $x$ について上限をとり，
+命題\ref{prop:exponential-moments-at-stopping-balls}を
+$\gamma=C p$ で使えばよい．被積分関数は
+狭義の上側の集合が開であるから可測である．
+\end{proof}
+
+\begin{corollary}\label{cor:the-derivative-envelope}
+任意の固定した $p>0$ について，
+定理\ref{thm:norms-of-the-transported-characters}での
+局所基底での微分の上界を，$\rho_i$ 倍した後に
+$L^p(\mu_i)$ ノルムが有界な一つの関数で全ての等位面に対し抑えられる．
+すなわち，各々の許される等位面で得た写像に対し
+\[
+       \rho_i |Q_x^{-1}d\Theta(y)|\le C\,\mathcal B_i(y)
+                       \qquad(y\in D_x),\qquad
+            \int_{B_1(o_i)}\mathcal B_i^p\,d\mu_i\le C_p .
+\]
+\end{corollary}
+\begin{proof}
+$\mathcal B_i=\exp Z_{i,2}^*$ とし，
+第\ref{sec:the-large-area-weight}節の微分の上界と
+命題\ref{prop:exponential-moments-at-stopping-balls}を使う．
+全ての局所近似の誤差は $G_i$ において一様であり，
+この上界に各等位面での選択の可測性は必要ない．
+\end{proof}

@@ -1,0 +1,40 @@
+% !TeX root = ../split-peaks.tex
+\section{各中心の変化の半径までの平均振動}
+\label{sec:small-oscillation-to-the-torus-radius}
+
+$x\in G_i$，$0<h\le1$ に対し
+\[
+                        z_i(x,h)=\av_{B_h(x)} Z_i\,d\mu_i
+\]
+とする．
+
+\begin{corollary}\label{cor:small-oscillation-to-the-torus-radius}
+任意に固定した $D\ge1$ について
+\begin{equation}\label{eq:small-oscillation-to-the-torus-radius}
+    \epsilon_i(D)=
+     \sup_{\substack{x\in G_i\\R_i(x)\le h\le D}}
+      \av_{B_h(x)}|Z_i-z_i(x,h)|\,d\mu_i\longrightarrow0 .
+\end{equation}
+ここで $h>1$ にも同じ平均の記号を用いた．
+\end{corollary}
+\begin{proof}
+中心と半径を任意に選び，その半径を単位として極限をとる．
+$h$ が正の定数に近づけば，
+\cite[命題96.1]{Tensor}の $t_i$ の単位での収束から
+$\R^3$ と円周の積で測度は Haar 測度の定数倍である．
+測度の記述は，同稿補題95.1が用いる
+\cite[補題20.4]{XLi}の標本上の収束を，
+命題\ref{prop:concentration-and-outer-class}の選択で
+距離とともに課してよい．
+あるいはその三つの実座標を調和に近似し
+\cite[補題14.5]{XLi}を使えばよい．
+$h\to0$ で $h/R_i(x)\to\infty$ ならば
+定理\ref{thm:flatness-between-the-two-radii}で四次元 Euclid 空間である．
+比が有限の正の極限をもてば定理\ref{thm:a-lipschitz-torus-radius}でよい．
+従って全ての場合に命題\ref{prop:small-oscillation-near-products}を使える．
+\end{proof}
+
+ここでは $G_i$ の中心だけについて空間の近似を知っている．
+また $R_i(x)$ より十分小さい球では，
+\eqref{eq:small-oscillation-to-the-torus-radius}を仮定できない．
+この二つの制限の下で用いる平均の評価を次に示す．

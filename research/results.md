@@ -27,6 +27,10 @@ $d=H^3$、$c=Hc_2(X)$、$D$ は $H/d^{1/3}$ の Ricci 平坦計量の直径と�
 
 ## 二次元極限の密度とテンソルの近似
 
+**第五の長さでの微分評価。** [曲率の拡大極限稿定理111.1](../papers/sections/bounds-for-the-area-weight.tex) は $b=t/B$ を単位とした第五の長さ $\rho=s/b$ と変化の半径 $R$ の比、逆比と $U/A$ を、中心によって異なる半径の球に広げた上で任意の有限次数の積分で抑える。[系120.1](../papers/sections/uniform-bounds-by-small-powers.tex) によりこれらは一様に $\rho^{o(1)}$ である。
+
+[定理121.1](../papers/sections/persistence-of-a-single-character.tex) で $l/s\le\rho^\alpha$ がある $\alpha>0$ について成り立てば、各等位面の近くの一つの整一次類の代表の微分は第五の長さを掛けた後に一つの共通の関数で抑えられ、その任意の有限次数の積分が有界である。$l/b=\rho^{1+o(1)}$ の場合の基底の選び方、第一の円周と経路の積での貼り合わせと積分が残る。
+
 **等位面の整一次類の微分。** [曲率の拡大極限稿定理101.1](../papers/sections/norms-of-the-transported-characters.tex) は定理91.1の二つの場合ともに、局所の整数基底で書いた角座標の微分に $A_i R_i/U_i$ を掛けたものを一様に抑え、二乗平均には正の下界を与える。$A_i$ は共通の二次類の Kähler 面積である。$A_i/U_i$ の正の下界は要らない。
 
 [補題105.1](../papers/sections/the-triangle-for-averaging.tex) の三角形での相殺により、[命題106.1](../papers/sections/flat-constants-for-the-local-characters.tex) は角座標の補正に必要な定数を与える。[補題107.1](../papers/sections/horizontal-correction-of-the-character.tex) で実四座標の一次式を引き、[系110.1](../papers/sections/complex-rotation-of-a-local-period.tex) は複素体積形式との局所的な対の実部と虚部の直交性と長さを求める。大域的な整数基底の大きさ、等位面上で二つの範囲が混在する場合、閉じたサイクル上の二つの周期の構成が残る。

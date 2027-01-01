@@ -1,0 +1,65 @@
+% !TeX root = ../split-peaks.tex
+\section{変化の半径での五つの勾配}
+\label{sec:five-gradients-at-the-torus-radius}
+
+\begin{lemma}\label{lem:five-gradients-at-the-torus-radius}
+ある $c>0$，$C<\infty$ に対し，任意の $x\in G_i$ で，
+$B_R(x)$ の中の相対質量 $c$ 以上の点 $y$ について
+\begin{equation}\label{eq:five-gradients-at-the-torus-radius}
+                  \mu_i(B_h(y))\le C(h/R)^{9/2}\mu_i(B_R(x))
+                                \qquad(0<h\le R)
+\end{equation}
+となる．
+\end{lemma}
+\begin{proof}
+任意に選んだ中心の列で，部分列をとれば上記の定数があることを示す．
+これで一様性も従う．実際，一様な定数がなければ
+$c=1/j$，$C=j$ に対する反例の列に用いればよい．
+$R$ を単位とし，定理\ref{thm:a-lipschitz-torus-radius}で
+$\R^4\times T$ への収束をとる．
+この積では十分小さい固定数 $a<1/20$ で，
+基点の半径 $10a$ の球が五または六次元 Euclid 球である．
+五つの正規直交座標に対し，
+\cite[系4.12]{AH}で半径 $8a$ の球上の調和近似 $f$ をとる．
+その Gram 行列は内球上で単位行列に二乗平均で収束する．
+
+\proofstep{勾配の作用素ノルム}
+半径 $5a$ で $|df|_{\mathrm{op}}\le1+o(1)$ となる．
+実際，単位ベクトル $v\in\R^5$ ごとに
+$(|d(v\cdot f)|^2-1)_+$ は Bochner の公式で劣調和であり，
+その平均が零に近づく．劣調和関数の内部平均値不等式と
+有限網を使えばよい \cite[(3.42)--(3.46)，補題1.21の脚注]{CN}．
+ここで平均値不等式は体積下界を要しない．
+例えば，非負の劣調和関数 $g$ に，
+内球で一となり，勾配と Laplacian が有界な切断 $\chi$ を掛ければ，
+\[
+                \Delta(\chi g)\ge
+                       2\operatorname{div}(g\nabla\chi)-g\Delta\chi .
+\]
+熱流を作用させて時間零から $a^2$ まで積分し，
+切断の微分の台から正の距離がある点で熱核と勾配の
+Gaussian 上界を使うと，$g$ の内側での上界が
+外側の球での平均の定数倍以下となる．
+
+\proofstep{球の境界での発散}
+$\big|\sum_{\alpha=1}^5|df^\alpha|^2-5\big|$ を半径 $4a$ の球に
+制限して極大作用素を用いる．
+平均が零に近づくので，半径 $a$ の球のうち相対質量が一に近づく点 $y$ で，
+$0<h\le a$ の全てについて
+\[
+                   \av_{B_h(y)}\sum_\alpha |df^\alpha|^2\,d\mu_i\ge 4.9
+\]
+となる．
+$V(h)=\mu_i(B_h(y))$ とし，$u=|f-f(y)|^2/2$ とおく．
+$\Delta u=\sum_\alpha|df^\alpha|^2$ であり，
+$B_h(y)$ 上で $|du|\le(1+o(1))h$ である．
+距離による切断で積分し，ほとんど全ての $h$ に対し
+\[
+                         4.9 V(h)\le(1+o(1)) h V'(h)
+\]
+となる．$V$ は局所絶対連続であるから，
+十分先で $V(h)\le(h/a)^{9/2}V(a)$ を得る．
+$a\le h\le1$ では定数を増やせばよい．
+半径 $a$ の球は倍加性で単位球の一定割合を占める．
+元の単位に戻せば結論となる．
+\end{proof}

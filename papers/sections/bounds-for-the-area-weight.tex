@@ -1,0 +1,43 @@
+% !TeX root = ../split-peaks.tex
+\section{面積の重みと第五の長さの評価}
+\label{sec:bounds-for-the-area-weight}
+
+定理\ref{thm:norms-of-the-transported-characters}の重みには，
+距離から得る $R_i$ と三つの球の体積から得る $U_i$ の両方が現れた．
+ここではこれらを，三次元への崩壊の長さと比較する．
+第\ref{sec:flatness-between-the-two-radii}節の $G_i$ と $\hat g_i$ を用いる．
+以下，体積の単位は明記しない限り $\hat g_i$ による．
+\[
+   \rho_i=s_i/b_i,\qquad \zeta_i=l_i/b_i,\qquad
+          \mu_i=\frac{dV_{\hat g_i}}{\operatorname{vol}_i B_1(o_i)},
+       \qquad A_i\asymp\rho_i\zeta_i .
+\]
+ここで $b_i=t_i/B$，$\zeta_i\le\rho_i\to0$ である．
+$x\in G_i$ で
+\[
+           W_i(x)=\max\left\{\frac{R_i(x)}{\rho_i},
+                     \frac{\rho_i}{R_i(x)},\frac{U_i(x)}{A_i}\right\}.
+\]
+
+\begin{theorem}\label{thm:bounds-for-the-area-weight}
+命題\ref{prop:concentration-and-outer-class}における $K_i$ を，
+既に得た結論を保ちつつ選べば，
+任意の固定した $D>0$ と $p<\infty$，$p>0$ に対して
+\begin{equation}\label{eq:bounds-for-the-area-weight}
+     \int_{B_1(o_i)}
+       \left(\sup_{\substack{x\in G_i\\ d_i(x,y)<D R_i(x)}}
+                          W_i(x)\right)^p\,d\mu_i(y)\le C_{p,D}
+\end{equation}
+が成り立つ．空集合での上限は一とする．
+また任意の $\epsilon>0$ に対して十分先で一様に
+\begin{equation}\label{eq:area-weight-small-powers}
+                W_i(x)\le\rho_i^{-\epsilon} \qquad(x\in G_i)
+\end{equation}
+となる．この評価では $\zeta_i/\rho_i$ の下界を仮定しない．
+\end{theorem}
+
+とくに，$R_i$ が $\rho_i$ より大きい方向でのずれも抑える．
+そのために，$R_i$ を単位とした積の中で小球を五次元以上の
+球として比較する．球の質量の対数の制御には
+Xingying Li \cite[命題9.3，(20.6)]{XLi}を使う．
+原空間で得た平均振動の小ささを，半径が中心ごとに異なる範囲で用いる．

@@ -1,0 +1,80 @@
+% !TeX root = ../split-peaks.tex
+\section{外側の中心での対角値の規格化}
+\label{sec:heat-normalization-at-the-outer-center}
+
+第\ref{sec:bounds-for-the-area-weight}節の記号に戻る．
+$\hat g_i$ での熱核を $\mu_i$ に関してとり，
+\begin{equation}\label{eq:heat-normalization-at-the-outer-center}
+   \begin{split}
+       P_i(h)&=h^4\min(1,h/\rho_i)\min(1,h/\zeta_i),\\
+       Z_i(y)&=\sup_{0<h\le1}
+                          |\log(P_i(h)p^{\mu_i}_{h^2}(y,y))|
+   \end{split}
+\end{equation}
+とする．$i$ ごとには，$h\downarrow0$ で $P_i(h)$ は
+$h^6$ の定数倍となるので $Z_i$ は有限である．
+
+\begin{lemma}\label{lem:heat-normalization-at-the-outer-center}
+$K_i$ の選択に，$o_i\in K_i$ における
+\begin{equation}\label{eq:heat-normalization-outer-mean}
+                \av_{B_2(o_i)} Z_i\,d\mu_i\le C
+\end{equation}
+を加えられる．
+\end{lemma}
+\begin{proof}
+\cite[命題96.1]{Tensor}の最短線上の標本を選ぶ段階で確認する．
+$Z_i$ の中心での値は，同稿定理92.1の球の質量の比較と
+\eqref{eq:heat-diagonal-all}により有界である．
+実際，直径一の球での比較式に $b_i h$ を入れ，
+$b_i$ の球の質量で割れば $P_i(h)$ と同程度である．
+
+有界な中心の値と球での平均を結びつけるため，
+\cite[補題20.4の証明，(20.10)]{XLi}及び
+\cite[補題60.1]{Dual}の最短線上の勾配評価を使う．
+その内容を記す．直径一の単位で最短線を有限個の区間に分け，
+各区間に三つの熱試験の勾配を含む六つの場の枠を使える．
+辺上では Gram 行列式が正の閾値以上であり，
+その半分の閾値による切断を使う．
+$Z_i$ を中心の上界より一以上大きいところで上から切り，
+この行列式の切断を掛けたものを $Z'_i$ とする．
+直径一の単位での対角値の式と
+\eqref{eq:heat-normalization-at-the-outer-center}の違いは，
+熱時間の規格化と対数の中の定数だけである．
+
+まず上限は有限個に限る．行列式の切断上では
+\eqref{eq:heat-diagonal-frame}をこれらの場に使うと，
+単位を直径一に戻した勾配の上界は
+\[
+                  C\left(1+\sum_V\mathcal M|\nabla V|\right)
+\]
+である．切断の微分にも同じ上界が使え，
+定数は熱時間とその個数に依存しない．
+上界の二乗は全体で積分が有界である．
+\cite[補題60.1の証明]{Dual}で用いたように，
+この二乗を \cite[(20.10)]{XLi}の変数に含めておけば，
+直径一の単位で辺の各点と全ての $0<r\le1$ において
+\[
+                 r\av_{B_r} |d Z'_i|^2\,dm_i\le C
+\]
+となる．ここで $m_i$ は直径一での体積確率測度である．
+必要な定数と閾値は可算個の選択肢で十分であり，
+標本の正の確率を保って一様に固定できる．
+
+従って Poincaré 不等式と中心を固定した二進半径の和により，
+$\hat g_i$ の $B_2(o_i)$ 上で
+$|Z'_i-Z'_i(o_i)|$ の平均は $O(\sqrt{b_i})$ である．
+有限個の上限から元の上限へは有界収束を使う．
+同じ評価は行列式の切断自身にも使える．
+よってこの球の半分を超える部分で，
+行列式の切断は例えば $1-1/(4C')$ 以上，
+$Z'_i$ は中心の上界に $1/4$ を足した量以下である．
+$C'$ を $Z_i$ の上の切断の閾値で一以上としておくと，
+この部分で $Z_i$ は有界である．
+補題\ref{lem:simultaneous-heat-oscillation}から平均の上界を得る．
+
+\eqref{eq:heat-normalization-outer-mean}は $i$ ごとに
+中心の閉条件として加えられる．実際，$\mu_i$ を作る
+単位球の質量は連続であり，その定数倍による対数の変化は
+全熱時間で一様である．積分する球の境界は測度零である．
+従って元の通過確率の正の下界を保つ選択と両立する．
+\end{proof}
