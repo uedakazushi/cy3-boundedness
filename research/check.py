@@ -1305,4 +1305,45 @@ def top_period45():
     assert expand(w**2*(x*x+y*y+z*z+G.det())-w**2)==0
 top_period45()
 
+# Limit duality, Sections 35–37. Normal form of a real three-plane,
+# the two angular contractions, and the symmetry test in the six-space.
+def real_character46():
+    from sympy import eye, zeros, linear_eq_to_matrix
+    k,s,w = symbols("k46 s46 w46",real=True)
+    l = Matrix(symbols("l46_1:4",real=True))
+    E = eye(6)
+    H = E[:,0].row_join(k*E[:,1]+s*E[:,2]).row_join(E[:,4])
+    V = (s*E[:,1]-k*E[:,2]).row_join(E[:,3]).row_join(E[:,5])
+    J0 = zeros(6)
+    for j in range(0,6,2):
+        J0[j,j+1] = -1
+        J0[j+1,j] = 1
+    M = V.T*J0*H
+    assert M==Matrix.diag(s,s,1) and M.det()==s**2
+    def holom(A):
+        return Matrix([list(A[2*j,:]+I*A[2*j+1,:]) for j in range(3)]).det().expand()
+    assert holom(H)==s
+    for j in range(3):
+        cols = H.copy()
+        cols[:,j] = V*l
+        im = holom(cols).as_real_imag()[1]
+        assert expand(im.subs(k**2,1-s**2)-s*(M.inv()*l)[j])==0
+    G = H.row_join(V*l)
+    kap = G.T*J0.T*G
+    paired = kap[0,1]*kap[2,3]-kap[0,2]*kap[1,3]+kap[0,3]*kap[1,2]
+    assert expand(paired-k*l[2])==0
+    P = Matrix(6,6,symbols("p46_0:36"))
+    for a,b in ((0,1),(R(3,5),R(4,5)),(-R(3,5),R(4,5))):
+        frame = H.row_join(V).subs({s:b,k:a})
+        assert frame.T*frame==eye(6)
+        J = frame.T*J0*frame
+        equations = [S[i,j]-S[j,i] for S in (P,J*P)
+                     for j in range(3,6) for i in range(j)]
+        rows = linear_eq_to_matrix(equations,list(P))[0]
+        full = equations+list(P-P.T)+list(J*P+P*J)+[P.trace()]
+        assert rows.rank()==linear_eq_to_matrix(full,list(P))[0].rank()==24
+    exponent = R(5,4)
+    assert 6*exponent**2 < (2+exponent)**2
+real_character46()
+
 print("Auxiliary equalities and finite checks passed.")

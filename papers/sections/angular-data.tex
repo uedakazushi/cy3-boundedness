@@ -1,0 +1,125 @@
+% !TeX root = ../limit-duality.tex
+\section{第四の長さと角座標のデータ}\label{sec:angular-data}
+
+本節からは本質次元三で $b_3(X_i)$ が有界とする．
+Xingying Li \cite[第9，14.2，18，20節]{XLi} の平坦な拡大極限と
+その変分を使う．この部分で必要な外部入力を区別して述べる．
+\cite{XLi} の (20.1)，すなわち整三次類の第一極小値と第四の長さの
+積に関する発散は仮定しない．特に同氏の定理20.1の結論は使えない．
+
+\subsection{長さの比較と平行形式}
+
+\cite[定理9.1--9.2]{XLi} で直径一における六つの長さを
+$\ell_{i,1}\ge\cdots\ge\ell_{i,6}$ とする．
+部分列をとり，隣り合う長さの比は有界か無限大に発散するかの
+いずれかとする．本質次元が三だから
+\[
+  \ell_{i,3}\asymp1,\qquad t_i=\ell_{i,4}\to0,\qquad
+  V_i\asymp t_i\ell_{i,5}\ell_{i,6},\qquad
+  \sqrt{V_i}/t_i=O(\sqrt{t_i}) .
+\]
+ここで $t_i$ は \cite[第20節]{XLi} の $a_i$ である．
+$t_i$ と同程度の長さの個数を $r$ とすると $1\le r\le3$ である．
+
+\cite[第14.2，18.1，20.2節]{XLi} の六次元実内積空間を
+$\mathcal E=\mathcal H\oplus\mathcal V$ とする．
+これは可測な空間の族で，以下ではほとんど至る所で計算する．
+$\mathcal H=TY$ は水平方向，$\mathcal V$ は垂直方向である．
+第\ref{sec:horizontal-tests}節の試験で得た形式は，
+$\mathcal E$ における平行な $\kappa,\Omega,\kappa^2/2$ の
+水平方向への制限である．複素構造を $J$ とし，
+$\kappa(s,t)=\langle Js,t\rangle$ の規約を用いる．
+
+\subsection{接続と Hessian}
+
+閾値で切った枠での弱い接続を $\nabla^{\mathcal E}$，
+水平，垂直への射影接続を $\nabla,\nabla^\perp$ とする．
+$\nabla$ は極限の内在的な接続である．
+スカラー成分の微分は水平成分による微分だけであり，
+垂直な $v$ に対して $S_v=\nabla^{\mathcal E}_v$ は
+$\mathfrak{su}(3)$ に属する．$J$ と $\Omega$ は平行である．
+水平な $X$ と垂直な $v$ に対し
+\begin{equation}\label{eq:angular-connection}
+ \begin{split}
+        S_v X &= B_v X+H(X)v,\qquad
+        (\nabla^{\mathcal E}_X v)_{\mathcal H}=B_v X,\\
+        B_v^*&=-B_v,\qquad H(X)^*=H(X),\qquad
+                   \langle h,X\rangle=\tr H(X)
+ \end{split}
+\end{equation}
+と書く．$B_v$ は $\mathcal H$ 上の作用素で，水平二形式 $B$ とは区別する．
+$v,z$ が垂直なら $[v,z]=S_v z-S_z v$ も垂直である．
+
+試験には \cite[(13.13)]{XLi} の正時刻の熱核の可算族を使い，
+第\ref{sec:heat-distance}節の熱流の関数も加える．
+$f$ をその一つ，$T=\nabla f$ とし，近似列での Hessian の弱極限を
+$\mathcal S(f)$ とする．その水平ブロックは $\nabla T$，
+混合ブロックは $(v,X)\mapsto\langle B_v T,X\rangle$，
+垂直ブロックは $H(T)$ である．従って
+\begin{equation}\label{eq:angular-hessian}
+  \Delta f=\tr\mathcal S(f)=\tr\nabla T+\langle h,T\rangle,\qquad
+                    \|\mathcal S(f)\|_2\le\|\Delta f\|_2 .
+\end{equation}
+これらは \cite[第18.1節，(20.2)，補題20.5の証明]{XLi} による．
+特に $h,B_v,H$ の係数は各枠の正の閾値の上で二乗可積分である．
+$L^p$ ノルムは $m$ を使い，行列には Hilbert--Schmidt ノルムを使う．
+
+ここで試験を加えることについて説明する．
+加えた関数は固定正時刻の熱流で，近似列でも勾配，
+Laplacian とその勾配が一様有界である．
+最後の評価には正時刻を二分して，前半で Laplacian を，
+後半でその熱流の勾配を評価すればよい．
+Laplacian の強収束にはこの上界と弱収束を使える．
+従って \cite[第20.2節]{XLi} の持ち上げた枠の上界を保つ．
+三つの勾配に $J$ による回転と複素体積形式の縮約を加えると，
+三つの勾配が独立なら六方向が張られる．
+実際，複素一次独立な二つを選べて，残りの複素直線が縮約から得られる．
+固定した正の閾値の上ではコンパクト性により，有限個の
+そのような六つ組の閾値で覆える．
+可算個を一緒に部分列にとり，枠を変えたときは勾配内積と
+平行形式の強収束で同定する．
+
+\subsection{角座標とその移動}
+
+\cite[(20.4)--(20.7)，補題20.4--20.5]{XLi} により，
+尺度 $t_i$ で，測度を $t_i^3$ で割ったときの典型的な極限は
+\begin{equation}\label{eq:angular-product}
+        \mathcal H_x\times(A_x/\Lambda_x),\qquad
+                        w(x)\,dz\,d\mu_{A_x/\Lambda_x}
+\end{equation}
+である．$A_x\subset\mathcal V_x$ は $r$ 次元，$\Lambda_x$ は格子，
+$\mu_{A_x/\Lambda_x}$ は Haar 確率測度である．
+格子の余体積を $L$，$Q=w/L$ とする．
+双対格子 $\Lambda_x^*$ の元，すなわち角座標の指標は，
+計量で $A_x$ のベクトルと同一視する．
+ほとんど全ての二点を結ぶ最短線上で向きと指標を移動でき，
+運んだ基底の定係数実一次結合 $\lambda$ は
+\begin{equation}\label{eq:angular-transport}
+          \nabla^\perp_X\lambda=-H(X)\lambda,\qquad
+                            X\log L=\tr_A H(X)
+\end{equation}
+を満たす．後者は双対格子の基底の外積の長さが $L^{-1}$ であるためである．
+$X$ は最短線の速度，等式はその上の絶対連続な代表に関する等式である．
+同様に $X\log w=\langle h,X\rangle$ が成り立つ．
+実際，\cite[補題11.7と (11.15)]{XLi} により，
+$\log w$ の有界な滑らかな切断の微分は枠の上でこの規則に従う．
+\cite[補題20.4]{XLi} で $w$ は最短線上で正の連続な代表をもつ．
+最短線を有限個の枠の区間で覆い，切断の閾値を拡げればよい．
+
+さらに
+\begin{equation}\label{eq:angular-bracket}
+                       [\mathcal V,\mathcal V]\subset A^\perp\cap\mathcal V .
+\end{equation}
+これは \cite[命題18.4，(18.8)，第23.1節の (3)]{XLi} の使い方による．
+すなわち第一のベクトルに Gram 行列で水平成分を除いた枠を用い，
+第二には平行移動部分群の元を用いる．この部分群は
+$\Lambda_x+(A_x^\perp\cap\mathcal V_x)$ で $\mathcal V_x$ を張り，
+そのベクトル部分は $A_x^\perp\cap\mathcal V_x$ である．
+
+これまでに使った \cite[第20節]{XLi} の部分では，
+同氏の (20.1) から得られる $C=0$ は必要ない．
+具体的に，六つ組の構成には複素一次独立な二つで足り，
+同氏の補題20.4の最短線上での勾配の階数には同氏の (20.10)，
+系11.5，補題12.1の実 Gram 行列と，系13.5の証明末尾の
+グラフノルム近似だけが使われる．
+これらの解析的入力は，本稿で証明をすべて検証したものではない．

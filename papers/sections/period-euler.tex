@@ -1,0 +1,88 @@
+% !TeX root = ../limit-duality.tex
+\section{角方向の個数と周期の発散公式}\label{sec:period-euler}
+
+\begin{theorem}\label{thm:two-angles}
+系\ref{cor:remaining-dimensions}の変形点での本質次元三の極限について，
+第\ref{sec:angular-data}--\ref{sec:angular-phase}節の外部入力を用いる．
+正則三形式の水平成分が正の測度の部分で非零ならば
+\begin{equation}\label{eq:two-angles}
+        \ell_{i,4}\asymp\ell_{i,5},\qquad
+        \ell_{i,6}/\ell_{i,5}\to0,\qquad
+        M\nabla u\perp A\quad m\text{-a.e.}
+\end{equation}
+が成り立つ．$u$ は定理\ref{thm:volume-three}の原始関数である．
+\end{theorem}
+
+\begin{proof}
+\proofstep{一つの角方向}
+$r=1$ なら指標格子の生成元を符号を除いてとれる．
+その長さは $1/L=Q/w$ である．$w$ の正の下界と
+命題\ref{prop:angular-growth}から，
+命題\ref{prop:signed-character}を適用できて矛盾する．
+
+\proofstep{三つの角方向}
+$r=3$ とすると $A=\mathcal V$ である．
+$Z=M^*U$ とおく．これは大域的な場である．
+指標の基底 $\lambda_j$ を運ぶと，$T_j=R\lambda_j$ は
+水平三平面の基底であり，\eqref{eq:character-real}から
+\[
+             X\langle Z,T_j\rangle
+                =X\langle U,\lambda_j\rangle=c\langle T_j,X\rangle .
+\]
+運ばれた指標として微分した $\nabla T_j$ は
+補題\ref{lem:formal-character}で対称だから
+\begin{equation}\label{eq:period-euler}
+              (\nabla Z)^*T_j+\nabla_Z T_j=cT_j .
+\end{equation}
+これは基底を運んだ微分の点ごとの計算である．
+実際，$U$ の微分は命題\ref{prop:angular-growth}の証明，
+$M$ の微分は平行な $J$ と接続の積の微分則で与えられ，
+任意の $\lambda$ に対する式として
+$\langle M^*U,R\lambda\rangle=\langle U,\lambda\rangle$
+を微分すればよい．
+
+$T_j$ を列とする行列を $T$ とする．
+\eqref{eq:period-euler}で跡をとると
+\[
+          \tr\nabla Z+Z\log|\det T|=3c,\qquad
+                      |\det T|=1/(s^2 L) .
+\]
+ここで左辺の第二項は $\tr(T^{-1}\nabla_Z T)$ である．
+この行列式の微分は，運んだ基底の外積と
+$|\det M|=s^2$ の積の微分則で計算できる．
+$s=c/w$，$\tr_A H(X)=\langle h,X\rangle$ より
+\[
+          X\log|\det T|=2\langle h,X\rangle-\tr_A H(X)
+                       =\langle h,X\rangle .
+\]
+従って $\operatorname{div}_m Z=3c$ である．
+
+命題\ref{prop:angular-growth}より $Z\in L^q$，$q>2$ である．
+枠上で $|\nabla Z|\le G |Z|+C$，$G\in L^2$ であることは
+$U$ の式と $M$ の逆の上界から従う．
+よって第\ref{sec:angular-growth}節の枠での弱い発散の公式と
+補題\ref{lem:angular-global}で $3c=0$ となり，矛盾する．
+
+\proofstep{二つの角方向}
+従って $r=2$ である．\cite[定理20.1の証明]{XLi} と同じく，
+指標格子の任意の基底で
+\[
+             \lambda_*=j(\lambda_1)\lambda_2-j(\lambda_2)\lambda_1
+\]
+とおく．これは基底変換で行列式倍になるため符号を除いて運ばれる．
+$\kappa^2/2$ において水平三方向，垂直一方向をとると，
+\eqref{eq:volume-three}により
+\[
+            j(\lambda)=w\langle M(*_\tau B)^\sharp,\lambda\rangle
+                       =\langle M\nabla u,\lambda\rangle .
+\]
+従って $|\lambda_*|=|\Pi M\nabla u|/L\le Q$ である．
+ここでも命題\ref{prop:angular-growth}と
+命題\ref{prop:signed-character}を使える．
+これで $\Pi M\nabla u=0$ を得る．
+\end{proof}
+
+この定理は正則三形式が水平三平面上で消える場合を扱っていない．
+また二つの角方向が残った場合には，$u$ が一定であっても
+二つの指標の一方を符号を除いて大域的に運べるとは限らない．
+その点で，一つの実指標を使った発散公式だけでは足りない．

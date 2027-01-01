@@ -29,7 +29,7 @@
 \widowpenalty=6000
 \title{非崩壊 RCD 空間の双対性と\\Calabi--Yau 三次元多様体の崩壊極限}
 \author{}
-\date{2027年1月1日\quad v1.8}
+\date{2027年1月1日\quad v1.9}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -58,6 +58,8 @@ Whitney 形式を使って閉カレントを試験する．応用として，
 本質次元三で正則三形式の水平成分が消えない場合には，
 大域的な向きと密度の正の下界を得て，勾配の階数が落ちる集合の
 Hausdorff 次元を一以下に抑える．
+この場合に変形点を上記のように選んでいれば，
+第四の長さで現れるトーラスの次元は二である．
 \end{abstract}
 
 \section{序論}\label{sec:intro}
@@ -223,6 +225,19 @@ Xingying Li \cite[定理17.1(1)]{XLi} では三次の第一極小値について
 定理\ref{thm:cutoff-three}では，その結果を用いて二乗未満の勾配評価をもつ
 切断関数を得る．
 
+Xingying Li \cite[第20節，定理20.1]{XLi} では
+第四の長さ $t_i$ と，整三次類の第一極小値を $\sqrt{V_i}$ で割った量の
+積が発散するとき，正則三形式の水平成分の消滅と
+角方向の位置に関する制限を得ている．
+本稿の第\ref{sec:angular-data}--\ref{sec:period-euler}節では，
+この発散の仮定を外して変形点の選択を用いる．
+角座標の周期の一つの成分だけに原始関数をとり，
+平行な複素構造から得られる発散の公式と組み合わせる．
+定理\ref{thm:two-angles}は水平成分が非零の分岐で，
+第四の長さと第五の長さが同程度となり，第六の長さがそれよりも
+真に小さい尺度になることを示す．
+同氏の拡大極限の構成，角座標の移動，その変分を外部入力とする．
+
 \input{sections/cocycle-passage}
 \input{sections/thick-loops}
 \input{sections/maximal-density}
@@ -254,6 +269,11 @@ Xingying Li \cite[定理17.1(1)]{XLi} では三次の第一極小値について
 \input{sections/volume-three}
 \input{sections/no-halfspace}
 \input{sections/cutoff-three}
+\input{sections/angular-data}
+\input{sections/angular-phase}
+\input{sections/angular-growth}
+\input{sections/real-characters}
+\input{sections/period-euler}
 
 \begin{thebibliography}{99}
 \bibitem{AH} L. Ambrosio and S. Honda,

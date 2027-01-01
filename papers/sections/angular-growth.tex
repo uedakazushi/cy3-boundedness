@@ -1,0 +1,133 @@
+% !TeX root = ../limit-duality.tex
+\section{角座標から得る量の可積分性}\label{sec:angular-growth}
+
+最短線上の式を使う際の取り決めを記す．
+\cite[補題20.9と (20.18)]{XLi} の通り，ほとんど全ての最短線上で
+両端の値に一致する絶対連続な代表をもち，
+その微分が $L^2$ 一形式を速度に作用させたものならば，
+スカラー関数は Sobolev 関数でその一形式が微分である．
+局所的には枠の閾値で切断した有界な係数に適用する．
+特に接ベクトル場 $Z$ が各枠の上で
+\[
+    |\nabla Z|\le G|Z|+B',\qquad G,B'\in L^2
+\]
+を満たすとき，$Z\in L^2$ ならば枠上での弱い発散は
+$\tr\nabla Z+\langle h,Z\rangle$ である．
+長さ $N$ までで切断し，枠の上でスカラー成分を Sobolev 関数にしてから
+積の微分則を使い，$N\to\infty$ で一次微分を $L^1$ で収束させる議論である．
+各微分の等式は，まず最短線の速度に関する等式を得て，
+このスカラーの判定法で枠の上の微分に移す意味にとる．
+
+\begin{lemma}\label{lem:angular-global}
+定理\ref{thm:volume-three}の第二の場合とする．
+枠の上で $Z$ の弱い発散が $g\in L^1(m)$ で，
+ある $q>2$ について $Z\in L^q(m)$ とする．
+このとき大域的にも弱い発散は $g$ で，特に $\int g\,dm=0$ である．
+\end{lemma}
+\begin{proof}
+$p=q/(q-1)<2$ として定理\ref{thm:cutoff-three}を適用する．
+枠上での試験に $\phi\sigma_a\zeta_j$ を用いて和をとる．
+ここで $\phi$ は有界な Sobolev 関数である．
+$d\zeta_j$ を含む積分は
+$\|\phi\|_\infty\|Z\|_q\,\epsilon^{1/p}$ 以下である．
+それ以外は $j\to\infty$ とすると，$\zeta>0$ で
+$\sum\sigma_a=1$，$\sum d\sigma_a=0$ を使える．
+$\epsilon\downarrow0$ で
+$\int\phi g\,dm=-\int\langle d\phi,Z\rangle\,dm$ となる．
+\end{proof}
+
+\begin{lemma}\label{lem:reflection}
+$y\ge0$ はほとんど至る所有限とする．
+各試験 $f$ について，$\mathcal E$ の可測な直交射影 $P$ と
+$|b_f|\le C|df|$ により
+\begin{equation}\label{eq:reflection}
+    \int\chi(y)\Delta f\,dm
+    =-\int\chi'(y)\big(yP:\mathcal S(f)+b_f\big)\,dm
+\end{equation}
+が成り立つとする．ここで $\chi$ は $\chi,\chi',s\chi'(s)$ が
+$s\ge0$ で有界な任意の $C^1$ 関数とし，$C$ は $f$ によらない．
+このとき
+\[
+               y\in L^{2p}(m),\qquad 1<p<2/(\sqrt6-1) .
+\]
+\end{lemma}
+
+\begin{proof}
+\cite[命題20.3]{XLi} の反射の評価で冪を変える．
+$\chi(s)=s^p/(1+s^p/N)$，$f_N=\chi(y)$，$g_N=y\chi'(y)$ とおく．
+$0\le g_N\le p f_N$，$0\le\chi'(y)\le p f_N^{1-1/p}$ である．
+$D_N=2f_N+g_N$ とすると
+\[
+    \int D_N\Delta f\,dm
+       =\int g_N(I-2P):\mathcal S(f)\,dm
+                          -2\int\chi'(y)b_f\,dm .
+\]
+反射のノルムは $\sqrt6$ で，$\|g_N\|_2\le p\|D_N\|_2/(2+p)$ である．
+従って \eqref{eq:angular-hessian}から
+\[
+    \left|\int D_N\Delta f\,dm\right|
+       \le\theta\|D_N\|_2\|\Delta f\|_2
+                    +C'\|D_N\|_2^{1-1/p}\|df\|_2,\qquad
+                    \theta=\sqrt6\,p/(2+p)<1 .
+\]
+$\Delta$ のグラフノルムでの稠密性により，
+$\Delta f=D_N-\overline D_N$ の解で試験できる．上線は平均を表す．
+Poincaré 不等式から
+\[
+          \|D_N-\overline D_N\|_2
+            \le\theta\|D_N\|_2+C''\|D_N\|_2^{1-1/p}
+\]
+である．$D_N\le(2+p)y^p$ だから
+$\overline D_N\le(2+p)R^p+m\{y>R\}^{1/2}\|D_N\|_2$ である．
+$R$ を大きく固定すると $\|D_N\|_2$ は有界となり，
+$D_N\to(2+p)y^p$ で結論を得る．
+\end{proof}
+
+\begin{proposition}\label{prop:angular-growth}
+$Q=w/L$ は $1<p<2/(\sqrt6-1)$ に対し $L^{2p}$ に属する．
+さらに定理\ref{thm:volume-three}の第二の場合には，
+向き $\tau$ で命題\ref{prop:angular-phase}の $F$ を表す
+$U\in A$，すなわち $F(\tau\otimes\lambda)=\langle U,\lambda\rangle$
+も同じ $L^{2p}$ に属する．
+\end{proposition}
+
+\begin{proof}
+\proofstep{単位トーラス体積あたりの質量}
+\cite[補題20.2，(20.8)]{XLi} に
+$\Phi(W_3,W_{3+r})=\chi(\exp W_{3+r})$ を用いる．
+$\exp W_{3+r}=Q$ であり，$P$ を $\mathcal V\ominus A$ への
+直交射影とすると
+$h\cdot\nabla f-\tr_A H(\nabla f)=P:\mathcal S(f)$ である．
+従って \eqref{eq:reflection}が $b_f=0$ で成り立つ．
+
+\proofstep{実線型形式の長さ}
+$\tau=w C/c$ は最短線上の連続な向きと一致するように運べる．
+実際，平行形式と枠の評価および $w$ は辺上で連続な代表をもち，
+$ w C$ が実数値で長さ $c$ であることはその辺上で至る所に延びる．
+$\Pi$ を $A$ への直交射影とする．絶対連続な代表を選べば
+\eqref{eq:angular-primitive}の右辺は
+$\langle D(X),\lambda\rangle$ と書ける．$D:\mathcal H\to A$ は有界である．
+\eqref{eq:angular-transport}から
+\[
+       \nabla^\perp_X U=(2\Pi-I)H(X)U+D(X).
+\]
+実際，$\Pi$ への射影は内積の微分から得られ，
+直交成分は運んだ基底を微分して $-(I-\Pi)H(X)U$ となる．
+$y=|U|$，$e=U/y$ とすると $y>0$ で
+\[
+           X y=y\langle H(X)e,e\rangle+\langle D(X),e\rangle .
+\]
+零点では長さの微分を零とする．
+$\chi(y)$ は有界で，この式の右辺に $\chi'(y)$ を掛けたものは
+枠の閾値の上で二乗可積分である．従って各枠でスカラーの判定法を使える．
+
+$P$ を $e$ の張る直線への直交射影とし，$y=0$ の所では零射影とする．
+$b_f=\langle D(\nabla f),e\rangle$ もそこで零とする．
+枠上で $\chi(y)\nabla f$ の発散は
+\[
+          \chi(y)\Delta f+\chi'(y)\big(yP:\mathcal S(f)+b_f\big)
+\]
+であり，この右辺は大域的に $L^1$ に属する．
+左辺のベクトル場は有界なので補題\ref{lem:angular-global}を適用できる．
+よって \eqref{eq:reflection}が成立する．
+\end{proof}

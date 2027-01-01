@@ -1,0 +1,116 @@
+% !TeX root = ../limit-duality.tex
+\section{全実三平面と運ばれた指標の発散}\label{sec:real-characters}
+
+定理\ref{thm:volume-three}の第二の場合とする．このとき
+$\mathcal H\cap J\mathcal H=0$ である．
+$\mathcal E=\mathcal H\oplus\mathcal V$ に関して
+\[
+          J=\begin{pmatrix}K&-M^*\\M&K'\end{pmatrix},
+                         \qquad R=M^{-1},\qquad s=|C|=c/w
+\]
+と書く．$M^*M=I+K^2$ の固有値は $1,s^2,s^2$ である．
+従って $|\det M|=s^2$，$R$ は有界である．
+以下の向きは $\tau$ とし，$j(\lambda)=j(\tau\otimes\lambda)$ と略記する．
+\begin{equation}\label{eq:character-real}
+     \operatorname{Im}\eta_{\tau\otimes\lambda}(X)
+                   =c\langle R\lambda,X\rangle .
+\end{equation}
+実際，$\lambda=J R\lambda-K R\lambda$ であり，
+$\Omega$ は複素多重線型，その水平部分は $s\tau$ である．
+$\operatorname{Im}\Omega$ に対しては第二項からの寄与はなく，
+第一項は三番目に $R\lambda$ を入れた水平体積となる．
+これで命題\ref{prop:angular-growth}の証明での
+$D(X)=c\Pi R^*X$ が分かる．
+
+\begin{lemma}\label{lem:formal-character}
+$\lambda\in A$ に対し $T_\lambda=R\lambda$ とする．
+運ばれた指標として $\nabla^\perp_X\lambda=-H(X)\lambda$ で微分したとき
+\begin{equation}\label{eq:character-div}
+          \nabla T_\lambda\ \text{は対称},\qquad
+          \tr\nabla T_\lambda+\langle h,T_\lambda\rangle=0 .
+\end{equation}
+これらは枠上で，任意の $\lambda$ に対する点ごとの線型な等式である．
+局所で一価の基底を選ぶことは仮定しない．
+\end{lemma}
+
+\begin{proof}
+$T=T_\lambda$ とおく．水平微分は $R$ を枠成分で微分して
+指標の式を用いる．垂直微分は $S_v$ として，線型写像
+$P(a)=\nabla^{\mathcal E}_a T$ を考える．
+$P$ は少なくとも一つの引数が垂直のとき対称である．
+実際，垂直対では $H(T)$ の対称性，混合対では
+\[
+  \langle\nabla^{\mathcal E}_X T,v\rangle
+         =-\langle T,B_v X\rangle=\langle B_v T,X\rangle
+                                      =\langle S_v T,X\rangle
+\]
+による．$JP$ に対してもこの部分対称性がある．
+まず $JT=KT+\lambda$ と \eqref{eq:angular-bracket}から
+\[
+     \langle S_v JT,z\rangle-\langle S_z JT,v\rangle
+                                  =-\langle JT,[v,z]\rangle=0
+                           \qquad (v,z\in\mathcal V).
+\]
+混合成分は
+\[
+  \langle S_v JT,X\rangle
+       =\langle B_v KT,X\rangle-\langle H(X)v,\lambda\rangle
+       =\langle\nabla^{\mathcal E}_X(JT),v\rangle .
+\]
+最後に \eqref{eq:angular-transport}を使った．
+
+複素二形式を
+\[
+       \alpha(a,b)=\langle (I-\sqrt{-1}J)P a,b\rangle
+                           -\langle (I-\sqrt{-1}J)P b,a\rangle
+\]
+とする．内積は複素双線型に延長する．
+$\alpha$ は少なくとも一つの引数が垂直なら消える．
+また二つの引数がともに $(1,0)$ 型でも消える．実際，
+$I-\sqrt{-1}J$ の像は $(1,0)$ 型であり，その空間は等方的である．
+$(1,0)$ 空間から $\mathcal H_\C$ への水平射影は全射である．
+これは $\mathcal V$ も全実であるためで，
+$J$ のブロック表示では $M^*$ の可逆性による．
+従って $\alpha=0$ である．
+
+これで $P$ と $JP$ がともに対称となり，$PJ=-JP$ だから $\tr P=0$ である．
+水平ブロックが $\nabla T$，垂直ブロックが $H(T)$ なので
+\eqref{eq:character-div}を得る．
+\end{proof}
+
+\begin{proposition}\label{prop:signed-character}
+定理\ref{thm:volume-three}の第二の場合で
+命題\ref{prop:angular-phase}の仮定を満たすとする．
+ほとんど全ての辺上で符号を除いて運ばれる
+可測な実指標 $\lambda_*\in A/\{\pm1\}$ があり，
+ある $q>2$ で $|\lambda_*|\in L^q$ ならば $\lambda_*=0$ が
+ほとんど至る所で成り立つ．
+ここで実指標とは指標の実一次結合をいう．
+\end{proposition}
+\begin{proof}
+$T_*=R\lambda_*$，$v=\langle U,\lambda_*\rangle$ として，
+$b(z)=\arctan z$ を使う．$Z=b(v)T_*$ は符号に依存しない場であり，
+$Z\in L^q$ である．
+辺上で符号を連続に選び，\eqref{eq:character-real}と
+補題\ref{lem:formal-character}を用いると，
+枠上で発散は $c b'(v)|T_*|^2$ となる．
+
+弱い発散への移行を詳しく述べる．$Z$ に
+$\chi(|\lambda_*|/N)$ を掛ける．$\chi$ は $[0,1]$ で一，
+$[2,\infty)$ で零の滑らかな切断関数である．
+$R$ の微分，$H$ の係数，接続係数が二乗可積分な枠上で，
+この有界な場の成分の微分は二乗可積分である．
+実際，$|dv|\le C|\lambda_*|$ が運ばれた符号で成り立ち，
+$|X|\le1$ に対し $\big|X(|\lambda_*|)\big|\le |H|\,|\lambda_*|$ であり，
+$T_*$ の微分の上界は枠上の $L^2$ 関数と $|\lambda_*|$ の積である．
+従って第\ref{sec:angular-growth}節のスカラーの判定法と積の微分則を
+切断した成分に適用できる．切断の微分による項の絶対値は
+$C|H||\lambda_*|{\boldsymbol 1}_{|\lambda_*|\ge N}$ 以下なので
+$N\to\infty$ で枠上の $L^1$ で零となる．
+他の項は $C|T_*|^2$ で抑えられる．
+よって上の発散は弱い意味でも成り立つ．
+
+補題\ref{lem:angular-global}から
+$\int c b'(v)|T_*|^2\,dm=0$ である．$c>0$ と $b'>0$ から
+$T_*=0$，従って $\lambda_*=0$ となる．
+\end{proof}
