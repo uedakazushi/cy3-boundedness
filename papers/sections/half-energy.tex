@@ -1,0 +1,82 @@
+% !TeX root = ../signed-development.tex
+\section{位数二の横断特異点が必要とする曲率}\label{sec:half-energy}
+
+\begin{theorem}\label{thm:half-energy}
+$v>0$ に対し $\delta(v)>0$ がある．
+六次元の滑らかな完備 Ricci 平坦多様体で
+$\mathrm{vol}(B_1(p))\ge v$ とし，
+$\overline B_8(p)$ が $C_*$ の原点の同じ閉球と，
+中心を含めた Gromov--Hausdorff 距離で $\delta(v)$ 未満とする．
+このとき
+\begin{equation}\label{eq:half-energy}
+                         \int_{B_6(p)} |\Rm|^2\,d\mathrm{vol}\ge\delta(v).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+そうでなければ前節の列をとれる．
+その切片 $F_i$ を用いる．
+\eqref{eq:slice-curvature}は，$x_i\in F_i$ のどの列でも，
+$s_i\to0$ で距離を割ったときに，各固定球での曲率の二乗積分が
+消えることを意味する．実際，半径 $A$ の球での積分は
+元の半径 $A s_i$ の球での積分の $s_i^{-2}$ 倍である．
+また $x_i$ が原点に近づくとき，固定した小さい球での
+体積収束と Bishop--Gromov 比較により，この拡大後の
+全ての固定半径で体積比の下極限は $1/2$ 以上である．
+
+\proofstep{切片上で最初に体積比が下がる球}
+$\Theta_x(r)$ は各 $M_i$ でも同じ記号で書く．
+\[
+             \rho_i=\min\{r\in(0,1/4]:
+                            \Theta_x(r)\le3/4\ \text{となる }x\in F_i
+                                  \text{ がある}\}
+\]
+とおく．十分先で右辺は空でない．
+実際，原点に収束する切片の点では，各固定半径での
+体積比が $1/2$ に近づく．
+従って $\rho_i\to0$ であり，
+$F_i$ のコンパクト性と各 $M_i$ の滑らかさにより
+$\rho_i>0$ で最小値が達成される．
+その中心を $x_i$ とすれば $\Theta_{x_i}(\rho_i)=3/4$ である．
+$x_i$ は原点に収束する．
+実際，$u_i(x_i)=y_i\to0$ だから，極限が原点以外であれば
+正則点であり，十分小さい固定半径の球で体積比が
+$3/4$ を超えることになる．
+
+\proofstep{最小の球での調和関数}
+命題\ref{prop:oscillation-control}で $s_i\le\rho_i<2s_i$ となる
+二進半径を用い，$s_i$ で割って部分列をとる．
+極限で $\rho_i/s_i\to\lambda\in[1,2]$ とすると，体積収束で
+$\Theta_x(\lambda)=3/4$ である．
+従って Euclid 空間の場合はなく，極限は \eqref{eq:order-two}である．
+変換後の調和関数は二次元空間への全射なアフィン写像 $U$ に
+収束する．傾きは対合の固定空間に属するから，
+$k=2$ であり，$U$ は第一因子への射影に可逆なアフィン変換を
+施したものである．ここで $\rho_i$ を決める前の切片の式は，
+変換後も $A_i(u_i-y_i)=0$ のままである．
+
+\proofstep{切片内の新しい中心}
+$U(x)=0$ なので，第一因子で $x$ と同じ座標をもつ
+特異点 $q$ をとれる．$q$ について
+$\Theta_q(\lambda/2)=1/2$ である．
+$U^{-1}(0)$ 内で $q$ に十分近い正則点 $q'$ をとれば
+$\Theta_{q'}(\lambda/2)<3/4$ である．
+この正則点の近傍では前節の最後と同じ写像度の議論が使える．
+従って拡大後に $q'$ に収束する $q'_i\in u_i^{-1}(y_i)$ が存在する．
+$x_i$ からの元の距離は $O(s_i)$ だから $q'_i\in F_i$ である．
+体積収束により $\Theta_{q'_i}(\rho_i/2)<3/4$ となり，
+$\rho_i$ の最小性に反する．
+\end{proof}
+
+\begin{corollary}\label{cor:no-transverse}
+非崩壊の六次元の完備 Ricci 平坦多様体の列で，
+各固定球での曲率の二乗積分が零に近づくとする．
+極限には $C_*$ を接錐にもつ点はない．
+\end{corollary}
+\begin{proof}
+そのような点があれば，その点に近づく点を中心とし，
+固定した十分小さい長さ $a$ で割ると定理\ref{thm:half-energy}を使える．
+実際，接錐に収束する長さの列から一つとり，
+体積収束で拡大後の単位球の体積に $\omega_6/4$ の下界を課せる．
+拡大後の積分は固定した $a^{-2}$ を掛けただけなので矛盾する．
+\end{proof}

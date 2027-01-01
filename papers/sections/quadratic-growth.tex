@@ -1,0 +1,134 @@
+% !TeX root = ../signed-development.tex
+\section{調和関数の二乗積分の増大度}\label{sec:quadratic-growth}
+
+$\mathrm{vol}$ を Riemann 体積，$u$ を調和実関数とし，
+\[
+  I_x(u,s)=s^{-6}\int_{B_s(x)}|u-u(x)|^2\,d\mathrm{vol}
+\]
+とおく．この節の積分は球の体積そのもので割っていないことに注意する．
+
+\begin{lemma}\label{lem:subquadratic}
+滑らかな六次元の完備 Ricci 平坦多様体の点 $x_i$ と
+$s_i\downarrow0$ をとる．距離を $s_i$ で割って以下が成り立つとする．
+\begin{enumerate}
+ \item 任意の固定半径 $A$ で，$x_i$ の $A$ 球での
+ $\Theta_{x_i}(A)$ の下極限は $1/2$ 以上，
+ 同じ球での曲率の二乗積分は零に近づく．
+ \item 拡大後の定義域が任意の固定球を含むようになる
+ 調和関数 $w_i$ があり，$w_i(x_i)=0$ で，固定した各整数 $j\ge0$ に対し
+ \begin{equation}\label{eq:dyadic-twelve}
+                         I_{x_i}(w_i,2^j)\le C\,12^j
+ \end{equation}
+ が十分大きい $i$ で成立する．$C$ は $j$ によらない．
+\end{enumerate}
+部分列で極限は $\R^6$ または \eqref{eq:order-two}であり，
+$w_i$ は局所一様に，この空間におけるアフィン関数 $w$ に収束する．
+特に
+\begin{equation}\label{eq:eight}
+                 I_x(w,2)\le8 I_x(w,1)
+\end{equation}
+が極限の基点 $x$ で成立する．
+\end{lemma}
+
+\begin{proof}
+\proofstep{空間の極限}
+体積比較で部分列の収束があり，極限で基点を中心とする
+全ての球の体積比は $1/2$ 以上である．
+無限遠の体積比をとり，中心によらないことと単調性から，
+全ての点で同じ下界が成り立つ．
+正則部では滑らかな収束があり，曲率の二乗積分が消えるから平坦である．
+従って補題\ref{lem:half-density}が使える．
+
+\proofstep{調和関数の極限}
+調和関数の一様評価を記す．$\mathrm{Ric}\ge0$ の六次元多様体で
+$B_{2r}$ 上の調和関数 $u$ について
+\[
+    \sup_{B_r}|u|+r\sup_{B_r}|du|
+               \le C\left(\av_{B_{2r}}|u|^2\right)^{1/2}
+\]
+である．実際，内部勾配評価
+$\sup_{B_r}|du|\le(C/r)\sup_{B_{2r}}|u|$ を使えばよい．
+この評価は，正の調和関数の対数 $f$ に対して
+$F=|df|^2,\ \Delta f=-F$ とおくと
+$\Delta F\ge F^2/3-2\langle df,dF\rangle$ となることから従う．
+中心からの距離を $\rho$ とし，
+$(4r^2-\rho^2)^2 F$ の正の最大点で
+$\Delta\rho^2\le12$ を用いると，
+$(4r^2-\rho^2)^2F\le C r^2+C r(4r^2-\rho^2)\sqrt F$ を得る．
+切断軌跡では最短線に沿って中心を少し動かした上からの
+距離の支えを使い，動かす長さを零にする．
+$u$ を $2\sup |u|$ だけずらして正にすれば内部勾配評価を得る．
+次に $(2r-\rho)^3|u|$ の最大点を $q$ とし $a=2r-\rho(q)$ とする．
+$B_{a/2}(q)$ で $|u|\le8|u(q)|$ だから，
+内部勾配評価で $B_{c a}(q)$ において
+$|u|\ge |u(q)|/2$ となる．
+その体積は $B_{2r}$ の体積の $c'(a/r)^6$ 倍以上で，
+これが一様評価の値の部分を与える．半径を少し調整すれば
+微分も評価できる．
+
+従って部分列で，局所一様に正則部で調和な $w$ を得る．
+\eqref{eq:dyadic-twelve}と体積下界により
+\[
+                \sup_{B_R}|w|\le C' R^{(\log_2 12)/2}
+                                  \qquad(R\ge1).
+\]
+$\R^6$ に持ち上げると全体で調和である．
+実際，\eqref{eq:order-two}の場合でも局所 Lipschitz で，
+固定部分空間の余次元は四以上である．
+その半径 $\delta$ の管を除く切断を使って弱調和性を試験し，
+$\delta\downarrow0$ とすればよい．
+増大の指数が二未満なので Euclid 空間の二階内部微分評価により
+アフィン関数である．
+
+\proofstep{増大の係数}
+傾きの長さを $a$ とする．商の場合，傾きは固定部分空間に属し，
+$B_s(x)$ の逆像は二つの半径 $s$ の球の和集合である．
+両方の球で中心での値は同じであるから
+\[
+      \tfrac12 c_6 a^2 s^2\le I_x(w,s)\le c_6 a^2 s^2,\qquad
+                               c_6=\int_{B_1(0)\subset\R^6}u_1^2\,du .
+\]
+ここで商の積分は逆像の積分の半分である．
+Euclid 空間の場合にも同じ両側評価が使える．
+これで \eqref{eq:eight}を得る．
+\end{proof}
+
+\begin{proposition}\label{prop:oscillation-control}
+固定した正の半径の球上で定義された二つの調和関数の組 $u_i$ と
+点 $x_i$ をとり，次を仮定する．
+\begin{enumerate}
+ \item $x_i$ の周りで元の極限は $C_*$ の $\Sigma$ 上の点を
+ 中心とする球で，体積収束があり，
+ $u_i$ は $\R^2$ への射影に局所一様収束する．
+ \item 任意の $s_i\to0$ で，距離を $s_i$ で割ると
+ 補題\ref{lem:subquadratic}の第一条件が成り立つ．
+\end{enumerate}
+このとき十分小さい固定した $r_0>0$ で，
+十分大きい $i$ について全ての $s=2^{-j}r_0,\ j\ge1$ と
+全ての $v\in\R^2$ に対して
+\begin{equation}\label{eq:twelve}
+           I_{x_i}(v\cdot u_i,2s)\le12 I_{x_i}(v\cdot u_i,s)
+\end{equation}
+が成り立つ．さらにこれらの $s=s_i\to0$ の任意の列で，
+ある $A_i\in\mathrm{GL}(2,\R)$ により，
+拡大後の $A_i(u_i-u_i(x_i))$ は部分列で
+全射なアフィン写像に局所一様収束する．
+\end{proposition}
+\begin{proof}
+\eqref{eq:twelve}が破れる最大の二進半径 $s_i$ をとる．
+固定半径では極限で \eqref{eq:eight}が成立し，
+全ての単位方向に共通な $I_{x_i}$ の正の下界もあるから，
+$s_i\to0$ でなければならない．
+破れる方向での関数を，中心の値を引き，
+$I_{x_i}(\cdot,2s_i)=1$ となるよう定数倍する．
+$s_i$ で割った単位では，より大きい二進半径での
+\eqref{eq:twelve}により \eqref{eq:dyadic-twelve}を満たす．
+極限では $I_x(w,2)=1,\ I_x(w,1)\le1/12$ となる．
+これは \eqref{eq:eight}に反する．
+
+次に $v\mapsto I_{x_i}(v\cdot u_i,s_i)$ は，
+半径 $r_0$ での正定値性と \eqref{eq:twelve}により正定値である．
+従って二成分を線型変換して，この二次形式を単位行列にできる．
+その各成分に補題\ref{lem:subquadratic}を用いればよい．
+単位球での二次形式が極限でも単位行列となるから全射性が従う．
+\end{proof}

@@ -1,0 +1,74 @@
+% !TeX root = ../signed-development.tex
+\section{曲率の集中を避ける切片}\label{sec:flat-slice}
+
+完備な滑らかな六次元の Ricci 平坦多様体の列
+$(M_i,g_i,p_i)$ で，$\overline B_8(p_i)$ が
+$C_*$ の原点の同じ閉球に収束し，
+$\mathrm{vol}(B_1(p_i))\ge v>0$ とする．
+$B_R$ は必要がない限り $p_i$ を中心とする．
+次の消滅を仮定する．
+\begin{equation}\label{eq:zero-energy}
+          E_i=\int_{B_6}|\Rm_i|^2\,d\mathrm{vol}_i\longrightarrow0 .
+\end{equation}
+これは次節で矛盾に導く仮定である．
+
+\begin{lemma}\label{lem:flat-slice}
+$B_4$ 上に調和写像 $u_i:B_4\to\R^2$ があり，
+$B_3$ 上の一様 Lipschitz 上界をもって第一因子への射影に
+収束する．さらに，ある $y_i\to0$ に対し，
+$F_i=u_i^{-1}(y_i)\cap\overline B_1$ は空でなく，
+全ての $x\in F_i$ について
+\begin{equation}\label{eq:slice-curvature}
+             \sup_{0<r\le1/4} r^{-2}
+               \int_{B_r(x)}|\Rm_i|^2\,d\mathrm{vol}_i\le\epsilon_i
+                    \longrightarrow0 .
+\end{equation}
+$F_i$ 内には原点に収束する点をとれる．
+\end{lemma}
+
+\begin{proof}
+\proofstep{二つの調和関数}
+極限の二つの座標関数を共通の距離空間に Lipschitz 定数一で延長し，
+$B_4$ 内でそれぞれ調和置換する．
+これは元の関数に $W^{1,2}_0(B_4)$ の元を足したものの中で
+Dirichlet 積分を最小化する操作である．
+最大値原理により一様有界であり，
+補題\ref{lem:subquadratic}の証明の内部評価から，
+局所一様収束する部分列がある．
+変更分を $B_5$ に零延長すれば二乗積分と Dirichlet 積分に
+一様上界がある．
+
+極限での境界条件を確認する．
+$\Sigma$ を除けば滑らかな収束だから，変更分の極限は
+$B_5\setminus\Sigma$ 上で有限な Dirichlet 積分をもち，
+半径四の外側で零である．
+また $B_4\setminus\Sigma$ で調和である．
+実際，調和置換後の関数はこの領域で滑らかに収束し，
+引く関数も極限で線型である．
+二重被覆 $\R^6$ に持ち上げると，除いた部分空間を越えて
+$W^{1,2}(B_5(0))$ となり，半径四の内側で弱調和である．
+これは値が有界で，半径 $\delta$ の管を除く切断の
+Dirichlet 積分が $O(\delta^2)$ だからである．
+半径四の外で零だから $B_4(0)$ での境界値は零であり，
+変更分全体が零となる．従って所要の収束を得る．
+
+\proofstep{例外球の像}
+$\epsilon_i=E_i^{1/2}+1/i$ とする．
+$\overline B_1$ に中心をもち \eqref{eq:slice-curvature}の
+不等式を破る半径の球から，互いに交わらず五倍球が
+全ての例外中心を覆うものを選ぶ．
+その半径 $r_j$ について
+\[
+                             \sum_j r_j^2\le E_i/\epsilon_i\to0 .
+\]
+従って五倍球の $u_i$ による像の面積の和も零に近づく．
+この像を避けて $y_i\to0$ をとれる．
+
+\proofstep{像に含まれること}
+極限の任意の点 $(0,q)$ で $0<|q|<1/2$ とする．
+ここは正則点なので，その小さい近傍で調和写像は
+滑らかな座標の下で射影に収束する．
+従ってその点に近づく $u_i^{-1}(y_i)$ の点が存在する．
+実際，$q$ を固定した小さい二次元円板で写像度一を使えばよい．
+$|q|$ を零に近づけて対角列をとれば最後の主張も得る．
+\end{proof}

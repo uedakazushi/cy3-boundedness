@@ -1921,4 +1921,19 @@ def edge_heat67():
     assert R(4,3)**(-1)+R(4)**(-1)==1
 edge_heat67()
 
+# Noncollapsed order-two cone: unnormalized quadratic oscillation.
+def half_energy68():
+    r,a=symbols("r68 a68", positive=True)
+    assert simplify(a*(2*r)**2/(a*r**2/2))==8
+    assert 8 < 12 < 2**4
+    assert 6-4==2
+    # A fixed vector must be translated by a half period. Test both
+    # projection indices, using units in which the full period is 2.
+    for projected_step in [1,2]:
+        for shift in range(-9,10):
+            has_fixed_point=(shift%projected_step==0)
+            if not has_fixed_point:
+                assert projected_step==2 and shift%2==1
+half_energy68()
+
 print("Auxiliary equalities and finite checks passed.")

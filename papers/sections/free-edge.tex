@@ -1,0 +1,80 @@
+% !TeX root = ../signed-development.tex
+\section{非崩壊の長さでの反射は自由に作用する}\label{sec:free-edge}
+
+定理\ref{thm:edge-translations}の記号で，
+枠の順に $\R^6$ の標準基底を $e,Je,n,Jn,w,Jw$ とし，
+$P_+=\langle e,Je\rangle$，$P_-=P_+^\perp$ とする．
+これらが $R$ の二つの固有空間である．
+$\operatorname{pr}_+$ は $P_+$ への直交射影とする．
+
+\begin{theorem}\label{thm:free-edge}
+定理\ref{thm:edge-translations}で $G_0$ が離散部分群であるとする．
+このとき経路上の点での極限において，
+二軌道の場合には $W_0$ 自身が得られる．
+一軌道の場合には対合に固定点はなく，
+\begin{equation}\label{eq:free-glide}
+   G_0=\lambda\Z Je\oplus(G_0\cap P_-),\quad
+             [u]\longmapsto[Ru+\tfrac12\lambda Je]
+                   \qquad (\lambda>0)
+\end{equation}
+と，原点を変えて表すことができる．
+いずれの場合も底の極限は滑らかな平坦多様体で，
+収束は局所的に滑らかである．
+\end{theorem}
+
+\begin{proof}
+\proofstep{二つの実直線}
+まず $G_0\perp e,n$ である．
+実際，始点で $x_i,y_i$ から中心での値を引き，
+$b_i$ で割った関数は局所一様 Lipschitz で，
+各固定球で部分列をとって $\R^6/G_0$ 上の二つの関数に収束する．
+$C_i$ の方向の微分には \cite[(94)]{Short} が使える．
+\eqref{eq:signed-interior}の始点での条件から，
+どの方向の弱微分も，それぞれ $e,n$ との内積である．
+従って $\R^6$ に引き戻した関数はそれぞれの線型座標である．
+両方の座標は $G_0$ で不変だから主張が従う．
+この部分では離散性は不要である．
+
+\proofstep{特異点の排除}
+離散性により $W_0$ は六次元だから，
+その対合による商も六次元である．
+\cite[定理1.2]{NC} で，距離を $b_i$ で割った計量の
+単位球の Riemann 体積に正の下界がある．
+定理\ref{thm:edge-collision}の証明で，
+この計量について各固定球で曲率の二乗平均は零に近づく．
+体積の上界があるから，その二乗積分も零に近づく．
+一軌道の場合に対合が固定点をもてば，
+その像の接錐は $R$ の作用から $C_*$ となる．
+これは系\ref{cor:no-transverse}に反する．
+従って対合は自由に作用し，極限は平坦多様体である．
+第\ref{sec:half-density}節冒頭の正則部での収束を使えばよい．
+
+\proofstep{半周期}
+$[u]\mapsto[Ru+a]$ について $a_+=\operatorname{pr}_+a$ とおく．
+$1-R$ は $P_-$ 上で全射なので，固定点がないことは
+$a_+\notin\operatorname{pr}_+G_0$ と同値である．
+一方，対合の条件と $RG_0=G_0$ から
+\[
+   2a_+\in G_0\cap P_+,\qquad
+       G_0\cap P_+\subset\operatorname{pr}_+G_0
+                          \subset\tfrac12(G_0\cap P_+)
+\]
+が成り立つ．$G_0\perp e$ なので $G_0\cap P_+=\lambda\Z Je$
+でなければならない．
+右の包含が等号なら $a_+\in\operatorname{pr}_+G_0$ となるから，
+左の包含が等号となり，$a_+$ は半周期に合同である．
+射影が格子に入るので直交和に分かれる．
+最後に $P_-$ の成分は原点を変えて消すことができる．
+\end{proof}
+
+\begin{corollary}\label{cor:small-free}
+定理\ref{thm:edge-translations}の始点の極限が
+$G_0=0$ の場合，経路上のどの点の同じ長さでの拡大極限も
+$\R^6$ となる．また $G_0$ が離散で $Je$ の方向の
+直交直和因子をもたなければ，全ての点で $W_0$ が得られる．
+\end{corollary}
+
+ここで非崩壊を仮定したのは拡大後の空間についてである．
+元の二次元への崩壊を除外したわけではない．
+より大きな長さでは，\eqref{eq:free-glide}の半周期が
+縮んだ結果として対合の固定点が現れることも考慮する必要がある．

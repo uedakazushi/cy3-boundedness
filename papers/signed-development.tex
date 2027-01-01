@@ -39,7 +39,7 @@
 \DeclareMathOperator{\osc}{osc}
 \title{符号の不定性をもつ平行枠と\\熱流による平坦な商への展開}
 \author{}
-\date{2027年1月1日\quad v1.1}
+\date{2027年1月1日\quad v1.2}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -59,6 +59,9 @@ Ricci 平坦多様体の列で，正規直交枠が一部の方向の同時反�
 さらに熱核の対角を球で平均して比較し，
 反射して進む間も，反射で割る前の平行移動部分群が
 どの長さでも保たれることを示す．
+非崩壊になるまで拡大したときは，位数二の横断特異点に対する
+曲率の二乗積分の下界から，対合は自由に作用し，
+一つの円周方向の半周期を伴うことを示す．
 \end{abstract}
 
 \input{sections/signed-setting}
@@ -81,8 +84,22 @@ Ricci 平坦多様体の列で，正規直交枠が一部の方向の同時反�
 \input{sections/signed-interior}
 \input{sections/edge-reflection}
 \input{sections/edge-translations}
+\input{sections/half-density}
+\input{sections/quadratic-growth}
+\input{sections/flat-slice}
+\input{sections/half-energy}
+\input{sections/free-edge}
 
 \begin{thebibliography}{99}
+\bibitem{ChN} J. Cheeger and A. Naber,
+\emph{Regularity of Einstein manifolds and the codimension 4 conjecture},
+\arx{1406.6534v10}.
+\bibitem{VC} G. De Philippis and N. Gigli,
+\emph{From volume cone to metric cone in the nonsmooth setting},
+\arx{1512.03113v1}.
+\bibitem{NC} G. De Philippis and N. Gigli,
+\emph{Non-collapsed spaces with Ricci curvature bounded from below},
+\arx{1708.02060v3}.
 \bibitem{XLi} X. Li,
 \emph{The Morrison--Kawamata cone conjecture in dimension three},
 \href{https://hexagonmath.org/2612.03531v2}{Hexagon:2612.03531v2}.
