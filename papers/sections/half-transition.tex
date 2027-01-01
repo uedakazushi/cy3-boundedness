@@ -1,0 +1,79 @@
+% !TeX root = ../signed-development.tex
+\section{固定点の小さい近傍での体積比の変化}\label{sec:half-transition}
+
+\begin{proposition}\label{prop:half-transition}
+前節の固定点の仮定の下で，長さ $b_i^0$ が
+$m_i^*\le b_i^0=o(d_i')$ を満たすとする．
+\[
+                         R_i(y,t)=\mu_i(B_t(y))/p_i(t)
+\]
+とおく．次の二条件が両方とも成り立つことはない．
+\begin{enumerate}
+ \item $S_i$ の任意の点列 $y_i$ で，$t_i\ge b_i^0$ かつ
+ $t_i/b_i^0$ が有界なら $R_i(y_i,t_i)\to1$ である．
+ \item $b_i^0=o(t_i),\ t_i=o(d_i')$ のとき，
+ 任意の $y_i\in S_i$ で，長さ $t_i$ での拡大極限が
+ 一軌道なら，$W$ の上で対合は固定点をもち，
+ その固定部分空間の方向はちょうど
+ $F_i$ に対応する $\ell$ 個の実直線方向である．
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\proofstep{体積比を測る最小の長さ}
+両方とも成り立つと仮定する．
+補題\ref{lem:near-fiber}により $p_i'$ から $o(d_i')$ 以内に
+$S_i$ の点をとれる．
+この点を中心とする半径 $\delta d_i'$ の球では，
+任意の十分小さい固定した $\delta>0$ に対して
+$R_i\to1/2$ である．
+これは \eqref{eq:two-ball-ratio}と固定点の仮定による．
+一方，第一の条件により長さ $b_i^0$ では $S_i$ 上で
+一様に $R_i\to1$ である．
+従って
+\[
+    t_i=\min\{t\in[b_i^0,d_i']:\ \text{ある }y\in S_i
+                                      \text{ で } R_i(y,t)\le3/4\}
+\]
+が定まり，$R_i(y_i,t_i)=3/4$ となる $y_i\in S_i$ がある．
+ここでは $S_i$ のコンパクト性と体積の連続性を使った．
+上記の両方の比較により $b_i^0=o(t_i),\ t_i=o(d_i')$ である．
+
+\proofstep{中心の極限}
+$d_i'$ を単位としたとき $y_i$ は $p$ に収束する．
+実際，部分極限 $p'$ が固定点の像でなければ，
+十分小さい固定した $\delta>0$ に対して
+$R_i(y_i,\delta d_i')\to1$ である．
+このとき区間 $[t_i,\delta d_i']$ で比が $3/4$ となる
+最大の長さ $a'_i$ をとる．
+任意の $0<\delta'\le\delta$ でも比は一に近づき，
+このことは $\delta'$ が正の定数に収束する列でも同様だから，
+$a_i'=o(d_i')$ である．
+長さ $a_i'$ で拡大すると系\ref{cor:volume-test}より，
+ある固定した $A>1$ において比は十分先で $3/4$ より小さい．
+$a_i'$ の最大性と連続性に反する．
+よって $p'$ は固定点の像である．
+$d_i'$ を単位とした極限の半径 $c$ の範囲では，
+固定点の像で第一因子の座標が零であるのは $p$ だけである．
+$y_i\in S_i$ だからこの座標は零であり，主張が従う．
+
+\proofstep{同じ座標の固定点の像}
+長さ $t_i$ で $y_i$ を拡大すると，体積比の極限が $3/4$ だから
+一軌道である．第二の条件を用いる．
+$\ell=2$ では命題\ref{prop:edge-conjugate}，
+$\ell=1$ では補題\ref{lem:real-slope}により，
+$(F_i-F_i(y_i))/t_i$ は部分列で，実方向の座標の組に収束する．
+この拡大の $W$ において，対合の固定点を一つとり，
+$\ell$ 個の実直線の平行移動で，
+中心と同じ $\ell$ 個の座標をもつ固定点に移す．
+この平行移動は対合と可換である．
+その像に近づく点を $\widetilde y_i$ とすると，
+$|F_i(\widetilde y_i)-\xi_i|=o(t_i)$ である．
+元の距離で $d(\widetilde y_i,y_i)=O(t_i)$ だから，
+中心の極限についての主張により
+$\widetilde y_i\in B_{c d_i'/2}(p_i')$ である．
+補題\ref{lem:near-fiber}で $\widetilde y_i$ から $o(t_i)$ の
+距離に $y_i'\in S_i$ をとる．
+\eqref{eq:two-ball-ratio}で $R_i(y_i',t_i/2)\to1/2$ となる．
+これは $t_i$ の最小性に反する．
+\end{proof}

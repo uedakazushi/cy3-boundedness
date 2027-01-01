@@ -1,0 +1,96 @@
+% !TeX root = ../signed-development.tex
+\section{二つの辺の直交性と三角形の排除}\label{sec:edge-triangles}
+
+\begin{theorem}\label{thm:edge-triangles}
+定理\ref{thm:edge-half-period}の幾何学的設定で，
+一つの平坦な扇形の二つの辺の角を $0<\beta\le\pi/2$ とする．
+このとき $\beta=\pi/2$ である．
+より一般に，平坦な内点の道で二つの辺の近くの座標を
+平行移動してそろえたとき，二つの接線は平行または直交する．
+\end{theorem}
+
+\begin{proof}
+\proofstep{両方の辺に共通な格子}
+平坦な内点の小さい座標球を有限個並べ，
+座標の勾配を道に沿って平行にそろえる．
+二つの辺の近くの始点には，第\ref{sec:signed-interior}節の条件を
+同時に課せる．
+各内球の二つの調和置換から
+\cite[第12節]{Mirror} の発散零の枠を作る．
+重なりで勾配をそろえたときの二組の枠の差は，
+二乗平均で零に近づく．
+ここで $J$ と $\Omega_i$ は同じものを用い，
+水平の座標変換をその $J$ 倍へも施し，
+残る複素直線では行列式の符号を掛ける．
+\cite[命題12.1の証明]{Mirror} の固定した始点と終点を
+つなぐ比較で，どの長さでも，それぞれの始点の極限は
+この座標変換で作用をそろえて同一視できる．
+従って命題\ref{prop:edge-lengths}の四つの長さを共通にし，
+各段の $E_j$ とその格子も同じものを使うことができる．
+この比較に用いた道全体は内点にある．
+
+\proofstep{二つの直交射影}
+そろえた二つの接線方向を $e,e'$ とする．
+$Je$ はその属する段 $E_j$ において，
+格子 $\Gamma_j$ を保つ直交射影
+$P:\ E_j\to\R Je$ をもつ．
+実際，$h_i\ge s_i$ なら
+定理\ref{thm:edge-half-period}の直交直和分解による．
+$h_i=v_i=o(s_i)$ なら段全体がこの直線なので自明である．
+$Je'$ についても同じである．
+
+二直線が直交しなければ同じ段にある．
+$P'$ を $\R Je'$ への直交射影とし，
+$\Gamma_j\cap\R Je$ の非零元 $u$ をとる．
+このような元は $P\Gamma_j\subset\Gamma_j$ と
+格子が $E_j$ を張ることから存在する．
+全ての整数 $m\ge1$ に対し
+\[
+               (PP')^m u=\langle e,e'\rangle^{2m}u\in\Gamma_j .
+\]
+二直線が平行でないとすると，右辺は非零のまま零に近づく．
+これは格子の離散性に反する．
+扇形では内点の道を扇形内でとれば，その接線のなす角は
+直線の角として $\beta$ なので結論を得る．
+\end{proof}
+
+\begin{corollary}\label{cor:interval-rectangle}
+Picard 数一の滑らかな複素射影 Calabi--Yau 三次元多様体で
+標準束は自明，$h^1(\mathcal O)=h^2(\mathcal O)=0$ とする．
+$b_3(X_i)$ は有界，原始偏極 $H_i$ の次数 $d_i=H_i^3$ は
+無限大に発散するとする．
+\cite[系29.2]{Dual} の変形点を使う．
+体積 $1/6$ の Ricci 平坦計量の直径を $D_i$，
+$c_i=H_i c_2(X_i)$ として
+\begin{equation}\label{eq:bounded-edge-energy}
+                           D_i^4 c_i/d_i^{1/3}=O(1)
+\end{equation}
+を仮定する．このとき十分先で $b_3=4$ であり，
+直径を一にしたときの全ての集積極限は
+閉区間または平坦な長方形である．
+\end{corollary}
+\begin{proof}
+\cite[系47.2]{Mirror} により $b_3$ の主張が成り立ち，
+極限で残るのは閉区間，平坦な長方形および三種類の三角形である．
+同稿系10.2の証明の通り，$D_i\to\infty$ であり，
+\eqref{eq:bounded-edge-energy}は直径一，確率測度での
+曲率の二乗積分の有界性を与える．
+三角形には直角でない角があるから，
+定理\ref{thm:edge-triangles}に反する．
+\end{proof}
+
+\begin{corollary}\label{cor:rectangle-mark}
+長方形の場合，二つの辺方向の単位ベクトルを $e_1,e_2$ とする．
+各段の格子は，その段に含まれる $Je_1,Je_2$ の方向の格子と，
+$\mathcal W=\langle e_1,e_2,Je_1,Je_2\rangle^\perp$
+に含まれる格子との直交直和である．
+\end{corollary}
+\begin{proof}
+各段は二つの反射で保たれ，それぞれの $Je_j$ の方向への射影が
+その段の格子を保つ．二方向は直交しているから，
+それらの射影の成分を引いた残りも格子に属し，$\mathcal W$ に入る．
+\end{proof}
+
+系\ref{cor:interval-rectangle}は二つの極限の実現を主張するものではない．
+また，\eqref{eq:bounded-edge-energy}を $b_3$ の有界性から
+導いたものでもない．

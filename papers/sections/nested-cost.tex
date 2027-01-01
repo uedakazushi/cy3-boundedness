@@ -1,0 +1,68 @@
+% !TeX root = ../signed-development.tex
+\section{より小さい球の中での例外球の選び直し}\label{sec:nested-cost}
+
+第\ref{sec:weighted-exceptions}節の記号に戻る．
+以下の二つの場合をまとめる．$a_i$ は経路上での比較の長さ，
+$d_i'$ はこれから切片をとる球の長さである．
+\begin{enumerate}
+ \item $d_i'=a_i$ として経路上の点 $z_i$ を中心とする．
+ \item $v_i\le d_i'\le a_i$ とし，$B_{L a_i}(z_i)$ 内の
+ 点 $z'_i$ が $d_i'$ 以上で
+ $\alpha=1$ の \eqref{eq:scale-good}を満たすとする．
+ ここでは $z_i$ が経路上の点である．
+\end{enumerate}
+第一の場合にも $z_i'=z_i$ と書く．
+$L$ は必要なら初めから大きくしておく．
+$\ell\in\{1,2\}$ とし，第\ref{sec:weighted-exceptions}節の
+$m_i^*$ を使い，$m_i^*\le d_i'$ とする．
+第二の場合に元の条件を得た際の $\ell$ と，これから用いる
+$\ell$ は同じでなくてよい．実際 \eqref{eq:scale-good}の式には
+$\ell$ は現れない．
+
+\begin{lemma}\label{lem:nested-cost}
+固定した $A$ に対し，$B_{A d_i'}(z_i')$ 内で，
+$\alpha=1/2$ の \eqref{eq:scale-good}を破る点を覆う
+有限個の球 $B_{5d_j}(y_j)$ を
+\[
+                          \sum_j(d_j/d_i')^\ell\to0
+\]
+となるように選べる．被覆の意味は
+補題\ref{lem:weighted-exceptions}と同じで，
+半径 $t$ で破れば $d_j\ge t$ の球の一つに入る．
+\end{lemma}
+\begin{proof}
+第一の場合は \eqref{eq:weighted-cost}でよい．
+第二の場合，$B_{A d_i'}(z_i')$ の任意の点で
+$t\in[d_i',a_i]$ については除外が要らない．実際，
+中心を $z_i'$ に移し，半径を $(A+1)t$ にする．
+これが $a_i$ 以下なら，$\alpha=1$ の上界を使い，
+体積比較の固定した費用は $a_i^{1/2}$ で吸収する．
+$a_i$ を超えるなら $t\asymp a_i$ なので
+\eqref{eq:path-energy}でよい．
+
+また，固定した $A'>0$ で
+\begin{equation}\label{eq:local-budget}
+    \int_{B_{A'd_i'}(z_i')}W_i\,d\mu_i
+        \le C_{A',L}\,a_i(d_i'/a_i)^{1/2}p_i(d_i')/(d_i')^4 .
+\end{equation}
+これは同様に $\alpha=1$ の上界と
+\eqref{eq:path-energy}を使えばよい．
+半径 $t\in[m_i^*,d_i']$ で破る球の積分には，
+\eqref{eq:profile-power}を $a_i$ の代わりに $d_i'$ で使って
+\[
+         c\,a_i^{1/2}(d_i'/a_i)^{1/2}
+           \frac{p_i(d_i')}{(d_i')^4}(t/d_i')^{\ell-1/2}
+\]
+の下界がある．
+補題\ref{lem:weighted-exceptions}の被覆の選択により，
+\eqref{eq:local-budget}で
+$\sum_j(d_j/d_i')^{\ell-1/2}\le C a_i^{1/2}$ を得る．
+これで主張が従う．
+\end{proof}
+
+以下，第一の場合に $\alpha=1$ を使うことも許す．
+この場合には補題\ref{lem:weighted-exceptions}が
+そのまま適用できるからである．
+第二の場合では，外側で $\alpha=1$ を使った条件から，
+内側の球で $\alpha=1/2$ の条件を満たす点を選ぶ．
+この段階での指数の変更は一度だけで十分である．

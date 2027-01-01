@@ -39,7 +39,7 @@
 \DeclareMathOperator{\osc}{osc}
 \title{符号の不定性をもつ平行枠と\\熱流による平坦な商への展開}
 \author{}
-\date{2027年1月1日\quad v1.2}
+\date{2027年1月1日\quad v1.3}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -62,6 +62,12 @@ Ricci 平坦多様体の列で，正規直交枠が一部の方向の同時反�
 非崩壊になるまで拡大したときは，位数二の横断特異点に対する
 曲率の二乗積分の下界から，対合は自由に作用し，
 一つの円周方向の半周期を伴うことを示す．
+経路の近くでも，半径の和または二乗和が小さい例外球を除けば，
+同じ群の比較と，辺の接線の複素方向の調和座標の近似ができる．
+これを用いて，辺の方向に対応する格子の直交射影が整数性を保つことを
+示す．特に，第三 Betti 数が有界で原始偏極の次数が発散する列で，
+選んだ変形点での曲率の二乗平均の有界性を仮定すると，
+直径一での集積極限は閉区間または平坦な長方形に限られる．
 \end{abstract}
 
 \input{sections/signed-setting}
@@ -89,6 +95,18 @@ Ricci 平坦多様体の列で，正規直交枠が一部の方向の同時反�
 \input{sections/flat-slice}
 \input{sections/half-energy}
 \input{sections/free-edge}
+\input{sections/edge-lengths}
+\input{sections/weighted-exceptions}
+\input{sections/moving-medians}
+\input{sections/near-the-path}
+\input{sections/even-gradients}
+\input{sections/edge-conjugate}
+\input{sections/nested-cost}
+\input{sections/near-fiber}
+\input{sections/half-transition}
+\input{sections/visible-translation}
+\input{sections/edge-half-period}
+\input{sections/edge-triangles}
 
 \begin{thebibliography}{99}
 \bibitem{ChN} J. Cheeger and A. Naber,
@@ -106,6 +124,9 @@ Ricci 平坦多様体の列で，正規直交枠が一部の方向の同時反�
 \bibitem{Short} \emph{Calabi--Yau 三次元多様体の変形と短い整三次類をもつ部分の体積}，
 \href{https://github.com/uedakazushi/cy3-boundedness/blob/main/papers/short-classes.tex}
 {\texttt{short-classes.tex}}，v4.0．
+\bibitem{Dual} \emph{非崩壊 RCD 空間の双対性と Calabi--Yau 三次元多様体の崩壊極限}，
+\href{https://github.com/uedakazushi/cy3-boundedness/blob/main/papers/limit-duality.tex}
+{\texttt{limit-duality.tex}}，v3.2．
 \bibitem{Mirror} \emph{Ricci 平坦多様体の熱核の交換子と鏡の反射による格子の保存}，
 \href{https://github.com/uedakazushi/cy3-boundedness/blob/main/papers/mirror-lattice.tex}
 {\texttt{mirror-lattice.tex}}，v1.6．

@@ -1,0 +1,89 @@
+% !TeX root = ../signed-development.tex
+\section{符号の定まる方向での微分}\label{sec:even-gradients}
+
+前節までの拡大で，$e,Je$ による微分は底の上で直接扱える．
+二軌道であれば片方と底を同一視し，
+一軌道であれば対合の作用をもつ $W$ の上に底の関数を戻す．
+このとき $e,Je$ による平行移動は対合と可換であり，
+どちらの場合にも底の上に一径数群を定める．
+
+\begin{lemma}\label{lem:even-gradients}
+定理\ref{thm:signed-development}の設定で
+定理\ref{thm:lifted-trace}の構成を用いる．
+$\sigma_j=1$ とし，$f_i$ はある球内で一様 Lipschitz で，
+$f$ に局所一様収束するとする．
+その内部のコンパクト台の連続試験関数 $\eta$ を
+共通の空間から制限して用いると，
+\begin{equation}\label{eq:even-gradients}
+    \lim_i\int\eta_i\chi_i\langle\nabla f_i,A_{i,j}\rangle\,dm_i
+          =\int_{\tZ}(\eta\circ\pi)\,\partial_j(f\circ\pi)\,d\tm .
+\end{equation}
+右辺は平坦な軌道上での通常の弱微分による．
+\end{lemma}
+\begin{proof}
+初めに内側で一致するように $f_i$ を切断し，
+有界な台をもつ大域一様 Lipschitz な関数とする．
+切断は球の中心からの距離でとってよい．
+$\eta_i$ を第\ref{sec:lifted-heat}節のスカラー入力の一つから来る
+$\sH_t\psi_i$ に替えた式を考える．
+部分積分で左辺の積分は
+\[
+          -\int f_i \langle D_j(\sH_t\psi_i,0),\mathbf e\rangle\,dm_i
+                                                        +o(1)
+\]
+になる．実際，$\mathbf e=(1,0)$ で，
+$\operatorname{div}(\chi_i A_{i,j})$ は局所二乗平均で消える．
+命題\ref{prop:analytic-words}と
+\eqref{eq:lifted-heat}により，極限は
+$-(f\circ\pi)\partial_j(\sH_t\psi\circ\pi)$ の積分である．
+ここで $f_i$ は一様に収束するスカラーなので
+\eqref{eq:pair-norm}の試験として使える．
+平坦な軌道で部分積分し，$t\downarrow0$，
+さらに入力の一様稠密性を使う．
+左辺で試験を戻す誤差は，被積分関数の微分が一様有界で
+台も有界だから，熱核の局所一様収束と
+補題\ref{lem:scalar-kernel}により抑えられる．
+\end{proof}
+
+\begin{lemma}\label{lem:real-slope}
+定理\ref{thm:near-the-path}の拡大で，
+\eqref{eq:scale-lift}を満たす中心をとる．経路上の中心でもよい．
+拡大した距離の単位で長さを保ってベクトルを移し，
+$x_i$ から中心での値を引いて距離と同じ倍率で拡大したものを $X_i$ と書く．
+$f_i$ をこの単位での調和関数とし，その定義域は任意の固定球を
+最後には含むとする．$\lambda=1,2$ に対し，それぞれ
+\[
+                        V_{i,1}=\nabla X_i,\qquad V_{i,2}=J\nabla X_i
+\]
+とおく．各固定球で $|\nabla f_i|$ が一様有界，
+$\nabla f_i-V_{i,\lambda}\to0$ が二乗平均で成立するなら，
+$f_i$ から中心での値を引いたものは部分列で局所一様収束し，
+極限を $\R^6$ に引き戻すと，定数を除いて第 $\lambda$ 座標に等しい．
+特に $\lambda=1,\ f_i=X_i$ に適用できる．
+\end{lemma}
+\begin{proof}
+\eqref{eq:scale-lift}により
+$\chi_i A_{i,\lambda}-V_{i,\lambda}$ は局所二乗平均で消える．
+また $|\nabla f_i|^2\to1$ が局所一乗平均で成立する．
+Bochner 公式で $|\nabla f_i|^2$ は劣調和なので，
+内側の球では $\sup|\nabla f_i|\le1+o(1)$ となる．
+ここで用いる劣調和関数の平均値評価の簡単な説明を付す．
+$u=(|\nabla f_i|^2-1)_+$ は局所有界かつ弱劣調和である．
+実際，中心を $q$，球の半径を $d$ とし，
+球内での $u$ を零延長したものを $u_0$ とすれば
+\[
+                 \sH_t u_0+\sup u\,
+                  \frac{d_i(q,\cdot)^2+2nt}{d^2}
+\]
+は，距離比較により境界と初期値で $u$ 以上の優解となる．
+時刻 $t>0$ の項は \eqref{eq:sharp-gaussian}と
+局所一乗収束により一様に消える．
+その後 $t\downarrow0$ とすれば主張を得る．
+
+従って極限を軌道に引き戻すと局所 $1$-Lipschitz である．
+\eqref{eq:even-gradients}で第 $\lambda$ 方向の微分は一である．
+実際，右辺の微分は対合で不変なので，
+底での連続試験だけでその値が分かる．
+さらに $\R^6$ に引き戻すと他方向の微分は零でなければならない．
+従って所要の座標である．
+\end{proof}

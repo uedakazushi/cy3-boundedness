@@ -1,0 +1,70 @@
+% !TeX root = ../signed-development.tex
+\section{異なる半径の球での中央値}\label{sec:moving-medians}
+
+前節の $y$ で，熱時間を $b^2$ に保ち，それより大きい球で
+第\ref{sec:moving-average}節の対角を比較する．
+半径 $r\gg b$ の球では，$\log L_b$ に定数を足しても，
+体積比較だけでは $O(1+\log(r/b))$ の上界しか得られない．
+微分の誤差にこの因子を掛けることを避けるため中央値を用いる．
+
+\begin{proposition}\label{prop:moving-medians}
+$y$ で長さ $b$ 以上の \eqref{eq:scale-good}，
+\eqref{eq:quarter-volume}を仮定する．
+$f=\log L_b$ または $N_{b,l,v}$ とする．
+このとき
+\begin{equation}\label{eq:median-transfer}
+      \left|\av_{B_b(y)} f-\av_{B_b(z_i)}f\right|\to0,\qquad
+          \av_{B_b(y)}|f-\av_{B_b(y)} f|\to0
+\end{equation}
+であり，$y,b$ の選択に関して一様である．
+\end{proposition}
+\begin{proof}
+\proofstep{中央値での切断}
+$m_r$ を $B_r(y)$ における $f$ の任意の中央値とする．
+すなわち，$m_r$ より大きい部分と小さい部分の体積は
+いずれも半分以下である．
+$\tau(a)=\max(-1,\min(a,1))$ とし，
+$F=\psi(\chi)\tau(f-m_r)$ とおく．
+$\psi$ は命題\ref{prop:moving-average}の証明のものである．
+$F$ の中央値の一つは零である．
+従って $\av_{B_r(y)}|F|$ は平均からの一乗振動以下である．
+\eqref{eq:edge-gradient}は $\psi$ を掛けた切断後にも，
+右辺の定数を変えて勾配の上界を与える．
+命題\ref{prop:heat-ball}と \eqref{eq:scale-sum}を用いると
+\begin{equation}\label{eq:clip-oscillation}
+    \av_{B_r(y)}|F|\le C r K_r(y)
+                         \le C_L a_i^{\alpha/4}(r/a_i)^{1/8}
+                    \qquad (b\le r\le a_i).
+\end{equation}
+実際，熱核の交換子を平均する球には半径 $2r$ を使い，
+$bK_r(y)\le rK_r(y)=o(1)$ である．
+
+\proofstep{球の重なり}
+$r/2\le r'\le r$ で $r'\ge b$ とする．
+$B_{r'}(y)$ の体積は $B_r(y)$ の一定割合以上で，
+\eqref{eq:scale-lift}により $\psi=1$ はそのうちの
+$1-o(1)$ の割合を占める．
+従って \eqref{eq:clip-oscillation}の二つの関数の絶対値の和が，
+右辺の固定倍以下となり，しかも $\psi=1$ となる点がある．
+右辺は一様に零に近づくので，その点では二つとも
+$\tau$ の線型部分に入る．従って
+\[
+                      |m_{r'}-m_r|
+                              \le C_L a_i^{\alpha/4}(r/a_i)^{1/8}.
+\]
+これを足せば $|m_b-m_{a_i}|\to0$ である．
+
+$z_i$ を中心とする半径 $a_i$ までの同じ評価も使える．
+実際，$z_i$ は経路上にあるので，
+\eqref{eq:line-k}で $rK_r(z_i)\le C r^{2/3}$ を使えばよい．
+二つの半径 $a_i$ の球の中央値は，
+$B_{(L+2)a_i}(z_i)$ で同じ切断と Poincaré 不等式を用い，
+両方がその一定割合以上を占めることから比較できる．
+これで両中心での $m_b$ の差が零に近づく．
+
+最後に半径 $b$ の各球上では，$f$ からその中央値を引いた量は
+体積比較と \eqref{eq:ball-word}で一様有界である．
+従って \eqref{eq:clip-oscillation}と $\psi=1$ の割合から，
+中央値からの一乗振動自体が零に近づく．
+これで平均についての二つの主張を得た．
+\end{proof}

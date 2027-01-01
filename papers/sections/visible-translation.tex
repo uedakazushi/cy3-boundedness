@@ -1,0 +1,44 @@
+% !TeX root = ../signed-development.tex
+\section{接線の複素方向が見えるときの固定点の排除}\label{sec:visible-translation}
+
+\begin{theorem}\label{thm:visible-translation}
+第\ref{sec:nested-cost}節のいずれかの中心で，
+長さ $d_i'$ が $v_i\le d_i'=O(h_i)$ を満たすとする．
+この長さでの拡大の任意の極限について，一軌道なら対合は自由である．
+特に $d_i'=o(h_i)$ なら二軌道で，底は始点での平坦な積と同じである．
+$d_i'/h_i\to c\in(0,\infty)$ で一軌道なら，
+対応するトーラスの格子 $\Gamma$ は
+\begin{equation}\label{eq:visible-glide}
+                   \Gamma=\lambda\Z Je\oplus(\Gamma\cap P_-)
+\end{equation}
+の形であり，対合は原点を変えて
+$[u]\mapsto[Ru+\frac12\lambda Je]$ と表される．
+\end{theorem}
+
+\begin{proof}
+$d_i'\asymp v_i$ なら，命題\ref{prop:edge-lengths}で群が離散であり，
+定理\ref{thm:free-edge}の証明が適用できる．
+実際，経路に近い中心でも
+補題\ref{lem:weighted-scales}と定理\ref{thm:near-the-path}により
+非崩壊と，拡大後の曲率の二乗積分の消滅が成り立つ．
+
+$v_i=o(d_i')$ とし，対合に固定点があると仮定する．
+第\ref{sec:near-fiber}節の $\ell=2$ の場合を用いる．
+$b_i^0=v_i=m_i^*$ として命題\ref{prop:half-transition}の二条件を確かめる．
+$t_i\asymp v_i$ のときは群は離散であり，
+$Je$ は実直線方向である．
+そのため対合があれば固定点をもつ．
+実際，$G\subset P_-$ なら $a+Ra\in G$ により
+$a\in P_-$ で，$(1-R)(a/2)=a$ である．
+従って先ほどの非崩壊の議論から一軌道の場合はなく，
+\eqref{eq:two-ball-ratio}で第一条件が従う．
+$v_i=o(t_i),\ t_i=o(d_i')$ のときも
+$G\subset P_-$ であり，対合があれば固定点をもつ．
+固定方向は $e,Je$ に限られるから第二条件も満たす．
+これは命題\ref{prop:half-transition}に反する．
+
+最後に $d_i'\asymp h_i$ なら $G$ の最大の実部分空間は
+$P_-$ に含まれる．これを先に割ってから
+定理\ref{thm:free-edge}の最後の格子の議論を用いると，
+\eqref{eq:visible-glide}と半周期の表示を得る．
+\end{proof}

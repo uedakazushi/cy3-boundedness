@@ -1,0 +1,55 @@
+% !TeX root = ../signed-development.tex
+\section{辺に平行な方向の半周期の存在}\label{sec:edge-half-period}
+
+\begin{theorem}\label{thm:edge-half-period}
+命題\ref{prop:edge-lengths}の仮定の下で，
+$h_i\ge s_i$ とする．すなわち，$Je$ が属する段が
+最後の一次元の段だけに限られる場合を除く．
+$h_i$ を単位としたとき，その段のトーラスの格子は
+\eqref{eq:visible-glide}の形である．
+実際，辺に近づく点を中心に，$h_i$ に比較できる長さで拡大し，
+その対合が $Je$ 方向の半周期の移動を伴う一軌道の極限をとれる．
+\end{theorem}
+
+\begin{proof}
+定理\ref{thm:edge-collision}で，極限でちょうど反射する時刻に対応する
+点 $z_i$ をとる．
+$a_i\to0$ を十分ゆっくり選べば $r_i=o(a_i)$ であり，
+経路上の $z_i$ で長さ $a_i$ を単位とすると，
+極限は境界上に中心をもつ半平面である．
+実際，元の距離での収束と，反射する点の固定近傍での
+半平面の表示を用いる．
+始点の同じ長さでの極限は $\R^2$ だから，
+定理\ref{thm:edge-translations}の一軌道の場合で，
+中心の持ち上げは固定点である．
+
+第\ref{sec:nested-cost}節の第一の場合で，
+$d_i'=a_i$，$\ell=1$，$m_i^*=s_i$，
+$\alpha=1$ として補題\ref{lem:near-fiber}の $S_i$ をとる．
+$b_i^0=h_i$ とする．
+$h_i=o(t_i),\ t_i=o(a_i)$ なら，
+命題\ref{prop:edge-lengths}により始点の $G$ は $\R Je$ を含む．
+$W$ の上では正の固有方向は $e$ の実直線のみで，
+対合の平行移動成分はこの方向にはない．
+負の方向の平行移動成分は原点を変えて消せる．
+従って命題\ref{prop:half-transition}の第二条件が成り立つ．
+
+よって第一条件が破れる．部分列で $y_i\in S_i$ と
+$t_i\ge h_i,\ t_i/h_i\to c<\infty$ があり，
+$R_i(y_i,t_i)$ の極限は一未満である．
+この拡大は一軌道である．
+ここで $\ell=1$ の選択では $\alpha=1$ を用いたので，
+$y_i$ を第\ref{sec:nested-cost}節の第二の場合の中心とし，
+今度は $d_i'=t_i$ として定理\ref{thm:visible-translation}を使える．
+従って対合は自由であり，格子は \eqref{eq:visible-glide}の形となる．
+$t_i$ を単位にした格子から $h_i$ を単位にした格子へは
+全方向を $c$ 倍するだけである．
+\end{proof}
+
+ここで $h_i\ge s_i$ の条件は，接線座標一つで値を選ぶ際に
+\eqref{eq:profile-power}の指数を四にするために使った．
+$h_i=v_i=o(s_i)$ の場合，長さ $s_i$ より小さい区間では
+同式の指数が五になる．
+このとき $t$ の一次に相当する例外球の費用に
+$(t/a_i)^{1/2}$ の損失が残るので，
+$\ell=1$ の値の選択には同じ証明を使えない．

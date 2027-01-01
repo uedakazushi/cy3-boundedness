@@ -1,0 +1,88 @@
+% !TeX root = ../signed-development.tex
+\section{接線の複素方向の調和関数}\label{sec:edge-conjugate}
+
+定理\ref{thm:near-the-path}の $t_i$ をここでは $d_i'$ と書き，
+これを単位とする．経路上または \eqref{eq:scale-good}を
+長さ $d_i'$ 以上で満たす点での極限が $W$ またはその対合による商であるとする．
+$W$ の第二座標の方向について，次の二つの場合を考える．
+\begin{enumerate}
+ \item $d_i'=o(h_i)$ である．このとき $Je$ は実直線方向である．
+ \item $d_i'/h_i\to c\in(0,\infty)$ である．
+ このとき $Je$ は平坦トーラスの一方向である．
+\end{enumerate}
+どちらでも，対合が固定点をもてば，その小近傍で
+$W$ の二つの線型座標 $X,Q$，すなわち $e,Je$ に対応する
+座標が底の上で定まる．
+実際，固定点を原点とすると対合は $R$ による．
+従って底はその近傍で
+\begin{equation}\label{eq:edge-local-product}
+                  \R^2\times(\R^k/\{\pm1\}),\qquad 1\le k\le4
+\end{equation}
+の原点近傍と等長である．$n$ の実直線が残るため $k\ge1$ である．
+ここで $X,Q$ は第一因子への射影の二成分である．
+
+\begin{proposition}\label{prop:edge-conjugate}
+この固定点の近傍で，元の単位の調和関数の組
+$F_i=(x_i,q_i)$ があり，次が成り立つ．
+\begin{enumerate}
+ \item 固定点に近づく点での値を引き，$d_i'$ で割れば，
+ $F_i$ は $(X,Q)$ に局所一様収束する．
+ \item 内側の固定した球で
+ \begin{equation}\label{eq:almost-conjugate}
+             |\nabla F_i|\le C,\qquad
+                    \sup|\nabla q_i-J\nabla x_i|\to0 .
+ \end{equation}
+ \item この球の内部に留まる点 $y_i$ が
+ 長さ $b_i=o(d_i')$ 以上で \eqref{eq:scale-good}を満たすとする．
+ $b_i$ を単位とする $y_i$ での拡大において，
+ $(F_i-F_i(y_i))/b_i$ は，部分列で，
+ 両方の実直線の座標への射影に局所一様収束する．
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+第一成分は補題\ref{lem:real-slope}による．
+第二成分を作る．まず $d_i'$ を単位とし，
+固定点近傍の小さい球で $Q$ の Lipschitz 定数を一とする．
+実際，両方の持ち上げに対して差は同じである．
+共通の距離空間に延長し，近似列に制限したものを $g_i$ とする．
+この単位では $X_i$ を補題\ref{lem:real-slope}のようにとる．
+少し内側の任意の球で
+\begin{equation}\label{eq:dual-gradient}
+                  \av|\nabla g_i-J\nabla X_i|^2\to0
+\end{equation}
+である．実際，補題\ref{lem:even-gradients}に $j=2$ を用いると，
+$\chi_i A_{i,2}$ を $J\nabla X_i$ に替えられ，
+二つの勾配の内積の極限は一となる．
+$\av |\nabla X_i|^2\to1$ と $|\nabla g_i|\le1$ で結論を得る．
+固定点近傍の球はこの拡大の元の中心のまわりの固定球に含まれ，
+体積はその一定割合以上であるから，ここで必要な
+\eqref{eq:scale-lift}を使える．
+
+\eqref{eq:dual-gradient}の成り立つ球で
+$g_i$ を調和置換して $q'_i$ とする．
+$J\nabla X_i$ は発散零だから
+\[
+ \int|\nabla(q'_i-g_i)|^2
+       =\int\langle J\nabla X_i-\nabla g_i,\nabla(q'_i-g_i)\rangle .
+\]
+従って置換後にも \eqref{eq:dual-gradient}が成り立つ．
+また置換前後の値の差は球での二乗平均で消える．
+実際，差を零延長し，二倍球での Poincaré 不等式を用いる．
+二倍球の外側半分に体積の一定割合があることは極限から分かる．
+調和関数の内部勾配評価で局所一様収束も従う．
+
+$\nabla q'_i-J\nabla X_i$ は $J$ の平行性と Ricci 平坦性から
+接続の意味で調和である．その二乗長は劣調和だから，
+補題\ref{lem:real-slope}の証明の平均値評価で，
+内側では一様に消える．元の単位に戻し $q_i=d_i' q'_i$ とすれば
+\eqref{eq:almost-conjugate}を得る．
+最後の主張には定理\ref{thm:near-the-path}と
+補題\ref{lem:real-slope}を二成分に使えばよい．
+\end{proof}
+
+一つの接線座標だけを使う場合には $Je$ が潰れた後でも
+補題\ref{lem:real-slope}が使える．
+その場合，固定点の小さい近傍は
+$\R\times(\R^k/\{\pm1\})$ の原点近傍であり，
+残る第一因子への射影だけをとる．

@@ -1,0 +1,97 @@
+% !TeX root = ../signed-development.tex
+\section{指定した座標値に近い集合}\label{sec:near-fiber}
+
+前節の $d_i'$ を単位として $z_i'$ で拡大し，
+極限を $W$ の対合による商とする．
+その商に，固定点の像 $p$ が存在するとする．
+次の二つの状況を扱う．
+\begin{enumerate}
+ \item $\ell=2$ では $d_i'=O(h_i)$ とし，部分列で
+ $d_i'/h_i$ の極限をとる．
+ 命題\ref{prop:edge-conjugate}の $F_i=(x_i,q_i)$ を使う．
+ \item $\ell=1$ では $h_i=o(d_i')$ とし，
+ $F_i=x_i$ を使う．
+\end{enumerate}
+$m_i^*=o(d_i')$ とする．
+どちらの場合も $p$ の近くは
+$\R^\ell\times(\R^k/\{\pm1\})$ の原点近傍で，
+$F_i$ は値を平行移動し $d_i'$ で割れば
+第一因子への射影に収束する．$k\ge1$ である．
+$p_i'$ を $p$ に収束する点とし，$F_i(p'_i)=0$ としておく．
+固定した $c>0$ を，半径 $10c$ までこの表示と
+局所 Lipschitz 上界が使えるように小さくとる．
+さらにこの範囲が前節の $A$ の内側に入るようにする．
+
+\begin{lemma}\label{lem:near-fiber}
+$\xi_i\in\R^\ell$，$\epsilon_i>0$，
+$|\xi_i|/d_i'\to0,\ \epsilon_i\to0$ を選び，
+\[
+      S_i=\{y\in\overline B_{c d_i'}(p_i'):
+                               |F_i(y)-\xi_i|\le\epsilon_i m_i^*\}
+\]
+に次の性質を課せる．
+\begin{enumerate}
+ \item $S_i$ の全ての点で，$m_i^*$ 以上の
+ \eqref{eq:scale-good}が前節で選んだ指数で成立する．
+ \item $m_i^*\le t_i\le d_i'$ とし，
+ $y_i\in B_{c d_i'/2}(p_i')$ が
+ $|F_i(y_i)-\xi_i|=o(t_i)$ を満たせば，
+ $d(y_i,S_i)=o(t_i)$ である．特に $S_i$ は空でない．
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\proofstep{値の選択}
+補題\ref{lem:nested-cost}の五倍球のうち
+$B_{2c d_i'}(p_i')$ に交わるものを考える．
+それらの半径の最大は $o(d_i')$ である．
+$C$ を $F_i$ の一様 Lipschitz 上界とし，
+$\xi_i$ を全ての
+$B_{(5C+2)d_j}(F_i(y_j))$ の外に，
+$|\xi_i|=o(d_i')$ を満たして選ぶ．
+これは合併の $\ell$ 次元体積が $o((d_i')^\ell)$ だから可能である．
+$D(y)=|F_i(y)-\xi_i|$ とする．
+すると $B_{2c d_i'}(p_i')$ で
+\begin{equation}\label{eq:target-good}
+       \max(m_i^*,D(y))\le t\le a_i
+                  \quad\Longrightarrow\quad
+       y\text{ は半径 }t\text{ の不等式 \eqref{eq:scale-good}を満たす}
+\end{equation}
+となる．実際，破れば $d_j\ge t$ の五倍球の中で
+$D(y)\le t$ となってしまう．これで第一の主張は
+$\epsilon_i\le1$ であれば満たされる．
+
+\proofstep{座標の誤差の縮小}
+$y_i$ が $B_{3c d_i'/2}(p_i')$ 内にあり，
+$m_i^*\le D_i=D(y_i)=o(d_i')$ とする．
+長さ $D_i$ で拡大すれば，\eqref{eq:target-good}により
+定理\ref{thm:near-the-path}が使える．
+$\ell=2$ のときは命題\ref{prop:edge-conjugate}により，
+$\ell=1$ のときは補題\ref{lem:real-slope}により，
+$(F_i-F_i(y_i))/D_i$ は部分列で実直線因子への射影に収束する．
+$\ell=1$ では $Je$ も見えるようになる可能性があるが，
+$e$ は常に実直線であり，対合の平行移動成分も
+$e$ の方向にはない．
+従って $\xi_i$ に対応する座標をもつ点が，
+極限では中心から距離一の所にある．
+特に，十分先で $d(y_i,y'_i)\le2D_i$ かつ
+$D(y'_i)\le D_i/2$ の点がある．
+この結論は任意の $D_i=o(d_i')$ の列で成り立つので，
+一つのそうした列を上限とする全ての $D$ で一様に使える．
+
+一方，$D(y)\le m_i^*$ なら，同じ議論を長さ $m_i^*$ で使い，
+\[
+        d(y,y')\le D(y)+\epsilon_i m_i^*,\qquad
+                                D(y')\le\epsilon_i m_i^*
+\]
+となる $y'$ をとれる．ここで $\epsilon_i\to0$ はこの範囲で
+一様に選べる．実際，一様性が破れる列でも，
+目標の座標差を $m_i^*$ で割ったものが閉単位球で収束する
+部分列をとり，射影による極限でその差だけ離れた点をとればよい．
+
+$D(y_i)=o(t_i)$ のとき，初めの操作で誤差を半減し，
+$m_i^*$ 以下になった段で後の操作を行う．
+全移動距離は $5D(y_i)+\epsilon_i m_i^*=o(t_i)$ 以下であり，
+最初は $B_{c d_i'/2}(p_i')$ にいたから，最後まで必要な球内に収まる．
+特に $p_i'$ と $t_i=d_i'$ に適用すれば空でないことも分かる．
+\end{proof}

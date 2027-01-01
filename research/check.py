@@ -1936,4 +1936,22 @@ def half_energy68():
                 assert projected_step==2 and shift%2==1
 half_energy68()
 
+# Local exception budgets and the two projections attached to edges.
+def edge_planes69():
+    from sympy import Matrix, cos, pi, sin
+    a,t,p=symbols("a69 t69 p69",positive=True)
+    for dim in [1,2]:
+        for alpha in [1,R(1,2)]:
+            cost=a**alpha*(t/a)**R(1,2)*p*(t/a)**(3+dim)/t**4
+            assert simplify(cost/(a**(alpha-4)*p)-(t/a)**(dim-R(1,2)))==0
+            assert R(8,3)-alpha>0
+    e=Matrix([1,0])
+    for n,v in [(2,0),(3,R(1,4)),(4,R(1,2)),(6,R(3,4))]:
+        f=Matrix([cos(pi/n),sin(pi/n)])
+        P,Q=e*e.T,f*f.T
+        assert P**2==P and Q**2==Q
+        assert (P*Q)**5*e==v**5*e
+        assert v==0 or 0<v<1
+edge_planes69()
+
 print("Auxiliary equalities and finite checks passed.")

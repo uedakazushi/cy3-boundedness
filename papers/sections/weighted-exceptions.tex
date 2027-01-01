@@ -1,0 +1,108 @@
+% !TeX root = ../signed-development.tex
+\section{指定した長さ以上での例外球}\label{sec:weighted-exceptions}
+
+$z_i$ を定理\ref{thm:edge-collision}の経路上にとり，
+$a_i\to0$，$L\ge1$ を固定して $B_{L a_i}(z_i)$ を考える．
+二つの場合をまとめて扱う．$\ell\in\{1,2\}$ とし
+\[
+        m_i^*=\begin{cases}
+                v_i&(\ell=2),\\
+                s_i&(\ell=1).
+               \end{cases}
+\]
+$a_i\ge m_i^*$ とする．
+\eqref{eq:edge-profile}により，$m_i^*\le t\le a_i$ で
+\begin{equation}\label{eq:profile-power}
+                   p_i(t)\ge c\,p_i(a_i)(t/a_i)^{3+\ell}.
+\end{equation}
+$Z_i$ は \eqref{eq:edge-powers}の関数とし，
+$U_i$ の外でも $Y_i$ を含むように延長する．
+$W_i=Z_i^4+|\Rm_i|^2$ と書く．
+$\alpha=1$ または $1/2$ とする．指定しないときは $\alpha=1$ とする．
+$B_{L a_i}(z_i)$ 内の点 $y$ が
+\begin{equation}\label{eq:scale-good}
+       \int_{B_t(y)} W_i\,d\mu_i
+              \le a_i^\alpha(t/a_i)^{1/2}\frac{p_i(t)}{t^4}
+                   \qquad(b\le t\le a_i)
+\end{equation}
+を満たすとき，$y$ は長さ $b$ 以上で条件を満たすという．
+$\alpha=1$ の方が強い条件となる．
+常に $m_i^*\le b\le a_i$ とする．
+
+\begin{lemma}\label{lem:weighted-exceptions}
+\eqref{eq:scale-good}に使う球を次のように一斉に選べる．
+有限個の $B_{d_j}(y_j)$ で
+\begin{equation}\label{eq:weighted-cost}
+            \sum_j(d_j/a_i)^{\ell-1/2}\le C_L a_i^{8/3-\alpha}
+\end{equation}
+となり，ある半径 $t\in[m_i^*,a_i]$ で
+\eqref{eq:scale-good}を破る点は，
+$d_j\ge t$ となるものの五倍球に入る．
+\end{lemma}
+\begin{proof}
+$z_i$ は経路上なので，任意の固定した $A\ge1$ に対し
+\begin{equation}\label{eq:path-energy}
+          \int_{B_{A a_i}(z_i)} W_i\,d\mu_i
+                       \le C_A a_i^{-4/3}p_i(a_i)
+\end{equation}
+である．これは定理\ref{thm:edge-collision}の証明と
+\eqref{eq:edge-volumes}による．
+破る球の中から半径の上限の半分を超える球を一つ選び，
+交わる球を除いて繰り返す．半径に正の下界があるから
+各 $i$ で有限回で終わる．
+選んだ球の半径を二倍したものを $d_j$ とする．
+すると被覆の条件を満たし，もとの互いに交わらない球の上で
+右辺の下界
+\[
+                  c\,a_i^{\alpha-4}p_i(a_i)(d_j/a_i)^{\ell-1/2}
+\]
+が \eqref{eq:profile-power}により使える．
+\eqref{eq:path-energy}で足せばよい．
+\end{proof}
+
+\begin{lemma}\label{lem:weighted-scales}
+点 $y$ が長さ $b$ 以上で \eqref{eq:scale-good}を満たし，
+\begin{equation}\label{eq:quarter-volume}
+        \mu_i(B_t(y))\ge p_i(t)/4\qquad(b\le t\le a_i)
+\end{equation}
+とする．$b\le r\le a_i$ で第\ref{sec:heat-ball}節の
+重みの中心を $y$，半径を $r$ とし，対応する $K$ を $K_r(y)$ と書く．
+このとき
+\begin{equation}\label{eq:scale-sum}
+             rK_r(y)\le C_L a_i^{\alpha/4}(r/a_i)^{1/8}
+\end{equation}
+である．$Y_i^4$ を $Z_i^4$ に替えても同様である．
+さらに任意の固定した $A\ge1$ で，一様に
+\begin{equation}\label{eq:scale-lift}
+      \av_{B_{A r}(y)}\big(1-\chi_i+||\nabla x_i|-1|\big)\to0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+半径 $r$ の球と半径 $2^j r$ の二進環に分ける．
+$2^j r\le a_i$ では \eqref{eq:scale-good}を用い，
+$p_i(2^j r)\le 2^{6j}p_i(r)$ と
+\eqref{eq:quarter-volume}で重みの分母を処理する．
+重みの指数 $N_0$ によって和は収束する．
+$t\ge a_i$ では，$a_i$ での \eqref{eq:path-energy}の右辺を
+$C_L(t/a_i)^6$ 倍した上界を使える．
+実際，経路上で $z_i$ と時刻の差が $a_i$ 以下の点において，
+極大関数 $K_i$ を $C a_i^{-1/3}$ 以下にでき，
+中心の変更と体積比較で従う．
+外側への延長分は経路から固定距離があり，
+積分の一様上界と $p_i(a_i)\ge c a_i^6$ で処理できる．
+この外側の二進環の和の $r^4$ 倍は
+\[
+             C_L a_i^{8/3}(r/a_i)^{N_0-2}
+\]
+以下であり，\eqref{eq:scale-sum}が従う．
+
+経路上で $\chi_i\to1$ と $|\nabla x_i|\to1$ は一様である．
+後者は定理\ref{thm:edge-collision}の証明での始点の条件と
+$|\nabla^2 x_i|\le H_i$ の線積分による．
+半径 $a_i$ の固定倍の球での \eqref{eq:scale-lift}は，
+経路上の中心で定理\ref{thm:edge-collision}の証明の
+同心球での比較を用い，体積比較で中心を移せばよい．
+どちらの関数の微分も $Z_i$ で抑えられるので，
+\eqref{eq:scale-sum}と Poincaré 不等式で
+半径を半減したときの平均の差を足せば \eqref{eq:scale-lift}を得る．
+\end{proof}

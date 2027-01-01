@@ -1,0 +1,87 @@
+% !TeX root = ../signed-development.tex
+\section{測地線に近い中心での平行移動と体積}\label{sec:near-the-path}
+
+\begin{theorem}\label{thm:near-the-path}
+第\ref{sec:weighted-exceptions}節の設定で，
+$y_i\in B_{L a_i}(z_i)$ が $b_i$ 以上の
+\eqref{eq:scale-good}を満たすとする．このとき次が成り立つ．
+\begin{enumerate}
+ \item $b_i\le t\le a_i$ で一様に
+ \begin{equation}\label{eq:near-profile}
+                  \tfrac12-o(1)\le
+              \mu_i(B_t(y_i))/p_i(t)\le1+o(1).
+ \end{equation}
+ \item 任意の $b_i\le t_i\le a_i$ で，$y_i$ において
+ 長さ $t_i$ を単位として拡大したとき，
+ 定理\ref{thm:edge-translations}の結論が成り立つ．
+ 特に，$W$ を始点での平坦な積とすると，
+ 極限は $W$ または \eqref{eq:affine-involution}による商である．
+ \item その極限で中心を $\bar y$，その $W$ への持ち上げを $w$，
+ 対合を $\iota$ とする．任意の中心の列 $q_i$ がこの拡大で
+ $\bar q$ に収束し，$q$ を $\bar q$ の持ち上げとする．
+ 一軌道の場合，任意の $A>0$ で
+ \begin{equation}\label{eq:two-ball-ratio}
+      \lim_i\frac{\mu_i(B_{A t_i}(q_i))}{p_i(A t_i)}
+               =\frac{\mathrm{vol}_W(B_A(q)\cup B_A(\iota q))}
+                            {2\mathrm{vol}_W(B_A(q))}.
+ \end{equation}
+ 二軌道では右辺を一とする．
+ $A$ は正の定数に収束する列で置き換えてもよい．
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\proofstep{体積を仮定した比較}
+まず $t_i$ 以上で \eqref{eq:quarter-volume}を仮定する．
+補題\ref{lem:weighted-scales}で，
+$t_i$ を単位とした任意の固定球で
+\eqref{eq:signed-small}が成り立つ．
+実際，$t_iK_{t_i}(y_i)\to0$ を使い，
+重みの下界で固定球での積分に移せる．
+命題\ref{prop:moving-medians}を $b=t_i$ で用いると，
+平均を経路上の中心 $z_i$ へ，さらに
+命題\ref{prop:moving-average}により始点に移せる．
+したがって定理\ref{thm:edge-translations}の証明の
+\eqref{eq:mean-volume}，\eqref{eq:mean-group}を使い，
+同じ群と \eqref{eq:edge-volumes}を得る．
+
+このとき長さ $t_i$ の単位での極限の測度を
+$p_i(t_i)$ を分母として書けば，
+一軌道の場合は $W$ 上の体積を $2\omega(W)$ で割って
+押し出したものである．二軌道の場合には
+各軌道で同じ係数を用いて二つの押し出しを足す．
+始点での同じ測度は $W$ の体積の $1/\omega(W)$ 倍である．
+従って体積収束により \eqref{eq:two-ball-ratio}を得る．
+この式自体は定理\ref{thm:edge-translations}の経路上の
+中心での拡大にも全く同じ理由で成り立つ．
+
+\proofstep{体積の仮定を除く}
+$t=a_i$ では，経路上の $z_i$ で拡大し，
+\eqref{eq:two-ball-ratio}で $q_i=y_i$ とすれば，
+部分列に沿うどの極限も $[1/2,1]$ に属する．
+従って十分先で $1/4$ を超える．
+もし $[b_i,a_i]$ で \eqref{eq:quarter-volume}が破れるなら，
+比が $1/4$ となる最大の半径をとる．
+その半径以上で仮定は成り立つので，今の比較を用いれば矛盾する．
+これで全範囲について結論が従う．
+\end{proof}
+
+\begin{corollary}\label{cor:volume-test}
+定理\ref{thm:near-the-path}で，
+長さ $t_i$ での拡大の基点で体積比の極限が $1/2$ であることは，
+一軌道で，中心の持ち上げが対合で固定されることと同値である．
+極限が $1$ 未満ならば，任意の $\epsilon>0$ に対し，
+十分大きい固定した $A$ で
+$\mu_i(B_{A t_i}(y_i))/p_i(A t_i)$ の極限は
+$1/2+\epsilon$ 未満である．
+\end{corollary}
+\begin{proof}
+\eqref{eq:two-ball-ratio}で，中心の違う二つの球が
+測度零を除いて一致することはない．実際，
+$W$ は $e,n$ の実直線因子をもち，
+一方から他方の反対側に実方向に十分進めば，
+一方だけに含まれる開集合がある．
+また二つの中心間の距離を $d$ とすれば，
+和集合は $B_{A+d}(w)$ に入る．
+体積比較で $A\to\infty$ とすれば第二の主張が従う．
+\end{proof}
