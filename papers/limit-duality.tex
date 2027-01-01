@@ -1,0 +1,147 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hmargin=23mm,vmargin=23mm]{geometry}
+\usepackage[unicode,pdfusetitle,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\theoremstyle{definition}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\renewcommand{\proofname}{証明}
+\newcommand{\proofstep}[1]{\par\addvspace{.35\baselineskip}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\HC}{\check H_c}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\DeclareMathOperator{\RCD}{RCD}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\AVR}{AVR}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Lip}{Lip}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\clubpenalty=6000
+\widowpenalty=6000
+\title{境界のない非崩壊 RCD 空間の双対性と\\コンパクト台のコサイクル}
+\author{}
+\date{2027年1月1日\quad v1.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+境界がなく向き付けられた非崩壊 $\RCD(K,n)$ 空間で，
+コンパクト台の $n-1$ 次の実 Čech コホモロジーは
+一次の実特異ホモロジーと同型であることを示す．
+正則な座標のある開集合の閉路を使い，その Poincaré 双対を零延長する．
+閉路が空間全体で消えるとき，双対の消滅を拡大極限に帰着する．
+ユークリッド体積増大をもち双対が消えない空間のうち，
+無限遠での体積比が最大のものを考えると，
+その空間は計量錐でなければならない．
+リンクのコホモロジーを次元に関する帰納法で計算して矛盾を得る．
+さらに，コンパクト空間上の小球で台と係数を制御した原始コチェインを構成する．
+\end{abstract}
+
+\section{序論}\label{sec:intro}
+
+$n\ge2$ を整数とする．非崩壊 $\RCD(K,n)$ 空間とは
+測度が $n$ 次元 Hausdorff 測度 $\HH^n$ であるものをいう．
+境界は余次元一の特異層の閉包とする．向き付けには
+Brena--Bruè--Pigati \cite[定義1.6，命題1.7]{BBP} の意味を使う．
+以下，特に断らなければホモロジーは特異ホモロジー，
+コホモロジーは Čech コホモロジーとし，係数は実数とする．
+$\HC$ はコンパクト台を表す．
+
+\begin{theorem}\label{thm:duality}
+$Y$ を境界がなく向き付けられた非崩壊 $\RCD(K,n)$ 空間とする．
+$U\subset Y$ が開いた位相 $n$ 次元多様体で
+$\dim_{\mathrm H}(Y\setminus U)\le n-2$ とする．
+$H_1(U)\to H_1(Y)$ は全射であり，次を可換にする同型がある．
+\[
+\begin{array}{ccc}
+ H_1(U)&\xrightarrow{\quad\mathrm{PD}\quad}&\HC^{n-1}(U)\\
+ \downarrow &&\downarrow\\
+ H_1(Y)&\xrightarrow{\qquad\sim\qquad}&\HC^{n-1}(Y)
+\end{array}
+\]
+右の縦の写像は零延長である．
+特に $K=0$ でユークリッド体積増大の場合，$\HC^{n-1}(Y)=0$ である．
+\end{theorem}
+
+特異点を除くと残る閉路がある．例えば $n=2$ で平面から
+一点を除くと，その周りの閉路は除いた空間では消えない．
+本稿で扱うのは，その双対を特異点も含めて零延長したときの消滅である．
+この区別により，余次元二の特異層があっても適用できる．
+全ての次数での Poincaré 双対性や，整係数での同型は主張しない．
+
+\subsection{背景と証明の方針}
+
+Calabi--Yau 三次元多様体の原始偏極の次数を抑えるために，
+Ricci 平坦計量の直径を一にして得る極限を調べたい．
+四次元極限の正則点で Kähler 形式が水平四平面を保つとき，
+二形式が定める二次のカレントを，極限の二次のコホモロジーに結び付ける
+問題が生じる．極限の開集合が滑らかな場合には微分形式を使えるが，
+極限全体で特異点を越える操作が必要である．
+本稿では，四次の局所的なコサイクルの差を三次のコチェインでつなぎ，
+三角形の境界に沿ってその和をとる際に必要となる，三次の消滅を調べる．定理\ref{thm:uniform-fill}ではこの消滅から，
+台の半径を定数倍，組の径を定数分の一に替えて係数を一様に制御する．
+
+Sun--Wang--Zhang \cite[定理1.1--1.2，補題3.6]{SWZ} は
+両側 Ricci 曲率限界の下で非崩壊極限の正則部分の一次ホモロジーを調べ，
+小さな閉路への分解と体積比による帰納法を用いた．
+ここでは同様の分解の後に，閉路をコンパクト台のコサイクルに変えてから
+Gromov--Hausdorff 極限と比較する．
+閉路が通る座標の外の，特異点のある部分も含めて原始コチェインを許す．
+体積比の上限を実現する空間があることをこの比較から証明し，
+次にその空間自身の閉路を分解する．
+
+向き付けについては \cite[定理1.16]{BBP}，
+境界については Bruè--Naber--Semola \cite[定理1.6]{BNS}，
+最高次の整カレントについては
+Cavallucci--Marti--Mondino--Perales \cite[定理1.2，8.7]{CMMP} がある．
+一次ホモロジーを消す有限性には
+Mondino--Wei \cite[定理1.2，1.6]{MW} と Wang \cite[主定理，系1.1]{Wang} を使う．
+本稿の議論では，極限そのものが多様体または有理ホモロジー多様体であることや，
+局所可縮性を仮定しない．
+
+\input{sections/cocycle-passage}
+\input{sections/thick-loops}
+\input{sections/maximal-density}
+\input{sections/uniform-cochains}
+
+\begin{thebibliography}{99}
+\bibitem{BBP} C. Brena, E. Bruè and A. Pigati,
+\emph{Lower Ricci Curvature Bounds and the Orientability of Spaces},
+\arx{2412.19288v1}.
+\bibitem{BNS} E. Bruè, A. Naber and D. Semola,
+\emph{Boundary regularity and stability for spaces with Ricci bounded below},
+\arx{2011.08383v1}.
+\bibitem{CMMP} N. Cavallucci, D. Marti, A. Mondino and R. Perales,
+\emph{Orientability of metric manifolds and metric spaces with curvature bounds},
+\arx{2610.03968v1}.
+\bibitem{VC} G. De Philippis and N. Gigli,
+\emph{From volume cone to metric cone in the nonsmooth setting},
+\arx{1512.03113v1}.
+\bibitem{NC} G. De Philippis and N. Gigli,
+\emph{Non-collapsed spaces with Ricci curvature bounded from below},
+\arx{1708.02060v3}.
+\bibitem{KM} V. Kapovitch and A. Mondino,
+\emph{On the topology and the boundary of $N$-dimensional RCD$(K,N)$ spaces},
+\arx{1907.02614v3}.
+\bibitem{Ket} C. Ketterer,
+\emph{Cones over metric measure spaces and the maximal diameter theorem},
+\arx{1311.1307v3}.
+\bibitem{MW} A. Mondino and G. Wei,
+\emph{On the universal cover and the fundamental group of an
+$\RCD^*(K,N)$-space}, \arx{1605.02854v2}.
+\bibitem{SWZ} S. Sun, J. Wang and J. Zhang,
+\emph{On the local topology of non-collapsed Ricci bounded limit spaces},
+\arx{2505.02630v1}.
+\bibitem{Wang} J. Wang,
+\emph{$\RCD^*(K,N)$ spaces are semi-locally simply connected},
+\arx{2211.07087v1}.
+\end{thebibliography}
+\end{document}
