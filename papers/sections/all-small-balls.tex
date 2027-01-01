@@ -1,0 +1,72 @@
+% !TeX root = ../frame-development.tex
+\section{体積の下界と座標の維持}\label{sec:all-small-balls}
+
+\begin{proposition}\label{prop:pair-balls}
+$b_i$ を補題\ref{lem:two-codimensions}で選ぶ．
+任意の $S_i\le a_i=o(R_i)$，$|G_i(z_i)-b_i|\le C_1 a_i$ に対し，
+\eqref{eq:pair-trial} を仮定せずに次が成り立つ．
+\begin{enumerate}
+ \item $z_i$ と $y_i$ での半径 $a_i$ の球の質量の比は一に近づき，
+ $a_i$ の単位での極限は作用を合わせて等長である．
+ \item $z_i$ のまわりの任意の固定倍の $a_i$ の球で，
+ $dQ_i\circ A_i$ は $\operatorname{pr}_{U'}$ に二乗平均で近づく．
+ 原点を移し距離と値を $a_i$ で割った極限で，$Q_i$ は
+ $U'$ への射影となる．特に $S_i=o(a_i)$ ならば等長である．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\proofstep{体積の比較}
+$R_i$ の小さい固定倍までの球の質量を考える．
+$t_i/R_i$ が小さい正の値に収束する場合に，
+$z_i$ と $y_i$ での比は一に近づく．
+第一の場合は平坦な積への収束であり，球の半径を十分小さくする．
+第二の場合は，閉路上の最近点で $R_i$ を単位にすると，
+補題\ref{lem:open-transport}で中心での極限と一致し，
+平坦な積の球の質量は，中心をその中で動かしても同じである．
+
+比が $1/2$ 以上，二以下を $a_i$ と $c_0 R_i$ の間で破るなら，
+比が $1/2$ または二になる最大の半径 $a_i'$ をとる．
+$a_i'=o(R_i)$ であり，$a_i$ を $a_i'$ に替えると
+\eqref{eq:pair-profile} から \eqref{eq:pair-trial} が成立する．
+また $|G_i(z_i)-b_i|\le C_1 a_i'$ である．
+補題\ref{lem:pair-path}により $z_i$ から $o(a_i')$ の点に到達でき，
+補題\ref{lem:open-transport}と体積比較で比が一に近づき矛盾する．
+よって初めから $a_i$ に両補題を適用できる．
+これで第一項と \eqref{eq:pair-summation} が成り立ち，
+\eqref{eq:path-gradient} および平行形式の成分の比較も使える．
+
+\proofstep{微分の比較}
+$Q_i$ の平坦な一成分の微分を $\beta_i$ とする．
+これは閉一形式で，$|\beta_i|\le C$，
+$|\operatorname{div}\beta_i|\le C/R_i$ である．
+$R_i$ の小さい固定倍での微分の収束から，
+$a_i=o(R_i^*)$，$R_i^*=o(R_i)$ となる，十分ゆっくり小さくした
+$R_i^*$ で，所要の二乗平均収束を初めに課せる．
+このことは命題\ref{prop:coarse-map}の第二項を各固定倍で用い，
+対角列で従う．
+$z_i$ のまわりでは $R_i^*$ の固定倍の球まで
+一つの調和座標の枠 $A_i^\alpha$ を使える．
+この枠と $A_i$ は \eqref{eq:harmonic-alignment} で一様に近い．
+
+$R_i^*$ から $a_i$ の固定倍まで十分小さい一定比で半径を縮める．
+各半径 $t$ での
+\[
+          t\av_{B_{2t}}|\nabla A_i^\alpha|
+              +t^2\av_{B_{2t}}|\nabla A_i^\alpha|^2 + C t/R_i
+\]
+の和は \eqref{eq:pair-summation} より零に近づく．
+最後の半径が $a_i$ より小さい固定倍なら，体積比較で同じ上界を使う．
+またこの間の任意の半径の列で \cite[定理22.1]{Short} を使える．
+実際，上記の体積比較と道の結論は $t\ge a_i$ にも使え，
+小さい固定倍は \eqref{eq:path-gradient} による．
+従って \cite[補題83.2]{Short} を用いればよい．
+具体的には $(A_i^\alpha)^t\beta_i$ の平均振動は一段ごとに
+前の半分と，上式の定数倍の和で抑えられる．
+従ってその和は消え，隣り合う球の平均の差を足して
+最終の球でも同じ定ベクトルを得る．微分の上界から二乗平均で成立する．
+この適用は各段の固定倍の球で行い，$X_i$ の球に等長に射影して使える．
+最後に $Q_i$ の局所的な持ち上げに対する方向微分の弱収束により，
+極限の関数が $U'$ への射影と分かる．
+実際，$a_i/S_i$ が有界なら $U'\times T_j$ のトーラスの長さを
+変更した積で，発散するなら $U'$ 自身である．
+\end{proof}

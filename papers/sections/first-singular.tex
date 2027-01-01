@@ -1,0 +1,58 @@
+% !TeX root = ../frame-development.tex
+\section{最初の因子に必ず現れる特異点}\label{sec:first-singular}
+
+\begin{theorem}\label{thm:first-singular}
+定理\ref{thm:first-factor}の仮定の下で，
+補題\ref{lem:first-scale}の中心を補題\ref{lem:typical-lift}の
+条件も満たすように選ぶ．そのコンパクト因子 $Y$ は次のいずれかである．
+\begin{enumerate}
+ \item $u_i=o(r_i)$ で，$Y$ は円周を反射で割った閉区間である．
+ \item $u_i\asymp r_i$ で，$Y$ は二次元平坦トーラスを
+       位数 $2,3,4,6$ のいずれかの回転で割ったものである．
+       錐点の位数は系\ref{cor:visible-orders}の通りであり，
+       $P\subset L$ は Lagrange 平面である．
+       $s_i=o(r_i)$，$t_i=o(s_i)$ であり，
+       命題\ref{prop:lower-blocks}の第三の方向は $Je$ である．
+\end{enumerate}
+第二の場合には，ある整三次類 $z_i$ について
+\begin{equation}\label{eq:large-open-period}
+       c\frac{\sqrt{V_i}}{r_i^2}\le |Z_i(z_i)|
+                       \le\|z_i\|\le C\frac{\sqrt{V_i}}{r_i^2}\to0 .
+\end{equation}
+回転の位数が $3,4,6$ なら $t_i\asymp v_i$ である．
+\end{theorem}
+\begin{proof}
+もし $H$ が自明ならば，定理\ref{thm:third-after-plane}，
+命題\ref{prop:angle-trivial}，定理\ref{thm:transverse-complex}から
+$A$ で $\Psi$ と $\kappa_0$ がともに零になる．これは
+$A$ の正規直交基底 $z,w$ での
+$|\Psi(z,w)|^2+\kappa_0(z,w)^2=1$ に反する．
+従って $H$ は非自明であり，二次元なら $A=P$ で
+$\kappa_0|_A=0$ である．
+この場合には \eqref{eq:frame-period-value} で面積形式を使うと
+右辺が非零となる．左辺の有限個の項のうち絶対値最大の周期をとれば
+\eqref{eq:large-open-period} が従う．残る主張は
+定理\ref{thm:first-factor}，\ref{thm:third-after-plane} による．
+\end{proof}
+
+\begin{corollary}\label{cor:one-short-period}
+$b_3>2$ で \cite[定理18.1]{Short} の $r=1$ の点を選んだとする．
+定理\ref{thm:first-singular}の第二の場合には，十分先で
+符号を除き唯一の最短ベクトル $v_i'$ があり，
+\[
+      \lambda_2\ge c,\qquad
+      \|(v_i')^{2,1}\|\le C\|v_i'\|^{1+1/128},\qquad
+                          z_i\in\Z v_i'
+\]
+である．
+\end{corollary}
+\begin{proof}
+$\|z_i\|\to0$ である一方 $|Z_i(z_i)|/\|z_i\|\ge c'>0$
+だから，同定理の第一の場合は起きない．第二の場合の
+$\lambda_2$ の下界から $z_i$ は最短直線に入り，最短元は原始的である．
+\end{proof}
+
+第一の場合には反射の固定点，第二の場合には回転の固定点を通る
+領域についての議論が残る．とくに命題\ref{prop:angle-trivial}で
+使った二次類を，錐点を除いた領域だけで作っても，そのまま
+零延長できるとは限らない．

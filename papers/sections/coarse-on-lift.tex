@@ -1,0 +1,77 @@
+% !TeX root = ../frame-development.tex
+\section{長い円周上での測度の選択}\label{sec:coarse-on-lift}
+
+内側で測度
+\[
+                  \zeta_i=\nu_i+\sigma_i+
+                            \epsilon_i^{-p}K_i^p\,\nu_i
+\]
+を用いる．第\ref{sec:typical-lift}節の中心条件を使うと
+\begin{equation}\label{eq:pair-large}
+           \zeta_i(B_t(y_i))\le C\nu_i(B_t(y_i))
+                                \qquad(0<t\le\delta/4).
+\end{equation}
+実際，$K_i$ のうち半径 $t$ 以下は二倍球上の $L^{p/2}$
+極大不等式で，それより大きい半径は中心の移動と
+\eqref{eq:open-center} で評価する．
+半径が $\delta$ に近いときは全積分の上界も使える．
+また $\zeta_i$ の全質量は一様有界である．
+
+\begin{lemma}\label{lem:coarse-loop}
+第\ref{sec:pair-setting}節の第二の場合に，
+周期 $\ell_i L_i$ の閉路 $c_i$ があり，次を満たす．
+\begin{enumerate}
+ \item 中心からの道を含めて \eqref{eq:open-path} が成り立ち，
+ 閉路では $\sup|v_i-w|\to0$，距離は円周上のパラメータの差と
+ 定数倍で比較できる．
+ \item 閉路の各点で $R_i$ を単位とした極限は作用を含めて
+     $U_{j-2}\times T_{j-1}$ で，閉路は $w$ 方向の直線に収束する．
+ \item 指定した十分大きい固定した $C_0$ に対し，
+ \begin{equation}\label{eq:coarse-tube-mass}
+       \zeta_i\{d(\cdot,c_i)<C_0 R_i\}
+                          \le C L_i R_i^{q-1}/P_i^\circ .
+ \end{equation}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+$L_i=1$ なら補題\ref{lem:loop-off-cones}で非負関数に
+\[
+               z\longmapsto
+           \frac{\zeta_i(B_{(C_0+3)R_i}(z))}
+                {\nu_i(B_{(C_0+3)R_i}(z))}
+\]
+を使う．一般に，この関数をある球で積分すると，
+半径を $(C_0+3)R_i$ だけ広げた球での $\zeta_i$ 質量の定数倍で
+抑えられる．Fubini の定理と体積比較による．
+各球の $\nu_i$ 質量は \eqref{eq:pair-profile} と
+補題\ref{lem:open-transport}から $R_i^q/P_i^\circ$ と比較できる．
+よって \eqref{eq:open-mass} と同じく積分する時間を使えばよい．
+
+$L_i=o(1)$ なら $L_i$ を単位として
+\cite[補題24.2，命題80.1]{Short} の閉路を作る．
+このとき上の関数の積分は，中心を $y_i$ とする半径 $C' L_i$ の球で，
+その球の $\nu_i$ 質量の定数倍以下である．これは
+\eqref{eq:pair-large} による．
+新しい単位での速度には局所調和枠 $A_i^\alpha$ を使う．
+元の $K_i$ の線積分が消えることも同時に課せる．
+実際，流れの部分と閉じる二線分では，
+$L_i K_i$ の平均が \eqref{eq:pair-large} により
+$O(L_i\epsilon_i)$ である．始点までの道には
+補題\ref{lem:join-open}の半径を半減する議論を使う．
+従って $K_i$ の積分の条件を満たし，閉路上およびそこまでの道で
+$A_i$ がほとんど正規直交し，\eqref{eq:harmonic-alignment} から
+速度を $A_i$ で表しても条件が保たれる．
+この閉路で上の非負関数を元の単位の時間で積分すると $O(L_i)$ である．
+従って同じ質量の結論を得る．
+\end{proof}
+
+以上より，第二の場合に閉路から距離 $C_0 R_i$ 以内の各点 $z$ に対し，
+中心から \eqref{eq:open-path} により到達できる $z'$ で
+\begin{equation}\label{eq:anchor-pair}
+            d(z,z')\le C R_i,\qquad R_i K_i(z')=o(1)
+\end{equation}
+を一様に選べる．実際，最近点からパラメータで $R_i$ 以内の範囲で
+$K_i$ の平均をとればよい．第一の場合には，固定した小さい球ごとに
+補題\ref{lem:join-open}と $\int K_i^p\,d\nu_i\to0$ により，
+近くの点 $z'$ で $K_i(z')=o(1)$ とできる．その際，$z'$ は必要に応じて
+$z$ から任意の小さい固定距離内にとれる．

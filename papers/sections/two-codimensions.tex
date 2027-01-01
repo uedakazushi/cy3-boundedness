@@ -1,0 +1,77 @@
+% !TeX root = ../frame-development.tex
+\section{二つの方向と各半径での誤差}\label{sec:two-codimensions}
+
+\begin{lemma}\label{lem:two-codimensions}
+$|b_i|<R_i$，$b_i\in F$ をとって
+\begin{equation}\label{eq:pair-centered}
+     \zeta_i\{|G_i-b_i|<t,\ |G_i|\le4R_i\}
+                         \le C(L_i R_i/P_i^\circ)t^h
+                             \qquad(t>0)
+\end{equation}
+とできる．固定した $C_1>0$ と，$|G_i(z_i)-b_i|\le C_1 a_i$，
+$S_i\le a_i=o(R_i)$ を満たす $z_i$ をとる．
+十分小さい固定した $c_0>0$ に対し，まず
+\begin{equation}\label{eq:pair-trial}
+         \nu_i(B_t(z_i))\ge c\,t^q/P_i^\circ
+                    \qquad(a_i\le t\le c_0 R_i)
+\end{equation}
+を仮定する．このとき
+\begin{equation}\label{eq:pair-summation}
+          \sum_t t\left(\av_{B_{2t}(z_i)}K_i^p\right)^{1/p}=o(1)
+\end{equation}
+である．和は $a_i$ と $c_0 R_i$ の間で一定比で縮めた半径について
+とり，両端を含めてもよい．
+\end{lemma}
+\begin{proof}
+$\zeta_i$ を \eqref{eq:coarse-push} の部分に限り $G_i$ で押し出す．
+$\dim F=h=q-2$ なので，$F$ 上の極大不等式により
+\eqref{eq:pair-centered} が半径 $R_i$ の球の少なくとも半分で成立する．
+\eqref{eq:coarse-gradient} から，$c_0$ を十分小さくとれば
+$B_{2t}(z_i)$ は $|G_i|\le4R_i$ 内で $|G_i-b_i|\le C't$ を満たす．
+従って
+\[
+        t\left(\av_{B_{2t}(z_i)}K_i^p\right)^{1/p}
+              \le C''\epsilon_i(L_i R_i)^{1/p}t^{1-2/p}.
+\]
+実際，分子の積分に対する上界と分母の下界で
+$t^{h-q}=t^{-2}$ が現れる．
+$p>2$ なので和は $C'''\epsilon_i L_i^{1/p}R_i^{1-1/p}$ 以下である．
+これで主張が従う．
+\end{proof}
+
+\begin{lemma}\label{lem:pair-path}
+補題\ref{lem:two-codimensions}で \eqref{eq:pair-trial} を仮定する．
+$y_i$ から，$z_i$ までの距離が $o(a_i)$ である点に，
+\eqref{eq:open-path} を満たす道で到達できる．
+\end{lemma}
+\begin{proof}
+\eqref{eq:anchor-pair} の $z_i'$ から最後の道を加える．
+第二の場合に $d(z_i,z_i')\le C R_i$ であり，
+半径 $C'R_i$ 以下の $z_i'$ の同心球で
+\[
+                          \av K_i\le C'' K_i(z_i')+O(\epsilon_i)
+\]
+である．実際，二乗への極大不等式の弱型評価を積分し，
+その球の半径より大きい部分は中心を移す．
+上限 $\delta$ 近くの半径については全体の積分と
+固定球の質量の下界を使う．
+第一の場合には $z_i'$ を $z_i$ から $c_0$ の十分小さい倍数の
+距離内に選び，同様の評価を小さい固定球で使う．
+よって補題\ref{lem:join-open}の半径を半減する道を逆に用いて，
+$z_i'$ から $B_{c_0 R_i}(z_i)$ の無作為な点まで
+$K_i$ の線積分の期待値が $o(1)$ となるように結べる．
+最初に二つの中心の間の距離を含む球で測地線分の積分不等式を使う際は，
+二つの半径の比は固定した定数で抑えられる．
+
+次に $z_i$ のまわりで $c_0 R_i$ から $a_i$ まで半径を半減させ，
+各球で独立に点を選ぶ．隣接する二点間の線積分の期待値の和は
+\eqref{eq:pair-summation} の定数倍以下である．
+測地線分の積分不等式で二倍より大きい固定倍の球を使うときは，
+$c_0$ をさらに小さくして同じ証明を用いる．
+半径 $a_i$ 以下では，体積比較により固定した有限回の半減を
+追加しても，$K_i$ の積分に対する上界は零に近づく．
+従って十分ゆっくり発散する回数まで追加してよい．
+長さの和は有界で，$K_i$ の線積分が消える道を選べば，
+その上で Gram 行列が一様に単位行列に近いので，
+有界な速度係数も得る．
+\end{proof}

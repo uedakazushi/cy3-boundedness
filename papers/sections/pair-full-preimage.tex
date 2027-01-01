@@ -1,0 +1,71 @@
+% !TeX root = ../frame-development.tex
+\section{底の一つの球の逆像全体}\label{sec:pair-full-preimage}
+
+$B_F(0,a)$ は $F$ の半径 $a$ の開球とする．
+長さ $S_i$ を新しい単位にとり，
+\[
+   \mathcal U_i(c)=\{|G_i-b_i|<c S_i\},\qquad
+   P_i=\left((G_i-b_i)/S_i,\ \pi_i'/S_i\right):
+      \mathcal U_i(10)\longrightarrow B_F(0,10)\times S_i^{-1}Y_i'
+\]
+を考える．ここで $\pi_i'/S_i$ は目標の計量も変えた写像を表す．
+初めの単位は $r_i$ なので，$X_i$ 上の長さでは $r_i S_i$ で割っている．
+
+\begin{theorem}\label{thm:pair-full}
+$P_i$ は滑らかな固有写像で，微分は一様有界である．
+次が成り立つ．
+\begin{enumerate}
+ \item 底の $B_F(0,5)\times S_i^{-1}Y_i'$ の任意の点 $z_i'$ に対し，
+   $P_i(x_i')$ が $o(1)$ の距離にある点 $x_i'$ がある．
+   $z_i'$ の半径四の球の全逆像は $x_i'$ の半径
+   $10+2\diam(T_j)$ の球に入る．
+ \item $x_i'$ を中心とする新しい単位の極限は
+   $U'\times T_j$ であり，$P_i$ は局所的な目標の原点を移せば
+   $U'$ への射影に収束する．
+   このとき微分と枠に関して，\cite[第30節]{Short} の三つの局所条件が
+   成り立つ．ただし実四次元を実 $q$ 次元に替える．
+ \item 各固定 $0<c\le5$ について
+ \begin{equation}\label{eq:pair-final-mass}
+    \nu_i(\mathcal U_i(c))\asymp L_i R_i S_i^h/P_i^\circ,\qquad
+    \sigma_i(\mathcal U_i(5))\le C L_i R_i S_i^h/P_i^\circ .
+ \end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+固有性と微分の上界は命題\ref{prop:coarse-map} による．
+まず元の $r_i$ の単位で，$(b_i+S_i v,y)$，$|v|\le5$，
+$y\in Y_i'$ から $Q_i$ の像までの距離は $o(R_i)$ である．
+この最小距離を $\delta_i'$ とする．最小点は
+$|G_i|\le3R_i$ の内側でとれる．
+もし $\delta_i'/S_i$ に正の下界があれば，
+$a_i=\max(S_i,\delta_i')$ を単位として命題\ref{prop:pair-balls}を
+最小点で使える．極限の射影が全射なので，この単位で正の最小距離を
+もつことに反する．従って $\delta_i'=o(S_i)$ である．
+
+次に $\mathcal U_i(10)$ 内の二点の像の距離が元の単位で
+$O(S_i)$ なら，二点の距離は $o(R_i)$ となる．これも
+命題\ref{prop:coarse-map} による．
+その距離が $S_i$ に比べて発散すれば，距離自身を単位として
+一方の点での命題\ref{prop:pair-balls}の等長性に反する．
+従って $S_i$ の単位で有界であり，その極限の射影とトーラスの
+直径を使えば第一項の半径の主張を得る．
+
+ここで第二項の局所的な意味を補う．
+写像の式は $\mathcal U_i(10)$ の外まであり，
+$x_i'$ から新しい単位で任意の固定距離内では使える．
+そこからの点列が極限で長さ四未満の射影をもてば，
+十分先で実際に $\mathcal U_i(10)$ に入り，$z_i'$ の半径四の球に移る．
+$Q_i$ のもとの定義域の余裕は $S_i$ の単位で発散する．
+枠の微分と成分，射影の微分の収束は命題\ref{prop:pair-balls}による．
+半径四の球の逆像は，写像の Lipschitz 上界から
+$x_i'$ の固定した小球を含むので，逆像上の二乗平均でもよい．
+
+質量の上界は \eqref{eq:pair-centered} により従う．
+下界には $S_i^{-1}Y_i'$ で距離三以上離れた点を
+$L_i R_i/S_i^2$ の定数倍以上とり，実方向で零と合わせる．
+各点について第一項で選んだ点のまわりの互いに素な小球が
+$\mathcal U_i(c)$ に入る．各小球は
+命題\ref{prop:pair-balls} と \eqref{eq:pair-profile} により
+$\nu_i$ 質量が $S_i^q/P_i^\circ$ と比較できる．
+これで \eqref{eq:pair-final-mass} を得る．
+\end{proof}

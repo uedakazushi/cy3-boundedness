@@ -1,0 +1,58 @@
+% !TeX root = ../frame-development.tex
+\section{二つの円周を同時に残す領域}\label{sec:pair-setting}
+
+これから定理\ref{thm:third-after-plane}の場合に，
+二つの円周の全体で次の指標の値を合わせる．
+\cite[第82--84節]{Short} の比較には，先の二つの長さの積と
+後の長さの比の対数を掛けた量が現れた．
+ここでは一番大きい長さで枠を作ったため，その微分の上界も
+この長さを単位としている．
+そこで \eqref{eq:open-energy} の $p>2$ を直接使って，
+二つの方向に沿う球での誤差を全ての小さい半径について足す．
+さらに二本のうち長い方の円周は，正則部分の有限被覆で
+単純な原始閉路を選べればよいことを示す．
+
+\subsection{長さと方向}
+第\ref{sec:lower-lengths}節の組のうち，第 $j$ の組の直前までの
+方向を $U'=U_{j-1}$，$q=q_{j-1}$，
+$P_i^\circ=P_{i,j-1}$ と書く．この節から第\ref{sec:pair-full-preimage}節
+までは，$P_i^\circ$ も含めて長さの単位を $r_i$ とする．
+したがって $P_i^\circ$ は第\ref{sec:transfer-over-loops}節の
+$P_{i,j-1}'$ を $r_i^{q-1}$ で割ったものである．
+$S_i=R_{i,j}$，$R_i=R_{i,j-1}$ とし，次の二通りに
+$U'$ の二平面 $E$ と，$L_i\ge R_i$ をとる．
+\begin{enumerate}
+ \item $l_1=2$，$H$ 自明，$j=2$ で $E=E_1$，
+    $L_i=R_i=1$ とする．
+ \item $l_{j-1}=1$，$j\ge3$ とする．$a<j-1$ で第 $a$ の組に
+    格子の原始ベクトル $\ell w$，$|w|=1$ をとり，
+    $E=\R w\oplus E_{j-1}$，$L_i=R_{i,a}$ とする．
+    $a=1$ のときは補題\ref{lem:loop-off-cones}を使えることを課す．
+\end{enumerate}
+$F=U'\cap E^\perp$，$h=q-2$ とする．
+以下では $h=1,2$ を扱う．$S_i=o(R_i)$ であり，
+\begin{equation}\label{eq:pair-profile}
+            \nu_i(B_t(y_i))\asymp t^q/P_i^\circ
+                   \qquad(S_i\le t\le\min(R_i,\delta)).
+\end{equation}
+$E$ 方向で使う平坦トーラスは
+\[
+ Y_i'=\begin{cases}
+              T_1 & \text{第一の場合},\\
+   (\R/\ell_i L_i\Z)\times R_i T_{j-1} & \text{第二の場合}
+ \end{cases}
+\]
+とする．$\ell_i\to\ell$ は閉路の周期から定める．
+第一の場合，初めから $[-12,12]\times T_1$ の近傍を
+第\ref{sec:flat-open-cover}節で含めておく．
+第二の場合のうち $a=1$ では，第\ref{sec:loops-off-cones}節で選んだ
+閉路の近傍を使い，$a>1$ では中心の小さい固定球だけでよい．
+
+\subsection{到達したい比較}
+底 $B_F(0,10)\times S_i^{-1}Y_i'$ への固有写像で，
+$S_i$ を単位にした各局所極限で
+\[
+             U'\times T_j\longrightarrow U'
+\]
+への射影となり，底の固定球の逆像全体が一つの有界球に入るものを作る．
+この最後の条件がないと，局所的な角の差から定数のずれを取り出せない．

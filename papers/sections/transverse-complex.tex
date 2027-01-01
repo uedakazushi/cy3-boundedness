@@ -1,0 +1,89 @@
+% !TeX root = ../frame-development.tex
+\section{最初と第三の方向の組合せ}\label{sec:transverse-complex}
+
+\begin{theorem}\label{thm:transverse-complex}
+定理\ref{thm:third-after-plane}のいずれの場合にも
+\begin{equation}\label{eq:area-zero}
+                         \kappa_0|_A=0
+\end{equation}
+である．特に初めの二方向は複素直線を張らない．
+\end{theorem}
+\begin{proof}
+$\kappa_0|_A\ne0$ と仮定する．
+$C=L\cap A^\perp$ とおく．$L$ で $\kappa_0$ は自己双対だから
+$\kappa_0|_C\ne0$ である．
+定理\ref{thm:third-after-plane}で用いた二つの原始方向 $w$ と，
+各々に対し $A$ で直交する単位方向 $w'$ をとる．
+\[
+          F=\langle e,w'\rangle,\qquad E=\langle w,Je\rangle,\qquad
+                  U'=F\oplus E,\qquad (U')^\perp=C
+\]
+とする．第\ref{sec:pair-setting}節の第二の場合で，
+$r_i R_i=s_i$，$r_i S_i=t_i$ とする．
+$L_i'=r_i L_i$ は $w$ の属する組の長さであり，
+$r_i$ または $u_i$ である．
+この場合 $H$ が非自明でも，定理\ref{thm:third-after-plane}
+の仮定の下では，必要な閉路を有限被覆上で使える．
+
+\proofstep{二つの周期を同じ格子で測る}
+$T_j$ に対する一つの非零の指標 $\xi$ を，両方の $w$ について共通にとる．
+これは中心を同じにしてあり，補題\ref{lem:open-transport}が作用を
+保つためである．補題\ref{lem:pair-angle}に $\Phi_0=\kappa_0$ を使う．
+$\beta=(\xi-\lambda)^\sharp$ とすれば
+\begin{equation}\label{eq:correction-JC}
+                      \beta\in JC,\qquad
+                        \operatorname{pr}_C\beta=\xi^\sharp .
+\end{equation}
+実際，\eqref{eq:open-adjustment} から
+$(\xi-\lambda)\wedge\kappa_0$ は $C$ の二方向と任意の一方向の上で
+零である．よって $\xi-\lambda$ は $C$ のシンプレクティック直交補上で
+零である．これは $JC$ の直交補なので第一式が従う．
+第二式は定義から従う．
+$JC\to C$ の射影は $\kappa_0|_C\ne0$ により可逆であり，
+従って $\beta$ も二つの構成で共通である．
+
+$F$ の単位球に台をもち，原点近くで正の積分一の最高次形式 $\chi$ をとる．
+$f_i=(G_i-b_i)/S_i$ とし
+\[
+                         \alpha_i=f_i^*\chi\wedge d\theta_i
+\]
+を零延長する．定理\ref{thm:pair-full}の固有性と
+第\ref{sec:transfer-over-loops}節の移送を用いて
+$X_i$ 上の整三次類 $z_i(w)$ を得る．
+以下 $M_i$ は $\mathcal U_i(2)$ 上で $\mu_i$ を局所的に
+引き戻した測度の質量とする．\eqref{eq:pair-final-mass} から
+\[
+                  M_i\asymp
+                  \frac{L_i' s_i t_i^2}{r_i u_i s_i}
+                         =\frac{L_i't_i^2}{r_i u_i}
+\]
+となり，同じ部分での $\gamma_i$ の引き戻しの質量も $O(M_i)$ である．
+実際，$P_i^\circ=r_i u_i s_i/r_i^3$，$h=2$ であり，
+$\nu_i,\sigma_i$ からはともに $r_i$ を掛けて戻す．
+従って $\eta_i=\sqrt{V_i}M_i/t_i^3$ として
+\[
+     \|z_i(w)\|\le C\eta_i,\qquad
+     \eta_i^2\le C\frac{(L_i')^2 s_i v_i}{r_i u_i t_i}
+                       \le C r_i\,\frac{s_i}{u_i}\to0 .
+\]
+さらに微分の二乗平均の比較から，部分列上で
+\[
+             Z_i(z_i(w))/\eta_i\longrightarrow
+                       c(w)\Theta_0(e,w',\beta),\qquad c(w)>0 .
+\]
+ここでは $\chi$ の向きを $e,w'$ に合わせ，
+\eqref{eq:pair-final-mass} で $\int|\chi|(f_i)\,\rho_i^*d\mu_i$
+が $M_i$ と比較できることを用いた．
+すべての積分内積はシートの和をとる前の領域上で計算できる．
+
+\proofstep{実一次独立性}
+$\beta=Jz$，$0\ne z\in C$ とする．
+$v\mapsto\Theta_0(e,v,\beta)$ の $L$ 上での核は
+$\langle z,Jz\rangle$ である．
+$\kappa_0|_C\ne0$ だから $z,\operatorname{pr}_C Jz$ は
+一次独立で，この核の $C$ への射影は単射である．
+従って $A$ との共通部分は零である．
+二つの $w'$ は一次独立であり，二つの規格化した周期の面積は
+正となる．これは定理\ref{thm:third-after-plane}で用いた
+周期の面積の消滅に反する．
+\end{proof}

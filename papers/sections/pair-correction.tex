@@ -1,0 +1,114 @@
+% !TeX root = ../frame-development.tex
+\section{閉形式による補正と第三の円周}\label{sec:pair-correction}
+
+定理\ref{thm:pair-full}の長さを用いる．
+$C'= (U')^\perp$ とし，$\Phi_0$ は
+$C'$ 上で非零の $SU(3)$ 不変な実 $(6-q)$ 形式とする．
+$\mathbf s$ は $C'$ の正規直交基底の外積とする．
+対応する平行形式を $\Phi_i'$ と書く．
+
+\begin{lemma}\label{lem:pair-angle}
+$\xi\in\Lambda_j^*$ を $E_j\subset C'$ 上の指標の微分とし，
+直交する方向で零に延ばす．
+$\lambda\in(U')^*$ を
+\begin{equation}\label{eq:open-adjustment}
+        \lambda(v)=\frac{(\xi\wedge\Phi_0)(v\wedge\mathbf s)}
+                                     {\Phi_0(\mathbf s)}
+\end{equation}
+とし，こちらも直交補で零に延ばす．
+$\mathcal U_i(2)$ に滑らかな円周値関数 $\theta_i$ があり，
+新しい単位で
+\[
+           |d\theta_i|\le C,\qquad
+      \av_{\mathcal U_i(2)} |A_i^t d\theta_i-(\xi-\lambda)|^2\to0 .
+\]
+$A_i^t d\theta_i$ は一形式を枠で評価した成分を意味する．
+\end{lemma}
+\begin{proof}
+\cite[定理30.1，定理84.1]{Short} の積分による補正を使う．
+ここでは有限被覆内の局所条件を使うことと，$q=3,4$ の両方での
+符号を確認する．
+底のコンパクト台の $q$ 形式 $\tau$ に対して
+$\int P_i^*\tau\wedge\Phi_i'=k_i\int\tau$ とおく．
+これは固有性と閉性から定まり，底は連結である．
+$\tau$ を積分一の小球上の滑らかな形式として，
+定理\ref{thm:pair-full}の三つの局所条件を用いると，
+$|k_i|$ は対応する新しい単位球の体積と定数倍で比較できる．
+実際，その単位球で割った極限は，向きの符号を除き
+\[
+       \frac{\operatorname{Vol}(T_j)}
+         {\operatorname{Vol}_{U'\times T_j}(B_1)}\,\Phi_0(\mathbf s)\ne0
+\]
+となる．向きは Kähler 形式の三乗により固定できる．
+
+局所的な関数または一形式 $\alpha$ の平均は，
+底の試験形式 $\eta$ に対し
+\[
+                   \frac1{k_i}\int\alpha\wedge P_i^*\eta\wedge\Phi_i'
+\]
+を与えるカレントを，底で半径 $1/4$ より小さい核で平滑化したものとする．
+これを $\mathcal T_i\alpha$ と書く．
+$\alpha$ を最初に置くので，どちらの次元でも
+$\mathcal T_i1=1$，$d\mathcal T_i=\mathcal T_i d$ である．
+単位球の局所条件と $k_i$ の評価から，この平均は局所一乗平均の
+定数倍で上から抑えられる．
+各単位球 $D_a$ の逆像の少し外まで，$\xi$ の指標の
+円周値近似 $\theta_a$ を微分も二乗平均で近いようにとる．
+これは命題\ref{prop:loop-periods}の小球での構成である．
+単位球は半径を半分にしても必要な底を覆い，二倍にしても
+有界な重複度となるように選ぶ．
+重なりでの差は定数から一様に $o(1)$ の差である．
+実際，両方の局所近似を含む大きい球の中で，差の微分の二乗平均が
+消え，Lipschitz 定数が有界である．Poincaré 不等式は
+差の円周値関数の実部と虚部に使える．
+従って $g_{ab}=\theta_a-\theta_b$ は実数に持ち上げられ，
+三重の重なりでの和は一定の整数である．
+これには拡大した逆像全体が一つの小球に入ることを使った．
+
+$dh_a=\mathcal T_i d\theta_a$ となる実関数を $D_a$ にとると，
+$\mathcal T_i g_{ab}-h_a+h_b$ は一を法とした定数コサイクルになる．
+底は球と二次元平坦トーラスの積であり，そのトーラスの最短長は
+$R_i/S_i$ と比較でき，発散する．従って定数コサイクルは
+円周値関数 $k_a$ の差で実現でき，$dk_a$ は共通の大きさ $o(1)$ の
+平行一形式にできる．これは \cite[定理30.1]{Short} の通り，
+角度の正弦が零から離れる格子基底で二周期を $[-1/2,1/2]$ に持ち上げ，
+各原始関数の定数を調整すればよい．
+
+よって $\theta_a-(h_a+k_a)\circ P_i$ の差は一様に $o(1)$ であり，
+底の一の分割を使い近い実持ち上げを平均できる．
+$dh_a$ は局所条件の微分の比較から一様に $\lambda$ に近い．
+実際，$v$ で底の体積形式を縮約した試験を使うと，
+$k_i$ の計算の分子が $(\xi\wedge\Phi_0)(v\wedge\mathbf s)$ に替わる．
+分割を微分する項は一様に $o(1)$ であり，残りの微分の比較を
+有界な重複度の被覆上で足せばよい．
+各球での誤差は対応する単位球の質量の $o(1)$ 倍であり，
+その質量の和は \eqref{eq:pair-profile}，
+\eqref{eq:pair-final-mass} と底の球の個数 $O(L_i R_i/S_i^2)$
+から $\nu_i(\mathcal U_i(2))$ の定数倍以下である．
+\end{proof}
+
+\begin{proposition}\label{prop:angle-trivial}
+定理\ref{thm:third-after-plane}で $H$ が自明なら $\Psi|_A=0$ である．
+\end{proposition}
+\begin{proof}
+$\Psi|_A\ne0$ とする．最初の二方向を同時に使う．
+初めが二次元なら第\ref{sec:pair-setting}節の第一の場合，
+初めが一次元なら第二の場合で $a=1,j=3$ である．
+$F=\R e$，$E=A$，$U'=\R e\oplus A$，
+$r_i S_i=s_i$ であり，新たに見える方向は $Je$ である．
+$U'$ 上で非零の正則体積形式の実位相を一つとり，その Hodge 双対を
+$\Phi_0$ とすれば $C'$ 上で非零となる．
+補題\ref{lem:pair-angle}で非零の指標をとると，
+微分の成分の極限は $c(Je)^\flat-\lambda$，$c\ne0$ となる．
+
+$f_i=(G_i-b_i)/S_i$ とする．
+$\chi$ を $(-1,1)$ に台をもち原点付近で正の非負の滑らかな関数とし，
+$\chi(f_i)\,df_i\wedge d\theta_i$ を零延長する．
+$H$ が自明なのでこれは $X_i$ 上の自乗零の閉二形式である．
+Picard 数一により Kähler 形式との積分内積が零である．
+しかしその内積を $\nu_i$ で積分し $\int\chi(f_i)\,d\nu_i$ で割ると
+$\kappa_0(e,cJe-\lambda^\sharp)=c$ に収束する．
+実際，分母は \eqref{eq:pair-final-mass} により
+$\nu_i(\mathcal U_i(2))$ と比較でき，微分の二乗平均の誤差は
+同じ比で消える．矛盾である．
+\end{proof}

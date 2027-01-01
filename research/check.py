@@ -2229,4 +2229,29 @@ def interval_transfer82():
             assert simplify((s**q/P)*(L/s)**d/s**3-L/(P*s**b))==0
 interval_transfer82()
 
+
+def transverse_period83():
+    from sympy import Matrix
+    c,s,x,y=symbols("c83 s83 x83 y83", real=True)
+    # A = span(X_1, c Y_1 + s X_2),  c^2+s^2=1, C=A^perp.
+    J=Matrix([[0,-1,0,0],[1,0,0,0],[0,0,0,-1],[0,0,1,0]])
+    A=Matrix([[1,0],[0,c],[0,s],[0,0]])
+    C=Matrix([[0,0],[-s,0],[c,0],[0,1]])
+    beta=J*C*Matrix([x,y])
+    assert C.T*beta==Matrix([-c*y,c*x])
+    B=Matrix([[0,0,1,0],[0,0,0,-1],[-1,0,0,0],[0,1,0,0]])
+    D=Matrix([[0,0,0,1],[0,0,1,0],[0,-1,0,0],[-1,0,0,0]])
+    det=Matrix.hstack(A.T*B*beta,A.T*D*beta).det()
+    assert expand(det-c*(y**2+(c**2+s**2)*x**2))==0
+    # Two directions are retained throughout the dyadic comparison.
+    r,u,t,v,L=symbols("r83 u83 t83 v83 L83", positive=True)
+    for p in (3,4):
+        a=1-R(2,p)
+        assert a>0 and p*a==p-2
+    mass=r*(L/r)*(s/r)*(t/r)**2/(r*u*s/r**3)
+    assert simplify(mass-L*t**2/(r*u))==0
+    eta2=(r*u*s*t*v)*(mass/t**3)**2
+    assert simplify(eta2-(r*s/u)*(L/r)**2*(v/t))==0
+transverse_period83()
+
 print("Auxiliary equalities and finite checks passed.")
