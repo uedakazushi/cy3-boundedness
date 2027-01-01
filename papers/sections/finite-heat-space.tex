@@ -1,0 +1,78 @@
+% !TeX root = ../frame-development.tex
+\section{印を付けた極限の群}\label{sec:finite-heat-space}
+
+第\ref{sec:frame-setting}節の仮定と \eqref{eq:small-curvature-frame}，
+前節のデータを用い，$b=1$ とする．各固定球で
+\begin{equation}\label{eq:finite-weak}
+                \int_{B_R(o_i)} (1-\chi_i+Y_i^2)\,dm_i\to0
+\end{equation}
+とする．第\ref{sec:tensor-inputs}節の構成で，さらに入力を選んでから
+同時に部分列をとる．
+
+\begin{lemma}\label{lem:compact-tensor-input}
+任意の可算個のテンソルの列で
+\[
+       \supp f_i\subset B_C(o_i),\qquad
+                    \|f_i\|_\infty+\|\nabla f_i\|_2\le C
+\]
+を満たすものを追加できる．各列は，枠の上で同変な $L^2$ 関数に
+強収束する．さらに，局所的に一様有界で微分が局所二乗平均で
+零に近づく列について，各固定球での極限は $\R^n$ 上の
+定テンソルとしてよい．
+\end{lemma}
+\begin{proof}
+列の上界は各列によってよい．後半の列は距離切断を使い全ての
+整数半径で前半の列にして加える．
+$\|\bP_t f_i-f_i\|_2\le\sqrt t\|\nabla f_i\|_2$ により
+$[\bP_t f]$ の $L^2$ 極限をとる．ここでの強収束は
+第\ref{sec:recover-tensors}節の局所二乗近似で，連続関数の代わりに
+$L^2$ 関数を同じ多項式で $L^2$ 近似する意味である．
+\eqref{eq:frame-int} からこの定義での強収束と内積の収束を得る．
+有界な列どうしで積をとるときは多項式近似の値も一様に切り詰められる．
+切り詰めは連続関数の一様近似を用いればよい．
+
+後半では水平微分について試験関数を掛けて部分積分する．
+試験関数はコンパクト台の滑らかな同変テンソルでよく，
+定理\ref{thm:recover-frame}で微分まで近似できる．
+台を固定するには，極限の台の一近傍で一，二近傍の外で零となるような
+一様 Lipschitz の切断を掛ければよい．
+従って極限テンソルの分布微分は零である．
+ここで，試験は $\cF$ 上で $K$ 平均をとってよく，
+同変テンソルだけで全ての成分の水平微分を試験できる．
+より具体的に，値の添字と微分の添字を合わせて $K$ 平均すれば，
+同変な被試験量との積分は変わらない．
+水平移動は測度を保つので，各一方向の移動で試験関数を動かせば，
+極限関数自身が水平移動で不変と分かる．
+$\Gamma\backslash G$ の表示で Haar 測度の局所表示を使えば，
+これは $\R^n$ 上のほとんど至る所一定なテンソルである．
+実際，商の積分を $\Gamma$ に沿って持ち上げると右 $G$ 不変で
+$G$ 上の Haar 測度の定数倍となる．
+\end{proof}
+
+局所枠の $H$ 軌道を一つのテンソルの組で指定できる．
+前節の $z$ を使い，$\sum_h(h z)^{\otimes j}$，$1\le j\le N$ を
+並べたものを $A_*$ とする．定理\ref{thm:finite-reduction}の
+冪和の議論から $K$ での固定群は $H$ である．
+$\chi_i A_i A_*$ を加えると，その極限は上の補題と
+\eqref{eq:finite-weak}から $K A_*$ 内の定テンソルである．
+$p_0$ を動かして値を $A_*$ にとる．
+従って表現の群 $\Gamma$ について
+\begin{equation}\label{eq:finite-marked}
+     H'=\operatorname{pr}_K\Gamma\le H,\qquad
+         G_0=\Gamma\cap\R^n=V\oplus\Lambda,\qquad
+                 W=\R^n/G_0,\qquad Z=H'\backslash W
+\end{equation}
+となる．$V$ は線型空間，$\Lambda\subset V^\perp$ は離散であり，
+$H'$ の $W$ への作用は平行移動を含み得る．またこの作用の
+忠実性は仮定しない．各 $H$ 不変量は印 $A_*$ の連続関数なので，
+\eqref{eq:twist-connection} の係数と $\chi_i\Pi$ も同じ印で
+定めた定テンソルに局所二乗強収束する．
+
+$\pi_W:W\to Z$ と書くと
+\begin{equation}\label{eq:finite-c}
+        m=c\,(\pi_W)_*dV_W,\qquad
+          c^{-1}=\operatorname{Vol}_W\big(\pi_W^{-1}B_1(o)\big) .
+\end{equation}
+実際，$\Gamma\backslash G$ の不変測度は，$W\times K$ に
+体積と Haar 確率を入れて有限群 $H'$ で割った像の定数倍である．
+原点上の単位球により定数が決まる．

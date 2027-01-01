@@ -1,0 +1,77 @@
+% !TeX root = ../frame-development.tex
+\section{接続を変えた熱流の収束}\label{sec:twist-convergence}
+
+前節の印を用いる．$E_0$ の複素化に値をとる $\R^n$ 上の関数で
+\begin{equation}\label{eq:twist-equiv}
+                f(a+g x)=g f(x)\qquad((a,g)\in\Gamma)
+\end{equation}
+を満たすものを，$W$ 上で $c\,dV_W$ を使って測る．
+$L^2$ 空間を $\mathcal H$ とする．これは枠の上の同変関数の
+$L^2$ 空間である．
+$B_\xi^0=\sum_h(h\xi)^\flat\Pi_h^0$，
+$\Pi_h^0$ は $w_h$ への射影とする．
+定係数の作用素
+\[
+     L^\xi=(d+\sqrt{-1} B_\xi^0)^*(d+\sqrt{-1} B_\xi^0)
+\]
+を全 $n$ 方向で用いる．$V$ の方向では通常の微分は零である．
+この熱流は $w_h$ の成分では
+\begin{equation}\label{eq:twist-euclidean}
+ (P_t^{\xi,\infty} f)_h(x)
+   =\int_{\R^n}\exp\big(\sqrt{-1}\langle h\xi,v\rangle\big)
+                         f_h(x+v)\gamma_t(v)\,dv
+\end{equation}
+であり，直交補上では位相因子を除いた同じ式を使う．
+これは通常の熱流と線型関数の指数の乗法による共役から従う．
+\eqref{eq:twist-equiv} を満たす関数を保ち，$L^2$ 縮小である．
+
+\begin{proposition}\label{prop:twist-convergence}
+補題\ref{lem:compact-tensor-input}の入力の列の間で，
+各 $t>0$ に対し
+\begin{equation}\label{eq:twist-convergence}
+         \langle g_i,P_t^\xi f_i\rangle_{m_i}
+            \longrightarrow\langle g,P_t^{\xi,\infty} f\rangle_{\mathcal H}
+\end{equation}
+である．入力の有限線型結合，一様有界な台と値での
+局所二乗強収束による近似にも使える．
+\end{proposition}
+\begin{proof}
+まず $W$ でコンパクト台の滑らかな同変関数 $u$ をとる．
+定理\ref{thm:recover-frame}により，近似列で
+$u_i,\nabla u_i,\nabla^*\nabla u_i$ が対応する量に二乗強収束し，
+$u_i$ は一様有界な台と値をもつようにできる．
+実際，台を含む球で一となるよう，一階微分と Laplacian が
+有界な滑らかな切断を使う．
+その切断は第\ref{sec:local-linear-functions}節の熱流によるものを
+使え，切断の微分の台では $u$ とその微分は零である．
+従って
+\begin{equation}\label{eq:twist-core}
+           (\nabla^\xi)^*\nabla^\xi u_i\longrightarrow L^\xi u
+\end{equation}
+も二乗強収束である．実際，係数に微分が掛かる項は
+$C_\xi Y_i |u_i|$ 以下であり，残りは前節の係数の強収束と
+$\nabla u_i$ の強収束から従う．
+
+次に $f$ をこのような滑らかな関数とし，時間 $0\le s\le t$ で
+$u(s)=P_s^{\xi,\infty} f$ とする．任意の $\delta>0$ に対し，
+$F(s)$ を固定した有限個のコンパクト台の滑らかな同変関数の
+区分線型の係数による和とし，
+\[
+  \sup_s\|F(s)-u(s)\|_2+
+            \int_0^t\|(\partial_s+L^\xi)F(s)\|_2\,ds<\delta
+\]
+とできる．実際，\eqref{eq:twist-euclidean} で $f$ の各微分も
+同じ式で扱えるので，無限遠で一様な Gaussian 減衰をもつ．
+$W$ の非コンパクト方向で大きな球の切断をかけ $H'$ で
+平均し，時間方向に線型補間すればよい．
+この有限個に \eqref{eq:twist-core} を使って $F_i(s)$ を作ると，
+\[
+  \|P_t^\xi F_i(0)-F_i(t)\|_2\le
+        \int_0^t\|(\partial_s+(\nabla^\xi)^*\nabla^\xi)F_i(s)\|_2\,ds
+\]
+の右辺は上極限で $\delta$ 以下となる．有限和のノルムの収束を
+使った．従って強収束する初期値について，その極限を
+滑らかな $f$ で任意によく近似すればよい．
+この稠密性は $W$ の平坦な積上での切断と平滑化，有限群平均による．
+両方の熱流が縮小なので \eqref{eq:twist-convergence} が従う．
+\end{proof}

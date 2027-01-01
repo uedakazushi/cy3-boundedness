@@ -1,0 +1,107 @@
+% !TeX root = ../frame-development.tex
+\section{平行移動に関する熱核の跡}\label{sec:twist-diagonal}
+
+$G_0=V\oplus\Lambda$ について $d'=n-\dim V$ とし，
+\begin{align}
+  k_{G_0}(\xi)
+     &=(4\pi)^{-d'/2} e^{-|\operatorname{pr}_V \xi|^2}
+        \sum_{\lambda\in\Lambda}
+           e^{-|\lambda|^2/4}\exp\big(\sqrt{-1}\langle\xi,\lambda\rangle\big),
+                                                  \label{eq:mark-heat}\\
+ \overline k_{G_0}(\xi)&=\frac1N\sum_{h\in H} k_{G_0}(h\xi)
+                                                  \label{eq:mark-mean}
+\end{align}
+と書く．$d'=0$ の場合を含める．
+$H'$ の各元は $G_0$ を保つが，$H$ 全体については仮定しない．
+
+\begin{theorem}\label{thm:twist-diagonal}
+第\ref{sec:finite-heat-space}節の仮定で，
+任意の可算個の $\xi$ について同時に部分列と入力を選び，
+以下を成り立たせられる．
+$m_i$ に関する核を使い，$\eta_i$ は共通の空間の
+コンパクト台 Lipschitz 関数の制限とする．
+\begin{align}
+  \int \eta_i^2\,\chi_i^2\tr(\Pi P_1^\xi(x,x))\,dm_i(x)
+   &\longrightarrow
+   \frac{N}{|H'|c}\,\overline k_{G_0}(\xi)\int_Z\eta^2\,dm ,
+                                                \label{eq:mark-trace}\\
+  \int\eta_i^2 L_1\,dm_i
+   &\longrightarrow
+   \frac{N}{|H'|c}\, k_{G_0}(0)\int_Z\eta^2\,dm .
+                                                \label{eq:mark-trace-zero}
+\end{align}
+特に $W$ の単位球の体積を $\omega(W)$ とすると
+\begin{equation}\label{eq:mark-volume}
+   \omega(W)\le\frac{N}{|H'|c}\le N\omega(W).
+\end{equation}
+\end{theorem}
+\begin{proof}
+\proofstep{跡の収束}
+$\Pi^0=\sum_h\Pi_h^0$ とする．
+\eqref{eq:mark-trace} の左辺は
+\[
+        C_i=\eta_i\chi_i\Pi P_{1/2}^\xi,\qquad
+        C_\infty=\eta\Pi^0 P_{1/2}^{\xi,\infty}
+\]
+のうち $\operatorname{Tr}(C_i C_i^*)$ である．
+\cite[命題14.1]{Signed} の有限階数近似を使う．
+ここでは接続が変わるので，必要な一様性と極限の空間を説明する．
+各 $\eta_i$ はまず有界台ごとに一様稠密な可算個に限る．
+$C_i$ の特異値 $\lambda_{i,j}$ を大きい順に並べると
+$\sum_j\lambda_{i,j}\le C_\eta$ である．
+実際，時間を四分の一ずつに割り，間に
+$w=(1+d(x,o_i))^{2n+2}$ と $w^{-1}$ を入れる．
+二つの作用素の Hilbert--Schmidt ノルムの上界は
+関数の熱核の Gaussian 上界と体積比較から従う．
+従って $\sum_{j>J}\lambda_{i,j}^2\le C_\eta^2/(J+1)$ である．
+
+$\lambda_{i,j}\to\lambda_j$ とし，$\lambda_j>0$ の左特異ベクトルを
+全て補題\ref{lem:compact-tensor-input}の追加の列に含める．
+実際，左特異ベクトルは単位ベクトルに $C_i$ を掛け
+$\lambda_{i,j}$ で割ったもので，台の上では熱核の二乗積分により
+一様有界となる．$\nabla^\xi P_{1/2}^\xi$ の $L^2$ 作用素ノルムは
+スペクトル分解により有界で，$\nabla-\nabla^\xi$ は有界である．
+外の $\chi_i\Pi$ の微分は $C Y_i$ 以下である．
+従って各列は同補題の条件を満たす．
+この選択は群 $\Gamma$ を決める前に行う．
+
+極限を $u_j$ とすると正規直交系である．
+命題\ref{prop:twist-convergence}で，外側の $\eta_i\chi_i\Pi$ の
+積の強収束も使えば，
+$\langle u_j,C_\infty C_\infty^* u_j\rangle=\lambda_j^2$ であり，
+他方で各 $f\in\mathcal H$ について
+\[
+                \langle f,C_\infty C_\infty^*f\rangle
+             \le\sum_{\lambda_j>0}\lambda_j^2|\langle f,u_j\rangle|^2 .
+\]
+実際，まず定理\ref{thm:recover-frame}で近似した滑らかな
+コンパクト台の $f$ について，左特異ベクトルの展開の尾部を
+先の上界で抑えて移し，稠密性を用いればよい．
+よってこの正規直交系の直交補上では左辺は零となり，
+$\operatorname{Tr}(C_i C_i^*)\to\operatorname{Tr}(C_\infty C_\infty^*)$
+を得る．
+
+\proofstep{有限群の寄与}
+$\Pi^0$ の像では \eqref{eq:twist-equiv} により，成分は
+$H'\backslash H$ の代表ごとに一つの $W$ 上の関数で決まる．
+実際，$g\in H'$ に対して
+$f_{g h}(a+g x)=f_h(x)$ であり，これは $W$ への作用が
+非忠実でも成り立つ．この一成分の二乗ノルムには $c |H'|$
+が掛かる．同じ定数倍で積分核を取り直すから，跡にはこの定数は残らない．
+
+代表 $h$ に対応する熱核の対角は $W$ の体積について
+$k_{G_0}(h\xi)$ である．これは \eqref{eq:twist-euclidean} で
+$V$ の積分を済ませて $\Lambda$ について周期化すれば分かる．
+従って $\operatorname{Tr}(C_\infty C_\infty^*)$ は
+\[
+       \sum_{h\in H'\backslash H} k_{G_0}(h\xi)
+                      \int_W(\eta\circ\pi_W)^2\,dV_W
+       =\frac{N}{|H'|c}\overline k_{G_0}(\xi)\int_Z\eta^2\,dm .
+\]
+これで \eqref{eq:mark-trace} が従う．固定球で対角は一様有界なので
+$\eta$ の一様近似が使える．$\xi=0$ も含めておけば
+$\Pi_{\mathbf 1}$ の成分は関数の熱核であり，
+\eqref{eq:finite-weak}で \eqref{eq:mark-trace-zero} となる．
+最後に $\pi_W^{-1}B_1(o)$ は一個以上 $|H'|$ 個以下の単位球の
+和集合なので，\eqref{eq:finite-c}から \eqref{eq:mark-volume} を得る．
+\end{proof}

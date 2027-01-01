@@ -1,0 +1,35 @@
+% !TeX root = ../frame-development.tex
+\section{跡の比による平行移動の群の復元}\label{sec:twist-marking}
+
+\begin{lemma}\label{lem:mark-unique}
+$\R^n$ の閉部分群 $G_*$ を $H$ が保つとする．
+別の閉部分群 $G_0$ が，稠密な $\xi$ の集合で
+\begin{equation}\label{eq:mark-ratio}
+      \frac{\overline k_{G_0}(\xi)}{k_{G_0}(0)}
+                   =\frac{k_{G_*}(\xi)}{k_{G_*}(0)}
+\end{equation}
+を満たすならば $G_0=G_*$ である．
+\end{lemma}
+\begin{proof}
+$G_0=V\oplus\Lambda$ とし，$V$ には時刻一の Gaussian 確率，
+$\Lambda$ には $e^{-|\lambda|^2/4}$ に比例する質量の確率をとる．
+それらの積の特性関数は $k_{G_0}(\xi)/k_{G_0}(0)$ である．
+よって \eqref{eq:mark-ratio} は，この確率の $H$ 平均が
+$G_*$ に対する同じ確率に一致することを意味する．
+特性関数の連続性と一意性を用いた．
+台をとると $\bigcup_{h\in H} hG_0=G_*$ であり，特に
+$G_0\subset G_*$ である．
+$G_*=V_*\oplus\Lambda_*$ とすると，原点近くで
+$V_*$ は有限個の $h V$ で覆われるので，$V=V_*$ となる．
+従って $\Lambda\subset\Lambda_*$ である．
+さらに $V_*$ 上の全質量は両方とも同じであり，
+$H$ は $V_*$ を保つ．よって
+\[
+               \sum_{\lambda\in\Lambda}e^{-|\lambda|^2/4}
+                =\sum_{\lambda\in\Lambda_*}e^{-|\lambda|^2/4}.
+\]
+正値性から $\Lambda=\Lambda_*$ を得る．
+\end{proof}
+
+$H$ での平均の台だけでは，有限個の真部分群の和集合を
+除外できない場合がある．上では連結成分上の質量も用いた．

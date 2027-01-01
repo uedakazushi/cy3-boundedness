@@ -1,0 +1,80 @@
+% !TeX root = ../frame-development.tex
+\section{有限群の正則表現と接続の変更}\label{sec:finite-twist}
+
+定理\ref{thm:first-singular}で残った二種類の固定点の近くでは，
+一つの枠を使って球どうしを写すことは難しい．
+ここでは \cite[第13--17節]{Signed} の熱核の跡による方法を拡張する．
+一般の有限群に対し，その位数だけの成分をもつ束を使う．
+また，一階作用素を何度も積に入れる代わりに，接続を一つの定数
+ベクトルを使って変える．これで対角の跡から平行移動の群を読み，
+跡の変動には曲率の $3/2$ 乗積分を使えるようにする．
+
+\subsection{有限個の選択}
+第\ref{sec:frame-setting}節の次元 $n$，群 $K$ とし，
+$H\le K$ は有限，$N=|H|$ とする．
+一つの多様体 $M$ に $[0,1]$ 値の滑らかな関数 $\chi$ と，
+$\{\chi>0\}$ 上の局所的な $K$ 枠 $A$ があり，
+その変換は $H$ の元の右作用とする．以下の計算では
+$\chi$ を掛けた各係数が零延長で滑らかになるとする．
+例えば元の切断が $1/4$ 以下で零，$3/4$ 以上で一となる
+滑らかな関数を合成すればよい．
+\[
+                         Y=|d\chi|+\chi|\nabla A|
+\]
+とおき，枠を使う項は同様に零延長する．
+$b>0$ を熱時間の平方根，$\xi\in\R^n$ をパラメータとする．
+
+\begin{lemma}\label{lem:regular-tensor}
+標準表現のテンソル冪の有限直和 $E_0$ と，その中の
+正規直交系 $w_h$，$h\in H$ をとり
+\[
+        g w_h=w_{g h}\quad(g\in H),\qquad
+               N^{-1/2}\sum_{h\in H}w_h=\mathbf 1
+\]
+とできる．$\mathbf 1$ は一つの直和因子である定数表現の単位元である．
+\end{lemma}
+\begin{proof}
+標準表現の $n$ 個の直和で $z=(e_1,\ldots,e_n)$ とすれば，
+$h z$ は相異なる．次数 $0$ から $N-1$ のテンソル冪を並べた
+ベクトルはこれらの点で一次独立である．実際，点を分離する一つの
+線型汎関数をとり，補間多項式を使える．
+この $N$ 本の Gram 行列の逆平方根で正規直交化する．
+行列は $H$ の左作用と可換である．得た正規直交系の各元から
+その平均を引き，別に用意した定数因子の $\mathbf 1/\sqrt N$
+を加えればよい．
+\end{proof}
+
+$E_0$ を複素化した束を $E$，誘導接続を $\nabla$ とする．
+$A$ で移した $w_h$ への Hermite 直交射影を $\Pi_h$，
+$\Pi=\sum_h\Pi_h$ とし，
+\begin{align}
+      B_\xi&=\chi\sum_{h\in H}(A h\xi)^\flat\,\Pi_h,
+       &\nabla^\xi&=\nabla+\sqrt{-1}\,b^{-1}B_\xi ,
+                                             \label{eq:twist-connection}\\
+      D_j^\xi&=\chi\sum_{h\in H}\Pi_h\nabla^\xi_{A h e_j},
+       &P_t^\xi&=\exp\big(-t(\nabla^\xi)^*\nabla^\xi\big).
+                                             \label{eq:twist-directions}
+\end{align}
+$A$ の取り替えは添字を置換するだけである．
+$B_\xi$ と $D_j^\xi$ の主係数は互いに可換であり，それぞれの
+共変微分は $C_\xi Y$ 以下である．この最後の評価には
+$\nabla,\nabla^\xi$ のどちらを使ってもよい．
+$P_t^\xi$ の核は指定した体積の定数倍に関してとる．
+
+$\theta:[0,1]\to[0,1]$ を $1/4$ 以下で零，$1/2$ 以上で一の
+滑らかな関数とする．対角で
+\begin{align}
+   L_b(x)&=p_{b^2}(x,x)+
+             \theta(\chi)\tr\big((\Pi-\Pi_{\mathbf 1})P_{b^2}^0(x,x)\big),
+                                               \label{eq:twist-L}\\
+   N_{b,\xi}(x)&=\chi^2\tr\big(\Pi P_{b^2}^\xi(x,x)\big)/L_b(x)
+                                               \label{eq:twist-N}
+\end{align}
+を考える．$p$ は関数の熱核，$\Pi_{\mathbf 1}$ は定数因子への射影である．
+対角の核は半群性から非負定値であり，接続の熱流はスカラーの熱流に
+支配される．従って
+\begin{equation}\label{eq:twist-bounds}
+    p_{b^2}(x,x)\le L_b(x)\le N p_{b^2}(x,x),\qquad
+                               0\le N_{b,\xi}(x)\le N .
+\end{equation}
+とくに $L_b$ は枠が定まらない点でも正である．

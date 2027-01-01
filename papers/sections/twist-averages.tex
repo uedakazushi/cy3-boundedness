@@ -1,0 +1,100 @@
+% !TeX root = ../frame-development.tex
+\section{球の中央値と跡の比}\label{sec:twist-averages}
+
+$f=\log L_b$ または $N_{b,\xi}$ とする．
+半径 $r$ の球で $f$ の中央値を $m_r(f,z)$ と書く．
+これは上下ともその値を含めて半分以上の質量がある値である．
+$b$ よりずっと大きい球で $\log L_b$ を扱うとき，
+その球での $\log V_b$ の振れに一様上界があるとは仮定しない．
+
+\begin{theorem}\label{thm:twist-oscillation}
+$0<b\le r$，$b K_r(z)\le1$ とする．
+$0\le\chi\le1$ について
+\[
+                       q_r(z)=\av_{B_r(z)}(1-\chi)\,d\mu
+\]
+とおく．任意の中央値 $a=m_r(f,z)$ について
+\begin{equation}\label{eq:twist-clipped}
+    \av_{B_r(z)}\min(1,|f-a|)\,d\mu
+                       \le C_\xi(r K_r(z)+q_r(z))
+\end{equation}
+である．右辺が十分小さいとき，$r/2\le t\le r$ に対して
+$|m_t(f,z)-a|$ も右辺の次元による定数倍で抑えられる．
+従って $b\le r_0$ とし，$r_0$ から $b$ まで半減し，
+最後に $b$ を加えた半径の集合を $\mathcal R$ とすると，
+\begin{equation}\label{eq:twist-chain}
+       \sum_{r\in\mathcal R}(r K_r(z)+q_r(z))=o(1)
+ \quad\Longrightarrow\quad
+          \av_{B_b(z)}|f-m_{r_0}(f,z)|\,d\mu=o(1)
+\end{equation}
+が任意の列で成り立つ．
+\end{theorem}
+\begin{proof}
+\proofstep{対角の全方向微分}
+$\chi>1/2$ で計算する．$D=D_j^\xi$，
+$Q(x,y)=P_{b^2}^\xi(x,y)$ とする．
+\[
+    [D,Q](x,x)=
+     \left.\Big(D^a(x)\mathcal D_{x,a}Q(x,y)
+              +\mathcal D_{y,a}\big(Q(x,y)D^a(y)\big)\Big)\right|_{y=x},
+              \qquad \mathcal D=\nabla^\xi .
+\]
+左から $\Pi_h$ を掛けて跡をとる．
+$D^a$ の $h$ 成分は $\chi(Ah e_j)^a$ である．
+$\chi|\mathcal D\Pi_h|\le C Y$ であるから
+\[
+       \big|\chi\nabla_{A h e_j}\tr(\Pi_h Q(x,x))\big|
+            \le C\big(|[D,Q](x,x)|+Y |Q(x,x)|\big).
+\]
+各 $h$ で $j$ を動かせば正規直交枠になる．
+これを $\xi=0$ にも用いる．
+$L_b=\tr(\Pi P_{b^2}^0(x,x))$ であり，
+\eqref{eq:twist-bounds} と熱核の上下の評価より
+$L_b\asymp V_b^{-1}$ なので，
+\[
+ |\nabla f|\le C_\xi\Big(Y+
+      V_b\sum_{\zeta\in\{0,\xi\}}\sum_j
+               |[D_j^\zeta,P_{b^2}^\zeta](x,x)|\Big).
+\]
+\proofstep{値を切り詰める}
+$\psi$ を $1/2$ 以下で零，$3/4$ 以上で一となる滑らかな
+$[0,1]$ 値関数とする．
+$F=\max(-1,\min(f-a,1))$ に対し
+$\psi(\chi)F$ の微分は上の右辺の定数倍で抑えられる．
+従って命題\ref{prop:twist-bracket} と Poincaré 不等式により，
+$B_r(z)$ 上でのこの積の平均振動は $C_\xi rK_r(z)$ 以下である．
+$F$ に戻す誤差は平均で $4q_r(z)$ 以下であり，
+零は $F$ の中央値なので，定数からの一乗平均を最小にする．
+よって \eqref{eq:twist-clipped} を得る．
+$B_t(z)$ は $B_r(z)$ の一定割合の質量をもつから，
+その半分の質量を使うと中央値の差の評価も従う．
+最後に $B_b(z)$ 上で $N_{b,\xi}$ は有界，
+$\log L_b+\log V_b(z)$ も体積比較により一様有界である．
+従ってこの球では切り詰めを定数倍で外せる．
+中央値の差の和をとれば \eqref{eq:twist-chain} を得る．
+\end{proof}
+
+\begin{corollary}\label{cor:twist-chain}
+\eqref{eq:twist-chain} の仮定を
+\[
+           q_{r_0}(z)+\sum_{r\in\mathcal R} r K_r(z)=o(1)
+\]
+に弱めても同じ結論を得る．
+また $b K_b(z)\to0$，$q_b(z)\to0$ ならば，各固定 $A\ge1$ で
+\[
+                \av_{B_{A b}(z)} |f-m_b(f,z)|\,d\mu\to0 .
+\]
+\end{corollary}
+\begin{proof}
+$1-\chi$ の $B_r(z)$ での平均振動は $C rK_r(z)$ 以下である．
+従って隣り合う二球の平均の差を足せば，
+$\mathcal R$ 上で一様に $q_r(z)=o(1)$ である．
+特に $\chi\le3/4$ の部分の体積割合は平均振動の八倍以下となる．
+直前の証明で $\psi$ を外す誤差をこの割合で抑えれば，
+\eqref{eq:twist-clipped} の右辺には $C_\xi rK_r(z)$ だけでよい．
+これで最初の主張が従う．
+固定した $A$ について $\vartheta$ と体積の比較から
+$K_{A b}(z)\le C_A K_b(z)$，$q_{A b}(z)\le C_A q_b(z)$ である．
+この球でも $\log L_b+\log V_b(z)$ は一様有界なので
+\eqref{eq:twist-clipped} で後半が従う．
+\end{proof}

@@ -1,0 +1,79 @@
+% !TeX root = ../frame-development.tex
+\section{対角での交換子の平均}\label{sec:twist-commutator}
+
+\begin{proposition}\label{prop:twist-bracket}
+\eqref{eq:twist-weight} で $b K_r(z)\le1$ とし，$A\ge1$ を固定する．
+\begin{equation}\label{eq:twist-bracket}
+    \av_{B_{A r}(z)} V_b(x)
+           \left|[D_j^\xi,P_{b^2}^\xi](x,x)\right|\,d\mu(x)
+                         \le C_{A,\xi} K_r(z) .
+\end{equation}
+ここで $\av$ は $\mu$ についての平均を表す．
+\end{proposition}
+\begin{proof}
+長さの単位を $b$ に変え，$b=1$ としてよい．
+実際，このとき左辺の微分と右辺の $K_r(z)$ はともに
+もとの値の $b$ 倍となる．$\mathcal D,\mathcal L$ は新しい単位での
+接続と接続 Laplacian とし，$D=D_j^\xi=D^a\mathcal D_a$，
+$S=|\Rm|$，$K'=K_r(z)$ と略記する．
+
+\proofstep{挿入点での評価}
+$D^a$ は Hermite であり，$D^*=-D-E$，
+$E=\mathcal D_a D^a$ と書ける．$|E|\le C Y$ である．
+\cite[第5節]{Mirror} と同じく
+\[
+       [D,P_1^\xi]=\int_0^1 P_s^\xi[\mathcal L,D] P_{1-s}^\xi\,ds
+\]
+で，$s\ge1/2$ の部分は随伴をとり，$s$ を $1-s$ に替える．
+このとき $[\mathcal L,E]$ から生じる項は
+$E P_1^\xi-P_{1/2}^\xi E P_{1/2}^\xi$ である．
+実際，$P_s^\xi E P_{1-s}^\xi$ の微分を積分すればよい．
+積分は各固定した多様体で端点を少し切り，熱流の滑らかな初期値での
+連続性を使って端点まで戻せる．
+
+従って $0<s\le1/2$ とし，$f$ に $P_{1-s}^\xi$，$g$ に $P_s^\xi$ の
+核の列を入れて $\langle[\mathcal L,D] f,g\rangle$ を評価する．
+次の上界を用いる．
+\begin{equation}\label{eq:twist-form}
+\begin{split}
+  |\langle[\mathcal L,D]f,g\rangle|
+  \le C\int \Big\{&
+   Y\big(|\mathcal D f|\,|\mathcal D g|+
+                      |\mathcal D^2 f|\,|g|\big)\\
+    &+(S+Y)\big(|\mathcal D f|+|f|\big)|g|
+                     +Y |f|\,|\mathcal D g|+Y^2 |f|\,|g|\Big\}\,d\mu .
+\end{split}
+\end{equation}
+係数の微分は $\mathcal D D^a$ で $C Y$ 以下であり，二階微分が
+あれば一つ移して第一行を得る．
+残りは前節と同じ交換式である．
+$F'$ の発散が掛かる項では微分を移すと
+$Y(|\mathcal D f||g|+|f||\mathcal D g|+Y|f||g|)$ 以下となる．
+これで \eqref{eq:twist-form} を得る．
+
+\proofstep{二つの核だけの積}
+対角の点を $x$，上の積分の点を $w$ とする．
+$N_1$ を十分大きくとると，
+\[
+   \int \vartheta(x)V_1(x)G_{1-s}(w,x)G_s(w,x)\,d\mu(x)
+                                                   \le C \vartheta(w).
+\]
+実際，$V_1(x)/V_{\sqrt{1-s}}(w)$ と
+$\vartheta(x)/\vartheta(w)$ はそれぞれ $1+d(x,w)$ の
+固定した冪で抑えられ，$G_s$ は一乗積分が一様有界である．
+従って \eqref{eq:twist-form} で命題\ref{prop:twist-kernel}を使い，
+$V_1(x)\vartheta(x)$ を掛けて $x$ で積分すると，
+\[
+  C(1+s^{-1/2})\int
+   \{Y(H_{1-s}H_s+J_{1-s}+H_s)
+             +(S+Y)(1+H_{1-s})+Y^2\}\,\vartheta\,d\mu
+\]
+で抑えられる．
+\eqref{eq:twist-HJ} の指数がちょうど使え，
+$S$ の $L^{3/2}$ ノルムは $(K')^2$ 以下である．
+従って $s$ について積分した上界は
+$C(K'+(K')^2)\le 2C K'$ となる．
+$E$ を含む端点の二項にも同じ上界が成り立つ．
+$B_{A r}(z)$ では $\vartheta$ がこの球の体積の逆数に比較でき，
+\eqref{eq:twist-bracket} を得る．
+\end{proof}

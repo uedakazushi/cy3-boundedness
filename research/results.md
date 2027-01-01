@@ -26,6 +26,8 @@ $d=H^3$、$c=Hc_2(X)$、$D$ は $H/d^{1/3}$ の Ricci 平坦計量の直径と�
 
 ## 枠の上での熱流
 
+**有限回転を含む小球の検出。** [枠の展開稿定理45.1](../papers/sections/twist-diagonal.tex) は、曲率の $3/2$ 乗平均が局所的に消え、枠が有限群 $H$ の違いを除いて決まるとき、正則表現と定ベクトルで接続を変え、その熱核の跡から平行移動の群上の確率測度を得る。[補題46.1](../papers/sections/twist-marking.tex) は比較先の群を $H$ が保つとき、跡の比がその群を決めることを示す。[定理49.1・系49.2](../papers/sections/twist-averages.tex) は球の半径を縮めるときの中央値の変動を、枠の微分の三乗と曲率の $3/2$ 乗の積分で評価する。いずれも一般の Ricci 平坦多様体での結果である。
+
 **区間の次に残る固定点。** 下記の曲率と変形点の仮定で、[枠の展開稿補題24.1](../papers/sections/typical-lift.tex) のように選んだ中心では、[定理41.1](../papers/sections/first-singular.tex) により、最初のコンパクト因子は円周を反射で割った閉区間か、Lagrange 平面上の二次元トーラスを位数 $2,3,4,6$ の回転で割った錐点のある球面である。後者で [短い整三次類稿定理18.1](../papers/sections/all-scales.tex) の $r=1$ の変形点を使い $b_3>2$ なら、$\lambda_1\le C\sqrt V/r_i^2\to0$、$\lambda_2\ge c$ となり、最短元の $(2,1)$ 成分は $O(\lambda_1^{1+1/128})$ である。ここで $r$ は変形点選択のパラメータであり、$r_i$ は距離の尺度である。
 
 **一形式の固有値を使わない数値条件。** 下記の区間への収束、変形点と $r_i^3\int|\mathrm{Rm}|^{3/2}d\mu_i\to0$ の下で、[枠の展開稿定理32.2](../papers/sections/interval-numeric.tex) は、整三次類の第一極小値を $\lambda_i$ として $\min\{D_i^{3/5}\lambda_i,D_i^{6/5}/d_i\}\to0$ を示す。[命題28.2](../papers/sections/rotation-on-lattices.tex) は固定点を避けて一点とその回転像を結べれば、その回転が後の全ての格子を保つことを示す。[命題30.1](../papers/sections/transfer-over-loops.tex) は原始閉路を使って一方向を外した積分を元の多様体に戻す。[定理31.1](../papers/sections/third-after-plane.tex) では最初の因子が二次元または反射のない円周なら、初めの二方向が $L=\langle e,Je\rangle^\perp$ に入り、第三の方向は $Je$ である。回転の位数が $3,4,6$ なら最後の二つの長さは同程度である。

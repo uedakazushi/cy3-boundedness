@@ -2254,4 +2254,32 @@ def transverse_period83():
     assert simplify(eta2-(r*s/u)*(L/r)**2*(v/t))==0
 transverse_period83()
 
+
+def twist_heat84():
+    from sympy import Matrix, eye, ones, I
+    # Orthogonal realization of the sum-zero representation plus one scalar.
+    for n in (1,2,3,4,6):
+        pi=ones(n,n)/n
+        U=(eye(n)-pi).col_join(ones(1,n)*R(1,n)**R(1,2))
+        assert U.T*U==eye(n)
+        assert U[:n,:]*ones(n,1)==Matrix.zeros(n,1)
+        for g in range(n):
+            P=Matrix(n,n,lambda i,j:int((i-j-g)%n==0))
+            assert U*P==P.row_join(Matrix.zeros(n,1)).col_join(
+                Matrix([[0]*n+[1]]))*U
+        for k in range(1,n+1):
+            if n%k==0:
+                assert k*sum(1 for _ in range(0,n,k))==n
+    # Gauge and Gaussian for a visible or a suppressed coordinate.
+    x,t,m,a=symbols("x84 t84 m84 a84",real=True)
+    from sympy import exp
+    u=exp(I*m*x-(m+a)**2*t)
+    assert simplify(diff(u,t)-diff(u,x,2)-2*I*a*diff(u,x)+a*a*u)==0
+    assert simplify(u.subs(m,0)-exp(-t*a*a))==0
+    # Holder exponents needed at the insertion site.
+    for q in ((3,3,3),(3,R(3,2)),(R(3,2),3)):
+        assert sum(R(1)/p for p in q)==1
+    assert integrate(t**-R(1,2),(t,0,R(1,2)))**2==2
+twist_heat84()
+
 print("Auxiliary equalities and finite checks passed.")
