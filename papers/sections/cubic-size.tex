@@ -1,0 +1,76 @@
+% !TeX root = ../tensor-limits.tex
+\section{二次元での指数の改善}\label{sec:cubic-size}
+
+\begin{lemma}\label{lem:cubic-size}
+$\|C\|_4<\infty$ である．
+また $V\in\mathfrak D_2$ ならば各 $2\le q<\infty$ に対し
+\[
+                   \|V\|_q\le C_q(\|V\|_2+\|DV\|_2)
+\]
+となる．
+\end{lemma}
+\begin{proof}
+$V$ の長さは $W^{1,2}$ に入り，微分の二乗ノルムは
+$\|DV\|_2$ 以下である．実際，二乗強近似と近似列での長さの
+微分の不等式を使う．
+$|C|$ については，二乗積分の上界を微分に使わない．
+$|C|\le C'|S|$ であり，$|S|$ はほとんど全ての最短線で
+絶対連続，その微分は $C'|\cR|$ と速さの積以下である．
+これは \cite[命題71.2，75.1]{Dual} の枠での辺上の式と
+$|\widetilde\nabla S|\le C'|\cR|$ による．
+
+二つの場合をそれぞれ
+$(u,G,p)=(|V|,|DV|,2)$，$(|S|,C'|\cR|,3/2)$ とする．
+Poincaré 不等式，後者ではその証明での最短線の積分を使うと，
+半径 $r$ と $r/2$ での平均の差 $a_r(x)$ は
+\[
+               |a_r(x)|^p\le C r^{p-2}\int_{B_{3r}(x)}G^p\,dm
+\]
+を満たす．後者でのこの評価は，球内の二点を独立に一様にとり，
+最短線の前後半で一方の端点を固定したときの
+時刻ごとの密度の上界 $C/r^2$ を使えばよい．
+従って $\|a_r\|_\infty\le C r^{1-2/p}\|G\|_p$，
+$\|a_r\|_p\le C r\|G\|_p$ である．
+補間すると $q\ge p$ で
+\[
+              \|a_r\|_q\le C r^{1-2/p+2/q}\|G\|_p .
+\]
+$p=2$ なら全ての有限な $q$，$p=3/2$ なら $q<6$ で
+指数が正なので，二進半径での和と球平均の微分定理から主張を得る．
+\end{proof}
+
+三次形式の微分について次を記録する．
+$\nabla^0$ は $\cT$ の引数で $\cT$ についてとる微分である．
+\begin{lemma}\label{lem:critical-codazzi}
+$X,Y,Z,U\in\cT$ に対し
+\begin{align}
+  \cR(X,Y)Z&=-[C_X,C_Y]Z,\qquad
+    (\nabla^0_X C)(Y,Z,U)=(\nabla^0_Y C)(X,Z,U),\label{eq:critical-codazzi}\\
+   (D_{JX}C)(JY,Z,U)&=C(C_XY,Z,U).
+                                            \label{eq:critical-normal-cubic}
+\end{align}
+$DC$ の成分でこれらと最後の三引数の対称性から得られないものは
+零である．特に
+\begin{equation}\label{eq:weak-cubic-curl}
+      D_i C_{ikl}=0,\qquad
+      A_{ijkl}:=D_i C_{jkl}-D_j C_{ikl},\qquad
+      |A|\le C'|C|^2,\quad A\in L^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+\cite[命題84.2]{Dual} の枠上の計算を用いる．
+第一式は $\cR(X,Y)=\cR(JX,JY)$ と $\cA$ の可換性による．
+また \eqref{eq:critical-cubic-data} と混合曲率の式により
+\[
+   \cR(X,JY)Z=
+        J\{(\nabla_X^0 C)(Y,Z,\cdot)^\sharp+C_{C_XY}Z\} .
+\]
+$X=\xi$ のときは垂直二方向の曲率を使う．
+右辺は $X,Y$ の交換で変わらないので第二式を得る．
+\eqref{eq:critical-normal-cubic} は $S_{JX}JY=-C_XY$ による．
+$\cT$ の引数で $Q$ が保たれ，$\cA$ の引数では
+$S_{JX}$ が二つの空間を入れ替えるので，残りの成分は零である．
+$\nabla^0 C$ は完全対称で跡がなく，
+$\sum_a C_{e_a}e_a=0$ であるから縮約は零である．
+反対称化で $\nabla^0 C$ は消え，最後は補題\ref{lem:cubic-size}による．
+\end{proof}

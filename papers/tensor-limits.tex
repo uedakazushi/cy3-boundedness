@@ -56,7 +56,7 @@
 \newcommand{\cL}{\mathcal L}
 \title{曲率の 3/2 乗平均が有界な崩壊での\\テンソルの近似と二次元極限}
 \author{}
-\date{2027年1月1日\quad v1.0}
+\date{2027年1月1日\quad v1.1}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -69,6 +69,12 @@ Picard 数一の Calabi--Yau 三次元多様体を直径一で考える．
 また，微分が弱くしか近似できないテンソルに対し，
 接続の熱流を試験に用い，極限での微分の二乗積分に
 誤差のない近似を得る方法を与える．
+さらに，可換な垂直三平面に沿う一つの射影の微分から
+三次形式を作り，部分積分で微分の交換を使う．
+平滑化した試験による二乗上界と曲率の作用の符号から三次形式の
+消滅を得る．極限は境界を許す平坦な曲面で，錐点は有限個である．
+平坦な錐の角の最初のモードを Euclid 空間の熱流で調べ，
+局所的に有限群の商となることも示す．
 \end{abstract}
 
 \input{sections/limit-tensor-setting}
@@ -80,11 +86,28 @@ Picard 数一の Calabi--Yau 三次元多様体を直径一で考える．
 \input{sections/projector-at-mirrors}
 \input{sections/surface-projector-lift}
 \input{sections/critical-surface-density}
+\input{sections/vertical-derivative-cubic}
+\input{sections/vertical-integration}
+\input{sections/cubic-integration}
+\input{sections/cubic-size}
+\input{sections/cubic-source-identity}
+\input{sections/cubic-heat-energy}
+\input{sections/critical-cubic-zero}
+\input{sections/critical-flat-surface}
+\input{sections/heat-on-plane-cones}
+\input{sections/linear-tangent-plane}
+\input{sections/tangent-plane-group}
+\input{sections/critical-orbifold-disc}
 
 \begin{thebibliography}{99}
+\bibitem{LS} A. Lytchak and S. Stadler,
+\emph{Ricci curvature in dimension 2}, \arx{1812.08225v1}.
 \bibitem{XLi} X. Li,
 \emph{The Morrison--Kawamata cone conjecture in dimension three},
 \href{https://hexagonmath.org/2612.03531v2}{Hexagon:2612.03531v2}.
+\bibitem{Short} \emph{Calabi--Yau 三次元多様体の変形と短い整三次類をもつ部分の体積}，
+\href{https://github.com/uedakazushi/cy3-boundedness/blob/main/papers/short-classes.tex}
+{\texttt{short-classes.tex}}，v4.0．
 \bibitem{Dual} \emph{非崩壊 RCD 空間の双対性と Calabi--Yau 三次元多様体の崩壊極限}，
 \href{https://github.com/uedakazushi/cy3-boundedness/blob/main/papers/limit-duality.tex}
 {\texttt{limit-duality.tex}}，v3.2．

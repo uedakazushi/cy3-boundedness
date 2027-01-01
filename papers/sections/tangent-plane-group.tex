@@ -1,0 +1,66 @@
+% !TeX root = ../tensor-limits.tex
+\section{接錐での垂直空間と反射}\label{sec:tangent-plane-group}
+
+\begin{proposition}\label{prop:tangent-plane-group}
+第\ref{sec:heat-on-plane-cones}節の対角列を選び，
+前節で $JE\perp E$ とできる．
+$W=(E\oplus JE)^\perp$ とおけば，
+\begin{equation}\label{eq:tangent-plane-group}
+  \Gamma=E^\perp\rtimes H,\qquad
+     h\longmapsto
+       \big(h,\ JhJ^{-1},\ (\det h)I_W\big)
+\end{equation}
+である．特にこの単位の拡大極限には
+\cite[定理20.1]{Frame}の第一から第三項の枠を $p=3$ で使える．
+\end{proposition}
+\begin{proof}
+\proofstep{水平面での Kähler 形式}
+接錐の平坦な正則点の近くで勾配が一次独立な二つの熱試験をとる．
+例えば座標に滑らかな切断を入れて十分短い時間だけ熱流にかける．
+定理\ref{thm:heat-on-plane-cones}によって平面の有限商と分かっているので，
+この熱流は平面での不変関数の熱流である．
+各 $r_l$ で $Y$ に初期値を近似し，その固定時刻での熱流を
+さらに $X_i$ に初期値から移す．熱時間は拡大した単位で固定しておく．
+各固定 $l$ で第\ref{sec:limit-tensor-components}節により
+二つの熱勾配に Kähler 形式を評価した値は
+$i\to\infty$ で二乗平均で零になる．
+従って第\ref{sec:heat-on-plane-cones}節でこの条件も課せる．
+
+一方，同じ対角列におけるその勾配の成分は，
+$u_1,u_2$ を接錐で選んだ試験として，
+$\nabla(u_1\circ q),\nabla(u_2\circ q)$ に対応する．
+これは \cite[補題15.1]{Frame}の証明での固定した正時刻の勾配の
+比較である．初期値は共通の空間でのコンパクト台の連続関数から
+とることができる．
+内点での射影は補題\ref{lem:linear-tangent-plane}により
+$E$ 上の局所等長写像と直交射影との合成である．
+従って二つの勾配は開集合で $E$ を張る．
+枠は $SU(3)$ を用いたから，Kähler 形式はこの上で零である．
+
+\proofstep{回転と平行移動}
+$E$ を保つ $SU(3)$ の元は $E$ 上の作用で一意に定まる．
+実際，$JE$ 上は $J$ で移し，残る複素直線の上は複素行列式が一の
+条件から \eqref{eq:tangent-plane-group} となる．
+$E$ で $H$ の固定部分群が自明な点 $x$ をとる．
+任意の $v\in E^\perp$ に対し $q(x)=q(x+v)$ なので，
+$x$ を $x+v$ に移す元がある．この元の線型部分は恒等であるから，
+$v$ による平行移動が $\Gamma$ に入る．
+これで \eqref{eq:tangent-plane-group} を得る．
+
+\proofstep{有限群を除いた枠}
+\cite[定理20.1]{Frame}の証明で，
+固定群が正確に $H$ となるテンソルを次のようにとる．
+$E$ の順序付き正規直交基底を $\mathbf b$ とし，
+二つのベクトル空間の直和上で
+\[
+             \left(\sum_{h\in H}(h\mathbf b)^{\otimes j}
+                                      \right)_{1\le j\le |H|}
+\]
+を用いる．冪和から各線型汎関数での軌道の値の多重集合を復元でき，
+従ってこの組を固定する元は軌道を保つ．
+$\mathbf b$ の固定群が自明だから，ちょうど $H$ である．
+同稿定理11.1で定テンソルを近似して軌道への最近点射影を使うと，
+局所枠，切断と微分の三乗平均の消滅が得られる．
+ここでの主張は $r_l$ を単位とした対角列についてのものである．
+固定した半径の球で同じ消滅を仮定していない．
+\end{proof}

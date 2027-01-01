@@ -1,0 +1,57 @@
+% !TeX root = ../tensor-limits.tex
+\section{曲率の作用の符号と消滅}\label{sec:critical-cubic-zero}
+
+\begin{proof}[定理\ref{thm:critical-cubic-zero}の証明]
+\eqref{eq:cubic-energy-inequality}の両辺に，
+\cite[定理89.1]{Dual}の点ごとの計算を使う．
+$\cT$ の正規直交基底を $e_a$，$1\le a\le3$ とし，
+$C_a=C_{e_a}$ と略記する．
+左辺の成分で，$i,j$ の両方が $\cT$ なら
+\eqref{eq:critical-codazzi}の対称性で $|\nabla^0 C|^2$ となる．
+一つだけなら零である．
+両方が $\cA$ なら \eqref{eq:critical-normal-cubic}により
+\[
+     \sum_{a,b}|C_{C_a e_b}|^2=
+            \sum_{a,b}\{\tr(C_a C_b)\}^2 .
+\]
+実際，$C_{C_a e_b}=\sum_s C_{abs} C_s$ であり，
+$\sum_{a,b} C_{abs} C_{abt}=\tr(C_s C_t)$ による．
+
+右辺は全ての引数が $\cT$ に限られる．
+\eqref{eq:critical-codazzi}により各 $a,b$ で
+\[
+    \sum_{k,m,l}\cR_{abkm} C_{bkl} C_{aml}
+       =-\sum_{k,m}([C_a,C_b])_{mk}(C_a C_b)_{mk}
+       =-\tfrac12|[C_a,C_b]|^2 .
+\]
+最後は $C_a C_b$ の歪対称部分だけが寄与することによる．
+従って
+\begin{equation}\label{eq:critical-cubic-sign}
+      \int\left\{|\nabla^0 C|^2+
+        \sum_{a,b}\big((\tr(C_a C_b))^2+|[C_a,C_b]|^2\big)
+                                             \right\}\,dm\le0 .
+\end{equation}
+$a=b$ の項から $C=0$ となる．
+\eqref{eq:critical-cubic-data}の $K$ は冪零かつ歪対称となるので零である．
+従って $S=0$，$DP=0$ を得る．
+垂直方向をもつ曲率は補題\ref{lem:vertical-integration}の証明での
+曲率の二式から零であり，残りは Kähler 対称性により零である．
+\end{proof}
+
+\begin{corollary}\label{cor:critical-bochner}
+各熱試験 $f$ について
+\[
+      \cS(f)=\operatorname{Hess}_Y f,\qquad
+       \tfrac12\Delta |df|^2=|\operatorname{Hess}_Y f|^2+
+                                            \langle df,d\Delta f\rangle
+\]
+である．最初の式では右辺を水平成分以外で零とする．
+第二式は境界を含む全体での分布の等式である．
+\end{corollary}
+\begin{proof}
+$S=0$ を第\ref{sec:limit-tensor-components}節の Hessian の表示と
+命題\ref{prop:second-jet-detection}で使った Bochner 公式に代入する．
+\end{proof}
+
+ここでの消滅は枠上の弱極限についての主張である．
+近似列上の曲率の $3/2$ 乗積分が消えることは示していない．

@@ -1,0 +1,48 @@
+% !TeX root = ../tensor-limits.tex
+\section{接錐への射影を与える二平面}\label{sec:linear-tangent-plane}
+
+前節の $\Gamma$ の作用をさらに調べる．$n=\nu$ とする．
+\begin{lemma}\label{lem:linear-tangent-plane}
+直交分解 $\R^6=E\oplus E^\perp$，$\dim E=2$ があり，
+$q$ は $E$ への直交射影と，$E$ 上の次の有限群 $H$ による
+商写像との合成である．
+\begin{enumerate}
+ \item 内点では位数 $n$ の回転群である．
+ \item 境界では角 $\pi/n$ の二直線での反射で生成される群である．
+ $n=1$ のときには一つの反射を用いる．
+\end{enumerate}
+ここでは $Z$ の頂点を保つ等長変換との合成を許す．
+\end{lemma}
+\begin{proof}
+\eqref{eq:flat-cone-polynomials}と多項式増大性から，
+$F\circ q$ は二次以下，$u\circ q$ は $n$ 次以下の多項式である．
+実際，$k$ 回の Gaussian 微分について，
+次数 $a$ の増大率のとき各固定点での上界は
+$s\ge1$ で $C_x s^{(a-k)/2}$ である．
+$k>a$ として $s\to\infty$ とすればよい．
+
+$F\circ q$ は非負で原点で零だから $\langle Mx,x\rangle$ と書ける．
+$r\circ q$ は原点の軌道への距離なので，その軌道の外で
+$|\nabla(r\circ q)|=1$ である．
+実際，最短距離を実現する線分上で傾き一をもち，そこで微分可能である．
+従って $|\nabla(F\circ q)|^2=4F\circ q$，すなわち $M^2=M$ である．
+また \eqref{eq:flat-cone-polynomials}から
+$2\tr M=\Delta(F\circ q)=4$ である．$E=\operatorname{im}M$ とする．
+
+$|u(q(x))|\le|Mx|^n$ であるから，この多項式は $E^\perp$ 方向に
+一定である．内点の場合は $\sin(n\theta)$ を用いたモードも同様である．
+これらのモードと動径は $Z$ の点を分離する．よって $q$ は $Mx$
+だけで決まる．$\Gamma$ の任意の元は原点の軌道 $E^\perp$ を保つので，
+線型部分は直交分解を保つ．その $E$ への制限の群を $H$ とすると，
+$E$ の二点が同じ像をもつことは同じ $H$ 軌道に属することと同値である．
+距離についても
+\[
+               d(q(x),q(y))=\inf_{h\in H}|Mx-hMy|
+\]
+となる．下界は射影，上界は $q$ が $Mx$ のみによることと
+$1$-Lipschitz 性から従う．
+$H$ の軌道は閉であり，単位円周全体でないので有限である．
+実際，閉包が無限なら回転群を含む．
+従って $H$ は有限群であり，単位円周の商がそれぞれ長さ
+$2\pi/n$ の円周，$\pi/n$ の閉区間となることから主張を得る．
+\end{proof}

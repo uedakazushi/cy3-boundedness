@@ -1,0 +1,109 @@
+% !TeX root = ../tensor-limits.tex
+\section{垂直な微分で表した三次形式}\label{sec:vertical-derivative-cubic}
+
+\begin{theorem}\label{thm:critical-cubic-zero}
+定理\ref{thm:critical-constant}の仮定の下で
+\[
+                  S=0,\qquad DP=0,\qquad \cR=0
+\]
+がほとんど至る所で成り立つ．
+\end{theorem}
+
+\cite[定理89.1]{Dual} は，曲率の二乗積分の上界から同じ消滅を示した．
+その証明では，跡のない対称三次形式の微分を二乗近似するため，
+境界でその成分のうちどれが消えるかを調べた．
+ここでは三次形式を一つの射影の垂直な微分で表す．
+これにより，二つの微分の交換において，片方の順序での部分積分を
+代数的な計算に帰着できる．
+
+\subsection{三平面と三次形式}
+
+$\cN=J\cH$，$\cW=\cV\ominus\cN$ とする．
+\begin{proposition}\label{prop:vertical-derivative-cubic}
+$\cW$ の中に無向直線 $\R\xi$ を選んで
+\[
+       \cT=\cH\oplus\R\xi,\qquad \cA=J\cT\subset\cV
+\]
+とおくと，$\cA$ は可換イデアルとなり，$\cT$ は
+$\cT$ の引数での $D$ で保たれるようにできる．
+$Q$ を $\cT$ への直交射影とすると $Q\in\mathfrak D_2$ であり，
+$DQ\in L^3$，$D^2Q\in L^{3/2}$ である．
+$\cT$ 上に跡のない完全対称三次形式 $C$ があり，
+$\cA$ の引数では零とすると，任意の $U,V,W$ に対し
+\begin{equation}\label{eq:vertical-derivative-cubic}
+    C(U,V,W)=\langle(D_{JQU}Q)QV,JQW\rangle
+\end{equation}
+となる．このとき $C\in L^3$，$DC\in L^{3/2}$ である．
+\end{proposition}
+\begin{proof}
+点ごとの代数には \cite[補題83.1，命題83.2]{Dual} を用いる．
+そこで使う $h=0$ は定理\ref{thm:critical-constant}で得た．
+$\cV$ の四次元の冪零性と Kähler 条件により
+$\cN$ を含む三次元可換イデアル $\cA$ があり，
+非可換の場合は $v\mapsto B_v$ の核に一致する．
+単位ベクトル $\xi\in\cV\ominus\cA$ に対して，
+$K|_{\cH}=B_\xi,\ K\xi=0$ と書くと，
+$X,Y\in\cT$ に対し
+\begin{equation}\label{eq:critical-cubic-data}
+     S_\xi X=KX,\qquad S_{JX}Y=J C_XY,\qquad
+     J^{-1}(\operatorname{ad}_\xi|_{\cA})J=K-C_\xi
+\end{equation}
+である．ここで $\langle C_XY,Z\rangle=C(X,Y,Z)$ とした．
+$S_{JX}Y$ が $\cA$ に入るので \eqref{eq:vertical-derivative-cubic}を得る．
+
+\proofstep{一つの位相}
+$\cV$ の括弧を $\mu$ とする．
+\cite[命題84.1]{Dual} の証明の微分を，指数を明記して用いる．
+水平な $X$ に対し
+\[
+    (\nabla^\perp_X\mu)(v,z)
+         =H(X)\mu(v,z)-\mu(H(X)v,z)-\mu(v,H(X)z)
+\]
+となる．これは同稿命題75.1の混合曲率の式と
+第一 Bianchi 恒等式の点ごとの式であり，
+枠での微分は $L^{3/2}$ で存在する．
+ほとんど全ての端点の対を結ぶ最短線に沿う微分にも使える．
+この点には同稿補題71.1，命題71.2，75.1の辺での主張を使う．
+$|d|\mu||\le C' |S||\mu|$ なので，
+$S\in L^3$ と線分不等式，Gronwall の不等式により，
+$\mu$ はほとんど至る所零か，ほとんど至る所非零である．
+後者では $\log|\mu|$ の辺での微分は $C'|S|$ 以下である．
+\cite[補題20.9]{XLi} によりこのスカラーは $W^{1,2}$ に入り，
+微分は $L^3$ に入る．従って二乗則の下での球平均の差を
+二進半径で足すと連続な代表をもち，$|\mu|$ は正の定数で上下から
+抑えられる．
+
+非可換の場合，向きを入れた水平正規直交基底 $e_1,e_2$ を用い，
+$\langle B_v e_1,e_2\rangle$ に双対なベクトルを正規化して
+$\xi$ とする．正規化の分母は $|\mu|$ の定数倍である．
+実際，冪零な $\operatorname{ad}_\xi|_{\cA}$ の二乗の跡が零なので，
+その対称部分と歪対称部分の長さは等しい．
+従ってこの $\xi$ は各枠の正の閾値で $L^{3/2}$ の微分をもつ．
+\cite[命題84.1]{Dual}の
+$[n_i,J\xi]=0$，$n_i=Je_i$ の微分により
+$\nabla^\perp_X\xi=0$ である．
+ここでは $\cA$ が $H(X)$ で保たれるので，括弧の微分の右辺は零であり，
+$\operatorname{ad}_\xi$ が $\cN$ を全て零にすると
+$B_\xi=0$ となってしまうことを用いる．
+従って $\Omega(e_1,e_2,\xi)$ は辺で一定となり，向きによらない
+共通の単位複素数 $\sigma$ となる．
+可換の場合は任意の一つの $\sigma$ でこの式から $\xi$ を定めてよい．
+$B_v=0$ なのでこの場合も $\nabla^\perp_X\xi=0$ となる．
+
+\proofstep{射影}
+$\xi\otimes\xi$ は $\bigwedge^2 P$ に
+$\operatorname{Re}(\bar\sigma\Omega)$ を左右から縮約して得られる．
+従って $Q=P+\xi\otimes\xi$ は定理\ref{thm:surface-projector-lift}で
+$\mathfrak D_2$ に入る．水平な $X$ に対して $D_X\xi=B_\xi X$，
+$D_X\cH$ の垂直成分は $\R\xi$ に入るので $D_XQ=0$ である．
+$D_\xi Q=0$ は \eqref{eq:critical-cubic-data}による．
+残る方向での微分は $S_v$ の代数的な作用である．
+従って $|DQ|\le C'|S|$ が成り立つ．
+$D^2Q$ については，この表示をもう一度微分し，
+\cite[命題75.1]{Dual} の $|\widetilde\nabla S|\le C'|\cR|$ を使う．
+射影とその係数の微分の寄与は $C'|S|^2$ 以下である．
+これで $D^2Q$ と $DC$ の可積分性を得る．
+\end{proof}
+
+以後ここまでの高階の微分は，正の閾値の枠で計算したものとする．
+部分積分に必要な追加の性質は以下で示す．

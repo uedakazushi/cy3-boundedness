@@ -1,0 +1,53 @@
+% !TeX root = ../tensor-limits.tex
+\section{三次形式の境界を含む微分}\label{sec:cubic-integration}
+
+\begin{theorem}\label{thm:cubic-integration}
+$F\in\mathfrak D_2$ を共変四階テンソルとし，
+最初の添字を $i$ と書くと
+\begin{equation}\label{eq:cubic-integration}
+    \int\langle D_i C,F_i\rangle\,dm
+                =-\int\langle C,D_i F_i\rangle\,dm .
+\end{equation}
+さらに $F$ が，$\mathfrak D_2$ の列で値は $L^3$，
+微分は $L^{3/2}$ で強収束するものの極限でもこの式が成り立つ．
+\end{theorem}
+\begin{proof}
+$V$ を第二の引数に，$W$ を第三の引数にとる代数的な写像
+\[
+          (\mathcal L T)(U,V,W)=T(JQU,QV,JQW)
+\]
+を用いる．$\mathcal L$ の係数は $\mathfrak D_2$ に属し，
+$D\mathcal L\in L^3$ である．
+\eqref{eq:vertical-derivative-cubic} は $C=\mathcal L(DQ)$ である．
+各 $F_i$ に対して $\mathcal L^*F_i$ の最初の添字を $j$ と書き，
+これを $B_{ij}$ とする．$JQ$ の像は $\cA\subset\cV$ なので
+この添字は垂直である．
+\eqref{eq:vertical-integration}を使うと
+\begin{align*}
+   \int\langle D_i C,F_i\rangle\,dm
+   &=\int\{\langle (D_i\mathcal L)DQ,F_i\rangle+
+                            \langle D_iD_jQ,B_{ij}\rangle\}\,dm\\
+   &=\int\{\langle (D_i\mathcal L)DQ,F_i\rangle-
+                         \langle DQ,D_i(\mathcal L^*F_i)\rangle\}\,dm\\
+   &=-\int\langle C,D_i F_i\rangle\,dm .
+\end{align*}
+最後の拡張には $C\in L^3$ と $DC\in L^{3/2}$ を用いる．
+\end{proof}
+
+\begin{corollary}\label{cor:heat-cubic-integration}
+$V_i$ が \eqref{eq:limit-heat-bounds}を満たし，
+補題\ref{lem:limit-tensor-smoothing}の収束をもつとする．
+$DV$ に平行なテンソルを掛けて縮約や添字の入れ替えを行って得る
+試験にも \eqref{eq:cubic-integration}を適用できる．
+ここで平行テンソルは計量，$J,\Omega$ とそれらの積を用いる．
+\end{corollary}
+\begin{proof}
+各固定 $M$ で $\chi(|DV|/M)DV$ は
+$\chi(|\nabla V_i|/M)\nabla V_i$ の二乗強極限である．
+近似列での微分の二乗上界は
+補題\ref{lem:limit-tensor-smoothing}にある．
+従って切断したものが $\mathfrak D_2$ に入り，
+$M\to\infty$ で値の $L^3$ 強収束と微分の $L^{3/2}$ 強収束を得る．
+実際，微分の差は定数倍の
+$\one_{\{|DV|\ge M\}}|D^2V|$ 以下である．
+\end{proof}

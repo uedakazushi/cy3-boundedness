@@ -1,0 +1,81 @@
+% !TeX root = ../tensor-limits.tex
+\section{平坦な局所座標と有限個の錐点}\label{sec:critical-flat-surface}
+
+\begin{theorem}\label{thm:critical-flat-surface}
+定理\ref{thm:critical-constant}の仮定の下で，
+$Y$ は境界を許すコンパクトな Alexandrov 曲面である．
+有限集合 $\Sigma=\{k=0\}$ を除く各点には，
+平面または閉半平面の開集合に等長な近傍がある．
+$\Sigma$ の各点の近傍もその平坦な接錐の頂点近傍に等長である．
+\end{theorem}
+\begin{proof}
+定理\ref{thm:critical-constant}と
+Lytchak--Stadler \cite[定理1.1]{LS}を用いる．
+$\Sigma$ の有限性は第\ref{sec:limit-tensor-components}節と
+$O=Y$ による．
+\cite[補題90.1]{Dual}の証明を適用できる．
+同補題の内点の二つの熱試験の座標は，
+勾配内積の連続性と Hessian の局所二乗可積分性で得られる．
+階数一の境界点では二重化で面積密度が平面のものと等しいので，
+同証明で引用されている二重化と距離座標の結果により
+二重化の双 Lipschitz 座標が使える．
+同稿の第90--92節で指数の変更を要する点を確認する．
+
+\proofstep{境界までの回転角}
+この座標近傍で向きを選び，水平面の正の直角回転を $I$ とする．
+$|dg|$ に正の下界のある熱試験で
+$e=\nabla g/|dg|,\ n=Ie$ とおく．
+$e$ は局所的に $\mathfrak D_2$ に入り，$De$ は局所 $L^3$ に入る．
+$S=DP=0$ なので水平な微分だけが残り，その値は $\R n$ に入る．
+$\operatorname{div}e$ は $De$ の跡である．
+命題\ref{prop:critical-commutation}を $e$ と
+$B_{ij,a}=\varphi\,\delta_{ia}e_j$ に用いれば，
+\[
+     W=\nabla_e e-(\operatorname{div}e)e,\qquad
+     \int\langle d\varphi,W\rangle\,dm
+         =\int\varphi\{(\operatorname{div}e)^2-D_i e_j D_j e_i\}\,dm=0 .
+\]
+試験 $\varphi$ はコンパクト台の Lipschitz 関数で，
+最初の $e$ にはその台の近傍で一の切断を掛ける．
+ここでは $\cR=0$ と $De$ の階数が一以下であることを用いた．
+
+$\operatorname{div}_m W=0$，$W\in L^3_{\mathrm{loc}}$ なので，
+\cite[補題90.2]{Dual}の座標での原始関数を
+$W^{1,3}_{\mathrm{loc}}$ でとり $W=I\nabla\alpha$ と書ける．
+実際，座標での面積密度を $q$ として
+$q(W^2 dx^1-W^1 dx^2)$ は閉で，境界がある場合は他方の一枚に
+零延長しても閉である．畳み込みと原始関数の極限で
+二次元の $W^{1,3}$ の連続性を使える．
+境界がある場合は $\alpha$ を境界上で零とする．
+内点では $\nabla e=d\alpha\otimes n$ である．
+従って
+\[
+        E=(\cos\alpha)e-(\sin\alpha)n,\qquad N=IE
+\]
+は内点で平行である．
+
+\proofstep{距離}
+$(\cos\alpha)e$ には境界まで発散の式を用い，
+$(\sin\alpha)n$ では $|\sin\alpha|$ が $\epsilon$ 以下の部分を切る．
+後者の微分の誤差は $|\sin\alpha|\le2\epsilon$ で
+$C(|d\alpha|+|\sin\alpha||De|)$ 以下であり，
+$\epsilon\downarrow0$ で二乗で消える．
+従って $E$ は境界を含めて発散零で，$N$ は内点で発散零である．
+上記と同じ原始関数で $\nabla v=N,\nabla u=E$ とでき，
+境界があれば $v$ はそこで零とできる．
+$u$ は内点の単連結な部分で局所原始関数をつなげる．
+\cite[定理91.1]{Dual}の距離の確認では，
+内点で $E,N$ を熱勾配で展開した係数が
+局所有界かつ $W^{1,2}_{\mathrm{loc}}$ ならば十分である．
+実際，内点の近い二点を結ぶ最短線は \cite[補題7.2]{LS} により
+内点に残り，ほとんど全ての対で係数を線上で微分できる．
+\cite[補題11.3]{XLi} により $u,v$ の二階微分は平行性で消え，
+二座標の速度は元の速さを保つ．
+これで距離を保つことが分かり，境界には連続性で延びる．
+境界弧が $v=0$ に入るので，領域不変性と Jordan 曲線定理により，
+局所的な像は平面または閉半平面の近傍である．
+
+最後に \cite[補題92.1]{Dual} はこの局所等長性と二乗則だけで
+孤立した点の近傍を扱う．境界を二重化し，穿孔円板の展開写像と
+短い周の回転中心を使う同補題をそのまま適用できる．
+\end{proof}

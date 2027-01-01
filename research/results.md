@@ -27,6 +27,8 @@ $d=H^3$、$c=Hc_2(X)$、$D$ は $H/d^{1/3}$ の Ricci 平坦計量の直径と�
 
 ## 二次元極限の密度とテンソルの近似
 
+**三次形式の消滅と円板の候補。** 同じ曲率の仮定の下で、[テンソルの近似稿定理10.1](../papers/sections/vertical-derivative-cubic.tex) は枠の曲率と垂直な接続の消滅を示す。[補題11.1](../papers/sections/vertical-integration.tex) は垂直な微分を含む場合に積分内で微分を交換する。[定理12.1](../papers/sections/cubic-integration.tex) で三次形式を部分積分し、[定理15.1](../papers/sections/cubic-heat-energy.tex) で熱流から微分の二乗上界を得る。[定理17.1](../papers/sections/critical-flat-surface.tex) で有限個の錐点を除く平坦性を得て、[定理18.1](../papers/sections/heat-on-plane-cones.tex) で錐の最初の角のモードを六次元で滑らかにして成長の次数が整数となることを示す。[命題20.1](../papers/sections/tangent-plane-group.tex) が接錐の射影を与える群を同定する。$b_3$ 有界で $d_i\to\infty$、下記の変形点を選ぶと、[定理21.1](../papers/sections/critical-orbifold-disc.tex) の八種類の円板だけが残る。
+
 **半平面を含むときの密度。** 本質次元二で直径一の曲率の $3/2$ 乗平均が有界なら、[テンソルの近似稿定理1.1](../papers/sections/limit-tensor-setting.tex) により極限の測度は面積の定数倍である。変形点の選択も第三 Betti 数の上界もこの命題には要らない。[補題3.1](../papers/sections/limit-tensor-smoothing.tex) で規格化した微分の二乗積分を評価し、[定理4.1](../papers/sections/tensor-energy-recovery.tex) で微分の一乗近似から二乗積分を保つ近似に移る。[命題6.1](../papers/sections/second-jet-detection.tex) は二つの Hessian を共通の長さで割って法線方向を検出する。[定理8.1](../papers/sections/surface-projector-lift.tex) で水平射影にこの近似を適用し、[第9節](../papers/sections/critical-surface-density.tex) で微分を交換する。
 
 ## 枠の上での熱流

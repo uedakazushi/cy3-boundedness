@@ -1,0 +1,74 @@
+% !TeX root = ../tensor-limits.tex
+\section{平坦な錐の熱流と角の整数条件}\label{sec:heat-on-plane-cones}
+
+\begin{theorem}\label{thm:heat-on-plane-cones}
+定理\ref{thm:critical-flat-surface}において，
+内点の錐角は $2\pi/n$，境界の扇形の角は $\pi/n$ である．
+ここで $n$ は正の整数であり，$\Sigma$ 上では $n\ge2$ である．
+\end{theorem}
+\begin{proof}
+\proofstep{極限を二度とる}
+対象の点を $o$，その接錐を $Z$ とする．
+$Z$ の極座標を $(r,\theta)$ とし，$\theta$ は内点では長さ
+$\alpha$ の円周，境界では $[0,\beta]$ に値をとる．
+$r_l\downarrow0$ とし，まず各 $r_l$ を固定して $i\to\infty$ とする．
+$o$ に収束する中心を $o_i$ とすれば，
+$m_i(B_{r_l}(o_i))$ は $m(B_{r_l}(o))\asymp r_l^2$ に収束する．
+距離を $r_l$ で割って単位球で質量を規格化したとき，
+曲率の $3/2$ 乗積分は全体でも
+\[
+       \frac{r_l^3}{m_i(B_{r_l}(o_i))}
+                             \int_{X_i}|\Rm_i|^{3/2}\,dm_i\le C r_l
+\]
+となる．
+従って対角列に \cite[定理1.1]{Frame} が適用でき，
+$K=SU(3)$ として
+\[
+       q:\R^6\longrightarrow Z=\Gamma\backslash\R^6,\quad q(0)=o_Z
+\]
+を得る．$o_Z$ は頂点である．
+$Z$ 上の熱流を $\sH_s$，$\R^6$ 上の通常の熱流を $P_s^0$ と書く．
+任意のコンパクト台の連続関数 $f$ について
+\begin{equation}\label{eq:flat-cone-heat}
+                  (\sH_s f)\circ q=P_s^0(f\circ q)
+\end{equation}
+である．
+
+\proofstep{角の最初のモード}
+$\nu=2\pi/\alpha$ または $\pi/\beta$ とする．$\nu\ge1$ である．
+\[
+                  u=r^\nu\cos(\nu\theta),\qquad F=r^2
+\]
+とおくと $\Delta u=0$，$\Delta F=4$ が弱い意味で成立する．
+辺の法線微分はともに零であり，頂点を除いた半径 $\epsilon$ の
+弧での流束は $O(\epsilon^\nu+\epsilon^2)$ だからである．
+測度は面積の定数倍である．
+従って
+\begin{equation}\label{eq:flat-cone-polynomials}
+       P_s^0(u\circ q)=u\circ q,\qquad
+             P_s^0(F\circ q)=F\circ q+4s .
+\end{equation}
+実際，半径 $R$ まで一，$2R$ の外で零となる滑らかな動径切断を
+掛ける．この積は Laplacian の定義域に入り，
+熱流による値の差は Laplacian の熱流の時間積分である．
+切断で増える項は $R$ から $2R$ の環で
+$C(1+R)^{\nu+2}$ 以下である．
+\eqref{eq:flat-cone-heat}を使い，$r(q(x))\le|x|$ なので，
+固定した $x$ と $0<s\le s_0$ で，この誤差を熱流にかけると
+$R\to\infty$ で一様に消える．
+同じ Gaussian 上界で元の値も極限に移せる．
+
+特に $u\circ q$ は滑らかである．閉部分群による商の射影は
+原点中心の半径 $a$ の閉球を，頂点中心の同じ半径の閉球に
+写す．これは各軌道が閉で距離を実現する点があるためである．
+従って
+\[
+             \sup_{|x|\le a}|u(q(x))|=a^\nu .
+\]
+この式は原点での最初の非零の Taylor 項の次数が
+$\nu$ であることを示す．全ての Taylor 項が零である可能性も
+この式に反するので，$\nu$ は整数である．
+\end{proof}
+
+従って $Y$ は平坦な Riemann 軌道体である．
+境界の角の結論には，辺での反射が垂直格子を保つことを使っていない．

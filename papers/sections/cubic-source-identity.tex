@@ -1,0 +1,56 @@
+% !TeX root = ../tensor-limits.tex
+\section{三次形式と平滑化した試験}\label{sec:cubic-source-identity}
+
+\begin{proposition}\label{prop:cubic-source-identity}
+全対称な共変三階テンソル $V_i$ に
+\eqref{eq:limit-heat-bounds}を課し，
+補題\ref{lem:limit-tensor-smoothing}の収束部分列をとる．
+このとき
+\begin{equation}\label{eq:cubic-source-identity}
+    \int\langle DC,DV\rangle\,dm
+      =\int\left\{ A_{ijkl}D_iV_{jkl}
+                     +2\cR_{ijkm} C_{jkl} V_{iml} \right\}dm .
+\end{equation}
+さらに，右辺の絶対値には $V$ によらない定数 $C_*$ で
+\begin{equation}\label{eq:cubic-source-bound}
+                       C_*(\|V\|_2+\|DV\|_2)
+\end{equation}
+の上界がある．
+\end{proposition}
+\begin{proof}
+$V\in\mathfrak D_2$，$DV\in L^3$，
+$D^2V\in L^{3/2}$ である．
+$\nabla^2 V_i$ の最初の二添字の反対称部分を弱収束させると，
+\[
+                      D_iD_j V-D_jD_i V=\cR_{ij}\cdot V .
+\]
+ここで $i,j$ は微分方向を表す．
+実際，近似列での曲率の作用において $V_i$ は有界で
+任意の有限指数で強収束する．
+
+\eqref{eq:weak-cubic-curl}で微分の順を替え，
+系\ref{cor:heat-cubic-integration}を使うと
+\begin{align*}
+  \int\langle DC,DV\rangle\,dm
+     &=\int\{ A_{ijkl}D_i V_{jkl}+D_i C_{jkl} D_j V_{ikl}\}\,dm ,\\
+  \int D_i C_{jkl} D_j V_{ikl}\,dm
+     &=-\int C_{jkl} D_iD_j V_{ikl}\,dm\\
+     &=-\int C_{jkl} D_j(D_i V_{ikl})\,dm
+                    -\int C_{jkl}(\cR_{ij}\cdot V)_{ikl}\,dm .
+\end{align*}
+第一項に再び同じ系を使うと $D_j C_{jkl}=0$ なので消える．
+第二項は最初の添字の寄与が Ricci 縮約で消え，
+残る二つは対称性により等しい．
+共変添字への作用の負号を用いれば \eqref{eq:cubic-source-identity}
+が従う．
+最後に右辺は
+\[
+             \|A\|_2\|DV\|_2+
+                    2\|\cR\|_{3/2}\|C\|_4\|V\|_{12}
+\]
+で抑えられる．補題\ref{lem:cubic-size}を使って
+\eqref{eq:cubic-source-bound}を得る．
+\end{proof}
+
+ここまで $DC$ の二乗上界は用いていない．
+これがないときは，$V$ に $C$ を直接入れることはできない．

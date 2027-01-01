@@ -1,0 +1,76 @@
+% !TeX root = ../tensor-limits.tex
+\section{三次形式の微分の二乗上界}\label{sec:cubic-heat-energy}
+
+\begin{theorem}\label{thm:cubic-heat-energy}
+$DC\in L^2$ となり，次が成立する．
+\begin{equation}\label{eq:cubic-energy-inequality}
+             \int D_i C_{jkl} D_j C_{ikl}\,dm
+                  \le 2\int\cR_{ijkm} C_{jkl} C_{iml}\,dm .
+\end{equation}
+\end{theorem}
+\begin{proof}
+値だけ二乗強収束する全対称な滑らかな三階テンソル $U_i\to C$
+をとる．初めに $C$ を長さで切り，次に第\ref{sec:limit-tensor-components}節の
+有限個の枠で近似し，最後に切断の高さを上げればよい．
+\[
+       V_i(t)=\bP_{i,t}U_i,\quad
+       E_i(t)=\|\nabla\bP_{i,t/2}U_i\|_2^2
+                  =\int\langle U_i,L_i V_i(t)\rangle\,dm_i .
+\]
+$U_i$ の一様な上限は求めない．各固定 $t>0$ で
+$V_i(t)$ は \eqref{eq:limit-heat-bounds}を満たす．
+実際，スカラー熱核の上界と
+$|V_i(t)|^2\le e^{t\Delta_i}|U_i|^2$ で上限が得られ，
+残りはスペクトル分解による．
+熱核の上界には \cite[第2節]{Frame}の，単位球の体積が全体積である
+場合を使った．
+
+\proofstep{固定正時刻}
+可算個の $t\downarrow0$ に対し同時に部分列をとり，
+$E(t)=\lim_i E_i(t)$ とし，$V_i(t)$ とその微分の強極限を
+$V(t)$，$DV(t)$ とする．$L_i V_i(t)$ は二乗有界で，
+弱極限は $-D_iD_i V(t)$ となる．実際，二階微分の
+$L^{3/2}$ 弱収束を使って二乗弱極限を同定できる．
+従って系\ref{cor:heat-cubic-integration}により
+\begin{align}
+   E(t)&=-\int\langle C,D_iD_i V(t)\rangle\,dm
+          =\int\langle DC,DV(t)\rangle\,dm,\notag\\
+   \|DV(t)\|_2^2&\le E(t),\qquad \|V(t)\|_2\le\|C\|_2 .
+                                            \label{eq:fixed-heat-cubic}
+\end{align}
+後の二式は熱流の縮小性とエネルギーの単調性による．
+従って \eqref{eq:cubic-source-bound}により
+\[
+                  E(t)\le C_*(\|C\|_2+\sqrt{E(t)})
+\]
+となり，$E(t)$ は時刻について一様有界である．
+
+\proofstep{時刻零}
+定理\ref{thm:tensor-energy-recovery}の証明の最後と同様に，
+$V(t)\to C$ が二乗強収束で成り立つ．
+ここでは，値だけの二乗近似に有界なテンソルを用いるので，
+$U_i$ に一様な上限を必要としない．
+$DV(t)$ の二乗弱極限は $DC$ である．
+実際，$V_i(t)$ と $\nabla V_i(t)$ に対して
+各固定時刻で得た強収束を使い，$t$ も零に近づける対角列をとる．
+値は $C$ に二乗強収束し，微分は二乗有界で，弱極限を指定しておける．
+補題\ref{lem:limit-tensor-components}の最初の主張でこれが $DC$
+となる．従って $DC\in L^2$ であり，
+\[
+                        \|DC\|_2^2\le\liminf_{t\downarrow0}E(t).
+\]
+さらに補題\ref{lem:cubic-size}で $V(t)$ は $L^{24}$ 有界なので
+$C$ に $L^{12}$ 強収束する．
+\eqref{eq:fixed-heat-cubic} と \eqref{eq:cubic-source-identity}より
+\[
+            \|DC\|_2^2\le
+            \int\{ A_{ijkl} D_i C_{jkl}
+                    +2\cR_{ijkm} C_{jkl} C_{iml} \}\,dm .
+\]
+第一項を展開して共通の二乗を消すと
+\eqref{eq:cubic-energy-inequality}を得る．
+\end{proof}
+
+実際には $DC\in L^2$ を得た後，
+\eqref{eq:fixed-heat-cubic} の第一式で微分の二乗弱収束を用いると，
+$E(t)\to\|DC\|_2^2$ も分かる．

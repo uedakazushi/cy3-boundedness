@@ -1,0 +1,61 @@
+% !TeX root = ../tensor-limits.tex
+\section{原始次数が発散するときの円板の候補}\label{sec:critical-orbifold-disc}
+
+\begin{theorem}\label{thm:critical-orbifold-disc}
+第\ref{sec:limit-tensor-setting}節の代数的仮定の下で，
+第三 Betti 数が有界，原始偏極の三乗が無限大に発散するとする．
+\cite[系29.2]{Dual} の変形点を用いる．
+直径一の計量に \eqref{eq:surface-critical} を課すが，
+極限次元を指定しない．
+このとき測度付き集積極限は面積を規格化した平坦な軌道体で，
+位相的に閉円板である．次の表が全ての候補を与える．
+内点の錐角は $2\pi/n$，境界の角は $\pi/m$ とし，
+いずれも $2$ 以上の整数だけを表示した．
+\[
+\begin{array}{c|c|l}
+ \text{内点の }n &\text{境界の }m&\text{角の配置}\\ \hline
+ \varnothing &(2,2,2,2)&\text{長方形}\\
+ \varnothing &(2,3,6),\ (2,4,4),\ (3,3,3)&\text{三角形}\\
+ (2)&(2,2)&\text{内点一つと直角二つ}\\
+ (3)&(3)&\text{内点一つと境界一つ}\\
+ (4)&(2)&\text{内点一つと境界一つ}\\
+ (2,2)&\varnothing&\text{内点二つと角のない境界}
+\end{array}
+\]
+\end{theorem}
+\begin{proof}
+\cite[系29.2，定理74.3]{Dual} で本質次元は一または二である．
+一次元の距離空間は円または閉区間であり，
+円は \cite[系76.2]{Short}，閉区間は \cite[定理96.1]{Frame} に反する．
+ここで原始次数の発散による体積固定時の直径の発散は，
+\cite[系29.2]{Dual} の証明と同じである．
+
+二次元であれば定理\ref{thm:critical-constant}，
+\ref{thm:critical-flat-surface}，\ref{thm:heat-on-plane-cones}が使える．
+従ってコンパクトな平坦軌道体であり，
+\cite[系76.2]{Short}により境界をもち，
+同稿定理93.1により閉円板である．
+二重化の球面に Gauss--Bonnet 公式を用いると
+\[
+         2\sum_j(1-1/n_j)+\sum_a(1-1/m_a)=2 .
+\]
+各内点の寄与は一以上，境界では $1/2$ 以上である．
+内点が二つなら両方の寄与が一となる．
+一つなら境界の和が $2/n$ であり，境界が二項なら
+両方 $1/2$，一項なら $(n-2)(m-1)=2$ である．
+内点がなければ境界は三項か四項である．
+四項なら全て $1/2$，三項なら $m_1\le m_2\le m_3$ として
+\[
+        1/m_1+1/m_2+1/m_3=1,\qquad
+                   m_1\le3,\quad m_2\le2/(1-1/m_1)
+\]
+から表示した三組となる．
+この場合は \cite[定理95.1]{Dual} の証明末尾と同様に，
+内点での展開写像が内点間の最短線の長さを保ち，平面の凸な
+多角形となる．
+\end{proof}
+
+表は必要条件である．
+\cite[定理98.1]{Frame}により，同じ変形点で曲率の二乗平均は
+無限大に発散する．二乗平均を使った議論をここで用いるには，
+\eqref{eq:surface-critical}での代替が必要である．

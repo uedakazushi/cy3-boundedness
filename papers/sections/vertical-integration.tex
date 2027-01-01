@@ -1,0 +1,51 @@
+% !TeX root = ../tensor-limits.tex
+\section{垂直な添字をもつ微分の部分積分}\label{sec:vertical-integration}
+
+$B_{ij}$ は共変二階テンソルに値をとる共変二階テンソルとする．
+第二の添字が垂直とは，第二の引数が水平なとき零となることをいう．
+$D_iD_j Q$ は二階共変微分であり，$j$ の添字の接続も含める．
+
+\begin{lemma}\label{lem:vertical-integration}
+$B\in\mathfrak D_2$ で第二の添字が垂直ならば
+\begin{equation}\label{eq:vertical-integration}
+     \int\langle D_iD_j Q,B_{ij}\rangle\,dm
+            =-\int\langle D_j Q,D_i B_{ij}\rangle\,dm .
+\end{equation}
+\end{lemma}
+\begin{proof}
+任意の垂直ベクトル場 $Z$ について，微分の跡は点ごとに零である．
+実際，水平な二項の和は $\tr B_Z=0$ である．
+垂直正規直交基底 $v_a$ について
+\[
+       \sum_a\langle S_{v_a} Z,v_a\rangle
+         =-\tr\operatorname{ad}_Z+\sum_a\langle S_Z v_a,v_a\rangle=0 .
+\]
+冪零性と歪対称性による．
+これを $Z_j=\langle D_iQ,B_{ij}\rangle$ に使うと，
+\begin{equation}\label{eq:vertical-zero}
+       \langle D_jD_i Q,B_{ij}\rangle+
+                     \langle D_i Q,D_j B_{ij}\rangle=0
+\end{equation}
+を得る．ここでは発散定理を用いていない．
+特に $Z$ を垂直射影してから微分しても同じ式である．
+正の閾値の枠で積を微分でき，$DQ\in L^3$，
+$D^2Q\in L^{3/2}$ なので各項は可積分である．
+
+一方，第二の引数が垂直なときの枠上の交換式は
+\[
+                D_iD_j Q-D_jD_i Q=\cR_{ij}\cdot Q
+\]
+である．二つの引数が垂直なら
+$\cR(v,z)=[S_v,S_z]-S_{[v,z]}$ を使う．
+水平な $X$ と垂直な $v$ については
+$D_Xv-D_v X=\nabla^\perp_X v-H(X)v$ を使うと，
+左辺は $(\widetilde\nabla_X S)_v+S_{H(X)v}$ の作用となる．
+これは \cite[命題71.2，75.1]{Dual} により $\cR(X,v)$ の作用である．
+従って \eqref{eq:vertical-zero} を積分し，
+命題\ref{prop:critical-commutation} の交換式を合わせて
+\eqref{eq:vertical-integration}を得る．
+\end{proof}
+
+この補題では $D^2Q$ の全ての成分に対する分布の等式を必要としない．
+また $B$ の第二の引数を垂直にする射影は，
+近似列の上で正確に実現する必要もない．

@@ -2418,4 +2418,41 @@ def jet_weight89():
     assert R(3,4)+R(1,4)==1 and R(3,4)*2==R(3,2)
 jet_weight89()
 
+
+def critical_cubic90():
+    from sympy import Matrix
+    # Trace-free symmetric cubic on a three-plane, parametrized by seven entries.
+    a,b,c,d,e,f,g=symbols("a90 b90 c90 d90 e90 f90 g90")
+    L=[Matrix([[a,b,c],[b,d,e],[c,e,-a-d]]),
+       Matrix([[b,d,e],[d,f,g],[e,g,-b-f]]),
+       Matrix([[c,e,-a-d],[e,g,-b-f],[-a-d,-b-f,-c-g]])]
+    for j,k,l in product(range(3),repeat=3):
+        assert L[j][k,l]==L[k][l,j]
+    n2=lambda M: (M.T*M).trace()
+    assert all(M.trace()==0 for M in L)
+    left=right=0
+    for j,k in product(range(3),repeat=2):
+        M=L[j]*L[k]
+        B=M-M.T
+        assert expand(-2*(B.T*M).trace()+n2(B))==0
+        Lc=sum((L[s][j,k]*L[s] for s in range(3)),Matrix.zeros(3))
+        left+=n2(Lc)
+        right+=M.trace()**2
+    assert expand(left-right)==0
+    # Holder exponents in the source term, and summability at p=3/2.
+    assert R(2,3)+R(1,4)+R(1,12)==1
+    assert 1-R(4,3)+R(2,4)>0
+    # One interior cone of angle 2pi/n and one corner of angle pi/m.
+    assert {(n,m) for n,m in product(range(2,5),repeat=2)
+            if 2*(1-R(1,n))+1-R(1,m)==2}=={(4,2),(3,3)}
+    # Triangles. For an ordered triple i<=j<=k the first two are bounded.
+    triples=set()
+    for i in range(2,4):
+        for j in range(i,int(2/(1-R(1,i)))+1):
+            w=1-R(1,i)-R(1,j)
+            if w>0 and 1/w>=j and (1/w).is_integer:
+                triples.add((i,j,int(1/w)))
+    assert triples=={(2,3,6),(2,4,4),(3,3,3)}
+critical_cubic90()
+
 print("Auxiliary equalities and finite checks passed.")
