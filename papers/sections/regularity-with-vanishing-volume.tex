@@ -1,0 +1,41 @@
+% !TeX root = ../split-peaks.tex
+\section{体積比が消える場合の曲率の正則性}
+\label{sec:regularity-with-vanishing-volume}
+
+最後の長さに \eqref{eq:persistence-of-a-single-character} のような
+差がないときには，二次元トーラスの二方向を同時に扱う必要がある．
+ここでは，その場合に用いる正則性を崩壊の列から独立に示す．
+定理\ref{thm:local-cover-energy}と同じく $X$ は Picard 数一の
+滑らかな連結複素射影三次元多様体で，平行な $\mathrm{SU}(3)$ 構造を
+もつ Kähler 計量を入れる．今度は全ての量を $X$ 上の球で計算する．
+\begin{align*}
+    v(x,r)&=r^{-6}\operatorname{vol}B_r(x),&
+    E(x,r)&=r^{-2}\int_{B_r(x)}S^2\,dV,\\
+    F(x,r)&=E(x,r)/v(x,r),&
+    \Pi_p(x,r)&=E(x,r)/v(x,r)^p .
+\end{align*}
+$v$ に $\omega_6$ の因子は入れない．
+$d_k(x,r)$ は第\ref{sec:integral-radius-in-four-dimensions}節の
+$d_4$ の比較先を $k$ 次元に替えたものとする．
+
+\begin{theorem}\label{thm:regularity-with-vanishing-volume}
+任意の $p>2$ に対して $\delta(p)>0$ と $C_j(p)<\infty$ がある．
+$x\in X$，$r>0$ とし，
+\begin{equation}\label{eq:regularity-with-vanishing-volume}
+        \min_{3\le k\le6} d_k(x,r)\le\delta(p),\qquad
+                      \Pi_p(x,r)\le\delta(p)
+\end{equation}
+と仮定すると，
+\begin{equation}\label{eq:regularity-with-vanishing-volume-result}
+     \sup_{B_{r/2}(x)}r^{2+j}|\nabla^j\Rm|
+                  \le C_j(p) F(x,r)^{1/2} \qquad(j\ge0)
+\end{equation}
+となる．
+\end{theorem}
+
+定理\ref{thm:downstairs-small-energy}との違いは，
+局所被覆を含めて体積比に一様な正の下界を仮定しない点にある．
+ここでは曲率の二乗積分の上限を体積比の冪に比例させる．
+証明は，Euclid 空間に近い範囲での $\Pi_p$ の制御と，
+その近似が崩れたときの次元の増加による．
+指数の条件は五次元の近似が続く場合から来る．

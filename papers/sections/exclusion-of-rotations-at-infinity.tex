@@ -1,0 +1,49 @@
+% !TeX root = ../split-peaks.tex
+\section{無限遠で三方向以上に近い商}
+\label{sec:exclusion-of-rotations-at-infinity}
+
+\begin{lemma}\label{lem:exclusion-of-rotations-at-infinity}
+$\Gamma\le\R^6\rtimes\mathrm{SU}(3)$ を閉部分群とし，
+$Z=\Gamma\backslash\R^6$，$o=[0]$ とする．
+ある絶対定数 $\eta_0>0$ に対して次が成り立つ．
+$k=3,4,5,6$ のいずれかで
+\begin{equation}\label{eq:exclusion-of-rotations-at-infinity}
+                d_k(o,h)\le\eta_0\qquad (h\ge1)
+\end{equation}
+ならば，$\Gamma$ は平行移動のみからなり，
+$Z$ は $\R^k$ と次元 $0$ 以上 $6-k$ 以下の
+平坦トーラスの積である．特に $d_k(o,1)>0$ なら
+トーラスの次元は正である．
+\end{lemma}
+\begin{proof}
+回転部分が自明でない例が $\eta_0\to0$ となる列で存在すると仮定する．
+各群で $(a_i,L_i)$ をとり，$\|L_i-I\|\ge1$ とできる．
+実際，単位円上の一でない固有値の偏角の絶対値を
+$(0,\pi]$ にとり，必要ならその整数倍で
+$[\pi/3,2\pi/3]$ に入るものを使う．
+$h_i\ge1$，$|a_i|/h_i\to0$ とし，距離を $h_i$ で割る．
+この単位で $Z_i$ の原点における半径十の球は
+$\R^k$ の球に収束する．
+
+最初の三つの標準基底とそれぞれの負に近い六点をとり，
+原点に最も近い持ち上げを $v_{i,j}^\pm$ とする．
+距離を割った単位で持ち上げも書く．
+閉部分群の軌道は閉なので最小値は達成される．
+部分列で $L_i\to L$，$v_{i,j}^\pm\to v_j^\pm$ とする．
+長さは一に近づき，異符号で同じ添字の二点間の距離は
+商で二に近づくので，$v_j^-=-v_j^+$ である．
+また異なる二つの添字ではどちらの符号で測っても
+極限の距離が $\sqrt2$ 以上だから，$v_1^+,v_2^+,v_3^+$ は正規直交する．
+負の点の持ち上げを $a_i/h_i+L_i v_{i,j}^-$ としても
+正の点との距離の下極限は二以上である．従って $L v_j^+=v_j^+$ となる．
+この三本の実ベクトルの複素包は少なくとも複素二次元なので，
+$L\in\mathrm{SU}(3)$ は恒等変換となり，$\|L-I\|\ge1$ に反する．
+
+よって十分小さい $\eta_0$ で平行移動の群となる．
+$\R^6$ の閉加法部分群はベクトル部分空間とその直交補の
+離散部分群の直和だから，商は Euclid 空間と平坦トーラスの積である．
+$h\to\infty$ としてトーラスが消えると，
+Euclid 因子の次元は \eqref{eq:exclusion-of-rotations-at-infinity}により
+$k$ に限る．ここで $\eta_0$ は異なる次元の半径十の球の間の
+距離の最小値より小さくしておく．
+\end{proof}

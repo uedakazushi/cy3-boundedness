@@ -1,0 +1,48 @@
+% !TeX root = ../split-peaks.tex
+\section{体積比の冪を掛けた条件の伝播}
+\label{sec:propagation-of-the-volume-power}
+
+\begin{lemma}\label{lem:propagation-of-the-volume-power}
+$p>2$，$3\le k\le5$ とする．$\eta=\eta(p)>0$ を
+十分小さく選べば，$0<a\le1$ に対して
+\begin{equation}\label{eq:propagation-hypothesis}
+                d_k(x,h)\le\eta \qquad(a\le h\le1)
+\end{equation}
+から
+\begin{equation}\label{eq:propagation-of-the-volume-power}
+              \Pi_p(x,h)\le C(p)\Pi_p(x,1)
+                                   \qquad(a\le h\le1)
+\end{equation}
+が従う．
+\end{lemma}
+\begin{proof}
+$0<\tau<1-2/p$ とする．固定した $L\ge1$ と $\eta>0$ を選び，
+任意の $h>0$ で
+\begin{equation}\label{eq:growth-before-the-next-dimension}
+      d_k(x,Lh)\le\eta\quad\Longrightarrow\quad
+      \frac{\operatorname{vol} B_{h/2}(x)}
+           {\operatorname{vol} B_h(x)}\ge 2^{-k-\tau}
+\end{equation}
+とできる．実際，$L_i\to\infty$，$\eta_i L_i\to0$ として
+右辺に反すれば，$h_i$ を単位としたときに点付き極限は
+$\R^k$ である．単位球で規格化した測度の極限は，
+Ricci 曲率の下界の下での測度つきコンパクト性と
+分裂定理 \cite[定理1.4，1.5]{Gigli}によって Lebesgue 測度の
+定数倍となる．従って比は $2^{-k}$ に近づき矛盾する．
+三つの次元で同じ $L,\eta$ を使える．
+
+$a\le h\le 1/L$ では，\eqref{eq:growth-before-the-next-dimension}により
+$v(x,h/2)\ge 2^{6-k-\tau}v(x,h)$ である．
+$E(x,h/2)\le4E(x,h)$ だから
+\[
+         \Pi_p(x,h/2)\le 2^{2-p(6-k-\tau)}\Pi_p(x,h)
+                            \le 2^{2-p(1-\tau)}\Pi_p(x,h).
+\]
+右辺の係数は一未満である．
+$0<h'\le h$ ならば常に体積比較により
+\begin{equation}\label{eq:rough-propagation-of-the-volume-power}
+          \Pi_p(x,h')\le(h/h')^2\Pi_p(x,h)
+\end{equation}
+だから，最初の $1/L$ までと，最後の二倍以内の端数には
+この評価を使えばよい．
+\end{proof}

@@ -27,6 +27,10 @@ $d=H^3$、$c=Hc_2(X)$、$D$ は $H/d^{1/3}$ の Ricci 平坦計量の直径と�
 
 ## 二次元極限の密度とテンソルの近似
 
+**体積比が消える球での曲率評価。** [曲率の拡大極限稿定理122.1](../papers/sections/regularity-with-vanishing-volume.tex) は Picard 数一で三次元以上の Euclid 球に十分近い球を扱う。体積比を $v=r^{-6}\operatorname{vol} B_r$ とすると、任意の $p>2$ に対し $E=r^{-2}\int_{B_r}|\mathrm{Rm}|^2\le\delta(p)v^p$ なら内部で $r^{2+j}|\nabla^j\mathrm{Rm}|\le C_j(p)\sqrt{E/v}$ となる。[命題125.1](../papers/sections/first-exit-in-the-curvature-window.tex) は [枠の展開稿定理1.1](../papers/sections/frame-setting.tex) で得る商の回転を排除して次元を上げる。
+
+[定理129.1](../papers/sections/wide-neighborhoods-of-levels.tex) と [定理130.1](../papers/sections/tori-through-every-level-center.tex) は $\zeta=l/b\ge\rho^\beta$ がある $\beta<7/5$ で成り立てば、例外集合を増やした後の各等位面の各中心でシンプレクティックな二次元トーラスの積近傍を与える。[命題131.1](../papers/sections/comparison-of-the-two-fiber-areas.tex) で直径は $R$ と比較でき、面積は $(1+o(1))U$ となる。正則曲線であることは未証明である。
+
 **第五の長さでの微分評価。** [曲率の拡大極限稿定理111.1](../papers/sections/bounds-for-the-area-weight.tex) は $b=t/B$ を単位とした第五の長さ $\rho=s/b$ と変化の半径 $R$ の比、逆比と $U/A$ を、中心によって異なる半径の球に広げた上で任意の有限次数の積分で抑える。[系120.1](../papers/sections/uniform-bounds-by-small-powers.tex) によりこれらは一様に $\rho^{o(1)}$ である。
 
 [定理121.1](../papers/sections/persistence-of-a-single-character.tex) で $l/s\le\rho^\alpha$ がある $\alpha>0$ について成り立てば、各等位面の近くの一つの整一次類の代表の微分は第五の長さを掛けた後に一つの共通の関数で抑えられ、その任意の有限次数の積分が有界である。$l/b=\rho^{1+o(1)}$ の場合の基底の選び方、第一の円周と経路の積での貼り合わせと積分が残る。

@@ -1,0 +1,43 @@
+% !TeX root = ../split-peaks.tex
+\section{体積比による制御の下での次元の増加}
+\label{sec:first-exit-in-the-curvature-window}
+
+第\ref{sec:regularity-with-vanishing-volume}節の $X_i$ の列を使う．
+$p>2$ とし，$\eta$ は補題\ref{lem:exclusion-of-rotations-at-infinity}と
+補題\ref{lem:propagation-of-the-volume-power}の条件を満たすように固定する．
+
+\begin{proposition}\label{prop:first-exit-in-the-curvature-window}
+$X_i$ が $x_i$ を中心として $\R^k$ に点付き収束し，
+$k=3,4,5$ のいずれか，$\Pi_p(x_i,1)\to0$ とする．
+\[
+             a_i=\max\{h\in(0,1]: d_k(x_i,h)\ge\eta\}
+\]
+とおけば，十分先で $0<a_i\to0$ であり，
+$a_i$ の単位でのどの点付き極限も
+\begin{equation}\label{eq:first-exit-in-the-curvature-window}
+             \R^k\times T^j,\qquad 1\le j\le6-k
+\end{equation}
+となる．ここで $T^j$ は平坦トーラスである．
+\end{proposition}
+\begin{proof}
+各 $X_i$ の接空間は六次元であるから，半径についての連続性と
+外側の収束により，命題\ref{prop:mass-from-the-four-class}と同様に
+$a_i$ が存在して零に近づく．$d_k(x_i,a_i)=\eta$ である．
+補題\ref{lem:propagation-of-the-volume-power}により
+$\Pi_p(x_i,a_i)\to0$ であり，
+\[
+                    F(x_i,a_i)=v(x_i,a_i)^{p-1}\Pi_p(x_i,a_i)\to0 .
+\]
+ここで $v\le\omega_6$ を使った．$a_i$ を単位としたとき，
+曲率の二乗平均は任意の固定半径の球で零に近づく．
+実際，半径 $R\ge1$ には同じ補題を $R a_i\le1$ で使い，
+半径 $R\le1$ には体積比較を使う．単位球の質量を一にしたとき
+各固定球の質量は有界だから，曲率の $3/2$ 乗積分も零に近づく．
+
+\cite[定理1.1]{Frame}を平行な $\mathrm{SU}(3)$ 束に適用すれば，
+点付き極限は $\Gamma\backslash\R^6$，基点は原点の像であり，
+$\Gamma$ は $\R^6\rtimes\mathrm{SU}(3)$ の閉部分群である．
+極限で $d_k(o,1)=\eta$，かつ任意の $R\ge1$ で
+$d_k(o,R)\le\eta$ だから，補題\ref{lem:exclusion-of-rotations-at-infinity}が
+結論を与える．
+\end{proof}

@@ -1,0 +1,39 @@
+% !TeX root = ../split-peaks.tex
+\section{曲率が有界な球での二乗平均と微分}
+\label{sec:lifting-under-a-curvature-bound}
+
+\begin{lemma}\label{lem:lifting-under-a-curvature-bound}
+六次元の閉 Ricci 平坦多様体で，$B_1(y)$ 上 $S\le K$ ならば，
+\begin{equation}\label{eq:lifting-under-a-curvature-bound}
+              |\nabla^j\Rm|(y)\le C_j(K)
+                              \left(\av_{B_1(y)} S^2\,dV\right)^{1/2}
+                                \qquad(j\ge0).
+\end{equation}
+\end{lemma}
+\begin{proof}
+$c=c(K)>0$ を十分小さくとり，
+$T_y X$ 上の原点を中心とする半径 $4c$ の開球に
+指数写像で計量を引き戻す．Jacobi 場の比較からこれは局所等長写像で，
+引き戻した計量と Euclid 計量とは一様に比較できる．
+原点からの距離は接ベクトルの長さに等しい．
+\cite[補題117.1の証明]{Tensor}と同じく，$c$ をさらに小さくすれば
+原点の近くで半径の下界をもつ調和座標が使え，計量と逆計量は
+各固定階で内部上界をもつ．
+
+半径 $c$ の持ち上げの球での各点 $z$ の重複度を $N(z)$ とする．
+$N(z)>0$ なら $z$ から $y$ を通って $w\in B_c(y)$ に至る
+長さ $2c$ 未満の道を，それぞれの持ち上げから出発してたどれる．
+実際，途中の点は原点から距離 $3c$ 以下で，この閉球はコンパクトである．
+得られた $w$ の持ち上げは道を逆にたどる一意性により互いに異なる．
+従って
+\[
+             N(z)\operatorname{vol} B_c(y)
+                  \le\operatorname{vol}\widetilde B_{3c}(0)\le C c^6 .
+\]
+ここで $\widetilde B$ は接空間の球である．
+体積比較により $N(z)\le C/\operatorname{vol} B_1(y)$ が従う．
+従って持ち上げでの $S^2$ の半径 $c$ の球上の積分は，
+下の単位球での平均の定数倍以下である．
+定理\ref{thm:local-cover-energy}の証明の最後と同じく，
+曲率方程式の内部評価を原点で使えばよい．
+\end{proof}

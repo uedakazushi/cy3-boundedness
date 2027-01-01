@@ -3267,4 +3267,22 @@ def check_torus_weight_exponents():
 
 check_torus_weight_exponents()
 
+# Volume growth, the rescaled curvature and the width of a product.
+def check_volume_power_for_regularity():
+    from sympy import Rational, symbols, simplify
+    e,p = symbols("e p", positive=True)
+    tau = (1-2/p)/2
+    assert simplify(p*(1-tau)-2-(p-2)/2) == 0
+    h = Rational(5,12)+e
+    v = 1-2*h
+    energy = Rational(1,3)-e
+    assert simplify(energy-(2+e)*v-(17*e/6+2*e**2)) == 0
+    assert simplify((energy-v)/2-(Rational(1,12)+e/2)) == 0
+    assert Rational(5,12)*(1+Rational(7,5)) == 1
+    for k in range(3,6):
+        assert simplify(p*(6-k-tau)-2-(p-2)/2-(5-k)*p) == 0
+
+
+check_volume_power_for_regularity()
+
 print("Auxiliary equalities and finite checks passed.")

@@ -1,0 +1,66 @@
+% !TeX root = ../split-peaks.tex
+\section{各中心を通る二次元トーラスの積近傍}
+\label{sec:tori-through-every-level-center}
+
+\begin{theorem}\label{thm:tori-through-every-level-center}
+定理\ref{thm:wide-neighborhoods-of-levels}の仮定と
+追加の例外集合を用いる．各 $x\in G_i$ に対し，
+向きづけられた二次元トーラス $\Sigma_x$，
+開集合 $\mathcal U_x$ と微分同相
+\[
+       B_{2h_i}(x)\subset\mathcal U_x\subset B_{10h_i}(x),\qquad
+       \Phi_x\colon B^4_{4h_i}(0)\times\Sigma_x\longrightarrow\mathcal U_x
+\]
+がある．このとき $\Sigma_x$ を $x$ を通る零ファイバーと同一視し，
+各ファイバーの向きをそろえて
+\begin{equation}\label{eq:tori-through-every-level-center-class}
+             [\Sigma_x]=\alpha_i\in H_2(X_i;\Z),\qquad
+          \int_{\Sigma_x}\hat\kappa_i=A_i,\qquad H_i\cdot\Sigma_x=n_i
+\end{equation}
+とできる．積の計量には $\Sigma_x$ の誘導計量と Euclid 計量を使う．
+全ての中心について一様に
+\begin{equation}\label{eq:tori-through-every-level-center-product}
+       \Phi_x^*\hat g_i=(1+o(1))(g_{\R^4}+g_{\Sigma_x}),
+        \qquad
+       \sup_{\text{各ファイバー}} h_i|\mathrm{II}|=o(1)
+\end{equation}
+となる．計量の等式は両側から二次形式を比較する意味である．
+\end{theorem}
+\begin{proof}
+任意に $x_i\in G_i$ をとる．$h_i$ を単位にしたとき，
+前節の定理から曲率は半径百の球で一様に零に近づき，
+点付き極限は $\R^4$ である．
+\cite[補題117.1，命題118.1]{Tensor}の証明はこの二条件を用いている．
+そこでの $B_i$ を $h_i$ として，半径二十の球に実四座標 $P_i$ をとれる．
+$P_i(x_i)=0$ で，極限の直交座標に局所一様に収束し，
+半径十六の球で
+\begin{equation}\label{eq:tori-through-every-level-center-chart}
+           |dP_i(dP_i)^t-I_4|+|\nabla dP_i|=o(1)
+\end{equation}
+である．従って $B_{10}(x_i)\cap\{|P_i|<4\}$ への制限は
+固有な沈め込みで，ファイバーは連結な二次元トーラスである．
+実際，水平に直線を持ち上げて積表示を得ると，零ファイバーの点は
+皆 $B_1(x_i)$ 内にあるのでそのファイバーは連結である．
+第二基本形式は上式から一様に零に近づく．
+余面積公式で少なくとも一つのファイバーの面積が有界であり，
+Gauss の式と Gauss--Bonnet 公式から種数は一となる．
+零ファイバーの類は \cite[補題132.1]{Tensor}の局所向きの類の双対である．
+$h_i\gg a_i(x_i)$ と命題\ref{prop:mass-from-the-four-class}の証明により，
+向きを選べば \eqref{eq:tori-through-every-level-center-class}を得る．
+他のファイバーも同じ類である．
+
+積表示には $v\in B^4_4(0)$ に対し
+$Y_v=(dP_i)^t(dP_i(dP_i)^t)^{-1}v$ の時間一の流れを用いる．
+この場は $|Y_v|=(1+o(1))|v|$，$|\nabla Y_v|=o(1)|v|$ を満たす．
+零ファイバー方向の微分は初期のベクトルの平行移動に
+その長さの $o(1)$ 倍の誤差で一致する．
+$v$ を $w$ 方向に動かすと，変分場 $J$ は
+\[
+             J(0)=0,\qquad \nabla_{\dot\gamma}J=\nabla_J Y_v+Y_w
+\]
+を満たす．$Y_w$ 自身の曲線に沿う変化は $o(1)|w|$ 以下であるから，
+$J(1)=Y_w(\gamma(1))+o(1)|w|$ である．
+後者の主項はファイバー方向に直交する．これで積の比較を得る．
+任意の中心の列で部分列をとってこの構成ができるので，
+誤差の上界を中心によらず零に近づけられる．
+\end{proof}

@@ -1,0 +1,63 @@
+% !TeX root = ../split-peaks.tex
+\section{高い次元からの帰納法}
+\label{sec:induction-from-larger-dimensions}
+
+\begin{proposition}\label{prop:induction-from-larger-dimensions}
+第\ref{sec:regularity-with-vanishing-volume}節の $X_i$ の列で
+$p>2$ とする．$k\in\{3,4,5,6\}$ に対し
+$(X_i,x_i)\to(\R^k,0)$ が点付き収束で，$\Pi_p(x_i,1)\to0$ ならば
+\begin{equation}\label{eq:induction-from-larger-dimensions}
+                    \sup_{0<h\le1}\Pi_p(x_i,h)\to0 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+$k=6$ なら非崩壊で $v(x_i,1)\to\omega_6$ である
+\cite[定理1.2]{NC}．$E(x_i,1)\to0$ であるから
+定理\ref{thm:local-cover-energy}により半径 $1/2$ の球で $S_i\to0$ が
+一様に成り立つ．同心球の体積比は半径を下げると減らず，
+$E(x_i,h)\le \omega_6 h^4\sup_{B_{1/2}(x_i)}S_i^2$ が $h\le1/2$ で
+成り立つ．それ以外は \eqref{eq:rough-propagation-of-the-volume-power}でよい．
+
+$k<6$ とし，$k$ より大きい全ての次元で結論を仮定する．
+反例となる半径を $h_i$ とする．すなわち部分列で
+$\inf_i\Pi_p(x_i,h_i)>0$ とする．
+命題\ref{prop:first-exit-in-the-curvature-window}で $a_i$ をとると
+\eqref{eq:propagation-of-the-volume-power}と
+\eqref{eq:rough-propagation-of-the-volume-power}から $h_i/a_i\to0$ である．
+部分列で \eqref{eq:first-exit-in-the-curvature-window}の極限をとる．
+この積の接空間は $\R^{k+j}$ であるから，十分ゆっくり
+$\lambda_i\downarrow0$ とすれば，
+\[
+    h_i\ll \lambda_i a_i,\qquad
+          \lambda_i^{-2}\Pi_p(x_i,a_i)\to0,\qquad
+        (X_i,(\lambda_i a_i)^{-1}d_i,x_i)\to(\R^{k+j},0)
+\]
+の三条件を同時に満たす．最後の $d_i$ は元の距離である．
+具体的には半径と近似精度を順に指定して積の接空間への収束を使い，
+各指定を固定したまま $i$ を進め，元の列の近似誤差と
+最初の二条件の誤差を所定以下にしてから次に進めばよい．
+
+\eqref{eq:rough-propagation-of-the-volume-power}から
+$\Pi_p(x_i,\lambda_i a_i)\to0$ である．
+$\lambda_i a_i$ を単位として帰納法の仮定が使え，
+特に $h_i$ の半径での $\Pi_p$ が零に近づいて矛盾する．
+\end{proof}
+
+\begin{corollary}\label{cor:induction-from-larger-dimensions}
+$\min_{3\le k\le6}d_k(x_i,1)+\Pi_p(x_i,1)\to0$ とする．このとき
+\begin{equation}\label{eq:induction-at-other-centers}
+     \sup_{y\in B_{7/8}(x_i),\,0<h\le1/8}\Pi_p(y,h)\to0 .
+\end{equation}
+\end{corollary}
+\begin{proof}
+反する $y_i,h_i$ をとり，部分列で $k$ を固定する．
+$0<h\le1/8$ なら $B_h(y_i)\subset B_1(x_i)\subset B_2(y_i)$ であり，
+\[
+                 \Pi_p(y_i,h)\le 2^{6p}h^{-2}\Pi_p(x_i,1)
+\]
+となる．従って $h_i\to0$ である．
+$y_i$ の固定半径一の球は Euclid 球に収束するから，
+十分ゆっくり $r_i\to0$ として $h_i\ll r_i$，
+$\Pi_p(y_i,r_i)\to0$，かつ $r_i$ を単位とした $y_i$ での点付き極限が
+$\R^k$ となるようにできる．この単位で命題を使えば矛盾する．
+\end{proof}

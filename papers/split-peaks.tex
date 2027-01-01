@@ -25,7 +25,7 @@
 \widowpenalty=6000
 \title{Calabi--Yau 三次元多様体の曲率の拡大極限\\二方向の分裂と局所被覆}
 \author{}
-\date{2027年1月1日\quad v2.2}
+\date{2027年1月1日\quad v2.3}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -67,6 +67,10 @@ Laplacian を下から抑える．二本の直線を分裂し，さらに直交�
 移動した一次類の微分に面積比を掛けた評価を与える．
 熱核の対角値の平均振動から，半径と面積のずれに対し
 任意の有限次数の積分評価を得る．
+三次元以上の Euclid 球に近い場合には，体積比が消えるときにも
+その冪に比例する曲率の二乗積分の条件で内部の正則性を得る．
+これを最後の二つの長さが近い場合に適用し，
+等位面の各中心で二次元トーラスの積近傍を構成する．
 \end{abstract}
 
 \input{sections/split-peak-setting}
@@ -190,6 +194,16 @@ Laplacian を下から抑える．二本の直線を分裂し，さらに直交�
 \input{sections/comparison-with-the-fifth-length}
 \input{sections/uniform-bounds-by-small-powers}
 \input{sections/persistence-of-a-single-character}
+\input{sections/regularity-with-vanishing-volume}
+\input{sections/exclusion-of-rotations-at-infinity}
+\input{sections/propagation-of-the-volume-power}
+\input{sections/first-exit-in-the-curvature-window}
+\input{sections/induction-from-larger-dimensions}
+\input{sections/lifting-under-a-curvature-bound}
+\input{sections/regularity-below-the-volume-power}
+\input{sections/wide-neighborhoods-of-levels}
+\input{sections/tori-through-every-level-center}
+\input{sections/comparison-of-the-two-fiber-areas}
 
 \begin{thebibliography}{99}
 \bibitem{Benoist} O.~Benoist,
@@ -243,6 +257,10 @@ with Ricci curvature bounded from below}, \arx{1407.0809v1}.
 \arx{2610.41449v2}.
 \bibitem{XLi} X.~Li, \emph{The Morrison--Kawamata cone conjecture in dimension three},
 \href{https://hexagonmath.org/2612.03531v2}{Hexagon:2612.03531v2}.
+\bibitem{Frame}
+\emph{曲率の積分が小さい Ricci 平坦多様体の枠の上での熱流とユークリッド運動群}，
+\href{https://github.com/uedakazushi/cy3-boundedness/blob/main/papers/frame-development.tex}
+{\texttt{frame-development.tex}}，v2.3．
 \bibitem{Tensor} \emph{曲率の積分が有界な崩壊でのテンソルの近似と二次元極限}，
 \href{https://github.com/uedakazushi/cy3-boundedness/blob/main/papers/tensor-limits.tex}
 {\texttt{tensor-limits.tex}}，v2.2．

@@ -1,0 +1,40 @@
+% !TeX root = ../split-peaks.tex
+\section{体積比の冪による正則性の証明}
+\label{sec:regularity-below-the-volume-power}
+
+\begin{proof}[定理\ref{thm:regularity-with-vanishing-volume}の証明]
+$r=1$ とする．ある $\delta(p)>0$ で
+\eqref{eq:regularity-with-vanishing-volume}から
+$\sup_{B_{3/4}(x)} S\le K(p)<\infty$ が従う．
+実際，反すれば $\delta_i\to0$ となる列で
+$\sup_{B_{3/4}(x_i)}S_i\to\infty$ とできる．
+$\overline B_{7/8}(x_i)$ で
+\[
+                    (7/8-d_i(x_i,y))^2 S_i(y)
+\]
+の最大点 $y_i$ をとる．最大値は発散し，
+$h_i=S_i(y_i)^{-1/2}$ は零に近づく．$B_{h_i}(y_i)$ 上で
+$h_i^2 S_i\le4$ となるから，補題\ref{lem:lifting-under-a-curvature-bound}により
+\[
+               1=h_i^2 S_i(y_i)\le C F(y_i,h_i)^{1/2}.
+\]
+一方，系\ref{cor:induction-from-larger-dimensions}によって
+$F(y_i,h_i)\le\omega_6^{p-1}\Pi_p(y_i,h_i)\to0$ となり矛盾する．
+
+これで $y\in B_{1/2}(x)$ において半径 $1/4$ の球上の曲率の上界が
+得られた．この半径で再び補題\ref{lem:lifting-under-a-curvature-bound}を
+用い，$B_1(x)\subset B_2(y)$ と体積比較で二乗平均を比べると
+\eqref{eq:regularity-with-vanishing-volume-result}が従う．
+\end{proof}
+
+\begin{corollary}\label{cor:regularity-below-the-volume-power}
+同じ仮定で，任意の $y\in B_{r/4}(x)$ と $0<h\le r/4$ について
+\[
+               \Pi_p(y,h)\le C(p)(h/r)^4\Pi_p(x,r)
+\]
+である．
+\end{corollary}
+\begin{proof}
+定理から $F(y,h)\le C(p)(h/r)^4 F(x,r)$ となる．
+$v(y,h)\ge 2^{-6}v(x,r)$ を用いて両辺を $v(y,h)^{p-1}$ で割ればよい．
+\end{proof}

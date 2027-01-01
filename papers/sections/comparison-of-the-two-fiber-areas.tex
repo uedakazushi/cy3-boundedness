@@ -1,0 +1,62 @@
+% !TeX root = ../split-peaks.tex
+\section{積近傍の面積と三つの球から得た面積}
+\label{sec:comparison-of-the-two-fiber-areas}
+
+\begin{proposition}\label{prop:comparison-of-the-two-fiber-areas}
+定理\ref{thm:tori-through-every-level-center}のトーラスに
+誘導計量を用いる．$R=R_i(x)$ とすると，$x\in G_i$ で一様に
+\begin{align}
+      c R\le\operatorname{diam}\Sigma_x&\le C R,\qquad
+                 \frac{\operatorname{area}\Sigma_x}{U_i(x)}=1+o(1),
+                                      \label{eq:comparison-of-the-two-fiber-areas}\\
+       \sup_{z\in\Sigma_x}
+       \left|\frac{\hat\kappa_i|_{\Sigma_x}}{dA_{\Sigma_x}}(z)
+               -\frac{A_i}{\operatorname{area}\Sigma_x}\right|
+                       &=o(R/h_i).    \label{eq:angle-of-the-whole-fiber}
+\end{align}
+特に十分先で各 $\Sigma_x$ はシンプレクティックである．
+\end{proposition}
+\begin{proof}
+$\Sigma_x$ の内在直径を $e$ とする．まず $e=o(h_i)$ である．
+実際，$P_i$ の距離近似により，零ファイバー上の各点から
+$x$ への距離は $o(h_i)$ である．これらを結ぶ最短線は積近傍内にあり，
+積計量での長さも \eqref{eq:tori-through-every-level-center-product}により
+$o(h_i)$ であるから，第二成分に射影すればよい．
+
+$R\ll e$ となる列があるとする．$e$ を単位にした点付き極限は
+定理\ref{thm:flatness-between-the-two-radii}により $\R^4$ である．
+一方，積近傍の比較により極限は $\R^4\times Y$ で，
+$Y$ は直径一のコンパクトな長さ空間となる．
+実際，固定半径の二点を結ぶ最短線は積近傍内にあり，
+積の距離と周囲での距離の比が一に近づく．これで
+$\Sigma_x$ の被覆数にも上界が得られ，部分列で極限をとれる．
+$Y$ は長さ一の線分を含むので，この積は $\R^4$ とは等長でない．
+従って $e\le C R$ である．
+
+次に $R$ を単位にして同じ議論をする．
+定理\ref{thm:a-lipschitz-torus-radius}により，この単位で
+$\Sigma_x$ のどの極限 $Y$ も $\R^4\times Y\simeq\R^4\times T$ を満たす．
+$Y,T$ はともにコンパクトで，積の一点を通る全直線の和集合は
+その点と第二成分の等しい一枚の $\R^4$ である．
+これらの集合の間の距離をとると $Y\simeq T$ が従う．
+従って極限での直径は $\eta/4$ 以上 $64\eta<1$ 以下である．
+
+積の第二成分での $x$ からの距離を $s$ とする．
+$k=1,2,3$ について，積の比較から
+\[
+          \operatorname{vol}_i B_{\sqrt{k}R}(x)
+                =\omega_4\int_{\Sigma_x}(k R^2-s^2)^2\,dA_{\Sigma_x}
+                               +o(R^4\operatorname{area}\Sigma_x).
+\]
+実際，積の球の半径に $1\pm o(1)$ を掛けて両側から挟めばよい．
+\eqref{eq:stationary-ball-volumes}の差をとれば面積の式を得る．
+
+最後に，誘導計量での面積形式に対する $\hat\kappa_i$ の係数の微分は，
+$\hat\kappa_i$ が平行なので第二基本形式の長さの定数倍以下である．
+直径の評価から平均値との差は $o(R/h_i)$ である．
+\eqref{eq:tori-through-every-level-center-class}で平均値は
+$A_i/\operatorname{area}\Sigma_x$ に等しい．
+系\ref{cor:uniform-bounds-by-small-powers}でこれは
+$\rho_i^{o(1)}$ であり，$R/h_i\le\rho_i^{\nu/2}$ より
+十分大きい．従って係数は正である．
+\end{proof}

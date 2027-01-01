@@ -1,0 +1,73 @@
+% !TeX root = ../split-peaks.tex
+\section{等位面に沿う曲率の上界と近傍の幅}
+\label{sec:wide-neighborhoods-of-levels}
+
+定理\ref{thm:bounds-for-the-area-weight}の設定に戻り，
+第\ref{sec:bounds-for-the-area-weight}節の $\hat g_i,\rho_i,\zeta_i,A_i$ を使う．
+$H_i$ は原始偏極に用いているので，距離の単位には $h_i$ を使う．
+$0<\epsilon<1/12$ を固定し
+\begin{equation}\label{eq:wide-neighborhoods-of-levels-h}
+                        h_i=A_i^{5/12+\epsilon}
+\end{equation}
+とする．
+
+\begin{theorem}\label{thm:wide-neighborhoods-of-levels}
+ある $\nu>0$ で
+\begin{equation}\label{eq:wide-neighborhoods-of-levels-gap}
+                      \rho_i\le h_i\rho_i^\nu
+\end{equation}
+とする．面積 $O(A_i^\epsilon)$ の集合を $E_i$ に追加し，
+対応して $G_i$ を縮める．このとき任意の固定した $L>0$，$j\ge0$ について
+十分先で
+\begin{equation}\label{eq:wide-neighborhoods-of-levels}
+        \sup_{x\in G_i}\ \sup_{B_{Lh_i}(x)}
+             h_i^{2+j}|\nabla^j\Rm_{\hat g_i}|
+                            \le C_{j,L,\epsilon} A_i^{1/12+\epsilon/2}
+\end{equation}
+である．また任意の $x_i\in G_i$ で $h_i$ を単位とする点付き極限は
+$\R^4$ である．
+\end{theorem}
+\begin{proof}
+\eqref{eq:concentration-and-outer-energy}において
+\[
+              D_i^{-2}\asymp(t_i s_i l_i)^{1/3}
+                             \asymp t_i A_i^{1/3}\le C A_i^{1/3}
+\]
+である．命題\ref{prop:projecting-tube-loss}により
+面積 $O(A_i^\epsilon)$ の集合を除けば，
+各 $x\in G_i$ で全ての $0<h<1/4$ に対し
+$E(x,h)\le A_i^{1/3-\epsilon}$ が成り立つ．
+ここで $E(x,h)$ は曲率の積分であり，$E_i$ は値の平面内の例外集合である．
+
+\eqref{eq:wide-neighborhoods-of-levels-gap}と
+系\ref{cor:uniform-bounds-by-small-powers}により
+$R_i(x)/h_i\le\rho_i^{\nu/2}$ が十分先で成り立つ．
+定理\ref{thm:a-lipschitz-torus-radius}と
+定理\ref{thm:flatness-between-the-two-radii}で点付き極限の主張を得る．
+$h=2(L+1)h_i$ ととると，
+命題\ref{prop:mass-from-the-four-class}の体積下界により
+\[
+                   v(x,h)\ge c_L A_i/h_i^2
+                                  =c_L A_i^{1/6-2\epsilon}.
+\]
+従って $p=2+\epsilon$ に対し一様に
+\begin{align*}
+          \Pi_p(x,h)&\le C_{L,\epsilon}
+                 A_i^{1/3-\epsilon-(2+\epsilon)(1/6-2\epsilon)}
+               = C_{L,\epsilon} A_i^{17\epsilon/6+2\epsilon^2}\to0 ,\\
+             F(x,h)&\le C_L A_i^{1/6+\epsilon}.
+\end{align*}
+$d_4(x,h)\to0$ も一様なので
+定理\ref{thm:regularity-with-vanishing-volume}を使えばよい．
+\end{proof}
+
+\begin{corollary}\label{cor:wide-neighborhoods-of-levels}
+$\zeta_i=\rho_i^{1+o(1)}$ なら任意の固定した $0<\epsilon<1/12$ で
+定理が使える．より一般に，ある $\beta<7/5$ に対して
+$\zeta_i\ge\rho_i^\beta$ なら，十分小さい固定した $\epsilon>0$ で使える．
+\end{corollary}
+\begin{proof}
+$A_i\asymp\rho_i\zeta_i$ であり，後者では
+$(1+\beta)(5/12+\epsilon)<1$ とすればよい．
+前者では $h_i=\rho_i^{5/6+2\epsilon+o(1)}$ となる．
+\end{proof}
