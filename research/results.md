@@ -27,6 +27,10 @@ $d=H^3$、$c=Hc_2(X)$、$D$ は $H/d^{1/3}$ の Ricci 平坦計量の直径と�
 
 ## 二次元極限の密度とテンソルの近似
 
+**等位面上での向きと枠の成分。** [トーラスの変化稿定理61.1](../papers/sections/a-character-in-the-frame-on-a-level.tex) は同稿定理51.1の下でさらに例外の値を除き、残った各等位面の内側で、第五の長さの格子の基底に対応する角座標を選ぶ。最後の二つの長さの比には条件を課さない。周囲での微分の各成分は第五の長さを掛けて等位面の上で二乗平均収束する。
+
+[命題65.1](../papers/sections/a-single-row-on-the-grid.tex) は縦横の線の交点を使って整数の周期を同定し、[命題66.1](../papers/sections/bounds-for-the-marked-rows.tex) は線の外での微分の二乗積分を評価する。[補題67.1](../papers/sections/an-ambient-family-of-local-lifts.tex) と [命題68.1](../papers/sections/correcting-the-angles-near-the-lines.tex) は周囲での平均収束を等位面上の評価に移す。[系70.1](../papers/sections/intersecting-an-additional-line.tex) は水平座標を一つ入れ替えるときの比較を与える。第一の円周の一周にわたる角座標の貼り合わせと周期への応用が残る。
+
 **三座標を固定した線での標識。** [トーラスの変化稿定理51.1](../papers/sections/three-coordinates-on-a-product-with-a-circle.tex) は三次元極限で最短線に沿う標本をとり、近くの四次元球で四つの座標のうち三つの値を固定する。例外の値を除けばその線の逆像の近くでは、第五の長さの単位で、辺上の格子と枠をもつ積が極限となる。長さの比の対数を含む条件を要しない。
 
 [補題54.1](../papers/sections/an-estimate-for-the-inverse-images-of-three-values.tex) は体積の下界がある球で小球平均を評価する。[命題55.1](../papers/sections/the-frame-on-three-coordinate-levels.tex) は熱核の対角値から必要な下界を確認する。[系60.1](../papers/sections/two-families-of-lines-in-a-level.tex) で二つの調和座標を共通に使い、等位面の中で交差する二族の線を得る。固定した指標をこれらの線に沿って同定する課題が残る。

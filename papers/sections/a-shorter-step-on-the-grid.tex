@@ -1,0 +1,34 @@
+% !TeX root = ../torus-variation.tex
+\section{縦横の線での歩幅を小さくする}
+\label{sec:a-shorter-step-on-the-grid}
+
+$p_i$ を前節の通りとし，その $v_i$ の値を中心とする，
+各辺の長さ $2d$ の座標長方形を $J(d)$ とする．
+$d$ は十分小さい固定数とする．
+$u_i=a$，$v_i\in J(d)\cap\mathcal G_{i,a}$ の全逆像を
+$\mathcal G_i(d)$ と書く．逆像は常に半径 $1/2$ の球の中でとる．
+$d$ を，閉長方形の逆像全体が
+$F(c)$ に含まれるようにとる．ここでは $c$ は
+定理\ref{thm:a-fixed-pair-of-integral-characters}での固定数以下，
+かつ $c<r_*/4$ としてよい．距離近似により $d<c/4$ で十分である．
+
+\begin{lemma}\label{lem:a-shorter-step-on-the-grid}
+$\mathcal G_i(d)$ のどの二点も，その中で隣り合う二点 $x,y$ が
+\begin{equation}\label{eq:a-shorter-step-on-the-grid}
+                      d_{\hat g_i}(x,y)<\tfrac1{10}\min(R_x,R_y)
+\end{equation}
+を満たす有限列で結べる．
+\end{lemma}
+\begin{proof}
+系\ref{cor:the-geometry-of-typical-lines}で $D_T$ の代わりに
+辺の該当時刻のトーラスの直径 $D'$ を使える．実際，反する列では
+時刻の収束する部分列をとって同じ証明をすればよい．
+$D'$ は正の下界をもつ．各線分を幅 $D'\rho_i$ 以下で分けて，
+逆像の歩幅を $(2D'+o(1))\rho_i$ 以下とする．
+\eqref{eq:the-two-lengths-along-a-line}と $\eta<1/2000$ から，
+これは $\min(R_x,R_y)$ の $128\eta+o(1)$ 倍以下である．
+あとは系\ref{cor:two-families-of-lines-in-a-level}の通りである．
+\end{proof}
+
+この証明で線分一つについて必要な歩数は $O(1/\rho_i)$ であり，
+長方形の幅が固定されていても同じである．

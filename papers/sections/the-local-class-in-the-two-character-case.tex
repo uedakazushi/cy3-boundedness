@@ -1,0 +1,72 @@
+% !TeX root = ../torus-variation.tex
+\section{二つの指標がある場合の局所の一次類}
+\label{sec:the-local-class-in-the-two-character-case}
+
+第\ref{sec:a-character-in-the-frame-on-a-level}節の第二の場合とし，
+$\Theta$ は \cite[定理132.1]{Peaks}の二次元トーラス値写像とする．
+$j\le r'$ とする．
+
+\begin{lemma}\label{lem:the-local-class-in-the-two-character-case}
+$x\in\mathcal G_i(d)$ で整数行 $\sigma_{x,j}\in\Z^2$ をとり，
+\begin{align}
+        \operatorname{osc}_{B_{7R_x/4}(x)}
+              (\sigma_{x,j}\Theta-\theta_{x,j})&=o(1),
+                      \label{eq:the-local-class-in-the-two-character-case}\\
+        \sup_{B_{2R_x}(x)}\rho_i|\sigma_{x,j}\,d\Theta|&\le C
+                      \label{eq:the-local-class-in-the-two-character-case-sup}
+\end{align}
+とできる．
+\end{lemma}
+\begin{proof}
+$\Sigma_x$ での $\theta_{x,j}$ の整数の周期と同じものを与えるように
+$\sigma_{x,j}$ を一意に選ぶ．$\Theta|_{\Sigma_x}$ が微分同相なので
+可能である．同じ一次類の調和代表の二乗平均の平方根
+$\|\lambda_x(\sigma_{x,j})\|_x$ は，最小性から $C/\rho_i$ 以下である．
+\eqref{eq:the-two-lengths-along-a-line}と \cite[命題131.1]{Peaks}で
+$m_x=A_i/\operatorname{area}\Sigma_x\to1$ だから，
+同稿定理132.1で \eqref{eq:the-local-class-in-the-two-character-case-sup}を得る．
+
+\proofstep{水平への依存性}
+\cite[第137，140節]{Peaks}によると，$V_x$ を局所積表示の垂直平面として，
+$\hat\kappa_i|_{V_x}=c_x dA_{V_x}$ と書けば
+$c_x=m_x+O(R_x/h_i)\to1$ である．また
+$\rho_i\sigma_{x,j}\,d\Theta$ は一様に
+$\iota_w\hat\kappa_i$ と $o(1)$ の差である．ここで $w$ は
+有界な垂直ベクトルであり，$\rho_i/m_x$ を掛けた後のものを使った．
+$Jw$ の $V_x$ に直交する成分の長さは
+$\sqrt{1-c_x^2}|w|$ なので，水平微分に $\rho_i$ を掛けたものは
+一様に零に近づく．
+$B_{7R_x/4}(x)$ の点から積表示で $\Sigma_x$ へ戻す水平の道は
+$B_{2R_x}(x)$ 内にとれる．これは積計量との比較と
+$\operatorname{diam}\Sigma_x<R_x/10$ による．
+その長さは $O(R_x)$ なので，この道での $\sigma_{x,j}\Theta$ の変化は
+$o(1)$ である．
+$\theta_{x,j}$ の変化も $o(1)$ である．実際，
+$\rho_i$ を単位にした積表示での極限と
+\eqref{eq:the-marked-limit-on-lines}の同定の間の等長写像は，
+実因子とコンパクト因子を保つ．
+従って水平の道を固定したコンパクト部分で極限に移すと，
+その両端のトーラス座標は同じである．
+
+\proofstep{零ファイバー上での比較}
+$\Sigma_x$ に \cite[補題133.1]{Peaks}の平坦な共形計量を使う．
+長さは $1+o(1)$ 倍の変更で，調和一形式は変わらない．
+$\sigma_{x,j}\Theta$ の制限は，同稿第140節末尾の比較により，
+この計量での平行な調和代表を積分した指標と，
+定数を除いて一様に $o(1)$ の差である．
+微分誤差が $o(1/\rho_i)$ であり，直径が $O(\rho_i)$ だからである．
+
+この平坦トーラスを $\rho_i$ で割ると，極限は $T'$ と等長である．
+有界な長さの指標は，部分列でこの極限の指標に収束する．
+実際，簡約基底を使うと，二つの長さが残る場合は
+整数係数が有界であり，短い方が消える場合はその格子ベクトルでの
+周期は零である．従って第二の場合は残る円周の指標に収束する．
+他方，$\theta_{x,j}|_{\Sigma_x}$ も同じ極限トーラスの
+一つの指標に定数を除いて収束する．
+両指標は一致する．極限の格子の基底を，上の簡約基底の
+対応する長さが有界な閉路で近似し，これらでの周期を比較すればよい．
+極限が円周なら，長い方の基底の射影がその生成元になる．
+一様収束で各閉路上の周期は極限と一致し，
+もとの両者の周期は $\sigma_{x,j}$ の選び方で同じであった．
+以上で \eqref{eq:the-local-class-in-the-two-character-case}を得る．
+\end{proof}

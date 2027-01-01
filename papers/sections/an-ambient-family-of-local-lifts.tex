@@ -1,0 +1,44 @@
+% !TeX root = ../torus-variation.tex
+\section{値を決める前に局所持ち上げを選ぶ}
+\label{sec:an-ambient-family-of-local-lifts}
+
+補題\ref{lem:lifting-a-character-at-every-point-of-a-line}は
+周囲の球での二乗平均収束を与える．余次元二の等位面への
+制限で同じ収束を得るため，等位面の値を選ぶ前に
+局所的な角座標の有限族を固定する．
+
+\begin{lemma}\label{lem:an-ambient-family-of-local-lifts}
+ある固定した小さい $\tau>0$ に対し，$r=\tau\rho_i$ とする．
+有限個の点 $y$ と $B_{10r}(y)$ 上での
+補題\ref{lem:lifting-a-character-at-every-point-of-a-line}の
+$\theta_{y,j}$ を選び，次を同時に満たせる．
+\begin{enumerate}
+\item 全ての許される $a$ と $p_i$ に対し
+ $\mathcal G_i(d)$ がこれらの $B_r(y)$ で覆われ，
+ $B_{10r}(y)$ の重なりの数は有界である．
+ $x\in\mathcal G_i(d)$ なら $100r<R_x$ である．
+\item
+ \[
+    D_i'=\sum_{y,j}\mathbf 1_{B_{10r}(y)}
+                \big|(\rho_i d\theta_{y,j})(E_i)-\lambda_j\big|^2
+ \]
+ とすると，さらに面積が零に近づく例外の値を除いて
+ \begin{equation}\label{eq:an-ambient-family-of-local-lifts}
+                 A_i^{-1}\int_{F_d}D_i'\,dV_{\hat g_F}\to0
+ \end{equation}
+ が一様に成り立つ．
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+$\tau$ は \eqref{eq:the-two-lengths-along-a-line}の下界で固定できる．
+全ての $\mathcal G_i(d)$ の和集合の中で，点の距離が $r/2$ 以上の
+極大な部分集合を選ぶ．固定した $i$ で有限であり，
+重なりの数は倍加性によって抑えられる．
+各点は許された三座標の線の上にある．
+\eqref{eq:lifting-a-character-at-every-point-of-a-line}の一様性と
+重なりの上界から $\int D_i'\,d\mu_i\to0$ である．
+$\operatorname{vol}B_1(o_i)\asymp A_i$ だから，
+余面積公式と Markov の不等式により第二の主張を得る．
+この段階で全ての値の集合にわたる持ち上げの可測性は用いず，
+有限族を固定した関数 $D_i'$ に余面積公式を用いている．
+\end{proof}

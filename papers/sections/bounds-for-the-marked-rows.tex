@@ -1,0 +1,51 @@
+% !TeX root = ../torus-variation.tex
+\section{向きを決めた後の微分の上界}
+\label{sec:bounds-for-the-marked-rows}
+
+$F_d$ を $u_i=a$，$v_i\in J(d)$ の部分とする．
+
+\begin{proposition}\label{prop:bounds-for-the-marked-rows}
+さらに面積が零に近づく例外を除き，ある $\omega_i\to0$ に対して
+\begin{equation}\label{eq:bounds-for-the-marked-rows}
+     \frac1{A_i}\int_{F_d\setminus\mathcal G_i(d)}
+                   \big(1+\rho_i^2|d\theta_j^0|^2\big)
+                   \,dV_{\hat g_F}\le\omega_i
+\end{equation}
+である．
+\end{proposition}
+\begin{proof}
+$\operatorname{vol}_{\hat g_F} F_d/A_i\to4d^2$ が
+命題\ref{prop:no-excess-area-for-typical-levels}から従い，
+系\ref{cor:two-families-of-lines-in-a-level}で
+$\operatorname{vol}_{\hat g_F}(F_d\setminus\mathcal G_i(d))/A_i\to0$ となる．
+これらの収束は中心について一様である．
+
+第一の場合，\cite[定理121.1]{Peaks}の共通上界
+$\rho_i|d\Theta|\le C\mathcal B_i$ を使う．
+$\mathcal B_i$ の四乗は $\mu_i$ に対して積分が有界である．
+$|du_i|$ が有界だから，余面積公式と Markov の不等式により，
+例外の値をさらに除き，全ての $F_d$ で
+\[
+                  A_i^{-1}\int_{F_d}\mathcal B_i^4\,dV_{\hat g_F}
+                                                        \le M_i'
+\]
+とできる．$M_i'$ は任意にゆっくり発散させてよい．従って，
+先に得た例外部分の規格化体積の上界との積が零に近づくように
+選び，Cauchy--Schwarz 不等式を用いればよい．
+
+第二の場合には第\ref{sec:one-integer-basis-for-the-whole-region}節の
+$L_i$ を使う．$F_d\subset F(c)\subset\pi^{-1}E_i$ であり，
+$L_i$ が零に近づく点を $\mathcal G_i(d)$ の中にとれる．
+\eqref{eq:a-single-row-on-the-grid}からその点で
+$\rho_i|d\theta_j^0|\le C$ である．従って
+$\rho_i\ell_{\sigma_j}(s_i^*)\le C'$ となる．
+ここで $\sigma_j\ne0$ であることは，
+$\theta_{x,j}$ が極限で非零の指標となることと
+\eqref{eq:a-single-row-on-the-grid}から分かる．
+従って $F_d$ 全体で
+\[
+                     \rho_i|d\theta_j^0|\le C'e^{L_i}
+\]
+であり，命題\ref{prop:one-integer-basis-for-the-whole-region}から
+規格化した四乗積分は一様有界である．これで主張を得る．
+\end{proof}

@@ -1,0 +1,37 @@
+% !TeX root = ../torus-variation.tex
+\section{縦横の線で同じ整数行を使う}
+\label{sec:a-single-row-on-the-grid}
+
+第一の場合にも $\sigma_{x,1}=\sigma_x$ と書く．
+
+\begin{proposition}\label{prop:a-single-row-on-the-grid}
+各 $j$ に対して $\sigma_{x,j}$ は $\mathcal G_i(d)$ 上で
+$x$ によらない．その共通の行を $\sigma_j$ と書く．
+\end{proposition}
+\begin{proof}
+\eqref{eq:a-shorter-step-on-the-grid}の歩幅の二点 $x,y$ をとる．
+$R_i$ の Lipschitz 定数が零に近づくから，
+$B_{R_x}(x)$ は $B_{7R_y/4}(y)$ に入る．
+補題\ref{lem:lifting-a-character-at-every-point-of-a-line}の比較は
+$R_x,R_y\asymp\rho_i$ により使える．
+これと前二節により
+\[
+        \operatorname{osc}_{B_{R_x}(x)}
+                   ((\sigma_{x,j}-\sigma_{y,j})\Theta)=o(1)
+\]
+となる．従ってこの円周値関数は実数値に持ち上がり，
+球内の閉路での周期は全て零である．
+\cite[定理91.1，系141.2]{Peaks}から，この球の中に
+$\Theta$ の各成分の周期の行列が整数可逆となる閉路がある．
+よって $\sigma_{x,j}=\sigma_{y,j}$ である．
+補題\ref{lem:a-shorter-step-on-the-grid}から主張を得る．
+\end{proof}
+
+用いたのは重なりでの小さな振動から得られる整数の等式であり，
+$O(1/\rho_i)$ 個の振動の上界をここで足す必要はない．
+$\theta_j^0=\sigma_j\Theta$ とおくと，各 $x\in\mathcal G_i(d)$ で
+\begin{equation}\label{eq:a-single-row-on-the-grid}
+       \operatorname{osc}_{B_{7R_x/4}(x)}
+                 (\theta_j^0-\theta_{x,j})=o(1),\qquad
+       \sup_{B_{2R_x}(x)}\rho_i |d\theta_j^0|\le C .
+\end{equation}

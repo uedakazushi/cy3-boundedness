@@ -1,0 +1,45 @@
+% !TeX root = ../torus-variation.tex
+\section{等位面での指標の向きと微分の成分}
+\label{sec:a-character-in-the-frame-on-a-level}
+
+第\ref{sec:three-coordinates-on-a-product-with-a-circle}節からの設定で
+$u_i=(P_i^1,P_i^2)$，$v_i=(P_i^3,P_i^4)$ とする．
+辺上の双対格子 $(\Lambda')^*$ の基底 $\lambda_j$ を一つ固定する．
+これらを \eqref{eq:lifting-a-character-at-every-point-of-a-line}と
+同じく六成分の行で書く．
+
+\begin{theorem}\label{thm:a-character-in-the-frame-on-a-level}
+部分列をとり，さらに面積が零に近づく例外集合を
+$D=B^2_{1/8}(0)$ で除くと次が成り立つ．
+ある固定した $c_2>0$ があり，残った値 $a$ に対して
+$u_i(p_i)=a$，$p_i\in B_{1/8}(o_i)$，$|v_i(p_i)|<1/20$
+とする．$F(c)=\{u_i=a\}\cap B_c(p_i)$ の記号を使う．
+$F(c_2)$ の周囲の開近傍に滑らかな円周値関数
+$\theta_j$，$1\le j\le r'$ をとり，
+\begin{equation}\label{eq:a-character-in-the-frame-on-a-level}
+    \frac1{A_i}\int_{F(c_2)}
+       \left(\big|(\rho_i d\theta_j)(E_i)-\lambda_j\big|^2+
+          \big|\rho_i|d\theta_j|-|\lambda_j|\big|^2\right)
+                          dV_{\hat g_F}\longrightarrow0
+\end{equation}
+とできる．微分とそのノルムは周囲の六次元空間でとる．
+さらに系\ref{cor:two-families-of-lines-in-a-level}の
+縦横の線の上の $x\in F(c_2)$ では，
+$R_x=R_i(x)$ として $B_{3R_x/2}(x)$ にも定義され，
+\begin{equation}\label{eq:a-character-in-the-frame-on-a-level-local}
+     \sup_{B_{3R_x/2}(x)}\rho_i|d\theta_j|\le C,\qquad
+     \operatorname{diam}(\theta_j-\theta_{x,j})(B_{3R_x/2}(x))\to0 .
+\end{equation}
+$\theta_{x,j}$ は補題\ref{lem:lifting-a-character-at-every-point-of-a-line}での
+局所持ち上げである．
+\end{theorem}
+
+ここで $\zeta_i/\rho_i$ の下界は仮定しない．部分列をとり
+\begin{enumerate}
+\item ある固定した $\alpha>0$ に対し $\zeta_i/\rho_i\le\rho_i^\alpha$，
+\item $\zeta_i=\rho_i^{1+o(1)}$
+\end{enumerate}
+の一方が成立するとしてよい．前者には \cite[定理121.1]{Peaks}の
+一つの指標，後者には同稿定理132.1と
+本稿定理\ref{thm:a-fixed-pair-of-integral-characters}の二つの指標を使う．
+後者でも $r'=1$ は起こり得る．

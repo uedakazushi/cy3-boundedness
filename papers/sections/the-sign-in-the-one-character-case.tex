@@ -1,0 +1,39 @@
+% !TeX root = ../torus-variation.tex
+\section{指標が一つの場合の符号}
+\label{sec:the-sign-in-the-one-character-case}
+
+第\ref{sec:a-character-in-the-frame-on-a-level}節の第一の場合で
+$\Theta$ を \cite[定理121.1]{Peaks}の円周値関数とする．
+$\operatorname{osc}$ では円周内の像の直径を測る．
+
+\begin{lemma}\label{lem:the-sign-in-the-one-character-case}
+$x\in\mathcal G_i(d)$ で $\sigma_x\in\{1,-1\}$ をとり，
+\begin{equation}\label{eq:the-sign-in-the-one-character-case}
+         \operatorname{osc}_{B_{7R_x/4}(x)}
+                   (\sigma_x\Theta-\theta_{x,1})=o(1),\qquad
+                   \sup_{B_{2R_x}(x)}\rho_i|d\Theta|\le C
+\end{equation}
+とできる．
+\end{lemma}
+\begin{proof}
+\eqref{eq:the-two-lengths-along-a-line}により
+$R_x\asymp\rho_i$，$p_x\to1$ である．
+これと \cite[定理101.1]{Peaks}から微分の上界を得る．
+同稿第109節の構成により，定数と符号を除いて
+\[
+           \Theta_x-p_x^{-1} C_x F_x-h'_x
+\]
+を使っている．同稿補題107.1で $p=1$ なので，
+極限の垂直二平面は複素直線となり，$C_x\to0$ である．
+$F_x$ はこの球で有界である．同稿第108，109節から
+$\sup_{B_{2R_x}(x)}p_x|h'_x|\to0$ でもある．実際，
+$h'_x$ は補正後の変化から定数を引いた関数の凸結合である．
+
+$R_x$ の単位で極限をとると，トーラスは円周である．
+$\Theta_x$ は \cite[補題96.1]{Peaks}で円周の原始指標に，
+$\theta_{x,1}$ は補題\ref{lem:lifting-a-character-at-every-point-of-a-line}で
+同じく原始指標に，定数を除いて局所一様に収束する．
+実成分と円周の積の同定を替えても，
+直線の方向とその直交補を保つので，この二つは符号と定数を除いて
+一致する．よって \eqref{eq:the-sign-in-the-one-character-case}となる．
+\end{proof}

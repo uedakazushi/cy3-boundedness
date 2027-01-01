@@ -1,0 +1,38 @@
+% !TeX root = ../torus-variation.tex
+\section{周囲の枠での成分の二乗平均}
+\label{sec:the-components-in-the-ambient-frame}
+
+\begin{proof}[定理\ref{thm:a-character-in-the-frame-on-a-level}の証明]
+さらに面積が零に近づく例外を除き，
+\begin{equation}\label{eq:the-components-in-the-ambient-frame}
+            A_i^{-1}\int_{F_d}|E_i^t E_i-I_6|^2\,dV_{\hat g_F}\to0
+\end{equation}
+としてよい．前節までと同じく周囲での収束と余面積公式による．
+このとき，枠の長さは有界であるから
+\eqref{eq:bounds-for-the-marked-rows}と
+\eqref{eq:correcting-the-angles-near-the-lines}により，
+$F_d\setminus\mathcal G_i(d)$ 上で
+\eqref{eq:a-character-in-the-frame-on-a-level}の被積分関数の
+規格化した積分は零に近づく．
+$\mathcal G_i(d)$ 上では \eqref{eq:an-ambient-family-of-local-lifts}と
+\eqref{eq:the-marked-derivative-on-the-lines}で第一項を評価できる．
+この集合では $\rho_i|d\theta_j|$ は有界であり，
+任意の余ベクトル $\beta$ に対し
+\[
+        \big||\beta|^2-|\beta(E_i)|^2\big|
+                     \le |E_i^t E_i-I_6|\,|\beta|^2
+\]
+である．よって \eqref{eq:the-components-in-the-ambient-frame}で
+第二項の積分の収束も従う．
+
+$c_2=d/10$ とすると，$F(c_2)$ は $F_d$ に入る．
+\eqref{eq:a-character-in-the-frame-on-a-level-local}は
+\eqref{eq:a-single-row-on-the-grid}と前節の補正から従う．
+ここでの収束は全て，各球で値の面積が零に近づく
+例外集合を除いて一様である．
+\end{proof}
+
+なお，枠での成分と計量の近似には，値を決める前の他の
+一様有界な量も加えられる．例えば周囲で平均二乗収束する
+$dP_i$ の各成分，平行な形式の成分及び二つの枠の相互の
+内積の誤差にも，同じ余面積公式が使える．

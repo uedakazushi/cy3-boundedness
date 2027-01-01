@@ -3407,4 +3407,18 @@ def check_three_coordinate_averages():
 
 check_three_coordinate_averages()
 
+# Short-step overlap and matching a character through its integral periods.
+def check_character_grid():
+    from sympy import Matrix, Rational as Q, eye, symbols, simplify
+    assert Q(128,2000) < Q(1,10)
+    assert Q(10,9)*(1+Q(1,10)) < Q(7,4)
+    a,b,c,d = symbols("a b c d")
+    P = Matrix([[a,b],[c,d]])
+    assert P*P.adjugate() == P.det()*eye(2)
+    B = Matrix([symbols("xi eta")])
+    assert ((B*P)*P.adjugate() - P.det()*B).applyfunc(simplify) == Matrix([[0,0]])
+
+
+check_character_grid()
+
 print("Auxiliary equalities and finite checks passed.")

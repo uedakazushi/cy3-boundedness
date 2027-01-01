@@ -1,0 +1,50 @@
+% !TeX root = ../torus-variation.tex
+\section{局所持ち上げによる角座標の修正}
+\label{sec:correcting-the-angles-near-the-lines}
+
+$a,p_i$ を選んでから，前節の点のうち $B_r(y)$ が
+$\mathcal G_i(d)$ と交わるものを用いる．
+その交点を一つ $x(y)$ とおく．
+
+\begin{proposition}\label{prop:correcting-the-angles-near-the-lines}
+$\theta_j^0$ と同じ開集合で，滑らかな実関数 $\psi_j$ を
+$\sup|\psi_j|\to0$，
+$\operatorname{supp}\psi_j\subset\bigcup_y B_{4r}(y)$ としてとり，
+$\theta_j=\theta_j^0+\psi_j$ が
+\begin{align}
+    \sup_{\bigcup_y B_{4r}(y)}\rho_i|d\theta_j|&\le C,
+                      \label{eq:correcting-the-angles-near-the-lines}\\
+    \big|(\rho_i d\theta_j)(E_i)-\lambda_j\big|^2
+                           &\le C D_i'+o(1)\qquad
+                           \text{on }\mathcal G_i(d)
+                      \label{eq:the-marked-derivative-on-the-lines}
+\end{align}
+を満たすようにできる．
+\end{proposition}
+\begin{proof}
+$B_{5r}(y)$ は $B_{R_{x(y)}}(x(y))$ に入る．
+\eqref{eq:a-single-row-on-the-grid}と
+補題\ref{lem:lifting-a-character-at-every-point-of-a-line}により，
+この球上で $\theta_{y,j}-\theta_j^0$ は定数を除いて
+一様に $o(1)$ である．定数を引いた後の小さい実持ち上げを
+$g_{y,j}$ とする．
+
+各点に $B_r(y)$ で一，$B_{3r}(y)$ の外で零の滑らかな切断を
+勾配 $C/r$ 以下でとる．これを，和が一以上ではその和で割り，
+和が一未満のところでは和の滑らかな正の関数で割って，
+$\chi_y$ とする．分母は共通の正の下界をもち，
+$\sum_y\chi_y=1$ が $\mathcal G_i(d)$ 上で成り立つ．
+重なりの数は有界で，$|d\chi_y|\le C/r$ である．
+\[
+            \psi_j=\sum_y\chi_y g_{y,j},\qquad
+      d\theta_j=\Big(1-\sum_y\chi_y\Big)d\theta_j^0+
+                 \sum_y\chi_y d\theta_{y,j}+\sum_y g_{y,j}d\chi_y
+\]
+とすれば，最後の和は $\rho_i$ を掛けて一様に $o(1)$ となる．
+\eqref{eq:a-single-row-on-the-grid}と局所持ち上げの微分の上界から
+第一式を得る．第二式は，最初の項が消え，
+二番目が凸結合であることによる．
+\end{proof}
+
+補正は実関数を加えるだけなので，もとの周期を全て保つ．
+また \eqref{eq:a-single-row-on-the-grid}の小振動の主張も保たれる．

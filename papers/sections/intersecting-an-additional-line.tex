@@ -1,0 +1,39 @@
+% !TeX root = ../torus-variation.tex
+\section{別の水平座標で定める線との交点}
+\label{sec:intersecting-an-additional-line}
+
+$\widetilde P_i=(u_i,\tilde v_i^1,v_i^2)$ も
+第\ref{sec:coordinates-with-small-hessians-on-the-cylinder}節の
+条件を同じ極限の枠で満たし，$\tilde v_i^1-v_i^1=o(1)$ が
+一様に成り立つとする．中心で零となるように定数を引いてある．
+
+\begin{corollary}\label{cor:intersecting-an-additional-line}
+$\widetilde\Pi_i=(u_i,\tilde v_i^1)$ についても
+定理\ref{thm:the-marked-limit-on-lines}の例外を除く．
+すると $\widetilde\Pi_i=(a,\tilde c)$ の線で
+$x\in F(c_2)$ なら，\eqref{eq:a-character-in-the-frame-on-a-level-local}は
+この $x$ における局所持ち上げについて成り立つ．
+同じことは固定した有限個の追加の水平座標で成り立つ．
+\end{corollary}
+\begin{proof}
+追加の線で第四座標を $v_i^2(p_i)$ から距離 $d/2$ 以内で
+動かす．この線の全逆像は $F_d$ に入る．
+$v_i^2\in I_{i,2}$ の一つの値と交差させると，
+$\widetilde P_i$ についての系\ref{cor:the-geometry-of-typical-lines}に
+より交点の逆像は空でない．その点は元の $\mathcal G_i(d)$ に属する．
+追加の線上でも \eqref{eq:the-two-lengths-along-a-line}と
+補題\ref{lem:a-shorter-step-on-the-grid}の歩幅の評価を使える．
+$u_i$ は替えないので，$R_i$ も $\Theta$ も同じものを使える．
+第\ref{sec:the-sign-in-the-one-character-case}，
+\ref{sec:the-local-class-in-the-two-character-case}節の比較を
+追加の線の各点で行い，交点での一致と
+命題\ref{prop:a-single-row-on-the-grid}の証明から，
+同じ行 $\sigma_j$ が使える．
+補正の前の角座標で \eqref{eq:a-single-row-on-the-grid}を得たので，
+一様に小さい実関数による補正と
+\eqref{eq:correcting-the-angles-near-the-lines}で結論が従う．
+\end{proof}
+
+従って二つの水平座標を共通に使って残る水平座標を入れ替えるとき，
+それぞれで三つの値を固定した両端で，同じ等位面上の角座標を
+標識つきの局所持ち上げと比較できる．
