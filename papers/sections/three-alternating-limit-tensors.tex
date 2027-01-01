@@ -1,0 +1,72 @@
+% !TeX root = ../split-peaks.tex
+\section{極限の勾配上の三つの交代形式}
+\label{sec:three-alternating-limit-tensors}
+
+極限の接加群の計算には \cite[第2.3，3.3，3.4節]{DG}を用いる．
+$X_j=\nabla x^j$，$j=1,2$ は平行で発散が零の正規直交系である．
+実際，分裂定理 \cite[定理1.4]{Gigli}で
+対応する測度は各直線方向に Lebesgue 測度との積となる．
+従って $x^j$ は局所的に調和で勾配の長さが一であり，
+局所 Bochner 不等式で $\operatorname{Hess} x^j=0$ である．
+直交補への射影を $P$ とする．
+
+有界台の有界 Lipschitz 関数 $q$ の可算な $L^2$ 稠密族をとり，
+$u=(1-\Delta)^{-1}q$ の族を $\mathcal F$ とする．
+この族は $\Delta$ のグラフノルムで稠密である．
+各 $u$ は有界 Lipschitz で，$\Delta u=u-q$ も有界 Lipschitz である．
+この族の勾配は接加群を生成する．実際，$\Delta$ の定義域は
+エネルギーノルムで稠密であり，勾配が生成元であることは
+\cite[命題2.3.5]{DG}による．
+
+\begin{lemma}\label{lem:three-alternating-limit-tensors}
+局所有界な三つの交代双線型形式 $B_a$ を極限の接加群上にとり，
+次のようにできる．$C_a$ を
+$\langle C_a V,W\rangle=B_a(V,W)$ で定める．
+\begin{enumerate}
+\item $C_a X_1=C_a X_2=0$ であり，ほとんど至る所
+\begin{equation}\label{eq:three-alternating-limit-tensors}
+       \sum_{a=1}^3 B_a(V,W)^2=|PV|^2|PW|^2-\langle PV,PW\rangle^2 .
+\end{equation}
+\item $u,w\in\mathcal F$ と二つの分裂座標に対し，
+$B_a(\nabla u,\nabla w)\in W^{1,2}_{\mathrm{loc}}$ である．
+さらに任意の $u\in\mathcal F$ に対し
+\[
+                       \operatorname{div}(C_a\nabla u)=0
+\]
+が分布の意味で成り立つ．
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\cite[補題10.2]{XLi}で各 $u$ に滑らかな近似 $u_i$ をとる．
+$u_i$ と二つの調和関数 $v_i^1,v_i^2$ の勾配内積は
+極限の勾配内積に局所 $L^2$ で強収束する．
+ここでは \cite[定理4.4，4.6]{AH}と勾配上界を使う．
+$B_{i,a}$ へのこれらの勾配の評価は，
+前節と Hessian の評価により局所有界で，局所 $W^{1,2}$ 有界である．
+従って \cite[定理4.2]{AH}で部分列で局所 $L^2$ 強収束させ，
+その極限を $B_a$ の評価として使う．
+これは \cite[第12.1節]{XLi}の平行な構造の評価と同じ議論である．
+
+具体的には可算個の有理線型結合の全てに対し，
+交代性，双線型性および二つの引数の長さの積の定数倍による上界が
+極限でも成り立つ．ほとんど至る所でこれらの勾配が接空間を張るので，
+有限次元での連続延長により可測な双線型形式を得る．
+\eqref{eq:transverse-vanishing}と \eqref{eq:transverse-three-squares}を
+移すと第一の主張となる．
+
+最後に，有界台の Lipschitz 試験 $\psi$ を
+\cite[補題2.10]{AH}により一つの固定球の中で勾配有界かつ
+$W^{1,2}$ で強収束する $\psi_i$ で近似する．
+\[
+       \int B_{i,a}(\nabla u_i,\nabla\psi_i)\,dm_i
+                          \longrightarrow0 .
+\]
+実際，部分積分すると $u_i$ の Hessian は交代性で消え，
+残る $B_{i,a}$ の微分は局所二乗平均で零に近づく．
+左辺の極限は $B_a(\nabla u,\nabla\psi)$ の積分である．
+これを確認するには，$\nabla\psi$ を固定球内で
+$\mathcal F$ の勾配で $L^2$ 近似すればよい．
+その誤差は勾配内積の収束で近似列でも同じ極限をもち，
+$B_{i,a}$ と $\nabla u_i$ は有界である．
+これで発散の主張が従う．
+\end{proof}

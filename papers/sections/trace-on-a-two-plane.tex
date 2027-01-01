@@ -1,0 +1,71 @@
+% !TeX root = ../split-peaks.tex
+\section{二平面上の三つの発散と跡}
+\label{sec:trace-on-a-two-plane}
+
+\begin{proposition}\label{prop:trace-on-a-two-plane}
+前節の状況で $u\in D(\Delta)$ ならば
+\begin{equation}\label{eq:trace-on-a-two-plane}
+                       \Delta u=\tr\operatorname{Hess}u
+                               \qquad m\text{ ほとんど至る所}
+\end{equation}
+である．
+\end{proposition}
+\begin{proof}
+\proofstep{局所的な計算の範囲}
+$\mathcal F$ から $u_1,u_2$ を選び，
+$P\nabla u_1,P\nabla u_2$ の Gram 行列式が
+$\delta>0$ を超える部分で計算する．
+直交補の階数は二である．従ってこのような部分を可算個とれば
+零集合を除いて全体を覆う．
+計算は有界な球の中で，より大きい球の切断と，
+行列式が $\delta$ 以上で一，$\delta/2$ 以下で零の
+滑らかな関数による切断を用いる．
+逆行列や正規化の係数は切断の台の上で有界な Sobolev 関数である．
+勾配内積の微分には \cite[命題3.3.22]{DG}を，
+場の微分には \cite[命題3.4.5--3.4.6，3.4.9]{DG}を使う．
+ここで用いる場は勾配の有界 Sobolev 係数での有限和であり，
+積の微分は係数を有界に保って試験関数で近似しても得られる．
+発散に対しては
+$\operatorname{div}(bV)=\langle db,V\rangle+b\operatorname{div}V$
+を使う．これらの等式は切断が一の場所で切断の微分を含まない．
+ベクトル場の等式を発散で比べるときは，初めから同じ切断を両辺に掛け，
+その台での展開を使う．
+
+\proofstep{発散と跡の差}
+$X_1,X_2,\nabla u_1,\nabla u_2$ を基底とし，
+この基底上での値が $\operatorname{div}V-\tr\nabla V$ である
+線型形式を $q$ とする．$q(X_j)=0$ である．
+上記の係数での一次結合について
+\[
+                  \operatorname{div}V=\tr\nabla V+q(V)
+\]
+となる．実際，係数を微分する項は両辺で同じである．
+
+$P\nabla u_1,P\nabla u_2$ を順に正規直交化して $Y_1,Y_2$ とし，
+この平面上で $IY_1=Y_2,\ IY_2=-Y_1$，直線因子上で $I=0$ とする．
+$X_1,X_2$ が平行であるため，$Y_1,Y_2$ の共変微分は
+平面内にとどまり，枠の接続行列は交代的である．従って
+$\nabla I=0$ である．具体的には
+$\nabla Y_1=\gamma\otimes Y_2$，$\nabla Y_2=-\gamma\otimes Y_1$ を
+$I$ の式に入れれば微分は相殺する．
+
+前節の $C_a$ はこの範囲で $C_a=p_a I$ である．
+$p_a=B_a(Y_1,Y_2)$ は有界 Sobolev 係数で，
+\eqref{eq:three-alternating-limit-tensors}から
+$\sum p_a^2=1$ である．$j=1,2$ で $V_j=I\nabla u_j$ とおくと，
+$\tr\nabla V_j=0$ は $I$ の交代性と Hessian の対称性による．
+従って
+\[
+         0=\operatorname{div}(C_a\nabla u_j)
+              =dp_a(V_j)+p_a q(V_j).
+\]
+$p_a$ を掛けて加えると $q(V_j)=0$ となる．
+二つの $V_j$ は直交補を張るので $q=0$ である．
+
+\proofstep{定義域への延長}
+任意の $u\in\mathcal F$ に対し $\nabla u$ を同じ基底で展開でき，
+これで \eqref{eq:trace-on-a-two-plane}を得る．
+\cite[系3.3.9]{DG}で Hessian の $L^2$ ノルムは
+Laplacian の $L^2$ ノルム以下である．
+グラフノルムで稠密な族から全ての $u\in D(\Delta)$ に移せる．
+\end{proof}

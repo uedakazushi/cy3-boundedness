@@ -1,0 +1,41 @@
+% !TeX root = ../split-peaks.tex
+\section{本質次元四で二本の直線を分裂する極限}
+\label{sec:four-dimensional-limits-with-two-lines}
+
+第\ref{sec:flat-four-dimensional-holonomy}節の測度つき収束を用いる．
+平坦な開集合は仮定しない．
+極限は $\mathrm{RCD}(0,6)$ 空間である．
+$\HH^j$ は Euclid 空間で Lebesgue 測度となる規格化を使う．
+
+\begin{theorem}\label{thm:four-dimensional-limits-with-two-lines}
+極限 $(Y,d,m)$ の本質次元を四とし，
+距離について $Y=\R^2\times Z$ と分裂するとする．
+このときある $c>0$ で
+\[
+        m=c\,\HH^4,\qquad
+        (Z,d_Z,\HH^2)\ \text{は}\ \mathrm{RCD}(0,2)
+                       \ \text{空間である} .
+\]
+さらに $z\in Z$ とし，
+\begin{equation}\label{eq:surface-area-ratio-in-four}
+             \Theta_z(R)=\frac{\HH^2(B_R(z))}{\pi R^2}
+\end{equation}
+とおくと，$R\downarrow0$ での極限は
+\eqref{eq:flat-cone-angles-on-four-limits}の八つの値のいずれかである．
+$R\to\infty$ での極限は零か，同じ八つの値のいずれかである．
+\end{theorem}
+
+\begin{corollary}\label{cor:four-dimensional-limits-with-two-lines}
+上の仮定で，$Y$ が $\R^4$ と等長でないならば，
+任意の $z\in Z$ で
+\[
+                  \lim_{R\to\infty}\Theta_z(R)\le5/6 .
+\]
+\end{corollary}
+
+証明では，二つの分裂方向が複素直線をなす場合に
+平行な構造から三つの交代形式を作る．
+極限の横の二次元で，三つの評価が同時には消えないことと，
+三つの発散が消えることから，測度に関する Laplacian が
+Hessian の跡と一致する．Brena と Gennaioli \cite[系1.4]{BG}により，
+この等式から測度を決めることができる．

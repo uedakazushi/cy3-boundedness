@@ -1,0 +1,40 @@
+% !TeX root = ../split-peaks.tex
+\section{曲面の接錐と無限遠の錐}
+\label{sec:cones-at-infinity-on-a-surface}
+
+\begin{proof}[定理\ref{thm:four-dimensional-limits-with-two-lines}の面積比の証明]
+前節により $Z$ は非崩壊 $\mathrm{RCD}(0,2)$ 空間である．
+Bishop--Gromov 比較で $\Theta_z(R)$ は非増加で正，
+また一以下である．最後の上界は，ほとんど至る所で
+小さい半径での密度が一であり，固定半径の球の面積は中心に関し
+連続であることによる．密度の主張には \cite[定理1.12]{NC}を使う．
+従って零と無限遠の両端に極限があり，零の側では正である．
+
+一方の端での極限が正の数 $\Theta$ であるとし，
+その端への任意の列で距離の単位を替えて点付き極限 $C$ をとる．
+\cite[定理1.2]{NC}からこれは非崩壊 $\mathrm{RCD}(0,2)$ 空間で，
+基点を $p$ とすると $\HH^2(B_R(p))=\pi\Theta R^2$ が
+全ての $R>0$ で成り立つ．
+\cite[定理1.1]{VC}により距離錐で，底は直径 $\pi$ 以下の
+$\mathrm{RCD}(0,1)$ 空間である．
+実際，一次元の場合は二次元の面積が正であることから除かれ，
+各半径の結論を任意に大きい閉球で使える．
+底は単位球面から復元でき，二点間の距離 $d$ を
+$2\arcsin(d/2)$ に替えればよい．そのため同じ錐の任意の半径の
+閉球との等長を得て，コンパクト性により大域的な等長をとれる．
+\cite[系1.2]{KL}から，底は閉区間または円周である．
+
+閉区間の場合には，扇形の頂点以外の境界点で接錐が半平面となる．
+$Y$ の距離を同じ単位に替えた極限は $\R^2\times C$ なので，
+さらにその点で拡大し，対角にとると
+$\R^3\times[0,\infty)$ が元の閉六次元多様体の点付き極限になる．
+これは補題\ref{lem:three-lines-translation}で除かれる．
+従って $C=C_\theta$，$\Theta=\theta/(2\pi)$ であり，
+定理\ref{thm:flat-cone-angles-on-four-limits}が使える．
+\end{proof}
+
+\begin{proof}[系\ref{cor:four-dimensional-limits-with-two-lines}の証明]
+無限遠の面積比が $5/6$ より大きければ，一である．
+従って全半径で面積比は一であり，
+上の体積錐の議論を $Z$ 自身に使うと $Z$ は平面になる．
+\end{proof}

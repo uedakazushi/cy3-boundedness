@@ -1,0 +1,57 @@
+% !TeX root = ../split-peaks.tex
+\section{横方向の三つの余閉な形式の近似}
+\label{sec:co-closed-transverse-forms}
+
+二つの直線方向に対して第\ref{sec:two-coordinate-limits}節のように
+調和な分裂写像 $v_i$ を拡がる球上でとる．曲率の上界は使わない．
+\eqref{eq:two-coordinate-limits}を満たし，部分列で
+$v_i$ の極限が二つの分裂座標 $x^1,x^2$ になる．
+ここでは当初の積の選び方と違ってもよい．
+測度の結論を得た後，元の積を使う．
+\[
+          e_i=\nabla v_i^1,\qquad f_i=\nabla v_i^2 .
+\]
+命題\ref{prop:tilt-at-first-transition}の証明は
+閉 Ricci 平坦多様体の上でこの二つの勾配と平行な構造だけを使う．
+従って $\kappa_i(e_i,f_i)$ はある $p\in[-1,1]$ に
+局所二乗平均で収束する．
+$|p|<1$ なら，極限は平行移動商で測度は Haar 測度の定数倍なので，
+四次元の滑らかな平坦多様体で測度は $\HH^4$ の定数倍となる．
+以下 $|p|=1$ とし，必要なら第二成分を反転して $p=1$ とする．
+このとき $f_i-J_i e_i\to0$ が局所二乗平均で成り立つ．
+
+\begin{lemma}\label{lem:co-closed-transverse-forms}
+次の二形式を考える．
+\[
+ \begin{split}
+   B_{i,1}&=\kappa_i-dv_i^1\wedge dv_i^2,\\
+   B_{i,2}&=\iota_{e_i}\operatorname{Re}\Omega_i,\qquad
+   B_{i,3}=\iota_{e_i}\operatorname{Im}\Omega_i .
+ \end{split}
+\]
+これらは一様有界で，共変微分は局所二乗平均で零に近づく．
+任意の一様有界な二つの場 $u_i,w_i$ について
+\begin{align}
+       B_{i,a}(e_i,u_i),\ B_{i,a}(f_i,u_i)&\to0,  \label{eq:transverse-vanishing}\\
+       \sum_{a=1}^3 B_{i,a}(u_i,w_i)^2-
+                     |P_i u_i\wedge P_i w_i|^2&\to0                \label{eq:transverse-three-squares}
+\end{align}
+が局所二乗平均で成り立つ．
+$P_i u=u-\langle e_i,u\rangle e_i-\langle f_i,u\rangle f_i$ とした．
+\end{lemma}
+\begin{proof}
+微分の主張は平行性と Hessian の収束による．
+残りの式は，一様有界性により，単位ベクトル $e$ と
+$f=Je$ に対して正確な等式を示せばよい．
+これらを第一複素方向に合わせると，三つの二形式は
+第二，第三の複素座標 $z,w$ で
+\[
+    \tfrac{\sqrt{-1}}2(dz\wedge d\bar z+dw\wedge d\bar w),\quad
+    \operatorname{Re}(dz\wedge dw),\quad
+    \operatorname{Im}(dz\wedge dw)
+\]
+となる．後二者は位相による回転を許してよい．
+任意の単位ベクトルを第一引数に入れると，
+この四次元内でその直交補の正規直交余標構を与えるので，
+二乗和が二つのベクトルの張る平行四辺形の面積の二乗となる．
+\end{proof}

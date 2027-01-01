@@ -1,0 +1,47 @@
+% !TeX root = ../split-peaks.tex
+\section{二方向が分裂するときの四次元球との距離}
+\label{sec:gap-for-a-split-four-limit}
+
+\begin{theorem}\label{thm:gap-for-a-split-four-limit}
+平行な $\mathrm{SU}(3)$ 構造をもつ閉連結六次元多様体の
+点付き測度つき極限 $(Y,y)$ が二本の直線を分裂し，
+本質次元四以下であるとする．
+ある絶対定数 $\eta_0>0$ により，次が成り立つ．
+\[
+          \liminf_{R\to\infty}d_4(y,R)<\eta_0
+                \quad\Longrightarrow\quad Y\text{ は }\R^4\text{ と等長である} .
+\]
+\end{theorem}
+\begin{proof}
+$Y=\R^2\times Z$ とし，基点を $(0,z)$ と書く．
+\cite[定理1.4]{Gigli}で測度も積であり，
+本質次元は $Z$ の本質次元に二を加えたものである．
+これはほとんど至る所での Euclid 接空間の積をとればよい．
+$Z$ が一点の場合も含める．
+
+次の二種類の空間の半径十の中心つき閉球を考える．
+\begin{enumerate}
+\item $\R^2\times W$，ただし $W$ は一点，閉区間，半直線，
+直線または円周とし，任意の点を中心に使う．
+\item $\R^2\times C_\theta$，ただし $\theta<2\pi$ で
+\eqref{eq:flat-cone-angles-on-four-limits}を満たし，
+錐の頂点を中心に使う．
+\end{enumerate}
+これらと四次元の Euclid 閉球との距離には一様に正の下界がある．
+第一の場合，区間は中心から両端への距離を $[0,\infty]$ で収束させ，
+円周は周長を同様に収束させれば極限も同じ種類である．
+得られる球の Hausdorff 次元は三以下となる．
+第二の場合は有限個で，中心での四次元の Hausdorff 密度が一未満である．
+二つの下界よりも小さい $\eta_0>0$ をとる．
+
+$Z$ の本質次元が一以下ならば，\cite[定理1.1]{KL}により
+既に第一の場合である．従って二次元としてよい．
+$Z$ について $R\to\infty$ とする部分列で距離の単位を替え，
+点付き極限をとる．$\Theta_z(R)$ が零に近づくならば
+\cite[定理1.2]{NC}で極限の Hausdorff 次元は一以下で，
+測度を単位球で規格化して \cite[定理1.1]{KL}により第一の場合である．
+正の極限をもつならば第\ref{sec:cones-at-infinity-on-a-surface}節により，
+$Y$ が $\R^4$ でない限り第二の場合となる．
+このように任意の列に対して部分列で二つの下界のいずれかが使えるので，
+結論を得る．
+\end{proof}

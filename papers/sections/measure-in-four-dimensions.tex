@@ -1,0 +1,41 @@
+% !TeX root = ../split-peaks.tex
+\section{四次元の測度と三本の直線の分裂}
+\label{sec:measure-in-four-dimensions}
+
+\begin{proof}[定理\ref{thm:four-dimensional-limits-with-two-lines}の測度の主張の証明]
+$|p|=1$ の場合には命題\ref{prop:trace-on-a-two-plane}により，
+特に全ての試験関数で Laplacian は Hessian の跡に等しい．
+$Y$ は $\mathrm{RCD}(0,6)$，本質次元四である．
+従って \cite[系1.4]{BG}により $m=c\HH^4$，
+$Y$ は $\mathrm{RCD}(0,4)$ である．
+$|p|<1$ の場合は第\ref{sec:co-closed-transverse-forms}節で
+同じ結論が得られている．
+ここで元の二つの直線を使って \cite[定理1.4]{Gigli}で分裂させる．
+分裂座標は直線の Busemann 関数であり，
+元の積でも座標に一致するので，直交因子は元の $Z$ である．
+\cite[命題2.15]{NC}により，その測度を定数倍で $\HH^2$ とでき，
+$\mathrm{RCD}(0,2)$ 条件を得る．
+\end{proof}
+
+\begin{lemma}\label{lem:three-lines-translation}
+平行な $\mathrm{SU}(3)$ 構造をもつ閉連結六次元多様体の
+点付き極限が三本の直線を分裂すると，極限は平行移動商である．
+特に $\R^3\times[0,\infty)$ は極限にならない．
+\end{lemma}
+\begin{proof}
+\cite[補題1.21(2)]{CN}により三つの調和関数をとる．
+第\ref{sec:two-coordinate-limits}節と同じく拡がる球で
+勾配有界かつ各固定球で Gram 行列が単位行列に，
+Hessian が零に二乗平均で近づくようにできる．
+三つの勾配への $\kappa_i$ の評価は各固定球で同じ定数行列に
+二乗平均で収束するように部分列をとれる．
+その行列は実正規直交三枠への評価である．
+第一のベクトルと，他の二つの張る平面の中で第一の $J$ 倍に
+直交する単位ベクトルを使う．
+この定数係数の二つの線型結合は
+命題\ref{prop:tilt-at-first-transition}の証明の $p=0$ の場合に当たり，
+\cite[命題10.3]{XLi}で平行移動商を得る．
+この議論は単位球の質量で割った部分列で行えばよい．
+平行移動商は等質であるから，内点と境界点の接錐が異なる
+半空間とは等長にならない．
+\end{proof}

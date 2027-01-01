@@ -1,0 +1,36 @@
+% !TeX root = ../split-peaks.tex
+\section{最初の変化の半径での本質次元}
+\label{sec:dimension-of-the-first-exit}
+
+\begin{corollary}\label{cor:dimension-of-the-first-exit}
+第\ref{sec:integral-radius-in-four-dimensions}節の $\eta$ に
+さらに $\eta<\eta_0$ を課す．
+定理\ref{thm:two-directions-at-first-transition}の
+各点付き極限は，単位球で測度を規格化して，
+次のいずれかである．
+\begin{enumerate}
+\item 本質次元六で $\R^4\times T^2$ と等長であり，
+\eqref{eq:transition-flat-torus}が成り立つ．
+\item 本質次元五で $\R^2\times Z$ と等長であり，
+$Z$ は本質次元三の $\mathrm{RCD}(0,4)$ 空間である．
+この場合 $r_i/\sqrt{s_i l_i}\to\infty$ であり，
+命題\ref{prop:tilt-at-first-transition}で $|p|<1$ ならば
+極限は $\R^4\times S^1$ である．
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+本質次元四以下ならば \eqref{eq:first-transition-exit}の
+不等式と定理\ref{thm:gap-for-a-split-four-limit}から $\R^4$ となり，
+同じ式の等号に反する．
+本質次元六なら Hausdorff 次元は少なくとも六であり，
+\cite[定理1.2]{NC}により非崩壊だから
+命題\ref{prop:smallest-transition-radius}と
+定理\ref{thm:transition-flat-torus}を使える．
+本質次元五なら崩壊しており，\eqref{eq:smallest-transition-volume}と
+\cite[定理1.4]{Gigli}を使う．最後は命題\ref{prop:tilt-at-first-transition}と
+定理\ref{thm:transition-flat-torus}による．
+\end{proof}
+
+ここでの五次元の極限は非コンパクトなので，
+\cite[定理14.1]{XLi}のコンパクトな極限に関する結論を
+直接使うことはできない．

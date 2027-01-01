@@ -3130,4 +3130,25 @@ def check_vertical_holonomy():
 
 check_vertical_holonomy()
 
+# Quaternionic two-forms and the trace identity in split-peaks, Sections 57–59.
+def check_transverse_three_squares():
+    from sympy import Matrix, symbols, eye, zeros, expand
+    v = Matrix(symbols("v0:4"))
+    w = Matrix(symbols("w0:4"))
+    forms = [
+        v[0]*w[1]-v[1]*w[0]+v[2]*w[3]-v[3]*w[2],
+        v[0]*w[2]-v[2]*w[0]-v[1]*w[3]+v[3]*w[1],
+        v[0]*w[3]-v[3]*w[0]+v[1]*w[2]-v[2]*w[1],
+    ]
+    assert expand(sum(b**2 for b in forms)
+                  - v.dot(v)*w.dot(w) + v.dot(w)**2) == 0
+    a,b,c,k = symbols("a b c k")
+    J = Matrix([[0,-1],[1,0]])
+    S = Matrix([[a,b],[b,c]])
+    assert (J*S).trace() == 0 and J**2 == -eye(2)
+    assert k*J*J - J*(k*J) == zeros(2)
+
+
+check_transverse_three_squares()
+
 print("Auxiliary equalities and finite checks passed.")
