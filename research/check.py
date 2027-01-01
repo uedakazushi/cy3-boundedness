@@ -2095,4 +2095,23 @@ def long_band76():
     assert glide.det()==-1
 long_band76()
 
+# Five coordinates over the third circle. Check the packing exponent,
+# the two coarea normalizations, and signs in the transition correction.
+def common_fiber77():
+    from sympy import sqrt
+    r,u,s,v,t,d=symbols("r77 u77 s77 v77 t77 d77",positive=True)
+    prof=t**5/(r*u*s)
+    budget=sqrt(r*u)*sqrt(t/s)*prof/t**4
+    assert simplify(budget-(t/s)**R(3,2)/sqrt(r*u))==0
+    V=r*u*s*v
+    assert simplify(V*s/(v*d)/s/(d*r*u*s)-1/d**2)==0
+    assert simplify(V*s/d/s/d/V-1/d**2)==0
+    from itertools import combinations
+    c={(a,b):symbols("c77_%s%s"%(a,b)) for a,b in combinations(range(4),2)}
+    c.update({(b,a):-x for (a,b),x in c.items()})
+    def E(a,b,j):
+        return c[a,b]+c[b,j]+c[j,a]
+    assert simplify(E(0,1,3)+E(1,2,3)+E(2,0,3)-E(0,1,2))==0
+common_fiber77()
+
 print("Auxiliary equalities and finite checks passed.")

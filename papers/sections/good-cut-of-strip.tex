@@ -1,0 +1,67 @@
+% !TeX root = ../signed-development.tex
+\section{長方形から得られる切り口}\label{sec:good-cut-of-strip}
+
+\begin{theorem}\label{thm:good-cut-of-strip}
+系\ref{cor:interval-rectangle}で長方形が現れると仮定する．
+命題\ref{prop:slice-of-five}の $c,c'$ の各選択に対して，
+$[\delta,2\delta]$ 内の長さ $\delta/2$ 以上の集合から
+高さ $y$ を選ぶことができ，次が成り立つ．
+\begin{enumerate}
+ \item $P_y,P_{-y}$ は補題\ref{lem:small-ball-union}の
+       全ての球を避ける．
+ \item $N=Q^{-1}(P_y)$ は閉四次元多様体であり，
+ 定理\ref{thm:obstruction-on-band}の条件のうち，
+ 混合成分の消滅以外の全てを満たす．
+ \item 十分先の全ての $i$ で，
+       $L_*(e_Q|_{P_y})\ne0$ である．
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+命題\ref{prop:slice-of-five}の後で
+補題\ref{lem:small-ball-union}により，第一の条件では
+総長 $o(s)$ を除けばよい．
+$y$ の微分の長さは $P$ 上で一である．また $y\circ P_0$ の
+$x_i=c'$ 上での微分の長さは一様に一に近い．
+従って \eqref{eq:slice-first-mass}でさらに余面積公式を使い，
+定数を十分大きくとって，指定した長さの集合で
+\begin{equation}\label{eq:slice-second-mass}
+     \int_{P_y}|K|^4\le C ruh/\delta^2,\qquad
+                 \int_N G_i\,dV_N\le C V_i/\delta^2
+\end{equation}
+とできる．
+$N$ は二つの円周束の全空間で滑らかかつ閉じている．
+第\ref{sec:lift-of-band}節の被覆の射影 $\rho$ を制限すれば
+所要の等長はめ込みを得る．
+$G_i$ の定義から \eqref{eq:band-harmonic}が従う．
+
+$Q^{-1}(\mathcal P^g)$ 上で選んだ枠の双対を制限して，
+$\alpha_3,\alpha_4$ を \eqref{eq:fourth-point}の通りにとる．
+点での微分の比較，$\chi_i>1/2$ と
+$|\nabla A_i|^4\le C W_i^+$ が使える．
+$T_y$ の二つの角には $y$ の近くの一つの区間の表示を使う．
+命題\ref{prop:five-gradients}，系\ref{cor:five-uniform}と
+命題\ref{prop:fourth-fibration}から，$\eta_n,\eta_w,Q^*\vartheta_0,\theta$
+は所定の四つの方向の双対に一様に近い．
+特にこの四形式で向きを定められ，$g_y$ の一様な比較は
+命題\ref{prop:metric-on-band}で得られている．
+枠の定義から $\Omega_i(e_1,e_2,w_1)$ の位相は一定である．
+実際，$\nabla x_i$ による接線を固定し，$n$ の符号を変えれば
+$w_1$ の符号も同時に変わる．
+また $\operatorname{Vol}(N)\asymp V_i$ である．
+従って \eqref{eq:slice-second-mass}から
+\eqref{eq:slice-forms}が従う．
+\eqref{eq:two-slices}の二つの括弧の評価は
+\eqref{eq:slice-first-mass}と \eqref{eq:slice-second-mass}による．
+一方，長さに関する条件は
+第\ref{sec:large-edge-window}節で満たされている．
+以上で第二の主張を得る．
+
+もし無限部分列で，このような選択のうち混合成分が消えるものがあれば，
+その部分列と選択に定理\ref{thm:obstruction-on-band}を適用して
+矛盾する．これが最後の主張である．
+\end{proof}
+
+この必要条件は，切り口の Euler 類が
+底の二次類の引き戻しにはなれないことを表している．
+次に，その混合成分を二つの方向に分ける．

@@ -1,0 +1,99 @@
+% !TeX root = ../signed-development.tex
+\section{対合と両立する第三の円周束}\label{sec:equivariant-circle}
+
+以下，命題\ref{prop:smooth-signed-projection}の底 $\mathcal B_M$ は，
+外側に必要な余裕をつけて用いる．
+$h=\ell'_3s$ とし，第四の向き $w_2$ の極限円周の周長を
+$\ell'_4$，$k=\ell'_4 v$ とする．
+第三の円周の計量には，四次元の帯で
+単射半径の下界が得られるように滑らかな遷移関数を使う．
+
+\begin{proposition}\label{prop:equivariant-circle}
+$\mathcal B_M$ 上に，周期 $h$ の主円周束
+$L:\mathcal P\to\mathcal B_M$ と接続 $\vartheta_0$，
+この接続を保ち円作用と可換な $\tau_B$ の持ち上げである対合
+$\tau_{\mathcal P}$，および
+\[
+      P_0=LQ_0,\qquad Q_0\circ\kappa=\tau_{\mathcal P}\circ Q_0
+\]
+を満たす滑らかな写像 $Q_0$ をとれる．
+局所的な弧長座標を $z_a$ とすると
+$\vartheta_0=dz_a-\beta_a$ で，$s$ を単位として，
+$\beta_a$ の係数は二階までの微分を含めて一様に零に近づく．
+さらに $|dQ_0|\le C$ で，局所的な $z_a\circ Q_0$ は
+命題\ref{prop:smooth-signed-projection}の $\varphi_a$ に，
+定数を除いて値で $o(s)$，微分で一様に $o(1)$ の差で近い．
+計量は $L^*g_{\mathcal B_M}+\vartheta_0^2$ を使う．
+\end{proposition}
+\begin{proof}
+\proofstep{局所的な関数}
+$\mathcal B_M$ を半径 $s$ の球 $D_a$ で重複度有界に覆う．
+極大 $s/3$ 分離集合でとったものに，対合による像を加える．
+球が一致しても添字は二つに分ける．
+添字の対合を $a\mapsto a^*$ とする．
+$s$ の単位で三階まで一様に微分が有界な一の分割 $\xi_a$ を，
+対合と両立してとる．
+これは命題\ref{prop:metric-on-band}の座標で
+二つの固定半径の間で切り替え，同じ操作を対合で移してから
+和で割ればよい．
+
+各中心の $o(s)$ 以内に像をもつ点をとり，
+そこに命題\ref{prop:smooth-signed-projection}の
+円周値関数 $\varphi_a$ を作る．
+球の半径を $s$ の十分大きい固定倍にとれば，
+$D_a$ の十倍球の逆像を余裕をもって含む．
+ここで補題\ref{lem:geometry-of-band}の幅を使う．
+$\varphi_{a^*}=\varphi_a\circ\kappa$ とできる．
+これは $n_2=Je$ の向きを変えないことによる．
+
+二つの球が交われば，その近くの逆像で
+$\varphi_a-\varphi_b$ は一つの円周値定数 $c_{ab}$ と
+一様に $o(s)$ の差である．
+実際，共通の大きな球の極限で，二つの角の微分はともに
+$Je$ に対応し，$\R^4$ と円周の積の球での差は一定である．
+また，その差の微分も一様に $o(1)$ である．
+この最後の点は局所調和関数の貼り合わせを使う．
+長さ $s$ の十分小さい固定倍の球で両方の弧長座標を実数に持ち上げ，
+それぞれに使った局所的な調和関数同士を比較する．
+値は定数を合わせると一様に $o(s)$ の差である．
+共通の内球での勾配の差は内部評価により $o(1)$ である．
+分割の微分による誤差も $o(1)$ だから，
+$\varphi_a,\varphi_b$ に対する主張も従う．
+
+\proofstep{定数から遷移関数へ}
+$c_{ba}=-c_{ab},\ c_{a^*b^*}=c_{ab}$ とする．
+$a^*=b$ の場合には，差の反転と対合による比較から
+$2c_{ab}=o(s)$ が円周で成り立つので，
+必要なら近い方の零または半周期にとり直す．
+三つの交わりで
+\[
+            E_{abd}=(c_{ab}+c_{bd}+c_{da})_{\mathrm{small}}
+\]
+を，絶対値が $h/2$ より小さい実持ち上げで定める．
+同じ点で三つの差を比較すれば一様に $o(s)$ である．
+そのような点は一つの中心に対応する点でよい．
+四つの交わりでは $E$ の交代和は $h$ の整数倍かつ
+$o(s)$ だから零である．従って
+\[
+          G_{ab}=c_{ab}-\sum_d\xi_d E_{abd}\pmod h
+\]
+は円周値の一次コサイクルであり，対合で保たれる．
+$z_a-z_b=G_{ab}$ により束を，
+$z_{a^*}\circ\tau_{\mathcal P}=z_a$ により対合を定める．
+$G$ の正の階数の微分は，$s$ の単位で三階まで $o(1)$ である．
+よって $\beta_a=\sum_d\xi_d\,dG_{ad}$ とすると
+$\beta_a-\beta_b=dG_{ab}$ で，所要の接続を得る．
+
+\proofstep{写像}
+$z_a\circ Q_0$ の値を
+\[
+     \varphi_a-\sum_d(\xi_d\circ P_0)
+           \big(\varphi_a-\varphi_d-G_{ad}\circ P_0\big)_{\mathrm{small}}
+                                                             \pmod h
+\]
+とする．括弧内は一様に $o(s)$ であり，この持ち上げでも
+三重の交わりで和は零である．
+従ってこの定義は貼り合い，対合とも両立する．
+各差の微分についての先ほどの上界から，分割を微分する項も含め，
+補正の微分は一様に $o(1)$ となる．
+\end{proof}

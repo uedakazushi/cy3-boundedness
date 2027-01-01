@@ -1,0 +1,74 @@
+% !TeX root = ../signed-development.tex
+\section{切り口での混合成分の向き}\label{sec:mixed-on-strip}
+
+$N$ を定理\ref{thm:good-cut-of-strip}のものとする．
+$T_y$ で，$n_1,w_1$ に対応する弧長を $z_n,z_w$，
+周長を $l_n,l_w$ とし，$\lambda_a=[dz_a]/l_a$ と書く．
+次の汎関数を用いる．
+\[
+ \mathcal J(\lambda)=
+        \langle L^*\lambda\smile e_Q,[P_y]\rangle,
+                       \qquad \lambda\in H^1(T_y,\Z).
+\]
+$[P_y]$ は $z_n,z_w$，第三の向きの順で定める．
+混合成分が零であることは $\mathcal J=0$ と同値である．
+
+\begin{proposition}\label{prop:mixed-on-strip}
+各点 $b\in T_y$ で，$S_b=(LQ)^{-1}(b)\subset N$ に対し，
+$X_i$ の直径一の Kähler 形式を $\omega_i$ とすれば
+\begin{equation}\label{eq:strip-isotropic}
+                         \int_{S_b}\rho^*\omega_i=0
+\end{equation}
+である．また，十分先で
+\begin{equation}\label{eq:strip-integers}
+   \mathcal J(\lambda_n)\ne0,\qquad
+   l_w|\mathcal J(\lambda_w)|
+                   \le o(1)l_n|\mathcal J(\lambda_n)|
+\end{equation}
+となる．
+\end{proposition}
+\begin{proof}
+\proofstep{二次元の逆像}
+$S_b$ は四つの座標の写像 $P_0$ で
+$(c',y,b)$ の正則な逆像である．
+$\widehat U$ は下の多様体の向きで向き付けられ，
+$\kappa$ は向きを保つ．
+$\mathcal B_M$ でコンパクト台をもつ最高次の形式 $\xi$ を
+この値の近くに積分一でとる．
+$P_0$ の固有性により
+\[
+            \int_{\operatorname{dom}(P_0)}
+                    P_0^*\xi\wedge\rho^*\omega_i
+\]
+は $S_b$ 上の積分に符号を除いて等しい．
+実際，値の十分小さい近傍ではすべて正則で，
+各ファイバーでの積分が一定である．
+一方，$\kappa$ により変数を替えると，$\xi$ は $\tau_B^*\xi$ に
+替わる．$x$ を保ち，$y$ の符号を変え，二つの角の向きの積を保つので，
+この形式は連結な $\mathcal B_M$ のコンパクト台コホモロジーで
+$-\xi$ と同じ類を表す．従って積分は零である．
+
+\proofstep{閉一形式}
+\cite[命題32.2]{Mirror} の積分を用いる．
+$\sigma=Q_*(\rho^*\omega_i)/k$ とし，
+第四の正の単位接ベクトルを第二引数とする．
+$\sigma$ は閉じており，枠の比較から
+$\sup|\sigma-L^*dz_w|=o(1)$ である．
+\eqref{eq:strip-isotropic}より第三の各円周での積分は零である．
+第三の作用で平均すると，閉性により生成場への値は一定なので零で，
+従って $T_y$ の閉一形式の引き戻しとなる．
+作用は等長なので誤差の上界も保たれる．
+$T_y$ の長方形の座標でさらに平行移動により平均すれば
+\[
+        [\sigma]=L^*\big((1+o(1))l_w\lambda_w+o(1)l_n\lambda_n\big).
+\]
+これは $g_y$ がこの平坦な計量と一様に比較できるからである．
+$Q^* e_Q=0$ であるから $\int_{P_y}[\sigma]\smile e_Q=0$ である．
+従って \eqref{eq:strip-integers}の不等式が従い，
+定理\ref{thm:good-cut-of-strip}から $\mathcal J(\lambda_n)$ は零ではない．
+\end{proof}
+
+特に $w_1$ が第一の長い方向のとき，
+$\lambda_n$ を $\lambda_n+j\lambda_w$ に変えても，
+$|j|l_n/l_w$ が有界なら $\mathcal J$ の値の符号は変わらない．
+この符号を，$e_1$ に平行な辺における反射と比較する必要がある．

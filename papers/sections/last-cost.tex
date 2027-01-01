@@ -1,0 +1,78 @@
+% !TeX root = ../signed-development.tex
+\section{第三の長さより小さい例外球}\label{sec:last-cost}
+
+$W_i^+$ は辺の近くのもので，$X_i$ 上の積分は有界である．
+以下の小さい尺度の除外は，$c$ によらず下の $X_i$ 上で行う．
+まず $v\le t<s$ に対し
+\begin{equation}\label{eq:last-budget}
+       \int_{B_t(z)}W_i^+\,d\mu_i
+        \le \epsilon_*^4(t/s)^{1/2} p_i(t)/t^4,
+                     \qquad \epsilon_*=(ru)^{1/8}
+\end{equation}
+を条件とする．
+$s$ 以上では補題\ref{lem:large-edge-window}に用いた条件を使う．
+混同を避けるため，以下では例外球の元の半径を $d_j^0$ とする．
+
+\begin{lemma}\label{lem:last-cost}
+$B_{L\delta}(o_i^*)$ 内に互いに交わらない有限個の球
+$B_{d_j^0}(z_j)$ があり，$v\le d_j^0=o(s)$ で
+\begin{equation}\label{eq:last-radii}
+         \sum_j(d_j^0/s)^{3/2}\le C\sqrt{ru},\qquad
+                       \sum_j(d_j^0)^2=o(s^2)
+\end{equation}
+となる．\eqref{eq:last-budget}が半径 $t$ で破れれば，
+その中心は $d_j^0\ge t/2$ のある球の五倍球内にある．
+\end{lemma}
+\begin{proof}
+$v\le t\le s$ では $p_i(t)\asymp t^5/(rus)$ である．
+従って右辺は $c(ru)^{-1/2}(t/s)^{3/2}$ 以上である．
+特に $t$ が $s$ と比較できれば違反はない．
+命題\ref{prop:late-defects}と同じ選択を用い，
+交わらない球で積分を足すと主張を得る．
+\end{proof}
+
+\begin{lemma}\label{lem:last-scale-comparison}
+$z$ を $|x_i-c|\le C s$ の点とし，第\ref{sec:one-normal}節の
+除外の後で，\eqref{eq:last-budget}が
+$b\le t<s$，$v\le b<s$ で成立するとする．
+この範囲でも定理\ref{thm:near-the-path}の結論，
+\eqref{eq:scale-lift}および
+\begin{equation}\label{eq:last-heat}
+    tK_t(z)\le C\epsilon_*(t/s)^{1/8},\qquad
+ \int_{b^2}^{s^2}\sH_\tau\big((W_i^+)^{1/2}\big)(z)\,d\tau=o(1)
+\end{equation}
+が成り立つ．$t$ が $v$ と比較できる拡大の極限は
+$\R^5$ と第四の円周の積で，収束は局所的に滑らかである．
+\end{lemma}
+
+\begin{proof}
+$s$ 以上で補題\ref{lem:large-edge-window}を使える．
+$b\le t\le s$ で体積の下界 \eqref{eq:quarter-volume}を仮定すると，
+補題\ref{lem:weighted-scales}と同じ二進環の計算で
+\eqref{eq:last-heat}の第一式を得る．
+$s$ より大きい環では $\int W_i^+\le C$ を使う．
+実際，$s$ で \eqref{eq:last-budget}の右辺は
+$c/\sqrt{ru}$ 以上である．
+より詳しくは，半径 $s$ 以遠の $t^4K_t^4$ への寄与は
+\[
+       C(t/s)^{N_0}t^4/p_i(t)
+              \le C ru(t/s)^{N_0-1}
+              \le C\epsilon_*^4(t/s)^{1/2}
+\]
+である．従って，$s$ の下でも二進半径での和が消える．
+これにより補題\ref{lem:large-edge-window}と同じく，
+熱核の中央値の比較，\eqref{eq:scale-lift}と体積下界を
+$b$ まで延ばして，群と体積を比較できる．
+熱核の Gaussian 上界を使い，$t^2\sH_{t^2}((W_i^+)^{1/2})(z)$ を
+$C(tK_t)^2$ で抑えれば，時間積分の消滅が従う．
+
+$t\asymp v$ ならば，拡大後の固定球での
+曲率の二乗平均は零に近づき，体積は非崩壊である．
+$Je$ は実方向になるので，対合があれば固定点をもつ．
+従って定理\ref{thm:free-edge}の証明により対合はなく，
+収束は局所的に滑らかである．
+\end{proof}
+
+$\widehat U$ の上で，この補題は小球を $X_i$ に下ろして適用する．
+長さが $o(s)$ の各固定球は，前節までの被覆の構成から
+等長に下りる．以後，$x_i$ にもその引き戻しと同じ記号を使う．

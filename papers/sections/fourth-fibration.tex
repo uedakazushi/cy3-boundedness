@@ -1,0 +1,104 @@
+% !TeX root = ../signed-development.tex
+\section{五つの座標の共通ファイバー}\label{sec:fourth-fibration}
+
+$\mathcal P$ のうち $|x-c|<2s,\ |y|<8\delta/3$ を考える．
+この領域を $\mathcal P_2$ と書く．
+\begin{proposition}\label{prop:fourth-fibration}
+$\mathcal P_2$ において，半径 $D_j$ の閉球で
+\begin{equation}\label{eq:five-radii}
+                  \sum_j D_j^2=o(s^2)
+\end{equation}
+となる対合で不変な有限族の外に，
+$Q_0$ は滑らかな円周束 $Q$ を与える．
+この部分の逆像では $\chi_i>1/2$ である．
+\begin{enumerate}
+ \item $\langle A_i n,\nabla(y\circ P_0)\rangle>0$ で枠を選べる．
+ $Q$ の非零の特異値は一に，ファイバーの長さの $k$ に対する比は
+ 一に，ともに一様に近づく．
+ 正の単位接ベクトルは $A_i w_2$ に一様に近づき，
+ $\kappa$ は向きを反転する．
+ \item 周期 $k$ の弧長による主円周束の接続 $\theta$ を，
+ $\kappa^*\theta=-\theta$ かつ
+ \begin{align}
+     &\sup|\theta-\alpha_4|=o(1),\qquad d\theta=Q^*K,\notag\\
+     &|K|^4(a)\le C\av_{Q^{-1}(a)}W_i^+,
+             \qquad \alpha_j=(A_i b_j)^\flat,\quad
+                  b_3=n_2,\quad b_4=w_2                     \label{eq:fourth-point}
+ \end{align}
+ とできる．また，$Q^*\vartheta_0$ と $\alpha_3$ の差も
+ 一様に零に近づく．
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\proofstep{除く球}
+補題\ref{lem:last-cost}の球を使う．$\Lambda_i\to\infty$ を
+$\sum(\Lambda_i d_j^0)^2=o(s^2)$ となるようにとる．
+各中心の二つの持ち上げを $Q_0$ で写し，
+像を中心とする半径 $\Lambda_i d_j^0$ の球を除く．
+ここで $\mathcal P_2$ の境界には，
+$x$ 方向に $s$，$y$ 方向に $\delta/24$ の余裕をとってから行う．
+中心の持ち上げがその範囲で定義されないときは使わない．
+これにより \eqref{eq:five-radii}が成り立つ．
+この除外で次の性質を得る．
+除かれない点を $a$ とし，$v\le t=o(s)$ のとき，
+\begin{equation}\label{eq:good-near-target}
+ d(Q_0(z),a)\le C t\quad\Longrightarrow\quad
+      z\text{ で \eqref{eq:last-budget}が }[t,s)\text{ の全てで成り立つ．}
+\end{equation}
+実際，違反があれば $d_j^0\ge t/2$ のある球の五倍球に
+$z$ の下の点が入る．その球の中心までの最短線を持ち上げられ，
+$Q_0$ はその上で微分が有界である．
+ここでは，始点からの距離が $o(s)$ であり，
+余裕のある領域を出るには像が $s$ の固定倍以上動くことを使った．
+従って中心の像は $a$ から $C'd_j^0$ 以内にあり，
+除外に反する．
+
+\proofstep{全射性とファイバー}
+任意の残った $a$ について，その像集合への距離 $d$ は
+補題\ref{lem:geometry-of-third}で $o(s)$ である．
+固有性によりこれを実現する点を $z$ とする．
+$t=\max(d,v)$ で \eqref{eq:good-near-target}を使う．
+$d/v\to\infty$ ならば，補題\ref{lem:projection-below-third}の
+第一の場合により，$a$ に収束する像をこの単位で取れるから矛盾する．
+$d=O(v)$ ならば第二の場合の射影に $C^2$ で近いので，
+実際に $a$ に達する．
+また，同じ像をもつ二点の距離は $o(s)$ であり，
+それが $v$ に比べていくらでも大きいとすれば，
+その距離を単位として同補題の第一の場合に反する．
+従って逆像の直径は $C_0 v$ 以下である．
+
+逆像の一点で，$v$ の単位で十分大きい固定球を使う．
+極限での $\R^5$ と円周の積において，
+原点のファイバー全体を含む積座標を使える．
+収束は滑らかで，写像は射影に $C^2$ で近い．
+陰関数定理により，各円周座標に対し，
+五つの実座標を一意に解けるので，
+ファイバーはこの円周上の小さい $C^2$ グラフである．
+直径の上界より他の成分もない．これで滑らかな固有全射の
+各点が正則となり，円周束が得られる．
+
+\proofstep{向きと接続}
+命題\ref{prop:five-gradients}と系\ref{cor:five-uniform}を
+$t=v$ で使うと，$\chi_i>1/2$ であり，
+$y$ の微分による選択ができる．
+五つの座標の勾配は対応する五つの枠ベクトルに
+一様に近いので，特異値と向きについての主張を得る．
+第三の接続の底方向の誤差は命題\ref{prop:equivariant-circle}で
+消える．$\kappa$ は $y$ を反転し $x$ を保つので，
+選んだ枠の $w_2$ を反転する．
+
+ファイバーの全長により規格化して，周期 $k$ の弧長作用をとる．
+$\kappa$ は等長なので作用の逆を対応させる．
+上のグラフの表示で，この作用は $v$ の単位での積の
+平行移動に，微分を含めて一様に近い．
+実際，積の円座標から規格化した弧長への変更には，
+グラフの一階微分と計量を使い，その一階微分まで
+積でのものに近づく．
+そこで \cite[補題35.1]{Mirror} の証明の通り，
+$\alpha_4$ を作用で平均し，周期 $k$ の生成場への値で割る．
+この値は一に近く，その微分は平均後の外微分と生成場との
+縮約の負である．よって \eqref{eq:fourth-point}を得る．
+ここで $|d\alpha_4|^4\le C W_i^+$ を用いた．
+分子が対合で負になり分母は不変なので，接続の反変性も従う．
+\end{proof}

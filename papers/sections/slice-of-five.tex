@@ -1,0 +1,77 @@
+% !TeX root = ../signed-development.tex
+\section{接線座標の固定と半径の和}\label{sec:slice-of-five}
+
+第\ref{sec:positive-side}節の測度を使い，
+\[
+        G_i=W_i^++V_i\sum_j|\zeta_{i,j}|^2
+\]
+とおく．$\int G_i\,d\mu_i\le C$ である．
+二重被覆では引き戻しを同じ文字で表す．
+以下の構成では，選ぶ値に対し，別に指定された例外集合も避けられる
+形で大きさを示す．
+
+\begin{proposition}\label{prop:slice-of-five}
+$[-\delta,\delta]$ で長さ $\delta$ 以上の集合から $c$ を選んで
+第\ref{sec:one-normal}節以降の構成を行える．
+その各 $c$ に対し，$[c-s,c+s]$ で長さ $s$ 以上の集合から
+$x=c'$ を選べば，第\ref{sec:four-dimensional-band}節の帯，
+円周束および例外球の全ての条件が成り立つ．
+また，この固定した $x$ の上で
+\begin{equation}\label{eq:slice-first-mass}
+ \int_{P\setminus D}|K|^4\le C ruh/\delta,\qquad
+ \int_{Q^{-1}(P\setminus D)}G_i\,dV_5\le C V_i/\delta
+\end{equation}
+が成り立つ．ここで $P\setminus D$ は $|y|<5\delta/2$ に限り，
+$dV_5$ は $x_i=c'$ の誘導体積である．
+\end{proposition}
+\begin{proof}
+\proofstep{帯を作る前}
+$X_i$ 上で次の不等式を課す．
+\[
+       \int_{\{|x_i-c|\le 2s\}}G_i\,d\mu_i\le C's/\delta .
+\]
+左辺を $c$ で積分すると $4Cs$ 以下である．
+従って定数 $C'$ を十分大きくとり，
+補題\ref{lem:wide-glide}と命題\ref{prop:large-defect-cost}の
+合計 $o(\delta)$ の除外を加えても所要の集合を得る．
+$x_i$ の定義域は大きな辺の球の内側に限ってよい．
+
+\proofstep{最後の束の上で}
+こうして $c$ を定めた後，命題\ref{prop:fourth-fibration}を使い，
+$\mathcal P_2$ で例外球の外を $\mathcal P^g$ とする．
+被覆の重複度は二以下なので，
+\[
+ \int_{Q^{-1}(\mathcal P^g)}G_i\,dV_i\le C V_i s/\delta,\qquad
+ \int_{\mathcal P^g}|K|^4\le C V_i s/(k\delta).
+\]
+後者は \eqref{eq:fourth-point}でファイバーの長さが $k$ と
+比較でき，余面積公式で Jacobian が有界だからである．
+$x$ と $x\circ P_0$ の勾配はそれぞれ単位と一様有界で，
+後者は考えている部分で零にならない．
+計量に接続を使っても，$x$ の微分のノルムは底と同じである．
+従って両積分を $x$ で切った後，二つの上界をそれぞれ
+$s$ で割り大きな固定定数を掛けたものが，
+合計で長さ $s/2$ 以下の例外を除いて，対応する積分の上界となる．
+ここで $V_i/k\asymp ruh$ を用いる．
+
+\proofstep{球の移動}
+\eqref{eq:five-radii}の各球について，その中心の $x$ 座標から
+$D_j$ 以内の区間を $J_j$ とする．すると
+\[
+              \int\sum_j D_j\one_{J_j}(x)\,dx
+                        \le 2\sum_j D_j^2=o(s^2).
+\]
+よってさらに総長 $o(s)$ を除けば，
+固定した $x=c'$ で $\sum_{c'\in J_j}D_j=o(s)$ となる．
+この切り口と各球の交わりのうち $|y|<5\delta/2$ の部分に点をとり，
+それを中心とする切り口内での半径 $C D_j$ の球でその部分を覆う．
+実際，補題\ref{lem:geometry-of-third}の座標で，
+$D_j=o(s)$ だから，一様に比較できる Euclid 座標で
+$x$ が同じ二点を結べばよい．
+対合による像を加えた和を $D$ とする．
+初めから $21\delta/8<8\delta/3$ の余裕がある．
+命題\ref{prop:metric-on-band}，
+\ref{prop:equivariant-circle}と
+補題\ref{lem:geometry-of-third}で帯の計量と対合に関する
+全ての条件が従い，\eqref{eq:slice-first-mass}も保たれる．
+\end{proof}
