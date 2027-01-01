@@ -1,0 +1,78 @@
+% !TeX root = ../frame-development.tex
+\section{固定した高い切断と二階微分の消滅}\label{sec:heat-high-level}
+
+\begin{proposition}\label{prop:heat-high-level}
+\eqref{eq:seven-fifths}と \eqref{eq:heat-stack}の下で
+各固定球に対し，一つの定数 $M>1$ があり
+\begin{equation}\label{eq:heat-high-level}
+ \int_{B_R\cap\{w>M\}}H^2\,dm_i
+        +\int_{B_R\cap\{2M\le w\le3M\}}|P|^2\,dm_i\longrightarrow0 .
+\end{equation}
+$M$ は $b,k,R$ と入力の $L^2$ ノルムの共通上界に依存してよい．
+\end{proposition}
+\begin{proof}
+\proofstep{一乗で消える誤差を残した上界}
+$R\ge1$ とする．$\zeta$ は $B_{4R}$ で一，$B_{8R}$ の外で零である
+前節の切断とする．$v=\zeta w$ とおくと
+\[
+     (\Delta+C)v\ge-\zeta f_i-g_i,\qquad
+            g_i=|\Delta\zeta|w+2|d\zeta|\,|dw|
+\]
+である．$g_i$ は $B_{4R}$ の外に台をもち，一乗積分が一様有界である．
+実際，$|dw|\le C H^{-1/5}|P|$ で，
+$H^{-1/5}=H^{-3/4}H^{11/20}$ と書き
+\eqref{eq:unweighted-tensor-heat}を用いればよい．
+$e^{Cs}\sH_s v$ を微分し，$0\le s\le1$ で積分すると
+\[
+         v\le e^C\sH_1 v+\int_0^1 e^{Cs}\sH_s(g_i+\zeta f_i)\,ds .
+\]
+$B_{2R}$ で右辺の初めの項と $g_i$ の寄与は一様有界である．
+これは \eqref{eq:frame-upper}で，後者の台までの距離は $2R$ 以上
+あるためである．$\zeta f_i$ の寄与は全体での一乗積分が零に近づく．
+従ってある固定した $M>1$ で
+$\int_{B_{2R}}(w-M/2)_+\,dm_i\to0$ を得る．
+特に $B_{2R}\cap\{w>M\}$ の質量は零に近づき，
+\eqref{eq:unweighted-tensor-heat}によりそこでの $H^2$ の積分も
+零に近づく．
+
+\proofstep{切断の高さでの評価}
+滑らかな凸関数 $\Psi$ を $[1,M]$ で零，$\Psi'$ は非負かつ有界，
+$[2M,3M]$ で $\Psi',\Psi''\ge c_M>0$ となるように選ぶ．
+$\eta$ を $B_R$ で一，$B_{2R}$ の外で零となる前節の切断とする．
+$\Delta\Psi(w)$ を積分し，\eqref{eq:weighted-subsolution}を使うと
+\begin{align*}
+     \int\eta\left(c\Psi'(w)H^{-6/5}q^2+\Psi''(w)|dw|^2\right)dm_i
+       &\le \int\Psi(w)\Delta\eta\,dm_i\\
+       &\quad+\int\eta\Psi'(w)(Cw+f_i)\,dm_i=o(1).
+\end{align*}
+右辺では $w>M$ の部分だけが寄与し，$f_i$ の一乗積分も消える．
+$2M\le w\le3M$ では $H$ が固定した範囲にあり，
+$|P|^2\le C_M(1+q^2+|dw|^2)$ である．
+これで二つ目の消滅を得る．
+\end{proof}
+
+\begin{lemma}\label{lem:cutoff-tensor-equation}
+上の $M$ をとり，$[1,2M]$ で一，$[3M,\infty)$ で零の
+滑らかな $[0,1]$ 値関数 $\theta$ で
+$T^\circ=\theta(w)T$ とおく．$B_R$ 上で
+\begin{equation}\label{eq:cutoff-tensor-equation}
+     \|T^\circ-T\|_2\to0,\qquad
+         \|L_{k+1}T^\circ-\nabla L_k u\|_1\to0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+第一式は \eqref{eq:heat-high-level}による．
+$\theta(w) L_{k+1}T$ は，\eqref{eq:frame-commutator}により
+$\theta(w)\nabla L_k u$ からの差が $C_M|\Rm|$ 以下である．
+後者で $\theta(w)$ を外す誤差は $|\nabla L_k u|\le 2b|T|$ と
+第一式により消える．
+$\theta(w)$ の微分を含む項は
+\[
+        \one_{\{2M\le w\le3M\}}
+                      C_M(1+|\Rm|+|P|^2)
+\]
+以下である．実際，$|dw|\le C_M|P|$ で，
+$\Delta w$ には命題\ref{prop:weighted-tensor-heat}の証明の
+最初の等式を使う．切断の範囲で $|T|$ は有界である．
+再び \eqref{eq:heat-high-level}と \eqref{eq:seven-fifths}を使えばよい．
+\end{proof}

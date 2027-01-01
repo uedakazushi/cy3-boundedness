@@ -1,0 +1,65 @@
+% !TeX root = ../frame-development.tex
+\section{Kähler 三次元で曲率の 7/5 乗を用いる条件}\label{sec:seven-fifths-setting}
+
+\begin{theorem}\label{thm:seven-fifths}
+定理\ref{thm:frame-development}で $n=6$，
+$M_i$ が Kähler 多様体でもある場合を考える．
+\eqref{eq:small-curvature-frame}を
+\begin{equation}\label{eq:seven-fifths}
+       \int_{B_R(o_i)}|\Rm_i|^{7/5}\,dm_i\to0
+                                  \qquad\text{全ての固定した }R>0
+\end{equation}
+で置き換えても，同定理の結論が成り立つ．
+すなわち極限の測度付き空間は $\R^6\rtimes K$ の閉部分群
+$\Gamma$ による商となり，熱流も \eqref{eq:quotient-heat}で与えられる．
+\end{theorem}
+
+証明は第\ref{sec:seven-fifths-quotient}節で完了する．
+ここでの結論は枠での展開であり，
+第\ref{sec:compact-five}節以降の全ての条件を一斉に緩めるものではない．
+
+\subsection{微分を交換する順序}
+
+第\ref{sec:move-covariant}節では，曲率とテンソルの勾配の積の
+一乗積分を直接抑えた．指数 $7/5$ に下げたとき，同じ方法では
+勾配に $7/2$ 乗の上界が必要となる．以下では
+勾配を一定の大きさで切ってから熱流と交換し，その後で切断を外す．
+切断の位置における二階微分の二乗積分を消すため，
+勾配の長さの $4/5$ 乗に関する微分不等式を用いる．
+勾配の方向が階数一に近いときには，微分不等式の曲率項に
+小さい係数が掛かる．この係数を残したまま必要な積分評価を得る．
+\cite[第176--179節]{Dual} での関数の Hessian に対する二つの射影を，
+ここでは任意の階数のテンソルの勾配に対して使う．
+
+\subsection{固有値の範囲を限った入力}
+
+固定した $k\ge0$ と $b\ge1$ をとり，
+$\|f_i\|_2\le C$，$f_i=\one_{[0,b]}(L_k) f_i$ とする．
+この節以降で添字 $i$ をしばしば省く．
+\begin{equation}\label{eq:heat-stack}
+  u=(u_j)_{j\ge0},\qquad u_j=(2b)^{-j} L_k^j f,\qquad
+             L u_j=2b u_{j+1}
+\end{equation}
+とおく．ここで $L=\nabla^*\nabla$ は各成分に作用する．
+右辺は $E_k$ の可算直和に値をとるが，個々の閉多様体では
+固有値が有限個なので，有限次元の係数空間で扱える．
+定数はこの次元には依存しない．
+
+\begin{lemma}\label{lem:heat-stack}
+$v=u,Lu$ について，$\|v\|_2,\|\nabla v\|_2$ は一様有界であり，
+各固定球で $|v|$ も一様有界である．また
+$|\nabla Lu|\le 2b|\nabla u|$ が点ごとに成り立つ．
+\end{lemma}
+\begin{proof}
+$\|u_j\|_2\le2^{-j}\|f\|_2$ なので，最初の二つはスペクトル分解から従う．
+$u_j=\bP^k_1(e^{L_k}u_j)$ と書くと入力の $L^2$ ノルムは
+$e^b2^{-j}\|f\|_2$ 以下である．
+\eqref{eq:tensor-avg}と \eqref{eq:frame-upper}により
+各固定球で $|u_j|\le C_b2^{-j}$ となる．
+残りは \eqref{eq:heat-stack}による．
+\end{proof}
+
+従って固定した時刻の区間で $f_i$ を $\bP_s^k f_i$ に替えても
+これらの上界は共通である．この操作によって，
+三階の微分のうち $\nabla Lu$ を用いる項は，
+勾配そのものの定数倍で抑えられる．

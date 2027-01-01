@@ -2806,4 +2806,29 @@ def kahler_hessian_projections():
 
 kahler_hessian_projections()
 
+def tensor_kahler_weight():
+    from sympy import Matrix
+    x, a, h, s = symbols("x a h s", positive=True)
+    c = R(5,6)
+    beta = R(4,5)
+    assert simplify(((1+x)/2+1-x/3)/2-(R(3,4)+x/12)) == 0
+    assert R(3,4)+R(1,12) == c
+    assert (2-beta)*c == 1
+    assert simplify(a**2-2*h*h/c+s*h*h/(c*c)
+                    +h*h*(c-s)/(c*c)-(a**2-h*h/c)) == 0
+    assert beta*R(7,2) == beta+2
+    assert -R(11,8)*beta+2*beta-2 == -R(3,2)
+    assert R(1,2)*R(7,2) >= 1
+    # Directional derivative of 1-tr((T T^*/H^2)^2).
+    z = symbols("z", real=True)
+    T = Matrix([[1,2,0,-1,3,1],[0,1,-1,2,1,0],[2,1,0,3,-1,1]])
+    P = Matrix([[0,1,-1,2,1,0],[3,-2,1,0,1,0],[1,2,-1,0,0,2]])
+    B = T+z*P
+    H2 = 1+(B*B.T).trace()
+    G = B*B.T/H2
+    tr2 = (G*G).trace()
+    assert simplify((diff(1-tr2,z)-4*((tr2*B-G*B)*P.T).trace()/H2).subs(z,0)) == 0
+
+tensor_kahler_weight()
+
 print("Auxiliary equalities and finite checks passed.")

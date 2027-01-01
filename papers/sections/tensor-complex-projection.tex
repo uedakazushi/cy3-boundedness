@@ -1,0 +1,94 @@
+% !TeX root = ../frame-development.tex
+\section{テンソルの二階微分と二つの射影}\label{sec:tensor-complex-projection}
+
+$V$ は Hermite 空間を実六次元とみたもの，$F$ は実内積空間とする．
+$V^*\otimes V^*\otimes F$ の中で，次の二つの実部分空間への
+直交射影を $\Pi_0,\Pi_1$ とする．
+\begin{enumerate}
+\item[$0$.] 最初の二つの添字について実対称で跡零の空間．
+\item[$1$.] 同じ型の二添字では対称であり，
+異なる型では $\sum_j P_{j\bar j}=\sum_j P_{\bar j j}=0$ の空間．
+\end{enumerate}
+最初の空間は第二の空間に含まれる．
+$F$ は各点での \eqref{eq:heat-stack}のファイバーとして用いる．
+\[
+        T=\nabla u,\quad P=\nabla T,\quad H=(1+|T|^2)^{1/2},
+             \quad U=T/H,\quad A=\Pi_1 P
+\]
+と書く．添字の順序は微分を左に加えるものとし，$P:U$ は
+第一添字を残して内積をとる．
+
+\begin{lemma}\label{lem:tensor-two-projections}
+各固定球で
+\[
+           |P-A|\le C,\qquad |P-\Pi_0P|\le C(1+|\Rm|)
+\]
+である．$e$ が実単位余ベクトルのとき
+\begin{align}
+ |\Pi_0(e\otimes U)|^2
+      &=\tfrac12 |U|^2+\tfrac13|U(e)|^2,\label{eq:real-tensor-kato}\\
+ |\Pi_1(e\otimes U)|^2
+      &=\tfrac34 |U|^2+\tfrac1{12}(|U(e)|^2+|U(Je)|^2)
+                    \le\tfrac56 |U|^2 .\label{eq:complex-tensor-kato}
+\end{align}
+\end{lemma}
+\begin{proof}
+接続の曲率は $(1,1)$ 型である．
+また $\sum_j\Rm_{j\bar j}$ は接ベクトルに作用すると Ricci 曲率で零であり，
+全てのテンソル積でも零となる．
+よって二つの複素縮約はともに $-Lu/2$ で，
+同じ型の二微分の交換では曲率項がない．
+実対称性の誤差は $C_k|\Rm|\,|u|$ 以下である．
+補題\ref{lem:heat-stack}により二つの誤差の上界を得る．
+射影は $F$ の各成分で同じなので，定数はその次元によらない．
+
+実対称化の二乗長は $(|U|^2+|U(e)|^2)/2$ で，
+跡の部分の二乗長は $|U(e)|^2/6$ である．
+複素の計算では $e$ の $(1,0)$ 部分を長さ一とした余ベクトルを
+$z$ とし，$U$ の $(1,0)$ 部分を $W$ とする．
+$U\ne0$ で
+\[
+        x=\frac{|\sum\bar z_j W_j|^2}{|W|^2}
+                =\frac{|U(e)|^2+|U(Je)|^2}{|U|^2}
+\]
+とおく．同じ型における対称化での二乗長の比は $(1+x)/2$，
+異なる型での縮約を引いた比は $1-x/3$ である．
+二つの型は同じ割合で現れるので，
+二乗長の比は平均の $3/4+x/12$ となる．
+\end{proof}
+
+\begin{lemma}\label{lem:tensor-symbol-remainder}
+$h=A:U$ として
+\[
+       q^2=|A|^2-\tfrac65|h|^2,\quad
+       G=U U^*:F\to F,\quad
+       \sigma=1-\tr(G^2)
+\]
+とおく．ここで $U$ は $V$ から $F$ への線型写像である．
+$q^2\ge |A|^2/H^2$，$0<\sigma\le1$ であり，
+\begin{equation}\label{eq:tensor-symbol-remainder}
+                 \sqrt\sigma\, |A|\le C(q+1+|\Rm|)
+\end{equation}
+となる．
+\end{lemma}
+\begin{proof}
+\eqref{eq:complex-tensor-kato}により
+$|h|\le\sqrt{5/6}\,|U|\,|A|$ である．
+また $\tr G=|U|^2<1$ である．
+$h=0$ なら明らかなので $e=h/|h|$ とする．
+$P_a'=\Pi_a(e\otimes U)$ と書くと
+\begin{equation}\label{eq:tensor-project-distance}
+   |A-\tfrac65 |h| P_1'|^2+
+       \tfrac{36}{25}|h|^2(\tfrac56-|P_1'|^2)=q^2 .
+\end{equation}
+第二項は非負である．第一項に $I-\Pi_0$ を作用させて
+$|h|\,|P_1'-P_0'|\le C(q+1+|\Rm|)$ が従う．
+従って $|h|^2(5/6-|P_0'|^2)\le C(q+1+|\Rm|)^2$ である．
+\eqref{eq:real-tensor-kato}の右辺を使うと
+\[
+        1-|U(e)|^2\le 3(5/6-|P_0'|^2) .
+\]
+$G$ の最大固有値は $|U(e)|^2$ 以上である．従って
+$\sigma\le 1-|U(e)|^4\le2(1-|U(e)|^2)$ となり，
+$|A|^2=q^2+\tfrac65|h|^2$ と合わせて結論を得る．
+\end{proof}

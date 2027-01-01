@@ -1,0 +1,55 @@
+% !TeX root = ../frame-development.tex
+\section{勾配の階数と曲率との内積}\label{sec:rank-one-gradient}
+
+\begin{lemma}\label{lem:rank-one-gradient}
+補題\ref{lem:tensor-symbol-remainder}の記号で，各固定球上
+\begin{align}
+     H|d\sigma|&\le C\sqrt\sigma\,(q+1+|\Rm|), \label{eq:rank-one-gradient}\\
+     |\langle L_{k+1}T-\nabla L_k u,T\rangle|
+                  &\le C_k|\Rm|\,\sqrt\sigma\,H^2 . \label{eq:rank-one-curvature}
+\end{align}
+直和の各成分に同じ接続を用いる．
+\end{lemma}
+
+\begin{proof}
+\proofstep{階数一の方向とその直交補}
+$G$ の最大固有値を $\lambda$，対応する単位固有ベクトル一つへの
+射影を $Q$ とする．
+$\tr(G^2)\le\lambda\tr G\le\lambda$ なので
+\[
+              1-\lambda\le\sigma,\qquad
+              |(I-Q)U|^2=\tr G-\lambda\le\sigma .
+\]
+ここでは点ごとの射影だけを使い，$Q$ を微分しない．
+\eqref{eq:tensor-project-distance}より
+\[
+          |(I-Q)P|\le C(q+1+\sqrt\sigma\,|A|).
+\]
+実際，$I-Q$ は最後の添字にのみ作用し，$\Pi_1$ と可換である．
+また $h=0$ のときも $|A|=q$ で成り立つ．
+
+$\sigma$ の微分を直接計算すると
+\[
+       H\,d\sigma=4P:\big((\tr(G^2) I-G)U\big).
+\]
+括弧の $Q$ 成分の長さは $|\tr(G^2)-\lambda|\le\sigma$，
+直交成分の長さは $2\sqrt\sigma$ 以下である．
+従って $H|d\sigma|\le C\{\sigma|A|+\sqrt\sigma(q+1)\}$ で，
+\eqref{eq:tensor-symbol-remainder}を使うと
+\eqref{eq:rank-one-gradient}となる．
+
+\proofstep{交換公式}
+$F$ への曲率の作用を $R^F_{jl}$ とする．
+Ricci 平坦性と曲率の発散が零であることにより，
+\eqref{eq:frame-commutator}の左辺の絶対値の中の差は，
+符号を除き成分で $2\sum_j R^F_{jl} T_j$ となる．
+$R^F_{jl}$ は歪対称なので，
+$\langle R^F_{jl} Q T_j,Q T_l\rangle=0$ である．
+残りの各項に少なくとも一つの $(I-Q)T$ があり，
+その長さは $\sqrt\sigma H$ 以下である．
+これで \eqref{eq:rank-one-curvature}を得る．
+\end{proof}
+
+$\sigma$ が小さいとき，\eqref{eq:rank-one-curvature}の右辺で得た
+小さい係数を保つ必要がある．以下では $H^{14/5}$ 自身の上界を
+この段階で求めず，$\sigma H^{14/5}$ をまず評価する．

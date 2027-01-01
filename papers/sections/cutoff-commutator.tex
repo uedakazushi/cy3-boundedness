@@ -1,0 +1,77 @@
+% !TeX root = ../frame-development.tex
+\section{切断した勾配での熱流の交換}\label{sec:cutoff-commutator}
+
+\begin{theorem}\label{thm:cutoff-commutator}
+定理\ref{thm:seven-fifths}の仮定で
+補題\ref{lem:move-frame}が成り立つ．すなわち有界入力 $f_i$ と
+$0<a_0<t$ を固定して
+\[
+        \bP^{k+1}_{t-a}\nabla\bP^k_a f_i\sim\nabla\bP^k_t f_i
+                             \qquad(a_0\le a\le t)
+\]
+が一様に成り立つ．
+\end{theorem}
+\begin{proof}
+\proofstep{固有値の範囲を固定する}
+まず $f_i$ の固有値が $[0,b]$ に入り，$\|f_i\|_2$ が有界とする．
+この段階では $\|f_i\|_\infty$ の上界を要求しない．
+$s\in[a,t]$ とし，\eqref{eq:heat-stack}を
+$\bP^k_s f_i$ から作る．添字 $i$ を省き
+$T(s)=\nabla u(s)$ とする．
+固定した $R\ge1$ に対して $B_{2R}$ 上で
+補題\ref{lem:cutoff-tensor-equation}の $T^\circ(s)$ を使う．
+定数 $M$ は時刻に関して共通にでき，収束は一様である．
+実際，時刻の列を任意に選び直しても，全ての上界は同じである．
+さらに $|\partial_s T|\le 2b |T|$ なので
+\[
+   \|\partial_s(T^\circ-T)\|_{L^2(B_{2R})}\to0 .
+\]
+これは $\partial_s\theta(w)$ の寄与が $2M\le w\le3M$ に限られ，
+この範囲で $\partial_s w,T$ ともに有界であることによる．
+従って $T^\circ$ の最初の成分を $V(s)$ とすると
+\begin{equation}\label{eq:cutoff-heat-error}
+    \sup_{a_0\le s\le t}
+          \|(\partial_s+L_{k+1})V(s)\|_{L^1(B_{2R})}\to0 .
+\end{equation}
+このとき $\|V(s)\|_2\le \|T(s)\|_2\le C_b$ は $R$ によらない．
+
+\proofstep{空間の切断を外す}
+固定球に台をもつ滑らかな $|g_i|\le1$ の試験をとり，
+$W(s)=\bP^{k+1}_{t-s}g_i$ と書く．
+$\|W(s)\|_\infty\le1$，$\|W(s)\|_2\le C$，
+$\|\nabla W(s)\|_2\le C(t-s)^{-1/2}$ である．
+$R$ は試験の台の半径の二倍以上で，第\ref{sec:weighted-tensor-heat}節の
+$\eta$ を使う．
+$\int\langle V(s),\eta W(s)\rangle dm_i$ の微分は
+\[
+   \int\langle(\partial_s+L_{k+1})V,\eta W\rangle dm_i
+     +\int\langle V,(\Delta\eta)W+2\nabla_{\nabla\eta}W\rangle dm_i
+\]
+である．第二項は $V$ の微分を使わず
+$C_b(R^{-2}+R^{-1}(t-s)^{-1/2})$ 以下に絶対値を抑えられる．
+\eqref{eq:cutoff-heat-error}を使えば，両端の積分の差の絶対値の
+上極限は $C_{b,t}/R$ 以下である．
+両端で $\eta$ の台において
+$V(s)$ を $\nabla\bP_s^k f_i$ に戻す誤差は
+\eqref{eq:cutoff-tensor-equation}により消える．
+$s=t$ では $\eta$ は不要であり，$s=a$ では
+$B_R$ の外での $W(a)$ の二乗積分が $R\to\infty$ で一様に消える．
+これは \eqref{eq:tensor-avg}と \eqref{eq:frame-upper}による．
+よって試験に関する双対性で所要の差の局所 $L^1$ 収束を得る．
+
+\proofstep{二乗平均と任意の入力}
+補題\ref{lem:unweighted-tensor-heat}より
+$\nabla\bP_s^k f_i$ は局所 $L^{5/2}$ で一様有界である．
+$\bP^{k+1}_{t-a}$ を作用させても同じである．
+実際，少し大きい球で入力を二つに分ける．内側での
+$L^{5/2}$ 縮小性には \eqref{eq:tensor-avg}を使い，外側には
+大域の二乗上界と固定した正の距離での \eqref{eq:frame-upper}を使う．
+これで補間により局所 $L^2$ 収束となる．
+
+最後に任意の有界入力に戻す．固有値 $b$ より大きい部分による寄与は，
+両辺で大域の $L^2$ ノルムが
+$\sup_{\lambda>b}\sqrt\lambda e^{-a_0\lambda}\,\|f_i\|_2$ 以下である．
+$i\to\infty$ の後で $b\to\infty$ とすれば主張を得る．
+時間平均による $U_k$ の式，及び $\sim$ を保つ性質は
+補題\ref{lem:move-frame}の証明と同じである．
+\end{proof}

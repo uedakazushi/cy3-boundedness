@@ -1,0 +1,39 @@
+% !TeX root = ../frame-development.tex
+\section{曲率の 7/5 乗が小さいときの展開}\label{sec:seven-fifths-quotient}
+
+\begin{proof}[定理\ref{thm:seven-fifths}の証明]
+補題\ref{lem:move-frame}に代えて定理\ref{thm:cutoff-commutator}を
+用いる．これにより第\ref{sec:tensor-sequences}節の反復が可能である．
+各積の出力についての \eqref{eq:tensor-energy}は，
+曲率積分の条件によらずそのまま得られる．
+同節の証明で反対称部分に使うのは
+$\int_{B_R}|\Rm|\,dm_i\to0$ だから
+\eqref{eq:seven-fifths}で十分である．
+従って \eqref{eq:trace-frame}，\eqref{eq:tensor-taylor}を含む
+命題\ref{prop:tensor-sequences}が成り立つ．
+
+第\ref{sec:compact-orbits}節では，これらの有界なテンソルの積で
+一つの微分をとり，二乗平均での誤差だけを使って各点での
+$K$ 軌道を同定した．
+第\ref{sec:horizontal-derivation}節の部分積分にも同じ評価が使える．
+従って定理\ref{thm:horizontal-action}の平行移動と熱流，
+第\ref{sec:frame-quotient}節の短時間の熱核による距離の同定が成立する．
+これで元と同じ平行な $K$ 束を使った商と測度が得られる．
+\end{proof}
+
+\begin{corollary}\label{cor:seven-fifths-mark}
+同じ仮定で，第\ref{sec:tensor-inputs}節の入力を用いれば
+定理\ref{thm:recover-frame}の \eqref{eq:recovered}と
+命題\ref{prop:mark-frame}も成り立つ．
+\end{corollary}
+\begin{proof}
+\eqref{eq:recovered}の証明での入力の追加，熱時間の選択と
+粗い Laplacian による差の微分の比較には，
+上の証明で得た結果と \eqref{eq:tensor-energy}だけでよい．
+命題\ref{prop:mark-frame}の証明で用いたスカラーの近似も
+この範囲で得られる．
+\end{proof}
+
+以上は全ての階数のテンソルの微分の交換に関する主張である．
+一定テンソルを実現する際の三乗の消滅 \eqref{eq:local-constant}は
+系\ref{cor:seven-fifths-mark}に含めていない．

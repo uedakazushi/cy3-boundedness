@@ -46,7 +46,7 @@
 \newcommand{\Id}{\mathrm{Id}}
 \title{曲率の積分が小さい Ricci 平坦多様体の\\枠の上での熱流とユークリッド運動群}
 \author{}
-\date{2027年1月1日\quad v1.8}
+\date{2027年1月1日\quad v1.9}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -55,6 +55,9 @@
 ユークリッド運動群の閉部分群による商として表す．
 ホロノミー群を含む固定したコンパクト群があれば，商を与える
 等長変換の線型部分をその群の中にとれる．
+Kähler 三次元では曲率の $7/5$ 乗平均の消滅で同じ商を得る．
+勾配が階数一のとき曲率との内積が消えることを用い，
+勾配を一定の高さで切ってから熱流と微分を交換する．
 近似列での枠の存在も，球の体積の一様な下界も仮定しない．
 全ての階数のテンソルの接続の熱流に対して，平均した微分を
 反復する．これを枠で評価した同時分布の台を使って極限の空間を作り，
@@ -171,6 +174,13 @@ $c=Hc_2(X)$ とすると $d=o(D^{12}c^3)$ を示す．
 \input{sections/interval-contradiction}
 \input{sections/interval-curvature}
 \input{sections/diameter-curvature}
+\input{sections/seven-fifths-setting}
+\input{sections/tensor-complex-projection}
+\input{sections/rank-one-gradient}
+\input{sections/weighted-tensor-heat}
+\input{sections/heat-high-level}
+\input{sections/cutoff-commutator}
+\input{sections/seven-fifths-quotient}
 
 \begin{thebibliography}{99}
 \bibitem{KW}
@@ -192,7 +202,7 @@ K.~Xu, \emph{Picard ranks and Hodge numbers of Calabi--Yau varieties},
 {\texttt{short-classes.tex}}，v4.0．
 \bibitem{Dual} \emph{非崩壊 RCD 空間の双対性と Calabi--Yau 三次元多様体の崩壊極限}，
 \href{https://github.com/uedakazushi/cy3-boundedness/blob/main/papers/limit-duality.tex}
-{\texttt{limit-duality.tex}}，v3.2．
+{\texttt{limit-duality.tex}}，v4.7．
 \bibitem{Mirror} \emph{Ricci 平坦多様体の熱核の交換子と鏡の反射による格子の保存}，
 \href{https://github.com/uedakazushi/cy3-boundedness/blob/main/papers/mirror-lattice.tex}
 {\texttt{mirror-lattice.tex}}，v1.6．

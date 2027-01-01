@@ -1,0 +1,104 @@
+% !TeX root = ../frame-development.tex
+\section{重みを残した勾配評価}\label{sec:weighted-tensor-heat}
+
+$\beta=4/5$ とし，$w=H^\beta$ とおく．
+各固定球上で $H^2$ の積分は補題\ref{lem:heat-stack}により一様有界である．
+以下の局所的な計算には，$B_R$ で一，$B_{2R}$ の外で零，
+零と一の間に値をとる滑らかな切断 $\eta$ で
+$|d\eta|\le C/R$，$|\Delta\eta|\le C/R^2$ を用いる．
+\cite[定理180.1の証明]{Dual} の通り，距離の切断に時刻 $\epsilon R^2$
+の熱流を作用させて値を切ればよい．
+
+\begin{proposition}\label{prop:weighted-tensor-heat}
+\eqref{eq:seven-fifths}の下で
+\eqref{eq:heat-stack}に対し，任意の固定球で
+\begin{align}
+  &\int\big(\sigma H^{14/5}+H^{-6/5}q^2\big)\,dm_i\le C,\label{eq:weighted-tensor-heat}\\
+  &\Delta w\ge c H^{-6/5}q^2-Cw-f_i,\qquad
+        f_i=C|\Rm|\sqrt\sigma H^{4/5},\qquad
+                          \int f_i\,dm_i\to0 .\label{eq:weighted-subsolution}
+\end{align}
+\end{proposition}
+\begin{proof}
+\proofstep{微分不等式}
+$\Delta$ は関数に作用し，スペクトルは非正とする．
+\[
+    \Delta w
+       =\beta H^{\beta-2}
+              \big(|P|^2-\tfrac65|dH|^2-\langle L_{k+1}T,T\rangle\big).
+\]
+$|P-A|\le C$ と $|A|\le H q$ により，
+\[
+          |P|^2-\tfrac65|dH|^2\ge q^2-C(1+|A|)
+                                      \ge\tfrac12 q^2-C'H^2.
+\]
+$\nabla L_k u$ には補題\ref{lem:heat-stack}を用い，
+差には \eqref{eq:rank-one-curvature}を用いれば
+\eqref{eq:weighted-subsolution}の点ごとの部分が従う．
+
+\proofstep{部分積分}
+積分は $m_i$ でとり，$R$ を固定して
+\[
+ X=\int\eta\sigma H^{14/5},\quad
+ Y=\int\eta H^{-6/5}q^2,\quad
+ Z=\int\eta|\Rm|\sqrt\sigma H^{4/5}
+\]
+とおく．切断を微分不等式に掛け，$\Delta$ を切断に移すと
+$Y\le C(1+Z)$ である．
+次に $X$ の中の $H^2$ を $1+|T|^2$ とし，
+$T$ の一つを $\nabla u$ として部分積分する．
+$u$ は固定球で有界で，$|T|\le H$ だから
+\[
+  X\le C+C\int\eta H^\beta
+                  \big(\sigma |P|+H |d\sigma|\big).
+\]
+切断の微分に掛かる $H^{1+\beta}$ は局所一乗積分が有界である．
+\eqref{eq:tensor-symbol-remainder}と \eqref{eq:rank-one-gradient}より
+右辺は
+\[
+       C+C Z+C\int\eta H^\beta\sqrt\sigma\, q
+                                      \le C+C Z+C\sqrt{XY}
+\]
+以下になる．最後に $H^\beta=H^{-3/5}H^{7/5}$ を用いた．
+従って $X+Y\le C(1+Z)$ である．
+一方，
+\begin{equation}\label{eq:weighted-holder}
+       Z\le\left(\int_{B_{2R}}|\Rm|^{7/5}\right)^{5/7}
+           \left(\int\eta\sigma^{7/4}H^{14/5}\right)^{2/7}
+           \le o(1)X^{2/7}
+\end{equation}
+となる．これで $X,Y$ の上界と $Z\to0$ を得る．
+\end{proof}
+
+\begin{lemma}\label{lem:unweighted-tensor-heat}
+任意の固定球で
+\begin{equation}\label{eq:unweighted-tensor-heat}
+       \int\left(H^{-3/2}|P|^2+H^{5/2}\right)dm_i\le C
+\end{equation}
+である．
+\end{lemma}
+\begin{proof}
+$w$ の関数 $\Phi$ を $[1,\infty)$ 上で
+$\Phi(1)=0$，$\Phi'(1)=1$，
+$\Phi''(x)=x^{-11/8}$ と定める．
+$\Phi'$ は正で有界である．
+$\Delta\Phi(w)$ を計算し，
+\eqref{eq:weighted-subsolution}に非負切断を用いると
+\[
+        \int_{B_R}\left(H^{-6/5}q^2+
+                  w^{-11/8}|dw|^2\right)dm_i\le C_R .
+\]
+第二項は $\beta^2 H^{-3/2}|dH|^2$ である．実際，
+$-11\beta/8+2\beta-2=-3/2$ である．
+また $|P|^2\le C(1+q^2+|dH|^2)$ なので第一の上界を得る．
+
+$\int\eta H^{5/2}$ の中で $H^2=1+|T|^2$ として
+同じく $u$ に一回部分積分すると
+\[
+        \int\eta H^{5/2}
+           \le C+C\int\eta H^{1/2}|P|
+           \le C+C\left(\int\eta H^{5/2}\right)^{1/2}
+                       \left(\int\eta H^{-3/2}|P|^2\right)^{1/2}.
+\]
+一段大きい固定球での第一の上界を使えば，第二の上界も従う．
+\end{proof}

@@ -27,6 +27,8 @@ $d=H^3$、$c=Hc_2(X)$、$D$ は $H/d^{1/3}$ の Ricci 平坦計量の直径と�
 
 ## 二次元極限の密度とテンソルの近似
 
+**Kähler 三次元での枠の展開。** [枠の展開稿定理99.1](../papers/sections/seven-fifths-setting.tex) は、基点の単位球で規格化して各固定球の $\int|\mathrm{Rm}|^{7/5}\,dm_i\to0$ を仮定し、実六次元の閉 Ricci 平坦 Kähler 多様体の極限をユークリッド運動群の閉部分群によるユークリッド空間の商として表す。[二種類の対称化](../papers/sections/tensor-complex-projection.tex) と [階数一の部分での消滅](../papers/sections/rank-one-gradient.tex) を使って [重みを残した勾配評価](../papers/sections/weighted-tensor-heat.tex) を得る。[高い切断での二階微分](../papers/sections/heat-high-level.tex) を抑え、[同稿定理104.1](../papers/sections/cutoff-commutator.tex) と [系105.1](../papers/sections/seven-fifths-quotient.tex) で熱流と微分の交換および座標の勾配を回復する。定理96.1の曲率の指数の変更は含まない。
+
 **曲率の $4/3$ 乗と Hessian の $8/3$ 乗。** [極限双対性稿定理179.1](../papers/sections/four-thirds-curvature.tex) は閉 Ricci 平坦 Kähler 三次元多様体で、確率体積測度を使い $|du|+|\Delta u|+|d\Delta u|\le L$、$\int|\nabla^2\Delta u|\le L$ として
 $$ \int|\nabla^2u|^{8/3}\le C_L\left(1+\int|\mathrm{Rm}|^{4/3}\right) $$
 を示す。[型ごとの射影](../papers/sections/kahler-hessian-symbol.tex) と [実の全対称化](../papers/sections/two-hessian-projections.tex) を比較し、[三乗の跡による発散の補正](../papers/sections/corrected-hessian-divergence.tex) を行う。[同稿命題181.1](../papers/sections/four-thirds-derivative.tex) は三階の微分に弱 $L^{4/3}$ 評価を与える。[定理180.1](../papers/sections/four-thirds-balls.tex) は選んだ変形点で本質次元三ならば、離れた少なくとも $c_*/t^2$ 個の半径 $Rt$ の球の各々で $|\mathrm{Rm}|>\exp(a/t)$ の部分に曲率の $4/3$ 乗積分が $\exp(a/t)$ 以上必要になることを示す。$t$ は直径一での第四の長さ。従って本質次元三では $4/3$ 乗平均が発散する。
