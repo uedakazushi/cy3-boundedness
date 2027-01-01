@@ -1,0 +1,147 @@
+% !TeX root = ../limit-duality.tex
+\section{小区間での移動の和}\label{sec:motion-sums}
+
+各小区間で実三座標に $z=Z_u/\rho_i$，角座標に
+命題\ref{prop:time-average}の $\theta'$ を使う．
+第一の角座標には $a=\vartheta/L$ を使い，これは区間内で時間によらない．
+$\mathfrak a=\phi(z)\,dz_1\wedge dz_2\wedge dz_3$ とし，
+第\ref{sec:angle-corrections}節の移動による三形式を
+それぞれ $\beta',\beta^0$ とする．
+異なる小区間の間の接続は次節で行う．
+
+\begin{lemma}\label{lem:motion-integrals}
+各小区間と各時刻について，一様に
+\begin{align}
+  &m_i\{|Z_u|<2\rho_i\}\le C s_i^3,\qquad
+        s_i^{-3}\int \phi(Z_u/\rho_i)\,dm_i=w(o_0)+o(1),
+                                                       \label{eq:motion-mass}\\
+  &\delta_i N_i(a)=Q+o(1),\qquad
+               \rho_i\delta_i N_i(\theta')=o(1),        \label{eq:motion-integer}\\
+  &s_i\int\langle\Omega_i,\beta'\rangle\,dm_i
+             =-t_i\eta'_{b'}(b)+o(t_i),\qquad
+   t_i\int\langle\Omega_i,\beta^0\rangle\,dm_i=o(t_i).
+                                                       \label{eq:motion-period}
+\end{align}
+ここで $w(o_0)$ は極限の辺の該当する時刻での値，
+$b'$ はその点での向きつき指標，$b$ は
+\eqref{eq:velocity}で用いた実三座標のベクトルを，同じ水平枠で読んだものである．
+\end{lemma}
+
+\begin{proof}
+\proofstep{一周にわたる積分}
+円周を $O(1/\rho_i)$ 個の長さ $\rho_i$ 以下の区間に分ける．
+命題\ref{prop:cylinder-frames}の最後の主張と
+\eqref{eq:uniform-mass}により，各部分の質量は
+$O(t_i^3\rho_i^4)$ 以下だから \eqref{eq:motion-mass}の第一の上界を得る．
+従って枠，$P_u$ と角座標の微分の各球での平均二乗誤差を足した値も
+$o(s_i^3)$ である．微分については $P_u$ に $t_i$，
+$\theta'$ に $s_i$ を掛け，直径一の計量を用いる．
+これらの誤差については固定倍の大きい球で評価した積分を用いればよい．
+$P_u$ に \eqref{eq:motion-degree}を使い，
+底の四形式に $\phi(z'/\rho_i)\,dz'_1\wedge dz'_2\wedge dz'_3\wedge d\vartheta$
+をとると
+\[
+           (V_i/t_i^4)
+                  \left(\int\phi(Z_u/\rho_i)\,dm_i+o(s_i^3)\right)
+                           =K_i\rho_i^3 L .
+\]
+これは微分の極限が $\mathcal H\oplus\R\nu$ の正の正規直交枠だからである．
+\eqref{eq:motion-K}と $QL=w(o_0)$ を使えば第二の式を得る．
+$P_u$ とその逆像は前節までと同じ大きい球の中で使う．
+
+\proofstep{整数}
+第一の角座標での四形式は底の全積分一の四形式を引き戻したものである．
+従って $\delta_i N_i(a)=(t_i/V_i)K_i$ である．
+$\theta'$ を使うと
+\[
+       \rho_i\delta_i N_i(\theta')
+          = s_i\int
+              \langle z^*\mathfrak a\wedge d_x\theta',
+                                  \kappa_i^2/2\rangle\,dm_i .
+\]
+三つの $z$ の微分と一つの角座標の微分は
+$s_i$ 倍して順に水平枠の余標構と $\lambda'$ に近づく．
+$\lambda'\in\mathcal W$ だから
+$\langle\tau_o\wedge(\lambda')^\flat,\kappa^2/2\rangle=0$ である．
+\eqref{eq:motion-mass}と合わせて \eqref{eq:motion-integer}を得る．
+
+\proofstep{時間方向の縮約}
+時間方向の微分のうち $z$ のものは
+$(-b+o(1))/\rho_i$，$\theta'$ のものは $o(1)/\rho_i$ である．
+従って $\beta'$ の積分で残る主項は
+\[
+ -\frac{1}{\rho_i s_i^3}\int_0^1\!\int
+       \phi(Z_u/\rho_i)
+           \langle\Omega,(\iota_b\tau_o)\wedge(\lambda')^\flat\rangle
+                            \,dm_i\,du .
+\]
+誤差は $o(1/\rho_i)$ であり，$s_i/\rho_i=t_i$ だから
+\eqref{eq:motion-mass}により \eqref{eq:motion-period}の第一式を得る．
+$\beta^0$ の場合，$a$ の空間微分を $t_i$ 倍したものが
+$-\nu/L$ に近づく．$\Omega$ は複素二平面
+$\mathcal H\oplus\R\nu$ の上で零なので主項が零となる．
+このとき係数は $1/(\rho_i s_i^2 t_i)$ で，
+$s_i^3$ を掛けると一だから第二式が成り立つ．
+\end{proof}
+
+\begin{proposition}\label{prop:motion-sums}
+第\ref{sec:random-motion}--\ref{sec:time-average}節の選択と同時に，
+固定した有限個の釣り合いについて
+\begin{align}
+    &\sum_j\mathcal N_i(\beta'_j)=O(1/s_i),\qquad
+             \sum_j\mathcal N_i(\beta^0_j)=O(1/t_i),       \label{eq:motion-norm}\\
+    &s_i\sum_j\int\langle\Omega_i,\beta'_j\rangle\,dm_i\to-I'
+                                                            \label{eq:motion-sums}
+\end{align}
+となるようにできる．さらに小区間の両端での
+$\{|Z_u|\le2\rho_i\}$ 上での $H_i'$ の積分を $s_i^3$ で割った値の
+総和を $O(1/t_i)$ にできる．
+\end{proposition}
+
+\begin{proof}
+\proofstep{調和三形式の平均}
+$B_{i,j}$ を直径一で中心 $o_{i,j}$，半径 $R t_i$ の球とする．
+$r$ を固定した正整数として
+\[
+          \int_0^1\mathop{\mathrm{Av}}_{B_{r t_i}(\gamma_i(u))}
+                                  H_i'\,du
+\]
+は \cite[(20.11)]{XLi} の変数であり，標本ごとに有界である．
+補題\ref{lem:motion-control}の最後の議論と同じく
+\begin{equation}\label{eq:motion-harmonic}
+          \sum_j t_i^{-3}\int_{B_{i,j}}H_i'\,dm_i=O(1/t_i).
+\end{equation}
+補題\ref{lem:motion-interpolation}での固定時刻の確率の上界より，
+小区間ごとに
+\[
+       s_i^{-3}\int_{B_{i,j}\cap\{|Z_u|\le2\rho_i\}} H_i'\,dm_i
+\]
+の期待値は $C t_i^{-3}\int_{B_{i,j}}H_i'\,dm_i$ 以下である．
+この評価は両端でも成り立つ．従って，両端と $0\le u\le1$ の積分の
+総和が $O(1/t_i)$ 以下となる事象を確率 $3/4$ 以上で確保できる．
+前の各節の確率が一に近づく事象と共通部分をとる．
+この選択の後，各移動の角座標を選べばよい．
+
+微分の上界によると，$\beta'_j$ の時間積分の中の三形式は
+$C/(\rho_i s_i^3)$，$\beta_j^0$ については $C/s_i^3$ 以下であり，
+ともに $\{|Z_u|\le\rho_i\}$ で支えられる．
+従って \eqref{eq:motion-norm}となる．
+
+\proofstep{折れ線の和}
+\eqref{eq:motion-period}を加える．$t_i b$ の中で，
+熱試験の差から来る部分は始点の極限 Gram 行列で正規化した
+近似辺上の熱試験の増分である．
+各閉区間で，その増分に掛ける係数は指標と枠の連続性から
+パラメータの連続関数である．
+近似辺上の熱試験は一様 Lipschitz で極限の辺上の熱試験に一様収束する．
+従って増分との和は，係数を区分線型に一様近似し部分積分すれば，
+極限の辺上でのその微分との積分に収束する．
+これが $\eta'$ の線積分である．
+
+$t_i(p_1-p_0)$ による和には，両端での指定と共通の直交変換を使う．
+内部の各分点の係数は，二方向から見た連続な係数の差なので，
+符号と基底を合わせた後で一様に $o(1)$ である．
+分点は $O(1/t_i)$ 個で $|p_0|,|p_1|\le1$ だから総和は $o(1)$，
+有限個の区間の端の寄与は $O(t_i)$ である．
+これで \eqref{eq:motion-sums}を得る．
+\end{proof}

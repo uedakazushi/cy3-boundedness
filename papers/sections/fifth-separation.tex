@@ -1,0 +1,82 @@
+% !TeX root = ../limit-duality.tex
+\section{第四と第五の長さの離れ方}\label{sec:fifth-separation}
+
+\begin{theorem}\label{thm:fifth-separation}
+系\ref{cor:remaining-dimensions}の変形点で本質次元三の極限を考え，
+定理\ref{thm:fifth-periods}と同じ外部入力を用いる．
+$t_i=\ell_{i,4}$，$s_i=\ell_{i,5}$，$v_i=\ell_{i,6}$ とする．
+$\epsilon$ は第\ref{sec:fast-density-set}節の定数とする．
+もし
+\begin{equation}\label{eq:small-fast-set}
+             \dim_{\mathrm H} F_\epsilon < 3/2+3\epsilon/2
+\end{equation}
+ならば $r=1$，$A=\R\nu$ であり，さらに
+\begin{align}
+     &\liminf_i t_i\log(t_i/s_i)>0,\label{eq:fifth-log}\\
+     &t_i\ge \frac{c_1}{\log D_i},\qquad
+                d_i\ge \frac{c_2 D_i^{12}}{(\log D_i)^3}
+                              \quad(i\gg1)                 \label{eq:fifth-degree}
+\end{align}
+となる．$c_1,c_2>0$ は列に依存してよい．
+特に系\ref{cor:slow-volume}の小球の条件でこれらは成り立つ．
+
+また \eqref{eq:small-fast-set}を仮定せず，
+\eqref{eq:first-normal}と $t_i\log(t_i/s_i)\to0$ を仮定するならば
+\[
+                 v_i=o(s_i),\qquad
+           \dim_{\mathrm H}F_\epsilon\ge5/3+7\epsilon/3
+\]
+が必要である．
+\end{theorem}
+\begin{proof}
+\eqref{eq:small-fast-set}から定理\ref{thm:fast-density-set}により
+\eqref{eq:first-normal}を得る．
+以下，最初の方向がこのように決まった後で
+\eqref{eq:motion-log}が成立する部分列を考える．
+さらに部分列をとって $v_i\asymp s_i$ または $v_i=o(s_i)$ とする．
+
+定理\ref{thm:fifth-periods}で二つの実一次独立な辺積分が
+得られれば矛盾する．実際，その正の確率の標本の中で
+定理\ref{thm:angular-motions}を適用できるものを選ぶ．
+有限標本での整数割当ては可算個である．
+二つの釣り合いを同じ部分列で実現でき，
+系\ref{cor:fifth-obstruction}に反する．
+従って $v_i\asymp s_i$ は起こらず，
+$v_i=o(s_i)$ の場合にも定理\ref{thm:fifth-periods}の直後の評価により
+$\dim_{\mathrm H}F_\epsilon\ge 5/3+7\epsilon/3$ が必要である．
+これで最後の主張を得るとともに，\eqref{eq:small-fast-set}の場合には
+そのような部分列全てを排除した．よって \eqref{eq:fifth-log}が成り立つ．
+
+ある $c>0$ について $s_i\le t_i\exp(-c/t_i)$ である．
+$V_i\asymp t_i s_i v_i$ と $v_i\le s_i$ により
+\[
+          D_i^6\ge c'\,(t_i s_i^2)^{-1}
+                    \ge c'\, t_i^{-3}\exp(2c/t_i).
+\]
+従って $t_i\log D_i$ に正の下界があり，
+命題\ref{prop:integral-angle}と合わせて \eqref{eq:fifth-degree}を得る．
+\end{proof}
+
+\begin{corollary}\label{cor:fifth-diameter}
+同定理の変形点で $d_i\to\infty$ とする．
+全ての本質次元三の集積極限で \eqref{eq:small-fast-set}が成り立つとする．
+\[
+                 \frac{D_i}{d_i^{1/12}(\log d_i)^{1/4}}\to\infty
+\]
+ならば，直径一での集積極限の本質次元は一または二である．
+\end{corollary}
+\begin{proof}
+系\ref{cor:remaining-dimensions}から本質次元は三以下である．
+三である部分列があれば \eqref{eq:fifth-degree}からまず
+$\log D_i=O(\log d_i)$ が従い，もう一度代入すると
+$D_i=O(d_i^{1/12}(\log d_i)^{1/4})$ となる．
+\end{proof}
+
+本質次元二における \cite[命題34.2]{Short} は
+二つの大きい円周と一つの小さいトーラスを用いた．
+本節では一つの円周と動く一方向を用いる．
+第五の長さでの指標をその円周に沿って貼り合わせる際と，
+移動の最後の整数のずれを補正する際の両方で
+Kähler 類の積分を使った．
+結論は次数の下界であり，Betti 数から原始次数の上界を
+得る問題は残る．

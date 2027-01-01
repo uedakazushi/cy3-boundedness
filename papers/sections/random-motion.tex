@@ -1,0 +1,98 @@
+% !TeX root = ../limit-duality.tex
+\section{三つの座標の中で動く点}\label{sec:random-motion}
+
+ここから系\ref{cor:fifth-obstruction}の条件を調べる．
+二つの尺度 $t_i,s_i$ の間の半径を全て使うための評価を準備する．
+\cite[補題83.3]{Short} の二方向の積分では，
+極大値をとる中心で球の質量の上界を使った．
+以下では球の質量が小さくなり過ぎる最初の尺度も扱うため，
+下界のある球上の平均を用いる．
+
+\begin{lemma}\label{lem:random-motion}
+$M$ を閉 Riemann 多様体，$\mu$ を体積測度の正の定数倍，
+$U$ を開集合とする．確率変数 $\omega$ による非負の連続関数
+$D_\omega$ を $U$ 上で考え，ある固定した $C$ で
+\begin{equation}\label{eq:motion-hit}
+      \Lip D_\omega\le C,\qquad
+      \Pr\{D_\omega(x)<b\}\le C b^2\qquad(x\in U,\ b>0)
+\end{equation}
+とする．$c_0,C_0>0$ として $r=2^{-j}$，$0\le j\le J$ で
+\[
+   G_r(\omega)=\{x\in U:D_\omega(x)< C_0 r,\
+                                      \mu(B_r(x))>c_0 r^4\}
+\]
+とおく．$f\in L^2(M,\mu)$ に対し
+\[
+ \begin{split}
+        T_r f(\omega)&=\sup_{x\in G_r(\omega)}
+                        r\mathop{\mathrm{Av}}_{B_r(x)}|f|,\\
+        U_r f(\omega)&=\sup_{x\in G_r(\omega)}
+                        r^2\mathop{\mathrm{Av}}_{B_r(x)}|f|^2
+ \end{split}
+\]
+とする．空集合上では零とする．このとき
+\begin{equation}\label{eq:motion-energy}
+        \mathbf E\left(\sum_r T_r f\right)^2+
+             \mathbf E\sum_r U_r f
+                   \le C'(1+J)\int_M |f|^2\,d\mu .
+\end{equation}
+$C'$ は $C,c_0,C_0$ だけに依存する．
+\end{lemma}
+
+\begin{proof}
+各半径で $G_r$ が空でなければ可測に $x_r=x_r(\omega)\in G_r$ を選ぶ．
+球平均は中心に関して連続だから，可算稠密集合から
+各上限の半分以上となるように選べる．
+二つの上限には別の選択を使ってよい．
+空集合では以下の核を零とする．
+\[
+       K_r(\omega,z)=
+             \frac{r\,{\boldsymbol 1}_{B_r(x_r(\omega))}(z)}
+                           {\mu(B_r(x_r(\omega)))} .
+\]
+固定した $z$ に対して，選んだ中心が $B_r(z)$ に入る確率は
+$C' r^2$ 以下である．実際 $B_r(z)\cap U$ に一点を固定して
+\eqref{eq:motion-hit}を使えばよい．従って
+$\mathbf E(r K_r(\omega,z))\le C'$ で，
+$U_r$ の主張が従う．
+
+$u\le r$ に対し，
+\[
+   \int_M K_r(\omega,z)K_u(\omega',z)\,d\mu(z)
+        \le C'\frac{u}{r^3}
+            {\boldsymbol 1}_{d(x_r(\omega),x_u(\omega'))<2r}.
+\]
+大きい方の球の質量の下界と小さい方の核の積分 $u$ を使った．
+$\omega,\omega'$ のどちらで積分しても，
+指示関数の積分は $C' r^2$ 以下である．
+これはもう一方の中心における \eqref{eq:motion-hit}による．
+従って $K_r$ を $L^2(\mu)$ から確率空間の $L^2$ への作用素とみれば，
+Schur の評価から $\|K_rK_u^*\|\le C'u/r$ である．よって
+\[
+       \left\|\sum_r K_r\right\|^2
+              \le C'\sum_{r,u}\min(r/u,u/r)\le C''(1+J) .
+\]
+これで $T_r$ についても \eqref{eq:motion-energy}を得る．
+\end{proof}
+
+\begin{lemma}\label{lem:motion-interpolation}
+$F_0,F_1:U\to\R^3$ は Lipschitz 定数と
+$\sup_U|F_1-F_0|$ が有界とする．$p_0,p_1$ を独立な
+$\R^3$ 値確率変数で，共通の有界な球に値をとり，密度が有界なものとする．
+定数 $0<\delta<1/4$ に対し
+\begin{equation}\label{eq:motion-interpolation}
+   Z_u=(1-u)(F_0-p_0)+u(F_1-p_1),\qquad
+        D(x)=\min_{-\delta\le u\le1+\delta}|Z_u(x)|
+\end{equation}
+とする．このとき \eqref{eq:motion-hit}が成り立つ．
+また固定した $u$ では $\Pr\{|Z_u(x)|<b\}\le C b^3$ である．
+\end{lemma}
+\begin{proof}
+$1-u,u$ の少なくとも一方の絶対値が $1/2$ 以上である．
+もう一方の点を条件として固定すれば，半径 $b$ の球に入る確率が
+$C b^3$ 以下である．$Z_u$ の $u$ に関する Lipschitz 定数は有界だから
+$0<b<1$ で間隔 $b$ の有限網を用い，高々 $C/b$ 個の時刻の評価を足す．
+\end{proof}
+
+これらの補題は隣り合う移動の間の独立性を要求しない．
+特に各頂点を一度選ぶだけで，その頂点を共有する複数の移動に使える．

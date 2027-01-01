@@ -1,0 +1,150 @@
+% !TeX root = ../limit-duality.tex
+\section{時間を加えた底での角座標の貼り合わせ}\label{sec:time-average}
+
+命題\ref{prop:cylinder-frames}の確率が一に近づく選択を使う．
+各小区間の始点で第五の長さの指標 $\lambda'$ を一つ指定する．
+固定した有限個の釣り合いで，辺に沿って運んだ指標を使う．
+その長さは一様有界である．
+式 \eqref{eq:motion-interpolation}の $u$ は，
+各小区間の両端に $0,1$ を対応させた移動のパラメータである．
+距離をさらに $\rho_i$ で割った単位を用い，
+時間方向も $\rho_i$ で割る．
+\[
+   \Pi(u,x)=(u,Z_u(x),\vartheta(x)),\qquad
+   B=(-\delta,1+\delta)\times B_{\R^3}(0,3)\times(\R/L\Z)
+\]
+とする．$\Pi$ は前節の領域で $B$ 上の固有全射である．
+大きい方の円周の長さはこの単位で $L/\rho_i$ に発散する．
+
+\begin{proposition}\label{prop:time-average}
+$\{0\le u\le1,\ |Z_u(x)|\le2\rho_i\}$ の近傍に滑らかな
+円周値関数 $\theta'(u,x)$ をとり，
+\begin{equation}\label{eq:time-average}
+     |s_i d_x\theta'|\le C,\qquad
+                \rho_i|\partial_u\theta'|=o(1)
+\end{equation}
+とできる．最初のノルムは直径一の計量である．
+さらに，各固定した $u$ で $\{|Z_u|\le 2\rho_i\}$ の部分において，
+半径が $s_i$ の固定倍の各球上で，
+$s_i d_x\theta'$ は直径一の正規化した枠で
+$(\lambda')^\flat$ に平均二乗で近づく．
+ここで球の一部についての積分も球全体の質量で割る．
+これらは時刻と小区間について一様に成り立つ．
+\end{proposition}
+
+\begin{proof}
+\proofstep{時間を含む局所モデル}
+\cite[定理30.1]{Short} の平均を，時間を加えた七次元から
+五次元への写像で行う．以下，底での半径は $\rho_i$ で割った単位である．
+$0\le u\le1$，$|z|\le 3\rho_i$ の各点 $(u,z,\vartheta_0)$ の付近で，
+命題\ref{prop:cylinder-frames}により，固定した大きさの球の全逆像は
+一つの固定した大きい球に入る．実際，時刻が $O(\rho_i)$ だけずれても
+$Z_u$ のずれは $O(\rho_i)$ である．
+中心を選び直して部分列でみると，空間方向のモデルは
+\eqref{eq:second-angular-product}である．
+時間の増分を $\tau$，実四座標の増分を $(y,\ell)$ とすると，
+$\Pi$ は極限で
+\[
+            (\tau,y,\ell,\theta_T)\longmapsto
+                          (\tau,y-b_\infty\tau,\ell)
+\]
+となる．$\theta_T$ は小さいトーラスの点で，$b_\infty$ は
+\eqref{eq:velocity}の $b$ の極限である．
+これは行列式一の線型変換を射影に合成したものである．
+
+\proofstep{平均作用素}
+閉二形式 $\kappa_i'=s_i^{-2}\kappa_i$ を時間方向に一定に延長する．
+底のコンパクト台の五形式 $\tau'$ に対し，
+\[
+            \int \Pi^*\tau'\wedge\kappa_i'=K_i'\int\tau',
+                 \qquad K_i'=s_i^{-2}K_i
+\]
+である．これは時刻を固定した \eqref{eq:motion-degree}による．
+したがって $\Pi$ によるカレントの押し出しと底での平滑化を使い，
+\begin{equation}\label{eq:extended-T}
+           \mathcal T\beta=(K_i')^{-1}\psi*\Pi_*(\beta\wedge\kappa_i')
+\end{equation}
+とする．$\psi$ は半径 $1/4$ の球に台をもつ積分一の非負の滑らかな関数である．
+局所的にも定義し，底での定義域にこの半径分の余裕を設ける．
+$\mathcal T1=1$，$d\mathcal T=\mathcal T d$ が正確に成り立つ．
+これは固有性と Stokes の公式による．
+また $\mathcal T$ の値は関数，一形式のいずれについても，
+固定した大きさの球上での絶対値の平均の定数倍で抑えられる．
+実際，$\Pi$ の微分は有界であり，今の計量の空間方向の単位球の体積は
+\[
+          \asymp s_i^{-6}V_i\,(s_i^4/t_i)
+                       =V_i/(s_i^2t_i)\asymp K_i'
+\]
+である．最後は \eqref{eq:motion-K}による．
+時間方向の単位区間はこの単位で長さ一である．
+
+\proofstep{局所座標と定数}
+底の $(-\delta/2,1+\delta/2)\times B_{\R^3}(0,5\rho_i/2)
+\times(\R/L\Z)$ を，半径 $1/2$ の球で，半径を固定倍しても
+重なりが有界なように覆う．同じ中心の半径一の球を $D_a$ とする．
+$\Pi^{-1}D_a$ の少し大きい近傍で，時間によらない角座標 $\theta_a(x)$ を，
+$\lambda'$ を近似するように選ぶ．
+具体的には，必要となる固定倍の拡大球まで含む空間方向の球で，
+\cite[補題20.4の証明]{XLi} と同じく
+平坦なトーラス上でこの指標を微分とする角座標を
+余弦と正弦を使って持ち上げる．
+命題\ref{prop:cylinder-frames}で全ての中心で同じ標識つきの商を得たので，
+微分は一様有界で，空間方向の成分は $\lambda'$ に平均二乗で近づく．
+
+$D_a,D_b$ が重なるとき，$\theta_a-\theta_b$ は全逆像上で
+一つの定数から一様に $o(1)$ 以内である．
+実際，二つの逆像を含む大きい一つの球で微分の二乗平均が小さく，
+Poincaré 不等式，Lipschitz 定数と倍加性を使える．
+定義域には $\psi$ の台と同じだけの余裕もとる．
+この差の実持ち上げ $g_{ab}=-g_{ba}$ を選ぶ．
+三重の重なりでは $g_{ab}+g_{bc}+g_{ca}$ が一定の整数である．
+定数からの差が一様に小さいため，逆像の連結性は要らない．
+
+$D_a$ 上で $dh_a=\mathcal T d\theta_a$ とする．$\mathcal T$ の性質から
+\[
+              c_{ab}=\mathcal T g_{ab}-h_a+h_b\bmod\Z
+\]
+は定数であり，三重の重なりで和は零である．
+さらに
+\[
+                g_{ab}-(\mathcal T g_{ab})\circ\Pi=o(1),
+                           \qquad |dh_a|=o(1)
+\]
+が一様に成り立つ．後者は平均の各成分で，分子の三形式
+$d\theta_a\wedge\kappa_i'$ を極限の枠で計算すれば分かる．
+実際，$\lambda'$ は $\mathcal W$ に入り，
+$\kappa$ は $\mathcal W$ とその直交補の混合項をもたない．
+従って $(\lambda')^\flat\wedge\kappa$ は，
+$\mathcal W$ の二方向と，時間を含む任意の一方向の上で零である．
+時間と実三方向を混ぜる上記の線型変換はこの零性に影響しない．
+この計算は $\mathcal W$ のうち極限のトーラスに現れる方向が
+一本のときも，六次元の枠での計算なので有効である．
+各因子の平均二乗収束と上界から平滑化した値の一様収束を得る．
+
+\proofstep{底の周期と時間微分}
+上で覆った底は円周と可縮な空間の積である．
+$D_a$ をこの底に制限したとき，交わりは平坦座標で凸である．
+$c_{ab}$ は円周上の一つの周期をもち，その値を
+$[-1/2,1/2]$ に持ち上げる．
+このため $k_a$ を円周値で
+\[
+      k_a-k_b=c_{ab},\qquad
+      dk_a=\zeta,\qquad
+           |\zeta|\le\rho_i/(2L)
+\]
+となるようにとれる．$\zeta$ は円周方向の平行一形式である．
+実際，周期を合わせればその局所原始関数の差と $c_{ab}$ との差は
+全ての閉路で零になり，局所の定数を選べる．
+
+各 $\Pi^{-1}D_a$ で $\theta_a-(h_a+k_a)\circ\Pi$ を使い，
+底の一の分割で近い実持ち上げを平均する．重なりでの差は
+$g_{ab}-(\mathcal T g_{ab})\circ\Pi$ だから，
+整数の選び方に依存しない円周値の平均ができる．
+分割は微分が有界で重なりも有界だから，その微分からの項は一様に $o(1)$ である．
+$dh_a,dk_a$ からの項も同様である．
+$\theta_a$ 自体は時間によらず，このことから時間微分については
+平均をとらず \eqref{eq:time-average}を得る．
+空間微分は各時刻での球上で主張の平均二乗収束を満たす．実際，
+このときの各 $\theta_a$ の評価は空間方向だけの大きい球上のもので，
+時間についての積分評価を特定の一時刻に制限する必要はない．
+\end{proof}

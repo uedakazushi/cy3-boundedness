@@ -1474,4 +1474,25 @@ def second_torus51():
             assert not any(balance)
 second_torus51()
 
+# Limit duality, Sections 59–65. Dyadic Schur sum, bump normalizations,
+# and the diameter powers after comparison of two integral periods.
+def moving_angles52():
+    for J in range(80):
+        schur = J+1+sum(2*(J+1-k)*R(1,2**k) for k in range(1,J+1))
+        assert schur==3*(J+1)-4+R(2,2**J)
+        assert schur<=3*(J+1)
+    t,s,v,D,n,L,Q = symbols("t52 s52 v52 D52 n52 L52 Q52", positive=True)
+    rho = s/t
+    assert simplify(t**3*rho**4*L/rho*Q-s**3*L*Q)==0
+    assert simplify(t*s*v/s**2-t*v/s)==0
+    assert simplify((6*D**4*t*n/Q)**3-216*D**12*t**3*n**3/Q**3)==0
+    assert R(3,12)==R(1,4)
+    for j in range(1,51):
+        for a,b in [(2,7),(91,1),(-4,8)]:
+            labels = [(k*k+11*k)%13+(-1)**k*b for k in range(j+1)]
+            degrees = [a+k*19 for k in labels]
+            winding = [(degrees[k]-degrees[k+1])//19 for k in range(j)]
+            assert sum(winding)==labels[0]-labels[-1]
+moving_angles52()
+
 print("Auxiliary equalities and finite checks passed.")

@@ -1,0 +1,189 @@
+% !TeX root = ../limit-duality.tex
+\section{動く三座標と小球の質量}\label{sec:uniform-motion}
+
+第\ref{sec:second-angular-data}節の仮定の下で，辺上で中心を選ぶ．
+本節と次節では，第一の尺度 $t_i$ の単位で，
+さらに小さい尺度での測度と枠を調べる．
+\[
+             \rho_i=s_i/t_i,\qquad
+             d_i'=d_{X_i}/t_i,\qquad \mu_i=t_i^{-3}m_i .
+\]
+$d_{X_i}$ は直径一の距離とし，$d_i$ はこれまで通り原始偏極の次数とする．
+$\mu_i$ は確率測度ではない．
+
+\subsection{第一の尺度での中心と関数}
+
+命題\ref{prop:second-angular-data}の有限標本をとる．
+各辺を，三つの熱流の勾配を含む六つの場の枠を固定できる
+有限個の閉区間に分ける．
+\cite[補題20.4]{XLi} の通り，枠に正の閾値を設けており，
+区間の両端では，その前後の区間の枠との比較もできる．
+各辺のパラメータ区間を $[0,1]$ とし，各閉区間を
+長さ $t_i$ 以上 $2t_i$ 以下の小区間に等分する．
+長さ零の区間は除き，十分大きい $i$ だけを考える．
+小区間の左端を近似列の最短線に移した中心を $o_{i,j}$ とする．
+$j$ は全ての辺の小区間にわたる．各中心では区間の枠を，
+その左端での極限 Gram 行列により正規化する．
+$d_i'$ の単位で長さを保つようにしたものを $E_{i,j}$ と書く．
+以下，全ての固定半径と固定した枠についての主張は，
+標本に依存する定数を許す．
+
+\begin{lemma}\label{lem:motion-control}
+部分列と結合を選べば，ほとんど確実に次のことができる．
+直径一の単位で，固定した枠ごとに非負関数 $\Psi_i$ で
+$\|\Psi_i\|_{L^2(m_i)}\le C$ となるものをとる．これは
+枠の共変微分の長さの和，Gram 行列と平行形式の評価の微分の長さ，
+及び次の各関数の微分の長さを，各々定数倍まで抑える．
+\begin{enumerate}
+\item $s_i$ における \cite[(18.3)，補題18.2]{XLi} の
+熱核の微分の多項式の係数に，枠の Gram 行列式の切断を掛けたもの．
+\item 任意の $0<b\le1$ に対し
+\begin{equation}\label{eq:motion-diagonal}
+       Z_{i,b}(x)=-\log\big(U_i(b)p^i_{b^2}(x,x)\big),\quad
+       U_i(b)=b^3\min(1,b/t_i)\min(1,b/s_i)\min(1,b/v_i)
+\end{equation}
+の値を固定した範囲に切り，Gram 行列式の切断を掛けたもの．
+定数倍は $b$ に依存しない．
+\end{enumerate}
+切断は可算個設けてよく，任意の固定した $R>0$ に対し
+\begin{align}
+   &\sup_j\mathop{\mathrm{Av}}_{B_R(o_{i,j})}|g_i-g_i(o_{i,j})|
+                         \longrightarrow0,\label{eq:motion-osc}\\
+   &\sum_j\int_{B_R(o_{i,j})}(t_i\Psi_i)^2\,d\mu_i
+                         \le C_R t_i \label{eq:motion-sum}
+\end{align}
+とできる．球は $d_i'$ でとり，$g_i$ は上記の各スカラー関数である．
+\eqref{eq:motion-osc}は第二の関数では $b$ についても一様である．
+\end{lemma}
+
+\begin{proof}
+\proofstep{共通の上界}
+正規化の前の場を用いる．\cite[第20.2節]{XLi} で
+これらの長さ，発散と発散の勾配は一様有界であり，
+共変微分は二乗積分で一様有界である．
+第一の関数には同氏の第18.2節の Sobolev 上界を使う．
+第二について (20.6) により各場による方向微分が
+\[
+                C\big(1+\mathcal M|\nabla E_i|\big)
+\]
+で抑えられる．ここで $\mathcal M$ は中心付きの極大作用素，
+$E_i$ は直径一での枠である．対角の微分で $U_i(b)$ は定数であり，
+右辺は熱時間 $b^2$ を選ぶ前に決まる．
+行列式の閾値を用いて勾配に戻し，固定した値での切断を入れてから
+行列式の切断を微分する項を加える．極大作用素の $L^2$ 有界性から
+求める共通の上界を得る．値での切断は例えば $[-A,A]$ 上で恒等，
+絶対値が $A+1$ 以上で一定，非減少で，$[-A+1,A-1]$ の逆像が
+同じ区間となる滑らかなものを使う．
+可算個の上界は各々一様な二乗積分の上界で割り，正の可和な係数で足す．
+正規化は定数行列で行うので，Gram 行列の閾値の下で有界な係数の
+一次結合にも主張が及ぶ．
+
+\proofstep{辺に沿う上界}
+\cite[(20.10)]{XLi} を $F=\Psi_i^2$ に使う．
+同氏の結合に対応する確率変数を加えておくと，
+辺の各時刻の中心で全ての $0<b\le1$ に対し
+$b\mathop{\mathrm{Av}}_{B_b}\Psi_i^2\le C$ となる．
+ここでは球を直径一でとった．
+$\Psi_i$ を微分の上界に用い，Poincaré 不等式と
+中心での二進半径の平均の差の和によって
+\eqref{eq:motion-osc}の左辺は $O_R(\sqrt{t_i})$ となる．
+各 $i$ の関数は滑らかなので平均の極限は中心の値であり，
+同じ上界を使う第二の関数で $b$ は任意に選べる．
+
+さらに，任意の固定した正整数 $R$ について，
+各近似辺 $\gamma_i$ 上の変数
+\[
+     \int_0^1\mathop{\mathrm{Av}}_{B_{R t_i}(\gamma_i(s))}
+                                     \Psi_i^2\,ds
+\]
+を結合に含める．これは有界圧縮と倍加性により期待値が有界である．
+従って標本ごとに部分列で有界としてよい．
+小区間の各点から左端までは直径一で高々 $2t_i$ だから，
+左端での半径 $R t_i$ の平均はその区間の各時刻での
+半径 $(R+2)t_i$ の平均の定数倍以下である．
+$\mu_i(B_R(o_{i,j}))\le C_R$ と小区間の長さの下界により，
+平均を足して $t_i^2$ を掛けたものは $C_R t_i$ 以下である．
+これで \eqref{eq:motion-sum}を得る．
+分割の時刻を標本の極限から選んでも，辺全体での上界を使ったため
+条件付きの圧縮評価は不要である．
+\end{proof}
+
+\subsection{動く点の逆像の全体}
+
+各 $i,j$ で固定した大きい $R$ に対し $B_R(o_{i,j})$ 上の
+非負関数 $D_{i,j}$ を別の確率空間で選ぶ．
+$d_i'$ での \eqref{eq:motion-hit}を一様に満たせばよく，
+$j$ に関する独立性は要らない．
+\begin{equation}\label{eq:motion-log}
+                          t_i(1+\log(t_i/s_i))\to0
+\end{equation}
+とする．以下の主張では必要な固定半径に対する余裕をとって
+$B_{R+20}(o_{i,j})$ の上で枠と関数を用いる．
+
+\begin{proposition}\label{prop:uniform-motion}
+上の仮定で，確率が一に近づく選択において，
+$r\in[\rho_i,1]$，$x\in B_R(o_{i,j})$，
+$D_{i,j}(x)\le C_0r$ とすると，一様に
+\begin{align}
+     &\mu_i(B_r(x))\asymp r^4,\label{eq:uniform-mass}\\
+     &\mathop{\mathrm{Av}}_{B_r(x)}
+                    |g_i-g_i(o_{i,j})|=o(1),\label{eq:uniform-value}\\
+     &\sum_{b}\left(
+          b\mathop{\mathrm{Av}}_{B_b(x)}t_i\Psi_i+
+          b^2\mathop{\mathrm{Av}}_{B_b(x)}(t_i\Psi_i)^2\right)=o(1)
+                                      \label{eq:uniform-energy}
+\end{align}
+となる．和は $r\le b\le1$ の二進半径を動かす．
+$C_0$ は任意の固定定数である．
+各固定した小さい $c>0$ について $c\rho_i\le r\le1$ でもよく，
+上界の定数は $c$ に依存してよい．
+\end{proposition}
+
+\begin{proof}
+\proofstep{質量の下界を満たす半径}
+補題\ref{lem:random-motion}を $f=t_i\Psi_i$ の
+$B_{R+20}(o_{i,j})$ への制限に適用し，$j$ について和をとる．
+$2^{-J}\asymp\rho_i$ とすると \eqref{eq:motion-sum}により
+\eqref{eq:motion-energy}の左辺の総和は
+期待値で $O(t_i(1+\log(1/\rho_i)))=o(1)$ である．
+従って，任意の固定した下限 $c_0>0$ と定数 $C_0$ に対して，
+$\mu_i(B_b(x))>c_0 b^4$，$D_{i,j}(x)<2(C_0+1)b$ となる
+二進半径だけを使った \eqref{eq:uniform-energy}は，
+確率が一に近づく集合上で $o(1)$ となる．
+可算個の定数を扱う場合は有限個ずつ十分ゆっくり増やす．
+
+\proofstep{下界が失われないこと}
+$\rho_i\le r\le1$ の二進半径を小さい方へ順にみる．
+$D_{i,j}(x)\le C_0r$ とする．半径一では
+\eqref{eq:second-growth}と倍加性で質量は上下から抑えられている．
+$r$ の二倍以上の半径で共通の下界 $c_* b^4$ があれば，
+倍加性だけで半径 $r$ でもその定数倍の下界がある．
+従ってこの時点までの評価には $c_0$ をその下界の定数より小さく
+とって前段を使える．半径一のときの
+\eqref{eq:uniform-value}は \eqref{eq:motion-osc}と倍加性による．
+Poincaré 不等式で逐次平均の差を足せば，半径 $r$ でも
+\eqref{eq:uniform-value}を得る．Poincaré 不等式で必要な
+三倍球には一つ大きい固定倍の二進半径を使い，
+一を超える有限項は \eqref{eq:motion-sum}と倍加性で扱う．
+
+特に $b=t_i r$ で \eqref{eq:motion-diagonal}の切断を使う．
+\eqref{eq:second-growth}と熱核の対角評価から $Z_{i,b}(o_{i,j})$
+は $b$ によらず有界である．枠の行列式にも正の下界がある．
+値の切断を十分大きく，行列式の閾値を十分小さく固定すると，
+$B_r(x)$ に，行列式の切断が一で $|Z_{i,b}|$ が有界な点 $y$ がある．
+実際，Gram 行列の各成分と切断した関数の偏差を同時に小さくできる．
+従って対角評価により
+\[
+            m_i(B_b(y))\asymp U_i(b)=t_i^3 r^4
+\]
+となる．左の球は直径一でとった．
+倍加性で $x$ に移すと \eqref{eq:uniform-mass}を得る．
+ここで得る定数は $c_0,c_*$ に依存しない．
+従って先に $c_*$ を半径一での下界とこの新しい下界より小さく固定し，
+次に $c_0$ を選ぶことで帰納法が閉じる．
+
+\proofstep{全ての半径}
+以上で \eqref{eq:uniform-value}と \eqref{eq:uniform-energy}も従う．
+中間の半径と $c\rho_i\le r<\rho_i$ では，その半径を含む
+固定倍の大きい二進半径を使い，倍加性を適用する．
+\end{proof}
