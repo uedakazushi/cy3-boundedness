@@ -1,0 +1,80 @@
+% !TeX root = ../limit-duality.tex
+\section{尺度間の変化と球内の振動}\label{sec:scale-oscillation}
+
+\begin{proposition}\label{prop:slow-means}
+任意の $\delta>0$ に対し定数 $C_\delta$ があり，
+\begin{equation}\label{eq:slow-means}
+                |F_{B_s(x)}|\le C_\delta+\delta\log(1/s),
+                \qquad x\in Y,\quad 0<s\le1
+\end{equation}
+となる．
+\end{proposition}
+\begin{proof}
+$\epsilon>0$ を固定する．ある整数 $m\ge1$ と $\alpha>0$ が存在し，
+\[
+   0<s\le 2^{-m},\qquad
+     \Theta(x,2^{-m}s)-\Theta(x,2^m s)<\alpha
+       \ \Longrightarrow\
+      |F_{B_s(x)}-F_{B_{s/2}(x)}|\le\epsilon
+\]
+となる．実際，これが $m=j$，$\alpha=1/j$ で全て失敗すると，
+失敗する球の半径を単位にした点付き極限では，中心での体積比が
+全ての半径で一定である．ここでは単調性と球の質量の収束を用いた．
+命題\ref{prop:radial-means}に反する．
+
+各中心について $s=2^{-k}$，$k\ge m$ で左辺の体積比の差を足すと，
+各二進尺度の差を高々 $2m$ 回数えるから総和は $2m$ 以下である．
+従って上記の平均の差の上界を使えない尺度は高々 $m+2m/\alpha$ 個である．
+そのときも系\ref{cor:bmo-bound}と体積比較による一定の上界がある．
+最初の平均は $F\in L^2$ と球の質量の下界で抑えられる．
+二進尺度の間も同じ平均振動の上界で比較でき，
+$\epsilon=\delta\log 2$ とすれば \eqref{eq:slow-means}を得る．
+\end{proof}
+
+\begin{lemma}\label{lem:euclidean-bmo}
+第\ref{sec:directional-bmo}節の拡大極限がユークリッド空間であれば，
+拡大した単位での $B_1$ 上の $F$ の平均二乗振動は零に近づく．
+\end{lemma}
+\begin{proof}
+系\ref{cor:bmo-bound}により，$a_j=1$，$b_j=F_{B_4}$ で
+補題\ref{lem:osc-compactness}を使えるように
+\eqref{eq:small-direction}を示せばよい．
+極限の中心と，そこを原点とする正規直交基底の各終点で，
+補題\ref{lem:radial-deficit}を $R=6$ で用いる．
+終点については中心をその点に収束する近似点に移して用いる．
+得られた関数の差をとると，$B_3$ 上で
+$n$ 個の関数 $u_{j,k}$ が定数項を除いて座標関数に
+$W^{1,2}$ で強く収束し，さらに
+\[
+                \sum_{k=1}^n\int_{B_3}|\gamma(\nabla_j u_{j,k})|^2
+                                    \,d\nu_j\to0
+\]
+である．勾配の Gram 行列が $\frac12 I$ 以上でない部分の質量は
+零に近づく．残りの部分では勾配が $n$ 方向を張るので，
+$|\gamma|_{d_j}^2\le2\sum_k|\gamma(\nabla_j u_{j,k})|^2$ である．
+従って任意の \eqref{eq:small-direction}の $v_j$ について，
+この部分では $\|dv_j\|_2$ の上界，除いた部分では
+\eqref{eq:directional-energy}による $\|\gamma(\nabla_j v_j)\|_2$ の上界を用い，
+Cauchy--Schwarz で \eqref{eq:small-direction}を得る．
+\end{proof}
+
+\begin{corollary}\label{cor:near-euclidean-bmo}
+任意の $\epsilon>0$ に対して $R>10$ と $0<\alpha<1/2$ をとり，
+\[
+     \Theta(x,Rs)>1-\alpha
+      \ \Longrightarrow\
+     \frac{1}{\nu(B_s(x))}\int_{B_s(x)} |F-F_{B_s(x)}|\,d\nu
+                              \le\epsilon
+\]
+とできる．
+\end{corollary}
+\begin{proof}
+$R=j$，$\alpha=1/j$ で失敗する列があれば，
+$\nu(Y)<\infty$ なので $s_j\to0$ となる．単調性と
+\cite[定理1.2，1.6]{NC} より拡大極限は全ての半径で最大体積をもつ
+ユークリッド空間である．補題\ref{lem:euclidean-bmo}に反する．
+\end{proof}
+
+命題\ref{prop:slow-means}では，中心での体積比が一に近い必要はない．
+系\ref{cor:near-euclidean-bmo}で球内の振動まで小さくするために，
+初めて一に近いことを使う．

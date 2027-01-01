@@ -1,6 +1,6 @@
 # Calabi–Yau 三次元多様体の有界性　研究方針
 
-2027-01-01　v11.2　[再生成方法と資料一覧](../README.md) ｜ [作業指示](../AGENTS.md)
+2027-01-01　v11.3　[再生成方法と資料一覧](../README.md) ｜ [作業指示](../AGENTS.md)
 
 ## 本研究の方針
 
@@ -8,11 +8,7 @@
 
 ### 現在の到達点
 
-- [極限双対性稿定理39.2](../papers/sections/weighted-euler.tex) で定理37.1の設定では水平三平面が Lagrange 平面、測度が定数倍の Hausdorff 測度となる。[補題39.1](../papers/sections/weighted-euler.tex) は $Q|U|$ を $L^{5/2}$ で抑え、[系40.2](../papers/sections/lagrangian-three.tex) は $Q^2|U|$ が二乗を少しでも超えて可積分ならこの場合を排除する。
-
-- [極限双対性稿定理37.1](../papers/sections/period-euler.tex) は系29.2で残る本質次元三のうち正則三形式の水平成分が非零の分岐を、第四と第五の長さが同程度で第六の長さが真に小さい場合に絞る。Xingying Li 第9、14.2、18、20節の角座標を用い、同氏の (20.1) の代わりに [短い整三次類稿系18.2](../papers/sections/all-scales.tex) の面積評価を使う。[命題35.3](../papers/sections/angular-growth.tex) はトーラスの体積で割った密度と角座標の実原始関数を表すベクトルを $L^{5/2}$ で抑える。
-
-- 本質次元三で正則三形式の水平成分 $C$ が正の測度の部分で非零なら、[極限双対性稿定理30.1](../papers/sections/volume-three.tex) で向きと密度の下界、大域的に符号を選んだ二次の周期の原始関数を得る。[命題31.1](../papers/sections/no-halfspace.tex) と [定理32.1](../papers/sections/cutoff-three.tex) により枠をとれない集合を $p<2$ に対して微分が $L^p$ で小さい切断関数で除ける。Xingying Li の命題9.13、定理11.1–11.2、命題11.8を使う。
+- [極限双対性稿定理46.1](../papers/sections/horizontal-zero.tex) は系29.2で残る本質次元三なら正則三形式の水平成分が零であることを示す。Xingying Li 第9、11、14.2、18、20節の解析的入力に依存する。第一極小値の下界は不要。非零とすると [定理37.1](../papers/sections/period-euler.tex) と [定理39.2](../papers/sections/weighted-euler.tex) で二次元トーラスと定密度の Lagrange 平面に帰着する。[定理41.1](../papers/sections/directional-bmo.tex) でトーラスの単位体積あたりの質量 $Q$ の全ての有限な冪が可積分となり、[系40.2](../papers/sections/lagrangian-three.tex) に矛盾する。
 
 - [極限双対性稿定理29.1と系29.2](../papers/sections/one-phase.tex) は $b_3$ 有界で [短い整三次類稿系18.2](../papers/sections/all-scales.tex) の点を選んだ後、$d\to\infty$ で残る直径一の測度付き極限の本質次元を一、二、三に限る。積分比の上界は不要。本質次元四では、Xingying Li 定理11.1–11.2、補題11.7、命題11.8の下で、変形の選択に先立って長さ $O(D^{-3})$、周期の面積 $c_0D^{-6}$ 以上の二つの整三次類を得る。正規化した座標の移動、[命題27.1](../papers/sections/oriented-increments.tex) の符号と [補題28.1](../papers/sections/weighted-differential.tex) の密度を掛けた一形式の閉性を使う。五次元では同氏の定理14.1と第15.4–15.6節の幾何を用いる。外部入力の全証明は未検証。
 
@@ -109,7 +105,7 @@
 2. **低次数の部分スキームの構成。** $d$ が発散する列で、$\chi(\mathcal O_Z)<0$ かつ $HZ=o(d^{1/3})$ の一次元閉部分スキームを探す。最小の種数一の台だけを厚くしても負にはならない（系11.10）。固定した $n=8192$ での系13.3は、交点数二つと符号条件での代替になる。主稿定理19.1では曲面の次数を一に固定できる。次は $|H|$ の滑らかな曲面上で小さい類が曲線の差になる条件を調べる。さらに三次元内の曲線を厚くした基本変換により、一般曲面に含まれない曲線での傾きを調べる。
 3. **普遍被覆での除外範囲。** 被覆が階数三以上のとき、ファイブレーションを持つ双有理模型の有界次数の偏極を戻したとき、三乗の負の発散を排除する。[整構造ノート](rank-one.md) 第6節の不変な半直線と第二 Chern 類を使い、変換された偏極の第二 Chern 数の上界を調べる。普遍被覆自体に相対 Picard 数一の因子収縮がある場合は解決した。小収縮を経て初めて因子収縮が現れる場合、どこまで同じ方法が使えるか調べる。階数二では両端が小収縮になる場合に、フロップの前後の三乗と第二 Chern 数を比較する。
 4. **変形の境界。** [境界稿第6節](../papers/sections/branch-differential.tex) で $1+J_E\le l$ を確かめる。孤立特異点では第20節の $\delta_p=0$ のとき局所の枝が余次元一で正則か、$\delta_p=1$ のとき接錐の線型成分に重複がありうるかを調べる。特異曲線については一般の横断型が $A_1$ 以外の場合や曲線同士の交点で、局所の平滑化方向の数とリンクの周期を調べる。正規化の微分の消滅を許すなら、式 (2) の重み付き和を第三 Betti 数で抑える。
-5. **計量からの別経路。** [極限双対性稿系40.2](../papers/sections/lagrangian-three.tex) に向け、$\log Q$ の球平均の変化と球内の振動を、二乗距離の Hessian と非崩壊空間の体積比で抑える。正則三形式の水平成分が零の場合は、[命題34.1](../papers/sections/angular-phase.tex) の一つの実成分で Xingying Li 定理20.1、23.1の角方向の制限が得られるかを調べる。 [系13.2](../papers/sections/prescribed.tex) で第二から第 $g$ 極小値を指定した点の Yukawa 結合の下界を調べる。別に [定理12.1](../papers/sections/scales.tex) の範囲だけで積分比を抑える。[系18.9](../papers/sections/all-scales.tex) で比較定数を部分列に依存させ、[系17.7](../papers/sections/circle.tex) の積領域を直径発散から得る問題を調べる。閉区間への崩壊なら、[第83節](../papers/sections/direction-slice.tex) の比較で対数なしに整周期が得られるかどうかと、$\tau$ が発散するときに第一・第二周期を作る問題がある。実二次元の非可換な場合の一部と、実三次元でファイバー類が有理係数で零になる場合が残る。[定理48.4](../papers/sections/common-radius.tex) と系18.8で同じ変形点を選べるかを調べる。[定理43.1](../papers/sections/algebraic-products.tex) の密度と双 Lipschitz 座標の条件を緩め、[定理44.1](../papers/sections/singular-extrema.tex) に残る特異点と異なる次元の共存を調べる。有限群の商を越える場合の閉形式の積と、三次元の閉一形式の特異点での挙動を調べる。[系76.2](../papers/sections/surface-orbifold.tex) に残る閉区間と二次元の鏡の近くでは、密度が零に近づく場合を含めて、内部で得た整類とその周期を調べる。[第90節](../papers/sections/last-curvature.tex) に残る第一・第三または第二・第三方向で非零の Euler 類と、二次元での対数の条件を外す可能性を調べる。[定理100.1](../papers/sections/disc-limit.tex) に残る閉円板で境界に近づく整周期の挙動を調べる。$b_3=4$ で球面と実射影平面が残る場合には $c/d^{1/3}\to0$ となるので、反射的半安定層の第三 Chern 指標の消滅と照合する。剛性的な場合は変形を使えない。
+5. **計量からの別経路。** [極限双対性稿定理46.1](../papers/sections/horizontal-zero.tex) により本質次元三なら複素直線がある。[命題34.1](../papers/sections/angular-phase.tex) の一つの実成分で Xingying Li 定理20.1、23.1の角方向の制限が得られるかを調べる。極限密度の下界がなく、複素直線に直交する方向の符号と特異集合での発散の制御が必要である。 [系13.2](../papers/sections/prescribed.tex) で第二から第 $g$ 極小値を指定した点の Yukawa 結合の下界を調べる。別に [定理12.1](../papers/sections/scales.tex) の範囲だけで積分比を抑える。[系18.9](../papers/sections/all-scales.tex) で比較定数を部分列に依存させ、[系17.7](../papers/sections/circle.tex) の積領域を直径発散から得る問題を調べる。閉区間への崩壊なら、[第83節](../papers/sections/direction-slice.tex) の比較で対数なしに整周期が得られるかどうかと、$\tau$ が発散するときに第一・第二周期を作る問題がある。実二次元の非可換な場合の一部と、実三次元でファイバー類が有理係数で零になる場合が残る。[定理48.4](../papers/sections/common-radius.tex) と系18.8で同じ変形点を選べるかを調べる。[定理43.1](../papers/sections/algebraic-products.tex) の密度と双 Lipschitz 座標の条件を緩め、[定理44.1](../papers/sections/singular-extrema.tex) に残る特異点と異なる次元の共存を調べる。有限群の商を越える場合の閉形式の積と、三次元の閉一形式の特異点での挙動を調べる。[系76.2](../papers/sections/surface-orbifold.tex) に残る閉区間と二次元の鏡の近くでは、密度が零に近づく場合を含めて、内部で得た整類とその周期を調べる。[第90節](../papers/sections/last-curvature.tex) に残る第一・第三または第二・第三方向で非零の Euler 類と、二次元での対数の条件を外す可能性を調べる。[定理100.1](../papers/sections/disc-limit.tex) に残る閉円板で境界に近づく整周期の挙動を調べる。$b_3=4$ で球面と実射影平面が残る場合には $c/d^{1/3}\to0$ となるので、反射的半安定層の第三 Chern 指標の消滅と照合する。剛性的な場合は変形を使えない。
 6. **階数一般の稿の公表準備。** [nef ノート](nef.md) に沿い、極端半直線の次数評価、nef でない集合の閉性、解析的な鎖からの移行、Lutz との関係を重点的に再検査する。
 
 ## 共通の研究・保存原則と許可

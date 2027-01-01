@@ -29,7 +29,7 @@
 \widowpenalty=6000
 \title{非崩壊 RCD 空間の双対性と\\Calabi--Yau 三次元多様体の崩壊極限}
 \author{}
-\date{2027年1月1日\quad v2.0}
+\date{2027年1月1日\quad v2.1}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -55,13 +55,10 @@ Whitney 形式を使って閉カレントを試験する．応用として，
 密度で重み付けした一乗積分で抑える．これにより，座標球を動かして得られる
 周期の一つの実成分が消えるとき，他の実成分の微分と組み合わせて積分し，
 水平四平面が複素平面となることを導く．
-本質次元三で正則三形式の水平成分が消えない場合には，
-大域的な向きと密度の正の下界を得て，勾配の階数が落ちる集合の
-Hausdorff 次元を一以下に抑える．
-この場合に変形点を上記のように選んでいれば，
-第四の長さで現れるトーラスの次元は二である．
-さらに水平三平面は Lagrange 平面で，
-測度は三次元 Hausdorff 測度の定数倍となる．
+本質次元三では，変形点の選択の下で，正則三形式が水平三平面上で
+消えることを示す．角座標の一つの実周期と発散の公式，
+および非崩壊空間上で方向微分を Bochner 不等式の差で抑えられる
+関数についての指数可積分性を用いる．
 \end{abstract}
 
 \section{序論}\label{sec:intro}
@@ -248,6 +245,17 @@ Xingying Li \cite[第20節，定理20.1]{XLi} では
 系\ref{cor:product-obstruction}はさらに一つの因子を掛けた積についての
 必要条件を与える．
 
+最後に，第\ref{sec:directional-bmo}--\ref{sec:all-moments}節では
+非崩壊空間上の独立した可積分性定理を示す．
+関数の方向微分の二乗積分を，Laplacian と Hessian の
+二乗積分の差で抑えることが仮定である．
+体積比が一定になる拡大極限では，動径関数に対してこの差が消え，
+小球での平均の増大を抑えられる．
+この定理を上の単位トーラス体積あたりの質量の対数に使うと，
+系\ref{cor:product-obstruction}の必要条件と矛盾する．
+従って定理\ref{thm:horizontal-zero}により，本質次元三では
+水平三平面はほとんど至る所で複素直線を含む．
+
 \input{sections/cocycle-passage}
 \input{sections/thick-loops}
 \input{sections/maximal-density}
@@ -287,6 +295,12 @@ Xingying Li \cite[第20節，定理20.1]{XLi} では
 \input{sections/transverse-line}
 \input{sections/weighted-euler}
 \input{sections/lagrangian-three}
+\input{sections/directional-bmo}
+\input{sections/radial-deficit}
+\input{sections/scale-oscillation}
+\input{sections/density-porosity}
+\input{sections/all-moments}
+\input{sections/horizontal-zero}
 
 \begin{thebibliography}{99}
 \bibitem{AH} L. Ambrosio and S. Honda,

@@ -1,0 +1,146 @@
+% !TeX root = ../limit-duality.tex
+\section{方向微分と平均振動}\label{sec:directional-bmo}
+
+ここから数節は Calabi--Yau 多様体を仮定しない．
+$\nu=\HH^n$，$n\ge2$ とし，$(Y,d,\nu)$ をコンパクトな
+非崩壊 $\RCD(0,n)$ 空間とする．直径は一に規格化してよい．
+$f\in D(\Delta)$ における差
+\[
+             \mathcal D(f)=\int_Y\big((\Delta f)^2-
+                        |\operatorname{Hess} f|^2\big)\,d\nu
+\]
+を使う．この式で Hessian のノルムは Hilbert--Schmidt ノルムである．
+滑らかな場合には Bochner 公式から
+$\mathcal D(f)=\int\mathrm{Ric}(\nabla f,\nabla f)\,d\nu$ である．
+
+\begin{theorem}\label{thm:directional-bmo}
+$F\in L^2(\nu)$ と，ほとんど至る所有限な可測一形式 $\gamma$ を考える．
+任意の $f\in D(\Delta)$ と Lipschitz 関数 $\eta$ について
+\begin{align}
+      \int |\gamma(\nabla f)|^2\,d\nu
+            &\le C\,\mathcal D(f),\label{eq:directional-energy}\\
+      \int F\big(\eta\Delta f+\langle d\eta,df\rangle\big)\,d\nu
+            &=-\int\eta\gamma(\nabla f)\,d\nu
+                                      \label{eq:directional-chain}
+\end{align}
+を仮定する．このとき任意の有限な $p>0$ について
+\[
+                            \int_Y e^{p|F|}\,d\nu<\infty .
+\]
+\end{theorem}
+
+$\gamma$ の長さの二乗可積分性は仮定しない．
+\eqref{eq:directional-energy}は大域的な不等式である．
+主張は，この空間とこの $F$ に対する可積分性であり，
+空間を変えたときの一様な上界を含まない．
+
+\subsection{拡大極限での試験}
+
+$F_B$ で球 $B$ の上での平均を表す．
+$x_j\in Y$，$r_j\downarrow0$ をとり，距離と測度を
+$d_j=r_j^{-1}d$，$\nu_j=r_j^{-n}\nu$ とする．
+部分列で測度付きの点付き極限 $(Y_\infty,d_\infty,\nu_\infty,x_\infty)$ をとる．
+これは非崩壊 $\RCD(0,n)$ 空間である \cite[定理1.2]{NC}．
+実際，全ての中心で $0<s\le1$ に対し
+\[
+                     c_Y s^n\le\nu(B_s)\le\omega_n s^n
+\]
+である．ここで $\omega_n$ はユークリッド $n$ 次元単位球の体積である．
+各 $j$ で球の半径は $d_j$ で測り，中心を省略したときは $x_j$ を用いる．
+
+$\gamma$ は余ベクトルのまま用いると
+$\gamma(\nabla_j f)=r_j^2\gamma(\nabla f)$ であり，
+\eqref{eq:directional-energy}と \eqref{eq:directional-chain}は
+同じ定数で保たれる．$F$ を $(F-b_j)/a_j$ に替える場合は
+右辺で $\gamma$ を $\gamma/a_j$ に替える．
+
+以下で使う収束の事実を確認する．
+\begin{enumerate}
+\item 有界球で $L^2$ 有界なスカラーの列から弱収束部分列をとれる．
+$L^2$ と微分の $L^2$ が有界なら，内側の球で強収束部分列をとれる．
+さらに Laplacian が $L^2$ 有界なら，内側で $W^{1,2}$ 強収束となる．
+これは \cite[定理2.5，4.4]{AH} を切断とともに使ったものである．
+\item $u_j,v_j$ が局所 $W^{1,2}$ 強収束で $|du_j|$ が一様有界なら
+$\langle du_j,dv_j\rangle$ は内側で $L^2$ 強収束する．
+実際，\cite[系4.3，定理4.6(1)]{AH} を和と差に使えば $L^1$ 強収束であり，
+二乗は $C|dv_j|^2$ で抑えられる．後者も $L^1$ 強収束なので
+切り捨てた大きい値の寄与を一様に小さくできる．
+\item $\eta_j$ を中心からの距離の固定した滑らかなコンパクト台の関数とすれば
+一様 Lipschitz で $W^{1,2}$ 強収束する．距離の微分のノルムが
+ほとんど至る所一であるためである．
+\item 極限空間上のコンパクト台の Lipschitz 関数 $l$ を
+共通の有界球内に台をもつ一様 Lipschitz な $l_j$ で一様に近似する．
+$v_j=(1-\Delta_j)^{-1}l_j$ は $v=(1-\Delta_\infty)^{-1}l$ に
+局所一様および局所 $W^{1,2}$ で強収束し，$\Delta_j v_j$ も
+大域的に $L^2$ 強収束する．実際，熱流によるレゾルベントの表示から
+関数と勾配に一様上界があり，$W^{1,2}$ ノルムにも大域的上界がある．
+(1) で極限方程式が決まり，$W^{1,2}$ 解の一意性を使える．
+$\int(v_j^2+|dv_j|^2)=\int l_j v_j$ の極限は
+$\int(v^2+|dv|^2)$ だから球の外への損失もない．
+$\Delta_j v_j=v_j-l_j$ で最後の収束を得る．
+\end{enumerate}
+
+\begin{lemma}\label{lem:osc-compactness}
+上記の拡大で $F_j=(F-b_j)/a_j$ が $B_4$ で $L^2$ 有界とする．
+$0<\inf a_j$ とする．次の条件を仮定する．
+任意の $v_j\in D(\Delta_j)$ で
+$\|v_j\|_2+\|\Delta_j v_j\|_2$ が有界ならば
+\begin{equation}\label{eq:small-direction}
+            a_j^{-1}\int_{B_3}|\gamma(\nabla_j v_j)|\,d\nu_j\to0 .
+\end{equation}
+このとき $B_1$ 上で $F_j$ の平均二乗振動は零に近づく．
+\end{lemma}
+
+\begin{proof}
+\proofstep{弱極限}
+$F_j$ の $B_4$ での弱極限を $F_\infty$ とする．
+\eqref{eq:directional-chain}に上の (3)，(4) の
+$\eta_j,v_j$ を用いる．$\eta_j$ は $B_3$ 内に台をとる．
+(2) と \eqref{eq:small-direction}から
+\[
+         \int F_\infty(\eta\Delta v+\langle d\eta,dv\rangle)\,d\nu_\infty=0 .
+\]
+コンパクト台の Lipschitz 関数は $L^2$ に稠密だから，
+この式は全ての $v\in D(\Delta_\infty)$ に成立する．
+よって $\eta F_\infty$ は零延長すると $W^{1,2}$ に属する．
+実際，$|\int \eta F_\infty\Delta v|\le C_\eta\|dv\|_2$ であり，
+$-\Delta_\infty$ の有界スペクトル区間への
+$\eta F_\infty$ の射影を $v$ とすればよい．
+
+$\eta=1$ を $B_{5/2}$ でとった後，さらに内側で別の非負な同種の
+切断を用いて上式を部分積分すると
+$\int\eta\langle d F_\infty,dv\rangle=0$ となる．
+この後者の $\eta$ は $B_2$ 上で一とする．
+$v$ を $W^{1,2}$ まで拡げて最初の切断を掛けた $F_\infty$ とすれば
+$B_2$ で $d F_\infty=0$ である．
+Poincaré 不等式を内側の小球で使い，球の連結性から $F_\infty$ は
+$B_2$ で定数である．
+
+\proofstep{振動の消滅}
+その定数を引いておく．
+$v_j=(1-\Delta_j)^{-1}({\boldsymbol 1}_{B_2}F_j)$ とする．
+右辺は大域的に $L^2$ 有界である．レゾルベントの上界と (1) から，
+部分列で $v_j$ は内側で $W^{1,2}$ 強収束する．
+(3) の $\eta_j$ を $B_{3/2}$ 内に台をもち $B_1$ で一となる
+非負関数とする．\eqref{eq:directional-chain}を再び使うと
+\[
+    \int\eta_j F_j^2\,d\nu_j
+       =\int F_j(\eta_j v_j+\langle d\eta_j,dv_j\rangle)\,d\nu_j
+                    +a_j^{-1}\int\eta_j\gamma(\nabla_j v_j)\,d\nu_j\to0 .
+\]
+第一項には (2) と弱収束，第二項には \eqref{eq:small-direction}を使った．
+任意の部分列から同じ結論の部分列をとれる．
+\end{proof}
+
+\begin{corollary}\label{cor:bmo-bound}
+全ての球について $\nu(B)^{-1}\int_B|F-F_B|^2\,d\nu\le C_F$ である．
+\end{corollary}
+\begin{proof}
+上界がなければ，ある半径 $s_j\downarrow0$ 以上の球での
+平均二乗振動の平方根の上限が無限大に近づく．
+各 $j$ でこれは有限であり，その半分以上を与える球 $B_{r_j}(x_j)$ を選ぶ．
+$F\in L^2$ より $r_j\to0$ である．上記の上限を $a_j$，四倍球の平均を
+$b_j$ として補題\ref{lem:osc-compactness}を使う．
+\eqref{eq:small-direction}は $a_j\to\infty$ と
+\eqref{eq:directional-energy}だけで成り立つ．結論が球の選択に矛盾する．
+\end{proof}

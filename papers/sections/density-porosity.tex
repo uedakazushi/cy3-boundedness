@@ -1,0 +1,51 @@
+% !TeX root = ../limit-duality.tex
+\section{体積比が小さい球の中心の集まり}\label{sec:density-porosity}
+
+この節では非崩壊 $\RCD(0,n)$ 空間 $Y$ のみを使う．
+$0<\delta<1$ を固定し，
+\[
+               A_s=\{x\in Y:\Theta(x,s)\le1-\delta\}
+\]
+とする．集合 $A$ の開 $t$ 近傍を $N_t(A)$ とする．
+
+\begin{lemma}\label{lem:density-porosity}
+ある $C,\lambda>0$ があり，全ての $0<s\le1$ について
+\[
+                            \nu(N_s(A_s))\le C s^\lambda
+\]
+である．
+\end{lemma}
+
+\begin{proof}
+\proofstep{体積比の大きい小球}
+ある $0<\sigma<1/8$ があり，任意の $0<r\le1$ と $x\in Y$ で
+$B_{r/2}(x)$ に $\Theta(y,\sigma r)>1-\delta/2$ となる点 $y$ がある．
+もし $\sigma\to0$ で失敗すれば，それらの $r$ を単位にして
+部分列で非崩壊極限をとれる．小さい球の質量の一様な下界を使った．
+極限の半径 $1/2$ の開球の中に密度一の点をとり，
+その点で小さい固定半径の体積比を $1-\delta/2$ より大きくとる．
+球の質量の収束と単調性から矛盾する．
+
+$y$ の近くの $z$ では
+\[
+          \Theta(z,\sigma r)\ge
+       (1-d(y,z)/(\sigma r))^n\Theta(y,\sigma r)
+                                    \qquad(d(y,z)<\sigma r)
+\]
+である．従って $\tau>0$ を十分小さく固定すれば，
+$s\le\sigma r$ ならば $B_{2\tau r}(y)$ は $B_r(x)$ に入り
+$A_s$ に交わらない．
+
+\proofstep{反復}
+$A_s$ 上に互いに素な半径 $r$ の開球の極大族をとる．
+三倍球は $N_r(A_s)$ を覆う．各開球は $N_r(A_s)$ に含まれ，
+その中に $N_{\tau r}(A_s)$ と交わらない半径 $\tau r$ の球がある．
+倍加性より，その質量は対応する三倍球の質量の一定割合以上である．
+よって $s\le\sigma r$ の範囲で
+\[
+                  \nu(N_{\tau r}(A_s))\le(1-c)\nu(N_r(A_s)),
+                   \qquad c>0 .
+\]
+$r=1$ から $r=\tau^k$ で $s/\sigma$ に初めて達する直前まで
+この不等式を反復すればよい．
+\end{proof}

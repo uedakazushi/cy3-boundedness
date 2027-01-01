@@ -1,0 +1,69 @@
+% !TeX root = ../limit-duality.tex
+\section{三次元の極限における複素直線}\label{sec:horizontal-zero}
+
+\begin{theorem}\label{thm:horizontal-zero}
+系\ref{cor:remaining-dimensions}の変形点で，直径一に規格化した極限が
+本質次元三であるとする．
+定理\ref{thm:two-angles}と同じ外部入力の下で，
+第\ref{sec:horizontal-tests}節のどの極限形式についても，
+\[
+                  C=0,\qquad |B|=1\qquad m\text{-a.e.}
+\]
+である．すなわち水平三平面はほとんど至る所で複素直線を含む．
+\end{theorem}
+
+\begin{proof}
+\proofstep{垂直方向の寄与}
+$C$ が正の測度の部分で非零とする．定理\ref{thm:two-angles}と
+定理\ref{thm:weighted-euler}により，$r=2$ であり，
+$Y$ は $\nu=\HH^3$ について非崩壊 $\RCD(0,3)$，$m=c\nu$ である．
+第\ref{sec:transverse-line}節の $n$ を垂直な単位ベクトルとし，
+\[
+                  F=\log Q,\qquad
+                  \gamma(X)=\langle H(X)n,n\rangle
+\]
+とする．$\gamma$ は $n$ の符号によらず可測である．
+$F\in L^2$ は \cite[補題20.2]{XLi} による．
+\eqref{eq:angular-hessian}の六次元の Hessian のうち，
+水平ブロックが $\operatorname{Hess} f$，垂直ブロックが
+$H(\nabla f)$ である．従って
+\[
+      \int |\gamma(\nabla f)|^2\,d\nu\le\int|H(\nabla f)|^2\,d\nu
+            \le \int\big((\Delta f)^2-|\operatorname{Hess}f|^2\big)\,d\nu .
+\]
+試験関数からのグラフノルム近似でこの式は $D(\Delta)$ まで延びる．
+実際，差に適用すると左辺の各成分は $L^2$ Cauchy 列となり，
+勾配の各点収束部分列で極限を同定できる．
+
+\proofstep{試験関数を掛けた微分則}
+\cite[補題20.2]{XLi} の二つの密度の積分公式だけでは
+\eqref{eq:directional-chain}の $\eta$ を含む項は得られないので，
+枠上の微分と切断を用いる．$\chi_N(t)=N\arctan(t/N)$ とする．
+\eqref{eq:line-diff}により枠の上で
+$d(\chi_N(F))=\chi_N'(F)\gamma$ となる．
+試験関数 $f$ について $\chi_N(F)\nabla f$ は有界で，枠上で
+\[
+      \operatorname{div}_m(\chi_N(F)\nabla f)
+           =\chi_N(F)\Delta f+\chi_N'(F)\gamma(\nabla f)
+\]
+となる．右辺は大域的に二乗可積分である．
+補題\ref{lem:angular-global}を使い，$\eta$ を掛けて積分し，
+$N\to\infty$ とすれば \eqref{eq:directional-chain}が従う．
+ここで $\chi_N(F)\to F$ は $L^2$ 強収束である．
+この式も前段の不等式で $D(\Delta)$ に延びる．
+
+\proofstep{二つの場の積}
+定理\ref{thm:directional-bmo}を適用すると，全ての有限な $p>0$ に対し
+$Q\in L^p$ である．特に $Q\in L^{20}$ と補題\ref{lem:product-growth}の
+$Q|U|\in L^{5/2}$ から
+\[
+                     Q^2|U|\in L^{20/9},\qquad 20/9>2 .
+\]
+これは系\ref{cor:product-obstruction}に反する．
+よって定理\ref{thm:volume-three}の第一の場合に限られる．
+\end{proof}
+
+この結論は \cite[第20.1節]{XLi} の (20.1) を仮定して得るものと
+同じである．ここではその発散を仮定せず，
+変形点の選択と二つの整三次類の周期の面積を使っている．
+水平三平面が複素直線を含む場合の極限自体を排除したわけではない．

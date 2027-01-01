@@ -1380,4 +1380,20 @@ def weighted_euler47():
         assert expand(sum((dW[i].cross(n)+w.cross(dN[i]))[i] for i in range(3))-2*c*Q**2)==0
 weighted_euler47()
 
+# Limit duality, Sections 41–46: radial Hessian, integrated difference
+# and the exponent in the product obstruction.
+def radial_deficit48():
+    n,u=symbols("n48 u48", positive=True)
+    F=Function("F48")(u)
+    a,b=diff(F,u),diff(F,u,2)
+    lap=n*a+2*u*b
+    hsq=n*a*a+4*u*a*b+4*u**2*b**2
+    assert expand((n-1)*a*a+(a+2*u*b)**2-hsq)==0
+    assert expand(a*lap+2*u*b*(a+2*u*b)-hsq)==0
+    assert simplify((lap**2-hsq)*u**(n/2-1)
+                    -2*(n-1)*diff(u**(n/2)*a*a,u))==0
+    assert simplify(diff(2*u*a*a,u)*u*a-2*u*a*a*(a+2*u*b))==0
+    assert 1/(R(1,20)+R(2,5))==R(20,9)>2
+radial_deficit48()
+
 print("Auxiliary equalities and finite checks passed.")

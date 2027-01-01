@@ -1,0 +1,120 @@
+% !TeX root = ../limit-duality.tex
+\section{球の体積比と二乗距離による試験}\label{sec:radial-deficit}
+
+第\ref{sec:directional-bmo}節の設定で，
+\[
+               \Theta(x,r)=\frac{\nu(B_r(x))}{\omega_n r^n}
+\]
+とおく．$r$ について非増加である．
+
+\begin{lemma}\label{lem:radial-deficit}
+第\ref{sec:directional-bmo}節の拡大極限で，ある $a>0$ について
+$\nu_\infty(B_s(x_\infty))=a s^n$ が全ての $s>0$ で成り立つとする．
+$u=d_\infty(x_\infty,\cdot)^2/2$ とする．任意の $R>0$ に対し，
+$B_R$ 上で $u$ と定数の和に局所一様および $W^{1,2}$ で強収束し，
+Laplacian が $n$ に局所一様に収束する $v_j$ で
+\begin{equation}\label{eq:radial-deficit}
+    \sup_j\big(\|dv_j\|_\infty+\|\Delta_j v_j\|_2\big)<\infty,\qquad
+      \mathcal D_j(v_j)\to0,\qquad
+      \int|\gamma(\nabla_j v_j)|^2\,d\nu_j\to0
+\end{equation}
+となるものをとれる．ここで $\mathcal D_j$ は拡大した単位での差である．
+\end{lemma}
+
+\begin{proof}
+\proofstep{動径関数}
+De Philippis--Gigli \cite[命題3.7]{VC} から
+$\Delta u=n$ が中心を含めて局所的に成り立つ．また $|du|^2=2u$ である．
+$S>R^2/2$ を十分大きくとる．$\varphi$ は $[S,\infty)$ で零，
+$[0,S)$ で導関数が正，$[0,R^2/2]$ では導関数が一となる
+滑らかな関数とする．従って
+\[
+            v=\varphi(u),\qquad
+            \Delta v=n\varphi'(u)+2u\varphi''(u),\qquad
+            |dv|^2=2u\varphi'(u)^2 .
+\]
+$l=v-\Delta v$ はコンパクト台の Lipschitz 関数である．
+$u_j=d_j(x_j,\cdot)^2/2$ とし，$l$ の式で $u_j$ に置き換えた $l_j$ に対し
+第\ref{sec:directional-bmo}節 (4) の $v_j$ をとる．
+$\Delta_j v_j=v_j-l_j$ には連続な代表を用いる．
+
+\proofstep{Hessian の二乗積分の下界}
+$\alpha=\varphi'(u)$，$\beta=\varphi''(u)$ と書き，
+$\alpha_j,\beta_j$ は $u_j$ を用いた同じ関数とする．
+$0\le\chi\le1$ を $[0,S)$ にコンパクト台をもつ滑らかな関数とし，
+拡大後の計量テンソルを $g_j$ とする．
+対称テンソル
+\[
+       P_j=\chi(u_j)\left(\alpha_j g_j+
+                    \frac{\beta_j}{\alpha_j^2}dv_j\otimes dv_j\right)
+\]
+を使う．切断の台の外では零とする．
+計量の跡は $n$，Hessian の跡は Laplacian であるから，
+\[
+       \int |P_j|^2\,d\nu_j\longrightarrow
+             \int\chi(u)^2 B(u)\,d\nu_\infty,\qquad
+        B(u)=n\alpha^2+4u\alpha\beta+4u^2\beta^2 .
+\]
+また
+\[
+         \int\operatorname{Hess}_j v_j:P_j\,d\nu_j
+                 \longrightarrow\int\chi(u) B(u)\,d\nu_\infty .
+\]
+実際，計量との縮約には $\Delta_j v_j$ を使える．
+$dv_j\otimes dv_j$ の係数を $\psi_j$ とすると，残りは
+\[
+        -\frac12\int |dv_j|^2\big(\langle d\psi_j,dv_j\rangle+
+                                      \psi_j\Delta_j v_j\big)\,d\nu_j
+\]
+である．これは $d|dv_j|^2=2\operatorname{Hess}_j v_j(\nabla_j v_j,\cdot)$
+による．極限で同じ形の式を得て，逆に部分積分すると
+$|dv|^2=2u\alpha^2$ より
+$\frac12\langle d|dv|^2,dv\rangle=2u\alpha^2(\alpha+2u\beta)$ となる．
+従って二つの項の極限は合わせて上記の積分である．
+ここで $\psi_j$ は $u_j$ の固定した滑らかな関数であり，
+\cite[定理4.4，4.6]{AH} と勾配の一様上界を使った．
+
+$|D|^2\ge2D:P_j-|P_j|^2$ に $D=\operatorname{Hess}_j v_j$ を用い，
+$\chi\uparrow1$ を $[0,S)$ でとると
+\[
+              \liminf_j\int|\operatorname{Hess}_j v_j|^2\,d\nu_j
+                                  \ge \int B(u)\,d\nu_\infty .
+\]
+
+\proofstep{差の消滅}
+$u$ による $\nu_\infty$ の像は $u^{n/2-1}\,du$ の定数倍である．
+\[
+        \big((n\alpha+2u\beta)^2-B(u)\big)u^{n/2-1}
+           =2(n-1)\frac{d}{du}\big(u^{n/2}\alpha^2\big)
+\]
+より $\int B(u)\,d\nu_\infty=\int(\Delta v)^2\,d\nu_\infty$ となる．
+$\Delta_j v_j$ の大域的 $L^2$ 強収束と Bochner 不等式により
+$\mathcal D_j(v_j)\to0$ であり，
+\eqref{eq:directional-energy}から最後の主張も従う．
+\end{proof}
+
+\begin{proposition}\label{prop:radial-means}
+補題\ref{lem:radial-deficit}の仮定の下で，
+\[
+               F_{B_{r_j}(x_j)}-F_{B_{r_j/2}(x_j)}\to0
+\]
+となる．この式の球はもとの距離で測る．
+\end{proposition}
+\begin{proof}
+拡大した単位に移り，$B_3$ の平均を引く．
+系\ref{cor:bmo-bound}により $B_3$ 上で $L^2$ 有界だから，
+任意の部分列から弱極限 $F_\infty$ をとる．
+\eqref{eq:directional-chain}に上の $v_j$ を $R=3$ で使い，
+$\eta_j$ を $B_2$ 内に台をもつ距離の滑らかな関数とする．
+$\rho=d_\infty(x_\infty,\cdot)$ と書くと
+\[
+                  \int F_\infty\big(n\eta(\rho)+
+                         \rho\eta'(\rho)\big)\,d\nu_\infty=0 .
+\]
+$\rho$ による $F_\infty\,\nu_\infty$ の像を
+$G(\rho)\rho^{n-1}\,d\rho$ とすれば，
+$\int G(\rho)(\rho^n\eta(\rho))'\,d\rho=0$ である．
+従って $G$ は $(0,2)$ で定数であり，中心の質量は零だから，
+二球上の $F_\infty$ の平均は等しい．
+球の境界は零測度なので，弱収束によって主張を得る．
+\end{proof}

@@ -1,0 +1,69 @@
+% !TeX root = ../limit-duality.tex
+\section{全ての有限な指数での積分}\label{sec:all-moments}
+
+\begin{lemma}\label{lem:local-exponential}
+$p>0$ とする．ある $0<\delta<1$ と $L>1$ があり，
+$\Theta(x,Lr)>1-\delta$ ならば
+\[
+            \int_{B_r(x)} e^{p|F-F_{B_r(x)}|}\,d\nu
+                           \le C_p\nu(B_r(x))
+\]
+となる．
+\end{lemma}
+\begin{proof}
+\proofstep{平均振動の小さい球}
+$\epsilon>0$ とし，系\ref{cor:near-euclidean-bmo}の $R,\alpha$ をとる．
+$L\ge 2R$ を十分大きく，$\delta$ を十分小さくして
+$(1-3/L)^n(1-\delta)>1-\alpha$ とする．
+前節の中心の移動と単調性により，
+$B_{3r}(x)$ に中心がある半径 $2r$ 以下の全球で
+平均絶対振動は $\epsilon$ 以下である．
+
+\proofstep{John--Nirenberg の反復}
+後で用いる中心と半径の範囲を示すために反復を記す．
+$B=B_t(y)$ を $B_r(x)$ または以下の反復で得た球とする．
+$y\in B_{2r}(x)$，$t\le r$ である．
+$\int_{2B}|F-F_B|\,d\nu\le C\epsilon\nu(B)$ は
+$2B$ での平均振動と倍加性から従う．
+$A$ を大きく固定し，$z\in B$ が Lebesgue 点で
+$|F(z)-F_B|>A\epsilon$ ならば，中心 $z$，半径 $2^{-k}t$，$k\ge0$
+で $|F-F_B|$ の平均が $A\epsilon$ を超える最初の球をとる．
+$k\le4$ では平均は倍加性から $C'\epsilon$ 以下なので
+$k\ge5$ となるようにできる．
+
+選んだ球から互いに素な族 $B_l$ をとり，$5B_l$ で上の点を覆う．
+すると
+\[
+         \sum_l\nu(5B_l)\le (C''/A)\nu(B),\qquad
+                     |F_{5B_l}-F_B|\le C''' A\epsilon .
+\]
+第一式は $2B$ 上の積分，第二式は $8B_l$ 上の平均の上界による．
+$C''/A\le1/2$ で固定する．各 $5B_l$ は半径 $t/2$ 以下であり，
+中心の歴代の移動距離は $2r$ 未満である．
+これらを次の球として反復すると，第 $j$ 世代の球の質量の和は
+$2^{-j}\nu(B_r(x))$ 以下となる．その和集合の外で
+$|F-F_{B_r(x)}|\le C_0 j\epsilon$ がほとんど至る所で成り立つ．
+実際，各世代で前の平均との差の上界を足せばよい．
+$e^{p C_0\epsilon}<2$ として和をとれば主張が従う．
+\end{proof}
+
+\begin{proof}[定理\ref{thm:directional-bmo}の証明]
+$p>0$ を固定し，補題\ref{lem:local-exponential}の $L,\delta$ と
+補題\ref{lem:density-porosity}の $\lambda>0$ を使う．
+$s_k=2^{-k}$，$k\ge0$ とする．密度が一になるほとんど全ての点を，
+$\Theta(x,s_k)>1-\delta$ を満たす最初の $k$ ごとに分類する．
+各部分をその点を中心とする半径 $r_k=s_k/L$ の球で覆う．
+$1/5$ 倍球が互いに素となるように選べる．$k>0$ では中心が
+$A_{s_{k-1}}$ に属するから，この族の球の質量の和は
+$C 2^{-k\lambda}$ 以下である．$k=0$ でも定数を拡げて同じ式となる．
+
+各球の平均に命題\ref{prop:slow-means}を
+$\delta'=\lambda/(2p)$ として用いる．
+補題\ref{lem:local-exponential}と合わせると，
+第 $k$ 部分の $e^{p|F|}$ の積分は
+\[
+                  C_p' 2^{k p\delta'}2^{-k\lambda}
+                            =C_p'2^{-k\lambda/2}
+\]
+以下となる．定数は $k$ によらないから主張を得る．
+\end{proof}
