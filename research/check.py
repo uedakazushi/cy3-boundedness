@@ -2178,4 +2178,33 @@ def frame_derivative80():
         assert ((x+k*y)+k*g*z)-(x+k*(y+g*z))==Matrix.zeros(3,1)
 frame_derivative80()
 
+def first_compact_factor81():
+    from sympy import Matrix, eye
+    # Finite rotations of two-dimensional lattices and stabilizer counts.
+    for order,g,signature in [
+        (2,-eye(2),(2,2,2,2)),
+        (3,Matrix([[0,-1],[1,-1]]),(3,3,3)),
+        (4,Matrix([[0,-1],[1,0]]),(2,4,4)),
+        (6,Matrix([[0,-1],[1,1]]),(2,3,6))
+    ]:
+        assert g.det()==1 and g**order==eye(2)
+        assert sum(1-R(1,m) for m in signature)==2
+        for j in range(1,order):
+            A=g**j
+            assert A!=eye(2)
+            assert (eye(2)-A).det()==2-A.trace()
+            assert (eye(2)-A).det()==sum(order//m for m in signature if (m*j)%order==0)
+    # The two real components of dz2 wedge dz3 have no nonzero degenerate combination.
+    x,y=symbols("x81 y81", real=True)
+    M=Matrix([[0,0,x,y],[0,0,y,-x],[-x,-y,0,0],[-y,x,0,0]])
+    assert expand(M.det()-(x**2+y**2)**2)==0
+    # Ratios of the period and length bounds after cutting by height.
+    r,V,a=symbols("r81 V81 a81", positive=True)
+    xi=V**R(1,2)*r**-2
+    assert simplify(r**-6*V*r*r-xi**2)==0
+    assert simplify((a*r)*r**-3*V**R(1,2)/xi-a)==0
+    assert simplify(xi**2-r*(V/r**5))==0
+    assert R(-6,5)+1<0
+first_compact_factor81()
+
 print("Auxiliary equalities and finite checks passed.")

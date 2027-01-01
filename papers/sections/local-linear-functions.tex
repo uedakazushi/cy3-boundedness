@@ -1,0 +1,73 @@
+% !TeX root = ../frame-development.tex
+\section{正則部分の局所アフィン関数}\label{sec:local-linear-functions}
+
+$Z=\R\times T/H$ のうち，$\R\times T$ での固定部分群が自明な
+点の集合を $Z^\circ$ とする．
+以下，$p=3$ とし，\eqref{eq:first-fourth} も課して
+第\ref{sec:finite-reduction}節で中心を選び直した場合は $p=4$ とする．
+計量と測度には $\widehat h_i,m_i$ を用いる．
+
+\begin{lemma}\label{lem:local-linear}
+$Z^\circ$ の一点のまわりの平坦な座標球 $B$ と，その中の
+相対コンパクトな小さい同心球 $B'$ をとる．
+$B$ のアフィン関数 $f$ に対し，近似列で $B'$ に対応する領域と
+その少し外まで定義された調和関数 $v_i$ があり，
+\[
+   v_i\to f\quad\text{一様},\qquad
+   dv_i\to\partial(f\circ\pi)\quad\text{成分の二乗強収束},\qquad
+   \int_{B'_i}|\nabla^2 v_i|^p\,dm_i\to0 .
+\]
+$B'_i$ は中心の近似点を中心とする対応する半径の球である．
+勾配は一様有界である．
+\end{lemma}
+\begin{proof}
+$B$ の内側で $B'$ を十分に含む球をとり，その外まで $f$ を保って
+$Z^\circ$ で滑らかに切断する．$Z$ に零延長したものをなお $f$ とする．
+第\ref{sec:smooth-basic}節の $f_i$ と，定理\ref{thm:recover-frame}の
+階数零の $u_i$ をとる．二つは用いる固定球で
+\[
+                     \|d(f_i-u_i)\|_2\to0
+\]
+を満たす．実際，同じ強極限をもち，差の極限のノルムは
+\eqref{eq:frame-int} と多項式近似から計算できる．
+アフィンな範囲の内側では $\|L_0u_i\|_2\to0$ でもある．
+
+$B'_i$ より固定した幅だけ広く，アフィンな範囲に入る滑らかな領域で，
+$f_i$ を境界値とする調和関数 $v_i$ をとる．
+領域は二つの同心球の間で距離を滑らかに近似してとれる．
+$g_i=f_i-v_i$ は零境界値で，最大値原理と体積比較により
+$\|g_i\|_2\le C$ である．従って
+\[
+   \int|dg_i|^2
+       =\int\langle d(f_i-u_i),dg_i\rangle+\int(L_0u_i)g_i
+       \le o(1)\|dg_i\|_2+o(1).
+\]
+零延長して少し大きな球の Poincaré 不等式を使うと
+$\|g_i\|_2\to0$ である．実際，より大きな球の中で零の部分の質量には
+正の下界がある．第\ref{sec:marked-gradients}節末の勾配上界と
+小球の質量の下界から，内側で一様収束も従う．
+
+$|dv_i|^2$ は内側で定数に二乗平均で収束する．
+ここから Hessian の二乗積分が消えることを確認する．
+$\Delta|dv_i|^2=2|\nabla^2 v_i|^2$ に対し，$c$ を $|dv_i|^2$ の
+極限の定数とする．
+第\ref{sec:smooth-basic}節の証明で，やや大きい球の中に
+一の値と零の値を含む滑らかな距離切断の近似をとり，
+熱時間を小さい正の定数に固定する．
+固定時間の熱流の Laplacian は局所一様有界である．
+実際，入力は固定球に台をもつ有界関数だから，
+半分の時間でのスペクトル分解と，残りの時間での
+\eqref{eq:frame-upper} を使える．
+さらに固定した滑らかな一変数切断を合成して，
+$B'_i$ の少し外まで一，調和な領域の内側に台をもち，
+勾配と Laplacian が一様有界な $\eta_i$ を得る．
+$\eta_i$ は必要な球内で作り，外で零延長する．
+すると
+\[
+     2\int\eta_i|\nabla^2 v_i|^2
+                    =\int(|dv_i|^2-c)\Delta\eta_i\longrightarrow0 .
+\]
+最後に $u=dv_i$ について $L_1u=0$ である．
+定理\ref{thm:recover-frame}の証明の末尾の局所計算を
+$\nabla u=\nabla^2 v_i$ に適用すれば，$p$ 乗の主張が従う．
+\end{proof}

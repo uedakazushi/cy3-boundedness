@@ -1,0 +1,67 @@
+% !TeX root = ../frame-development.tex
+\section{正則部分の有限被覆と写像}\label{sec:flat-open-cover}
+
+$U=\R e\oplus P$ とする．
+$\widehat Z^\circ\subset\R\times T$ を $Z^\circ$ の逆像とし，
+$\rho:\widehat Z^\circ\to Z^\circ$ を自然な有限被覆とする．
+$C$ を $Z^\circ$ の任意のコンパクト部分集合とする．
+
+\begin{proposition}\label{prop:flat-open}
+近似列に $C$ の固定した幅の近傍を含む開集合 $O_i$ があり，
+$Z^\circ$ への滑らかな写像 $F_i$ が存在し，次を満たす．
+\begin{enumerate}
+ \item $O_i$ は $Z^\circ$ 内の固定したコンパクト部分の
+      零に近づく近傍に含まれ，$F_i$ は共通の距離空間で
+      恒等対応に一様に近づく．
+ \item 平坦な座標で
+ \[
+          |dF_i|\le C',\qquad \|\Delta F_i\|_\infty\to0,\qquad
+                      \int_{O_i}|\nabla dF_i|^p\,dm_i\to0 .
+ \]
+ 各局所座標の微分は，内側で第\ref{sec:recover-tensors}節の
+ 意味で対応する成分に二乗強収束する．
+ \item $F_i$ で $\rho$ を引き戻して
+      $\rho_i:\widehat O_i\to O_i$，$\widehat F_i:\widehat O_i\to
+      \widehat Z^\circ$ を得る．計量と測度を局所的に引き戻す．
+      $\rho^{-1}(C)$ の近くの十分小さい固定球ごとに，
+      $\widehat F_i$ は平坦な球への近似を与える．
+      その範囲で測度は一定の正の倍数の平坦な体積に収束する．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+$C$ の近くで半径 $\delta$ の有限個の球をとり，
+それぞれの二十倍球が平坦な座標球で，さらに有限被覆もそこで
+自明となるようにする．基点に対応する近似点をそれぞれとる．
+ここでの基点は各球の中心である．
+補題\ref{lem:local-linear}で各球の十倍球にアフィン座標の
+調和近似をとり，座標を戻して $Z^\circ$ への写像 $G_{i,\alpha}$
+とする．各写像は恒等対応に一様に近い．
+$O_i$ には二倍球の和を使う．
+
+四倍球内での二つの写像の比較は一つの平坦な座標でできる．
+実際，二つの中心が $8\delta$ 以内にあり，極限の二十倍球での
+座標変換は該当する範囲で一つのアフィン等長変換である．
+二つの差は一様に零に近づき，一階微分の差も一様に零に近づく．
+後者には，十倍球内で少し広げた共通部分での調和性と局所勾配上界を使う．
+$G_{i,\alpha}$ の座標の滑らかな関数により，
+二倍球で一，四倍球の内側に台をもつ切断を作り，和で割って
+一の分割 $\eta_{i,\alpha}$ を作る．
+固定した中間の半径で切れば，写像の一様近似から台の条件が従う．
+その勾配と Laplacian は一様有界で，Hessian は $L^p$ 有界である．
+各点で近くの一つの平坦な座標を使って，
+\[
+                 F_i=\sum_\alpha\eta_{i,\alpha}G_{i,\alpha}
+\]
+をとる．和が一なので定義は座標によらない．
+一の分割を微分した各項には一つの $G_{i,\alpha}$ または
+その微分との差が現れ，これらは一様に消える．
+調和性と補題\ref{lem:local-linear}から第二項を得る．
+
+引き戻しは
+$\widehat O_i=\{(y,z):F_i(y)=\rho(z)\}$ である．
+各固定した小球で下の少し大きな球が一つの座標近傍に入れば，
+その上は $|H|$ 個のコピーに分かれる．
+小球内の二点の最短線は三倍球内に入るので，
+十分内側の小球で持ち上げた計量の距離も近似される．
+測度については第\ref{sec:interval-rescaling}節末の記述を使う．
+\end{proof}

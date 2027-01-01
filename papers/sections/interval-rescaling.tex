@@ -1,0 +1,91 @@
+% !TeX root = ../frame-development.tex
+\section{閉区間の内部で最初に見える長さ}\label{sec:interval-rescaling}
+
+ここからは，滑らかな連結複素射影三次元多様体 $X_i$ で
+\[
+ K_{X_i}\simeq\mathcal O_{X_i},\qquad
+ H^1(X_i,\mathcal O)=H^2(X_i,\mathcal O)=0,\qquad \rho(X_i)=1
+\]
+とする．捩れを除く Picard 群の正の生成元を $H_i$ とし，
+$d_i=H_i^3$，$c_i=H_i c_2(X_i)$ とおく．
+$H_i/d_i^{1/3}$ の Ricci 平坦計量の直径を $D_i$，
+さらに直径一にした計量を $h_i$，その体積を $V_i=1/(6D_i^6)$，
+確率体積測度を $\mu_i$ とする．$b_3(X_i)$ は有界とし，
+$(X_i,h_i,\mu_i)$ が閉区間に収束すると仮定する．
+
+\subsection{最初の長さ}
+Xingying Li \cite[定理9.1，9.2]{XLi} の球体積による長さを
+\begin{equation}\label{eq:first-five}
+             1\ge r_i\ge u_i\ge s_i\ge t_i\ge v_i>0,\qquad
+                         r_i u_i s_i t_i v_i\asymp V_i
+\end{equation}
+とする．同定理の最初の段階の本質次元が一なので $r_i\to0$ である．
+部分列で各比の極限を固定し，五つのうち $r_i$ と同程度の長さの
+個数を $l$ とする．本節以後では
+\begin{equation}\label{eq:first-scale-small}
+               r_i^3\int_{X_i}|\Rm(h_i)|^{3/2}\,d\mu_i\longrightarrow0
+\end{equation}
+を仮定する．直径一での曲率の二乗平均の有界性があれば十分である．
+より一般に $r_i^4D_i^4 c_i/d_i^{1/3}\to0$ でもよい．
+実際，Ricci 平坦 Kähler 計量の Chern--Weil 公式により
+$\int |\Rm(h_i)|^2\,d\mu_i$ は $D_i^4 c_i/d_i^{1/3}$ の
+次元のみによる正の定数倍である
+（\cite[補題88.1]{Short}の規格化）．
+
+各 $i$ の実調和三形式の $L^2(dV_{h_i})$ 正規直交基底を
+$\{\varphi_{i,a}\}$ とし，
+\[
+           \gamma_i=\sum_a|\varphi_{i,a}|_{h_i}^2\,dV_{h_i}
+\]
+とする．その質量は $b_3(X_i)$ である．
+
+\begin{lemma}\label{lem:first-scale}
+任意の内点の開区間の中に極限をもつ中心 $o_i$ を，部分列で次のように
+とれる．$\widehat h_i=r_i^{-2}h_i$，$B_R'=B_{\widehat h_i}(o_i,R)$，
+$m_i=\mu_i/\mu_i(B_1')$ とする．
+\begin{enumerate}
+ \item ある $a>0$ に対して $\mu_i(B_1')/r_i\to a$ であり，
+   各固定 $R>0$ で $\gamma_i(B_R')\le C_R r_i$ である．
+ \item $(X_i,\widehat h_i,m_i,o_i)$ は定理\ref{thm:frame-development}を
+   $K=SU(3)$ として適用でき，極限は
+   \[
+             Z=\R e\times Y,\qquad Y=\Gamma\backslash e^\perp
+   \]
+   となる．$Y$ は本質次元 $l$ のコンパクト空間で，
+   $e^\perp=\R Je\oplus L$ に命題\ref{prop:compact-five}が適用できる．
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+指定した開区間の内側の閉区間で正の極限測度をもつものをとる．
+その近傍の正の測度をもつ点の集合で
+\[
+     \sup_{\delta>0}\frac{\gamma_i(B_\delta)}{\mu_i(B_\delta)}\le C,
+   \qquad
+     \sup_{\delta>0}\frac{r_i^3}{\mu_i(B_\delta)}
+                 \int_{B_\delta}|\Rm(h_i)|^{3/2}\,d\mu_i=o(1)
+\]
+とできる．球は各点を中心とし，体積比較と極大不等式を使った．
+実際，第一の定数は十分大きく，第二の閾値は
+\eqref{eq:first-scale-small} の左辺の平方根に $1/i$ を加えればよい．
+この集合の測度が一様に正になるようにして
+\cite[定理9.2]{XLi} を使う．その中心において同論文の式(9.1)により
+$\mu_i(B_1')\asymp r_i$ で，$\mu_i(B_R')\le C_R r_i$ でもある．
+極大不等式で選んだ条件から第一項と
+\eqref{eq:small-curvature-frame} が従う．同じ定理により
+この尺度で実直線と本質次元 $l\ge1$ のコンパクト空間との積を得る．
+正則体積形式の位相を選んで $SU(3)$ 束をとり，
+系\ref{cor:frame-lines}を使えばよい．
+\end{proof}
+
+命題\ref{prop:compact-five}の第一の場合も
+$Y=P/\Lambda$ と表す．この場合トーラス上の有限群を自明とし，
+第二の場合の $H$ と合わせて $H_0$ と書く．
+$T=P/\Lambda$ とすれば，$l=\dim P$ であり，
+$m$ は $dx\,d\operatorname{vol}_T$ の $\R\times Y$ への像の定数倍である．
+ここで $x$ は $e$ 方向の座標である．
+実際，\eqref{eq:quotient-heat} は $\R\times T$ での平坦な熱流を
+$H_0$ 不変な関数に制限したもので，この像測度について
+正の対称核をもつ．この核は平坦な熱核を有限群で平均すれば得られる．
+$m$ についても正の連続な対称核があるから，同じ遷移確率を
+基点で比較すると両測度の比は正の連続関数であり，
+対称性からこの比は定数となる．

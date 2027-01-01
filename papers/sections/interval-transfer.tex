@@ -1,0 +1,71 @@
+% !TeX root = ../frame-development.tex
+\section{二次の自乗と三次の周期}\label{sec:interval-transfer}
+
+$\kappa_0$，$\Theta_0$ を標準 Kähler 形式，
+標準正則体積形式とする．$\Theta_0$ はユニタリ座標で
+$dz_1\wedge dz_2\wedge dz_3$，二乗ノルムは八とする．
+$h_i$ に対する形式を $\kappa_i,\Theta_i$ とする．
+実三次類 $z$ に対して
+\begin{equation}\label{eq:frame-period}
+       Z_i(z)=\frac1{\sqrt{8 V_i}}\int_{X_i}
+                      \langle z,\Theta_i\rangle_{h_i}\,dV_{h_i}
+\end{equation}
+とする．代表の取り方によらず，Hodge 星の作用から
+単位正則体積形式との交叉数に共通の単位複素数を掛けたものである．
+$\|\cdot\|$ は調和代表の $L^2$ ノルムとする．
+
+\begin{proposition}\label{prop:first-degree}
+補題\ref{lem:first-scale}の全ての極限について
+\begin{equation}\label{eq:complex-line-invisible}
+                       Je\in W,\qquad P\subset L .
+\end{equation}
+また，$T$ 上の任意の $H_0$ 不変な定二形式 $\beta$ について，
+\[
+            \xi_i=\sqrt{V_i}/r_i^2
+\]
+とすると，有限個の整三次類の列 $z_{i,j}$ と固定した実数 $a_j$ があり，
+\begin{equation}\label{eq:frame-period-value}
+ \|z_{i,j}\|\le C\xi_i,\qquad
+ \lim_i\sum_j a_j Z_i(z_{i,j})/\xi_i
+              =\frac{a M}{\sqrt8}\langle e^\flat\wedge\beta,\Theta_0\rangle .
+\end{equation}
+ここで $a,M$ は補題\ref{lem:first-scale}，
+命題\ref{prop:nerve-frame}の正の定数である．
+\end{proposition}
+\begin{proof}
+$b=Je$ は全ての回転で固定され，$P$ は不変なので
+$\beta=(\operatorname{pr}_P b)^\flat$ は $T$ 上の不変な定一形式である．
+命題\ref{prop:nerve-frame}で $p=1$，$\Phi_0=\kappa_0$ とする．
+$\alpha_i(c_\beta)$ は $dx_i$ を因子にもつので自乗が零である．
+$H^2(X_i,\R)$ は $H^2(X_i,\mathcal O)=0$，Lefschetz の
+$(1,1)$ 定理と Picard 数一により $\kappa_i$ の生成する直線である．
+従って二次類は零であり，平行な Kähler 形式との積分内積も零である．
+式 \eqref{eq:frame-nerve-pair} から
+\[
+            0=\kappa_0(e,\operatorname{pr}_P b)
+                             =|\operatorname{pr}_P b|^2
+\]
+を得る．命題\ref{prop:compact-five}の第一の場合はこれで消え，
+以下 $H_0=H$ は回転の有限群である．
+
+次に $p=2$ とし，$C_\Z$ の基底 $c_j$ を用い
+$c_\beta=\sum a_j c_j$，$z_{i,j}=[\alpha_i(c_j)]$ とする．
+実調和三形式の正規直交基底を使い，積分の範囲を台に限ると，
+\[
+ \begin{split}
+    \|z_{i,j}\|^2
+      &\le\|\alpha_i(c_j)\|_{L^2(h_i)}^2\,\gamma_i(B_R')\\
+      &\le C r_i^{-6} V_i\,\mu_i(B_R')\,\gamma_i(B_R')
+                     \le C V_i/r_i^4 .
+ \end{split}
+\]
+$\gamma_i$ の評価が，台だけによる上界をさらに $r_i$ 倍している．
+一方 $\widehat\Theta_i=r_i^{-3}\Theta_i$ なので，
+\[
+     \frac{Z_i(z_{i,j})}{\xi_i}
+        =\frac{\mu_i(B_1')}{\sqrt8\, r_i}
+                \int\langle\alpha_i(c_j),\widehat\Theta_i\rangle_{\widehat h_i}
+                                                     \,dm_i .
+\]
+命題\ref{prop:nerve-frame}で残る式が従う．
+\end{proof}

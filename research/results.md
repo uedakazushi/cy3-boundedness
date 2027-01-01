@@ -26,6 +26,8 @@ $d=H^3$、$c=Hc_2(X)$、$D$ は $H/d^{1/3}$ の Ricci 平坦計量の直径と�
 
 ## 枠の上での熱流
 
+**区間の内部で見えるトーラス。** $r_i\ge u_i\ge s_i\ge t_i\ge v_i$ を、直径を除いた五つの [Xingying Li の長さ](https://hexagonmath.org/2612.03531v2) とする。$b_3$ 有界、$d_i\to\infty$、変形点の選択後の極限が閉区間なら、[枠の展開稿系19.2](../papers/sections/visible-orders.tex) により $r_iD_i^{6/5}\to\infty$ である。$s_i\asymp r_i$ なら $r_iD_i(c_i/d_i^{1/3})^{1/4}$ にも正の下界がある。[定理18.1](../papers/sections/first-factor.tex) は $r_i^3\int|\mathrm{Rm}|^{3/2}d\mu_i\to0$ のとき、$s_i=o(r_i)$ を示す。選んだ中心で $r_i$ を単位にすると極限は直線と一次元または二次元の平坦トーラスの有限商の積である。[命題17.1](../papers/sections/interval-transfer.tex) は $Je$ が見えないことを二次類の自乗から示し、整三次類を調和射影で評価する。回転は位数 $1,2,3,4,6$ だけであり、[定理20.1](../papers/sections/finite-reduction.tex) はこの有限群を除いて枠を作る。[命題23.1](../papers/sections/oriented-linear-frame.tex) は回転の固定点を避ける帯で有限被覆を実現し、発散が一様に消える近似枠を得る。
+
 **小さい曲率から商を得る。** [枠の展開稿定理1.1](../papers/sections/frame-setting.tex) は閉 Ricci 平坦多様体の列で各固定球上の曲率の $3/2$ 乗平均が零に近づくとき、近似列上の枠を仮定せずに、測度付き極限をユークリッド運動群の閉部分群による商として表す。[命題3.1](../papers/sections/tensor-gradient.tex) の三乗評価、[補題6.1](../papers/sections/compact-orbits.tex) の同時分布と [定理8.1](../papers/sections/horizontal-action.tex) の平行移動を使う。[系9.2](../papers/sections/frame-quotient.tex) により、Calabi–Yau 三次元多様体で直線が分裂すると残る回転は $SU(2)$ に入る。群の離散性と回転の有限性は仮定していない。[定理11.1](../papers/sections/recover-tensors.tex) と [命題12.1](../papers/sections/marked-gradients.tex) は回転の固定テンソルを近似列に戻し、直線の高さの調和近似の勾配と照合する。
 
 ## 辺の反射と長方形

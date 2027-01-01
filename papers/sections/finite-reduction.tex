@@ -1,0 +1,72 @@
+% !TeX root = ../frame-development.tex
+\section{有限群を除いて定まる枠}\label{sec:finite-reduction}
+
+\begin{theorem}\label{thm:finite-reduction}
+定理\ref{thm:first-factor}の設定で，
+$p=3$ とする．さらに
+\begin{equation}\label{eq:first-fourth}
+                  r_i^4\int_{X_i}|\Rm(h_i)|^2\,d\mu_i\to0
+\end{equation}
+であれば $p=4$ としてよい．
+補題\ref{lem:first-scale}の中心を上記のようにとると，
+$0\le\chi_i\le1$ の滑らかな関数と，$\{\chi_i>0\}$ 上の
+局所的な滑らかな $SU(3)$ 枠 $A_i$ で次を満たすものがある．
+計量と測度には $\widehat h_i,m_i$ を使う．
+\begin{enumerate}
+ \item 局所枠の変換は上記の有限群 $H$ の元の右作用である．
+ \item 全ての固定した $R>0$ に対して
+ \begin{equation}\label{eq:finite-reduction}
+       \int_{B_R'}\left(1-\chi_i+|d\chi_i|^p+
+                                \chi_i^p|\nabla A_i|^p\right)\,dm_i\to0 .
+ \end{equation}
+ \item 各 $H$ 不変な定テンソルの $A_i$ による像は
+ $\chi_i$ を掛けて零延長すると，その定テンソルに
+ 第\ref{sec:recover-tensors}節の意味で局所二乗強収束する．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+$K=SU(3)$ とし，$z$ を $L$ の単位ベクトル，$N=|H|$ とする．
+ベクトルと余ベクトルを同一視し，
+\[
+         B=\left(e,\ \left(\sum_{h\in H}(h z)^{\otimes j}\right)_{1\le j\le N}
+                                                                   \right)
+\]
+を考える．$K$ における固定部分群はちょうど $H$ である．
+実際，$e$ を固定する元は $SU(2)$ に属する．
+任意の線型汎関数と各テンソルを縮約して得る最初の $N$ 個の冪和は，
+Newton 恒等式によりその汎関数での軌道の値の多重集合を決める．
+二つの有限軌道の和集合を分離する一つの汎関数をとれば，
+$B$ を固定する元は $H z$ を保つ．
+$SU(2)$ は $L$ の単位球面上で自由に作用するので主張が従う．
+
+$K$ 軌道 $\mathcal O=K B$ はテンソルの空間内の
+コンパクトな滑らかな部分多様体であり，$K/H$ と同型である．
+$B$ を構成するテンソルを同時に定理\ref{thm:recover-frame}で近似し，
+その組を $B_i$ とする．\eqref{eq:first-fourth} のときには
+補題\ref{lem:first-scale}の中心の選択で，
+$r_i^4|\Rm(h_i)|^2$ の極大関数も零に近づくようにできる．
+これは測度が一様に正のまま \cite[定理9.2]{XLi} を使う前に行う．
+従って $B_i$ は局所的に $\int|\nabla B_i|^p\to0$ となる．
+また枠に関して $\mathcal O$ への距離は二乗平均で消える．
+これは極限の成分が常に $\mathcal O$ に属することと，
+有界範囲での連続関数の一様近似による．
+
+$\mathcal O$ の十分小さい固定した管状近傍で最近点射影をとり，
+そのさらに内側で一，管の境界の少し手前で零となる，
+距離の二乗の滑らかな関数を $\chi_i$ とする．
+これらは $K$ 同変または不変で，束上でも定義できる．
+最近点射影が与える $K/H$ の値を局所的に $K$ に持ち上げれば
+求める枠である．$\{\chi_i>0\}$ 上で
+$|d\chi_i|+|\nabla A_i|\le C|\nabla B_i|$ である．
+実際，各点で一階まで平行な枠で計算し，射影の微分と
+$K/H\to\mathcal O$ の逆写像の微分の有界性，
+$K\to K/H$ が有限被覆であることを使う．
+これで \eqref{eq:finite-reduction} を得る．
+第三項は $H$ 不変なテンソルの像が $\mathcal O$ の点に連続に依存し，
+$\chi_i$ を掛ければ管の外で零に延長できることから従う．
+\end{proof}
+
+ここで得た有限群の不定性は $\{\chi_i>0\}$ 上のものである．
+この開集合に付随する被覆を切断の零点を越えて延ばすこと，
+あるいは任意の小さい長さに一様な持ち上げを得ることは，
+この定理の主張には含まれない．

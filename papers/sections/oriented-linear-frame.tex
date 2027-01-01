@@ -1,0 +1,63 @@
+% !TeX root = ../frame-development.tex
+\section{向きを決めた近似枠}\label{sec:oriented-linear-frame}
+
+$\widehat Z^\circ$ では接空間を $U$ に同一視する．
+第\ref{sec:flat-open-cover}節の $\widehat O_i$ で，
+平行な $U$ 値一形式を $\widehat F_i$ で引き戻して得る
+$U$ 値一形式を $d\widehat F_i$ と記す．
+測度は $m_i$ の局所的な引き戻し $\widehat m_i$ を使う．
+
+\begin{proposition}\label{prop:oriented-frame}
+$\widehat O_i$ 上に滑らかな線型写像の族
+$A_i:\R^6\to T\widehat O_i$ で，次を満たすものがある．
+\begin{align}
+ \sup |A_i|&\le C',\qquad
+  \sup_{|v|\le1}\|\operatorname{div}(A_i v)\|_\infty\to0,\qquad
+                         \int|\nabla A_i|^p\,d\widehat m_i\to0,
+                                      \label{eq:oriented-gradient}\\
+ \int \big(&|A_i^t A_i-I|^2+
+   |d\widehat F_i\circ A_i-\operatorname{pr}_U|^2+
+   |A_i^*\widehat\kappa_i-\kappa_0|^2+
+   |A_i^*\widehat\Theta_i-\Theta_0|^2\big)\,d\widehat m_i\to0 .
+                                      \label{eq:oriented-gram}
+\end{align}
+計量と平行形式を $\widehat O_i$ に引き戻した記号を省いた．
+\end{proposition}
+
+\begin{proof}
+$w$ を $P$ の単位ベクトルとする．$X_i',Y_i'$ を
+$d\widehat F_i$ の $e,w$ 成分に双対な勾配とする．
+$\widehat\Theta_i$ の実部を $\Phi_i$ とし
+\[
+                    \langle Z_i',v\rangle=\Phi_i(X_i',Y_i',v)
+\]
+とする．標準の $e,w$ に対する同じ定義の単位ベクトルを $z$ とする．
+$w\perp e,Je$ により
+$e,Je,w,Jw,z,Jz$ は正規直交基底である．
+$A_i$ はこの順に $X_i',JX_i',Y_i',JY_i',Z_i',JZ_i'$ を
+対応させるものとする．
+勾配は一様有界で，その共変微分の $p$ 乗積分は消える．
+二つの勾配の発散の上限は命題\ref{prop:flat-open}で消え，
+$J$ 倍の発散は Hessian の対称性から恒等的に零である．
+$\Phi_i$ が平行であり，二つの勾配の微分が対称なので
+$Z_i'$ の発散も零である．$JZ_i'$ は正則体積形式の虚部を
+使った同じ形の場であり，これも発散が零である．
+これで \eqref{eq:oriented-gradient} を得る．
+
+各平坦な座標球での強収束を用いる．
+極限の座標の微分は $\operatorname{pr}_U$ の各成分である．
+厳密には $q$ から来る座標の枝と持ち上げに使う枝が違えば，
+その間には $H$ の元の作用が入る．
+このとき $e,w$ の逆像の方向には同じ元の逆が作用し，
+$SU(3)$ の元なので $z$ にも同じ元の逆が作用する．
+従って，どの枝でも $A_i$ に対応する極限での枠は
+$SU(3)$ 枠で，$d\widehat F_i$ との合成は
+$\operatorname{pr}_U$ である．有界な成分の有限積の収束から
+\eqref{eq:oriented-gram} を得る．
+\end{proof}
+
+命題\ref{prop:oriented-frame}の枠は，回転の固定点から
+一定の距離を置いたコンパクト集合の近くで使える．
+回転が自明なときは，任意の固定した長さの帯全体に使える．
+定理\ref{thm:finite-reduction}の枠と違い，値が正規直交枠であることは
+要求せず，発散の一様な上界を確保している．

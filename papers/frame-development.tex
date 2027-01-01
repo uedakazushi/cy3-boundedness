@@ -46,7 +46,7 @@
 \newcommand{\Id}{\mathrm{Id}}
 \title{曲率の積分が小さい Ricci 平坦多様体の\\枠の上での熱流とユークリッド運動群}
 \author{}
-\date{2027年1月1日\quad v1.0}
+\date{2027年1月1日\quad v1.1}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -61,6 +61,11 @@
 その上の微分を積分して平行移動の作用を得る．
 さらに，極限の商で一定なテンソルを，近似列上で微分の三乗平均が
 消えるテンソルに戻し，直線の座標の勾配と比較する．
+Calabi--Yau 三次元多様体の閉区間への崩壊に適用し，最初の短い
+長さで曲率の積分が消えるとき，Picard 数一と整三次類の周期の条件から
+この長さでのコンパクト因子を一次元または二次元のトーラスの有限商に限る．
+曲率に追加条件がないときにも，原始次数の発散と両立する
+五つの短い長さは全てが同程度にはなれない．
 \end{abstract}
 
 \input{sections/frame-setting}
@@ -75,11 +80,32 @@
 \input{sections/tensor-inputs}
 \input{sections/recover-tensors}
 \input{sections/marked-gradients}
+\input{sections/compact-five}
+\input{sections/interval-rescaling}
+\input{sections/smooth-basic}
+\input{sections/compact-nerve}
+\input{sections/interval-transfer}
+\input{sections/first-factor}
+\input{sections/visible-orders}
+\input{sections/finite-reduction}
+\input{sections/local-linear-functions}
+\input{sections/flat-open-cover}
+\input{sections/oriented-linear-frame}
 
 \begin{thebibliography}{99}
+\bibitem{Xu}
+K.~Xu, \emph{Picard ranks and Hodge numbers of Calabi--Yau varieties},
+\arx{2611.30618v3}.
 \bibitem{XLi} X. Li,
 \emph{The Morrison--Kawamata cone conjecture in dimension three},
 \href{https://hexagonmath.org/2612.03531v2}{Hexagon:2612.03531v2}.
+\bibitem{MainCY}
+\emph{Picard 数一の Calabi--Yau 三次元多様体上の曲線の正規化次数と算術種数}，
+\href{https://github.com/uedakazushi/cy3-boundedness/blob/main/papers/cy3-boundedness.tex}
+{\texttt{cy3-boundedness.tex}}．
+\bibitem{Short} \emph{Calabi--Yau 三次元多様体の変形と短い整三次類をもつ部分の体積}，
+\href{https://github.com/uedakazushi/cy3-boundedness/blob/main/papers/short-classes.tex}
+{\texttt{short-classes.tex}}，v4.0．
 \bibitem{Dual} \emph{非崩壊 RCD 空間の双対性と Calabi--Yau 三次元多様体の崩壊極限}，
 \href{https://github.com/uedakazushi/cy3-boundedness/blob/main/papers/limit-duality.tex}
 {\texttt{limit-duality.tex}}，v3.2．

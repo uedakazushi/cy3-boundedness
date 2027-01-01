@@ -1,0 +1,85 @@
+% !TeX root = ../frame-development.tex
+\section{最初のコンパクト因子は二次元以下}\label{sec:first-factor}
+
+次の定理でのみ必要になる変形点の条件を明示する．
+$b_3>2$ のとき，整三次類 $z,w$ に対し
+\begin{equation}\label{eq:frame-small-area}
+    \left|\operatorname{Im}\big(Z_i(z)\overline{Z_i(w)}\big)\right|
+                     \le C\|z\wedge w\|^{1+1/256}
+\end{equation}
+が成り立つとする．外積は実コホモロジーの第二外冪で，
+Hodge 内積からのノルムを使う．
+\cite[定理18.1，系18.2]{Short}で $r=1$ とした点でこの条件を満たせる．
+そこでの $r$ は本稿の球体積から得る $r_i$ とは別である．
+$b_3=2$ のときこの条件は不要である．
+
+\begin{theorem}\label{thm:first-factor}
+第\ref{sec:interval-rescaling}節の仮定，特に
+\eqref{eq:first-scale-small}を課す．
+$b_3>2$ のときにはさらに \eqref{eq:frame-small-area} を課す．
+このとき
+\[
+               s_i=o(r_i),\qquad
+          \lim_i r_i/V_i^{1/5}=\infty .
+\]
+補題\ref{lem:first-scale}で得られるコンパクト因子 $Y$ は
+次のいずれかである．
+\begin{enumerate}
+ \item $u_i=o(r_i)$ のとき，円周，またはその反射による商の閉区間である．
+ \item $u_i\asymp r_i$ のとき，二次元平坦トーラス，
+ または位数 $2,3,4,6$ の回転によるその商である．
+\end{enumerate}
+各場合で，トーラスの方向 $P$ は
+$\langle e,Je\rangle^\perp$ に含まれる．
+第二の場合に $P$ が複素直線でなければ，
+整三次類の第一極小値 $\lambda_i$ について
+$\lambda_i\le C'\sqrt{V_i}/r_i^2$ である．
+\end{theorem}
+\begin{proof}
+\eqref{eq:first-five} より
+$\xi_i^2=V_i/r_i^4\le C r_i\to0$ である．
+\eqref{eq:frame-period-value} で考える有限個の整類の全ての組で，
+\[
+           \operatorname{Im}(Z_i(z_{i,j})\overline{Z_i(z_{i,k})})
+                                                     =o(\xi_i^2)
+\]
+となる．$b_3>2$ なら \eqref{eq:frame-small-area} による．
+$b_3=2$ なら交叉数は絶対値が $O(\xi_i^2)$ の整数なので
+十分先で零となり，二次元の非退化交代空間で二つの類が実一次従属となる．
+従って固定した実一次結合に対しても同じ結論である．
+
+$L$ 上に複素交代形式
+$\Psi(v,w)=\Theta_0(e,v,w)$ をとる．
+$\operatorname{Re}\Psi,\operatorname{Im}\Psi$ は $SU(2)$ 不変で，
+任意の非零実一次結合が非退化である．
+実際，ユニタリ座標で $\Psi=dz_2\wedge dz_3$ とできる．
+よって三次元以上の実部分空間に制限した二形式は実一次独立である．
+仮に $\dim P\ge3$ なら，
+$\beta_1=\operatorname{Re}\Psi|_P$，
+$\beta_2=\operatorname{Im}\Psi|_P$ はともに $H$ 不変であり，
+\eqref{eq:frame-period-value} を二つに使えば，二つの極限の
+実部と虚部の行列は正の定数倍を除いて $\beta_1,\beta_2$ の
+Gram 行列である．その行列式は正であり，周期の面積の消滅に反する．
+従って $l=\dim P\le2$ である．
+任意の部分列から同じ議論を行えるので $s_i=o(r_i)$ となり，
+$V_i\asymp r_i u_i s_i t_i v_i=o(r_i^5)$ が従う．
+
+$\dim P=1$ なら忠実な有限線型群は高々位数二である．
+$\dim P=2$ なら，各非自明な元は固定ベクトルをもたないため，
+反射は現れず $H$ は巡回回転群である．生成元のトーラス上の
+アフィン作用は $I-g$ の可逆性により固定点をもつ．
+そこを原点に移すと線型作用であり，格子を保つので
+$2\cos\theta=\tr(g|_P)$ が整数である．
+非自明なら位数は $2,3,4,6$ に限られる．
+
+二次元の $P$ が複素直線でなければ $\Psi|_P\ne0$ なので，
+二つの $\beta$ のうち一つを使った \eqref{eq:frame-period-value}
+の極限は非零である．従って十分先では得た有限個の整三次類の
+うち少なくとも一つが捩れを除いて非零である．
+\end{proof}
+
+本定理は，\cite[定理81.1]{Short} での
+$\operatorname{div}B=\operatorname{div}(JB)=0$ を課した
+一形式の最初の固有値の上界を用いていない．
+一方，その定理にある $s_i=o(u_i)$ や第三の方向の指定には，
+第一より短い長さでの比較が別に必要になる．

@@ -1,0 +1,56 @@
+% !TeX root = ../frame-development.tex
+\section{回転の位数と長さの下界}\label{sec:visible-orders}
+
+\begin{corollary}\label{cor:visible-orders}
+定理\ref{thm:first-factor}で二次元の $Y$ に非自明な回転があるとき，
+$Y$ の台は二次元球面である．錐点の位数は
+\[
+   \begin{array}{c|cccc}
+         |H|&2&3&4&6\\ \hline
+         \text{錐点の位数}&(2,2,2,2)&(3,3,3)&(2,4,4)&(2,3,6)
+   \end{array}
+\]
+の通りである．一次元のときの非自明な回転と，
+二次元の位数二の元はどちらも $L$ 全体で $-I$ である．
+\end{corollary}
+\begin{proof}
+生成元を $g$ とする．$g^j\ne1$ なら固定点数は
+$|\det(I-g^j|_P)|=2-2\cos(j\theta)$ である．
+実際，固定点はトーラスの全射自己準同型 $I-g^j$ の核である．
+位数四の場合は全群の固定点が二つ，位数二の部分群の固定点が四つで，
+差の二点は一軌道である．位数六では全群の固定点が一つ，
+位数三では三つ，位数二では四つであり，余分な二点と三点は
+それぞれ一軌道である．位数二，三の場合は生成元の固定点を数えればよい．
+商は向き付けられた閉曲面である．錐点を頂点とする三角形分割の
+持ち上げで，台の Euler 数は各位数 $m_j$ に対する
+$\sum_j(1-1/m_j)=2$ となる．
+最後の主張は $SU(2)$ の唯一の位数二の元から従う．
+\end{proof}
+
+\begin{corollary}\label{cor:frame-growth}
+直径一の極限が区間で，$b_3$ 有界，$d_i\to\infty$ とし，
+$b_3>2$ では \eqref{eq:frame-small-area} の点を使う．
+\eqref{eq:first-scale-small} を仮定しなくても，
+\begin{equation}\label{eq:frame-length-growth}
+                   r_i D_i^{6/5}\longrightarrow\infty .
+\end{equation}
+さらに $s_i\asymp r_i$ である任意の部分列について
+\[
+           \liminf_i r_i D_i(c_i/d_i^{1/3})^{1/4}>0 .
+\]
+\end{corollary}
+\begin{proof}
+後者が零となるさらに部分列があれば，
+第\ref{sec:interval-rescaling}節の Chern--Weil 公式と
+Hölder 不等式により \eqref{eq:first-scale-small} が成り立ち，
+定理\ref{thm:first-factor} に反する．
+もし \eqref{eq:frame-length-growth} に反して
+$r_i=O(D_i^{-6/5})$ となる部分列があれば，
+\eqref{eq:first-five} により五つとも同程度である．
+一方，$c_i/d_i^{1/3}$ は有界である．ここで Xu の
+\cite[定理3.1]{Xu} の階数一の場合を使う
+（\cite[補題2.1，付録]{MainCY}，\cite[補題88.1]{Short}）．
+$d_i\to\infty$ より $D_i\to\infty$ であり，実際ここでは
+区間への崩壊と \eqref{eq:first-five} だけでよい．
+従って $r_i D_i\to0$ で，後者の下界と両立しない．
+\end{proof}
