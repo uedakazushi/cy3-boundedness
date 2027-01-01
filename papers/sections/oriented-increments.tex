@@ -1,0 +1,110 @@
+% !TeX root = ../limit-duality.tex
+\section{符号を固定した増分の微分}\label{sec:oriented-increments}
+
+\eqref{eq:arrow-potential}が成り立つとする．
+補題\ref{lem:gram-coordinates}により，各枠で
+\[
+             u_a(x)=\lim_{r\downarrow0}U(f_{x,r}),\qquad
+                         D_a(x)>0
+\]
+をほとんど至る所で定められる．実際，二進半径で比較した誤差の和は
+$O(r)$ であり，中間の半径も比較できる．
+$h(t)=\arctan t$ とする．
+
+\begin{proposition}\label{prop:oriented-increments}
+二つの枠が使える所で $\tau_b=\epsilon\tau_a$ ならば
+$u_b=\epsilon u_a$ がほとんど至る所で成り立つ．
+$h(u_a)$ は任意の正の閾値の上で Sobolev 関数であり，
+\begin{equation}\label{eq:oriented-increments}
+               d\,h(u_a)=h'(u_a)\,w*_{a} C_1
+\end{equation}
+となる．ここで $*_{a}$ は向き $\tau_a$ での Hodge 星である．
+閾値の上とは，$D_a$ の滑らかな切断関数で，零の近傍で消えるものを
+掛けると $W^{1,2}(Y,m)$ に属し，切断が一である所で上式が成り立つ，
+という意味である．
+\end{proposition}
+
+\begin{proof}
+\proofstep{向きの比較}
+二つの正規化した組の微分を互いに移す直交行列を $O$ とする．
+$\det O=\epsilon$ である．両方の勾配内積と混合内積の Lebesgue 点 $x$ で
+$f^a_{x,r}-O f^b_{x,r}$ は半径 $10r$ 上で一様に零に近づく．
+これは拡大極限で差の勾配が零となり，中心で値が零であることによる．
+従ってこの $O$ で矢ができる．誤差は $O_x(r)$ だから，
+極限に移して最初の主張を得る．
+
+\proofstep{有界化と Sobolev 性}
+$D_a(x),D_a(y)>\delta$ とする．$r=16d(x,y)$ が
+補題\ref{lem:gram-coordinates}の上限以下ならば，
+同じ中心での無限個の比較と一つの平行移動の比較から
+\[
+                         |u_a(x)-u_a(y)|\le C d(x,y).
+\]
+従って $u_a$ は $M$ の各有界部分で Lipschitz であり，可測である．
+半径の条件が成り立たないときは $h$ の有界性を使う．
+$\theta$ を $\{D_a\le\delta\}$ で消える $D_a$ の滑らかな切断関数とし，
+$v=\theta h(u_a)$ を零延長する．\eqref{eq:gram-hajlasz}と合わせると
+\[
+                   |v(x)-v(y)|\le C d(x,y)(M(x)+M(y))
+\]
+が一つの零集合の外の任意の二点で成り立つ．
+特に片方で $D_a\le\delta$ のときは切断関数の差だけでよい．
+
+この不等式と $M\in L^2$ から $v\in W^{1,2}$ である．
+実際，$\{M\le j\}$ から $2Cj$-Lipschitz に延長して同じ上界で切る．
+この延長の微分は，$\{M\le j\}$ ではさらに小さい二進閾値の
+延長との局所性で $C'M$ 以下となる．補集合でも
+$j^2m\{M>j\}\to0$ なので，エネルギーは一様有界である．
+
+\proofstep{異なる中心の比較}
+\cite[命題17.4]{XLi} の増分計算をこの向きで行う．
+$D_a>\delta$ で $M$ が有界な部分に制限し，
+$G$ が相対的に連続な可算個の可測部分にさらに分ける．
+零集合は無視する．各部分の密度点 $x$ を，勾配内積と
+$C_1$ の各座標での評価値の Lebesgue 点で，四次元密度が $w(x)$，
+測度付き接錐がユークリッド空間となるように選ぶ．
+同じ部分の $y\to x$ に対し $r=16d(x,y)$，
+$b=A_x(a(y)-a(x))/r$ とする．
+$b$ が収束する部分列ごとに，$f_{x,r}$ の座標で
+$F_t$ は $v'\mapsto v'-tb$ に誤差 $o(1)$ で一致し，
+$t$ 微分は $-b+o(1)$ である．
+$A_y A_x^{-1}\to I$ だから空間微分の三つの積には，
+$r^{-3}$ を出した後で $A_x da$ の三つの積を使える．
+
+$\eta=w*_{a}C_1$ とし，$(A_x da)_x$ を $T_xY$ から
+$\R^4$ への直交同型とすると，この矢について
+\[
+                    r^{-1}S_{C_1}(\beta_F)
+                    =\eta_x\big((A_x da)_x^{-1}b\big)+o(1).
+\]
+実際，$r^{-4}m$ は $w(x)$ 倍の Lebesgue 測度に近づき，
+各 $t$ で $\psi(v'-tb)$ の積分は一である．
+三形式の評価値を中心の値に置き換えた誤差は上記の Lebesgue 点の
+性質から零に近づく．符号は
+$-\langle C_1,\iota_Y\tau_a\rangle=\langle *_{a} C_1,Y^\flat\rangle$
+による．
+
+\proofstep{中心を固定した比較}
+同じ尺度の各端の値を極限 $u_a$ に取り替えたときの誤差は
+$o(r)$ である．実際，第 $k$ 番目の二進半径の比較では
+中心のまわりの拡大縮小を使うため，$r$ で割った極限で
+$\psi$ に掛かるパラメータ微分は中心に関して奇関数となる．
+$k$ を固定すれば $y$ の側でも $B_{Cr}(x)$ 上での同じ
+Lebesgue 点の計算でよい．各項の上界は $C2^{-k}$ であり総和に移せる．
+以上により
+\[
+     u_a(y)-u_a(x)=
+          \eta_x\big((da)_x^{-1}(a(y)-a(x))\big)+o(d(x,y))
+\]
+がその部分上で成り立つ．
+
+この増分式から \eqref{eq:oriented-increments}が従う．
+詳しくは，その部分から $u_a$ を Lipschitz 延長すると，
+密度点での上式は全ての $y\to x$ について成り立つ．
+倍加性により任意のそのような $y$ の $o(d(x,y))$ 以内に
+部分の点があるからである．可算個の有理係数の行 $c$ について
+延長と $ca$ の差の微分のノルムを点ごとの傾きで抑え，
+$x$ で $c$ を $\eta_x\circ(da)_x^{-1}$ に近づける．
+延長を変えてもその部分上の微分は同じなので，
+鎖律と局所性により主張を得る．
+\end{proof}

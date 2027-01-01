@@ -1,0 +1,106 @@
+% !TeX root = ../limit-duality.tex
+\section{本質次元四で必要な二つの整三次類}\label{sec:one-phase}
+
+\begin{theorem}\label{thm:one-phase}
+第\ref{sec:horizontal-tests}節の極限の本質次元を四とする．
+Xingying Li \cite[定理11.1--11.2，補題11.7，命題11.8]{XLi} の
+密度と補正熱エントロピーの結果を用いる．
+十分大きい $i$ について，ある $c>0$ と $A<\infty$ で
+\begin{equation}\label{eq:two-essential-four}
+ \|u_i\|,\|v_i\|\le A D_i^{-3},\qquad Q_i(u_i,v_i)=0,\qquad
+                         a_i(u_i,v_i)\ge c D_i^{-6}
+\end{equation}
+を満たす二つの整三次類が存在する．
+定数は列に依存してよい．$b_3$ の上界，変形点の選択，
+向き付け，$\HH^4$ に対する曲率条件は仮定しない．
+\end{theorem}
+
+\begin{proof}
+\proofstep{一つの位相の消滅を仮定する}
+部分列に移り，極限形式，熱流の可算族とその各種の極限をとる．
+補題\ref{lem:period-arrows}により，
+二つの関係式で周期が実一次独立ならば，
+$V_i=1/(6D_i^6)$ だから \eqref{eq:two-essential-four}を得る．
+従って \eqref{eq:arrow-potential}が成り立つとして矛盾を導けばよい．
+実際，元の列でいかなる共通の定数も使えなければ
+$A=j$，$c=1/j$ で失敗する部分列をとってからこの議論を行える．
+
+\proofstep{枠の上での積分}
+各枠で
+\[
+     \alpha=h(u_a)\xi_a,\qquad
+     \beta=h'(u_a)w^2 *_{a} C_1\wedge *_{a} C_2,\qquad
+                  h(t)=\arctan t,\qquad \xi_a=w *_{a}C_2
+\]
+とおく．向きによる二つの符号は同時に変わるので，
+命題\ref{prop:oriented-increments}からこれらは枠によらず，
+ほとんど至る所で定まる．また $|\alpha|\le C w$，$|\beta|\le C w^2$ である．
+$\theta$ をその枠の正の閾値以下で消える有界な $W^{1,2}$ 関数とする．
+小さい閾値を使い，命題\ref{prop:oriented-increments}と
+補題\ref{lem:weighted-differential}を適用すると
+\begin{equation}\label{eq:frame-stokes}
+                   S_B(d\theta\wedge\alpha+\theta\beta)=0 .
+\end{equation}
+実際，$\theta\alpha=\sum_j p_j\,da_j$ は大域的な
+有界 Sobolev 係数をもつ．各 $p_j$ を Lipschitz 関数で
+$W^{1,2}$ 近似すれば $S_B(dp_j\wedge da_j)=0$ である．
+$\sum_j dp_j\wedge da_j$ を展開したうち，
+$\xi_a$ の係数の微分は補題\ref{lem:weighted-differential}で消え，
+残りが \eqref{eq:frame-stokes}の二形式である．
+
+\proofstep{枠の切断を除く}
+定理\ref{thm:frame-cutoff}の $\sigma_a,\zeta_j$ を使い，
+\eqref{eq:frame-stokes}で $\theta=\sigma_a\zeta_j$ として和をとる．
+$\sigma=\sum\sigma_a$ とすると
+\[
+          \left|S_B\big(\zeta_j(d\sigma\wedge\alpha+\sigma\beta)\big)\right|
+             \le C\int w|d\zeta_j|\,dm\le C\epsilon .
+\]
+定数は枠の選択に依存しない．$j\to\infty$ とすると，
+$\zeta>0$ では $\sigma=1$ であり $d\sigma=0$ が
+ほとんど至る所で成り立つから，左辺は $|S_B(\zeta\beta)|$ に収束する．
+また $\int w(1-\zeta)\,dm\le\epsilon$ で $w$ は有界である．
+従って $\epsilon\downarrow0$ により $S_B(\beta)=0$ を得る．
+
+\proofstep{四平面上の正値性}
+水平四平面内の複素直線に沿う正規直交基底を $e,Je$，
+残る二方向の正規直交基底を $p,q$ とする．
+その順の双対基底を $a',b',c',d'$ と書き，
+$t=\kappa_0(p,q)$ とおくと
+\[
+  B=a'\wedge b'+t c'\wedge d',\qquad
+  C_1+\sqrt{-1} C_2=\Omega_0(e,p,q)
+                       (a'+\sqrt{-1} b')\wedge c'\wedge d' .
+\]
+$|\Omega_0(e,p,q)|^2=1-t^2$ であり，$|P|^2=t^2$ である．
+従ってどちらの向きでも
+\[
+        \langle B,\beta\rangle=h'(u_a)w^2(1-|P|^2)\ge0 .
+\]
+$w>0$ かつ $h'(u_a)>0$ がほとんど至る所で成り立つので，
+積分が零ならば $|P|=1$ がほとんど至る所で成り立つ．
+これは命題\ref{prop:complex-horizontal}に反する．
+\end{proof}
+
+\begin{corollary}\label{cor:remaining-dimensions}
+$b_3(X_i)$ が有界で，$d_i=H_i^3\to\infty$ とする．
+$b_3=2$ ならそのまま，$b_3\ge4$ なら
+\cite[定理18.1，系18.2]{Short} の $r=1$ の変形点を選ぶ．
+定理\ref{thm:five-dimensional-limit}と定理\ref{thm:one-phase}の
+外部入力の下で，直径を一にした測度付き極限の本質次元は一，二，三に限られる．
+\end{corollary}
+\begin{proof}
+第\ref{sec:intro}節より $D_i\to\infty$ である．
+直径一のため本質次元は正であり，体積が零に近づくので
+\cite[定理1.2]{NC} により六はない．五は定理\ref{thm:five-dimensional-limit}で
+排除される．四なら定理\ref{thm:one-phase}により，
+系\ref{cor:weighted-four-selection}と同様に矛盾を得る．
+\end{proof}
+
+この系は変形族の積分比の有界性も，整三次類の第一極小値の
+一様な正下界も仮定しない．
+Xingying Li \cite[定理17.1(1)]{XLi} の実四次元での一つの周期の検出と比較すると，
+本稿では位相を選んで得られた一つの実原始関数と，
+別の位相の微分だけを用いて二つの周期を検出した．
+\cite{XLi} の外部入力の証明全体の検証は本稿の範囲外である．
+実一次元から三次元への崩壊が残り，原始偏極の次数の有界性は未解決である．

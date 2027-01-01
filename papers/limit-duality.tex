@@ -29,41 +29,32 @@
 \widowpenalty=6000
 \title{非崩壊 RCD 空間の双対性と\\Calabi--Yau 三次元多様体の四次元極限}
 \author{}
-\date{2027年1月1日\quad v1.6}
+\date{2027年1月1日\quad v1.7}
 \begin{document}
 \maketitle
 \begin{abstract}
-境界がなく向き付けられた非崩壊 $\RCD(K,n)$ 空間で，
-コンパクト台の $n-1$ 次の実 Čech コホモロジーは
-一次の実特異ホモロジーと同型であることを示す．
-正則な座標のある開集合の閉路を使い，その Poincaré 双対を零延長する．
-閉路が空間全体で消えるとき，双対の消滅を拡大極限に帰着する．
-ユークリッド体積増大をもち双対が消えない空間のうち，
-無限遠での体積比が最大のものを考えると，
-その空間は計量錐でなければならない．
-リンクのコホモロジーを次元に関する帰納法で計算して矛盾を得る．
-さらに，コンパクト空間上の小球で台と係数を制御した原始コチェインを構成する．
-この評価を使い，余微分が零である二形式の Hodge 双対を，Čech コサイクルに
-対応する Whitney 形式で弱近似する．また，三次元以上で余次元一の
-有界な閉カレントが Čech コホモロジー上で零ならば，
-Lipschitz な原始関数が存在する．
-応用として，Picard 数一の Calabi--Yau 三次元多様体の体積を固定した
-Ricci 平坦計量の直径が発散するとき，直径を一にした極限が
-測度の定数倍を除いて向き付け可能な四次元非崩壊 RCD 空間となることを排除する．
-さらに Xingying Li の水平四平面に関する定理を用いると，
-極限の本質次元が四ならば整三次類の第一極小値が元の直径の
-負三乗の定数倍以下となる．
-同氏の五次元極限の構造定理の下で，平行二形式を用いて
-本質次元五は整三次類への仮定なしに排除する．
-距離を変えずに四次元非崩壊 RCD 空間となり，
-極限測度が有界な密度をもつ場合には，向き付けを仮定せずに
-二つの短い整三次類とその周期の面積の下界を得る．
-従って第三 Betti 数が有界ならば，この場合は変形の選択によって排除できる．
-また，非負 Ricci 曲率の極限で質量に本質次元の冪の上界があれば，
-余次元一の球の評価に比べて十分薄い測度に関して，
-熱流にかけた距離関数の勾配が本質次元の階数をもつことを示す．
-本質次元四では，Xingying Li の補正熱エントロピーの結果と合わせ，
-勾配の枠のない部分を除くための重み付き一乗の評価を得る．
+Picard 数一の Calabi--Yau 三次元多様体で，体積を $1/6$ とした
+Ricci 平坦計量の直径 $D$ が発散するとき，直径一での測度付き極限を調べる．
+Xingying Li の密度と補正熱エントロピーの結果を用い，
+本質次元が四ならば，Hodge ノルムが $O(D^{-3})$ である二つの整三次類で，
+単位正則三形式に関する周期の張る面積が $cD^{-6}$ 以上となるものが
+存在することを示す．同氏の五次元極限の構造の下では本質次元五を排除する．
+従って第三 Betti 数が有界の場合，別稿の変形点の選択を使えば
+残る本質次元は一，二，三である．
+
+前半では境界がなく向き付けられた非崩壊 $\RCD(K,n)$ 空間における
+コンパクト台の $n-1$ 次の実 Čech コホモロジーを
+一次の実特異ホモロジーと同定する．小球上で原始コチェインの台と係数を抑え，
+Whitney 形式を使って閉カレントを試験する．応用として，
+向き付け可能で測度の定数倍を除いて非崩壊 $\RCD(K,4)$ 空間となる極限は
+第三 Betti 数によらず排除される．
+
+後半では本質次元と合成 Ricci 曲率の次元上界が異なる場合に，
+熱流で近似した距離関数の勾配の階数を調べる．
+四次元では，勾配の枠が得られない部分を除く切断関数の微分を
+密度で重み付けした一乗積分で抑える．これにより，座標球を動かして得られる
+周期の一つの実成分が消えるとき，他の実成分の微分と組み合わせて積分し，
+水平四平面が複素平面となることを導く．
 \end{abstract}
 
 \section{序論}\label{sec:intro}
@@ -204,6 +195,20 @@ $s\lambda(B_s(x))/m(B_s(x))\to0$ が $\lambda$ に関してほとんど至る所
 定理\ref{thm:frame-cutoff}により切断関数の微分を
 $w\,dm$ に関する一乗の積分で小さくできる．
 
+以上を使う主な応用は定理\ref{thm:one-phase}である．
+Xingying Li \cite[定理17.1(1)]{XLi} では三次の第一極小値についての条件から，
+座標球を動かして得られる周期を全て消して，符号を除いて決まる
+複素関数を得ている．第\ref{sec:period-arrows}節では一つの実成分しか
+消えない場合を考える．第\ref{sec:oriented-increments}節で
+勾配の枠を向き付けに使い，符号を選んだ実関数を Sobolev 関数として扱う．
+第\ref{sec:weighted-differential}節では別の実成分から閉一形式を得る．
+これを用いると，本質次元四の条件だけで
+長さ $O(D_i^{-3})$ の二つの整三次類があり，
+正規化した周期の面積は $c D_i^{-6}$ 以上となる．
+系\ref{cor:remaining-dimensions}では，
+\cite[系18.2]{Short} によりこの面積の下界を排除する．
+ここでは同じ極限に $\HH^4$ を入れたときの曲率下界を仮定していない．
+
 \input{sections/cocycle-passage}
 \input{sections/thick-loops}
 \input{sections/maximal-density}
@@ -227,6 +232,11 @@ $w\,dm$ に関する一乗の積分で小さくできる．
 \input{sections/euclidean-frame}
 \input{sections/poles-rank}
 \input{sections/frame-cutoff}
+\input{sections/period-arrows}
+\input{sections/gram-coordinates}
+\input{sections/oriented-increments}
+\input{sections/weighted-differential}
+\input{sections/one-phase}
 
 \begin{thebibliography}{99}
 \bibitem{AH} L. Ambrosio and S. Honda,
@@ -249,6 +259,8 @@ noncollapsed Kähler manifolds}, \arx{2612.26793v2}.
 \bibitem{NC} G. De Philippis and N. Gigli,
 \emph{Non-collapsed spaces with Ricci curvature bounded from below},
 \arx{1708.02060v3}.
+\bibitem{Gigli} N. Gigli,
+\emph{The splitting theorem in non-smooth context}, \arx{1302.5555v2}.
 \bibitem{HS} S. Honda and S. Sun,
 \emph{From almost smooth spaces to RCD spaces}, \arx{2502.20998v2}.
 \bibitem{KM} V. Kapovitch and A. Mondino,

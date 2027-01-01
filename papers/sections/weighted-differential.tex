@@ -1,0 +1,81 @@
+% !TeX root = ../limit-duality.tex
+\section{もう一つの実成分と密度の微分}\label{sec:weighted-differential}
+
+同じ四つの関数の組 $a$ に対し，$J_a=\sqrt{\det G}$，
+$(G^{ij})=G^{-1}$ と書く．$\det G$ に正の閾値を置いた範囲で
+\[
+                      Y_i=\sum_jG^{ij}\nabla a_j
+\]
+とおく．以下，閾値上の Sobolev 計算では少し小さい正の閾値で切って，
+大域的な有界 Sobolev 係数での計算にする．等式は切断が一の範囲で用いる．
+この範囲が開集合であるとは仮定しない．
+
+\begin{lemma}\label{lem:weighted-differential}
+$\xi_a=w*_{a} C_2$ とする．閾値上で
+$\xi_a=\sum b_j da_j$ と書くと，係数は有界な Sobolev 関数であり
+\[
+                            \sum_j db_j\wedge da_j=0 .
+\]
+\end{lemma}
+
+\begin{proof}
+\proofstep{跡と密度}
+$h$ を閾値上の一形式で
+\[
+                   h(\nabla a_j)=\Delta a_j-\tr\operatorname{Hess}a_j
+\]
+となるものとする．これは $L^2$ に属する．
+任意の試験関数 $v$ に対しても
+\[
+                   h(\nabla v)=\Delta v-\tr\operatorname{Hess}v
+\]
+である．実際，勾配を展開した
+$\nabla v=\sum_j (Y_j v)\nabla a_j$ の両辺に，この範囲に限る
+Sobolev 切断関数を掛け，発散から共変微分の跡を引く．
+係数の微分は相殺する．切断の閾値を少しずつ下げれば所定の等式を得る．
+Xingying Li \cite[補題11.7と直後の密度の乗数の議論]{XLi} により
+この範囲で $w$ は有界 Sobolev 関数で，
+\begin{equation}\label{eq:dw}
+                                   dw=w h
+\end{equation}
+である．実際，乗数に行列式の切断関数，対数密度に合成する関数には
+指数関数を上界より上で滑らかに有界にしたものをとる．
+必要な跡の等式は上記の通り試験関数の全体で成立し，特に
+Laplacian のグラフノルムで稠密な固有関数の有限線型結合で成り立つ．
+
+\proofstep{余因子の微分}
+第\ref{sec:volume-trace}節で $q$ を $J_a$ に替えた計算で
+\begin{equation}\label{eq:cofactor-div}
+                     \operatorname{div}_m(J_aY_i)=J_a h(Y_i)
+\end{equation}
+を得る．実際，$\nabla a_j$ の発散からは
+$J_a\sum_j G^{ij}\Delta a_j$ が出る．係数を微分すると
+$dJ_a/J_a=\tfrac12\tr(G^{-1}dG)$ と逆行列の微分により
+$-J_a\sum_j G^{ij}\tr\operatorname{Hess}a_j$ が出る．
+
+\proofstep{三形式の閉じたカレント}
+$*_{a}C_2=\sum_j c_j da_j$ と書くと
+\[
+           C_2(\nabla a_1,\ldots,\widehat{\nabla a_j},\ldots,\nabla a_4)
+                     =(-1)^j J_a c_j .
+\]
+左辺は第\ref{sec:horizontal-tests}節と同じ平行形式の評価で
+有界な Sobolev 関数である．熱流の組をそこでの可算族に加えておける．
+特に $c_j$ も閾値上で有界な Sobolev 関数である．
+
+$i,j$ を相異なる二つの添字とし，残る二つを $k,l$ とする．
+$S_{C_2}(dv\wedge da_k\wedge da_l)=0$ より，
+$J_a(c_iY_j-c_jY_i)$ の発散はこの範囲で零である．
+正確には左辺の $dv$ に対応する大域的なベクトル場は発散零であり，
+閾値上では符号を除いてこのベクトル場と一致する．
+両者に小さい閾値からの同じ切断関数を掛けて発散を比較すればよい．
+\eqref{eq:cofactor-div}により
+\[
+                   Y_j c_i+c_i h(Y_j)=Y_i c_j+c_j h(Y_i).
+\]
+\eqref{eq:dw}から $b_i=w c_i$ に対し $Y_j b_i=Y_i b_j$ を得る．
+$da_k(Y_i)=\delta_{ki}$ なのでこれが主張に等しい．
+\end{proof}
+
+ここで使った等式は，$w$ の正の下界や大域的な Sobolev 性を仮定しない．
+特に \eqref{eq:dw} の使用は各枠の正の閾値で切った範囲だけである．

@@ -1255,4 +1255,37 @@ def cofactor_divergence43():
         assert expand(coeff) == 0
 cofactor_divergence43()
 
+# Limit duality, Secs. 27--29. The potential uses the *negative*
+# translation velocity, and the two local stars change sign together.
+def signed_periods44():
+    x, y = symbols("x44 y44", real=True)
+    re = {(1,3,4):x,(2,3,4):-y}
+    im = {(1,3,4):y,(2,3,4):x}
+    v = Matrix(symbols("v44_0:4"))
+    for eps in (1,-1):
+        vol = {(1,2,3,4):eps}
+        moved = contract16(-v,vol)
+        def dual(form):
+            return {k:eps*a for k,a in hodge_star19(4,form).items()}
+        for form in (re,im):
+            assert expand(sum(a*moved.get(k,0) for k,a in form.items())
+                          -eval24(dual(form),v))==0
+        assert exterior_product(dual(re),dual(im))=={(1,2):x**2+y**2}
+        frame = Matrix([[2,1,0,1],[1,2,1,0],[0,1,2,1],[1,0,1,3]])
+        frame[:,0] *= eps
+        jac = abs(frame.det())
+        assert jac > 0 and frame.det()==eps*jac
+        form = {k:symbols("u44_"+"".join(map(str,k))) for k in combinations(range(1,5),3)}
+        coeff = frame.inv()*Matrix([dual(form)[(i,)] for i in range(1,5)])
+        for j in range(4):
+            val = eval24(form,*(frame[:,i] for i in range(4) if i!=j))
+            assert expand(val-(-1)**(j+1)*jac*coeff[j])==0
+        for i,j in combinations(range(4),2):
+            k,l = sorted(set(range(4))-{i,j})
+            value = eval24(form,v,frame[:,k],frame[:,l])
+            dv = frame.inv()*v
+            rhs = orientation42((i,j,k,l))*jac*(coeff[j]*dv[i]-coeff[i]*dv[j])
+            assert expand(value-rhs)==0
+signed_periods44()
+
 print("Auxiliary equalities and finite checks passed.")
