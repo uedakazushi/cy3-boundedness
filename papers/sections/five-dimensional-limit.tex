@@ -1,0 +1,69 @@
+% !TeX root = ../limit-duality.tex
+\section{五次元の極限と平行二形式}\label{sec:five-dimensional-limit}
+
+\begin{theorem}\label{thm:five-dimensional-limit}
+第\ref{sec:horizontal-tests}節の設定で，
+Xingying Li \cite[定理14.1，第15.4--15.6節]{XLi} の五次元極限の
+幾何についての結果を用いると，$Y$ の本質次元は五ではない．
+第三 Betti 数，整三次類の第一極小値，複素構造の選び方への仮定はない．
+\end{theorem}
+
+\begin{proof}
+\proofstep{向き付け被覆の完備化}
+本質次元を五とする．外部入力を明記する．
+\cite[定理14.1]{XLi} によれば $m$ は $\HH^5$ の定数倍で，
+正則集合 $U$ は滑らかな開集合，$\dim_{\mathrm H}(Y\setminus U)\le2$ である．
+Kähler 形式の水平成分 $B$ は $U$ 上の平行な階数四の二形式である．
+命題\ref{prop:horizontal-tests}の極限と同じものを使えることは
+系\ref{cor:four-short}の証明と同様である．
+
+\cite[第15.4節，式(15.3)]{XLi} に従い，$U$ の向き付け被覆の
+一つの連結成分 $U'$ をその内在距離で完備化したものを $Z$ とする．
+$Z$ はコンパクトな長さ空間で，$Y=Z/\Gamma$ である．
+$U$ が向き付け可能なら $\Gamma$ は自明であり，それ以外では二次の群である．
+射影 $\pi$ は $U$ の上では通常の被覆で，
+$\dim_{\mathrm H}(Z\setminus U')\le2$ となる．
+\cite[補題15.3，命題15.5]{XLi} では平行な単位ベクトル場から
+$Z$ の等長変換の一径数群 $\Phi_t$ を得る．
+$\Gamma$ の非自明元は $\Phi_t$ を $\Phi_{-t}$ に共役する．
+従って
+\[
+                   M=\bigcup_{t\in\R}\Phi_t(U'),\qquad T_0=Z\setminus M
+\]
+はともに $\Gamma$ 不変である．$M$ は滑らかな Riemann 多様体になり，
+$B$ の引き戻しは平行形式 $B'$ に延びる．$U'$ の稠密性により
+その延長は $\Gamma$ 不変である．
+
+\proofstep{円周に沿う帯}
+$T_0\ne\varnothing$ の場合，\cite[補題15.6とその証明]{XLi} によれば
+$T_0$ は有限個の互いに交わらない円周軌道で，
+$d_Z(q,\Phi_t q)/|t|\to1$ が各軌道上で一様に成り立つ．
+\cite[命題15.4--15.5，補題15.6の証明]{XLi} により，
+各軌道の一点で接錐をとれば，軸の外の滑らかな収束を伴って
+$\R\times(\R^4/H)$ を得る．$H\subset\mathrm{SU}(2)$ は有限群である．
+軸の外のコンパクト部分での座標の像は，その内部に収束する点列を
+十分先で含み，拡大した $T_0$ は軸に収束する．
+中心が動く場合も有限個の軌道の各々で等長変換を使って固定できる．
+これが第\ref{sec:circular-band}節で用いた二条件である．
+同補題15.6で原始形式をとるのは平行一形式を掛けた三形式であり，
+ここでは二形式そのものに対する補題\ref{lem:circular-band}が必要となる．
+
+\proofstep{極限の二次類}
+$U'$ 上の体積の全測度性から，$M$ の体積は有限であり，
+$m|_{M/\Gamma}$ は $dV_M$ の押し出しの定数倍である．
+系\ref{cor:compact-two}より $B'$ は $\Gamma$ 不変でコンパクト台をもつ
+滑らかな閉二形式の $L^2$ 極限である．$T_0=\varnothing$ なら
+$B'$ 自身をとればよい．
+命題\ref{prop:quotient-forms}をこれらの近似に適用すると
+\[
+                                \int_M |B'|^2\,dV_M=0
+\]
+となる．階数四であることに反する．
+\end{proof}
+
+\cite[定理15.1]{XLi} は平行な複素三形式から整三次類の存在を導く．
+これに対して定理\ref{thm:five-dimensional-limit}で加えた大域的な条件は
+$b_2(X_i)=1$ と豊富類の存在である．これにより
+命題\ref{prop:degree-two-vanish}を使える．
+五次元極限の構造に関する同論文のプレプリントの論証全体を
+ここで検証したものではない．
