@@ -1,0 +1,75 @@
+% !TeX root = ../signed-development.tex
+\section{小球内で法線の長さを保つこと}\label{sec:heat-telescope}
+
+補題\ref{lem:edge-balls}の長さ $u_i$ における表示を用いる．
+$y$ を命題\ref{prop:edge-capacity}の五倍球の外の点とする．
+$B_{c u_i}(y)$ で \eqref{eq:normal-ball}を満たす調和関数 $f$
+をとる．$c$ は固定した正の数である．
+
+\begin{proposition}\label{prop:heat-telescope}
+上の条件を満たす列で一様に
+\[
+      |df(y)|\to1,\qquad
+               |df^\sharp(y)\otimes df^\sharp(y)-S_i(y)|\to0,
+                   \qquad \chi_i(y)\to1 .
+\]
+\end{proposition}
+\begin{proof}
+$v_i/u_i$ が正の極限をもつ部分列では，
+定理\ref{thm:near-the-path}と定理\ref{thm:free-edge}の証明から，
+この単位での収束は非崩壊で局所的に滑らかである．
+$\nabla x_i,Q'_i$ は接続の Laplacian が元の単位で一様有界だから，
+拡大後の固定球の内部で $W^{2,p}$ の内部評価を任意の有限 $p$ で用い，
+値の局所一様収束が得られる．
+$S_i$ にもこれが成り立ち，$f$ の勾配は内部で滑らかに収束する．
+従って \eqref{eq:normal-ball}で結論を得る．
+
+$v_i=o(u_i)$ の場合を考える．
+$v_i\le b\le u_i$ では
+\begin{equation}\label{eq:heat-sum}
+       b^2\sH_{b^2}\big((W_i^+)^{1/2}\big)(y)
+                        \le C r_i^{1/4}(b/r_i)^{1/8}.
+\end{equation}
+実際，$\mu_i(B_t(y))\ge p_i(t)/4$ が $v_i\le t\le r_i$ で成立し，
+補題\ref{lem:weighted-scales}の計算を $W_i^+$ で使える．
+ここで $\nabla Q'_i$ が加わるが，半径 $r_i$ 以上での
+$W_i^+$ の積分は全体で $C$ 以下だから，
+\eqref{eq:scale-good}の半径 $r_i$ での右辺
+$p_i(r_i)/r_i^3\asymp r_i^{-1}$ で抑えられる．
+従って $bK_b(y)\le C r_i^{1/4}(b/r_i)^{1/8}$ が
+$W_i^+$ による四乗平均について成り立つ．
+Gaussian 上界で $\sH_{b^2}$ の核はその際の重みの定数倍以下であり，
+平方して得るさらに小さい上界から \eqref{eq:heat-sum}が従う．
+よって
+\[
+        \int_{v_i^2}^{u_i^2}\sH_\tau\big((W_i^+)^{1/2}\big)(y)\,d\tau
+                                     \to0 .
+\]
+この積分の上界には $u_i/v_i$ の対数は掛からない．
+
+補題\ref{lem:one-axis}で $S=S_i$ とする．
+$G,H$ および $|df|^2$ に
+補題\ref{lem:lower-heat}を $a=c u_i/3$，
+$t=v_i^2,\ s=\delta^2 a^2$ で使う．
+\eqref{eq:one-axis-data}により，右辺の誤差の積分は
+上記の計算で消える．固定した $0<\delta<1$ で
+\eqref{eq:normal-ball}を使うと，
+時刻 $s$ の平均ではそれぞれ $0,-\epsilon,1$ を
+$\sH_s\eta(y)$ 倍したものとの差が零に近づく．
+$\sH_s\eta(y)\ge1-C\delta^2$ は距離の二乗平均から従う．
+従って $\delta\downarrow0$ とすると
+\[
+          \sH_{v_i^2}(\eta G)(y)\to0,\qquad
+                       \sH_{v_i^2}(\eta |df|^2)(y)\to1 .
+\]
+後者の下界に $H$ の上界を使った．
+また $|\nabla f|^2$ の劣調和性と
+補題\ref{lem:real-slope}の証明の比較から，
+$B_a(y)$ 上で $\sup |df|^2\le1+o(1)$ である．
+内側でのこの上界と熱核の下界により，
+$B_{v_i}(y)$ で $G+||df|^2-1|$ の平均は零に近づく．
+長さ $v_i$ では初めの段落と同じ非崩壊の滑らかな収束がある．
+従って $G(y)\to0,\ |df(y)|\to1$ となる．
+階数一以下の対称な非負縮小作用素 $S_i$ で
+$(1-S_i)df^\sharp\to0$ だから，残りの二つの主張を得る．
+\end{proof}

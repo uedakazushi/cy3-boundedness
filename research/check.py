@@ -1954,4 +1954,22 @@ def edge_planes69():
         assert v==0 or 0<v<1
 edge_planes69()
 
+# Two scales on the double cover and the traceless Hessian.
+def edge_capacity70():
+    from sympy import Matrix, sqrt
+    d,t,r,u,p=symbols("d70 t70 r70 u70 p70",positive=True)
+    cost=sqrt(r)*p/d**R(7,2)
+    assert simplify((p/d**2)/cost-d**R(3,2)/sqrt(r))==0
+    assert simplify(t**2*u**R(3,2)/sqrt(r)/(t**3/r)-sqrt(r*u)*(u/t))==0
+    # A diagonal trace-free matrix loses at most a factor n in
+    # squared norm after the first row is removed.
+    for n in range(2,7):
+        D=Matrix.eye(n-1)+Matrix.ones(n-1)
+        assert max(D.eigenvals())==n
+        for j in range(1,n):
+            H=Matrix.zeros(n)
+            H[0,j]=H[j,0]=1
+            assert H.norm()**2==2*H[1:,:].norm()**2
+edge_capacity70()
+
 print("Auxiliary equalities and finite checks passed.")

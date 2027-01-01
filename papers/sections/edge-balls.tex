@@ -1,0 +1,116 @@
+% !TeX root = ../signed-development.tex
+\section{反射を含む開集合の小球}\label{sec:edge-balls}
+
+ここからは辺の近くの多様体自身に向きを選ぶ二重被覆を作る．
+これは $X_i$ の向きの被覆とは異なり，
+極限の法線の符号に対応する二重被覆である．
+第\ref{sec:edge-lengths}節の記号を使い，
+この節以後，特に断らない限り
+\begin{equation}\label{eq:early-edge}
+                                  h_i\ge u_i
+\end{equation}
+とする．経路 $\gamma_i$ は定理\ref{thm:edge-translations}のものを使う．
+固定した $L$ に対して
+\[
+          \mathcal U_i(L)=
+             \{y:\ d(y,\gamma_i([0,T]))<L r_i\}
+\]
+とおく．任意の固定 $L$ についての主張の後，
+対角列で $L$ を十分ゆっくり発散させてよい．
+
+\begin{lemma}\label{lem:edge-balls}
+$\mathcal U_i(L)$ 内の任意の点で，任意の固定した $\delta>0$ に対し，
+$\delta u_i\le b_i\le r_i$ ならば，長さ $b_i$ での拡大に
+定理\ref{thm:near-the-path}の結論が成り立つ．
+長さ $u_i$ での全ての極限は平坦多様体であり，
+ある $\delta_0>0$ があって，それらの半径 $100\delta_0$ の球は
+Euclid 空間の球である．
+$\delta_0$ は $L$ によらない．
+\end{lemma}
+\begin{proof}
+$a_i=r_i$ とする．
+$u_i\le t\le r_i$ なら $p_i(t)\ge c t^3/r_i$ だから，
+$\alpha=1$ の \eqref{eq:scale-good}の右辺は
+$c/\sqrt{r_i t}$ 以上で，無限大に近づく．
+$\delta u_i\le t\le u_i$ でも体積比較で同様である．
+$W_i$ の積分には大域上界があるから所要の条件は全ての点で成り立つ．
+ただし $\delta u_i<v_i$ のときは，
+定理\ref{thm:near-the-path}を長さ $v_i$ で用い，
+その拡大の定数倍をとればよい．
+\eqref{eq:early-edge}により定理\ref{thm:visible-translation}が使える．
+長さ $u_i$ での平坦な積は始点の一つの積に決まっており，
+対合があっても，原点の変更を除けば固定した半周期を伴う．
+従って両方の可能性について単射半径に共通の正の下界がある．
+\end{proof}
+
+\subsection{小球での法線}
+以後
+\[
+                  S_i=\chi_i\nu_i\otimes\nu_i
+\]
+とおく．これは \eqref{eq:edge-limits}の射影の近似である．
+
+\begin{proposition}\label{prop:local-normal}
+$\mathcal U_i(L)$ 内の任意の点 $y$ で，$B_{20\delta_0 u_i}(y)$ に
+実調和関数 $f$ を一つ選び，
+\begin{equation}\label{eq:normal-ball}
+   \sup |df|\le C,\qquad
+   \av\big(||df|^2-1|+|df^\sharp\otimes df^\sharp-S_i|^2
+                                +u_i^2|\nabla^2 f|^2\big)\to0
+\end{equation}
+を一様に課せる．平均は同じ球でとる．
+\end{proposition}
+
+\begin{proof}
+任意の中心の列で部分列をとり，長さ $u_i$ で拡大する．
+極限の半径 $80\delta_0$ の球を，
+定理\ref{thm:lifted-trace}の軌道の一つの小球に持ち上げる．
+この小球上で第三座標の方向 $n$ への座標を $g$ とし，
+底の小球に戻す．二つの持ち上げではこの方向が逆になる．
+底の上で $g$ は Lipschitz 定数一で，
+$\tZ$ に再び引き戻すと $\partial_3(g\circ\pi)$ は
+この二つの小球でそれぞれ $1,-1$ である．
+
+$g$ を共通の空間で Lipschitz 定数一を保って延長し，
+近似列への制限を $g_i$ とする．
+半径 $60\delta_0$ 以下の同心球で，拡大後の単位で
+\begin{equation}\label{eq:odd-saturation}
+                       \av |D_3(g_i,0)|^2\to1
+\end{equation}
+である．次にこの点を確認する．
+$g_i$ は内側で一致するように外側で切断してよい．
+$w\in\tA$ の代表列 $w_i$ に対して
+\[
+   \lim_i\int\langle D_3(g_i,0),w_i\rangle\,dm_i
+         =-\int(g\circ\pi)\partial_3 w\,d\tm
+         = \int\partial_3(g\circ\pi)w\,d\tm .
+\]
+ここで $m_i$ は拡大時の単位球で正規化した測度である．
+これは係数の微分の消滅と，
+第\ref{sec:limit-derivations}節の多項式の微分による．
+内側の球上の二乗積分の下極限は対応する極限の二乗積分以上である．
+実際，$\partial_3(g\circ\pi)$ にその球の指示関数を掛け，
+$\tA$ で二乗近似する．
+球の外での代表列の二乗積分は \eqref{eq:pair-norm}で
+同じく小さくできる．
+ここで $\tA$ の二乗稠密性には，
+第\ref{sec:signed-interior}節の一乗稠密性の証明と同じく，
+熱流をかけた切断を用いればよい．
+Cauchy--Schwarz の不等式を使うと下界が従う．
+一方で $|D_3(g_i,0)|=\chi_i|\langle\nabla g_i,\nu_i\rangle|\le1$
+だから \eqref{eq:odd-saturation}を得る．
+
+半径 $50\delta_0$ の球内で $g_i$ を調和置換する．
+極限の球は Euclid 球なので，
+\cite[第12節冒頭]{Mirror} と同じエネルギー比較により，
+その差の微分は二乗平均で消える．
+この場合，極限の球の内部の計量は平坦であり，
+測度も体積の定数倍である．
+コンパクト性と Dirichlet 積分の下半連続性は同節に従う．
+内部の勾配上界と Bochner 公式を用いると，
+さらに内側で Hessian の二乗平均は零に近づく．
+\eqref{eq:odd-saturation}から
+$\nabla g_i\otimes\nabla g_i-S_i\to0$ が二乗平均で成り立つから，
+置換後の関数の値を $u_i$ 倍して \eqref{eq:normal-ball}を得る．
+どの中心の列にもこの証明を使えることから一様性が従う．
+\end{proof}

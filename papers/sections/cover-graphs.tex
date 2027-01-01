@@ -1,0 +1,84 @@
+% !TeX root = ../signed-development.tex
+\section{二重被覆の拡大極限と熱流のグラフ}\label{sec:cover-graphs}
+
+定理\ref{thm:edge-cover}で $L_i\to\infty$ を十分ゆっくりとる．
+経路からの距離が $O(r_i)$ の点 $y_i$ と
+$u_i\le b_i\le r_i$ をとり，距離を $b_i$ で割る．
+底の測度 $m_i$ は $y_i$ の単位球で正規化する．
+被覆では引き戻した体積の半分を $\widehat m_i$ とする．
+被覆の距離は内在距離であり，異なる連結成分間は無限大とする．
+
+\begin{lemma}\label{lem:cover-graphs}
+部分列で，底の極限 $Z$ に対し次の表示がある．
+\begin{enumerate}
+ \item 被覆の側では，$y_i$ の二つの持ち上げを基点として
+ 極限 $\widehat Z$ をとれる．
+ 二点の距離が無限大に近づく場合には二つの極限の非交和を使う．
+ 被覆変換の極限 $\kappa$ があり，
+ $\rho:\widehat Z\to Z$ はこれによる距離商である．
+ 極限の測度 $\widehat m$ は台が全体で，
+ $\kappa$ で不変，$\rho_*\widehat m=m$ である．
+ \item 定理\ref{thm:lifted-trace}の空間 $\tZ$ へ
+ 連続な固有全射 $\Phi:\widehat Z\to\tZ$ があり，
+ \[
+         \pi\Phi=\rho,\qquad \Phi\kappa=\iota\Phi,\qquad
+                                        \Phi_*\widehat m=\tm .
+ \]
+ 第\ref{sec:two-values}節の基本の出力 $w_i=(a_i,V_i)$ に対しては，
+ 被覆へ持ち上げた
+ \begin{equation}\label{eq:read-cover}
+                      a_i+\langle V_i,N_i\rangle
+ \end{equation}
+ が局所二乗強収束で $[w]\circ\Phi$ を与える．
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\proofstep{被覆の距離商}
+任意の固定半径の球は，十分先で被覆の定義域の端から
+任意に大きい距離にある．
+実際，その底への射影は経路から拡大前の距離で
+$O(r_i)$ 以内にある．
+この範囲で球の閉包はコンパクトで，必要な最短線がある．
+これは底のコンパクト集合の逆像が二重被覆でコンパクトだからである．
+底の最短線を持ち上げれば，
+射影された二点の距離は，被覆の二点の距離と，
+一方を被覆変換で動かしたときの距離の最小値である．
+また底の球の逆像は，その中心の持ち上げの二つの球の和集合である．
+局所での Ricci 曲率の比較による倍加性と，
+各球の測度が底の同じ球の測度の半分以上であることから，
+共通の部分列で点付き測度付き極限と写像の極限をとれる．
+二つの基点の距離が有界な場合は，一つの点付き極限で足り，
+それは連結な測地距離空間である．
+非有界な場合は，距離が無限大に近づく部分列で，
+各固定球において一方の持ち上げの球が底の球に等長となる．
+これで第一の主張を得る．
+
+\proofstep{熱流の値}
+定理\ref{thm:near-the-path}と補題\ref{lem:edge-balls}によって，
+底で熱流のグラフを構成できる．
+基本の出力ごとに \eqref{eq:read-cover}を考える．
+両成分の一様上界，\eqref{eq:edge-cover}および
+系\ref{cor:word-range}と命題\ref{prop:analytic-words}により，
+その微分は各固定球で一様有界な部分と二乗平均で消える部分に分かれる．
+従って部分列で二乗強収束し，極限は局所 Lipschitz である．
+ここでは第\ref{sec:scalar-kernel}節の最後の議論のうち，
+コンパクト性にも局所 Poincaré 不等式だけを用いてよい．
+実際，半径 $\delta$ の有界重複の被覆で，Lipschitz な
+一の分割により各球での平均を補間すると，
+二乗ノルムの誤差は $\delta$ と勾配の二乗ノルムの積の定数倍であり，
+固定した $\delta$ で一様 Lipschitz の近似が得られる．
+
+$\langle V_i,N_i\rangle$ の極限は $\kappa$ で符号を変える．
+また，このような二つの関数の積の極限は，
+\eqref{eq:edge-cover}と $\chi_i\to1$ により，
+補題\ref{lem:pair-graph}の $c_{\lambda\mu}$ を
+$\rho$ で引き戻したものである．
+実際，底での強収束は引き戻しても強収束である．
+従って補題\ref{lem:pair-graph}の全ての関係式が
+連続な関数の等式として成り立ち，$\Phi$ が定まる．
+各ファイバーで $\kappa$ が $\iota$ を与えるから全射で，
+固有性は $\rho$ の固有性による．
+測度については底への押し出しと対合による不変性が
+ファイバーでの均等な割り振りを決める．
+\end{proof}

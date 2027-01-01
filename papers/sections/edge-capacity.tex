@@ -1,0 +1,76 @@
+% !TeX root = ../signed-development.tex
+\section{経路全体で用いる切断}\label{sec:edge-capacity}
+
+補題\ref{lem:edge-frame}で使ったテンソル $Q'_i$ を再び用いる．
+その一様上界，$LQ'_i$ の一様上界および
+$\int|\nabla Q'_i|^4\,d\mu_i\le C$ がある．
+第\ref{sec:weighted-exceptions}節の $W_i$ を大きくして
+\[
+                  W_i^+=1+W_i+|\nabla Q'_i|^4
+\]
+とする．元の半円板で，経路の固定した近傍の中では
+\begin{equation}\label{eq:one-axis-data}
+       |\nabla S_i|^2+|L S_i|
+                                     \le C (W_i^+)^{1/2}.
+\end{equation}
+実際，$S_i$ は $(\nabla x_i,Q'_i)$ の，微分が二階まで有界な
+滑らかな関数である．$\nabla x_i$ は接続の意味で調和で，
+$LQ'_i$ は \eqref{eq:edge-powers}の証明の式から一様有界である．
+ここでは切断の外側への延長部分の二階微分は用いない．
+
+\begin{proposition}\label{prop:edge-capacity}
+$\mathcal U_i(L)$ 内で，互いに交わらない有限個の球
+$B_{d_j}(y_j)$ を選び，次を成立させられる．
+\begin{enumerate}
+ \item $v_i\le d_j=o(u_i)$ であり，和が空でもよい．
+ 五倍球の外では $a_i=r_i,\ \alpha=1$ とし
+ $W_i$ を $W_i^+$ に替えた \eqref{eq:scale-good}が
+ $v_i$ 以上で成り立つ．
+ \item $\mu_i(B_{20d_j}(y_j))\le C p_i(d_j)$ であり，
+ \begin{equation}\label{eq:capacity-cost}
+             \sum_j\frac{\sqrt{r_i}\,p_i(d_j)}{d_j^{7/2}}\le C,
+           \qquad
+             \sum_j d_j^2=o(r_i^2)
+ \end{equation}
+ である．
+ \item 六倍球の中で零，十二倍球の外で一となる
+ $[0,1]$ 値 Lipschitz 切断 $\zeta_i$ をとり，
+ 任意の $y\in\mathcal U_i(L)$，$u_i\le t\le r_i$ に対して
+ \begin{equation}\label{eq:capacity-scaled}
+    \frac1{p_i(t)}\int_{B_{A t}(y)}
+                (1-\zeta_i+t^2|d\zeta_i|^2)\,d\mu_i\to0
+                                      \quad(A<\infty\text{ 固定})
+ \end{equation}
+ とできる．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+$W_i^+$ の大域積分の有界性により，
+補題\ref{lem:edge-balls}の証明が引き続き使える．
+従って破れる半径は一様に $o(u_i)$ である．
+各例外中心で破れる半径の上限の半分を超える
+破れる半径を一つ選ぶ．この族から
+補題\ref{lem:weighted-exceptions}の証明と同じ選択を行い，
+今度は半径を二倍せずに $d_j$ とする．
+五倍球で覆え，$2d_j$ 以上では元の \eqref{eq:scale-good}が
+$y_j$ で成り立つ．
+$y_j$ の近くの経路上の点を基点に
+定理\ref{thm:near-the-path}を用い，体積比較で
+$\mu_i(B_{20d_j}(y_j))\le C p_i(d_j)$ を得る．
+選んだ球での不等式の違反と大域積分の有界性から
+\eqref{eq:capacity-cost}の初めの上界を得る．
+$p_i(t)\ge c\,t^5/r_i^3$ により
+$\sum d_j^{3/2}\le C r_i^{5/2}$ なので次の主張も従う．
+
+各球ごとに距離で切断をとり，最小値を $\zeta_i$ とする．
+$|d\zeta_i|^2$ は各切断の微分の二乗和以下である．従って
+\[
+    \int(1-\zeta_i+t^2|d\zeta_i|^2)\,d\mu_i
+        \le C t^2\sum_j p_i(d_j)d_j^{-2}
+        \le C t^2 r_i^{-1/2}u_i^{3/2}.
+\]
+$p_i(t)\ge c\,t^3/r_i$ で割れば
+$C r_i^{1/2}u_i^{1/2}$ 以下である．
+これは球に制限する前の上界であり，
+\eqref{eq:capacity-scaled}を得る．
+\end{proof}

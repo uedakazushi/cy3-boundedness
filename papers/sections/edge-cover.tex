@@ -1,0 +1,109 @@
+% !TeX root = ../signed-development.tex
+\section{法線の符号による二重被覆}\label{sec:edge-cover}
+
+\begin{theorem}\label{thm:edge-cover}
+固定した $L$ に対して，十分先で $\mathcal U_i(L)$ に
+局所等長な二重被覆
+\[
+              \rho_i:\widehat{\mathcal U}_i\to\mathcal U_i(L)
+\]
+と，被覆変換 $\kappa_i$ で反転する接ベクトル場 $N_i$ がある．
+被覆は連結とは限らない．$N_i$ は局所 Lipschitz で $|N_i|\le1$ である．
+任意の $u_i\le t_i\le r_i$，$A<\infty$ と，
+$B_{A t_i}(y_i)\subset\mathcal U_i(L)$ で
+\begin{equation}\label{eq:edge-cover}
+    \av_{B_{A t_i}(y_i)}
+        \big(1-|N_i|^2+|N_i\otimes N_i-S_i|^2+
+                       t_i^2|\nabla N_i|^2\big)\to0 .
+\end{equation}
+ここで二乗やテンソル積をとった量は底に下りる．
+$L=L_i\to\infty$ と十分ゆっくりとることもできる．
+\end{theorem}
+
+\begin{proof}
+\proofstep{符号の貼り合わせ}
+$\mathcal U_i(L)$ を，中心がこの開集合にある
+半径 $\delta_0 u_i$ の有限個の球で覆う．
+各中心の二十倍球で命題\ref{prop:local-normal}の
+調和関数 $f_\alpha$ を選ぶ．
+二つの球が交わるとき，符号 $\sigma_{\alpha\beta}=\pm1$ が
+一意に定まり，共通部分の上で
+\begin{equation}\label{eq:normal-overlap}
+      \sup|\nabla f_\alpha-
+                         \sigma_{\alpha\beta}\nabla f_\beta|\to0
+\end{equation}
+となる．ここでは，実際には小さい二球の両方を含む
+$\alpha$ の中心の四倍球でこの比較を行う．
+まず $\langle\nabla f_\alpha,\nabla f_\beta\rangle$ の
+$\alpha$ の中心の六倍球での平均をとる．
+その絶対値は一に近づく．実際，関数の絶対値が
+\eqref{eq:normal-ball}から二乗平均で一に近づき，
+勾配と Hessian の上界から，関数自体の平均振動は
+Poincaré 不等式で零に近づく．このとき十二倍球は両方の
+二十倍球に入り，体積比較が使える．
+よって平均の符号を $\sigma_{\alpha\beta}$ とすれば，
+差の二乗平均が消える．
+勾配の差の二乗長は劣調和だから，
+補題\ref{lem:real-slope}の平均値評価により
+四倍球で所要の一様評価を得る．
+
+三つの球が交わるとき，各二つの比較はそのうち一つの
+小球全体で成立する．実際，三中心の間の距離は
+$2\delta_0 u_i$ 以下である．
+小球上で勾配の二乗平均が一に近づくことから，
+$\sigma_{\alpha\beta}\sigma_{\beta\gamma}
+ \sigma_{\gamma\alpha}=1$ となる．
+各評価は中心に関して一様なので，
+十分先で全ての組についてこの関係が成立する．
+各小球の二つのコピーをこの符号で貼り合わせる．
+底の開集合に制限して，通常の二重被覆を得る．
+
+\proofstep{向きを選んだベクトル場}
+小球のラベルを $\tau=\pm1$ とし，
+命題\ref{prop:edge-capacity}の五倍球の外では，
+$\tau\nabla f_\alpha$ と正の内積をもつ $\nu_i$ を選ぶ．
+選べることは命題\ref{prop:heat-telescope}による．
+実際，五倍球の外の任意の点について
+その点を中心とする半径 $5\delta_0u_i$ の球で
+\eqref{eq:normal-ball}を使える．
+内積は一様に一に近づくため，
+\eqref{eq:normal-overlap}により各重なりで選択は一致する．
+この選択に $\zeta_i$ を掛け，残りに零延長して $N_i$ とする．
+$\zeta_i$ は六倍球の中で零であるから局所 Lipschitz である．
+
+$1-|N_i|^2$ と $|N_i\otimes N_i-S_i|^2$ の平均については
+命題\ref{prop:heat-telescope}と \eqref{eq:capacity-scaled}を使う．
+また $|\nabla N_i|\le C(Y_i+|d\zeta_i|)$ である．
+$Y_i$ の四乗積分が有界であり，
+$\mu_i(B_{A t_i}(y_i))\ge c_A t_i^3/r_i$ だから，
+\[
+                        t_i^2\av_{B_{A t_i}(y_i)}Y_i^2
+                                     \le C_A\sqrt{r_i t_i}.
+\]
+従って \eqref{eq:edge-cover}の最後の項も消える．
+以上は任意の固定した $L$ で成立するので，
+$L_i\to\infty$ を十分ゆっくりとってもよい．
+\end{proof}
+
+\begin{corollary}\label{cor:cover-path}
+$\gamma_i$ を始点で法線が内向きになる側に持ち上げると，
+終点では法線は外向きになる．ここで内外の判定は
+第\ref{sec:edge-collision}節と同じである．
+\end{corollary}
+\begin{proof}
+経路上のどの点も例外球の十二倍球に入らないように
+命題\ref{prop:edge-capacity}を使える．
+これを確認するため，定理\ref{thm:edge-collision}の選択で
+$K_i$ に $W_i^+$ の極大関数の四乗根も加えておく．
+これは一様な三乗積分をもつので同じ選択ができる．
+もし十二倍球が経路に交わるなら，
+経路上の点の半径 $13d_j$ の球の $W_i^+$ の積分は
+$C d_j^{-4/3} p_i(d_j)$ 以下である．
+\eqref{eq:line-k}の証明と定理\ref{thm:edge-translations}による．
+一方，$B_{d_j}(y_j)$ での下界は
+$\sqrt{r_i}d_j^{-7/2}p_i(d_j)$ であり，
+$d_j\le r_i\to0$ に矛盾する．
+よって経路上で $\zeta_i=1$ であり，その持ち上げの上で
+$N_i$ は連続な単位法線の選択そのものである．
+定理\ref{thm:edge-collision}から主張が従う．
+\end{proof}

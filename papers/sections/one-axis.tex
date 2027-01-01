@@ -1,0 +1,72 @@
+% !TeX root = ../signed-development.tex
+\section{一つの方向に近い調和関数の勾配}\label{sec:one-axis}
+
+次の不等式は，方向を決める射影が階数一であることを用いる．
+調和関数の勾配の長さが小さい球で失われる可能性を制御する．
+
+\begin{lemma}\label{lem:one-axis}
+$S$ は接束の対称な自己準同型で，$0\le S\le1$，
+$\mathrm{rank}\,S\le1$ とする．
+Ricci 平坦計量で調和関数 $f$ と
+\[
+      V=\nabla f,\quad G=|(1-S)V|^2,\quad
+                          H=G-\epsilon |V|^2
+\]
+をとる．次元だけによる $\epsilon>0,C<\infty$ で
+\begin{equation}\label{eq:one-axis}
+   \Delta G\ge\Delta H\ge
+          \epsilon|\nabla V|^2-C(|\nabla S|^2+|L S|)|V|^2
+\end{equation}
+が成り立つ．
+\end{lemma}
+\begin{proof}
+$T=\nabla V$ は対称で跡零である．
+$S$ の像を含む直線を第一座標にとると
+\[
+           |T|^2\le(n+1)\sum_{a\ge2,\,b}|T_{ab}|^2
+                             \le(n+1)|(1-S)T|^2 .
+\]
+実際，第一対角成分は残りの対角成分の和の負で，
+第一行の残りは対称性で移せる．
+$LV=0$ であるから，
+\[
+  \begin{split}
+   \Delta G&=2|\nabla((1-S)V)|^2
+                    -2\langle L((1-S)V),(1-S)V\rangle\\
+        &\ge |(1-S)T|^2-C|\nabla S|^2|V|^2
+                        -2|LS||V|^2-C|\nabla S||T||V| .
+  \end{split}
+\]
+最後の項を平方完成で処理し，$\Delta|V|^2=2|T|^2$ を使えばよい．
+\end{proof}
+
+\begin{lemma}\label{lem:lower-heat}
+直径一の閉 Ricci 平坦多様体で，$B_{2a}(y)$ 上
+$|U|\le C$，$\Delta U\ge-F$，$F\ge0$ とする．
+$B_a(y)$ で一，$B_{2a}(y)$ の外で零のある切断 $\eta$ に対して
+\begin{equation}\label{eq:lower-heat}
+ \sH_t(\eta U)(y)
+   \le\sH_s(\eta U)(y)+\int_t^s\sH_\tau(\eta F)(y)\,d\tau
+                                        +C' \sqrt s/a
+                 \qquad (0<t\le s\le a^2)
+\end{equation}
+が成り立つ．
+\end{lemma}
+\begin{proof}
+$0\le\eta\le1$，$a|d\eta|+a^2|\Delta\eta|\le C_n$ とする．
+補題\ref{lem:edge-frame}の証明の熱流による切断を
+長さ $a$ で用いればよい．
+Laplacian の上界は \cite[(15)]{Mirror} の
+スカラーの核の時間微分を積分して得られ，
+このスカラー評価は曲率の二乗上界を使わない．
+\[
+             \Delta(\eta U)
+                \ge-\eta F+2\operatorname{div}(U\nabla\eta)-U\Delta\eta .
+\]
+スカラーの熱核の勾配の一乗積分は $C/\sqrt\tau$ 以下である．
+実際，第\ref{sec:scalar-kernel}節の Li--Yau の不等式を
+熱核に使い，熱核を掛けて積分すれば
+$\int |d p_\tau|^2/p_\tau\le n/(2\tau)$ である．
+従って $\sH_\tau(\eta U)(y)$ の時間微分を下から評価し，
+$t$ から $s$ まで積分すれば \eqref{eq:lower-heat}を得る．
+\end{proof}
