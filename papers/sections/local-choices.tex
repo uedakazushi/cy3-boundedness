@@ -1,0 +1,115 @@
+% !TeX root = ../limit-duality.tex
+\section{各小区間での選択とその両隣}\label{sec:local-choices}
+
+補題\ref{lem:motion-interpolation}では，共通の分点の変数以外は
+独立に選べる．以下ではこのために必要な局所補題を証明しておく．
+
+\begin{lemma}\label{lem:local-choices}
+有限グラフの各頂点で独立に確率変数を選ぶ．
+各辺 $e$ に，両端の変数のみによる事象 $B_e$ と非負関数 $W_e$ があるとする．
+他の辺で $e$ と端点を共有するものは高々 $k$ 本とする．
+$\max_e\Pr(B_e)\le 1/(4(k+1))$ ならば，
+全ての $B_e$ を避けて
+\[
+                       \sum_e W_e\le4\sum_e\mathbf E W_e
+\]
+とできる．
+\end{lemma}
+\begin{proof}
+$x=1/(2(k+1))$ とおく．
+$e$ 以外の辺の集合 $S$ について
+$A_S=\bigcap_{b\in S}B_b^c$ とすると，
+$\Pr(A_S)>0$，$\Pr(B_e\mid A_S)\le x$ である．
+実際，$|S|$ に関する帰納法で，分母が正であることは一つ前の段階から従う．
+$S$ のうち $e$ に隣接するものを $T$ とし，残りを $U$ とする．
+$B_e$ は $A_U$ と独立だから，
+\[
+       \Pr(B_e\mid A_S)
+         \le\frac{\Pr(B_e)}{\Pr(A_T\mid A_U)}
+         \le\frac{\Pr(B_e)}{(1-x)^k}\le x .
+\]
+分母の評価では $T$ の辺を一つずつ加える．
+最後は $(1-x)^k\ge 1-kx\ge1/2$ である．
+従って全ての辺での回避事象を $A$ とすると $\Pr(A)>0$ である．
+$W_e$ についても，隣接する辺と $e$ 自身を除いた回避事象とは独立だから
+$\mathbf E(W_e\mid A)\le(1-x)^{-k-1}\mathbf E W_e\le2\mathbf E W_e$
+である．足し合わせて主張を得る．
+\end{proof}
+
+\subsection{熱流の大きい Hessian の位置}
+
+$R\ge1$ に対し，直径一での球の平均を使い
+\begin{align}
+   \mathcal U_i(R)&=\{x:R^{-1}t_i^3\le m_i(B_{t_i}(x))
+                                             \le R t_i^3\},\label{eq:local-regular}\\
+   e_{i,a}(x;A,R)&=J_i t_i^2\operatorname{Av}_{B_{Rt_i}(x)}
+                          (T_{i,a}^2\mathbf1_{T_{i,a}>A})
+                                             \label{eq:local-tail}
+\end{align}
+とおく．
+\begin{theorem}\label{thm:local-choices}
+\eqref{eq:first-normal}を仮定する．\eqref{eq:motion-threshold}の $A_i$ があり，
+全ての固定した添字 $a$，正整数 $R$，$\delta>0$ に対し
+\begin{equation}\label{eq:local-tail-small}
+    m_i\{x\in\mathcal U_i(R):e_{i,a}(x;A_i,R)>\delta\}=o(t_i)
+\end{equation}
+が成り立てば，定理\ref{thm:angular-motions}の結論が成り立つ．
+\end{theorem}
+
+\begin{proof}
+\proofstep{近似辺の全時刻}
+命題\ref{prop:motion-tail}の結合において，
+\eqref{eq:local-tail-small}の集合に近似辺が滞在する時間を
+$t_i$ で割った値も加える．$\delta$ は正の有理数でよい．
+近似辺の有界圧縮により，これらの期待値は零に近づく．
+従って部分列でほとんど確実に全て零に収束するとしてよい．
+
+この標本で各固定した $R$ と $a$ に対して
+\[
+             \sup_{0\le u\le1} e_{i,a}(\gamma_i(u);A_i,R)\longrightarrow0
+\]
+である．実際，各時刻の半径 $t_i$ の球の質量は
+\eqref{eq:second-growth}により一様に $t_i^3$ と比較できる．
+どこかの時刻でこの量 $e_{i,a}$ がある $\delta>0$ を超えれば，
+その前後のうち $[0,1]$ 内で時刻の差が $t_i$ 以下の部分で，
+十分大きい固定の正整数 $R'$ に対して
+$\gamma_i(u)\in\mathcal U_i(R')$ かつ
+$e_{i,a}(\gamma_i(u);A_i,R')>c_{R,R'}\delta$ となる．
+これは長さ一以下のため球が含まれることと倍加性から従う．
+この部分の時間は $t_i$ 以上であり，滞在時間の評価に矛盾する．
+
+\proofstep{分点での独立な変数}
+一つの標本を固定し，全ての辺を第\ref{sec:uniform-motion}節の小区間に分ける．
+細分したグラフで，一つの小区間と端点を共有する他の小区間の数の上界 $k$ は，
+$i$ によらない．各分点で第\ref{sec:cylinder-frames}節の
+$p$ を一度だけ独立にとる．
+各小区間で命題\ref{prop:motion-tail}を使い，
+\eqref{eq:uniform-energy}の証明の上限の和がある固定した
+$\epsilon>0$ より大きい事象を $B_e$ とする．
+命題の第一の種類の量と \eqref{eq:motion-step-tail} の一様収束から，
+$\max_e\Pr(B_e)\to0$ である．
+命題\ref{prop:uniform-motion}の証明で必要な定数を
+有限個ずつ十分ゆっくり増やし，$\epsilon$ を十分ゆっくり零に近づけても，
+全ての条件を合わせて $\max_e\Pr(B_e)\le1/(4(k+1))$ とできる．
+
+小区間 $e$ の二つの端と時間積分について
+命題\ref{prop:motion-sums}の証明にある
+\[
+        s_i^{-3}\int_{B_{i,j}\cap\{|Z_u|\le2\rho_i\}} H_i'\,dm_i
+\]
+の和を $W_e$ とする．これはその小区間の二端の変数だけに依存し，
+\eqref{eq:motion-harmonic}と固定時刻での確率の上界から
+$\sum_e\mathbf E W_e=O(1/t_i)$ である．
+ここで $B_{i,j}$ は必要なだけ大きい固定倍の球である．
+補題\ref{lem:local-choices}を適用すれば，全事象を避けて
+$\sum_e W_e=O(1/t_i)$ が成り立つ．
+
+\proofstep{移動への適用}
+この選択で \eqref{eq:uniform-energy}を質量の下界がある球上で
+全て同時に得る．命題\ref{prop:uniform-motion}の質量の帰納法と
+その後の命題\ref{prop:cylinder-frames}，\ref{prop:time-average}は，
+この上界が得られた後の選択ごとの議論である．
+命題\ref{prop:motion-sums}で必要だったもう一つの選択も
+$W_e$ によって同時に済んだ．
+従って定理\ref{thm:angular-motions}の証明の残りをそのまま適用できる．
+\end{proof}

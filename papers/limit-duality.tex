@@ -29,7 +29,7 @@
 \widowpenalty=6000
 \title{非崩壊 RCD 空間の双対性と\\Calabi--Yau 三次元多様体の崩壊極限}
 \author{}
-\date{2027年1月1日\quad v2.5}
+\date{2027年1月1日\quad v2.6}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -63,6 +63,9 @@ Whitney 形式を使って閉カレントを試験する．応用として，
 最初の角方向が水平三平面の像の中で決まらない場合には，
 小球の質量が半径の三乗よりも一様に速く減少する集合が
 Hausdorff 次元 $3/2$ を超えることを示す．
+さらに小球の質量についての条件の下で，第四と第五の長さの間に必要な
+隔たりを，二つの実一次独立な角座標の周期から導く．
+第二 Chern 数との交点数が有界ならば，この場合を排除できる．
 \end{abstract}
 
 \section{序論}\label{sec:intro}
@@ -304,6 +307,15 @@ Hausdorff 次元 $3/2$ を超える集合で必要となる．
 $d_i\ge c D_i^{12}(\log D_i)^{-3}$ という必要条件に直す．
 これはあくまで本質次元三での条件付きの下界である．
 
+第\ref{sec:motion-curvature}--\ref{sec:fifth-chern}節では
+\cite[第88--89節]{Short} の曲率による打ち切りを移動に使う．
+端点を共有しない区間での独立性により，
+定理\ref{thm:hessian-peaks}は多数の互いに素な球における
+固定時間の熱流の Hessian の集中を必要条件として与える．
+最初の角座標で作る整四次類と原始偏極との交叉数を $n_i>0$ とすると，
+定理\ref{thm:fifth-chern}により，$c_i=H_i c_2(X_i)$ と $n_i$ の比は
+$1/t_i$ について少なくとも指数関数的に増加する．
+
 \input{sections/cocycle-passage}
 \input{sections/thick-loops}
 \input{sections/maximal-density}
@@ -368,6 +380,10 @@ $d_i\ge c D_i^{12}(\log D_i)^{-3}$ という必要条件に直す．
 \input{sections/motion-sums}
 \input{sections/angular-joints}
 \input{sections/fifth-separation}
+\input{sections/motion-curvature}
+\input{sections/local-choices}
+\input{sections/hessian-peaks}
+\input{sections/fifth-chern}
 
 \begin{thebibliography}{99}
 \bibitem{AH} L. Ambrosio and S. Honda,

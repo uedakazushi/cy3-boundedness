@@ -1,0 +1,93 @@
+% !TeX root = ../limit-duality.tex
+\section{離れた多数の球上で必要な集中}\label{sec:hessian-peaks}
+
+定理\ref{thm:horizontal-zero}の設定と
+命題\ref{prop:second-angular-data}に用いた外部入力の下で，
+\eqref{eq:first-normal}と次の条件を課す．
+\begin{equation}\label{eq:fifth-period-condition}
+        v_i\asymp s_i\quad\text{または}\quad
+                  \dim_{\mathrm H}F_\epsilon<5/3+7\epsilon/3 .
+\end{equation}
+特に \eqref{eq:small-fast-set} の下でこれらは成り立つ．
+第五と第六の長さの比が収束しないときには，
+部分列をとって命題\ref{prop:second-angular-data}を使う．
+
+\begin{theorem}\label{thm:hessian-peaks}
+上の仮定の下で，ある有限個の熱試験，正整数 $R$ と定数 $\eta>0$ があり，
+全ての十分大きい $i$ についてそのうち一つの $a=a(i)$ で
+\begin{equation}\label{eq:many-large-centres}
+        m_i\{x\in\mathcal U_i(R):
+                  e_{i,a}(x;\exp(\eta/t_i),R)>\eta\}\ge\eta t_i
+\end{equation}
+となる．従って互いに素な半径 $Rt_i$ の球が $c t_i^{-2}$ 個以上あり，
+各球 $B$ で
+\begin{align}
+      &m_i(B)\asymp t_i^3,\qquad
+        \int_{B\cap\{T_{i,a}>\exp(\eta/t_i)\}} T_{i,a}^2\,dm_i
+                                            \ge c\,t_i/J_i . \label{eq:peak-ball}
+\end{align}
+定数は列と熱試験に依存してよい．
+\end{theorem}
+
+\begin{proof}
+\eqref{eq:many-large-centres}がどの有限族と $R,\eta$ でも
+全ての十分大きい $i$ で成り立つわけではないとする．
+第 $l$ 段階で最初の $l$ 個の試験，$R=l$，
+$\eta_l=l^{-10}$ を使い，どの $a\le l$ でも
+\eqref{eq:many-large-centres}が成り立たない $i=i(l)$ を狭義増加にとる．
+$A_i=\exp(\eta_l/t_i)\ge t_i^{-2}$ とできるほど大きい $i$ を選ぶ．
+すると選んだ列で \eqref{eq:motion-threshold}が成り立つ．
+
+任意の固定した正整数 $R$ について，$l>R$ ならば
+$\mathcal U_i(R)\subset\mathcal U_i(l)$ である．
+また六次元での Bishop--Gromov 比較により
+\[
+          e_{i,a}(x;A_i,l)
+                \ge(R/l)^6 e_{i,a}(x;A_i,R).
+\]
+よって，固定した $a$，$R$ と $\delta>0$ について
+十分大きい $l$ で \eqref{eq:local-tail-small}の左辺は
+$\eta_l t_i$ 以下である．定理\ref{thm:local-choices}が使える．
+定理\ref{thm:fifth-periods}とその直後の次元の評価から，
+正の確率で二つの実一次独立な周期が得られる．
+これに同じ標本での移動を使うと系\ref{cor:fifth-obstruction}と矛盾する．
+従って \eqref{eq:many-large-centres} が成り立つ．
+
+中心をこの集合にとる極大な互いに素な半径 $Rt_i$ の球族を選ぶ．
+各球は \eqref{eq:local-regular}により質量が $t_i^3$ と比較でき，
+三倍球も同様である．三倍球は集合を覆うから球の個数の主張が従う．
+\eqref{eq:peak-ball} は \eqref{eq:local-tail} から直ちに得られる．
+\end{proof}
+
+\begin{corollary}\label{cor:heat-energy-deficit}
+同じ仮定で，一つの固定した $a$ と部分列について
+\begin{equation}\label{eq:peak-total}
+      t_i J_i\int_{\{T_{i,a}>\exp(\eta/t_i)\}} T_{i,a}^2\,dm_i
+                                                      \ge c>0 .
+\end{equation}
+特に $t_i J_i$ が有界な部分列があれば，その中の部分列で
+固定した熱試験 $u_a$ があり，
+\begin{equation}\label{eq:heat-energy-deficit}
+              \int_Y|\mathcal S(u_a)|^2\,dm
+                                < \int_Y|\Delta u_a|^2\,dm
+\end{equation}
+となる．左辺は \cite[(20.2)]{XLi} の六次元の弱極限である．
+逆に全ての熱試験で等号ならば $t_i J_i\to\infty$ である．
+\end{corollary}
+\begin{proof}
+有限族から一つの添字を固定して \eqref{eq:peak-ball}を加える．
+$t_i J_i$ が有界ならば，この和で一定量以上の二乗積分が
+$m_i$ 質量 $C\exp(-2\eta/t_i)$ 以下の集合に載る．
+その部分を零にしても Hessian の弱極限は変わらない．実際，
+枠上の有界な試験との積分の差は Cauchy--Schwarz で零に近づき，
+二乗積分の一様上界により一般の強収束する試験にも同じことが成り立つ．
+従って残した部分の二乗積分の下極限が左辺以上である．
+一方，零にする前の二乗積分は Ricci 平坦性で
+$\|\Delta u_{i,a}\|_2^2$ であり，これは右辺に収束する．
+以上から狭い不等式が従う．
+\end{proof}
+
+この系では本質次元三の内在的な Hessian のほかに，
+混合成分と垂直成分の全てを二乗積分に入れても差が残る．
+通常の Ricci 下界の下での極限の Bochner 不等式だけでは
+この差が消えるとはいえない．

@@ -1495,4 +1495,22 @@ def moving_angles52():
             assert sum(winding)==labels[0]-labels[-1]
 moving_angles52()
 
+# Limit duality, Sections 66–69. Fourth powers at the cutoff, conditional
+# probability constants and the Chern intersection normalization.
+def motion_curvature53():
+    t,B,A,D,n,d,c,Q,J = symbols("t53 B53 A53 D53 n53 d53 c53 Q53 J53", positive=True)
+    assert simplify((t**3*B)/(t*B**R(1,2))**2-t)==0
+    assert simplify((t**3*A**2)/(t*A)**2-t)==0
+    assert simplify((t**-2)*(t**3/(J*t**2))-(J*t)**-1)==0
+    for k in range(64):
+        x = R(1,2*(k+1))
+        assert (1-x)**(k+1)>=R(1,2)
+        assert R(1,4*(k+1))<=x*(1-x)**k
+    for j in range(2,100):
+        assert j**6*R(1,j**10)==R(1,j**4)
+    q = 6*D**4*t*n/d**R(1,3)
+    assert simplify(t**2*D**4*c/d**R(1,3)-q*t*c/(6*n))==0
+    assert simplify((6*D**4*t*n/q)**3-d)==0
+motion_curvature53()
+
 print("Auxiliary equalities and finite checks passed.")
