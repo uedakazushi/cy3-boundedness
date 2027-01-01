@@ -27,6 +27,10 @@ $d=H^3$、$c=Hc_2(X)$、$D$ は $H/d^{1/3}$ の Ricci 平坦計量の直径と�
 
 ## 二次元極限の密度とテンソルの近似
 
+**変化の半径と短い閉路。** [曲率の拡大極限稿定理82.1](../papers/sections/flatness-between-the-two-radii.tex) は定理44.1の半径と外側の半径の間のどの尺度でも四次元 Euclid 空間とその測度への収束を与える。[定理86.1](../papers/sections/a-lipschitz-torus-radius.tex) は四次元球からのずれを半径で積分し、上からの近似で Lipschitz 定数が零に近づく正の半径 $R_i$ を作る。指定した二つの調和座標の例外的な値を除いた中心で用いる。
+
+[命題87.1](../papers/sections/stationary-ball-volumes.tex) の三つの球の体積から得る $U_i$ は、近い中心で比が一に近づく。[定理89.1](../papers/sections/transverse-area-at-the-change-of-scale.tex) は共通の二次類の Kähler 面積と $U_i$ との比を、失われる二平面の Kähler 角によって表す。[定理90.1](../papers/sections/persistence-of-the-top-character.tex) は $R_i$ の定数倍以下の長さの閉路と、$R_i$ との比が発散する半径の球上でその閉路に一をとる整一次類を与える。$U_i/R_i^2$ に正の下界があれば二組を得る。
+
 **最初に四次元球から離れる半径での分類。** [曲率の拡大極限稿定理81.1](../papers/sections/classification-at-the-first-radius.tex) は、定理44.1の極限を $\mathbb R^4\times T^j$、$j=1,2$ に限る。$T^j$ は平坦なトーラスで、直径は四次元球からのずれの閾値 $\eta$ の一倍以上64倍以下である。二つの調和座標の像の面積が零に近づく例外を除いて使える。閉路が大きい球で独立に残ることまでは示していない。
 
 [定理73.1](../papers/sections/a-circle-in-the-split-five-limit.tex) は平行な特殊ユニタリ構造をもつ閉六次元多様体の列の点付き極限が本質次元五で二本の直線を分裂し、大きい全ての球が一定の精度で四次元球に近いならば、四次元 Euclid 空間と円周の積になることを示す。[補題76.1](../papers/sections/equality-of-transverse-integrals.tex) の等式と [補題77.1](../papers/sections/measure-detected-by-the-integral.tex) の下界から直交因子の球の測度の二次増大を得て、系72.1と [命題80.1](../papers/sections/the-group-in-a-split-five-limit.tex) の群の分類を使う。

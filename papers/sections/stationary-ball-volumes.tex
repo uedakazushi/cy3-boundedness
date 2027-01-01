@@ -1,0 +1,59 @@
+% !TeX root = ../split-peaks.tex
+\section{三つの球から横の面積を読む}
+\label{sec:stationary-ball-volumes}
+
+$R=R_i(x)$ とし，次の符号つきの差を考える．
+\begin{equation}\label{eq:stationary-ball-volumes}
+ U_i(x)=
+ \frac{\operatorname{vol}_i B_{\sqrt3 R}(x)
+        -2\operatorname{vol}_i B_{\sqrt2 R}(x)
+                +\operatorname{vol}_i B_R(x)}{2\omega_4 R^4}.
+\end{equation}
+この差は，$G_i$ の近くで正であり，半径に現れる長い方の円周が
+単位球に比べて無視できないときにも，横の測度を取り出す．
+
+\begin{proposition}\label{prop:stationary-ball-volumes}
+任意の固定した $C$ について，$x\in G_i$，$d_i(x,y)\le C R_i(x)$ で
+十分大きい $i$ に対し
+\[
+       0<U_i(x)\asymp M_i(x,R_i(x)),\qquad
+                                  U_i(y)/U_i(x)=1+o(1) .
+\]
+$x_i\in G_i$ とし，距離を $R=R_i(x_i)$ で割った極限を
+$\R^4\times T$ とする部分列では
+\begin{align}
+      \frac{dV_{\hat g_i}}{R^4 U_i(x_i)}
+             &\longrightarrow\mathcal L^4\otimes m_T ,
+                       \label{eq:normalized-mass-of-product}\\
+          \frac{U_i(x_i)}{R^2}
+             &\longrightarrow
+           \begin{cases}
+               \HH^2(T)&(\dim T=2),\\
+               0&(\dim T=1)
+           \end{cases} \label{eq:effective-area-and-rank}
+\end{align}
+となる．$m_T$ は Haar 確率測度である．
+\end{proposition}
+\begin{proof}
+必要なら $\eta$ を先に小さくして $64\eta<1$ としておく．
+積測度 $\mathcal L^4\otimes m_T$ での，
+半径 $\sqrt k$ の球の質量は $k=1,2,3$ で
+\[
+              \omega_4\int_T (k-d_T(0,w)^2)^2\,dm_T(w)
+\]
+となる．$\operatorname{diam}T<1$ なので正の部分をとる必要がない．
+三つの数値を順に $1,-2,1$ で足すと $2\omega_4$ である．
+単位球の質量は $(1-(64\eta)^2)^2\omega_4$ 以上 $\omega_4$ 以下である．
+
+定理\ref{thm:a-lipschitz-torus-radius}の単位球の規格化から，
+この計算で $U_i(x)>0$ と比較，及び
+\eqref{eq:normalized-mass-of-product}を得る．
+$y$ を中心とする三つの質量についても，
+$R_i(y)/R_i(x)\to1$ と積の等質性から同じ極限が得られる．
+いずれの球の境界も極限で測度零である．
+
+六次元の非崩壊の場合には滑らかな収束により，
+$R^{-6}dV_{\hat g_i}$ は $\mathcal L^4\otimes\HH^2|_T$ に収束する．
+五次元の場合には各固定球で $R^{-6}dV_{\hat g_i}$ の質量は
+零に近づく．これで \eqref{eq:effective-area-and-rank}が従う．
+\end{proof}

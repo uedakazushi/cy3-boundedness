@@ -1,0 +1,45 @@
+% !TeX root = ../split-peaks.tex
+\section{Lipschitz 定数が零に近づく半径}
+\label{sec:a-lipschitz-torus-radius}
+
+\begin{theorem}\label{thm:a-lipschitz-torus-radius}
+$B_1(o_i)$ 上の正の関数 $R_i$ があり，
+\begin{align}
+   &\sup R_i+\operatorname{Lip}R_i\to0,\qquad
+          R_i(x)\asymp a_i(x) \quad(x\in G_i),\label{eq:a-lipschitz-torus-radius}\\
+   &\sup_{x\in G_i,\ d_i(y,x)\le C R_i(x)}
+                   \left|\frac{\sigma_i(y)}{R_i(x)}-1\right|\to0
+                            \qquad(0<C<\infty) .       \label{eq:radius-at-neighbors}
+\end{align}
+特に任意の $x_i\in G_i$ で $R_i(x_i)$ を単位とする極限は
+$\R^4\times T$ であり，
+\[
+                   \sigma(T)=1,\qquad
+                     \eta/4\le\operatorname{diam}T\le64\eta .
+\]
+この極限は，単位球の質量を一にして，Haar 測度の定数倍をもつ．
+\end{theorem}
+\begin{proof}
+命題\ref{prop:a-continuous-torus-radius}を $y_i=x_i$ に用いると
+$G_i$ で $\sigma_i\asymp a_i$ である．同じ命題の二通りから
+\[
+ \tau_i=\frac1i+\sup_{x\in G_i,\ y\in B_1(o_i)}
+     \frac{|\sigma_i(y)-\sigma_i(x)|}{\sigma_i(x)+d_i(x,y)}
+                      \longrightarrow0 .
+\]
+実際，分母の二項の比が有界な場合と発散する場合を部分列で調べればよい．
+$G_i$ が空なら上限を零とする．
+\[
+             R_i(x)=\sup_{y\in B_1(o_i)}
+                              \big(\sigma_i(y)-\tau_i d_i(x,y)\big)
+\]
+とおけば，$\operatorname{Lip}R_i\le\tau_i$，
+$R_i\ge\sigma_i$，さらに $G_i$ で $R_i\le(1+\tau_i)\sigma_i$ である．
+$\sup \sigma_i\to0$ は外側の収束による．
+これで二式を得る．
+
+最後の主張は，$a_i(x_i)$ の単位で極限のトーラスを $T_0$ とすると
+$R_i(x_i)/a_i(x_i)\to\sigma(T_0)$ であることから従う．
+実際，極限のトーラスは $T_0$ の距離を $\sigma(T_0)$ で割ったものである．
+直径の評価には \eqref{eq:torus-size-diameter}を使う．
+\end{proof}

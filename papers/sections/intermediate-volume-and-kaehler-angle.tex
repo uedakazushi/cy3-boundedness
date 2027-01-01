@@ -1,0 +1,54 @@
+% !TeX root = ../split-peaks.tex
+\section{中間の半径での体積と Kähler 角}
+\label{sec:intermediate-volume-and-kaehler-angle}
+
+$x_i,h_i$ を前節のようにとり，
+\[
+         M_i(x,h)=\frac{\operatorname{vol}_i B_h(x)}{\omega_4 h^4}
+\]
+とおく．$A_i$ は \eqref{eq:concentration-and-outer-class}の面積である．
+距離を $h_i$ で割った計量を $g_i'$，その Kähler 形式を
+$\kappa_i'$ とする．
+
+\begin{proposition}\label{prop:intermediate-volume-and-kaehler-angle}
+拡大した計量で，$\R^4$ の座標に収束する調和近似を拡がる球上でとる．
+四つの勾配の枠を部分列で $\R^6$ の正規直交四枠に極限として
+実現し，その直交補を $V$ とする．
+実現には平行な構造との内積を用いる．
+このとき $\kappa$ を標準 Kähler 形式として
+\begin{equation}\label{eq:intermediate-volume-and-kaehler-angle}
+              \lim_i\frac{A_i}{M_i(x_i,h_i)}=\|\kappa|_V\|\le1 .
+\end{equation}
+右辺は $V$ の正規直交二枠での $\kappa$ の評価の絶対値とする．
+\end{proposition}
+\begin{proof}
+$F_i$ を四つの調和近似とし，中心の値を引いておく．
+\cite[系4.12]{AH}と内部評価，Bochner の公式で，
+勾配は一様有界であり，Gram 行列は単位行列に，
+Hessian は零に，局所二乗平均で近づくようにとれる．
+従って任意の二つの勾配での $\kappa_i'$ の評価は，部分列で
+局所二乗平均で定数に近づく．一つの良い点のユニタリ枠で
+四つの勾配の極限をとれば，これらの定数を同時に実現できる．
+その四平面で $\kappa^2/2$ の値の絶対値は，
+$*(\kappa^2/2)=\kappa$ により直交補での上記の絶対値である．
+
+$F_i$ は半径十の球で座標に一様収束する．
+$\phi_4$ を $\R^4$ の半径 $1/2$ の球にコンパクトな台をもつ
+積分一の滑らかな非負関数とする．
+第\ref{sec:mass-from-the-four-class}節での類の一致により，
+\[
+ \frac{A_i}{h_i^2}=
+   \left|\int_{B_{10}^{g_i'}(x_i)}
+       \phi_4(F_i)\,dF_i^1\wedge\cdots\wedge dF_i^4\wedge\kappa_i'\right|.
+\]
+実際，$a_i<h_i\le1$ であり，
+$\kappa_i'=h_i^{-2}\hat\kappa_i$ である．
+両辺を $\operatorname{vol}_{g_i'} B_1(x_i)$ で割る．
+左辺は $A_i/(\omega_4 M_i(x_i,h_i))$，
+右辺は測度の収束と勾配の評価により
+$\|\kappa|_V\|/\omega_4$ に近づく．
+\end{proof}
+
+従って球の体積比が面積 $A_i$ に近いことと，
+失われる二平面が複素直線に近いことは，この範囲で同値である．
+中間の半径での距離の収束だけからは右辺が一であるとはいえない．

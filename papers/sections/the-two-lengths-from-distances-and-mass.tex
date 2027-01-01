@@ -1,0 +1,35 @@
+% !TeX root = ../split-peaks.tex
+\section{距離と体積から得られる二つの量}
+\label{sec:the-two-lengths-from-distances-and-mass}
+
+\begin{corollary}\label{cor:the-two-lengths-from-distances-and-mass}
+$L_i(x)=U_i(x)/R_i(x)$ とする．任意に固定した $C$ に対し，
+$x\in G_i$，$d_i(x,y)\le C R_i(x)$ の範囲で一様に
+\[
+      c\, A_i/R_i(x)\le L_i(x)\le C' R_i(x),\qquad
+         \frac{R_i(y)}{R_i(x)}\to1,\quad
+         \frac{L_i(y)}{L_i(x)}\to1
+\]
+が成り立つ．また，$R_i(x_i)$ を単位にして極限をとると，
+トーラス因子が二次元であることと $L_i(x_i)/R_i(x_i)$ が
+正の下界をもつことは同値である．
+\end{corollary}
+\begin{proof}
+$R_i(x)\asymp a_i(x)$ なので，
+\eqref{eq:integral-radius-in-four-dimensions}を $a_i(x)$ に用い，
+体積比較と命題\ref{prop:stationary-ball-volumes}により
+$U_i(x)\ge c A_i$ である．上界は六次元の体積比較で得られる．
+他の主張は同じ命題と定理\ref{thm:a-lipschitz-torus-radius}による．
+\end{proof}
+
+二次元のトーラスへの収束の場合，$L_i/R_i$ の極限は
+\eqref{eq:effective-area-and-rank}の面積であり，
+最短の非自明な閉測地線の長さと同程度である．
+実際，最短格子ベクトルの長さを $b$ とし，
+これに垂直な方向への射影の周期を $a$ とする．
+基底の第二のベクトルの第一方向の成分は $b/2$ 以下にとれ，
+$a\ge\sqrt3 b/2$ である．従って直径は $a/2$ 以上，
+$(b+\sqrt{a^2+b^2/4})/2$ 以下である．面積は $ab$ であり，
+直径には $\eta$ による上下界がある．
+一方，円周への収束のときに，$L_i$ の単位で実際に
+もう一つの円周が現れるかは，この計算からは分からない．

@@ -1,0 +1,54 @@
+% !TeX root = ../split-peaks.tex
+\section{二つの半径の間での近似の改善}
+\label{sec:flatness-between-the-two-radii}
+
+定理\ref{thm:two-directions-at-first-transition}の仮定と記号を用い，
+$\eta$ を定理\ref{thm:classification-at-the-first-radius}のために
+十分小さい絶対定数に固定する．
+以下では $\hat g_i$ の単位を用い，距離を $d_i$，
+体積を $\operatorname{vol}_i$ と書く．
+この距離の記号は偏極の次数と区別する．
+\[
+        G_i=\{x\in B_{1/2}(o_i):u_i(x)\notin E_i\}
+\]
+とする．$E_i$ は同じ例外集合のままでよい．
+
+\begin{theorem}\label{thm:flatness-between-the-two-radii}
+$x_i\in G_i$，$a_i=a_i(x_i)$，$a_i\ll h_i\ll1$ とする．
+この節以後の二つの列の間での $\ll$ は左辺を右辺で
+割った値が零に近づくことを表す．
+距離を $h_i$ で割り単位球の体積を一にすれば
+\[
+          (X_i,x_i)\longrightarrow
+                      (\R^4,0,\omega_4^{-1}\mathcal L^4)
+\]
+が点付き測度つき収束の意味で成り立つ．
+特に $d_i(y_i,x_i)=O(h_i)$ ならば
+\begin{equation}\label{eq:flatness-between-the-two-radii}
+             d_4(y_i,h_i)\to0,\qquad
+       \frac{\operatorname{vol}_i B_{R h_i}(y_i)}
+            {\operatorname{vol}_i B_{h_i}(x_i)}\to R^4
+                      \quad(0<R<\infty) .
+\end{equation}
+\end{theorem}
+\begin{proof}
+定理\ref{thm:two-levels-and-four-mass}を用いる．
+定理\ref{thm:two-directions-at-first-transition}の証明で
+拡大に用いる半径を $a_i$ から $h_i$ に替えると，任意の極限で
+二本の直線が分裂し，拡大した計量の曲率の二乗積分は
+固定した各球で零に近づく．さらに，$a_i$ の最大性から
+\[
+                         d_4(y,R)\le\eta\qquad(0<R<\infty)
+\]
+であり，今度は $R<1$ にも下限がない．
+
+本質次元が五ならば定理\ref{thm:a-circle-in-the-split-five-limit}により
+円周との積であり，十分小さい球は五次元球だから矛盾する．
+六なら非崩壊であり，定理\ref{thm:local-cover-energy}から
+局所的に滑らかで平坦な極限となり，やはり小球で矛盾する．
+四以下であれば定理\ref{thm:gap-for-a-split-four-limit}により
+四次元 Euclid 空間となる．
+測度は分裂定理，または定理\ref{thm:four-dimensional-limits-with-two-lines}で
+決まる．全ての部分列極限が同じであり，
+中心を動かした球の境界も極限で測度零なので結論を得る．
+\end{proof}

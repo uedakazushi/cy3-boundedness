@@ -1,0 +1,30 @@
+% !TeX root = ../split-peaks.tex
+\section{中心と第一の変化の半径}
+\label{sec:radius-under-a-change-of-center}
+
+\begin{lemma}\label{lem:radius-under-a-change-of-center}
+$x_i\in G_i$，$y_i\in B_1(o_i)$ とし，
+$a_i=a_i(x_i)$，$a_i'=a_i(y_i)$，$d_i'=d_i(x_i,y_i)$ とする．
+\begin{enumerate}
+\item $d_i'=O(a_i)$ ならば $a_i'\asymp a_i$ である．
+\item $d_i'/a_i\to\infty$ ならば $a_i'/d_i'\to0$ である．
+\end{enumerate}
+$y_i$ の調和座標の値には仮定を置かない．
+\end{lemma}
+\begin{proof}
+$a_i'/a_i\to\infty$ かつ $d_i'=O(a_i')$ という部分列はない．
+実際，$a_i'\to0$ なので \eqref{eq:flatness-between-the-two-radii}で
+$h_i=a_i'$ とすれば $d_4(y_i,a_i')\to0$ となり，
+この距離が $\eta$ であることに反する．これで第一の場合の上界と，
+第二の場合の結論が従う．
+
+第一の場合に $a_i'/a_i\to0$ なら，
+$a_i$ を単位として定理\ref{thm:classification-at-the-first-radius}の
+積極限と，その中での $y_i$ の極限をとる．
+全ての固定した $R>0$ に対し $R a_i>a_i'$ となるので，
+その極限点では $d_4(\cdot,R)\le\eta$ となる．
+十分小さい $R$ では五次元または六次元の Euclid 球となり矛盾する．
+\end{proof}
+
+次に，$\eta$ で等号となる半径の一意性を使わず，
+近い中心で比が一に近づく量を作る．

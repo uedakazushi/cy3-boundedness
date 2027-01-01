@@ -1,0 +1,54 @@
+% !TeX root = ../split-peaks.tex
+\section{変化の半径での面積と Kähler 角}
+\label{sec:transverse-area-at-the-change-of-scale}
+
+\begin{theorem}\label{thm:transverse-area-at-the-change-of-scale}
+$x_i\in G_i$，$R=R_i(x_i)$ として，距離を $R$ で割る．
+定理\ref{thm:a-lipschitz-torus-radius}の極限 $\R^4\times T$ の
+実四座標を調和近似し，命題\ref{prop:intermediate-volume-and-kaehler-angle}と
+同じように，四つの勾配の枠を $\R^6$ に実現する．
+その直交補を $V$ とすると，
+\begin{equation}\label{eq:transverse-area-at-the-change-of-scale}
+                    \frac{A_i}{U_i(x_i)}\longrightarrow\|\kappa|_V\|.
+\end{equation}
+特に
+\[
+            A_i\le(1+o(1))\,U_i(x)\qquad(x\in G_i)
+\]
+が一様に成り立つ．
+\end{theorem}
+\begin{proof}
+$g_i'=R^{-2}\hat g_i$ とする．積の実座標は調和で
+勾配が正規直交系である．近似 $F_i$ を，
+拡がる球上に中心で零となるようにとる．
+勾配の実現には命題\ref{prop:intermediate-volume-and-kaehler-angle}と
+同じ議論を使う．
+
+$K$ を十分大きい固定数として $a_i(x_i)<K R$ とし，
+$\operatorname{diam}T/K$ を \cite[補題132.1]{Tensor}の許容誤差より
+十分小さくとる．
+$K R<1$ であり，$g_i'$ の半径 $10K$ の球上の $F_i$ は
+距離の誤差 $\operatorname{diam}T+o(1)$ で，
+半径 $5K$ の球への像の稠密性を満たす．
+従って $F_i$ による零点の局所向きの類は，
+符号を除いて $\alpha_i$ である．
+さらに $\phi_4$ を第\ref{sec:intermediate-volume-and-kaehler-angle}節のように
+とると，半径 $10K$ の球内で $\phi_4(F_i)$ の台は半径二の球に入る．
+従って
+\[
+    \frac{A_i}{U_i(x_i)}
+      =\left|\int_{B_{10K}^{g_i'}(x_i)}
+             \phi_4(F_i)
+             \left\langle dF_i^1\wedge\cdots\wedge dF_i^4,
+                         \tfrac12(\kappa_i')^2\right\rangle_{g_i'}
+                         \frac{dV_{\hat g_i}}{R^4 U_i(x_i)}\right|,
+                   \qquad \kappa_i'=R^{-2}\hat\kappa_i .
+\]
+ここでは面積の単位が $R^2$，体積の単位が $R^6$ である．
+\eqref{eq:normalized-mass-of-product}で $\phi_4$ の積分は一に収束し，
+内積は局所二乗平均で定数に近づく．その絶対値は
+$\|\kappa|_V\|$ である．部分列を任意にとれるので上界は一様である．
+\end{proof}
+
+$\dim T=1$ でもこの二平面を考えることができるのは，
+勾配と Kähler 形式の評価を，元の六次元の多様体で行ったためである．

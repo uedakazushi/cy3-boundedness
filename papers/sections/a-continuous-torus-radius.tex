@@ -1,0 +1,48 @@
+% !TeX root = ../split-peaks.tex
+\section{距離から得られる連続な半径}
+\label{sec:a-continuous-torus-radius}
+
+連続非減少な関数 $f\colon[0,\infty)\to[0,1]$ を，
+$[0,\eta/4]$ で零，$[\eta/2,\infty)$ で一として固定する．
+\[
+              \sigma_i(y)=\int_0^1 f(d_4(y,h))\,dh
+                        \qquad(y\in B_1(o_i))
+\]
+とおく．これは閉球の連続性により連続であり，正である．
+平坦な正の次元のトーラス $T$ に対しても
+\begin{equation}\label{eq:torus-size-functional}
+          \sigma(T)=\int_0^\infty f(d_4((0,0),h))\,dh,
+                 \qquad (0,0)\in\R^4\times T
+\end{equation}
+を定める．これは原点の取り方によらず，$T$ の長さの単位とともに
+変わる一次同次の量である．射影と
+定理\ref{thm:classification-at-the-first-radius}の五点の議論から
+\begin{equation}\label{eq:torus-size-diameter}
+       \frac{\operatorname{diam}T}{64\eta}
+              \le\sigma(T)\le\frac{4\operatorname{diam}T}{\eta}.
+\end{equation}
+実際，$h<\operatorname{diam}T/(64\eta)$ で $d_4\le\eta$ は
+同じ五点によって否定される．一方，$h\ge4\operatorname{diam}T/\eta$ ならば
+射影の誤差は新しい単位で $\eta/4$ 以下である．
+
+\begin{proposition}\label{prop:a-continuous-torus-radius}
+補題\ref{lem:radius-under-a-change-of-center}の記号で，
+$d_i'=O(a_i)$ のとき，$a_i$ の単位での点付き極限を
+$\R^4\times T$ とする部分列では
+\[
+                    \frac{\sigma_i(y_i)}{a_i}\to\sigma(T).
+\]
+$d_i'/a_i\to\infty$ ならば $\sigma_i(y_i)/d_i'\to0$ である．
+\end{proposition}
+\begin{proof}
+まず，$0<h_i\le1$ かつ
+$d_4(y_i,h_i)>\eta/4$ ならば，$h_i\to0$ である．
+これは外側の半径二十の球での収束による．
+このような $h_i$ で $h_i/a_i\to\infty$，$d_i'=O(h_i)$
+は \eqref{eq:flatness-between-the-two-radii}に反する．
+従って第一の場合の積分は $h\le C a_i$ に限られ，
+第二の場合には $h\le o(d_i')$ に限られる．
+第一の場合に $h=a_i R$ とすれば，極限空間の等質性により，
+固定した各 $R>0$ で極限の原点での値に収束する．
+優収束定理で積分も収束する．
+\end{proof}

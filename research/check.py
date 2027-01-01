@@ -3191,4 +3191,19 @@ def check_transverse_test():
 
 check_transverse_test()
 
+# Extraction of the transverse area from three balls in split-peaks, Section 87.
+def check_three_ball_combination():
+    from sympy import symbols, expand, Rational, sqrt, Matrix
+    s,r,k,p,a,b = symbols("s r k p a b", positive=True)
+    mass = lambda k: (k*r**2-s**2)**2
+    assert expand(mass(1)-2*mass(2)+mass(3)) == 2*r**4
+    assert expand((r**6/r**2)*a-r**4*a) == 0
+    basis = Matrix([[b,p],[0,a]])
+    assert basis.det() == a*b
+    assert basis.inv()[1,:] == Matrix([[0,1/a]])
+    assert 1-(Rational(1,2))**2 == (sqrt(3)/2)**2
+
+
+check_three_ball_combination()
+
 print("Auxiliary equalities and finite checks passed.")
