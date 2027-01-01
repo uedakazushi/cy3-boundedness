@@ -1,0 +1,37 @@
+% !TeX root = ../split-peaks.tex
+\section{移動した一次類の微分の長さ}
+\label{sec:norms-of-the-transported-characters}
+
+第\ref{sec:transport-on-a-harmonic-level}節の等位面と開集合を用いる．
+各中心で
+\[
+           p_x=A_i/U_i(x),\qquad R_x=R_i(x),\qquad
+                 D_x=B_{2R_x}(x)
+\]
+と書く．$p_x$ は正で上から有界であるが，
+一様な正の下界は仮定しない．
+$|\,\cdot\,|$ は特に断らない限り $\hat g_i$ による．
+$Q_x$ は補題\ref{lem:no-linear-monodromy-on-inner-balls}の基底変換である．
+
+\begin{theorem}\label{thm:norms-of-the-transported-characters}
+定理\ref{thm:transport-on-a-harmonic-level}のいずれの条件の下でも，
+同定理のトーラス値写像 $\Theta$ を，
+全ての $x\in F_i\cap B_{r_*}(p_i)$ に対して
+\begin{equation}\label{eq:norms-of-the-transported-characters}
+                \sup_{D_x} p_x R_x |Q_x^{-1}d\Theta|\le C
+\end{equation}
+となるように選べる．さらに任意の $e\in\R^m$ に対し，一様に
+\begin{equation}\label{eq:norms-of-the-transported-characters-lower}
+          \av_{D_x} p_x^2 R_x^2 |e^t Q_x^{-1}d\Theta|^2
+                                         \,dV_{\hat g_i}\ge c |e|^2 .
+\end{equation}
+特に $m=1$ では $Q_x$ を除いて同じ上界と下界が成り立つ．
+\end{theorem}
+
+証明では，まず各中心で四次の局所向きの類を微分形式で表し，
+二点の間の変化を三形式で表す．三角形に沿って足した三形式が
+完全になることを確かめる．
+これにより，Kähler 形式で平均した角座標の変化を
+定数で正確に補正することができる．
+次にその補正が極限の実四座標のどの一次式から来るかを計算する．
+$A_i/U_i(x)$ が零に近づくときは，この比で割る回数を一度に保つ．

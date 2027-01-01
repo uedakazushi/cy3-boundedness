@@ -1,0 +1,63 @@
+% !TeX root = ../split-peaks.tex
+\section{補正後の振動と定数との差}
+\label{sec:the-corrected-overlap}
+
+\begin{lemma}\label{lem:the-corrected-overlap}
+$\mathcal K_i(r_0)$ の各辺について，$\Psi_x-P_{xy}\Psi_y$ の
+実持ち上げを
+\[
+        g'_{xy}=g_{xy}-p_x^{-1}C_x F_x+
+                                    P_{xy}p_y^{-1}C_y F_y
+\]
+とする．$B_{2M R_x}(x)$ 上で
+\begin{align}
+                p_x\sup |g'_{xy}-c'_{xy}|&=o(1),\label{eq:the-corrected-overlap}\\
+        p_x^2 R_x^2 \av |dg'_{xy}|^2\,dV_{\hat g_i}
+                                            &=o(1) .\label{eq:the-corrected-overlap-d}
+\end{align}
+ここで平均は同じ球であり，$g'_{xy}$ 自体の大きさは仮定しない．
+\end{lemma}
+\begin{proof}
+任意の辺の列で前節の極限をとる．
+\eqref{eq:four-coordinate-alignment}，
+補題\ref{lem:frames-marking-the-local-characters}から
+\begin{equation}\label{eq:alignment-of-corrections}
+                    P_{xy}C_y=C_x O_{xy}+o(1).
+\end{equation}
+実際，$O_{xy}$ の極限は実四枠の向きを保ち，
+二平面 $V$ の向きは同一である．
+二つの中心では $R_y/R_x\to1$ で，
+指標の微分も行列で合わせると二乗平均で一致する．
+従って \eqref{eq:horizontal-row}を両側に用いればよい．
+また $p_x/p_y=U_i(y)/U_i(x)\to1$ であるから
+\[
+            p_x g'_{xy}=p_x g_{xy}- C_x b_{xy}+o(1)
+\]
+が一様に成り立つ．同じ計算を微分で行うと
+\eqref{eq:the-corrected-overlap-d}を得る．
+
+定数の計算で重要なのは
+\begin{equation}\label{eq:edge-average-horizontal-shift}
+            p_x B_{xy}(P_{xy}d\Theta_y)=C_x b_{xy}+o(1)
+\end{equation}
+である．
+実際，$R_x$ を単位にとり $b_{xy}\to b$ とする．
+積極限の実四座標を $z$ とすれば，
+$F_{xy}(s,\cdot)\to z-s b$，$\partial_s F_{xy}\to-b$ となり，
+空間微分は $dF_x$ に二乗平均で近づく．
+従って \eqref{eq:edge-averaging-of-one-forms}の左の負号と
+$-b$ による縮約の符号が消し合う．
+$p_x/A_i=1/U_i(x)$ であるから，
+\eqref{eq:horizontal-correction-of-the-character}での
+$e_a$ を $b$ に，$\phi_4(z)$ を
+$\int_0^1\phi_4(z-s b)\,ds$ に替えたのと同じ極限を得る．
+この置き換えでは積分一が変わらない．
+これは \eqref{eq:normalized-mass-of-product}と固定球での
+一様な上界による．これで \eqref{eq:edge-average-horizontal-shift}を得る．
+
+最後に $p_x|T_x g_{xy}-g_{xy}|=o(1)$ である．
+\eqref{eq:compactly-supported-local-four-bound}で
+$g_{xy}$ の一つの値を引き，小さい振動を用いればよい．
+\eqref{eq:flat-constants-for-the-local-characters}に代入すると
+\eqref{eq:the-corrected-overlap}となる．
+\end{proof}

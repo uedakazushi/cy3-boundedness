@@ -1,0 +1,41 @@
+% !TeX root = ../split-peaks.tex
+\section{四形式の変化を表す三形式}
+\label{sec:motions-of-local-four-forms}
+
+各辺で $0\le s\le1$ とし，
+\[
+             F_{xy}(s,\cdot)=(1-s)F_x+sO_{xy}F_y,\qquad
+             \tau_{xy}=\int_0^1
+                     \iota_{\partial_s} F_{xy}^*\omega\,ds
+\]
+とおく．縮約の後には時刻 $s$ の切り口に制限する．
+$B_{20M R_x}(x)$ の中で計算し，零延長する．
+\eqref{eq:four-coordinate-alignment}と積への収束によれば
+$F_{xy}=F_x-s b_{xy}+o(1)$ であり，
+被積分関数の台は $B_{2M R_x}(x)$ の中にある．
+実際，外側では $|F_x|$ が少なくとも
+$d_i(x,\cdot)/R_x-64\eta-o(1)$ である．従って
+\begin{equation}\label{eq:motions-of-local-four-forms}
+           |\tau_{xy}|\le C_M R_x^{-3},\qquad
+           d\tau_{xy}=(\det O_{xy})\tau_y-\tau_x .
+\end{equation}
+第二式にはホモトピーの公式と $\phi_4$ の対称性を用いた．
+$\hat\kappa_i$ を掛けて積分すると
+$(\det O_{xy}-1)A_i=0$ となるため，
+$O_{xy}\in\mathrm{SO}(4)$ である．特に経路を逆にして
+$\tau_{yx}=-\tau_{xy}$ となる．
+
+辺の近くの一形式 $\beta$ に対し
+\begin{equation}\label{eq:edge-averaging-of-one-forms}
+           B_{xy}(\beta)=-\frac1{A_i}
+                            \int\beta\wedge\hat\kappa_i\wedge\tau_{xy}
+\end{equation}
+と定める．ここでの $B_{xy}$ は第\ref{sec:three-alternating-limit-tensors}節の
+交代形式とは異なる実線形汎関数である．
+Stokes の公式と体積比較から
+\begin{align}
+     B_{xy}(dg)&=T_y g-T_x g ,\label{eq:edge-averaging-of-a-differential}\\
+     |B_{xy}(\beta)|&\le C_M p_x^{-1}R_x
+               \sup_{B_{2M R_x}(x)}|\beta| .
+\end{align}
+列ベクトルの場合は成分ごとに行う．

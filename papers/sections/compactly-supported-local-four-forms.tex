@@ -1,0 +1,48 @@
+% !TeX root = ../split-peaks.tex
+\section{四次の向きの類と平均}
+\label{sec:compactly-supported-local-four-forms}
+
+$\omega=\phi_4(z)\,dz^1\wedge\cdots\wedge dz^4$ とし，
+$\phi_4$ は $\R^4$ の半径 $1/4$ の球に滑らかなコンパクト台をもつ
+非負の回転対称関数で，積分一とする．
+実座標の向きを選び，
+\begin{equation}\label{eq:compactly-supported-local-four-forms}
+       \tau_x=F_x^*\omega,\qquad
+             \int\hat\kappa_i\wedge\tau_x=A_i
+\end{equation}
+とする．$\tau_x$ は $D_x$ から零延長する．
+これは定理\ref{thm:transverse-area-at-the-change-of-scale}の
+証明による．絶対値が $A_i>0$ となるので向きは一意に選べる．
+任意の固定した大きい球内でも，$F_x^*\omega$ の台は $D_x$ に入る．
+関数 $g$ に対し
+\[
+           T_x g=\frac1{A_i}\int g\,\hat\kappa_i\wedge\tau_x
+\]
+と定める．このとき
+\begin{equation}\label{eq:compactly-supported-local-four-bound}
+      T_x1=1,\qquad T_x F_x=0,\qquad
+                   |T_x g|\le C p_x^{-1}\sup_{D_x}|g| .
+\end{equation}
+第二の式は $z^a\omega$ の積分が零であり，
+コンパクト台の最高次コホモロジーで零となるためである．
+第三の式は $|\tau_x|\le C R_x^{-4}$ と
+$\operatorname{vol}_i D_x\le C R_x^4 U_i(x)$ から従う．
+
+一つの辺 $x,y$ に対して，$O_{xy}\in\mathrm O(4)$，
+$b_{xy}\in\R^4$ をとって
+\begin{equation}\label{eq:four-coordinate-alignment}
+ F_x-O_{xy}F_y=b_{xy}+o(1),\qquad
+                             b_{xy}=F_x(y)
+\end{equation}
+とできる．近似は $x$ の $100M$ 倍の球で一様であり，
+$|b_{xy}|\le M+o(1)$ である．
+実際，両方の中心での単位の比は一に近づき，
+同じ積極限では二つの射影が一つの Euclid 運動で移り合う．
+逆向きの行列は逆行列とする．
+行列は $o(1)$ を除き一意である．
+特に三角形において
+\begin{equation}\label{eq:four-coordinate-alignment-triangle}
+                  O_{xy}O_{yz}-O_{xz}=o(1)
+\end{equation}
+である．これは共通の固定球の像が
+独立な四つの差ベクトルを近似することから従う．

@@ -1,0 +1,65 @@
+% !TeX root = ../split-peaks.tex
+\section{補正した角座標の貼り合わせ}
+\label{sec:smoothing-the-corrected-characters}
+
+\begin{proof}[定理\ref{thm:norms-of-the-transported-characters}の証明]
+$b'_{xy}=g'_{xy}-c'_{xy}$ とする．三角形で
+\[
+                         b'_{xy}+P_{xy}b'_{yz}=b'_{xz}
+\]
+である．実際，$g'_{xy}$ に変えたときの一次式はこの和で正確に打ち消し合い，
+\eqref{eq:flat-constants-for-the-local-characters-triangle}を使える．
+$b'_{yx}=-P_{yx} b'_{xy}$ も成り立つ．
+この段階では全て実数値の式である．
+
+\proofstep{重なりの数}
+内側の頂点から，$B_{R_y/4}(y)$ が互いに素である極大の部分集合をとる．
+固定した $i$ では半径の正の下界により有限個である．
+$D_x$ が $\mathcal O_i$ を作るいずれの球でも，
+対応する $x$ は選んだ中心 $y$ のどれかから距離 $R_y$ 以内である．
+従って選んだ中心の $4R_y$ 球で $\mathcal O_i$ が覆われる．
+各々に $4R_y$ の球で一，$5R_y$ の球の外で零となる
+勾配が $C/R_y$ 以下の滑らかな切断をとる．
+距離を滑らかに近似して作ればよい．
+これらを和で割って $\mathcal O_i$ 上の一の分割 $\chi_y$ とする．
+$D_x$ に台が会う $y$ について $R_y/R_x=1+o(1)$ であり，
+その数は倍加性と小球の互いに素なことから一様有界である．
+従って $|d\chi_y|\le C/R_y$ となる．
+$M$ は初めから $100$ 以上にとり，$D_x$ 内の一点で現れる
+全ての中心と $x$ は一つの単体をなす．
+
+\proofstep{大域的な写像}
+$D_x$ 上で
+\[
+          h'_x=\sum_y \chi_y b'_{xy},\qquad
+             \Theta=Q_x(\Psi_x-h'_x)-k_x\bmod\Z^m
+\]
+とする．重なりで $h'_x-P_{xz}h'_z=b'_{xz}$ なので，
+\eqref{eq:flat-constants-for-the-local-characters-k}により
+$\Theta$ は一つの写像となる．
+$\Psi_x-\Theta_x$ も $h'_x$ も実数値に持ち上がるため，
+第\ref{sec:removing-the-integer-cocycle}節と同じ閉路での積分が $Q_x$ となる．
+
+\proofstep{微分の評価}
+$D_x$ に台が会う項だけをとり，
+補題\ref{lem:the-corrected-overlap}と体積比較を使って
+\[
+        \sup_{D_x}p_x R_x |dh'_x|\le C,\qquad
+              \av_{D_x}p_x^2 R_x^2 |dh'_x|^2\,dV_{\hat g_i}=o(1)
+\]
+を得る．実際，分割の微分に掛かる項には
+\eqref{eq:the-corrected-overlap}を使う．
+$b'_{xy}$ の微分に対しては，二乗平均には
+\eqref{eq:the-corrected-overlap-d}を，一様上界には
+$\Theta_x,F_x$ の微分の上界と $p_x/p_y\to1$ を使う．
+よって $Q_x^{-1}d\Theta=d\Psi_x-dh'_x$ に対して
+\eqref{eq:norms-of-the-transported-characters}となる．
+
+さらに $R_x$ を単位にして，$p_x Q_x^{-1}d\Theta$ の各行の
+内積の極限は \eqref{eq:rotated-period}の余ベクトルの内積である．
+その Gram 行列はもとの指標の Gram 行列と同じである．
+補題\ref{lem:short-covectors-in-a-flat-torus}の双対閉路の長さの
+上界から固有値は正の下界をもつ．
+単位ベクトル $e$ の列についても部分列で極限をとれるので，
+\eqref{eq:norms-of-the-transported-characters-lower}が従う．
+\end{proof}

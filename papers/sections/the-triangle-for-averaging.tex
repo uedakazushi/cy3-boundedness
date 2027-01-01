@@ -1,0 +1,56 @@
+% !TeX root = ../split-peaks.tex
+\section{三角形での平均の和}
+\label{sec:the-triangle-for-averaging}
+
+\begin{lemma}\label{lem:the-triangle-for-averaging}
+三角形 $x,y,z$ で
+$\tau_{xy}+\tau_{yz}+\tau_{zx}$ は $B_{10M R_x}(x)$ に
+コンパクトな台をもつ二形式の外微分である．
+特に，同じ球内の閉一形式 $\beta$ について
+\begin{equation}\label{eq:the-triangle-for-averaging}
+                    B_{xy}(\beta)+B_{yz}(\beta)+B_{zx}(\beta)=0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+まず $yz$ の経路で，行列を
+$\widetilde O_{yz}=O_{xy}^{-1}O_{xz}$ に替えて
+三形式 $\widetilde\tau_{yz}$ を定める．
+行列の差は \eqref{eq:four-coordinate-alignment-triangle}で
+$o(1)$ なので，両行列を一様に $o(1)$ の範囲で
+$\mathrm{SO}(4)$ 内の滑らかな道 $O(t)$ で結べる．
+\[
+                 (1-s)F_y+sO(t)F_z
+                            \qquad(0\le s,t\le1)
+\]
+で $\omega$ を引き戻す．
+三つの中心の単位の比が一に近づき，$M$ は固定である．
+従って前節と同じ支えの評価が使え，
+この引き戻しの台は全パラメータで
+$B_{5M R_x}(x)$ に入る．
+パラメータ正方形での Stokes の公式により，
+$\widetilde\tau_{yz}-\tau_{yz}$ は，
+完全形式を除いて $s=1$ の辺の寄与に符号を掛けたものである．
+$s=0$ の辺の寄与は零である．
+
+$s=1$ の辺の寄与は，$\R^4$ での回転の道による
+コンパクト台の三形式
+\[
+       \gamma=\int_0^1 \iota_{\partial_t}
+                      \big((t,v)\mapsto O(t)v\big)^*\omega\,dt
+\]
+の $F_z$ による引き戻しである．$\omega$ は回転不変だから
+$d\gamma=0$ である．$\gamma$ の台は半径 $1/4$ の球にあり，
+$H_c^3(B_{1/2}^{4};\R)=0$ により同じ半径 $1/2$ の球内の
+コンパクト台の原始形式がある．それを引き戻して零延長できる．
+これで行列の変更による差も所要の範囲で完全となる．
+
+最後に，$F_x,O_{xy}F_y,O_{xz}F_z$ の凸結合により
+パラメータ三角形で $\omega$ を引き戻す．
+\eqref{eq:four-coordinate-alignment}からこの台も
+$B_{5M R_x}(x)$ 内である．
+三辺の寄与は $\omega$ の回転不変性から順に
+$\tau_{xy},\widetilde\tau_{yz},\tau_{zx}$ である．
+パラメータ三角形上の積分の外微分が符号を除きこの和となるので，
+完全性が従う．
+$\beta\wedge\hat\kappa_i$ は閉じているので最後の等式も得られる．
+\end{proof}

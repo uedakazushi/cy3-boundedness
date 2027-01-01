@@ -1,0 +1,64 @@
+% !TeX root = ../split-peaks.tex
+\section{実四方向に沿う一次式による補正}
+\label{sec:horizontal-correction-of-the-character}
+
+$\R^4$ の標準基底を $e_a$，$a=1,\ldots,4$ とし，
+$m$ 行四列の行列 $C_x$ を列ごとに
+\begin{equation}\label{eq:horizontal-correction-of-the-character}
+           C_x e_a=\frac1{U_i(x)}\int
+                   d\Theta_x\wedge\hat\kappa_i\wedge
+                          F_x^*(\iota_{e_a}\omega)
+\end{equation}
+と定める．積分の台は $D_x$ に入り，
+\eqref{eq:compactly-supported-local-four-bound}の証明と同様に
+$|C_x|\le C$ である．
+\[
+                \Psi_x=\Theta_x-p_x^{-1} C_x F_x\bmod\Z^m
+\]
+とおく．
+
+\begin{lemma}\label{lem:horizontal-correction-of-the-character}
+中心の任意の列で単位を $R_x$ に替えて部分列をとる．
+$F_x$ と $\Theta_x$ の微分を，平行な構造との内積を使って
+$\R^6$ 内の極限の余ベクトルで表す．
+$F_x$ から得る四つの正規直交余ベクトルの双対を $E_1,\ldots,E_4$，
+その直交補 $V$ の正規直交基底を $v_1,v_2$ とし，
+この順で全体の向きを正とする．
+$\Theta_x$ の任意の一成分の微分の極限を
+$\lambda=\lambda_1 v^1+\lambda_2 v^2$ と書く．この成分について
+\begin{align}
+     p_x&\longrightarrow p=\kappa(v_1,v_2), \label{eq:oriented-vertical-cosine}\\
+     C_x e_a&\longrightarrow
+            -\lambda_1\kappa(E_a,v_2)+\lambda_2\kappa(E_a,v_1),\label{eq:horizontal-row}\\
+     p_x d\Psi_x&\longrightarrow
+                  \iota_{\lambda_2 v_1-\lambda_1 v_2}\kappa .
+                                                \label{eq:rotated-period}
+\end{align}
+最後の収束はこの枠での内積の局所二乗平均収束を意味する．
+特に $p=0$ でも最後の余ベクトルの長さは $|\lambda|$ である．
+\end{lemma}
+\begin{proof}
+補題\ref{lem:frames-marking-the-local-characters}で，
+全ての微分の Gram 行列と二つずつに評価した Kähler 形式は，
+局所二乗平均で定数に近づく．後者は共変微分の評価と
+Poincaré 不等式を使う．枠は命題\ref{prop:intermediate-volume-and-kaehler-angle}と
+同じように一つの良い点からとる．
+極限の指標の微分は四座標に直交するので $V$ の余ベクトルとなる．
+
+長さを $R_x$ で割るとき，\eqref{eq:compactly-supported-local-four-forms}を
+$U_i(x)$ で割った式と
+\eqref{eq:horizontal-correction-of-the-character}の積分では，
+Kähler 形式を新しい単位に替え，測度を
+$dV_{\hat g_i}/(R_x^4 U_i(x))$ として外積の係数を平均すればよい．
+\eqref{eq:normalized-mass-of-product}で $\phi_4(F_x)$ の積分は一に近づく．
+最初の式の係数は $\kappa(v_1,v_2)$ であり，
+二番目の式の係数は
+\[
+               (\lambda\wedge\kappa)(E_a,v_1,v_2)
+                =-\lambda_1\kappa(E_a,v_2)+\lambda_2\kappa(E_a,v_1)
+\]
+である．従って $p\lambda$ からこの四つの成分を
+$E^a$ の係数として引くと \eqref{eq:rotated-period}の右辺となる．
+全て一様有界な微分と係数を用いているので，
+同じ計算は局所二乗平均での内積についても成り立つ．
+\end{proof}

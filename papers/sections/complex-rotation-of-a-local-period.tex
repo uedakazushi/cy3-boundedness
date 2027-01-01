@@ -1,0 +1,55 @@
+% !TeX root = ../split-peaks.tex
+\section{複素体積形式との局所的な対}
+\label{sec:complex-rotation-of-a-local-period}
+
+前節の微分と複素体積形式との内積を調べる．
+正規直交枠を $e_1,Je_1,\ldots,e_3,Je_3$ とする．
+$\Omega$ は $e_1,e_2,e_3$ に絶対値一をとるように規格化している．内積は複素双線形に延長する．
+
+\begin{corollary}\label{cor:complex-rotation-of-a-local-period}
+$g_x'=R_x^{-2}\hat g_i$ の単位で，対応する平行な複素体積形式を
+$\Omega_x'$ とする．$e\in\R^m$ とし，
+\[
+      B_{ab}(x,e)=\av_{D_x}
+       \left\langle\Omega_x',
+          dF_x^a\wedge dF_x^b\wedge(p_x e^t Q_x^{-1}d\Theta)
+       \right\rangle_{g_x'}\,dV_{g_x'}\qquad(1\le a<b\le4)
+\]
+とする．補題\ref{lem:horizontal-correction-of-the-character}の極限で
+$e^t d\Theta_x$ に対応する余ベクトルを
+$\lambda=\lambda_1v^1+\lambda_2v^2$ とし，
+$w=\lambda_2 v_1-\lambda_1 v_2$ とする．
+このとき
+\[
+                 B_{ab}(x,e)\longrightarrow
+                      \sqrt{-1}\,\Omega(E_a,E_b,w) .
+\]
+極限の六成分の実部と虚部は直交し，
+各々の長さの二乗は $(1+p^2)|\lambda|^2$ である．
+\end{corollary}
+\begin{proof}
+平行な $\Omega_x'$ と四座標及び指標の微分との評価も
+補題\ref{lem:frames-marking-the-local-characters}と Poincaré 不等式で
+局所二乗平均で定数に近づく．
+前節の $p_x dh'_x$ は新しい単位で二乗平均で零に近づく．
+従って \eqref{eq:rotated-period}と
+$\Omega(E_a,E_b,Jw)=\sqrt{-1}\Omega(E_a,E_b,w)$ から
+極限の主張を得る．
+
+$|w|=1$ としてよい．$w=e_1$，
+$V$ の第二の正の単位ベクトルを
+$pJe_1+\sqrt{1-p^2}\,e_2$ とする．
+直交補には
+\[
+               \sqrt{1-p^2}\,Je_1-p e_2,\qquad
+                          Je_2,\qquad e_3,\qquad Je_3
+\]
+を使える．$\Omega(e_1,\cdot,\cdot)$ は位相を除いて
+$dz^2\wedge dz^3$ だから，この枠の上での非零となり得る係数は
+$-p,-p\sqrt{-1},\sqrt{-1},-1$ である．
+よって実部と虚部の主張が従う．
+\end{proof}
+
+この局所計算は積分路を閉じた三次の周期をまだ与えない．
+異なる球の間での $Q_x$ と $p_x R_x$ の変化，
+二つの仮定の混在，および等位面を動かしたときの比較が残る．

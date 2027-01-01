@@ -1,0 +1,67 @@
+% !TeX root = ../split-peaks.tex
+\section{角座標の微分と四つの実座標}
+\label{sec:frames-marking-the-local-characters}
+
+$x\in G_i$ で長さの単位を $R_x$ とし，この計量を
+$g_x'=R_x^{-2}\hat g_i$ とする．
+第\ref{sec:choosing-local-torus-characters}節の $\Theta_x$ に加えて，
+中心で零となる四つの実調和座標
+$F_x=(F_x^1,\ldots,F_x^4)$ を同じ拡がる球上でとる．
+
+\begin{lemma}\label{lem:frames-marking-the-local-characters}
+局所写像を選び直し，補題\ref{lem:choosing-local-torus-characters}に加え
+次を満たすようにできる．
+\begin{enumerate}
+\item $F_x$ は実四座標への射影に局所一様に近づき，
+その微分と角座標の微分は新しい単位で一様有界である．
+\item これらの微分の Gram 行列は，極限の射影と指標の
+微分の Gram 行列に局所二乗平均で近づく．
+微分の共変微分は局所二乗平均で零に近づく．
+\item 中心 $x,y$ が辺をなすとき，
+$d\Theta_x-P_{xy}d\Theta_y$ は新しい単位で
+任意の固定球上の二乗平均で零に近づく．
+$F_x-O F_y$ が一つの定数に近づくときの微分についても同様である．
+ここで $O$ は直交行列である．
+\end{enumerate}
+主張は中心の任意の列で距離と局所写像の部分列極限をとる意味である．
+\end{lemma}
+\begin{proof}
+実座標については定理\ref{thm:transverse-area-at-the-change-of-scale}の
+調和近似を使う．角座標については極限の指標の余弦と正弦を
+\cite[補題10.2]{XLi}で近似する．
+実四座標で大きい固定球の切断を掛ける．
+その半径を大きくしても関数と Laplacian の絶対値と
+Lipschitz 定数は有界であり，同補題のレゾルベントと
+最大値原理による一様な勾配上界を使える．
+切断が一のところでは近似した二成分の長さが一に近づく．
+そこで偏角を $2\pi$ で割る．
+微分の内積の収束は同補題と \cite[定理4.4，4.6]{AH}による．
+
+各角座標を $\theta$ とする．
+$\Delta\theta$ は局所有界であり，局所二乗平均で零に近づく．
+これは偏角の微分の公式で，二つの成分の Laplacian と
+勾配内積の収束，及び極限で指標が局所的に調和であることによる．
+$\beta=d\theta$ は大域的に定義されるので，
+Bochner の公式を非負の内部切断 $\chi$ で積分すると
+\[
+ \int\chi|\nabla\beta|^2
+   =\tfrac12\int(|\beta|^2-c)\Delta\chi+
+                  \int(\Delta\theta)
+                      (\langle d\chi,\beta\rangle+\chi\Delta\theta)
+\]
+である．$c$ を極限の定数に選び，
+切断とその勾配，Laplacian を有界にとれば右辺は
+固定球の体積で割って零に近づく．
+
+固定半径でこれらの誤差と距離近似の誤差を同時に小さくできることから，
+補題\ref{lem:choosing-local-torus-characters}と同じ対角操作を行う．
+実座標については必要な半径よりひと回り大きい球から近似し，
+勾配の上界には中心で零である極限座標の線形増大を使う．
+最後の差は，定数を引いた小さい実持ち上げをとれば
+局所一様に零に近づき，Laplacian は有界である．
+内部切断を用いた部分積分で微分についても従う．
+ここで \eqref{eq:comparing-the-local-characters}は
+任意に固定した半径でも同じ行列で成り立つ．
+実際，積の上での極限写像の比較は全域で成り立ち，
+行列は中心の近くの閉路で一意に決まる．
+\end{proof}

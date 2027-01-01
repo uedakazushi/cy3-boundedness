@@ -3226,4 +3226,31 @@ def check_local_character_matrices():
 
 check_local_character_matrices()
 
+# Triangle cancellation, symplectic correction and complex pairing, Sections 105–110.
+def check_character_correction():
+    from sympy import Matrix, symbols, zeros, expand, I
+    y,z,p,h,k,g,u,v = symbols("y z p h k g u v")
+    # Scalar notation after transport by the integer basis changes.
+    cxy = u-h*y
+    cyz = v+h*(y-z)-k*z
+    cxz = u+v-g-(h+k)*z
+    assert expand(cxy+cyz-cxz) == g
+    # The mixed components of kappa are free in the contraction identity.
+    lam,mu = symbols("l m", real=True)
+    C = Matrix(4,2,symbols("c0:8"))
+    K = zeros(6)
+    K[:4,4:] = C
+    K[4:,:4] = -C.T
+    K[4,5],K[5,4] = p,-p
+    w = Matrix([0,0,0,0,mu,-lam])
+    correction = C*Matrix([mu,-lam])
+    assert -K*w == (-correction).col_join(Matrix([p*lam,p*mu]))
+    a = Matrix([-p,0,0,-1])
+    b = Matrix([0,-p,1,0])
+    assert a.dot(b) == 0 and a.dot(a) == b.dot(b) == 1+p**2
+    assert Matrix([[-p,-I*p,I,-1]]).T == a+I*b
+
+
+check_character_correction()
+
 print("Auxiliary equalities and finite checks passed.")

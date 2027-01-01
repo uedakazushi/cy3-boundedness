@@ -27,6 +27,10 @@ $d=H^3$、$c=Hc_2(X)$、$D$ は $H/d^{1/3}$ の Ricci 平坦計量の直径と�
 
 ## 二次元極限の密度とテンソルの近似
 
+**等位面の整一次類の微分。** [曲率の拡大極限稿定理101.1](../papers/sections/norms-of-the-transported-characters.tex) は定理91.1の二つの場合ともに、局所の整数基底で書いた角座標の微分に $A_i R_i/U_i$ を掛けたものを一様に抑え、二乗平均には正の下界を与える。$A_i$ は共通の二次類の Kähler 面積である。$A_i/U_i$ の正の下界は要らない。
+
+[補題105.1](../papers/sections/the-triangle-for-averaging.tex) の三角形での相殺により、[命題106.1](../papers/sections/flat-constants-for-the-local-characters.tex) は角座標の補正に必要な定数を与える。[補題107.1](../papers/sections/horizontal-correction-of-the-character.tex) で実四座標の一次式を引き、[系110.1](../papers/sections/complex-rotation-of-a-local-period.tex) は複素体積形式との局所的な対の実部と虚部の直交性と長さを求める。大域的な整数基底の大きさ、等位面上で二つの範囲が混在する場合、閉じたサイクル上の二つの周期の構成が残る。
+
 **等位面上での一次類の移動。** [曲率の拡大極限稿定理91.1](../papers/sections/transport-on-a-harmonic-level.tex) は二つの調和関数の例外でない一つの等位面で $q_i=U_i/R_i^2$ を調べる。ある固定した球内の等位面で $q_i\le2\delta$ なら一つ、$q_i\ge\delta$ なら二つの整一次類を、内側の等位面の近傍にとれる。どの中心でもこれらが長さ $R_i$ 以下の閉路を同時に検出する。近傍の幅は局所の $R_i$ の定数倍である。
 
 [命題94.1](../papers/sections/coning-on-the-level.tex) の重心細分で基底変更と角座標の整数のずれを解消する。[命題100.1](../papers/sections/comparison-in-the-overlap-region.tex) は二つの条件が重なる領域での基底変更を制約する。両条件が混在する一般の場合の移動、および一次類の微分の評価は未解決である。

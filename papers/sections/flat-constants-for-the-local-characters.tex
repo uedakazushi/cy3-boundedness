@@ -1,0 +1,52 @@
+% !TeX root = ../split-peaks.tex
+\section{角座標に加える定数の決定}
+\label{sec:flat-constants-for-the-local-characters}
+
+$\mathcal K_i(r_0)$ の各辺で
+第\ref{sec:removing-the-integer-cocycle}節の
+$g_{xy}$ をとる．すなわち
+$\Theta_x-P_{xy}\Theta_y$ の実持ち上げで，
+振動が一様に $o(1)$ のものである．
+以下，持ち上げは必要な固定倍の球でとり，
+$g_{yx}=-P_{yx}g_{xy}$ とする．
+任意に固定した倍率で \eqref{eq:comparing-the-local-characters}が
+使えることによる．
+
+\begin{proposition}\label{prop:flat-constants-for-the-local-characters}
+辺ごとの実定数ベクトル
+\begin{equation}\label{eq:flat-constants-for-the-local-characters}
+             c'_{xy}=T_x g_{xy}- B_{xy}(P_{xy}d\Theta_y)
+\end{equation}
+は，$c'_{yx}=-P_{yx} c'_{xy}$ を満たし，三角形で
+\begin{equation}\label{eq:flat-constants-for-the-local-characters-triangle}
+   c'_{xy}+P_{xy}c'_{yz}-c'_{xz}
+      =g_{xy}+P_{xy}g_{yz}-g_{xz}\in\Z^m
+\end{equation}
+となる．従って $\mathcal K_i(r_*)$ の各頂点で
+$k_x\in(\R/\Z)^m$ を
+\begin{equation}\label{eq:flat-constants-for-the-local-characters-k}
+                          k_x-k_y=Q_x c'_{xy}\bmod\Z^m
+\end{equation}
+となるようにとれる．
+\end{proposition}
+\begin{proof}
+\eqref{eq:edge-averaging-of-a-differential}から
+\[
+                  c'_{xy}=T_y g_{xy}- B_{xy}(d\Theta_x)
+\]
+でもあり，逆向きの式を得る．
+三角形では $T_y g_{yz}=T_x g_{yz}+B_{xy}(dg_{yz})$ を用いる．
+\eqref{eq:flat-constants-for-the-local-characters-triangle}の
+左辺から右辺の $T_x$ による平均を引いた量は，
+$dg_{yz}=d\Theta_y-P_{yz}d\Theta_z$ により
+\[
+                     -(B_{xy}+B_{yz}+B_{zx})(P_{xz}d\Theta_z)
+\]
+となる．これは補題\ref{lem:the-triangle-for-averaging}で零であり，
+右辺は定数であるから平均しても変わらない．
+よって $Q_x c'_{xy}\bmod\Z^m$ は
+\eqref{eq:no-linear-monodromy-on-inner-balls}で
+$\mathcal K_i(r_0)$ の一次余閉鎖である．
+命題\ref{prop:coning-on-the-level}を $r_*,r_0$ に使うと
+内側では余境界となり，所要の $k_x$ が得られる．
+\end{proof}
