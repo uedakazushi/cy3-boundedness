@@ -1,0 +1,84 @@
+% !TeX root = ../limit-duality.tex
+\section{一本の勾配が残る点での回転の速度}\label{sec:fixed-point-at-a-single-center}
+
+第\ref{sec:heat-bracket-transfer}節の $x,v$ と拡大列をとる．
+部分列での極限を $(Y_\infty,m_\infty,o)$ とする．
+次の二条件を同時に仮定する．
+\begin{equation}\label{eq:unit-tangent}
+  \dim_{\mathrm{ess}}Y_\infty=3,\qquad
+     \operatorname{Av}_{B_{Rr_j}(x)}
+            |\langle\nabla v,\xi\rangle|^2\longrightarrow0
+                      \quad\text{for every }R>0 .
+\end{equation}
+
+\begin{proposition}\label{prop:fixed-point-at-a-single-center}
+\eqref{eq:unit-tangent}の下で，極限は
+$\R\times K$ と分裂し，$v_j$ の極限が実座標 $l$ となる．
+$K$ は本質次元二の $\RCD(0,5)$ 空間である．
+$K$ 上に測度を保つ等長変換の連続一径数群 $f_a$ があり，
+$o$ の $K$ 成分はその共通固定点である．
+この群の速度は一様有界で，生成ベクトル場の長さはほとんど至る所一である．
+\end{proposition}
+\begin{proof}
+\proofstep{等長変換とその生成ベクトル場}
+補題\ref{lem:single-splitting-gradient}の証明と同様に，精密値と
+拡大後の Laplacian の上界から分裂を得る．
+命題\ref{prop:rotated-splitting-flow}の最初の二段を用いる．
+これには $v_j$ の滑らかな持ち上げの Hessian が各固定球で
+二乗平均で零に近づくことが必要であり，補題\ref{lem:heat-bracket-transfer}
+の第一段で，熱核の下界を各固定球で用いればよい．
+同命題の $\tau$ に関する仮定はこの段階には必要ない．
+得られる等長変換は $F_a(l,y)=(l,f_a(y))$ である．
+生成作用素を $D$ とし，\eqref{eq:flow-generator}を使う．
+
+ここで $\|D\|$ の点ごとの大きさを確認する．
+有界な速度と体積保存により，流線は各有界球に初期点を制限すれば
+有界圧縮の曲線の族となる．従って $|D u|\le C|du|$ が
+ほとんど至る所で成立し，$D$ は積の微分則を満たす．
+微分の線型結合にも同じ点ごとの上界を使える．
+実際，可算な組の有理係数の一次結合に使って各点で実数係数まで延ばせばよい．
+従って有界なベクトル場との内積で与えられる．
+
+可算個の熱試験のうち三本の勾配で Gram 行列が正定値になる集合をとる．
+その近似の Gram 行列を $G_j$，
+$T_j$ との $B_j$ による組の列を $b_j$ とする．
+$G_j$ が正定値ならば
+\[
+         b_j^{\,t}G_j^{-1}b_j
+               =|T_j|^2-|\langle T_j,\xi\rangle|^2 .
+\]
+Gram 行列の下界を課した部分で強収束を使うと，
+左辺の極限は $D$ の長さの二乗であり，右辺の極限は一である．
+実際，三本それぞれに \eqref{eq:flow-generator}を使い，
+逆行列は正の閾値で切断してから極限をとる．
+三つ組と正の閾値を可算個動かせば全測度となる．
+作用は $l$ によらず $K$ のみであるから，
+$K$ の生成ベクトル場がほとんど至る所単位となる．
+
+\proofstep{基点での値}
+熱試験 $u=\mathsf P_t^\infty h$ には
+補題\ref{lem:limits-of-heat-brackets}と同じ可算族を使う．
+近似 $u_j$ に前節の熱試験の上界を課せることを記す．
+各固定した $t>0$ ごとに，拡大単位での熱流の時間を $t$ に収束させ，
+一様有界な入力を使う．元の空間の可算族で入力と時刻を近似するときにも，
+この上界は共通にできる．滑らかな近似でも同様である．
+勾配には熱流の $C/\sqrt t$ の評価があり，
+Laplacian にも $C/t$ の評価がある．後者は前半の時間で勾配を抑え，
+後半の時間で Bochner 公式と
+$6|\nabla^2 b|^2\ge(\Delta b)^2$ を熱流に沿って積分すればよい．
+さらに正の時間を分けて $\nabla\Delta$ の上界を得る．
+よって補題\ref{lem:heat-bracket-transfer}を使える．
+
+固定した $s>0$ で熱核の収束と \eqref{eq:flow-generator}により，
+\[
+                     |\mathsf P_s^\infty D u(o)|\le C_u s
+                                 \qquad(0<s\le1)
+\]
+となる．遠方の寄与は一様な勾配の上界と Gaussian 評価で消せる．
+$D\mathsf P_t^\infty h=\mathsf P_t^\infty D h$ は連続な代表をもつから
+$s\downarrow0$ により $Du(o)=0$ である．
+補題\ref{lem:limits-of-heat-brackets}の「連続な代表」以後と同じく，
+全ての $h\in W^{1,2}$ の熱流についてこの値が零となる．
+熱流に等長変換を作用させてから基点で微分すれば
+$F_a o=o$ を得る．
+\end{proof}

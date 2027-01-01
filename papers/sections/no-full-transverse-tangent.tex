@@ -1,0 +1,61 @@
+% !TeX root = ../limit-duality.tex
+\section{局所的な階数と第三の方向の消失}\label{sec:no-full-transverse-tangent}
+
+\begin{theorem}\label{thm:no-full-transverse-tangent}
+第\ref{sec:heat-bracket-transfer}節の $x,v$ の下で，
+\eqref{eq:unit-tangent}を満たす拡大列は存在しない．
+さらに，$S=w|\langle\nabla v,\xi\rangle|$ の $B_r(x)$ 上の中央値を
+$s(r)$ として
+\[
+       \limsup_{r\downarrow0}P(r)<\infty\quad\Longrightarrow\quad
+       \left\{\begin{aligned}
+        &\liminf_{r\downarrow0}e^{-b(r)}s(r)>0,\\
+        &b(r)=o(\log(1/r)).
+       \end{aligned}\right.
+\]
+ここで $b(r),P(r)$ は第\ref{sec:logarithmic-balls}節の量である．
+\end{theorem}
+\begin{proof}
+第一の主張は命題\ref{prop:fixed-point-at-a-single-center}と
+命題\ref{prop:unit-speed-obstruction}が両立しないことによる．
+
+任意の拡大列に対し，補題\ref{lem:median-variation}の証明で
+\eqref{eq:one-heat-energy}を \eqref{eq:one-heat-little}に替える．
+線分不等式で得られる微分の積分の期待値が零に近づくので，
+各固定した $R_0>0$ について $B_{R_0 r}(x)$ 上で
+\begin{equation}\label{eq:median-small-error}
+        e^{-b(r)}|S-s(r)|\to0\quad\text{in probability},\qquad
+        e^{-b(r)}s(r)\le C .
+\end{equation}
+特に $s(r)e^{-b(r)}\to0$ ならば $we^{-b(r)}$ の逆数が
+確率に関して有界であることから，\eqref{eq:unit-tangent}の
+平均二乗の条件が成立する．
+
+$P(r)$ が有界とする．各拡大で単位球だけでなく固定した大球上でも
+三次元密度の上界が一様である．実際，その対数は
+$W-b(r)+P(r)$ であり，\eqref{eq:log-upper}と半径の比較を用いる．
+さらに任意の小球で \eqref{eq:log-osc}の第二の不等式を用いると，
+拡大後の各固定大球の内側で球質量は一様に半径の三乗以下の
+定数倍となる．極限にもこの評価が残るから本質次元は三以上である．
+一方，\cite[定理2.6]{BPS} により三以下である．
+従って $s(r)e^{-b(r)}$ が零に近づく部分列は存在しない．
+
+最後に $s(r/2)-s(r)=o(e^{b(r)})$ が \eqref{eq:median-small-error}と
+倍加性から従う．そのため $\log s(r/2)-\log s(r)\to0$ であり，
+$\log s(r)-b(r)$ は有界である．二進半径で和をとり，
+隣接半径での $b$ の差の上界を使えば主張が従う．
+\end{proof}
+
+\begin{corollary}\label{cor:single-point-rank}
+同じ設定で \eqref{eq:one-heat-energy}が一つの正の指数で成立すれば，
+$b(r)\to-\infty$ とはならない．
+\end{corollary}
+\begin{proof}
+そうなれば定理\ref{thm:persistence-of-dimension}により
+\eqref{eq:unit-tangent}の両条件が成立し，前定理に反する．
+\end{proof}
+
+これは定理\ref{thm:zero-rank}の一本の勾配の排除について，
+正の測度をもつ集合を同時に拡大する必要のない別の証明を与える．
+次に必要なのは $P$ が大きい半径がある場合に
+\eqref{eq:one-heat-little}だけで $b$ の減少を抑えることである．

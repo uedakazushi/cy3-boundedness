@@ -1,0 +1,84 @@
+% !TeX root = ../limit-duality.tex
+\section{一点での熱試験の組の値を拡大極限に移す}\label{sec:heat-bracket-transfer}
+
+本質次元三で $|B|=1$ の場合に戻る．以下では
+第\ref{sec:zero-rank-setting}節の可算族を使う．
+$E_{\mathcal L}$ の点 $x$ で，この族の全ての勾配の Gram 成分と
+$B$ との組は精密値をもち，後者は全て零とする．
+一つの熱試験 $v$ について $|\nabla v|$ の精密値が正であるとし，
+定数倍して一とする．
+この節からの目的は，定理\ref{thm:zero-rank}での測度の増大率の仮定を
+用いずに，この一点での拡大極限を制限することである．
+
+$r_j\downarrow0$ とし，長さ $r_j$ の単位での空間を
+$(Y_j,m_j,x)$，測度を単位球で一に規格化し，
+$v_j=(v-v(x))/r_j$，$T_j=\nabla v_j$ とする．
+添字 $j$ を付けた $B_j$ と熱流 $\mathsf P_s^j$ もこの単位でとる．
+$u_j$ は元の可算族の熱試験の定数倍で，この単位で
+\[
+       \|\nabla u_j\|_\infty+\|\nabla\Delta u_j\|_\infty\le C
+\]
+が滑らかな持ち上げにも一様に成立するものとする．
+
+\begin{lemma}\label{lem:heat-bracket-transfer}
+$g_j=B_j(T_j,\nabla u_j)$ とすると，どの固定した $0<s\le1$ に対しても
+\begin{equation}\label{eq:heat-bracket-transfer}
+                   \limsup_{j\to\infty}|\mathsf P_s^j g_j(x)|\le C's .
+\end{equation}
+$C'$ は $s$ によらない．また，$A_v=|\mathcal S(v)|$ について
+\begin{equation}\label{eq:one-heat-little}
+                  r^2\operatorname{Av}_{B_r(x)} A_v^2\to0
+                                         \qquad(r\downarrow0)
+\end{equation}
+となる．
+\end{lemma}
+\begin{proof}
+\proofstep{熱核による二乗積分}
+$j$ を固定し，滑らかな近似列に移る．その添字は省略する．
+$0<b<s\le1$ として持ち上げ $a$ の Hessian に対し，
+近似点 $x'$ において
+\[
+  2\int_b^s\mathsf P_t|\nabla^2a|^2(x')\,dt
+    =(\mathsf P_s-\mathsf P_b)|\nabla a|^2(x')
+              -2\int_b^s\mathsf P_t\langle\nabla a,\nabla\Delta a\rangle(x')\,dt .
+\]
+これは Ricci 平坦性と Bochner 公式である．$a$ が $u_j$ の
+持ち上げの場合，左辺の上界は一様である．$v_j$ については
+$\|\nabla\Delta v_j\|_\infty\le C r_j^2$ を使える．
+勾配の強収束と正時刻の熱核の収束により，
+後者の左辺の上極限は
+\[
+        (\mathsf P_s^j-\mathsf P_b^j)|T_j|^2(x)+Csr_j^2
+\]
+以下である．$b\downarrow0$ で $\mathsf P_b^j|T_j|^2(x)\to1$
+となる．精密値と有界性から，熱核の Gaussian 上界で環に分ければよい．
+同じ理由で，固定した $s$ に対しても
+$\mathsf P_s^j |T_j|^2(x)\to1$ が $j\to\infty$ で成り立つ．
+従ってこの順序の極限で $v_j$ の二乗積分は零になる．
+特に $1/2\le t\le1$ の内球上の熱核の下界と
+枠上の Hessian の弱下半連続性を使うと，
+$\int_{B_1(x)} r_j^2 A_v^2\,dm_j\to0$ である．
+任意の列に使えるので \eqref{eq:one-heat-little}を得る．
+
+\proofstep{二形式の縮約}
+持ち上げの上での $g_j$ には平行な Kähler 形式を使う．
+その Laplacian は二項
+\[
+         \kappa(\nabla\Delta v_j,\nabla u_j)
+                  +\kappa(\nabla v_j,\nabla\Delta u_j)
+\]
+および二つの Hessian を $\kappa$ で縮約して二倍した項の和である．
+従って $(\mathsf P_s-\mathsf P_b)g_j$ の $x'$ での絶対値は
+$Cs$ と，前段の二乗積分の平方根の積の定数倍との和以下である．
+$j,b,s$ を固定して滑らかな近似から戻すとき，
+$g_j$ には第\ref{sec:horizontal-tests}節の強収束を使う．
+次に $b\downarrow0$ とする．
+$\mathsf P_b^j g_j(x)\to0$ は仮定した可算族の組の精密値による．
+最後に $j\to\infty$ とすると第一段から \eqref{eq:heat-bracket-transfer}
+を得る．
+\end{proof}
+
+ここでは勾配の組の微分を二進半径について和さず，
+熱流の時間微分を先に積分した．
+$u_j$ は尺度ごとに替わるため，その Hessian の二乗積分の一様上界と，
+一つの固定した $v$ の方での零への収束を分けて用いた．

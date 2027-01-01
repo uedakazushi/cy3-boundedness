@@ -1,0 +1,62 @@
+% !TeX root = ../limit-duality.tex
+\section{曲面上の固定点の近くの周期と角座標}\label{sec:surface-periods}
+
+\begin{lemma}\label{lem:surface-periods}
+固有測地距離空間 $K$ が位相的に境界を許す連結な曲面であり，
+$f_t$ は速度が一様有界な非自明な等長変換の連続一径数群とする．
+共通固定点 $p$ があれば，ある $b>0$，$L>0$ と
+$p$ からの単位速さの最短線 $\gamma$ により
+\begin{equation}\label{eq:surface-periods}
+        (0,b)\times(\R/L\Z)\longrightarrow B_b(p)\setminus\{p\},
+                       \qquad(s,t)\longmapsto f_t\gamma(s)
+\end{equation}
+は同相写像となる．さらにこの写像と逆写像は局所 Lipschitz である．
+\end{lemma}
+\begin{proof}
+\proofstep{共通周期}
+補題\ref{lem:fixed-points-on-surfaces}の証明を使う．
+$p$ から動く点への最短線を $\gamma$ とすると，
+正の半径の内点は全て動き，各内点で
+$(s,t)\mapsto f_t\gamma(s)$ は局所単射で開写像である．
+この開写像の像の等長変換群の閉包 $G$ による移動の和は
+$p$ の穴あき近傍を含む．
+従って $b$ を小さくとれば，$0<s<b$ の各距離球面は
+$G\gamma(s)$ と一致する．
+
+この球面はコンパクト連結である．実際，$G$ は
+$\{f_t:t\in\R\}$ の閉包であり，$\gamma(s)$ の像はその実軌道の閉包である．
+局所開写像と $p$ からの距離により各実軌道は球面内で開いている．
+よって実軌道は一つである．
+$t\mapsto f_t\gamma(s)$ は局所同相だから安定化群は離散であり，
+商は球面と同相でコンパクトなので，正の最小周期が存在する．
+
+固定した $a$ に対し $f_a\gamma(s)=\gamma(s)$ を満たす $s$ の集合は
+$(0,b)$ で開かつ閉である．閉性は連続性による．
+開性に反して $s_i\to s$ で $f_a\gamma(s_i)\ne\gamma(s_i)$ とする．
+局所同相性により $f_a\gamma(s_i)=f_{t_i}\gamma(s_i)$ で
+$0<|t_i|\to0$ と書ける．どの整数 $k$ でも
+\[
+         d(f_{k t_i}\gamma(s_i),\gamma(s_i))
+                    =d(f_{k a}\gamma(s_i),\gamma(s_i))\le2|s_i-s| .
+\]
+$k$ を動かして任意の実数を近似できるから，
+$\gamma(s)$ が共通固定点となって矛盾する．
+従って安定化群は一定であり，最小周期 $L$ が全半径で共通となる．
+
+\proofstep{局所的な逆写像}
+\eqref{eq:surface-periods}の写像は全単射で局所同相であり，
+速度の上界と最短線の性質で Lipschitz である．
+逆写像の第一成分は距離関数である．
+一点 $z$ で $f_a z\ne z$ となる $a>0$ と
+$h_0(f_a z)>h_0(z)$ となる Lipschitz 関数をとり，
+\[
+                     h(y)=\int_0^a h_0(f_t y)\,dt
+\]
+とする．$h$ は Lipschitz であり，軌道に沿う時間微分
+$h_0(f_a y)-h_0(y)$ は $z$ の近傍で正の下界をもつ．
+従って十分小さい座標長方形で，同じ $s$ での時刻の差は
+$h$ の値の差の定数倍以下である．
+$s$ が異なるときには一方の $s$ を他方に合わせれば，
+位置の変化は $s$ の差に等しいから，
+時刻の差にも距離による局所 Lipschitz 上界を得る．
+\end{proof}
