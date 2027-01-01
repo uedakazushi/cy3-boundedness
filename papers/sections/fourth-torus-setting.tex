@@ -1,0 +1,53 @@
+% !TeX root = ../frame-development.tex
+\section{第四のトーラスの二通りの使い方}\label{sec:fourth-torus-setting}
+
+定理\ref{thm:third-is-normal}の配置で，
+$U^\flat=\langle e,z,z',b\rangle$，$b=Je$，$z'=Jz$ と書く．
+必要なら $z'$ の向きを最初からこのようにとる．
+$W^\flat=(U^\flat)^\perp$ は複素直線である．
+$H$ は $W^\flat$ に $-I$ で作用する．
+$E_4\subset W^\flat$ を命題\ref{prop:lower-blocks}の
+第四の組の空間，$T_4=E_4/\Lambda_4$ とする．
+従って $H$ はこの格子を保つ．
+長さの記号は
+\[
+       B_i=\frac{u_i}{r_i},\qquad C_i=\frac{s_i}{r_i},\qquad
+       T_i=\frac{t_i}{r_i},\qquad
+                   1\gg B_i\gg C_i\gg T_i
+\]
+である．定理\ref{thm:first-singular}で指定した $\widehat h_i$
+の単位を使い，特に断らない限り $V_t$ の半径もこの単位とする．
+
+\begin{lemma}\label{lem:shorter-pair}
+任意の非零の $\xi\in\Lambda_4^*$ に対し，
+$\eta_i^0=\sqrt{V_i}/(r_i t_i)$ とすると，
+ある整三次類 $a_i'$ があり部分列で
+\begin{equation}\label{eq:shorter-pair}
+       \|a_i'\|\le C\eta_i^0,\qquad
+        Z_i(a_i')/\eta_i^0\to c_0\Theta_0(e,z,\xi^\sharp),
+        \qquad c_0>0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+第\ref{sec:pair-setting}節の第二の場合で $a=2,j=4$ とする．
+ここで二つの円周の方向は $z',b$，横断方向は $e,z$ である．
+$B_i=o(1)$ なので，最初の反射点を通らずに一つの正則な球内で
+構成できる．この場合には定理\ref{thm:third-after-plane}の
+初めの因子に関する仮定を使わず，第\ref{sec:pair-setting}節で
+指定した長さと閉路の条件だけを使う．
+定理\ref{thm:pair-full}と補題\ref{lem:pair-angle}で
+$\Phi_0=\kappa_0$ を使う．
+$W^\flat$ が複素直線で $\kappa_0(U^\flat,W^\flat)=0$ だから，
+\eqref{eq:open-adjustment} の $\lambda$ は零である．
+従って第\ref{sec:transverse-complex}節の
+$f_i^*\chi\wedge d\theta_i$ と同じ整三次類を作れる．
+そこにある質量の式で $L_i'=u_i$ とすれば，
+$\mu_i,\gamma_i$ に対する上界は $C t_i^2/r_i$ である．
+正の係数で横断切断の中心近くの積分の下界もあるので
+\eqref{eq:shorter-pair} が従う．
+\end{proof}
+
+同じ指標で $z$ の代わりに $z'$ を残すには，
+第一と第三の円周の全体が必要となる．
+第一の閉路は反射点を避けた正則部分には存在しないため，
+第\ref{sec:open-long-annulus}節の円環を使う．

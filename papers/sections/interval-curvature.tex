@@ -1,0 +1,34 @@
+% !TeX root = ../frame-development.tex
+\section{区間での曲率と原始次数の評価}\label{sec:interval-curvature}
+
+\begin{corollary}\label{cor:interval-curvature}
+定理\ref{thm:interval-contradiction}の仮定の下で
+\begin{equation}\label{eq:interval-curvature}
+         \liminf_i r_i D_i(c_i/d_i^{1/3})^{1/4}>0,\qquad
+                         d_i\le C (r_iD_i)^{12}c_i^3
+\end{equation}
+となる．とくに $d_i\to\infty$ なら
+$\liminf_i r_iD_i>0$ であり，
+\[
+          \frac{u_i s_i t_i v_i}{r_i^4}=O(D_i^{-1}).
+\]
+\end{corollary}
+\begin{proof}
+$\mu_i$ が確率測度であることと
+第\ref{sec:interval-rescaling}節の Chern--Weil 公式により
+\[
+      r_i^3 \int|\Rm(h_i)|^{3/2}\,d\mu_i
+       \le r_i^3\left(\int|\Rm(h_i)|^2\,d\mu_i\right)^{3/4}
+       =C_6\left(r_iD_i(c_i/d_i^{1/3})^{1/4}\right)^3 .
+\]
+よって \eqref{eq:interval-contradiction}より
+\eqref{eq:interval-curvature}を得る．
+$d_i\to\infty$ なら，系\ref{cor:frame-growth}の証明と同じく
+$c_i/d_i^{1/3}$ は有界であり，$r_iD_i$ の正の下界を得る．
+最後は \eqref{eq:first-five}から
+$u_i s_i t_i v_i/r_i^4\le C D_i^{-6}r_i^{-5}$ を使う．
+\end{proof}
+
+この下界は，初めの拡大極限で何個の方向が見えるかによらない．
+また $r_i\to0$ なので \eqref{eq:interval-contradiction} は
+直径一での曲率の $3/2$ 乗平均の発散を含む．

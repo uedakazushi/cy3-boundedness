@@ -1,0 +1,76 @@
+% !TeX root = ../frame-development.tex
+\section{二つの円周と第四の長さの球}\label{sec:fourth-rectangle}
+
+$T_i$ を単位とする．
+\[
+     Y_i^*=
+        \R/\left(\frac{2D^*}{\delta_i\sigma_i'}\Z\right)
+               \times\R/\left(\frac{\ell'}{\sigma_i'}\Z\right),\qquad
+     \mathcal U_i^*(c)=\{ |G_i'|< c\sigma_i'\}\subset\mathcal U_i'(3).
+\]
+長方形のトーラス $Y_i^*$ の二辺は
+$1/T_i$，$C_i/T_i$ とそれぞれ比較でき，いずれも発散する．
+$F=\langle e,z'\rangle$ である．
+
+\begin{theorem}\label{thm:fourth-rectangle}
+写像
+\[
+      P_i^*=Q_i^*/\sigma_i':\mathcal U_i^*(10)
+                             \longrightarrow B_F(0,10)\times Y_i^*
+\]
+は滑らかで固有，微分は一様有界である．
+$B_F(0,5)$ の部分で，$T_j=T_4$ として
+定理\ref{thm:pair-full} の第一項が成り立つ．
+その近似点での極限は $U^\flat\times T_4$ で，
+写像は $U^\flat$ への射影に収束する．
+微分は命題\ref{prop:fourth-projection}の順で，
+平行な Kähler 形式と正則体積形式はそれぞれ
+$\kappa_0,\Theta_0$ の成分で比較できる．
+さらに $0<c\le5$ に対して
+\begin{equation}\label{eq:fourth-rectangle-mass}
+        m_i(\mathcal U_i^*(c))\asymp T_i^2/B_i,\qquad
+        \gamma_i(\mathcal U_i^*(5))/r_i\le C T_i^2/B_i .
+\end{equation}
+\end{theorem}
+\begin{proof}
+固有性は補題\ref{lem:long-circle-at-third}の固有性と，
+$G_i'$ で決まる部分への制限による．
+まず $C_i$ の単位で，$|G_i'|\le1$ の範囲の写像
+$Q_i^*$ は目標を $o(1)$ まで近似し，
+この範囲の二点で像が $o(1)$ まで近いなら距離も $o(1)$ である．
+実際，$w_i'$ を除く三座標に対して
+補題\ref{lem:long-circle-at-third} を使う．
+指定した三座標の近似点のまわりの極限で
+$T'$ の全体まで使え，$w_i'$ はその円周の座標なので
+最後の値も近似できる．二点で三座標が近いときには
+同補題の逆像の上界で一つの有界な球に入り，
+四つの座標の一致は極限で二点の一致を与える．
+ここで高さと横断座標が一以下の範囲は，
+補題\ref{lem:harmonic-third-circle}の最後に確認した連結な積の
+内側である．像の近似にはその範囲を少しだけ広げてよい．
+
+この後は定理\ref{thm:pair-full}の距離を単位にする方法を用いる．
+目標点の実二成分は $5\sigma_i'$ 以下とする．
+像からの最小距離が $o(\sigma_i')$ でなければ，
+その距離と $\sigma_i'$ の大きい方で
+命題\ref{prop:fourth-projection}を用いて全射性に反する．
+次に像の距離が $O(\sigma_i')$ である二点の距離は $o(1)$ である．
+距離と $\sigma_i'$ の比が発散すれば，この距離を単位として
+\eqref{eq:fourth-projection} が等長になることに反する．
+従って $\sigma_i'$ に比べて有界であり，
+その単位での射影を使えば全逆像の上界が得られる．
+ここで実二成分が $10\sigma_i'$ 以内の二点について議論すればよい．
+微分の比較は命題\ref{prop:fourth-projection}で得られている．
+ここでの極限の表示は $SU(3)$ の枠を用いる．
+従って二つの平行形式の成分は，局所表示の二通りの
+選択のいずれについても同じである．
+残る二方向の印を比較する際には，次節で長い角の微分を用いる．
+
+最後に $Y_i^*$ は単位の大きさの球で覆うのに必要な個数が
+$C_i/T_i^2$ と比較でき，同じ程度の個数の互いに素な固定半径の
+小球もとれる．一つの球に対応する質量は
+\eqref{eq:fourth-sum}で $T_i^4/(B_i C_i)$ と比較できる．
+実二方向の固定半径と写像の Lipschitz 上界を使って，
+補題\ref{lem:long-circle-at-third}と同じく上と下から数えると
+第一式が従う．第二式は \eqref{eq:fourth-gamma} による．
+\end{proof}

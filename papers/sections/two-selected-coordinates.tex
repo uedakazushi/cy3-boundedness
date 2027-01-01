@@ -1,0 +1,50 @@
+% !TeX root = ../frame-development.tex
+\section{長い円環での横断座標の選択}\label{sec:two-selected-coordinates}
+
+命題\ref{prop:smooth-long-annulus}の開集合 $\mathcal D_i$ で，
+$\nu_i'$ は円環の横断座標，その長さの単位は $B_i$ である．
+$\lambda\in I_0$，$t>0$，$A_0>0$ に対し
+\[
+       \mathcal T_i(t,\lambda,A_0)=
+         \{\, |x_i-a_i|< A_0 t,\quad
+                         B_i|\nu_i'-\lambda|<A_0 t \,\}
+                        \ \subset\ \mathcal D_i
+\]
+とおく．
+\begin{lemma}\label{lem:two-selected}
+$\lambda_i^*\in I_0$ を選び，
+全ての固定 $A_0>0$ について次を同時に成立させられる．
+\begin{align}
+  \int_{\mathcal T_i(t,\lambda_i^*,A_0)} D_i^0\,dm_i
+        &\le C_{A_0}\epsilon_i^3
+                 \frac{t^2}{B_i}\left(\frac{C_i}{t}\right)^{1/2}
+                   && (T_i\le t\le C_i), \label{eq:fourth-cost}\\
+  \frac1{r_i}\gamma_i\big(\mathcal T_i(t,\lambda_i^*,A_0)\big)
+        &\le C_{A_0} t^2/B_i
+                   && (t=T_i,\ C_i) . \label{eq:fourth-gamma}
+\end{align}
+ただし $\epsilon_i\to0$ は \eqref{eq:height-strip}のものとする．
+\end{lemma}
+\begin{proof}
+左辺を $\lambda$ で積分すると，各点について
+長さ $2 A_0 t/B_i$ の範囲しか使わない．
+従って \eqref{eq:height-strip} と \eqref{eq:second-slab-mass}
+から，積分した上界はそれぞれ
+$2A_0^2\epsilon_i^3t^2/B_i$ と $C A_0^2t^2/B_i$ である．
+初めの式では $t=2^{-k}C_i$ のうち $t\ge T_i$ をとり，
+右辺の因子 $(C_i/t)^{1/2}$ まで含む量で割って足す．
+この和の積分には $\sum_k 2^{-k/2}<\infty$ が使える．
+二番目の式では二つの半径だけでよい．
+さらに正整数 $A_0$ について $A_0^{-4}$ を掛けて足せば，
+積分が一様有界なので，$I_0$ に所要の一点をとれる．
+残る半径は一段大きいものに替えればよい．
+\end{proof}
+
+以下，$\lambda_i^*$ を使う．
+$T_i\le t\le C_i$，$q_i\in\mathcal T_i(t,\lambda_i^*,A_0)$ とする．
+十分先で $q_i$ の $C_i$ の任意の固定倍の球は $\mathcal D_i$ に入る．
+実際，この部分は高さと $\nu_i'$ で定義域の境界から
+$B_i$ の単位で固定した余裕をもつ．
+従って $t\le a\le C_i$ に対し，$B_a(q_i)$ は
+$\mathcal T_i(a,\lambda_i^*,A_0')$ に入る．
+ここで $A_0'$ は写像の微分上界と $A_0$ による．

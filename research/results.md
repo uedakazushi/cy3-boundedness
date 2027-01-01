@@ -26,6 +26,10 @@ $d=H^3$、$c=Hc_2(X)$、$D$ は $H/d^{1/3}$ の Ricci 平坦計量の直径と�
 
 ## 枠の上での熱流
 
+**曲率の二乗平均の発散。** $b_3$ が有界で原始次数 $d_i\to\infty$ と仮定する。[枠の展開稿定理98.1](../papers/sections/diameter-curvature.tex) により、[極限双対性稿系29.2](../papers/sections/one-phase.tex) の変形点で $D_i^4 c_i/d_i^{1/3}\to\infty$、すなわち $d_i=o(D_i^{12}c_i^3)$ である。$b_3=4$ も含む。同じ点でこの曲率量が有界なら原始次数は有界である。曲率の上界を Betti 数から得ることは未解決である。
+
+**閉区間のときの下界。** 直径一で閉区間に収束する場合、[枠の展開稿定理96.1](../papers/sections/interval-contradiction.tex) が $r_i^3\int|\mathrm{Rm}|^{3/2}d\mu_i$ に正の下界を与える。[系97.1](../papers/sections/interval-curvature.tex) で $d_i\le C(r_iD_i)^{12}c_i^3$ と $\liminf r_iD_i>0$ を得る。以下の区間の必要条件はこの下界の背理法の中間段階である。[補題89.1](../papers/sections/fourth-torus-setting.tex) と [命題95.1](../papers/sections/fourth-angles.tex) で、第四の格子の同じ指標から、正の倍率を除き $i$ 倍の関係にある極限周期を得る。[補題90.1](../papers/sections/two-selected-coordinates.tex) で二座標を選んで [定理91.1](../papers/sections/fourth-marked-volume.tex) の小球の和を抑え、[定理94.1](../papers/sections/fourth-rectangle.tex) で長い閉路と第三の円周の積を使う。
+
 **反射による区間の第三の方向。** 下記の条件の下で、[枠の展開稿定理88.1](../papers/sections/third-is-normal.tex) は $r_i\gg u_i\gg s_i\gg t_i$ と、最初の四方向が向きを除いて $e,z,Jz,Je$ になることを示す。従って $d_i\ge cD_i^{12}(r_i u_i s_i)^3$、$d_i/D_i^{6/5}\to\infty$。[定理78.1](../papers/sections/oscillation-sign-decay.tex) は同時反転する勾配の積の振動を制御し、[定理81.1](../papers/sections/regularity-down-to-third.tex) で二座標を第三の長さまで保つ。[命題83.1](../papers/sections/end-to-end-coordinates.tex) は両端の平行移動のずれを含めて長い平坦な商を作る。その円環により [命題87.1](../papers/sections/one-long-period.tex) で第一の方向を外した周期が得られる。ここで $d_i$ に対する不等式は下界である。
 
 **錐点のある球面の排除。** 直径一で閉区間に収束し、下記の変形点の条件と $r_i^3\int|\mathrm{Rm}|^{3/2}d\mu_i\to0$ が成り立つとする。[枠の展開稿定理73.1](../papers/sections/slower-interval.tex) で $u_i=o(r_i)$ かつ $s_i=o(u_i)$。最初のコンパクト因子は選んだ中心で円周の反射による閉区間となる。[命題64.1](../papers/sections/third-marked-volume.tex) で第三の長さまで球を比較する。[補題69.1](../papers/sections/prism-on-cap.tex) で錐点を囲む鎖の和の完全性を示し、[定理71.1](../papers/sections/constants-with-caps.tex) で角の微分を貼る。[定理72.1](../papers/sections/wedge-on-cap.tex) により、第三の長さで $Je$ が現れるならば初めの二方向は複素直線を張る。反射の場合も [命題65.1](../papers/sections/third-full-rotation.tex) により第三の格子が反射で保たれる。曲率の追加仮定なしに、$r_i$ と $u_i$ または $u_i$ と $s_i$ が同程度なら [系73.2](../papers/sections/slower-interval.tex) の下界が必要になる。
@@ -44,7 +48,7 @@ $d=H^3$、$c=Hc_2(X)$、$D$ は $H/d^{1/3}$ の Ricci 平坦計量の直径と�
 
 ## 辺の反射と長方形
 
-**長方形の排除と区間への帰着。** [熱流と展開稿定理128.1](../papers/sections/exclude-rectangle.tex) は、$b_3$ 有界、$d_i\to\infty$ で [極限双対性稿系29.2](../papers/sections/one-phase.tex) の変形点を選び、$D_i^4c_i/d_i^{1/3}$ が有界と仮定すると、十分先で $b_3=4$、直径一の距離空間は閉区間に収束し、一形式の部分空間の第一固有値 $\tau_i$ は発散することを示す。[命題123.1](../papers/sections/change-the-height.tex) では辺の側と内点で高さを一致させ、[補題126.1](../papers/sections/simultaneous-value.tex) では二つの座標値を選ぶ。[定理127.1](../papers/sections/same-euler-number.tex) は下記の命題112.1と系120.1を同じ逆像に適用する。以下の長方形に対する必要条件はこの排除の中間段階である。一般にこの曲率の上界を得ること、区間への収束を排除することは未解決。
+**長方形の排除と区間への帰着。** [熱流と展開稿定理128.1](../papers/sections/exclude-rectangle.tex) は、$b_3$ 有界、$d_i\to\infty$ で [極限双対性稿系29.2](../papers/sections/one-phase.tex) の変形点を選び、$D_i^4c_i/d_i^{1/3}$ が有界と仮定すると、十分先で $b_3=4$、直径一の距離空間は閉区間に収束し、一形式の部分空間の第一固有値 $\tau_i$ は発散することを示す。[命題123.1](../papers/sections/change-the-height.tex) では辺の側と内点で高さを一致させ、[補題126.1](../papers/sections/simultaneous-value.tex) では二つの座標値を選ぶ。[定理127.1](../papers/sections/same-euler-number.tex) は下記の命題112.1と系120.1を同じ逆像に適用する。以下の長方形に対する必要条件はこの排除の中間段階である。閉区間への帰着の後、上記の枠の展開稿定理96.1でこの曲率の上界の下での反例列を排除する。
 
 **直交する辺を通るときの符号。** [補題113.1](../papers/sections/change-of-angular-forms.tex) は四次元の共通の切り口で二つの角座標を比較する。[命題117.1](../papers/sections/fibers-over-path.tex) は $w_1$ が第一のとき、$e_1$ に沿う辺で反射する経路上でも二段の円周束を与える。[定理119.1](../papers/sections/sign-along-path.tex)、[系120.1](../papers/sections/normal-character-after-reflection.tex) で、内点からこの辺で反射して戻ると、$Je_1$ の指標の逆像に現れる符号付き Euler 数が零となる。第二の角が $Je_1$ のときは、二次元の逆像上の Kähler 形式の積分の消滅を仮定する。
 

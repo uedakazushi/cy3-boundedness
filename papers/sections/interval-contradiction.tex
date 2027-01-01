@@ -1,0 +1,50 @@
+% !TeX root = ../frame-development.tex
+\section{二つの短い整三次類の周期は直交する}\label{sec:interval-contradiction}
+
+\begin{theorem}\label{thm:interval-contradiction}
+第\ref{sec:interval-rescaling}節の Calabi--Yau 三次元多様体の列で，
+$b_3$ が有界，直径一で閉区間に測度付き収束し，
+$b_3>2$ の場合は \eqref{eq:frame-small-area} を満たすとする．
+このとき
+\begin{equation}\label{eq:interval-contradiction}
+           \liminf_i r_i^3\int_{X_i}|\Rm(h_i)|^{3/2}\,d\mu_i>0 .
+\end{equation}
+\end{theorem}
+\begin{proof}
+下極限が零とすれば，\eqref{eq:first-scale-small} の成り立つ
+部分列がある．$b_3$ と五つの長さの組分けも固定してよい．
+補題\ref{lem:first-scale}，\ref{lem:typical-lift}により中心をとり，
+定理\ref{thm:slower-interval}，\ref{thm:third-is-normal} を適用する．
+従って第\ref{sec:fourth-torus-setting}節の設定になる．
+
+一つの $\xi\ne0$ を選び，補題\ref{lem:shorter-pair}と
+命題\ref{prop:fourth-angles}を使う．
+二つの係数は
+\[
+      (\eta_i^0)^2\le(\eta_i^1)^2
+        =\frac{V_i}{u_i^2t_i^2}
+        \le C r_i\frac{s_i}{u_i}\frac{v_i}{t_i}
+        \le C r_i\longrightarrow0 .
+\]
+よって \eqref{eq:frame-small-area}を使えば
+\[
+    \frac{|\operatorname{Im}(Z_i(a_i')\overline{Z_i(b_i')})|}
+                   {\eta_i^0\eta_i^1}\longrightarrow0 .
+\]
+$b_3=2$ なら二つの類の交叉数は絶対値が一未満の整数となり，
+実二次元のシンプレクティック空間で一次従属となるから同じである．
+
+しかし $e,z,\xi^\sharp$ は互いに直交する三つの複素直線の非零方向で，
+$z'=Jz$ である．従って
+\[
+       \Theta_0(e,z',\xi^\sharp)=
+          \sqrt{-1}\,\Theta_0(e,z,\xi^\sharp),\qquad
+       |\Theta_0(e,z,\xi^\sharp)|=|\xi|>0 .
+\]
+\eqref{eq:shorter-pair}と \eqref{eq:longer-pair} で上の商は
+$c_0c_1|\xi|^2$ に近づくので矛盾する．
+\end{proof}
+
+ここでは二つの管の位置を一致させる必要はない．
+同じ正則体積形式に関して，第一の方向と第二の方向を交互に外し，
+第四の格子では実一次元しか現れない場合も同じ一つの指標を用いた．

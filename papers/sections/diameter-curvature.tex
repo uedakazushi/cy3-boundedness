@@ -1,0 +1,50 @@
+% !TeX root = ../frame-development.tex
+\section{変形点での曲率の二乗平均の発散}\label{sec:diameter-curvature}
+
+\begin{theorem}\label{thm:diameter-curvature}
+第\ref{sec:interval-rescaling}節と同じ代数的仮定の下で
+$b_3$ が有界，$d_i\to\infty$ とする．極限の次元は仮定しない．
+$b_3=2$ のときはそのまま，$b_3>2$ のときは
+\cite[系29.2]{Dual}の変形点，すなわち
+\cite[定理18.1，系18.2]{Short} で $r=1$ とした点を用いる．
+$D_i$ はこの点での $H_i/d_i^{1/3}$ の Ricci 平坦計量の直径である．
+このとき
+\begin{equation}\label{eq:diameter-curvature}
+        D_i^4 c_i/d_i^{1/3}\longrightarrow\infty,
+                   \qquad d_i=o(D_i^{12}c_i^3).
+\end{equation}
+\end{theorem}
+\begin{proof}
+もし左辺が有界な部分列があれば
+\cite[定理128.1]{Signed}で直径一の距離空間が閉区間に収束する．
+さらに測度付き収束する部分列をとる．
+この変形点は \eqref{eq:frame-small-area} の条件を満たす．
+系\ref{cor:interval-curvature}で $r_i\to0$ とすれば矛盾する．
+第二式は第一式の立方の逆数である．
+\end{proof}
+
+\begin{corollary}\label{cor:bounded-curvature-degree}
+$B,M$ を固定する．上の変形点のいずれかで
+\[
+                     b_3\le B,\qquad D^4 c/d^{1/3}\le M
+\]
+を同時に満たす三次元多様体の原始次数は $B,M$ のみにより有界である．
+\end{corollary}
+\begin{proof}
+原始次数の発散する列をとれば，その各項で条件を満たす点を選べる．
+原始次数と第二 Chern 数は変形で変わらないため，
+定理\ref{thm:diameter-curvature}に反する．
+\end{proof}
+
+この結論には \cite{Dual,Mirror,Signed} と本稿で明記した
+\cite{XLi} などの外部入力を用いる．
+$b_3\ne4$ のときには \cite[第22節]{MainCY} で
+$d_i=O(c_i^3)$ が既に得られており，$D_i\to\infty$ と合わせると
+\eqref{eq:diameter-curvature}も従う．
+ここでの新しい場合は $b_3=4$ である．
+他方，定理\ref{thm:interval-contradiction}の積分は
+Chern--Weil 公式で同定される二乗平均よりも低い指数である．
+本質次元三のときにも \cite[定理74.3]{Dual}で
+$3/2$ 乗平均は発散する．本質次元二でこの強い主張はまだ得ていない．
+また $B$ だけから系\ref{cor:bounded-curvature-degree}の
+$M$ を与えることも未解決である．

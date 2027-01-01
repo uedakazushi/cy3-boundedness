@@ -1,0 +1,81 @@
+% !TeX root = ../frame-development.tex
+\section{第四の長さまでの平行移動と体積}\label{sec:fourth-marked-volume}
+
+\begin{theorem}\label{thm:fourth-marked-volume}
+$T_i\le b_i=o(C_i)$，$q_i\in\mathcal T_i(b_i,\lambda_i^*,A_0)$
+とする．$\tau=\lim b_i/T_i\in[1,\infty]$ とし，
+必要な部分列をとる．
+$b_i$ を単位とした極限で \eqref{eq:finite-marked} の表示があり，
+平行移動の群は
+\begin{equation}\label{eq:fourth-group}
+            G_*=\begin{cases}
+                (U^\flat)^\perp &(\tau=\infty),\\
+                (U^\flat\oplus E_4)^\perp+\tau^{-1}\Lambda_4
+                                              &(\tau<\infty)
+            \end{cases}
+\end{equation}
+である．さらに \eqref{eq:cone-volume}，\eqref{eq:exact-ball}，
+\eqref{eq:cone-weak} が成り立ち，
+\begin{equation}\label{eq:fourth-sum}
+       V_{b_i}(q_i)\asymp b_i^4/(B_i C_i),\qquad
+                 \sum_a a K_{i,a}(q_i)=o(1)
+\end{equation}
+となる．和は固定した小さい半径から $b_i$ まで半減する半径を走る．
+\end{theorem}
+\begin{proof}
+\proofstep{一つの正則点との比較}
+補題\ref{lem:regular-reference}の $y_i$ を用いる．
+\eqref{eq:lift-size}で
+\[
+                   V_a(y_i)\asymp a^4/(B_i C_i)
+                                 \qquad(T_i\le a\le C_i)
+\]
+であり，$b_i$ の単位での極限の平行移動は
+命題\ref{prop:lower-blocks}から \eqref{eq:fourth-group} である．
+$H$ がこの群を保つので，補題\ref{lem:regular-reference}の
+印の合わせ方で同じ群を使える．
+
+\proofstep{誤差の和}
+まず $b_i$ から小さい固定半径まで
+$V_a(q_i)\ge c_0 V_a(y_i)$ と仮定する．
+$C_i$ 以上では $V_a(y_i)\ge c a^3$ なので，
+\eqref{eq:cone-power} の $q=3$ のときと同じく和は消える．
+$b_i\le a\le C_i$ の場合，
+$a$ から $C_i$ までの球での $D_i^0$ の積分には
+\eqref{eq:fourth-cost} を使う．
+重み付きの積分で半径 $C_i$ までの部分の上界は，二進環で足して
+\[
+             C \epsilon_i^3
+                  \frac {a^{3/2} C_i^{1/2}} {B_i V_a(q_i)}
+\]
+となる．$C_i$ から小さい固定半径までには
+\eqref{eq:height-strip} だけを使うと，
+$C\epsilon_i^3 C_i(a/C_i)^{N_0}/V_a(q_i)$ 以下である．
+もっと遠い部分は \eqref{eq:far-energy} により
+$o(1)a^{N_0}/V_a(q_i)$ 以下である．これらを合わせると
+\begin{equation}\label{eq:fourth-half-cost}
+     (a K_{i,a}(q_i))^3
+       \le C\epsilon_i^3
+           \left(C_i^{3/2}a^{1/2}+B_i C_i(a/C_i)^{N_0-1}\right)
+                         +o(1)B_i C_i a^{N_0-1}.
+\end{equation}
+単に高さだけを使うと第一項の $a$ の正の冪が得られない．
+ここでは三乗根をとってから全半径の和をとれる．
+これで \eqref{eq:fourth-sum} の和の主張を得る．
+
+\proofstep{跡の比較と仮定の除去}
+系\ref{cor:twist-chain}を用いると，
+補題\ref{lem:cone-median}と同じく \eqref{eq:two-medians} が成立し，
+$1-\chi_i$ の平均も消える．
+従って \eqref{eq:cone-weak}と定理\ref{thm:twist-diagonal}を使える．
+定理\ref{thm:volume-through-cones}の証明で
+\eqref{eq:two-heat-ratios} に補題\ref{lem:mark-unique}を適用し，
+群の同定と \eqref{eq:exact-ball} を得る．
+仮定の除去には体積比が $1/(2N)$ に下がる最大の半径を使う．
+$C_i$ 以上は命題\ref{prop:third-marked-volume}の証明と
+定理\ref{thm:volume-through-cones}で既に除外される．
+$C_i$ の小さい固定倍も，$C_i$ の極限の
+\eqref{eq:exact-ball} を任意の固定半径で使えば除外できる．
+従ってこの半径があれば $o(C_i)$ であり，その半径に
+$\mathcal T_i$ の条件も保たれ，上の比較を用いて矛盾を得る．
+\end{proof}

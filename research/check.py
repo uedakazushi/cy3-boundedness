@@ -2367,4 +2367,28 @@ def long_axis87():
     assert simplify(V**R(1,2)/s**3*(s**2/u)-V**R(1,2)/(u*s))==0
 long_axis87()
 
+
+def fourth_pair88():
+    from sympy import Matrix
+    # Tube profile in r-units, including the scale loss in the slicing argument.
+    r,u,s,t,v,a=symbols("r88 u88 s88 t88 v88 a88",positive=True)
+    B,C,T=u/r,s/r,t/r
+    ball=a**4/(B*C)
+    assert simplify(a**3*a**R(3,2)*C**R(1,2)/(B*ball)
+                    -C**R(3,2)*a**R(1,2))==0
+    assert simplify(C/T**2*(T**4/(B*C))-T**2/B)==0
+    assert simplify(r*T**2/B-t**2/u)==0
+    V=r*u*s*t*v
+    for L in (r,u):
+        assert simplify(V**R(1,2)*t**-3*t**2/L-V**R(1,2)/(L*t))==0
+    assert simplify(V/(u*t)**2-r*(s/u)*(v/t))==0
+    # The columns are the two transverse periods for the same last character.
+    x,y=symbols("x88 y88",real=True)
+    assert expand(Matrix([[x,-y],[y,x]]).det()-x*x-y*y)==0
+    D,c,d=symbols("D88 c88 d88",positive=True)
+    A=(r*D)**4*c/d**R(1,3)
+    assert simplify(A**3*d-(r*D)**12*c**3)==0
+    assert simplify((V/r**5)/(V*D**5)-(r*D)**-5)==0
+fourth_pair88()
+
 print("Auxiliary equalities and finite checks passed.")

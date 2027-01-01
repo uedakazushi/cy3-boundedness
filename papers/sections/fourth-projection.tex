@@ -1,0 +1,54 @@
+% !TeX root = ../frame-development.tex
+\section{四つの座標の小さい球での微分}\label{sec:fourth-projection}
+
+$C_i$ を単位とし，
+\[
+     p_i'=\lambda_i'/\delta_i,\qquad
+     Q_i^*=(G_i',p_i',w_i'),\qquad
+     \sigma_i'=T_i/C_i=t_i/s_i\to0
+\]
+とする．
+$G_i'$ は二つの実座標であり，順に高さと長い円環の横断座標である．
+この節以後で座標の順は $e,z',z,b$ とする．
+
+\begin{proposition}\label{prop:fourth-projection}
+$\sigma_i'\le d_i'=o(1)$，$|G_i'(q_i)|\le C d_i'$ とする．
+$q_i$ を中心に長さを $d_i'$ で割り，
+$Q_i^*$ の原点を移して値も $d_i'$ で割ると，
+極限は部分列で
+\begin{equation}\label{eq:fourth-projection}
+     U^\flat\times\tau^{-1}T_4\longrightarrow U^\flat,\qquad
+                       \tau=\lim_i d_i'/\sigma_i'
+\end{equation}
+の直交射影になる．$\tau=\infty$ のトーラスは一点とする．
+$Q_i^*$ の微分の成分は，この座標の順の直交射影に
+局所二乗強収束する．
+\end{proposition}
+\begin{proof}
+定理\ref{thm:fourth-marked-volume}を $b_i=C_i d_i'$ に使う．
+実際，仮定は $q_i\in\mathcal T_i(b_i,\lambda_i^*,C+1)$ を与える．
+$C_i$ の単位での極限は $U_0\times T'$ で，
+$Q_i^*$ は補題\ref{lem:long-circle-at-third}と
+補題\ref{lem:harmonic-third-circle}により，
+その積の座標を与える．
+
+$C_i$ の単位で十分小さい一つの固定半径の球をとる．
+四座標はそれぞれ微分が一様に $o(1)$ の差となる
+調和関数に置き換えられる．
+高さは調和で，次の二つは命題\ref{prop:smooth-long-annulus}の
+貼り合わせの取り方，最後は補題\ref{lem:harmonic-third-circle}
+による．座標の値の単位を変えても微分の誤差は同じである．
+$C_i$ の尺度の強収束から，この球で四つの調和関数に
+\eqref{eq:odd-start} を使える．
+$F^0$ は $e,z',z,b$ の四つの行であり，$F^0_-\ne0$ である．
+とくにここでは $b$ の座標も一緒に比較する．
+\eqref{eq:fourth-sum}が系\ref{cor:two-odd-gradients}の和の仮定を
+与えるので，命題\ref{prop:propagate-oriented}を使える．
+これで定理\ref{thm:fourth-marked-volume}の表示では
+$H'$ は自明となり，
+\eqref{eq:fourth-group} の群による商が得られる．
+この群は同時反転で保たれ，$z$ の座標により
+どちらの代表を使うかが決まる．
+最後に各座標の中心での値を引けば，もとの写像との差は新しい単位で
+局所一様に消え，微分の一様な差も消える．
+\end{proof}

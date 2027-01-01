@@ -1,0 +1,88 @@
+% !TeX root = ../frame-development.tex
+\section{第四の指標と第一の閉路}\label{sec:fourth-angles}
+
+\begin{proposition}\label{prop:fourth-angles}
+補題\ref{lem:shorter-pair}と同じ $\xi$ を用い，
+$\eta_i^1=\sqrt{V_i}/(u_i t_i)$ とする．
+整三次類 $b_i'$ をとり，部分列で
+\begin{equation}\label{eq:longer-pair}
+     \|b_i'\|\le C\eta_i^1,\qquad
+          Z_i(b_i')/\eta_i^1\to c_1\Theta_0(e,z',\xi^\sharp),
+                                      \qquad c_1>0
+\end{equation}
+とできる．
+\end{proposition}
+\begin{proof}
+\proofstep{球ごとの符号}
+$t_i$ を単位とし，$P_i^*$ の長い方の円周の成分を $p_i^*$，
+実二成分を $f_i^*$ と書く．
+$\xi$ は $W^\flat$ の指標の微分として直交補で零に延ばす．
+\eqref{eq:marked-character} のように
+\[
+        \Xi_i^*=\chi_i\langle dp_i^*,A_i^0z\rangle A_i^0\xi
+\]
+をとる．$z,\xi$ が同時に符号を変えるのでこれは大域的に定まり，
+切断の台の外では零とする．
+定理\ref{thm:fourth-rectangle}の各点で，$dp_i^*$ を $z^\flat$
+に合わせた極限では，$\Xi_i^*$ は $\xi$ に二乗強収束する．
+実際，$z\otimes\xi$ は $H$ 不変であるから
+\eqref{eq:cone-weak}と命題\ref{prop:fourth-projection}を使える．
+格子も \eqref{eq:fourth-group} で同じであり，
+$T_4$ 上の指標をこの向きでとれる．
+従って底の各単位球の逆像上で滑らかな円周値関数をとり，
+微分を一様有界で $\Xi_i^*$ に二乗平均で近くできる．
+ここでは命題\ref{prop:one-long-period}と同様に，
+隣接する逆像をともに含む球の二倍以上の固定半径で近似する．
+二つの関数の差は，重なりの全体で一つの定数に一様に近い．
+
+\proofstep{二つの独立な周期に対する調整}
+補題\ref{lem:pair-angle}の証明で
+$P_i=P_i^*$，$\Phi_i'=$ 新しい単位の Kähler 形式として
+局所的な角の差を調整する．適用に必要な事項を確かめる．
+この場合の $C'$ は $W^\flat$ であり，その複素向きの単位二重ベクトル
+$\mathbf s$ について
+\[
+       \kappa_0(\mathbf s)=1,\qquad
+       (\xi\wedge\kappa_0)(v\wedge\mathbf s)=0
+                                \quad(v\in U^\flat).
+\]
+定理\ref{thm:fourth-rectangle}で得た全逆像の上界と微分の比較から，
+同補題の積分定数 $|k_i|$ は単位球の体積と比較できる．
+小球の極限で上の二式を使うと，底へ平均した局所的な角の微分は
+一様に $o(1)$ である．
+この計算は $dp_i^*$ と組にした $\Xi_i^*$ と
+$P_i^*$ の微分との積であり，領域全体に枠を選ぶ必要がない．
+平滑化が微分と可換なので，実持ち上げの差を底へ平均し，
+この微分の原始関数の差を引くと，円周値の定数コサイクルを得る．
+$Y_i^*$ の二辺に沿う値を $[-1/2,1/2]$ に持ち上げて，
+大きさ $O(T_i/C_i)$ の平行一形式で実現できる．
+これで補題\ref{lem:pair-angle}と同じ貼り合わせができる．
+底の球の個数は $O(C_i/T_i^2)$，
+一つの球の誤差の二乗積分は $o(T_i^4/(B_i C_i))$ である．
+従って $\mathcal U_i^*(2)$ 上の滑らかな円周値関数
+$\theta_i^*$ を得て
+\[
+      |d\theta_i^*|\le C,\qquad
+      \int_{\mathcal U_i^*(2)}|d\theta_i^*-\Xi_i^*|^2\,dm_i
+                                                  =o(T_i^2/B_i)
+\]
+となる．
+
+\proofstep{横断二形式との積}
+命題\ref{prop:one-long-period}と同じ積分一の $\alpha$ を用いて
+$(f_i^*)^*\alpha\wedge d\theta_i^*$ を零延長し，
+整三次類 $b_i'$ を得る．
+\eqref{eq:fourth-rectangle-mass}で台に対する $\mu_i,\gamma_i$ の
+上界は $C r_i T_i^2/B_i=C t_i^2/u_i$ であり，
+$\alpha$ の係数の $\mu_i$ 積分にも同じ比で正の下界がある．
+従って調和代表の基底を使えば
+\[
+          \|b_i'\|\le C\sqrt{V_i}\,t_i^{-3}(t_i^2/u_i)
+                                           = C\eta_i^1 .
+\]
+微分の比較で，正則体積形式に対する内積の重み付き平均は
+$\Theta_0(e,z',\xi^\sharp)$ に収束する．
+\eqref{eq:frame-period}で $\eta_i^1$ で割った後の係数は
+$\alpha$ の係数の $\mu_i$ 積分の $u_i/(\sqrt8 t_i^2)$ 倍であり，
+部分列で正の極限をもつ．
+\end{proof}
