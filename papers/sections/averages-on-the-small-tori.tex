@@ -1,0 +1,66 @@
+% !TeX root = ../split-peaks.tex
+\section{トーラス上の平均と円筒の積分}
+\label{sec:averages-on-the-small-tori}
+
+ここではトーラスと円筒に対応して
+\[
+    T_x g=A_i^{-1}\int_{\Sigma_x}g\,\hat\kappa_i,\qquad
+    B_{xy}(\beta)=A_i^{-1}\int_{C_{xy}}\beta\wedge\hat\kappa_i
+\]
+を使う．前者は確率測度による平均である．
+$B_{xy}(dg)=T_y g-T_x g$ であり，
+三角形に対しては
+\begin{equation}\label{eq:three-cylinders}
+             (B_{xy}+B_{yz}+B_{zx})(\beta)=0\qquad(d\beta=0)
+\end{equation}
+が成り立つ．ここで $\beta$ は三つの円筒を含む $x$ の
+十分大きい固定倍の積部分で定義されていればよい．
+実際，三つの円筒の和の境界は零で，この積部分は二次元トーラスと
+ホモトピー同値であるから $\beta\wedge\hat\kappa_i$ は完全である．
+円筒の境界のパラメータ表示が異なっても，
+各トーラス上の二形式の積分は向きの符号を含めて打ち消し合う．
+
+\begin{lemma}\label{lem:averages-on-the-small-tori}
+各辺で実持ち上げ $g_{xy}$ を $g_{yx}=-g_{xy}$ となるようにとる．
+\[
+                  c_{xy}=T_x g_{xy}-B_{xy}(d\Psi_y)
+\]
+とおくと，$c_{yx}=-c_{xy}$ であり，三角形で
+\begin{equation}\label{eq:averages-on-the-small-tori}
+           c_{xy}+c_{yz}+c_{zx}=g_{xy}+g_{yz}+g_{zx}\in\Z^2
+\end{equation}
+である．さらに $B_{2M R_x}(x)$ で
+\begin{equation}\label{eq:averages-on-the-small-tori-bound}
+             m_x|\xi\,(g_{xy}-c_{xy})|
+                            \le C R_x\gamma_x\|\lambda_x(\xi)\|_x .
+\end{equation}
+\end{lemma}
+\begin{proof}
+$B_{xy}(dg_{xy})=T_y g_{xy}-T_xg_{xy}$ から
+$c_{xy}=T_y g_{xy}-B_{xy}(d\Psi_x)$ となり逆辺の式を得る．
+三角形では右辺の和は共通の積部分で定数である．
+左辺からこの定数を $T_x$ で平均した量を引くと，
+$dg_{yz}=d\Psi_y-d\Psi_z$ を用いて
+$-(B_{xy}+B_{yz}+B_{zx})(d\Psi_z)$ となり，
+\eqref{eq:three-cylinders}で零となる．
+ここで各辺の持ち上げは，三角形ごとに必要な共通の球まで
+初めから十分大きい固定倍をとって定義しておく．
+
+平均 $T_xg_{xy}$ との差には
+\eqref{eq:comparing-the-corrected-angle}を最短線に沿って用いる．
+円筒の積分には \eqref{eq:vertical-forms-and-the-kaehler-correction}を
+$y$ で使う．各時刻の二平面は $V_y$ に $O(\delta_x)$ で近い．
+\[
+          (\iota_{w_y}\hat\kappa_i)\wedge\hat\kappa_i
+                                =\iota_{w_y}(\hat\kappa_i^2/2)
+\]
+は $V_y$ の二つのベクトルと任意の第三のベクトルに対して零である．
+従って速度と各時刻の面積を使うと
+\[
+          m_y|B_{xy}(\xi\,d\Psi_y)|
+             \le C\delta_x\|\lambda_x(\xi)\|_x R_x
+                          \frac{\operatorname{area}\Sigma_x}{A_i}
+              = C R_x\gamma_x\|\lambda_x(\xi)\|_x .
+\]
+\eqref{eq:comparison-of-actual-angles}で結論を得る．
+\end{proof}

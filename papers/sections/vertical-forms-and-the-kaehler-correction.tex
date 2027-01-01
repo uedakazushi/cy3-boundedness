@@ -1,0 +1,61 @@
+% !TeX root = ../split-peaks.tex
+\section{ファイバー上の一形式からの角座標の補正}
+\label{sec:vertical-forms-and-the-kaehler-correction}
+
+$\xi$ を固定し $\alpha_x=\pi_x^*\lambda_x(\xi)_{\mathrm{har}}$ とする．
+各点の向きつき二平面 $V_x$ に対し，
+$w_x\in V_x$ を
+\[
+                     \iota_{w_x}dA_{V_x}=\alpha_x|_{V_x}
+\]
+で定める．向きは積表示で運ぶ．
+このベクトルは $\xi$ に線形であり，
+$\hat\kappa_i|_{V_x}=c_x dA_{V_x}$ と書けば
+\begin{equation}\label{eq:vertical-cosine-and-w}
+      |c_x-m_x|\le C\delta_x,\qquad
+       \big|\,|w_x|-\|\lambda_x(\xi)\|_x\,\big|
+                              \le C\delta_x\|\lambda_x(\xi)\|_x
+\end{equation}
+である．実際，第一の評価には
+\eqref{eq:angle-of-the-whole-fiber}と $V_x$ の射影の微分の評価を使い，
+第二には \eqref{eq:vertical-length-on-the-neighborhood}を使う．
+また $w_x$ は長さ $C R_x$ 以下の道に沿う平行移動に対し，
+$C'\delta_x\|\lambda_x(\xi)\|_x$ 以下の誤差で保存される．
+これは第\ref{sec:horizontal-paths-in-a-product}節末尾の
+$\alpha_x$ の評価と，射影の微分の評価による．
+
+\begin{lemma}\label{lem:vertical-forms-and-the-kaehler-correction}
+滑らかな $\Psi_x\colon\mathcal U_x\to\R^2/\Z^2$ があり，
+$\Sigma_x$ 上で $\xi\,d\Psi_x$ は $\lambda_x(\xi)$ を表す．
+任意の固定した $C_0$ に対し $B_{C_0 R_x}(x)$ 上で一様に
+\begin{equation}\label{eq:vertical-forms-and-the-kaehler-correction}
+     |m_x\,\xi\,d\Psi_x-\iota_{w_x}\hat\kappa_i|
+                               \le C\delta_x\|\lambda_x(\xi)\|_x
+\end{equation}
+が成り立つ．
+\end{lemma}
+\begin{proof}
+$\xi$ が標準基底の各行を表す場合に，
+まず $\alpha_x$ の周期が整数であることから
+それを積分して円周値関数を得る．
+その関数に $m_x^{-1}a P_x$ を加える．ここで実行ベクトル $a$ は
+中心 $x$ における $N_x$ 上で
+\[
+              a\,dP_x=\iota_{w_x}\hat\kappa_i-m_x\alpha_x
+\]
+となるように一意に定める．
+二成分を合わせた写像を $\Psi_x$ とする．
+一般の $\xi$ に対して同じ式で定まる $a$ は対応する線形結合で，
+$|a|\le C\|\lambda_x(\xi)\|_x$ を満たす．
+中心において $V_x$ 上では，右辺は
+$(c_x-m_x)\alpha_x|_{V_x}$ である．これで中心での誤差を得る．
+他の点でも，最短線で比較すると
+$\alpha_x,w_x$ の平行移動の評価と $|\nabla dP_x|\le C/h$，
+$\hat\kappa_i$ の平行性より同じ上界が従う．
+\end{proof}
+
+$V_x$ 上では $dP_x=0$ なので，特に
+\begin{equation}\label{eq:vertical-restriction-exact}
+                       (\xi\,d\Psi_x)|_{V_x}=\alpha_x|_{V_x}
+\end{equation}
+が正確に成り立つ．

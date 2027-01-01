@@ -1,0 +1,56 @@
+% !TeX root = ../split-peaks.tex
+\section{二つのトーラスを結ぶ円筒}
+\label{sec:the-cylinder-between-two-small-tori}
+
+第\ref{sec:coning-on-the-level}節の $\mathcal K_i(r^*)$ を用いる．
+辺 $x,y$ では $R_y/R_x\to1$ が一様に成り立つ．
+
+\begin{lemma}\label{lem:the-cylinder-between-two-small-tori}
+各辺について，$\Sigma_y$ は
+\[
+                  z\longmapsto\Phi_x(b(z),z),\qquad z\in\Sigma_x
+\]
+の像であり，$|b|\le C R_x$，$|db|\le C\delta_x$ である．
+$L_{xy}$ をこの写像とすると，向きを保つ微分同相で，
+微分と逆微分のノルムは $1+C\delta_x$ 以下である．
+また二平面 $V_x$ と $V_y$ の直交射影の差は，
+両中心から距離 $C_0 R_x$ 以下の領域で $C\delta_x$ 以下である．
+\end{lemma}
+\begin{proof}
+$\Sigma_x$ 上での $P_y$ の各成分の内在的な Hessian は
+第二基本形式の評価から $C/h$ 以下である．
+各成分の最大点からの最短線を用いると，
+$|dP_y|_{T\Sigma_x}\le C\delta_x$ となる．
+$N_y$ 上の $dP_y$ の最小特異値は一に近づくから，
+$V_x,V_y$ の射影の差は $\Sigma_x$ 上で $C\delta_x$ 以下である．
+射影の微分の上界により，この評価は上記の領域にも延びる．
+
+$z\in\Sigma_x$ に対して $b\mapsto P_y(\Phi_x(b,z))$ を考える．
+$|b|\le C_1 R_x$ の範囲で，その微分は
+$dP_y(z)Y_x(z)$ に $O_{C_1}(\delta_x)$ の誤差で一致する．
+これは \eqref{eq:horizontal-paths-in-a-product}と
+$dP_y,Y_x$ の共変微分の上界を用いたものである．
+比較先の行列の逆のノルムは二以下であり，$|P_y(z)|\le C_M R_x$ である．
+従って $C_1>4 C_M+1$ と固定し，この行列の逆を掛けて
+縮小写像の定理を使うと，滑らかな一意の零点 $b(z)$ が得られる．
+$z$ 方向の微分は $d_z\Phi_x$ の像が $V_x$ に含まれるため
+$C\delta_x$ 以下であり，陰関数の微分で $|db|\le C\delta_x$ である．
+
+得られたグラフは $\Sigma_y$ に含まれ，開かつ閉なので全体に等しい．
+微分の長さの比較は前節の補題から従う．
+$0\le t\le1$ として $b(z)$ を $tb(z)$ に替えると
+$\Sigma_x$ からの円筒が得られる．$\hat\kappa_i$ の両端での積分は
+等しく $A_i>0$ だから $\Sigma_y$ の向きも保つ．
+\end{proof}
+
+この円筒を $C_{xy}$ とする．向きは
+$\partial C_{xy}=\Sigma_y-\Sigma_x$ とし，逆向きの辺には
+同じ円筒を逆に用いることができる．
+各時刻の面積は $C\operatorname{area}\Sigma_x$ 以下で，
+速度は $C R_x$ 以下である．また各時刻の接平面は $V_x$ に
+$O(\delta_x)$ の誤差で一致する．逆向きに同じ円筒を用いる場合にも
+射影の差の評価からこれらが成立する．特に
+\begin{equation}\label{eq:comparison-of-actual-angles}
+                 m_y/m_x=1+O(\delta_x)
+\end{equation}
+である．

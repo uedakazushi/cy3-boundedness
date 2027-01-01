@@ -3285,4 +3285,23 @@ def check_volume_power_for_regularity():
 
 check_volume_power_for_regularity()
 
+# The cylinder correction and the two lengths of the dual lattice.
+def check_two_torus_characters():
+    from sympy import Rational, symbols, Matrix, simplify
+    a,b,c,u,v,w,p,q,r = symbols("a b c u v w p q r")
+    lattice = Matrix([[a,0],[c,b]])
+    dual = Matrix([[1/a,0],[-c/(a*b),1/b]])
+    assert (dual*lattice).applyfunc(simplify) == Matrix.eye(2)
+    assert simplify(dual[1,:].dot(dual[1,:])-(1+c**2/a**2)/b**2) == 0
+    # With omega_12 = p, omega_13 = q, omega_23 = r, the vector
+    # (u,v,0) is tangent to the first two directions.
+    beta = Matrix([-v*p,u*p,u*q+v*r])
+    assert simplify(beta.dot(Matrix([r,-q,p]))) == 0
+    assert simplify((a*b)/(u*v)/a*u-b/v) == 0
+    assert simplify(v*(a*b)/(u*v)/b-a/u) == 0
+    assert 64*Rational(1,2000)<Rational(1,10)
+
+
+check_two_torus_characters()
+
 print("Auxiliary equalities and finite checks passed.")

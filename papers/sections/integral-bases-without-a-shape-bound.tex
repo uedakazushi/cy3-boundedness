@@ -1,0 +1,37 @@
+% !TeX root = ../split-peaks.tex
+\section{積近傍の間の格子の同定}
+\label{sec:integral-bases-without-a-shape-bound}
+
+\begin{lemma}\label{lem:integral-bases-without-a-shape-bound}
+辺 $x,y$ 上の同定を $L_{xy}^*:H^1(\Sigma_y;\Z)\to H^1(\Sigma_x;\Z)$
+とする．これは辺を逆にすると逆になり，三角形では
+$L_{xy}^*L_{yz}^*=L_{xz}^*$ である．
+実係数で対応する $\lambda_x,\lambda_y$ について
+\begin{equation}\label{eq:integral-bases-without-a-shape-bound}
+                       \|\lambda_y\|_y=(1+O(\delta_x))\|\lambda_x\|_x
+\end{equation}
+である．
+\end{lemma}
+\begin{proof}
+三角形の三つのトーラスと三つの円筒は全て
+$B_{C R_x}(x)\subset\mathcal U_x$ にある．
+$\Sigma_x\subset\mathcal U_x$ はホモトピー同値である．
+円筒のホモトピーにより，他の二つのトーラスの包含も
+ホモトピー同値で，三つの同定は全て $\mathcal U_x$ への包含で得られる．
+同じ理由で辺の向きの変更にも適合する．
+調和代表は同じコホモロジー類の中で二乗積分が最小だから，
+$L_{xy}$ の微分と逆微分の評価を両方向に使い，
+面積の比も比較すれば \eqref{eq:integral-bases-without-a-shape-bound}を得る．
+\end{proof}
+
+従って $\mathcal K_i(r_0)$ の各頂点 $x$ に
+\begin{equation}\label{eq:integral-identifications-on-the-inner-complex}
+              \lambda_x\colon\Z^2\xrightarrow{\ \sim\ } H^1(\Sigma_x;\Z),
+              \qquad L_{xy}^*\lambda_y=\lambda_x
+\end{equation}
+をとれる．実際，命題\ref{prop:coning-on-the-level}により，
+内側の辺の閉路の積は外側でのホモトピーで計算でき恒等となる．
+内側の各成分で一つの頂点の基底を決めて動かせばよい．
+以下，$\lambda_x$ は実係数にも延長し，
+$\lambda_x=\lambda_x(\xi)$ と引数を略す場合がある．
+上記の同定は選んだ基底の係数の大きさを用いない．

@@ -1,0 +1,51 @@
+% !TeX root = ../split-peaks.tex
+\section{形を制限せずに等位面で二つの指標を動かす}
+\label{sec:moving-both-characters-of-a-torus}
+
+定理\ref{thm:wide-neighborhoods-of-levels}の仮定を置き，
+同定理の $G_i$ と $h=h_i$ を用いる．
+第\ref{sec:transport-on-a-harmonic-level}節と同じく，
+$p_i\in G_i\cap B_{1/8}(o_i)$ を選び，等位面 $F_i$，
+開集合 $\mathcal O_i$ と球 $D_x=B_{2R_x}(x)$ をとる．
+$R_x=R_i(x)$，$p_x=A_i/U_i(x)$ と書き，
+この節以降で
+\[
+                 m_x=\frac{A_i}{\operatorname{area}\Sigma_x},
+       \qquad \delta_x=\frac{R_x}{h},\qquad
+                 \gamma_x=\frac{\delta_x}{m_x}
+\]
+とおく．$m_x$ は正で一以下，$m_x/p_x\to1$ である．
+$\delta_x\le\rho_i^{\nu/2}$，$m_x=\rho_i^{o(1)}$ なので，
+$\gamma_x$ をさらに $m_x$ の任意の固定した冪で割っても一様に零に近づく．
+$\Sigma_x$ の直径は十分先で $R_x/10$ 未満である
+（命題\ref{prop:comparison-of-the-two-fiber-areas}の証明と $64\eta<1/10$）．
+$H^1(\Sigma_x;\R)$ に
+\begin{equation}\label{eq:normalized-harmonic-norm}
+             \|\lambda\|_x^2=\av_{\Sigma_x}|\lambda_{\mathrm{har}}|^2\,dA
+\end{equation}
+を用いる．添字 $\mathrm{har}$ は誘導計量での調和代表を表す．
+
+\begin{theorem}\label{thm:moving-both-characters-of-a-torus}
+$q_i=U_i/R_i^2$ に上限と下限による場合分けをせず，
+滑らかな写像
+\[
+                  \Theta\colon\mathcal O_i\longrightarrow
+                                      \R^2/\Z^2
+\]
+がとれる．全ての $x\in F_i\cap B_{r_*}(p_i)$ について，
+$\Theta|_{\Sigma_x}$ は微分同相である．
+$\xi$ を二成分の実行ベクトル，
+$\lambda_x(\xi)=[\xi\,d\Theta|_{\Sigma_x}]$ とすると，
+\begin{equation}\label{eq:moving-both-characters-of-a-torus}
+     \left|\,m_x|\xi\,d\Theta(z)|-\|\lambda_x(\xi)\|_x\,\right|
+                  \le C\gamma_x\,\|\lambda_x(\xi)\|_x
+                                  \qquad (z\in D_x).
+\end{equation}
+上界は全ての行ベクトルに対し一様である．
+\end{theorem}
+
+局所的な基底での行列の大きさが場所ごとに変わっても，
+ここでは同じ一次類の長さに対する相対誤差を評価する．
+第\ref{sec:compactly-supported-local-four-forms}節での滑らかな四形式に
+よる平均の代わりに，トーラス上で直接平均する．
+二つのトーラスを結ぶ円筒に対する積分で補正を決める．

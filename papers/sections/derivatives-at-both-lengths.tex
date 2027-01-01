@@ -1,0 +1,50 @@
+% !TeX root = ../split-peaks.tex
+\section{二つの長さによる局所基底の微分評価}
+\label{sec:derivatives-at-both-lengths}
+
+\begin{theorem}\label{thm:derivatives-at-both-lengths}
+定理\ref{thm:moving-both-characters-of-a-torus}の各 $x$ で，
+$\Z^2$ の基底 $\xi_{x,1},\xi_{x,2}$ を選び，
+$D_x$ 上で
+\begin{equation}\label{eq:derivatives-at-both-lengths}
+       |\xi_{x,1}\,d\Theta|\asymp\frac{U_i(x)}{A_i R_x},\qquad
+       |\xi_{x,2}\,d\Theta|\asymp\frac{R_x}{A_i}
+\end{equation}
+とできる．全ての等位面と中心に共通の関数 $\mathcal C_i\ge1$ があり，
+\begin{align}
+      \mathcal C_i^{-1}\le\rho_i |\xi_{x,1}\,d\Theta|&\le\mathcal C_i,
+       &\mathcal C_i^{-1}\le\zeta_i |\xi_{x,2}\,d\Theta|&\le\mathcal C_i ,
+                        \label{eq:both-derivative-envelopes}\\
+          \int_{B_1(o_i)}\mathcal C_i^p\,d\mu_i&\le C_p\quad(0<p<\infty),
+       &\sup_{B_1(o_i)}\mathcal C_i&\le\rho_i^{-o(1)} .
+                        \label{eq:both-derivative-envelopes-moments}
+\end{align}
+\end{theorem}
+\begin{proof}
+前節の値域の平坦計量では直径は $R_x$ と，面積は $U_i(x)$ と
+比較できる．最短格子ベクトルを $(0,b)$ とし，
+これと基底をなす $(a,c)$ を $a>0$，$|c|\le b/2$ ととる．
+第\ref{sec:short-covectors-in-a-flat-torus}節と同じく
+$a\asymp R_x$，$ab\asymp U_i(x)$，$b\le 2a/\sqrt3$ である．
+$(a,c)$ と $(0,b)$ に順に双対な二つの指標の長さは
+$1/a$ と $b^{-1}\sqrt{1+c^2/a^2}$ である．
+この二つの指標を用い，
+\eqref{eq:moving-both-characters-of-a-torus}と
+$m_x\asymp A_i/U_i(x)$ から \eqref{eq:derivatives-at-both-lengths}を得る．
+
+$A_i\asymp\rho_i\zeta_i$ だから，長さを掛けた後の右辺は順に
+$(U_i(x)/A_i)(\rho_i/R_x)$ と $R_x/\rho_i$ と比較できる．
+これらと逆数は，いずれも $C W_i(x)^2$ 以下である．
+ここで $U_i(x)/A_i$ の正の一様下界も用いた．
+従って定理\ref{thm:bounds-for-the-area-weight}の
+\eqref{eq:bounds-for-the-area-weight}で $D=2$ として得た上限の
+二乗の十分大きい定数倍を $\mathcal C_i$ とすればよい．
+\end{proof}
+
+この定理の二つの長さは，元の直径一の単位でそれぞれ $s_i,l_i$ である．
+定理\ref{thm:persistence-of-a-single-character}と合わせると，
+部分列で，最後の長さが冪だけ短く一つの指標を符号の変化で
+動かせる場合と，$\zeta_i=\rho_i^{1+o(1)}$ で二つの指標を
+整数基底の変化で動かせる場合を尽くす．
+第二の場合に \eqref{eq:both-derivative-envelopes}の二行を
+一つの等位面で固定して選べることは，まだ示していない．

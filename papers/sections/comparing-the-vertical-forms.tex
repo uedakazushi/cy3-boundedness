@@ -1,0 +1,44 @@
+% !TeX root = ../split-peaks.tex
+\section{二つの中心での補正の比較}
+\label{sec:comparing-the-vertical-forms}
+
+\begin{lemma}\label{lem:comparing-the-vertical-forms}
+$\mathcal K_i(r_0)$ の辺 $x,y$ に対して，
+両中心を含む固定倍の球 $B_{C_0 R_x}(x)$ 上で
+\begin{align}
+          |w_x-w_y|&\le C\gamma_x\|\lambda_x(\xi)\|_x ,
+                         \label{eq:comparing-the-vertical-forms}\\
+          m_x|\xi\,(d\Psi_x-d\Psi_y)|
+                         &\le C\gamma_x\|\lambda_x(\xi)\|_x .
+                         \label{eq:comparing-the-corrected-angle}
+\end{align}
+また $\Psi_x-\Psi_y$ にはこの球で実持ち上げがある．
+\end{lemma}
+\begin{proof}
+$B_{C_0 R_x}(x)$ を含み $\mathcal U_x\cap\mathcal U_y$ に入る，
+$\Phi_x$ での半径 $2(C_0+1)R_x$ の積部分をとる．
+これは $\Sigma_x$ とホモトピー同値で，
+$\Sigma_y$ と円筒も入るように $C_0$ を大きくしてよい．
+\eqref{eq:integral-identifications-on-the-inner-complex}により
+この積上で $\Psi_x-\Psi_y$ の各成分の周期は零であり，
+実持ち上げ $g_{xy}$ がある．
+
+$\Sigma_x$ 上で $\xi\,g_{xy}$ の最大点を $z$ とする．
+そこで $(\xi\,d\Psi_x)|_{V_x}=(\xi\,d\Psi_y)|_{V_x}$ である．
+\eqref{eq:comparison-of-actual-angles}，
+\eqref{eq:integral-bases-without-a-shape-bound}と
+\eqref{eq:vertical-forms-and-the-kaehler-correction}により，
+\[
+        \left|(\iota_{w_x-w_y}\hat\kappa_i)|_{V_x}\right|
+                                      \le C\delta_x\|\lambda_x(\xi)\|_x .
+\]
+$w_y$ の $N_x$ 成分は射影の差から同じ上界を満たす．
+$V_x$ 上の $\hat\kappa_i$ は $c_x dA_{V_x}$，
+$c_x\ge m_x/2$ だから，$V_x$ 成分の差を抑えるには
+一度 $m_x$ で割れば足りる．これで $z$ における
+\eqref{eq:comparing-the-vertical-forms}が従う．
+他の点には両方の $w$ の平行移動の評価で延ばす．
+最後に再び \eqref{eq:vertical-forms-and-the-kaehler-correction}と
+\eqref{eq:comparison-of-actual-angles}を用いると
+\eqref{eq:comparing-the-corrected-angle}となる．
+\end{proof}

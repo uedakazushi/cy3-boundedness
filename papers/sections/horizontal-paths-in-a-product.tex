@@ -1,0 +1,63 @@
+% !TeX root = ../split-peaks.tex
+\section{積表示の水平な道と零ファイバーへの射影}
+\label{sec:horizontal-paths-in-a-product}
+
+定理\ref{thm:tori-through-every-level-center}の実四座標を
+$\hat g_i$ の単位に戻して $P_x$ と書く．
+$P_x\Phi_x(b,z)=b$ とし，$\pi_x\Phi_x(b,z)=z$ とする．
+$V_x=\ker dP_x$，$N_x=V_x^\perp$ とし，各点で
+\[
+       Y_x=(dP_x)^t(dP_x(dP_x)^t)^{-1}\colon\R^4\longrightarrow N_x
+\]
+を使う．$Y_x,dP_x$ は長さが有界で，共変微分は $C/h$ 以下である．
+$V_x,N_x$ への直交射影の共変微分にもこの上界がある．
+
+以下の評価は任意の固定した $C_0>0$ に対し
+$B_{C_0 R_x}(x)$ で用いる．定数は $C_0$ に依存してよい．
+特に辺や三角形の計算では $C_0$ を
+第\ref{sec:centers-for-barycentric-subdivision}節の $M$ の
+十分大きい固定倍にとる．
+
+\begin{lemma}\label{lem:horizontal-paths-in-a-product}
+$\Phi_x(b,z)$ がこの球内にあるとき，$|b|\le C R_x$ であり，
+$\Phi_x(tb,z)$ に沿う始点から終点への平行移動を $\mathcal P$ とすると
+\begin{equation}\label{eq:horizontal-paths-in-a-product}
+        d_z\Phi_x=\mathcal P|_{T_z\Sigma_x}+O(\delta_x),
+             \qquad d_b\Phi_x=Y_x(\Phi_x(b,z))+O(\delta_x)
+\end{equation}
+である．特にファイバー方向の長さは $1+O(\delta_x)$ 倍で移る．
+$\lambda\in H^1(\Sigma_x;\R)$ として $\alpha_x=\pi_x^*\lambda_{\mathrm{har}}$
+とおく．この球で
+\begin{align}
+    \big|\,|\alpha_x|-\|\lambda\|_x\,\big|
+       +|\alpha_x|_{N_x}&\le C\delta_x\|\lambda\|_x ,
+                \label{eq:vertical-length-on-the-neighborhood}\\
+    \big|\alpha_x(\Phi_x(b,z))
+           -\mathcal P(\lambda_{\mathrm{har}}(z))\big|
+                  &\le C\delta_x\|\lambda\|_x .
+                 \label{eq:vertical-pullback-by-transport}
+\end{align}
+始点での一形式は $N_x$ で零として延ばす．
+\end{lemma}
+\begin{proof}
+$P_x(x)=0$ と微分の上界により $|b|\le C R_x$ である．
+定理\ref{thm:tori-through-every-level-center}の変分方程式で
+$|\nabla(Y_x b)|\le C R_x/h$ を使うと
+\eqref{eq:horizontal-paths-in-a-product}となる．
+また $\mathcal P$ は $V_x$ と $N_x$ の分解を
+$O(\delta_x)$ の誤差で保つ．従って微分の逆をとると
+$d\pi_x$ は $\mathcal P^{-1}$ の後に $T_z\Sigma_x$ へ直交射影したものに
+$O(\delta_x)$ の誤差で一致する．
+補題\ref{lem:flat-representatives-on-the-fiber}により結論を得る．
+\end{proof}
+
+さらに，$\alpha_x$ の値を球内の長さ $C R_x$ 以下の任意の道に沿う
+平行移動で比較した差は $C'\delta_x\|\lambda\|_x$ 以下である．
+実際，この道を $\pi_x$ で零ファイバーに戻すと長さは $C''R_x$ 以下で，
+\eqref{eq:harmonic-forms-on-the-fiber}と第二基本形式の上界により，
+そこでの周囲の接続による差は $C'\delta_x\|\lambda\|_x$ 以下となる．
+二つの道の間を $\Phi_x(tb,z)$ で埋めた面の面積は $C R_x^2$ 以下である．
+平行移動の変分は，曲率の上界 $C/h^2$ とこの面積の積以下である．
+これは一方向に平行に延ばしたベクトルの他方向の共変微分に対し，
+微分を交換して積分して得られる．
+両端で \eqref{eq:vertical-pullback-by-transport}を使えばよい．

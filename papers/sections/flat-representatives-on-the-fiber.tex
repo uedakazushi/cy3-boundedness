@@ -1,0 +1,56 @@
+% !TeX root = ../split-peaks.tex
+\section{小さいトーラスの平坦計量と調和代表}
+\label{sec:flat-representatives-on-the-fiber}
+
+\begin{lemma}\label{lem:flat-representatives-on-the-fiber}
+$g_x$ を $\Sigma_x$ の誘導計量とする．
+$e^{2f}g_x$ が平坦となる $f$ で
+\begin{equation}\label{eq:flat-representatives-on-the-fiber}
+                     |f|+R_x|df|\le C\delta_x^2
+\end{equation}
+となるものがある．従って $\lambda\in H^1(\Sigma_x;\R)$ の調和代表
+$\alpha$ は
+\begin{equation}\label{eq:harmonic-forms-on-the-fiber}
+      \big|\,|\alpha|-\|\lambda\|_x\,\big|
+               +R_x|\nabla^{\Sigma_x}\alpha|
+                       \le C\delta_x^2\|\lambda\|_x
+\end{equation}
+を満たす．
+\end{lemma}
+\begin{proof}
+$D=\operatorname{diam}\Sigma_x$ とする．Gauss の式と
+定理\ref{thm:wide-neighborhoods-of-levels}，
+\eqref{eq:tori-through-every-level-center-product}から，
+Gauss 曲率 $K$ は $|K|\le K_0=C/h^2$ である．
+Gauss--Bonnet 公式により $\Delta f=K$ に平均零の解があり，
+この符号で $e^{2f}g_x$ は平坦である．
+
+$|\nabla f|\le C D K_0$ を示す．
+$\psi(s)=Ds-s^2/4$，$a=4K_0$ とおき，
+\[
+                f(z)-f(w)-a\psi(d(z,w))
+\]
+が正の最大値をとると仮定する．最大点は対角線の外にある．
+$w$ から $z$ への長さ $s$ の最短線に沿って，
+両端を接線方向に互いに離す単位速度の変分と，
+同方向に平行な単位法線で両端を動かす変分を使う．
+端はそれぞれ測地線に沿わせる．距離の代わりに変分した曲線の長さを
+使っても，$\psi$ は $s$ の近くで増加するので最大の条件は保たれる．
+第一の変分では長さの一階微分は二，二階微分は零である．
+第二では平行な法線を線分全体に用い，
+一階微分は零，二階微分は $-\int_0^s K\,dt\le s K_0$ である．
+二つの二階微分の不等式を加えると
+\[
+  -2K_0\le\Delta f(z)-\Delta f(w)
+      \le a(4\psi''(s)+s K_0\psi'(s))
+      \le a(-2+D^2 K_0).
+\]
+$D^2 K_0\to0$ だから矛盾する．
+従って $|f(z)-f(w)|\le a D d(z,w)$ であり，
+平均零から \eqref{eq:flat-representatives-on-the-fiber}を得る．
+
+二次元では一形式の Hodge 星は共形変換で不変である．
+従って調和代表は平坦計量での平行一形式である．
+長さの変化と接続の差はそれぞれ $|f|$ と $|df|$ で抑えられるので，
+\eqref{eq:harmonic-forms-on-the-fiber}が従う．
+\end{proof}

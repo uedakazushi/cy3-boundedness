@@ -1,0 +1,59 @@
+% !TeX root = ../split-peaks.tex
+\section{二つの指標の貼り合わせと一様な微分評価}
+\label{sec:smoothing-two-characters-on-the-level}
+
+\begin{proposition}\label{prop:smoothing-two-characters-on-the-level}
+$\mathcal O_i$ 上のトーラス値写像 $\Theta$ を，
+各 $D_x$ で $\Theta-\Psi_x$ が実持ち上げをもち，かつ
+\begin{equation}\label{eq:smoothing-two-characters-on-the-level}
+      m_x|\xi\,(d\Theta-d\Psi_x)|\le C\gamma_x\|\lambda_x(\xi)\|_x
+\end{equation}
+となるようにとれる．特に
+\begin{equation}\label{eq:the-whole-fiber-kahler-pairing}
+    \left|m_x\,\xi\,d\Theta-\iota_{w_x}\hat\kappa_i\right|
+                              \le C\gamma_x\|\lambda_x(\xi)\|_x .
+\end{equation}
+\end{proposition}
+\begin{proof}
+前節の $c_{xy}\bmod\Z^2$ は $\mathcal K_i(r_0)$ で
+$\R^2/\Z^2$ 係数の一次余閉鎖である．
+命題\ref{prop:coning-on-the-level}により
+$\mathcal K_i(r_*)$ の各頂点に $k_x\in\R^2/\Z^2$ を選び
+$k_x-k_y=c_{xy}\bmod\Z^2$ とできる．
+$b_{xy}=g_{xy}-c_{xy}$ とすれば，三角形で
+$b_{xy}+b_{yz}=b_{xz}$ が実数値で成り立つ．
+
+第\ref{sec:smoothing-the-corrected-characters}節と同じ有限な一の分割
+$\chi_y$ をとる．各 $D_x$ で
+\[
+        H_x=\sum_y\chi_y b_{xy},\qquad
+                  \Theta=\Psi_x-H_x-k_x\bmod\Z^2
+\]
+とおく．$D_x\cap D_z$ 上で $H_x-H_z=b_{xz}$ が成り立つから，
+$\Theta$ は一つの滑らかな写像である．
+$D_x$ に会う項の数は一様有界で，$|d\chi_y|\le C/R_x$ である．
+\eqref{eq:averages-on-the-small-tori-bound}から分割を微分する項を，
+\eqref{eq:comparing-the-corrected-angle}から $b_{xy}$ を微分する項を
+抑えると \eqref{eq:smoothing-two-characters-on-the-level}が従う．
+補題\ref{lem:vertical-forms-and-the-kaehler-correction}で
+\eqref{eq:the-whole-fiber-kahler-pairing}を得る．
+\end{proof}
+
+\begin{proof}[定理\ref{thm:moving-both-characters-of-a-torus}の証明]
+実持ち上げの存在により，$\xi\,d\Theta$ の制限の類は
+\eqref{eq:integral-identifications-on-the-inner-complex}の $\lambda_x(\xi)$
+である．$\hat\kappa_i$ との縮約は長さを保つから，
+\eqref{eq:vertical-cosine-and-w}と
+\eqref{eq:the-whole-fiber-kahler-pairing}で
+\eqref{eq:moving-both-characters-of-a-torus}を得る．
+$\Sigma_x$ 上では \eqref{eq:vertical-restriction-exact}を用いて
+\begin{equation}\label{eq:the-whole-fiber-differential}
+         \left|\xi\,d(\Theta|_{\Sigma_x})-\lambda_x(\xi)_{\mathrm{har}}\right|
+                    \le C\frac{\gamma_x}{m_x}\|\lambda_x(\xi)\|_x .
+\end{equation}
+ここで $\gamma_x/m_x\to0$ である．
+\eqref{eq:harmonic-forms-on-the-fiber}により全ての非零の行について
+左辺の誤差は調和代表の長さより小さい．
+従って $\Theta|_{\Sigma_x}$ は局所微分同相で，コンパクト性から
+有限被覆となる．一次の整数格子で同型を与えるので被覆次数は一である．
+\end{proof}

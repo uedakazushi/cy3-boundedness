@@ -1,0 +1,43 @@
+% !TeX root = ../split-peaks.tex
+\section{トーラス全体の座標と局所の閉路}
+\label{sec:coordinates-for-the-whole-torus}
+
+\begin{corollary}\label{cor:coordinates-for-the-whole-torus}
+$\Theta$ の値域に $x$ ごとの平坦計量を，
+定数一形式 $\xi$ の長さが $\|\lambda_x(\xi)\|_x$ となるように与える．
+このとき $\Theta|_{\Sigma_x}$ は定数 $1+O(\delta_x/m_x^2)$ の
+双 Lipschitz 写像である．さらに
+\begin{equation}\label{eq:coordinates-for-the-whole-torus}
+ (P_x,\Theta)\colon
+        \Phi_x(B^4_{R_x}(0)\times\Sigma_x)
+                  \longrightarrow B^4_{R_x}(0)\times(\R^2/\Z^2)
+\end{equation}
+は微分同相である．
+\end{corollary}
+\begin{proof}
+第一の主張は \eqref{eq:the-whole-fiber-differential}と
+\eqref{eq:harmonic-forms-on-the-fiber}による．
+\eqref{eq:coordinates-for-the-whole-torus}の定義域は，
+積の比較と $\operatorname{diam}\Sigma_x<R_x/10$ により
+$D_x$ に入る．各ファイバーで
+\eqref{eq:vertical-restriction-exact}と
+\eqref{eq:smoothing-two-characters-on-the-level}が使える．
+$\alpha_x|_{V_x}$ は $\pi_x$ による調和代表の引き戻しであるから，
+\eqref{eq:horizontal-paths-in-a-product}で長さの比較ができる．
+従って各ファイバーでも局所微分同相となり，零ファイバーからの
+ホモトピーにより次数の絶対値は一である．
+\end{proof}
+
+\begin{corollary}\label{cor:two-curves-in-the-inner-ball}
+各 $x$ で，$B_{R_x}(x)$ 内に $x$ を通る長さ $R_x$ 以下の二つの
+閉路をとり，$\Theta$ の二つの微分の積分の行列が
+$\mathrm{GL}(2,\Z)$ に属するようにできる．
+\end{corollary}
+\begin{proof}
+値域の平坦トーラスは直径が $R_x/10$ 以下となる．
+これは極限で $\operatorname{diam}\Sigma_x/R_x\le64\eta$ であることによる．
+補題\ref{lem:short-covectors-in-a-flat-torus}の証明における
+格子の基底を用いると，それぞれの長さは直径の $4/\sqrt3$ 倍以下である．
+これらに対応する閉路を $\Theta(x)$ から出発して
+$\Sigma_x$ に戻せばよい．
+\end{proof}
