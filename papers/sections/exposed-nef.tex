@@ -1,0 +1,120 @@
+% !TeX root = ../cover-cubic.tex
+\section{擬有効錐の露出面と小収縮}\label{sec:exposed-nef}
+
+本節ではまず $V$ を標準束が自明な単連結の滑らかな複素射影三次元多様体
+とする．$\mathcal P$ は $V$ の擬有効錐である．
+零でない線型形式 $\alpha$ が $\mathcal P$ 上非負のとき，
+$\mathcal F=\mathcal P\cap\ker\alpha$ を露出面という．
+
+\begin{theorem}\label{thm:exposed-nef}
+$\mathcal F\ne\{0\}$ とする．次を仮定する．
+\begin{enumerate}
+\item $\mathcal P$ のうち $\mathcal F\setminus\{0\}$ の相対近傍にある
+全ての類が nef である．
+\item $\mathcal F\setminus\{0\}$ で $c_2(V)$ は正である．
+\end{enumerate}
+このとき，三乗が零の非零の半豊富な整類 $D_j$ で
+$\alpha(D_j)\to0$ となる列がある（定数列を許す）．
+特に $\mathcal F$ が有理な線型形式で切り出される場合，
+または $\rho(V)=2$ の場合は，$\mathcal F$ 自身がそのような整類を含む．
+\end{theorem}
+
+Fernandez-Caballero \cite[定理A，命題2.1]{FC} は全ての素因子が豊富
+であると仮定し，第二 Chern 数の大きくなる境界点を選び，正規化した
+素因子の次数を調べて非豊富な素因子の存在を示した．
+ここでは特定の面を指定して，Xu \cite[第11節，定理12.1]{Xu} の
+$s$ による分離を使う．面の外の素因子が全て豊富であるとは仮定しない．
+
+\begin{proof}
+整豊富類 $H$ を固定し，$\theta_0(D)=H^2D$ とする．
+$\theta_0$ は $\mathcal P\setminus\{0\}$ 上正で，$\theta_0=1$ の
+切り口はコンパクトである．$P\in\mathcal F\setminus\{0\}$ をとる．
+$P$ は nef であり big ではないので $P^3=0$ である．
+$t\downarrow0$ で $P+tH$ を誤差 $o(t)$ で有理類 $P_t$ に近似する．
+十分小さい $t$ で $P_t-P-(t/2)H$ は豊富であるから
+\[
+         R_t=(P_t^3)^{1/3}\longrightarrow0,\qquad
+         R_t^3\ge(3/4)t^2H^2P,\qquad
+         x_t=P_t/R_t,\qquad \alpha(x_t)=O(t^{1/3}).
+\]
+ここでは一つの列に沿ってとればよい．$c_2(V)x_t\to\infty$ である．
+
+\proofstep{整類を引ける場合}
+ある $\epsilon>0$ と部分列で
+\[
+        x_t-\epsilon D_t\in\mathcal P,\qquad
+           0\ne D_t\in\mathcal P\cap N^1(V)_\Z
+\]
+とする．$0\le\alpha(D_t)\le\alpha(x_t)/\epsilon\to0$ なので
+$\theta_0(D_t)\ge1$ から $D_t/\theta_0(D_t)$ の全ての集積点は
+$\mathcal F$ にある．従って十分先で $D_t$ は nef となる．
+もし $D_t^3>0$ ならば
+\[
+                 D_t^3\le\epsilon^{-3},\qquad
+                 c_2(V)D_t\le10D_t^3+36
+\]
+である．前者は体積の単調性による．後者は
+Kawamata--Viehweg 消滅と定理\ref{thm:equivariant-chern}の証明の
+$h^0$ の上界による．実際，固定部分を除いて解消した線型系の像の
+次数を数えるとき，big かつ nef な $D_t$ も一般の点を通る
+正次元部分多様体に big に制限される．これは豊富類と有効類の和に
+書けばよい．従って $h^0(D_t)\le D_t^3+3$ が同じく成り立つ．
+
+$\theta_0=1$ の切り口の集積点では $c_2(V)$ が正なので，
+上の二式から $\theta_0(D_t)$ は有界となる．従って三乗が正の項が
+無限個あれば，その部分列で $D_t$ を一定にとれる．
+しかし $\alpha(D_t)=0$ となり big ではあり得ない．
+よって十分先で $D_t^3=0$ である．$c_2(V)D_t>0$ なので
+\cite[命題2.2(ii)]{LOP} により半豊富である．
+$\alpha$ が有理なら $\alpha(D_t)$ は離散集合を動くので十分先で零になる．
+$\rho(V)=2$ なら $\mathcal P$ の境界は二本の半直線の和集合であり，
+三乗零の nef 類はこの境界にあるから，十分先で $D_t\in\mathcal F$ となる．
+
+\proofstep{整類を引けない場合}
+そのような $\epsilon$ と部分列がなければ，第\ref{sec:nef-boundary-chern}節の
+$s(x_t)$ が零に収束する．Xu \cite[定理12.1]{Xu} と同節の証明により
+有効因子 $D_0\equiv M x_t$ をとる．重複度 $M/(48C_1)$ 以上の点の集合が
+素因子 $E$ を含むと，$x_t-E/(48C_1)$ は擬有効となり矛盾する．
+よってこの集合の次元は高々一で，
+\eqref{eq:height-slope} から射影束の計算により
+$c_2(V)x_t\le96 C_1^2$ である．これは発散に反する．
+ここで $V$ に被覆や群作用を仮定していない．
+\end{proof}
+
+\begin{corollary}\label{cor:two-rational-nef}
+$\rho(V)=2$ ならば nef 錐の両方の端は有理である．
+\end{corollary}
+\begin{proof}
+無理な端があるとする．big な範囲での局所有理多面性より
+\cite[定理1.9]{KawCone}，その三乗は零であり，従って $\mathcal P$ の
+端でもある．階数二なので，その端の近くで $\mathcal P$ は nef 錐と
+一致する．$c_2(V)$ は零でない整線型形式で nef 錐上非負だから
+\cite[命題2.1]{LOP}，無理な端では正である．
+従って定理\ref{thm:exposed-nef}に反する．
+\end{proof}
+
+これは Oguiso \cite[問題1.7(1)]{OgRank} の両端に関する結論を，
+錐予想を用いずに与える．同論文の定理1.2と
+Xingying Li \cite[定理A]{XLi} の nef 部分を合わせても従う結論である．
+実際，前者で自己同型群は有限，後者の有理多面錐の像の和集合は
+豊富錐を含む．ここで可動錐の端の有理性は主張していない．
+
+\begin{proof}[定理\ref{thm:small-necessary}の証明]
+第1節の $Y$ に戻る．$r\ge2$ で相対 Picard 数一の射影的双有理収縮が
+なければ，$\mathcal P$ は nef 錐に一致する．
+実際，nef でない素因子 $E$ があれば，十分小さい正の $\eta$ で
+$(Y,\eta E)$ の負の極端半直線を収縮できる．収縮される曲線は
+$E$ に含まれるからこの収縮は双有理である
+\cite[第7節]{FC}．
+さらに $c_2(Y)$ は \eqref{eq:theta-denom} より
+$\mathcal P\setminus\{0\}$ 上正である．
+従って非零の露出面を一つ選ぶと，定理\ref{thm:exposed-nef}より
+$Y$ に三乗零の非零整 nef 類がある．ここで露出面の存在は，
+コンパクトな切り口上の定数でない線型関数の最小化による．
+系\ref{cor:nef}により，この場合 $X$ は有界である．
+
+因子収縮があれば定理\ref{thm:divisorial-final}を使える．
+なお，因子収縮も小収縮もなければファイブレーションがあることは，
+Fernandez-Caballero \cite[定理A]{FC} の非豊富な半豊富因子からも従う．
+実際その因子が big なら nef 錐の局所有理多面性から双有理な収縮が得られる．
+\end{proof}

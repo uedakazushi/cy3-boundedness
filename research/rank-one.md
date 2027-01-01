@@ -1,6 +1,6 @@
 # 原始次数と整構造
 
-2027-01-01　v10.2　本文と同じ仮定・記号を用いる。本文の証明は [曲線稿](../papers/cy3-boundedness.tex) を参照。
+2027-01-01　v10.3　本文と同じ仮定・記号を用いる。本文の証明は [曲線稿](../papers/cy3-boundedness.tex) を参照。
 
 ## 1. 目標の強さと曲線による帰着
 
@@ -401,3 +401,7 @@ $c_2(Y)=s\ell$ と書く。$s>0$ は値の最大公約数、$\ell$ は原始的�
 [定理24.1](../papers/sections/movable-boundary-volume.tex) の体積評価は、滑らかなフロップ模型の全てに共通な擬有効錐と閉可動錐を使う。正の線型形式 $\vartheta$ が固定素因子と体積零の非零整可動類に対して $M$ 以上なら、可動錐の境界で $M\operatorname{vol}(P)^{1/3}\le10^9\vartheta(P)$ である。big な整可動類に対する体積の下限を仮定しない。別の模型がファイブレーションを許す場合も同じである。
 
 [命題25.1](../papers/sections/cyclic-hessian.tex) では巡回型に対し $u=-E_i^3$、$\mu=n/3$、$\vartheta=\theta$ として、$Y$ に非零の三乗零整 nef 類がなければ $M=\mu/(4u)^{1/3}$ をとれる。可動類と $E_i$ 以外の素因子は全て、正規化した三次形式の Hessian の行列式が非負で $AD^2\ge0$ である。固定素因子で $AD^2>0$ なら、三乗が非負だと可動錐の境界での収縮と矛盾する。[第26節](../papers/sections/cyclic-bound.tex) の線分は途中で nef 錐を出てもよい。これにより二つの交点数の比が抑えられ、$u=O(n)$ と正整数 $J$ から $a=O(1)$ となる。ここでの因子収縮は $Y$ 自身にあるものに限る。
+
+[第27節](../papers/sections/exposed-nef.tex) で境界方向はあらかじめ指定できる。支持線型形式を $\alpha$、面の非零の点を $P$ として、$P+tH$ を三乗一に正規化すると $\alpha$ の値は零に近づく。Xu の $s$ が小さくならないときに現れる整類は、この支持超平面に近づく。三乗と第二 Chern 数の有界性による格子の離散性が使えるのは、その整類が big かつ nef のときである。三乗零が残るが、階数二では擬有効錐の境界が二方向だけなので、選んだ側の有理性が分かる。[Fernandez-Caballero 定理 A](https://hexagonmath.org/2612.03790v1) の有理曲線と非豊富な半豊富因子の存在は先行する。
+
+[第28節](../papers/sections/bounded-marked-volume.tex) で $D$ が big なら [Birkar 系1.4](https://arxiv.org/abs/2006.11238v2) の倍数で固定部分を除いてよい。階数二では $\gamma$ による直接の計算もできる。従って $d$ が発散する列で $\rho(Y)=2$ なら、変形とフロップで到達できる全模型にわたる big 整因子の体積の下限も発散する。[Xingying Li 定理 A](https://hexagonmath.org/2612.03531v2) を仮定すれば全階数で同様である。ここでの Xingying Li と [検証資料](li-review.tex) の Mu-Lin Li は別の著者である。

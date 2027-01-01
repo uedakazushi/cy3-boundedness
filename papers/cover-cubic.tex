@@ -31,7 +31,7 @@
 \newcommand{\GL}{\operatorname{GL}}
 \title{Picard 数一の Calabi--Yau 三次元多様体の\\原始偏極と普遍被覆の整三次形式}
 \author{}
-\date{2027年1月1日\quad v1.8}
+\date{2027年1月1日\quad v1.9}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -54,6 +54,8 @@
 三つの像を巡回する場合にも一般ファイバーとの交点数の比を抑える．
 これにより，普遍被覆に相対 Picard 数一の因子収縮があれば，
 Betti 数の仮定なしに原始偏極の次数が有界であることを示す．
+従って次数が発散する列では，十分先で普遍被覆の Picard 数が一であるか，
+その上に小収縮がある．
 \end{abstract}
 
 \section{主張}
@@ -156,6 +158,13 @@ $b_3(X)$ によらず，不変な豊富類の原始的生成元 $A$ に対して
 $X$ 全体は射影的に有界である．特に $d$ と $q$ は絶対定数以下である．
 \end{theorem}
 
+\begin{theorem}\label{thm:small-necessary}
+$\rho(Y)\ge2$ で，$Y$ に射影的な小収縮がないような $X$ 全体は
+射影的に有界である．従って $d$ が発散する列では，十分先で
+$\rho(Y)=1$ であるか，$Y$ 上の相対 Picard 数一の射影的双有理収縮が
+少なくとも一つあり，その全てが小収縮である．
+\end{theorem}
+
 \proofstep{既知の結果との関係}
 三次形式と第二 Chern 類を固定する Wilson \cite{W} の問題に関し，Mu-Lin Li \cite{Li1,Li2} は単連結で第二 Betti 数が三以上の場合を扱う．
 ここでは $Y$ が階数一の商を持つことを使い，第二 Chern 類を与えずに商の偏極を評価する．
@@ -244,6 +253,13 @@ big な整可動類に対する J.~Liu \cite[定理1.2]{JL} の自由性を組�
 一般ファイバーに直交する超平面への線分を使い，二つの交点数の比を抑える．
 ここまでに用いたのは可動錐の big な範囲での局所有限性であり，
 錐予想や双有理模型の有限性を仮定しない．
+
+第\ref{sec:exposed-nef}節では Fernandez-Caballero \cite[定理A]{FC} の
+非豊富な半豊富因子の存在に関し，擬有効錐の特定の露出面を用いる．
+Picard 数二では Oguiso \cite[問題1.7(1)]{OgRank} にある
+nef 錐の両端の有理性が従う．
+第\ref{sec:bounded-marked-volume}節では Birkar \cite[系1.6]{Birkar} と
+第6節を合わせ，階数二で任意の big な整因子の体積を利用する．
 
 \section{降下指数と被覆次数}
 $G$ を被覆変換群とする．移送写像より $(\Lambda_{\Q})^G=\Q\,p^*H$ であり，
@@ -546,8 +562,14 @@ $C$ は直線を含まないので $\sum_{\sigma\in K}\sigma D_i=b_i A$ にお�
 \input{sections/movable-boundary-volume}
 \input{sections/cyclic-hessian}
 \input{sections/cyclic-bound}
+\input{sections/exposed-nef}
+\input{sections/bounded-marked-volume}
 
 \begin{thebibliography}{99}
+\bibitem{Birkar} C.~Birkar, \emph{Geometry of polarised varieties}, \arx{2006.11238v2}.
+\bibitem{FC} D.~Fernandez-Caballero, \emph{The nef boundary and rational curves on Calabi--Yau threefolds}, \href{https://hexagonmath.org/2612.03790v1}{Hexagon 2612.03790v1}.
+\bibitem{OgRank} K.~Oguiso, \emph{Automorphism groups of Calabi--Yau manifolds of Picard number two}, \arx{1206.1649v3}.
+\bibitem{XLi} X.~Li, \emph{The Morrison--Kawamata cone conjecture in dimension three}, \href{https://hexagonmath.org/2612.03531v2}{Hexagon 2612.03531v2}.
 \bibitem{BCL} C.~R.~Brodie, A.~Constantin and A.~Lukas, \emph{Flops, Gromov--Witten invariants and symmetries of line bundle cohomology on Calabi--Yau three-folds}, \arx{2010.06597}.
 \bibitem{Br} V.~Braun, \emph{On Free Quotients of Complete Intersection Calabi--Yau Manifolds}, \arx{1003.3235}.
 \bibitem{BKOS} V.~Braun, M.~Kreuzer, B.~A.~Ovrut and E.~Scheidegger, \emph{Worldsheet Instantons and Torsion Curves, Part A: Direct Computation}, \arx{hep-th/0703182}.

@@ -1,0 +1,64 @@
+% !TeX root = ../cover-cubic.tex
+\section{変形とフロップを経た小体積の整類}\label{sec:bounded-marked-volume}
+
+\begin{theorem}\label{thm:bounded-marked-volume}
+定数 $V_0>0$ をとる．$Z\sim Y$ となる $Z$ があり，その上に
+$\operatorname{vol}(D)\le V_0$ となる big な整因子 $D$ があるとする．
+\begin{enumerate}
+\item $\rho(Y)=2$ ならば，このような $X$ 全体は射影的に有界である．
+$D$ の可動性は仮定しない．
+\item 任意の階数で，$\sim$ による $Y$ の同値類は有限個である．
+非常に一般の変形での有効錐予想を仮定すれば，$X$ も射影的に有界である．
+この場合には $Z$ がファイブレーションを持つという条件だけでもよい．
+\end{enumerate}
+\end{theorem}
+
+ここでの有効錐予想は第6節の命題\ref{prop:poly}(2) に十分な形，
+すなわち擬自己同型群による一つの有理多面錐の像で big 錐を
+覆えるという主張である．Xingying Li \cite[定理A]{XLi} は
+三次元の射影的な $\Q$ 分解的 klt Calabi--Yau 対に対し
+この主張を含む論証を提示した．本稿では同定理の証明を検証せず，
+(2) への含意を明記する．(1) ではこの結果を仮定しない．
+
+\begin{proof}
+\proofstep{階数二の固定部分}
+$\rho(Z)=2$ で $D\notin\mathcal M$ とし，豊富類から $D$ への線分上に
+$P\in\partial\mathcal M$ をとる．$P$ は big である．
+補題\ref{lem:wall-functional}の $\gamma$ と $E$ を使うと，
+\[
+       \gamma(D)<0,\quad e=-\gamma(E)\in\{1,\ldots,9\},
+       \qquad L=eD+\gamma(D)E\in\ker\gamma .
+\]
+$P$ を nef にする同補題の模型で交点をとると，
+$P^2E=0$，$P^2D>0$ である．後者は $D$ が big だからである．
+$\ker\gamma$ は一次元で $P^2 L>0$ なので $L$ は $P$ の正の倍数である．
+従って $L$ はその模型で big かつ nef な整類で，
+\[
+                  \operatorname{vol}(L)\le e^3\operatorname{vol}(D)
+                                                   \le729 V_0 .
+\]
+この計算で可動な整類に移れる．分母の評価には
+Xingying Li \cite[補題2.9]{XLi} に階数によるさらに強い上界がある．
+
+\proofstep{有界な模型からの帰結}
+$D\in\mathcal M$ なら任意の階数で，ある滑らかなフロップ模型で
+$D$ 自身が big かつ nef になる．
+一般の階数で $D$ の可動性を仮定しない場合は，
+Xingying Li \cite[命題1.3の証明]{XLi} の最初の議論を使う．
+Birkar \cite[系1.4]{Birkar} より次元だけで決まる正整数 $m$ で
+$|mD|$ は双有理写像を定める．その固定因子を除くと，
+残り $L$ は同じ有理写像を定めるので big であり，
+$\operatorname{vol}(L)\le m^3 V_0$ となる．
+従ってこの $L$ を滑らかなフロップ模型で nef にすればよい．
+いずれでも，得られた模型は Birkar \cite[第2.13節，系1.6]{Birkar} により
+有界である．ここでは境界因子を零とし，nef かつ big な整因子の体積に
+上界がある場合の有界性を用いた．単に big である場合の同系直後の
+双有理的有界性だけを使ってはいない．
+よって定理\ref{thm:ranktwo}の証明と同じく，滑らかな連結層に分けると
+$\sim$ に関する同値類が有限個となる．
+ファイブレーションがある場合にも \cite[系8.3]{EF} から同じ有限性が従う．
+
+(1) では定理\ref{thm:ranktwo}を使う．
+(2) の $X$ に関する部分では同値類ごとに補題\ref{lem:generic}で関数付き格子を固定し，
+命題\ref{prop:poly}(2) を使えばよい．
+\end{proof}
