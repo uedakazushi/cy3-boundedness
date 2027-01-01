@@ -1,0 +1,103 @@
+% !TeX root = ../cover-cubic.tex
+\section{被覆の体積を一緒に正規化した直径}\label{sec:cover-diameter}
+
+$X$ に Kähler 類 $H/d^{1/3}$ の Ricci 平坦計量をとり，
+その直径を $D$ とする．$Y$ には同じく $A/a^{1/3}$ の計量をとり，
+直径を $\widehat D$ とする．ともに体積は $1/6$ である．
+定理\ref{thm:fundamental-order}で基本群の位数を抑えられなかった
+$b_3(X)=4$ にも次の比較が適用できる．
+
+\begin{theorem}\label{thm:cover-diameter}
+絶対定数 $C$ があり，
+\begin{equation}\label{eq:cover-diameter}
+                  q^{-1/6}D\le\widehat D\le C q^{-1/6}D
+\end{equation}
+となる．任意の $d\to\infty$ の列で
+\begin{equation}\label{eq:cover-volume}
+                       D^6/q\to\infty
+\end{equation}
+である．特に，この発散は変形点の選択に依存しない．
+\end{theorem}
+\begin{proof}
+引き戻した計量の Kähler 類は $q^{1/3} A/a^{1/3}$ である．
+Ricci 平坦計量の一意性から，引き戻しの直径は $q^{1/6}\widehat D$ である．
+被覆写像が距離を増やさないことから左側の不等式を得る．
+
+右側に反すると，普遍被覆の直径を一にしたとき被覆変換群による商の
+直径が零に近づく列がある．
+確率測度で測度付き Gromov--Hausdorff 収束部分列をとると，
+極限はコンパクトで直径一である．
+この列は Qian \cite[定義1.3]{Qian} の意味でほとんど等質な空間の列である．
+実際，有限群の等長作用で割った直径が零に近づき，各空間は
+$\mathrm{RCD}(0,6)$ である．従って \cite[定理1.4(4)]{Qian} より
+極限は正の次元の平坦トーラスである．
+しかし十分先で被覆からこのトーラスへの連続近似写像が基本群上で
+全射となる．実際，トーラスをユークリッド空間に埋め込み，
+近似対応を一の分割で平均して管状近傍から戻せば連続近似がとれる．
+閉路を短い弧に分割して，対応する点を被覆で最短測地線で結べば，
+その像は一様に近く，もとの閉路とホモトピックである．
+これは $Y$ の単連結性に反する．
+
+最後に $\widehat D$ が有界な部分列があれば，
+Dai--Liu \cite[定理1.8，系1.9]{DL} よりこの部分列で $Y$ の
+向き付き微分同相型は有限個である．同論文の式(1.4)では Ricci 曲率の下界，
+直径の上界，体積の正の下界を要し，いずれも $Y$ の体積 $1/6$ の計量で満たされる．
+よって整三次形式の同型類が有限個となり，定理\ref{thm:cover}により
+$d\to\infty$ に反する．従って $\widehat D\to\infty$ であり，
+\eqref{eq:cover-diameter} から \eqref{eq:cover-volume} を得る．
+\end{proof}
+
+\subsection{一形式の固有値と第三コホモロジーを使う場合}
+
+$\lambda$ を $H^3(X,\Z)/\mathrm{tors}$ の Hodge ノルムの第一極小値とし，
+\[
+                 N_*=\log\big(2+\min\{c,D^6/q\}\big)
+\]
+とおく．以下では，体積 $1/6$ の計量の距離を $D$ で割り，
+体積を確率測度に直して極限をとる．
+
+\begin{corollary}\label{cor:cover-log}
+$b_3(X)$ が有界で $d\to\infty$ とする．
+\begin{enumerate}
+\item 測度付き極限の本質次元が二で $\liminf D\lambda>0$ ならば
+\[
+                   d\ge C' D^{12}\min\{\lambda^6,N_*^{-3}\}
+\]
+がある $C'>0$ について十分先で成り立つ．
+\item 極限が閉区間で，直径一の計量で
+$\operatorname{div} B=\operatorname{div}(JB)=0$ を満たす一形式の
+最小固有値が有界とする．$b_3=2$ または
+\cite[定理18.1]{Short} の $r=1$ の変形点をとり，
+$\liminf\lambda>0$ とする．このとき
+\[
+                       d N_*^{9/2}/D^{12}\to\infty .
+\]
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+\cite[第88--92節]{Short} の曲率の評価に現れる量は
+$\mathcal B=1+D^4c/d^{1/3}$ である．
+定理\ref{thm:fundamental-order}により
+\[
+       \mathcal B\le 1+6\cdot10^{10}(D^6/q)^{2/3},\qquad
+       \log\mathcal B\le C\log(2+D^6/q) .
+\]
+$N=\log(2+c)$ を用いた場合の結論は
+\cite[定理91.2，92.1]{Short} にある．
+第一の場合，同稿定理91.2の証明で使う二つの円周の長さの積を $P$ とすれば，
+$P\to0$，$d\ge c' D^{12} P^3$ である．
+$P\log(2+D^6/q)\to0$ となる部分列では，
+同稿第89節の比較で使う因子が $1+(\log\mathcal B)/2$ 以下なので，
+同じ証明により $\lambda^2\le C P$ となる．
+従って $P/\min\{\lambda^2,1/\log(2+D^6/q)\}$ が
+零に近づく部分列はなく，所要の評価を得る．
+第二の場合，同稿定理92.1の証明の記号では
+$\liminf us\log\mathcal B>0$，$P=rus$，
+$P^2/(us)^3\to\infty$ で，$d\ge c'D^{12}P^3$ である．
+従って $\log(2+D^6/q)$ に対しても同じ発散が従う．
+いずれも $N$ と $\log(2+D^6/q)$ の小さい方を使える．
+\end{proof}
+
+基本群の位数が増える場合，\eqref{eq:cover-diameter} は
+$D^6/q$ を普遍被覆側の体積正規化した直径の六乗と比較している．
+系\ref{cor:cover-log}で得たのは $d$ の下界である．

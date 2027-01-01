@@ -1,4 +1,4 @@
-"""2026-12-31 v1.1. Exact examples for papers/cover-cubic.tex, sections 2–3 and 5."""
+"""2027-01-01 v1.2. Exact examples for papers/cover-cubic.tex, sections 2–3, 5, 8–10."""
 from itertools import combinations_with_replacement, count, product
 from math import gcd, lcm, prod
 from sympy import Matrix, Poly, ZZ, diff, symbols
@@ -56,3 +56,21 @@ if __name__ == "__main__":
     a, b, c, d, t = symbols("a b c d t")
     p = a - t*b - t**2*c + t**3*d  # P(L+tE, L-tE, L-tE)
     assert (p.subs(t, 1) + p.subs(t, -1) - 2*(a-c)).expand() == 0
+
+    # Equivariant determinant and absolute order bounds in Sections 8-9.
+    C0 = 1600
+    R0 = 48*C0
+    large = 96*C0**2
+    universal = 6*10**10
+    assert large <= universal and 10*R0**2+36 < universal
+    assert 1000*universal**3 < (5*10**17)**2
+    assert 49*large**3 < (3*10**13)**2
+    assert 81*243*8000 < 2*49*(243*8000-64)
+    assert large < 2*R0**4
+    # Pullback of the polarization and c_2, and diameter scaling.
+    q, k, d, c, D = symbols("q k d c D", positive=True)
+    a = q*d/k**3
+    c_up = q*c/k
+    assert (c_up**3/a-q**2*c**3/d).expand() == 0
+    assert ((D**4*c)**3/d - (D**6/q)**2 * c_up**3/a).expand() == 0
+    print("Cover normalization and order estimates passed.")

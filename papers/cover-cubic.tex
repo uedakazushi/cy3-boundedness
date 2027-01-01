@@ -31,7 +31,7 @@
 \newcommand{\GL}{\operatorname{GL}}
 \title{Picard 数一の Calabi--Yau 三次元多様体の\\原始偏極と普遍被覆の整三次形式}
 \author{}
-\date{2026年12月31日\quad v1.2}
+\date{2027年1月1日\quad v1.3}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -41,6 +41,9 @@
 有限エタール被覆の一つが数値的に非零な三乗零の整 nef 類を持つ場合の有界性を得る．
 また双有理模型間の三重積の変化を一つの豊富類の三乗の減少で評価する．
 普遍被覆の Picard 数が二の場合には，非常に一般の変形上の切断数を用い，変形と双有理写像の有限列を経てファイブレーションを持つ場合にまで有界性を拡張する．
+さらに不変な整因子類の群が階数一となる場合，一点での Seshadri 定数と
+対称微分の行列式を用いて，正規化した第二 Chern 数に絶対上界を与える．
+これにより商の第三 Betti 数が四と異なれば，基本群の位数は絶対定数以下となる．
 \end{abstract}
 
 \section{主張}
@@ -80,6 +83,15 @@ $\rho(Y)=2$ とする．普遍被覆 $Y$ の $\sim$ に関する同値類が有�
 特に，ファイブレーションを持つある $Z$ について $Y\sim Z$ となる $X$ 全体は射影的に有界である．
 \end{theorem}
 
+\begin{theorem}\label{thm:fundamental-order}
+$X$ の第二 Chern 数を $c=Hc_2(X)$ とする．このとき
+\begin{equation}\label{eq:fundamental-order}
+               0<\frac{q^{2/3}c}{d^{1/3}}\le 6\cdot10^{10},
+                  \qquad b_3(X)\ne4\ \Longrightarrow\ q<5\cdot10^{17}.
+\end{equation}
+特に，第二の主張では $b_3(X)$ の上界も普遍被覆の Betti 数の上界も要らない．
+\end{theorem}
+
 \proofstep{既知の結果との関係}
 三次形式と第二 Chern 類を固定する Wilson \cite{W} の問題に関し，Mu-Lin Li \cite{Li1,Li2} は単連結で第二 Betti 数が三以上の場合を扱う．
 ここでは $Y$ が階数一の商を持つことを使い，第二 Chern 類を与えずに商の偏極を評価する．
@@ -94,6 +106,22 @@ Braun \cite[\S\S3--4]{Br} は完全交差の自由商の分類で射影表現と
 定理\ref{thm:ranktwo}では Lutz \cite[補題3.4の証明]{Lu} の用いる双有理写像の変形と，Lazi\'c--Peternell \cite[補題3.2，定理3.9]{LP} の階数二の錐の議論を使う．
 Brodie--Constantin--Lukas \cite[\S V，式(V.5)]{BCL} は階数二の完全交差の例で，線束の切断数の対称性とフロップ後の交点形式の復元を扱う．
 ここでは非常に一般の変形での切断数を保つ格子群を用い，個々の対称性が双有理写像から来るとは仮定しない．この群の有限部分群が固定する原始類から，フロップの長さを制限せずに両方の次数を抑える．
+
+定理\ref{thm:fundamental-order}では Xu \cite[第7節]{Xu} の方法を
+不変な因子類の群が階数一の場合に用いる．
+第\ref{sec:equivariant-seshadri}節では，一般点から二本の曲線で届く部分の
+二次元成分を全て足す．これを $Y\times Y$ の因子として扱うことで，
+$Y$ 上の任意の素因子の次数に下界を仮定せずに一点での分離を得る．
+第\ref{sec:equivariant-chern}節では主稿 \cite[付録A]{MainCY} の行列式の
+高重複度集合の全ての移動の共通部分を使う．
+最後に第\ref{sec:fundamental-order}節で，主稿の
+Frobenius による第三 Chern 指標の評価から得た逆向きの不等式を商に使う．
+Xu \cite[系1.2]{Xu} の Betti 数の有界性は用いない．
+第\ref{sec:cover-diameter}節では Qian \cite[定理1.4]{Qian} の
+ほとんど等質な極限の分類を被覆変換群に用いる．
+Dai--Liu \cite[系1.9]{DL} を普遍被覆に適用すると，
+$d$ が発散するとき，体積 $1/6$ の計量の直径 $D$ は
+$q^{1/6}$ で割っても発散する．
 
 \section{降下指数と被覆次数}
 $G$ を被覆変換群とする．移送写像より $(\Lambda_{\Q})^G=\Q\,p^*H$ であり，
@@ -376,10 +404,19 @@ $C$ は直線を含まないので $\sum_{\sigma\in K}\sigma D_i=b_i A$ にお�
 例えば非常に一般の変形で有効錐予想 \cite[定義1.2(2)]{GLSW} が成り立てば，擬自己同型は切断数を保ち，big 錐は有効錐に含まれるので (2) が使える．
 この適用に相対的な錐予想だけで十分とは主張しない．
 
+\input{sections/equivariant-seshadri}
+\input{sections/equivariant-chern}
+\input{sections/fundamental-order}
+\input{sections/cover-diameter}
+
 \begin{thebibliography}{99}
 \bibitem{BCL} C.~R.~Brodie, A.~Constantin and A.~Lukas, \emph{Flops, Gromov--Witten invariants and symmetries of line bundle cohomology on Calabi--Yau three-folds}, \arx{2010.06597}.
 \bibitem{Br} V.~Braun, \emph{On Free Quotients of Complete Intersection Calabi--Yau Manifolds}, \arx{1003.3235}.
 \bibitem{BKOS} V.~Braun, M.~Kreuzer, B.~A.~Ovrut and E.~Scheidegger, \emph{Worldsheet Instantons and Torsion Curves, Part A: Direct Computation}, \arx{hep-th/0703182}.
+\bibitem{DL}
+J.~Dai and G.~Liu,
+\emph{Holomorphic functions, limits and deformation finiteness for noncollapsed Kähler manifolds},
+\arx{2612.26793v2}.
 \bibitem{EF} P.~Engel, S.~Filipazzi, F.~Greer, M.~Mauri and R.~Svaldi, \emph{Boundedness of some fibered $K$-trivial varieties}, \arx{2507.00973v1}.
 \bibitem{EH} N.~Epstein and M.~Hochster, \emph{Continuous closure, axes closure, and natural closure}, \arx{1106.3462}.
 \bibitem{GLSW} C.~Gachet, H.~Y.~Lin, I.~Stenger and L.~Wang, \emph{The effective cone conjecture for Calabi--Yau pairs}, \arx{2406.07307}.
@@ -392,7 +429,15 @@ $C$ は直線を含まないので $\sum_{\sigma\in K}\sigma D_i=b_i A$ にお�
 \bibitem{MST} D.~Martinelli, S.~Schreieder and L.~Tasin,
 \emph{On the number and boundedness of log minimal models of general type}, \arx{1610.08932v5}.
 \bibitem{OS} K.~Oguiso and J.~Sakurai, \emph{Calabi--Yau threefolds of quotient type}, \arx{math/9909175}.
+\bibitem{Qian} X.~Qian, \emph{Rigidity and regularity for almost homogeneous spaces with Ricci curvature bounds}, \arx{2412.20353v1}.
 \bibitem{Rossi} M.~Rossi, \emph{Geometric transitions}, \arx{math/0412514}.
 \bibitem{W} P.~M.~H.~Wilson, \emph{Boundedness questions for Calabi--Yau threefolds}, \arx{1706.01268v8}.
+\bibitem{Xu} K.~Xu, \emph{Picard ranks and Hodge numbers of Calabi--Yau varieties}, \arx{2611.30618v3}.
+\bibitem{MainCY}
+\emph{Picard 数一の Calabi--Yau 三次元多様体上の曲線の正規化次数と算術種数}，
+同じ研究の主稿 \href{https://github.com/uedakazushi/cy3-boundedness/blob/main/papers/cy3-boundedness.tex}{\texttt{cy3-boundedness.tex}}．
+\bibitem{Short}
+\emph{Calabi--Yau 三次元多様体の変形と短い整三次類をもつ部分の体積}，
+同じ研究の \href{https://github.com/uedakazushi/cy3-boundedness/blob/main/papers/short-classes.tex}{\texttt{short-classes.tex}}．
 \end{thebibliography}
 \end{document}

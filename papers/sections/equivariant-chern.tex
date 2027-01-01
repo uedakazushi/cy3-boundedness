@@ -1,0 +1,136 @@
+% !TeX root = ../cover-cubic.tex
+\section{不変な正規化と第二 Chern 数}\label{sec:equivariant-chern}
+
+\eqref{eq:equivariant-ray} に加えて $K_Y\simeq\OO_Y$ を仮定し，
+\[
+      x=A/R,\qquad C_0=1600,\qquad R_0=48C_0=76800
+\]
+とおく．$\mu_{\min}$ は曲線上での最小傾きである．
+
+\begin{theorem}\label{thm:equivariant-chern}
+$R>R_0$ ならば，有限個の整曲線を除いて，任意の整曲線
+$B\subset Y$ の正規化 $f:\Sigma\to B\subset Y$ について
+\begin{equation}\label{eq:equivariant-slope}
+              \mu_{\min}(f^*\Omega_Y^1)> -4C_0\,xB
+\end{equation}
+となる．この場合
+\begin{equation}\label{eq:equivariant-chern}
+                       c_2(Y)x\le96 C_0^2 .
+\end{equation}
+全ての $R$ に対して $c_2(Y)x\le 6\cdot10^{10}$ である．
+\end{theorem}
+
+Xu \cite[定理3.1，第7節]{Xu} の方法では，正規化した素因子の次数の
+下限が十分大きいことを使う．ここでは個々の素因子の次数には下界を課さず，
+曲線の傾きの条件が $G$ で保たれることと，前節の一点での分離を使う．
+主稿 \cite[補題2.1，付録A]{MainCY} のうち，
+対称微分の生成とグラフに沿う重複度に使った仮定を明記する．
+
+\begin{lemma}\label{lem:equivariant-determinant}
+$Y$ が滑らかな射影三次元多様体で $K_Y\simeq\OO_Y$，$A$ が豊富，
+非常に一般の点で $\varepsilon(A;y)\ge R/3$ とする．
+$A$ の数値類を保つ群の条件はここでは不要である．
+ある有効因子 $D\equiv Mx$，$M>0$ があり，整曲線 $B$ に対して
+\[
+    -\mu_{\min}(f^*\Omega_Y^1)\ge4C_0\,xB
+         \quad\Longrightarrow\quad
+           \mult_z D\ge M/(48C_0)\quad (z\in B)
+\]
+となる．
+\end{lemma}
+\begin{proof}
+\proofstep{対角線の先頭項}
+主稿 \cite[付録A.1--A.2]{MainCY} で $H$ を $A$，$d$ を $a$ とする．
+$n\gg1$，$q_0=\lfloor nR/3\rfloor-3$ とすると，一点の爆発での
+小平消滅により一般点で $nA$ の切断が $q_0-1$ 次までのジェットを生成する．
+対角線に沿う位数 $i$ の先頭項で
+\[
+ H^0(Y\times Y,(40nA\boxtimes nA)\otimes\II_\Delta^i)
+           \longrightarrow H^0(Y,\Sym^i\Omega_Y^1(41nA))
+\]
+の像の一般点での評価階数を $s_i$，$R_i=\binom{i+2}2$ とする．
+ここでは外積に対して線束を加法記号で表した．
+主稿の一般評価階数による切断数の上界は
+\[
+                  s_i\big(a(41n)^3/6+O_{Y,A}(n^2)\big)
+\]
+である．この証明には，$\Omega_Y^1$ が $A$ に関して半安定であり，
+固定した十分大きい倍数の一般完全交差曲線に半安定に制限されることしか
+$Y$ の余接束については使っていない．これは Ricci 平坦計量と
+Mehta--Ramanathan の制限定理による
+\cite[付録A.2，引用文献 MR，Yau]{MainCY}．
+完全交差に沿う消滅の各段で評価像の飽和の階数を使うため，
+定数は $i,s_i$ によらない．従って同付録のジェットとの比較で
+\[
+       \frac{\sum_{i<q_0}(R_i-s_i)}{\sum_{i<q_0}R_i}
+                              \le 1-(40/41)^3+o(1).
+\]
+この後の同付録の計算は三次元ベクトル空間と自明な行列式を使う．
+すなわち $j/q_0\in[0.88,1)$ と $p/q_0\in[0.48,0.635]$ で
+不足率をそれぞれ最小にとり，体積形式の $p$ 乗で
+$j,p,p$ 次の評価像を縮約すると，$N=j-p$ 次の対称冪を生成する．
+$N\ge0.245q_0$ より，$T=123nA\equiv N\beta x$ とすると
+$\beta\le C_0$ となり，$\Sym^N\Omega_Y^1(T)$ は一般点で生成される．
+
+\proofstep{行列式}
+一般点で独立な $R_N$ 本の切断の行列式の零因子を $D$ とする．
+$M=R_N N\beta$ と書ける．
+$b=-\mu_{\min}(f^*\Omega_Y^1)\ge4C_0xB$ ならば
+$TB\le Nb/4$ である．ここで主稿 \cite[付録A.3]{MainCY} の
+グラフに沿う計算を適用する．同計算の仮定は
+$f^*\Omega_Y^1$ が次数零で階数三，その最小傾きが $-b$ であること，
+および直前の $TB$ の上界である．
+実際，傾きの旗に関する単項式の重み $w$ に応じて
+$(-Nb/4-w)_+/(3b)$ を全行で加え，最小以外の二傾きを平均化した
+下界は $R_N N/48$ である．従って $\mult_z D\ge M/(48C_0)$ となる．
+\end{proof}
+
+\begin{proof}[定理\ref{thm:equivariant-chern}の証明]
+\proofstep{例外集合の共通部分}
+$R>R_0$ とし，定理\ref{thm:equivariant-seshadri}と
+補題\ref{lem:equivariant-determinant}を使う．
+\[
+   W=\{z:\mult_zD\ge M/(48C_0)\},\qquad W_*=\bigcap_{g\in G}gW
+\]
+とおく．\eqref{eq:equivariant-slope} が成立しない曲線の全ての
+$G$ による像も同じ不等式に反するから，そのような曲線は $W_*$ に入る．
+$W_*$ の二次元成分が存在すれば，その被約な和 $E$ は不変で，
+$[E]$ は $A$ の正の整数倍である．一方，$W_*\subset W$ だから
+$D\ge (M/(48C_0))E$ である．従って
+\[
+                M=x^2D\ge\frac{M}{48C_0}x^2E
+                             \ge\frac{M R}{48C_0}>M ,
+\]
+となり矛盾する．従って $\dim W_*\le1$ である．この議論で $W$ 自身に
+曲面がないと仮定していない．
+
+\proofstep{一般曲面上での nef 性}
+$\ell\gg1$ で一般の滑らかな $S\in|\ell A|$ をとると
+$W_*$ の曲線成分を含まない．主稿の補題2.1と同じく，
+一次元商を表す $\pi:\PP_S(\Omega_Y^1|_S)\to S$ で
+$\xi+4C_0\pi^*(x|_S)$ は nef である．ここで $\xi$ は普遍商の第一 Chern 類である．
+実際，水平な曲線の正規化では \eqref{eq:equivariant-slope} と
+有限被覆での最小傾きの次数倍を使い，垂直な曲線では $\xi$ が正である．
+射影束の公式により
+\[
+ 0\le\frac1{\ell R}\int_{\PP_S(\Omega_Y^1|_S)}
+                    \big(\xi+4C_0\pi^*(x|_S)\big)^4
+                      =-c_2(Y)x+96C_0^2 .
+\]
+
+\proofstep{残りの範囲}
+小平消滅と Riemann--Roch により $h^0(A)=a/6+c_2(Y)A/12$ である．
+常に $h^0(A)\le a+3$ が成り立つ．実際，二以上ならば $|A|$ を解消し，
+像の次元を $j$，可動部分を $L$，$A$ の引き戻しを $A'$ とすると
+\[
+        h^0(A)-j\le\deg(\operatorname{im}|A|)
+                  \le (A')^{3-j}L^j\le a .
+\]
+第一式は非退化な像の次数による．第二式は一般ファイバーの各成分が
+双有理射の例外集合に含まれず，$(A')^{3-j}$ の次数が正であることから，
+最後は $A',L$ が nef で $A'-L$ が有効であることから従う．
+よって $1\le R\le R_0$ なら
+\[
+                c_2(Y)x\le10 R^2+36/R\le10R_0^2+36<6\cdot10^{10}.
+\]
+\end{proof}

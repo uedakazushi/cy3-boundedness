@@ -1,0 +1,92 @@
+% !TeX root = ../cover-cubic.tex
+\section{原始偏極の次数と基本群の位数}\label{sec:fundamental-order}
+
+第1節の $X$ とその普遍被覆 $p:Y\to X$ に戻る．
+$c=Hc_2(X)$，$c_A=Ac_2(Y)$ とおく．
+
+\begin{proof}[定理\ref{thm:fundamental-order}の証明]
+第2節で見た通り $p^*H=kA$，$qd=k^3a$ であり，
+$(N^1(Y)_\Z)^G=\Z A$ が成り立つ．
+$p$ がエタールであることから $kc_A=qc$ となる．従って
+\begin{equation}\label{eq:cover-normalized-chern}
+              \frac{q^{2/3}c}{d^{1/3}}=\frac{c_A}{a^{1/3}} .
+\end{equation}
+左辺の正値性は系\ref{cor:nef}の証明による．
+定理\ref{thm:equivariant-chern}を $Y$ に適用して第一の主張を得る．
+
+$b_3=b_3(X)\ne4$ とする．Riemann--Roch により $2d+c$ は十二の倍数だから
+$c\ge2$ である．$d<8000$ なら $d/c^3<1000$ である．
+$d\ge8000$ では，主稿 \cite[命題22.4，式(86)]{MainCY} の
+$|2H|$ を使った評価より
+\begin{equation}\label{eq:cover-downstairs}
+               d\le\max\left\{\frac c2,\
+                \frac{81c^3}{2(4-b_3)^2}+\frac{64}{243}\right\}.
+\end{equation}
+従ってこの場合も $d/c^3<1000$ である．よって
+\[
+       q^2=\frac d{c^3}\left(\frac{c_A}{a^{1/3}}\right)^3
+                        <1000(6\cdot10^{10})^3 <(5\cdot10^{17})^2 .
+\]
+主稿の命題は $X$ に対する評価であり，$Y$ への適用はしていない．
+\end{proof}
+
+\begin{corollary}\label{cor:large-fundamental-order}
+$d>(48C_0)^6$ ならば
+\[
+       \frac{q^{2/3}c}{d^{1/3}}\le96C_0^2,\qquad
+                        q\,|4-b_3(X)|<3\cdot10^{13}.
+\]
+\end{corollary}
+\begin{proof}
+命題\ref{prop:descent}から $d\le a^2$ なので $a^{1/3}>48C_0$ である．
+よって定理\ref{thm:equivariant-chern}の大きい次数での評価を使える．
+特に $c\le96C_0^2 d^{1/3}<2d$ となる．
+$b_3\ne4$ のとき \eqref{eq:cover-downstairs} より
+\[
+         q^2(4-b_3)^2
+             \le\frac{81}{2(1-64/(243d))}
+                            \left(\frac{c_A}{a^{1/3}}\right)^3
+             <49(96C_0^2)^3<(3\cdot10^{13})^2 .
+\]
+$b_3=4$ ならば第二式は自明である．
+\end{proof}
+
+\begin{corollary}\label{cor:group-collapse}
+Picard 数一で $d\to\infty$ かつ $q\to\infty$ の列があれば，十分先で
+\[
+               b_3(X)=4,\qquad
+               \frac{c}{d^{1/3}}\le \frac{96C_0^2}{q^{2/3}}\to0 .
+\]
+また，$b_3(X)\ne4$ かつ $h^{2,1}(X)>0$ の族の列に
+\cite[定理96.1]{Short} の仮定を置く．すなわち，同稿第1節の族で，
+どの部分列で変形点を選んでも直径一の Ricci 平坦計量の
+測度付き集積極限が本質次元二であるとする．
+このとき全ての集積極限は閉円板と同相である．
+\end{corollary}
+\begin{proof}
+前半は定理\ref{thm:fundamental-order}と前の系から従う．
+後半では同定理により基本群の位数が一様有界だから，
+\cite[定理100.1]{Short} を適用できる．
+\end{proof}
+
+\begin{corollary}\label{cor:cover-slope}
+$d>(48C_0)^6$ なら，有限個の整曲線を除いて，$X$ の任意の整曲線
+$B$ の正規化 $f:\Sigma\to X$ で
+\begin{equation}\label{eq:cover-slope}
+                  \mu_{\min}(f^*\Omega_X^1)>
+                            -4C_0\,\frac{HB}{(qd)^{1/3}}
+\end{equation}
+である．
+\end{corollary}
+\begin{proof}
+$Y$ 上で定理\ref{thm:equivariant-chern}の例外曲線の像を除く．
+$\Sigma\times_XY$ の任意の連結成分の $\Sigma$ 上の次数を $e$ とすると，
+これは $Y$ 上の対応する曲線 $B'$ の正規化である．
+余接束の最小傾きは $e$ 倍となり，
+$xB'=eHB/(ka^{1/3})=eHB/(qd)^{1/3}$ である．
+従って \eqref{eq:equivariant-slope} を $e$ で割ればよい．
+\end{proof}
+
+これらの結論は $b_3=4$ での $q$ の絶対上界を与えない．
+また $q$ の上界が得られた場合でも，例えば $q=1$ での
+$d$ の上界を得るには別の議論が必要である．
