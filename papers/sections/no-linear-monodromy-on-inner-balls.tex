@@ -1,0 +1,29 @@
+% !TeX root = ../split-peaks.tex
+\section{内側での基底の選び直し}
+\label{sec:no-linear-monodromy-on-inner-balls}
+
+\begin{lemma}\label{lem:no-linear-monodromy-on-inner-balls}
+定理\ref{thm:transport-on-a-harmonic-level}のいずれかの条件の下で，
+$\mathcal K_i(r_0)$ の各頂点 $x$ について
+$Q_x\in\mathrm{GL}(m,\Z)$ を選び，内側の全ての辺で
+\begin{equation}\label{eq:no-linear-monodromy-on-inner-balls}
+                         Q_y=Q_x P_{xy}
+\end{equation}
+とすることができる．
+\end{lemma}
+\begin{proof}
+成分ごとに基点を決め，そこから内側の辺に沿う積で $Q_x$ を定める．
+前節の三角形の式から，
+外側の複体の中で原点つきホモトピーを行っても辺の積は変わらない．
+これは辺の逆行と三角形の辺の取り替えに対する不変性，
+および単体複体の基本群の辺による表示である．
+命題\ref{prop:coning-on-the-level}により内側の辺の閉路は
+外側で可縮なので，どの閉路での積も単位行列となる．
+内側の異なる成分に対して，外側での道の積が自動的に
+独立であるとはしていない．
+\end{proof}
+
+この議論では $m=2$ のときに $Q_x$ の大きさが
+$i$ によらず有界となることは得られない．
+次節の整数のずれの処理は，まず $Q_x$ を掛ける前の
+有界な行列を用いて行う．

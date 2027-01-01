@@ -1,0 +1,56 @@
+% !TeX root = ../split-peaks.tex
+\section{三つの角座標の整数のずれ}
+\label{sec:removing-the-integer-cocycle}
+
+\begin{proof}[定理\ref{thm:transport-on-a-harmonic-level}の証明]
+命題\ref{prop:coning-on-the-level}を二度用いる．
+初めの一度は前節の行列 $Q_x$ の選択である．
+$\mathcal K_i(r_0)$ の各辺で
+\[
+                        \Theta_x-P_{xy}\Theta_y
+\]
+を実数ベクトル値の $g_{xy}$ に持ち上げる．
+\eqref{eq:comparing-the-local-characters}の定数の一つの持ち上げの
+近くでとり，逆の向きでは $g_{yx}=-P_{yx}g_{xy}$ とする．
+両端のいずれの中心の $5M$ 倍の球でも定義でき，
+振動は一様に $o(1)$ である．$g_{xx}=0$ とする．
+
+三角形上では
+\[
+                    g_{xy}+P_{xy}g_{yz}-g_{xz}
+\]
+は整数値であり，三つの中心についての $2M$ 倍の球の和集合で
+一つの定数である．この和集合で全ての項が定義され，
+行列が有界で振動が一未満になるためである．
+ここで $G_{xy}=Q_x g_{xy}$ とおくと，$G_{xy}=-G_{yx}$ であって
+\[
+                  c_{xyz}=G_{xy}+G_{yz}+G_{zx}\in\Z^m
+\]
+も同じ領域で定数である．四面体に対しては，
+その一つの中心で全ての面の式を評価し，辺の項の相殺から
+$\delta c=0$ となる．この $\delta$ は余境界作用素である．
+
+命題\ref{prop:coning-on-the-level}の二度目を $r_*,r_0$ で用いて，
+$\mathcal K_i(r_*)$ の整数ベクトル値の一次余鎖 $n$ を
+$\delta n=c$ としてとる．
+$D_x=B_{2R_i(x)}(x)$ とすれば，$D_x\cap D_y\ne\varnothing$ ならば
+$R_i(x)/R_i(y)=1+o(1)$ であり，$x,y$ は辺の条件を満たす．
+よって $D_x$ による $\mathcal O_i$ の被覆上，
+$H_{xy}=G_{xy}-n_{xy}$ は実数ベクトル値の滑らかな一次余閉鎖である．
+この被覆に従う局所有限な滑らかな一の分割 $(\chi_y)$ をとり，
+\[
+       h_x=\sum_y\chi_y H_{xy},\qquad
+                        \Theta=Q_x\Theta_x-h_x\bmod\Z^m
+                                    \quad\text{on }D_x
+\]
+とする．重なりで $h_x-h_z=H_{xz}$ なので，$\Theta$ は一つの
+滑らかなトーラス値写像となる．
+補題\ref{lem:choosing-local-torus-characters}の閉路で
+$d\Theta$ の積分をとると，実数値関数の微分は消えるので
+$Q_x$ が得られる．
+\end{proof}
+
+従って，この二つの条件のいずれかの下では，
+一次類の存在だけを求めるなら，一つの等位面で
+正の半径の範囲を扱える．ただしその周囲の開集合の横幅は
+$R_i$ の定数倍であり，零に近づく．

@@ -1,0 +1,49 @@
+% !TeX root = ../split-peaks.tex
+\section{平坦なトーラスの短い指標}
+\label{sec:short-covectors-in-a-flat-torus}
+
+以後，$\delta=\eta^2/10^5$ とする．
+$R_i(x_i)$ の単位で得る $\R^4\times T$ について
+$\eta/4\le\operatorname{diam}T\le64\eta$ である．
+$T$ の指標とは，その平坦な被覆上で実線形となる
+$\R/\Z$ 値準同型である．
+長さは対応する余ベクトルの長さとする．
+
+\begin{lemma}\label{lem:short-covectors-in-a-flat-torus}
+次が成り立つ．
+\begin{enumerate}
+\item $T$ が円周，または面積 $2\delta$ 以下の二次元トーラスのとき，
+長さ $20/\eta$ 以下の原始指標はちょうど一組の $\pm\lambda$ で，
+$|\lambda|\le5/\eta$ である．長さ $1/4$ 未満の閉路で
+$\lambda$ が一をとるものがある．
+\item $T$ が面積 $\delta$ 以上の二次元トーラスなら，
+指標格子に長さ $C(\eta,\delta)$ 以下の基底があり，
+これと双対な二本の閉路の長さは $1/4$ 未満である．
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+円周ならば周長は $\eta/2$ 以上 $128\eta$ 以下である．
+二次元のときは第\ref{sec:the-two-lengths-from-distances-and-mass}節の
+$a,b$ を用いると
+\[
+            b\le2a/\sqrt3,\qquad
+             \eta/5\le a\le128\eta,\qquad
+                       \HH^2(T)=ab .
+\]
+実際，直径は $a/2$ 以上 $2a/\sqrt3$ 以下である．
+面積が $2\delta$ 以下のときは $b\le10\delta/\eta$ なので，
+長さ $20/\eta$ 以下の指標は最短格子ベクトルに零をとる．
+その原始指標は符号を除き第二の基底ベクトルに双対な
+長さ $1/a$ のものだけである．
+面積が $\delta$ 以上のときは，$a,b$ は正の下界をもち，
+二本の格子ベクトルの双対基底を用いればよい．
+どちらの場合も格子ベクトルの長さは $2a/\sqrt3$ 以下であり，
+$\eta<1/2000$ で十分である．
+\end{proof}
+
+$\R^4\times T$ の原点を保つ等長写像は二因子を保つ．
+実際，直線の方向の全体が $\R^4$ 方向であり，
+一方の切片から他方への直交射影で同じ座標を対応させられる．
+基点の変更を許すなら，さらに両因子の平行移動が加わる．
+従ってこの補題の第一の指標の符号を除いた一意性は，
+積の同定によらず，定数の差を除いて成り立つ．

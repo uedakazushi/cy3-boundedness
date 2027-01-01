@@ -3206,4 +3206,24 @@ def check_three_ball_combination():
 
 check_three_ball_combination()
 
+# Subdivision constants and the lattice in the common range, Sections 93–100.
+def check_local_character_matrices():
+    from sympy import Matrix, Rational, symbols
+    assert max(1-Rational(1,j) for j in range(1,5)) < Rational(9,10)
+    assert Rational(9,10)+Rational(5,100) <= Rational(19,20)
+    factor = 1 + 4/(1-Rational(19,20))
+    assert factor == 81 and factor/10**4 < Rational(1,20)
+    assert factor/10**7 < Rational(1,10**4)
+    assert Rational(20*10,10**5) < 1
+    k,n = symbols("k n", integer=True)
+    w = Matrix([[1,0]])
+    for e in (1,-1):
+        P = Matrix([[e,0],[k,e]])
+        assert P.det() == 1 and w*P == e*w
+        assert P**2 == Matrix([[1,0],[2*e*k,1]])
+        assert P*Matrix([[1,0],[n,1]]) == Matrix([[e,0],[k+e*n,e]])
+
+
+check_local_character_matrices()
+
 print("Auxiliary equalities and finite checks passed.")

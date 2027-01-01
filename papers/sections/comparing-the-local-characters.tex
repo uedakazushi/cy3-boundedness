@@ -1,0 +1,46 @@
+% !TeX root = ../split-peaks.tex
+\section{隣り合う中心の一次類の比較}
+\label{sec:comparing-the-local-characters}
+
+$\Theta_x,\Theta_y$ に同じ方の選択を使い，
+$x,y$ が第\ref{sec:centers-for-barycentric-subdivision}節の
+辺の条件を満たすとする．
+$M$ は固定しているので，$R_i(x)/R_i(y)=1+o(1)$ である．
+
+\begin{proposition}\label{prop:comparing-the-local-characters}
+全てのこのような辺について
+$P_{xy}\in\mathrm{GL}(m,\Z)$，
+$c_{xy}\in(\R/\Z)^m$ を，行列の成分が一様有界で
+\begin{equation}\label{eq:comparing-the-local-characters}
+  \sup_{B_{10M R_i(x)}(x)}
+               d\big(\Theta_x,P_{xy}\Theta_y+c_{xy}\big)=o(1)
+\end{equation}
+となるようにとれる．十分先で $P_{xx}=I$，
+$P_{yx}=P_{xy}^{-1}$，また三角形について
+\begin{equation}\label{eq:three-local-characters}
+                        P_{xy}P_{yz}=P_{xz}
+\end{equation}
+である．
+\end{proposition}
+\begin{proof}
+任意の辺の列で距離の単位を $R_i(x)$ にして
+二つの写像の極限を同じ空間上でとる．
+中心は有界な範囲にあり，いずれの座標も拡がる球で使える．
+補題\ref{lem:choosing-local-torus-characters}により，
+第一の場合は同じ指標に符号と定数を加えたものである．
+第二の場合は同じトーラスの指標基底であり，
+定数を除いて整数可逆行列で移り合う．
+各成分は一方の指標の微分を他方の双対閉路で積分して計算できる．
+微分と閉路の長さが一様有界なので成分の上界も得られる．
+従って固定した有限個の行列の中から選び，
+定数とともに上記の誤差を最小にすると，一様に零に近づく．
+
+この行列は，$\Theta_y$ に双対な $m$ 本の閉路で
+$d\Theta_x$ を積分したものに等しい．
+距離が十分小さい二つの円周値写像の差は
+実数値に持ち上がるからである．よって一意である．
+逆行列と三角形の式では，合成した近似の誤差も
+行列の有界性で零に近づく．有限個の中心に共通な領域として
+$B_{2R_i(z)}(z)$ をとれば，そこに最後の中心の閉路が全て入る．
+これで等式を得る．
+\end{proof}

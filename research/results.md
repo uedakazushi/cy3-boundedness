@@ -27,6 +27,10 @@ $d=H^3$、$c=Hc_2(X)$、$D$ は $H/d^{1/3}$ の Ricci 平坦計量の直径と�
 
 ## 二次元極限の密度とテンソルの近似
 
+**等位面上での一次類の移動。** [曲率の拡大極限稿定理91.1](../papers/sections/transport-on-a-harmonic-level.tex) は二つの調和関数の例外でない一つの等位面で $q_i=U_i/R_i^2$ を調べる。ある固定した球内の等位面で $q_i\le2\delta$ なら一つ、$q_i\ge\delta$ なら二つの整一次類を、内側の等位面の近傍にとれる。どの中心でもこれらが長さ $R_i$ 以下の閉路を同時に検出する。近傍の幅は局所の $R_i$ の定数倍である。
+
+[命題94.1](../papers/sections/coning-on-the-level.tex) の重心細分で基底変更と角座標の整数のずれを解消する。[命題100.1](../papers/sections/comparison-in-the-overlap-region.tex) は二つの条件が重なる領域での基底変更を制約する。両条件が混在する一般の場合の移動、および一次類の微分の評価は未解決である。
+
 **変化の半径と短い閉路。** [曲率の拡大極限稿定理82.1](../papers/sections/flatness-between-the-two-radii.tex) は定理44.1の半径と外側の半径の間のどの尺度でも四次元 Euclid 空間とその測度への収束を与える。[定理86.1](../papers/sections/a-lipschitz-torus-radius.tex) は四次元球からのずれを半径で積分し、上からの近似で Lipschitz 定数が零に近づく正の半径 $R_i$ を作る。指定した二つの調和座標の例外的な値を除いた中心で用いる。
 
 [命題87.1](../papers/sections/stationary-ball-volumes.tex) の三つの球の体積から得る $U_i$ は、近い中心で比が一に近づく。[定理89.1](../papers/sections/transverse-area-at-the-change-of-scale.tex) は共通の二次類の Kähler 面積と $U_i$ との比を、失われる二平面の Kähler 角によって表す。[定理90.1](../papers/sections/persistence-of-the-top-character.tex) は $R_i$ の定数倍以下の長さの閉路と、$R_i$ との比が発散する半径の球上でその閉路に一をとる整一次類を与える。$U_i/R_i^2$ に正の下界があれば二組を得る。

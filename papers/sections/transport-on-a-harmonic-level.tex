@@ -1,0 +1,50 @@
+% !TeX root = ../split-peaks.tex
+\section{一つの等位面に沿う整係数の一次類の移動}
+\label{sec:transport-on-a-harmonic-level}
+
+第\ref{sec:flatness-between-the-two-radii}節の単位と $G_i$ を用いる．
+$R_i$ を定理\ref{thm:a-lipschitz-torus-radius}，
+$U_i$ を \eqref{eq:stationary-ball-volumes}の関数とし，
+\[
+             q_i(x)=U_i(x)/R_i(x)^2 \qquad (x\in G_i)
+\]
+とおく．$q_i$ の極限はトーラスが二次元ならその面積，
+円周なら零である．$\eta$ は初めから $1/2000$ 未満にとる．
+中心と等位面を
+\[
+ p_i\in G_i\cap B_{1/8}(o_i),\qquad
+   F_i=\{x\in B_{1/2}(o_i):u_i(x)=u_i(p_i)\}
+\]
+とする．従って $F_i\subset G_i$ である．
+
+\begin{theorem}\label{thm:transport-on-a-harmonic-level}
+ある定数 $\delta>0$ と $0<r_*<r^*<1/8$ があり，
+次のいずれかの条件を仮定する．
+\begin{enumerate}
+\item $F_i\cap B_{r^*}(p_i)$ で $q_i\le2\delta$．このとき $m=1$ とする．
+\item $F_i\cap B_{r^*}(p_i)$ で $q_i\ge\delta$．このとき $m=2$ とする．
+\end{enumerate}
+十分先で，開集合
+\[
+             \mathcal O_i=\bigcup_{x\in F_i\cap B_{r_*}(p_i)}
+                                      B_{2R_i(x)}(x)
+\]
+に $m$ 個の滑らかな円周値関数がある．
+任意の $x\in F_i\cap B_{r_*}(p_i)$ で，
+$x$ を通り $B_{R_i(x)}(x)$ に入る長さ $R_i(x)$ 以下の
+$m$ 本の閉路におけるその微分の積分の行列は
+$\mathrm{GL}(m,\Z)$ に属するようにできる．
+特に全てのこのような中心で
+\[
+         H_1(B_{R_i(x)}(x);\Z)\longrightarrow H_1(\mathcal O_i;\Z)
+                              \longrightarrow\Z^m
+\]
+の合成が全射となる．
+\end{theorem}
+
+ここで第一の条件は小さい面積の二次元トーラスも含む．
+大きい球での仮定はいずれも一つの等位面に限られる．
+後で二条件の境目での一次類の関係も与える．
+この定理は微分の大きさを主張していない．
+特に，局所的に勾配が小さい角座標を選べても，
+それらをつなぐ実関数の大きさが問題として残る．

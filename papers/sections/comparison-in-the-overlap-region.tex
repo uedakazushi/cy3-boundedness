@@ -1,0 +1,65 @@
+% !TeX root = ../split-peaks.tex
+\section{二つの範囲の重なりと閉路での基底の変化}
+\label{sec:comparison-in-the-overlap-region}
+
+ここでは二つの選択の行列を $P^{(1)},P^{(2)}$ とし，
+局所写像にも上添字を付ける．
+
+\begin{proposition}\label{prop:comparison-in-the-overlap-region}
+$G_i$ で $q_i\ge\delta$ を満たす頂点における基底の符号を
+選び，すべての該当する辺で $P^{(2)}_{xy}\in\mathrm{SL}(2,\Z)$ とできる．
+$\delta\le q_i(x)\le2\delta$ では一様有界な原始整数行ベクトル
+$w_x$ があり，両方の選択を行った頂点間の辺で
+\begin{equation}\label{eq:comparison-in-the-overlap-region}
+                    w_x P^{(2)}_{xy}=P^{(1)}_{xy} w_y .
+\end{equation}
+特にこの範囲の辺の閉路で，第二の行列の順序積は，
+整数基底を選び直すと
+\[
+        \begin{pmatrix}\epsilon&0\\ k&\epsilon\end{pmatrix},
+           \qquad k\in\Z,\quad \epsilon\in\{1,-1\}
+\]
+となる．$\epsilon$ は第一の符号の積である．
+\end{proposition}
+\begin{proof}
+$q_i\ge\delta$ となる中心でのトーラスの極限は二次元であり，
+その尺度で滑らかな収束がある．
+十分先で各中心の $B_{R_i(x)}(x)$ に，向きのついた二次元トーラス
+$T_x$ があり，
+\[
+                   [T_x]=\alpha_i,\qquad
+          \left|\int_{T_x}d\Theta_x^{(2),1}\wedge d\Theta_x^{(2),2}\right|=1 .
+\]
+実際，部分列で積極限の原点上のトーラスを滑らかな同定で移せばよい．
+直径が一より小さく，
+定理\ref{thm:transition-flat-torus}の証明と同じく
+大きい固定倍での四座標によって類が決まる．
+第二の等式はトーラス上の指標基底への一様収束から
+写像度として得られる．
+このトーラス上の積分が正となるように基底の向きを選ぶ．
+
+隣り合うこのような二点で $T_x,T_y$ は，
+両者を含み $B_{10M R_i(x)}(x)$ に入る開集合で同じ類である．
+これも反例の部分列で $x$ の単位で滑らかな収束を使えばよい．
+実際，$\R^4$ の半径 $4M$ の開球とトーラスの積を滑らかな同定で
+移した集合が使える．その二次ホモロジーは $\Z$ であり，
+$X_i$ への写像は $\alpha_i$ が無限位数だから単射である．
+ここで $\alpha_i$ と Kähler 類の対が非零であることを使った．
+よって二つの積分を比較し，\eqref{eq:comparing-the-local-characters}で
+$\det P^{(2)}_{xy}=1$ となる．
+
+重なりでの $w_x$ は
+$\Theta_x^{(1)}$ と $w_x\Theta_x^{(2)}$ が定数を除き
+一様に $o(1)$ 以内となるように選ぶ．
+二次元トーラスの一つの原始指標を指標基底で書けばよいから，
+命題\ref{prop:comparing-the-local-characters}の証明と同じく
+有界性と一意性が従う．
+同じ閉路で両側の積分をとれば
+\eqref{eq:comparison-in-the-overlap-region}となる．
+閉路で積をとって，始点の $w_x$ を第一行とする
+整数可逆行列により共役すれば，最後の主張が得られる．
+\end{proof}
+
+この計算は $k=0$ を与えない．
+従って円周の指標が閉路に沿って保たれても，
+もう一つの指標まで同じように保たれるとは限らない．

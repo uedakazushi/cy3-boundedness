@@ -1,0 +1,49 @@
+% !TeX root = ../split-peaks.tex
+\section{各中心での角座標の選択}
+\label{sec:choosing-local-torus-characters}
+
+ここでは $F_i$ 全体に一方の条件を課す必要はない．
+$G_i$ の点で，$q_i\le 2\delta$ であれば第一の選択を，
+$q_i\ge\delta$ であれば第二の選択を行う．
+両方の条件のときは二通りを用意する．
+$m=1,2$ をそれぞれの成分数とし，値を列ベクトルで書く．
+
+\begin{lemma}\label{lem:choosing-local-torus-characters}
+$N_i\to\infty$ を十分ゆっくりとり，
+各該当する $x$ で $B_{N_i R_i(x)}(x)$ 上の滑らかな写像
+\[
+       \Theta_x\colon B_{N_i R_i(x)}(x)\to(\R/\Z)^m,\qquad
+                                      R_i(x)|d\Theta_x|\le C
+\]
+を選んで，次の条件を満たすようにできる．
+\begin{enumerate}
+\item $B_{R_i(x)}(x)$ 内で $x$ を通る長さ $R_i(x)$ 以下の $m$ 本の
+閉路における積分の行列が単位行列である．
+\item $x_i$ をどのように選んでも，$R_i(x_i)$ の単位で，
+部分列で極限をとると，
+$\Theta_{x_i}$ は定数を除いて前節の指標または指標基底の
+引き戻しに局所一様に収束する．第一の場合，極限の長さは
+$5/\eta$ 以下である．
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+定理\ref{thm:persistence-of-the-top-character}の持ち上げを，
+補題\ref{lem:short-covectors-in-a-flat-torus}で選んだ指標に対して行う．
+一様性のために，最初に $N$ を固定し，距離と写像の両方で
+誤差 $1/N$ 以内となるモデルをとる．
+そのような近似ができない中心の列があれば，
+定理\ref{thm:a-lipschitz-torus-radius}で極限をとる．
+\eqref{eq:effective-area-and-rank}により，
+そのトーラスは該当する方の補題の条件を満たす．
+したがって近似と，指定された長さの閉路が得られて矛盾する．
+
+$N=N_i$ をゆっくり増やす．第二の場合，モデルでの格子基底は
+長さの上界と面積の下界をもつため，部分列で極限の基底に収束する．
+第一の場合の二次元のモデルでも $a$ には正の下界がある．
+$b$ が零に近づくときは，その方向を潰す射影が誤差 $b$ 以下で，
+長さ $a$ の円周への収束を与える．選んだ指標はその射影からの
+引き戻しなので，極限円周の原始指標となる．
+このように近似に使ったモデル自体の極限をとることができる．
+同じ列の別の距離近似を用いても，二つの極限は等長写像で
+移り合うから，前節の最後の議論でよい．
+\end{proof}

@@ -1,0 +1,45 @@
+% !TeX root = ../split-peaks.tex
+\section{二つの方程式を課した後の平面}
+\label{sec:the-plane-left-by-two-equations}
+
+$F_i$ の距離には周囲の距離を用いる．
+等位面上で道の長さを測る必要はない．
+
+\begin{lemma}\label{lem:the-plane-left-by-two-equations}
+$x_i\in F_i\cap B_{1/3}(o_i)$，
+$0<h_i\le1/100$，$h_i/R_i(x_i)\to\infty$ とする．
+距離を $h_i$ で割ると，$x_i$ を中心とする
+$F_i$ の半径四の閉球は，平面の半径四の閉球に収束する．
+さらに周囲の四次元球への近似において，極限の平面は線形部分空間となる．
+\end{lemma}
+\begin{proof}
+部分列で $h_i\to h$ とする．
+$h=0$ ならば，定理\ref{thm:flatness-between-the-two-radii}を用いる．
+定理\ref{thm:two-directions-at-first-transition}の証明と同様に，
+$T_i$ を可逆な下三角行列として
+\[
+               v_i=h_i^{-1}T_i(u_i-u_i(x_i))
+\]
+が拡大した計量で四次元 Euclid 空間上の正規直交二座標に
+局所一様に収束するようにできる．
+$h>0$ ならば外側の四次元球への収束と
+定理\ref{thm:two-levels-and-four-mass}の証明での
+$u_i$ の収束を用い，$T_i=I$ としてよい．
+ここで必要なのは拡大した半径十の閉球の近くまでである．
+いずれの場合にも，等位面の極限はその二座標の零点の平面に含まれる．
+
+逆の包含には四次類を用いる．
+残りの二つの正規直交座標を距離近似から連続関数に移し，
+$v_i$ の後に加え，中心で零として $P_i$ とする．
+$P_i$ は拡大した半径十の閉球上で距離の誤差が零に近づき，
+半径五の球への像の稠密性の誤差も零に近づく．
+$\alpha(x_i,h_i)$ は $\alpha_i$ と符号を除いて一致し，
+\eqref{eq:concentration-and-outer-class}から零でない．
+従って $P_i$ の像は半径五の球を含む．実際，
+引き戻す向きの類の中心をこの球内で動かしても，
+境界が球の外に写るため零延長した類は変わらない．
+値をとらなければ引き戻しの類は零となる．
+特に $(0,0,w^1,w^2)$，$|w|<4$ の逆像は
+十分先で $F_i$ 上の半径四の球に入る．
+境界へは内側から近づけ，有限網を使えば閉球の主張を得る．
+\end{proof}
