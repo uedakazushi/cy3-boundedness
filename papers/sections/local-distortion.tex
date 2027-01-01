@@ -1,0 +1,64 @@
+% !TeX root = ../frame-development.tex
+\section{発散が小さい流れの距離比較}\label{sec:local-distortion}
+
+閉路を覆うのに一つの調和座標で足りないときは，
+貼り合わせた $A_i$ 自身で流れを作る．
+その発散は恒等的には零でない．
+\cite[補題3.7]{KW} および \cite[第24節]{Short} と比較するため，
+必要な局所評価を証明する．
+$\mathcal M_s$ は半径 $s$ までの中心付き極大作用素とする．
+
+\begin{lemma}\label{lem:local-distortion}
+Ricci 非負の $n$ 次元多様体の領域で，滑らかな時間依存場
+$X_t$ の流れを $\Psi_t$，$c(t)=\Psi_t(x_0)$，$0\le t\le T$ とする．
+時間については区分的に滑らかでよい．
+$c(t)$ の半径 $100s$ の近傍で，通常の非負 Ricci 曲率の
+球体積比較と測地線分の積分不等式が使えるとする．
+流れは必要なら遠方で切断する．
+\[
+     \int_0^T\|\operatorname{div} X_t\|_{L^\infty(B_{100s}(c(t)))}\,dt\le1,\qquad
+     E=\int_0^T\mathcal M_{100s}|\nabla X_t|(c(t))\,dt
+\]
+とし，$E$ は次元により決まる十分小さい定数以下とする．
+$0<r\le s$ とし $B=B_r(x_0)$ とすると，
+\begin{enumerate}
+ \item $B$ の相対体積 $1-C_n E$ 以上の点が各時刻に同時に
+           $B_{3r}(c(t))$ へ移る．
+ \item 二点の変位について
+ \[
+     \av_{x,y\in B}
+        \min\left(r,\ \sup_{0\le t\le T}
+                  |d(\Psi_t x,\Psi_t y)-d(x,y)|\right)\le C_n r E .
+ \]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+各点について移った点が初めて $c(t)$ から距離 $3r$ となる時刻で
+止める．その時刻がなければ終時刻まで使う．
+二点では早い方の停止までの距離差の絶対値の上限を $D_r(x,y)$ とする．
+この停止まで流れの Jacobian は $e^{-1}$ と $e$ の間である．
+ほとんど全ての時刻と二点に対し，第一変分による距離の微分の絶対値は，
+移った二点を結ぶ最短線上の $|\nabla X_t|$ の線積分以下である．
+停止していない点に積分範囲を限り，流れで変数変換すると
+各時刻の積分は，半径 $3r$ の球の二点に対する積分の
+$e^2$ 倍以下である．
+測地線分の積分不等式と体積比較を使い，時間についても積分して
+\begin{equation}\label{eq:stopped-distortion}
+                         \av_{x,y\in B}D_r(x,y)\le C_n r E
+\end{equation}
+を得る．
+
+半径 $r/4$ の球で第一項の性質をもつ点の割合が半分以上とする．
+半径 $r$ で停止境界に達した点 $x$ と，この小さい球の良い点 $y$ に対し，
+停止時の距離は $3r-3r/4$ 以上，初めは $r+r/4$ 以下なので
+$D_r(x,y)\ge r$ である．
+小さい球の体積比は $4^{-n}$ 以上だから，
+\eqref{eq:stopped-distortion} により半径 $r$ での例外の割合は
+$C_n' E$ 以下である．
+各流れごとに十分小さい半径では全ての点が良い．
+実際，$c(0)$ での流れの微分は全時間で $\exp E<2$ 以下であり，
+微分の連続性を使える．従って $C_n'E<1/2$ として小さい方から
+帰納すれば，任意の $r$ で第一項を得る．
+両点が良い場合に \eqref{eq:stopped-distortion} を使い，
+他の場合に上界 $r$ を使えば第二項が従う．
+\end{proof}

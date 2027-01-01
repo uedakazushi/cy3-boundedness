@@ -1,0 +1,82 @@
+% !TeX root = ../frame-development.tex
+\section{第三の方向の決定}\label{sec:third-after-plane}
+
+\begin{theorem}\label{thm:third-after-plane}
+定理\ref{thm:first-factor}の仮定の下で，次のいずれかとする．
+\begin{enumerate}
+ \item 最初のトーラスが二次元である．
+ \item 最初のトーラスが一次元で $H$ は自明である．
+\end{enumerate}
+すると五つの長さについて
+\[
+                    s_i=o(u_i),\qquad t_i=o(s_i)
+\]
+である．命題\ref{prop:lower-blocks}で重複度込みの初めの二方向は
+$L$ 内の実二平面 $A$ を張り，第三の方向は $\R Je$ である．
+特に最初の回転の位数が $3,4,6$ なら $t_i\asymp v_i$ である．
+\end{theorem}
+\begin{proof}
+$L$ 上の複素交代形式 $\Psi=\iota_e\Theta_0|_L$ を使う．
+命題\ref{prop:loop-periods}で $\sqrt{V_i}/N_i\to0$ のとき，
+\eqref{eq:open-periods}の右辺を規格化した周期と呼ぶ．
+命題\ref{prop:first-degree}の \eqref{eq:frame-period-value} の右辺も含め，
+有限個の規格化した周期は同じ実直線に入る．
+実際，異なる二つの規格化係数を $\eta_i,\eta_i'\to0$ とすると，
+\eqref{eq:frame-small-area} により周期の面積は
+$O((\eta_i\eta_i')^{1+1/256})$ である．
+$b_3=2$ では交叉数の整数性を使う．固定した実一次結合にも
+適用できる．双対格子の基底を用いた後，線型性により，
+各空間の全ての値が同じ実直線に入ると結論できる．
+
+\proofstep{一次元から始める場合}
+$u_i=o(r_i)$ とし，$a$ は $E_1$ の単位方向とする．
+$H$ は自明だから，$j=2$ で最初の円周方向を除き，
+二次類の式を使うと $\kappa_0(e,E_2)=0$ である．
+従って $E_2\subset L$ となる．
+同じ $j$ で，一方向も除かない場合と最初の方向を除く場合の
+三次類はそれぞれ
+\[
+              \Psi(a,E_2),\qquad \Psi(E_2,E_2)
+\]
+に対応する．後者は $\dim E_2\ge2$ のときに使えばよい．
+両方で係数は零に近づく．実際，
+\[
+        \frac{V_i}{(r_i u_i)^2}\le C u_i^2/r_i,\qquad
+        \frac{V_i}{u_i^4}\le C r_i .
+\]
+$\operatorname{Re}\Psi,\operatorname{Im}\Psi$ の実三平面への
+制限は一次独立なので，$\dim E_2=1$ である．
+よって $A=E_1\oplus E_2$ とおける．
+
+\proofstep{二つの閉路}
+初めが二次元なら $A=E_1=P$ とする．最初の格子の独立な二つの
+原始ベクトルを指定し，第\ref{sec:loops-off-cones}節の共通の範囲と
+中心を使う．$\Psi|_A$ の値を規格化した周期として読めることは，
+命題\ref{prop:first-degree}で $A$ の単位面積形式を使えば従う．
+実際，$H$ は向きを保つ．いずれの場合にも $s_i=o(u_i)$ である．
+
+$s_i$ が属する組の空間を $E$ とする．
+初めが二次元なら上記の二つの原始方向，
+初めが一次元なら $E_1,E_2$ の各円周方向を $w$ とする．
+各 $w$ に直交する $A$ の単位方向を $w'$ とする．
+命題\ref{prop:loop-periods}で $w$ を除くと
+\[
+                       \Theta_0(e,w',E)
+\]
+の値も同じ実直線に入る．実際，$N_i$ は $u_i s_i$ の
+正の定数倍以上であり，
+\[
+                \frac{V_i}{u_i^2 s_i^2}
+                   \le C \frac{r_i t_i v_i}{u_i s_i}\le C r_i\to0 .
+\]
+$E$ の $L$ への射影に非零の元 $z$ があれば，$z\perp A$ であり，
+$A+\R z$ 上の $\Psi$ の全ての値が同じ実直線に入る．
+ここで $\Theta_0(e,w',Je)=0$ と，二つの $w'$ が
+$A$ を張ることを使った．実三平面での一次独立性に反するので
+$E=\R Je$，$t_i=o(s_i)$ である．
+
+位数が $3,4,6$ の場合には，命題\ref{prop:rotation-later} から
+$L\cap A^\perp$ の中の後の組の方向も生成元で保たれる．
+その元の $L$ での固有値は非実なので，実直線は保てない．
+従って残りの二方向は同じ組に属する．
+\end{proof}

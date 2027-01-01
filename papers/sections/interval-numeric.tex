@@ -1,0 +1,103 @@
+% !TeX root = ../frame-development.tex
+\section{反射があるときも含む数値条件}\label{sec:interval-numeric}
+
+\begin{lemma}\label{lem:open-four}
+命題\ref{prop:lower-blocks}で $q_{j-1}=4$ とし，
+$\kappa_0^2|_{U_{j-1}}\ne0$ とする．ある $c>0$ により
+\begin{equation}\label{eq:open-four}
+                d_i\ge c D_i^{12} (P_{i,j-1}')^3
+\end{equation}
+が成り立つ．
+\end{lemma}
+\begin{proof}
+$S_i=D_{i,j}'$ の単位で，実四つの座標にコンパクト台の
+積分一の最高次形式を引き戻す．命題\ref{prop:loop-periods}の
+$d=0$ の場合と同じ球内で積分でき，整四次類の代表 $\alpha_i$ を得る．
+原始類 $H_i$ の微分形式による代表は $D_i^2d_i^{1/3}\kappa_i$ である．
+$*\kappa_i=\kappa_i^2/2$ より，整数
+\[
+    \int_{X_i}\alpha_i\wedge H_i
+            =\frac{d_i^{1/3}}{6D_i^4}
+                   \int\langle\alpha_i,\kappa_i^2/2\rangle_{h_i}\,d\mu_i
+\]
+を得る．右辺の積分の絶対値は
+$\mu_i(B_{h_i}(\rho_i(y_i),S_i))/S_i^4\asymp1/P_{i,j-1}'$
+と比較できる．実際，球を拡大した極限で
+$\kappa_0^2$ が四方向に非零で，最高次形式を非負にとればよい．
+よって整数の絶対値は一以上であり，\eqref{eq:open-four} を得る．
+\end{proof}
+
+\begin{theorem}\label{thm:interval-numeric}
+定理\ref{thm:first-factor}の仮定を課す．
+特に $r_i^3\int|\Rm(h_i)|^{3/2}\,d\mu_i\to0$ とする．
+このとき，$\lambda_i$ を整三次類の第一極小値として
+\begin{equation}\label{eq:interval-frame-result}
+           \min\left\{D_i^{3/5}\lambda_i,\,
+                       \frac{D_i^{6/5}}{d_i}\right\}\longrightarrow0 .
+\end{equation}
+より詳しく，任意の部分列のさらに部分列で，次の少なくとも
+一つが成り立つ．
+\begin{align}
+                 \lambda_i&\le C\frac{\sqrt{V_i}}{r_i s_i},
+                                             \label{eq:interval-frame-short}\\
+                       d_i&\ge c D_i^{12}(r_i u_i s_i)^3 .
+                                             \label{eq:interval-frame-degree}
+\end{align}
+定理\ref{thm:third-after-plane}のいずれかの場合なら
+\eqref{eq:interval-frame-short} の $r_i s_i$ は $r_i u_i$ に替えられる．
+\end{theorem}
+\begin{proof}
+\proofstep{初めの二方向が分かる場合}
+定理\ref{thm:third-after-plane}を使えるとき，
+$\Psi|_A\ne0$ なら，その証明で初めの二方向から得た周期が非零なので，
+$\lambda_i\le C\sqrt{V_i}/(r_i u_i)$ である．
+$\kappa_0|_A\ne0$ なら，第三の方向が $Je$ で，
+$\langle e,Je\rangle\oplus A$ に $\kappa_0^2$ が非零だから，
+補題\ref{lem:open-four}で \eqref{eq:interval-frame-degree} を得る．
+$A$ の正規直交基底を $z,w$ とすると
+$|\Psi(z,w)|^2+\kappa_0(z,w)^2=1$ なので，少なくとも一つを使える．
+
+\proofstep{最初の円周が反射する場合}
+$u_i=o(r_i)$ で $E_1=\R z$ とし，$|z|=1$ とする．
+$E_2$ の単位を $u_i$ とすると，命題\ref{prop:loop-periods}で
+閉路を使わずに $\Theta_0(e,z,E_2)$ の値に対応する三次類が得られる．
+どれかが非零なら同じく
+$\lambda_i\le C\sqrt{V_i}/(r_i u_i)$ である．
+全て零なら，複素交代形式の核と直交性から
+\begin{equation}\label{eq:second-kernel}
+                            E_2\subset\langle Je,Jz\rangle .
+\end{equation}
+等号なら $q_2=4$，$U_2$ は複素二平面で，
+補題\ref{lem:open-four}を適用できる．
+
+残る場合は $E_2$ が実直線，$s_i=o(u_i)$ である．
+このときには $u_i$ の円周の方向を除く．
+これは $r_i$ に比べて小さい正則部分の一つの球の内部ででき，
+反射点を通る必要がない．命題\ref{prop:loop-periods}で $j=3$，
+$a=2$，$b=1$ とすれば，$N_i=r_i s_i$ であり
+$\Theta_0(e,z,E_3)$ の値を得る．
+非零なら \eqref{eq:interval-frame-short} が従う．
+全て零なら
+$E_2\oplus E_3=\langle Je,Jz\rangle$ となり，
+$q_3=4$ で補題\ref{lem:open-four}を使える．
+
+\proofstep{長さを消す}
+\eqref{eq:first-five} と $s_i=o(r_i)$ により
+\[
+      \frac{(r_i s_i)^5}{V_i^2}\ \ge\
+                 c\frac{r_i^3}{u_i^2s_i}\ \longrightarrow\infty,\qquad
+      \frac{(r_i u_i s_i)^5}{V_i^3}\ \ge\
+                 c\frac{r_i^2 u_i^2}{s_i^4}\ \longrightarrow\infty .
+\]
+従って \eqref{eq:interval-frame-short} なら
+$\lambda_i=o(V_i^{1/10})$，\eqref{eq:interval-frame-degree} なら
+$d_i/D_i^{6/5}\to\infty$ である．任意の部分列で議論できるので
+\eqref{eq:interval-frame-result} が従う．
+\end{proof}
+
+式 \eqref{eq:interval-frame-result} は \cite[定理81.1]{Short} の
+数値条件と同じである．本定理では一形式の固有値の上界を
+最初の長さでの曲率の条件に替えた．特に
+\cite[定理128.1]{Signed} でその固有値が発散する場合にも適用できる．
+次数についての第二の選択肢は下界である．これだけでは次数の
+発散を排除できない．

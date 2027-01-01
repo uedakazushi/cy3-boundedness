@@ -2207,4 +2207,26 @@ def first_compact_factor81():
     assert R(-6,5)+1<0
 first_compact_factor81()
 
+def interval_transfer82():
+    # At a height cut, omitting one earlier period saves that one length.
+    r,u,s,t,v,D=symbols("r82 u82 s82 t82 v82 D82", positive=True)
+    V=r*u*s*t*v
+    assert simplify((r*s)**5/V**2-r**3/(u**2*s)*(s**2/(t*v))**2)==0
+    assert simplify((r*u*s)**5/V**3-r**2*u**2/s**4*(s**2/(t*v))**3)==0
+    assert simplify(V/(r*u)**2-u**2/r*(s*t*v/u**3))==0
+    assert simplify(V/(u*s)**2-r*t*v/(u*s))==0
+    assert simplify(V/(r*s)**2-u*t*v/(r*s))==0
+    assert simplify((D**-6)**R(1,10)-D**-R(3,5))==0
+    assert simplify(D**12*(D**-6)**R(9,5)-D**R(6,5))==0
+    # The nested stopping radii and the small closing arc in dimension six.
+    assert 3-R(3,4)-(1+R(1,4))==1
+    assert 1-6*R(1,12)==R(1,2)
+    # Unscaled block product and the harmonic projection.
+    for q,b,d in ((2,1,0),(2,2,1),(3,0,0),(3,1,1),(4,0,1)):
+        assert q-d+b==3
+        for L in ([1] if not d else [r,u]):
+            P=r**(q-1)
+            assert simplify((s**q/P)*(L/s)**d/s**3-L/(P*s**b))==0
+interval_transfer82()
+
 print("Auxiliary equalities and finite checks passed.")

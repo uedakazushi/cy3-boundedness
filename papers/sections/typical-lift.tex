@@ -1,0 +1,99 @@
+% !TeX root = ../frame-development.tex
+\section{被覆上の小球と五つの長さ}\label{sec:typical-lift}
+
+以下，定理\ref{thm:first-factor}の仮定を用いる．
+補題\ref{lem:first-scale}の中心の選び方に次の条件を加えておく．
+$\ell_{i,a}$ を \eqref{eq:first-five} の六つの長さ
+（直径一を含む）とする．
+任意の小さい固定球を最初の拡大極限の正則部分にとったとき，
+その中で \cite[式(9.1)]{XLi} の比較を使えるようにしたい．
+球の $\mu_i$ 質量は零に近づくので，例外の全質量に対する
+一つの固定した上界だけでは十分でない．
+
+\begin{lemma}\label{lem:typical-lift}
+補題\ref{lem:first-scale}で中心を選ぶ前に，$\delta_j\downarrow0$，
+$C_j<\infty$ と集合 $G_{i,j}$ をとり，選んだ中心 $o_i$ について
+\begin{align}
+    C_j^{-1}\prod_{a=1}^6\min(t,\ell_{i,a})
+       &\le\operatorname{Vol}_{h_i}(B_{h_i}(z,t))
+           \le C_j\prod_{a=1}^6\min(t,\ell_{i,a})
+         &&(z\in G_{i,j},\ t>0),\label{eq:typical-lengths}\\
+     \mu_i(B_{h_i}(o_i,t)\setminus G_{i,j})
+       &\le\delta_j\mu_i(B_{h_i}(o_i,t))
+         &&(j\ge1,\ t>0)\label{eq:typical-exception}
+\end{align}
+とできる．
+\end{lemma}
+\begin{proof}
+$\sum_j\delta_j$ を十分小さくとり，\cite[定理9.1]{XLi} で
+例外の測度を $\delta_j^2$ 以下にして $G_{i,j}$ をとる．
+長さは $j$ によらない．
+その補集合の指示関数の極大関数が $\delta_j$ より大きい点を
+全ての $j$ で除いても，除く測度は $C\sum_j\delta_j$ 以下である．
+従って \cite[定理9.2]{XLi} の適用前に選ぶ集合の測度を
+一様に正に保てる．
+\end{proof}
+
+\subsection{局所の単位と測度}
+第\ref{sec:flat-open-cover}節の $C$ は必要とする経路や
+トーラスを少し広げてとる．
+以下の計算で長さの単位は $r_i$ とし，
+$\widehat O_i$ 上の二つの測度を
+\[
+             \nu_i=\rho_i^*(\mu_i/r_i),\qquad
+             \sigma_i=\rho_i^*(\gamma_i/r_i)
+\]
+とする．いずれも質量が有界である．
+十分内側では，固定した小さい $\delta>0$ に対し，半径
+$100\delta$ 以下の各球が $X_i$ 内での球に等長に射影される．
+実際，$\widehat F_i$ の値を固定したコンパクト部分の近くに限れば，
+球の少し外まで $F_i$ は被覆を自明にする座標近傍に入る．
+その範囲の距離と体積比較，Poincaré 不等式，測地線分の積分不等式は
+$X_i$ 上で使える．
+$\delta$ は必要に応じて固定した小さい数に取り直す．
+
+$A_i$ を命題\ref{prop:oriented-frame}の枠とする．
+各小さい座標球上で，$\widehat F_i$ の代わりに貼り合わせ前の
+調和座標を用いた枠を $A_i^\alpha$ とする．
+各列は発散零であり，
+\begin{equation}\label{eq:harmonic-alignment}
+                  \sup|A_i^\alpha-A_i|\longrightarrow0
+\end{equation}
+が内側で成り立つ．これは命題\ref{prop:flat-open}の重なりにおける
+一階微分の一様比較による．
+固定個数の球で必要な領域を覆い，
+\[
+      B_i=|\nabla A_i|+|\nabla d\widehat F_i|
+               +\sum_\alpha\eta_{i,\alpha}
+                  \big(|\nabla A_i^\alpha|+|\nabla dG_{i,\alpha}|\big)
+\]
+とおく．ここで $\eta_{i,\alpha}$ は，必要な小球上で一，
+調和座標の少し大きい球に台をもつ滑らかな切断である．
+$G_{i,\alpha}$ は持ち上げて使う．
+$H$ の各被覆変換による $B_i$ の引き戻しも和に加えてよい．
+\begin{equation}\label{eq:open-energy}
+                \epsilon_i^p=\int B_i^p\,d\nu_i\longrightarrow0,
+                     \qquad p=3\ \text{または}\ 4 .
+\end{equation}
+$\epsilon_i=0$ なら正の微小量を加えて上界として用いる．
+
+\subsection{一つの共通の中心}
+$z_0\in\widehat Z^\circ$ の近くの任意の小さい固定球を指定する．
+中心 $y_i$ を対応する球の内側に選び，必要な部分列をとる．
+\eqref{eq:oriented-gram} の被積分関数を $W_i^0$ と書き，
+$\sigma_i$，$B_i^p\nu_i$ と $W_i^0\nu_i$ に極大不等式を使って，
+$0<t\le\delta$ に対し一様に
+\begin{equation}\label{eq:open-center}
+  \begin{split}
+    \sigma_i(B_t(y_i))&\le C\nu_i(B_t(y_i)),\qquad
+    \av_{B_t(y_i)} B_i^p\le C\epsilon_i^p,\\
+    \av_{B_t(y_i)} W_i^0&\longrightarrow0
+  \end{split}
+\end{equation}
+とできる．平均は $\nu_i$ についてとる．
+被覆変換後の各点にも
+同じ条件を課せる．さらに \eqref{eq:typical-lengths} も
+一つの固定した $j$ で $\rho_i(y_i)$ に課せる．実際，
+指定した球の $\nu_i$ 質量は正の下界をもち，
+\eqref{eq:typical-exception} で $j$ を十分大きくしてから各極大不等式の
+定数を選べばよい．

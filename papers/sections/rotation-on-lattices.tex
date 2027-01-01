@@ -1,0 +1,74 @@
+% !TeX root = ../frame-development.tex
+\section{有限回転が保つ後の格子}\label{sec:rotation-on-lattices}
+
+\begin{lemma}\label{lem:join-open}
+$\widehat Z^\circ$ の連結な開集合の内側で，固定した道により
+二つの小さい球を結べるとする．
+必要な範囲を第\ref{sec:flat-open-cover}節であらかじめ含める．
+\eqref{eq:open-center} を満たす中心から出発して，
+他方の球の中の相対体積 $1-o(1)$ 以上の点へ
+\eqref{eq:open-path} の道をとれる．
+到着点も同じ中心の条件を満たす指定した列なら，その点自体まで結べる．
+\end{lemma}
+\begin{proof}
+道を，隣接する球の中心間距離が半径の二倍以下となるような
+十分小さい固定半径の有限個の球で覆う．
+各球の対応する球内で独立に点をとり，隣接点を最短線で結ぶ．
+球は各線分のための体積比較と測地線分の積分不等式を使える範囲にとる．
+固定半径の各球の $\nu_i$ 質量は正の下界をもち，
+$\int K_i^p\,d\nu_i\to0$ なので，$K_i$ の線積分の期待値は零に近づく．
+
+指定した端点で線積分を制御するには，
+その点のまわりで半径を半減する球を使う．
+各半径 $t$ で $\av_{B_t}K_i\le C\epsilon_i$ である．
+実際，小さい半径の極大関数は二倍球上の $L^{p/2}$ 極大不等式で評価し，
+大きい半径は指定点を中心とする球へ移して
+\eqref{eq:open-center} と体積比較を使う．
+端点付近で隣接する球の二点を結ぶ線積分の期待値は
+$C t\epsilon_i$ 以下で，半径について足せる．
+各 $i$ で $K_i$ は局所有界なので，有限段で止めて端点に結べる．
+よって全長有界で $K_i$ の線積分が消える道がある．
+一方の端点を無作為にとる場合は Markov の不等式でほぼ全ての点を使える．
+この道上では $\int|\nabla A_i|$ が小さいので枠の Gram 行列が
+一様に単位行列に近く，速度を有界な係数で表せる．
+\end{proof}
+
+\begin{proposition}\label{prop:rotation-later}
+$g\in H$ とし，選んだ中心の極限が被覆変換 $g$ で
+$\widehat Z^\circ$ の同じ連結成分に移るとする．
+このとき命題\ref{prop:lower-blocks}の各 $j\ge2$ で
+\[
+                   g E_j=E_j,\qquad g\Lambda_j=\Lambda_j .
+\]
+特に $l=2$ なら全ての $g\in H$ に対して成立する．
+\end{proposition}
+\begin{proof}
+固定した有限個の道を含むコンパクト集合で議論する．
+$y_i$ と $g y_i$ で \eqref{eq:open-center} が使えるので，
+補題\ref{lem:join-open}でこの二点を結ぶ．
+補題\ref{lem:open-transport}により，全ての後の長さで，
+二点の固定部分群は枠による $\R^6$ で同じである．
+
+一方，$\widehat F_i$ は被覆変換と可換で，
+$d\widehat F_i\circ dg=g|_U\circ d\widehat F_i$ である．
+ここで左辺の微分は移動後の点でとる．
+$g$ は平行形式を保ち，$e$ を固定し，$P$ を保つ．
+従って $y_i$ の任意の小さい同心球で一様に
+\begin{equation}\label{eq:rotated-frame}
+         \av |A_i(g z)\circ g-dg\, A_i(z)|^2\longrightarrow0 .
+\end{equation}
+実際，$e$ と $w$ の逆像の比較は
+\eqref{eq:open-center} の $d\widehat F_i$ の式でできる．
+詳しくは $u\in U$ に対し $A_i(z)u$ と
+$(d\widehat F_i(z))^t u$ の二乗平均の差は零に近づく．
+これは $A_i$ がほとんど正規直交することと
+$d\widehat F_i\circ A_i$ の比較による．
+$u=e,w$ に使い，$g$ が $SU(3)$ の元であることと
+第\ref{sec:oriented-linear-frame}節の外積による定義で
+残りの四方向も従う．
+よって $g$ 自身による二つの極限の同定では，
+微分の弱収束から固定部分群は $\R^6$ の $g$ で移る．
+二つの同定を比べると $U_j^\perp+\Lambda_j$ が保たれる．
+その連結成分と直交補をとれば主張を得る．
+$l=2$ のとき，平坦トーラスから有限個の点を除いても連結である．
+\end{proof}

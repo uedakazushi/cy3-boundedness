@@ -1,0 +1,122 @@
+% !TeX root = ../frame-development.tex
+\section{小球の固定部分群を保つ移動}\label{sec:transport-on-open}
+
+前節を使って \cite[命題24.1]{Short} の比較を
+$\widehat O_i$ の固定した内側で行う．
+$D_i$ は直径に用いているので，極大関数を
+\[
+                K_i=(\mathcal M_{\delta} B_i^2)^{1/2}
+\]
+と書く．$\delta$ は第\ref{sec:typical-lift}節の十分小さい定数である．
+必要な領域を一回り広くとっておく．
+\eqref{eq:open-energy} と極大不等式から
+$\int K_i^p\,d\nu_i\le C\epsilon_i^p$ である．
+
+\begin{lemma}\label{lem:open-transport}
+$c_i:[0,T_i]\to\widehat O_i$ は固定した内側にある区分的に滑らかな道で，
+\begin{equation}\label{eq:open-path}
+  c_i(0)=y_i,\quad \dot c_i(t)=A_i v_i(t),\quad
+  T_i+\sup_t |v_i(t)|\le C,\qquad
+                   \int_0^{T_i}K_i(c_i(t))\,dt\to0
+\end{equation}
+とする．任意の時刻 $t_i$ と任意の $a_i\downarrow0$ について，
+次が成り立つ．
+\begin{enumerate}
+ \item $\nu_i(B_{a_i}(c_i(t_i)))/\nu_i(B_{a_i}(y_i))\to1$ である．
+ \item $a_i$ を単位にした二つの中心での極限は，中心と
+   $\R^6$ の平行移動の作用を合わせて等長である．
+   両方で命題\ref{prop:lower-blocks}の微分の弱収束が使える．
+ \item $v_i$ がある部分区間で一様に $v$ に近づくとする．
+   $t_i$ と $t_i+a_i\tau$ がその区間にあれば，
+   $c_i(t_i+a_i\tau)$ は $a_i$ の単位で $c_i(t_i)$ を
+   $\tau v$ で平行移動した点に収束する．ここで $\tau$ は有界である．
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\proofstep{枠の上界}
+初めに $y_i$ で静止する時間を加えて $T_i\ge1$ としてよい．
+\eqref{eq:open-center} から $K_i(y_i)\to0$ である．
+道上では $B_i\le K_i$ と \eqref{eq:open-path} により
+Gram 行列と平行形式の枠による値は一様に標準値に近い．
+$t_i$ から $a_i$ 以内の時刻 $t_i'$ で
+$a_i K_i(c_i(t_i'))\to0$ とできる．
+この時刻の点では，固定 $M$ に対し半径 $M a_i$ の球での
+$a_i^2 B_i^2$ の平均は消える．
+また Gram 行列の平均と中心での値の差は，
+Poincaré 不等式で半径を半減して足すと $C M a_i K_i(c_i(t_i'))$
+以下である．同様に平行形式の成分も標準値に近づく．
+二点の距離は $O(a_i)$ なので，体積比較により $c_i(t_i)$ でも
+\begin{equation}\label{eq:path-gradient}
+           \av_{B_{M a_i}(c_i(t_i))}
+                     (a_i^2 B_i^2+|A_i^tA_i-I|)\to0
+\end{equation}
+を得る．\eqref{eq:harmonic-alignment} を使って調和座標の枠に替えれば，
+前と同様に \cite[定理22.1]{Short} を適用できる．
+
+\proofstep{二点の距離}
+$X_t=A_i v_i(t)$ の流れを $\Psi_t$ とする．
+補題\ref{lem:local-distortion} は $s$ を $\delta$ の十分小さい
+固定倍まで使え，時間の向きや部分区間を変えてもよい．
+実際，$E=o(1)$ であり，
+\eqref{eq:oriented-gradient} より流れの Jacobian は道の固定した
+近傍内で一様に $1+o(1)$ である．
+$B=B_{M a_i}(y_i)$ のうち相対体積 $1-o(1)$ の点は，
+常に $B_{3M a_i}(c_i(t))$ 内に移る．
+逆向きにも使うと各時刻の同じ半径の球の体積は定数倍で比較できる．
+さらに
+\[
+    \av_{B_{3M a_i}(c_i(t))}\mathcal M_{\delta/10} B_i
+                                          \le C K_i(c_i(t)).
+\]
+半径 $3M a_i$ 以上では中心を移して体積比較を使い，
+それより小さい半径では二倍球上で $L^2$ 極大不等式を使えばよい．
+従って上の点のうち，相対体積 $1-o(1)$ の集合 $B'$ で一様に
+\[
+       \int_0^{T_i}(\mathcal M_{\delta/10} B_i)(\Psi_t x)\,dt=o(1)
+\]
+となる．$y_i$ も加えてよい．
+
+$B'$ 上の任意の二点 $x,y$ の距離を $d$ とする．
+各点の半径 $\eta d$ の球で補題\ref{lem:local-distortion}の
+第一項を使うと，各球のほぼ全ての点は全時刻で各中心の像の
+$3\eta d$ 以内に移る．両球は $B_{2d}(x)$ の体積の固定した正の割合を
+もち，この大きい球で第二項を使える．よって二つの良い部分から
+一点ずつ選んで全時刻で距離変化を $\eta d$ 以下にできる．
+三角不等式と $\eta\downarrow0$ から $B'$ 上で距離比は一様に
+一に近づく．中心との距離にも使い，Jacobian の評価と体積比較で
+時刻 $t_i$ の球の体積は元の $1-o(1)$ 倍以上である．
+逆向きで反対の不等式も得る．
+
+\proofstep{方向と軌道}
+$B'$ 上で
+\[
+       |d\Psi_t\,A_i(x)-A_i(\Psi_t x)|=o(1)
+\]
+が一様に成り立つ．差の各列の時間の共変微分は，
+差に $\nabla X_t$ を作用させたものと Lie 括弧を符号付きで
+加えたもので，係数と非斉次項が $C B_i$ 以下だからである．
+$B'$ とその像は各球で相対体積が一に近づくので，
+流れは部分列で二つの極限を結ぶ中心を保つ等長全単射を与える．
+これは体積比較による稠密性と $M$ を増やす対角列で従う．
+到着側の一様 Lipschitz な試験関数を $B'$ 上で流れと合成し，
+有界な Lipschitz 定数で延長する．
+$B'$ の密度点では微分が合成の微分と一致する．
+上の列の比較と Jacobian の評価により，枠による微分の弱収束を
+使うとこの等長写像は作用を保つ．
+正確には，試験の重みとして連続関数を使い，
+良い部分とその像で変数を替えると二つの積分の差は $o(1)$ である．
+除いた部分では微分と重みは有界である．
+これは \cite[命題24.1]{Short} の式
+$dI\circ L=L'$ を得る議論である．
+
+第三項では，時間を $t_i$ から $a_i$ を単位に測り直す．
+同じ距離と体積の議論は任意の時刻から使える．
+有理時刻の対角列と速度上界で等長写像の連続な経路を得る．
+滑らかな試験関数の変化を，近似列で流れの方向微分の時間積分とし，
+連続な重みで空間積分して極限に移す．
+逆流で重みを運ぶ際の Jacobian は $1+o(1)$ で，
+各固定時刻で上の弱収束が使え，微分は一様有界なため
+時間積分にも移れる．よって各軌道は極限で $v$ に対応する
+平行ベクトル場の積分曲線である．これは最初ほとんど全ての軌道で
+従い，連続性から中心でも従う．
+\end{proof}
