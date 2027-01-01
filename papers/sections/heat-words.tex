@@ -1,0 +1,91 @@
+% !TeX root = ../mirror-lattice.tex
+\section{熱核の積の対角での積分}\label{sec:heat-words}
+
+以下，時間が $b^2$ と二つの固定した正の定数の間の比をもつとき，
+その時間を長い時間と呼ぶ．それより小さい時間も一つだけ許す．
+係数への微分を除き，長い時間の核の一階微分には $b$，
+二階微分には $b^2$ を掛けて評価する．
+長い時間を固定個数に分割しても同じ記法を使う．
+
+\begin{lemma}\label{lem:heat-cycle}
+固定個数の核 $G^N_{s_j}(x_j,x_{j+1})$ の積を考え，
+$x_k=x_0$ とする．$x_0\in U$ で，この点には $V_b(x_0)$ を掛け，
+全変数で積分する．少なくとも一辺が長い時間の核で，
+高々一辺を除いて全て長いとする．例外の辺は
+$0<s\le C b^2$ とし，両端を $w,z$ とする．
+頂点にはさらに次の因子を許す．
+\begin{enumerate}
+ \item 通常の頂点では $1$ または長い時間の $H_{s_j}$ 一つ．
+ \item 例外の辺の両端ではそれぞれ $f(w),g(z)$．
+ この二つはその頂点における全ての因子の積とする．
+\end{enumerate}
+全て非負の因子として，$N$ を十分大きくとれば積分は
+\begin{equation}\label{eq:heat-cycle}
+ C\|f\|_{L^p(U_\delta)}\|g\|_{L^{p'}(U_\delta)}
+                  + C_\delta b^{10}\|f\|_{L^p(M)}\|g\|_{L^{p'}(M)}
+\end{equation}
+以下である．$1\le p\le\infty$，$1/p+1/p'=1$ である．
+例外の辺がなければ一つの頂点での積を $f$ とし，
+同じ評価で $p=1,\ g=1$ とできる．
+さらに，全て長い時間で $x_0$ に追加の因子がなければ，
+他の全ての頂点が通常のとき $x_0$ で積分する前に定数で抑えられる．
+\end{lemma}
+\begin{proof}
+長い辺を一つ取り除いて木とする．取り除く辺の体積の逆数に
+$V_b(x_0)$ を掛けたものは \eqref{eq:volume-polynomial}により，
+残る各辺についての $1+d(x_j,x_{j+1})/\sqrt{s_j}$ の
+固定した冪の積で抑えられる．
+また，$w,z$ の少なくとも一方が $U_\delta$ の外にあるときは，
+木の少なくとも一辺は $\delta/k$ 以上の距離に対応するから，
+$N$ をさらに大きくして $C_\delta b^{10}$ を取り出せる．
+
+木を例外の辺の両端に向かって葉から積分する．
+長い辺では \eqref{eq:kernel-averages}で
+\[
+    \sup_x\int G^{N'}_t(x,y)(1+H_{t'}(y))\,dm(y)\le C
+                \qquad (t,t'\asymp b^2)
+\]
+である．実際，半径 $\sqrt{t'}$ の球で有界重複に覆い，
+各球での一乗平均の上界と，二進環上での倍加性を使えばよい．
+核の変数の順を入れ替えても同じである．
+最後に残る $G_s^{N'}$ は両変数の積分が一定以下である．
+従ってその積分作用素が各 $L^p$ に有界であることにより
+\eqref{eq:heat-cycle}を得る．
+例外の辺がなければ一つの頂点に向かって同様に積分する．
+\end{proof}
+
+この補題で $N$ を大きくするときは，初めから所要の $N$ で
+系\ref{cor:pointwise-kernel}をとる．定数に $N$ への依存を許す．
+\eqref{eq:heat-word}には $x_0$ での微分がない．
+従ってこの補題の最後の主張から，定理\ref{thm:heat-commutator}の
+$V_b(x)|Q_{b,l}(x,x)|$ の上界が従う．
+
+\begin{lemma}\label{lem:exceptional-vertices}
+定理\ref{thm:heat-commutator}の仮定の下で，
+$Y=|\nabla A|+|\nabla B|$ と書く．
+例外の辺の頂点の因子を，次の表の同じ行の左列と右列からとる．
+$H,H'$ は時間が $Cb^2$ 以下の $H_s$，$J$ は長い時間の $J_t$ である．
+\[
+  \begin{array}{c|c}
+        f(w)&g(z)\\ \hline
+       Y(w)(1+J(w)+H(w)H'(w))&1+H_{t'}(z)+bY(z)\\
+       b|\Rm|(w)(1+H(w))&1+H_{t'}(z)+bY(z)
+  \end{array}
+                 \qquad (t'\asymp b^2).
+\]
+このとき補題\ref{lem:heat-cycle}の積分は時間の範囲で一様に
+$o(1)$ である．例外の辺を使わず，左列の因子だけを一つの頂点に
+置く場合も同じである．
+\end{lemma}
+\begin{proof}
+各 $H$ は $L^4$ 有界，$J$ は $L^2$ 有界である．
+従って左列の上段は全体で $L^1$ 有界，
+$U_\delta$ では $L^1$ ノルムが零に近づく．
+さらに全体で $L^{4/3}$ ノルムは $O(b^{-1/8})$ である．
+下段の $L^{4/3}$ ノルムは $O(b)$ である．
+右列を有界な部分と残りに分ける．残りは
+\eqref{eq:pointwise-excess}と \eqref{eq:heat-coefficients}により
+$L^4$ ノルムが $O(b^{1/2}+b^{7/8})$ である．
+そこで \eqref{eq:heat-cycle}を，有界な部分に $p=1$，
+残りに $p=4/3$ で適用すればよい．
+\end{proof}

@@ -1,0 +1,140 @@
+% !TeX root = ../mirror-lattice.tex
+\section{平坦な鏡に沿う無向直線の近似}\label{sec:mirror-lifts}
+
+以下の幾何学的な適用においては \cite[第75--95節]{Dual} の外部入力を
+含め，次の設定をとる．
+$X_i$ は Picard 数一の滑らかな複素射影 Calabi--Yau 三次元多様体で，
+標準束は自明，$h^1(\mathcal O)=h^2(\mathcal O)=0$ とする．
+Ricci 平坦計量を直径一にし，その体積を一に正規化した測度を $m_i$
+とする．\eqref{eq:heat-curvature-bound}を仮定し，
+測度付き Gromov--Hausdorff 極限 $Y$ の本質次元を二とする．
+極限は定数倍の面積をもち，有限個の点を除いて平面または半平面に
+局所等長である．水平面 $\mathcal H$ は Kähler 形式について等方的で，
+六次元の空間 $\mathcal E$ におけるその射影 $P$ は平行である．
+$\mathcal E$ は第\ref{sec:mirror-intro}節の直和 $E$ とは区別する．
+$\mathcal V=\mathcal H^\perp=J\mathcal H\oplus\mathcal W$，
+$\mathcal W$ は複素直線である．
+二次元の極限の平坦な内点では，
+\cite[命題94.1]{Dual} の平行移動部分群 $G_j\subset\mathcal V$ は平行である．
+
+境界の直線上の一点の半円板近傍をとり，
+座標を $(x,y)$，$y\ge0$，$e=\partial_x$，$n=\partial_y$ とする．
+近似列と極限を一つのコンパクト距離空間内に実現し，
+固定した中心の球を順に縮めて用いる．
+収束は \cite[第71，79，85節]{Dual} の意味であり，
+測度零の境界を除く部分で六つの場の枠により比較する．
+
+\begin{lemma}\label{lem:mirror-lifts}
+十分小さい固定半径の半円板において，近似列上に
+大域的に滑らかな対称二階テンソル $R_i$ とベクトル場 $e_i$ があり，
+両者は一様有界で，微分の二乗積分も一様有界である．
+この半円板に対応する球上で
+\begin{equation}\label{eq:mirror-lifts}
+     R_i\to n\otimes n,\qquad e_i\to e\quad\text{in }L^2,\qquad
+     \|\nabla R_i\|_2+\|\nabla e_i\|_2\to0 .
+\end{equation}
+任意に指定した $b_i\to0$ について，さらに
+\begin{equation}\label{eq:mirror-fourth}
+            b_i^{1/8}\big(\|\nabla R_i\|_4+\|\nabla e_i\|_4\big)\le C
+\end{equation}
+を全体で満たすようにできる．
+\end{lemma}
+\begin{proof}
+\proofstep{熱試験から射影を得る}
+$x$ と $y^2/2$ を，より大きな半円板内で境界に対して偶に
+滑らかに切り，極限空間上の熱流を短い正時刻だけかける．
+内側の半円板では，得られた $g,f$ をそれぞれ
+$x,y^2/2$ に $C^2$ で十分近くできる．
+実際，局所の弱熱方程式を境界を越えて偶延長すればよい．
+初期時刻での収束は，局所切断を入れて Euclid 熱核で表し，
+切断の微分の台からの誤差に Gaussian 減少を使っても分かる．
+従って $|dg|>1/2$ かつ
+\[
+     t(f,g)=\Delta f-a\Delta g-
+          (\operatorname{Hess} f-a\operatorname{Hess}g)(e',e')>1/2,
+ \quad e'=\nabla g/|dg|,\quad a=\langle df,dg\rangle/|dg|^2
+\]
+である．ここでは \cite[定理89.1]{Dual} で六次元の Hessian の
+極限には水平成分しかないことを用いた．
+$t(f,g)$ は閉半円板で滑らかである．
+
+内側で一，この領域内に台をもつ Lipschitz 切断 $\eta$ をとる．
+$\eta P=(\eta/t(f,g))t(f,g)P$ に
+\cite[命題80.2，補題85.1の証明]{Dual} を使える．
+すなわち，係数 $\eta/t(f,g)$ は Lipschitz であり，
+密度は一定なので部分積分の損失が消える．
+その結果，$\eta P$ を滑らかなテンソルで，値と微分をともに
+二乗強収束させて近似できる．切断後の極限は有界なので
+近似列の値も同補題の最後の滑らかな切断で一様有界にできる．
+内側では $DP=0$ により近似列の微分の二乗積分は零に近づく．
+
+次に，切った $x$ の熱時間を零に近づけ，持ち上げた勾配から $e_i$ をとる．
+固定した正時刻では \cite[補題79.1の証明]{Dual} により Hessian は
+二乗強収束し，内側で極限の Hessian は熱時間とともに零に近づく．
+全体で各時刻の極限の勾配と Laplacian は有界である．
+実際，初期値は Lipschitz で，Laplacian も有界だからである．
+従って各固定時刻での極限の勾配上界への収束の上側評価
+\cite[補題79.1の証明]{Dual} と
+Bochner 公式を使い，対角列で必要な上界を保てる．
+上記の $\eta P$ への近似から $e_i\otimes e_i$ を引いて $R_i$ を得る．
+
+\proofstep{四乗上界のための平滑化}
+これまで得た切断のいずれかを $F_i$ とし，対応する束の接続の熱流で
+$u=P_\tau F_i$，$\tau=b_i^{1/2}$ とする．
+熱流の支配性とスペクトル分解で
+\[
+ \|u\|_\infty\le C,\quad \|u-F_i\|_2\le C\sqrt\tau,\quad
+       \|\nabla u\|_2\le C,\quad \|Lu\|_2\le C\tau^{-1/2}.
+\]
+内球での微分の小ささも保たれる．実際，少し大きい球の内側に
+台をもつ固定上界の Lipschitz 切断 $\zeta$ を使うと，
+$u_s=P_s F_i$ に対して
+\[
+      \frac{d}{ds}\int\zeta^2|\nabla u_s|^2\,dm_i
+             \le-\int\zeta^2|Lu_s|^2\,dm_i+
+                                   C\int|d\zeta|^2|\nabla u_s|^2\,dm_i .
+\]
+最後の項の積分は $O(\tau)$ である．
+
+さらに \eqref{eq:rough-gradient}と部分積分により
+\[
+     \|\nabla^2u\|_2^2\le\|Lu\|_2^2+C\|\Rm\|_2\|\nabla u\|_4^2,
+            \qquad
+       \|\nabla u\|_4^2\le C\|u\|_\infty\|\nabla^2u\|_2 .
+\]
+よって $\|\nabla u\|_4\le C\tau^{-1/4}=C b_i^{-1/8}$ である．
+平滑化したものを再び $R_i,e_i$ と書く．
+\end{proof}
+
+\begin{proposition}\label{prop:mirror-insertions}
+四つの実定数 $a_0,a_1,a_2,a_3$ を固定する．
+さらに小さい半円板に対応する $U_i$ で
+定理\ref{thm:normal-moments}を使える $A_i,B_i,\psi_i$ がある．
+$\psi_i\to1$ が $L^2(U_i)$ で成り立ち，その台の近傍で
+\eqref{eq:normal-operator}と \eqref{eq:parity-insertion}を使える．
+その際，局所的な単位法線を $\nu_i$ として
+\begin{equation}\label{eq:mirror-insertions}
+   v_{i,+}=a_0 J e_i,\qquad
+   v_{i,-}=a_1 J\nu_i+
+             a_2\operatorname{Re}\Omega_i(e_i,\nu_i,\cdot)^\sharp+
+             a_3\operatorname{Im}\Omega_i(e_i,\nu_i,\cdot)^\sharp .
+\end{equation}
+ここで $\Omega_i$ は平行な正規化した正則三形式である．
+\end{proposition}
+\begin{proof}
+$R_i$ の値が階数一の直交射影に十分近い領域では，
+最大固有値に属する直線への直交射影が $R_i$ の滑らかな関数で，
+その微分は一様有界な係数で $\nabla R_i$ により評価できる．
+これを $\nu_i\otimes\nu_i$ と書く．
+\eqref{eq:normal-operator}，\eqref{eq:parity-insertion}を
+\eqref{eq:mirror-insertions}で定めると，
+$\nu_i$ と $-\nu_i$ は同じ行列係数を与える．
+これらは上の射影と $e_i$ の多項式である．
+同じ領域内に台をもつ滑らかな切断を $R_i$ の値で掛けて両作用素を
+全体に零延長する．切断は階数一の直交射影の近傍で一とする．
+各行列は同じ $T_{\nu_i}$ とその二乗の一次結合で，互いに可換である．
+$\psi_i$ は，最初の切断が一の領域の中に台をもち，
+さらに小さい射影の近傍で一となる同種の切断とする．
+すると \eqref{eq:mirror-lifts}と \eqref{eq:mirror-fourth}で
+全ての仮定と所要の収束を得る．
+\end{proof}

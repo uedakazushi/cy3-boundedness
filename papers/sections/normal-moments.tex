@@ -1,0 +1,102 @@
+% !TeX root = ../mirror-lattice.tex
+\section{無向直線を用いた発散の評価}\label{sec:normal-moments}
+
+$E=\R\oplus TM$ に戻る．$\nu$ はある開集合で局所的に選んだ
+単位ベクトルで，重なりで $\pm1$ だけ異なるとする．
+序論の $T_\nu$ に対して
+\[
+               \Pi=T_\nu^2,\qquad \Pi(a,X)=(a,\langle\nu,X\rangle\nu)
+\]
+である．$\Pi$ は $\nu$ の向きによらず定まる．
+
+\begin{theorem}\label{thm:normal-moments}
+定理\ref{thm:heat-commutator}の設定で，
+$U$ の上の滑らかな $[0,1]$ 値の関数 $\psi$ をとり
+$\int_U |d\psi|\,dm\to0$ とする．
+その相対的な台の近傍で $\nu$ が上記の意味で選べ，
+\begin{equation}\label{eq:normal-operator}
+                   A^j=\nu^j T_\nu
+\end{equation}
+とする．$Q=Q_{b,l}$，$t=t_b$ とおく．ベクトル場
+\begin{equation}\label{eq:odd-moment-vector}
+          Z(x)=\psi(x)\,
+             \frac{\tr(T_\nu Q(x,x))}{\tr(\Pi K_t(x,x))}\,\nu(x)
+\end{equation}
+は一様有界で，
+\begin{equation}\label{eq:odd-moment-div}
+                          \int_U |\operatorname{div} Z|\,dm\to0 .
+\end{equation}
+ここで $\psi$ の台の外では $Z=0$ とする．
+\end{theorem}
+
+\begin{proof}
+$T_\nu$ と $\nu$ に同時に符号が掛かるから $Z$ は定まる．
+$H=\tr(\Pi K_t(x,x))$ は $p_t(x,x)$ と
+ベクトルの熱核の $\nu$ 成分の和である．
+後者は半時間の核の二乗積分で非負であり，
+熱流の支配性から $p_t(x,x)$ 以下である．
+従って $H\asymp V_b(x)^{-1}$ であり，
+定理\ref{thm:heat-commutator}によって $Z$ は一様有界である．
+
+一般の滑らかな核 $Q$ に対し，微分は各変数の接続を用いて
+\begin{equation}\label{eq:marked-derivative}
+   [A,Q](x,x)=
+     \left.
+     \big\{A^j(x)\nabla_{x,j}Q(x,y)
+                    +\nabla_{y,j}(Q(x,y)A^j(y))\big\}\right|_{y=x}
+\end{equation}
+となる．実際，第二項は $Q A$ の微分を移したものに負号を
+掛けた項である．従って跡をとれば
+\[
+        \tr[A,Q](x,x)=\operatorname{div}\big(\tr(T_\nu Q(x,x))\nu\big) .
+\]
+次に $Q=K_t$ で \eqref{eq:marked-derivative}に左から
+$T_\nu$ を掛けて跡をとると
+\[
+          |\nabla_\nu H|\le C|[A,P_t](x,x)|
+                                +C|\nabla A|\,V_b(x)^{-1}.
+\]
+実際，二つの微分についてそれぞれ $T_\nu^2=\Pi$ を使い，
+$\nabla\Pi$ と $\nabla A$ を含む項には
+$|\nabla\nu|\le C|\nabla A|$ を用いる．
+従って
+\[
+     |\operatorname{div}Z|\le
+       C\big\{|d\psi|+|\nabla A|+
+       V_b(x)(|[A,Q](x,x)|+|[A,P_t](x,x)|)\big\}
+\]
+が $\psi$ の台上で成り立つ．
+最初の交換子には定理\ref{thm:heat-commutator}をそのまま使い，
+二つ目には $l=0$ と $b$ の代わりに $\sqrt{2l+1}\,b$ を使う．
+これで \eqref{eq:odd-moment-div}を得る．
+\end{proof}
+
+\subsection{二つの向きの差}
+
+\eqref{eq:normal-operator}と係数が可換な一例は
+\begin{equation}\label{eq:parity-insertion}
+                   B^j=v_+^j\Pi+v_-^j T_\nu
+\end{equation}
+である．ここで $\nu$ の反転で $v_+$ は不変，$v_-$ は反転する．
+このとき \eqref{eq:parity-insertion}は向きを選ばずに定まる．
+
+平坦な平行移動商で全てのデータが平行な場合の意味を記す．
+$E$ は自明化でき，$T_\nu$ は $(1,\nu)$ と $(1,-\nu)$ の直線で
+それぞれ $1,-1$ を固有値とし，残りでは零である．
+$\psi=1$ とする．
+$P^{\mathrm{sc}}$ をスカラーの熱流とし，
+\[
+      M_l(v)=
+        \frac{[P^{\mathrm{sc}}_{b^2}
+                (b\,\partial_v P^{\mathrm{sc}}_{2b^2})^l](x,x)}
+               {p_{(2l+1)b^2}(x,x)}
+\]
+とおくと
+\begin{equation}\label{eq:flat-parity}
+                 Z=\tfrac12\{M_l(v_++v_-)-M_l(v_+-v_-)\}\nu
+\end{equation}
+である．実際，二つの固有直線ごとにスカラーの熱流の積となり，
+分母はその二つの対角の値の和となる．
+これは \cite[(18.3)]{XLi} の二つの試験方向の差である．
+一般の近似列において各点の $\Pi$ の像が熱流で保たれることは
+定理\ref{thm:normal-moments}では使っていない．

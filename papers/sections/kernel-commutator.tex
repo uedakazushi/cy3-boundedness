@@ -1,0 +1,110 @@
+% !TeX root = ../mirror-lattice.tex
+\section{一階作用素と接続の熱流の交換子}\label{sec:kernel-commutator}
+
+\begin{proof}[定理\ref{thm:heat-commutator}の証明]
+残るのは \eqref{eq:heat-commutator}である．
+積の交換子を展開する．
+係数の定数倍は一様に抑えられたものを省略して評価する．
+
+\proofstep{二つの一階作用素}
+$[A,bB]$ は係数が可換であるため二階の主部が消え，
+\[
+               |[A,bB]v|\le C b(Y|\nabla v|+|\Rm|\,|v|)
+\]
+である．ここで $Y=|\nabla A|+|\nabla B|$ である．
+従って \eqref{eq:pointwise-kernel}により，この項は
+補題\ref{lem:exceptional-vertices}の一頂点の場合で零に近づく．
+他の頂点での微分は一回ずつで $b$ が掛かっているから，
+いずれも補題\ref{lem:heat-cycle}の通常の頂点となる．
+
+\proofstep{交換する微分の位置}
+次に $[A,P_t]$ を考える．$t$ は $b^2$ または $2b^2$ である．
+$A'= (A^j)^*\nabla_j$，$E_0=(\nabla_j A^j)^*$ とすれば
+$A^*=-A'-E_0$ である．
+\[
+           [A,P_t]=\int_0^t P_{t-u}[L,A]P_u\,du .
+\]
+$u\ge t/2$ ではこのまま使う．
+$0\le u\le t/2$ の部分は随伴をとると
+\begin{equation}\label{eq:adjoint-half}
+ \int_0^{t/2}P_u [L,A']P_{t-u}\,du
+                           +E_0P_t-P_{t/2} E_0 P_{t/2}
+\end{equation}
+となる．実際，$[L,A]^*=[L,A']+[L,E_0]$ で，
+最後は $P_u E_0 P_{t-u}$ の微分を積分すればよい．
+この分割により，$[L,A]$ または $[L,A']$ を適用する側の
+熱時間は必ず $t/2$ 以上である．
+
+$Z=A,A'$ とすると，切断のない閉多様体で
+\begin{equation}\label{eq:integrated-bracket}
+ \begin{split}
+ |\langle[L,Z]f,g\rangle_{L^2}|
+     \le C\int\big\{&
+           Y(|\nabla f|\,|\nabla g|+|\nabla^2 f|\,|g|)\\
+           &+|\Rm|\,|\nabla f|\,|g|\big\}\,dm .
+ \end{split}
+\end{equation}
+実際，係数の二階微分を一回部分積分して
+$\nabla Z^j\,\nabla_j f\,\nabla g$ と
+$\nabla Z^j\,\nabla\nabla_j f\,g$ の縮約に直す．
+$Z^j$ に微分が掛からない部分には
+\eqref{eq:rough-gradient}を使う．
+$f$ には長い側の核，$g$ には残る側の核を代入する．
+これらの核の極でのベクトルは，内部積分の点 $w$ を固定する前に
+任意にとれる．従って行列成分ごとに上記の評価を使える．
+
+\proofstep{時間積分の係数}
+長い側の時間を $\tau\in[t/2,t]$，
+残る側の時間を $s=t-\tau$ とする．
+両側の核に他の微分が掛からない場合，
+\eqref{eq:integrated-bracket}において係数を挿入する点 $w$ に残る因子は，
+二つの $G$ を除けば
+\begin{equation}\label{eq:heat-time-integral}
+   C\left\{\frac{Y(w)H_\tau(w) H_s(w)}{b\sqrt s}
+            +\frac{Y(w)J_\tau(w)}{b^2}
+            +\frac{|\Rm|(w)H_\tau(w)}{b}\right\}
+\end{equation}
+以下である．
+\[
+          \int_0^{t/2}\left((b\sqrt s)^{-1}+b^{-2}\right)ds\le C .
+\]
+従って $s$ の辺のもう一つの端点を $z$ として
+補題\ref{lem:exceptional-vertices}が使えればよい．
+時間ちょうど零での式は必要ない．
+上の積分恒等式は最初は滑らかな切断時間で計算でき，
+各固定した多様体では少なくとも一方の核の時間に正の下界があるから，
+滑らかな初期値での半群の連続性で端点まで戻せる．
+
+\proofstep{隣接する作用素の処理}
+積で $P_t$ の直後の $bB$ は，その次の長い時間の核を
+一回微分する．従ってその位置では長い時間の $H_{t'}$ を一つ
+掛けるだけでよい．
+直前の $bB$ があるときは，この微分が上の二つの核のうち
+左の核の左端に掛かる．次のように処理する．
+\begin{enumerate}
+ \item 左の時間が長い場合は，その核を半時間ずつに分割する．
+ 左端の微分を左半分に掛け，$w$ での微分を右半分に掛ける．
+ これで左端の因子は長い時間の $H_{t'}$ 一つになる．
+ \item 左の時間が $s$ の場合には，左端 $z$ は内部で積分する点である．
+ この点で $bB$ を一回部分積分して，その前の長い時間の核に
+ 微分を移すか，$b\nabla B$ を掛ける．この操作は
+ \eqref{eq:integrated-bracket}で絶対値をとる前に行う．
+ 前の核の両端に微分がある場合はその核を二つに分け，
+ 各端には一つずつの $H_{t'}$ だけが現れるようにする．
+ よって $z$ の因子は長い時間の $H_{t'}(z)$ と $bY(z)$ の和で抑えられる．
+\end{enumerate}
+左端が標識点なら，その位置に $bB$ はない．
+したがって \eqref{eq:heat-time-integral}の各項は，
+上記の積分可能な時間の係数を外せば
+補題\ref{lem:exceptional-vertices}の表に入る．
+
+最後に \eqref{eq:adjoint-half}の端点の二項を随伴から元に戻すと
+$P_t E_0^*$ と $-P_{t/2}E_0^*P_{t/2}$ である．
+$E_0^*$ には一階微分が掛からず，その大きさは $CY$ 以下である．
+同じ点で直後の $bB$ があれば長い時間の $H_{t'}$ を掛ける．
+よって例外の辺のない積分で $Y(1+H_{t'})$ が一つの頂点に残る．
+その $L^1$ ノルムは $U_\delta$ では零に近づき，全体では有界である．
+補題\ref{lem:heat-cycle}でこの項も消える．
+以上は核の行列の全ての成分に適用でき，
+\eqref{eq:heat-commutator}が従う．
+\end{proof}

@@ -1,0 +1,121 @@
+% !TeX root = ../mirror-lattice.tex
+\section{接続の熱核と大きさの規格化}\label{sec:bundle-heat}
+
+定数は次元，束の作り方，\eqref{eq:heat-curvature-bound}の上界に
+依存してよい．$0<s\le1$ とする．距離を $\sqrt s$ で割り，
+この節では $\rho(x,y)=d(x,y)/\sqrt s$ とし，微分，曲率，
+Laplacian を全てこの新しい単位で表す．
+ベクトルの長さを保つ同一視を使い，確率測度 $m$ は変えない．
+$V(y)=V_{\sqrt s}(y)$，$R(x)=s|\Rm|_{\mathrm{orig}}(x)$ と書く．
+このとき $\|R\|_2\le C_0s$ である．
+核の時間も同じ単位に直し $K_\tau$ で元の $K_{s\tau}$ を表す．
+\[
+     F_\tau(x,y)=V(y) K_\tau(x,y),\qquad
+     d\lambda(x,y)=dm(x)\,\frac{dm(y)}{V(y)},\qquad
+                       h(x,y)=1+\rho(x,y)
+\]
+とおく．$x$ について微分し，$y$ の添字は固定する．
+以下 $C_a$ は指数 $a$ に依存してよい．
+Bishop--Gromov 不等式により
+\begin{equation}\label{eq:volume-polynomial}
+         V(x)\le h(x,y)^n V(y),\qquad
+        \sup_x\int h(x,y)^{-a}\frac{dm(y)}{V(y)}\le C_a\quad(a>2n).
+\end{equation}
+同様の評価は $x,y$ を交換しても成り立つ．
+
+\begin{lemma}\label{lem:bundle-kernel}
+$1/8\le\tau\le1$ で
+\begin{equation}\label{eq:bundle-zero}
+          |F_\tau(x,y)|+|LF_\tau(x,y)|\le C\exp(-c\rho(x,y)^2).
+\end{equation}
+さらに各 $a\ge0$ について
+\begin{align}
+  \sup_y\int h^a |\nabla F_\tau|^2\,\frac{dm(x)}{V(y)}
+                                      &\le C_a,\label{eq:bundle-energy}\\
+   \int h^a (|\nabla^2 F_\tau|^2+|\nabla F_\tau|^4)\,d\lambda
+                                      &\le C_a .\label{eq:bundle-fourth}
+\end{align}
+\end{lemma}
+\begin{proof}
+\proofstep{零階と Laplacian}
+接続の熱流には $|P_t v|\le P_t^{\mathrm{sc}}|v|$ が成り立つ．
+上添字 $\mathrm{sc}$ はスカラーの熱流である．
+実際，$(|P_t v|^2+\epsilon)^{1/2}$ の熱不等式と比較を使い
+$\epsilon\downarrow0$ とすればよい．
+初期値を一点に集中させ，核の作用素ノルムは $p_t$ 以下となる．
+従って \cite[(11.9)]{XLi} のスカラーの Gaussian 評価により
+$|F_\tau|\le C\exp(-c\rho^2)$ である．
+同じ結論を以下，必要に応じて固定したさらに小さい正時刻まで使う．
+
+$L$ を中央の三分の一の時間の熱作用素に掛け，
+その $L^2$ 作用素ノルムをスペクトル分解で抑える．
+両端の核の二乗積分は対角の核で抑えられるので
+\[
+       |L K_\tau(x,y)|\le C(V(x)V(y))^{-1/2}.
+\]
+この多項式の評価と $F_\tau$ の Gaussian 上界から
+\[
+            \int e^{c'\rho^2} |\nabla F_\tau|^2\,dm(x)\le C V(y)
+\]
+を得る．実際，$L F_\tau$ と $e^{c'\rho^2} F_\tau$ を対にして
+部分積分し，重みの微分が掛かる項は
+左辺の半分と $C\int \rho^2 e^{c'\rho^2}|F_\tau|^2\,dm(x)$ で抑える．
+$c'>0$ を小さくとればよい．これで \eqref{eq:bundle-energy}を得る．
+さらに $L K_\tau(x,y)$ を半時間の核二つの，中央の変数に関する
+勾配の内積の積分で表す．上記の指数重みと三角不等式により
+\[
+       |L K_\tau(x,y)|\le C(V(x)V(y))^{-1/2}\exp(-c''\rho(x,y)^2)
+\]
+となり，\eqref{eq:bundle-zero}が従う．
+
+\proofstep{四乗積分}
+$F=F_\tau$，$T=\nabla F$ と略記する．
+Ricci 平坦性と第二 Bianchi 恒等式から，束の曲率の発散が零であり，
+\begin{equation}\label{eq:rough-gradient}
+                    |LT-\nabla(LF)|\le C R |T|
+\end{equation}
+となる．実際，$\nabla_i\nabla_i\nabla_j$ と
+$\nabla_j\nabla_i\nabla_i$ の差で一階微分を残すものは曲率の作用である．
+零階の係数は束の曲率の微分の縮約であり，接束について
+$\nabla_i\Rm_{ij}=0$ なので，双対，テンソル積，直和でも消える．
+
+$A=\int h^a |\nabla T|^2\,d\lambda$，
+$B=\int h^a |T|^4\,d\lambda$ とする．
+\eqref{eq:rough-gradient}で $h^a T$ と対にし，
+$\nabla(LF)$ の微分を移す．$|\nabla h^a|\le a h^a$ と
+\eqref{eq:bundle-zero}，\eqref{eq:bundle-energy}により
+\begin{equation}\label{eq:bundle-ab}
+                  A\le C_a(1+A^{1/2})+C\int h^a R|T|^2\,d\lambda .
+\end{equation}
+ここで $d\lambda$ に関する $R$ の積分には減少する重みが必要である．
+次の局所化で処理する．
+
+拡大後に半径一の球 $B_j$ を，二倍球の重なりが有界となるように
+全体を覆ってとる．各球の中心を $x_j$ とし，$y$ を固定して
+$H_j=C\exp(-c\rho(x_j,y)^2)$ とおく．
+二倍球上で $|F|+|LF|\le H_j$ となるように定数を選ぶ．
+一倍球で一，二倍球内に台をもち微分が有界な切断 $\zeta$ を使い，
+$A_j=\int\zeta^4|\nabla T|^2\,dm(x)$，
+$B'_j=\int\zeta^4|T|^4\,dm(x)$ とする．
+$\int_{2B_j}|T|^2\,dm\le C H_j^2 m(B_j)$ は
+少し大きい球で \eqref{eq:bundle-zero}と部分積分を使って得られる．
+上の $H_j$ はこの大きい球に合わせてよい．
+\eqref{eq:bundle-ab}と同じ計算で
+\[
+    A_j\le C H_j^2 m(B_j)
+                     +C\|R\|_{L^2(2B_j)}(B'_j)^{1/2}.
+\]
+また $\zeta^4 |T|^2 T$ と $\nabla F$ の内積を部分積分して
+\[
+           B'_j\le C H_j\big((B'_j A_j)^{1/2}
+                             +(B'_j)^{3/4}m(B_j)^{1/4}\big).
+\]
+従って
+\[
+     H_j^{-2} A_j+H_j^{-4}B'_j
+                 \le C\left(m(B_j)+\int_{2B_j}R^2\,dm\right).
+\]
+$h(x_j,y)^a H_j^2$ を掛けて $dm(y)/V(y)$ で積分し，
+\eqref{eq:volume-polynomial}と重なりの上界で足せば
+\eqref{eq:bundle-fourth}を得る．
+\end{proof}

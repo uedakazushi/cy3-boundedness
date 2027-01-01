@@ -1,4 +1,4 @@
-"""Check auxiliary identities for the main, Hodge locus, short class, boundary and limit duality manuscripts. Python 3.10+ and SymPy."""
+"""Check auxiliary identities for the main, Hodge locus, short class, boundary, limit duality and mirror lattice manuscripts. Python 3.10+ and SymPy."""
 from fractions import Fraction as F
 from itertools import combinations, product
 from math import ceil, comb, gcd, isqrt
@@ -1719,5 +1719,29 @@ def flat_disc59():
                     sols.append((ords,corners))
     assert sols==[((),3),((),4),((2,),2),((3,),1),((4,),1),((2,2),0)]
 flat_disc59()
+
+# Mirror lattice, Sections 3–10. Exponents, parity operators and the
+# Euclidean triangle equation. These checks do not verify the heat estimates.
+def mirror_heat60():
+    from itertools import combinations_with_replacement
+    from sympy import zeros
+    assert (R(3,4)+R(1,4))/2==R(1,2)
+    assert R(1,2)-R(1,8)>0 and R(1,2)*R(1,4)==R(1,8)
+    n = Matrix([R(3,5),R(4,5),0])
+    T = zeros(4)
+    T[1:,0] = n
+    T[0,1:] = n.T
+    P = T**2
+    a,b = symbols("a60 b60")
+    assert T**3==T and P**2==P and P.trace()==2
+    for x in n:
+        assert (x*T)*(a*P+b*T)==(a*P+b*T)*(x*T)
+        assert x*T==(-x)*(-T)
+    for l in range(1,8):
+        assert expand((T*(a*P+b*T)**l).trace()-(a+b)**l+(a-b)**l)==0
+    good = [I for I in combinations_with_replacement((2,3,4,6),3)
+            if sum(R(1,j) for j in I)==1]
+    assert good==[(2,3,6),(2,4,4),(3,3,3)]
+mirror_heat60()
 
 print("Auxiliary equalities and finite checks passed.")

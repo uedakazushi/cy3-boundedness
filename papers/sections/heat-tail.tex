@@ -1,0 +1,133 @@
+% !TeX root = ../mirror-lattice.tex
+\section{熱核の一階微分の大きな部分}\label{sec:heat-tail}
+
+\begin{lemma}\label{lem:heat-tail}
+前節の拡大単位で，$\tau=1$ とする．任意の $a,N\ge0$ に対し，
+ある $H_N<\infty$ があり
+\begin{equation}\label{eq:heat-tail}
+         \int_{\{|\nabla F_1|>H_N h^{-N}\}}
+                       h^a|\nabla F_1|^4\,d\lambda\le C_{a,N}s .
+\end{equation}
+\end{lemma}
+\begin{proof}
+\proofstep{熱流による一乗の比較}
+$T_\tau=\nabla F_\tau$ と書く．
+\eqref{eq:rough-gradient}から
+\[
+ |T_1|\le P^{\mathrm{sc}}_{1/2}|T_{1/2}|+
+              C\int_{1/2}^1 P^{\mathrm{sc}}_{1-u}(R|T_u|)\,du .
+\]
+ここでは $x$ だけでスカラーの熱流を使い，時間は拡大後である．
+最初の項は \eqref{eq:bundle-energy}とその証明の指数重みにより
+$C_N h^{-N}$ 以下である．
+実際，熱核の Gaussian 上界で $x$ からの距離による減少があり，
+$y$ からの距離の指数重みで Cauchy--Schwarz を使って体積因子の比を
+\eqref{eq:volume-polynomial}で処理できる．
+積分項を $Z$ とする．任意の $b\ge0$ に対し
+\begin{equation}\label{eq:heat-tail-small}
+                            \|h^b Z\|_{L^{4/3}(d\lambda)}\le C_b s .
+\end{equation}
+実際，$h(x,y)\le h(x,z)h(z,y)$ であり，
+時間一以下のスカラーの核に $h(x,z)^b$ を掛けても
+両変数の積分に一様な上界がある．従って各時刻で
+$\|h^b R T_u\|_{4/3}$ を抑えればよい．十分大きい $c$ をとると
+\[
+   \|h^b R T_u\|_{4/3}
+            \le\|h^{-c}R\|_2\|h^{b+c}T_u\|_4\le C_b s
+\]
+である．最後は \eqref{eq:volume-polynomial}と
+\eqref{eq:bundle-fourth}による．
+
+\proofstep{閾値上での二乗}
+$T=T_1,\ F=F_1$，$H=2C_N h^{-N}$ とおく．
+$C_N$ を十分大きくとり，$|F|+|LF|\le H$ としてよい．
+$E_\lambda=\{|T|>\lambda H\}$ と書く．
+$E_1$ 上では $|T|\le2Z$ であるから，
+\eqref{eq:heat-tail-small}と \eqref{eq:bundle-fourth}の補間で
+\begin{equation}\label{eq:tail-second}
+              \int_{E_1} h^a |T|^2\,d\lambda\le C_{a,N}s .
+\end{equation}
+ここで指数 $2$ は $4/3$ と $4$ を等しい重みで補間した指数である．
+
+\proofstep{閾値を入れた微分}
+$\zeta=\theta(|T|/H)$，$\theta$ を非減少で $[0,1]$ で零，
+$[2,\infty)$ で一の滑らかな切断とする．
+\eqref{eq:rough-gradient}に $h^a\zeta^2 T$ を掛けて積分する．
+$\zeta$ の微分で $|T|$ の微分に掛かる項は非負である．
+$|\nabla H|\le NH$ なので，残りの重みの微分には
+主項の四分の一と $C_{a,N}\int_{E_1} h^a |T|^2\,d\lambda$ を使える．
+$\nabla(LF)$ の微分を移したときも
+$|LF|\le H$，切断の微分がある所で $|T|\le2H$ だから同じ評価となる．
+特に $|\nabla\zeta|$ のうち $|\nabla T|$ を含む項には
+$\zeta$ が一つ残って主項に吸収できる．従って
+\[
+      \int_{E_2} h^a |\nabla T|^2\,d\lambda
+           \le C_{a,N}s+C\int h^a R |T|^2\,d\lambda
+           \le C'_{a,N}s .
+\]
+最後は $h^{-c}R$ と $h^{a+c}|T|^2$ の二乗上界である．
+
+今度は $\zeta'=\theta(|T|/(2H))$ とし，
+$\nabla F$ と $h^a (\zeta')^2 |T|^2 T$ を対にして部分積分する．
+$|F|$ が有界であり，切断の微分は
+$C_N(1+|\nabla T|/|T|)$ 以下なので，
+\[
+   \int h^a(\zeta')^2 |T|^4\,d\lambda
+    \le C_{a,N}
+        \left(\int h^a(\zeta')^2 |T|^4\,d\lambda\right)^{1/2}
+        \left(\int_{E_2} h^a(|T|^2+|\nabla T|^2)\,d\lambda\right)^{1/2}.
+\]
+これで $H_N=8C_N$ として \eqref{eq:heat-tail}を得る．
+\end{proof}
+
+\subsection{元の単位での核の上界}
+
+$\rho,h$ はここでは熱時間 $s$ に応じて使うこととし，
+\[
+            G_s^N(x,y)=V_{\sqrt s}(x)^{-1}
+                            (1+d(x,y)/\sqrt s)^{-N}
+\]
+とおく．以下の $N$ は任意に大きくできる．
+
+\begin{corollary}\label{cor:pointwise-kernel}
+元の単位で，非負関数 $H_s(x),J_s(x)$ があり，
+\begin{align}
+         |K_s(x,y)|+s|LK_s(x,y)|&\le C G_s^N(x,y), \notag\\
+          \sqrt s|\nabla_x K_s(x,y)|&\le H_s(x)G_s^N(x,y),
+                                          \label{eq:pointwise-kernel}\\
+          s|\nabla_x^2 K_s(x,y)|&\le J_s(x)G_s^N(x,y),\notag\\
+       \|J_s\|_2&\le C,\qquad
+                     \|(H_s-C)_+\|_4\le C s^{1/4}. \label{eq:pointwise-excess}
+\end{align}
+さらに
+\begin{equation}\label{eq:kernel-averages}
+           \int_{B_{\sqrt s}(x)} H_s^2\,dm\le C V_{\sqrt s}(x)
+\end{equation}
+が全ての $x$ で成り立つ．
+\end{corollary}
+\begin{proof}
+$K_s$ を二つの半時間の核に分けて，最初の核だけを微分する．
+二つ目の核に \eqref{eq:bundle-zero}を用い，
+\eqref{eq:volume-polynomial}で体積の中心を移せば，
+$k=1,2$ で係数として
+\[
+      C_N\int (1+d(x,z)/\sqrt s)^{N+n}
+                       s^{k/2}|\nabla_x^k K_{s/2}(x,z)|\,dm(z)
+\]
+が使える．$k=1$ が $H_s$，$k=2$ が $J_s$ である．
+この積分を前節の $s/2$ の単位に書き直すと，
+$h^{N+n}|\nabla^k F_1|$ を $dm(z)/V(z)$ で積分したものの定数倍以下である．
+従って任意に大きい重みの指数での
+\eqref{eq:bundle-fourth}と \eqref{eq:heat-tail}に
+Hölder 不等式と \eqref{eq:volume-polynomial}を使えば
+\eqref{eq:pointwise-excess}を得る．
+実際，$k=1$ で $|\nabla F_1|$ が十分速く減少する閾値以下の部分は
+定数で抑えられ，残りの四乗積分は $O(s)$ となる．
+
+最後の \eqref{eq:kernel-averages}には，$z$ を極として
+\eqref{eq:bundle-energy}の証明の指数重みを使う．
+例えば $H_s(y)^2$ を，大きい指数 $a$ について
+$\int h(y,z)^a|\nabla_y F_1|^2\,dm(z)/V(z)$ の定数倍で抑える．
+$y\in B_{\sqrt s}(x)$ で積分すると，任意の $b$ について
+$C_b\int h(x,z)^{-b}\,dm(z)$ 以下となり，主張が従う．
+\end{proof}

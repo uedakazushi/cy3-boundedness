@@ -1,0 +1,157 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hmargin=23mm,vmargin=23mm]{geometry}
+\usepackage[unicode,pdfusetitle,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\theoremstyle{definition}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\renewcommand{\proofname}{証明}
+\newcommand{\proofstep}[1]{\par\addvspace{.35\baselineskip}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\HC}{\check H_c}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\DeclareMathOperator{\RCD}{RCD}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\AVR}{AVR}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Lip}{Lip}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\clubpenalty=6000
+\widowpenalty=6000
+\newcommand{\Rm}{\operatorname{Rm}}
+\newcommand{\End}{\operatorname{End}}
+\title{Ricci 平坦多様体の熱核の交換子と\\鏡の反射による格子の保存}
+\author{}
+\date{2027年1月1日\quad v1.1}
+\begin{document}
+\maketitle
+\begin{abstract}
+Ricci 平坦な閉多様体で関数とベクトル場の熱流を同時に用い，
+行列係数の一階微分を挿入した熱核の対角の変分を評価する．
+曲率の二乗平均が有界なとき，接続の熱核の一階微分の大きい部分について，
+熱時間とともに減少する四乗積分の評価を得る．
+この評価を用い，向き付けのない直線の局所的な選択に対して，
+符号の反転で変わる熱核の成分から作る場の発散を抑える．
+二次元に崩壊する Calabi--Yau 三次元多様体の平坦な極限で，
+この発散を使って鏡による反射が各尺度の垂直格子を保つことを示す．
+その結果，境界の角を含めて平坦な軌道体となる．
+\end{abstract}
+
+\section{序論}\label{sec:mirror-intro}
+
+Ricci 平坦計量の崩壊で異なる尺度の円周を識別する方法として，
+Xingying Li \cite[第18節]{XLi} は平坦商の熱核の方向微分を用いた．
+同氏の (18.3) は，試験するベクトル場による各微分の間に熱流を入れ，
+両端を同じ点に戻す．正規化した対角の値は平坦な極限において
+平行移動部分群を決め，(18.4)--(18.5) はこの値の変分を
+ベクトル場の一階微分で抑える．
+
+本稿では，向き付けできるとは限らない直線に垂直な鏡を考える．
+例えば Calabi--Yau 三次元多様体の二次元極限において，
+\cite[定理85.2，89.1，91.1]{Dual} の仮定の下では，
+半平面の点を通して二つの水平な方向への射影を扱える．
+一つの熱勾配が境界に接する向きを決めても，
+残りの法線は無向の直線としてしか与えられない．
+向きを選んで微分し，それを閉路に沿って大域化することは
+この段階では正当化できない．
+
+そこで関数と接ベクトルの直和の熱流を使う．
+単位法線を $\nu$ と書き，実数と法線を交換する作用素を
+\[
+              T_\nu(a,X)=(\langle\nu,X\rangle,a\nu)
+\]
+とする．$T_\nu$ と $\nu$ はともに符号が変わるため，
+作用素 $T_\nu\nabla_\nu$ は射影 $\nu\otimes\nu$ だけで決まる．
+他の方向 $v$ も $\nu$ と同時に反転するならば，
+$T_\nu\nabla_v$ も同様である．これで，熱核の二つの向きに対する
+値の差をベクトルとして検出できる．
+
+\subsection{共通の記号と主結果}
+$M$ は直径一，次元 $n$ の Ricci 平坦な閉多様体，
+$m$ は体積を一にした確率測度とし，
+\begin{equation}\label{eq:heat-curvature-bound}
+                            \|\Rm\|_{L^2(m)}\le C_0
+\end{equation}
+を仮定する．束 $E$ は計量とその接続を備えた
+$\R\oplus TM$ とする．熱核だけの評価では，接束と余接束から
+固定した有限回の直和とテンソル積で作った束でもよい．
+$L=\nabla^*\nabla$，$P_t=\exp(-tL)$，$K_t(x,y)$ をその $m$ に関する核，
+$p_t(x,y)$ をスカラーの熱核とする．
+$V_b(x)=m(B_b(x))$ とおく．以下，
+$A=A^j\nabla_j$，$B=B^j\nabla_j$ は一階作用素で，
+各係数は滑らかな $\End(E)$ に値をとる．
+係数の長さやその微分を $|A|,|\nabla A|$ などと略記する．
+\begin{equation}\label{eq:heat-word}
+         Q_{b,l}=P_{b^2}(bB P_{2b^2})^l,\qquad t_b=(2l+1)b^2
+\end{equation}
+とする．$l$ は固定した非負整数である．
+
+\begin{theorem}\label{thm:heat-commutator}
+$b\to0$ とともに $M,A,B$ が動いてよい．
+任意の添字について $[A^j,B^k]=0$ とし，
+\begin{equation}\label{eq:heat-coefficients}
+    \sum_{Z=A,B}\big(\|Z\|_\infty+\|\nabla Z\|_2+
+                                      b^{1/8}\|\nabla Z\|_4\big)\le C_1
+\end{equation}
+を仮定する．$U\subset M$ とある固定した $\delta>0$ に対して
+\begin{equation}\label{eq:heat-local-small}
+              \|\nabla A\|_{L^2(U_\delta)}
+                     +\|\nabla B\|_{L^2(U_\delta)}\longrightarrow0
+\end{equation}
+とする．$U_\delta$ は $U$ の $\delta$ 近傍である．このとき
+\begin{equation}\label{eq:heat-commutator}
+      \int_U V_b(x)\big|[A,Q_{b,l}](x,x)\big|\,dm(x)\longrightarrow0 .
+\end{equation}
+また $V_b(x)|Q_{b,l}(x,x)|$ は $M$ 全体で一様有界である．
+\end{theorem}
+
+指数 $1/8$ は一つの選択である．
+$A$ 自身には $b$ を掛けていない．これは
+第\ref{sec:normal-moments}節で発散を元の長さの単位で試験するためである．
+ベクトル場の熱核の微分にスカラーの点ごとの勾配評価は適用しない．
+第\ref{sec:bundle-heat}--\ref{sec:heat-tail}節で，両端の微分の
+配置に応じて必要な積分評価を証明する．
+第\ref{sec:heat-words}節と第\ref{sec:kernel-commutator}節で
+熱流の積に適用する．熱時間を分ける積分では短い方の核に
+二階微分が掛からないようにする．
+
+第\ref{sec:heat-parity-limit}--\ref{sec:reflected-lattices}節では
+この計算を \cite[定理95.1]{Dual} に残った平坦な閉円板に適用する．
+内点では \cite[命題94.1]{Dual} により各尺度の平行移動部分群を
+平行に運べる．定理\ref{thm:reflected-lattices}はさらに鏡での反射でも
+これらが保たれることを示す．この結果，境界の直線でない角は
+$\pi/2,\pi/3,\pi/4,\pi/6$ のいずれかであり，
+極限の円板は平坦トーラスの有限等長群による商である．
+三角形ならば形は三通りに限られる．
+
+\input{sections/bundle-heat}
+\input{sections/heat-tail}
+\input{sections/heat-words}
+\input{sections/kernel-commutator}
+\input{sections/normal-moments}
+\input{sections/heat-parity-limit}
+\input{sections/mirror-lifts}
+\input{sections/reflected-lattices}
+\input{sections/integer-triangles}
+
+\begin{thebibliography}{99}
+\bibitem{XLi} X. Li,
+\emph{The Morrison--Kawamata cone conjecture in dimension three},
+\href{https://hexagonmath.org/2612.03531v2}{Hexagon:2612.03531v2}.
+\bibitem{MainCY} \emph{Picard 数一の Calabi--Yau 三次元多様体上の曲線の正規化次数と算術種数}，
+\href{https://github.com/uedakazushi/cy3-boundedness/blob/main/papers/cy3-boundedness.tex}
+{\texttt{cy3-boundedness.tex}}，v5.8．
+\bibitem{Dual} \emph{非崩壊 RCD 空間の双対性と Calabi--Yau 三次元多様体の崩壊極限}，
+\href{https://github.com/uedakazushi/cy3-boundedness/blob/main/papers/limit-duality.tex}
+{\texttt{limit-duality.tex}}，v3.2．
+\end{thebibliography}
+\end{document}

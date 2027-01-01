@@ -1,0 +1,138 @@
+% !TeX root = ../mirror-lattice.tex
+\section{境界の直線による格子の反射}\label{sec:reflected-lattices}
+
+前節の半円板で，水平面の反射 $r$ を $re=e,\ rn=-n$ とする．
+垂直四次元への作用を
+\begin{equation}\label{eq:vertical-reflection}
+        \tilde r(JX)=JrX\quad(X\in\mathcal H),\qquad
+                        \tilde r|_\mathcal W=-1
+\end{equation}
+とする．これは $J,\Omega$ を保つ延長の垂直部分である．
+
+\begin{theorem}\label{thm:reflected-lattices}
+第\ref{sec:mirror-lifts}節の幾何学的な設定で
+\cite[第9--11，14.2，18節]{XLi} および
+\cite[第75--94節]{Dual} の結果を用いる．
+各尺度の平行移動部分群 $G_j$ を半円板の平坦な内点で
+平行移動により一定の群として書けば
+\[
+                  \tilde r G_j=G_j .
+\]
+特に \cite[命題94.1]{Dual} の階数四の格子およびその各直交成分は
+$\tilde r$ で保たれる．
+\end{theorem}
+
+\begin{proof}
+\proofstep{各尺度での試験}
+\cite[第75節]{Dual} の第 $j$ の尺度を $\ell_i$ と書く．
+偶数 $l\ge2$ を固定し，$b_i=\ell_i/\sqrt{2l+1}$ とする．
+命題\ref{prop:mirror-insertions}の作用素と
+定理\ref{thm:normal-moments}の $Z_i$ をとる．
+$\psi_i$ の台の外ではこの場は零であり，$U_i$ で
+\begin{equation}\label{eq:reflection-small-div}
+            \sup_i\|Z_i\|_\infty<\infty,\qquad
+                        \|\operatorname{div}Z_i\|_{L^1}\longrightarrow0 .
+\end{equation}
+
+内点の小さい球で $n$ の向きを固定する．
+\eqref{eq:mirror-insertions}の右辺で添字 $i$ を除き，
+$\nu_i$ を $n$ に置き換えたものを $v_+,v_-$ とし，
+$v=v_++v_-$ とする．$v$ は垂直な平行ベクトルで，
+$v_+-v_-=\tilde r v$ である．
+$G=G_j$ による平坦商で時刻一のスカラーの熱核の原点を極とする
+関数を，六次元空間に戻して $p^G$ とする．
+\[
+             m_l^G(w)=(2l+1)^{-l/2}
+                            \frac{\partial_w^l p^G(0)}{p^G(0)} .
+\]
+すると内点の各コンパクト部分で，六方向の枠での収束の意味で
+\begin{equation}\label{eq:reflection-limit}
+                 Z_i\longrightarrow
+                 \tfrac12\big(m_l^G(v)-m_l^G(\tilde r v)\big)n
+                                      \qquad\text{in }L^1
+\end{equation}
+となる．以下この移行を説明する．
+
+\proofstep{向きと切断による誤差}
+固定した内点の球では，二つの熱勾配から作る枠が
+その少し大きい球で独立となるようにとれる．
+$n$ を，その枠の成分に関して，近似列上の一様有界な
+滑らかなベクトル場 $N_i$ により二乗強収束で近似でき，
+$\|\nabla N_i\|_2\le C$ となる．
+実際，平坦な内球で $n$ の二つの熱勾配に対する係数は滑らかである．
+これを内球で一致する Lipschitz 関数に延ばして近似列に持ち上げ，
+一様な Lipschitz 上界を保つ滑らかな近似をとる．
+例えば共通の距離空間に Lipschitz 延長してから，近似列の熱流を
+短時間かければよい．熱勾配の微分には Bochner 公式を使える．
+ここでは $\nu_i$ を大域的に向き付けていない．
+
+内点の球に対応する部分で $\nu_i$ の符号を $N_i$ と内積が
+非負になるよう可測に選ぶと，
+$\nu_i-N_i\to0$ が $\psi_i=1$ の所で二乗平均で成り立つ．
+これは \eqref{eq:mirror-lifts}と最大固有空間の収束による．
+$\psi_i=1$ 以外は零に近づく測度の部分だけである．
+従って補題\ref{lem:parity-comparison}で
+$F_{i,\pm}=2^{-1/2}(1,\pm N_i)$ を使える．
+$w_{i,\pm}$ には
+$v_+\pm v_-$ に収束する有界な近似を用いればよい．
+実際，$B_i^j$ の $(1,\pm\nu_i)$ に対する固有値は
+$v_{i,+}^j\pm v_{i,-}^j$ で，これらは同じ極限に二乗強収束する．
+
+$T_{\nu_i}$ と $\Pi_i$ の跡をとる式では，それぞれこの二つの単位固有方向の
+差と和をとればよい．局所的に選んだ単位固有ベクトルを $F_{i,\pm}$
+で置き換える誤差は，$V_{b_i}$ 倍した対角の一様上界で消える．
+よって \eqref{eq:odd-moment-vector}の分母は
+$V_{b_i}$ 倍した $L^1$ の意味で $2p_{t_{b_i}}(x,x)$ と置き換えられ，
+分子の跡は二つのスカラーの積の対角の差と置き換えられる．
+分母には $c/V_{b_i}$ の下界があるから，商についてもこの比較でよい．
+
+\proofstep{スカラーの熱核の微分}
+スカラーの積での方向 $w_{i,\pm}$ として，
+\cite[第18節]{XLi} の枠の大域的な場の一次結合を用いる．
+係数は内球で $v_+\pm v_-$ の成分に収束する一様 Lipschitz な
+持ち上げをとる．枠の場自身は同氏の未正規化のものを使える．
+極限の平坦な内球では係数は滑らかで，有限個を使ってよい．
+これらの係数を対角の点で固定すると，積分の内点で動かした場合との
+差は正規化した後 $O(b_i)$ となる．
+実際，係数の差をその点までの各辺の距離の和で抑え，
+スカラーの核と微分の Gaussian 上界を使い，
+補題\ref{lem:heat-cycle}で一つの距離を $b_i$ の定数倍として吸収すればよい．
+
+このように係数を固定した積は同氏の (18.3) の
+多項式の有界な係数での評価である．
+同氏の補題18.2で，正規化した対角は
+$m_l^G(v_+\pm v_-)$ に二乗強収束する．
+ここで行列式の閾値の切断は，極限で内球全体に正の下界があるので，
+より小さい閾値のものを使えば除ける．
+$G$ は \cite[命題94.1]{Dual} でこの枠を平行に直せば一定である．
+これで \eqref{eq:reflection-limit}を得る．
+
+\proofstep{境界に達する試験}
+\eqref{eq:reflection-limit}の係数を $c_l$ と書く．
+内点の各球で同じ平行枠を使えば，これは半円板の内点全体で一定である．
+境界は測度零，$Z_i$ は一様有界だから，$U_i$ より内側に台をもつ
+一様 Lipschitz な試験 $\varphi_i$ で，
+極限の $\varphi$ に一様かつ Sobolev 強収束するものについて
+\[
+    0=\lim_i \int \langle d\varphi_i,Z_i\rangle\,dm_i
+                  = c_l\int\partial_y\varphi\,dm .
+\]
+最初の等号は \eqref{eq:reflection-small-div}である．
+最後の移行は，内点のコンパクト部分で，熱勾配との内積の
+Sobolev 強収束を用い，残りの測度を小さくすればよい．
+試験には，半円板の中心で一，周の近くで零の非負な動径の
+Lipschitz 切断をとれる．近似列でも中心を近似した点からの距離で
+同じ切断を使う．距離の勾配の長さはほとんど至る所一なので
+Sobolev 強収束する．このとき $\int\partial_y\varphi\,dm$ は
+境界上の積分の負の定数倍であり，零ではない．従って $c_l=0$ である．
+
+\proofstep{部分群の特定}
+四つの実定数を動かすと $v$ は $\mathcal V$ を尽くす．
+従って全ての偶数階の微分が $v$ と $\tilde r v$ で一致する．
+奇数階は反転対称性で零である．平坦商の熱核は原点からの
+変位について実解析的であるから，$\mathcal V$ への制限が
+$\tilde r$ で不変となる．その上で原点の値をとる集合はちょうど $G$
+であり，$\tilde r G=G$ を得る．
+各 $G_j$ のベクトル部分と，それに直交する格子部分がともに不変である．
+最後の主張は \cite[命題94.1]{Dual} での直和による．
+\end{proof}

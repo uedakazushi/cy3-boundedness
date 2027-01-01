@@ -1,0 +1,109 @@
+% !TeX root = ../mirror-lattice.tex
+\section{接続の熱核からスカラーの熱核への移行}\label{sec:heat-parity-limit}
+
+\begin{lemma}\label{lem:kernel-field}
+$F$ は束 $E$ の滑らかな切断で $\|F\|_\infty+\|\nabla F\|_2\le C$ とし，
+$t\asymp b^2$ とする．
+\[
+   D(x,y)=K_t(x,y)F(y)-p_t(x,y)F(x),\quad
+   D_1(x,y)=b\big((\nabla_x K_t(x,y))F(y)-d_xp_t(x,y) F(x)\big)
+\]
+とすれば，任意の固定 $a\ge0$ に対して $b\to0$ のとき
+\begin{equation}\label{eq:kernel-field}
+      \int (1+d(x,y)/b)^a V_b(y)(|D|^2+|D_1|^2)\,dm(x)dm(y)\to0 .
+\end{equation}
+多様体も切断も動いてよい．
+\end{lemma}
+\begin{proof}
+作用素ノルムで $|K_t(x,y)|_{\mathrm{op}}\le p_t(x,y)$ だから
+\[
+     \int |D(x,y)|^2/p_t(x,y)\,dm(x)dm(y)
+        \le 2\langle F,(1-P_t)F\rangle_{L^2}
+        \le 2t\|\nabla F\|_2^2 .
+\]
+Gaussian 上界で $D$ の主張が従う．
+微分についてまず $a=0$ で考える．$x$ に関する部分積分により
+\[
+ \begin{split}
+   \int V_b(y)|D_1|^2\,dm(x)dm(y)
+    \le {}& \int V_b(y)b^2
+       \big|(L_x K_t)F(y)-(L_x^{\mathrm{sc}}p_t) F(x)\big|\,|D|\,dm(x)dm(y)\\
+       &+b\int V_b(y)|\nabla F(x)|
+                \big(p_t|D_1|+b|d_x p_t||D|\big)\,dm(x)dm(y).
+ \end{split}
+\]
+これは $D_1=b\nabla_xD+bp_t\nabla F$ を代入して
+一回だけ微分を移した式である．
+第一項は \eqref{eq:pointwise-kernel}と $D$ の評価から零に近づく．
+第二項もスカラーの Gaussian 上界と勾配評価，
+および $D_1$ の重み付き二乗有界性によって $O(b)$ である．
+最後の有界性は \eqref{eq:bundle-energy}または
+\eqref{eq:pointwise-kernel}から任意に大きい $a$ で成り立つ．
+よって補間で結論を得る．
+\end{proof}
+
+\subsection{内部の試験方向の比較}
+
+次の補題では局所性の意味を明示する．
+$U$ に対し，固定した $\delta>0$ で $U_\delta$ の中に
+比較する量を与える．$o_{L^2}(1)$ はその上での二乗平均の意味である．
+$U$ と $U_\delta$ は列とともに動いてよい．
+滑らかな全体への延長を選ぶ場については向きの選択を仮定している．
+この仮定を使うのは極限の内点だけである．
+
+\begin{lemma}\label{lem:parity-comparison}
+$F_\pm$ は一様有界で微分の二乗積分も一様有界な
+$E$ の滑らかな大域切断とする．
+$U_\delta$ で
+\[
+                F_\pm=2^{-1/2}(1,\pm n)+o_{L^2}(1)
+\]
+とし，$n$ は可測な単位ベクトルとする．
+$w_\pm$ は一様有界な滑らかなベクトル場とする．
+$B$ が \eqref{eq:heat-coefficients}を満たし，
+$U_\delta$ で
+\begin{equation}\label{eq:eigen-directions}
+       B^j F_\pm=w_\pm^j F_\pm+o_{L^2}(1)
+\end{equation}
+であるとする．すると $U$ で
+\[
+      V_b(x)\left(\langle F_\pm(x),Q_{b,l}(x,x)F_\pm(x)\rangle
+          -[P^{\mathrm{sc}}_{b^2}
+                   (b\,\nabla_{w_\pm}P^{\mathrm{sc}}_{2b^2})^l](x,x)\right)
+                            \longrightarrow0\quad\text{in }L^1 .
+\]
+同じ結論は $K_{t_b}$ と $p_{t_b}$ の対角の比較についても成り立つ．
+\end{lemma}
+\begin{proof}
+各辺で入力側から順に
+\[
+ \begin{aligned}
+                K_t(x,y)F_\pm(y)&\longmapsto p_t(x,y)F_\pm(x),\\
+             b(\nabla_x K_t(x,y))F_\pm(y)&\longmapsto b(d_xp_t(x,y))F_\pm(x)
+ \end{aligned}
+\]
+と置き換える．微分のある辺ではその後
+\eqref{eq:eigen-directions}を使い，$b\,d_xp_t$ を $w_\pm(x)$ と縮約する．
+こうすると，次の辺の入力に同じ $F_\pm(x)$ を使える．
+この置き換えで生じた各誤差を，まだ置き換えていない左の辺と
+既に置き換えた右の辺の積の中で評価する．
+
+\proofstep{一辺の誤差}
+誤差の辺を $x,y$ とし，それとは異なる長い辺を一つ除く．
+補題\ref{lem:heat-cycle}の証明と同じく，他の頂点を積分すると，
+誤差核 $D_*$ の寄与は，ある固定 $a$ で
+\[
+            C\int (1+d(x,y)/b)^a |D_*(x,y)|
+                             (1+H_{t'}(y))\,dm(x)dm(y)
+\]
+以下である．実際，微分は各辺の始点で一回だから，
+誤差の辺の始点 $x$ に追加因子はなく，終点 $y$ に一つだけあり得る．
+\eqref{eq:kernel-field}と Cauchy--Schwarz でこの上界は零に近づく．
+ここでは重みにさらに十分大きい冪を入れ，
+反対側に \eqref{eq:volume-polynomial}を使う．
+\eqref{eq:eigen-directions}の誤差は同じ頂点で $H_{t'}$ 一つと
+掛かるだけなので，補題\ref{lem:heat-cycle}の一頂点の評価で零に近づく．
+$U_\delta$ の外の誤差は任意の冪で減少する．
+最後の $|F_\pm|^2$ も $U$ 上で一に $L^1$ 収束する．
+一つの核だけの対角なら二つの半時間に分ければ，同じ議論である．
+\end{proof}
