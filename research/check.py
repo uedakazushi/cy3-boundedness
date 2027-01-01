@@ -2517,4 +2517,24 @@ def critical_graph93():
     assert (1+R(1,100*10000))**6<R(3,2)
 critical_graph93()
 
+def critical_path94():
+    from sympy import Matrix, I
+    # U=(e,n,w), JU=(Je,Jn,Jw), normalised complex volume.
+    U=Matrix.eye(3)
+    x,y,z,a,b=symbols("x94 y94 z94 a94 b94",real=True)
+    A=I*Matrix([a,b,0])
+    phase=sum(d*Matrix.hstack(U[:,(k+1)%3],U[:,(k+2)%3],A).det()
+              for k,d in enumerate([x,y,z]))
+    assert expand(phase-I*(x*a+y*b))==0
+    flip=Matrix.diag(1,-1,-1)
+    assert flip.det()==1 and flip*flip==U
+    assert expand((-y)*(-b)-y*b)==0
+    r,u,s,v,V=symbols("r94 u94 s94 v94 V94",positive=True)
+    coef0=V**R(1,2)/r
+    coef1=coef0/u
+    assert simplify((coef0*coef1).subs(V,r*u*s*v)-s*v/r)==0
+    assert simplify(V**R(1,2)*u**(-3)*u**3/r-coef0)==0
+    assert simplify(u**(-3)*(V*u**3/r)**R(1,2)*(u**3/r)**R(1,2)-coef0)==0
+critical_path94()
+
 print("Auxiliary equalities and finite checks passed.")

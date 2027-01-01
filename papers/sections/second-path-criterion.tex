@@ -1,0 +1,61 @@
+% !TeX root = ../tensor-limits.tex
+\section{第二の周期を作る経路の条件}\label{sec:second-path-criterion}
+
+\begin{theorem}\label{thm:second-path-criterion}
+定理\ref{thm:critical-orbifold-disc}の設定で，
+第\ref{sec:second-angle-chart}節の条件を満たす経路を有限個とる．
+共通の端点では一組の座標だけを選ぶ．
+各歩に沿って命題\ref{prop:transport-along-small-steps}で指標を運び，
+指標はそれぞれの固定した座標近傍で有限個に限られるとする．
+各頂点で着く指標の和と出る指標の和は等しいとする．
+$b_j$ は各歩における次の中心の三座標，$\xi_j$ はその歩の指標とし，
+和には全経路の全ての歩を重複度込みで数える．このとき
+\begin{equation}\label{eq:must-zero-path}
+                   u_i\sum_j\langle J (b_j)_{\cH},\xi_j^\sharp\rangle
+                                                       \longrightarrow0 .
+\end{equation}
+\end{theorem}
+\begin{proof}
+\proofstep{移動から得る類}
+角座標には同じ頂点で基底の整線型結合を使っているので，
+指標の和の条件から \eqref{eq:angular-balance}が正確に従う．
+補題\ref{lem:integral-transgression}により
+命題\ref{prop:path-period-control}の三形式の和は整三次類 $z_i^1$
+を表す．\eqref{eq:cost-discrete}と \eqref{eq:step-harmonic-mass}で
+\[
+          \|z_i^1\|\le C\lambda_i^0/u_i=C\lambda_i^1 .
+\]
+また歩数は $O(1/u_i)$ なので
+\[
+    \frac{\operatorname{Im}Z_i(z_i^1)}{\lambda_i^1}
+               =-c_1 u_i\sum_j\langle J (b_j)_{\cH},\xi_j^\sharp\rangle
+                    +o(1).
+\]
+
+\proofstep{固定した中心から得る類}
+平坦な内球で $L_i(z_i)\le C$ を満たす点をとる．
+これは $\sigma_i$ の全質量の上界と極大不等式でできる．
+定理\ref{thm:marked-ball-volumes}の内点版に用いる
+\eqref{eq:small-edge-sum}は $t\widehat K_{i,t}(z_i)\le C' t$ で従う．
+よってこの中心でも補題\ref{lem:second-angle-chart}の三座標を使える．
+$Q^*\tau$ を零延長したものは整三次類 $z_i^0$ を与える．
+実際，$\tau$ は単位球のコンパクト台の整生成元であり，
+その閉球の逆像は座標近傍の内側にある．
+\eqref{eq:step-harmonic-mass}と同じ評価で
+$\|z_i^0\|\le C\lambda_i^0$ であり，
+$\Theta(e,n,w)=1$ と \eqref{eq:critical-second-measure}により
+$Z_i(z_i^0)/\lambda_i^0\to c_1>0$ となる．
+従って補題\ref{lem:two-angular-periods}により
+\eqref{eq:must-zero-path}を得る．
+\end{proof}
+
+内点の一つの平坦な球内で係数を固定し，二つの水平座標に
+同じ調和近似を使うと，\eqref{eq:must-zero-path}のその部分の和は
+両端の値の差から正確に求まる．
+一方，長さが $\delta$ 以下の経路の部分について，
+この和の絶対値は $C(\delta+u_i)$ 以下である．
+実際，$|b_j|\le1+o(1)$ であり，指標は固定した有限個に限られ，
+追加の細分は固定個数までとしている．
+以上は経路が与えられたときの必要条件である．
+辺へ行って戻る経路では，向きと反対に指標も変わることを
+実現する必要がある．

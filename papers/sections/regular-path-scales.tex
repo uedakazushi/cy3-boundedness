@@ -1,0 +1,47 @@
+% !TeX root = ../tensor-limits.tex
+\section{経路に沿う第二の拡大}\label{sec:regular-path-scales}
+
+\begin{proposition}\label{prop:regular-path-scales}
+補題\ref{lem:cost-all-points}の経路が固定した有限個の
+内点の座標球と辺の半円板の少し内側を通るとする．
+各点で $u_i$ を単位とすれば，
+定理\ref{thm:marked-ball-volumes}またはその内点版の結論が成り立つ．
+$G_*=K_2+\Lambda_2$，$W_*=U\times T_2$ である．
+
+次のいずれかのとき，この拡大では $H'$ は自明である．
+\begin{enumerate}
+ \item 中心が内点の平坦な部分に収束する．
+ \item 半円板で，$r_i$ を単位とする極限において中心が
+          積の球と等長な正則部分にある．
+\end{enumerate}
+その際の測度は
+\begin{equation}\label{eq:critical-second-measure}
+       (r_i/u_i^3)m_i\longrightarrow
+                (c_*/\ell)\,dV_U\,d\nu_{T_2}
+\end{equation}
+であり，$d\nu_{T_2}$ はトーラスの確率体積である．
+\end{proposition}
+\begin{proof}
+補題\ref{lem:cost-all-points}より \eqref{eq:small-edge-sum}が
+全ての経路上の点で，どの小さい半径を下端としても成立する．
+これで最初の結論と内点での主張が従う．
+$u_i=o(r_i)$ および $p_i$ の定義より，
+$H'$ が自明なら \eqref{eq:critical-second-measure}となる．
+
+半円板で第二の条件を満たす点列 $z_i$ をとる．
+もし $u_i$ の拡大で $H'=H$ ならば，
+\eqref{eq:controlled-ratio}の右辺は半径を十分大きくすると
+$3/4$ より小さくなる．実際，二つの持ち上げの距離は有限で，
+大きい球に対する和集合の体積比は体積比較で一に近づく．
+一方，$r_i$ の十分小さい固定倍では比は一に収束する．
+従って比が $3/4$ となる最大の半径 $t_i$ をこの間にとると，
+$t_i=o(r_i)$ である．
+$t_i$ の拡大に定理\ref{thm:marked-ball-volumes}を用いれば，
+やはり $H'=H$ である．そこでさらに半径を固定した大きな倍率で
+変えれば，再び比が $3/4$ より小さくなる．
+最大性に反するので主張を得る．
+\end{proof}
+
+特に \eqref{eq:first-regular-test} を満たす点列なら，
+補題\ref{lem:regular-first-windows}から第二の条件を使える．
+第二の条件は後で，反射の固定部分を避ける短い経路にも使う．

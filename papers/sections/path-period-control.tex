@@ -1,0 +1,86 @@
+% !TeX root = ../tensor-limits.tex
+\section{一歩での虚部と調和射影}\label{sec:path-period-control}
+
+$\rho$ は動径関数にとる．補題\ref{lem:integral-transgression}の
+$C$ の構成を，命題\ref{prop:transport-along-small-steps}の
+各歩で使う．閉じていない三形式に対しても $Z_i$ は
+第\ref{sec:two-angular-periods}節の積分を表すこととする．
+\[
+                         c_1=\frac{c_*}{\ell\sqrt8}.
+\]
+
+\begin{proposition}\label{prop:path-period-control}
+隣接する中心 $z,z'$ で，$Q$ と角 $T_\xi$ から，次の中心の
+$Q$ と運んだ指標の角への移動をとり，得られる三形式を $C_i$ とする．
+指標を固定した有限個に限る．移動を以下の条件を満たすように選べる．
+\begin{enumerate}
+ \item 台はもとの半径 $4A'u_i$ の球に含まれ，
+                           $|C_i|\le C u_i^{-3}$ である．
+ \item $b=Q_z(z')$ とし，その水平成分を $b_{\cH}$ とすると，
+ \begin{equation}\label{eq:step-imaginary-period}
+      \frac{\operatorname{Im} Z_i(C_i)}{\lambda_i^0}
+                =-c_1\langle J b_{\cH},\xi^\sharp\rangle+o(1).
+ \end{equation}
+ \item 調和三形式への直交射影を $\mathcal P_i^3$ とすると
+ \begin{equation}\label{eq:step-harmonic-mass}
+           \|\mathcal P_i^3 C_i\|_2\le C\lambda_i^0 L_{i,u_i}(z).
+ \end{equation}
+\end{enumerate}
+これらの評価は経路に沿って一様である．
+\end{proposition}
+\begin{proof}
+\proofstep{中心を移す}
+最初に $(Q_z-sb,T_{z,\xi})$ で $0\le s\le1$ とする．
+$|b|\le1+o(1)$ であるから，単位球を覆う部分には
+補題\ref{lem:second-angle-chart}の台の条件を使える．
+$U$ 上の体積形式を $dV_U$ として
+\[
+       -\int_0^1\rho(Q_z-sb)\,Q_z^*(\iota_b dV_U)
+                                      \wedge dT_{z,\xi}\,ds
+\]
+を得る．$u_i$ の単位での大きさは $O(1)$ である．
+同じ単位での極限の成分の計算は
+\[
+        \langle(\iota_b dV_U)\wedge\xi,\Theta\rangle
+                          =\sqrt{-1}\,\langle J b_{\cH},\xi^\sharp\rangle .
+\]
+実際，$b=e,n$ はそれぞれ $Je,Jn$ の係数を拾い，
+$b=w$ には $\xi^\sharp\in J\cH$ により寄与がない．
+\eqref{eq:critical-second-measure}で積分すれば，係数は
+\[
+             \sqrt{V_i/8}\,u_i^{-3}\frac{u_i^3 c_*}{r_i\ell}
+                               =c_1\lambda_i^0 .
+\]
+従ってこの部分は \eqref{eq:step-imaginary-period}を与える．
+
+\proofstep{三座標と角を次の中心のものに替える}
+$Q_z-b$ から，次の $Q_{z'}$ に向きの合う直交変換を施したものへ
+線型補間する．角も加法定数を合わせてから短い差を補間する．
+命題\ref{prop:transport-along-small-steps}より，
+$s$ の微分はいずれも $o(1)$ なので三形式の大きさは
+拡大した単位で $o(1)$ である．補間は次の中心の半径 $2A'$ の球で
+でき，$\overline D$ を覆う部分はその内部にある．
+
+残る向きの合う直交変換は $SO(3)$ 内の長さが有界な道で戻す．
+$Q_s=O_s Q_{z'}$ とすれば，積分で現れる
+$\iota_b dV_U$ の $b$ に相当するものは，
+符号を除いて $O_s^{-1}\dot O_s Q_{z'}$ である．
+従って極限での寄与は
+$\int_U q\rho(q)\,dq=0$ により零である．
+角の加法定数を戻すときは長さ $1/2$ 以下の回転を使う．
+その項は $Q_{z'}^*\tau$ の有界な定数倍であり，
+$\Theta(e,n,w)=1$ は実数なので虚部の寄与は極限で零である．
+このとき両端の写像は指定したものに正確に一致する．
+途中の球の取り替えは $\overline D$ を覆う部分で同じデータなので，
+補題\ref{lem:integral-transgression}において途中の頂点として扱える．
+
+\proofstep{調和射影}
+第一項の大きさの評価と Cauchy--Schwarz の不等式で，
+$B=B_{4A'u_i}(z)$ として
+\[
+       \|\mathcal P_i^3 C_i\|_2
+         \le C u_i^{-3}\sqrt{V_i\,m_i(B)}\sqrt{\mu_i^3(B)} .
+\]
+\eqref{eq:critical-second-measure}により $m_i(B)\le C u_i^3/r_i$
+であり，\eqref{eq:step-harmonic-mass}を得る．
+\end{proof}

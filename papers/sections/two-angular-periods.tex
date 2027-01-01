@@ -1,0 +1,64 @@
+% !TeX root = ../tensor-limits.tex
+\section{第二のトーラスと整三次類の二つの周期}\label{sec:two-angular-periods}
+
+定理\ref{thm:critical-orbifold-disc}の設定を続ける．
+定理\ref{thm:first-angular-obstruction}により
+\[
+             E_1=\R w,\qquad |w|=1,\quad
+              w\in\cW,\qquad E_2\subset J\cH,\qquad u_i=o(r_i).
+\]
+$Y^\circ$ は向き付けられている．
+$\cW$ の平行移動は向きを保つ水平の回転に対して恒等である．
+従って $w$ を内点で平行に選べる．
+$T_1$ の長さを $\ell$ とし，$T_2=E_2/\Lambda_2$ とする．
+向きの付いた水平正規直交枠を $(e,n)$ として
+$U=\langle e,n,w\rangle$ にこの順序で向きを付ける．
+辺の近くでは $e$ を接線，$n$ を内向き法線とする．
+$R$ は $n,w$ を同時に反転するから，$U$ の向きを保つ．
+
+$\Theta_i$ は直径一の計量で二乗長八の正則体積形式で，
+位相を調整して極限の平行枠で $\Theta(e,n,w)=1$ とする．
+つまり $U$ は向きの付いた Lagrange 部分空間で，
+その基底を用いた複素座標で $\Theta=dz_1\wedge dz_2\wedge dz_3$ である．
+$\Theta_i$ の位相の取り替えは，既に得た標識の同定を変えない．
+三次類 $z$ のノルムを調和代表の二乗積分の平方根，
+規格化した周期を
+\[
+      Z_i(z)=\frac{1}{\sqrt{8V_i}}\int_{X_i}
+                     \langle z,\Theta_i\rangle\,dV_i
+\]
+とする．内積を複素双線型に延長した．
+$H^3$ の外積のノルム $\|z\wedge z'\|$ は
+コホモロジー空間の第二外冪のものである．
+$b_3>2$ なら変形点の選択により
+\begin{equation}\label{eq:two-angle-power}
+   |\operatorname{Im}(Z_i(z)\overline{Z_i(z')})|
+                       \le C\|z\wedge z'\|^{1+1/256}
+\end{equation}
+が全ての整三次類で成り立つ（\cite[系18.2]{Short}）．
+
+\begin{lemma}\label{lem:two-angular-periods}
+$\lambda_i^0=\sqrt{V_i}/r_i$，$\lambda_i^1=\sqrt{V_i}/(r_i u_i)$
+とする．整三次類 $z_i^0,z_i^1$ が
+\begin{equation}\label{eq:two-angles-target}
+ \|z_i^a\|\le C\lambda_i^a\quad(a=0,1),\qquad
+ Z_i(z_i^0)/\lambda_i^0\to c\in\R\setminus\{0\},\qquad
+ \liminf_i|\operatorname{Im} Z_i(z_i^1)|/\lambda_i^1>0
+\end{equation}
+を満たすことはない．
+\end{lemma}
+\begin{proof}
+$\lambda_i^0\lambda_i^1\asymp s_i v_i/r_i\le s_i\to0$ である．
+$b_3>2$ なら \eqref{eq:two-angle-power} に反する．
+ここで $Z_i(z_i^1)/\lambda_i^1$ が有界なことも用いた．
+$b_3=2$ では交叉数は絶対値が一より小さい整数であり，
+二次元の非退化交代形式の空間で二つの類は一次従属になる．
+これも不可能である．
+\end{proof}
+
+第二の角座標を，最初の円周を一周する管で選ぶと，
+最初の角の整係数倍が加わる可能性がある．
+ここでは第二の長さで見たときの三つの実方向 $U$ のうち
+一方向に沿って移動し，その間に横断的な二方向と
+第二の角の積から三次類を作る．
+角の持ち上げの加法定数が周期に与える寄与も以下で調べる．

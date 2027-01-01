@@ -1,0 +1,46 @@
+% !TeX root = ../tensor-limits.tex
+\section{第二の指標を係数とする経路}\label{sec:second-torus-graph}
+
+第\ref{sec:balanced-flat-graph}節の議論で
+\[
+                  L=E_2,\qquad B=\operatorname{pr}_{E_2}J|_{\cH}
+\]
+とする．内点での係数は $\xi\in\Lambda_2^*$，内点の各端では
+着く指標の和と出る指標の和を等しくする．
+辺の端での条件を
+\begin{equation}\label{eq:second-negative-end}
+             R^*\xi=-\xi
+\end{equation}
+とする．ここで $R^*$ は第\ref{sec:critical-edge-frame}節の
+$R$ が指標に及ぼす作用である．
+
+\begin{lemma}\label{lem:second-torus-graph}
+これらの条件を満たす有限個の指標付きの経路で
+\begin{equation}\label{eq:second-graph-number}
+     \mathcal J=\sum_\lambda\int_\lambda
+          \langle J\dot\lambda,\xi_\lambda^\sharp\rangle\ne0
+\end{equation}
+となるものがある．
+全ての線分を，両端を結ぶ唯一の最短線となるように短く分け，
+辺をもつものは辺に向かう線分だけにしてよい．
+\end{lemma}
+\begin{proof}
+$E_2\ne0$ かつ $E_2\subset J\cH$ なので，$B$ は非零である．
+辺の外向き単位法線 $\nu$ に対し $J\nu$ は $R$ の負の固有方向で，
+射影した $B\nu$ も負の固有空間にある．
+従って命題\ref{prop:balanced-flat-graph}で辺での条件を
+負の固有空間への所属に替えて，同じ発散定理の証明が使える．
+まず実係数の経路の組が得られる．
+
+固定した経路の組に対し，内点での条件と
+\eqref{eq:second-negative-end}は整係数の線型な条件である．
+実際，平行移動も $R$ も格子を保つ．
+従って係数空間の有理点は稠密で，積分は実線型であるから，
+有理点をとって分母を払える．線分の細分と反転は
+定理\ref{thm:transport-angular-path}の証明のように行う．
+\end{proof}
+
+端の近くで考えるのは，辺へ進み，反射の作用を受けて
+出発点に戻る経路である．戻りでは指標も経路の向きも反転すると，
+\eqref{eq:second-graph-number}の寄与が二倍になる．
+内点から内点への経路も二度使えば，内点での和の条件が保たれる．

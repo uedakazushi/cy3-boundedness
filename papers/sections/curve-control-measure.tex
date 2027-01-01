@@ -1,0 +1,74 @@
+% !TeX root = ../tensor-limits.tex
+\section{経路上の積分と調和三形式の集中}\label{sec:curve-control-measure}
+
+有限個の平坦な内球と半円板を使う．
+前者では命題\ref{prop:uniform-first-scale}の向き付きの印，
+後者では補題\ref{lem:critical-edge-frame}の印を使う．
+それぞれで勾配の比較に必要な印の微分，調和座標の Hessian の
+三乗積分も含めて第\ref{sec:two-curvature-measures}節の
+$\beta_i$ の和をとる．
+実調和三形式の $L^2(dV_i)$ 正規直交基底を $\zeta_{i,k}$ とし
+\[
+    d\mu_i^3=\sum_k|\zeta_{i,k}|^2\,dV_i,\qquad
+    \sigma_i=m_i+\mu_i^3+\sum\beta_i,
+\]\[
+    L_{i,t}(z)=\left(\sup_{a\ge t}
+                   \frac{\sigma_i(B_a(z))}{V_a(z)}\right)^{1/2},
+      \quad L_i(z)=\sup_{t>0}L_{i,t}(z)
+\]
+とおく．ここで $L_{i,t}$ は第\ref{sec:odd-twisted-trace}節の
+熱核の跡とは別の量である．
+$\mu_i^3(X_i)=b_3(X_i)$ だから $\sigma_i(X_i)\le C$ である．
+
+\begin{lemma}\label{lem:curve-control-measure}
+半径 $t$ の球 $B$ に対して
+\begin{equation}\label{eq:cost-ball-mean}
+              \av_B L_i\,dm_i\le C L_{i,t}(z),\qquad z=\text{球の中心}
+\end{equation}
+である．$B$ の二点を独立に，球上の確率体積の定数倍以下の密度で
+選び，最短線 $\gamma$ で結ぶと，
+\begin{equation}\label{eq:cost-segment-mean}
+         \mathbb E\int_\gamma L_i\,ds\le C' t L_{i,t}(z)
+\end{equation}
+となる．$C'$ は密度の上界によってよい．
+\end{lemma}
+\begin{proof}
+$B$ 内で半径 $a\ge t$ の平均には体積比較で
+$C L_{i,t}(z)^2$ の上界がある．
+それ以下の半径では，$\sigma_i$ の $2B$ への制限に
+極大不等式を使う．$L_i$ が $\lambda$ を超える集合の相対質量は
+$C L_{i,t}(z)^2/\lambda^2$ 以下だから，分布関数を積分して
+\eqref{eq:cost-ball-mean}を得る．
+次に一方の点を固定し，最短線の後半の積分を
+その点を中心とする極座標で平均する．
+長さを $s$，積分位置を $b\in[s/2,s]$ とすると，
+極座標の Jacobian は $s$ での値が $b$ での値の $2^5$ 倍以下である．
+従って積分順序の交換で，後半の期待値は
+$C t\int_{3B} L_i\,dm_i/m_i(B)$ 以下である．
+前半は両端を入れ替え，\eqref{eq:cost-ball-mean}を用いる．
+\end{proof}
+
+\begin{lemma}\label{lem:cost-all-points}
+弧長で表示した経路 $\gamma_i$ の長さが下から正に抑えられ，
+\begin{equation}\label{eq:path-cost}
+                     \int_{\gamma_i} L_i\,ds\le C
+\end{equation}
+であるとする．経路上の全ての点 $z$ と十分小さい全ての $t>0$ で
+\[
+               L_{i,t}(z)\le C'/t,\qquad
+                          t\widehat K_{i,t}(z)\le C' t^{1/3}
+\]
+である．また経路を長さ $u_i$ の歩幅で分け，最後の歩幅だけ
+それ以下として，各端を $z_j$ とすると
+\begin{equation}\label{eq:cost-discrete}
+                   \sum_j u_i L_{i,u_i}(z_j)\le C'' .
+\end{equation}
+\end{lemma}
+\begin{proof}
+弧長で $t$ 以内の全ての $y$ に対して，
+球の包含と体積比較から $L_{i,t}(z)\le C L_i(y)$ となる．
+その弧長の範囲に長さ $t$ の区間をとれるので積分すればよい．
+$\widehat K_{i,t}$ は，各印での $\beta_i\le\sigma_i$ より
+二進環の和で $C L_{i,t}^{2/3}$ 以下である．
+最後は $t=u_i$ の区間を有界重複で使う．
+\end{proof}
