@@ -1,0 +1,26 @@
+% !TeX root = ../torus-variation.tex
+\section{円周上でつなぐ位置の選択}
+\label{sec:placing-the-seams-on-the-circle}
+
+\begin{lemma}\label{lem:placing-the-seams-on-the-circle}
+各重なりで前節の $w'=w_\ell'$ を
+\begin{equation}\label{eq:placing-the-seams-on-the-circle}
+     \frac1{A_i}\int_{\mathcal F_i\cap\{|w_i-w_\ell'|<q\rho_i\}}
+                 (1+H)\,dV_{\hat g_F}\le C\rho_i\mathcal B_i(H)
+\end{equation}
+となるように選べる．全ての $j$ に同じ位置を用いてよい．
+\end{lemma}
+\begin{proof}
+許される位置の全長には正の下界がある．
+$w'$ を動かして左辺を積分すると
+\[
+       \frac{2q\rho_i}{A_i}\int_{\mathcal F_i}(1+H)\,dV_{\hat g_F}
+\]
+以下である．補題\ref{lem:a-fixed-number-of-overlapping-arcs}で
+$\operatorname{vol}_{\hat g_F}\mathcal F_i\le C A_i$ だから，
+Cauchy--Schwarz 不等式を使えばよい．
+\end{proof}
+
+これらの位置を中心とする幅 $2q\rho_i$ の帯は互いに素である．
+各帯には実持ち上げを一つとるだけでよく，
+円周全体でその実数値を一致させる必要はない．

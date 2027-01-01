@@ -3421,4 +3421,25 @@ def check_character_grid():
 
 check_character_grid()
 
+# Local strips and integer winding of real lifts around a cycle.
+def check_circle_seams():
+    from sympy import Rational as Q, symbols, Matrix, simplify
+    assert (1+Q(4,100))*Q(64,2000) < 1
+    for n in (3,5,11):
+        constants = Matrix(symbols("p0:"+str(n)))
+        corrected = [c-sum(constants)/n for c in constants]
+        assert simplify(sum(corrected)) == 0
+        h = [0]
+        for c in corrected:
+            h.append(h[-1]+c)
+        assert simplify(h[n]-h[0]) == 0
+        shifts = list(range(-n,0))
+        # Given h_next-h_current = g + shift, the accumulated lift
+        # subtracts the shifts, and its winding is minus their sum.
+        changes = [constants[(j+1)%n]-constants[j]-shifts[j] for j in range(n)]
+        assert simplify(sum(changes)+sum(shifts)) == 0
+
+
+check_circle_seams()
+
 print("Auxiliary equalities and finite checks passed.")

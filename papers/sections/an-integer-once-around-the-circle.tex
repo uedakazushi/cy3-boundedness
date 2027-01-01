@@ -1,0 +1,42 @@
+% !TeX root = ../torus-variation.tex
+\section{円周を一周したときの整数}
+\label{sec:an-integer-once-around-the-circle}
+
+\begin{proof}[定理\ref{thm:a-single-character-all-around-the-circle}の残りの証明]
+$C_i$ 上で $w_\ell'$ を中心とする
+$|w_i-w_\ell'|<q\rho_i$ の帯を見る．
+この帯にある $C_i$ の全ての点で
+\[
+                     h_{\ell+1}-h_\ell-g_{\ell,j}\in\Z .
+\]
+この整数は一定である．実際，$h_{\ell+1},h_\ell$ の振動は
+前節で $o(1)$ である．
+$g_{\ell,j}$ については，$z_i'=z_i$ ならば
+補題\ref{lem:a-lift-along-a-short-strip}の構成から直ちに分かる．
+$z_i'=\tilde z_i$ の場合，注意が必要である．
+帯の中の $C_i$ の全体は，$\widetilde P_i$ に関する
+系\ref{cor:the-geometry-of-typical-lines}により直径 $O(\rho_i)$
+である．従って $z_i$ の振動も $O(\rho_i)$ であり，
+補題\ref{lem:a-lift-along-a-short-strip}で実持ち上げを順に選んだ
+有界個の連続する小区間に含まれる．この場合も振動は $o(1)$ となる．
+よって上の整数は一定で，絶対値は $o(1/\rho_i)$ である．
+
+$\theta_j-\theta_{*,j}$ の持ち上げを最初の弧で $h_\ell$ として始め，
+帯では $h_\ell+\chi_\ell g_{\ell,j}$ を使う．
+次の弧では前段の整数を調整する．
+円周を実直線に開き，$C_i$ も $w_i$ でこの直線に引き戻すと，
+この操作で一周に伴い値を一定の整数 $k$ だけ増す
+連続な実持ち上げが得られる．
+弧の数は有界なので，一周期内での絶対値と $|k|$ は
+$o(1/\rho_i)$ である．実直線上の座標を $\widehat L_i$ で割って
+$k$ を掛けたものを引くと，一つの実関数として $C_i$ に降りる．
+補題\ref{lem:oscillation-of-the-reference-character}で
+$w_i/\widehat L_i$ を $a_*$ に替えても，誤差は $o(1/\rho_i)$ である．
+
+最後に $C_i$ はコンパクトであり，この連続な実関数を同じ上限の
+まま近傍に連続延長できる．延長関数を法一で見たものと
+$\theta_j-\theta_{*,j}-k a_*$ との差は，十分小さい近傍で
+絶対値 $1/4$ 未満に持ち上がる．この差を補えば実持ち上げを得る．
+滑らかな円周値関数の連続な実持ち上げなので滑らかである．
+これで \eqref{eq:a-single-character-at-the-ends}が従う．
+\end{proof}

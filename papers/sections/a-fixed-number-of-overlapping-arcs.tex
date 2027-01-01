@@ -1,0 +1,53 @@
+% !TeX root = ../torus-variation.tex
+\section{円周を覆う固定個数の弧}
+\label{sec:a-fixed-number-of-overlapping-arcs}
+
+円周を長さ $\delta_i$ の等しい弧に分け，弧の中心を $w_\ell$ と書く．
+$\delta_i$ を定理\ref{thm:a-character-in-the-frame-on-a-level}の
+$c_2$ に比べ十分小さく，正の下界をもつようにとる．
+例えば $\delta_i\in[c_2/100,c_2/50]$ としてよい．
+$c_3$ は $\inf_i\delta_i/100$ 未満とする．
+弧の数は一様有界である．以後 $w_\ell$ からの差には
+近くの実数への持ち上げを使う．
+
+\begin{lemma}\label{lem:a-fixed-number-of-overlapping-arcs}
+定理\ref{thm:a-single-character-all-around-the-circle}で許す
+例外を除いて，次が成り立つ．
+\begin{enumerate}
+ \item $|w_i-w_\ell|\le\delta_i$ にある $\mathcal F_i$ の部分の
+ 開近傍に，定理\ref{thm:a-character-in-the-frame-on-a-level}での
+ 角座標 $\theta_j^\ell$ がある．
+ その部分の体積を $A_i$ で割ると一様有界で，
+ \[
+        \frac1{A_i}\int_{\mathcal F_i\cap\{|w_i-w_\ell|\le\delta_i\}}
+                   |\rho_i d\theta_j^\ell-\beta_{i,j}|^2\,dV_{\hat g_F}\to0 .
+ \]
+ \item 各弧で，$u_i=a$ に加え $w_i$ の値を固定する線のうち，
+ 長さが零に近づく例外集合を除き，
+ \eqref{eq:a-character-in-the-frame-on-a-level-local}を
+ $|z_i|\le 3c_3$ の各点で使える．
+ $C_i$ についても同じ比較が弧内の全ての点で成り立つ．
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+$(0,0,w_\ell)$ を近似する点を中心として
+第\ref{sec:the-inputs-on-balls-near-an-edge}節を使う．
+座標の定数を引くだけでよい．
+小球で見る逆像と大きい球内での同じ座標の全逆像とは，
+指定した値の範囲で一致する．実際，距離の近似により，
+後者の点は全て小球内の奥に入る．固有全射性は各小球で
+系\ref{cor:the-geometry-of-typical-lines}による．
+$p_i$ は $(a,0,w_\ell)$ の逆像に選べ，
+この $p_i$ から $\hat g_i$ で距離 $c_2$ 以内に指定の全ての点が入る．
+
+各球で系\ref{cor:two-families-of-lines-in-a-level}，
+定理\ref{thm:a-character-in-the-frame-on-a-level}及び
+系\ref{cor:intersecting-an-additional-line}を使う．
+内積と長さの両方の二乗平均収束から，第一の積分評価が従う．
+実際，枠の Gram 行列の収束も
+\eqref{eq:the-components-in-the-ambient-frame}で成り立つので
+差の二乗を展開して積分すればよい．
+体積には命題\ref{prop:no-excess-area-for-typical-levels}を使う．
+各局所の $A_i$ には比が一に近づく共通の数を使ってよい．
+必要な例外は各座標で引いた定数を戻してから合併する．
+\end{proof}

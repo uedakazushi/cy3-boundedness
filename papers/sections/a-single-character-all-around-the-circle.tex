@@ -1,0 +1,64 @@
+% !TeX root = ../torus-variation.tex
+\section{第一の円周を一周する角座標}
+\label{sec:a-single-character-all-around-the-circle}
+
+第\ref{sec:the-inputs-on-balls-near-an-edge}節の辺の点の近くで，
+$\hat g_i$ の大きい固定球上の座標を
+\[
+        (u_i,z_i,w_i),\qquad
+             (u_i,\tilde z_i,w_i),\qquad
+        w_i\in\R/\widehat L_i\Z,\quad \widehat L_i=B L
+\]
+と書く．ここからは $z_i$ を水平第三座標に使う．
+$u_i$ は実二座標であり，$w_i$ は第一の円周の弧長座標である．
+$\widehat L_i$ は辺の対応する時刻での長さから定める．
+円周の向きは Kähler 形式との対が正になるものを使う．
+第\ref{sec:coordinates-with-small-hessians-on-the-cylinder}節の
+広い球での選択を用い，$\tilde z_i-z_i=o(1)$ としておく．
+二つの第三座標は同じでもよい．水平の定数は，座標の原点が
+大きい球の内側に対応するように選び，
+$B^3_1(0)\times(\R/\widehat L_i\Z)$ の上で両写像は固有であるとする．
+必要な大きさは標本ごとに固定できる．
+
+$\beta_{i,j}$ は枠 $E_i$ の各ベクトルの $\hat g_i$ による計量双対を
+$\lambda_j$ の各成分を係数として足した一形式とする．
+$H$ を非負の連続関数とする．
+
+\begin{theorem}\label{thm:a-single-character-all-around-the-circle}
+ある固定した $c_3>0$ に対し，
+$|a|<c_3$ の値の平面から面積が零に近づく集合を除く．
+残った各 $a$ について
+\[
+          \mathcal F_i=\{u_i=a,\ |z_i|\le 2c_3\},\qquad
+        \mathcal B_i(H)=
+         \left(1+\frac1{A_i}\int_{\mathcal F_i}H^2\,dV_{\hat g_F}\right)^{1/2}
+\]
+とする．$\mathcal F_i$ の開近傍で滑らかな円周値関数
+$\theta_j$，$1\le j\le r'$ をとり，
+\begin{equation}\label{eq:a-single-character-all-around-the-circle}
+       \frac1{A_i}\int_{\mathcal F_i}
+         (1+H)|\rho_i d\theta_j-\beta_{i,j}|\,dV_{\hat g_F}
+                                    \le o(1)\mathcal B_i(H)
+\end{equation}
+とできる．$o(1)$ は $H$ によらず，角座標の選択は $H$ によってよい．
+
+また $z_i'=z_i,\tilde z_i$ の各々に対し，体積が零に近づく
+例外の三つ組 $(a,c')$ を除く．$|c'|<c_3$ として
+\[
+                       C_i=\{u_i=a,\ z_i'=c'\}
+\]
+とする．第\ref{sec:a-character-on-a-three-coordinate-tube}節で定める
+基準の角座標を $a_*$，$\theta_{*,j}$ とすると，
+$C_i$ の開近傍で，整数 $k$ と滑らかな実関数 $h$ により
+\begin{equation}\label{eq:a-single-character-at-the-ends}
+             \theta_j=\theta_{*,j}+k a_*+h\bmod\Z,\qquad
+                       |k|+\sup|h|=o(1/\rho_i)
+\end{equation}
+とできる．この近傍の幅には下界を要求しない．
+\end{theorem}
+
+第一の角座標 $a_*$ は $w_i/\widehat L_i$ を使える．
+同じ $C_i$ に至る別の移動と共通のものにもできる．
+$\rho_i$ の単位は $s_i$ なので，
+\eqref{eq:a-single-character-at-the-ends}の実関数は
+$s_i/t_i$ を掛けると一様に零に近づく．

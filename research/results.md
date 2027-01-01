@@ -27,6 +27,10 @@ $d=H^3$、$c=Hc_2(X)$、$D$ は $H/d^{1/3}$ の Ricci 平坦計量の直径と�
 
 ## 二次元極限の密度とテンソルの近似
 
+**第一の円周の一周にわたる角座標。** [トーラスの変化稿定理71.1](../papers/sections/a-single-character-all-around-the-circle.tex) は同稿定理61.1の設定で、二つの水平座標の値を固定し、第一の円周の一周にわたって角座標をつなぐ。微分と指定した枠の成分との差を非負の連続関数で重み付けして一乗積分し、重みの二乗積分で評価する。
+
+[補題73.1](../papers/sections/a-lift-along-a-short-strip.tex) は角座標の差を実数に持ち上げ、[補題74.1](../papers/sections/placing-the-seams-on-the-circle.tex) は重みに応じてつなぐ位置を選ぶ。[命題76.1](../papers/sections/a-character-on-a-three-coordinate-tube.tex) は三座標を固定した端に基準の角座標を与え、[第79節](../papers/sections/an-integer-once-around-the-circle.tex) で一周後の整数を評価する。三次類を作るためには、この端の比較と積分評価を辺ごとに合わせる必要がある。
+
 **等位面上での向きと枠の成分。** [トーラスの変化稿定理61.1](../papers/sections/a-character-in-the-frame-on-a-level.tex) は同稿定理51.1の下でさらに例外の値を除き、残った各等位面の内側で、第五の長さの格子の基底に対応する角座標を選ぶ。最後の二つの長さの比には条件を課さない。周囲での微分の各成分は第五の長さを掛けて等位面の上で二乗平均収束する。
 
 [命題65.1](../papers/sections/a-single-row-on-the-grid.tex) は縦横の線の交点を使って整数の周期を同定し、[命題66.1](../papers/sections/bounds-for-the-marked-rows.tex) は線の外での微分の二乗積分を評価する。[補題67.1](../papers/sections/an-ambient-family-of-local-lifts.tex) と [命題68.1](../papers/sections/correcting-the-angles-near-the-lines.tex) は周囲での平均収束を等位面上の評価に移す。[系70.1](../papers/sections/intersecting-an-additional-line.tex) は水平座標を一つ入れ替えるときの比較を与える。第一の円周の一周にわたる角座標の貼り合わせと周期への応用が残る。

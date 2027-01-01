@@ -1,0 +1,36 @@
+% !TeX root = ../torus-variation.tex
+\section{円周を含む等位面上の測度}
+\label{sec:the-measure-on-a-cylindrical-level}
+
+\begin{corollary}\label{cor:the-measure-on-a-cylindrical-level}
+定理\ref{thm:a-single-character-all-around-the-circle}の残った値で，
+さらに面積が零に近づく例外を除く．
+$\mathcal F_i$ での体積を $A_i$ で割り $(z_i,w_i)$ で押し出すと，
+\begin{equation}\label{eq:the-measure-on-a-cylindrical-level}
+ \left\|(z_i,w_i)_*
+        \big(A_i^{-1}dV_{\hat g_F}|_{\mathcal F_i}\big)
+                  -dz\,dw|_{[-2c_3,2c_3]\times(\R/\widehat L_i\Z)}
+                  \right\|_{\mathrm{TV}}\longrightarrow0 .
+\end{equation}
+また，$n_{i,1},n_{i,2}$ を $du_i$ の二つの勾配を順に正規直交化した
+単位法線とする．枠 $E_i$ でこの二つは指定の水平二方向に，
+$dw_i$ は指定の円周方向の余ベクトルに，
+$\hat g_i$ の平行な複素体積形式と Kähler 形式の成分は
+指定の値に，いずれも $A_i^{-1}dV_{\hat g_F}$ について
+二乗平均で近づく．
+\end{corollary}
+\begin{proof}
+第\ref{sec:a-fixed-number-of-overlapping-arcs}節の各弧で
+命題\ref{prop:no-excess-area-for-typical-levels}を使い，
+円周を弧の中に含まれる区間に重複なく分けて足せば第一式を得る．
+$du_i,dw_i$ と平行な形式の各成分，Gram 行列については
+周囲での収束と余面積公式を使う．
+正規直交化は Gram 行列が単位行列に近いところで一様に連続であり，
+残りの質量は零に近づく．単位法線の有界性から結論を得る．
+\end{proof}
+
+例えば，端の二つの水平方向の条件が
+$z_i<c_0'$ と $\tilde z_i<c_1'$ であれば，
+その指示関数の差の積分に第一式を使える．
+$\tilde z_i$ を $z_i$ で置き換える誤差は，
+幅 $o(1)$ の帯の規格化体積で抑えられるからである．

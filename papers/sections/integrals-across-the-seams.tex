@@ -1,0 +1,34 @@
+% !TeX root = ../torus-variation.tex
+\section{角座標をつなぐときの積分の誤差}
+\label{sec:integrals-across-the-seams}
+
+\begin{proof}[定理\ref{thm:a-single-character-all-around-the-circle}の積分評価の証明]
+$w_\ell'$ の前後の帯では，$w_i$ の滑らかな関数 $\chi_\ell$ を，
+前の端の近くで零，後の端の近くで一，
+$0\le\chi_\ell\le1$，$|d\chi_\ell|\le C/\rho_i$ ととる．
+帯で
+\[
+                   \theta_j=\theta_j^\ell+\chi_\ell g_{\ell,j}\bmod\Z
+\]
+とする．帯の間では対応する弧の $\theta_j^\ell$ をそのまま用いる．
+帯の両端の近くでは写像が正確に一致するので，
+$\mathcal F_i$ の周囲に一つの滑らかな円周値写像を得る．
+実際，各角座標の開な定義域と
+\eqref{eq:a-lift-along-a-short-strip}に制限してつなげば，
+$\mathcal F_i$ の全体を含む開集合がとれる．
+
+微分は二つの微分の凸結合に $g_{\ell,j}\,d\chi_\ell$ を加えたものである．
+凸結合については，補題\ref{lem:a-fixed-number-of-overlapping-arcs}と
+Cauchy--Schwarz 不等式で \eqref{eq:a-single-character-all-around-the-circle}の
+上界を得る．残る項については
+\[
+      \rho_i |g_{\ell,j}\,d\chi_\ell|\le o(1/\rho_i)
+\]
+だから，\eqref{eq:placing-the-seams-on-the-circle}と合わせれば
+各帯の寄与も $o(1)\mathcal B_i(H)$ となる．
+帯の数は有界であり，所要の評価を得る．
+\end{proof}
+
+帯の中での微分の二乗積分はここで評価していない．
+後で調和三形式と対をとるときのため，その点ごとの長さの和を
+初めから $H$ とすることができるようにした．

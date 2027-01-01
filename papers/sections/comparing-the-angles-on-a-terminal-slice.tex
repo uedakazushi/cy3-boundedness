@@ -1,0 +1,38 @@
+% !TeX root = ../torus-variation.tex
+\section{端の等位面での実関数の比較}
+\label{sec:comparing-the-angles-on-a-terminal-slice}
+
+一つの弧で $C_i$ を考える．
+以下の持ち上げは $C_i$ 上で連続であれば十分である．
+
+\begin{lemma}\label{lem:comparing-the-angles-on-a-terminal-slice}
+$C_i\cap\{|w_i-w_\ell|<\delta_i\}$ の上で
+$\theta_j^\ell-\theta_{*,j}$ に連続な実持ち上げ $h_\ell$ があり，
+\begin{equation}\label{eq:comparing-the-angles-on-a-terminal-slice}
+                        \sup|h_\ell|=o(1/\rho_i)
+\end{equation}
+である．さらに，この弧内の任意の長さ $2q\rho_i$ 以下の
+区間の全逆像で，$h_\ell$ の振動は $o(1)$ である．
+\end{lemma}
+\begin{proof}
+$w_i$ で弧を長さ $4q\rho_i$ 以下の小区間で順次覆う．
+隣同士だけが交わり，幅 $2q\rho_i$ の任意の区間には
+連続する有界個の小区間が会うようにとる．
+各小区間の中央の値を $C_i$ でとる点を $x$ とする．
+この小区間の全逆像は，$C_i$ に限れば
+系\ref{cor:the-geometry-of-typical-lines}と
+\eqref{eq:the-two-lengths-along-a-line}により $B_{R_x}(x)$ に入る．
+従って \eqref{eq:a-character-in-the-frame-on-a-level-local}と
+補題\ref{lem:oscillation-of-the-reference-character}で，
+各小区間の全逆像において $\theta_j^\ell-\theta_{*,j}$ は
+定数の誤差を除き一様に $o(1)$ である．
+双方の弧で使う第三座標が異なる場合には
+系\ref{cor:intersecting-an-additional-line}を使った．
+
+小区間ごとに小振動の実持ち上げをとり，隣の区間と交わるところで
+一定の整数を加えて合わせる．隣の区間との重なりの逆像は全射性から
+必ず存在し，その上で振動の小ささから一つの整数で足りる．
+従って初めの実数値を有界にとれば，小区間の数の評価により
+\eqref{eq:comparing-the-angles-on-a-terminal-slice}となる．
+最後の主張も有界個の小区間での比較で得られる．
+\end{proof}

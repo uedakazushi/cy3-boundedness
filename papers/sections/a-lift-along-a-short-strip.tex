@@ -1,0 +1,48 @@
+% !TeX root = ../torus-variation.tex
+\section{二つの弧の重なりでの実持ち上げ}
+\label{sec:a-lift-along-a-short-strip}
+
+隣り合う二つの弧の中心の中点から $\delta_i/10$ 以内にある
+$w'$ を選ぶ．両方の弧で，前節の第二の結論の例外でないとする．
+トーラス $T'$ の直径を $D'$ と書く．
+$D'$ の一様な正の下界の百分の一より小さい定数を $q>0$ とする．
+
+\begin{lemma}\label{lem:a-lift-along-a-short-strip}
+開集合
+\begin{equation}\label{eq:a-lift-along-a-short-strip}
+        |u_i-a|<q\rho_i,\quad |w_i-w'|<q\rho_i,\quad
+                                  |z_i|<5c_3/2
+\end{equation}
+の上で $\theta_j^{\ell+1}-\theta_j^\ell$ を滑らかな実関数
+$g_{\ell,j}$ に持ち上げ，
+\begin{equation}\label{eq:a-lift-along-a-short-strip-size}
+     \sup|g_{\ell,j}|=o(1/\rho_i),\qquad
+     \rho_i(|d\theta_j^{\ell+1}|+|d\theta_j^\ell|)\le C
+\end{equation}
+とできる．
+\end{lemma}
+\begin{proof}
+$z_i$ の区間を長さが $2q\rho_i$ 以下の開区間で順に覆い，
+隣同士だけが重なり，個数は $O(1/\rho_i)$ とする．
+各区間内で中心値を一つとり，$u_i=a$，$w_i=w'$ で
+この中心値をとる点 $x$ を選ぶ．
+系\ref{cor:the-geometry-of-typical-lines}の証明により，
+この小区間にある \eqref{eq:a-lift-along-a-short-strip}の全体は
+$B_{(D'+4q+o(1))\rho_i}(x)$ に入る．
+\eqref{eq:the-two-lengths-along-a-line}から，これはどちらの
+局所表示での $B_{R_x}(x)$ にも入る．
+従って二つの角座標をここで比較でき，微分の上界を得る．
+局所持ち上げ同士の差は定数の差を除いて一様に小さいから，
+\eqref{eq:a-character-in-the-frame-on-a-level-local}により
+この小区間の逆像で差の振動は $o(1)$ である．
+
+各逆像で振動 $o(1)$ の実持ち上げをとる．
+隣の区間との重なりの逆像は空でなく，二つの実持ち上げの差は
+一点ごとに整数で，振動の小ささから全体で同じ整数である．
+最初の区間で一つの値の絶対値を $1/2$ 以下にとり，
+隣の実持ち上げに整数を加えて順に一致させる．
+振動の和は $O(1/\rho_i)\,o(1)=o(1/\rho_i)$ なので結論を得る．
+\end{proof}
+
+この実持ち上げの評価は，$w'$ を動かしても一様である．
+逆像の各点が，値を固定した線そのものの点でなくてもよいことに注意する．
