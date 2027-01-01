@@ -1,0 +1,103 @@
+% !TeX root = ../mirror-lattice.tex
+\section{第三の尺度までの一次元内容}\label{sec:thin-length}
+
+第三の尺度で止めれば，補題\ref{lem:second-content}で除いた球の
+半径の和そのものを小さくできる．
+
+\begin{proposition}\label{prop:thin-length}
+第\ref{sec:isotropic-pair}節の設定で $B_{Lr_i}(a_i)$ から
+半径 $d_{i,j}$ の有限個の球を除き，
+\begin{equation}\label{eq:thin-length}
+                       d_{i,j}\ge s_i,\qquad \sum_j d_{i,j}=o(u_i)
+\end{equation}
+とできる．その外では定理\ref{thm:thin-defects}の結論が
+$s_i$ 以上 $r_i$ 以下の尺度で成り立つ．
+さらに $|b-b_0|<3u_i$ で，
+除外球の像を囲む半径の和が $o(u_i)$ の円板を除くと，次が成り立つ．
+任意の固定した $C_0>0$ と $s_i\le t_i\le u_i$ に対し，
+$|F_i(z_i)-b|\le C_0 t_i$ を満たす点で
+$t_i$ 以上の尺度で同じ結論が使える．
+$t_i=o(u_i)$ で $|F_i(z_i)-b_0|=O(u_i)$ なら，
+この $t_i$ の単位で中心の値を引いた $P_i$ は
+$\mathcal H\oplus A$ への直交射影に収束し，
+各固定半径の球上で微分も枠を介して二乗平均で収束する．
+\end{proposition}
+
+\begin{proof}
+$u_i\le t\le r_i$ では命題\ref{prop:second-base}を用いる．
+$r_i=u_i$ のときは道上の中心での平坦な極限そのものによる．
+$s_i\le t\le u_i$ では $p_i(t)\asymp t^4/(r_i u_i)$ である．
+補題\ref{lem:second-content}の証明で
+$\epsilon_i=(r_i u_i)^{1/8}$ とすると，四乗積分の閾値は
+\[
+             \epsilon_i^4\,\frac{t}{u_i}\frac{p_i(t)}{t^4}
+                    \ge c\epsilon_i^4\,t/(r_i u_i^2)
+\]
+である．従って五倍した球の半径の和は
+$C u_i\sqrt{r_i u_i}$ 以下となる．
+残りは同じ証明で，値の円板は各半径を十分ゆっくり発散する
+倍率で大きくしておく．
+$P_i$ の微分には \eqref{eq:pair-uniform}を用いて
+\cite[系31.2]{Short} を $u_i$ より十分ゆっくり小さくした半径から使う．
+\end{proof}
+
+以下，上の円板を除いた値を使う．
+水平座標を $b$ だけ平行移動して
+\[
+     P_i^b=(F_i-b,\pi_i),\qquad
+     B_i(M)=(-M s_i,M s_i)^2\times Y_i,\qquad
+     U_i(M)=(P_i^b)^{-1}B_i(M)
+\]
+と書く．$U_i(M)$ は常に上記の大きい球内に限る．
+$M$ は任意の固定した正の数とし，以下ではさらに大きい範囲の
+座標を必要に応じて同時に使う．
+
+\begin{lemma}\label{lem:pair-model}
+$P_i^b$ は $B_i(M)$ 上で固有である．
+任意の $q_i\in B_i(M)$ に対して $z_i$ があり，
+$d(P_i^b(z_i),q_i)=o(s_i)$ である．また，
+\begin{equation}\label{eq:pair-width}
+            (P_i^b)^{-1}B_{C s_i}(q_i)
+                  \subset B_{(C+\operatorname{diam}T+o(1))s_i}(z_i)
+\end{equation}
+である．$z_i$ で $s_i$ を単位とすると，
+極限は指定した作用の $\R^4\times T$ となり，
+$P_i^b$ は中心の値を引いて $\R^4$ への射影に収束する．
+\end{lemma}
+\begin{proof}
+$r_i=u_i$ なら最初のトーラスの近似により，
+そうでなければ系\ref{cor:second-width}と第二の指標の近似により，
+像までの距離の最小値は $o(u_i)$ である．
+所定の $q_i$ の $O(s_i)$ 以内に写る点は
+$\pi_i$ も含めて比較すると互いに $o(u_i)$ 以内である．
+実際，$u_i=o(r_i)$ では，まず系\ref{cor:second-width}により
+$O(u_i)$ 以内にあり，$u_i$ での極限の四座標全体が単射である．
+以後は命題\ref{prop:thin-length}により，
+命題\ref{prop:second-bundles}の I の最小値および幅の議論を適用できる．
+その議論では $\kappa$ の制限に関する条件は使わない．
+\end{proof}
+
+\begin{corollary}\label{cor:pair-mass}
+$M>0$ を固定すると
+\[
+             m_i(U_i(M))\asymp s_i^2,\qquad
+             m_i(B_{s_i}(z_i))\asymp p_i(s_i)\asymp s_i^4/(r_i u_i)
+\]
+となる．さらに，上記の任意の $q_i$ と，平坦な座標で固定した
+滑らかなコンパクト台の関数 $h$ について
+\begin{equation}\label{eq:pair-convolution}
+     \frac1{p_i(s_i)}\int h\big((P_i^b-q_i)/s_i\big)\,dm_i
+                    \longrightarrow c_T\int_{\R^4}h\,dx
+                   \qquad(c_T>0)
+\end{equation}
+が成り立つ．積分には台を含む範囲を使う．
+\end{corollary}
+\begin{proof}
+最後の式は \eqref{eq:pair-width}と $\R^4\times T$ での
+平坦な積測度による．定数は $T$ の体積を単位球の体積で割ったものである．
+$Y_i$ の単射半径は $u_i$ の正の定数倍以上であり，
+$B_i(M)$ を半径が $s_i$ に比例する球で覆うと，
+球の数は $r_i u_i/s_i^2$ と比較できる．
+最大分離集合からの被覆とその中の互いに交わらない小球に
+最後の式を使えば第一式が従う．
+\end{proof}

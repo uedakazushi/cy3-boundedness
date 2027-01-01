@@ -1,0 +1,78 @@
+% !TeX root = ../mirror-lattice.tex
+\section{Kähler 形式が消える二平面}\label{sec:isotropic-pair}
+
+以下，定理\ref{thm:halfturn-cones}で内点に錐点があるとする．
+ここで $w_1$ の記号を改め，
+$\mathcal N$ の正規直交基底を $n_1,n_2$，
+$\mathcal W$ の正規直交基底を $w_1,w_2=Jw_1$ とし，
+最初の二方向と残る二方向を
+\[
+          A=\R n_1\oplus\R w_1,\qquad S=\R n_2\oplus\R w_2
+\]
+と書く．半回転は $n_1,n_2$ の符号を反転し，$w_1,w_2$ を固定する．
+$A$ でも $S$ でも Kähler 形式は零である．
+$s_i=o(u_i)$，$v_i=s_i$ または $v_i=o(s_i)$ である．
+$s_i$ で現れるトーラスを $T$，その接空間を $E\subset S$，
+格子を $\Lambda$ とする．
+この節以後では $E$ を第三の方向と呼ぶ．
+$E$ は，$\mathcal W$ への射影が非零ならば，
+半回転で不変なので $w_2$ を含む．
+
+\begin{theorem}\label{thm:isotropic-pair}
+この場合，$E=\R n_2$，$v_i=o(s_i)$ となる．
+特に $A$ 内の $\mathcal W$ 成分をもつ指標の次に現れる
+$\mathcal W$ の方向は，最も小さい尺度に限られる．
+\end{theorem}
+
+示すべきことは二つある．第一は，第三の指標を貼り合わせる際の
+障害を，最初の二方向のトーラス上の整数として閉路に沿って比較すること．
+第二は，その整数が零のときに，微分の誤差を一様に小さくして貼り合わせること．
+\cite[定理30.1]{Short} の証明で使った閉二形式はここでは使えない．
+第\ref{sec:volume-average}節では $S$ の面積形式で置き換え，
+平均と外微分の交換で生じる項を評価する．
+
+\subsection{最初の二方向の座標}
+命題\ref{prop:framed-loop}の道上の中心 $a_i$ において，
+第\ref{sec:second-base}節と同じ大きい球で
+二つの調和座標を $F_i$ とする．
+最初の二方向への写像 $\pi_i$ とその目標 $Y_i$ は次のものを使う．
+\begin{enumerate}
+ \item $r_i=u_i$ では $Y_i=r_i T_1$ とする．
+ 最初のトーラスの指標格子の基底を使い，
+ \eqref{eq:triple-map}の二つの角座標から $\pi_i$ を作る．
+ \item $u_i=o(r_i)$ では $Y_i=r_iT_1\times u_iT_2$ とする．
+ 第\ref{sec:second-gauges}節で $|b_0|\le r_i$ を用い，
+ 第一の円周と，第二の指標の生成元から $\pi_i$ を作る．
+\end{enumerate}
+後の場合も第一の円周の方向は $n_1$ または $w_1$ であり，
+第二の円周の方向は残る一つである．
+第\ref{sec:second-base}節の命題\ref{prop:second-base}から
+第\ref{sec:second-gauges}節の補題\ref{lem:second-gauges}まででは
+$u_i=o(r_i)$ 以外に \eqref{eq:second-cases}の条件を用いていない．
+前の場合にも $|b_0|\le r_i$ を許す．
+トーラスの向きは $A$ の一つの向きで固定し，閉路に沿って移動する．
+$P_i=(F_i,\pi_i)$ は
+\begin{equation}\label{eq:pair-uniform}
+                 |dP_i|\le C,\qquad |\Delta P_i|\le C/u_i
+\end{equation}
+を満たす．Laplacian は平坦な局所座標でとる．
+
+\subsection{閉路に沿う選択の意味}
+閉路の分点では，水平座標を第\ref{sec:second-invariance}節のように
+凸結合により移してよい．
+また $u_i=o(r_i)$ で $\pi_i$ の第二成分を変更するときには，
+\eqref{eq:second-change}の調整を行う．
+この調整は，$Y_i$ の座標で
+\[
+                (x,y)\longmapsto(x,y+u_i\ell_2 g_i(x))
+\]
+という微分同相を与える．$\ell_2$ は $T_2$ の円周の長さである．
+微分は単位行列に一様に近づき，写像の次数は一である．
+調整後の二つの第二成分は元の単位で $o(u_i)$ の差しかない．
+第一成分は平行移動後，元の単位で $o(r_i)$ の差でよい．
+相対的に近い二つの円周座標の間では短い弧による補間も許す．
+\eqref{eq:pair-uniform}と，$r_i$ での第一成分の近似，
+$u_i$ での各成分の微分の二乗平均近似は補間中も保たれる．
+これは第一成分については命題\ref{prop:second-base}の証明，
+第二成分については補題\ref{lem:second-gauges}による．
+$r_i=u_i$ ではトーラス全体で近い二つの写像の短い線分を使えばよい．

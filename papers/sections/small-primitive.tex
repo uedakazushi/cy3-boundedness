@@ -1,0 +1,125 @@
+% !TeX root = ../mirror-lattice.tex
+\section{二次元トーラスに沿う小さい原始形式}\label{sec:small-primitive}
+
+$K_0$ を $Y_i$ 上の平行二形式で
+$\int_{Y_i}K_0=\int_{Y_i}K$ を満たすものとする．
+同じ記号で底への引き戻しを表す．
+$|K_0|\le C$ は \eqref{eq:third-integer-size}による．
+
+\begin{lemma}\label{lem:small-primitive}
+$B_i(M)$ 上に滑らかな一形式 $\zeta$ をとり
+\[
+                        d\zeta=K-K_0,\qquad \sup|\zeta|=o(1)
+\]
+とできる．
+\end{lemma}
+\begin{proof}
+まず水平二座標で平均した $Y_i$ 成分の二形式を $\overline K$ とする．
+$\overline K$ の四乗平均には \eqref{eq:volume-f}による上界がある．
+各区間座標で $K=dt\wedge a(t)+b(t)$ と書いて
+$a$ の平均零の原始関数をとる操作を $\mathcal L$ とすれば，
+$d\mathcal L+\mathcal Ld$ は恒等から $b$ の平均を引いたものになる．
+これは区間での微分と他の座標での微分を分ければ分かる．
+$\mathcal L$ の一様ノルムは作用素として区間の長さの定数倍以下である．
+この操作を二つの区間について行い，$K-\overline K$ の原始形式を
+上界 $C_M s\|K\|_\infty=o(1)$ で得る．
+
+$Y_i$ に，長さが $r_i,u_i$ と比較でき，なす角の正弦が
+正の定数以上である周期格子基底をとる．
+単位正方形のトーラスに戻した $\overline K-K_0$ の係数を $k$ とすれば，
+$\int k=0$，$\|k\|_4\le C r_i u_i$ である．
+固定トーラスの Poisson 方程式 $\Delta f=k$ の平均零解を用いると，
+$*df$ は符号を合わせて原始形式となり，
+$W^{2,4}$ 評価と Sobolev 埋め込みで
+$\|df\|_\infty\le C r_i u_i$ である．
+$Y_i$ に移すと上界は $C r_i$ となる．
+二つの原始形式を加えて結論を得る．
+\end{proof}
+
+\begin{theorem}\label{thm:zero-third}
+\eqref{eq:volume-push}の下で，$e_i(\xi)=0$ ならば
+$U_i(M)$ 上に $\R/(s_i\Z)$ 値の滑らかな関数 $\varphi$ が存在し，
+\begin{equation}\label{eq:zero-third}
+       \sup|d\varphi|\le C,\qquad
+       \operatorname{Av}_{(P_i^b)^{-1}B_{s_i/2}(q)}
+                 |d\varphi-(A_i\xi^\sharp)^\flat|^2=o(1)
+\end{equation}
+となる．平均は境界から $s_i$ 以上離れた全ての $q$ について一様である．
+\end{theorem}
+\begin{proof}
+このとき $K_0=0$ であるから，補題\ref{lem:small-primitive}により
+$\beta_a-\zeta$ は閉じており，その一様ノルムは $o(1)$ である．
+$D_a$ 上で $dh_a=\beta_a-\zeta$ とすると，
+\[
+                       G_{ab}-h_a+h_b\bmod s_i
+\]
+は定数の円周値一次コサイクルになる．
+このコサイクルを表す底の平行一形式 $\nu$ とその局所円周値
+原始関数 $k_a$ を，
+\[
+         k_a-k_b=G_{ab}-h_a+h_b\bmod s_i,\qquad
+         \sup|\nu|\le C s_i/u_i=o(1)
+\]
+となるようにとれる．実際，$Y_i$ の上記の二つの基底で
+周回の和を長さ $s_i/2$ 以下の実数に持ち上げて $\nu$ をとる．
+各局所原始関数の差と指定した定数との差は全ての閉路で和が零だから，
+定数を変更してそろえられる．
+
+各逆像で
+$\varphi_a-(h_a+k_a)\circ P_i^b$ を考える．
+重なりでは差が $g_{ab}-G_{ab}\circ P_i^b$ に一致し，
+一様に $o(s_i)$ である．これは，$\mathcal T1=1$ と
+$\mathcal T$ の積分の上界を用い，$g_{ab}$ から定数を引けばよい．
+よって一の分割を引き戻して近い持ち上げを平均できる．
+その微分は，分割の微分が掛かる項が一様に $o(1)$ であり，
+$dh_a+dk_a$ による項も一様に $o(1)$ である．
+残りの項に \eqref{eq:third-local}と
+系\ref{cor:pair-mass}を使えば \eqref{eq:zero-third}を得る．
+\end{proof}
+
+\begin{corollary}\label{cor:third-period}
+$\xi^\sharp$ の $\mathcal W$ 成分が非零ならば，
+\eqref{eq:volume-push}を満たす始点の選択で
+$e_i(\xi)=0$ となる部分列は存在しない．
+\end{corollary}
+\begin{proof}
+逆にそのような部分列をとる．
+$Y_i$ の一つの整指標で，その微分を長さの尺度
+$l_i\in\{r_i,u_i\}$ 倍したものが，固定した非零の
+$w_1$ 成分をもつものを選ぶ．
+$r_i=u_i$ では格子の双対が $A$ を張ることを使い，
+$u_i=o(r_i)$ では $w_1$ 方向の円周を使う．
+その引き戻しを $\lambda$ とし，
+$\lambda'=d\varphi/s_i$ とする．この二つは整周期をもつ．
+水平面の単位円板にコンパクト台をもつ積分一の非負な滑らかな関数
+$\chi$ をとり，$f=(F_i-b)/s_i$ として，
+\[
+          \chi(f)\,df^1\wedge df^2\wedge\lambda,\qquad
+          \chi(f)\,df^1\wedge df^2\wedge\lambda'
+\]
+を零延長する．水平な二座標についての相対基本類との積なので，
+いずれも整三次類 $z_i,z_i'$ を表す．
+
+系\ref{cor:pair-mass}，\eqref{eq:volume-push}および
+\cite[補題23.3]{Short} の調和形式との積分により，
+\[
+            \|z_i\|\le C\sqrt{V_i}/l_i,\qquad
+            \|z_i'\|\le C\sqrt{V_i}/s_i .
+\]
+また $s_i^{-2}\int_{U_i(M)}\chi(f)\,dm_i$ は上下から正の定数で抑えられる．
+これは系\ref{cor:pair-mass}で，$\chi$ が正の下界をもつ小円板と
+上からの被覆を使えばよい．
+水平二座標の微分と $l_i\lambda,s_i\lambda'$ の
+二乗平均での近似を，各球上で用いて足し合わせる．
+固定半径の小球の被覆の重複度は有界なので，
+正則三形式との周期は \cite[命題27.2の証明]{Short} と同じ計算で，
+それぞれ $l_i/\sqrt{V_i}$，$s_i/\sqrt{V_i}$ を掛けると，
+上記の正の係数と共通の位相および固定定数を除き，
+$w_1$ の非零の実数倍と $w_2$ の非零の実数倍を表す複素数に近づく．
+従って
+\[
+          a_{\Omega_i}(z_i,z_i')\ge c V_i/(l_i s_i).
+\]
+$V_i/(l_i s_i)\le C r_i v_i\to0$ であるから，
+\cite[系18.2]{Short} に反する．
+\end{proof}

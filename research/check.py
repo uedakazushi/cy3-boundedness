@@ -1806,4 +1806,26 @@ def second_euler62():
     assert left=={(1,1)}
 second_euler62()
 
+# Mirror lattice, Sections 23–29. Smoothing on the plane where the
+# restriction of the Kähler form vanishes, and scale factors of periods.
+def third_obstruction63():
+    r,u,s,v,t = symbols("r63 u63 s63 v63 t63",positive=True)
+    p = s**4/(r*u)
+    assert simplify(t/u*(t**4/(r*u))/t**4-t/(r*u**2))==0
+    assert simplify(r*u**2/(r*u)**R(1,2)-u*(r*u)**R(1,2))==0
+    assert simplify(s**6/p-s**2*r*u)==0
+    a,b,c,w = symbols("a63 b63 c63 w63")
+    x,y,z = symbols("x63 y63 z63")
+    # dG_ij = x_i-x_j on a triple intersection. The local values
+    # of B need not be differences of potentials.
+    def correction(d,B):
+        return B+w*(d-y-B+b)+(1-w)*(d-z-B+c)
+    assert expand(correction(x,a)-correction(y,b)-x+y)==0
+    R3 = Matrix.diag(-1,1)
+    assert R3.det()==-1
+    assert (R3+Matrix.eye(2)).columnspace()==[Matrix([0,2])]
+    assert simplify((r*u*s*v)/(s*u)-r*v)==0
+    assert simplify((r*u*s*v)/(s*r)-u*v)==0
+third_obstruction63()
+
 print("Auxiliary equalities and finite checks passed.")

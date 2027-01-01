@@ -31,7 +31,7 @@
 \newcommand{\End}{\operatorname{End}}
 \title{Ricci 平坦多様体の熱核の交換子と\\鏡の反射による格子の保存}
 \author{}
-\date{2027年1月1日\quad v1.3}
+\date{2027年1月1日\quad v1.4}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -49,6 +49,8 @@ Ricci 平坦な閉多様体で関数とベクトル場の熱流を同時に用�
 指定した変形点で内点の錐点を排除する．
 さらに，異なる尺度の円周の間で指標の選択に伴う整数の不定性を除くと，
 内点の錐角は $\pi$ に限られる．
+半回転がある場合は，二つの垂直な方向が張るトーラス上で
+第三の指標の障害を比較し，第三と第四の方向とその順序を決める．
 \end{abstract}
 
 \section{序論}\label{sec:mirror-intro}
@@ -156,6 +158,16 @@ $\pi/2,\pi/3,\pi/4,\pi/6$ のいずれかであり，
 その角は $\pi$ で，最初の二方向は $\mathcal N$ と $\mathcal W$ に
 一本ずつあることを示す．
 
+内点の錐角が $\pi$ のときに残る場合では，
+次の二つの方向が張る平面上で Kähler 形式は零である．
+第\ref{sec:isotropic-pair}節から第\ref{sec:third-direction}節では，
+閉じていない二形式を使い，局所的な指標の微分を平滑化して比較する．
+この平均と外微分との差に四乗積分の評価を使うと，
+一つの整数が零ならば周期を検出するための整一次類を構成できる．
+定理\ref{thm:isotropic-pair}では内点の半回転による
+この整数の変換則から，最後の二つの方向の間で尺度が変わることと，
+各方向がどの固有空間に入るかが従う．
+
 \input{sections/bundle-heat}
 \input{sections/heat-tail}
 \input{sections/heat-words}
@@ -177,6 +189,13 @@ $\pi/2,\pi/3,\pi/4,\pi/6$ のいずれかであり，
 \input{sections/second-kahler}
 \input{sections/second-invariance}
 \input{sections/halfturn-cones}
+\input{sections/isotropic-pair}
+\input{sections/thin-length}
+\input{sections/third-obstruction}
+\input{sections/volume-average}
+\input{sections/small-primitive}
+\input{sections/third-transfer}
+\input{sections/third-direction}
 
 \begin{thebibliography}{99}
 \bibitem{XLi} X. Li,

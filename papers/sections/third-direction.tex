@@ -1,0 +1,63 @@
+% !TeX root = ../mirror-lattice.tex
+\section{第三の方向と最短ベクトル}\label{sec:third-direction}
+
+\begin{proof}[定理\ref{thm:isotropic-pair}の証明]
+系\ref{cor:last-normal}と $\mathcal V=A\oplus S$ より，
+第三の方向は $\R n_2$，第四は $\R w_2$ である．
+これで全ての主張が従う．
+\end{proof}
+
+\begin{corollary}\label{cor:third-scale}
+系\ref{cor:three-triangles}の仮定の下で，
+平坦な閉円板の内点に錐点があるとする．
+$w_1$ の現れる尺度を $l_i\in\{r_i,u_i\}$ とする．
+三次の整格子の最短ベクトル $h_i$ は符号を除いて一意で，
+\begin{gather}
+  \lambda_1\le C\sqrt{V_i}/l_i=o(D_i^{-1}),
+       \qquad c\le\lambda_2\le C,\label{eq:third-minima}\\
+  \|h_i^{21}\|/\|h_i\|\le C\lambda_1^{1/128},\qquad
+           \eta_i\ge c\lambda_1^{-1/64}\omega_i
+                          \label{eq:third-variation}
+\end{gather}
+となる．ここで $\omega_i,\eta_i$ は \cite[定理18.1]{Short} の
+変形空間上の二つの形式である．さらに，$n_1$ が
+最初のトーラス内にあれば，その方向の原始指標から得る三次類は
+捩れを除いて零である．
+\end{corollary}
+\begin{proof}
+$\mathcal W$ 成分が非零の指標を最初のトーラスにとれるときは
+\cite[定理23.2]{Short}，そうでなければ第二のトーラスにとって
+同稿定理25.1を用いる．ある整三次類 $z_i$ が
+\[
+         \|z_i\|\le C\sqrt{V_i}/l_i,\qquad
+         |Q(z_i,\Omega_i)|\ge c\sqrt{V_i}/l_i
+\]
+を満たす．$\Omega_i$ はノルム一の正則三形式である．
+系\ref{cor:cone-ratio}の証明より $\sqrt{V_i}/l_i=o(D_i^{-1})$ である．
+長さ $\|z_i\|$ 以下の整ベクトルの張る複素部分空間への
+$\Omega_i$ の射影のノルムは，$|Q(z_i,\Omega_i)|/\|z_i\|$ 以上である．
+これは正則三形式に対して交叉形式と Hodge 内積が
+絶対値一の定数を除いて一致することによる．
+従って \cite[定理18.1]{Short} を $r=1$ で用いたときの第一の場合は
+成立せず，第二の場合となる．$b_3=4$ なので $g=2$ である．
+これで \eqref{eq:third-minima}と \eqref{eq:third-variation}が従う．
+
+$n_1$ が最初のトーラス内にあるとき，半回転で格子が保たれるので
+$n_1$ に平行な微分をもつ原始指標がある．
+その整三次類が零になることは，閉路による同一視を使って示す．
+最初の指標で水平の二次の相対基本類との積をとる構成は，
+水平二座標とその指標への固有写像の，目標のコンパクト台の
+最高次類の引き戻しである．
+閉路上で隣り合う中心では，水平座標の原点と円周座標の定数を
+合わせた後，$r_i$ を単位として写像の差は一様に $o(1)$ となる．
+これは命題\ref{prop:level-invariance}の比較と同じである．
+よって共通の大きな球内で，水平の直線補間と円周の短い弧による
+補間の間，台の逆像は境界に達しない．従って零延長した類は不変である．
+始点で水平の向きは変わらず，原始指標は負になる．
+従って捩れを除いた格子で類は零である．
+\end{proof}
+
+定理\ref{thm:zero-third}で $\mathcal W$ 成分のない指標の貼り合わせが
+できたとしても，それだけでは独立な二つの周期は得られない．
+さらに一段下の円周について，その貼り合わせや，第三の指標の
+整数の障害と組にした積分周期を考える必要がある．

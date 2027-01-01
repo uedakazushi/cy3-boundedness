@@ -1,0 +1,136 @@
+% !TeX root = ../mirror-lattice.tex
+\section{閉じていない二形式による平均}\label{sec:volume-average}
+
+始点 $o_i$ の座標で，$b$ にはさらに
+\begin{equation}\label{eq:volume-push}
+      (m_i+\gamma_i+|\nabla A_i|^4 m_i)
+            \{z\in B_{Lr_i}(o_i):|F_i(z)-b|<t\}\le C t^2
+                                      \qquad(t>0)
+\end{equation}
+を課す．定理\ref{thm:halfturn-cones}の証明と同じく，
+$|b_0|\le r_i$ を先に選び，$|b-b_0|<u_i$ の中で
+固定した正の割合の面積を残す．
+以下の平均には，$B_i(M)$ で必要な範囲をあらかじめ少し広げておく．
+$M>4$ は固定する．$P=P_i^b$，$s=s_i$ と略記する．
+
+\subsection{平滑化した作用素}
+$S$ を $n_2,w_2$ の順に向き付け，
+\[
+         \tau=(A_i n_2)^\flat\wedge(A_i w_2)^\flat
+\]
+とする．底の向きは，$\mathcal H\oplus A$ の正の枠の後に
+$n_2,w_2$ を置くと全空間の正の向きになるように選ぶ．
+必要なら $\tau$ の符号を変えてもよい．
+$\rho$ は $\R^4$ 上で半径 $1/4$ の球に台をもつ非負で積分一の
+滑らかな関数とし，$\rho_s(x)=s^{-4}\rho(x/s)$ とおく．
+底での畳み込みを係数ごとにとり，滑らかな形式 $\alpha$ に対し
+\begin{equation}\label{eq:volume-average}
+   H=\rho_s*P_*\tau,\qquad
+   \mathcal T\alpha=H^{-1}\rho_s*P_*(\alpha\wedge\tau)
+\end{equation}
+とおく．押し出しはカレントの意味で，ファイバーの次元差は二である．
+例えば
+\[
+     H(q)=\int_{X_i}\rho_s(P-q)\,P^*dV_B\wedge\tau
+\]
+であり，積分は対応する局所逆像上で行う．
+$\alpha$ はこの積分に使う範囲で定義されていればよい．
+ここでは $\alpha$ の次数が零，一，二の場合を使う．
+
+\begin{lemma}\label{lem:volume-average}
+$H(q)\asymp V_i p_i(s)/s^4$ である．$\mathcal T1=1$ で，
+$\mathcal T$ の値の大きさは，対応する球の上の
+$|\alpha|$ の一乗平均の定数倍で抑えられる．
+さらに非負関数 $f_i$ を底にとり，
+\begin{gather}
+ |d\mathcal T\alpha-\mathcal T(d\alpha)|(q)
+        \le C\sup|\alpha|\, f_i(q),\label{eq:volume-commutator}\\
+       \operatorname{Av}_{B_i(M)}
+              \sup_{d(p,q)<s} f_i(p)^4\le C_M,\qquad
+                          s\sup f_i=o(1)\label{eq:volume-f}
+\end{gather}
+とできる．上式の $\sup|\alpha|$ は $\rho_s$ の積分で必要な領域でとる．
+$\alpha$ が零次ならばこの上限をその振幅に替えられる．
+\end{lemma}
+
+\begin{proof}
+$H$ の被積分形式のうち $P^*dV_B\wedge\tau$ の体積形式に対する
+係数は，一様有界であり，$s$ の単位の各球で一に二乗平均で近づく．
+実際，命題\ref{prop:thin-length}の微分の比較と，
+枠の Gram 行列と向きの収束を使えばよい．
+従って系\ref{cor:pair-mass}と \eqref{eq:pair-width}により
+$H$ の比較が従う．$\mathcal T$ の上界も同じ体積の比較による．
+
+押し出しは外微分と可換である．従って
+$\mathcal T$ との交換で現れるのは，$H^{-1}$ を微分した項と，
+$\alpha\wedge d\tau$ を押し出す項である．
+$|d\tau|\le C|\nabla A_i|$ であるから
+\[
+           f_i(q)=\frac1{p_i(s)}
+              \int_{P^{-1}B_{2s}(q)}|\nabla A_i|\,dm_i
+\]
+を使える．これで \eqref{eq:volume-commutator}が従う．
+零次のときは定数を引いてよい．
+また，$f_i$ の半径 $s$ の球での上限の四乗は
+\[
+           \frac C{p_i(s)}
+              \int_{P^{-1}B_{3s}(q)}|\nabla A_i|^4\,dm_i
+\]
+以下である．積分して順序を交換し，\eqref{eq:volume-push}と
+$\operatorname{Vol}(B_i(M))\asymp s^2 r_i u_i$ を用いれば，
+平均の上界は $C s^4 s^2/(p_i(s)s^2 r_i u_i)\le C'$ となる．
+点ごとの上界でも $s^4 \sup f_i^4\le C s^2 r_i u_i\to0$ である．
+\end{proof}
+
+\subsection{底の曲率とその上界}
+第\ref{sec:third-obstruction}節の $D_a,\varphi_a,g_{ab}$ に対して
+\[
+            B_a=\mathcal T d\varphi_a,\qquad G_{ab}=\mathcal T g_{ab}
+\]
+を定める．$a$ の添字が付いた $B_a$ は底の一形式である．
+$D_a$ の少し外まで定義できる．
+$\delta G=s n$ は \eqref{eq:third-cocycle}と $\mathcal T1=1$ による．
+
+\begin{proposition}\label{prop:third-curvature}
+$D_a$ 上の一形式 $\beta_a$ と，底の閉二形式 $K$ をとり，
+\begin{align}
+      \beta_a-\beta_b&=dG_{ab},\qquad d\beta_a=K,\qquad
+               \sup_a\|\beta_a\|_\infty=o(1),\label{eq:third-connection}\\
+      |K|&\le C f_i,\qquad
+            \left|\int_{Y_i}K\right|=s|e_i(\xi)|
+                          \label{eq:third-curvature}
+\end{align}
+とできる．特に
+\begin{equation}\label{eq:third-integer-size}
+                           |e_i(\xi)|\le C r_i u_i/s_i .
+\end{equation}
+\end{proposition}
+\begin{proof}
+$\sup_a\|B_a\|_\infty=o(1)$ である．
+実際，$d\varphi_a\wedge\tau$ は \eqref{eq:third-local}により
+対応する各球で二乗平均で零に近づく．
+ここで $\xi^\sharp\in S$ を使っている．
+また \eqref{eq:volume-commutator}により
+\begin{equation}\label{eq:third-errors}
+          |d B_a|\le C f_i,\qquad
+      |dG_{ab}-B_a+B_b|\le o(s) f_i .
+\end{equation}
+後者では $d g_{ab}=d\varphi_a-d\varphi_b$ と
+$g_{ab}$ の振幅 $o(s)$ を用いた．
+
+$D_c$ に従属し $|d\chi_c|\le C/s$ を満たす一の分割を選び，
+\[
+                \beta_a=B_a+\sum_c\chi_c(dG_{ac}-B_a+B_c)
+\]
+とする．$\delta G$ が定数だから $\beta_a-\beta_b=dG_{ab}$ である．
+\eqref{eq:third-errors}と \eqref{eq:volume-f}により
+$\|\beta_a\|_\infty=o(1)$ である．微分すると，分割の微分を
+含む項には $o(s) f_i$ が掛かり，他は $dB_c$ の平均になる．
+従って $K=d\beta_a$ は大域的に定まり，指定した上界をもつ．
+$K/s$ の類は符号を除いて $n$ の実係数の類である．
+実際，局所原始形式の差をさらに原始関数に戻したときの
+三重交叉での和が $n$ である．
+よって \eqref{eq:third-curvature}を得る．
+平行な各 $Y_i$ で積分は一定だから，\eqref{eq:volume-f}と
+$\operatorname{Vol}(Y_i)\asymp r_i u_i$ により最後の式が従う．
+\end{proof}
