@@ -1,0 +1,90 @@
+% !TeX root = ../signed-development.tex
+\section{帯の切り口から得る周期の矛盾}\label{sec:obstruction-on-band}
+
+次の命題では滑らかな四次元の切り口そのものを使う．
+以下，調和三形式 $\zeta_{i,j}$ は
+第\ref{sec:positive-side}節の正規直交基底である．
+
+\begin{theorem}\label{thm:obstruction-on-band}
+系\ref{cor:interval-rectangle}の長方形の場合，
+第\ref{sec:four-dimensional-band}節の帯と
+定理\ref{thm:two-slices}の切り口があり，
+第\ref{sec:connection-on-slice}節の三条件が成り立つとする．
+このとき，以下の追加条件を満たす列で
+\eqref{eq:slice-mixed}が零になるものは存在しない．
+\begin{enumerate}
+ \item $r=o(\delta^{257})$，$k\asymp v_i=o(h)$，
+       $V_i\asymp ruhk$ である．
+ \item 切り口の $N$ から $\iota:N\to X_i$ への等長はめ込みがあり，
+ \begin{equation}\label{eq:band-harmonic}
+               \int_N\sum_{j=1}^{b_3}|\zeta_{i,j}|^2\circ\iota\,dV_N
+                                  \le C\delta^{-2}
+ \end{equation}
+ である．
+ \item $T_y$ の二つの弧長座標を $n_1,w_1$ の順に直す．
+ その微分の引き戻しを $\eta_n,\eta_w$ とする．
+ $N$ に沿って，正の向きの余枠
+ $\eta_n,\eta_w,Q^*\vartheta_0,\theta$ は，
+ $X_i$ の第\ref{sec:edge-frame}節と同じ形のユニタリ枠の
+ $n_1,w_1,n_2,w_2$ 方向の双対を制限したものに一様に近づく．
+ ここで枠は，$\Omega_i(e_1,e_2,w_1)$ が各 $i$ で一定の
+ 絶対値一の複素数となるようにとる．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+混合成分の消滅を仮定する．
+$w_1$ の円周の周長を $l$ とし，
+$\lambda_1'=\eta_w/l$ と，命題\ref{prop:integral-on-slice}で
+得た $\lambda_4$ を用いる．
+$N$ は閉じた向き付き四次元多様体である．
+二つの整一次類の Poincaré 双対を $\iota$ で押し出し，
+さらに $X_i$ 上で双対をとって整三次類 $z,z'$ を得る．
+これらと閉三形式 $\xi$ の交叉積は，共通の符号を除いて
+\[
+                  \int_N\lambda_1'\wedge\iota^*\xi,\qquad
+                  \int_N\lambda_4\wedge\iota^*\xi
+\]
+である．
+
+$\operatorname{Vol}(N)\asymp ruhk\asymp V_i$ は
+二つの束の体積の比較による．従って
+\eqref{eq:band-harmonic}と Cauchy--Schwarz の不等式により
+\[
+            \|z\|\le C\frac{\sqrt{V_i}}{l\delta},\qquad
+            \|z'\|\le C\frac{\sqrt{V_i}}{k\delta}.
+\]
+ここで $X_i$ の Hodge 作用素は調和三形式で等長的であるから，
+交叉積の二乗和でノルムを計算できる．
+
+一方で，ノルム一の $\widehat\Omega_i$ との交叉積を
+それぞれ $l$ 倍，$k/2$ 倍して比較する．
+\eqref{eq:integral-on-slice}と余枠の仮定により，
+$\lambda_1'$ と $\lambda_4$ の対応する倍を，
+$w_1,w_2$ 方向の双対の制限に替える誤差は
+$o(\sqrt{V_i})$ である．
+このとき $\Omega_i(n_1,n_2,w_j)=-\Omega_i(e_1,e_2,w_j)$ であり，
+$w_1$ から $w_2$ に替えると値は $\mathbf i$ 倍になる．
+また，四つの向き付き接方向は指定した余枠の双対に近い．
+実際，単位ベクトルから接空間への射影の長さが一に近づくため，
+法成分は一様に消える．
+従って，二つの複素数が張る面積について
+\[
+                 a_{\widehat\Omega_i}(z,z')\ge c A_i',
+                    \qquad A_i'=\frac{V_i}{l k}
+                             \le C r s\le C r^2
+\]
+を得る．
+\cite[系18.2]{Short} を $r=1$ の変形点で用いると，
+$A_i'$ で割った後に
+\[
+       c\le C\delta^{-2}(A_i'/\delta^2)^{1/256}
+                    \le C'(r/\delta^{257})^{1/128}\to0
+\]
+となり矛盾する．
+\end{proof}
+
+この定理は反射の幾何から帯と切り口が得られるときの十分条件である．
+とくに，第三の方向が $n_2$ のときの混合成分の消滅は，
+第\ref{sec:overlapping-strips}節で扱った整数の消滅とは異なる．
+また，四次元の帯で穴の半径の和を小さくするには，
+接線座標の値の選択を要する．

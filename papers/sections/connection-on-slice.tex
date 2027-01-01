@@ -1,0 +1,100 @@
+% !TeX root = ../signed-development.tex
+\section{切り口上での二つの接続}\label{sec:connection-on-slice}
+
+定理\ref{thm:two-slices}の切り口 $P_y$ を一つとり，
+\eqref{eq:slice-mixed}の消滅を仮定する．
+$Q$ の $P_y$ 上の部分を $Q:N\to P_y$ と書く．
+$T_y$ の上に，長方形トーラスとの同一視で二つの弧長座標
+$z_1,z_2$ をとる．
+第三の円周の接続 $\vartheta$ は $\vartheta_0$ と書き直す．
+第四の円周の接続を $\theta$ とする．
+次の仮定を置く．
+\begin{enumerate}
+ \item $N$ は計量をもつ．$LQ$ で $dz_1,dz_2$ を引き戻したものと，
+ $Q^*\vartheta_0,\theta$ の四つが正規直交余枠に一様に近い．
+ また $g_y$ は $dz_1^2+dz_2^2$ に一様に比較できる．
+ \item \eqref{eq:two-slices}の二つの括弧内は $O(\delta^{-2})$ である．
+ $p=0$ の場合も同じ上界を仮定する．
+ \item $N$ 上に滑らかな一形式 $\alpha_3,\alpha_4$ があり，
+ \begin{equation}\label{eq:slice-forms}
+   \sup\big(|\alpha_3-Q^*\vartheta_0|+|\alpha_4-\theta|\big)=o(1),
+       \qquad \av_N\big(|d\alpha_3|^4+|d\alpha_4|^4\big)\le C\delta^{-2}.
+ \end{equation}
+\end{enumerate}
+
+\begin{lemma}\label{lem:third-renormalize}
+$L:P_y\to T_y$ に接続 $\vartheta_1$ をとり
+\begin{equation}\label{eq:third-renormalize}
+       \sup|\vartheta_1-\vartheta_0|=o(1),\qquad
+       d\vartheta_1=L^*K_3,\qquad
+         \av_{T_y}|K_3|^4\le C\delta^{-2}
+\end{equation}
+とできる．$p=0$ ならばさらに $K_3=0$ とできる．
+\end{lemma}
+\begin{proof}
+$P_y$ 上で
+\[
+                   B=\frac1k Q_*(\alpha_3\wedge\alpha_4)
+\]
+をとる．ファイバー方向を最後の引数にとる符号を使う．
+$k$ は第四の作用の周期である．
+仮定により $Q$ の非零の特異値は上下から正の定数で抑えられ，
+ファイバーの長さは $(1+o(1))k$ である．
+実際，$\theta$ は周期 $k$ の作用の生成場で一であり，
+他の三形式はそこで零である．
+従って，$B-\vartheta_0$ は一様に零に近づく．
+外微分とファイバー積分の交換および余面積公式により
+$\av_{P_y}|dB|^4\le C\delta^{-2}$ となる．
+
+第三の円作用で平均したものを $\bar B$ とし，
+生成場を $T_3$，$|T_3|=1$ とする．
+この作用は $\vartheta_0$ を保つ等長変換であり，
+$\bar B(T_3)$ は一様に一に近づく．
+$d(\bar B(T_3))=-\iota_{T_3}d\bar B$ なので，
+$\vartheta_1=\bar B/\bar B(T_3)$ とすれば
+\eqref{eq:third-renormalize}が成り立つ．
+$p=0$ ならば $\int_{T_y}K_3=0$ である．
+単位正方形のトーラスに戻した二形式の係数の $L^4$ ノルムは
+$C r u/\sqrt{\delta}$ 以下である．
+同じトーラスで平均零の Poisson 方程式と $W^{2,4}$ 評価により，
+同じ上界を一様ノルムにもつ原始一形式を得る．
+元に戻せば一様ノルムは $C r/\sqrt{\delta}=o(1)$ 以下である．
+その引き戻しを $\vartheta_1$ から引けばよい．
+\end{proof}
+
+\begin{proposition}\label{prop:slice-primitive}
+$P_y$ 上に一形式 $\zeta$ をとり
+\begin{equation}\label{eq:slice-primitive}
+                   d\zeta=K,\qquad \av_{P_y}|\zeta|^2=o(1)
+\end{equation}
+とできる．
+\end{proposition}
+\begin{proof}
+\cite[補題35.2]{Mirror} の円周平均を切り口だけで用いる．
+定理\ref{thm:two-slices}より $K$ は完全であり，
+任意の原始形式を $\zeta_0$ とする．
+第三の円作用 $\phi_t$ で平均した形式を上線で表す．
+$K-\bar K$ の原始形式は
+\[
+          \xi=-\frac1h\int_0^h(h-t)\,\phi_t^*(\iota_{T_3} K)\,dt
+\]
+である．実際，Cartan の公式と時間の部分積分で従う．
+その二乗平均の平方根は $Ch/\sqrt{\delta}=o(1)$ 以下である．
+$\bar\zeta_0=(a\circ L)\vartheta_1+L^*\nu$ と書くと
+\[
+                 \bar K=L^*da\wedge\vartheta_1+
+                             L^*(a K_3+d\nu)
+\]
+である．$p\ne0$ では，ここでの $a$ は
+補題\ref{lem:odd-fiber-integral}の値であり，
+定理\ref{thm:two-slices}により一様に零に近づく．
+$p=0$ では，$\vartheta_1$ が閉じているので，
+$\zeta_0$ からその定数倍を引き $a$ の平均を零にできる．
+このときも $\av_{T_y}|da|^4\le C\delta^{-2}$ だから，
+定理\ref{thm:two-slices}の証明と同じく $\sup |a|=o(1)$ となる．
+
+よって両方の場合で $\av_{T_y}|d\nu|^4\le C\delta^{-2}$ である．
+補題\ref{lem:third-renormalize}の最後の操作と同じく，
+$d\nu$ の原始形式 $\nu'$ を $\sup|\nu'|\le Cr/\sqrt{\delta}$ でとれる．
+$\zeta=\xi+(a\circ L)\vartheta_1+L^*\nu'$ とすればよい．
+\end{proof}

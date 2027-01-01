@@ -1,0 +1,54 @@
+% !TeX root = ../signed-development.tex
+\section{第三の円周に沿う積分の奇性}\label{sec:odd-fiber-integral}
+
+命題\ref{prop:extension-over-balls}で混合成分が零，$p\ne0$ とする．
+$K$ は $P^\circ$ で実係数の完全形式である．
+$P^\circ$ 上で $d\zeta=K$ とし，
+$L^{-1}(y,t)$ が新しい球と交わらないとき
+\[
+             a(y,t)=\frac1h\int_{L^{-1}(y,t)}\zeta
+\]
+とおく．$a$ を用いる範囲は，その円周の全体が $P^\circ$ に含まれる
+$(y,t)$ の開集合である．
+
+\begin{lemma}\label{lem:odd-fiber-integral}
+$P_y$ と $P_{-y}$ が新しい球と交わらないとする．
+この二つの切り口で $a$ は原始形式の選択に依存せず，
+\begin{equation}\label{eq:odd-fiber-integral}
+                         a\circ\tau_B=-a
+\end{equation}
+が成り立つ．
+さらに定義域の全体で
+\begin{equation}\label{eq:fiber-derivative}
+            |da|(y,t)\le \av_{L^{-1}(y,t)}|K|
+\end{equation}
+である．
+\end{lemma}
+\begin{proof}
+$p\ne0$ のとき，$P_y$ 上の任意の閉実一形式は
+ファイバーでの積分が零である．実際，Gysin 列の
+$H^0(T_y,\R)\to H^2(T_y,\R)$ は単射である．
+従って $P_y$ に制限して考えれば原始形式によらない．
+$P_y$ 上で $\zeta+\tau_P^*\zeta$ は閉じており，
+$\tau_P$ は円周の向きを保つため \eqref{eq:odd-fiber-integral}を得る．
+両方の切り口でのみ比較しているから，
+$\tau_P$ が $P^\circ$ を保つ必要はない．
+微分については，ファイバー積分と外微分の交換により，
+$K$ の一方の変数にファイバーの単位接ベクトルを入れ，
+他方には底の方向を水平に持ち上げた単位ベクトルを入れて
+平均すればよい．これで \eqref{eq:fiber-derivative}を得る．
+\end{proof}
+
+\begin{lemma}\label{lem:good-columns}
+$T$ の面積の $1-o(1)$ の割合を占める $t$ について，
+$-b\le y\le b$ で $L^{-1}(y,t)$ は新しい球と交わらない．
+\end{lemma}
+\begin{proof}
+$L$ は距離を増やさない．半径 $d$ の新しい球を $B$ に移し，
+さらに $T$ に射影すれば，仮定により面積は $C d^2$ 以下である．
+総和は $o(s^2)$ であり，$s^2=o(ru)$ である．
+\end{proof}
+
+$\tau_B$ が $t$ を変えるため，同じ $t$ を保つ曲線に沿う積分の
+小ささだけからは $a$ の値の上界は出ない．
+次に，切り口での振動を同時に抑える．

@@ -2057,4 +2057,20 @@ def regular_tube74():
         assert ref.det()==1 and (ref*Matrix.diag(1,1,I)).det()==I
 regular_tube74()
 
+# Cutting the band in dimension four. Anti-invariance of an integer
+# modulo the third Euler number, and the period area exponent.
+def band_period75():
+    from sympy import Matrix
+    assert (-Matrix.eye(2)).det()==1
+    for p in range(1,50):
+        for q in range(p):
+            if (-q)%p==q:
+                assert (2*q)%p==0
+                assert q==0 or (p%2==0 and 2*q==p)
+    z,x,d=symbols("z75 x75 d75",positive=True)
+    assert simplify(d**(-2)*(z**2/d**2)**R(1,256)
+                    -(z/d**257)**R(1,128))==0
+    assert simplify(d**3/(z*x)*(z*x*d)*d**(-2)-d**2)==0
+band_period75()
+
 print("Auxiliary equalities and finite checks passed.")

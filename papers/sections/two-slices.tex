@@ -1,0 +1,57 @@
+% !TeX root = ../signed-development.tex
+\section{対称な二つの切り口の比較}\label{sec:two-slices}
+
+\begin{theorem}\label{thm:two-slices}
+第\ref{sec:four-dimensional-band}節の条件の下，
+$P_y$ と $P_{-y}$ が補題\ref{lem:small-ball-union}で
+とった球と交わらず，$|y|\le2\delta$ とする．
+$P_y$ で混合成分が零ならば，$2e_Q|_{P_y}=0$ で，
+$p=0$ の場合には $e_Q|_{P_y}=0$ である．
+さらに $p\ne0$ ならば
+\begin{align}
+ \sup_{T_y}|a|
+   &\le C\delta
+      \left(\frac1{\delta r u h}\int_{P^\circ}|K|^4\right)^{1/4}
+            +Cr\left(\frac1{ruh}\int_{P_y}|K|^4\right)^{1/4}.
+                                                 \label{eq:two-slices}
+\end{align}
+特に，括弧内がともに $O(\delta^{-2})$ なら $\sup_{T_y}|a|\to0$ である．
+\end{theorem}
+\begin{proof}
+最初の主張は命題\ref{prop:extension-over-balls}である．
+$p\ne0$ とする．補題\ref{lem:good-columns}で残る $t$ の集合を
+$T'$ とする．\eqref{eq:fiber-derivative}と積分の順序の交換により，
+\[
+ \begin{split}
+ \av_{t\in T'} |a(y,t)-a(-y,t)|^4
+   &\le \frac{C\delta^3}{ru}
+       \int_{T'}\int_{-|y|}^{|y|}|da|(z,t)^4\,dz\,dt\\
+   &\le \frac{C\delta^3}{ruh}\int_{P^\circ}|K|^4 .
+ \end{split}
+\]
+最初の式で $|\partial_y|=1$ を用い，最後の式で
+底の体積の比較と接続による計量を用いた．
+
+他方，$T_y$ の長方形の二辺を一に直し，
+単位トーラス上の Morrey の不等式を使えば
+\[
+          \osc_{T_y} a\le C r\,(\av_{T_y}|da|^4)^{1/4}
+                  \le C r \left(\frac1{ruh}\int_{P_y}|K|^4\right)^{1/4}.
+\]
+実際，単位トーラスへの引き戻しには二つの長さの大きい方の
+定数倍以下の微分の上界を使い，面積で平均すれば比 $r/u$ は生じない．
+\eqref{eq:odd-fiber-integral}から $T_{-y}$ での振動も同じである．
+一つの $t\in T'$ で上記の四乗平均の上界を満たすものを選ぶ．
+$\tau_B(y,t)=(-y,t')$ と書けば，
+\[
+     2|a(y,t)|\le |a(y,t)-a(-y,t)|+
+                                  |a(-y,t)-a(-y,t')|.
+\]
+ここで二つの評価を合わせ，さらに $T_y$ での振動を加えれば
+\eqref{eq:two-slices}が従う．
+\end{proof}
+
+四次元での二次類の一意な延長は，
+第三の円周で積分する前に行った．
+先に三次元の $B$ に例外球を移して穴を開けると，
+切除に使う境界は二次元球面となり，そこに整数が残り得る．

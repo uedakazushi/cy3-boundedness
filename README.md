@@ -1,303 +1,29 @@
 # Calabi–Yau 三次元多様体の有界性
 
-2027-01-01　研究一式 v13.8　[研究方針](research/PLAN.md) から再開する。正本はこのリポジトリの `main`。
+2027-01-01　研究一式 v13.9　[研究方針](research/PLAN.md) から再開する。正本はこのリポジトリの `main`。
 
 複素数体上の滑らかな連結射影三次元多様体で $K_X\simeq\mathcal O_X$、$H^1(\mathcal O_X)=H^2(\mathcal O_X)=0$ を仮定する。主問題は **Picard 数が一のとき、$b_3$ の上界から原始豊富類 $H$ の次数 $H^3$ の上界を導けるか**。一般の場合は未解決である。単連結性を必要とする主張には個別に明記する。
 
-**長方形で残る四つの方向。** [熱流と展開稿定理85.2](papers/sections/rectangle-third.tex) は、下記の系37.2の仮定で長方形が現れるなら、最初の二方向 $n_1=Je_1,w_1$ の後、第三の方向は $n_2=Je_2$ で、第四の $w_2=Jw_1$ は第三より小さい位数の長さで現れることを示す。第三の段に $w_2$ があれば、[命題82.1](papers/sections/thin-realization.tex) で円周の障害の消滅を滑らかな写像に移し、[命題84.2](papers/sections/mean-primitive.tex) で貼り合わせると独立な二つの整三次類がともに短くなり、変形点の選択と矛盾する。
+## 何を抑えればよいか
 
-**反射する辺での第三の円周。** 長方形の最初の二方向が $n_1=Je_1,w_1$ で、第三の段に $w_2=Jw_1$ があるとする。[熱流と展開稿定理79.2](papers/sections/overlapping-strips.tex) は、辺の接線座標を例外の外に固定すると、第一の長さに相当する高さで、最初の二方向のトーラス上の $w_2$ の円周の障害が消えることを示す。[定理70.1](papers/sections/no-extra-branch.tex) で写像の枝を制限し、[定理78.1](papers/sections/small-links.tex) では同時反転の四つの不動点のまわりの球面で整数を計算する。
+$H$ は捩れを除いた Picard 群の正の生成元、$d=H^3$、$c=Hc_2(X)$ とする。$d\ge8000$ について [主稿第22節](papers/sections/low-sections.tex) では次を示す。
 
-**第三の長さまでの符号付き座標。** [熱流と展開稿定理64.1](papers/sections/odd-gradients.tex) は下記の長方形で、残る辺の接線を $e$ とし、$Je$ が小さい二つの長さの段で現れる場合に、法線やトーラスの座標の微分を第三の長さまで一乗平均で比較する。接線座標で除く区間は[命題60.1](papers/sections/defect-potential.tex) により長さの和が第二の長さより小さい位数である。[命題67.1](papers/sections/paired-values.tex) では、座標値も同時反転を除いて測度収束の意味で平坦な積からの射影に近づく。
+- $b_3\ne4$ なら
+  $$d\le\max\left\{\frac c2,\frac{81c^3}{2(4-b_3)^2}+\frac{64}{243}\right\}.$$
+  この評価から次数を抑えるには $c$ の上界が必要で、$b_3=4$ の場合も残る。
+- $p_a(Z)\ge2$ の一次元閉部分スキームがあれば、$b=HZ$ として $6d<49b^3-5b^2$。**各多様体でこのような $Z$ を一つ、$b_3$ だけに依存する次数以下で作れば十分**である。非被約でもよい。
 
-**長方形の最初の二方向。** [熱流と展開稿定理57.1、系57.2](papers/sections/rectangle-pair.tex) は下記の系37.2の条件で、長方形ならば垂直な最初の二方向が、水平面の $J$ 倍のうち一辺に対応する直線と、残る垂直な複素直線の中の一直線であり、第三の長さが第二の長さより小さい位数になることを示す。特に $\lambda_1=o(D_i^{-1})$、変形空間の積分比は $R(S_i)/D_i^2\to\infty$ となる。従って **$D_i^4 c_i/d_i^{1/3}$ と $R(S_i)/D_i^2$ がともに有界ならば、選択後の直径一の極限には閉区間だけが残る**。各量の有界性を第三 Betti 数から得たわけではない。
+[曲面の直交類](papers/sections/parity.tex) と [普遍被覆の整三次形式](papers/cover-cubic.tex) を使う帰着もある。これらを含む定理ごとの仮定と証明の場所は [結果索引](research/results.md) にまとめた。
 
-**反射をほどく二重被覆。** [熱流と展開稿定理42.1、系42.2](papers/sections/edge-cover.tex) は、下記の長方形の辺の接線 $e$ に対し、$Je$ の属する段の長さが垂直な四方向のうち第二の長さ以上なら、反射する経路の近傍に法線の符号を選ぶ二重被覆を作る。[定理44.1](papers/sections/unfolded-balls.tex) は第一と第二の長さの間の任意の長さに対し、被覆上の拡大の各成分を、対合で割る前の平坦な積と同定する。被覆は近似列の開集合上にある。
+## 反例列に必要な条件
 
-**三角形の排除。** [熱流と展開稿定理37.1、系37.2–3](papers/sections/edge-triangles.tex) は $b_3$ 有界、$d_i\to\infty$ とし、[極限双対性稿系29.2](papers/sections/one-phase.tex) の変形選択後に $D_i^4 c_i/d_i^{1/3}$ が有界ならば、十分先で $b_3=4$、直径一の極限を**閉区間または平坦な長方形**に限定する。[定理35.1](papers/sections/visible-translation.tex) と[定理36.1](papers/sections/edge-half-period.tex) は辺の接線 $e$ の複素方向 $Je$ への直交射影が、その方向の属する段の格子を保つことを導く。二つの射影の反復で、辺は平行または直交となる。長方形と区間の排除、曲率の上界なしの主張は未解決である。
+$b_3$ が有界で $d\to\infty$ と仮定する。$H/d^{1/3}$ の Ricci 平坦計量の直径を $D$ とすると、Dai–Liu [系1.9](https://arxiv.org/abs/2612.26793v2) により $D\to\infty$。[極限双対性稿系29.2](papers/sections/one-phase.tex) の変形点を選ぶと、直径一での測度付き集積極限の本質次元は一、二、三に限られる。
 
-**非崩壊の長さでの固定点の排除。** [熱流と展開稿定理24.1](papers/sections/half-energy.tex) は、六次元の非崩壊 Ricci 平坦多様体が $\mathbb R^2\times(\mathbb R^4/\{\pm1\})$ に近い球で曲率の二乗積分に正の下界を与える。[定理25.1](papers/sections/free-edge.tex) は、下記の経路上の拡大で平行移動部分群が離散ならば、残る対合が自由に作用し、辺の単位接線 $e$ に対する $Je$ の方向の直交直和因子で半周期の移動を伴うことを示す。
+**さらに $D^4 c/d^{1/3}$ が有界なら**、[熱流と展開稿系37.2](papers/sections/edge-triangles.tex) により十分先で $b_3=4$、極限は閉区間または平坦な長方形となる。この追加条件は Betti 数の仮定からは得られていない。
 
-**経路上での平行移動部分群の一致。** [熱流と展開稿定理20.1](papers/sections/edge-translations.tex) は、下記の経路上のどの点をどの倍率で拡大しても、始点を同じ倍率で拡大したときと、符号を区別した平行移動部分群が一致することを示す。球の体積比の極限は $1/2$ 以上 $1$ 以下である。[定理15.1](papers/sections/lifted-trace.tex) で対合で割る前の熱核の対角を取り出し、[命題16.1](papers/sections/heat-ball.tex) の局所評価を測地線に沿って足す。対合の平行移動成分と固定点の有無は残る。
+[同稿定理85.2](papers/sections/rectangle-third.tex) は長方形で、垂直な最初の二方向を $Je_1,w_1$ とすれば、第三を $Je_2$、第四を $Jw_1$ に限る。ここで $e_1,e_2$ は辺の単位方向、$w_1$ はその二方向と $J$ 倍に直交する単位方向である。
 
-**辺で反射する経路の全ての拡大。** 新しい[熱流と展開稿](papers/signed-development.tex) は閉 Ricci 平坦多様体で、局所的な枠が決まった方向の同時反転を除いて定まり、切断を含む微分の四乗積分と曲率の二乗積分が各固定球で消えるとき、極限を平坦なトーラスとユークリッド空間の積、またはその一つのアフィン対合による商と同定する（定理1.1）。[定理12.1](papers/sections/edge-collision.tex) は下記の二次元極限の辺で反射する経路を測地線で近似し、どの点をどの縮尺で拡大してもこの分類が使えることを示す。各拡大で現れる群は上記の定理で比較する。
-
-**平坦な円板の内点の錐点を排除。** [鏡と格子稿定理47.1、系47.2](papers/sections/no-interior-cone.tex) は $b_3$ 有界、$d_i\to\infty$ とし、[極限双対性稿系29.2](papers/sections/one-phase.tex) の変形点で $D_i^4 c_i/d_i^{1/3}$ が有界なら、十分先で $b_3=4$、直径一の集積極限は閉区間、長方形、角が $(\pi/2,\pi/3,\pi/6),(\pi/2,\pi/4,\pi/4),(\pi/3,\pi/3,\pi/3)$ のいずれかの三角形に限る。[命題41.1](papers/sections/euler-sweep.tex) は整数係数の相対二次鎖を正則な部分で動かす。[命題46.1](papers/sections/small-variation.tex) で、半回転により符号を変える積分の変化の総和を零に近づける。以下の半回転に関する必要条件は、この矛盾を導く途中で使う。
-
-**最後の二つの円周束。** [鏡と格子稿定理33.1](papers/sections/mixed-euler.tex) は内点に半回転があるとき、適切な水平二座標の逆像を二つの主円周束の合成として記述し、後の束の Euler 類が最初の二次元トーラスから来ることを示す。先の Euler 数を $p$ とする。[定理36.1](papers/sections/torsion-period.tex) により、始点で $p=0$ なら最後の Euler 数は非零、$p\ne0$ なら曲率の原始形式の第三の円周に沿う長さ当たりの積分は平均の絶対値が発散する。捩れを消すための整数倍は $|p|s\le C r u$ で処理できる。
-
-**半回転で残る四つの方向。** [鏡と格子稿定理23.1](papers/sections/isotropic-pair.tex) により、内点に錐点があれば最初の二方向の次は水平面の $J$ 倍の中の直線、最後は垂直な複素直線の中の直線である。第三と第四の長さの比は発散する。[第26–27節](papers/sections/volume-average.tex) で閉じていない二形式による平均と外微分の差を抑え、第三の指標の整数の障害が零なら整三次類を作る。[系29.1](papers/sections/third-direction.tex) は第二極小値に正の下界を与える。
-
-**内点の錐角は半回転のみ。** [鏡と格子稿定理22.1](papers/sections/halfturn-cones.tex) は下記の平坦な円板で、内点に錐点があればその角は $\pi$、最初の二方向は水平面の $J$ 倍と残る垂直な複素直線に一本ずつ入ることを示す。従って錐点一つと境界の直角二つ、または錐点二つで境界に角がない場合だけが残る。系22.2によりこのとき $\lambda_1=o(D^{-1})$、$R(S)/D^2\to\infty$。[第17–21節](papers/sections/second-base.tex) で第二のトーラスの指標を運ぶときの整数のずれを、第一の Euler 数の厳密な消滅で処理する。
-
-**内点の錐点と Euler 数。** [鏡と格子稿定理16.1](papers/sections/rotating-euler.tex) は下記の二次元の円板で、最初のトーラスが水平面の $J$ 倍を含むなら内点の錐点を排除する。[補題11.1](papers/sections/signed-euler.tex) で向き付き三次元多様体から符号付き Euler 数を読み、[定理13.1](papers/sections/thin-defects.tex) と [命題14.2](papers/sections/travel-levels.tex) で三座標の正則な逆像を平坦部分の閉路に沿って比較する。短い整三次類稿定理37.1の非消滅が回転と両立しない。系16.2では内点の錐角が $\pi$ と異なるなら、最初と最後の段は垂直な複素直線の中の円周、間の段は二次元に限られる。
-
-**鏡の反射と格子。** 下記の曲率の二乗平均が有界な場合、[鏡と格子稿定理9.1](papers/sections/reflected-lattices.tex) は平坦な境界での反射が各尺度の垂直格子を保つことを示す。Xingying Li 第18節、極限双対性稿第75–94節に加え、[定理1.1](papers/mirror-lattice.tex) の接束と関数の熱流の交換子を用いる。[定理10.1、系10.2](papers/sections/integer-triangles.tex) により二次元極限は平坦トーラスの有限等長群による商となる。境界の角は $\pi/2,\pi/3,\pi/4,\pi/6$ のいずれか。三角形なら角の比は $1:2:3,\ 1:1:2,\ 1:1:1$。さらに $d_i\to\infty$ なら [主稿命題22.4](papers/sections/low-sections.tex) から十分先で $b_3=4$ となる。これらの極限の存在も排除も示していない。
-
-**閉区間と平坦な閉円板への帰着。** $b_3$ 有界、$d_i\to\infty$ で下記の系29.2の変形を選ぶ。[極限双対性稿定理95.1](papers/sections/flat-disc.tex) は $D_i^4 c_i/d_i^{1/3}$ が有界なら直径一の集積極限を閉区間と平坦な閉円板に限る。円板の内点に錐点がなければ鈍角のない三角形か長方形。内点の錐点がある場合は同定理の四通りの角度の組に限られる。[第90–92節](papers/sections/surface-metric.tex) では Lytchak–Stadler の二次元の定理、二重化と平行枠を用い、[定理93.2](papers/sections/surface-angles.tex) で調和関数の三階微分から角度を抑える。[命題94.1](papers/sections/interior-rotation.tex) で平坦な内点の垂直格子が平行になり、内点の錐角は $\pi,2\pi/3,\pi/2,\pi/3$ に限られる。一般の境界反射の整数性は用いていない。
-
-**二次元極限の三次形式の消滅。** [極限双対性稿定理89.1](papers/sections/cubic-vanishing.tex) は定理82.1の仮定の下で、垂直方向の接続の作用と六次元の曲率の弱極限が消え、極限の熱試験に Bochner 公式が等号で成り立つことを示す。[第83–84節](papers/sections/abelian-ideal.tex) で垂直に三次元可換イデアルをとり、その $J$ による像に跡のない対称三次形式を得る。[定理85.2](papers/sections/projector-commutation.tex) は水平射影を含むテンソルで微分を交換する。[第86–88節](papers/sections/tangent-divergence.tex) で二つの射影から作る発散と半平面の流束により三次形式を試験に使えることを示す。曲率の二乗平均自体の消滅は含まない。
-
-**半平面を含む密度一定性。** [極限双対性稿定理82.1](papers/sections/surface-capacity.tex) により、直径一での曲率の二乗平均が有界で本質次元二なら、極限は測度を定数倍して非崩壊 $\mathrm{RCD}(0,2)$ 空間である。下記の Xingying Li の結果と第75–78節を使い、変形点の選択、第三 Betti 数の上界、鏡のないことを使わない。[補題79.1](papers/sections/tensor-defect.tex) で Hessian を含む部分積分の誤差を勾配で評価し、[命題80.2](papers/sections/normal-projector.tex) で法線方向の二階微分から水平射影を近似する。[定理81.2](papers/sections/normal-trace.tex) は法線成分を検出できない点の集合の Hausdorff 次元が高々零であることを示す。
-
-**本質次元二での密度。** 直径一の曲率の $3/2$ 乗平均が有界とする。[極限双対性稿命題75.1](papers/sections/surface-nilpotence.tex) は Xingying Li の平坦商の熱核の変分を四つの垂直の長さに適用して垂直の括弧の冪零性を得る。[定理76.1](papers/sections/surface-divergence.tex) は $h=\nabla\log w$ に対して二つの熱勾配が独立な所で $\operatorname{div}_m h=-2|h|^2$ を示す。[定理77.1](papers/sections/surface-density.tex) により極限の密度 $w$ は連続である。[命題78.1と系78.2](papers/sections/surface-mirror.tex) により、密度が正の点で接錐が半平面にならなければ密度は一定である。変形点の選択は不要。
-
-**本質次元三での曲率の発散。** $b_3$ 有界、$d_i\to\infty$ とし、下記の系29.2で変形を選ぶ。[極限双対性稿定理74.3](papers/sections/curvature-obstruction.tex) は、本質次元三なら直径一の計量の曲率の $3/2$ 乗平均が無限大に発散することを示す。従って $D_i^4c_i/d_i^{1/3}\to\infty$ であり、$d_i=o(D_i^{12}c_i^3)$ となる。小球の条件は使わない。下記の Xingying Li の外部入力を用いる。[定理70.1](papers/sections/critical-curvature.tex) は閉 Ricci 平坦多様体で熱流の二階・三階微分を評価する。[命題71.2](papers/sections/weak-connection.tex) で極限の六次元の接続の曲率を求め、[補題72.1](papers/sections/one-rotation.tex) で垂直の二方向について曲率が消えるときの回転を決定する。[定理73.1](papers/sections/planar-energy.tex) で密度の任意の正の冪を掛けた接続の二乗積分を抑え、二つの角座標の尺度における発散の計算に使う。
-
-**第二 Chern 数と熱流の集中。** 下記の本質次元三で系55.2の小球の条件を仮定する。第一の角座標で作る整四次類と原始偏極の交叉数を $n_i>0$、$c_i=H_i c_2(X_i)$ とする。[極限双対性稿定理69.1と系69.2](papers/sections/fifth-chern.tex) は $c_i/n_i\ge t_i^{-1}\exp(a/t_i)$ と $d_i\gtrsim n_i^3D_i^{12}/(\log(2+c_i/n_i))^3$ を得る。特に $c_i$ が有界ならばこの場合を排除する。[第66節](papers/sections/motion-curvature.tex) は曲率を用いて誤差の和を打ち切り、[第67節](papers/sections/local-choices.tex) は端点を共有する区間だけを同時に調整する。[定理68.1と系68.2](papers/sections/hessian-peaks.tex) は互いに素な半径 $Rt_i$ の球が少なくとも定数倍の $t_i^{-2}$ 個あり、各球で固定時間の熱流の Hessian が $\exp(\eta/t_i)$ を超える部分に二乗積分が必要になることを示す。$R,a,\eta$ は固定した正の定数である。
-
-**二つの長さの比と原始次数。** 下記の本質次元三で系55.2の小球の条件を仮定する。[極限双対性稿定理65.1](papers/sections/fifth-separation.tex) は $t_i=\ell_{i,4}$、$s_i=\ell_{i,5}$ に対し、ある $c>0$ について
-
-$$
-s_i\le t_i e^{-c/t_i},\qquad t_i\gtrsim(\log D_i)^{-1},\qquad
-d_i\gtrsim D_i^{12}(\log D_i)^{-3}
-$$
-
-を与える。定数は列に依存してよい。反例候補を制約する条件付き下界である。[補題59.1](papers/sections/random-motion.tex) は移動する点に出会う確率から全尺度を足した誤差を評価する。[第60–62節](papers/sections/uniform-motion.tex) では $t_i\log(t_i/s_i)\to0$ の下で第一の円周を保って角座標を運び、[第63–64節](papers/sections/motion-sums.tex) で積分と整数の補正を管理する。これで定理57.2の二つの周期を同時に整三次類で捉えると、[短い整三次類稿系18.2](papers/sections/all-scales.tex) に反する。外部入力は下記のものを用いる。
-
-**第五の長さで得られる二つの周期。** 下記の設定で $A=\mathbb R\nu$ とする。[極限双対性稿命題56.2](papers/sections/second-angular-data.tex) は、$s_i=\ell_{i,5}$ で拡大すると前の円周が実直線となり、新しいトーラスが垂直な複素直線に入ることを示す。[Xingying Li 第9–10、18、20節](https://hexagonmath.org/2612.03531v2) の標識を付けた商、熱核、指標の変分を二つの尺度で用いる。[定理57.2](papers/sections/fifth-periods.tex) は $\ell_{i,6}\asymp s_i$ の場合、または下記の系55.2の小球の条件で、極限上の指標の辺積分から実一次独立な二つの複素数を与える。[命題58.1と系58.2](papers/sections/angle-corrections.tex) は、これらの数を長さ $O(\sqrt{V_i}/s_i)$ の整三次類の周期と比較する際に、第一の角座標の整数倍のずれを交叉数で補正できることを示す。移動は上記の対数条件の下で構成できる。
-
-**小球の質量から角方向を決める。** [極限双対性稿系55.2](papers/sections/fast-density-set.tex) は、下記の本質次元三で、Hausdorff 次元 $3/2$ 以下の集合の外で $\liminf_{s\downarrow0}\log m(B_s(x))/\log s=3$ なら、最初のトーラスが一次元で $A=\mathbb R\nu$、$d_i/D_i^6\to\infty$ となることを示す。密度に正の下界を仮定しない。一般にこれらの角方向の結論が成り立たなければ、一様な $\epsilon>0$ について全ての十分小さい半径で $m(B_s(x))\le s^{3+\epsilon}$、$\sup_{B_s(x)}w_*\le s^\epsilon$ となる点の集合の次元が $3/2$ を超える。[補題52.1](papers/sections/record-scales.tex) と [定理53.1](papers/sections/entropy-gap.tex) は尺度を選んで熱エントロピーの変化と測度の集中を同時に抑える。[命題54.1](papers/sections/angular-cubic-integrability.tex) は $r=1$ で $Qw^{-1/3}$、$r=2$ で $Q$ の三乗未満の可積分性を与える。外部入力は下記のものと同じである。
-
-**最初の角方向と原始偏極の交叉数。** 下記の変形点で本質次元が三とする。直径一での第四、第五の長さを $t_i=\ell_{i,4},\ell_{i,5}$ とする。[極限双対性稿命題47.1](papers/sections/complex-angular-plane.tex) は最初のトーラスの次元 $r$ を一または二に限る。[命題48.1](papers/sections/integral-angle.tex) は角座標で作る整四次類と原始偏極の交叉数に $6D_i^4t_i/d_i^{1/3}$ を掛けた極限を求める。極限の線型形式 $j$ が非零ならば $d_i\gtrsim D_i^{12}t_i^3$、$d_i/D_i^6\to\infty$ となる。特に $r=2$ ならばこの二式が成り立つ。[定理51.1](papers/sections/planar-rank.tex) は極限密度に正の下界があれば $r=1$、$\ell_{i,5}=o(t_i)$ で、最初の方向は水平の複素直線に直交する水平ベクトルを $J$ で移した直線となり、同じ二式が成り立つことを示す。[指標の微分](papers/sections/complex-character.tex) と [平面に射影した二つの試験](papers/sections/planar-test.tex) を用いる。下記の外部入力に加えて [Xingying Li 第22–23節](https://hexagonmath.org/2612.03531v2) の跡・発散の議論を使う。
-
-**本質次元三では水平三平面が複素直線を含む。** $b_3$ 有界で [短い整三次類稿系18.2](papers/sections/all-scales.tex) の変形点を選び、$b_3=2$ の場合はそのまま扱う。[極限双対性稿定理46.1](papers/sections/horizontal-zero.tex) は直径一での測度付き極限の本質次元が三なら、正則三形式の水平成分 $C$ がほとんど至る所で零になることを示す。第一極小値の下界を要しない。[Xingying Li 第9、11、14.2、18、20節](https://hexagonmath.org/2612.03531v2) の測度、枠、角座標の構成と変分を外部入力とする。同氏の (20.1) や定理20.1は仮定しない。外部入力の全証明は未検証。
-
-仮に $C$ が非零なら、[定理30.1](papers/sections/volume-three.tex) で向きと密度の下界を得る。半空間の排除と [定理32.1](papers/sections/cutoff-three.tex) で枠を切り、[命題34.1](papers/sections/angular-phase.tex) で角座標の周期の一成分を消す。[定理37.1](papers/sections/period-euler.tex) で最初のトーラスの次元を二に限り、[定理39.2](papers/sections/weighted-euler.tex) で水平三平面が Lagrange 平面で極限密度が一定となる。[系40.2](papers/sections/lagrangian-three.tex) の積の可積分性の障害と次の定理が矛盾する。
-
-**方向微分からの指数可積分性。** [極限双対性稿定理41.1](papers/sections/directional-bmo.tex) はコンパクトな非崩壊 $\mathrm{RCD}(0,n)$ 空間上で、$F\in L^2$ の $\nabla f$ 方向の弱微分の二乗積分が $\int((\Delta f)^2-|\mathrm{Hess}\,f|^2)$ の定数倍以下なら、全ての有限な $p>0$ で $\exp(p|F|)$ が可積分となることを示す。弱微分は試験関数を掛けた形で仮定する。[動径関数](papers/sections/radial-deficit.tex) の全微分の式、[球平均の変化と振動](papers/sections/scale-oscillation.tex)、[体積比が小さい中心の近傍](papers/sections/density-porosity.tex)、[指数積分](papers/sections/all-moments.tex) の順に証明する。
-
-**変形点を選んだ後に残るのは本質次元一、二、三。** $d=H^3$ とし、$H/d^{1/3}$ の Ricci 平坦計量の直径を $D$ とする。$d\to\infty$ なら $D\to\infty$ である。[極限双対性稿定理29.1](papers/sections/one-phase.tex) は直径一での測度付き極限の本質次元が四なら、長さ $O(D^{-3})$ の二つの整三次類で単位正則三形式に関する周期の面積が $c_0D^{-6}$ 以上となるものを与える。極限の向き付けと $\mathcal H^4$ への曲率条件は不要。$b_3$ 有界で [短い整三次類稿系18.2](papers/sections/all-scales.tex) の点を選ぶと矛盾する。$b_3=2$ なら選択も不要。[極限双対性稿系29.2](papers/sections/one-phase.tex) は五次元の排除と合わせて残る本質次元を三以下にする。積分比の上界を要しない。四次元で [Xingying Li 定理11.1–11.2、補題11.7、命題11.8](https://hexagonmath.org/2612.03531v2) の結果を使う。プレプリントの全証明は未検証。
-
-**熱流による勾配の階数。** [極限双対性稿定理19.1](papers/sections/heat-distance.tex) は非負 Ricci 曲率の極限で、本質次元 $n$ に対し $m(B_s)\le Cs^n$ とすると、$s\lambda(B_s(x))/m(B_s(x))\to0$ が $\lambda$ に関してほとんど至る所で成立する任意の有限測度 $\lambda$ について、熱流にかけた距離関数の勾配が $n$ 方向を張ることを示す。[定理24.1](papers/sections/frame-cutoff.tex) は本質次元四で [Xingying Li 定理11.1–11.2と命題11.8](https://hexagonmath.org/2612.03531v2) を使い、枠がとれない部分を除く切断関数の微分を、密度 $w$ について $L^1(w\,dm)$ で小さくする。
-
-**四次元での二つの周期。** 極限測度が有界な密度をもち、同じ距離に $\mathcal H^4$ を入れると非崩壊 $\mathrm{RCD}(K,4)$ 空間になると仮定する。[極限双対性稿定理17.1](papers/sections/weighted-four.tex) と [命題18.1](papers/sections/limiting-periods.tex) は、向き付けの仮定なしで、長さ $O(D^{-3})$ の二つの整三次類で単位正則三形式の周期の張る面積が $cD^{-6}$ 以上になるものを与える。従って $b_3$ 有界で [短い整三次類稿系18.2](papers/sections/all-scales.tex) の点を選べば矛盾する。$b_3=2$ のときは変形を要しない。密度の上界には [Xingying Li 定理11.1](https://hexagonmath.org/2612.03531v2) も使える。
-
-**五次元極限の排除。** [極限双対性稿定理14.1](papers/sections/five-dimensional-limit.tex) は [Xingying Li の定理14.1と第15.4–15.6節](https://hexagonmath.org/2612.03531v2) の極限構造を用い、直径一での極限の本質次元が五となることを排除する。第三 Betti 数、整三次類の長さや変形点に条件を置かない。有限群の商上の二次類を試験に使い、特異な円周に沿って平行二形式を近似する。外部入力の証明全体は未検証。
-
-**四次元極限の排除。** [極限双対性稿定理10.1](papers/sections/oriented-four.tex) は体積 $1/6$ の Ricci 平坦計量の直径 $D$ が発散するとき、直径一での測度付き極限が、測度の定数倍を除いて向き付け可能な非崩壊 $\mathrm{RCD}(K,4)$ 空間にはならないことを示す。第三 Betti 数を仮定しない。[命題11.1](papers/sections/volume-trace.tex) は本質次元四なら水平四平面が複素平面でない部分が正の測度をもつことを示す。[Xingying Li 定理17.1(1)](https://hexagonmath.org/2612.03531v2) を外部入力とすると、整三次類の第一極小値はこの場合 $O(D^{-3})$ である。本質次元五での同じ上界は同氏の定理15.1である。
-
-**極限での双対性。** [独立稿定理1.1](papers/limit-duality.tex) は境界がなく向き付けられた非崩壊 $\mathrm{RCD}(K,n)$ 空間で、コンパクト台の $n-1$ 次実 Čech コホモロジーが一次の実特異ホモロジーと同型であることを示す。拡大極限に使うのは、非負曲率下界とユークリッド体積増大があればこの群が零になることである。[定理5.1](papers/sections/uniform-cochains.tex) は一つのコンパクト空間の全ての小球で原始コチェインの台と係数を抑える。実四次元で三角形に沿って三次のコサイクルを消すための結果である。
-
-**普遍被覆に必要な小収縮。** [普遍被覆稿定理1.11](papers/cover-cubic.tex) により、原始次数 $d=H^3$ が発散する列では、十分先で普遍被覆 $Y$ の Picard 数が一であるか、$Y$ に相対 Picard 数一の射影的双有理収縮が存在し、その全てが小収縮である。Picard 数二では [系27.2](papers/sections/exposed-nef.tex) により nef 錐の両端が有理である。これは可動錐の両端の有理性を意味しない。
-
-[定理28.1](papers/sections/bounded-marked-volume.tex) は、$Y$ から滑らかな射影的変形と双有理写像の有限列で到達できる模型に、体積が一様に有界な big 整因子があれば、$\rho(Y)=2$ の場合に $d$ を抑える。任意の階数ではその同値関係で $Y$ の同値類は有限個になる。さらに非常に一般の変形での有効錐予想を仮定すれば $d$ も有界になる。[Xingying Li 定理 A](https://hexagonmath.org/2612.03531v2) の証明全体は未検証であり、この最後の含意は条件付きとして扱う。
-
-**普遍被覆に因子収縮がある場合の有界性。** [普遍被覆稿定理1.10](papers/cover-cubic.tex) は、普遍被覆 $Y$ に相対 Picard 数一の射影的双有理な因子収縮があるような $X$ 全体が射影的に有界であることを示す。$b_3(X)$ や $\rho(Y)$ の上界は仮定しない。単連結で Picard 数一の場合はこの仮定を満たさず、主問題は残る。
-
-[第14–22節](papers/sections/four-exceptional-divisors.tex) で残る三つの例外因子を巡回する場合には、[第23節](papers/sections/nef-boundary-chern.tex) で不変な原始豊富類 $A$ と第二 Chern 類との積を抑える。[定理24.1](papers/sections/movable-boundary-volume.tex) は固定素因子と体積零の整可動類の次数の下限から、可動錐の境界の体積を上から抑える。[第25節](papers/sections/cyclic-hessian.tex) の Hessian の符号で下限を与え、[第26節](papers/sections/cyclic-bound.tex) は一般ファイバーに直交する超平面への線分を使って二つの正の交点数の比を抑える。最後に混合三重積から作った正整数で $A^3$ を抑える。
-
-[同稿定理23.1](papers/sections/nef-boundary-chern.tex) は、$Y$ 上に零でない実 nef 類があり、三乗が零であるか、交点数が零の整有理曲線が無限本あれば、$b_3(X)\ne4$ のときに $d$ を抑える。Xu [定理12.1](https://arxiv.org/abs/2611.30618v3) の一点での分離を不変な偏極と境界の間で使う。
-
-[同稿定理20.1](papers/sections/contracted-center.tex) は標準束が自明な滑らかな射影三次元多様体 $V$ 上で、素因子 $E$ を曲線 $C$ に写す相対 Picard 数一の射影的双有理収縮に対し
-$$
-        7p_a(C)-10 \le -E^3\le 18+\tfrac72 c_2(V)E
-$$
-を与える。中心曲線が特異な場合も、[第18節](papers/sections/curve-trace.tex) のトレース双対と [第19節](papers/sections/transverse-determinants.tex) の二階・三階微分で [判別式の次数](papers/sections/center-discriminant.tex) を評価する。[第22節](papers/sections/four-exceptional-divisors.tex) は交点数が等しい場合に混合三重積を絶対定数で抑え、四つの例外因子の和から階数の上界を得る。Xu の Betti 数の有界性を用いない。
-
-**収縮される素因子の軌道。** [普遍被覆稿定理1.6](papers/cover-cubic.tex) では、普遍被覆 $Y$ 上に相対 Picard 数一の射影的双有理収縮があり、例外素因子 $E$ の像が曲線 $C$ であるとする。被覆変換による $E$ の相異なる像は $H^2(Y,\mathbb R)$ の基底をなし、互いに交わる。一般ファイバーの一成分 $F$ と $E$ 以外の像の交点数は、[第14節](papers/sections/exceptional-orbit.tex) により全て等しいか、三つの像が巡回する。[第15節](papers/sections/exceptional-simplex.tex) と [第17節](papers/sections/center-normalization.tex) は、全て等しく $b_3(X)\ne4$ なら、正規化による種数の低下 $p_a(C)-g(C^\nu)$ の上界だけから $d$ を抑える。特に中心が滑らかな場合を含む。[第16節](papers/sections/exceptional-cycle.tex) は巡回して二つの交点数が異なり一方が零なら $A^3\le243$ を与える。
-
-**軌道に二つの像を持つ例外因子。** [普遍被覆稿定理1.5](papers/cover-cubic.tex) は、普遍被覆に相対 Picard 数一の射影的双有理収縮があり、収縮する素因子の被覆変換による軌道の長さが二なら、$b_3$ に条件を置かず $d$ の有界性を与える。特に普遍被覆の Picard 数が二で因子収縮がある場合を含む。[第13節](papers/sections/orbit-contraction.tex) で中間の二重被覆の Picard 数が二であると分かる。[第11節](papers/sections/two-exceptional-divisors.tex) はこの階数で $E+E'\equiv nA$ と書き、交点数の整数性から $-E^3>\sqrt{2n^3 A^3}/3$ を得る。小さい整 nef 類がなければ Xu の行列式を使い、あれば [第12節](papers/sections/small-nef-image.tex) で収縮先を有界な族に入れる。特異曲線の滑らかさは仮定しない。
-
-**基本群の位数の絶対上界。** $d=H^3$、$c=Hc_2(X)$、$q=|\pi_1(X)|$ とする。[普遍被覆稿の定理1.4](papers/cover-cubic.tex) で
-
-$$
- 0< q^{2/3}c/d^{1/3}\le 6\cdot10^{10},\qquad
- b_3(X)\ne4\ \Longrightarrow\ q<5\cdot10^{17}
-$$
-
-を得る。$b_3(X)$ と普遍被覆の Picard 数の上界を使わない。被覆変換で不変な原始豊富類 $A$ に対し、[第7節](papers/sections/equivariant-seshadri.tex) は一般点から二本の曲線で届く部分を積空間の因子で捉え、非常に一般の点で $\varepsilon(A)\ge((A^3)^{1/3}-1)/2$ を示す。[第8節](papers/sections/equivariant-chern.tex) は Xu の行列式の高重複度集合を被覆変換で移して共通部分を取り、[第9節](papers/sections/fundamental-order.tex) では主稿命題22.4を商に使う。$b_3=4$ での $q$ の絶対上界と、単連結の場合を含む $d$ の上界は残る。
-
-[普遍被覆稿定理10.1](papers/sections/cover-diameter.tex) は $b_3=4$ も含めて $d\to\infty$ なら $D^6/q\to\infty$ を与える。$D$ は体積 $1/6$ の Ricci 平坦計量の直径である。[同稿系9.2](papers/sections/fundamental-order.tex) により、下記の全変形先での本質次元二という仮定の下で $b_3\ne4$ なら、閉円板だけが残る。
-
-**本質次元二が全変形先で続く場合。** $h^{2,1}>0$ で短い整三次類稿第1節の族の列をとる。変形点を任意に選んだ部分列の直径一の測度付き集積極限が全て本質次元二なら、基本群の各元の位数が一様有界のとき、極限は**閉円板と同相**である。[定理100.1](papers/sections/disc-limit.tex) は球面なら基本群に位数が発散する巡回商、実射影平面なら位数が発散する二面体商が必要だと示す。[定理99.1](papers/sections/hopf-covers.tex) で一形式の固有値の下界を次数を抑えた有限被覆にも移し、[定理98.1](papers/sections/limiting-line-bundles.tex) の直線束の持ち上げを使う。[定理101.2](papers/sections/local-surface-degree.tex) と [命題102.1](papers/sections/torsion-hopf.tex) は球面への写像の Hopf 不変量の消滅により巡回商の位数に整除条件を与える。閉円板への収束自体は排除できていない。
-
-**位相曲面への崩壊。** [短い整三次類稿定理93.1](papers/sections/topological-surface.tex) は直径一の極限の本質次元が二なら、その位相を球面、実射影平面、閉円板に限る。曲面の滑らかさを仮定しない。直径一で一形式の第一固有値 $\sigma_1$ が零に近づくなら球面であり、[定理95.2](papers/sections/hopf-period.tex) は球面への写像の Hopf 不変量で非零の有理三次類を与える。その Hodge ノルムも周期の絶対値も $D^{-3}/\sqrt{\sigma_1}$ と同じ大きさになる。[定理96.1](papers/sections/hopf-deformation.tex) では $h^{2,1}>0$ の第1節の族の列で、全ての変形先の測度付き集積極限が本質次元二なら $\sigma_1$ に変形全体で一様な正の下界がつく。これらには $b_3$ の上界は要らない。異なる次元の極限の共存は排除していない。
-
-**第二 Chern 数を使った崩壊の制限。** $d=H^3,\ c=Hc_2(X),\ N=\log(2+c)$ とし、$H/d^{1/3}$ の Ricci 平坦計量の直径を $D$、第三コホモロジーの Hodge ノルムの第一極小値を $\lambda_1$ とする。$b_3$ 有界、$D\to\infty$ で直径一の測度付き極限をとる。[短い整三次類稿定理91.2](papers/sections/surface-chern.tex) は本質次元二、$\liminf D\lambda_1>0$ ならば $d\ge C D^{12}\min\{\lambda_1^6,N^{-3}\}$ を示す。$\liminf\lambda_1>0$ なら $c\to\infty$ も従う。[第88–89節](papers/sections/fourth-frame.tex) の枠の微分の四乗積分を使う。さらに [定理90.2](papers/sections/last-curvature.tex) で、剛性的または定理18.1で選んだ点で最後の円周束が必要になる範囲を $d=o(D^{12}/(\log D)^3)$ まで広げる。
-
-[系92.2](papers/sections/interval-chern.tex) によれば、$b_3=4$ で $c$ と下記の $R(S)$ がともに有界なら、$d\to\infty$ の列で定理18.1の点を選ぶと、コンパクトな Riemann 軌道体への収束は閉区間の場合に限られ、下記の $\tau$ が発散する。一般の極限を軌道体とする仮定は証明されていない。
-
-**滑らかな特異曲線に沿う境界定理。** [境界稿定理58.1](papers/sections/lci-boundary.tex) は下記の有限距離の各境界で、特異集合の一次元の連結成分が滑らかで、周囲が局所完全交叉、一般の横断型が $A_1$ のときに適用できる。各孤立点では選んだ局所の平滑化成分の接錐が各成分の一般点で被約とする。孤立した局所完全交叉とトーリック特異点を含む。このとき正規化の微分は一般点で単射であり、$R(S)$ に $b_3$ だけによる上界がつく。$H^3$ の上界は未解決である。
-
-[第50節](papers/sections/embedding-jump.tex) の横断二次形式の行列式の零因子を $D_C$、一次微分の余核の捩れの長さからなる因子を $R_C$ とする。$\deg(D_C+2R_C)$ は有理曲線で二から四、楕円曲線で一に限られ、他の種数はない。超曲面では [定理48.1](papers/sections/global-linear-coordinates.tex) で二次の障害に現れる一次式の独立性を示す。$R_C=p$ で次数二の有理曲線では、[第51–57節](papers/sections/jump-equations.tex) で二式の完全交叉を調べ、例外曲面の交わりと頂点からの一形式、およびアフィン二次曲面の球面から作る周期を使う。
-
-**二次形式の行列式の重根。** [境界稿定理41.1](papers/sections/quadratic-count.tex) は下記の境界で、特異曲線が滑らかで互いに交わらず、周囲は超曲面、一般の横断型は $A_1$ とする。各曲線 $C$ 上の横断二次形式の行列式の零因子を $D_C$ とすると、重複度を含めても $(g_C,\deg D_C)$ は $(0,2),(0,3),(0,4),(1,1)$ に限られる。二重零点では [定理40.1](papers/sections/double-conic-forms.tex) で曲線のブローアップを使って対数一形式の一次直像の長さを計算する。
-
-[系43.2](papers/sections/double-root-period.tex) により、$\epsilon_1>0$ なら $D_C=2p$ で $b_2(F_C)=1$ となる有理曲線がある。該当する曲線は全て $p$ で $xy+z^2(u^2+z^k)=0$、$k=1,2$ の型となるか、一本だけで $p$ での二次形式の階数が一である。[定理44.1](papers/sections/second-discriminant.tex) はいずれの場合にも曲線上の留数定理から、接錐が満たす二次式を与える。
-
-**孤立点と特異曲線が併存する場合。** [境界稿定理32.1](papers/sections/mixed-equations.tex) は特異集合の一次元の連結成分の和 $\Sigma_1$ に対し、下記の一形式の余核と平滑化部分を添字 $1$ で表して
-$$\epsilon_1=h^0(\mathcal Q_1)-b_2(F_1)+b_2(\Sigma_1)\ge0$$
-を示す。曲線の周期の方程式を課しても、孤立点で選んだ局所の平滑化成分の接空間の任意の極限に大域変形は横断的である。[定理37.1](papers/sections/generic-curve-directions.tex) ではさらに、曲線の一般点で変形を指定できる。境界の一般点でこの自由度は $1+\epsilon_1$ 以下となる。
-
-[境界稿定理35.2](papers/sections/mixed-boundary.tex) により、$\epsilon_1=0$ で孤立点における局所の各接錐がその各成分の一般点で被約なら正規化の微分の消滅位数 $J_E$ は零である。特に孤立した局所完全交叉とトーリックな特異点に加えて、曲線に沿って $xy+z^2=0$ と $xy+uz^2=0$ の二つの局所方程式を許せる。[定理34.2](papers/sections/transverse-conics.tex) によれば、この場合、後者の点の数は有理曲線で二、三、四、楕円曲線で一に限られ、高い種数は起こらない。[定理36.1](papers/sections/three-sphere.tex) により二点型があれば四点型も楕円曲線も現れない。これらは必要条件である。
-
-**曲線を含む特異集合と周期の方程式。** [境界稿定理29.1](papers/sections/link-equations.tex) では、標準特異点をもつ射影的な Calabi–Yau 三次元多様体 $Z$ の被約な平滑化の枝 $B$ を扱う。平滑ファイバー $X$ は $b_2(X)=1$ とし、$n=h^{2,1}(X)$、$F$ は特異集合 $\Sigma$ の近くの平滑化部分、$e_\Sigma$ は特異曲線の既約成分数とする。リンクの二次類から、$T_0 B$ で消える $b_2(F)-e_\Sigma$ 本の独立な一次式を得る。特に局所完全交叉なら
-$$0\le\dim T_0B-n\le h^1(Z,\mathcal T^1_Z)-b_2(F)+e_\Sigma.$$
-一般には $h^1$ を [命題27.1](papers/sections/nonisolated-tangent.tex) の一形式の余核の大域切断の次元に置き換える。
-
-[境界稿定理31.2](papers/sections/two-drops.tex) では局所完全交叉で孤立しない各特異点の方程式が $xy+z^2=0$ または $xy+uz^2=0$ なら、上式の右辺が零になり、$B$ は滑らかである。特に有理曲線上の二点で階数が下がる場合、$h^1$ に一ずつ寄与するが、平滑化部分に余分な二次類が一つずつ現れる。従って下記の積分比の上界にはこのような特異曲線も許せる。
-
-**境界の特異曲線。** [境界稿定理21.1](papers/sections/transverse-surfaces.tex) は下記の有限距離の境界の一般点で、横断切片の平滑化の二次コホモロジーを使う。特異曲線の各既約成分の正規化の種数は二以下である。種数二のものは高々一つで、その場合、一般の横断型は $A_1$ であり、二次コホモロジーの符号の局所系は正規化全体に延びて非自明である。
-
-さらに [境界稿系25.2](papers/sections/elliptic-curve-filling.tex) により、一次元の各連結成分には、曲線と Du Val 曲面特異点の積と局所的に書けない点がある。全ての点で積なら、曲線の種数を $g_C$、横断型の階数と Coxeter 数を $r,h$ として [定理23.1](papers/sections/curve-filling.tex) でこの部分の平滑化の第三 Betti 数が $r(h+1)(2g_C-2)$ になる。残る種数一を横断切片の周期の最初の非零項で排除する。特別な点のある曲線に同じ次数公式を適用することはできない。
-
-**局所の平滑化から大域の重複度へ。** [境界稿定理16.1](papers/sections/log-link-transversality.tex) では標準特異点をもつ射影的な Calabi–Yau 三次元多様体 $Z$ の $b_2=1$ の平滑化を扱う。特異点は孤立とし、各点で局所の平滑化成分 $C_p$ を選ぶ。それぞれの滑らかな点から原点へ向かう接空間の極限を独立に選んでも、直和と大域の一次変形の像は局所の一次変形空間全体を張る。[定理17.1](papers/sections/smoothing-transverse.tex) と [定理18.2](papers/sections/branch-multiplicity.tex) で、対応する大域の被約な解析的既約成分 $B$ について
-$$\dim T_0B-\dim B\le\sum_p(\dim T_0 C_p-\dim C_p),\qquad
-   \operatorname{mult}_0 B\le\prod_p\operatorname{mult}_0 C_p.$$
-特に選んだ局所の枝が滑らかなら大域の枝も滑らかである。
-
-下記の有限距離の境界の一般点では、正規化の微分の消滅位数 $J_E$ に対し $\operatorname{mult}_0 B=1+J_E$。[定理20.1–20.3](papers/sections/fixed-local-planes.tex) では各 $C_p$ の接錐の台は線型空間の合併になる。各接錐がその各成分の一般点で被約なら $J_E=0$ となり、積分比 $R(S)$ の一様上界を得る。接錐の重複を一般に除くことと、曲線上の特異点の場合が残る。
-
-**境界で残る三次類は高々二次元。** [境界稿定理12.3](papers/sections/exterior-three.tex) では、下記の有限距離での一般の中心ファイバーを考える。平滑化部分の三次交叉形式の階数を $w_F$、共通の境界への三次類の制限像の共通部分の次元を $s$ とすると $w_F+2s\le2$。特異点が曲線上にあってもよい。
-
-孤立特異点のとき、[定理13.1](papers/sections/branch-tangent.tex) と [定理14.1](papers/sections/smoothing-one-forms.tex) は、$b_2(X)=1$ の平滑化を含む被約な解析的既約成分 $B$ に対して
-$$0\le\dim T_0B-\dim B
- \le\sum_p b^{1,1}(Z,p)-w_F/2\le\sum_p b^{1,1}(\mathcal Z,p)$$
-を与える。$b^{1,1}$ は Du Bois 不変量、$\mathcal Z$ は選んだ一変数平滑化の全空間。いずれかの上界が零ならば枝は滑らかであり、下記の積分比の評価に使える。
-
-**孤立特異点の平滑化。** [境界稿定理11.1](papers/sections/isolated-branches.tex) は、中心が標準特異点をもつ射影的な Calabi–Yau 三次元多様体で、全特異点が孤立し、個々の点で局所完全交叉または解析的にトーリックであると仮定する。$b_2=1$ の平滑化を含む変形空間の被約な解析的既約成分は滑らかである。[補題8.2](papers/sections/link-transversality.tex) でリンク上の三次類を外側と平滑化部分から来る類に分け、[第9–10節](papers/sections/toric-filling.tex) で体積形式の周期を使って局所の枝と大域変形の横断性を示す。異なる枝が交わる場合も扱える。
-
-**変形空間の境界と短い整三次類。** [境界の独立稿](papers/boundary-periods.tex) の定理1.1は $n=h^{2,1}>0$ で、一般点で Kodaira–Spencer 写像が同型の代数族を扱う。族の同型類で割った基底で、最上段の Hodge 線束の延長と正の交点数をもち有限距離にある境界成分をとる。一般の中心ファイバーを標準特異点をもつモデルに替え、埋め込みの変形から射影変換を除いた切片の一つの枝をとる。各成分でこの枝の正規化写像の微分が境界の一般点で単射ならば、Hodge 計量の Weil–Petersson 計量に関する跡の平均 $R(S)$ を **第三 Betti 数だけで抑えられる**。従ってある変形点で整三次類の第一極小値 $\lambda_1$ にも一様な正の下界がつく。
-
-[定理2.2](papers/sections/regular-kodaira.tex) は正則部分での一次変形を射影計量の調和代表から検出する。[定理6.2](papers/sections/branch-differential.tex) で対数 Kodaira–Spencer 行列式の位数を、正規化の微分の消滅位数と分岐指数で評価する。各中心が滑らかか、上記の定理11.1の仮定を満たせばこの条件が成り立つ。一般の枝でこの条件が成り立つかどうかと、$R(S)$ が有界な場合に $d$ の上界を得ることが残る。
-
-**区間と直径の対数。** $D$ を体積 $1/6$ での直径、$\lambda_1$ を整三次類の第一極小値とする。下記の閉区間の場合で $D\to\infty$、$\tau$ が有界なら [定理85.1](papers/sections/interval-log.tex) と [定理86.2](papers/sections/one-period.tex) により
-$$d=O\left(\frac{D^{12}}{(\log D)^6}\right)\quad\Longrightarrow\quad
-  \lambda_1=O\left(\frac{\log D}{D^3}\right),$$
-$$d=O\left(\frac{D^{12}}{(\log D)^{9/2}}\right)\quad\Longrightarrow\quad
-  (\log D)^{1/4}\lambda_1\to0.$$
-$b_3\ge4$ なら前者で族の積分比 $R(S)$ に $cD^6/(\log D)^2$ の下界がつき、後者でも $R(S)/\sqrt{\log D}\to\infty$ となる。各半径で別々に誤差の最大値を使うと、誤差の和が半減の回数に比例する。[第83節](papers/sections/direction-slice.tex) は一形式の成分の絶対値の平均と異なる中心での球の重なりを使い、この回数の平方根で抑える。[第84節](papers/sections/interval-angle.tex) で二つの円周の上の次の角度を貼り合わせると、整二次類の自乗か二つの整三次類の周期から矛盾が出る。第86節は二組のうち一組だけに貼り合わせを適用する。
-
-**一形式の固有値と区間への収束。** 直径一での一形式の Hodge Laplacian の固有値を実重複度込みで $\sigma_j$ とする。[定理77.1](papers/sections/one-spectrum.tex) は $\sigma_3$ に絶対的な正の下界を与える。[定理78.1](papers/sections/mirror-spectrum.tex) は Picard 数一で鏡をもつ軌道曲面への収束ならば $\liminf\sigma_1>0$ とする。鏡の上での密度の下界も第三 Betti 数の上界も使わない。
-
-関数の勾配とその $J$ 倍全てに直交する部分の第一固有値を $\tau$ とする。$b_3$ が有界で、剛性的ならそのまま、それ以外なら [定理18.1](papers/sections/all-scales.tex) の $r=1$ の点を選ぶ。直径一で閉区間に収束すれば、[定理81.1](papers/sections/interval-directions.tex) から
-$$\min\{\tau^{-1},\ D^{3/5}\lambda_1,\ D^{6/5}/d\}\to0.$$
-$D$ は体積 $1/6$ での直径、$\lambda_1$ は整三次類の第一極小値である。$\tau$ が有界なら [定理79.1](papers/sections/interval-frame.tex) で五つの縮む方向が得られる。[命題80.1](papers/sections/interval-flag.tex) で先に現れるトーラスの一方向を除いて整類を作ると、第三の方向は区間の接方向の $J$ 倍に限られる。$\tau$ の発散も、この配置での原始次数の発散も排除できていない。
-
-**直径一での軌道体の極限。** $b_3$ は有界、剛性的な場合はそのまま、それ以外は [定理18.1](papers/sections/all-scales.tex) の $r=1$ の点を選ぶ。原始次数が発散すれば、[系76.2](papers/sections/surface-orbifold.tex) により直径一での集積極限がコンパクトな Riemann 軌道体ならば **閉区間か鏡映による境界をもつ実二次元の軌道体** である。直径の発散に Dai–Liu 系1.9を使う。一般の極限が有限群の商で局所的に記述されるかどうか、また上の二つの可能性を排除できるかは未解決である。
-
-[命題70.1](papers/sections/character-test.tex) は一方の極限での平行移動を他方の指標で測り、[命題71.2](papers/sections/small-harmonic.tex) は格子の変化を特異集合までの距離の $1/4$ 乗で評価する。[定理72.1](papers/sections/lattice-extension.tex) で鏡がない場合の格子の延長を得る。実二次元では二つの周期がすぐには得られない場合を [定理73.1](papers/sections/surface-flat.tex) で平坦トーラスの有限商に帰着し、[第74節](papers/sections/flat-cylinder.tex) と [命題75.1](papers/sections/transverse-period.tex) で閉測地線の近くに第二の整三次類を作る。鏡のないコンパクトな軌道曲面に収束すれば、変形点の選択によらず [定理76.1](papers/sections/surface-orbifold.tex) により $D^{3/2}\lambda_1\to0$、$\lambda_2\to0$ と二つの短い類の周期が張る面積の下界を得る。
-
-**正則部分の閉路と整三次類。** 直径一の極限の滑らかな三次元の開集合で、正則三次形式の水平成分が非零とする。[定理64.1](papers/sections/harmonic-dual.tex) は最初のトーラスの双対格子から重み付き調和一形式を作る。[第65節](papers/sections/loop-tube.tex) と [定理66.1](papers/sections/loop-integrals.tex) は閉路積分が非零なら、$b_3$ 有界の下で長さ $O(D^{-3}/r)$ の整三次類を与える。$r$ は直径一で最初のトーラスが現れる尺度。[定理67.1](papers/sections/period-vanishing.tex) は剛性的な場合、または定理18.1で変形を選んだ場合に、一周して元に戻る切断の閉路積分が零になることを示す。
-
-[第68節](papers/sections/monodromy-growth.tex) はコンパクトな Riemann 軌道体の正則部分で、商をとる前の正規球に延びる局所系のモノドロミー群が多項式増大であることを示す。[系69.3](papers/sections/compact-forms.tex) は **最初の格子が正規球に同じ階数の連続な格子として延びる** という仮定の下で、上の変形の条件なら実三次元の軌道体を排除し、鏡のない二次元の軌道体で最初のトーラスを円周に限る。必要な延長は上の定理72.1で示す。
-
-**滑らかな閉極限を全次元で除く変形。** [定理63.1](papers/sections/closed-three.tex) は、直径を一に直した Ricci 平坦計量の滑らかな閉三次元多様体への収束を排除する。ここでは変形を選ぶ必要も第三 Betti 数の上界もない。$b_3$ が有界で、剛性的な場合はそのまま、それ以外では [定理18.1](papers/sections/all-scales.tex) の $r=1$ の変形点を選べば、原始次数が発散する列の直径一での集積極限は **どの次元でも滑らかな閉多様体にならない**。[系63.2](papers/sections/closed-three.tex) の次数への帰着は Dai–Liu 系1.9を用いる。境界や特異点の現れる場合が残る。
-
-[命題60.1](papers/sections/controlled-centres.tex) では調和座標の Hessian の平均を使い、例外集合の外でトーラスと球の体積を一様に比較する。[命題61.1](papers/sections/angle-connection.tex) では、角座標の微分を貼り合わせた一形式の外微分を底からの引き戻しにする。三次元では正則三次形式の位相を選び、[定理62.2](papers/sections/dual-closed.tex) により最初のトーラスの双対格子から零点のない閉一形式を作る。閉極限の基本群は有限なので、コンパクトな普遍被覆に移ると原始関数の最大点で矛盾する。
-
-**滑らかな閉曲面への収束。** $b_3$ が有界で直径一の測度付き極限が滑らかな閉曲面なら、[定理59.1](papers/sections/surface-periods.tex) は体積 $1/6$ の計量の直径 $D$ と整三次格子の第一・第二極小値について
-$$ D\to\infty,\qquad D^{3/2}\lambda_1\to0,\qquad D\lambda_2\to0,\qquad D^3\lambda_1\lambda_2\to0 $$
-を与える。さらに二つの整三次類について、周期が張る面積にノルムの積の正の定数倍の下界を得る。従って [系59.2](papers/sections/surface-periods.tex) により、剛性的な場合、または [定理18.1](papers/sections/all-scales.tex) で $r=1$ の点を選んだ場合には、この収束は起こらない。原始次数と直径の間の不等式や、滑らかなトーラス束の存在は仮定しない。
-
-[第55節](papers/sections/surface-centres.tex) と [第56節](papers/sections/lattice-limits.tex) では、異なる中心で見えるトーラスの尺度を比較する。[定理57.1](papers/sections/surface-lattice.tex) は各段の周期格子を底の滑らかな部分に連続に延ばし、[定理58.1](papers/sections/period-transport.tex) は最初の格子の双対に対する正規化した周期の局所一定性を与える。球面の接束に至る所で非零の切断がないことを使って、最初のトーラスが円周であることと、第二のトーラスまでで二つの独立な周期が得られることを示す。
-
-**有限群の商特異点をもつ極限。** $b_3$ が有界で原始次数が発散する列の Ricci 平坦計量を直径一に直す。[系53.2](papers/sections/orbifold-products.tex) により、測度付き集積極限がコンパクトな Riemann 軌道体なら、区間、実二次元の軌道体、向き付け可能な実三次元の軌道体のいずれかである。四次元は [定理53.1](papers/sections/orbifold-products.tex)、五次元は [定理54.1](papers/sections/five-rigidity.tex) が排除する。この二つの排除には直径の発散も Betti 数の上界も不要である。
-
-三次元の軌道体では [定理51.1](papers/sections/orbifold-three.tex) により鏡映による境界はなく、正則点の小球の整類の周期は滑らかな閉極限と同じ漸近式を満たす。この非零性を第64–72節で使う。一般の極限が軌道体になるかどうかは分かっていない。
-
-**全ての中心での球。** 各点 $x$ の半径 $r$ の閉球を半径一に直し、実 $m$ 次元のユークリッド単位閉球との中心付き Gromov–Hausdorff 距離を測る。中心についての上限を $e_m(X,r)$ とする。[定理48.1](papers/sections/common-radius.tex) は Picard 数一で、任意の Ricci 平坦 Kähler 計量と任意の $r>0$ に対して $e_1,e_4,e_5$ に絶対的な正の下界を与える。$e_3\to0$ ならば球から得る共通の整三次類 $v$ は非零で、
-$$ |Q(v,\Omega)|\sim\frac{\sqrt V}{\sqrt8\,\omega_3 r^3}\inf_x\mu(B(x,r)). $$
-$V$ は全体積、$\mu$ は確率測度、$\omega_3=4\pi/3$、$\Omega$ は Hodge ノルム一の正則三次形式である。
-
-さらに [定理45.1](papers/sections/uniform-balls.tex) は異なる半径での整類を比較する。[定理48.4](papers/sections/common-radius.tex) は $h^{2,1}>0$ で一般点の Kodaira–Spencer 写像が同型の準射影的な族において、一つの変形点を選び、**全ての半径で同時に** $e_3$ にも絶対的な正の下界を与える。共通の半径を直径の発散から作ることと、球が二次元に近い場合が残る。
-
-**直径と次数の必要条件。** $b_3$ を有界とし、体積 $1/6$ の Ricci 平坦計量の直径 $D$ が発散するとする。直径を一にした測度付き極限の本質次元が二なら、$H^3(X,\mathbb Z)$ の第一極小値 $\lambda_1$ について、[定理34.1](papers/sections/diameter-power.tex) は変形の選択によらず
-$$ d=o(D^6)\quad\Longrightarrow\quad D\lambda_1\longrightarrow0 $$
-を与える。剛性的な $b_3=2$ の場合、または $b_3\ge4$ で [定理18.1](papers/sections/all-scales.tex) の $r=1$ の点を選ぶ場合には
-$$ \min\{D^6/d,\,D\lambda_1\}\longrightarrow0 . $$
-従ってこの選択の下では $d=O(D^6)$ でも $D\lambda_1\to0$。さらに $b_3\ge4$ なら二つの計量の積分比について $R(S)/D^2\to\infty$ が必要になる。逆に第一極小値がその上限の一定割合以上の点で $R(S)$ が有界なら、[系87.3](papers/sections/surface-log.tex) により $d\ge cD^{12}/(\log D)^3$ が必要である。いずれも $d$ の上界を与えるものではない。
-
-[系28.3](papers/sections/last-product.tex) により、本質次元二で $D\lambda_1$ に正の下界がある場合、面積が $o(D^{-1})$ で Kähler 角が一様に零に近づくシンプレクティックな実二次元トーラスが存在する。[定理29.1](papers/sections/plateau-class.tex) はその双対を拡大の途中の四次元の球から得る整類と同定する。複素曲線であることは示していない。[第30節](papers/sections/symplectic-average.tex) では二つの大きい円周を含む底への固有写像に局所条件を課し、閉二形式で円周座標の差を平均して小さいトーラスの周期を取り出す。
-
-**最後の円周のねじれ。** [定理38.2](papers/sections/circle-powers.tex) では、本質次元二で $b_3=2$ または定理18.1の $r=1$ の点を使い、$D\lambda_1$ に正の下界を課す。$d=o(D^8)$ なら、[命題35.1](papers/sections/bounded-frame.tex) で選ぶ中心では四つの円周が順に異なる尺度で現れる。初めの二つの半径 $r\ge u$ は $u/r\le C d/D^8$ を満たす。小さい正方形と三次元トーラスの積の上で [最後の円周束](papers/sections/final-circle.tex) を作ると、[Euler 数](papers/sections/circle-euler.tex) は第一・第三方向の上で非零、第二・第三方向の上で零になる。最初に二方向が同じ尺度で現れる場合は $d\ge cD^8$ が必要になる。
-
-**異なる尺度での崩壊。** [短い整三次類稿第22節](papers/sections/flat-frames.tex) と [第23節](papers/sections/torus-scales.tex) では、$b_3$ が有界で $d=H^3$ が発散する列を調べる。直径を一にした Ricci 平坦計量の測度付き極限が本質次元 $2\le k\le5$ なら、ほとんど全ての点の近くで中心と半径を選ぶと、それより十分小さい任意の尺度での集積極限が $\mathbb R^q\times T^l$ になる。$T^l$ は平坦トーラスで $k\le q\le q+l\le6$。
-
-$k=2$ なら変形を選び、$q=2$ で四つの方向が同じ尺度で現れる $l=4$ を排除できる。剛性的な $b_3=2$ も含む。球の半径を二倍にした体積比が $2^{5/2}$ となる尺度では $1\le l\le3$ であり、体積比が $2^{11/2}$ となるさらに小さい尺度が必要である。証明では、調和三形式の正規直交基底の二乗和の積分が $b_3$ になることを使い、体積の小さい球上で作る整三次類の Hodge ノルムを評価する。
-
-[第24節](papers/sections/frame-transport.tex) と [定理25.1](papers/sections/second-torus.tex) では、初めに円周が一つだけ現れる場合に、閉路に沿う小球で次のトーラスの円周座標を貼り合わせる。二つの尺度から作った整三次類の周期の主項は同じ実直線に入り、二番目に現れるトーラスの次元は高々二である。従って少なくとも三つの異なる尺度が必要になる。[定理33.1](papers/sections/two-large-circles.tex) は、初めの二方向の後で尺度が変わり、残る二平面がシンプレクティックで、尺度の比に条件 (160) を課した場合に、三つ目の方向の周期を作る。
-
-**境界と特異点。** [定理39.1](papers/sections/three-lines.tex) は三次元ユークリッド空間が距離を保って入る拡大極限を平坦な商に限り、四次元以上の半空間を排除する。[第40節](papers/sections/interior-forms.tex) と [定理41.1](papers/sections/boundary.tex) により、空でない境界をもつ滑らかなコンパクト Riemann 多様体が極限なら実次元は一か二に限られる。これには直径の発散も $b_3$ の上界も不要である。
-
-[命題42.1](papers/sections/measured-coordinates.tex) と [定理43.1](papers/sections/algebraic-products.tex) は、極限がコンパクト多様体に双 Lipschitz 同相で、補助計量の体積に関する密度が $L^3$ に入る場合に、四次元と五次元を除く。極限計量の滑らかさは要しない。[定理44.1](papers/sections/singular-extrema.tex) は三次元で密度が $L^p$、$p>3$ に入る場合に、境界があるか、向き付け不可能か、定理20.1の球の整類が有理係数で消えるなら、内部の少なくとも一点で非ユークリッド的な拡大極限が必要であることを示す。
-
-**滑らかな閉極限の周期の計算。** [短い整三次類稿第21節](papers/sections/smooth-limit.tex) では、直径一の極限が滑らかな閉三次元多様体であると仮定して、向きの類の引き戻し $v_i$ について $D_i^3 |Q(v_i,\Omega_i)|\to\min_Y\rho/\sqrt{48}>0$ を得る。ここで $\rho$ は極限確率測度の密度。この非零性を第63節の背理法に使う。
-
-**三次元の極限での必要条件。** [短い整三次類稿第20節](papers/sections/regular-balls.tex) では、$h^{2,1}>0$ で各変形型の全変形方向を含む代数族を一つずつ選ぶ。$d=H^3$ の発散する列で、変形点を任意に選び直径を一に直した全ての測度付き集積極限が本質次元三だとする。本質次元はほとんど全ての点のユークリッド接錐の次元である。十分ユークリッド空間に近い小球から整三次類を作ると、半径に正の下界を固定したとき、十分先では全変形点でこの類が有理係数で零になる。従って正則点での三つの近似座標の勾配は複素直線を含む配置に近づく。ファイバーを与える写像や積計量との比較は用いない。本質次元の異なる極限が共存する場合は残る。
-
-**実三次元の底で一本の類を使う場合。** [短い整三次類稿第19節](papers/sections/fiber-class.tex) では、直径を一にした非負 Ricci 曲率の多様体で、離れた二つの開集合から実三次元の球への固有全射を比べる。ファイバーの連結性と式 (81) の距離比較を仮定する。どちらか一方のファイバーの直径が一様に十分小さければ、底のコンパクトな台をもつ最高次の整類を引き戻して零延長した二つの類は、符号を除いて一致する。ファイバーの同相型を指定する必要はない。
-
-$h^{2,1}>0$ なら、この類が有理係数で非零となる上記の崩壊を一つの変形点で一斉に排除できる。したがって、各変形型で選んだ全変形方向を含む代数族について、直径の発散するどの列でも部分列上でこのような崩壊があれば、$H^3$ は有界である。Colding–Naber の極限測地線の定理と Dai–Liu の系1.9を使う。直径発散からこの仮定を得る問題が残る。以下の二本の周期を使う場合とは変形点の選択が異なる。
-
-**全ての長さでの周期の面積。** [短い整三次類稿第18節](papers/sections/all-scales.tex) では $g=b_3/2\ge2$ とし、全変形方向を含む次元 $g-1$ の代数族を考える。ある一点で、三次の自由整格子の全ての $u,v$ が同時に
-$$ \left|\operatorname{Im}\left(Q(u,\Omega)\overline{Q(v,\Omega)}\right)\right|
-       \le C_g\|u\wedge v\|^{1+1/256} $$
-を満たす。$Q$ は交叉形式、$\Omega$ は単位正則三次形式で、長さと余体積は Hodge 計量で測る。同じ点で第一極小値は族での上限の正の定数倍以上である。全ての階数の原始部分格子に重みを付け、接空間の部分空間での Levi 形式の跡を使う。
-
-**直径に比例する尺度での十分条件。** [短い整三次類稿の系17.7](papers/sections/circle.tex) は $b_3$ を固定し、各変形型の全変形方向を含む代数族を一つずつ選ぶ。体積 $1/6$ の Ricci 平坦計量の直径が発散するどの列でも、部分列上で直径に比例する尺度に次のいずれかの積領域があれば $H^3$ は有界である。計量を積と一様に比較できることを仮定する。
-
-- 開区間上で、[第16節](papers/sections/interval.tex) の五次元の冪零多様体の有限アフィン商がつぶれる。
-- 開区間上で、[第17節](papers/sections/circle.tex) の四次元多様体上の円周束がつぶれる。例えば四次元の部分が Ricci 平坦 Kähler 計量をもつ K3 曲面で、円の長さと K3 曲面の直径が零に近づき、接続の曲率の上限とその直径の積が有界な場合を含む。
-- 実二次元の球上で、四次元トーラス、または交換子代数が一次元で Kähler 類の制限が零の冪零多様体がつぶれる。
-
-剛性的な $b_3=2$ も含む。一様な比較のもとでの二つの独立な周期の構成と Dai–Liu の系1.9を使う。[系18.8–18.9](papers/sections/all-scales.tex) により、比較定数と尺度の比例定数は部分列を選んだ後でよい。例えば円周束では、選んだ変形点で元の計量による領域の体積は、尺度を変えた後の円の長さの $1/256$ 乗の定数倍以下になる。**直径の発散からこの仮定を導く問題は未解決**である。
-
-**小さい冪零ファイバーから得る整三次類。** [短い整三次類稿第14節](papers/sections/nil-coframe.tex) と [第15節](papers/sections/nil-periods.tex) は、体積 $1/6$ の Ricci 平坦計量を定数倍すると、実二次元の単位球と左不変計量をもつ冪零多様体の有限アフィン商との積に一様に比較できる領域 $U$ を扱う。有限被覆上での直径が十分小さければ、線型部分は自明である。ファイバーの直径を $l$、交換子代数の次元を $t$ とすると、ある非零の整三次類 $v$ で
-$$ \|v\|^2\le C l^{2+t(t+1)/2},\qquad
-       \|v^{30}\|/\|v\|\ge c\sqrt{\mathrm{Vol}(U)} . $$
-体積は元の計量で測る。$b_3=2$ も許す。こうした領域が直径発散時に必ず存在するかは未解決である。
-
-**全ての $g=b_3/2\ge2$ での積分評価。** [短い整三次類稿第12節](papers/sections/scales.tex) は、全変形方向を含む次元 $h^{2,1}$ の代数族で $\sup_S\lambda_1\ge c_g R(S)^{-1/2}$ を示す。$\lambda_i$ は三次の自由整格子の Hodge ノルムの逐次極小値、$R(S)$ は Hodge 計量の Weil–Petersson 計量に関する跡の平均。第一極小値が全点で小さければ、高次の極小値の一つが指定範囲にある部分の積分だけで評価できる。[第11節](papers/sections/two-minima.tex) は $b_3=4$ でこの積分に点ごとの $\lambda_1^2$ を掛けられることも示す。この局所化した積分の上界は未解決である。
-
-**同じ変形での極小値の同時指定。** [第13節](papers/sections/prescribed.tex) は各点に長さ $e$ 以下で $(3,0)$ 成分の比が一定以上の非零整三次類がある場合を扱う。$0<r_2\le\cdots\le r_g\le1$ で $e/r_2$ が十分小さければ、ある点で $\lambda_i$ は $r_i$ の定数倍の範囲に全て同時に入り、最短直線は $(3,0)+(0,3)$ に近い。同じ点の全接方向で Hodge 計量は Weil–Petersson 計量の $(r_2/e)^2$ 倍の正の定数倍以上になる。系13.2は底が実二次元と三次元のトーラス積崩壊の両方を許した場合の必要条件を与える。
-
-**変形で除ける崩壊。** [短い整三次類稿第10節](papers/sections/period-weights.tex) では $g=b_3/2\ge2$、$\tau>0$ に対し、長さ $e(g,\tau)>0$ 以下の全ての整三次類が張る実空間 $E$ を扱う。変形を選んで、$E$ 全体が実一次元以下で $(3,0)+(0,3)$ 成分に近いか、$E$ 全体で $(3,0)$ 成分の比が $\tau$ 未満となるようにできる。後者の次元にも制限があり、$b_3\le12$ ならどちらの場合も $\dim E\le1$。これで底が実二次元で体積に正の下界をもつ [第7節](papers/sections/collapse.tex) のトーラス積崩壊を、その変形上で排除できる。直径発散からの積領域の構成と、短い類が一本しかない場合が残る。
-
-**第三 Betti 数と第二 Chern 数からの評価。** [主稿第22節](papers/sections/low-sections.tex) で $d=H^3$、$c=Hc_2(X)$ とすると
-$$ d\ge8000,\quad b_3\ne4 \quad\Longrightarrow\quad
-     d\le\max\left\{\frac c2,\frac{81c^3}{2(4-b_3)^2}+\frac{64}{243}\right\} . $$
-また、一次元閉部分スキーム $Z$ で $b=HZ$、$p_a(Z)\ge2$ なら、$d\ge8000$ の下で $6d<49b^3-5b^2$ を得る。非常に一般の $G\in|2H|$ で $\mathrm{Pic}(G)$ を捩れで割った群が $H|_G$ で生成されることを使う。$d\ge25000$ で $|H|$ が自由なら $|H|$ 自身で同じ結論が得られ、両方の上界がさらに改善する。**$c$ の上界を $b_3$ から得る問題と $b_3=4$ の場合が残る。**
-
-**次数が大きいときの小さい倍数。** [主稿第21節](papers/sections/primitive-clusters.tex) では $d=H^3\ge8000$ なら **$|H|$ の一般元は滑らか、$|2H|$ は基点自由、$3H$ は非常に豊富** であることを示す。より一般に、$k\ge1$ で $kH$ が長さ $k$ 以下の零次元部分スキームを分離しないのは、$HE=p_a(E)=1$ の整曲線 $E$ 上の $kH$ に線形同値な有効 Cartier 因子である場合に限り、その場合は必ず失敗する。該当する $E$ は有限本で相異なるものは交わらない。乗数イデアル、曲線の分離定理、主稿第15節を組み合わせる。
-
-**二倍の偏極での帰着。** [Hodge 軌跡稿第16節](papers/sections/double-surface.tex) では、滑らかな $S\in|2H|$ 上に $D\in\mathrm{Pic}(S)$ があれば
-$$ a=DH>0,\quad D^2+2a>0\quad\Longrightarrow\quad d=H^3\le\max\{2^{78},10a^3\} . $$
-$D$ の有効性は不要。証明では普遍拡大を二つの安定な商に分け、[主稿第20節](papers/sections/primitive-sections.tex) の点の同時分離から、小さい $D$ を曲線の差で表す。大きい $d$ に対して滑らかな曲面は取れる。条件を満たし $a$ が $b_3$ で抑えられるような $D$ をもつ曲面の存在は未解決である。
-
-**原始曲面一つを使う評価。** [主稿第19節](papers/sections/primitive-extension.tex) で $S\equiv H$ は有効因子、$D$ は $S$ 上の Cartier 因子とする。$E=2D-S|_S$ とおくと
-$$ H^3\le\max\{-6E^2,22|EH|+2112\} . $$
-$S$ は特異でもよい。$EH=0$ かつ $d=H^3>1$ なら $-E^2\ge d/3-8(6d)^{2/5}$。曲面そのものの存在は Riemann–Roch から従う。$b_3$ から一つの $E$ の交点数を抑えるところが未解決である。証明には第一 Chern 類が原始的な拡大の安定性と主稿定理18.1を使う。
-
-**一つの曲面上の直交類による帰着。** [Hodge 軌跡稿第15節](papers/sections/parity.tex) では $d=H^3$、$n\ge8192$ とする。滑らかな $S\in|nH|$ 上で整 Hodge 類を $H$ の直交補に射影し、得られる格子 $\Lambda_S$ に交点形式の負号をつける。初めから直交する類 $D$ をとり、$D+2\Lambda_S$ の中で $\pm D$ 以外の二乗長が $-D^2+1$ 以上であることを求める。曲面とこのような類を動かし $-D^2>0$ の最小値を $\tau_n$ とすると
-$$ d\le2048\tau_n^2/n^3,\qquad \lim_{n\to\infty}\tau_n^2/n^3=d . $$
-従って各 $X$ で **一つの** $n$ と一つの $D$ について $-D^2/n^{3/2}$ を $b_3$ だけで抑えれば十分である。その構成が未解決である。$n\ge2^{26}d$ なら最小値を与える類は互いに交わらない同次数の二つの連結被約曲線の差となる。
-
-**任意の重複度の曲線による帰着。** [主稿第15節](papers/sections/frobenius-genus.tex) では、一次元閉部分スキーム $Z\subset X$ で $b=HZ$、$d=H^3$、$\gamma=p_a(Z)-1$ とおき、
-$$ \gamma\ll (b/d^{1/3})^{3/2}+b^2/d,\qquad
-   \gamma\ge1 \ \Longrightarrow\ d<225b^3/14 $$
-を示す。重複度も次数に含め、非被約構造、複数の成分、埋め込まれた点を許す。生成点で局所完全交差なら $\gamma\ge1$ から $d\le10b^3$ を得る。$b\le d$ かつ $\gamma\ge1$ なら任意の $Z$ で $d<26b^3/\gamma^2$。一般曲面上の点の分離と正標数での Frobenius の反復を使う。従って $b_3$ から算術種数二以上の $Z$ 一つの次数を抑えればよい。
-
-**曲面上の交点数でも使える評価。** [Hodge 軌跡稿第13節](papers/sections/affine.tex) の系13.3では、$n\ge8192$、滑らかな $S\in|nH|$、$D\in\mathrm{Pic}(S)$ に対し
-$$ a=DH>0,\quad \Gamma=(D^2+na)/2>0\quad\Longrightarrow\quad d\le10a^3 . $$
-$a\le d$ なら $d<16a^3/\Gamma^2$ となる。$D$ の有効性は不要。特に $n=8192$ でもよい。このような $D$ の最小次数を Betti 数から抑える問題が残る。
-
-**階数に依存しない Chern 指標の上界。** [主稿第17節](papers/sections/weighted-restriction.tex) は滑らかな射影曲面で、捩れなし層の整曲線の正規化への制限を扱う。[第18節](papers/sections/frobenius-chern.tex) では $X$ 上の傾き半安定な捩れなし層 $V$ について、$c_1(V)\equiv\operatorname{rk}(V)\lambda H$、$z_i=[e^{-\lambda H}\operatorname{ch}V]_i$、$K=-Hz_2/d^{1/3}$ として
-$$ \int_X z_3\le(13/2)K^{3/2}+2K^2/d^{1/3} $$
-を示す。反射的なら左辺に絶対値を付けられ、$K\le d^{2/3}$ なら右辺の第二項は不要である。特に $c=Hc_2(X)$ について
-$$ b_3\ne4 \quad\Longrightarrow\quad d\le\max\{1,c,144c^3/(4-b_3)^2\}. $$
-[第13節](papers/sections/all-restrictions.tex) では $c/d^{1/3}\le10^{-12}$ なら $b_3=4$ で、全曲線上で余接束の傾きを抑える。従って $c$ が有界で $d\to\infty$ なら有理曲線の $H$ 次数は少なくとも $\sqrt d$ の正の定数倍となる。$b_3$ による $c$ の上界は得られていない。
-
-**交点数だけによる帰着。** [Hodge 軌跡稿第14節](papers/sections/spectrum.tex) では滑らかな $S\in |nH|$ と整 Hodge 類 $D$ を動かす。$L=H|_S$ とし、$DL=0$ で $N=-D^2>0$ の $2n$ での剰余が $[4n/3,3n/2]$ に入る最小の $N$ を $s_n$ とする。定理14.1は
-$$ H^3\le\lim_{n\to\infty}s_n^2/n^3\le 4H^3/3 $$
-を与え、$H^3>6$ なら左は等号。従って各 $X$ で任意に大きい $n$ に対し $s_n\le F(b_3)n^{3/2}$ を示せれば $H^3\le F(b_3)^2$ となる。この一様上界が未解決である。Hodge 軌跡の次元や曲面の Picard 数を指定する必要はない。
-
-**直交する最短類による帰着。** [同第12節](papers/sections/orthogonal.tex) では整 Hodge 類を $L$ の直交補に射影する。射影格子で最短の非零ベクトルのうち、射影前から $L$ に直交するものの二乗長の最小値を、滑らかな $S$ も動かして $\lambda_n$ とする。$n\ge8192$ が 8 の倍数なら
-$$ n^2H^3/4096 < \lambda_n \le (n-8)(n-n/8)H^3 . $$
-この最小化では Hodge 軌跡の次元を問わない。$n=8192$ に固定して $\lambda_n$ を $b_3$ で抑えることが残る。
-
-**実パラメータによる帰着。** [同第9節](papers/sections/pencil.tex) では $S\in|136H|$ に固定する。偏極変形を許し、線形系内の局所次元が $(b_3-2)/2$ 以下の解も採用する。$\sqrt2-1$ から残る有限個の有理例外と区間の両端までの距離を $R_\theta$ とすれば $(516256/3)H^3\le b_3+4/R_\theta$。$R_\theta$ に $b_3$ だけで決まる正の下界を与える問題も残る。
+[同稿定理92.1](papers/sections/obstruction-on-band.tex) は、最後の円周から長方形を排除するための十分条件を与える。必要な帯と切り口が存在し、混合成分が消えるかが次の課題である。
 
 ## 原稿と検証資料
 
@@ -336,7 +62,7 @@ python3 research/check_cover.py
 python3 research/check_li.py
 ```
 
-順に主稿・Hodge 軌跡稿・短い整三次類稿・境界稿・極限双対性稿・鏡と格子稿・熱流と展開稿の補助計算（全次数の種数評価の差分と残余、対称冪と外冪の Chern 指標、ジェットの積分、全成分の同時解消での不等式、Frobenius 引き戻し、重み付き交点数、種数評価の定数、旗の各段の次数を変えた基本変換、非分裂拡大の傾きの差、原始的な拡大と正整数の分割、点の分離の定数と局所の長さの分割、低い切断次数での係数、周期の重みの Hessian と小さい階数、階数二での微分評価と時間積分の係数、四・五次元の冪零 Lie 代数の二形式の外微分、流束の外積恒等式、部分空間上の跡と指数重みの定数、三つの勾配の複素 Gram 行列式、四次元の二形式の自乗、平行三形式の縮約と周期の正規化、各尺度での体積と交点数の係数、シンプレクティックな二平面に対する平均の補正、円周束の Euler 類の積と直径の指数、四次元・五次元での平行形式の積、角座標の貼り合わせの外微分と三次形式の位相、水平成分の補正と動径方向の密度の積分、独立な丸めでの自己交差数の期待値、二倍を法とする二乗長の差、Wronskian、Pell 解、双曲基底の復元、六角形の二つの平滑化での制限行列の階数、境界での次元と Euler 標数の等式、局所接空間の次元の関係と解析的な切り口の例、三角形の辺の相殺、余因子行列の微分、向きによる符号と二つの周期の積、三次元での符号と密度、全実三平面での角座標の縮約と対称性の階数、Lagrange 平面での外微分と発散、動径関数の二乗積分の差と積の指数、平面内の微分、交叉数の規格化、尺度と密度の指数、第五の長さでの係数、全域木での補正、移動の誤差、隣接する区間での確率、曲率による打ち切り、四次元の回転、平面での跡、冪零な括弧の平方、水平射影の微分、三次形式の曲率項、円板の錐角の組合せ、無向直線の作用素の跡、三角形の列挙、Euler 数の符号、被覆の指数、指標の変更と半回転の固有空間の列挙、第三の指標の補正と平均の係数、円周の持ち上げと捩れを消すための整数倍、相対二次鎖の被覆と接続の外積、符号作用とアフィン対合、二軌道の跡と体積比、二乗積分の増大率と半周期、例外球と射影の反復、切断と跡零の行列、有限被覆と反射の符号、例外の寄与の指数、同時反転の商の距離、トーラス上の原始形式と二乗平均を含む）、整三次形式7例の恒等式・降下の等号例・三重積の展開・被覆次数の定数と正規化、Li I・II の多項式計算と有限列挙を検算する。幾何学的証明の形式検証は含まない。
+順に主稿・Hodge 軌跡稿・短い整三次類稿・境界稿・極限双対性稿・鏡と格子稿・熱流と展開稿の補助計算（全次数の種数評価の差分と残余、対称冪と外冪の Chern 指標、ジェットの積分、全成分の同時解消での不等式、Frobenius 引き戻し、重み付き交点数、種数評価の定数、旗の各段の次数を変えた基本変換、非分裂拡大の傾きの差、原始的な拡大と正整数の分割、点の分離の定数と局所の長さの分割、低い切断次数での係数、周期の重みの Hessian と小さい階数、階数二での微分評価と時間積分の係数、四・五次元の冪零 Lie 代数の二形式の外微分、流束の外積恒等式、部分空間上の跡と指数重みの定数、三つの勾配の複素 Gram 行列式、四次元の二形式の自乗、平行三形式の縮約と周期の正規化、各尺度での体積と交点数の係数、シンプレクティックな二平面に対する平均の補正、円周束の Euler 類の積と直径の指数、四次元・五次元での平行形式の積、角座標の貼り合わせの外微分と三次形式の位相、水平成分の補正と動径方向の密度の積分、独立な丸めでの自己交差数の期待値、二倍を法とする二乗長の差、Wronskian、Pell 解、双曲基底の復元、六角形の二つの平滑化での制限行列の階数、境界での次元と Euler 標数の等式、局所接空間の次元の関係と解析的な切り口の例、三角形の辺の相殺、余因子行列の微分、向きによる符号と二つの周期の積、三次元での符号と密度、全実三平面での角座標の縮約と対称性の階数、Lagrange 平面での外微分と発散、動径関数の二乗積分の差と積の指数、平面内の微分、交叉数の規格化、尺度と密度の指数、第五の長さでの係数、全域木での補正、移動の誤差、隣接する区間での確率、曲率による打ち切り、四次元の回転、平面での跡、冪零な括弧の平方、水平射影の微分、三次形式の曲率項、円板の錐角の組合せ、無向直線の作用素の跡、三角形の列挙、Euler 数の符号、被覆の指数、指標の変更と半回転の固有空間の列挙、第三の指標の補正と平均の係数、円周の持ち上げと捩れを消すための整数倍、相対二次鎖の被覆と接続の外積、符号作用とアフィン対合、二軌道の跡と体積比、二乗積分の増大率と半周期、例外球と射影の反復、切断と跡零の行列、有限被覆と反射の符号、例外の寄与の指数、同時反転の商の距離、トーラス上の原始形式と二乗平均、反射と捩れの計算を含む）、整三次形式7例の恒等式・降下の等号例・三重積の展開・被覆次数の定数と正規化、Li I・II の多項式計算と有限列挙を検算する。幾何学的証明の形式検証は含まない。
 
 ### Li 検証資料の対象版
 

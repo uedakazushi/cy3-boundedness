@@ -1,0 +1,49 @@
+% !TeX root = ../signed-development.tex
+\section{二倍で得る整周期}\label{sec:integral-on-slice}
+
+$k=o(h)$ を仮定する．最後の Euler 類が零のときも，周回を
+二倍する規約で統一する．
+
+\begin{proposition}\label{prop:integral-on-slice}
+前節の $N$ 上に，整周期をもつ滑らかな閉一形式 $\lambda_4$ があり，
+\begin{equation}\label{eq:integral-on-slice}
+       \int_{Q^{-1}(z)}\lambda_4=2,\qquad
+                      \av_N\left|\frac{k}{2}\lambda_4-\theta\right|^2=o(1)
+\end{equation}
+とできる．
+\end{proposition}
+\begin{proof}
+$\lambda^0=2(\theta-Q^*\zeta)/k$ は実係数の閉一形式で，
+ファイバーでの積分は二である．
+他方，整係数の Gysin 列の
+\[
+       H^1(N,\Z)\xrightarrow{Q_*}H^0(P_y,\Z)
+                   \xrightarrow{\ \smile e_Q\ }H^2(P_y,\Z)
+\]
+と $2e_Q|_{P_y}=0$ より，
+同じ積分をもつ整一次類 $w$ がある．
+実係数で $[\lambda^0]-w=Q^*b$ と書ける．
+$b\in H^1(P_y,\R)$ を整一次類を法として
+点ごとのノルムが $C/h$ 以下の閉一形式 $\beta$ で表す．
+この点を詳しく述べる．
+
+$p\ne0$ なら，$b$ は $T_y$ からの引き戻しである．
+長方形の二つの整指標を基底とし，係数から最近整数を引けばよい．
+$T_y$ 上で平行な形式を用いて，ノルムは $C/u$ 以下となる．
+$p=0$ ならば，まず第三の円周での積分を，
+整一次類を引いて絶対値 $1/2$ 以下にできる．
+実際，$L$ に対する同じ Gysin 列の最初の写像は全射となる．
+残った積分を $h$ で割ったものを，閉形式 $\vartheta_1$ に掛ける．
+この項を引けば $T_y$ からの引き戻しとなるので，
+先ほどと同じ操作ができる．
+
+従って $\lambda_4=\lambda^0-Q^*\beta$ は整周期をもつ．
+$Q$ の体積の比較と \eqref{eq:slice-primitive}により
+$Q^*\zeta$ は二乗平均で消える．
+さらに $k\sup|\beta|\le Ck/h=o(1)$ だから結論を得る．
+\end{proof}
+
+この議論では第三の Euler 数の大きさにも，
+最後の円周の平坦な接続の選択にも依存しない倍率を得ている．
+第三の円周上の実周期を $p$ で消す操作の代わりに，
+第四の束で先に整係数の Gysin 列を使った．
