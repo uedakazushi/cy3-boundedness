@@ -1,0 +1,34 @@
+% !TeX root = ../torus-variation.tex
+\section{台を動かさない角座標の変更}
+\label{sec:comparing-angular-data-without-moving-the-support}
+
+端の写像 $Z$ を固定し，角座標に実関数 $h$ を加える．
+区間のパラメータに $h$ を掛けて動かすときの三形式は
+\[
+                         \gamma_h=-h Z^*\alpha_\epsilon
+\]
+である．符号は角座標の微分が第四の因子であることによる．
+
+\begin{lemma}\label{lem:comparing-angular-data-without-moving-the-support}
+\eqref{eq:bounds-on-the-end-sections}，
+\eqref{eq:omega-on-the-end-sections}を仮定する．
+$\epsilon$ を十分小さくとれば
+\begin{align*}
+      t_i\mathcal N_i(\gamma_h)&\le C b_i\mathcal J_i\sup|h|,\\
+      t_i|\mathcal I_i(\gamma_h)|&\le o(b_i)\sup|h|
+\end{align*}
+である．特に $\sup|h|=o(1/\rho_i)$ ならば
+$s_i\mathcal N_i(\gamma_h)=o(b_i)\mathcal J_i$，
+$s_i|\mathcal I_i(\gamma_h)|=o(b_i)$ である．
+\end{lemma}
+\begin{proof}
+$|Z^*\alpha_\epsilon|_{\hat g_i}=\phi_\epsilon(Z)J_Z$ だから，
+$H_i'$ を掛けた積分は，余面積公式により
+$\epsilon\downarrow0$ で $C_i$ 上の $H_i'$ の積分に近づく．
+実際，零は正則値であり，その近くでは固有な沈め込みで，
+連続関数のファイバー積分は連続である．
+複素体積形式との対の絶対値を積分する場合には，
+$|\hat\Omega_i(N_1,N_2,N_3)|$ の $C_i$ 上の積分を得る．
+前節の第二の係数を使えば二式となる．
+最後は $s_i/t_i=\rho_i/B$ による．
+\end{proof}

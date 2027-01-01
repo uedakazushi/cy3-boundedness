@@ -1,0 +1,58 @@
+% !TeX root = ../torus-variation.tex
+\section{二つの横方向の台を縮める}
+\label{sec:shrinking-the-forms-in-the-horizontal-directions}
+
+$i$ を固定する．
+$X=z_i-c_0'$，$Y=\tilde z_i-c_1'$ として
+\[
+                     Z_v=(u_i-a,(1-v)X+vY),\qquad 0\le v\le1
+\]
+とおく．角座標 $\theta$ を動かさないときの移動の三形式は
+\begin{equation}\label{eq:shrinking-the-forms-in-the-horizontal-directions}
+   \gamma_{\epsilon,\theta}=
+      \left(\int_X^Y\phi_\epsilon(u_i-a,r)\,dr\right)
+                      du_i^1\wedge du_i^2\wedge d\theta .
+\end{equation}
+実際，時間方向の縮約で $Y-X$ が掛かり，
+そのまま一変数の積分となる．
+$X=Y$ の点でも両辺は零である．
+$u_i=a$ で $X,Y$ が零を挟む点は，全て $\mathcal F_i$ の
+$|z_i|<2c_3$ の部分にある．従って角座標が
+$\mathcal F_i$ の開近傍にあれば，$\epsilon$ が十分小さいとき
+移動の四形式はその近傍で台をもち，零延長できる．
+
+\begin{lemma}\label{lem:shrinking-the-forms-in-the-horizontal-directions}
+$\mathcal F_i$ の近傍での連続な三形式 $\psi$ に対して，
+$S=\mathbf 1_{\{X<0\}}-\mathbf 1_{\{Y<0\}}$ とすれば
+\begin{align}
+  \lim_{\epsilon\downarrow0}
+    \int\langle\psi,\gamma_{\epsilon,\theta}\rangle_{\hat g_i}\,dV_{\hat g_i}
+    &=\int_{\mathcal F_i} S\,
+       \langle\psi,n_{i,1}^\flat\wedge n_{i,2}^\flat\wedge d\theta
+                                         \rangle_{\hat g_i}\,dV_{\hat g_F},
+                     \label{eq:the-signed-region-of-a-one-coordinate-motion}\\
+   \limsup_{\epsilon\downarrow0}
+    \int H_i'|\gamma_{\epsilon,\theta}|_{\hat g_i}\,dV_{\hat g_i}
+    &\le\int_{\mathcal F_i}|S|H_i' |d\theta|_{\hat g_i}\,dV_{\hat g_F} .
+                     \label{eq:the-positive-one-coordinate-motion}
+\end{align}
+\end{lemma}
+\begin{proof}
+$a$ は正則値であり，両端の三つ組も正則値なので，
+$\mathcal F_i$ 上で $X=0$ または $Y=0$ となる部分は
+四次元体積零である．$u_i$ に余面積公式を使うと，
+$du_i^1\wedge du_i^2$ を Jacobian で割ったものは
+$n_{i,1}^\flat\wedge n_{i,2}^\flat$ となる．
+$u_i=a+\epsilon q$ とし，$r=\epsilon r'$ とする．
+各積分で $q$ と $r'$ の範囲は固定単位球でよい．
+$\epsilon^3$ は $\phi_\epsilon$ の係数と打ち消し合う．
+$u_i$ の局所直積で値を動かすと，
+$X<\epsilon r'<Y$ の指示関数から $Y<\epsilon r'<X$ の
+指示関数を引いたものは，ほとんど至るところ $S$ に収束する．
+台の近くのコンパクト部分で一の分割を使い，有界収束により
+第一式を得る．第二式では $\phi$ が非負であることと
+外積の長さの上界を使えばよい．
+\end{proof}
+
+$\epsilon$ の極限は各 $i$ で，必要な角座標と台を選んだ後にとる．
+従って $\rho_i$ とこの幅の比較による損失はない．

@@ -1,0 +1,57 @@
+% !TeX root = ../torus-variation.tex
+\section{管にある四次の類と交叉数}
+\label{sec:a-local-count-on-a-three-coordinate-tube}
+
+$\phi$ を $\R^3$ の開単位球に台をもつ非負の滑らかな回転不変関数で，
+積分一とする．$\phi_\epsilon(X)=\epsilon^{-3}\phi(X/\epsilon)$，
+$\alpha_\epsilon=\phi_\epsilon\,dX^1\wedge dX^2\wedge dX^3$
+とする．端で三つの座標から指定の値を引いた写像を $Z$ とする．
+$Z$ の零の逆像の近傍で円周値写像 $\theta$ があれば，
+十分小さい $\epsilon>0$ について
+\[
+         \sigma_\epsilon(Z,\theta)=Z^*\alpha_\epsilon\wedge d\theta,\qquad
+          N_i(Z,\theta)=\int_{X_i}\sigma_\epsilon(Z,\theta)\wedge H_i
+\]
+とする．形式は零延長する．$H_i$ は原始偏極である．
+これはコンパクト台の整数類の引き戻しと円周の生成元の積なので
+$N_i(Z,\theta)\in\Z$ であり，台を縮めても変わらない．
+水平の向きが変わるときは角座標にも同じ符号を用いる．
+$\delta_i=6 D_i^4 t_i/d_i^{1/3}$ とおく．
+
+\begin{proposition}\label{prop:a-local-count-on-a-three-coordinate-tube}
+第\ref{sec:a-character-on-a-three-coordinate-tube}節の基準について
+\begin{equation}\label{eq:a-local-count-on-a-three-coordinate-tube}
+        \delta_i N_i(Z,a_*)=Q+o(1),\qquad
+                \rho_i\delta_i N_i(Z,\theta_{*,j})=o(1)
+\end{equation}
+である．
+\end{proposition}
+\begin{proof}
+$[\kappa_i]=H_i/(D_i^2 d_i^{1/3})$，$V_i=1/(6D_i^6)$ から，
+\[
+             \delta_i N_i(Z,\theta)
+               =\frac{t_i b_i^2}{V_i}\int
+                          \sigma_\epsilon(Z,\theta)\wedge\hat\kappa_i .
+\]
+第一の角座標では，水平の三形式と円周の生成元の積が
+四次元の円筒のコンパクト台の向きの類である．
+一つの小さい四次元球に台を移して局所向きの類で評価すると，
+積分は $A_i$ となり，向きから符号は正である．
+
+第二では $\epsilon=\rho_i$ としてよい．
+$\rho_i d\theta_{*,j}$ と $dZ$ は有界で，命題
+\ref{prop:a-character-on-a-three-coordinate-tube}により，
+$\mathcal C_i(1)$ 上で $A_i\rho_i^3$ で割って枠での二乗平均収束をもつ．
+同じく枠の Gram 行列と Kähler 形式の成分の収束も
+同命題の証明での被覆と
+\eqref{eq:the-components-on-three-coordinate-levels}で成り立つ．
+$\lambda_j\in\mathcal W^*$ であるから，
+$\tau_o\wedge\lambda_j\wedge\kappa=0$ である．
+従って $\phi_{\rho_i}\le C\rho_i^{-3}$ を使うと，
+上の積分に $\rho_i$ を掛けた値は $o(A_i)$ である．
+これで第二の主張を得る．
+\end{proof}
+
+この交叉数は，実座標と角座標が時間とともに動いても，
+区間と $X_i$ 上の閉四形式の時間方向の縮約を積分したものの
+外微分が，両端の四形式の差となることから保存される．

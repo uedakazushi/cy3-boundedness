@@ -1,0 +1,53 @@
+% !TeX root = ../torus-variation.tex
+\section{符号つきの領域の積分}
+\label{sec:the-signed-region-of-a-one-coordinate-motion}
+
+$\theta=\theta_j$ またはその固定整数結合とし，
+対応する余ベクトルを $\lambda$ とする．
+第一の角座標を $a^0=w_i/\widehat L_i$ とする．
+以下，$\hat g_i$ の単位で内積と長さをとる．
+
+\begin{lemma}\label{lem:the-signed-region-of-a-one-coordinate-motion}
+$\theta$ は定理\ref{thm:a-single-character-all-around-the-circle}で
+$H=H_i'$ を使って選ぶ．このとき
+\begin{align}
+  \frac1{A_i}\int_{\mathcal F_i}S\,
+        \langle\hat\Omega_i,n_{i,1}^\flat\wedge n_{i,2}^\flat
+                       \wedge\rho_i d\theta\rangle\,dV_{\hat g_F}
+   &=(c_0'-c_1')\widehat L_i
+          \langle\Omega,(\iota_{e_3}\tau_o)\wedge\lambda\rangle+o(1),
+                     \label{eq:the-horizontal-change-with-one-character}\\
+  \frac1{A_i}\int_{\mathcal F_i}S\,
+        \langle\hat\Omega_i,n_{i,1}^\flat\wedge n_{i,2}^\flat
+                       \wedge da^0\rangle\,dV_{\hat g_F}
+   &=o(1),             \label{eq:the-horizontal-change-with-one-circle}\\
+  \frac1{A_i}\int_{\mathcal F_i} H_i'
+                   (\rho_i|d\theta|+|da^0|)\,dV_{\hat g_F}
+   &\le C\mathcal J_i . \label{eq:the-horizontal-change-with-a-weight}
+\end{align}
+\end{lemma}
+\begin{proof}
+\eqref{eq:a-single-character-all-around-the-circle}を
+$H=H_i'$ として用いると，$\rho_i d\theta$ と
+$\beta_{i,j}$ の対応する結合との差の
+$H_i'$ を掛けた一乗積分は，$A_i$ で割って $o(1)\mathcal J_i$
+以下である．ここで \eqref{eq:bounds-on-the-two-sections}を使った．
+他の量は有界で，$H_i'$ の一乗積分を $A_i$ で割った量も
+$C\mathcal J_i$ 以下だから最後の式が従う．
+
+第一式には重みのない収束が必要である．
+継ぎ目を選ぶ際に \eqref{eq:placing-the-seams-on-the-circle}を
+$H=H_i'$ と $H=0$ の両方で課しておく．これは二つの左辺を
+それぞれの $\mathcal B_i(H)$ で割って足し，その平均をとればよい．
+すると第\ref{sec:integrals-across-the-seams}節の同じ証明で
+重みのない規格化一乗積分は $o(1)$ となる．
+従って第一式で $\rho_i d\theta$ を対応する枠の余ベクトルに
+置き換えられる．系\ref{cor:the-measure-on-a-cylindrical-level}から，
+残る内積は一乗平均で右辺の内積に近づく．
+実際，枠が正規直交に近い部分では全ての成分の収束が使え，
+残りの部分の質量は零に近づき，被積分関数は有界である．
+$A_i^{-1}\int_{\mathcal F_i}S\,dV_{\hat g_F}=
+(c_0'-c_1')\widehat L_i+o(1)$ も同じ系による．
+これで第一式を得る．第二式では円周の余ベクトルと水平二方向は
+複素二平面に含まれるから，極限の内積が零である．
+\end{proof}

@@ -1,0 +1,59 @@
+% !TeX root = ../torus-variation.tex
+\section{水平の一座標を動かす}
+\label{sec:moving-one-of-the-horizontal-coordinates}
+
+定理\ref{thm:a-single-character-all-around-the-circle}の設定で，
+$u_i=(u_i^1,u_i^2)$ の値を $a$ に固定し，
+$z_i=c_0'$ から $\tilde z_i=c_1'$ へ動かす．
+$|a|,|c_0'|,|c_1'|<c_3$ とし，$e_3$ は水平第三座標の方向とする．
+$\Omega_i$ は直径一の計量 $g_i$ による平行な複素体積形式で，
+ユニタリ枠での絶対値を一とする．
+$\hat g_i$ での対応する形式は $\hat\Omega_i=b_i^{-3}\Omega_i$ である．
+
+\cite[第58節]{Dual}の移動を用いる．
+$H_i'$ を $m_i$ について正規直交な調和三形式の実基底の
+点ごとの $g_i$ での長さの和とし，三形式 $\gamma$ に対し
+\[
+          \mathcal N_i(\gamma)=\int|\gamma|_{g_i}H_i'\,dm_i,\qquad
+          \mathcal I_i(\gamma)=\int\langle\Omega_i,\gamma\rangle_{g_i}\,dm_i
+\]
+とおく．内積は複素双線形に延長する．
+$b'=o\otimes\lambda$ は水平の向き $o$ と
+第五の長さでの格子の指標 $\lambda$ を組にしたものである．
+$\lambda$ は前節までの基底の固定整数結合でよい．
+極限の対応する時刻で
+\[
+       \eta'_{b'}(X)=w\langle\Omega,(\iota_X\tau_o)\wedge\lambda\rangle ,
+                         \qquad w=QL
+\]
+とする．$\tau_o$ は水平の向きの単位三形式であり，
+$\lambda$ は余ベクトルとして書いた．
+
+\begin{theorem}\label{thm:moving-one-of-the-horizontal-coordinates}
+両端の三つ組とその共通の二つ組について，
+定理\ref{thm:a-single-character-all-around-the-circle}と
+系\ref{cor:the-measure-on-a-cylindrical-level}，及び次節の条件を課す．
+両端で基準の第一の角座標をつなぐ移動の三形式を $\gamma^0$ とする．
+また，始端での基準の指標の角座標に第一の角座標の $l_0$ 倍を
+加えたものから，終端で同様に $l_1$ 倍を加えたものへ
+つなぐ移動の三形式を $\gamma$ とする．
+$\rho_i |l_0|=o(1)$ とすれば，終端の整数 $l_1$ と
+両移動を選んで
+\begin{align}
+   t_i\mathcal N_i(\gamma^0)+s_i\mathcal N_i(\gamma)
+                            &\le C b_i \mathcal J_i ,
+                          \label{eq:moving-one-of-the-horizontal-coordinates}\\
+             t_i\mathcal I_i(\gamma^0)&=o(b_i),
+                          \label{eq:the-first-one-coordinate-period}\\
+             s_i\mathcal I_i(\gamma)
+                       &=-b_i(c_1'-c_0')\eta'_{b'}(e_3)+o(b_i)
+                          \label{eq:the-fine-one-coordinate-period}
+\end{align}
+とできる．$\mathcal J_i$ は次節で述べる局所二乗平均の上界である．
+$\rho_i|l_1|=o(1)$ であり，多数の移動をつなぐ場合の一様性は
+第\ref{sec:the-current-winding-number-at-a-joint}節で述べる．
+\end{theorem}
+
+この結果では，$z_i$ と $\tilde z_i$ の差について
+第五の長さを単位とした一様な小ささは仮定しない．
+途中で動く三座標の逆像を一つずつ近似することも必要としない．

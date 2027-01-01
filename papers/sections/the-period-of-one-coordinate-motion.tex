@@ -1,0 +1,40 @@
+% !TeX root = ../torus-variation.tex
+\section{移動の積分の規格化}
+\label{sec:the-period-of-one-coordinate-motion}
+
+\begin{proposition}\label{prop:the-period-of-one-coordinate-motion}
+角座標を動かさず両端の三つ組だけを動かすときの
+$\gamma_{\epsilon,\theta},\gamma_{\epsilon,a^0}$ は，
+十分小さい $\epsilon>0$ について
+\eqref{eq:moving-one-of-the-horizontal-coordinates}--
+\eqref{eq:the-fine-one-coordinate-period}を満たす．
+ここではまだ両端で角座標を基準のものに合わせていない．
+\end{proposition}
+\begin{proof}
+$dm_i=b_i^6 dV_{\hat g_i}/V_i$，
+$|\gamma|_{g_i}=b_i^{-3}|\gamma|_{\hat g_i}$ であるから，
+$\mathcal N_i$ と $\mathcal I_i$ の双方で，$\hat g_i$ と
+$dV_{\hat g_i}$ による積分の係数は $b_i^3/V_i$ である．
+後者では $\hat\Omega_i$ を使う．従って
+補題\ref{lem:shrinking-the-forms-in-the-horizontal-directions}から
+前節の第一式と第三式の第五の指標の項には，$s_i$ を掛けた後に
+\[
+      \frac{s_i b_i^3 A_i}{\rho_i V_i}
+                   =(Q+o(1))\frac{b_i^2}{t_i}
+                   =(Q+o(1))\frac{b_i}{B}
+\]
+が掛かる．$\widehat L_i=B L$，$QL=w$ により
+\eqref{eq:the-fine-one-coordinate-period}の係数を得る．
+第一の角座標の項には，$t_i$ を掛けた後に
+\[
+                     \frac{t_i b_i^3 A_i}{V_i}=(Q+o(1))b_i
+\]
+が掛かり，他の二式も従う．
+各 $i$ で十分小さい $\epsilon$ を用いて，積分の極限との差が
+これらの係数を含めて $b_i/i$ 以下，上界にはこの量を加えた
+もの以下となるようにすればよい．
+\end{proof}
+
+$\epsilon$ は水平の三成分全てについて同じものを使った．
+従って水平の三座標の順番や直交変換を替えても，
+移動の両端で $\alpha_\epsilon$ は向きの符号を除いて同じになる．

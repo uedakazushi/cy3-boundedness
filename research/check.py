@@ -3442,4 +3442,24 @@ def check_circle_seams():
 
 check_circle_seams()
 
+# Coarea normalization for one coordinate and the local lemma constant.
+def check_changing_one_coordinate():
+    from sympy import symbols, simplify
+    b,V,Q,L,rho,B = symbols("b V Q L rho B", positive=True)
+    t,s = b*B,b*rho
+    A = Q*V/(t*b**2)
+    assert simplify(s*b**3*A/(rho*V)*B*L - b*Q*L) == 0
+    assert simplify(t*b**3*A/V - b*Q) == 0
+    assert simplify(t*b**2*A/V - Q) == 0
+    x,y,z = symbols("x y z")
+    assert simplify((x-y)+(y-z)-(x-z)) == 0
+    l,k0,k1 = symbols("l k0 k1")
+    assert simplify((l-k0)+k1-l-(k1-k0)) == 0
+    D = symbols("D", nonnegative=True)
+    p = 1/(2*(D+1))
+    assert simplify(p*(1-D*p)-1/(4*(D+1))-p**2) == 0
+
+
+check_changing_one_coordinate()
+
 print("Auxiliary equalities and finite checks passed.")

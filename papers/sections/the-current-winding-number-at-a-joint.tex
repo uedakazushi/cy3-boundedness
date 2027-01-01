@@ -1,0 +1,31 @@
+% !TeX root = ../torus-variation.tex
+\section{分点での整数を交叉数から求める}
+\label{sec:the-current-winding-number-at-a-joint}
+
+\begin{lemma}\label{lem:the-current-winding-number-at-a-joint}
+前節までの条件を満たす移動を有限回つなぎ，
+各分点で基準の角座標に第一の角座標の整数倍を加えるとする．
+隣り合う移動では，分点の三つの実座標と基準を共有し，
+向きの符号は同じにして比較する．移動の数は $i$ によってよい．
+第\ref{sec:a-local-count-on-a-three-coordinate-tube}節の二式が
+全ての分点で一様であれば，
+初めの整数 $l_0$ が $\rho_i|l_0|=o(1)$ を満たすとき，
+全ての途中の整数 $l$ について
+\[
+                           \max \rho_i |l|=o(1)
+\]
+が成り立つ．
+\end{lemma}
+\begin{proof}
+各分点での基準の角座標の交叉数を $N_*$，
+第一のものを $n$ と書く．
+実関数の加法も三座標の移動も交叉数を保つので
+$N_*+l n$ は初めの値と同じである．
+従って \eqref{eq:a-local-count-on-a-three-coordinate-tube}から
+$\rho_i\delta_i(N_*+l n)=o(1)$ が全ての分点で成り立つ．
+$\rho_i\delta_i N_*=o(1)$ と $\delta_i n\to Q>0$ を使えばよい．
+\end{proof}
+
+この評価は実関数を持ち上げたときに生じた整数の大きさを
+分点の数だけ足す必要がないことを意味する．
+使う指標が基底の整数結合のとき，係数は一様有界であればよい．

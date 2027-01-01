@@ -1,0 +1,44 @@
+% !TeX root = ../torus-variation.tex
+\section{両端を指定した一回の移動}
+\label{sec:the-estimates-for-a-single-move}
+
+\begin{proof}[定理\ref{thm:moving-one-of-the-horizontal-coordinates}の証明]
+両端ではそれぞれ
+\[
+                  a^0=a_*+h^0,\qquad
+                  \theta=\theta_*+k a_*+h\bmod\Z
+\]
+と書ける．等式はともに円周値の等式である．
+$\theta$ は指定した整数結合を使い，
+$h^0$ は一様有界，$|k|+\sup|h|=o(1/\rho_i)$ である．
+これは補題\ref{lem:oscillation-of-the-reference-character}と
+定理\ref{thm:a-single-character-all-around-the-circle}による．
+両端の区別には添字 $0,1$ を用いる．
+第一の移動には，始端で $h_0^0$ を加え，$a^0$ のまま
+三座標を動かし，終端で $h_1^0$ を引く．
+従って命題\ref{prop:the-period-of-one-coordinate-motion}と
+補題\ref{lem:comparing-angular-data-without-moving-the-support}で
+第一の移動に必要な二つの評価を得る．
+
+第五の長さの指標を運ぶときは
+\[
+                         l'=l_0-k_0,\qquad l_1=l'+k_1
+\]
+とおく．始端では $h_0+l'h_0^0$ を加えると
+$\theta+l'a^0$ になる．この角座標のまま三座標を動かし，
+終端では $h_1+l'h_1^0$ を引くと $\theta_{*,1}+l_1a_{*,1}$ を得る．
+どの段階でも，端の開近傍の幅に合わせて $\epsilon$ を
+十分小さくした共通の三次形式を用いられる．
+$\rho_i|l'|=o(1)$ で，端の実関数はいずれも $o(1/\rho_i)$ 以下である．
+従ってその変更の $\mathcal N_i$ と $|\mathcal I_i|$ に $s_i$ を
+掛けた値はそれぞれ $o(b_i)\mathcal J_i$ と $o(b_i)$ である．
+途中の $l'a^0$ の寄与にも
+$(s_i/t_i)|l'|=o(1)$ を用いて同じ上界が成り立つ．
+命題\ref{prop:the-period-of-one-coordinate-motion}と合わせて主張を得る．
+
+多数の移動をつなぐときは，初めに角座標と整数の変更を
+順に選ぶ．この選び方では $l_0$ に大きさの制限を置かなくても
+移動自体は定義できる．補題\ref{lem:the-current-winding-number-at-a-joint}で
+全ての分点の整数を一様に評価してから，今の積分の議論を使えばよい．
+各 $i$ で有限回なので全てに共通の $\epsilon$ を選べる．
+\end{proof}

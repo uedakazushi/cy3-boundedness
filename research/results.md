@@ -27,6 +27,10 @@ $d=H^3$、$c=Hc_2(X)$、$D$ は $H/d^{1/3}$ の Ricci 平坦計量の直径と�
 
 ## 二次元極限の密度とテンソルの近似
 
+**水平の一座標の移動。** [トーラスの変化稿定理81.1](../papers/sections/moving-one-of-the-horizontal-coordinates.tex) は同稿定理71.1の角座標を用い、水平の三座標のうち二つを共通にして残る一つを動かす。この移動で得る三形式に対し、調和三形式の長さを重みとした積分上界と複素体積形式との対の主項を示す。端で必要な条件を [補題82.1](../papers/sections/bounds-on-the-end-sections.tex) で評価する。
+
+[補題84.1](../papers/sections/shrinking-the-forms-in-the-horizontal-directions.tex) は先に時間方向に積分し、符号つきの領域の積分に帰着する。[補題88.1](../papers/sections/the-current-winding-number-at-a-joint.tex) は原始偏極との交叉数から途中の整数を一様に抑える。[補題90.1](../papers/sections/finitely-many-choices-at-each-index.tex) は分点の変数を共有する場合の局所補題である。辺全体で全ての条件を合わせ、周期の主項を足す課題が残る。
+
 **第一の円周の一周にわたる角座標。** [トーラスの変化稿定理71.1](../papers/sections/a-single-character-all-around-the-circle.tex) は同稿定理61.1の設定で、二つの水平座標の値を固定し、第一の円周の一周にわたって角座標をつなぐ。微分と指定した枠の成分との差を非負の連続関数で重み付けして一乗積分し、重みの二乗積分で評価する。
 
 [補題73.1](../papers/sections/a-lift-along-a-short-strip.tex) は角座標の差を実数に持ち上げ、[補題74.1](../papers/sections/placing-the-seams-on-the-circle.tex) は重みに応じてつなぐ位置を選ぶ。[命題76.1](../papers/sections/a-character-on-a-three-coordinate-tube.tex) は三座標を固定した端に基準の角座標を与え、[第79節](../papers/sections/an-integer-once-around-the-circle.tex) で一周後の整数を評価する。三次類を作るためには、この端の比較と積分評価を辺ごとに合わせる必要がある。

@@ -1,0 +1,45 @@
+% !TeX root = ../torus-variation.tex
+\section{両端の等位面で必要な条件}
+\label{sec:bounds-on-the-end-sections}
+
+$\mathcal U$ を今の移動全体に使う大きい固定球とし，
+\[
+                 \mathcal J_i=\left(1+\frac1{A_i}
+                       \int_{\mathcal U}(H_i')^2\,dV_{\hat g_i}\right)^{1/2}
+\]
+とおく．$\mathcal U$ の大きさは標本ごとに固定する．
+$C_i$ は両端のいずれかの三つ組での逆像，
+$dV_{C_i}$ は $\hat g_i$ の誘導体積とする．
+両端の三つ組は正則値とし，三つの勾配を順に
+正規直交化したものを $N_1,N_2,N_3$ とする．
+課す条件は，固定した $M>1$ について
+\begin{align}
+       \mathcal B_i(H_i')&\le M\mathcal J_i,
+                                   \label{eq:bounds-on-the-two-sections}\\
+       A_i^{-1}\int_{C_i}1\,dV_{C_i}&\le M,\qquad
+       A_i^{-1}\int_{C_i} H_i'\,dV_{C_i}\le M\mathcal J_i ,
+                                   \label{eq:bounds-on-the-end-sections}\\
+       A_i^{-1}\int_{C_i}
+            |\hat\Omega_i(N_1,N_2,N_3)|\,dV_{C_i}&=o(1) .
+                                   \label{eq:omega-on-the-end-sections}
+\end{align}
+
+\begin{lemma}\label{lem:bounds-on-the-end-sections}
+\eqref{eq:bounds-on-the-two-sections}のために除く二つ組の面積，
+\eqref{eq:bounds-on-the-end-sections}のために除く三つ組の体積は
+$C/M$ 以下でよい．正則値と
+\eqref{eq:omega-on-the-end-sections}のためには
+体積が零に近づく集合を除けばよい．
+\end{lemma}
+\begin{proof}
+各写像の Jacobian は有界であり，
+$\operatorname{vol}_{\hat g_i}\mathcal U\le C A_i$ である．
+従って余面積公式で，$\mathcal B_i(H_i')^2$ の積分は
+$C\mathcal J_i^2$ 以下で，両端の第二式の二つの左辺の積分は
+それぞれ $C,C\mathcal J_i$ 以下となる．
+最後の被積分関数は，周囲の球で三つの勾配の独立なところで
+同様に定義し，残りで零とすれば，規格化した一乗平均が零に近づく．
+実際，三つの勾配は枠成分で水平の正規直交系に平均二乗で近づき，
+$\Omega$ は水平三平面を含む複素二平面で零である．
+従って余面積公式と Markov の不等式，Sard の定理でよい．
+\end{proof}
