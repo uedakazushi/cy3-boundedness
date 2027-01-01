@@ -27,6 +27,10 @@ $d=H^3$、$c=Hc_2(X)$、$D$ は $H/d^{1/3}$ の Ricci 平坦計量の直径と�
 
 ## 二次元極限の密度とテンソルの近似
 
+**三座標を固定した線での標識。** [トーラスの変化稿定理51.1](../papers/sections/three-coordinates-on-a-product-with-a-circle.tex) は三次元極限で最短線に沿う標本をとり、近くの四次元球で四つの座標のうち三つの値を固定する。例外の値を除けばその線の逆像の近くでは、第五の長さの単位で、辺上の格子と枠をもつ積が極限となる。長さの比の対数を含む条件を要しない。
+
+[補題54.1](../papers/sections/an-estimate-for-the-inverse-images-of-three-values.tex) は体積の下界がある球で小球平均を評価する。[命題55.1](../papers/sections/the-frame-on-three-coordinate-levels.tex) は熱核の対角値から必要な下界を確認する。[系60.1](../papers/sections/two-families-of-lines-in-a-level.tex) で二つの調和座標を共通に使い、等位面の中で交差する二族の線を得る。固定した指標をこれらの線に沿って同定する課題が残る。
+
 **等位面ごとに固定した整数基底。** [トーラスの変化稿定理40.1](../papers/sections/a-fixed-pair-of-integral-characters.tex) は同稿定理29.1の下でさらに例外の値を除き、固定した小球にある等位面の全体で一つの基底を用いる。二つの指標の周囲での微分にそれぞれ第五、第六の長さを掛けると、その長さと逆数は規格化した面積で全ての有限の正の指数について定数と比較できる。定数からの差の積分は零に近づく。
 
 [定理41.1](../papers/sections/small-divergence-in-the-gauss-curvature.tex) は $K=\operatorname{div}W+q$ で $\int(|W|^2+|q|)$ が小さい平面型の曲面で等周不等式を与える。[命題46.1](../papers/sections/the-distortion-of-all-characters.tex) は全ての一次類の長さの比を同時に評価し、[命題49.1](../papers/sections/one-integer-basis-for-the-whole-region.tex) はこれを周囲での微分の長さに移す。指標の向きと異なる等位面での比較が残る。

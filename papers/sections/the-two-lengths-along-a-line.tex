@@ -1,0 +1,38 @@
+% !TeX root = ../torus-variation.tex
+\section{三座標を固定したときの変化の半径}
+\label{sec:the-two-lengths-along-a-line}
+
+$u_i=(P_i^1,P_i^2)$ とする．$\Pi_i$ は $u_i$ ともう一つの
+座標から作る．$R_i,U_i$ は \cite[定理86.1，命題87.1]{Peaks}で
+この $u_i$ から作ったものである．
+
+\begin{proposition}\label{prop:the-two-lengths-along-a-line}
+$x\in G_i$，$|\Pi_i(x)-a'|\le C\rho_i$ とし，
+$a'$ は定理\ref{thm:the-marked-limit-on-lines}で許される値とする．
+このとき一様に
+\begin{equation}\label{eq:the-two-lengths-along-a-line}
+               R_i(x)\asymp\rho_i,\qquad
+             U_i(x)/A_i\to1,\qquad
+       \frac{\rho_i\operatorname{diam}T'}{R_i(x)}\le64\eta+o(1)
+\end{equation}
+である．最後の直径は辺上の対応する時刻のデータでとる．
+\end{proposition}
+\begin{proof}
+$R_i(x)/\rho_i\to\infty$ ならば，$R_i(x)$ の単位の極限は
+定理\ref{thm:the-marked-limit-on-lines}により四次元 Euclid 空間であり，
+\cite[定理86.1]{Peaks}に反する．
+逆にこの比が零に近づくと，$\rho_i$ の単位で
+\cite[定理82.1]{Peaks}から四次元 Euclid 空間を得て，
+\eqref{eq:the-marked-limit-on-lines}に反する．
+従って部分列で比が正の有限値に収束するとしてよい．
+同稿定理86.1で得るトーラスは $T'$ の距離をその比で割ったもので，
+直径の主張を得る．さらに $R=R_i(x)$ として
+$dV_{\hat g_i}/(A_i R^4)$ の極限は，実四次元の体積と
+このトーラスの Haar 確率測度の積である．
+同稿命題87.1の $dV_{\hat g_i}/(U_i(x)R^4)$ の極限と比較して
+面積の主張を得る．
+\end{proof}
+
+従って，三つの値を固定した線に沿う比較では，
+$\mathcal W$ の二平面と Kähler 形式との角度に由来する
+\cite[第101節]{Peaks}の係数 $p_x=A_i/U_i(x)$ は一に近づく．

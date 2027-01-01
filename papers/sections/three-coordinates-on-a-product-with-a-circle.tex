@@ -1,0 +1,53 @@
+% !TeX root = ../torus-variation.tex
+\section{三つの値を固定したときの枠の回復}
+\label{sec:three-coordinates-on-a-product-with-a-circle}
+
+ここからは，最後の長さ $l_i$ と第五の長さ $s_i$ の比に
+\eqref{eq:small-period-width}の条件を課さずに始める．
+\cite[命題56.2，補題60.1]{Dual}の有限標本と辺を使う．
+本質次元は三であり，第四の長さ $t_i$ の円周は
+$\nu$ の方向，$s_i/t_i\to0$ である．
+第五の長さの単位で現れるトーラスの次元は，
+$l_i\asymp s_i$ なら $r'=2$，$l_i=o(s_i)$ なら $r'=1$ とし，
+この二つのうち一つが成り立つように部分列をとる．
+
+$b_i=t_i/B$，$\hat g_i=b_i^{-2}g_i$，
+$\rho_i=s_i/b_i$，$\zeta_i=l_i/b_i$ とする．
+$B$ は標本に応じて十分大きく固定する．
+設定を次節で詳しく述べるが，辺の点の $O(t_i)$ 近傍の中心 $o_i$ で，
+$\hat g_i$ の半径二十の球は四次元 Euclid 球に収束する．
+その四座標を近似する $P_i=(P_i^1,\ldots,P_i^4)$ を用いる．
+初めの三つは水平の調和座標，第四は第一の円周の局所実座標である．
+$P_i(o_i)=0$ とする．$\Pi_i$ をこれらのうち任意の三つとする．
+
+\begin{theorem}\label{thm:the-marked-limit-on-lines}
+第\ref{sec:the-inputs-on-balls-near-an-edge}，
+\ref{sec:coordinates-with-small-hessians-on-the-cylinder}節の条件で，
+$\R^3$ の体積が零に近づく開集合を除くと次が成り立つ．
+残った値 $a'$ に対し，$x_i\in B_{1/2}(o_i)$ で
+$|\Pi_i(x_i)-a'|\le C\rho_i$ とする．
+\begin{enumerate}
+ \item $\rho_i\ll h_i\ll1$ ならば，$x_i$ を中心に距離を $h_i$ で，
+      $dV_{\hat g_i}$ を $A_i h_i^4$ で割った極限は
+      $\R^4$ と Lebesgue 測度である．
+ \item $h_i=\rho_i$ ならば，同じ規格化で，辺上の枠による標識をもって
+ \begin{equation}\label{eq:the-marked-limit-on-lines}
+       \R^4\times T',\qquad
+       \mathcal L^4\otimes m_{T'},\qquad
+            T'=A'/\Lambda'\quad(\dim T'=r')
+ \end{equation}
+      を得る．$m_{T'}$ は Haar 確率測度である．
+      $A',\Lambda'$ は \cite[命題56.2]{Dual}の辺上のデータの極限を使う．
+ \item いずれも $(P_i-P_i(x_i))/h_i$ は実四座標への射影に
+      局所一様に収束し，その微分は辺上の枠で局所二乗平均収束する．
+\end{enumerate}
+ここで $C$ は任意の固定定数であり，辺の時刻が動くなら
+その時刻と枠の収束する部分列で述べている．
+\end{theorem}
+
+二つの値を固定するときは，面積の小さい例外を除いても
+第五の長さでの枠まで同様に得るためには別の議論を要する．
+そこで二つの値の等位面の中に，さらに一つの座標を固定した
+線の族を二通りとる．
+定理のポイントは，\cite[命題61.1]{Dual}で動く点に対し用いた
+$t_i(1+\log(t_i/s_i))\to0$ を要しないことである．

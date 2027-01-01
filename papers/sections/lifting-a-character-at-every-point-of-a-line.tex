@@ -1,0 +1,49 @@
+% !TeX root = ../torus-variation.tex
+\section{線の各点における指標の持ち上げ}
+\label{sec:lifting-a-character-at-every-point-of-a-line}
+
+辺に沿って連続に選んだ双対格子 $(\Lambda')^*$ の基底を
+$\lambda_1,\ldots,\lambda_{r'}$ と書き，$A'$ の計量を使い
+六次元の枠の中で余ベクトルとみなす．
+この節の微分のノルムは $\hat g_i$ による．
+
+\begin{lemma}\label{lem:lifting-a-character-at-every-point-of-a-line}
+定理\ref{thm:the-marked-limit-on-lines}の各 $x$ で
+$B_{N_i\rho_i}(x)$ 上に滑らかな円周値写像 $\theta_{x,j}$ を
+$N_i\to\infty$ としてとれる．
+\begin{equation}\label{eq:lifting-a-character-at-every-point-of-a-line}
+     \rho_i|d\theta_{x,j}|\le C,\qquad
+      \av_{B_{R\rho_i}(x)}
+         |(\rho_i d\theta_{x,j})(E_i)-\lambda_j|^2\,d\mu_i=o(1)
+\end{equation}
+が任意に固定した $R$ で一様に成り立つ．
+$\rho_i$ の単位での極限では，これらは定数の加法を除き
+$T'$ の指定の指標となる．
+
+$d_{\hat g_i}(x,y)\le R\rho_i$ で同じ結論をもつ二つの中心については，
+指標が同じなら両持ち上げの差は $B_{R\rho_i}(x)$ で
+一つの定数から一様に $o(1)$ 以内である．この比較には，
+二つの中心で異なる三座標を使ってよい．
+\end{lemma}
+\begin{proof}
+$\rho_i$ の単位で \eqref{eq:the-marked-limit-on-lines}の極限上の
+指標の余弦と正弦を \cite[補題10.2，補題20.4の証明]{XLi}で持ち上げ，
+偏角を使う．勾配の上界は，指標の長さの上界を用いて
+半径によらずにとれる．実際，水平の切断を半径一以上の幅で，
+三階までの微分を一様有界にとり，リゾルベントの右辺の
+Lipschitz 定数を抑えればよい．
+微分の枠成分の収束には同氏の命題10.3の証明での
+微分作用素の同定を使う．
+各固定半径で任意の中心の列の部分列にこの議論を適用できるので，
+近似の精度と半径を対角に選べる．
+
+第二の主張では二つの微分の差は，$\rho_i$ を掛けて
+少し大きい球上で二乗平均が零に近づく．
+実際，枠の Gram 行列が単位行列に近くない部分は
+体積比が零に近づき，微分は一様有界に規格化してある．
+従って差の円周値関数の余弦と正弦に Poincaré 不等式を用い，
+Lipschitz 定数と倍加性から，その像の直径が零に近づくことが分かる．
+枠を替えた場合も二つの枠の相互の内積を
+\eqref{eq:the-components-on-three-coordinate-levels}の関数に含めておけば，
+両者の極限での直交変換を介して同じ主張が成り立つ．
+\end{proof}

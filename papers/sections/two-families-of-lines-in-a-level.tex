@@ -1,0 +1,46 @@
+% !TeX root = ../torus-variation.tex
+\section{一つの等位面上の縦横二族の線}
+\label{sec:two-families-of-lines-in-a-level}
+
+\begin{corollary}\label{cor:two-families-of-lines-in-a-level}
+$P_i=(u_i,v_i)$ とする．$D=B^2_{1/8}(0)$，
+$I=[-1/10,1/10]$ とする．
+面積が零に近づく例外集合を $D$ で除けば，
+各 $a$ に対し二つのコンパクト集合 $I_{i,1},I_{i,2}\subset I$ を
+$|I\setminus I_{i,j}|\to0$ として選べて，
+\[
+  \mathcal G_{i,a}=
+          (I_{i,1}\times I)\ \cup\ (I\times I_{i,2})
+\]
+上では次が成り立つ．
+\begin{enumerate}
+\item $u_i=a$，$v_i\in\mathcal G_{i,a}$ の全逆像の各点で
+ \eqref{eq:lifting-a-character-at-every-point-of-a-line}と
+ \eqref{eq:the-two-lengths-along-a-line}が成り立つ．
+\item $I^2$ の中の閉長方形の両辺の長さが固定した正の下界をもてば，
+ その内部で $\mathcal G_{i,a}$ に属する点の全逆像は
+ 歩幅 $(D_T+2)\rho_i$ 以下の有限列で結べる．
+\item $\{u_i=a,\ v_i\in I^2\setminus\mathcal G_{i,a}\}$ の
+ 四次元体積は $o(A_i)$ である．
+\end{enumerate}
+逆像は $B_{1/2}(o_i)$ の中でとる．
+\end{corollary}
+\begin{proof}
+$\Pi_i=(u_i,v_i^j)$ の各 $j$ に対して
+定理\ref{thm:the-marked-limit-on-lines}で除いた開集合の
+$a$ における切り口を $I$ から除く．Fubini の定理と
+Markov の不等式で，さらに面積が零に近づく値を除き
+切り口の長さは一様に零に近づく．
+二座標についても \cite[定理42.1]{Peaks}の例外を除いておく．
+これで第一の主張を得る．
+長方形に縦横とも少なくとも一本があり，一方の族と他方の族から一本ずつ選んだときの
+交点に逆像がある．従って系\ref{cor:the-geometry-of-typical-lines}で
+第二の主張が従う．第三には命題\ref{prop:no-excess-area-for-typical-levels}で
+さらに例外を除き，$I^2\setminus\mathcal G_{i,a}$ の面積が
+零に近づくことを使う．
+\end{proof}
+
+ここで必要なのは一つの等位面で縦横の線が同時に残ることであり，
+二つの例外集合の間に独立性は要らない．
+線以外の部分の体積が小さいことだけでは，そこで角座標の微分を
+含む積分が小さいとは限らない．このために先の長さの評価を使う．

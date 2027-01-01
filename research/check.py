@@ -3392,4 +3392,19 @@ def check_conformal_disk_and_distortion():
 
 check_conformal_disk_and_distortion()
 
+# Exponents for the small-ball averages over the values of three coordinates.
+def check_three_coordinate_averages():
+    from sympy import symbols, simplify, Rational as Q
+    h,t,s,b,L,V,Q0 = symbols("h t s b L V Q0", positive=True)
+    A = Q0*V/(t*b**2)
+    rho = s/b
+    assert simplify((V/b**6)/(A*rho**4) - t/(Q0*s**4)) == 0
+    assert simplify((V/b**6)/(A*h**4) - t/(Q0*(b*h)**4)) == 0
+    assert 2-4+3 == 1 and 2-4+2 == 0
+    assert (2-4+3)/Q(4,1) > 0
+    assert (Q(1,8)**2+2*Q(1,10)**2) < Q(1,4)**2
+
+
+check_three_coordinate_averages()
+
 print("Auxiliary equalities and finite checks passed.")

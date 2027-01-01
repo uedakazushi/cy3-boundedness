@@ -1,0 +1,34 @@
+% !TeX root = ../torus-variation.tex
+\section{線の逆像の幅}
+\label{sec:the-geometry-of-typical-lines}
+
+$D_T$ を，標本で使う $T'$ の直径の上界とする．
+$P_i$ の逆像のうち $B_{1/2}(o_i)$ の中のものを使う．
+
+\begin{corollary}\label{cor:the-geometry-of-typical-lines}
+$B^4_{1/4}(0)$ 上で $P_i$ は固有全射である．
+定理\ref{thm:the-marked-limit-on-lines}で許される $a'$ に対して，
+$x,y$ がこの逆像内にあり，
+$|\Pi_i(x)-a'|\le C\rho_i$，$|P_i(x)-P_i(y)|\le C'\rho_i$
+ならば
+\begin{equation}\label{eq:the-geometry-of-typical-lines}
+       d_{\hat g_i}(x,y)\le
+               |P_i(x)-P_i(y)|+(D_T+o(1))\rho_i .
+\end{equation}
+特に，残る一座標を区間上で変える線の逆像では，
+どの二点も歩幅 $(D_T+2)\rho_i$ 以下の有限列で結べる．
+\end{corollary}
+\begin{proof}
+固有性は距離近似から従い，全射性は局所向きの類での
+Kähler 形式の非零の評価による．
+二点間の距離を $h$ とすると $h=o(1)$ である．
+$h/\rho_i\to\infty$ の場合，$h$ の単位で定理の第一の結論を使うと
+距離一の二点が同じ実四座標をもつことになり矛盾する．
+$h/\rho_i$ が有界ならば，第二の結論とトーラスの直径の上界から
+\eqref{eq:the-geometry-of-typical-lines}が従う．
+最後の主張は区間を幅 $\rho_i$ 以下に分け，
+端点ごとに逆像で一点を選べばよい．
+\end{proof}
+
+この主張は線の逆像が連結な滑らかな多様体になることを要求しない．
+以下では特に，逆像全体について一つの周期の比較を行うときに使う．

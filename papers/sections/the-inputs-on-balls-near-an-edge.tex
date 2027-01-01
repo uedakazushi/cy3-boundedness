@@ -1,0 +1,83 @@
+% !TeX root = ../torus-variation.tex
+\section{辺の近くの球で使う仮定}
+\label{sec:the-inputs-on-balls-near-an-edge}
+
+\cite[命題56.2と補題60.1の証明]{Dual}で使った
+\cite[補題20.4]{XLi}の結合をとる．有限標本のほとんど全てで，
+枠の切断の閾値を越えている閉区間を一つ選ぶ．
+その中の任意の時刻列での近似辺の点を $z_i$ とし，
+$d_{g_i}(o_i,z_i)\le C_*t_i$ とする．
+$C_*$ は固定し，$b_i$ の単位で $o_i$ の周囲の球を考える．
+用いる条件を列挙する．
+
+\begin{enumerate}
+\item $t_i$ の単位で $z_i$ のまわりの極限は
+ $\R^3\times(\R/L\Z)$，測度 $m_i/t_i^3$ の極限は
+ 四次元体積の $Q$ 倍である．$m_i=dV_{g_i}/V_i$ はもとの確率体積である．
+ $L,L^{-1}$ は有界であり，$100/B<L$ としておく．
+ $s_i$ における標識つき極限は \cite[命題56.2]{Dual}の通りで，
+ スケールを定める格子と逆の格子の基底の長さは辺上で有界である．
+\item $\hat g_i$ での六つの場 $E_i$ は直径一での枠を
+ $z_i$ での極限 Gram 行列で正規化し，単位を替えたもので，
+ 長さと発散は一様有界である．枠の成分での
+ $J,\Omega$ や内積の値，$s_i$ での標識つき熱核の係数と
+ \cite[第60節]{Dual}の全尺度の熱核対角値の対数の切断は，
+ 固定球で $z_i$ の値との一乗平均の差が零に近づく．
+ 各々の微分と枠の共変微分を，添字による固定定数を許して
+ 同じ関数 $F_i^0$ で抑え，任意の固定した $R$ に対し
+ \begin{equation}\label{eq:the-inputs-on-balls-near-an-edge}
+                \int_{B_R(o_i)}|F_i^0|^2\,d\mu_i\to0,\qquad
+                \mu_i=\frac{dV_{\hat g_i}}{\operatorname{vol}_{\hat g_i}B_1(o_i)}
+ \end{equation}
+ とできる．$z_i$ での切断前の対角値の対数は一様有界である．
+\item $\int_{B_2(o_i)}|\Rm_{\hat g_i}|^2\,dV_{\hat g_i}\le C D_i^{-2}$．
+\end{enumerate}
+
+第一の条件は単位の変更だけであり，第二には
+\cite[補題60.1]{Dual}の $b_i\Psi_i$ を使える．
+実際，直径一の単位では $z_i$ で全ての $0<r\le1$ に対し
+$r\av_{B_r(z_i)}\Psi_i^2\le C$ である．$o_i$ からの固定球は
+$z_i$ からの固定球に入り，質量比は倍加性で抑えられる．
+第三も同じく，$1+\int |\Rm_{g_i}|^2\,dm_i=M_i$ として
+$r\av_{B_r(z_i)}|\Rm_{g_i}|^2/M_i\le C$ を
+\cite[(20.10)]{XLi}で同じ結合に含める．
+$r=(C_*+2)t_i$ で \cite[命題56.2の証明]{Dual}の球の質量の上界と
+$V_i M_i\le C D_i^{-2}$ を使うと，
+$b_i^{-2} V_i M_i\, C t_i^2\le C' D_i^{-2}$ となる．
+
+\begin{lemma}\label{lem:the-inputs-on-balls-near-an-edge}
+上の条件で，\cite[第44--121，129--142節]{Peaks}と
+本稿第\ref{sec:small-period-coordinates}--\ref{sec:subpower-distortion-of-the-lattice}節の
+球ごとの議論が，それぞれの長さの条件の下で使える．
+$A_i$ には $o_i$ での四次元球の局所向きの類で
+$\hat\kappa_i$ を評価した絶対値を使う．
+\end{lemma}
+\begin{proof}
+四次元 Euclid 球への収束は第一の条件から従う．
+水平三座標と円周の弧長座標を近似し，微分が枠で
+局所二乗平均収束するものを使えば，\cite[命題61.1の証明の最初の段]{Dual}
+と同じく，局所向きの類での評価は
+\[
+                A_i=(Q+o(1))\frac{V_i}{t_i b_i^2},\qquad
+         A_i^{-1}dV_{\hat g_i}\longrightarrow\mathcal L^4
+\]
+となる．ここでは積座標の微分の極限が
+$\mathcal H\oplus\R\nu$ にあり，その直交補 $\mathcal W$ が複素直線である．
+局所の近似は次節でも構成する．
+従って \cite[命題43.1]{Peaks}のうち，局所類での評価と
+曲率の上界をともに得た．別の中心でのホモロジー類との同一性は，
+これ以降の局所的な議論には不要である．
+
+\cite[補題114.1]{Peaks}の熱核対角値の対数の上限の平均については，
+同じ証明で，切断した上限と枠の行列式の切断の平均を
+$z_i$ での値と比較すればよい．
+実際，$\mu_i$ による熱核は同じ単位での $z_i$ の規格化と
+一様に有界な定数倍の範囲でしか違わず，
+対角の積の規格化に必要な定数の対数も一様有界である．
+二進半径による比較を $z_i$ のまわりで
+$B_2(o_i)$ を含む固定球まで行い，倍加性で制限する．
+同稿命題113.1は $o_i$ のまわりでも極限が積で
+測度が Haar 測度の定数倍だから使える．これで同じ平均の上界を得る．
+本稿補題\ref{lem:calibrated-volume-at-the-outer-radius}の規格化も
+先の式に含まれている．
+\end{proof}

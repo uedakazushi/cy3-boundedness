@@ -1,0 +1,60 @@
+% !TeX root = ../torus-variation.tex
+\section{三座標の等位面での球の質量と枠}
+\label{sec:the-frame-on-three-coordinate-levels}
+
+\begin{proposition}\label{prop:the-frame-on-three-coordinate-levels}
+定理\ref{thm:the-marked-limit-on-lines}の条件で，
+体積が零に近づく開集合を $\R^3$ で除く．
+$x\in B_{1/2}(o_i)$，$|\Pi_i(x)-a'|\le C\rho_i$ とすると，
+$\rho_i\le r\le1$ で一様に
+\begin{align}
+       \mu_i(B_r(x))&\asymp r^4 ,
+                                 \label{eq:the-frame-on-three-coordinate-levels}\\
+       \av_{B_r(x)}|g-g_*|\,d\mu_i&\to0,\qquad
+                r^2\av_{B_r(x)}|F_i^0|^2\,d\mu_i\to0 .
+                                 \label{eq:the-components-on-three-coordinate-levels}
+\end{align}
+ここで $g$ には第\ref{sec:the-inputs-on-balls-near-an-edge}節の
+各スカラー関数と $dP_i$ の枠での各成分を使える．
+$g_*$ は前者で $z_i$ における値，後者で既定の極限成分である．
+対角値の切断の比較は熱時間にも一様である．
+\end{proposition}
+\begin{proof}
+前節の補題で $|F|=|F_i^0|+|\nabla^2 P_i|$ とする．
+微分の上界を定数倍として使うため，$|E_i|,|dP_i|$ は有界である．
+固定した十分小さい $c$ と $C+1$ を用いる．
+$r=1$ と同程度の半径では，前二節と倍加性から
+二式が成り立つ．
+
+大きい半径から二進半径を下げる．直前までの質量比に正の下界 $c_*$ が
+あるとすれば，倍加性により次の半径 $r$ でも
+$\mu_i(B_r(x))\ge c' c_* r^4$ である．$c<c' c_*$ にとれば
+この段階までの球で \eqref{eq:an-estimate-summed-over-three-values}が使える．
+Poincaré 不等式で隣り合う平均の差を足すと，
+\eqref{eq:the-components-on-three-coordinate-levels}が得られる．
+このとき拡大球上の積分は，その球を含む二進半径の球で抑え，
+一より大きい半径は前二節の仮定で抑える．
+同じ $F$ で微分を抑える全熱時間に対し評価は共通である．
+
+$b=b_i r$ として，直径一での熱核を確率体積に関してとり，
+\[
+        Z_{i,b}=-\log\big(U_i^{\mathrm{vol}}(b)p^i_{b^2}(\cdot,\cdot)_{\mathrm{diag}}\big),
+   \qquad U_i^{\mathrm{vol}}(b)=b^3\prod_{\ell=t_i,s_i,l_i}\min(1,b/\ell)
+\]
+を使う．積は三つの添字を重複しても数える．
+$Z_{i,b}(z_i)$ は一様有界であるから，値の切断と枠の閾値を
+\cite[命題60.2の証明]{Dual}のようにとる．
+\eqref{eq:the-components-on-three-coordinate-levels}を切断した関数と
+Gram 行列に使うと，$B_r(x)$ に $|Z_{i,b}|$ の有界な点がある．
+熱核対角値と球の質量の比較及び倍加性から
+\[
+           m_i(B_b^{g_i}(x))\asymp U_i^{\mathrm{vol}}(b)
+                                = b_i^4 r^4/t_i .
+\]
+従って $\mu_i(B_r(x))\asymp r^4$ となり，
+新しい下界は $c_*,c$ の選び方によらない．
+初めに $c_*$ をこの下界と初期の下界より小さくとれば帰納が閉じる．
+二進半径の間は体積比較で補える．同じく $\rho_i$ より小さい
+固定倍の半径にも，定数の変更を許して二式を使える．
+例外は固定した $C$ や切断の選び方について対角にとれる．
+\end{proof}

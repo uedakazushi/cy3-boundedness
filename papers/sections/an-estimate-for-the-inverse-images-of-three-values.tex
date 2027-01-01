@@ -1,0 +1,41 @@
+% !TeX root = ../torus-variation.tex
+\section{三つの値の逆像と小球の平均}
+\label{sec:an-estimate-for-the-inverse-images-of-three-values}
+
+\begin{lemma}\label{lem:an-estimate-for-the-inverse-images-of-three-values}
+$\Pi\colon B_2(o)\to\R^3$ は Lipschitz 定数が $C$ 以下とし，
+$\mu$ は Riemann 体積の正の定数倍とする．
+$0<r\le1$，$c>0$ に対し
+\[
+   W_r(a')=\sup_x r^2\av_{B_r(x)} |F|^2\,d\mu
+\]
+とする．上限は $x\in B_{1/2}(o)$，
+$|\Pi(x)-a'|<Cr$，$\mu(B_r(x))>c r^4$ でとり，
+空なら零とする．$e=\int_{B_2(o)}|F|^2d\mu<\infty$ とすれば
+\begin{equation}\label{eq:an-estimate-for-the-inverse-images-of-three-values}
+                       \int_{\R^3}W_r(a')\,da'\le C' r e .
+\end{equation}
+特に $e\to0$ の列では体積が零に近づく開集合を除くと，
+残りの値で一様に
+\begin{equation}\label{eq:an-estimate-summed-over-three-values}
+                  \sum_{r=1,1/2,\dots}\sqrt{W_r(a')}\to0
+\end{equation}
+である．
+\end{lemma}
+\begin{proof}
+上限をとる前に球の指示関数を
+$\mathbf 1_{\{|\Pi-a'|<2Cr\}}$ で抑えると，
+\[
+        W_r(a')\le\frac{1}{c r^2}
+                  \int_{B_2(o)\cap\{|\Pi-a'|<2Cr\}}|F|^2\,d\mu .
+\]
+上限は下半連続であり，積分して第一式を得る．
+$e>0$ のとき $W_r(a')>\sqrt{r e}$ となる集合の和集合は開で，
+体積は $C'\sqrt e\sum_r\sqrt r$ 以下である．
+その外では $\sum_r\sqrt{W_r(a')}\le e^{1/4}\sum_r r^{1/4}$ となる．
+$e=0$ なら例外は不要である．
+\end{proof}
+
+右辺の $r$ が，二つの値を固定した場合との違いである．
+半径の下限を使わずに和をとれる．ただし球の質量の下限は
+仮定として入っているため，これを使える半径の確認が必要になる．
