@@ -1,8 +1,10 @@
 # Calabi–Yau 三次元多様体の有界性
 
-2027-01-01　研究一式 v9.7　[研究方針](research/PLAN.md) から再開する。正本はこのリポジトリの `main`。
+2027-01-01　研究一式 v9.8　[研究方針](research/PLAN.md) から再開する。正本はこのリポジトリの `main`。
 
 複素数体上の滑らかな連結射影三次元多様体で $K_X\simeq\mathcal O_X$、$H^1(\mathcal O_X)=H^2(\mathcal O_X)=0$ を仮定する。主問題は **Picard 数が一のとき、$b_3$ の上界から原始豊富類 $H$ の次数 $H^3$ の上界を導けるか**。一般の場合は未解決である。単連結性を必要とする主張には個別に明記する。
+
+**軌道に二つの像を持つ例外因子。** [普遍被覆稿定理1.5](papers/cover-cubic.tex) は、普遍被覆に相対 Picard 数一の射影的双有理収縮があり、収縮する素因子の被覆変換による軌道の長さが二なら、$b_3$ に条件を置かず $d$ の有界性を与える。特に普遍被覆の Picard 数が二で因子収縮がある場合を含む。[第13節](papers/sections/orbit-contraction.tex) で中間の二重被覆の Picard 数が二であると分かる。[第11節](papers/sections/two-exceptional-divisors.tex) はこの階数で $E+E'\equiv nA$ と書き、交点数の整数性から $-E^3>\sqrt{2n^3 A^3}/3$ を得る。小さい整 nef 類がなければ Xu の行列式を使い、あれば [第12節](papers/sections/small-nef-image.tex) で収縮先を有界な族に入れる。特異曲線の滑らかさは仮定しない。
 
 **基本群の位数の絶対上界。** $d=H^3$、$c=Hc_2(X)$、$q=|\pi_1(X)|$ とする。[普遍被覆稿の定理1.4](papers/cover-cubic.tex) で
 

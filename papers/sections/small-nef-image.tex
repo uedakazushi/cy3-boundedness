@@ -1,0 +1,103 @@
+% !TeX root = ../cover-cubic.tex
+\section{小さい nef 類と収縮先の特異曲線}\label{sec:small-nef-image}
+
+引き続き定理\ref{thm:symmetric-ranktwo}の状況とする．
+$C$ の幾何種数と算術種数は区別する．
+Brown--Wemyss \cite[命題9.14，注意9.17]{BW} に，滑らかな三次元からの
+クレパントな収縮で中心曲線の芽が特異となる局所例がある．
+ここでは一般ファイバーの計算だけで全てのファイバーを記述することはせず，
+収縮先全体の埋め込みを用いる．
+
+\begin{lemma}\label{lem:two-center}
+$c_A=c_2(V)A$ とすると
+\begin{equation}\label{eq:two-center}
+     \frac{\sqrt{2a n^3}}3 < -E^3
+                 =\frac{n c_A}{4}+6\bigl(p_a(C)-1\bigr).
+\end{equation}
+従って $p_a(C)$ に上界があれば $a$ は有界である．
+\end{lemma}
+\begin{proof}
+$-E$ は $f$-豊富であり，$f$ は双有理なので，
+相対 Kawamata--Viehweg 消滅から
+$\OO_V$ と $\OO_V(-E)$ の高次順像は消える．
+$f_*\OO_V=\OO_W$ であり，$E$ 上で零となる関数は
+被約な $C$ 上で零となる関数にほかならない．従って
+\[
+          f_*\OO_E=\OO_C,\qquad R^i f_*\OO_E=0\quad(i>0).
+\]
+$E$ と $E'$ は自己同型で移り合うから $c_2(V)E=n c_A/2$ である．
+Riemann--Roch により
+\[
+        1-p_a(C)=\chi(E,\OO_E)=\frac{2E^3+c_2(V)E}{12}.
+\]
+命題\ref{prop:two-arithmetic}より \eqref{eq:two-center} を得る．
+定理\ref{thm:equivariant-chern}より $c_A\le6\cdot10^{10}a^{1/3}$ である．
+\eqref{eq:two-center} を $n a^{1/3}$ で割ると，$a^{1/6}\sqrt n$ の
+上界が得られる．
+\end{proof}
+
+\begin{lemma}\label{lem:small-nef-image}
+滑らかな連結射影三次元多様体 $V$ で $K_V\simeq\OO_V$ とし，
+$L$ を $0<L^3\le M$ を満たす nef 線束とする．
+$|4L|$ の射の Stein 分解の中間の正規三次元多様体 $W_L$ は
+$M$ だけで決まる有界な族に入る．特に特異集合の被約部分が整曲線の
+とき，その算術種数は $M$ だけで抑えられる．
+\end{lemma}
+\begin{proof}
+J.~Liu \cite[定理1.2]{JL} より $|4L|$ は自由である．
+$V\xrightarrow{f_L} W_L\xrightarrow{g}\PP^N$ を Stein 分解とし，
+$P=g^*\OO_{\PP^N}(1)$ とする．$f_L$ は双有理であり，$g$ は有限である．
+$R^i(f_L)_*\OO_V=0$ $(i>0)$ は相対消滅による．従って
+$1\le i\le3$ に対して
+\[
+     H^i\bigl(\PP^N,(g_*\OO_{W_L})(4-i)\bigr)
+             = H^i\bigl(V,(4-i)4L\bigr)=0
+\]
+となる．最後に Kawamata--Viehweg 消滅を使った．
+$g_*\OO_{W_L}$ は $4$-正則なので，第\ref{sec:bir}節と同じ
+有限射の議論により $4P$ が非常に豊富となる．
+具体的には，切断が有限射の各ファイバー上の任意の切断を与え，
+像で分離できる長さ二の部分スキームには
+$\OO_{\PP^N}(4)$ の切断が使える．
+
+埋め込みの次数は $(4P)^3=16^3 L^3\le16^3 M$ であり，
+非退化な像の次数により周囲の射影空間の次元も有界である．
+Hilbert 多項式についても，$h^0(V,16L)=h^0(W_L,4P)$ の上界から
+Riemann--Roch と消滅により $c_2(V)L$ が有界であり，
+$\chi(W_L,4jP)=\chi(V,16jL)$ は有限通りである．
+よって Hilbert スキームで有界性を得る．
+
+この族で特異集合をファイバーごとに被約化したものも有界である．
+実際，平坦族で相対的に滑らかでない閉集合をとり，
+既約な底の被約構造上でその閉集合を被約化する．
+標数零なので生成ファイバーは幾何的に被約である．
+底を縮めて平坦かつ幾何的に被約なファイバーを持つようにし，
+残る閉集合に Noether 帰納法を使えばよい．
+これで被約な特異曲線の Hilbert 多項式は有限通りとなる．
+\end{proof}
+
+\begin{proof}[定理\ref{thm:symmetric-ranktwo}の証明]
+命題\ref{prop:two-high}により，
+零でない整 nef 類 $L$ で $L^3\le26$ となるものがある場合を扱えばよい．
+全ての非零 nef 類は big である．
+
+$L$ が豊富ならば補題\ref{lem:small-nef-image}で $W_L=V$ なので，
+滑らかな族に層別して $V$ の整三次形式は有限通りとなる．
+ここで $H^2(V,\OO_V)=0$ なので $N^1(V)_\Z$ は整二次コホモロジーの
+捩れを除いたものと同一視できる．不変部分の外の符号を変える作用で
+平均すると，全ての整因子類 $D$ について $2A^2D/a\in\Z$ である．
+従って補題\ref{lem:log}により $a$ は有界である．
+
+$L$ が豊富でなければ，必要なら $E,E'$ を交換して，
+$L$ が $B$ の半直線上にあるとしてよい．このとき
+$f_L$ の収縮曲線は $f$ のものと一致するので $W_L\simeq W$ である．
+実際，両射は連結な各ファイバー上で互いに定値であり，
+正規性から相互に分解する．$f$ は $E$ の外で同型であり，
+$W$ は $C$ の一般点で特異である．後者を確かめるには，
+$W$ がそこで滑らかなら体積形式の引き戻しに正の消滅次数が
+$E$ に沿って現れることを使う．その場合
+$K_V=f^*K_W+bE$，$b>0$ がその近傍で成り立ち，
+$F$ との交点が零にならない．従って $(\operatorname{Sing}W)_{\mathrm{red}}=C$ である．
+補題\ref{lem:small-nef-image}で $p_a(C)$ を抑え，
+補題\ref{lem:two-center}を使えばよい．
+\end{proof}

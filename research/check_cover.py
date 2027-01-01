@@ -74,3 +74,28 @@ if __name__ == "__main__":
     assert (c_up**3/a-q**2*c**3/d).expand() == 0
     assert ((D**4*c)**3/d - (D**6/q)**2 * c_up**3/a).expand() == 0
     print("Cover normalization and order estimates passed.")
+
+    # Rank two. Eliminate p=A E^2 and eta=E^3, with B=A+tE and B^2 E=0.
+    from sympy import Rational, cancel
+    a, n, s = symbols("a n s", positive=True)
+    mu = n/2
+    z = s/4
+    t = z/mu
+    eta = -2*a*n**3*(s+3)/(s*(3*s+8))
+    p = (eta+2*a*mu**3)/(3*mu)
+    assert cancel(a*mu+2*t*p+t**2*eta) == 0
+    assert cancel(eta+a*mu**3*(3+4*z)/(z*(2+3*z))) == 0
+    volume = a+3*t*a*mu+3*t**2*p+t**3*eta
+    assert cancel(volume-2*a*(1+z)**3/(2+3*z)) == 0
+    assert cancel((t+1/n)*n-(1+2*z)) == 0
+    assert cancel(a*mu+t*p-(a*mu-t**2*eta)/2) == 0
+    assert 4*(2+3/8**Rational(1, 2)) < 14
+    assert 3*(s+3)-(3*s+8) == 1
+    for j in range(1, 10001):
+        den = j*(3*j+8)
+        assert gcd(j+3, den) == gcd(3, j)
+        # The least positive integer U=a n^3 allowed by integrality alone.
+        U = den//gcd(2*(j+3), den)
+        neg_cube = 2*U*(j+3)//den
+        assert j*j < 2*U and 9*neg_cube**2 > 2*U
+    print("Two exceptional divisors: identities and denominator checks passed.")

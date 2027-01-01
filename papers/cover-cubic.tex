@@ -31,7 +31,7 @@
 \newcommand{\GL}{\operatorname{GL}}
 \title{Picard 数一の Calabi--Yau 三次元多様体の\\原始偏極と普遍被覆の整三次形式}
 \author{}
-\date{2027年1月1日\quad v1.3}
+\date{2027年1月1日\quad v1.4}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -44,6 +44,8 @@
 さらに不変な整因子類の群が階数一となる場合，一点での Seshadri 定数と
 対称微分の行列式を用いて，正規化した第二 Chern 数に絶対上界を与える．
 これにより商の第三 Betti 数が四と異なれば，基本群の位数は絶対定数以下となる．
+普遍被覆に二つの像を持つ例外素因子の収縮が存在すれば，
+第三 Betti 数を仮定せず原始偏極の次数を抑えられる．
 \end{abstract}
 
 \section{主張}
@@ -92,6 +94,13 @@ $X$ の第二 Chern 数を $c=Hc_2(X)$ とする．このとき
 特に，第二の主張では $b_3(X)$ の上界も普遍被覆の Betti 数の上界も要らない．
 \end{theorem}
 
+\begin{theorem}\label{thm:orbit-two}
+普遍被覆 $Y$ に相対 Picard 数一の射影的双有理収縮があり，
+収縮される素因子 $E$ の被覆変換による軌道が二つの元からなるとする．
+このような $X$ 全体は射影的に有界である．
+特に $\rho(Y)=2$ でそのような因子収縮がある場合を含む．
+\end{theorem}
+
 \proofstep{既知の結果との関係}
 三次形式と第二 Chern 類を固定する Wilson \cite{W} の問題に関し，Mu-Lin Li \cite{Li1,Li2} は単連結で第二 Betti 数が三以上の場合を扱う．
 ここでは $Y$ が階数一の商を持つことを使い，第二 Chern 類を与えずに商の偏極を評価する．
@@ -122,6 +131,18 @@ Xu \cite[系1.2]{Xu} の Betti 数の有界性は用いない．
 Dai--Liu \cite[系1.9]{DL} を普遍被覆に適用すると，
 $d$ が発散するとき，体積 $1/6$ の計量の直径 $D$ は
 $q^{1/6}$ で割っても発散する．
+
+定理\ref{thm:orbit-two}では，まず階数二の被覆で
+例外因子 $E$ とその像 $E'$ の和を $nA$ と書く．
+第\ref{sec:two-exceptional}節で，対合の不変性と
+収縮の三重積の整数性から $-E^3>\sqrt{2n^3 A^3}/3$ を得る．
+小さい整 nef 類がなければ Xu \cite[式(3.6)]{Xu} に対応する
+例外因子の係数の評価を用い，あれば第\ref{sec:small-nef-image}節で
+J.~Liu \cite[定理1.2]{JL} により収縮先を有界な族に入れる．
+Brown--Wemyss \cite[注意9.17]{BW} を踏まえ，
+中心の曲線の滑らかさは用いない．最後に第\ref{sec:orbit-contraction}節で，
+例外因子に制限した交点形式の階数から，必要な中間被覆の Picard 数が
+二であることを示す．
 
 \section{降下指数と被覆次数}
 $G$ を被覆変換群とする．移送写像より $(\Lambda_{\Q})^G=\Q\,p^*H$ であり，
@@ -408,11 +429,15 @@ $C$ は直線を含まないので $\sum_{\sigma\in K}\sigma D_i=b_i A$ にお�
 \input{sections/equivariant-chern}
 \input{sections/fundamental-order}
 \input{sections/cover-diameter}
+\input{sections/two-exceptional-divisors}
+\input{sections/small-nef-image}
+\input{sections/orbit-contraction}
 
 \begin{thebibliography}{99}
 \bibitem{BCL} C.~R.~Brodie, A.~Constantin and A.~Lukas, \emph{Flops, Gromov--Witten invariants and symmetries of line bundle cohomology on Calabi--Yau three-folds}, \arx{2010.06597}.
 \bibitem{Br} V.~Braun, \emph{On Free Quotients of Complete Intersection Calabi--Yau Manifolds}, \arx{1003.3235}.
 \bibitem{BKOS} V.~Braun, M.~Kreuzer, B.~A.~Ovrut and E.~Scheidegger, \emph{Worldsheet Instantons and Torsion Curves, Part A: Direct Computation}, \arx{hep-th/0703182}.
+\bibitem{BW} G.~Brown and M.~Wemyss, \emph{The classification of smooth 3-fold flops}, \arx{2610.31073v1}.
 \bibitem{DL}
 J.~Dai and G.~Liu,
 \emph{Holomorphic functions, limits and deformation finiteness for noncollapsed Kähler manifolds},
@@ -420,7 +445,7 @@ J.~Dai and G.~Liu,
 \bibitem{EF} P.~Engel, S.~Filipazzi, F.~Greer, M.~Mauri and R.~Svaldi, \emph{Boundedness of some fibered $K$-trivial varieties}, \arx{2507.00973v1}.
 \bibitem{EH} N.~Epstein and M.~Hochster, \emph{Continuous closure, axes closure, and natural closure}, \arx{1106.3462}.
 \bibitem{GLSW} C.~Gachet, H.~Y.~Lin, I.~Stenger and L.~Wang, \emph{The effective cone conjecture for Calabi--Yau pairs}, \arx{2406.07307}.
-\bibitem{JL} J.~Liu, \emph{Note on quasi-polarized canonical Calabi--Yau threefolds}, \arx{1809.00481}.
+\bibitem{JL} J.~Liu, \emph{Note on quasi-polarized canonical Calabi--Yau threefolds}, \arx{1809.00481v1}.
 \bibitem{LOP} V.~Lazi\'c, K.~Oguiso and T.~Peternell, \emph{Nef line bundles on Calabi--Yau threefolds, I}, \arx{1601.01273}.
 \bibitem{Li1} M.-L.~Li, \emph{Boundedness of Calabi--Yau threefolds I: Reducible cup cubic cases}, \arx{2612.42527v1}.
 \bibitem{Li2} M.-L.~Li, \emph{Boundedness of Calabi--Yau threefolds II: Geometrically irreducible cup cubics}, \arx{2612.44207v1}.
