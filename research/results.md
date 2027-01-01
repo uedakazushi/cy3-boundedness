@@ -27,6 +27,10 @@ $d=H^3$、$c=Hc_2(X)$、$D$ は $H/d^{1/3}$ の Ricci 平坦計量の直径と�
 
 ## 二次元極限の密度とテンソルの近似
 
+**等位面に沿う極限。** [曲率の拡大極限稿定理13.1](../papers/sections/flat-tube-at-a-level.tex) では二つの調和関数による分裂を仮定する。曲率上界を一つの等位面から距離一未満に限っても、単位球の体積または各固定球での曲率の二乗積分が零に近づけば、この範囲の内部で曲率が消える。[等位面上の上限](../papers/sections/returns-on-a-level.tex) を使い、[法線方向](../papers/sections/flatness-in-normal-directions.tex) に平坦性を伝える。[内在距離](../papers/sections/intrinsic-level-distances.tex) での [指数写像](../papers/sections/exponential-map-of-the-level.tex) を使うと、横方向の極限は [平行移動による商](../papers/sections/subgroup-on-the-level.tex) である。
+
+[定理19.1](../papers/sections/loss-on-a-level.tex) は二つの条件を等位面の上で全ての小半径 $r$ に要求する。一つは行列の変更を許す二方向の分裂、もう一つは $r^{-2}\int_{B_r}|\mathrm{Rm}|^2dV$ の小ささである。曲率を制御できる半径が消えるなら、極限は崩壊し、半径を決める高曲率点は等位面に垂直な方向にある。[系20.1](../papers/sections/location-of-tube-loss.tex) は等位面をその方向へ動かすと半径が一次で減少することを示す。[命題21.1](../papers/sections/projecting-tube-loss.tex) で二番目の条件は小面積の例外を除いて成立する。
+
 **二方向が分裂する曲率の拡大極限。** [曲率の拡大極限稿定理1.1](../papers/sections/split-peak-setting.tex) は平行な $\mathrm{SU}(3)$ 構造をもつ完備六次元多様体で、拡がる球で曲率が有界、単位球の体積が零に近づき、極限が $\mathbb R^2$ を分裂するとき、各固定球で曲率が一様に零に近づくことを示す。指数写像の [帰還写像](../papers/sections/return-maps-on-normal-balls.tex) を [等位面](../papers/sections/fixed-slice-return.tex) 上で調べる。[極限の Killing 場の長さの逆二乗](../papers/sections/transverse-killing-length.tex) は調和であり、[対数勾配の上限](../papers/sections/supremum-over-returns.tex) をとると平行性が従う。
 
 [定理10.1](../papers/sections/quantitative-two-splittings.tex) は $r=|\mathrm{Rm}(p)|^{-1/2}$ の十分大きい固定倍の球での二方向の分裂近似と曲率上界を仮定する。このとき $B_r(p)$ で元の体積による曲率の二乗積分は $c_*r^2$ 以上である。[系11.1](../papers/sections/two-split-content.tex) はそのような球の和集合の二次元内容を抑える。[定理12.1](../papers/sections/curvature-selection-near-tori.tex) は三次元極限での集中点の集合との距離 $b$ に対し $r\le Cb/D$ を与える。点の選び直しで $b/r$ が大きくなる可能性と、分裂近似が失われる可能性がある。

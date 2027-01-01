@@ -3031,4 +3031,22 @@ def two_split_su3():
 
 two_split_su3()
 
+def tubes_on_a_level():
+    # split-peaks, §§13--21. Differential of the projection and scalings.
+    from sympy import eye, Matrix
+    a,b,c,h,t,r,D,R=symbols("a b c h t r D R",positive=True)
+    u=Matrix([[a,b,0,c],[0,0,b,0]])
+    P=eye(4)-u.T*(u*u.T).inv()*u
+    assert (P*P-P).applyfunc(simplify)==P*0
+    assert (u*P).applyfunc(simplify)==u*0
+    assert simplify(P.trace()-2)==0
+    assert simplify((h-1)**2-(1-h)**2)==0
+    assert simplify(r**(-6)*(r**2)**2-r**(-2))==0
+    upper=lambda b: D**(-2)*b**4/(t*b)
+    assert simplify((R*t)**(-2)*upper(R*t)-R*D**(-2))==0
+    assert simplify(h**(-2)*upper(h)-D**(-2)*h/t)==0
+    assert simplify((5*c*r)**2-25*c*c*r*r)==0
+
+tubes_on_a_level()
+
 print("Auxiliary equalities and finite checks passed.")

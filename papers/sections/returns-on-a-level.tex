@@ -1,0 +1,62 @@
+% !TeX root = ../split-peaks.tex
+\section{等位面上で中心を移す}\label{sec:returns-on-a-level}
+
+\begin{lemma}\label{lem:returns-on-a-level}
+定理\ref{thm:flat-tube-at-a-level}の仮定の下で，各固定した $R>0$ で
+$Y_i\cap B_R(p_i)$ 上の曲率は一様に零に近づく．
+\eqref{eq:tube-collapse}のとき，等位面上でとった
+全ての短い帰還の規格化された極限場は，原点の近くで平行である．
+\end{lemma}
+
+\begin{proof}
+\proofstep{局所極限と許される中心の変更}
+中心を有界距離にある $Y_i$ の点に取り直しても，
+\eqref{eq:tube-bound}の定数は変わらない．
+\eqref{eq:two-coordinate-limits}は体積比較で保たれ，
+\eqref{eq:tube-collapse}または \eqref{eq:tube-energy}も保たれる．
+従って各中心で第\ref{sec:two-coordinate-limits}節の局所極限をとれる．
+ここでは例えば $C_{1/2}+1$ を曲率の上界とし，
+その値に応じて正規座標の半径を小さくする．
+二つの関数の極限勾配は平行な正規直交系となる．
+単位球の体積が零から離れていれば \eqref{eq:tube-energy}が成り立ち，
+曲率の一階微分の上界と小球の体積の下界から直ちに曲率が零に近づく．
+よって単位球の体積が零に近づく部分列を考えればよい．
+
+\proofstep{上限をとる範囲}
+第\ref{sec:return-maps-on-normal-balls}--\ref{sec:transverse-killing-length}節は
+この小さい正規座標域でそのまま成り立つ．
+特に，変位に対する回転の比の一様上界がある．
+対角列をとるときは $C_\sigma$ を固定し，
+各 $j$ で半径 $j$ までの \eqref{eq:tube-bound}を，
+$\sigma=1-1/k$，$2\le k\le j$ について $1/j$ の余裕で課せばよい．
+ここではこの可算個の上界だけを定義に用いる．
+分裂についても各整数半径 $1,\ldots,j$ だけを課し，
+中心の移動後には微分の一様上界と平均での近似のみを要求してよい．
+すなわち，上限をとる際の関数の条件は
+$u_i(p_i)=0$，調和性，$|du_i^a|\le2$，
+\eqref{eq:two-coordinate-limits}とする．
+したがって第\ref{sec:supremum-over-returns}節と同様に，
+等位面上の中心から得る $|\nabla K(o)|^2$ の上限 $M$ は有限で達成される．
+
+\proofstep{上限を比較する点}
+一つの極限場 $K$ を固定する．$u$ を正規座標での極限写像，
+$E$ をその二つの勾配の張る平行分布とする．
+$z$ が原点の近くで $u(z)=0$ を満たせば，
+滑らかな収束と陰関数定理により $z_i\to z$ で
+引き戻した $u_i$ の零点をとれる．中心を $\pi_i(z_i)$ に変更して
+補題\ref{lem:supremum-over-returns}の座標変換を使えば
+\[
+                         |\nabla K(z)|^2/|K(z)|^2\le M
+\]
+である．一方 $du(K)=0$ と Killing 方程式により
+$\nabla_e K=0$ が $e\in E$ について成り立つ．
+二つの勾配は平行なので，その局所的な流れは互いに可換な等長変換で，
+$K$ も保つ．それらを使えば原点近くの任意の点を
+近くの $u=0$ の点に移せる．従って上の不等式は原点の近傍全体で成り立つ．
+
+上限を達成する場に命題\ref{prop:return-parallel}の最大値の議論を
+適用すれば $M=0$ を得る．
+第\ref{sec:two-directions-noncollapse}節の通り，正規座標における
+極限計量は原点で平坦となる．
+固定球中の等位面上の点を任意に選び直せたので，主張を得る．
+\end{proof}

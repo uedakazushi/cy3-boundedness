@@ -1,0 +1,56 @@
+% !TeX root = ../split-peaks.tex
+\section{曲率の積分と二つの条件の区別}\label{sec:projecting-tube-loss}
+
+\begin{proposition}\label{prop:projecting-tube-loss}
+$u\colon B_2(o)\to\R^2$ は $C$-Lipschitz とする．
+$\delta>0$ とし，
+\[
+ E_\delta=
+ \left\{x\in B_1(o):\ \sup_{0<h<1/4} h^{-2}
+                    \int_{B_h(x)} S^2\,dV>\delta\right\}
+\]
+とおくと，Lebesgue 外測度について
+\begin{equation}\label{eq:projecting-tube-loss}
+               |u(E_\delta)|\le
+     25\pi C^2\delta^{-1}\int_{B_2(o)}S^2\,dV
+\end{equation}
+である．
+\end{proposition}
+\begin{proof}
+各点で不等式を満たす半径を一つ選び，五倍被覆補題を使う．
+互いに素な球の半径を $h_j$ とすれば，
+$\delta\sum_j h_j^2\le\int_{B_2(o)} S^2\,dV$ であり，
+求める像は半径 $5Ch_j$ の円板で覆われる．
+\end{proof}
+
+特に \eqref{eq:loss-on-a-level-energy}は，
+全体の二乗積分が零に近づき，Lipschitz 定数が有界ならば，
+面積が零に近づく例外集合の外の全ての値について成り立つ．
+定理\ref{thm:loss-on-a-level}の第一の条件が成立する値を探すには，
+これとは別の評価が必要である．
+
+\subsection{三次元の極限で第四の長さを使う場合}
+
+第\ref{sec:curvature-selection-near-tori}節の $x_i\in K_i$ において
+$t_i$ を距離の単位とする．
+この単位で固定半径 $R$ の球での曲率の二乗積分は
+\[
+          t_i^{-2}\int_{B_{Rt_i}(x_i)} S_i^2\,dV_{g_i}
+                \le C_R D_i^{-2}\to0
+\]
+である．これは \eqref{eq:peak-hit-upper}で
+$P_i(b)\le b^3$ を使えばよい．
+例えば，極限 $\R^3\times S^1$ の三つの実方向から
+二つをとれば，\cite[補題1.21(2)]{CN}により
+分裂写像をとれて，この命題を適用できる．
+あるいは $s_i\ll b_i\ll t_i$ で同じ上界は
+$C_R D_i^{-2} b_i/t_i$ となり，四つの実方向のどの二つでもよい．
+これらの極限の同定には \cite[第95--96節]{Tensor}を使っている．
+
+\cite[定理1.23]{CN}の切断定理は次元 $n$ に対して $n-2$ 個の
+成分を用いる．本稿の近似空間は六次元であり，
+二つの実座標を固定するだけでは同定理の仮定を満たさない．
+また，\eqref{eq:loss-on-a-level-energy}が成り立つ値を選んでも，
+その等位面から極めて近い別の等位面における，
+さらに小さい半径での曲率の集中は制御できない．
+定理\ref{thm:loss-on-a-level}の結論はこの可能性と両立する．

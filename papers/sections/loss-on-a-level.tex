@@ -1,0 +1,90 @@
+% !TeX root = ../split-peaks.tex
+\section{等位面で曲率を制御できる半径の下限}
+\label{sec:loss-on-a-level}
+
+以下では閉多様体を考える．$S(y)=0$ なら $S(y)^{-1/2}=+\infty$ と約束し，
+\begin{equation}\label{eq:distance-to-large-curvature}
+          \rho(x)=\min\{1,\ \inf_{y\in X}(d(x,y)+S(y)^{-1/2})\}
+\end{equation}
+とおく．これは正の $1$-Lipschitz 関数である．特に
+$d(x,y)<\rho(x)$ なら $S(y)\le(\rho(x)-d(x,y))^{-2}$ である．
+$\rho(x)<1$ であれば下限を達成する点 $y$ がある．
+
+$(X_i,g_i,o_i)$ は平行な $\mathrm{SU}(3)$ 構造をもつ閉六次元多様体の列，
+$u_i\colon B_2(o_i)\to\R^2$ は調和写像とする．
+$a_i\in\R^2$ を選び $Y_i=u_i^{-1}(a_i)$ とする．
+$Y_i\cap B_1(o_i)$ は空でないとする．
+以下の二条件を用いる．
+\begin{enumerate}
+\item $x\in Y_i\cap B_1(o_i)$，$0<h<1/4$ に対し
+$A=A_{i,x,h}\in\operatorname{GL}(2,\R)$ があり，
+$A(u_i-a_i)$ は $B_h(x)$ 上で誤差 $\epsilon_i$ の分裂写像となる．
+ここで $\epsilon_i\to0$ は $x,h$ によらない．
+\item
+\begin{equation}\label{eq:loss-on-a-level-energy}
+ \sup_{\substack{x\in Y_i\cap B_1(o_i)\\0<h<1/4}}
+                     h^{-2}\int_{B_h(x)} S_i^2\,dV_{g_i}\longrightarrow0 .
+\end{equation}
+\end{enumerate}
+
+\begin{theorem}\label{thm:loss-on-a-level}
+上の二条件の下で，
+\begin{equation}\label{eq:loss-on-a-level-min}
+       \frac{\rho_i(x_i)}{1-d(o_i,x_i)}
+           =\min_{x\in Y_i\cap B_1(o_i)}
+                          \frac{\rho_i(x)}{1-d(o_i,x)}
+                    \longrightarrow0
+\end{equation}
+と仮定する．$r_i=\rho_i(x_i)$ とし，
+$y_i$ を \eqref{eq:distance-to-large-curvature}の下限を実現する点とする．
+このとき
+\begin{gather}
+ \frac{\operatorname{vol}B_{r_i}(x_i)}{r_i^6}\to0,\qquad
+         \frac{d(x_i,y_i)}{r_i}\to1,\qquad
+                       r_i^2 S_i(y_i)\to\infty .              \label{eq:loss-on-a-level-ratio}
+\end{gather}
+$(X_i,r_i^{-2}g_i,x_i)$ の全ての点付き極限は
+$\R^2\times(\R^4/G)$ と等長で，$G$ は直線を含む閉加法部分群である．
+基点を $(0,[0])$ とすれば，分裂写像による上記の同定で
+$y_i$ の全ての極限は
+\[
+                         (e,[0]),\qquad |e|=1
+\]
+の形である．
+\end{theorem}
+
+\begin{proof}
+最小点は $\rho_i$ が各閉多様体で正の下界をもつので存在する．
+$r_i\to0$ かつ $(1-d(o_i,x_i))/r_i\to\infty$ である．
+$R_i\to\infty$ を十分ゆっくりとり，$h_i=R_i r_i\to0$，
+$h_i/(1-d(o_i,x_i))\to0$ とする．この半径での行列を使い
+\[
+                    v_i=r_i^{-1} A_{i,x_i,h_i}(u_i-a_i)
+\]
+とおく．$r_i^{-2}g_i$ で各固定球上で誤差が零に近づく分裂写像になる．
+実際，$R_i^6\epsilon_i^2\to0$ としておけば，固定球での平均に移す
+体積比較の損失を許せる．$v_i$ と $u_i-a_i$ の零点集合は同一である．
+
+$d(x,x_i)\le Rr_i$ で $x\in Y_i$ ならば最小性から
+\[
+         \rho_i(x)\ge r_i\left(1-\frac{Rr_i}{1-d(o_i,x_i)}\right)
+                         =(1-o(1))r_i .
+\]
+従って拡大計量で \eqref{eq:tube-bound}が
+$C_\sigma=(1-\sigma)^{-2}$ として成り立つ．
+実際，固定球内の点に最近の零点には少し大きい固定球を使う．
+二乗積分は拡大で $r_i^{-2}$ 倍になるので，
+\eqref{eq:loss-on-a-level-energy}から \eqref{eq:tube-energy}を得る．
+定理\ref{thm:flat-tube-at-a-level}を適用する．
+
+$y_i$ は拡大計量で距離一以内にあり，
+$r_i^2 S_i(y_i)\ge1$ である．従って単位球の体積の正の下界は
+どの部分列でも成り立たない．これで体積の結論と部分群についての
+主張を得る．また $y_i$ は拡大計量で等位面からの距離が一に近づく．
+そうでなければ定理の第一の結論と矛盾する．
+$d(x_i,y_i)+S_i(y_i)^{-1/2}=r_i$ なので
+\eqref{eq:loss-on-a-level-ratio}を得る．
+第\ref{sec:intrinsic-level-distances}節より，極限で
+$y_i$ が近づく点は $\{0\}\times(\R^4/G)$ から距離一，
+かつ基点からも距離一にある．積距離により求める形となる．
+\end{proof}

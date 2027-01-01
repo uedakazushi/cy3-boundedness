@@ -1,0 +1,49 @@
+% !TeX root = ../split-peaks.tex
+\section{等位面の値を動かしたときの半径}
+\label{sec:location-of-tube-loss}
+
+定理\ref{thm:loss-on-a-level}の設定を用い，$r_i$ の単位での収束と
+$y_i\to(e,[0])$ を固定する．その証明中の $v_i$ を使う．
+$L>2$ を固定して
+\[
+     f_i(z)=\inf\{r_i^{-1}\rho_i(x):
+             d(x,x_i)\le Lr_i,\ v_i(x)=z\}\qquad (z\in B_1(0)\subset\R^2)
+\]
+とする．空集合での下限は $+\infty$ とする．
+
+\begin{corollary}\label{cor:location-of-tube-loss}
+任意の $0<\sigma<1$ について，$\{|z|\le\sigma\}$ 上で十分先では
+$f_i(z)$ は有限で，一様に
+\begin{equation}\label{eq:location-of-tube-loss}
+          1-|z|-o(1)\le f_i(z)\le |z-e|+o(1)
+\end{equation}
+となる．特に $0\le h\le\sigma$ では $f_i(he)=1-h+o(1)$ である．
+その値を実現するのに極限で使える点として $(he,[0])$ がある．
+\end{corollary}
+\begin{proof}
+$z_i\to z$，$|z_i|\le\sigma$ とする．
+拡大計量を使う．$B_L(x_i)$ の閉包内の点列の極限が $(z,w)$ であれば，
+その点列から $Y_i$ までの距離は $|z|+o(1)$ である．
+実際，第\ref{sec:intrinsic-level-distances}節により $(0,w)$ が
+$Y_i$ の点で近似され，最近点の任意の極限の第一成分は零である．
+最近点は基点から有界距離にあるので，最小性によって
+その点で $r_i^{-1}\rho_i\ge1-o(1)$ である．
+$\rho_i$ の Lipschitz 性により下界を得る．
+
+次に $(z,[0])$ に収束する点をとる．
+その点の $v_i$ の値と $z_i$ との差は $o(1)$ である．
+$Y_i$ からの距離は $|z|+o(1)$ で一より小さいから，
+第\ref{sec:intrinsic-level-distances}節の流れを，値を $z_i$ に
+指定して使える．ここで $\sigma$ より大きく一より小さい幅をとる．
+得た点 $x_i'$ は同じ極限をもち，$v_i(x_i')=z_i$ を満たす．
+$y_i$ までの距離が極限で $|z-e|$ となり，
+$r_i^{-1}S_i(y_i)^{-1/2}\to0$ なので
+\eqref{eq:distance-to-large-curvature}から上界を得る．
+$\{|z|\le\sigma\}$ のコンパクト性で以上は一様な評価となる．
+\end{proof}
+
+$he$ の場合，この点列 $x_i'$ での $r_i^{-1}\rho_i$ 自身が
+$1-h$ に近づく．一方，$r_i^2 S_i(x_i')\to0$ である．
+従って曲率を制御できる半径の一次の減少と，
+その点で観測する曲率の増大とは異なる現象である．
+この系では半径 $Lr_i$ の外の点との間で最小値を比較していない．

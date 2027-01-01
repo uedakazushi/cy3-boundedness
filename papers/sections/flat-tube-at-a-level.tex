@@ -1,0 +1,54 @@
+% !TeX root = ../split-peaks.tex
+\section{一つの等位面の近くでの曲率上界}\label{sec:flat-tube-at-a-level}
+
+定理\ref{thm:two-split-flat}を，二つの関数の共通の等位面から
+限られた距離の中にだけ曲率上界がある場合に拡張する．
+二つの関数が与える分裂の近似は，この領域の外でも仮定する．
+等位面に垂直な方向と，その中の方向とで，
+曲率上界を課す範囲が違うことが重要である．
+
+\begin{theorem}\label{thm:flat-tube-at-a-level}
+平行な $\mathrm{SU}(3)$ 構造をもつ完備な連結六次元多様体
+$(X_i,g_i,p_i)$ の列において，拡がる球上の
+$u_i=(u_i^1,u_i^2)$ は $u_i(p_i)=0$ を満たし，
+各固定球で \cite[定義1.20]{CN}の誤差が零に近づく分裂写像とする．
+$Y_i=u_i^{-1}(0)$ とし，任意の $0<\sigma<1$ と固定した $R>0$ で
+\begin{equation}\label{eq:tube-bound}
+ \limsup_i\ \sup_{\substack{x\in B_R(p_i)\\d(x,Y_i)\le\sigma}} S_i(x)
+                        \le C_\sigma<\infty
+\end{equation}
+を仮定する．$C_\sigma$ は $R$ によらない．さらに
+次のいずれか一つを仮定する．
+\begin{align}
+             &\operatorname{vol}B_1(p_i)\longrightarrow0 ,
+                                                        \label{eq:tube-collapse}\\
+             &\int_{B_R(p_i)}S_i^2\,dV_{g_i}\longrightarrow0
+                                  \quad(\text{各固定した }R>0).
+                                                        \label{eq:tube-energy}
+\end{align}
+このとき次が成り立つ．
+\begin{enumerate}
+\item \eqref{eq:tube-bound}の左辺は零である．
+さらに各固定階の曲率の共変微分についても同様である．
+\item 任意の点付き極限は，ある閉加法部分群 $G\subset\R^4$ について
+\begin{equation}\label{eq:tube-quotient}
+                    \R^2\times(\R^4/G)
+\end{equation}
+と等長である．距離は平行移動による商距離を使う．
+この同定で $u_i$ の極限は第一因子への射影である．
+\item \eqref{eq:tube-collapse}の下では $G$ は直線を含む．
+単位球の体積の下極限が正ならば $G$ は離散で，
+その場合には各固定球上で $S_i\to0$ 一様である．
+\end{enumerate}
+\end{theorem}
+
+\eqref{eq:tube-energy}は確率体積ではなく，ここで使う計量の体積による．
+証明は第\ref{sec:returns-on-a-level}--\ref{sec:subgroup-on-the-level}節で行う．
+半径に課す上界を一にしたのは便宜上である．
+以下で分裂写像に使うのは，調和性，微分の一様上界，
+\eqref{eq:two-coordinate-limits}と極限での直積の同定である．
+最後の同定は \cite[補題1.21(1)]{CN}による．実際，任意の大きさの球で
+第一の成分が $u_i$ である近似を使え，対角列で点付き極限が
+$\R^2\times Z$，極限写像が第一因子への射影となる．
+第二因子は固有測地空間としてよい．
+これは積が完備かつ局所コンパクトな測地空間であることによる．
