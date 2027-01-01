@@ -1,0 +1,120 @@
+% !TeX root = ../limit-duality.tex
+\section{質量比とエントロピーを同時に制御する尺度}\label{sec:record-scales}
+
+密度の下界を外して第\ref{sec:planar-rank}節の拡大を行う．
+まず一般の測度空間で，用いる尺度の選び方を述べる．
+$B_s$ は開球とし，対数 $\log_2$ は底二である．
+
+\begin{lemma}\label{lem:record-scales}
+直径一のコンパクト距離空間 $Y_i$ 上で，
+全台の確率測度 $m_i$ は一様に倍加的とする．
+$\lambda_i$ を確率測度，$0<p<p'$ とし，各 $i$ において
+\begin{equation}\label{eq:record-input}
+              \lambda_i(B_s(y))\le C_i\,m_i(B_s(y))/s^p,
+                  \qquad y\in Y_i,\quad 0<s\le1
+\end{equation}
+とする．$W_{i,k}(x)$ は $k\ge0$ に関して非減少な実数値可測関数とする．
+$N_i\to\infty$ とし，
+\[
+    \log^+ C_i=o(N_i),\qquad
+    W_{i,N_i}(x)-W_{i,0}(x)\le o(N_i)
+                             \quad(\lambda_i\text{-a.e. }x)
+\]
+とする．最後の上界は $x$ によらないものとする．
+このとき $k_i\to\infty$，$N_i-k_i\to\infty$ なる整数を選び，
+$\rho_i=2^{-k_i}$，適当な中心 $x_i$ と，
+閉球 $\overline B_{\rho_i}(x_i)$ 上の確率測度 $\tau_i\ll\lambda_i$ で
+\begin{equation}\label{eq:record-output}
+    \tau_i(B_s(y))\le C
+         \left(\frac{\rho_i}s\right)^{p'}
+                 \frac{m_i(B_s(y))}{m_i(B_{\rho_i}(x_i))}
+                    \qquad(0<s\le\rho_i)
+\end{equation}
+となるものをとれる．$C$ は二指数と倍加定数だけによる．
+さらに $x_i$ と $\tau_i$ の全測度部分で，各固定した自然数 $l$ に対し
+\begin{equation}\label{eq:record-small}
+          W_{i,k_i+l}(x)-W_{i,k_i-l}(x)\longrightarrow0
+\end{equation}
+が一様に成り立つ．
+\end{lemma}
+
+\begin{proof}
+\proofstep{未来の上限が減る回数}
+添字 $i$ を省く．$r_k=2^{-k}$，$x\in\supp\lambda$ とし，
+\[
+    b_k(x)=\log_2\frac{\lambda(B_{r_k}(x))}{m(B_{r_k}(x))}-p'k,
+                   \qquad M_k(x)=\sup_{j\ge k} b_j(x)
+\]
+とおく．\eqref{eq:record-input}より $M_k$ は有限で
+$M_N\le\log_2 C_i-(p'-p)N$ である．$M_k>M_{k+1}$ なら
+$b_k=M_k$ であり，$G_k=\{b_k=M_k\}$ とすると
+\[
+   0\le M_k-M_{k+1}
+       \le {\boldsymbol 1}_{G_k}
+          \left(p'+\log_2\frac{\lambda(B_{r_k}(x))}
+                                   {\lambda(B_{r_k/2}(x))}\right).
+\]
+括弧の $L^2(\lambda)$ ノルムは一様有界である．
+実際，対数をとる前の比を積分すると Fubini により
+\[
+     \int\!\int_{B_r(y)}
+                           \frac{d\lambda(x)}{\lambda(B_{r/2}(x))}\,
+                  d\lambda(y)\le C .
+\]
+内側の球を一様有限個の直径 $r/2$ 未満の集合で覆えば，
+各集合の積分は高々一である．ここで $m$ の倍加性による
+距離の倍加性だけを使った．同様に
+$\int\log_2\lambda(B_1(x))\,d\lambda(x)\ge-C$ である．
+従って $M_0\ge b_0$ と上の $M_N$ の上界から，十分大きい $i$ について
+\[
+    (p'-p)N/2\le\int(M_0-M_N)\,d\lambda
+            \le C\left(N\sum_{k=0}^{N-1}\lambda(G_k)\right)^{1/2}.
+\]
+特に $\sum_{k<N}\lambda(G_k)\ge cN$ である．
+
+\proofstep{もう一つの条件}
+$W_N-W_0\le\epsilon_i N$，$\epsilon_i\downarrow0$ としてよい．
+$L_i\to\infty$ は $L_i=o(N)$，$L_i^2\epsilon_i\to0$ となる整数とする．
+$L=L_i$ と書く．$L\le k\le N-L$ で
+$W_{k+L}(x)-W_{k-L}(x)>1/L$ となる $k$ の個数は
+$2L^2\epsilon_i N$ 以下である．実際，各増分は和に高々 $2L$ 回現れる．
+ゆえに，あるこの範囲の $k=k_i$ について
+\[
+           G=G_k\cap\{W_{k+L}-W_{k-L}\le1/L\},\qquad
+                              \lambda(G)\ge c/2
+\]
+となる．
+
+\proofstep{確率測度の制限}
+$\rho=r_k$ とし，$G$ 内で相異なる二点の距離が $\rho$ 以上の極大集合をとる．
+半径 $\rho$ の開球は $G$ を覆い，二倍球の重なりは一様有界である．
+従ってそのうち一つの球 $B_\rho(x_i)$ で
+\[
+       \lambda(G\cap B_\rho(x_i))\ge c'\lambda(B_{2\rho}(x_i))>0
+\]
+となる．$\lambda$ を左辺の集合に制限し，質量で割って $\tau_i$ とする．
+そこに属する $z$ では $b_k(z)=M_k(z)$ より $j\ge k$ で
+\[
+  \lambda(B_{r_j}(z))\le
+     (\rho/r_j)^{p'}m(B_{r_j}(z))
+                  \frac{\lambda(B_\rho(z))}{m(B_\rho(z))}.
+\]
+右辺の最後の比は $C\lambda(B_{2\rho}(x_i))/m(B_\rho(x_i))$ 以下である．
+$s\le\rho/4$ では $\tau_i(B_s(y))>0$ のとき同じ集合内の
+$z\in B_s(y)$ をとり $2s\le r_j<4s$ を使う．
+残りでは全質量と倍加性により \eqref{eq:record-output}を得る．
+\eqref{eq:record-small}は $G$ の選び方による．
+\end{proof}
+
+ここで $C_i$ を固定する必要がない理由を述べる．
+非減少な $W_k$ を一つの空間で考え，
+$\liminf (W_k-W_0)/k<\epsilon$ が $\lambda$ に関して
+正の測度で成り立つとする．このとき任意の $\delta>0$ に対し
+\[
+          \lambda\{W_N-W_0\le\epsilon N\}\ge 2^{-\delta N}
+\]
+となる $N$ がいくらでも大きくとれる．そうでなければ級数の収束により
+そのような増分の上界を無限回満たす点の測度は零となる．
+従って $\epsilon,\delta\downarrow0$ としながら空間と測度を替えても，
+各空間で先に $N$ を十分大きくとれば，上の集合に制限した後で
+\eqref{eq:record-input}の定数の対数を $o(N)$ にできる．

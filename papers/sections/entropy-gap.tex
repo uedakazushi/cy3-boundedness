@@ -1,0 +1,142 @@
+% !TeX root = ../limit-duality.tex
+\section{平面の階数と密度が減る速さ}\label{sec:entropy-gap}
+
+第\ref{sec:planar-rank}節の密度の下界は仮定しない．
+本質次元三で $|B|=1$ とする．
+この節では，三次類の周期や角方向を使わず，
+第\ref{sec:horizontal-tests}節の収束，$S_B$ の閉性，
+\cite[第11節]{XLi} の熱エントロピーとその拡大極限での議論を使う．
+$E_{\mathcal L}$ は第\ref{sec:planar-rank}節と同じ可算族による．
+
+\begin{theorem}\label{thm:entropy-gap}
+$0<p<2$ とする．$E_{\mathcal L}$ に集中する有限正測度 $\lambda$ が
+ある $C$ に対し
+\begin{equation}\label{eq:gap-measure}
+           \lambda(B_s(y))\le C m(B_s(y))/s^p
+                       \qquad(0<s\le1,\ y\in Y)
+\end{equation}
+を満たすとする．このとき $p$ だけに依存する $\epsilon(p)>0$ があり，
+$\lambda$ に関してほとんど全ての点 $x$ で，
+十分小さい全ての $s>0$ に対し
+\begin{equation}\label{eq:gap-power}
+              m(B_s(x))\le s^{3+\epsilon(p)},\qquad
+               \sup_{B_s(x)} w_*\le s^{\epsilon(p)}
+\end{equation}
+となる．ここで $w_*$ は補正熱エントロピーで定める上半連続の代表である．
+\end{theorem}
+
+\begin{proof}
+\proofstep{小さい増分の仮定}
+まず $\lambda$ に関してほとんど至る所
+\begin{equation}\label{eq:gap-entropy}
+      \liminf_{k\to\infty}
+          \frac{\mathcal W(2^{-2k},x)-\mathcal W(1,x)}{k}\ge c(p)>0
+\end{equation}
+を示す．そうでなければ，空間と測度を替えて正の測度の部分で
+下極限が $1/i$ 未満となる列をとれる．$\lambda$ の質量を一に直し，
+各 $i$ について前節の最後の議論で
+$W_{i,k}(x)=\mathcal W_i(2^{-2k},x)$，
+$\epsilon=\delta=1/i$ とする．$N_i$ を十分大きくとって測度を制限すれば
+補題\ref{lem:record-scales}を適用できる．$p<p'<2$ を固定する．
+以後 $Y_i,m_i$ はこのように選んだ三次元の極限であり，
+各 $Y_i$ を近似する六次元の多様体の添字は別にとる．
+
+\proofstep{中心と測度を同時に拡大する}
+補題の $\rho_i,x_i,\tau_i$ を使い，距離を $\rho_i$，
+$m_i$ を $M_i=m_i(B_{\rho_i}(x_i))$ で割る．
+部分列で測度付き極限 $(Y_\infty,\mu,x_\infty)$ と
+$\tau_i$ の極限 $\tau$ をとる．$\tau$ は閉単位球に台をもつ確率測度である．
+基点と $\supp\tau$ の各点は，\eqref{eq:record-small}により
+\cite[命題11.8]{XLi} の錐の頂点である．実際，台の各点に
+$\tau_i$ の全測度部分の点列が近づき，正時刻の任意の定数倍の区間で
+補正熱エントロピーの増分が消える．ここで単調性により
+二進半径の固定個の増分で足りる．
+
+空間も動いているので，同命題の証明の適用を明記する．
+元の本質次元は常に三，曲率次元条件は $\RCD(0,6)$ である．
+中心を替える際の単位球の質量は共通の上下界をもつ．
+同氏の (11.5) の散逸積分は距離と時刻を同時に拡大し測度を
+定数倍しても変わらない．熱核の負の対数を $f_i$ とすると
+任意の正時刻のコンパクト区間で，局所時空平均二乗で
+\[
+       \Delta f_i-\frac{3}{2t}\longrightarrow0,\qquad
+       \operatorname{Hess}f_i-\frac{g_i}{2t}\longrightarrow0 .
+\]
+$g_i$ は拡大した計量である．前者は三次元での跡と
+Laplacian との差の項を使う．
+ここから先は \cite[命題11.8の証明]{XLi} の熱核の収束と
+Hessian の積の公式による極限移行である．必要な熱核の上界，
+局所下界，勾配と Laplacian の局所上界は拡大後の曲率次元条件と
+単位球の規格化のみを使う．従って固定空間の拡大と同じく，
+極限の熱核の負の対数 $f$ は
+$\Delta f=3/(2t)$，$\operatorname{Hess} f=g_\infty/(2t)$ を満たす．
+同氏の時間方向の積分と短時間の極限から，
+中心からの距離の二乗の半分は同氏の (11.16) を満たす．
+これにより $\RCD(0,3)$ の錐で頂点の球の質量が半径の三乗に比例する．
+この段階で本質次元が三に保たれることは仮定しない．
+
+$z\in\supp\tau$，$0<s<1/4$ とすると
+\eqref{eq:record-output}の極限により
+\[
+              \tau(B_s(z))\le C s^{-p'}\mu(B_{2s}(z))
+                                \le C' s^{3-p'} .
+\]
+開球と閉球に対する弱収束の不等式を使った．
+$3-p'>1$ なので補題\ref{lem:pole-span}により二本の直交する直線を得る．
+二回の分裂を行うと $\R^2$ と残りの因子の積となり，
+因子が一点であれば球の質量の指数が二だから矛盾する．
+一点でない因子の本質次元は少なくとも一なので
+積の本質次元は三である．実際，二つの座標の勾配と因子の一点からの
+距離の勾配はほとんど至る所正規直交する．
+従って同氏の命題11.8により $\mu$ は $\HH^3$ の定数倍となる．
+系\ref{cor:two-lines}の証明の通り極限は全空間または閉半空間である．
+そこで残りの因子の有界球の一次元測度の有限性を使う際，
+今は頂点での三乗則と $\RCD(0,3)$ の体積比較から，
+有界な部分の中心で小球の質量の一様な三乗下界が得られる．
+積測度を用いれば因子でも一次の下界があり，この下界だけで十分である．
+
+\proofstep{密度の下界を使わず精密値へ戻す}
+定理\ref{thm:planar-rank}の内点と面の法線の議論を，
+測度の単位 $\rho_i^3$ の代わりに $M_i$ を使って行う．
+そこでは拡大した球の質量が有界であり，極限が Lebesgue 測度の
+定数倍であることを使った．各 $i$ で元の滑らかな多様体への近似を
+十分先まで進めることができる．従って二つの試験を選び
+$b_i=B_i(\nabla f_{i,1},\nabla f_{i,2})$ とすると
+\begin{equation}\label{eq:gap-pairing}
+ \int_{B_{30\rho_i}(x_i)}
+            (|b_i-1|^2+\rho_i^2|db_i|^2)\,dm_i=o(M_i)
+\end{equation}
+とできる．内点と面での主張は三次元の極限で行い，
+熱流で近似した二方向の評価は \eqref{eq:cost-pair}による．
+
+$s=2^{-k}\rho_i$，$k\ge0$ とする．Fubini と倍加性により
+\begin{align*}
+ \int \frac{s^2}{m_i(B_s(y))}
+          \int_{B_{10s}(y)}|db_i|^2\,dm_i\,d\tau_i(y)
+ &\le C s^2\sup_z\frac{\tau_i(B_{10s}(z))}{m_i(B_s(z))}
+             \int_{B_{12\rho_i}(x_i)}|db_i|^2\,dm_i\\
+ &\le o(1)\,2^{-k(2-p')} .
+\end{align*}
+最後の不等式は \eqref{eq:record-output}と \eqref{eq:gap-pairing}による．
+$10s>\rho_i$ では $\tau_i$ の全質量と倍加性を使う．
+$\tau_i$ に関してほとんど全ての点で $b_i$ は精密値をもつ．
+実際，各 $i$ で各二進半径での誤差の平方根の和が有限で，
+Poincaré 不等式により平均が収束し平均二乗振動が零に近づく．
+他の全ての固定した組についても，右辺の $o(1)$ が有限な定数となるだけである．
+$\rho_i$ の球での平均からの誤差も $L^1(\tau_i)$ で $o(1)$ だから
+精密値が一に近づく．$\tau_i$ は $E_{\mathcal L}$ に集中しているため矛盾する．
+
+\proofstep{二つの上界}
+\eqref{eq:gap-entropy}と時刻についての単調性により，
+全ての十分小さい $s$ に対して
+$\mathcal W(s^2,x)\ge c'(p)\log(1/s)$ である．
+\cite[第11.5節]{XLi} により
+\[
+                     m(B_s(x))\le C_Y s^3 e^{-\mathcal W(s^2,x)} .
+\]
+また $y\in B_s(x)$ ならば
+$|\mathcal W(s^2,y)-\mathcal W(s^2,x)|\le C_Y$ である．
+実際，同節の $G,N$ の評価と $tI$ の上界による．従って
+$w_*(y)\le \exp(-\mathcal W(s^2,y))\le C'_Y s^{c'(p)}$ が得られる．
+指数を少し小さくして \eqref{eq:gap-power}を得る．
+\end{proof}

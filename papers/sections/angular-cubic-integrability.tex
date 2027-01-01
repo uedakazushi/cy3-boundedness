@@ -1,0 +1,66 @@
+% !TeX root = ../limit-duality.tex
+\section{角座標の重みと三乗未満の積分}\label{sec:angular-cubic-integrability}
+
+第\ref{sec:complex-character}節の $r=1,2$ を考える．
+密度の下界は仮定しない．以下の重みを使う．
+\[
+       Y_r=Qw^{-\beta_r},\qquad
+       (\beta_1,\beta_2)=(1/3,0),\qquad
+       (\gamma_1,\gamma_2)=(1/3,1).
+\]
+
+\begin{proposition}\label{prop:angular-cubic-integrability}
+全ての $1\le q<3$ について $Y_r\in L^q(m)$ であり，
+$|\alpha|\le w^{\gamma_r}Y_r$ である．
+\end{proposition}
+\begin{proof}
+最後の式は \eqref{eq:complex-character-length}による．
+$y=Y_r$ とし，
+\[
+          P=\Pi_{\mathcal V\ominus A}-\beta_r\Pi_{\mathcal V}
+\]
+とおく．これは $\mathcal E$ 上の対称作用素で，直交射影であることは要らない．
+\cite[補題20.2]{XLi} の二変数の式に
+$\Phi(W_3,W_{3+r})=\chi(\exp(W_{3+r}-\beta_r W_3))$
+を用いる．補題\ref{lem:reflection}と同様の切断について
+\[
+            \int\chi(y)\Delta f\,dm
+                    =-\int y\chi'(y) P:\mathcal S(f)\,dm
+\]
+となる．なお $\chi$ が $C^1$ のときは滑らかな近似を使える．
+両方の階数について $\tr P=\tr(P^2)=1$ である．
+実際，$r=1$ の垂直成分の固有値は $-1/3,2/3,2/3$，
+$r=2$ では $0,0,1$ である．従って
+\[
+               |I-3P|_{\mathrm{HS}}^2=6-6\tr P+9\tr(P^2)=9 .
+\]
+
+$1<a<3/2$，$\chi(s)=s^a/(1+s^a/N)$，
+$F_N=\chi(y)$，$G_N=y\chi'(y)$，$D_N=3F_N+G_N$ とおく．
+$0\le G_N\le a F_N$ と \eqref{eq:angular-hessian}により
+\begin{align*}
+    \left|\int D_N\Delta f\,dm\right|
+       &=\left|\int G_N (I-3P):\mathcal S(f)\,dm\right|\\
+       &\le\frac{3a}{3+a}\|D_N\|_2\|\Delta f\|_2 .
+\end{align*}
+係数は一未満である．補題\ref{lem:reflection}の証明での
+Poisson 方程式と平均の評価により $y^a\in L^2$ である．
+\end{proof}
+
+この二つの重みの選択について，一つの計算を記す．
+一般の $\beta$ で
+$P_\beta=\Pi_{\mathcal V\ominus A}-\beta\Pi_{\mathcal V}$ とし，
+上の係数三を任意の $b>0$ に替える．係数が一未満となる条件は
+\[
+       \frac1a>\frac{|I-bP_\beta|_{\mathrm{HS}}-1}{b}
+\]
+である．$\beta$ を動かすと垂直成分の跡だけが変わる．
+その跡を $u$ と書くと $\tr(P_\beta^2)=2/3+u^2/3$ である．
+従って
+\begin{align*}
+   |I-bP_\beta|_{\mathrm{HS}}^2-(1+2b/3)^2
+      &=\tfrac13(bu-3)^2+\tfrac29(b-3)^2 .
+\end{align*}
+この計算での右辺の最小値は $b=3,u=1$ で得られる．
+ここでの最適性は全 Hessian の二乗積分の上界と
+この形の定数による評価についてだけである．

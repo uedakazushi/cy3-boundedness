@@ -1,0 +1,132 @@
+% !TeX root = ../limit-duality.tex
+\section{最初の方向が決まらない場合に必要な集合}\label{sec:fast-density-set}
+
+定理\ref{thm:horizontal-zero}と命題\ref{prop:complex-angular-plane}の
+設定と外部入力を保つ．$\epsilon=\epsilon(7/4)>0$ は
+定理\ref{thm:entropy-gap}からとり，必要なら $1/2$ より小さくしておく．
+\[
+    F_\epsilon=\{x\in E_{\mathcal L}:
+           m(B_s(x))\le s^{3+\epsilon},\
+           \sup_{B_s(x)} w_*\le s^\epsilon
+                 \text{ が十分小さい全ての } s>0\text{ で成り立つ}\}.
+\]
+
+\begin{theorem}\label{thm:fast-density-set}
+$r=2$，または $r=1$ で
+$A\ne\R\nu$ の部分が正の測度をもつとする．
+このとき $F_\epsilon$ に集中する非零の有限正測度 $\lambda$ で，
+全ての小さい球について
+\begin{equation}\label{eq:alpha-content}
+              \lambda(B_s(y))\le\frac{C}{s}\int_{B_{2s}(y)}|\alpha|\,dm
+\end{equation}
+を満たすものがある．特に
+\begin{equation}\label{eq:critical-dimension}
+       \dim_{\mathrm H}F_\epsilon\ \ge\
+        \begin{cases}
+             3/2+3\epsilon/2 & (r=1),\\
+             3/2+5\epsilon/2 & (r=2).
+        \end{cases}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\proofstep{発散から得る測度}
+まず $E_{\mathcal L}$ に集中する \eqref{eq:alpha-content}の測度が
+零に限られるとする．定理\ref{thm:frame-cutoff}の証明と同様に，
+各 $b_{12}$ の精密値が全て相対的に連続となるコンパクト集合 $K$ を作る．
+このとき除く開球 $B_{s_l}(x_l)$ は重み $|\alpha|$ に対して費用が
+小さくなるようにする．詳しくは $p=7/4$ として，各 $b_{12}$ ごとに
+\[
+         \frac{s^p}{m(B_s(x))}\int_{B_{3s}(x)}|db_{12}|^2\,dm>A
+\]
+を満たす球から互いに素な三倍球を選び，その五倍を除く．
+除く球について $\sum_l m(B_{2s_l}(x_l))/s_l^p$ は
+$C\|db_{12}\|_2^2/A$ 以下であり，残りでの二乗振動の上界は
+$CA s^{2-p}$ である．各組の $A$ を十分大きくとる．
+除く各球で一，二倍球の外で零，勾配が $1/s_l$ 以下となる
+$[0,1]$ 値の関数の有限個の最大値を $c_j$ とすれば
+\[
+      \int (c_j^p+|dc_j|^p)\,dm
+           \le C\sum_l m(B_{2s_l}(x_l))/s_l^p
+\]
+である．$|\alpha|\in L^{7/3}$ なので
+$\int|\alpha|(c_j+|dc_j|)\,dm$ は一様に小さくできる．
+
+$E_{\mathcal L}\cap K$ はコンパクトだから，
+定理\ref{thm:frame-cutoff}の Hahn--Banach の議論で費用を
+$s^{-1}\int_{B_{2s}}|\alpha|\,dm$ に替える．
+仮定により，このコンパクト部分の開近傍で一となる
+$[0,1]$ 値の Lipschitz 関数 $c$ で
+$\int|\alpha|(c+|dc|)\,dm$ が任意に小さいものがある．
+$\zeta_j=(1-c-c_j)_+$ とし，残りのコンパクト部分で
+有限個の二つの試験による分割 $\sigma_a$ を作る．
+$\zeta_j\downarrow\zeta$ で，$\zeta>0$ の所では
+$\sum_a\sigma_a=1$ である．
+
+命題\ref{prop:planar-div}に $\zeta_j\sigma_a$ を使い和をとる．
+分割は $j$ によらないから，分割を微分した項の和は
+$j\to\infty$ で零に収束する．$\zeta_j$ を微分した項は
+$|Z|\le(\pi/2)|\alpha|$ で抑えられる．従って
+$\int \zeta g\,dm$ と $\int|\alpha|(1-\zeta)\,dm$ を
+同時にいくらでも小さくできる．
+$g\,m$ は有限で $|\alpha|m$ に絶対連続だから $\int g\,dm=0$ である．
+定理\ref{thm:planar-rank}の末尾と同様にこれは仮定した配置に反する．
+よって \eqref{eq:alpha-content}の非零測度が存在する．
+
+\proofstep{小球の比較}
+$p=7/4$ を保つ．半径の異なる球を拡大した後で
+重なりの一様上界を使わずにすむ比較を述べる．
+有限測度 $\nu=|\alpha|^{5/2}m$ に対し，
+$\lambda$ に関してほとんど全ての $y$ で
+\[
+             \nu(B_s(y))\le C_y\,\lambda(B_{5s}(y))
+                                    \quad (0<s<1/100)
+\]
+である．実際，この定数を $A$ より大きくしなければならない点は，
+条件を破る球から互いに素な族を選び五倍球で覆うと，
+$\lambda$ 質量が $\nu(Y)/A$ 以下となる．
+従って \eqref{eq:alpha-content}に直接 Hölder 不等式を使って
+$D(s)=\lambda(B_s(y))/m(B_s(y))$ と書けば
+\[
+                     D(s)\le C_y s^{-1}D(10s)^{2/5}
+\]
+である．この式を固定した小さい半径まで反復すると，
+$D(s)\le C'_y s^{-5/3}$ を得る．実際，
+$s^{5/3}D(s)\le C''_y((10s)^{5/3}D(10s))^{2/5}$ である．
+
+従って定数と半径の閾値が共通な可測集合に可算個に分け，
+各制限に \eqref{eq:gap-measure}を $p=7/4$ で使える．
+球の中心を集合の外にとったときは，交わる集合内の点で半径を二倍し，
+倍加性を使う．定理\ref{thm:entropy-gap}により
+$\lambda$ は $F_\epsilon$ に集中する．
+
+\proofstep{次元の下界}
+$2<q<3$ とし，前段の $\nu$ の代わりに
+$\nu_q=Y_r^q m$ を用いる．命題\ref{prop:angular-cubic-integrability}
+と \eqref{eq:gap-power}から，$\lambda$ に関してほとんど全ての $y$ で
+\[
+       D(s)\le C_{y,q}s^{-1+\gamma_r\epsilon}D(10s)^{1/q}.
+\]
+よって同じ反復と球質量の上界から
+\[
+            \lambda(B_s(y))\le C'_{y,q}
+                s^{3+\epsilon-(1-\gamma_r\epsilon)q/(q-1)}
+\]
+となる．定数と半径をそろえた正の測度の部分で Hausdorff 次元の下界を得る．
+$q\uparrow3$ として \eqref{eq:critical-dimension}を得る．
+\end{proof}
+
+\begin{corollary}\label{cor:slow-volume}
+同じ外部入力の下で，ある Hausdorff 次元 $3/2$ 以下の集合の外で
+\[
+         \liminf_{s\downarrow0}
+             \frac{\log m(B_s(x))}{\log s}=3
+\]
+であるとする．このとき $r=1$，$A=\R\nu$ がほとんど至る所で成り立ち，
+\eqref{eq:angle-lower-degree}を得る．
+\end{corollary}
+\begin{proof}
+$F_\epsilon$ 上では下極限が $3+\epsilon$ 以上であり，
+\eqref{eq:critical-dimension}に反する．従って $r=1$，$A=\R\nu$ となり，
+命題\ref{prop:integral-angle}を適用できる．
+\end{proof}

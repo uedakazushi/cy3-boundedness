@@ -1426,4 +1426,26 @@ def complex_character49():
     assert R(2,5)+R(3,5)==1 and 3-R(5,3)>1
 complex_character49()
 
+# Limit duality, Sections 52–55: expansion of the comparison constant,
+# the two spectral weights, the maximal-ratio iteration and dimensions.
+def record_scales50():
+    b,u,t,e = symbols("b50 u50 t50 e50")
+    for r,beta in ((1,R(1,3)),(2,0)):
+        spectrum = [-beta]*r+[1-beta]*(3-r)
+        assert sum(spectrum)==sum(x*x for x in spectrum)==1
+        generic = [-t]*r+[1-t]*(3-r)
+        assert expand(sum(x*x for x in generic)-sum(generic)**2/3)==R(2,3)
+    assert expand(6-2*b*u+b**2*(R(2,3)+u**2/3)-(1+2*b/3)**2
+                  -(b*u-3)**2/3-2*(b-3)**2/9)==0
+    assert 3*R(3,2)/(3+R(3,2))==1
+    assert 1/(1-R(2,5))==R(5,3)<R(7,4)<R(15,8)<2
+    for g,c in ((R(1,3),R(3,2)),(1,R(5,2))):
+        assert expand(3+e-(1-g*e)*R(3,2)-R(3,2)-c*e)==0
+    for seq in ([2,-3,0,8,1,1,-7],[0,1,-6,3,7,6,5,-3]):
+        vals=[R(x)-j*R(15,8) for j,x in enumerate(seq)]
+        env=[max(vals[j:]) for j in range(len(vals))]
+        for j in range(len(vals)-1):
+            assert 0<=env[j]-env[j+1]<=max(0,vals[j]-vals[j+1])*int(bool(vals[j]==env[j]))
+record_scales50()
+
 print("Auxiliary equalities and finite checks passed.")

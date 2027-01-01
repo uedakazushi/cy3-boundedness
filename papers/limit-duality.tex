@@ -29,7 +29,7 @@
 \widowpenalty=6000
 \title{非崩壊 RCD 空間の双対性と\\Calabi--Yau 三次元多様体の崩壊極限}
 \author{}
-\date{2027年1月1日\quad v2.2}
+\date{2027年1月1日\quad v2.3}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -60,6 +60,9 @@ Whitney 形式を使って閉カレントを試験する．応用として，
 および非崩壊空間上で方向微分を Bochner 不等式の差で抑えられる
 関数についての指数可積分性を用いる．
 さらにこの場合の最初の角方向と原始偏極の交叉数との関係を与える．
+最初の角方向が水平三平面の像の中で決まらない場合には，
+小球の質量が半径の三乗よりも一様に速く減少する集合が
+Hausdorff 次元 $3/2$ を超えることを示す．
 \end{abstract}
 
 \section{序論}\label{sec:intro}
@@ -270,6 +273,17 @@ $d_i/D_i^6\to\infty$ となることを示す．
 最初のトーラスが水平三平面に複素構造を作用させて得られる
 一方向に限られることを示す．
 
+第\ref{sec:record-scales}節以降ではこの下界を緩める．
+小球での二つの測度の比を将来の全ての小さい尺度でも制御しつつ，
+補正熱エントロピーの変化が消える尺度を選ぶ．
+本質次元三の極限を拡大して一度本質次元が下がる可能性も許して議論する．
+定理\ref{thm:entropy-gap}は平面の試験が退化する集合に集中する測度に
+対して，極限の球の質量と密度が正の冪の分だけ小さくなることを示す．
+命題\ref{prop:angular-cubic-integrability}の可積分性と合わせると，
+最初の角方向が決まらない場合にはそのような減少が
+Hausdorff 次元 $3/2$ を超える集合で必要となる．
+定理\ref{thm:fast-density-set}と系\ref{cor:slow-volume}を参照されたい．
+
 \input{sections/cocycle-passage}
 \input{sections/thick-loops}
 \input{sections/maximal-density}
@@ -320,6 +334,10 @@ $d_i/D_i^6\to\infty$ となることを示す．
 \input{sections/complex-character}
 \input{sections/planar-test}
 \input{sections/planar-rank}
+\input{sections/record-scales}
+\input{sections/entropy-gap}
+\input{sections/angular-cubic-integrability}
+\input{sections/fast-density-set}
 
 \begin{thebibliography}{99}
 \bibitem{AH} L. Ambrosio and S. Honda,
