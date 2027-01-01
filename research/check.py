@@ -1538,4 +1538,45 @@ def critical_curvature54():
     assert 3-4+2==1
 critical_curvature54()
 
+# Limit duality, Sections 75–78. Start from four general su(3) matrices
+# and impose only linear equations. The residual in the square identity
+# is precisely the sum of traces of the squares of the adjoint maps.
+def nilpotent_vertical55():
+    from sympy import solve
+    h = [0,1]
+    v = [3,4,2,5]
+    X = symbols("v55_0:32")
+    S = {}
+    for i,j in enumerate(v):
+        a,b,c,d,e,f,g,t = X[8*i:8*i+8]
+        A = Matrix([[0,-a,-b],[a,0,-c],[b,c,0]])
+        B = Matrix([[d,f,g],[f,e,t],[g,t,-d-e]])
+        S[j] = Matrix.vstack(A.row_join(-B),B.row_join(A))
+    def br(i,j):
+        return S[i][:,j]-S[j][:,i]
+    pairs = list(combinations(v,2))
+    eq = [br(i,j)[k] for i,j in pairs for k in h]
+    eq += [sum(br(i,j)[j] for j in v) for i in v]
+    eq += [S[i][1,0] for i in v[:2]]
+    sol = solve(eq,X,dict=True)[0]
+    S = {j:T.subs(sol) for j,T in S.items()}
+    assert br(3,4)==Matrix.zeros(6,1)
+    T = [Matrix([[S[i][j,z] for i in v] for j in v]) for z in h]
+    assert all(t==t.T for t in T)
+    h2 = sum(t.trace()**2 for t in T)
+    B2 = sum(2*S[i][1,0]**2 for i in v)
+    c2 = sum(br(i,j).dot(br(i,j)) for i,j in pairs)
+    adj = [Matrix([[br(i,j)[k] for j in v] for k in v]) for i in v]
+    tr = sum((a*a).trace() for a in adj)
+    assert expand(c2-2*B2-4*h2-tr)==0
+    def vertical(i,j):
+        return ((S[i]*S[j]-S[j]*S[i])[i,j]
+                -sum(br(i,j)[k]*S[k][i,j] for k in v))
+    curv = 2*sum(vertical(i,j) for i,j in pairs)
+    assert expand(curv+(c2+tr)/2+h2-sum((t*t).trace() for t in T))==0
+    for r in (2,3):
+        assert r-1+2*(3-r)<=3
+    assert R(3,4)*R(2,3)+R(1,4)==R(3,4)
+nilpotent_vertical55()
+
 print("Auxiliary equalities and finite checks passed.")

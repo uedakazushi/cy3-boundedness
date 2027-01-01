@@ -1,0 +1,91 @@
+% !TeX root = ../limit-duality.tex
+\section{密度の連続性と正の部分}\label{sec:surface-density}
+
+\begin{theorem}\label{thm:surface-density}
+命題\ref{prop:surface-nilpotence}の設定で $\log w\in W^{1,2}(Y)$，
+$d\log w=h^\flat$，$|h|\in L^{2p}$ である．
+\[
+          O=\left\{x:\liminf_{r\downarrow0}m(B_r(x))/r^2>0\right\}
+\]
+は全測度の開集合で，$\log w$ は $O$ 上で局所的に
+指数 $1-1/p$ の Hölder 連続な代表をもつ．
+これを用いて $Y\setminus O$ で $w=0$ とおくと
+$w$ は $Y$ で連続になる．
+$O$ の各コンパクト部分の近傍では小球の質量は半径の二乗と
+一様に比較できる．
+\end{theorem}
+\begin{proof}
+$W=\log w$ とする．命題\ref{prop:surface-nilpotence}の辺上の微分と
+\cite[補題20.9]{XLi} から $W\in W^{1,2}$，$dW=h^\flat$ である．
+$m$ は確率測度で $2p\ge3$ なので，この適用には十分である．
+以下 $W_r(x)$ を $B_r(x)$ での $W$ の平均とする．
+\cite[(11.6)と第11.5節]{XLi} から
+\begin{equation}\label{eq:surface-log-comparison}
+        2 W_r(x)-C\ \le\ \log\frac{m(B_r(x))}{r^2}\
+                                      \le W_r(x)+C
+                              \qquad(0<r\le1)
+\end{equation}
+を得る．実際，同氏の $N(r^2,x)$ と中央の量との差，
+および $G(r^2,x)=P_{r^2}W(x)$ と $W_r(x)$ との差は有界で，
+$N-C\le G\le N/2+C$ である．
+中央の量と $W_r$ の差の絶対値に一様上界を仮定していない．
+
+\proofstep{球平均の変化}
+$B=B_r(x)$ の平均振動は線分不等式または Poincaré 不等式により
+\begin{equation}\label{eq:surface-morrey}
+       \mathop{\mathrm{Av}}_B |W-W_r(x)|
+           \le C r\left(\frac{\int_{3B}|h|^{2p}\,dm}{m(B)}\right)^{1/(2p)}
+\end{equation}
+以下である．特に $m(B)\ge c r^2$ のときこれは
+$C_c r^{1-1/p}$ 以下である．同じ上界で $r/2$ 以上 $r$ 以下の
+任意の二つの半径での平均の差を抑えられる．
+従って $O$ の各点で平均は有限値 $W_0$ に収束する．
+
+\proofstep{小球の比較を近傍に広げる}
+$x\in O$ を固定し，$W_0(x)>-M$ とする．
+半径 $r_0$ を十分小さくとると，
+$W_{r_0}(x)>-M$ で，$d(x,y)<r_0/2$ では
+$W_{r_0/2}(y)>-M-1$ となる．実際 \eqref{eq:surface-morrey}と
+倍加性を用いればよい．
+平均が $-M-2$ 以上である限り，
+\eqref{eq:surface-log-comparison}により球の質量は $c_M r^2$ 以上である．
+従って半径を半減しながら平均の差を足すと，
+総和は $C_M r_0^{1-1/p}$ 以下である．
+$r_0$ を初めからこの上界が $1/2$ より小さいようにとると，
+全ての二進半径で下界が失われない．
+中間の半径にも倍加性で下界がある．
+よって $O$ は開で主張の局所一様な比較が成り立つ．上界は
+\cite[定理11.1]{XLi} による．
+二点からその距離の二倍の半径までの平均の差を加え，
+共通の大きい球で比べると $W_0$ の局所 Hölder 連続性を得る．
+
+\proofstep{閉じた上位集合}
+$W_0(y)\ge-M$ である全ての $y\in O$ を考える．
+今度は十分小さい球から出発し，半径を倍にしながら平均の差を足す．
+一つ大きい球に移るときには，小さい球の質量の下界で
+大きい球にもその定数倍の下界がある．
+従ってこの場合も $W_r(y)\ge-M-1$ が，
+$M$ だけに依存する十分小さい半径の全範囲で成り立つ．
+具体的には任意のそのような $r$ に対して，$r/2^j$ で平均が
+$-M-1/4$ 以上となる $j$ から始め，誤差の総和を $1/2$ 以下にする．
+よって $m(B_r(y))\ge c'_M r^2$ である．
+この集合の極限点でも半径を二倍すれば同じ比較が成り立つので，
+極限点は $O$ に入る．$O$ 上での連続性と合わせて
+$\{W_0\ge-M\}$ は $Y$ のコンパクト部分集合である．
+従って主張の零延長が連続となる．
+\end{proof}
+
+以後，$w$ にはこの連続な代表を使う．補正熱エントロピーから与えた
+上半連続の代表 $w_*$ と零測度の集合上でも一致するとは仮定しない．
+$O$ のコンパクト部分上では \cite[(11.6)，第11.5節]{XLi} から
+$\mathcal W(0+,x)<\infty$ である．
+また $W$ の有界な値の範囲を選ぶことで
+$Y\setminus O$ を部分積分から除ける．例えば
+\[
+        \chi_N=\chi(W/N),\qquad
+        \chi(t)=0\ (t\le-2),\qquad \chi(t)=1\ (t\ge-1)
+\]
+とし，$\chi$ を滑らかな $[0,1]$ 値とする．
+このとき $\chi_N$ の台は $O$ のコンパクト部分集合で，
+$\chi_N\to1$ がほとんど至る所で，$|d\chi_N|\le C |h|/N$
+が成り立つ．

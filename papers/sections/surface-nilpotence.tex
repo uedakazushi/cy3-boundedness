@@ -1,0 +1,134 @@
+% !TeX root = ../limit-duality.tex
+\section{本質次元二における垂直の括弧と接続}\label{sec:surface-nilpotence}
+
+以下，Picard 数一の設定で直径一の測度付き極限 $Y$ の本質次元を二とする．
+この節からの密度の議論には変形点の選択と第三 Betti 数の上界を使わない．
+曲率の仮定は
+\begin{equation}\label{eq:surface-curvature}
+     \sup_i\int_{X_i}|\operatorname{Rm}(X_i)|^p\,dm_i<\infty,\qquad
+                          3/2\le p\le2
+\end{equation}
+である．指数は以下 $p=3/2$ か $p=2$ だけを使う．
+密度を $w=dm/d\HH^2$ とする．
+第\ref{sec:angular-data}節と同じく水平，垂直の空間を
+$\mathcal H,\mathcal V$ と書き，次元はそれぞれ二，四である．
+$\mathcal E=\mathcal H\oplus\mathcal V$ に $J,\Omega$ を使う．
+
+\begin{proposition}\label{prop:surface-nilpotence}
+\cite[第9--11，14.2，18節]{XLi} の平坦な極限と熱核の変分を用いる．
+ほとんど至る所で $\kappa|_{\mathcal H}=0$ であり，
+\eqref{eq:angular-connection}，\eqref{eq:angular-hessian}，
+\eqref{eq:vertical-curvature}，\eqref{eq:mixed-curvature}が成り立つ．
+このとき $h$ は $\log w$ の水平勾配である．
+$[v,z]=S_vz-S_zv$ は $\mathcal V$ 上の冪零 Lie 括弧である．
+さらに
+\begin{equation}\label{eq:surface-control}
+       |S|^2\le C|\mathcal R|,\qquad
+        |h|\le C|S|,\qquad
+        |\widetilde\nabla S|+|\nabla h|\le C|\mathcal R|
+\end{equation}
+が成り立つ．特に $S,h\in L^{2p}$，$\mathcal R\in L^p$ である．
+\end{proposition}
+
+\begin{proof}
+\proofstep{二つの熱勾配での枠}
+ほとんど全ての二次元正則点で，独立な二つの熱勾配を直交化して
+拡大する．その点での内積行列と平行形式の成分を平均で近似でき，
+Hessian の二乗平均に拡大半径の二乗を掛けたものは零に近づく．
+具体的にはこれらのスカラーとエネルギー測度の Lebesgue 点で行い，
+近似列では各固定半径の後に対角列をとればよい．
+従って \cite[命題20.5]{Short} の二つの分裂座標での Kähler 形式の値が
+零となることから $\kappa|_{\mathcal H}=0$ を得る．
+二つの水平勾配のほかに，その $J$ 倍と
+$\operatorname{Re}\Omega,\operatorname{Im}\Omega$ による二つの縮約を使うと
+六方向の枠を得る．$\mathcal N=J\mathcal H$ とすれば
+$\mathcal V=\mathcal N\oplus\mathcal W$，$\mathcal W$ は複素直線である．
+
+\cite[第14.2，18.1節]{XLi} の接続，垂直な微分と発散の式は
+\eqref{eq:angular-connection}と \eqref{eq:angular-hessian}を与える．
+$h$ と密度の関係には同氏の補題11.7と (11.15) を用いる．
+具体的には，熱試験からなる枠の閾値で，
+$\log w$ の有界な滑らかな切断の微分が連鎖律で $h$ から得られる．
+また同氏の第20.2節と補題20.4の最初の部分と同様に，
+ほとんど全ての二点を結ぶ最短線の全時刻で
+水平勾配の枠がとれ，その線上で $w$ は正の連続な代表をもち，
+$\log w$ の微分は速度と $h$ の内積である．
+ここでは二勾配で行うことについて，次の二点に注意する．
+同氏の (20.10) は解析的な上界であり，第\ref{sec:uniform-motion}節の
+平均の差の和によりスカラーの値をその線の全時刻で扱える．
+一方，水平勾配の階数の議論には
+同氏の系11.5，補題12.1，系13.5の証明での実次元を二とすればよい．
+これには角座標の周期の消滅を使わない．
+
+\eqref{eq:surface-curvature}の下で第\ref{sec:weak-connection}節の
+証明をこの枠に使える．$p=2$ では補題\ref{lem:motion-fourth}の証明の
+$\int|\nabla T|^2\,dm_i$ の上界も使って
+$\nabla F_{i,b}\in L^4$，$\nabla^2 F_{i,b}\in L^2$ の一様上界を得る．
+従って曲率の二式が成り立ち，$\mathcal R\in L^p$ となる．
+曲率の代数的対称性と Ricci 縮約が零の条件は線型なので保たれる．
+
+\proofstep{四つの長さによる冪零性}
+\cite[定理9.1--9.2，系9.4]{XLi} の長さのうち
+$\ell_{i,3},\ldots,\ell_{i,6}$ は零に近づく．
+部分列で隣接する比が有界なものをまとめ，異なる大きさを
+$b_{i,1},\ldots,b_{i,k}$ とし，重複度を $l_1,\ldots,l_k$ とする．
+大きい順に並べ，$b_{i,j+1}/b_{i,j}\to0$ とする．
+$G_j$ を $b_{i,j}$ の単位での \cite[命題10.3，補題18.2]{XLi} の
+平行移動部分群，$K_j$ をそのベクトル部分とする．
+$K_0=\mathcal V$ とすれば，ほとんど至る所で
+\begin{equation}\label{eq:surface-flag}
+       \langle G_j\rangle_\R=K_{j-1},\qquad
+       \dim K_{j-1}-\dim K_j=l_j,\qquad K_k=0 .
+\end{equation}
+
+この同定は命題\ref{prop:second-angular-data}と同じ再標本である．
+各 $b_{i,j}$ の熱核の微分の係数を全部初めから用意する．
+二つの大きい長さが一と比較できるから，球の質量は典型的な中心で
+$r^2\prod_j\min(1,r/b_{i,j})^{l_j}$ と比較できる．
+従って第 $j$ 段階の実成分の次元と全次元は
+$2+\sum_{a<j} l_a$ および $2+\sum_{a\le j}l_a$ となる．
+最初の実成分には二つの熱勾配が入る．
+次の段階に移るごとに，直前の平坦商の入射半径より小さい球で
+全座標を調和近似し，内球で体積に従って再び中心をとる．
+枠と次の段階の熱核の各係数はこの球の上での平均二乗振動と
+中心との差が零に近づく．
+調和近似の微分と枠の内積の誤差，及び Hessian の二乗の
+内球上の積分が零に近づくことから，極大不等式で，
+さらに細かい尺度でも調和座標の勾配の成分は保たれる．
+従って次の段階の実成分に直前の全空間の接空間が入る．
+次元から両者は等しく，直交補で \eqref{eq:surface-flag}を得る．
+ここでは前のトーラスが一次元である必要はない．
+
+\cite[命題18.4，(18.8)]{XLi} で，
+同氏の定理18.1の証明における水平成分を除いた場を使うと
+$[\mathcal V,G_j]\subset K_j$ である．
+従って $[\mathcal V,K_{j-1}]\subset K_j$ となる．
+Jacobi 恒等式も確認しておく．第一 Bianchi 恒等式で
+$\mathcal R(v,z)u$ を垂直な三引数で巡回して足すと零である．
+\eqref{eq:vertical-curvature}を代入した和は
+$[v,[z,u]]$ の巡回和になる．よってこの括弧は冪零 Lie 括弧である．
+
+\proofstep{回転の排除}
+\eqref{eq:surface-control}の第一式が成り立たなければ，
+$S$ を長さ一として \eqref{eq:vertical-curvature} の右辺が
+零に近づく代数的な列がある．
+四次元の冪零性は長さ五の全ての反復括弧が零である条件で保たれる．
+極限で $v\mapsto S_v$ は冪零 Lie 代数から $\mathfrak{su}(3)$ への準同型で，
+像は可換である．実際，像の上での随伴作用は冪零かつ歪対称だから零である．
+また $b=[v,z]$ なら $S_b=0$ である．
+$\ker S$ はイデアルで，その上で $[u,b]=S_u b$ である．
+同じ理由で $S_u b=0$ だから，
+$\langle b,S_v z-S_z v\rangle=0$ で $b=0$ となる．
+
+補題\ref{lem:one-rotation}のように同時に対角化する．
+非零の一次形式 $\beta_j$ をもつ各座標への射影は
+$\beta_j$ の定数倍である．その個数を $a$ とすれば $a=2,3$ である．
+それらの和が零だから，該当する全座標への実射影の階数は高々 $a-1$ である．
+残りの実次元は $2(3-a)$ なので
+\[
+                 \dim\mathcal V\le a-1+2(3-a)\le3
+\]
+となり四次元に反する．これで第一式を得る．残りは
+\eqref{eq:mixed-curvature} と \eqref{eq:density-derivative} による．
+後者の証明では垂直の随伴作用の跡が零であればよい．
+\end{proof}

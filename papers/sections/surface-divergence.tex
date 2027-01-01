@@ -1,0 +1,137 @@
+% !TeX root = ../limit-duality.tex
+\section{四次元の冪零な括弧と密度の方程式}\label{sec:surface-divergence}
+
+前節の設定を保つ．$X,Y$ は水平方向，$v,z$ は垂直方向とし，
+$\{e_1,e_2\}$ を水平正規直交基底とする．
+$\mathfrak n$ を垂直な計量 Lie 代数とする．
+以下の $\tr\nabla h$ は枠上の微分の水平の跡である．
+
+\begin{theorem}\label{thm:surface-divergence}
+$\mathfrak n$ の正規直交基底 $v_j$ を用いると
+\begin{align}
+   \tr\nabla h+|h|^2
+         &=\sum_j |B_{v_j}|^2-\frac14\sum_{j,k}|[v_j,v_k]|^2
+           =-2|h|^2 .                                \label{eq:surface-divergence}
+\end{align}
+従って $w^2$ の $m$ に関する Laplacian は枠の正の閾値の上では零である．
+最後の消滅はこの段階では大域的な部分積分を含まない．
+\end{theorem}
+
+\subsection{二つの曲率の跡}
+
+\begin{proof}[第一の等号の証明]
+$D_v z=(S_v z)_{\mathcal V}$ は計量と両立し，
+$D_vz-D_zv=[v,z]$ となるので左不変計量の接続である．
+そのスカラー曲率を $\mathrm{Scal}_{\mathfrak n}$ とすると
+\[
+            \mathrm{Scal}_{\mathfrak n}
+                 =-\frac14\sum_{j,k}|[v_j,v_k]|^2 .
+\]
+実際 $c_{jkl}=\langle[v_j,v_k],v_l\rangle$ とすると，
+$2\langle D_{v_j}v_k,v_l\rangle=c_{jkl}-c_{klj}+c_{ljk}$ である．
+これを $[D_v,D_z]-D_{[v,z]}$ の跡に入れると，上記の右辺のほかに
+$-\sum_j(\tr\operatorname{ad}_{v_j})^2
+-\tfrac12\sum_j\tr(\operatorname{ad}_{v_j}^2)$ が出る．
+これらは冪零性で消える．
+
+$S_v z$ の水平成分は
+$\langle S_v z,X\rangle=-\langle H(X)v,z\rangle$ を満たす．
+従って \eqref{eq:vertical-curvature}の垂直での跡は
+\[
+        \sum_{j,k}\langle\mathcal R(v_j,v_k)v_k,v_j\rangle
+              =\mathrm{Scal}_{\mathfrak n}-|h|^2+\sum_i |H(e_i)|^2 .
+\]
+一方，\eqref{eq:density-derivative} で水平の跡をとると
+\[
+       \tr\nabla h
+         =-\sum_{i,j}\langle\mathcal R(e_i,v_j)v_j,e_i\rangle
+                -\sum_i |H(e_i)|^2+\sum_j|B_{v_j}|^2 .
+\]
+Ricci 縮約が零であるため，後の式の最初の負号つきの和は
+前の式の左辺と一致する．これで第一の等号を得る．
+\end{proof}
+
+\subsection{二つの歪対称成分の打ち消し}
+
+\begin{proof}[第二の等号の証明]
+$n_i=Je_i$（$i=1,2$），$\mathcal W=\langle D,F=JD\rangle_\R$
+とする．添字 $i$ はこの証明中だけ二方向を表す．
+まず
+\begin{equation}\label{eq:surface-null-plane}
+             B_{n_1}=B_{n_2}=0,\qquad [n_1,n_2]=0
+\end{equation}
+である．実際，$\kappa(e_1,e_2)=0$ を水平に微分すると，
+$\langle B_{n_2}X,e_1\rangle=\langle B_{n_1}X,e_2\rangle$ を得る．
+二次元での歪対称性により両方零である．
+また $S_{n_1}e_2=S_{n_2}e_1$ は次のように分かる．
+$n_j$ 成分は $S_v J=J S_v$，
+$\langle S_v e_i,n_j\rangle=\langle S_v e_j,n_i\rangle$ と
+$H(e_i)$ の対称性を用いる．
+$z\in\mathcal W$ との内積は
+$\langle S_{n_1}e_2,z\rangle
+=\langle S_z e_2,n_1\rangle=\langle S_z e_1,n_2\rangle
+=\langle S_{n_2}e_1,z\rangle$ である．
+よって $J$ を作用させて括弧が零となる．
+これらは枠での計算なので，正規直交化した熱勾配で確認すればよい．
+
+$\mathcal N=J\mathcal H$ の列ベクトル $p,q,g,u$ と
+実行列 $M_D,M_F$ を
+\begin{align*}
+       [n_i,D]&= M_D n_i+g_iD+p_i F,\\
+       [n_i,F]&= M_F n_i+q_i D-g_i F,\\
+       [D,F]&=u+bD+cF
+\end{align*}
+で定める．$\operatorname{ad}_{n_i}$ は $\mathcal N$ を零にするので，
+商 $\mathcal V/\mathcal N$ 上でも冪零である．
+従って表示した二つの対角成分は互いに反対であり，
+\begin{equation}\label{eq:surface-nil-block}
+                       g_i^2+p_iq_i=0
+\end{equation}
+が成り立つ．$M_z n_i$ は $i$ 列目である．
+この節の $g_i$ は関数の勾配とは無関係な成分である．
+
+$z=D,F$ について $\langle S_{n_i}z,n_j\rangle$ は $i,j$ に関し
+対称である．これは \eqref{eq:surface-null-plane} の計算における
+$S_{n_i}e_j=S_{n_j}e_i$ による．従って $M_z$ の歪対称部分は
+$J$ で移した $-B_z$ である．よって
+\[
+          2|B_z|^2=|M_z|^2-\tr(M_z^2).
+\]
+$\operatorname{ad}_D$ と $\operatorname{ad}_F$ の二乗の跡が零であるから
+\[
+     \tr(M_D^2)=2u\cdot p-c^2,\qquad
+     \tr(M_F^2)=-2u\cdot q-b^2 .
+\]
+従って
+\begin{align}
+ \sum_{j<k}|[v_j,v_k]|^2-2\sum_j|B_{v_j}|^2
+     &=2|g|^2+|p|^2+|q|^2+|u|^2+2u\cdot(p-q) \notag\\
+     &= |q-p-u|^2 .                                  \label{eq:surface-square}
+\end{align}
+最後は \eqref{eq:surface-nil-block}による．
+
+残るのは $q-p-u=2Jh$ である．
+$A_i=\langle S_{n_i}D,F\rangle$，
+$d_i'=\langle S_D e_i,D\rangle$，
+$f_i'=\langle S_F e_i,F\rangle$ とおくと
+\[
+        p_i=A_i-d_i',\qquad q_i=-A_i+f_i',\qquad
+                                     u_i=-d_i'-f_i'
+\]
+となる．名称にかかわらず $d_i',f_i'$ は微分を表さない．
+$S_{n_i}$ の複素の跡が零であることから
+\[
+     \sum_j\langle S_{n_j}e_i,n_j\rangle
+          =\sum_j\langle S_{n_i} e_j,n_j\rangle=-A_i .
+\]
+従って $\langle h,e_i\rangle=-A_i+d_i'+f_i'$ である．
+これで \eqref{eq:surface-square}の右辺が $4|h|^2$ となり，
+\eqref{eq:surface-divergence}を得る．
+
+最後に $w$ の辺上の微分を用いれば，
+$2w^2 h$ の $m$ に関する発散の枠での値は
+$2w^2(\tr\nabla h+3|h|^2)=0$ となる．
+枠の閾値で切った有界な Sobolev 試験に対しても，
+\cite[(20.18)]{XLi} の証明のように枠成分で発散を計算できる．
+この点は次節で詳しく扱う．
+\end{proof}

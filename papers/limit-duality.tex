@@ -29,7 +29,7 @@
 \widowpenalty=6000
 \title{非崩壊 RCD 空間の双対性と\\Calabi--Yau 三次元多様体の崩壊極限}
 \author{}
-\date{2027年1月1日\quad v2.7}
+\date{2027年1月1日\quad v2.8}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -68,6 +68,8 @@ Hausdorff 次元 $3/2$ を超えることを示す．
 第二 Chern 数との交点数が有界ならば，この場合を排除できる．
 小球の条件を使わない評価として，本質次元三なら，
 直径一にした計量の曲率の $3/2$ 乗の平均が発散することを示す．
+本質次元二でこの平均が有界ならば，極限の密度は連続である．
+二次元の半平面が接錐として現れなければ密度は一定である．
 \end{abstract}
 
 \section{序論}\label{sec:intro}
@@ -330,6 +332,16 @@ $1/t_i$ について少なくとも指数関数的に増加する．
 第\ref{sec:curvature-obstruction}節ではこの上界で発散を積分し，
 二つの角座標の尺度の比に新たな仮定を置かずに移動を行う．
 
+第\ref{sec:surface-nilpotence}--\ref{sec:surface-mirror}節では
+本質次元二で直径一の曲率の $3/2$ 乗平均が有界な場合を扱う．
+四つの垂直の長さを順に比べて作る部分空間の列から，
+垂直の括弧は冪零になる．その交換子の二乗と水平成分の回転の
+二乗との差は密度の対数微分だけで決まる．
+この結果，密度の二乗は二つの熱勾配が独立な開集合で調和となる．
+密度が正である点では接錐でも熱勾配の階数を判定できる．
+半平面となる場合を除けば，調和性を使えない点は局所有限となる．
+これにより密度が一定になる条件を得る．この部分には変形点の選択を使わない．
+
 \input{sections/cocycle-passage}
 \input{sections/thick-loops}
 \input{sections/maximal-density}
@@ -403,6 +415,10 @@ $1/t_i$ について少なくとも指数関数的に増加する．
 \input{sections/one-rotation}
 \input{sections/planar-energy}
 \input{sections/curvature-obstruction}
+\input{sections/surface-nilpotence}
+\input{sections/surface-divergence}
+\input{sections/surface-density}
+\input{sections/surface-mirror}
 
 \begin{thebibliography}{99}
 \bibitem{AH} L. Ambrosio and S. Honda,
@@ -435,6 +451,8 @@ noncollapsed Kähler manifolds}, \arx{2612.26793v2}.
 \bibitem{Ket} C. Ketterer,
 \emph{Cones over metric measure spaces and the maximal diameter theorem},
 \arx{1311.1307v3}.
+\bibitem{KL} Y. Kitabeppu and S. Lakzian,
+\emph{Characterization of low dimensional $\RCD^*(K,N)$ spaces}, \arx{1505.00420v3}.
 \bibitem{XLi} X. Li,
 \emph{The Morrison--Kawamata cone conjecture in dimension three},
 \href{https://hexagonmath.org/2612.03531v2}{Hexagon:2612.03531v2}.
