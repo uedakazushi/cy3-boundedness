@@ -1770,4 +1770,40 @@ def signed_euler61():
         assert simplify(t**4*t**2/vol-cost)==0
 signed_euler61()
 
+# Mirror lattice, Sections 17–22. The second character can change by
+# k times the first one. Coupling to the first Euler number, not the
+# size of k, decides whether this matters.
+def second_euler62():
+    from sympy import eye, pi, sin, cos
+    a,b,c,k = symbols("a62 b62 c62 k62")
+    J = Matrix([a,b,c])
+    x = Matrix([0,1,0])
+    e = Matrix([1,0,0])
+    assert expand(J.dot(x+k*e)-J.dot(x)-k*a)==0
+    for d in (2,3,4,6):
+        t = 2*pi/d
+        C = Matrix([[cos(t),-sin(t)],[sin(t),cos(t)]])
+        assert (eye(2)-C).rank()==2
+        assert (d==2)==(C==-eye(2))
+    r,u,s,t = symbols("r62 u62 s62 t62",positive=True)
+    assert simplify(t/u*(t**5/(r*u*s))/t**4-t**2/(r*u**2*s))==0
+    assert simplify(r*u**2*s/(r*s)**R(1,2)-u**2*(r*s)**R(1,2))==0
+    assert simplify(t**4/(t**3/r)-r*t)==0
+    # In a half turn, each block is a sum of - and + directions.
+    # Projected W-rank <=1 on the first block and, if it has rank one,
+    # on the first two together. List the surviving first two directions.
+    excluded = {((1,0),(1,0)),((1,0),(1,1)),((0,1),(2,0))}
+    left = set()
+    for n,w in product(range(3),range(2)):
+        if n+w==0 or n==2:
+            continue
+        if n+w>=2:
+            left.add((n,w))
+            continue
+        for p,q in product(range(3-n),range(2-w)):
+            if p+q>0 and ((n,w),(p,q)) not in excluded:
+                left.add((n+p,w+q))
+    assert left=={(1,1)}
+second_euler62()
+
 print("Auxiliary equalities and finite checks passed.")

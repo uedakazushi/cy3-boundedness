@@ -1,0 +1,104 @@
+% !TeX root = ../mirror-lattice.tex
+\section{最初の指標の値の消滅}\label{sec:second-kahler}
+
+以下，閉路の各点のまわりで $b_0$ を少し動かすことを許す．
+中心で $F_i=0$ とし，$|b_0|\le r_i$ とする．
+命題\ref{prop:second-bundles}の最後で指定する値のうち，
+$\theta_{1,i}$ の実区間は零のまわりにとる．
+
+\begin{lemma}\label{lem:local-first-value}
+道上の各中心と $b_0$ において，
+$((F_i-b_0)/u_i,\theta_{1,i}/u_i)$ の原点付近での
+過半の型の $j$ は，第一の向き $w_1$ を平行に移せば一定である．
+I，II ではこの値が零である．
+\end{lemma}
+\begin{proof}
+最初に $b_0=0$ とする．
+上記三座標の原点から有界な範囲の逆像は，
+系\ref{cor:second-width}により中心から距離 $O(u_i)$ にある．
+この球の上の $u_i$ の単位での極限は
+$\R^3\times T_2$ で，三座標はその実座標になる．
+従って $o(u_i)$ の距離の二つの中心で，座標の値をそろえた後，
+比較する三座標は一様に $o(1)$ だけ異なる．
+補題\ref{lem:second-content}により，
+命題\ref{prop:level-invariance}の補間の証明が使える．
+ここで枠は同じ区間の一つのものを使い，
+分点では同命題と同様に枠をそろえる．
+各区間を長さ $u_i/i$ 以下の部分に分けることで，
+道の全体で型が一致する．
+$|b_0|\le r_i$ の場合は，$P_i$ の値が $(b_0,0)$ の
+$o(u_i)$ 以内の点をとり，そこを中心に同じ比較をする．
+$b_0$ を長さ $u_i/i$ 以下の刻みで移せば，
+逆像を含む球の位置が動いても，比較する実座標は同じ
+$P_i$ から来るので，共通の領域で定数だけ異なる．
+補間時の固有性も系\ref{cor:second-width}で保証される．
+I，II では，閉路の初めと終わりで $w_1$ の向きが反転し，
+水平の二座標の向きは変わらない．従って同じ型が向きの反転でも
+得られ，補題\ref{lem:signed-euler}により値は零である．
+\end{proof}
+
+\begin{proposition}\label{prop:second-kahler}
+III の場合にも補題\ref{lem:local-first-value}の値は零となる．
+\end{proposition}
+\begin{proof}
+この場合は $w_1=w$ が回転で固定される．
+代わりに，\cite[補題58.2]{Short} の整四次類を使う．
+$u_i$ の単位での $\R^3\times T_2$ における三つの実座標の
+相対基本類と，$\xi\in\Gamma_2^*$ の指標の一次類の積からなる
+$H^4(X_i,\Z)$ の元を $Z_i(\xi)$ とする．
+これは十分大きい固定半径での近似写像を用い，
+実成分が零になる部分が球の内側にあることを使って零延長したものである．
+この $\R^3$ の向きは $\mathcal H$ の向きの後に $w$ を置くものとする．
+
+命題\ref{prop:framed-loop}の道に沿い，同稿の補題で
+$Z_i(\xi)$ が変わらない．実際，$u_i$ での各極限は
+同じ目印をもつ商であり，分点でも目印が一致する．
+$w$ と水平面の向きは閉路で保存されるので，基底の元について
+$Z_i(R_*\xi)=Z_i(\xi)$ を得る．
+$\mathcal N^*$ 上で $1-R_*$ は可逆だから
+\begin{equation}\label{eq:second-zero}
+          Z_i(\xi)=0\quad\text{in }H^4(X_i,\R)
+                         \qquad(\xi\in\Gamma_2^*).
+\end{equation}
+整係数で捩れが残ってもこの結論には十分である．
+
+始点で $b_0=0$ の一つの管を使い，
+命題\ref{prop:second-bundles}の $b$ をとる．
+その $N_i(b)$ 上の円周束で，Kähler 形式を最後の円周で積分した
+閉一形式の類を $\sigma_i$ とする．$T_i$ の最初の円周を固定して得る
+$u_i T_2$ について
+\begin{equation}\label{eq:second-sigma}
+               \int_{u_i T_2}\xi\wedge\sigma_i=0
+                                       \qquad(\xi\in\Gamma_2^*).
+\end{equation}
+実際，$Z_i(\xi)$ の計算には
+$((F_i-b)/u_i,\theta_{1,i}/u_i,\pi_{2,i})$ を
+$u_i$ の単位で用いることができる．
+$\theta_{1,i}$ は零付近で持ち上げる．
+三つの実座標が零となる全ての点が同じ固定半径の球内にあることは
+系\ref{cor:second-width}による．
+中心は所定の値の $o(u_i)$ 以内を実現する点とし，
+指標の定数項は問わない．
+この中心と始点は $O(u_i)$ 以内であり，
+元の実座標の定数平行移動と，局所的に近い指標の間のホモトピーで
+整類は一致する．具体的には，共通の大きい球での両写像の極限は
+有界な平行移動で異なるだけであるから，球の半径を
+この移動量と $\operatorname{diam}T_2$ より十分大きくとる．
+このとき実成分の補間の途中でも零の逆像は球の内側にある．
+零は正則値である．従って \eqref{eq:second-zero}の類に
+Kähler 形式を掛けて積分すると，円周での積分により
+\eqref{eq:second-sigma}を得る．
+
+よって $\sigma_i$ は $\alpha_i$ の実数倍である．
+この倍数は零ではない．最後の円周は $Jw$ に接する向きにとれ，
+第一の円周方向の水平持ち上げは枠で $w$ に近づく．
+従って $\sigma_i$ の第一の円周での積分は符号を除き
+$(\ell_1\ell+o(1))r_i v_i$ である．
+命題\ref{prop:first-euler}と同じく $J_i(\sigma_i)=0$ なので，
+$J_i(\alpha_i)=0$ を得る．
+補題\ref{lem:local-first-value}の一定性により主張が従う．
+\end{proof}
+
+\eqref{eq:second-sigma}では，二つの周期を極限で零にするだけでは
+不十分である．\eqref{eq:second-zero}を各 $i$ の実係数で用いたので，
+$k_i$ の大きさに関係なく $k_iJ_i(\alpha_i)=0$ を使える．

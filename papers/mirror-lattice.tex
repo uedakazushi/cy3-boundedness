@@ -31,7 +31,7 @@
 \newcommand{\End}{\operatorname{End}}
 \title{Ricci 平坦多様体の熱核の交換子と\\鏡の反射による格子の保存}
 \author{}
-\date{2027年1月1日\quad v1.2}
+\date{2027年1月1日\quad v1.3}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -47,6 +47,8 @@ Ricci 平坦な閉多様体で関数とベクトル場の熱流を同時に用�
 さらに内点の閉路で，三座標の正則な逆像の向き付き微分同相型を比較する．
 これにより，最初のトーラスの方向が水平面の複素構造による像を含む場合に，
 指定した変形点で内点の錐点を排除する．
+さらに，異なる尺度の円周の間で指標の選択に伴う整数の不定性を除くと，
+内点の錐角は $\pi$ に限られる．
 \end{abstract}
 
 \section{序論}\label{sec:mirror-intro}
@@ -146,6 +148,14 @@ $\pi/2,\pi/3,\pi/4,\pi/6$ のいずれかであり，
 その結果が定理\ref{thm:rotating-euler}と
 系\ref{cor:rotation-alternatives}である．
 
+第\ref{sec:second-base}節からは，第二のトーラスの指標の比較において
+最初の円周の指標の整数倍が加わる問題を扱う．
+第\ref{sec:second-kahler}節で，その整数に掛かる量が
+極限をとる前に零となることを，整四次類と円周積分により示す．
+定理\ref{thm:halfturn-cones}では，平坦な円板の内点に錐点があれば
+その角は $\pi$ で，最初の二方向は $\mathcal N$ と $\mathcal W$ に
+一本ずつあることを示す．
+
 \input{sections/bundle-heat}
 \input{sections/heat-tail}
 \input{sections/heat-words}
@@ -161,6 +171,12 @@ $\pi/2,\pi/3,\pi/4,\pi/6$ のいずれかであり，
 \input{sections/travel-levels}
 \input{sections/first-euler}
 \input{sections/rotating-euler}
+\input{sections/second-base}
+\input{sections/second-gauges}
+\input{sections/second-bundles}
+\input{sections/second-kahler}
+\input{sections/second-invariance}
+\input{sections/halfturn-cones}
 
 \begin{thebibliography}{99}
 \bibitem{XLi} X. Li,

@@ -1,0 +1,115 @@
+% !TeX root = ../mirror-lattice.tex
+\section{内点の錐角を半回転に限ること}\label{sec:halfturn-cones}
+
+\begin{theorem}\label{thm:halfturn-cones}
+系\ref{cor:three-triangles}の二次元の場合，内点の錐角は
+$\pi$ に限られる．
+従って，内点に錐点があるときは次の二つだけが残る．
+\begin{enumerate}
+ \item 内点の錐点一つと境界の直角二つ．
+ \item 内点の錐点二つで，境界は局所的に直線．
+\end{enumerate}
+さらにこのとき，最初の二つの方向は，
+$\mathcal N$ 内の直線と $\mathcal W$ 内の直線の直和を張り，
+その次に尺度が変わる．すなわち $s_i=o(u_i)$ である．
+\end{theorem}
+
+\begin{proof}
+\proofstep{三つの場合における Euler 類の消滅}
+\eqref{eq:second-cases}の各場合を考える．
+始点で $|b_0|\le r_i$ を許し，
+命題\ref{prop:second-bundles}の $J_i$ を
+第二の指標の基底とその回転による像について使う．
+$J_i(\alpha_i)=0$ は第\ref{sec:second-kahler}節により，
+第二の指標に対する不変性は定理\ref{thm:second-invariance}による．
+
+I では，第二の指標は符号を変えるからその値は零である．
+従って $e_{i,13}=e_{i,23}=0$ である．
+II では，$J_i$ は第二のトーラスの一次類上では
+$w$ による評価の倍である．
+最後の円周方向は $Jw$ であり，
+Kähler 形式を最後の円周に沿って積分した $\sigma_i$ の，
+第二のトーラスでの制限を $u_i v_i$ で割ると，
+$w^\flat$ の非零の倍に近づく．
+これは命題\ref{prop:first-euler}の計算と同じく，
+各固定した格子の速度の持ち上げと円周の単位接ベクトルの
+一様近似による．
+従って $J_i(\sigma_i)=0$ と $J_i(\alpha_i)=0$ より $J_i=0$ である．
+III では第二のトーラス全体で不動方向がないので，やはり $J_i=0$ である．
+特に II，III では $e_i=0$ となる．
+
+\proofstep{始点での面積の選択}
+ここで $|F_i-b|\le t$ の部分の質量に対する
+第\ref{sec:first-euler}節の $C't^2$ の上界を同時に課す．
+これにはまず $|b|<r_i/2$ で極大不等式を用い，
+上の条件を満たす値を面積の固定した正の割合で残す．
+次に，$|b_0|<r_i$ のいずれかの $b_0$ について，
+$|b-b_0|<u_i$ の中でもその割合に固定した正の下界がある．
+これは $b_0$ について積分すれば分かる．
+その管で命題\ref{prop:second-bundles}の $b$ を選べばよい．
+第一の射影は第\ref{sec:first-euler}節と同じものを用いる．
+
+I では，この選択で \cite[定理36.1，37.1]{Short} の
+円周束そのものを使える．第二の角座標は，同稿第33節と
+補題\ref{lem:second-gauges}で同じ構成ができる．
+より正確には，$|F_i-b_0|<M_i u_i$ で先に第二の指標を選び，
+$|b-b_0|<u_i$ とすれば，$b$ の周りの必要な範囲で
+同じ局所条件が満たされる．
+この条件と微分の上界だけを使って第三の座標を作る．
+従って $e_{i,13}=e_{i,23}=0$ は同稿の非消滅に反する．
+
+II，III では命題\ref{prop:second-bundles}で用いた
+$(-v_i,v_i)^2\times T_i$ 上の束を使う．
+その全空間の $m_i$ 質量は $v_i^2$ と比較できる．
+これは，五座標の微分の一様近似，ファイバーの長さと
+$V_i\asymp r_i u_i^2 v_i$ から従う．
+上記の $b$ の選択により，$\gamma_i$ の質量と
+$\nabla A_i$ の二乗積分は $O(v_i^2)$ 以下である．
+従って $e_i=0$ ならば，命題\ref{prop:first-euler}の (b) の
+最後と同じ原始形式の構成を使える．
+三つの周期は $r_i,u_i,u_i$ と比較でき，底の直径は $O(r_i)$，
+丸めによる誤差は $O(v_i/u_i)=o(1)$ である．
+$\mathcal W$ への射影が非零の指標を，II では第二のトーラス，
+III では最初の円周から選び，その長さの尺度を順に
+$h_i'=u_i,r_i$ とする．
+これと最後の整一形式から得られる二つの整三次類は
+\[
+      \|z_i\|\le C\sqrt{V_i}/h_i',\qquad
+      \|z_i'\|\le C\sqrt{V_i}/v_i,\qquad
+      a_{\Omega_i}(z_i,z_i')\ge c V_i/(h_i' v_i)
+\]
+を満たす．$V_i/(h_i' v_i)$ は順に $r_i u_i,u_i^2$ に比較できて
+零に近づく．これは \cite[系18.2]{Short} に反する．
+これで三つの場合を排除した．
+
+\proofstep{残る旗}
+$\pi$ でない錐角は系\ref{cor:rotation-alternatives}により
+III を必要とするので排除された．
+残る半回転は $\mathcal N$ 上で $-1$，$\mathcal W$ 上で $1$ である．
+従って各段はこの二つの固有空間内の部分の直和になる．
+最初のトーラスが二次元以上なら，定理\ref{thm:rotating-euler}と
+\cite[定理23.2]{Short} により，二次元で，直線二本の直和に限られる．
+最初のトーラスが一次元なら，\cite[定理25.1]{Short} により
+第二の段と合わせた $\mathcal W$ への射影は階数一以下である．
+$\mathcal N$ の二方向を両方含めば I，II，III のいずれかに
+なるため，これも一方向ずつとなる．
+最後に，円板での角の組合せは \cite[定理95.1]{Dual} による．
+\end{proof}
+
+\begin{corollary}\label{cor:cone-ratio}
+定理\ref{thm:halfturn-cones}で内点に錐点があるなら，
+\[
+    \lambda_1(X_i)\le C D_i^{-3}/u_i=o(D_i^{-1}),\qquad
+                      R(S_i)/D_i^2\longrightarrow\infty .
+\]
+特に $R(S_i)=O(D_i^2)$ ならば，平坦な円板は長方形または
+系\ref{cor:three-triangles}の三角形に限られる．
+\end{corollary}
+\begin{proof}
+$\mathcal W$ の一方向が最初または第二の段で現れる．
+\cite[定理23.2，25.1]{Short} でその方向への射影が非零である指標を
+使えば，ノルムの上界が従う．
+$r_i u_i^3\ge r_i u_i s_i v_i\asymp D_i^{-6}$ だから，
+$D_i^2 u_i\to\infty$ である．
+積分比の主張は系\ref{cor:rotation-alternatives}と同じ下界による．
+\end{proof}

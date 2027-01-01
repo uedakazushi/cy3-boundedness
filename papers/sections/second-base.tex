@@ -1,0 +1,124 @@
+% !TeX root = ../mirror-lattice.tex
+\section{第一の円周とその次の尺度}\label{sec:second-base}
+
+定理\ref{thm:rotating-euler}では，
+最初のトーラス上の指標を閉路に沿って比較した．
+次に $E_1$ が直線で，$\mathcal N$ のうち少なくとも一方向が
+その次の段で現れる場合を扱う．
+水平面の回転 $R\ne1$ を与える内点の閉路をとり，
+第\ref{sec:regular-travel}節の選択を使う．
+$T_1$ の単位方向を $w_1$，円周の長さを $\ell_1$ とする．
+$u_i=o(r_i)$ で，$u_i$ の単位でのトーラスを
+$T_2=E_2/\Gamma_2$ とする．以下の三つの場合を考える．
+\begin{equation}\label{eq:second-cases}
+\begin{array}{c|cc|c}
+ & E_1 & E_2 &\text{長さの条件}\\ \hline
+ \mathrm{I} &\R n_1&\R n_2&s_i=o(u_i)\\
+ \mathrm{II}&\R n_1&\R n_2\oplus\R w&s_i=u_i\\
+ \mathrm{III}&\R w&\mathcal N&s_i=u_i
+\end{array}
+\end{equation}
+ここで $n_1,n_2$ は $\mathcal N$ の正規直交基底，
+$w$ は $\mathcal W$ の単位ベクトルである．
+I，II で $R$ は半回転に限られる．
+I では命題\ref{prop:first-euler}により，
+II，III では第二のトーラスの次の段があることにより，
+いずれも $v_i=o(s_i)$ である．
+後で示すのは，この三つが全て不可能なことである．
+
+\subsection{第二の尺度までは例外を除かない}
+命題\ref{prop:framed-loop}の道上の任意の中心 $a_i$ で
+$B_{Lr_i}(a_i)$ を考える．$L$ は必要に応じていくらでも大きくとる
+固定定数である．$F_i$ を水平の二座標，$\theta_{1,i}$ を第一の円周の
+原始指標とし，それぞれを元の長さで表して
+\[
+       P_i=(F_i,\theta_{1,i}),\qquad
+       \theta_{1,i}\in\R/(r_i\ell_1\Z)
+\]
+と書く．すなわち，前者は第\ref{sec:regular-travel}節の調和関数，
+後者は \eqref{eq:triple-map}の角成分の $r_i\ell_1$ 倍である．
+中心での値を零とする．
+以下での $F_i$ には，それと同じ極限の微分をもつ二つの調和座標の
+凸結合も許す．具体的には，$r_i$ の単位の球で，値を中心で零とし，
+極限での水平直交座標とそれへの微分の二乗平均収束が同じであればよい．
+
+\begin{proposition}\label{prop:second-base}
+$a_i$ から $O(r_i)$ 以内の任意の中心 $z_i$ で，
+$u_i\le t_i\le r_i$ の全ての尺度について，
+定理\ref{thm:thin-defects}の第一の結論が成立する．
+さらに $t_i=o(r_i)$ なら，中心の像を引いて $t_i$ を単位とした
+$P_i$ は極限で $\mathcal H\oplus E_1$ への直交射影になる．
+\end{proposition}
+\begin{proof}
+$u_i\le t\le r_i$ では $p_i(t)\asymp t^3/r_i$ である．
+体積比の下界 $1/2$ の下で，
+\eqref{eq:travel-frame}から
+\[
+  t\left(\operatorname{Av}_{B_{10t}(z_i)}|\nabla A_i|^2\right)^{1/2}
+                  \le C(r_i t)^{1/4}.
+\]
+よって \eqref{eq:thin-max}の第一項もこの上界で置き換えられ，
+その和は $O(\sqrt{r_i})$ である．
+定理\ref{thm:thin-defects}の道と体積比の議論がそのまま適用できる．
+$P_i$ の微分には \cite[系31.2]{Short} を
+系\ref{cor:thin-derivative}の証明と同じく使う．
+$\theta_{1,i}$ は $t_i=o(r_i)$ のとき局所的に実数値にできる．
+弱微分の同定と一様 Lipschitz 性から，関数は指定した直交射影に収束する．
+\end{proof}
+
+\begin{corollary}\label{cor:second-width}
+$|b|\le 3r_i$ の任意の $b\in\mathcal H$ と第一の円周の任意の
+$\theta$ に対し，$P_i$ の像は $(b,\theta)$ の $o(u_i)$ 以内に達する．
+また $P_i$ の二つの値がこの範囲内で互いに $C u_i$ 以内なら，
+その任意の逆像は互いに
+\[
+                        (C+\operatorname{diam}T_2+o(1))u_i
+\]
+以内である．ここでは上記の大きい球の内側だけを使う．
+\end{corollary}
+\begin{proof}
+像までの距離の最小値は $o(r_i)$ で，最小点は球の内側にある．
+最小値が $u_i$ の正の定数倍以上ならば，その値と $u_i$ の大きい方を
+単位とした極限で，前命題による全射性に反する．
+二点の距離は初め $o(r_i)$ であり，
+$u_i$ の有界倍を超えればその距離を単位として，
+極限の $\R^3$ での等長座標の単射性に反する．
+従って $u_i$ を単位とした極限 $\R^3\times T_2$ で比較すればよい．
+\end{proof}
+
+\subsection{第二の尺度から下での被覆}
+\begin{lemma}\label{lem:second-content}
+$B_{L r_i}(a_i)$ から有限個の球を除くと，
+$v_i\le t_i\le u_i$ の範囲でも
+定理\ref{thm:thin-defects}の二つの結論が成立し，
+除く球の半径 $b_{i,j}$ は
+\begin{equation}\label{eq:second-content}
+                         \sum_j b_{i,j}^2=o(u_i^2)
+\end{equation}
+となる．特に，任意の $b_0$，$|b_0|\le2r_i$ のまわりの
+$|b-b_0|<u_i$ の範囲で面積 $o(u_i^2)$ の値を除き，
+$F_i=b$ の逆像全体においてその結論を使える．
+\end{lemma}
+\begin{proof}
+$v_i\le t\le u_i$ で
+$p_i(t)\ge c t^5/(r_i u_i s_i)$ である．
+\eqref{eq:bad-four}の右辺で $t/r_i$ を $t/u_i$ に替え，
+$\epsilon_i=(r_i s_i)^{1/8}$ とする．閾値は
+\[
+            c\epsilon_i^4\,t^2/(r_i u_i^2 s_i)
+\]
+以上となる．従って五倍した球の半径の二乗和は
+$C\sqrt{r_i s_i}\,u_i^2$ 以下となる．
+上側の区間での命題\ref{prop:second-base}の証明と合わせて
+\eqref{eq:thin-scale}，\eqref{eq:thin-max}の和をとればよい．
+最後の主張は $F_i$ が一様 Lipschitz であることから従う．
+さらに，ここで除く球を十分ゆっくり発散する倍率で大きくしても
+\eqref{eq:second-content}が保たれる．
+従って除いた後の $b$ に対して，$|F_i-b|\le C_0 t$ を満たす点で
+$t$ 以上の半径の比較と和の評価を使うこともできる．
+実際，\eqref{eq:bad-four}を変更した不等式が $t'\ge t$ で成り立てば，
+その中心は選んだ同程度以上の半径の球の五倍の中にあり，
+$b$ はそのさらに固定倍の像を囲む円板の中に入る．
+ここでは像そのものに限らず，その中心の像から定数倍の半径の
+円板を除く．
+\end{proof}

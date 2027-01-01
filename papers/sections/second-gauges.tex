@@ -1,0 +1,106 @@
+% !TeX root = ../mirror-lattice.tex
+\section{第二の指標の選択と第一の指標の不定性}\label{sec:second-gauges}
+
+前節と同じ $a_i,F_i,\theta_{1,i}$ を用い，
+$|b_0|\le2r_i$ とする．以下の管は
+\[
+          |F_i-b_0|<M u_i,\qquad z\in B_{Lr_i}(a_i)
+\]
+で定める．$M$ は固定し，必要に応じて十分ゆっくり発散させる．
+$L$ は十分大きいものを使い，球の境界付近は管に入らない．
+第二の指標 $\xi\in\Gamma_2^*$ は固定する．
+$\R/\Z$ 値の関数 $\psi_i$ に次の条件を課す．
+\begin{enumerate}
+ \item $u_i$ の単位で Lipschitz 定数と Laplacian が一様有界である．
+ \item $|F_i-b_0|=O(u_i)$ となる任意の中心で，$u_i$ の単位で，
+ 各有界球での極限は定数の平行移動を除き $T_2$ の $\xi$ の指標である．
+ $u_i d\psi_i$ は，元の単位で，$\xi^\sharp$ に対応する枠の一次結合の
+ 双対にこれらの球上の二乗平均で近づく．
+\end{enumerate}
+
+\begin{lemma}\label{lem:second-gauges}
+上記の $\psi_i$ は存在する．固定した基底で選び，その整数係数の和を
+用いてよい．また二つの選択 $\psi_i,\psi_i'$ に対して，第一の円周上に
+$\R/\Z$ 値の滑らかな関数 $g_i$ があり，任意の固定した $M$ での管上で
+\begin{align}
+       \sup|\psi_i'-\psi_i-g_i(\theta_{1,i})|_{\R/\Z}&\to0,\notag\\
+       u_i\sup|g_i'|+u_i^2\sup|g_i''|&\to0 .
+                         \label{eq:gauge-adjust}
+\end{align}
+右辺の評価は第一の円周の元の弧長を変数にしたものである．
+$\psi_i$ と $\psi_i'$ が，管の少し外側まで含めて上記の二条件を
+満たせば，作り方は異なってよい．
+\end{lemma}
+\begin{proof}
+\proofstep{存在}
+\cite[第33節]{Short} の一周分の定数の調整を用いる．
+同節の第二のトーラスが円周である箇所は，ここでは
+$T_2$ 上の指標を一つずつ使う．
+第一の円周を $u_i$ 以上 $2u_i$ 以下の区間に等分し，
+分点 $t_a$ に対して $P_i$ の値が $(b_0,t_a)$ の $o(u_i)$ 以内の点を
+系\ref{cor:second-width}によって選ぶ．
+同系の幅の評価により，$|F_i-b_0|<M u_i$，$|\theta_{1,i}-t_a|<4u_i$
+の部分は，その点を中心とする半径 $C_M u_i$ の球に入る．
+その十分大きい固定倍の球で，命題\ref{prop:second-base}の収束を用いて，
+指標の滑らかな Lipschitz 近似をとる．
+$u_i$ の単位で勾配の二乗平均収束も課せる．
+隣接する球では，差の微分の二乗平均が零に近づくので，
+Poincaré 不等式と一様 Lipschitz 性により差は定数に一様に近づく．
+この比較を行う球は，共通に入る部分のほか，
+上の半径 $C_Mu_i$ の球を含むようにとる．
+
+隣り合う定数差の和を $[-1/2,1/2]$ に持ち上げ，
+分点の個数 $N_i$ で割ったものを新たな各定数差とする．
+これは各球で定数を足す操作ででき，$N_i\to\infty$ である．
+従って重なりで差が一様に $o(1)$ になり，
+第一の円周での一の分割を引き戻して平均できる．
+平均では近い持ち上げを用いる．分割の微分による誤差は
+$u_i$ の単位で $o(1)$ であり，重複度の上界と合わせればよい．
+$M$ を十分ゆっくり発散させ，\cite[補題31.3]{Short} の方程式で
+平滑化して二条件を得る．
+
+\proofstep{差の制御}
+二つの選択の差を $d_i'$ と書く．$d_i'$ は，任意の上記の球の上で
+定数との一様誤差が $o(1)$ である．従って $t_a$ に対して選んだ点での
+$d_i'$ の値は，隣り合う二点の間で一様に $o(1)$ の差しかない．
+第一の円周上で，微分の上界が $C/u_i,C/u_i^2$ の一の分割を使い，
+これらの値を近い持ち上げで平均して $g_i$ とする．
+各点で定数を引いてから分割の微分を評価すれば
+\eqref{eq:gauge-adjust}を得る．
+この議論では $g_i$ を実数値に持ち上げられるとはしていない．
+\end{proof}
+
+$k_i=\deg g_i\in\Z$ とすれば $|k_i|u_i/r_i\to0$ であるが，
+$k_i=0$ とは限らない．
+以下では，$\psi_i$ を
+\begin{equation}\label{eq:second-change}
+                          \psi_i+g_i(\theta_{1,i})
+\end{equation}
+に変更した場合を扱う．
+この関数も二条件を満たす．
+実際，$|d\theta_{1,i}|\le C$，$|\Delta\theta_{1,i}|\le C/r_i$
+だから，$u_i$ の単位で合成の勾配も Laplacian も一様に零に近づく．
+
+\begin{lemma}\label{lem:second-majority}
+$\xi$ を原始的とする．三座標
+\begin{equation}\label{eq:second-triple}
+             \big((F_i-b_0)/u_i,\ \psi_i\big)
+\end{equation}
+の値を $P=(-2,2)^2\times(\R/\Z)$ で動かす．
+命題\ref{prop:level-invariance}と同じく，過半の値の逆像について
+一つの向き付き微分同相型が定まる．
+$\psi_i'$ を別に選ぶと，その過半の型は，
+$\psi_i$ を \eqref{eq:second-change}に変更した後の型と一致する．
+\end{lemma}
+\begin{proof}
+補題\ref{lem:second-content}の球の外で，
+$u_i d\psi_i$ は枠で指定した一形式に一様に近づく．
+実際，系\ref{cor:thin-derivative}の証明を $u_i$ から
+$v_i$ までの範囲で行えばよい．
+$F_i$ の微分にも同じ議論が使える．
+従って $u_i$ を単位にしたときの半径の二乗和が $o(1)$ の球を除けば，
+微分が全射である．第一の主張は命題\ref{prop:level-invariance}と同じである．
+第二の主張では \eqref{eq:gauge-adjust}により近い二つの写像の
+間を補間すればよい．局所的に $u_i$ の単位で一様 Lipschitz であれば，
+補間中の像の体積の上界には十分である．
+\end{proof}
