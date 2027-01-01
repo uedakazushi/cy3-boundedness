@@ -1,0 +1,71 @@
+% !TeX root = ../tensor-limits.tex
+\section{積束の全てのファイバーでの一致}\label{sec:two-length-class}
+
+\begin{proof}[定理\ref{thm:common-torus-class}の第三の主張の証明]
+\proofstep{辺上の点に戻す}
+\eqref{eq:two-length-window}の下で，ほとんど全ての標本に対し
+命題\ref{prop:regular-neighborhood}の証明で整数 $j$ を固定できる．
+辺上の全点で \eqref{eq:hit-profile}と \eqref{eq:hit-absolute}があるから，
+同じ証明で $c_0=1/(2j)$ として
+\eqref{eq:regular-neighborhood}が全ての辺上で成り立つ．
+従って任意の辺上の点の列 $x_i$ について，部分列で
+$B_i=c_0 A_i^*/100$ の単位での補題\ref{lem:smooth-coordinate-lifts}と
+命題\ref{prop:two-torus-levels}が使える．
+この点での四座標を $G_i'$ と書く．
+$B_i G_i'$ は $(x_i,B_i)$ で
+\eqref{eq:four-euclidean-ball-map}を満たし，
+$s_i=o(B_i)$，$B_i=o(t_i)$ だから，
+命題\ref{prop:changing-the-radius}で積束のファイバーの類は
+符号を除いて $\alpha_i$ である．
+
+\proofstep{接平面}
+$s_i$ の単位で $(B_i/s_i)G_i'$ の極限をとる．
+\eqref{eq:smooth-coordinate-lifts}により，
+全ての固定球上でその Hessian は一様に零に近づく．
+極限は \eqref{eq:projection-at-fifth}の実成分への直交射影に
+直交変換を合成したものである．
+実際，極限は局所最短線に沿ってアフィンである．
+距離を実現する線分が一意な小球内で，端点を近似してこれを得る．
+よって平坦な被覆上でアフィンであり，トーラス方向では一定となる．
+さらに命題\ref{prop:two-torus-levels}の水平持ち上げにより，
+原点から任意の方向へ長さ一の線分を長さ $1+o(1)$ 以下で持ち上げられる．
+Lipschitz 定数も $1+o(1)$ 以下だから，実成分で等長となる．
+
+従って直交変換の後，補題\ref{lem:fifth-projection-bounds}の
+四座標との差は，$s_i$ の単位で内球上一様に零に近づく．
+双方の Laplacian がこの単位で有界なので，
+差に内部切断を掛けた部分積分により，微分の差も
+内球上の平均二乗で零に近づく．
+これで四つの微分の外積と Kähler 形式の二乗の半分との内積は，
+向きを合わせると平均で一に近づく．
+このスカラーの振動は $B_i$ の単位での半径十の球全体で
+$o(1)$ である．実際，Kähler 形式は平行で，
+\eqref{eq:smooth-coordinate-lifts}の Hessian の上界が使える．
+従ってファイバー上で一様に $\kappa_i/dA\to1$ となる．
+この向きでの類は $\alpha_i$ である．
+
+\proofstep{集中点の集合}
+整数 $m$ と $0<\eta<1$ に対し，中心を含む滑らかな積束で
+$B_{A_i^*/m}$ の閉球を含み，すべてのファイバーで
+内在直径が $m s_i$ 未満，$\kappa_i/dA>1-\eta$ かつ
+基本類が $\alpha_i$ となるものが存在する，という条件は開である．
+これは同じ積束が近い中心でも使えるためである．
+上記と補題\ref{lem:fiber-diameter}の証明から，
+ほとんど全ての標本で，ある $m$ について固定した任意の $\eta$ で
+十分先では辺の全像がこの開集合に入る．
+直径の係数を $\eta$ によらずに選べることを明記すると，
+補題\ref{lem:fiber-diameter}の証明で中心ファイバーを
+$s_i$ の単位で見れば，極限で $T'$ に含まれる．
+その直径の有界性は同補題の最初の背理法による．
+従って外在直径の上限は $s_i$ の単位で $\diam T'$ 以下である．
+レトラクションとファイバー移動の微分の上界は
+\eqref{eq:smooth-coordinate-lifts}で一様である．
+辺上での $\diam T'$ の上界を用いて $m$ を選べる．
+
+命題\ref{prop:two-length-rank}と同様に，通過確率の正の下界を保って
+$m$ を固定し，$\eta=\eta_i\to0$ を十分ゆっくり選べる．
+各 $i$ で従来の集合とこの開集合との交わりの閉包をとればよい．
+閉包の点では半径を $A_i^*/(2m)$ に減らし近くの積束をそのまま使う．
+積束の閉路による $\rho_i$ の下界も，
+係数を選び直して同じ証明で得られる．
+\end{proof}

@@ -1,0 +1,51 @@
+% !TeX root = ../tensor-limits.tex
+\section{長さの比を問わずに得られる二次元トーラス}
+\label{sec:symplectic-torus-slices}
+
+再び第\ref{sec:geodesic-concentration}節の本質次元三の仮定を置く．
+以下では \eqref{eq:two-length-window}を仮定しない．
+$\kappa_i$ は直径一での Kähler 形式であり，
+$H_i$ を原始偏極，$\mathfrak d_i=H_i^3$ とすると
+$[\kappa_i]=H_i/(D_i^2\mathfrak d_i^{1/3})$ である．
+$Q>0$ は \cite[補題56.1，定理169.1]{Dual} の定数である．
+$B^4(r)$ は $\R^4$ の半径 $r$ の開球を表す．
+
+\begin{theorem}\label{thm:symplectic-torus-slices}
+第\ref{sec:curvature-along-edges}節の結合をとる．
+ほとんど全ての標本について，辺上の点 $x_i$ を任意にとり，
+必要ならさらに部分列をとる．
+ある $R>2$ と，$B_{Rs_i}(x_i)$ の開集合 $U_i$ から
+$B^4(2)$ への滑らかな固有写像 $F_i$ があり，
+$F_i(x_i)=0$，$B_{s_i}(x_i)\subset U_i$ である．
+測度が全体の測度に近づく可測集合 $G_i\subset B^4(1)$ があり，
+$b\in G_i$ に対し次が一様に成り立つ．
+\begin{enumerate}
+\item $b$ は正則値であり，$T_i(b)=F_i^{-1}(b)$ は埋め込まれた
+連結な二次元トーラスである．法束は自明で，
+内在直径は $s_i$ と比較できる．
+\item 向きを選ぶと，誘導面積形式 $dA$ に対し
+\begin{equation}\label{eq:symplectic-torus-slices}
+ \inf_{T_i(b)}\frac{\kappa_i}{dA}\to1,\qquad
+        \operatorname{area}T_i(b)=(Q+o(1))V_i/t_i .
+\end{equation}
+従って $T_i(b)$ はシンプレクティックである．
+\item 第二基本形式 $\mathrm{II}$ について
+\begin{equation}\label{eq:sliced-bending}
+    \int_{T_i(b)}|\mathrm{II}|^2\,dA=o(l_i/s_i),\qquad
+                  \int_{T_i(b)} S_i\,dA=o(1) .
+\end{equation}
+\end{enumerate}
+さらに
+\begin{equation}\label{eq:slice-volume-full}
+ \frac{m_i(F_i^{-1}(B^4(1)\setminus G_i))}{s_i^4/t_i}\longrightarrow0 .
+\end{equation}
+\end{theorem}
+
+ここでの例外の大きさは四次元のパラメータの Lebesgue 測度で測る．
+例外を空にすることや，この定理で $x_i$ そのものを通るトーラスを
+選べることは主張しない．
+\cite[定理28.1，36.1]{Short} でも最後の二つの方向を使う．
+ここでは第五の長さを単位として四つの値を同時に動かすことで，
+ほとんど全ての値で最後まで接平面を調べる．
+その際，\cite[命題108.1]{Dual}で三つの値に対して行った計算で
+残っていた対数の損失を避けられる．

@@ -1,0 +1,85 @@
+% !TeX root = ../tensor-limits.tex
+\section{四つの値を選ぶ確率と最小の長さ}\label{sec:four-slice-probability}
+
+$r'=1$ とする．補題\ref{lem:fifth-projection-bounds}の全ての成分について
+\[
+       f_i=s_i\Psi_i+\sum_u|\nabla^2u|
+\]
+とおく．$\Psi_i$ は命題\ref{prop:profiles-in-small-balls}の証明で使った
+直径一での関数で，Hessian は $s_i$ の単位でとる．
+$E_i$ はこの単位で正規化した六つの場とする．
+\cite[補題60.1の証明]{Dual} と \eqref{eq:hit-profile}により
+\begin{equation}\label{eq:slice-small-energy}
+  \int_{B'_{R+8}(x_i)} f_i^2\,d\mu_i=\epsilon_i^2\to0 .
+\end{equation}
+実際，第一項の二乗積分は $O_R(s_i)$ である．
+$\Psi_i$ による上界に含めた量のほか，$du(E_{i,a})$ の微分も
+$f_i$ の定数倍以下となる．
+
+\begin{proposition}\label{prop:four-slice-probability}
+$B^4(1)$ の測度 $o(1)$ の部分を除けば，次の主張が一様に成り立つ．
+$C_0,c>0$ を任意に固定し，
+\[
+    y\in B'_R(x_i),\qquad |F_i(y)-b|\le C_0 h,\qquad c\sigma_i\le h\le1
+\]
+とする．このとき $\mu_i(B'_h(y))\asymp h^5$ で，
+\begin{equation}\label{eq:slice-small-averages}
+   h^2\av_{B'_h(y)} f_i^2\,d\mu_i=o(1),\qquad
+         \av_{B'_h(y)}|g_i-g_*|\,d\mu_i=o(1)
+\end{equation}
+となる．$g_i$ は枠の Gram 成分，平行形式の成分，$du(E_{i,a})$
+のいずれかで，$g_*$ は \eqref{eq:projection-at-fifth}での定数である．
+例外集合を可測に選び，同じ集合で各固定した $C_0,c$ について
+これらの漸近的な主張を満たすようにできる．
+\end{proposition}
+
+\begin{proof}
+\proofstep{体積の下界を満たす球での和}
+まず $h\ge\sigma_i$ とし，$b$ を $B^4(1)$ の一様分布で選ぶ．
+固定した $c_1>0$ と二進半径 $a\le1$ について，
+$|F_i(y)-b|\le 2C_0 a$ と $\mu_i(B'_a(y))\ge c_1 a^5$ を満たす球で
+\[
+ a^2\av_{B'_a(y)} f_i^2\,d\mu_i
+       \le W_{i,a}(b):=\frac{1}{c_1 a^3}
+           \int_{B'_{R+2}(x_i)\cap\{|F_i-b|\le C'a\}} f_i^2\,d\mu_i .
+\]
+$C'$ には $F_i$ の微分の上界を含めた．
+固定した一点がこの積分領域に入る確率は $C a^4$ 以下である．
+従って
+\[
+     \mathbf E W_{i,a}\le C_{c_1,C_0}a\epsilon_i^2,\qquad
+     \mathbf E\sum_{a\ge\sigma_i/2}\sqrt{W_{i,a}}
+                           \le C'_{c_1,C_0}\epsilon_i .
+\]
+右辺には $s_i/l_i$ の対数が入らない．この和が零に近づくように
+例外集合をとる．例えば和が $\sqrt{\epsilon_i}+1/i$ より大きい部分を除く．
+二乗の和も零に近づく．
+
+\proofstep{下界を帰納的に得る}
+半径一では \eqref{eq:hit-profile}，倍加性および
+補題\ref{lem:fifth-projection-bounds}によって質量の比較と
+各 $g_i$ の平均での収束がある．
+命題\ref{prop:profiles-in-small-balls}で用いた対角の対数も，
+切断後に $x_i$ での値からの平均偏差が $O_R(\sqrt{s_i})$ となる．
+ここでは任意の $h\le1$ で熱時間を $(s_i h)^2$ にできる．
+
+同じ中心で，調べたい半径から上の全ての二進半径で
+$|F_i(y)-b|$ の条件が使える．
+一つ大きい半径まで $\mu_i(B'_{2a}(y))\ge c_* (2a)^5$ があれば，
+倍加性により $\mu_i(B'_a(y))\ge(c_*/2)a^5$ である．
+$c_1<c_*/2$ として上の和を使う．
+Poincaré 不等式で必要な二倍球も含め，同心球の平均の差を
+大きい方から足すと，Gram 成分と対角の対数の切断について
+命題\ref{prop:profiles-in-small-balls}の証明と同じ収束が得られる．
+従って球内の一点で両方の切断が有効となり，対角評価と倍加性で
+$\mu_i(B'_a(y))$ は $a^5$ と比較できる．
+この比較定数は $c_*,c_1$ に依存しないので，先に $c_*$ を十分小さくし，
+次に $c_1$ を選べばよい．下端で $\sigma_i$ の二分の一までは
+倍加性でもよい．
+
+他の成分についても同じ和を使えば
+\eqref{eq:slice-small-averages}の第二の主張を得る．
+二進半径の間と下端の固定倍までは倍加性による．
+$C_0$ と $1/c$ を正整数で上から抑え，その上界を十分ゆっくり
+無限大に送れば最後の主張を得る．
+\end{proof}

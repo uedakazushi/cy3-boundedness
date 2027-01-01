@@ -1,0 +1,62 @@
+% !TeX root = ../tensor-limits.tex
+\section{細長い等位面の内在計量}\label{sec:flat-metric-on-four-slice}
+
+\begin{proposition}\label{prop:flat-metric-on-four-slice}
+定理\ref{thm:symplectic-torus-slices}で $l_i=o(s_i)$ とする．
+さらに測度 $o(1)$ の値を除くと，$T_i(b)$ は平坦な二次元トーラスと
+定数 $1+o(1)$ で双 Lipschitz 同値である．
+この平坦トーラスは，ある $a_i>0$ と $|\beta_i|\le a_i/2$ によって
+\[
+       \R^2/\big(\Z(0,a_i)+\Z(s_i L',\beta_i)\big),\qquad
+       a_i=(Q+o(1))V_i/(t_i s_i L')
+\]
+と書ける．同値写像での第一座標は $s_i\theta_i$ である．
+\end{proposition}
+\begin{proof}
+$q=s_i\theta_i$，$p=s_i L'$ とし，直径一の単位を使う．
+$T=T_i(b)$ での内在的な Hessian を $H_T(q)$ とする．
+\begin{equation}\label{eq:thin-fiber-hess}
+        \int_T |H_T(q)|^2\,dA=o(l_i/s_i),\qquad
+                      l_i\sup_T |H_T(q)|=o(1)
+\end{equation}
+を確認する．
+第一には，前節の第二基本形式の評価と全く同じ余面積公式で
+$\theta_i$ の Hessian の二乗積分を扱い，必要なら例外集合を拡げる．
+制限による差には $|dq|\,|\mathrm{II}|$ を使う．
+第二には，補題\ref{lem:last-model-on-slice}の調和座標で
+$l_i$ を単位とした $F_i,\theta_i$ の拡大を考える．
+$F_i$ と，角の余弦，正弦を近似した各実関数は，
+中心の値を引き $\sigma_i$ で割ったとき，
+この単位で Laplacian とその微分が有界である．
+従って二階微分まで内部収束し，偏角も同様である．
+実際，偏角を滑らかな枝で書くと，拡大後の二階の合成項は
+元の関数の拡大の一階微分の積に $\sigma_i$ を掛けたものである．
+極限は五つの平行な微分をもち，第二基本形式も零となるから，
+第二の主張を得る．
+
+円周 $q=r$ の長さを $a(r)$ とする．
+接ベクトル場 $X=\nabla_T q/|dq|_T^2$ の流れで移動すると，
+長さ要素の対数微分は単位接ベクトル $e$ を使って
+$\langle\nabla_e X,e\rangle$ となる．従って
+$|dq|_T=1+o(1)$ と \eqref{eq:thin-fiber-hess}から
+\[
+   \int_0^p|a'(r)|\,dr\le C\int_T|H_T(q)|\,dA
+       \le C(\operatorname{area}T)^{1/2}
+                    \left(\int_T|H_T(q)|^2\,dA\right)^{1/2}=o(l_i) .
+\]
+特に $a_i=a(0)\asymp l_i$ に対して $a(r)/a_i\to1$ が一様に成立する．
+余面積公式と \eqref{eq:symplectic-torus-slices}から $a_i$ の主張を得る．
+
+$r\in[0,p]$ の上で原点を $X$ に沿って動かし，その原点からの
+弧長に $a_i/a(r)$ を掛けた座標を $z\bmod a_i$ とする．
+$X=\partial_r+B(r,z)\partial_z$ であり，
+$B(r,0)=0$ である．弧長と全長をそれぞれ微分すれば
+\[
+                    |B(r,z)|\le C a_i\sup_T|H_T(q)|=o(1) .
+\]
+従って計量は
+$|dq|_T^{-2}\,dr^2+(a(r)/a_i)^2(dz-B\,dr)^2$
+で，平坦な積計量との比は全ての方向で一に近づく．
+両端の同一視は向きを保つ弧長の平行移動であるから，
+そのずれを符号を合わせて $\beta_i$ とし，$a_i$ を法として選べばよい．
+\end{proof}

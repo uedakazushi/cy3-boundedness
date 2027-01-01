@@ -1,0 +1,36 @@
+% !TeX root = ../tensor-limits.tex
+\section{トーラスに共通の整係数の類}\label{sec:common-torus-class}
+
+ここでは直径一の距離を使う．$\alpha\in H_2(X_i;\Z)$ とするとき
+$\alpha\cdot H_i$ を原始偏極とのペアリングとする．
+$A_i(C,\eta;\alpha)$ は系\ref{cor:four-slices-on-edges}の
+$A_i(C,\eta)$ で，さらに $[T]=\alpha$ を課したものとする．
+
+\begin{theorem}\label{thm:common-torus-class}
+定理\ref{thm:symplectic-torus-slices}の仮定の下で，部分列で
+$\alpha_i\in H_2(X_i;\Z)$ を標本に依存せずに選べて，
+$n_i=\alpha_i\cdot H_i>0$ とすると次が成り立つ．
+\begin{enumerate}
+ \item ほとんど全ての標本で，十分先の全ての辺上の各点について，
+ 第五の長さでとる定理\ref{thm:symplectic-torus-slices}の
+ 等位面は $\alpha_i$ を表すようにとれる．
+ 第四の長さでの \cite[命題48.1]{Dual} の正の原始指標による
+ 整四次類の Poincaré 双対も同じ $\alpha_i$ である．
+ 特に，\cite[定理169.1]{Dual}の $n_i$ に上記の交叉数を使える．
+ \item 各 $0<\eta<1$ について
+ \begin{equation}\label{eq:common-torus-class}
+             \lim_{C\to\infty}\liminf_i m_i(A_i(C,\eta;\alpha_i))=1 .
+ \end{equation}
+ \item \eqref{eq:two-length-window}の下では，
+ 定理\ref{thm:two-length-window}の積束を，
+ 全てのファイバーが $\alpha_i$ を表し，
+ 一様に $\inf \kappa_i/dA\to1$ となるように選べる．
+\end{enumerate}
+\end{theorem}
+
+第一での等位面の選び方は，定理\ref{thm:symplectic-torus-slices}と
+同じ部分列の意味である．すなわち，辺上の点の任意の列に対し
+さらに部分列をとった構成では，十分先の良い値の全てで
+同じ $\alpha_i$ が使える．
+この定理で有限位数の差も許していない．
+$\alpha_i$ が原始的であることは主張しない．

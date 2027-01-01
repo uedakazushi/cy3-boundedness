@@ -2985,4 +2985,27 @@ def two_torus_range():
 
 two_torus_range()
 
+def calibrated_four_slices():
+    from sympy import Matrix, sqrt
+    # tensor-limits, §§122--136. Unit s on the R^4 factors.
+    h,t,s,l,D,d,n,V=symbols("h t s l D d n V",positive=True)
+    assert simplify(h**2*h**4/h**5-h)==0
+    assert simplify(l**(-6)*(t*s*l)*(s**4/t)*(l/s)**5-1)==0
+    assert simplify(s**(-6)*(t*s*l)*s**4/t-l/s)==0
+    assert simplify((t/V*n/(D**2*d**R(1,3))).subs(V,1/(6*D**6))
+                    -6*D**4*t*n/d**R(1,3))==0
+    assert simplify(s**(-4)*(s**4/t)*D**(-6)*sqrt(D**4/s)
+                    -D**(-4)/(t*sqrt(s)))==0
+    assert simplify((D**(-4)/(t*sqrt(s))).subs(s,D**(-3)*t**(-R(1,2)))
+                    -D**(-R(5,2))*t**(-R(3,4)))==0
+    assert simplify(sqrt(s*l)*sqrt(l/s)-l)==0
+    assert simplify(1/(s**4/t/s)-t/s**3)==0
+    # Flat circle coordinates with horizontal shift B
+    a,B,p=symbols("a B p",positive=True)
+    g=Matrix([[1/p**2+a**2*B**2,-a**2*B],[-a**2*B,a**2]])
+    assert simplify(g.det()-a**2/p**2)==0 and simplify(g.inv()[0,0]-p**2)==0
+    assert simplify((g*Matrix([1,B]))[1])==0
+
+calibrated_four_slices()
+
 print("Auxiliary equalities and finite checks passed.")

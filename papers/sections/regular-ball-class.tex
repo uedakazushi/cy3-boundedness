@@ -1,0 +1,63 @@
+% !TeX root = ../tensor-limits.tex
+\section{四次元の球に近い場合の局所的な整係数の類}
+\label{sec:regular-ball-class}
+
+$X$ を向きづけられた閉六次元 Riemann 多様体とする．
+$0<\epsilon<1/10$ に対し，$(x,h)$ で次のような連続な
+$P:\overline B_{10h}(x)\to\R^4$ があるとする．
+\begin{equation}\label{eq:four-euclidean-ball-map}
+ \begin{gathered}
+  P(x)=0,\qquad \sup_{z,z'}
+       \big||P(z)-P(z')|-d(z,z')\big|<\epsilon h ,\\
+     \sup_{w\in\overline B^4(5h)}
+          d(w,P(\overline B_{10h}(x)))<\epsilon h .
+ \end{gathered}
+\end{equation}
+閉球の開近傍に定義された写像だけを考える．
+$P$ による零点の局所向きの類
+$H^4(\R^4,\R^4\setminus\{0\};\Z)$ の正の生成元の引き戻しは，
+零点が開球内のコンパクト集合をなすので
+$H_c^4(B_{10h}(x);\Z)$ の元を与える．
+零延長して $X$ での Poincaré 双対をとる．向きの違いを除くため，
+得た元を符号を除いて $[P]_\pm$ と書く．
+
+\begin{lemma}\label{lem:regular-ball-class}
+ある一様な $\epsilon>0$ で，\eqref{eq:four-euclidean-ball-map}を
+$(x,h)$ と $(y,k)$ で満たす任意の二つの写像 $P,P'$ について，
+\[
+   h\le k\le2h,\quad d(x,y)<h/10
+            \quad\Longrightarrow\quad [P]_\pm=[P']_\pm .
+\]
+このとき \eqref{eq:four-euclidean-ball-map}を満たす $(x,h)$ は
+$X\times(0,\infty)$ の開集合をなし，類はその上で局所一定である．
+\end{lemma}
+\begin{proof}
+$h=1$ とする．$\epsilon\to0$ とした任意の列について，
+ある直交変換 $O$ により $\overline B_2(x)$ 上で
+\[
+                    P'=P'(x)+OP+o(1)
+\]
+が一様に成り立つ．実際，$P$ の値が $\R^4$ の標準基底の各々に
+$\epsilon$ 以内に近い四点を選べる．どれも $x$ からの距離が
+$1+O(\epsilon)$ である．$P'$ でのこれらの像から $P'(x)$ を引くと
+Gram 行列は単位行列に近づく．
+各点と $x$ への距離の二乗の差から，任意の点の像のこれら四方向の
+成分が誤差 $o(1)$ で決まり，主張を得る．
+
+二つの写像の全零点は $B_1(x)$ に入り，
+$|P'(x)|\le1/10+2\epsilon$ である．
+従って十分小さい $\epsilon$ では，$OP$ と $P'$ の線形補間は
+$\partial B_2(x)$ 上で零をとらない．
+切除によって両方の類を $B_2(x)$ で計算でき，
+局所向きの類のホモトピー不変性で一致する．
+$O$ による差は符号だけである．
+開性は，近い中心に対し写像をその中心での値だけ平行移動し，
+閉球の Hausdorff 連続性と不等式の余裕を使えばよい．
+\end{proof}
+
+以後この $\epsilon$ を固定する．閉球が十分良く四次元の閉球に近ければ，
+\eqref{eq:four-euclidean-ball-map}の連続写像がとれる．
+例えば，誤差の小さい距離近似を有限個の細かい網の点で読み，
+その網の小球に従属する一の分割で値を補間して，中心の値を引く．
+距離の誤差と網の幅を $h$ で割った値が零に近づけば，
+新しい写像の二つの誤差も $h$ で割って零に近づく．

@@ -1,0 +1,36 @@
+% !TeX root = ../tensor-limits.tex
+\section{集中点の近くで同じ類を表す互いに離れたトーラス}
+\label{sec:torus-near-concentration}
+
+\begin{corollary}\label{cor:torus-near-concentration}
+本質次元三の同じ仮定で，ある $C>1$ と $\eta_i\to0$ に対し
+定理\ref{thm:geodesic-concentration}の $K_i$ を，
+各 $x\in K_i$ で次のように選べる．
+\eqref{eq:individual-torus}を $C,\eta_i$ で満たすトーラス $T$ があり，
+$[T]=\alpha_i$，$d(x,T)<\eta_i s_i$ である．
+従ってある $c>0$ で，互いの距離が $s_i$ 以上のこのような
+トーラスを少なくとも $c t_i/s_i^3$ 個とれる．
+\end{corollary}
+\begin{proof}
+十分大きい整数 $C$ と $\eta>0$ に対して
+$d(x,A_i(C,\eta;\alpha_i))<\eta s_i$ は開条件である．
+系\ref{cor:four-slices-on-edges}と定理\ref{thm:common-torus-class}から，
+ほとんど全ての標本で，ある $C$ により各固定した $\eta>0$ で
+十分先の全ての辺にこれを課せる．
+命題\ref{prop:two-length-rank}と同様に通過確率の正の下界を保って
+$C$ を固定し，$\eta\to0$ を十分ゆっくりとって，交わりの閉包をとる．
+距離の上界を二倍に緩めれば最初の主張を得る．
+\eqref{eq:two-length-window}があるときは前節の選択とも両立する．
+
+$K_i$ 内で相互距離が $4(C+1)s_i$ 以上の極大の点集合をとる．
+その半径の球で覆えるので，\eqref{eq:hit-frostman}により個数は
+$P_i(4(C+1)s_i)/s_i$ の逆数の定数倍以上である．
+$s_i=o(t_i)$ なのでこれは所要の下界であり，
+各点に対応するトーラスの間の距離も主張の通りである．
+\end{proof}
+
+これらのトーラスはシンプレクティックであるが，
+与えられた複素構造に対する正則曲線であることは分からない．
+各 $i$ で共通のホモロジー類をもち，面積が Kähler 形式の積分と
+比で一に近づくことを使っても，面積が積分に等しいとはいえない．
+また，個数を増やしても $\alpha_i$ の張る部分群の階数は一である．

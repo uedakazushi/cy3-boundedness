@@ -1,0 +1,48 @@
+% !TeX root = ../tensor-limits.tex
+\section{等位面の第二基本形式と周囲の曲率}\label{sec:bending-on-four-slice}
+
+\begin{proof}[定理\ref{thm:symplectic-torus-slices}の証明]
+命題\ref{prop:area-on-four-slice}までで残るのは
+\eqref{eq:sliced-bending}だけである．
+前節までの良い値の集合を $G_i'$ とする．
+$f=F_i$ と書き，$s_i$ の単位で $df$ の最小特異値は
+$F_i^{-1}(G_i')$ の全点で $1/2$ 以上である．
+従って $T_i(b)$ の第二基本形式はこの単位で
+$2|\nabla^2 f|$ 以下となる．
+二次元では第二基本形式の二乗積分は単位を変えても同じである．
+従って補題\ref{lem:fifth-projection-bounds}と余面積公式により
+\begin{align*}
+    \int_{G_i'}\int_{T_i(b)}|\mathrm{II}|^2\,dA\,db
+     &\le C \frac{V_i}{s_i^6}\frac{s_i^4}{t_i}
+                        \int_{U_i}|\nabla^2 f|^2\,d\mu_i
+                           =o(l_i/s_i) .
+\end{align*}
+
+一方，直径一の単位で $|df|\le C/s_i$ である．
+\eqref{eq:hit-absolute}は補題\ref{lem:curvature-along-edges}で
+$x_i$ にも使える．よって
+\begin{align*}
+   \int_{G_i'}\int_{T_i(b)} S_i\,dA\,db
+      &\le C s_i^{-4}\int_{B_{R s_i}(x_i)}S_i\,dV_{g_i}\\
+      &\le C'\frac{V_i}{t_i}\sqrt{M_i/s_i}
+          \le C''\frac{D_i^{-4}}{t_i\sqrt{s_i}} .
+\end{align*}
+ここでは $M_i\le C D_i^4$ を用いた．
+$s_i\ge c D_i^{-3}t_i^{-1/2}$ と
+$t_i^{-1}=O(1+\log D_i)$ から，最後の量は
+$O(D_i^{-5/2}t_i^{-3/4})=o(1)$ である．
+この二つの積分をそれぞれ $l_i/s_i$ と一で割り，
+平均の平方根を超える値を除けばよい．
+\end{proof}
+
+\begin{corollary}\label{cor:bending-on-four-slice}
+同じ $b\in G_i$ に対し，誘導計量の Gauss 曲率 $K_{i,b}$ は
+$\int_{T_i(b)}|K_{i,b}|\,dA\to0$ を満たす．
+また外側の接束の Levi--Civita 接続をこのトーラスに引き戻したときの
+曲率の絶対値の積分も零に近づく．
+\end{corollary}
+\begin{proof}
+最初の主張は Gauss の式
+$|K_{i,b}|\le S_i+|\mathrm{II}|^2/2$ と
+\eqref{eq:sliced-bending}による．第二の主張は曲率の引き戻しによる．
+\end{proof}

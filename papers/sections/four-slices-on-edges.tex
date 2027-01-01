@@ -1,0 +1,66 @@
+% !TeX root = ../tensor-limits.tex
+\section{最短線と体積で選んだ点の近くのトーラス}
+\label{sec:four-slices-on-edges}
+
+$C>1$，$0<\eta<1$ に対し，次の条件を満たす
+埋め込まれた二次元トーラス $T$ を考える．
+\begin{equation}\label{eq:individual-torus}
+ \begin{gathered}
+    s_i/C<\diam_T T<Cs_i,\qquad
+    \inf_T\kappa_i/dA>1-\eta,\qquad
+    \left|\frac{t_i}{V_i}\operatorname{area}T-Q\right|<\eta,\\
+          (s_i/l_i)\int_T|\mathrm{II}|^2\,dA+\int_T S_i\,dA<\eta .
+ \end{gathered}
+\end{equation}
+向きは $\kappa_i$ で定め，法束は自明とする．
+
+\begin{corollary}\label{cor:four-slices-on-edges}
+次の二つが成り立つ．
+\begin{enumerate}
+\item 第\ref{sec:curvature-along-edges}節のほとんど全ての標本について，
+ある $C$ に対し，各 $0<\eta<1$ で十分先の任意の辺上の各点 $x$ から
+距離 $\eta s_i$ 未満に \eqref{eq:individual-torus}の $T$ の点がある．
+\item $A_i(C,\eta)$ を \eqref{eq:individual-torus}の $T$ のいずれかに
+属する点全体とする．この集合は開で，任意の固定した $0<\eta<1$ で
+\[
+                    \lim_{C\to\infty}\liminf_i m_i(A_i(C,\eta))=1 .
+\]
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+第一で先に $C$ を固定する．辺上の $T'$ の直径とその逆数は
+\cite[命題56.2]{Dual}で標本ごとに有界である．
+$r'=1$ では，命題\ref{prop:circle-on-four-slice}の弧の持ち上げによって
+内在直径を $s_i$ で割った量は $L'/2+o(1)$ となる．
+最後の円周の直径による項は $O(l_i/s_i)=o(1)$ である．
+$r'=2$ では同じ比は $\diam T'+o(1)$ となる．
+下界は外側の距離から分かり，上界は極限トーラスでの最短線を
+同命題の有限個のグラフに沿って近似すればよい．
+実際，両端の極限をとり，線分の分点を重なりの内部にとれば，
+各グラフでの一階収束で長さの誤差は零に近づく．
+従っていずれも全ての可能な極限の直径と逆数の上界の二倍を超える
+$C$ を選べばよい．
+その $C$ で，固定した $\eta$ に対し反例の点の列があるとする．これに
+定理\ref{thm:symplectic-torus-slices}を用いる．
+\eqref{eq:slice-volume-full}と
+$F_i(x_i)=0$，微分の上界，固定小球の質量下界から，
+$B'_{\eta}(x_i)$ には良い値の逆像の点があるので矛盾する．
+
+第二の開性は，トーラスを小さい滑らかな微分同相で移せば，
+全ての狭義不等式が保たれることによる．
+結論に反すれば，$C_i\to\infty$ となる列とある $\delta>0$ に対し，
+$A_i(C_i,\eta)$ の補集合 $E_i$ の質量を $\delta$ 以上にできる．
+\[
+     q_i(z)=\frac{m_i(B_{\alpha s_i}(z)\cap E_i)}
+                         {m_i(B_{\alpha s_i}(z))}
+\]
+とする．$\alpha=1/4$ として，倍加性と Fubini により
+$\int q_i\,dm_i\ge 2^{-6}\delta$ である．
+一方，結合で頂点 $z_i$ をとり定理\ref{thm:symplectic-torus-slices}を使うと，
+ほとんど確実に $q_i(z_i)\to0$ となる．実際，任意の部分列から
+さらに部分列で，積座標への一様収束により
+$B'_\alpha(z_i)\subset F_i^{-1}(B^4(1))$ であり，
+良い値の全ての逆像が $A_i(C_i,\eta)$ に入る．
+\eqref{eq:slice-volume-full}と \eqref{eq:hit-profile}で主張を得る．
+有界収束に矛盾する．
+\end{proof}

@@ -1,0 +1,45 @@
+% !TeX root = ../tensor-limits.tex
+\section{独立な二点を使って共通の類を決める}\label{sec:torus-class-on-edges}
+
+\begin{proof}[定理\ref{thm:common-torus-class}の第一，第二の主張の証明]
+$h_i=\sqrt{t_i s_i}$ とする．
+各 $z\in X_i$ に対して \eqref{eq:four-euclidean-ball-map}が
+$(z,h_i)$ で可能であり，その類が $H_i$ と零でないペアリングを
+もつとき，ペアリングが正となる符号をとって $a_i(z)$ と書く．
+他の点では $a_i(z)=0$ とする．
+補題\ref{lem:regular-ball-class}でこれは可測であり，
+非零の各値の逆像は開である．
+
+独立な二頂点 $z_i,z_i'$ について，前節の命題と
+命題\ref{prop:area-on-four-slice}で
+\[
+                \Pr\{a_i(z_i)=a_i(z_i')\ne0\}\to1
+\]
+となる．実際，結合でほとんど全ての標本で十分先に一致し，
+零となる部分列があれば，その部分列で第五の長さの構成を
+行って正の交叉数に反する．独立性により上の確率は
+\[
+         \sum_{\alpha\ne0}m_i\{a_i=\alpha\}^2
+                       \le\max_{\alpha\ne0} m_i\{a_i=\alpha\}
+\]
+である．$H_2(X_i;\Z)$ は可算である．最大値を与える $\alpha_i$ を
+選び，例外確率が可和となる部分列に移る．
+
+従って有限個の頂点の結合で，ほとんど確実に十分先では
+各頂点で $\alpha_i$ となる．命題\ref{prop:changing-the-radius}から
+全ての辺上で，その中間の半径について同じ結論を得る．
+さらに第四と第五の長さでの積の向きは
+$H_i$ とのペアリングが正になるようにとったので第一の主張が従う．
+この部分列は標本によらない．
+
+$A_i(C,\eta;\alpha_i)$ の開性には，恒等写像とイソトピックな
+小さい微分同相での移動を使う．
+系\ref{cor:four-slices-on-edges}の後半の証明で，
+頂点 $z_i$ における全ての良い値の逆像が $\alpha_i$ を表すことを
+加えれば，\eqref{eq:common-torus-class}を得る．
+\end{proof}
+
+大きい測度の部分で類が一致するだけならば，
+例外確率を可和にする前から $m_i\{a_i=\alpha_i\}\to1$ が分かる．
+ここで使ったのは $H_i$ が向きの選択を与えることだけであり，
+$H_2(X_i;\Z)$ に有限位数の元がないことは必要ない．

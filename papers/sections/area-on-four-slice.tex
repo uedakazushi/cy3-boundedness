@@ -1,0 +1,49 @@
+% !TeX root = ../tensor-limits.tex
+\section{等位面上の偏極と面積の主項}\label{sec:area-on-four-slice}
+
+\begin{proposition}\label{prop:area-on-four-slice}
+前節の $T_i(b)$ の整係数のホモロジー類は $b$ によらない．
+原始偏極との交叉数 $n_i(x_i)$ は正の整数であり，
+\begin{equation}\label{eq:area-on-four-slice}
+   \frac{6D_i^4t_i}{\mathfrak d_i^{1/3}} n_i(x_i)\longrightarrow Q .
+\end{equation}
+\eqref{eq:symplectic-torus-slices}と \eqref{eq:slice-volume-full}が成り立つ．
+\end{proposition}
+\begin{proof}
+$B^4(2)$ のコンパクト台の整係数の四次コホモロジーの正の生成元を
+$F_i$ で引き戻し，$X_i$ に零延長する．固有性によりこの操作ができる．
+その Poincaré 双対はどの正則値での向きつき逆像の基本類とも一致する．
+これは正則値の小球の局所的な向きの類を引き戻すと
+逆像の Thom 類となるためである．よってホモロジー類は一定であり，
+前節の $\kappa_i$ の符号から交叉数は正である．
+
+$\psi$ を $B^4(1)$ 内にコンパクトな台をもつ全積分一の滑らかな四形式とする．
+\[
+ \frac{t_i}{V_i}\int_{U_i} F_i^*\psi\wedge\kappa_i
+                =\frac{6D_i^4 t_i}{\mathfrak d_i^{1/3}} n_i(x_i)
+\]
+である．左辺を $s_i$ の単位で書くと，
+$F_i^*\psi$ と $(s_i^{-2}\kappa_i)^2/2$ の内積を
+$\mu_i$ について積分したものとなる．
+補題\ref{lem:fifth-projection-bounds}で微分が有界で平均二乗収束し，
+複素平面での極限の内積は $\psi$ の体積に対する係数だから，
+\eqref{eq:projection-at-fifth}の測度で極限は $Q$ である．
+従って \eqref{eq:area-on-four-slice}が成立し，
+$\kappa_i/dA\to1$ から \eqref{eq:symplectic-torus-slices}を得る．
+
+$J_i$ を $s_i$ の単位での $F_i$ の四次元 Jacobian とすると，
+$\int_{U_i}|1-J_i|\,d\mu_i\to0$ である．
+任意の上記の良い値の集合 $G_i$ に対し，余面積公式により
+\[
+ \int_{F_i^{-1}(G_i)}J_i\,d\mu_i=
+      \int_{G_i}\frac{t_i}{V_i}\operatorname{area}T_i(b)\,db
+                       \longrightarrow Q\,|B^4(1)| .
+\]
+一方 $\mu_i(F_i^{-1}(B^4(1)))$ も，値の一様収束と極限の境界の
+測度零により同じ量に近づく．よって \eqref{eq:slice-volume-full}を得る．
+これはさらに測度 $o(1)$ の値を除いても保たれる．
+\end{proof}
+
+この整数は \cite[命題48.1]{Dual} の整数と同じ極限の式を満たす．
+整数そのものの一致には，規格化した極限の式に加えて
+整係数の類の比較が必要となる．
