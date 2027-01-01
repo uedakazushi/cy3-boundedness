@@ -29,7 +29,7 @@
 \widowpenalty=6000
 \title{非崩壊 RCD 空間の双対性と\\Calabi--Yau 三次元多様体の崩壊極限}
 \author{}
-\date{2027年1月1日\quad v3.2}
+\date{2027年1月1日\quad v3.3}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -75,6 +75,8 @@ Hausdorff 次元 $3/2$ を超えることを示す．
 ともに零である．
 変形点を選ぶと，曲率の二乗平均が有界な場合の距離空間は，
 閉区間か，内点の錐点が高々二つの平坦な閉円板に限られる．
+さらに三次元で最初の角方向がその複素構造で定まる一本でないならば，
+整三次類の第一極小値は $o(D^{-1})$ である．
 \end{abstract}
 
 \section{序論}\label{sec:intro}
@@ -381,6 +383,15 @@ Lytchak--Stadler \cite[定理1.1]{LS} の二次元の定理と，
 \cite[系76.2]{Short}を用いると，定理\ref{thm:flat-disc}の
 閉区間と平坦な閉円板のリストが残る．
 
+最後に第\ref{sec:regular-heat-paths}--\ref{sec:fourth-minimum}節では，
+本質次元三で符号を除いて指定できる整指標を用いる．
+\cite[第20節]{XLi} では角座標の周期が零のときに複素平面で
+微分の行列式を積分する．ここでは周期が離散的な場合に円筒を用いる．
+二つの指標のときは，熱試験の勾配による流れと
+\cite[系13.5]{XLi} を使って各指標の可積分性を得る．
+次数が $O(D^6)$ で第一極小値が $c/D$ 以上なら，
+\cite[定理34.1]{Short} と合わせて閉区間への収束を得る．
+
 \input{sections/cocycle-passage}
 \input{sections/thick-loops}
 \input{sections/maximal-density}
@@ -475,6 +486,11 @@ Lytchak--Stadler \cite[定理1.1]{LS} の二次元の定理と，
 \input{sections/surface-angles}
 \input{sections/interior-rotation}
 \input{sections/flat-disc}
+\input{sections/regular-heat-paths}
+\input{sections/scalar-path-rule}
+\input{sections/cylinder-characters}
+\input{sections/angular-spacing}
+\input{sections/fourth-minimum}
 
 \begin{thebibliography}{99}
 \bibitem{AKP} S. Alexander, V. Kapovitch and A. Petrunin,
@@ -484,6 +500,9 @@ Lytchak--Stadler \cite[定理1.1]{LS} の二次元の定理と，
 \bibitem{BBP} C. Brena, E. Bruè and A. Pigati,
 \emph{Lower Ricci Curvature Bounds and the Orientability of Spaces},
 \arx{2412.19288v1}.
+\bibitem{BPS} E. Bruè, E. Pasqualetto and D. Semola,
+\emph{Rectifiability of $\RCD(K,N)$ spaces via $\delta$-splitting maps},
+\arx{2001.07911v1}.
 \bibitem{BNS} E. Bruè, A. Naber and D. Semola,
 \emph{Boundary regularity and stability for spaces with Ricci bounded below},
 \arx{2011.08383v1}.

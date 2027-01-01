@@ -2558,4 +2558,21 @@ def critical_reflection95():
     assert R(1,2)*2==1 and 1-R(2,3)==R(1,3)>0
 critical_reflection95()
 
+def check_cylinder_character():
+    # The two functions descend under (x,y) -> (-x,-y) and x -> x+ell.
+    from sympy import atan, cos, sin, pi
+    x, y, ell = symbols("x y ell", real=True, positive=True)
+    k = 2*pi/ell
+    h, b = 2 - 1/(1+y*y), atan(y)
+    u, v = h*cos(k*x), b*sin(k*x)
+    for f in (u,v):
+        assert simplify(f.subs({x:-x, y:-y}) - f) == 0
+        assert simplify(f.subs(x,x+ell) - f) == 0
+    determinant = diff(u,x)*diff(v,y)-diff(u,y)*diff(v,x)
+    expected = -k*(h*sin(k*x)**2/(1+y*y) + 2*y*b*cos(k*x)**2/(1+y*y)**2)
+    assert simplify(determinant-expected) == 0
+    assert 2-R(1,4)-1-R(1,8) == R(5,8)
+
+check_cylinder_character()
+
 print("Auxiliary equalities and finite checks passed.")

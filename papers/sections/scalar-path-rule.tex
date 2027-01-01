@@ -1,0 +1,95 @@
+% !TeX root = ../limit-duality.tex
+\section{枠上の微分から大域的な方向微分へ}\label{sec:scalar-path-rule}
+
+三つの熱試験の勾配の Gram 行列式が正の閾値を超えるところを
+枠と呼ぶ．閾値を下げてから切断する慣例は第\ref{sec:angular-data}節と同じである．
+
+\begin{proposition}\label{prop:scalar-path-rule}
+定理\ref{thm:horizontal-zero}の設定で \cite[系13.5]{XLi} を使う．
+$U$ は有界可測で，どの枠の上でも有界 Sobolev 関数に一致するとする．
+熱試験 $f$ に対し，枠で定義した $G=dU(\nabla f)$ が
+全体で $L^1(m)$ に属せば，
+\begin{equation}\label{eq:scalar-path-rule}
+          \int U\Delta f\,dm=-\int G\,dm .
+\end{equation}
+ここで $|dU|$ の大域的な積分は仮定しない．
+\end{proposition}
+
+\begin{proof}
+\proofstep{曲線の速度と測度の変分}
+前節の $\pi$ について，$b\in W^{1,2}$ ならばほとんど全ての曲線上で
+\begin{equation}\label{eq:scalar-velocity}
+        \frac d{dt}b(\gamma(t))=\langle db,df\rangle(\gamma(t))
+\end{equation}
+である．実際，$b$ が熱試験ならば，滑らかな空間での積分形に極限がとれる．
+右辺の内積は強収束するから，連続関数で近似した誤差は圧縮の上界で抑えられる．
+次に熱試験の線型包の稠密性と，圧縮および速度の上界による曲線上の
+$W^{1,2}$ 近似を使う．代表は準連続代表をとってよい．
+実際，開集合の近傍で一以上の切断の曲線上の上限の二乗平均は
+その Sobolev ノルムの二乗の定数倍以下である．
+よって容量零の集合はほとんど全ての曲線に当たらず，
+Lipschitz 近似での極限も同じ代表になる．
+これは \cite[補題20.4の証明]{XLi} の容量の議論である．
+
+また有界可測な $U$ に対し
+\begin{equation}\label{eq:path-mass}
+ \int \big(U(\gamma(t))-U(\gamma(0))\big)\,d\pi
+     =-\int_0^t\!\int U(\gamma(a))\,\Delta f(\gamma(0))\,d\pi\,da .
+\end{equation}
+実際，滑らかな空間上で
+$\partial_a(U_i\circ\Phi_{i,a})=d(U_i\circ\Phi_{i,a})(\nabla f_i)$
+を積分すればよい．この式の積分形は連続関数にも近似で成立し，
+共通空間の連続関数に対し $\Delta f_i$ の強収束により極限がとれる．
+さらに圧縮の上界と $\Delta f$ の有界性により $L^1(m)$ 近似で従う．
+
+\proofstep{行列式の閾値}
+定理\ref{thm:horizontal-zero}により三勾配での複素体積形式は零で，
+\cite[第12節，系13.5]{XLi} の仮定を満たす．
+従って Euclid 正則点では容量零の集合を除き，
+可算個の熱試験の三つ組のいずれかが階数三をもつ．
+ここでは Gram 成分の準連続代表を使う．
+補題\ref{lem:regular-heat-paths}と前段により，
+ほとんど全ての曲線で，各時刻の近傍で一つの枠が使える．
+各枠では仮定の延長に \eqref{eq:scalar-velocity}を用いる．
+可算個の延長を同時に扱え，ほとんど全ての時刻での一致から
+絶対連続な代表は重複区間でも一致する．
+有理閾値だけで十分であり，有限個の区間で全体を覆える．
+よって曲線上の $U$ の微分は $G(\gamma(t))$ である．
+各固定時刻でも例外は $\pi$ 零集合である．
+
+この微分を積分して \eqref{eq:path-mass}に入れ，$t$ で割って $t\downarrow0$
+とする．$G,U$ は連続関数で $L^1$ 近似して圧縮を使えば，
+曲線上の値が時刻零で $L^1(\pi)$ 連続と分かるから，主張を得る．
+\end{proof}
+
+\begin{corollary}\label{cor:fixed-angular-weight}
+向きつきの非零の整指標 $b=o\otimes\lambda$ が可測に選ばれ，
+ほとんど全ての辺で符号を除いて運ばれるとする．
+このとき
+\[
+                w|\lambda|\in L^l(m)\qquad(1\le l<3).
+\]
+\end{corollary}
+\begin{proof}
+$y=w^{2/3}|\lambda|$，$\widehat\lambda=\lambda/|\lambda|$ とする．
+\eqref{eq:angular-transport}より
+\[
+  P=\tfrac23\Pi_{\mathcal V}-\widehat\lambda\otimes\widehat\lambda,\qquad
+    d\chi(y)(\nabla f)=y\chi'(y)P:\mathcal S(f)
+\]
+が枠上で成り立つ．実際，辺上で $\log y$ を微分し，
+$\chi,y\chi'(y)$ が有界な $C^1$ 関数を用いると，枠の閾値の上では
+微分の長さに $L^2$ の上界がある．小さい閾値で切断して
+\cite[補題20.9]{XLi} のスカラーの判定法を使えばよい．
+右辺は全体で二乗可積分なので，命題\ref{prop:scalar-path-rule}から
+\[
+             \int \chi(y)\Delta f\,dm
+                =-\int y\chi'(y)P:\mathcal S(f)\,dm .
+\]
+$P$ の垂直成分の固有値は $-1/3,2/3,2/3$ である．
+従って命題\ref{prop:angular-cubic-integrability}の
+$D_N$ を用いた評価を適用できる．$y\in L^l$ となり，$w$ の上界を使えばよい．
+\end{proof}
+
+この系は，二次元の格子から一つの指標を指定したときにも使える．
+格子の余体積の逆数の評価だけでは，一つずつの指標の長さの上界は得られない．

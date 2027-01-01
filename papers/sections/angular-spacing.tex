@@ -1,0 +1,46 @@
+% !TeX root = ../limit-duality.tex
+\section{非零の周期をもつ整指標と周期群}\label{sec:angular-spacing}
+
+\begin{theorem}\label{thm:angular-spacing}
+定理\ref{thm:horizontal-zero}の設定および
+命題\ref{prop:scalar-path-rule}の外部入力の下で，次のいずれかが成り立つ．
+\begin{enumerate}
+\item $r=1$，$A=\R\nu$ がほとんど至る所で成り立つ．
+\item 向きつきの整指標のうち，ほとんど全ての辺で符号を除いて運ばれる
+一つの原始指標 $b$ について，$\mathcal P(b)$ は実一次元の直線全体である．
+\end{enumerate}
+第二の場合，$r=1$ なら生成元をとれる．
+$r=2$ で $j$ の核が有理的ならばその原始生成元をとれる．
+$r=2$ で $j$ の核が有理的でなければ，
+向きつきの格子全体を各辺に沿って同じ格子と同定でき，
+その基底の少なくとも一方が第二の場合を与える．
+\end{theorem}
+\begin{proof}
+命題\ref{prop:complex-angular-plane}により $r=1,2$ である．
+第一の場合でないとし，系\ref{cor:fixed-angular-weight}の条件を満たして
+$\lambda_{\mathcal W}$ が正の測度の上で非零になる原始指標を選ぶ．
+$r=1$ では生成元を選べる．$r=2$ のとき $j$ は非零で，
+$j$ が整格子上でとる値の部分群は辺の両端で等しい．
+従って，この部分群はほとんど至る所で一つである．
+実際，Fubini で一つの基点を選んでその点からの運搬を使えばよい．
+階数一の部分群なら $j$ の核の整生成元が符号を除いて運ばれる．
+$\langle\nu,\lambda\rangle=0$ なので $\lambda_{\mathcal W}\ne0$ である．
+
+値の部分群が階数二なら，その固定した $\Z$ 基底の原像が一意に存在する．
+可測な格子の基底から整数を列挙して選べるので，これらは可測であり，
+ほとんど全ての辺で指定した符号も保って運ばれる．
+二つの独立な実指標が両方 $\R\nu$ に入ることはなく，
+所要の原始指標が得られる．この場合は $j$ の核の実生成元に
+整係数での釣り合いを要求していない．
+
+こうして選んだ $b$ について
+$|\eta_b|\le\sqrt2 w|\lambda|$ は系\ref{cor:fixed-angular-weight}から
+二乗可積分である．その符号つきの周期は
+命題\ref{prop:angular-phase}の整係数で釣り合う周期である．
+従って $\mathcal P(b)$ は一つの実直線に入る．
+補題\ref{lem:cylinder-characters}がその中の離散群に入る可能性を排除するから，
+閉加法群は直線全体である．
+\end{proof}
+
+ここで述べたのは全ての標本から作る閉群についてであり，
+一つの有限なグラフで既に稠密になるとは限らない．

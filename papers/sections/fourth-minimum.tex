@@ -1,0 +1,108 @@
+% !TeX root = ../limit-duality.tex
+\section{第四の長さにおける整三次類の第一極小値}\label{sec:fourth-minimum}
+
+$\lambda_{1,i},\lambda_{2,i}$ を捩れを除いた整三次コホモロジーの
+Hodge ノルムについての逐次極小値とし，
+\[
+           a_i=\sqrt{V_i}/t_i,\qquad V_i=1/(6D_i^6)
+\]
+とおく．$t_i$ は第四の長さである．ここでの $a_i$ は
+\cite[第20節]{XLi} の第四の長さを表す記号と異なる．
+
+\begin{theorem}\label{thm:fourth-minimum}
+系\ref{cor:remaining-dimensions}の変形点において
+本質次元三とし，定理\ref{thm:angular-spacing}と同じ外部入力を用いる．
+最初のトーラスについて $r=1,\ A=\R\nu$ がほとんど至る所で成り立つ
+場合を除き，次の評価を得る．
+\begin{equation}\label{eq:fourth-minimum}
+        \lambda_{1,i}=o(a_i),\qquad
+        D_i\lambda_{1,i}\longrightarrow0,\qquad
+        \liminf_i\lambda_{2,i}>0.
+\end{equation}
+$b_3\ge4$ ならば \cite[定理18.1]{Short} の第二の場合が最終的に成り立ち，
+最短元 $v_i$ の $(2,1)$ 成分は $O(\lambda_{1,i}^{1+1/128})$ である．
+\end{theorem}
+\begin{proof}
+\proofstep{実直線上の間隔}
+$a_i\to0$ である．$b_3$ を一定にした任意の部分列から始める．
+定理\ref{thm:angular-spacing}の第二の場合の指標をとる．
+その全ての符号つきの周期 $I$ に対して，標本に関する零集合を除き，
+\eqref{eq:angular-period}より
+\begin{equation}\label{eq:period-spacing}
+     \|u_i\|=O(a_i),\qquad
+       Q_i(u_i,\widehat\Omega_i)/a_i\longrightarrow-\xi I/\sqrt8 .
+\end{equation}
+ここで $\xi$ は \eqref{eq:limiting-periods}の絶対値一の係数である．
+この推論では，初めに数列だけに依存する部分列をとってから，
+個々の標本に応じてさらに部分列をとってよい．
+
+$b_3\ge4$ で \cite[定理18.1]{Short} の第一の場合が無限回あれば，
+その部分列上では \eqref{eq:period-spacing}の左の上界と射影の評価により
+右の極限はいつも零になる．実際，$\|u_i\|\le C a_i$ に対して
+$|Q_i(u_i,\widehat\Omega_i)|\le C'(a_i)^{1+1/128}$ である．
+よって周期群が零になり矛盾する．従って同定理の第二の場合で，
+$\lambda_{2,i}$ の正の下界と最短元の成分の評価を得る．
+$b_3=2$ でも非零の周期の存在により $\lambda_{1,i}=O(a_i)$ で，
+階数二の交叉数の整数性から $\lambda_{1,i}\lambda_{2,i}\ge1$ である．
+ここで最短元の上界は，比が発散する部分列があれば
+\eqref{eq:period-spacing}を適用して非零の周期と矛盾するという意味である．
+
+従って $u_i$ は最終的に最短の原始元 $v_i$ の整数倍であり，
+いずれの場合も
+\[
+       |Q_i(v_i,\widehat\Omega_i)|/\lambda_{1,i}\longrightarrow1/\sqrt2
+\]
+となる．これは実元での共役な二成分のノルムが同じことによる．
+もし $\lambda_{1,i}/a_i$ に正の下界がある部分列があれば，
+$Q_i(v_i,\widehat\Omega_i)/a_i$ が零でない複素数 $c$ に収束するか，
+絶対値が発散するように部分列をとる．
+前者なら，全ての周期は $-\sqrt8\,\xi^{-1}c\Z$ に入り，
+後者なら全ての周期が零になる．
+実際，整数倍の係数は標本ごとに有界だからである．
+どちらも定理\ref{thm:angular-spacing}に反する．
+
+\proofstep{直径との比較}
+$V_i\asymp t_i\ell_{i,5}\ell_{i,6}\le C t_i^3$ なので
+$a_i\le C V_i^{1/6}=O(D_i^{-1})$ であり，残る評価も従う．
+\end{proof}
+
+\begin{corollary}\label{cor:fourth-minimum}
+同じ変形点と外部入力で，$D_i^3t_i\lambda_{1,i}$ に正の下界があれば
+$r=1$，$A=\R\nu$ がほとんど至る所で成り立ち，
+$d_i\ge c_1 D_i^{12}t_i^3$ を得る．
+特に本質次元三なら
+\[
+              \min\{D_i^6/d_i,\ D_i\lambda_{1,i}\}\longrightarrow0 .
+\]
+$b_3\ge4$ で $d_i=O(D_i^6)$ ならば
+\cite[定理12.1，18.1]{Short} の族の積分比について
+$R(S_i)/D_i^2\to\infty$ となる．
+\end{corollary}
+\begin{proof}
+第一の主張は定理\ref{thm:fourth-minimum}と命題\ref{prop:integral-angle}
+による．後者の次数の下界から $d_i/D_i^6\to\infty$ が従う．
+従って最小値が正に離れる部分列はいずれの場合にもない．
+最後は変形点で $\lambda_{1,i}\ge c R(S_i)^{-1/2}$ となることと
+$D_i\lambda_{1,i}\to0$ による．
+\end{proof}
+
+\cite[第20節]{XLi} の (20.1) では $D_i^3 t_i\lambda_{1,i}\to\infty$
+が要求される．正の下界だけで済むのは，ここでは変形点を指定し，
+周期の間隔が正である場合に円筒への写像を使えるためである．
+この下界がない場合と，最初の一本が $\nu$ である場合は残る．
+
+\begin{corollary}\label{cor:line-or-short}
+同じ仮定で本質次元を指定せず，\cite[定理34.1]{Short} も用いる．
+$d_i=O(D_i^6)$ かつ $\liminf_i D_i\lambda_{1,i}>0$ ならば，
+極限の距離空間は長さ一の閉区間である．
+\end{corollary}
+\begin{proof}
+系\ref{cor:remaining-dimensions}の候補のうち，三は系\ref{cor:fourth-minimum}，
+二は \cite[定理34.1]{Short} により不可能である．
+本質次元一では \cite{KL} の分類による．
+円周ならば近似多様体から円周への連続写像で基本群を全射にするものができる．
+実際，誤差が零に近づく近似写像を，小さい球の被覆の分割で
+$\R^2$ 内で平均して円周に射影する．周上の細分点に近い点を順につなぐ
+最短線の像は各小弧の小さい近傍に入り，一周する．
+これは $b_1(X_i)=0$ に反する．
+\end{proof}

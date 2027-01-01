@@ -1,0 +1,79 @@
+% !TeX root = ../limit-duality.tex
+\section{円筒に値をとる角座標の原始関数}\label{sec:cylinder-characters}
+
+第\ref{sec:complex-angular-plane}節の設定とし，
+系\ref{cor:fixed-angular-weight}の指標 $b$ をとる．
+ただし以下の補題では $b$ は実指標でもよく，
+$|\eta_b|\in L^2$ を直接仮定する．
+各点でその符号を可測に選び，辺 $xy$ に沿って $b_x$ を運んだものが
+$\epsilon_{xy} b_y$ なら $\epsilon_{xy}=\pm1$ をその辺の符号とする．
+始点の符号を用いて
+\[
+                    I_{xy}=\int_{xy}\eta_b
+\]
+とする．辺を逆にすれば $I_{yx}=-\epsilon_{xy}I_{xy}$ である．
+有限個の独立な標本の上で，辺に整数 $n_{xy}$ を与え，
+各頂点で出る係数の和が入る係数に辺の符号を掛けた和に等しいとき，
+$\sum n_{xy}I_{xy}$ を符号つきの周期と呼ぶ．同じ頂点や辺を何度でも使える．
+全ての有限標本と全ての整数割当てについて，
+釣り合わないときは零を代入した周期の分布の台を合わせ，
+その生成する閉加法群を $\mathcal P(b)\subset\C$ とする．
+
+\begin{lemma}\label{lem:cylinder-characters}
+ある実軸の向きと $\ell>0$ について
+$\mathcal P(b)\subset\ell\Z$ であれば，
+$\lambda_{\mathcal W}=0$ がほとんど至る所で成り立つ．
+\end{lemma}
+\begin{proof}
+$\Omega$ に位相を掛けて指定した軸を実軸にする．
+加法群 $T=\C/\ell\Z$ において，可測な値 $u_x$ で
+\begin{equation}\label{eq:cylinder-step}
+              u_y=\epsilon_{xy}(u_x+I_{xy})\qquad\text{in }T
+\end{equation}
+となるものを求める．標本の仮定により，ほとんど全ての有限標本で
+符号の積が正の閉路の合成は恒等写像である．実際，経路の最初の係数を一とし，
+辺ごとに符号を掛けて次の係数をとれば釣り合い，平行移動量が零となる．
+符号の積が負の二閉路は同じ点を基点とすれば同じ反転になる．
+二閉路を続けて通れば符号の積が正となるからである．
+
+Fubini により一つの基点を固定し，そこから二点を回る三角形を使う．
+負の三角形が正の確率であれば，独立な二組の二点を用いた前段の一致により
+その反転はほとんど確実に一つである．その固定点を $u$ の初期値にとる．
+$T$ で二倍写像は全射だから固定点がある．
+負の三角形が確率零ならば初期値は任意でよい．
+基点から一辺で運んで可測な $u_x$ を得る．
+三角形の合成が初期値を保つから \eqref{eq:cylinder-step}が従う．
+
+最短線の部分線分での運搬と積分の整合性により，
+$u$ は辺に沿って運ぶ符号を用いれば，微分 $\eta_b$ の絶対連続な代表をもつ．
+ここでは命題\ref{prop:angular-phase}の末尾と同じく，
+一端と中間点の同時分布の絶対連続性を使った．
+$u=x+\sqrt{-1}y$ とし，$k=2\pi/\ell$，
+\[
+ h(y)=2-\frac1{1+y^2},\qquad b_0(y)=\arctan y,\qquad
+ U_1=h(y)\cos(kx),\qquad U_2=b_0(y)\sin(kx)
+\]
+とおく．これら二つの実関数は周期的で，$(x,y)\mapsto(-x,-y)$ に不変であり，
+微分は一様有界である．従って \cite[補題20.9]{XLi} により
+$U_1,U_2\in W^{1,2}$ で，微分は上の式の $dx,dy$ に
+$\operatorname{Re}\eta_b,\operatorname{Im}\eta_b$ を入れたものである．
+
+\cite[(20.19)]{XLi} の通り，$\eta_b$ は $\xi$ 上で消え，
+$\mathcal L$ 上では複素線型で，単位ベクトルでの絶対値は
+$w|\lambda_{\mathcal W}|$ である．従って
+\begin{align*}
+  B(\nabla U_1,\nabla U_2)
+     &=-k w^2|\lambda_{\mathcal W}|^2
+       \big(h b_0'\sin^2(kx)+h'b_0\cos^2(kx)\big).
+\end{align*}
+$S_B$ の閉性を Sobolev 近似で用いれば左辺の積分は零である．
+括弧は非負で，$y\ne0$ なら正だから，そこで $\lambda_{\mathcal W}=0$ である．
+$y=0$ 上では，辺での絶対連続な虚部の微分はほとんど至る所で零である．
+同補題20.9の末尾を零関数と
+$\boldsymbol 1_{\{y=0\}}\operatorname{Im}\eta_b$ に適用すれば，
+そこで $\operatorname{Im}\eta_b=0$，従って $\lambda_{\mathcal W}=0$ である．
+\end{proof}
+
+\cite[定理20.1の証明]{XLi} では周期が全て零の場合に
+複素平面での符号の商を用いる．上の二関数により，非零の周期を含む離散群でも，
+同じ閉カレントと微分の二乗可積分性だけで積分できる．
