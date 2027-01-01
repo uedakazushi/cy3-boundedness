@@ -1,0 +1,97 @@
+% !TeX root = ../signed-development.tex
+\section{対角の跡と両端の有限階数近似}\label{sec:compact-ends}
+
+$W$ 上の平坦計量の体積は，一点の場合は質量一とする．
+第\ref{sec:affine-involution}節により $\tZ$ は一つまたは二つの
+平坦な積に分かれる．各軌道の体積で $\tm$ を表す係数は
+共通の $c>0$ である．実際，一軌道の場合には
+$m$ を与える $W$ 上の体積の定数倍が対合で不変なので，
+各ファイバーに一様に割り振った測度に一致する．
+二軌道の場合には各側に半分ずつ配る．
+
+\begin{proposition}\label{prop:compact-ends}
+第\ref{sec:lifted-heat}節の入力族にさらに可算個の
+\eqref{eq:compact-input}の列を加えてから閉じることで，
+全ての $l\ge0,\ v\in\R^n$ と上記の Lipschitz 切断 $\eta_i$ に対し
+\begin{equation}\label{eq:compact-ends}
+  \lim_i\operatorname{Tr}(\eta_i B Q_{i,l}(v) B\eta_i)
+     =\operatorname{Tr}\big((\eta\circ\pi)\,
+                \partial_v^l\mathcal G_1\,(\eta\circ\pi)\big)
+\end{equation}
+を同一の部分列で成立させられる．
+$\operatorname{Tr}$ は作用素の跡であり，
+右辺の空間は $L^2(\tZ,\tm)$ である．
+\end{proposition}
+
+\begin{proof}
+\proofstep{両端での平滑化}
+$h=\alpha_l/2$ とし，$C_i=\eta_i B\bP_h$ とおく．
+左辺で跡をとる作用素は $C_i M_i C_i^*$ と書けて，
+$\|M_i\|_{2\to2}\le C_{l,v}$ である．
+ここでは両端の熱時間を $h$ だけ取り出し，
+各 $D_j$ の直後には正の固定時間を残す．
+$l=0$ では $M_i$ は恒等作用素である．
+
+$C_i$ の特異値を降順に $\lambda_{i,k}$ とすると
+\begin{equation}\label{eq:trace-tail}
+                 \sum_k\lambda_{i,k}\le C,\qquad
+                 \sum_{k>N}\lambda_{i,k}^2\le C^2/(N+1).
+\end{equation}
+実際，$w_i(x)=(1+d_i(x,o_i))^{2n+2}$ として
+\[
+      C_i=(\eta_i B\bP_{h/2}w_i)(w_i^{-1}\bP_{h/2})
+\]
+の両因子の Hilbert--Schmidt ノルムが一様有界である．
+第一の因子は $\eta_i$ の台が有界で，
+熱核の支配性と \eqref{eq:sharp-gaussian}による．
+第二の因子では
+$\int w_i^{-2}p_{i,h}(x,x)\,dm_i(x)\le C$ を使う．
+実際，体積比較で $p_{i,h}(x,x)\le C(1+d_i(x,o_i))^n$ である．
+この二つのノルムの積が特異値の和の上界となる．
+これは左右の特異ベクトルでの内積に
+Cauchy--Schwarz の不等式を使えば従う．
+第二の評価は $\lambda_{i,N+1}\le C/(N+1)$ による．
+
+\proofstep{消えない特異値}
+各 $l,\eta$ に対して，特異値が一斉に収束するように部分列をとる．
+$\lambda_{i,k}\to\lambda_k>0$ のとき，
+対応する正規直交な左特異ベクトル $u_{i,k}$ を入力族に含める．
+実際，ある単位ベクトル $v_{i,k}$ により
+\[
+                u_{i,k}=\lambda_{i,k}^{-1}\eta_i B\bP_h v_{i,k}
+\]
+である．固定球上で $\bP_h v_{i,k}$ は核の二乗積分により一様有界で，
+微分の二乗積分にも上界がある．
+$\nabla B$ は局所二乗平均で消え，$B^2=\chi B$ なので
+\eqref{eq:compact-input}が従う．
+初めの有限個の $i$ で特異値が零の場合は，そこで入力を零とする．
+補題\ref{lem:limit-input}から $u_k=[u_{i,k}]$ は正規直交である．
+
+\proofstep{補空間}
+$A$ を右辺の作用素とする．これは各軌道で平坦な熱流の微分を
+両側から切ったものなので跡類である．
+実際，軌道の積の表示で Gaussian 核を周期化すれば，
+半時間の核と，もう半時間の核の任意の固定階の微分は，
+一方の変数をコンパクト集合に限れば二乗可積分である．
+二つの Hilbert--Schmidt 作用素の積を用いればよい．
+任意の入力 $f$ の有限線型結合について
+\[
+        |\langle f_i,C_i M_i C_i^* f_i\rangle|
+              \le C_{l,v}\sum_k\lambda_{i,k}^2
+                                         |\langle u_{i,k},f_i\rangle|^2 .
+\]
+右辺の尾部は \eqref{eq:trace-tail}により一様に消える．
+左辺は補題\ref{lem:inserted-limit}で極限に移せる．
+入力の稠密性により任意の $g\in L^2(\tm)$ に対して
+\[
+                   |\langle g,Ag\rangle|
+               \le C_{l,v}\sum_{\lambda_k>0}
+                            \lambda_k^2|\langle u_k,g\rangle|^2
+\]
+を得る．従って $u_k$ の直交補での対角成分は零であり，
+$\operatorname{Tr} A$ はこれらの $u_k$ での対角成分の和である．
+近似列の跡も左特異ベクトルで計算し，
+各項を $C_{l,v}\lambda_{i,k}^2$ で抑えて極限に移せば
+\eqref{eq:compact-ends}となる．
+加えた入力の選択が $v$ によらないことに注意する．
+\end{proof}

@@ -1,0 +1,123 @@
+% !TeX root = ../signed-development.tex
+\section{内点での二つの軌道}\label{sec:signed-interior}
+
+半円板の内点で，二つの調和関数 $x_i,y_i$ をとる．
+$x_i$ は補題\ref{lem:edge-frame}のもの，
+$y_i$ は局所的な調和置換とする．
+$N_i=\nabla y_i$ とおく．ここでは前節の $N_{b,l,v}$ と区別する．
+$C_i$ はこの二勾配から
+\cite[第12節]{Mirror} のように作った発散零の六つの場である．
+列の順序は補題\ref{lem:edge-frame}と同じにする．
+$\nu_i$ を $N_i$ と内積が非負となるように可測に選んだとき，
+固定した内球上で
+\begin{equation}\label{eq:signed-interior}
+  \int \big(|C_i^t C_i-1|+|\nabla C_i|^2+
+         |\chi_i A_i-C_i|^2+|\chi_i\nu_i-N_i|^2+1-\chi_i\big)\,d\mu_i\to0 .
+\end{equation}
+これは補題\ref{lem:edge-frame}および二方向の等方性による．
+
+定理\ref{thm:edge-collision}で始点 $o_i=\gamma_i(0)$ は
+一つの小さい内球にある．\eqref{eq:signed-interior}の被積分関数の
+$o_i$ での極大関数を零に近づけることができる．
+また $H_i(o_i)\to0,\ K_i(o_i)\le C$ を同時に課せる．
+これらは始点の正の割合を残す条件である．
+以下の始点はこのように選ぶ．
+
+\begin{proposition}\label{prop:signed-interior}
+任意の $b_i\to0$ で，始点において $b_i$ を単位に拡大する．
+部分列で \cite[定理22.1]{Short} の
+$C_i$ の作用による平坦な平行移動商を $\R^6/G_0$ とする．
+同じ拡大での定理\ref{thm:lifted-trace}の空間 $\tZ$ は
+二軌道からなるようにでき，
+$N_i$ に対応する軌道の固定部分群は $G_0$ である．
+さらに \eqref{eq:lifted-trace}の $B_i^2$ を
+$B_i T_{N_i} B_i$ に替えると，右辺では
+$\overline k_G$ を
+\begin{equation}\label{eq:antisymmetric}
+                   k_{G_0}^-(u)=
+                     \tfrac12\big(k_{G_0}(u)-k_{G_0}(Ru)\big)
+\end{equation}
+に替えればよい．ここで $T_{N_i}(a,V)=(\langle N_i,V\rangle,a N_i)$
+とし，作用素は切断の台の近傍だけで使う．
+\end{proposition}
+
+\begin{proof}
+\proofstep{符号を表す関数}
+拡大後の各固定球で，
+$\chi_i\nu_i-N_i\to0,\ |N_i|\to1,\ \nabla N_i\to0$
+が二乗平均で成立する．以下，拡大後の測度を $m_i$ と書く．
+第\ref{sec:lifted-heat}節で切断 $\eta_i$ ごとに
+$(0,\eta_iN_i)$ を入力に入れる．
+補題\ref{lem:limit-input}から，その極限は
+$(\eta\circ\pi)\xi$ で，$\xi$ は奇の可測関数，
+$|\xi|=1$ がほとんど至る所で成立する．
+実際，大きい球で一の切断を順にとり，
+小さい球上での一致と絶対値は \eqref{eq:pair-norm}で分かる．
+絶対値は対合で不変なので，底での積分で決まる．
+また $T_{N_i}$ を掛けることは極限で $\xi$ を掛けることに対応する．
+これは \eqref{eq:pair-product}の近似による．
+詳しくは，入力を短時間の熱流で近似して積の公式を使い，
+一様な上限と二乗平均の誤差で熱時間を零に近づける．
+必要な入力の積に切断を掛けたものも，\eqref{eq:compact-input}を
+満たすので族を作るときに加える．
+
+$\xi$ は各軌道上でほとんど至る所定数である．
+実際，$w\in\tA$ に対して
+\[
+                       \int \xi\,\partial_j w\,d\tm=0
+\]
+となる．代表列の $D_j$ を，
+半径 $R$ の切断を掛けた $(0,N_i)$ に移せば，
+固定球での $\nabla N_i$ と係数の微分の項は消え，
+切断の微分の項は $C/R$ 以下である．
+極限で $R\to\infty$ とすればよい．
+\eqref{eq:analytic-derivations}により
+$\int \xi (T_vw-w)\,d\tm=0$ である．
+この議論で使う代数の $L^1$ 稠密性も確認しておく．
+正の熱時間のスカラーの切断を短時間で元の切断に近づけると，
+一様収束に加えて Gaussian 上界により一乗収束する．
+従って一様稠密な代数の元にコンパクト台の切断を掛けたものが
+一乗閉包に入り，稠密性が従う．
+よって平行移動で $\xi$ が保たれ，軌道上で定数となる．
+例えば平行移動の変数で積分して Fubini の定理を使えばよい．
+奇性と絶対値一から二軌道が必要である．
+
+\proofstep{作用の同定}
+$\xi=1$ の軌道を選ぶ．
+スカラーの入力 $f_i$ の正の有理時間の熱流 $w_i=\sH_t f_i$ を考える．
+その極限は $\sH_t f$ である．選んだ軌道で
+$\partial_j(\sH_t f\circ\pi)$ は
+$C_{i,j} w_i$ の弱極限と一致する．
+実際，$D_j w_i$ のスカラー成分と $N_i$ との内積成分の和をとると，
+\eqref{eq:signed-interior}と熱勾配の一様上界により
+$C_{i,j}w_i$ との誤差が局所二乗平均で消える．
+この和の極限は上記の $\xi$ の同定と
+命題\ref{prop:analytic-words}で選んだ軌道上の微分になる．
+一方 \cite[(94)]{Short} により弱極限は
+$C_i$ の作用が与える平行ベクトルによる微分である．
+軌道から底への写像は等長であり，二つの作用の方向はともに
+平行である．実際，平坦な積の間の等長写像は
+小球で Euclid のアフィン写像となる．
+微分の一致は連続な熱関数について分布の意味でも成立し，
+差の方向での平行移動で熱関数は変わらない．
+これらの一様閉包が $C_0$ を含むので方向は一致し，
+固定部分群は $G_0$ となる．
+
+\proofstep{跡の差}
+命題\ref{prop:compact-ends}の跡を計算する際に，
+$T_{N_i}$ を片側に掛ける．このときも有限階数近似が使える．
+実際，$C_i$ をここだけ同命題の両端の作用素の記号として，
+$C_i M_i C_i^*$ の左特異空間への左右の圧縮による跡ノルム誤差は
+\[
+ C\left(\sum_{k>N}\lambda_{i,k}^2\right)^{1/2}
+   \left(\sum_k\lambda_{i,k}^2\right)^{1/2}
+\]
+以下である．これは両端で Hilbert--Schmidt ノルムを使うためである．
+従って有界な乗算を掛けてから跡をとっても，
+固定階数の部分の極限で足りる．
+極限の作用素も $u_k$ の閉線型包に両端が入る．
+実際，同命題の補空間の評価を異なる左右の入力に用い，
+それぞれの二乗和の平方根の積で抑えればよい．
+従って極限では $\xi$ を掛けてから跡をとることになり，
+二つの軌道での差 \eqref{eq:antisymmetric}を得る．
+\end{proof}

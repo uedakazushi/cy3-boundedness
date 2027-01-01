@@ -1,0 +1,64 @@
+% !TeX root = ../signed-development.tex
+\section{一つの軌道の熱核を取り出す公式}\label{sec:lifted-trace}
+
+$G\subset\R^n$ を閉部分群とする．
+$W=\R^n/G$ の体積に関する時刻一のスカラー熱核を
+原点を極として $\R^n$ に戻し，$k_G$ と書く．
+$G=V\oplus\Gamma$，$V$ は線型空間，$\Gamma\subset V^\perp$ は離散，
+$p$ は $V^\perp$ への直交射影，$m'=n-\dim V$ とすれば
+\begin{equation}\label{eq:gaussian-sum}
+        k_G(u)=(4\pi)^{-m'/2}\sum_{\lambda\in\Gamma}
+                         \exp\big(-|pu-\lambda|^2/4\big).
+\end{equation}
+特に原点で正で，全ての変数について実解析的である．
+各 $\tZ$ で一つの軌道を選び，その固定部分群を $G$ と書く．
+\[
+            \overline k_G(u)=\tfrac12\big(k_G(u)+k_G(Ru)\big)
+\]
+は軌道の選択によらない．
+
+\begin{theorem}\label{thm:lifted-trace}
+定理\ref{thm:signed-development}の仮定の下で，
+命題\ref{prop:compact-ends}の部分列と入力を用いる．
+$Q_{i,l}(v)(x,y)$ は $m_i$ に関する核とする．
+このとき任意の上記の切断 $\eta_i$ に対し
+\begin{equation}\label{eq:lifted-trace}
+ \lim_i\int\eta_i^2\tr\big(B_i^2 Q_{i,l}(v)(x,x)\big)\,dm_i(x)
+       =c^{-1}(\partial_v^l\overline k_G)(0)
+                                      \int_Z\eta^2\,dm .
+\end{equation}
+$c^{-1}$ は，選んだ軌道での体積で $\pi^{-1}(B_1(o))$ の
+その軌道に属する部分を測り，軌道数を掛けた値である．
+\end{theorem}
+\begin{proof}
+近似列での跡は左辺の積分である．例えば
+命題\ref{prop:compact-ends}の両端の核の分解で
+Hilbert--Schmidt 内積をとればよい．
+極限の一つの軌道上では，$S_v$ は $v$ による平行移動だから，
+$\partial_v^l\mathcal G_1$ の対角の核は，その軌道の体積に関して
+$(\partial_v^l k_G)(0)$ である．
+$\tm$ に関してはさらに $c$ で割る．
+一軌道の場合，$RG=G$ により $\overline k_G=k_G$ である．
+二軌道の場合，一方での群が $G$ なら，
+他方は \eqref{eq:sign-action}で $RG$ になる．
+同じ $\eta\circ\pi$ を使うから，二軌道での平均が現れる．
+これで \eqref{eq:compact-ends}が \eqref{eq:lifted-trace}を与える．
+球の境界は測度零であり，単位球の質量が一であることから
+$c^{-1}$ の主張も従う．実際，$W$ 上での球の逆像は
+一つまたは二つの球の和集合である．
+\end{proof}
+
+\begin{corollary}\label{cor:trace-volume}
+$W$ の単位球の体積を $\omega(W)$ と書けば
+\[
+                         \omega(W)\le c^{-1}\le 2\omega(W)
+\]
+である．特に二軌道の場合は右の等号が成り立つ．
+\end{corollary}
+
+$\Pi$ は平行な大域切断とは限らないため，
+\eqref{eq:lifted-trace}の左辺を，極限のスカラー熱核の対角を
+二倍したものと同一視することはできない．
+例えば一軌道で法線の反射が残るとき，
+鏡上でのスカラー熱核には反射による寄与がある．
+上の公式で取り出されるのは反射の前の空間の熱核である．

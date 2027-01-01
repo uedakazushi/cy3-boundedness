@@ -1902,4 +1902,23 @@ def signed_action66():
     assert 4*(1-R(1,3))==R(8,3)
 signed_action66()
 
+# Heat traces on the two oriented lines, and the comparison after folding.
+def edge_heat67():
+    from sympy import Matrix, eye
+    a,b,c,d,z,k=symbols("a67 b67 c67 d67 z67 k67")
+    T=Matrix([[0,1],[1,0]])
+    Q=Matrix([[a,b],[c,d]])
+    plus,minus=(eye(2)+T)/2,(eye(2)-T)/2
+    assert (plus*Q).trace()+(minus*Q).trace()==Q.trace()
+    assert (plus*Q).trace()-(minus*Q).trace()==(T*Q).trace()
+    for A in [T,eye(2)]:
+        assert (A*A*Q).trace()==(A*Q*A).trace()==Q.trace()
+        assert (T*A*A*Q).trace()==(T*A*Q*A).trace()==(T*Q).trace()
+    assert R(1,2)+R(3,2)/3==1 and R(8,3)>1
+    assert simplify((2*z-c)*k/(2*z*k)-(1-c/(2*z)))==0
+    # The union of two balls has half the unfolded mass at a fixed point.
+    assert (2*z-z)/(2*z)==R(1,2)
+    assert R(4,3)**(-1)+R(4)**(-1)==1
+edge_heat67()
+
 print("Auxiliary equalities and finite checks passed.")

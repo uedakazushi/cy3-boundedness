@@ -1,0 +1,148 @@
+% !TeX root = ../signed-development.tex
+\section{一つの球での交換子の定量評価}\label{sec:heat-ball}
+
+ここではまだ直径を変えず，閉 Ricci 平坦多様体 $M$ 上の
+確率体積 $\mu$ を使う．第\ref{sec:signed-setting}節の
+第一条件を仮定する．$b>0$ は十分小さく，
+$V_b(x)=\mu(B_b(x))$ とする．$b\le r\le1$ と $z$ を固定し，
+$N_0>2n+10$ を固定して
+\[
+ \vartheta(x)=V_r(z)^{-1}(1+d(z,x)/r)^{-N_0},
+ \quad H=\|Y\|_{L^2(\vartheta\mu)},\quad
+ K=\left(\int(Y^4+|\Rm|^2)\vartheta\,d\mu\right)^{1/4}
+\]
+とおく．$\int\vartheta\,d\mu\asymp1$ である．
+\eqref{eq:lifted-word}を長さ $b$ で書くと
+\[
+             Q_{b,l}(v)=\bP_{\alpha_l b^2}(bD_v\bP_{2\alpha_l b^2})^l .
+\]
+核は $\mu$ に関するものをとる．
+
+\begin{proposition}\label{prop:heat-ball}
+$bK\le1$ とする．固定した $l,v$ に対し
+\begin{align}
+             V_b(x)|Q_{b,l}(v)(x,x)|&\le C,\label{eq:ball-word}\\
+ \av_{B_{A r}(z)} V_b(x)|[D_j,Q_{b,l}(v)](x,x)|
+        &\le C_A\big(H+K\sqrt{bK}\big)\qquad(A\ge1).
+                                        \label{eq:ball-bracket}
+\end{align}
+定数は $M,b,r,z$ によらない．
+\end{proposition}
+
+\begin{proof}
+\cite[第2--5節]{Mirror} の対角での積分に重みを入れる．
+元の評価では全体での微分の二乗平均の小ささを用いたが，
+ここでは球ごとに右辺の係数が必要である．
+以下，重みを入れたときの変更点を示す．
+
+\proofstep{一つの熱核}
+$0<t\le C b^2$ とし，$G_t^N(x,y)=
+ V_{\sqrt t}(x)^{-1}(1+d(x,y)/\sqrt t)^{-N}$ とおく．
+\cite[(15)--(17)]{Mirror} の記法で，一階と二階の微分を抑える関数
+$H_t,J_t$ をとる．すなわち，$P(x,y)$ を時間 $t$ の接続の熱核として
+\[
+ \begin{split}
+ |P(x,y)|+t|L_xP(x,y)|&\le C G_t^N(x,y),\\
+ \sqrt t\,|\nabla_xP(x,y)|&\le H_t(x)G_t^N(x,y),\\
+ t|\nabla_x^2P(x,y)|&\le J_t(x)G_t^N(x,y).
+ \end{split}
+\]
+$H_t$ は全ての半径 $\sqrt t$ の球で二乗平均が一様有界である．
+さらに任意の固定した $N$ で
+\begin{equation}\label{eq:weighted-tail}
+     \|J_t\|_{L^2(\vartheta\mu)}\le C,\qquad
+     \|(H_t-C)_+\|_{L^4(\vartheta\mu)}
+                                \le C(tK^2)^{1/4}
+\end{equation}
+とできる．
+
+実際，距離を $\sqrt t$ で割り，$\rho=d/\sqrt t$，
+$h(x,y)=1+\rho(x,y)$ とおく．
+$\vartheta(x)/\vartheta(y)\le C h(x,y)^{N_0}$ であり，
+新しい単位で $|\nabla\vartheta|\le C\vartheta$ である．
+同稿第2節の $F_\tau=V_{\sqrt t}(y)P_{t\tau}(x,y)$，
+$d\lambda=d\mu(x)d\mu(y)/V_{\sqrt t}(y)$ に対し，
+同稿 (9) の積分で $d\lambda$ を $\vartheta(x)d\lambda$ に替える．
+同稿補題2.1の最後の単位球での計算では，
+重みは二倍球上で一定値に比較できる．
+そこで各球での不等式に中心での重みを掛けて足すと，
+任意の固定した $a\ge0$ で
+\[
+ \int h^a\big(|\nabla^2 F_\tau|^2+|\nabla F_\tau|^4\big)
+                         \vartheta(x)\,d\lambda
+ \le C_a\int(1+t^2|\Rm|^2)\vartheta\,d\mu\le C'_a .
+\]
+$\Rm$ は元の単位である．
+零階の Gaussian 評価と，極を固定したときの勾配のエネルギー評価は
+全体の曲率によらない．
+
+次に同稿補題3.1の証明で，重み付き積分を使う．
+スカラーの熱核に $h^a$ を掛けた積分作用素は，拡大後の時間が一以下なら，
+各 $L^p(\vartheta\mu)$ 上で一様有界である．
+これは重みの比の多項式上界と Gaussian 評価による．
+従って同稿 (13) の誤差の重み付き $L^{4/3}$ ノルムは
+\[
+ C_a\|h^{-c}t|\Rm|\|_{L^2(\vartheta\,d\lambda)}
+         \|h^{a+c}\nabla F_\tau\|_{L^4(\vartheta\,d\lambda)}
+                     \le C'_a tK^2
+\]
+を正の固定区間で積分して抑えられる．$c$ は十分大きくとる．
+四乗評価との補間により，大きな勾配の部分での
+重み付き二乗積分は $C_a tK^2$ 以下である．
+そこで同稿補題3.1の閾値を入れた二つの部分積分を用いる．
+重みの微分から加わる項は $|\nabla\vartheta|\le C\vartheta$ により，
+$h^a$ の微分と同じく主項の一部と今の二乗積分で処理できる．
+曲率と勾配の二乗の積の積分も $C_a tK^2$ 以下である．
+これで大きな勾配の部分での四乗積分が $O_a(tK^2)$ となる．
+二つの半時間の合成を用いた同稿系3.2の証明では，
+最後に $x$ で積分するときだけ重みを入れればよい．
+よって \eqref{eq:weighted-tail}が従う．
+
+\proofstep{対角での積}
+長さ $b$ に対応する時間，すなわち $t\asymp b^2$ の核を
+固定個数掛け，うち高々一つだけを $0<s\le C b^2$ の核に替える．
+\cite[補題4.1]{Mirror} で対角の点 $x$ に
+$V_b(x)\vartheta(x)$ を掛け，全域で積分する．
+積から一つの長い時間の辺を除いて木にするとき，
+$\vartheta(x)$ を短い辺の端まで移す費用は各辺の
+$1+d/\sqrt t$ の一定の冪なので，$N$ を大きくとればよい．
+通常の頂点の $H_t$ の積分では重みなしの球ごとの二乗平均を使う．
+短い辺の積分作用素は重み付き $L^p$ でも有界である．
+従って同補題の例外の二頂点に残る因子を $f,g$ として，
+この積分は
+\[
+                      C\|f\|_{L^p(\vartheta\mu)}
+                           \|g\|_{L^{p'}(\vartheta\mu)}
+\]
+で評価される．短い辺がなければ一頂点について $p=1$ を使える．
+また \eqref{eq:ball-word}は通常の頂点のみの場合の，
+対角での積分の前の評価である．
+
+\proofstep{二つの例外の頂点}
+\cite[第5節]{Mirror} の交換子の展開を
+$A=D_j,\ B=D_v$ に適用する．
+二つの一階作用素の主部は可換で，
+係数の微分は $CY$ で抑えられる．
+熱時間を定数倍したので，同稿 (19) の時間を
+$\alpha_l b^2$ または $2\alpha_l b^2$ とし，
+同稿 (21) の時間積分の上界は変わらない．
+従って同稿補題4.2の表に従い，
+$H_t,H_s$ を時間 $C b^2$ 以下，$J_{t'},H_{t'}$ を
+$t'\asymp b^2$ として，例外の因子は定数倍を除いて
+\[
+ \begin{split}
+  f&=Y(1+J_{t'}+H_tH_s)+b|\Rm|(1+H_t),\\
+  g&=1+H_{t'}+bY
+ \end{split}
+\]
+で抑えられる．一頂点だけの場合には $f$ を使えばよい．
+全てのノルムを $\vartheta\mu$ でとれば
+\[
+      \|f\|_1\le C(H+bK^2),\qquad
+      \|f\|_{4/3}\le C(K+bK^2),\qquad
+      \|(g-C)_+\|_4\le C(\sqrt{bK}+bK).
+\]
+よって有界な部分に $p=1$，残りに $p=4/3$ を用い，
+$bK\le1$ とすれば \eqref{eq:ball-bracket}の右辺を得る．
+$B_{A r}(z)$ では重みはその体積の逆数に比較できる．
+\end{proof}

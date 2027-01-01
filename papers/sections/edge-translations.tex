@@ -1,0 +1,103 @@
+% !TeX root = ../signed-development.tex
+\section{反射する経路上の共通の平行移動部分群}\label{sec:edge-translations}
+
+\begin{theorem}\label{thm:edge-translations}
+定理\ref{thm:edge-collision}の経路を
+第\ref{sec:signed-interior}節の始点の条件とともにとる．
+任意に $b_i\to0$ と $z_i\in\gamma_i([0,T])$ をとる．
+始点 $o_i$ において長さ $b_i$ に関する
+命題\ref{prop:signed-interior}の極限を一つ固定し，
+$W_0=\R^6/G_0$ とおく．同じ部分列上で $z_i$ における
+同じ長さに関する任意の極限について，以下が成り立つ．
+\begin{enumerate}
+ \item 定理\ref{thm:lifted-trace}の構成で，どの軌道の平行移動の
+ 固定部分群も $G_0$ である．特に底の極限は $W_0$ 自身か，
+ $[u]\mapsto [Ru+a]$ による $W_0$ の商である．
+ \item 球の体積比について
+ \begin{equation}\label{eq:edge-volumes}
+           \frac{\mu_i(B_{b_i}(z_i))}{\mu_i(B_{b_i}(o_i))}
+                       \longrightarrow \frac{c_z^{-1}}{2\omega(W_0)}
+                                 \in[1/2,1]
+ \end{equation}
+ である．ここで $c_z$ は $z_i$ での拡大において，
+ 定理\ref{thm:lifted-trace}で得た軌道上の体積の係数であり，
+ 収束はその構成の部分列での主張である．
+ 二軌道なら右辺は一，一軌道なら右辺の分子は
+ $W_0$ 上で中心の一つの持ち上げとその対合による像の
+ 単位球の和集合の体積である．
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\proofstep{球の平均と跡}
+$b=b_i$ と略記する．$y_i=z_i$ または $o_i$ とし，
+$V=V_b(y_i)$，$G_y$ を選んだ軌道の固定部分群，
+$c_y$ を対応する体積の係数とする．
+拡大した空間の測度は $\mu_i/V$ だから，$\bP_1,Q_l$ の核は
+元の $\bP_{b^2},Q_{b,l}$ の核の $V$ 倍である．
+実際，単位ベクトルの同定により方向微分は $b$ 倍になる．
+\eqref{eq:edge-oscillation}によれば
+$\log(V L_b)$ および $N_{b,l,v}$ は単位球内で一様有界で，
+それぞれ球平均からの差が一乗平均で消える．
+このことは $VL_b$ 自身にも成り立つ．
+さらに $\chi_i$ は球平均で一に近づくので，
+$VL_b$ と $V\tr(B^2P(x,x))$ の差も一乗平均で消える．
+\eqref{eq:lifted-trace}を球の内側の非零の切断で用いれば
+\begin{align}
+  \av_{B_b(y_i)}\log L_b+\log V
+                         &\longrightarrow\log\big(c_y^{-1}k_{G_y}(0)\big),
+                                                  \label{eq:mean-volume}\\
+  \av_{B_b(y_i)} N_{b,l,v}
+                         &\longrightarrow
+                  (\partial_v^l\overline k_{G_y})(0)/k_{G_y}(0).
+                                                  \label{eq:mean-group}
+\end{align}
+後者には $VL_b N_{b,l,v}$ に対する跡の公式を使った．
+
+\proofstep{対称化した核の一致}
+$G=G_z$ と書く．\eqref{eq:edge-transport}と
+\eqref{eq:mean-group}を全ての $l,v$ に用い，
+定理\ref{thm:edge-reflection}と実解析性から
+\begin{equation}\label{eq:even-kernel}
+                  \frac{\overline k_G}{k_G(0)}
+                     =\frac{k_{G_0}}{k_{G_0}(0)}
+\end{equation}
+を得る．この等式から $G=G_0$ が従うことを示す．
+
+閉部分群 $A\subset\R^6$ に対して
+\[
+      A^\circ=\{w:\ \langle w,a\rangle\in2\pi\Z
+                                      \ \text{for all }a\in A\}
+\]
+と書く．$k_A(u)/k_A(0)$ は
+$A^\circ$ 上の台全体をもつ確率測度の Fourier 変換である．
+実際，$A$ のベクトル空間，格子の実線型包，
+残りの直交補の順に分ける．
+第一の因子では零の点質量，第二の因子では
+$2\pi$ 倍した双対格子上の重み $e^{-|w|^2}$ の和，
+第三の因子では密度 $e^{-|w|^2}$ の測度をとり，全質量で割る．
+これは \eqref{eq:gaussian-sum}の周期化した Gaussian の
+Fourier 係数を，基本領域の平行移動を足して計算すればよい．
+有限測度の Fourier 変換の単射性は Gaussian で平滑化して
+反転することからも従う．
+従って \eqref{eq:even-kernel}の両辺の測度の台を比較し
+\[
+                              G^\circ\cup RG^\circ=G_0^\circ
+\]
+を得る．群が二つの部分群の和集合なら一方は全体である．
+実際，互いに他方に含まれない元をとれば，その和は
+どちらにも含まれない．$RG_0^\circ=G_0^\circ$ だから，
+両方が全体となる．上の直交分解で
+$(A^\circ)^\circ=A$ が分かるので $G=G_0$ である．
+
+\proofstep{体積}
+今度は \eqref{eq:edge-transport}と \eqref{eq:mean-volume}を用いる．
+$k_{G_y}(0)$ は共通で，始点では
+命題\ref{prop:signed-interior}により $c_o^{-1}=2\omega(W_0)$ である．
+よって \eqref{eq:edge-volumes}を得る．
+最後の主張は定理\ref{thm:lifted-trace}による．
+\end{proof}
+
+この比較では一度の反射で動く部分群を，符号を除いた枠の
+同じ $\R^6$ 内で決めている．アフィンな対合の平行移動成分 $a$ は
+この議論だけでは決まらない．

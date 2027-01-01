@@ -1,0 +1,92 @@
+% !TeX root = ../signed-development.tex
+\section{符号を保った熱流の極限}\label{sec:lifted-heat}
+
+定理\ref{thm:signed-development}の設定に戻る．
+第\ref{sec:two-values}節の入力は，符号を区別できる関数を
+取りこぼさないように選ぶ必要がある．例えば対合が全点を固定し，
+奇の入力を追加しないとき，出発点を二つに複製できる場合と，
+実際に一つしかない場合を直ちには区別できない．
+以下では対角の跡を用いてこの問題を処理する．
+
+\subsection{入力を閉じる操作}
+コンパクト台の一様有界な Lipschitz 関数の可算族をとり，
+各球の関数を，台を少し大きい固定球に保って一様に近似できるようにする．
+共通の空間の関数の制限を用いる．
+各整数半径の球で一となる切断も加える．
+これらは最初にとる偶の入力に含める．
+このほかに，任意の可算個の列 $f_i$ で
+\begin{equation}\label{eq:compact-input}
+  Bf\sim f,\qquad \|f_i\|_\infty+\|\nabla f_i\|_2\le C,\qquad
+                         \supp f_i\subset B_C(o_i)
+\end{equation}
+を満たすものを加えてよい．上界は列による．
+各入力の第\ref{sec:two-values}節の出力，対合での引き戻し，
+その有理係数多項式（定数項零）に上記の切断を掛けて
+再び入力に加える．積は \eqref{eq:pair-product}を使う．
+これを可算回繰り返し，最後に一斉に部分列をとる．
+各段で \eqref{eq:compact-input}を満たすことは
+補題\ref{lem:pair-graph}の証明による．
+
+\begin{lemma}\label{lem:limit-input}
+この選択で各入力自体にも極限 $[f]\in L^2(\tm)$ が定まり，
+入力の間および出力との間で \eqref{eq:pair-norm}が成り立つ．
+入力の極限の線型包は $L^2(\tm)$ に稠密である．
+$t$ が正の有理数なら
+\begin{equation}\label{eq:lifted-heat}
+             [\bP_t f]=\mathcal G_t[f],\qquad
+        [f_{I,t}]=\partial_{j_1}\cdots\partial_{j_l}\mathcal G_t[f]
+\end{equation}
+である．右辺の微分は $S_v$ の作用による．
+\end{lemma}
+
+\begin{proof}
+$\|\bP_t f_i-f_i\|_2\le\sqrt t\,\|\nabla f_i\|_2$ により，
+$[\bP_t f]$ は $t\downarrow0$ で $L^2$ の Cauchy 族となる．
+その極限を $[f]$ とすれば内積の主張を得る．
+入力を作る際の多項式に切断を掛けた場合には，
+その極限は対応する関数の多項式に同じ切断を掛けたものである．
+これは \eqref{eq:pair-norm}により，
+その列と熱流を掛けたものとの差の二乗平均を比較すればよい．
+補題\ref{lem:pair-graph}の一様稠密性から切断を使って
+$L^2$ の稠密性が従う．
+
+$u_a=[\bP_a f]$ として命題\ref{prop:gaussian-orbits}の証明を用いる．
+\eqref{eq:gaussian-increment}はスカラーの入力に限らず，
+\eqref{eq:word-laplacian}と四次微分の評価で成立する．
+従って $u_{a+t}=\mathcal G_t u_a$ で，
+$a\downarrow0$ とすれば第一式を得る．
+第二式は命題\ref{prop:limit-derivations}による．
+\end{proof}
+
+\subsection{固定した位置での挿入}
+$v\in\R^n,\ l\ge0$ とし，
+\begin{equation}\label{eq:lifted-word}
+ D_v=\sum v_jD_j,\qquad \alpha_l=(2l+1)^{-1},\qquad
+             Q_l(v)=\bP_{\alpha_l}(D_v\bP_{2\alpha_l})^l
+\end{equation}
+とおく．列上の作用素は $Q_{i,l}(v)$ とも書く．
+作用素ノルムは $L^2$ で一様有界である．
+
+\begin{lemma}\label{lem:inserted-limit}
+\eqref{eq:compact-input}の族に含めた $f,g$ について
+\[
+        \lim_i\langle g_i,Q_{i,l}(v)f_i\rangle
+                =\langle[g],\partial_v^l\mathcal G_1[f]\rangle .
+\]
+両端の入力にさらに上記の切断や $B$ を掛けてもよい．
+\end{lemma}
+\begin{proof}
+$D_j\bP_s$ には $L^2$ 作用素ノルムの上界 $C/\sqrt s$ がある．
+右から順にこれを $U_j(s)$ に替える．
+右側が既に有界入力の場合に
+\eqref{eq:word-derivative}により差は $\sim0$ であり，
+大域的な二乗積分は有界である．このような差に
+$D_j\bP_s$ を掛けても同じ性質が保たれる．
+実際，$\bP_s$ では補題\ref{lem:word-commutation}の証明により，
+微分については $\|L\bP_s\|_{2\to2}\le C/s$ を使い，
+固定球で切断して部分積分すればよい．
+従って命題\ref{prop:analytic-words}と \eqref{eq:lifted-heat}により
+主張を得る．入力に上記の切断を掛けたものも
+初めから族に含められ，$B$ は \eqref{eq:compact-input}により
+二乗平均で除ける．
+\end{proof}

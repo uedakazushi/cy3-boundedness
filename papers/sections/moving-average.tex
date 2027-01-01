@@ -1,0 +1,122 @@
+% !TeX root = ../signed-development.tex
+\section{測地線に沿う対角の平均の比較}\label{sec:moving-average}
+
+再び定理\ref{thm:edge-collision}の設定とする．
+$\chi$ の延長は，補題\ref{lem:edge-frame}の証明での
+外側の空間切断により，$Y$ の全体での四乗積分も一様有界とする．
+$z\in\gamma_i([0,T])$ に対し，前節の
+$H,K$ を $r=b$ として $H_b(z),K_b(z)$ と書く．
+添字 $i$ は適宜省略する．
+
+\begin{lemma}\label{lem:edge-chain}
+$\gamma_i$ を長さ $b/2$ 以上 $b$ 以下の時間間隔で分割し，
+分点の像を $z_0,\ldots,z_m$ とする．$b=b_i\to0$ で
+\begin{align}
+  K_b(z)&\le C b^{-1/3}\qquad(z\in\gamma_i([0,T])),\label{eq:line-k}\\
+  \sum_{j=0}^m b\left(H_b(z_j)+K_b(z_j)\sqrt{bK_b(z_j)}\right)&\to0 .
+                                                        \label{eq:chain-sum}
+\end{align}
+\end{lemma}
+\begin{proof}
+時刻の差が $b$ 以下なら測地線上での距離も $b$ 以下である．
+前節の重みの二進環分解と体積比較を使う．
+$z=\gamma_i(t)$ と $|t-t'|\le b$ に対して
+\[
+ H_b(z)\le C H_i(\gamma_i(t'))+O(b^2),\qquad
+ K_b(z)\le C K_i(\gamma_i(t'))+O(b)
+\]
+である．定理\ref{thm:edge-collision}で零延長した量と
+$U_i$ の外側で違う項は，経路から固定距離があり，
+$N_0>2n+10$ と全体の積分上界で上記の誤差に入る．
+長さ $b$ の隣接区間で $K_i^3$ を積分すれば
+\eqref{eq:line-k}が従う．
+同様に $\sum bH_b(z_j)\to0,\ \sum b K_b(z_j)^3\le C$ となるので，
+Cauchy--Schwarz の不等式から \eqref{eq:chain-sum}を得る．
+\end{proof}
+
+$\theta$ は $[0,1]$ 値で $[0,1/4]$ 上で零，
+$[1/2,1]$ 上で一の滑らかな切断とする．
+$P(x,x)$ を時間 $b^2$ の接続の熱核，$p(x,x)$ をスカラーの核とし，
+いずれも確率体積 $\mu_i$ に関する核とする．
+\[
+ \begin{split}
+       L_b(x)&=p(x,x)+\theta(\chi)\langle P(x,x)(0,\nu),(0,\nu)\rangle,\\
+       N_{b,l,v}(x)&=\tr\big(B^2 Q_{b,l}(v)(x,x)\big)/L_b(x).
+ \end{split}
+\]
+$L_b$ の第二項は $\chi=0$ では零とする．
+熱流の支配性と半群により
+$p(x,x)\le L_b(x)\le2p(x,x)$ である．
+$L_b(x)\asymp V_b(x)^{-1}$，
+\eqref{eq:ball-word}より $|N_{b,l,v}(x)|\le C$ である．
+
+\begin{proposition}\label{prop:moving-average}
+$f=\log L_b$ または $N_{b,l,v}$ とし，
+$f_b(z)=\av_{B_b(z)} f$ とおく．
+任意の $b=b_i\to0$ で
+\begin{align}
+  \sup_{z,z'\in\gamma_i([0,T])}|f_b(z)-f_b(z')|&\to0,
+                                                \label{eq:edge-transport}\\
+   \sup_{z\in\gamma_i([0,T])}\av_{B_{A b}(z)}
+                        |f-f_b(z)|&\to0\qquad(A\ge1\text{ 固定}).
+                                                \label{eq:edge-oscillation}
+\end{align}
+\end{proposition}
+\begin{proof}
+\proofstep{全方向の勾配}
+$\chi>1/2$ で $\mathcal T_j$ を，
+$\sigma_j=1$ なら $\Pi$，$\sigma_j=-1$ なら $T$ とする．
+$\mathcal T_j^2=\Pi$ である．一般の滑らかな核 $Q$ に対し，
+\cite[定理6.1の証明]{Mirror} と同じく
+\[
+ [D_j,Q](x,x)=
+      \left.\left(B_j^a(x)\nabla_{x,a} Q(x,y)+
+                    \nabla_{y,a}(Q(x,y)B_j^a(y))\right)\right|_{y=x}.
+\]
+左から $\mathcal T_j$ を掛けて跡をとると，右辺は
+$\chi\,\nabla_{A_j}\tr(\Pi Q(x,x))$ と，
+絶対値が $C Y |Q(x,x)|$ 以下の項の和となる．
+$j$ を動かせば正規直交枠となり，$L_b=\tr(\Pi P)$ だから
+\begin{equation}\label{eq:edge-gradient}
+ |\nabla f|\le C Y+C V_b(x)\sum_j
+           \left(|[D_j,P](x,x)|+|[D_j,Q_{b,l}(v)](x,x)|\right).
+\end{equation}
+$B^2=\chi^2\Pi$ の係数の微分も $Y$ に含めた．
+
+\proofstep{枠を除いた部分}
+任意の固定した $A\ge1$ で
+\[
+       \av_{B_{A b}(z)}|\chi-\chi(z)|^4\le C_A b^{8/3}.
+\]
+実際，定理\ref{thm:edge-collision}の最後の議論で，
+球平均間の差のほか，球内での四乗平均の振動も同じように見積もれる．
+すなわち，最短線上で Hölder の不等式を使った
+四乗の Poincaré 不等式により，
+平均からの差の四乗平均は
+$C_A b^4\av_{B_{2A b}(z)}|d\chi|^4$ 以下である．
+経路上で一様に $\chi(z)\to1$ だから，
+$\chi<3/4$ の体積割合は $O_A(b^{8/3})$ である．
+
+$f=\log L_b$ では $f$ に定数 $\log V_b(z)$ を足して $F$ とし，
+他方では $F=f$ とする．
+$|F|$ は $B_{2A b}(z)$ で $C_A$ 以下である．
+$\chi\le1/2$ で零，$\chi\ge3/4$ で一の滑らかな関数 $\psi(\chi)$ をとる．
+$\psi F$ の勾配は \eqref{eq:edge-gradient}の右辺の定数倍で抑えられる．
+従って命題\ref{prop:heat-ball}と Poincaré 不等式により，
+$B'=B_{A b}(z)$ で
+\begin{equation}\label{eq:edge-osc-quant}
+    \av_{B'}|f-\av_{B'}f|
+     \le C_A\left\{b\left(H_b(z)+K_b(z)\sqrt{b K_b(z)}\right)
+                            +b^{8/3}\right\}.
+\end{equation}
+最後の項は $\psi$ を除くときの誤差である．
+
+\proofstep{平均の移動}
+$H_b(z)\le C K_b(z)$ と \eqref{eq:line-k}により右辺は
+一様に零に近づく．体積比較で \eqref{eq:edge-oscillation}を得る．
+さらに隣り合う分点の二つの球は，一方を中心とする半径 $2b$ の球に入り，
+ともにこの球の体積の一定割合以上を占める．
+従って球平均の差は \eqref{eq:edge-osc-quant}の $A=2$ の右辺で抑えられる．
+\eqref{eq:chain-sum}により和は零に近づく．
+任意の時刻でも直近の分点と同じ比較をすればよい．
+\end{proof}

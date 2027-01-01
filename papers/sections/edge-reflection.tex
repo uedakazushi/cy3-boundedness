@@ -1,0 +1,94 @@
+% !TeX root = ../signed-development.tex
+\section{任意の長さにおける反射の対称性}\label{sec:edge-reflection}
+
+\begin{theorem}\label{thm:edge-reflection}
+命題\ref{prop:signed-interior}の設定で $RG_0=G_0$ である．
+\end{theorem}
+
+\cite[定理9.1]{Mirror} は垂直な各トーラスの現れる尺度で
+同じ結論を与えている．ここでは内点での一つの拡大を
+任意の長さで直接調べる．
+
+\begin{proof}
+\proofstep{符号が変わる成分}
+$l,v$ を固定し，$b=b_i$ とする．
+$\psi(\chi)$ を命題\ref{prop:moving-average}の証明と同じ切断として
+\[
+         U_i=\psi(\chi)\,
+           \frac{\tr(T Q_{b,l}(v)(x,x))}{L_b(x)}\,\nu
+\]
+とおく．ここでのみ $U_i$ は領域でなく場を表す．
+$\nu$ と $T$ の符号が同時に変わるから滑らかで，
+\eqref{eq:ball-word}で一様有界である．
+\eqref{eq:edge-gradient}の証明で左から $T\mathcal T_j$ を掛けると，
+$\mathcal T_j^2=\Pi,\ T\Pi=T$ により
+$\tr(TQ_{b,l}(v)(x,x))$ の微分が現れる．
+従って $|\nabla U_i|$ にも同じ右辺が使える．
+固定した半円板の内側で
+\begin{equation}\label{eq:odd-small}
+                          \int |\nabla U_i|\,d\mu_i\longrightarrow0
+\end{equation}
+である．実際，\cite[定理1.1]{Mirror} を $D_j,D_v$ に適用する．
+係数は一様有界，微分に大域四乗上界があり，
+半円板の内側で \eqref{eq:edge-powers}が成り立つ．
+同稿の時間の単位は $\sqrt{\alpha_l}\,b$ とすればよく，
+$D_v$ の前の定数は固定である．
+
+\proofstep{内点の極限の消滅}
+平坦な内球で $\langle U_i,N_i\rangle$ は一様有界で，
+\eqref{eq:odd-small}と $\nabla N_i\to0$ により
+一乗平均で勾配が消える．従って部分列で，さらに内側で
+定数に一乗収束する．
+重なる球での二つの $N_i$ は二乗平均で差が消えるため，
+内点の連結性により同じ定数 $a$ を使える．
+
+この定数は零である．これを見るため，必要なら最初の経路とは
+別に，定理\ref{thm:edge-collision}で
+$\int_\gamma|\nabla U_i|\to0$ を課した経路を選ぶ．
+ここで $b$ の列と $U_i$ は既に固定してある．
+さらに両端で $\langle U_i,N_i\rangle\to a$ を課せる．
+実際，両端の属する内球での誤差を，
+大きい有限個ずつ可算被覆について条件に加えればよい．
+経路に沿って選んだ $\nu_i$ の微分の積分は零に近づく．
+従って両端の $\langle U_i,\nu_i\rangle$ の差は零に近づくが，
+極限は $a$ と $-a$ である．従って $a=0$ となる．
+$\nu_i$ の射影と $N_i\otimes N_i$ の近似により，
+$|U_i|$ も内点で局所一乗平均で零に近づく．
+
+\proofstep{始点への局所化}
+元の始点 $o_i$ に戻る．$b\le r\le r_0$ で $r_0$ は
+固定した十分小さい数とする．
+重みの半径を $r$ として前節と同じ二進環の比較を行うと，
+$K\le C,\ H\le C$ が全ての $r$ で成り立つ．
+ここで $K_i(o_i)\le C$ と外側での大域上界を使った．
+命題\ref{prop:heat-ball}と \eqref{eq:edge-gradient}の
+$U_i$ に対する評価により
+\[
+                    \av_{B_r(o_i)}|\nabla U_i|\le C .
+\]
+$|U_i|$ に Poincaré 不等式を使い，固定半径 $\delta<r_0/4$
+から半径 $b$ までの球平均の差を足すと $C\delta$ 以下となる．
+固定した $\delta$ での平均は零に近づくから，
+$\delta\downarrow0$ として
+$\av_{B_b(o_i)}|U_i|\to0$ を得る．
+
+\proofstep{周期の回復}
+命題\ref{prop:signed-interior}で単位球の内側に台をもつ
+零でない切断を使う．
+$B T_{N_i} B=\chi^2\langle N_i,\nu_i\rangle T$ である．
+$\chi_i\ge3/4$ の所では確率体積に関する核に
+$V_b(o_i)$ を掛けた場合の跡の絶対値は $C|U_i|$ 以下である．
+そのほかの所では一様上界があり，体積割合は零に近づく．
+従って $(\partial_v^l k_{G_0}^-)(0)=0$ である．
+命題\ref{prop:signed-interior}の作用を固定したまま
+全ての $l,v$ で使えるので，実解析性から $k_{G_0}^-=0$ である．
+
+任意の閉部分群 $G$ で，$k_G(u)\le k_G(0)$，
+等号成立は $u\in G$ と同値である．
+実際，半時間の核とその平行移動の内積に
+Cauchy--Schwarz の不等式を使う．
+等号なら半時間の核が一致し，スペクトル分解による
+熱流の単射性から四分の一時間の核も一致する．
+繰り返して時間を零に近づければ二つの極は同じである．
+よって $k_{G_0}=k_{RG_0}$ から $RG_0=G_0$ が従う．
+\end{proof}
