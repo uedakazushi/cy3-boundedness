@@ -1,0 +1,60 @@
+% !TeX root = ../tensor-limits.tex
+\section{一様な定数をもつ通過点の選択}\label{sec:uniform-hitting-centers}
+
+\begin{proposition}\label{prop:uniform-hitting-centers}
+部分列をとり，ある一つの熱試験の添字 $a$ と
+正の定数 $N,c_0,C$，及び空でないコンパクト集合 $K_i\subset X_i$
+を次のように選べる．
+\begin{enumerate}
+\item 各 $x\in K_i$ で \eqref{eq:hit-profile}，\eqref{eq:hit-absolute}が
+成立し，$B=B_{Nt_i}(x)$ に対して
+\begin{equation}\label{eq:hit-energy}
+       \int_B T_{i,a}^2\,dm_i\le C t_i^2,\qquad
+                          L_{i,a}(B)\ge c_0\sqrt{t_i}
+\end{equation}
+である．
+\item 補題\ref{lem:flat-edge-scales}の三つの結論は
+$x_i\in K_i$ を任意に選んで成立し，第一の $L$ には
+$1/C\le L\le C$ を課せる．
+\item 独立に選んだ二点を結ぶ最短線が $K_i$ に当たる確率は
+$c_0$ 以上である．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+補題\ref{lem:two-period-hitting}の $\mathcal P$ の中で正の確率を残し，
+$N,c_0$ と成立し始める番号，補題\ref{lem:curvature-along-edges}の
+定数を一様にとる．用いる熱試験は最初の $N$ 個まででよい．
+さらに補題\ref{lem:flat-edge-scales}の第一の $L$ の範囲を
+一様なコンパクト区間にとる．
+
+\proofstep{動く半径についての一様化}
+各整数 $j\ge1$ について，中心つきの半径 $j$ の閉球を比較する．
+$t_i$ の単位では，標本ごとに，ある番号以後全ての辺の全時刻で
+上記範囲の円周との積の球に誤差 $1/j$ 以内となる．
+第二，第三の結論についても，ある整数 $A_j$ とある番号以後，
+それぞれ
+\[
+         A_jt_i\le b\le 1/A_j,\qquad A_js_i\le b\le t_i/A_j
+\]
+の全ての $b$ を単位として，指定された Euclid 球に
+誤差 $1/j$ 以内となる．反すれば $A_j$ を無限大に送る列で
+不適当な時刻と半径を選び，補題\ref{lem:flat-edge-scales}に反する．
+これらは距離と半径の連続性により可測な条件である．
+各 $j$ で例外確率の和を最初に残した確率の半分未満に指定すれば，
+$A_j$ と開始番号をそれぞれ一定にして全条件を正の確率で同時に課せる．
+
+\proofstep{中心の集合}
+$K_i$ を，選んだ定数で第一の条件と，この $i$ までに開始する
+全ての球の近似条件を満たす点の集合とする．
+ここで一旦は第一の条件で添字 $a$ を指定して各添字ごとに集合を作る．
+これは閉集合である．固定した $i$ では距離球面の体積が零なので，
+球上の可積分関数の積分は中心について連続であり，
+\eqref{eq:hit-levels}の和は有限である．
+近似条件も閉じている．開始番号を必要なら $j$ 以上にしてよい．
+この選び方で第二の条件が保証される．
+
+上の標本ではいずれかの辺がいずれかの集合に当たる．辺と添字は
+有限個なので各 $i$ で一つの組に正の一様な確率下界を課せる．
+部分列で同じ組を選び，$c_0$ を必要なら小さくする．
+その組の集合を $K_i$ として結論を得る．
+\end{proof}

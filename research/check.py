@@ -2930,4 +2930,22 @@ def local_covering_powers():
 
 local_covering_powers()
 
+def geodesic_hit_scales():
+    # tensor-limits, §§92--100
+    b,t,s,l = symbols('b t s l',positive=True)
+    profile = [b**3,b**4/t,b**5/(t*s),b**6/(t*s*l)]
+    for i,change in enumerate([t,s,l]):
+        assert simplify((profile[i+1]-profile[i]).subs(b,change)) == 0
+        assert simplify(profile[i]/b-b**(2+i)/[1,t,t*s][i]) == 0
+    assert simplify(profile[-1]/b-b**5/(t*s*l)) == 0
+    assert simplify(profile[1].subs(b,t)/t) == t**2
+    assert R(1,16)/16==R(1,256)
+    assert 6-3-1==2 and 6-4-1==1
+    # high levels contribute t/J per ball, and each incidence has weight O(t^2)
+    J=symbols('J',positive=True)
+    assert simplify(t**2/(t/J)-t*J)==0
+    assert R(8,3)-2==R(2,3) and R(8,3)/3 < 1
+
+geodesic_hit_scales()
+
 print("Auxiliary equalities and finite checks passed.")

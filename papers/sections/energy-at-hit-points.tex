@@ -1,0 +1,49 @@
+% !TeX root = ../tensor-limits.tex
+\section{最短線の通過点に載せる確率測度}\label{sec:energy-at-hit-points}
+
+\begin{proposition}\label{prop:energy-at-hit-points}
+命題\ref{prop:uniform-hitting-centers}の $K_i$ 上で
+\eqref{eq:hit-frostman}を満たす確率測度 $\lambda_i$ がある．
+さらに同命題の一つの添字 $a$ について
+$T_i=T_{i,a}$ とおくと，ある $\eta>0$ で
+\[
+                 G_i=\{\exp(\eta/t_i)\le T_i<2U_i\}
+\]
+とおくことにより，任意の非負連続関数 $f$ に対し
+\begin{equation}\label{eq:energy-at-hit-points}
+          \int f\,d\lambda_i
+           \le C t_i J_i\int_{G_i}
+               \left(\sup_{d(y,z)\le Nt_i} f(z)\right)
+                         T_i(y)^2\,dm_i(y)
+\end{equation}
+が成立する．
+\end{proposition}
+\begin{proof}
+独立な二点の間の最短線を，$K_i$ に当たる事象に条件づける．
+$K_i$ は閉なので，最初に当たる時刻は可測である．
+その時刻での点の分布を $\lambda_i$ とする．
+$K_i\cap B_b(y)$ が空でなければ $x$ をその中にとる．
+$B_b(y)$ に最初の通過点が入る場合，もとの最短線は長さ $b$ 以上の
+時間を $B_{3b}(x)$ の中で過ごす．
+よって有界圧縮と条件づける事象の確率下界から
+\[
+     \lambda_i(B_b(y))\le C b^{-1}m_i(B_{3b}(x))
+                      \le C' b^{-1}P_i(b) .
+\]
+最後に倍加性と \eqref{eq:hit-profile}を使った．
+
+\eqref{eq:hit-energy}で，命題\ref{prop:regular-rank-barrier}の
+証明と同様に $2^\ell<\exp(\eta/t_i)$ の項を除いても，
+各 $x\in K_i$ で $c_0\sqrt{t_i}/2$ 以上の和が残る．
+$2^\ell<U_i$ の項数は $C J_i$ 以下である．実際
+\cite[定理69.1，169.1]{Dual}による $\liminf_i t_i J_i>0$ を使えば
+$|\log t_i|$ も $J_i$ の定数倍以下になる．
+従って Cauchy--Schwarz により
+\[
+                \int_{B_{Nt_i}(x)\cap G_i} T_i^2\,dm_i
+                                      \ge c' t_i/J_i .
+\]
+これに $f(x)$ を掛けて $\lambda_i$ で積分し，
+順序を替え $\lambda_i(B_{Nt_i}(y))\le C_N t_i^2$ を使えば
+\eqref{eq:energy-at-hit-points}となる．
+\end{proof}

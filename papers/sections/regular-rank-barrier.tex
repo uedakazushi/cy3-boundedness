@@ -1,0 +1,63 @@
+% !TeX root = ../tensor-limits.tex
+\section{選んだ点の近くでの被覆の体積と階数}\label{sec:regular-rank-barrier}
+
+\begin{proposition}\label{prop:regular-rank-barrier}
+命題\ref{prop:uniform-hitting-centers}の $K_i$ の全ての点で
+\eqref{eq:hit-four-thirds}が成立する．さらに
+\begin{enumerate}
+\item ある定数 $\alpha_0,R>0$ があり，各 $x\in K_i$ に対し
+$z_i(x)\in B_{Rt_i}(x)$ を選べて
+\begin{equation}\label{eq:hit-cover}
+        \sup_{\substack{x\in K_i,\ \exp(-\alpha_0/t_i)\le b\le1\\
+                         d(y,z_i(x))<b/16}} W_i(y,b)\to0 .
+\end{equation}
+\item ある $A>1$，$\delta>0$ があり，十分先では
+\begin{equation}\label{eq:hit-rank-three}
+    A t_i\le b\le 1/A,\quad x\in K_i
+             \quad\Longrightarrow\quad
+                 \operatorname{rank}\Gamma_{\delta,b}(x)\le2 .
+\end{equation}
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\proofstep{曲率の下界}
+$B=B_{Nt_i}(x)$ に \eqref{eq:hit-energy}を使う．
+\eqref{eq:hit-levels}の $2^\ell<\exp(d_0/t_i)$ からの寄与は
+\[
+          (1+d_0/(t_i\log 2))^{1/2}\sqrt C\,t_i
+\]
+以下なので，$d_0>0$ を十分小さくすれば $c_0\sqrt{t_i}/2$ 以下である．
+残りの和に Cauchy--Schwarz を使えば
+\[
+   c_0\sqrt{t_i}/2
+      \le \left(\sum_{2^\ell\ge\exp(d_0/t_i)}2^{-2\ell/3}\right)^{1/2}
+              \left(\int_B T_{i,a}^{8/3}\,dm_i\right)^{1/2} .
+\]
+\cite[定理179.1，式(341)，定理180.1の証明]{Dual}により，固定した熱試験で
+\[
+    c' t_i\exp(2d_0/(3t_i))
+       \le \int_B T_{i,a}^{8/3}\,dm_i
+       \le C't_i^{-2}+C'\int_{2B} S_i^{4/3}\,dm_i .
+\]
+ここでは非負切断を $B$ で一，$2B$ の外で零，
+勾配と Laplacian をそれぞれ $C/t_i,C/t_i^2$ 以下とし，
+Hessian の大域的な二乗上界を用いる．
+従って $R=2N$ とし，ある $c>0$ で \eqref{eq:hit-four-thirds}を得る．
+
+\proofstep{局所被覆}
+定理\ref{thm:covering-length-three}と同じく $p=8/3$ とする．
+定数 $v>0$ を固定し，$2B$ の全ての点で
+$h_v\ge\exp(-c/(3t_i))$ なら，\eqref{eq:covering-length-local}で
+$\int_{2B} S_i^{4/3}\,dm_i\le C(v)\exp(8c/(9t_i))$ となり矛盾する．
+そこで $v_i$ を十分ゆっくり零に近づけ，各 $2B$ でこの下界の
+破れる点を $z_i(x)$ とすれば，$\alpha_0=c/4$ で
+\eqref{eq:hit-cover}を得る．
+
+\proofstep{階数}
+命題\ref{prop:covering-rank-criterion}を $\R^3$ で用いる．
+命題\ref{prop:uniform-hitting-centers}の第二の条件により，
+$A$ を十分大きくすれば \eqref{eq:hit-rank-three}の範囲で
+球の近似条件が成り立つ．$A>256R$ ともすれば
+$d(x,z_i(x))<b/256$ である．従って $W_i(x,b/16)$ は一様に
+零に近づき，階数の結論を得る．
+\end{proof}

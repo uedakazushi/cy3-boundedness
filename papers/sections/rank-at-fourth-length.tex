@@ -1,0 +1,54 @@
+% !TeX root = ../tensor-limits.tex
+\section{円周が現れる長さでの階数の低下}\label{sec:rank-at-fourth-length}
+
+\begin{theorem}\label{thm:rank-at-fourth-length}
+$K_i,z_i(x)$ を命題\ref{prop:regular-rank-barrier}でとる．
+任意の固定した $0<\alpha<\beta<\infty$ に対し，$\delta>0$ があり，
+十分先では次が成り立つ．
+\begin{equation}\label{eq:rank-at-fourth-length}
+ \left.
+ \begin{array}{c}
+        x\in K_i,\qquad \alpha t_i\le b\le\beta t_i,\\
+        d(y,z_i(x))< b/256
+ \end{array}\right\}
+ \quad\Longrightarrow\quad
+             \operatorname{rank}\Gamma_{\delta,b}(y)\le1 .
+\end{equation}
+特に任意の十分大きい固定した $B_1>B_0>256R$ に対し，
+全ての $x\in K_i$，$B_0t_i\le b\le B_1t_i$ で
+$\operatorname{rank}\Gamma_{\delta,b}(x)\le1$ とできる．
+
+さらにある $\beta_0,\delta_0>0$ と $A_i\to\infty$ を選べて，
+\eqref{eq:rank-at-fourth-length}で
+$\alpha=1/A_i,\ \beta=\beta_0,\ \delta=\delta_0$ とできる．
+この範囲では $b$ を単位とする $y$ での半径二の閉球は
+四次元 Euclid 球に一様に近づく．
+\end{theorem}
+\begin{proof}
+最初の範囲では $b$ を単位として $y$ は $x$ から有界な距離にある．
+従ってこの単位での全ての点付き極限は
+$\R^3\times S^1_{L'}$ で，$L'$ は正のコンパクト区間内にある．
+実際，命題\ref{prop:uniform-hitting-centers}の第二の条件による
+極限の基点の変更と $t_i/b$ 倍だけを行うからである．
+各極限の本質次元は四である．
+\eqref{eq:hit-cover}で $W_i(y,b/16)$ が一様に零に近づくので，
+命題\ref{prop:covering-rank-criterion}を用いて階数は一以下である．
+$\delta$ は定理\ref{thm:covering-length-interval}の証明と同じ
+有限被覆によってとれる．
+$y=x$ の場合には $B_0>256R$ により距離の条件を満たす．
+
+最後の主張では，$t_i$ を単位にした円周の長さの一様な下界の
+$1/16$ 未満に $\beta_0$ をとる．
+各固定した $j$ について $1/j\le b/t_i\le\beta_0$ とすれば，
+上の全ての極限の半径二の球は周囲からの距離に関しても
+四次元 Euclid 球である．従って全ての $y$ と $b$ で，
+この球への距離は一様に零に近づく．
+範囲を $1/A_i$ まで十分ゆっくり広げて，この収束を保ち，
+$t_i/(16 A_i)\ge\exp(-\alpha_0/t_i)$ ともできる．
+命題\ref{prop:covering-rank-criterion}を $\R^4$ で使えばよい．
+\end{proof}
+
+最後の主張で $A_i$ の増大率は与えていない．
+\eqref{eq:hit-cover}の指数関数的に小さい半径まで四次元の近似を
+示したわけではない．また $x$ と $z_i(x)$ の距離には
+$O(t_i)$ の上界しかないため，$b/t_i\to0$ では中心の違いを保つ必要がある．

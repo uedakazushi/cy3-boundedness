@@ -1,0 +1,51 @@
+% !TeX root = ../tensor-limits.tex
+\section{最短線の全ての時刻での上界}\label{sec:curvature-along-edges}
+
+$X_i$ 上で有限個の頂点を $m_i$ から独立に取り，
+頂点間を $[0,1]$ 上の等速最短線で結ぶ．極限でも同じように $m$ を使う．
+\cite[第33，56，59--67節，補題172.2]{Dual}で用いる
+同一の確率空間での結合をとる．
+特に \cite[補題20.4]{XLi} の角座標つきの辺の収束と，
+\cite[命題56.2]{Dual}の次の長さでの収束を使う．
+標本は有限だが，以下の上界は一つの確率一の事象の上で，
+可算個の試験と全ての固定した正整数 $R$ について同時に課す．
+$\gamma_i$ を標本のどれかの辺とする．
+各 $u\in[0,1]$ で $\gamma_i(u)$ の分布は $2^6 m_i$ 以下である．
+実際，$u\le1/2$ なら終点を固定して始点を割合 $u$ だけ終点に近づけ，
+$u>1/2$ なら向きを逆にし，体積比較を使う．
+
+\begin{lemma}\label{lem:curvature-along-edges}
+上の結合を拡張し，ほとんど全ての標本で
+全ての辺の $x=\gamma_i(u)$ に対し
+\eqref{eq:hit-profile}と\eqref{eq:hit-absolute}が成り立つようにできる．
+また \cite[第66節]{Dual}の各固定した熱試験 $u_{i,a}$ の
+$T_{i,a}=|\nabla^2 u_{i,a}|$ に対して
+\begin{equation}\label{eq:hit-hessian}
+        \int_{B_{Rt_i}(x)} T_{i,a}^2\,dm_i\le C_{a,R}t_i^2 .
+\end{equation}
+定数はこの段階では標本に依存してよい．
+\end{lemma}
+\begin{proof}
+\eqref{eq:hit-profile}は \cite[(85)]{Dual}による．
+非負の $F_i$ に対し
+\[
+ \Pr\left\{\sup_{u,\ 0<b\le1}
+        b\,\av_{B_b(\gamma_i(u))}F_i\,dm_i>A\right\}
+       \le C A^{-1}\int F_i\,dm_i
+\]
+は \cite[(20.10)]{XLi}である．実際，不等式に反する球の中から
+互いに素な球を選び，五倍球で中心を覆う．最短線が五倍球に当たれば，
+六倍球内で長さ $b$ 以上の時間を過ごす．よって有界圧縮と倍加性で
+各確率は $Cm_i(B_b)/b$ 以下となり，これを
+$C A^{-1}\int_{B_b} F_i\,dm_i$ で抑えて加えればよい．
+
+$F_i=T_{i,a}^2$ と $F_i=S_i^2/M_i$，
+$M_i=1+\int S_i^2\,dm_i$ でこの上限を結合に含める．
+積分の上界は \cite[補題66.1]{Dual}と定義によるので，分布は緊密であり，
+部分列で上限が標本ごとに有界になる．
+\eqref{eq:hit-profile}を使うと \eqref{eq:hit-hessian}と
+$\int_{B_b(x)} S_i^2\,dV_{g_i}\le C V_i M_i P_i(b)/b$ を得る．
+Chern--Weil 公式と \cite[定理3.1]{Xu}による
+$c_i/\mathfrak d_i^{1/3}$ の上界から $V_iM_i\le C D_i^{-2}$
+であり，\eqref{eq:hit-absolute}となる．
+\end{proof}

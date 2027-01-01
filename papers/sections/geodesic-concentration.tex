@@ -1,0 +1,46 @@
+% !TeX root = ../tensor-limits.tex
+\section{三次元で最短線が当たる曲率集中の集合}\label{sec:geodesic-concentration}
+
+定理\ref{thm:covering-length-three}の球の個数だけでは，その中心が
+極限で一点の近くに集まる可能性がある．ここでは第五の長さの角座標
+を用いて，極限でも正の二次元 Hausdorff 内容をもつ点集合を得る．
+
+\cite[定理169.1]{Dual}の仮定を続ける．本質次元三の極限を $Y$，
+直径一の計量で第四から第六の長さを $t_i,s_i,l_i$ とし，
+\begin{equation}\label{eq:three-ball-profile}
+   P_i(b)=b^3\min(1,b/t_i)\min(1,b/s_i)\min(1,b/l_i)
+\end{equation}
+とおく．$l_i\le s_i=o(t_i)$ である．$S_i=|\Rm_i|$，
+$V_i=\operatorname{vol}(X_i)=1/(6D_i^6)$ とする．
+以下，部分列をとり，$X_i$ と $Y$ を共通のコンパクト距離空間で実現する．
+
+\begin{theorem}\label{thm:geodesic-concentration}
+正の定数 $c,C,R$，空でないコンパクト集合 $K_i\subset X_i$ と
+その上の確率測度 $\lambda_i$ を次のようにとれる．
+\begin{enumerate}
+\item $x\in K_i$，$0<b\le1$ に対し
+\begin{align}
+    C^{-1}P_i(b)&\le m_i(B_b(x))\le C P_i(b), \label{eq:hit-profile}\\
+    \int_{B_{Rt_i}(x)}S_i^{4/3}\,dm_i&\ge\exp(c/t_i),
+                                                        \label{eq:hit-four-thirds}\\
+    \int_{B_b(x)} S_i^2\,dV_{g_i}
+               &\le C D_i^{-2}\,P_i(b)/b .              \label{eq:hit-absolute}
+\end{align}
+\item 独立に $m_i$ から選んだ二点を結ぶ最短線が $K_i$ に当たる確率は
+$c$ 以上である．さらに全ての $y\in X_i$，$0<b\le1$ について
+\begin{equation}\label{eq:hit-frostman}
+               \lambda_i(B_b(y))\le C P_i(b)/b\le C b^2 .
+\end{equation}
+\item $K_i$ は Hausdorff 距離で $K\subset Y$ に収束し，
+$K$ の各点の接錐は全て $\R^3$ である．
+$\lambda_i$ は $K$ 上の確率測度に弱収束し，
+$K$ は正の二次元 Hausdorff 内容をもつ．
+$m$ から独立に選んだ二点を結ぶ最短線が $K$ に当たる確率も $c$ 以上である．
+\end{enumerate}
+\end{theorem}
+
+この結果では，特異点を含む小球での曲率集中に限定せず，
+極限の正則点を通る最短線を使う．$K$ は測度零とは限らず，
+二次元の多様体であるとも主張しない．
+証明は第\ref{sec:limit-hitting-measure}節で完結する．
+途中，短い閉路の階数についても局所的な結論を述べる．
