@@ -29,7 +29,7 @@
 \widowpenalty=6000
 \title{非崩壊 RCD 空間の双対性と\\Calabi--Yau 三次元多様体の崩壊極限}
 \author{}
-\date{2027年1月1日\quad v2.9}
+\date{2027年1月1日\quad v3.1}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -71,6 +71,8 @@ Hausdorff 次元 $3/2$ を超えることを示す．
 本質次元二でこの平均が有界ならば，極限の密度は連続である．
 二次元の半平面が接錐として現れなければ密度は一定である．
 曲率の二乗の平均が有界ならば，半平面の点を許しても密度は一定である．
+このとき六次元の枠での曲率の弱極限と，垂直方向の接続の作用は
+ともに零である．
 \end{abstract}
 
 \section{序論}\label{sec:intro}
@@ -346,11 +348,27 @@ $1/t_i$ について少なくとも指数関数的に増加する．
 第\ref{sec:tensor-defect}--\ref{sec:surface-capacity}節では，
 本質次元二で半平面の点を許す場合を扱う．直径一で曲率の二乗平均が
 有界ならば，定理\ref{thm:surface-constant}で密度が一定になる．
-近似列上の対称二階テンソルの部分積分を用い，Hessian を含む是正項から
+近似列上の対称二階テンソルの部分積分を用い，Hessian を含む項から
 生じうる極限の誤差を対応する勾配の大きさで評価する．
 一つの勾配しか使えない点では法線方向の二階微分を加えて水平射影を作る．
 半平面での熱流への拡大により，この方法で検出できない点の集合が
 Hausdorff 次元零以下となることを示す．
+
+第\ref{sec:abelian-ideal}--\ref{sec:tangent-divergence}節では，
+この定密度の極限で垂直方向に可換な三次元イデアルを見出す．
+その $J$ による像には跡のない完全対称三次テンソルがあり，
+曲率と微分に \eqref{eq:cubic-codazzi}が成り立つ．
+水平射影に関する部分積分の等号を用い，定理\ref{thm:projector-commutation}で
+微分の交換則を大域化する．これから二つの射影により得られる
+ベクトル場の発散が大域的に消えることを示す．
+
+第\ref{sec:mirror-flux}--\ref{sec:cubic-vanishing}節では
+半平面への拡大と法線流束を使い，この三次テンソルを
+微分の交換則の試験に使えることを示す．
+三次テンソルの対称性と曲率の式を代入すると，
+\eqref{eq:cubic-square-integral}で全ての項が同じ符号をもつ．
+従って三次テンソルは零となり，六次元の接続の垂直方向の作用と
+曲率の弱極限も消える．
 
 \input{sections/cocycle-passage}
 \input{sections/thick-loops}
@@ -433,6 +451,13 @@ Hausdorff 次元零以下となることを示す．
 \input{sections/normal-projector}
 \input{sections/normal-trace}
 \input{sections/surface-capacity}
+\input{sections/abelian-ideal}
+\input{sections/vertical-cubic}
+\input{sections/projector-commutation}
+\input{sections/tangent-divergence}
+\input{sections/mirror-flux}
+\input{sections/cubic-approximation}
+\input{sections/cubic-vanishing}
 
 \begin{thebibliography}{99}
 \bibitem{AH} L. Ambrosio and S. Honda,

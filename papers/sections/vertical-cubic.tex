@@ -1,0 +1,127 @@
+% !TeX root = ../limit-duality.tex
+\section{三平面の選択と三次形式の微分}\label{sec:vertical-cubic}
+
+$\mathcal H$ の正規直交基底 $e_1,e_2$ に対し
+$\Omega(e_1,e_2,\cdot)$ で $\mathcal W$ を $\C$ と同一視する．
+向きが変わるとこの同一視には符号が掛かる．
+
+\begin{proposition}\label{prop:cubic-phase}
+一定の絶対値一の複素数 $\sigma$ をとり，
+\[
+                      \Omega(e_1,e_2,\xi)=\sigma
+\]
+で $\xi$ を定めて補題\ref{lem:abelian-ideal}と
+命題\ref{prop:lagrangian-cubic}を使える．
+すなわち $\R\xi$ の選択は水平の向きによらず，各点で位相を
+変える必要もない．$\nabla^{\mathcal E}_X$ は $X\in\mathcal T$ について
+$\mathcal T$ と $\mathcal A$ を保つ．
+\end{proposition}
+
+\begin{proof}
+\proofstep{括弧の微分}
+$\mathcal V$ に値をもつ括弧を $\mu$ と書く．水平の $X$ について
+\begin{equation}\label{eq:bracket-derivative}
+  (\nabla^\perp_X\mu)(v,z)
+    = H(X)\mu(v,z)-\mu(H(X)v,z)-\mu(v,H(X)z).
+\end{equation}
+実際，$S_vz-S_zv$ を微分し，\eqref{eq:mixed-curvature}を用いる．
+曲率の項は第一 Bianchi 恒等式で
+$\mathcal R(X,v)z-\mathcal R(X,z)v=-\mathcal R(v,z)X$ である．
+\eqref{eq:vertical-curvature}を代入すると
+$S_v B_z X-S_z B_v X$ と打ち消し合う項があり，垂直成分をとると
+\eqref{eq:bracket-derivative}を得る．
+これらは正の閾値の枠上の積の微分である．
+
+$|d|\mu||\le C|S||\mu|$ であり，
+$\nabla^\perp\mu$ は二乗可積分である．この長さの微分は
+ほとんど全ての辺に沿っても使える．実際，
+命題\ref{prop:weak-curvature}と同じく，各辺の全時刻で使う
+有限個の枠で内積の微分をとればよい．
+従って Gronwall の不等式により $\mu$ はほとんど至る所零か，
+ほとんど至る所非零である．後者では $\log|\mu|$ の辺上の微分は
+$C|S|$ で抑えられるので，\cite[補題20.9]{XLi}で $W^{1,2}$ に入り，
+その微分は $L^4$ に入る．二乗則と Poincaré 不等式で連続な代表をもち，
+$|\mu|$ は正の定数で上下から抑えられる．
+
+\proofstep{方向の固定}
+可換の場合は $\sigma$ は任意である．非可換の場合，
+$|L|^2=2|\tfrac12(L-L^*)|^2$ が $\tr L^2=0$ から従う．
+従って $v\mapsto B_v$ の長さは $|\mu|$ の正の定数倍である．
+$\langle B_v e_1,e_2\rangle$ に双対なベクトルを正規化して
+$\xi$ ととれる．正の閾値の枠でその微分は $L^2$ に入る．
+$X\in\mathcal H$ として
+\[
+               \nabla^\perp_X \xi=\theta(X)F
+\]
+と書ける．実際，$n_i=Je_i$ に対して
+$\langle\nabla^{\mathcal E}_X n_i,\xi\rangle
+=-\langle\nabla^{\mathcal E}_X e_i,F\rangle
+=\langle e_i,B_F X\rangle=0$ である．
+$\mathcal A$ は $H(X)$ で保たれるので，
+\eqref{eq:bracket-derivative}は $\mathcal A$ の二引数で零である．
+$[n_i,F]=0$ を微分すれば $\theta(X)L n_i=0$ を得る．
+$L$ が $\mathcal N$ 上で恒等的に零ならば
+$L-L^*$ の $\mathcal N$ 上の歪対称ブロックも零となってしまう．
+従って $\theta(X)=0$ である．
+
+$\Omega$ の平行性より，
+$\Omega(e_1,e_2,\xi)$ の微分は零である．
+実際，$\nabla^{\mathcal E}_X e_i$ の $\mathcal N$ 成分は
+$B_{n_j}=0$ で消え，$\mathcal W$ 成分は他の引数 $\xi$ と複素従属である．
+水平面の正規直交枠の回転の跡も零である．
+この複素数は向きの反転で二つの符号が消えて不変であり，
+辺上で定数となるため，ほとんど至る所で同じ値をとる．
+可換の場合にも固定した $\sigma$ に対して同じ計算で
+$\theta=0$ となる．
+
+最後に $\nabla^{\mathcal E}_X \xi=B_\xi X$ であり，
+二つの水平ベクトルの微分の垂直成分は $\R\xi$ に入る．
+$\xi$ 方向の保存は \eqref{eq:lagrangian-cubic}による．
+\end{proof}
+
+以後，$D=\nabla^{\mathcal E}$ とし，
+$\mathcal T$ の引数で $\mathcal T$ に作用する微分を $\nabla^0$ と書く．
+前節で零延長した $C$ について，$C\in L^4$，$DC\in L^2$ である．
+実際，水平微分には \eqref{eq:surface-control}を用い，
+$\mathcal T$ の射影の微分は $C'|S|$ 以下である．
+垂直な微分は $S_v$ による代数的な作用だけである．
+
+\begin{proposition}\label{prop:cubic-codazzi}
+$X,Y,Z\in\mathcal T$ ならば
+\begin{equation}\label{eq:cubic-codazzi}
+       \mathcal R(X,Y)Z=-[C_X,C_Y]Z,\qquad
+        (\nabla_X^0 C)(Y,Z,\cdot)=(\nabla_Y^0 C)(X,Z,\cdot).
+\end{equation}
+特に $\nabla^0 C$ は跡のない完全対称四次テンソルである．
+また $D_i C_{ijk}=0$ である．
+\end{proposition}
+\begin{proof}
+近似列の Kähler 曲率の対称性は弱極限で保たれる．
+従って $\mathcal R(X,Y)=\mathcal R(JX,JY)$ で，
+\eqref{eq:vertical-curvature}と $\mathcal A$ の可換性から第一式を得る．
+
+$X$ が水平ならば \eqref{eq:mixed-curvature}，
+$X=\xi$ ならば \eqref{eq:vertical-curvature}から，
+\[
+     \mathcal R(X,JY) Z
+        =J\{(\nabla_X^0 C)(Y,Z,\cdot)^\sharp+C_{C_X Y}Z\}.
+\]
+実際，$D_{JY}Z=JC_YZ$，
+$D_X JY-D_{JY}X=J(\nabla_X^0Y-C_YX)$ である．
+ここで $D_{JY}$ はスカラーには零であり，
+$X=\xi$ でも $\nabla^0_\xi=K$ が枠に作用する．
+$\mathcal R(X,JY)=\mathcal R(Y,JX)$ と $C$ の対称性で第二式が従う．
+
+$D_X C$ は $X\in\mathcal T$ のとき $\mathcal T$ 上の成分しかもたない．
+$D_{JX} C$ の非零成分は，三つの引数のちょうど一つが
+$\mathcal A$ に属する場合に限られる．その値は
+\begin{equation}\label{eq:cubic-normal}
+              (D_{JX} C)(JY,Z,U)=C(C_XY,Z,U)
+                                  \qquad (X,Y,Z,U\in\mathcal T)
+\end{equation}
+である．これらと $C$ の跡の消滅で $D_i C_{ijk}=0$ を得る．
+\end{proof}
+
+\eqref{eq:cubic-codazzi}はまだ枠の上での等式である．
+これから $C$ の消滅を得るには，曲率を含む部分積分を
+半平面の点を越えて $C$ 自身に使えることを示す必要がある．

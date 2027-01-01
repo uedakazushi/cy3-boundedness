@@ -1620,4 +1620,78 @@ def horizontal_projector56():
     assert R(3,4)+R(1,4)==1
 horizontal_projector56()
 
+# Limit duality, Sections 83–86. An arbitrary harmonic cubic on a real
+# three-plane, the skew block and mixed projector contractions.
+def abelian_ideal57():
+    x,y,z,u,w,k,p,q = symbols("x57 y57 z57 u57 w57 k57 p57 q57")
+    K = Matrix([[0,-k,0],[k,0,0],[0,0,0]])
+    C = [Matrix([[u-q,p,-x],[p,q,-y],[-x,-y,-u]]),
+         Matrix([[p,q,-y],[q,w-p,-z],[-y,-z,-w]]),
+         Matrix([[-x,-y,-u],[-y,-z,-w],[-u,-w,x+z]])]
+    L = K-C[2]
+    I = range(3)
+    H,N,V = [0,1],[3,4],[2,3,4,5]
+    assert all(t.trace()==0 and t==t.T for t in C)
+    assert all(C[i][:,j]==C[j][:,i] for i,j in product(I,repeat=2))
+    O = Matrix.zeros(3)
+    D = []
+    for i in I:
+        A = K if i==2 else K[:,i]*Matrix([[0,0,1]])
+        if i!=2: A = A-A.T
+        D.append(Matrix.diag(A,A))
+    for t in C:
+        D.append(Matrix.vstack(O.row_join(-t),t.row_join(O)))
+    def bracket(i,j):
+        return D[i][:,j]-D[j][:,i]
+    for i in I:
+        assert bracket(2,i+3)[3:,0]==L[:,i]
+        for j in I: assert bracket(i+3,j+3)==Matrix.zeros(6,1)
+    def vert(i,j):
+        return D[i]*D[j]-D[j]*D[i]-sum(
+            (D[r]*bracket(i,j)[r] for r in V),Matrix.zeros(6))
+    P = Matrix.diag(1,1,0,0,0,0)
+    Q = Matrix.diag(0,0,0,1,1,0)
+    A = [d*P-P*d for d in D]
+    B = [d*Q-Q*d for d in D]
+    assert sum((a[:,i] for i,a in enumerate(A)),Matrix.zeros(6,1))==Matrix.zeros(6,1)
+    b = sum((a[:,i] for i,a in enumerate(B)),Matrix.zeros(6,1))
+    assert b[:2,0]==C[2][:2,2]
+    pair = sum(A[i][j,l]*B[j][i,l] for i,j,l in product(range(6),repeat=3))
+    curv = -sum(vert(i,j)[i,j] for i in V for j in N)
+    assert expand(pair-curv)==0
+    assert expand(pair+sum(C[i][j,l]**2 for i,j,l in product(H,H,I)))==0
+    assert expand((L*L).trace()/2+k*k-u*u-w*w-x*x-x*z-z*z-y*y)==0
+    assert expand(L.subs({x:0,w:0}).det()-z*(y**2-k**2-u**2))==0
+abelian_ideal57()
+
+# Limit duality, Sections 87–89. Apply both derivatives in the
+# six-dimensional contraction, retaining all normal slots. The horizontal
+# symmetric derivative cancels separately against its own squared norm.
+def cubic_square58():
+    from itertools import combinations_with_replacement
+    from sympy import zeros
+    I = range(3)
+    v = iter(symbols("c58_0:10"))
+    c = {key:next(v) for key in combinations_with_replacement(I,3)}
+    C = [Matrix([[c[tuple(sorted((i,j,k)))] for k in I] for j in I]) for i in I]
+    gram = Matrix([[ (a*b).trace() for b in C] for a in C])
+    normal = 0
+    contraction = 0
+    commutators = 0
+    for a,b in product(I,repeat=2):
+        A = sum((C[a][b,r]*C[r] for r in I),zeros(3))
+        normal += (A*A).trace()
+        R = C[b]*C[a]-C[a]*C[b]
+        commutators += (R.T*R).trace()
+        contraction += sum(R[l,k]*C[b][k,m]*C[a][l,m]
+                           for k,l,m in product(I,repeat=3))
+    assert expand(normal-(gram*gram).trace())==0
+    assert expand(2*contraction+commutators)==0
+    a,b,k1,k2,t = symbols("a58 b58 k58 l58 t58")
+    X = Matrix([a,b])
+    V = Matrix([0,t])
+    G = Matrix([k1,k2])
+    assert expand((X.dot(X)-a*a)*G.dot(V)-X.dot(V)*(X.dot(G)-a*k1))==0
+cubic_square58()
+
 print("Auxiliary equalities and finite checks passed.")

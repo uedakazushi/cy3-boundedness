@@ -1,0 +1,121 @@
+% !TeX root = ../limit-duality.tex
+\section{二つの射影と大域的な発散}\label{sec:tangent-divergence}
+
+$\mathcal T$ の正規直交基底を $e_1,e_2,e_3=\xi$ とし，
+$n_a=Je_a$（$1\le a\le3$）とする．以下 $a,b$ を
+$1,2$ の範囲で使い，$r,s$ を $1,2,3$ の範囲で使う．
+$F=J\xi=n_3$ である．$P$ と $N$ はそれぞれ
+$\mathcal H$ と $\mathcal N$ への直交射影である．
+
+\begin{proposition}\label{prop:tangent-divergence}
+水平ベクトル場 $U=P C_\xi \xi$ は $L^4$ であり，
+\begin{equation}\label{eq:tangent-divergence}
+            \int\langle d\varphi,U\rangle\,dm=0
+                                \qquad(\varphi\in W^{1,2}(Y)).
+\end{equation}
+$\xi$ の符号によらず定義され，正の閾値の枠で $DU\in L^2$ である．
+\end{proposition}
+\begin{proof}
+可積分性は命題\ref{prop:cubic-phase}の後の評価から従う．
+以下 $C_{rst}=C(e_r,e_s,e_t)$ と略記する．
+$P\delta N=U$ である．実際，
+\[
+ \langle\delta N,e_a\rangle
+         =-\sum_{b=1}^2\langle D_{n_b}e_a,n_b\rangle
+         =-\sum_{b=1}^2 C_{abb}=C_{a33}.
+\]
+一方 $\delta P=0$ である．
+
+\proofstep{曲率の交差項}
+$\mathcal R_{AB}$ を部分空間 $A,B$ の正規直交基底から一つずつ
+引数をとって足した断面曲率とする．
+$\mathcal R_{\xi\mathcal N}$ のように一次元なら単位ベクトルで表す．
+$\mathcal R_{\mathcal H\mathcal N}$ を
+鉛直な二つの引数での曲率から計算する．
+まず Kähler 対称性と \eqref{eq:cubic-codazzi}より
+\[
+    \mathcal R_{\mathcal A\mathcal N}
+       =\sum_{r,a}\langle-[C_{e_r},C_{e_a}]e_a,e_r\rangle
+       =\sum_{r,a,s} C_{ras}^2 .
+\]
+この式では $C$ の跡が零であることを用いた．
+また $Y\in\mathcal H$ について
+\[
+      \mathcal R(\xi,JY)JY
+               =-K C_Y Y+2 C_Y K Y-C_Y C_\xi Y
+\]
+である．これは \eqref{eq:vertical-curvature}と
+\eqref{eq:lagrangian-cubic}から従う．
+$\xi$ と対にして $Y=e_1,e_2$ で足すと，
+最初の項は零で，第二項も対称と歪対称の縮約で消える．
+従って $\mathcal R_{\xi\mathcal N}=-\sum_{a,s}C_{3as}^2$ であり，
+Ricci 縮約で
+\begin{equation}\label{eq:cross-curvature}
+       \mathcal R_{\mathcal H\mathcal N}
+                 =-\mathcal R_{\mathcal A\mathcal N}
+                          -\mathcal R_{\xi\mathcal N}
+                 =-\sum_{a,b,s} C_{abs}^2
+\end{equation}
+を得る．
+
+\proofstep{射影の微分の交差項}
+$D_iP_{jk}D_jN_{ik}$ を計算する．
+$k$ が水平ならば，$j$ は垂直で $i$ は $\mathcal N$ に属する成分だけが残る．
+さらに $H(X)\xi=0$ だから
+\[
+       D_{n_b}P(n_s,e_a)=C_{abs},\qquad
+       D_{n_s}N(n_b,e_a)=-C_{abs} .
+\]
+$k$ が $\mathcal N$ に属する場合は $j$ が水平で，
+$B_{n_b}=0$ と $H(X)\xi=0$ により $i=F$ の項だけを考えればよい．
+$k$ が $\mathcal W$ に属する場合も $j$ が水平，$i$ が $\mathcal N$ で，
+$k=F$ の項だけを考えればよい．後の二つの場合は
+\[
+     D_F P(e_a,n_b)=D_{n_b}P(e_a,F)=C_{ab3},\qquad
+               D_{e_a}N(n_b,F)=-\langle K e_a,e_b\rangle
+\]
+を用いれば，和はそれぞれ零である．
+これで微分の交差項は \eqref{eq:cross-curvature}と一致する．
+
+系\ref{cor:tensor-ricci}の $r=2$ の式を $\varphi P$ と $N$ で偏極する．
+$\varphi$ はまず Lipschitz とする．
+$d_i\varphi\,P_{jk}D_j N_{ik}$ は $i,k$ がともに水平で零となる．
+今求めた両者の一致によって残る項は発散の積だけであり，
+これが \eqref{eq:tangent-divergence}である．
+$W^{1,2}$ 関数には近似で拡張できる．
+\end{proof}
+
+次の性質も半平面の点を除かずに使える．
+$g$ は熱試験で，$|dg|$ が正の開集合で $e=\nabla g/|dg|$ とする．
+
+\begin{lemma}\label{lem:cubic-vector-div}
+その開集合上で，$C(e,e,\cdot)^\sharp$ と
+$\mathfrak T$ の有界なテンソルとの縮約で得られる水平ベクトル場は，
+係数の微分が局所 $L^4$ に入るとき，局所 $L^2$ に入る
+$m$ に関する分布の発散をもつ．ここでは $e$ 自身を係数に使ってよい．
+\end{lemma}
+\begin{proof}
+\eqref{eq:lagrangian-cubic}により
+\begin{equation}\label{eq:trace-hessian-vector}
+         C(e,e,\cdot)^\sharp
+              =-J |dg|^{-1}\mathcal S(g)(Je) .
+\end{equation}
+ここでは Hessian の一つの引数をベクトルとみなした．
+まず $\mathcal S(g)$ と，平行テンソル，熱勾配，$P$，
+有界な $W^{1,4}$ スカラーを使ってベクトルを作る場合を考える．
+$\mathcal S(g)$ は一回だけ使う．
+定理\ref{thm:projector-commutation}の証明の
+\eqref{eq:projector-div}と同じ証明を適用できる．
+実際，$\mathcal S(g)$ は近似列で値が二乗強収束し四乗有界，
+微分は二乗弱収束である．
+固定した $\Phi_l$ で微分の極限をとる際，
+他の因子の微分との積には $\mathcal S(g)$ の二乗強収束を使える．
+$l\to\infty$ で $d\Phi_l$ に掛かる因子には $\mathcal S(g)$ が
+一回だけ現れ，$L^4$ に入る．
+このため分布の発散は六方向の微分の跡となる．
+同じ結論は他の係数が有界な $W^{1,2}$ スカラーの場合にも
+近似で分布として成立する．最終的な係数テンソルの微分が
+局所 $L^4$ なら，その跡は局所 $L^2$ に入る．
+\eqref{eq:trace-hessian-vector}の係数の分母は扱うコンパクト部分の
+近傍で正の下界をもち，切断を使える．
+\end{proof}

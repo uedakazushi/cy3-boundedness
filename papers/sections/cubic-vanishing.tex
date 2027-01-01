@@ -1,0 +1,68 @@
+% !TeX root = ../limit-duality.tex
+\section{三次形式と極限の曲率の消滅}\label{sec:cubic-vanishing}
+
+\begin{theorem}\label{thm:cubic-vanishing}
+定理\ref{thm:surface-constant}の仮定の下で，
+\[
+           C=0,\qquad S=0,\qquad DP=0,\qquad
+                                      \mathcal R=0
+\]
+がほとんど至る所で成立する．特に垂直の括弧は零である．
+任意の熱試験 $f$ について六次元での Hessian の極限は
+水平な $\operatorname{Hess} f$ だけからなり，
+\begin{equation}\label{eq:surface-exact-bochner}
+             \tfrac12\Delta |df|^2
+                 =|\operatorname{Hess} f|^2+\langle df,d\Delta f\rangle
+\end{equation}
+が $Y$ 全体で分布の意味で成立する．
+\end{theorem}
+\begin{proof}
+\proofstep{積分の全ての項の符号}
+定理\ref{thm:cubic-approximation}により
+\eqref{eq:tensor-ricci}を $r=3$，$A=C$ で使える．
+命題\ref{prop:cubic-codazzi}で $\delta C=0$ である．
+$\mathcal T$ の正規直交基底を $e_1,e_2,e_3$ とし，
+$C_a=C_{e_a}$ とする．
+$D_i C_{jkl}D_j C_{ikl}$ の和では，
+$i,j$ がともに $\mathcal T$ の成分なら
+$\nabla^0 C$ の対称性により $|\nabla^0 C|^2$ を得る．
+一つだけなら零である．ともに $\mathcal A$ の成分なら，
+\eqref{eq:cubic-normal}により
+\[
+ \sum_{a,b=1}^3 |C_{C_a e_b}|^2
+    =\sum_{s,t=1}^3\left(\tr(C_s C_t)\right)^2
+\]
+を得る．実際，$C_{C_a e_b}=\sum_s C_{abs}C_s$ であり，
+$\sum_{a,b} C_{abs} C_{abt}=\tr(C_s C_t)$ である．
+
+曲率の項の添字は全て $\mathcal T$ に限られる．
+\eqref{eq:cubic-codazzi}で
+\[
+   \sum_{k,l,m}\mathcal R_{abkl} C_{bkm} C_{alm}
+     =-\sum_{k,l}([C_a,C_b])_{lk}(C_a C_b)_{lk}
+     =-\tfrac12 |[C_a,C_b]|^2 .
+\]
+右辺の係数 $1/2$ は積の歪対称部分だけをとるためである．
+以上から
+\begin{equation}\label{eq:cubic-square-integral}
+    0=\int\left\{|\nabla^0 C|^2+
+          \sum_{a,b=1}^3\left((\tr(C_a C_b))^2+|[C_a,C_b]|^2\right)
+                                                     \right\}\,dm .
+\end{equation}
+特に $a=b$ では $\tr(C_a^2)=|C_a|^2$ なので $C=0$ を得る．
+
+\proofstep{残る接続と曲率}
+\eqref{eq:lagrangian-cubic}で $J^{-1}LJ=K$ は歪対称かつ冪零である．
+従って $K=0$ であり，$S=0$ となる．
+\eqref{eq:angular-connection}で $DP=0$ である．
+\eqref{eq:vertical-curvature}と \eqref{eq:mixed-curvature}で
+垂直な引数をもつ曲率は零である．
+水平の二引数の曲率も \eqref{eq:cubic-codazzi}と
+Kähler 対称性で零である．
+最後に $\mathcal S(f)$ の表示と補題\ref{lem:tensor-defect}の証明における
+Hessian の二乗強収束を近似列の Bochner 公式に用いれば
+\eqref{eq:surface-exact-bochner}を得る．
+\end{proof}
+
+この消滅は枠の上での曲率の極限に関するものである．
+近似列の曲率の二乗積分の消滅や，極限の錐点の消滅は主張していない．

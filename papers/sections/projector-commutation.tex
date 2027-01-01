@@ -1,0 +1,137 @@
+% !TeX root = ../limit-duality.tex
+\section{水平射影を含む微分の交換}\label{sec:projector-commutation}
+
+以下，$\mathfrak T$ を次のテンソルから有限回の線型結合，テンソル積，
+添字の置換，縮約で得る族とする．
+\begin{itemize}
+  \item $\mathcal E$ の計量，$J,\operatorname{Re}\Omega,\operatorname{Im}\Omega$，
+             水平射影 $P$．
+  \item 熱試験の勾配と，有界な $W^{1,2}$ スカラー．
+\end{itemize}
+全ての元は有界で，正の閾値の枠で計算した $D$ 微分は $L^2$ に入る．
+この族に関して $L^4$ と微分の $L^2$ でとった閉包を
+$\overline{\mathfrak T}$ と書く．微分の閉性は枠で各成分を微分し，
+枠の微分が $L^4$ に入ることから分かる．
+$\mathfrak T$ は $N=JPJ^*$ および $\mathcal T$ への直交射影も含む．
+実際，後者と $P$ の差は $\xi\otimes\xi$ である．
+$\xi$ は水平面の単位面積要素を
+$\operatorname{Re}(\bar\sigma\Omega)$ で縮約して作れ，
+その二乗には水平の向きが不要である．単位面積要素の二乗は
+$P$ から作る $\bigwedge^2 P$ で与えられる．
+
+\begin{lemma}\label{lem:strong-projector}
+ある一様有界な $\Phi_l\in W^{1,2}(Y)$ で
+\begin{equation}\label{eq:projector-approximation}
+       \Phi_l\longrightarrow1\quad\text{in }L^4,\qquad
+                     d\Phi_l\longrightarrow0\quad\text{in }L^{4/3}
+\end{equation}
+となり，各固定した $l$ で $\Phi_l P$ は近似列上の
+一様有界な滑らかな二階テンソルで，値とその微分をともに
+$L^2$ 強収束させられる．
+\end{lemma}
+\begin{proof}
+\proofstep{二乗ノルムの損失}
+命題\ref{prop:normal-projector}で全ての係数 $b$ が Lipschitz であるとし，
+第一の型も Lipschitz に限る．そのときの有限和を $\varphi$ とする．
+補題\ref{lem:projector-form}で $\mathcal I(\varphi P)=0$ である．
+この場合，$\varphi P$ は有界とは限らないが，値と微分の
+二乗の強収束を実現できる．
+
+実際，補題\ref{lem:tensor-defect}の証明は
+係数を熱試験とした段階で
+\[
+ \limsup_i\|\nabla Q_i\|_2^2
+       \le\|DQ\|_2^2+\mathcal I(Q)
+                         +C(\|U\|_\infty+\|U\|_\infty^2)
+\]
+を与えている．ここでは負の項の上半連続性を使う直前の式を用いた．
+命題\ref{prop:normal-projector}の $Q_\epsilon$ に対し，
+係数と $G$ の近似を先に行ってから $\epsilon\downarrow0$ とすると，
+$Q_\epsilon\to\varphi P$ が $L^4$，微分が $L^2$ で成り立つ．
+$C$ は一様で $\|U\|_\infty\to0$ である．
+従って対角列で微分の二乗ノルムの上極限は $\|D(\varphi P)\|_2^2$ 以下となる．
+この対角列では同時に値の $L^2$ 強収束と微分の $L^2$ 弱収束を保つ．
+これは補題\ref{lem:tensor-defect}の枠の切断での
+可算稠密な有界試験に対する極限を順にとればよい．
+弱収束と二乗ノルムの上界により微分の強収束を得る．
+
+\proofstep{共通の切断}
+定理\ref{thm:surface-constant}の証明で $K=Y,\ \psi=1$ とする．
+その証明中の $\rho^{(l)}\Theta$ は $\delta$ を十分小さくし，
+次に $l$ を十分大きくすると，一に $L^4$ でいくらでも近く，
+微分の $L^{4/3}$ ノルムもいくらでも小さくできる．
+実際，$d\rho^{(l)}$ は同証明の評価を使い，
+$\rho^{(l)}d\Theta\to0$ は $\Theta=1$ の所で $d\Theta=0$ となることと
+有界収束による．さらに係数を一様有界な Lipschitz 関数で
+$W^{1,2}$ およびほとんど至る所近似する．
+$t(f,g)$ が局所 $L^4$，その微分が局所 $L^2$ なので，
+有限和の近似は $L^4$ と微分の $L^{4/3}$ で可能である．
+こうして前段に使える有限和 $\varphi_l$ で
+\eqref{eq:projector-approximation}の二つの収束を満たすものを得る．
+
+最後に $\varphi_l P$ とその近似列に，
+テンソル $A$ に対する写像 $A\mapsto\chi(|A|^2)A$ を施す．
+$\chi$ は $[0,4]$ で一，$[9,\infty)$ で零の滑らかな切断である．
+この操作で値と微分の強収束は保たれる．
+実際，微分の係数は有界で測度収束し，元の微分は $L^2$ 強収束する．
+$\Phi_l=\chi(2\varphi_l^2)\varphi_l$ とおけばよい．
+\end{proof}
+
+$r$ 階共変テンソル $A$ に対し
+$\mathcal R_{ij}\cdot A$ は $\mathcal R(e_i,e_j)$ を各引数に
+負号つきで作用させた和とする．
+$B$ は $r+2$ 階で，最初の二つの添字を表示する．
+\begin{theorem}\label{thm:projector-commutation}
+$A,B\in\overline{\mathfrak T}$ に対して
+\begin{equation}\label{eq:projector-commutation}
+ \int \left\{\langle\mathcal R_{ij}\cdot A,B_{ij}\rangle
+      +\langle D_j A,D_i B_{ij}\rangle
+      -\langle D_i A,D_j B_{ij}\rangle\right\}\,dm=0 .
+\end{equation}
+また $V\in\overline{\mathfrak T}$ がベクトルならば
+\begin{equation}\label{eq:projector-div}
+              \operatorname{div}_m(\Pi_\mathcal H V)=D_i V_i
+\end{equation}
+が分布の意味で成立する．
+\end{theorem}
+\begin{proof}
+まず $A,B$ は $\mathfrak T$ でスカラーの係数も熱試験とする．
+これらの式の全ての $P$ を同じ $\Phi_l P$ に置き換える．
+固定した $l$ で補題\ref{lem:strong-projector}により，積の値は
+一様有界で $L^2$ 強収束，微分も $L^2$ 強収束となる滑らかな近似をとれる．
+これは熱勾配についても補題\ref{lem:tensor-defect}で示した性質である．
+近似列上で微分を交換し，部分積分して極限をとれば，
+曲率が $L^2$ 弱収束することから，置き換えた後の
+\eqref{eq:projector-commutation}を得る．
+
+$l\to\infty$ で $d\Phi_l$ を含まない項には有界な係数の測度収束を使う．
+$d\Phi_l$ を一つ含む項は，他方の微分が $L^4$ であるため零に収束する．
+二つ含む項は，二つの微分の添字について対称となるため，
+式の中で恒等的に消える．
+これが各所に同じ $\Phi_l$ を用いた理由である．
+\eqref{eq:projector-div}については試験関数との部分積分を行い，
+$d\Phi_l$ の項に $L^1$ 収束を用いればよい．
+
+ここまでの結論に対して有界な $W^{1,2}$ の係数を熱流で
+一様有界に $W^{1,2}$ 近似できる．この近似は
+$\Phi_l$ を取り除いた後に行うので，係数の微分に四乗上界は要らない．
+最後に $\mathfrak T$ の閉包には各積の $L^1$ 収束を使う．
+\end{proof}
+
+\begin{corollary}\label{cor:tensor-ricci}
+対称な $r$ 階共変テンソル $A\in\overline{\mathfrak T}$ について，
+$\beta$ で $r-2$ 個の添字を表すと
+\begin{equation}\label{eq:tensor-ricci}
+       \int\left\{|\delta A|^2-D_i A_{jk\beta}D_j A_{ik\beta}
+                +(r-1)\mathcal R_{ijkl} A_{jk\beta} A_{il\beta}
+                                                  \right\}\,dm=0 .
+\end{equation}
+ここでは $r\ge2$ とする．
+\end{corollary}
+\begin{proof}
+\eqref{eq:projector-commutation}で
+$B_{ij,a\gamma}=\delta_{ia} A_{j\gamma}$ とする．
+曲率が最初の引数に作用する項は Ricci 縮約で消え，
+残りの $r-1$ 項は等しい．添字を交換して整理すると主張となる．
+この代入を閉包でも行えるのは，計量との積は微分の近似を保つからである．
+\end{proof}

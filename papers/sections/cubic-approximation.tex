@@ -1,0 +1,143 @@
+% !TeX root = ../limit-duality.tex
+\section{三次形式を試験テンソルで近似する}\label{sec:cubic-approximation}
+
+\begin{theorem}\label{thm:cubic-approximation}
+定理\ref{thm:surface-constant}の設定で第\ref{sec:vertical-cubic}節の
+三次テンソルは $C\in\overline{\mathfrak T}$ を満たす．
+\end{theorem}
+\begin{proof}
+\proofstep{長さと階数零での切断}
+$|S|$ は辺上で微分ができ，
+\eqref{eq:surface-control}と \cite[補題20.9]{XLi}から
+$W^{1,2}$ に入る．$[0,1]$ 値の滑らかな関数 $\chi$ で
+$[0,1]$ で一，$[2,\infty)$ で零となるものをとる．
+$\tau_M=\chi(|S|/M)$ とおくと $C^M=\tau_M C$ は有界で，
+$C^M\to C$ が $L^4$ で，その微分が $L^2$ で成り立つ．
+実際，$|C|\le C'|S|$ なので切断の微分の項は
+$C''\mathbf 1_{\{|S|\ge M\}} |d|S||$ 以下である．
+従って $M$ を固定する．
+
+$k=0$ の点は有限個で二乗容量が零である．
+実際，半径 $\delta^2$ 以内で零，$\delta$ 以上で一，
+その間で距離の対数の一次関数となる切断は二乗則から
+微分の二乗積分が $C/|\log\delta|$ 以下となる．
+これを $C^M$ に掛ける誤差は二つのノルムで零にできる．
+残るコンパクト部分を $|dg|$ に正の下界のある有限個の領域で覆い，
+Lipschitz な一の分割を使う．以下一つの領域で，
+台をコンパクトにとった切断を最後に掛けるものとする．
+
+\proofstep{符号で成分を分ける}
+$e_1=e=\nabla g/|dg|$ として，水平な単位直交方向 $e_2$ を選び，
+命題\ref{prop:cubic-phase}で $e_3=\xi$ を選ぶ．
+$e_2$ を反転すると $\xi$ も反転する．
+この同時反転で変わらない基底テンソルの成分を偶成分，
+符号の変わるものを奇成分と呼び，$C^M$ を
+$C^M_++C^M_-$ と分ける．具体的には
+$\mathcal T$ 上で $e$ を固定し $e^\perp$ を反転する作用素の
+三つの添字への作用に関する分解である．
+この作用素は $\mathfrak T$ に属し，微分は局所 $L^4$ に入る．
+実際，$e$ の局所的な使用には $|dg|$ の正の閾値をとる．
+
+$e_2\otimes e_2=P-e\otimes e$ であり，
+$\xi$ は $\operatorname{Re}(\bar\sigma\Omega)(e,e_2,\cdot)$ に双対である．
+従って $e_2,\xi$ が合わせて偶数回現れる全ての基底テンソルは
+$\mathfrak T$ に属し，微分が局所 $L^4$ に入る．
+$C^M$ とこれらとの内積は有界な局所 $W^{1,2}$ スカラーである．
+これは，$DC^M$ が二乗可積分で，辺上での微分が使えることによる．
+実際，$S$ には命題\ref{prop:weak-curvature}の微分を使い，
+$\mathcal T$ とその射影には命題\ref{prop:cubic-phase}で固定した位相を使う．
+スカラーには補題\ref{lem:mirror-flux}と同じく
+\cite[補題20.9]{XLi}を使える．
+これで偶成分は切断を掛けて $\mathfrak T$ に入る．
+同様に $s=|C^M_-|$ は有界な局所 $W^{1,2}$ 関数である．
+
+\proofstep{三つの奇成分の法線流束}
+$C_{ijk}=C(e_i,e_j,e_k)$ とする．
+$e$ に直交する三つの水平ベクトル場
+\begin{equation}\label{eq:odd-fields}
+       \tau_M C_{112}e_2,\qquad
+       \tau_M C_{113}e_2,\qquad
+       \tau_M C_{233}e_2
+\end{equation}
+は同時反転によらず定まる．これらの分布の発散は局所 $L^2$ に入る．
+実際，それぞれ切断前では，最初の二つは $C(e,e,\cdot)^\sharp$ に
+$e_2\otimes e_2$ と $e_2\otimes\xi$ を作用させたものである．
+従って補題\ref{lem:cubic-vector-div}を使える．
+最後のものは命題\ref{prop:tangent-divergence}の
+$U$ から $\langle U,e\rangle e$ を引いたものである．
+$\langle U,e\rangle$ は局所 $W^{1,2}$ で，$U$ は局所 $L^4$，
+$e$ の発散は局所 $L^4$ だから主張が従う．
+切断後も $d\tau_M$ は $M\le |S|\le2M$ の範囲だけに現れ，
+ここでは各場の大きさは $C'M$ 以下である．
+従って発散の積の公式で局所 $L^2$ となる．
+この公式は元の発散の試験を，有界な台のある $W^{1,2}$ 関数に
+近似で広げて使えばよい．三つの場は有界で，枠での微分は局所 $L^2$ に入り，
+前段と同じく辺の条件も満たす．
+よって補題\ref{lem:mirror-flux}で，階数一の各点において
+この三つの係数の二乗の球平均は零に収束する．
+
+\proofstep{残る奇成分と冪零性}
+\eqref{eq:lagrangian-cubic}によって
+\[
+        \tau_M J^{-1} LJ
+          =\tau_M(K-C_\xi)
+          =\begin{pmatrix}
+                 x&y-k_0&u\\ y+k_0&z&w\\ u&w&-x-z
+            \end{pmatrix}.
+\]
+この表示だけ $w$ は行列成分である．
+$x=-\tau_M C_{113}$ と $w=-\tau_M C_{233}$ である．
+全ての成分は $M$ に依存する共通の上界をもつ．
+この冪零行列の空間で $x=w=0$ とすると，
+二乗の跡と行列式から
+\[
+           k_0^2=y^2+u^2+z^2,\qquad
+           0=z(y^2-k_0^2-u^2)=-z(2u^2+z^2)
+\]
+となり，$z=0$ である．従ってコンパクト性から，
+$x,w$ の二乗平均が零に近づくとき $z$ の二乗平均も零に近づく．
+例えば $|z|\ge\eta$ では $x^2+w^2$ に正の下界がある．
+$z=-\tau_M C_{223}$ であり，跡が零なので
+$C_{222}=-C_{112}-C_{233}$，$C_{333}=-C_{113}-C_{223}$ である．
+これで階数一の各点で
+\begin{equation}\label{eq:odd-average}
+            \lim_{r\downarrow0}\frac{1}{m(B_r)}
+                                  \int_{B_r}s^2\,dm=0
+\end{equation}
+を得る．
+
+\proofstep{奇成分を階数二の部分に近づける}
+ここで \eqref{eq:odd-average}の使用法を詳しく示す．
+$C^M_-$ に領域内の非負の Lipschitz 切断を掛けたものを $A$ とし，
+$s$ も同じ切断を掛けて零延長した $|A|$ とする．
+$E=\{k\le1\}$ は閉集合で，$s$ はその全ての点で
+\eqref{eq:odd-average}を満たす．
+熱核の上界から $P_t s\to0$ が $E$ の各点で成り立つ．
+実際，半径 $L\sqrt t$ の内側は球平均で，外側は有界性と
+Gaussian 上界で抑え，最後に $L\to\infty$ とすればよい．
+
+$u_j=P_{t_j}s$ とし，$t_j\downarrow0$ を
+$\sum_j\|u_j-s\|_{W^{1,2}}<\infty$ と選ぶ．
+\[
+         b_j=u_j-\sum_{a\ge j}|u_{a+1}-u_a|
+\]
+とおく．これは上半連続な代表で $E$ 上で零以下である．
+和が発散する点では $-\infty$ とする．
+Sobolev 関数としては $b_j\to s$ が $W^{1,2}$ で成り立つ．
+滑らかな $[0,1]$ 値の $\eta_\epsilon$ で，$\epsilon$ 以下で零，
+$2\epsilon$ 以上で一，$|\eta_\epsilon'|\le C'/\epsilon$ となるものをとる．
+$\eta_\epsilon(b_j)$ は $E$ の外のコンパクト部分に台をもつ．
+このため $\eta_\epsilon(b_j) A$ は $\mathfrak T$ に入る．
+実際，そこでは二つの独立な勾配とその正の閾値で正規直交枠をとれる．
+その $J$ 倍と $\Omega$ の縮約を含む全枠の微分は $L^4$ で，
+$A$ の各成分は先に用いた辺上の微分から有界な $W^{1,2}$ 関数である．
+有限個の領域で一の分割を使えばよい．
+
+$j\to\infty$ で $\eta_\epsilon(s) A$ は $\overline{\mathfrak T}$ に入る．
+実際，切断は一様有界で微分も二乗強収束し，$A$ は有界である．
+最後に $\epsilon\downarrow0$ では，
+$|A|\,|d\eta_\epsilon(s)|\le C''\mathbf 1_{\{\epsilon<s<2\epsilon\}}|ds|$
+である．また $s=0$ で $DA=0$ が枠の成分の局所性から従う．
+これで $A\in\overline{\mathfrak T}$ が分かり，
+最初の切断を順に除くと定理を得る．
+\end{proof}

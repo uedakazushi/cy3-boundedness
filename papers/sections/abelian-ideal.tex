@@ -1,0 +1,105 @@
+% !TeX root = ../limit-duality.tex
+\section{密度一定の場合の三次元可換イデアル}\label{sec:abelian-ideal}
+
+この節以下では定理\ref{thm:surface-constant}の設定を保つ．
+特に $h=0$，$O=Y$ である．
+まず定理\ref{thm:surface-divergence}の代数部分をさらに用いる．
+$\mathcal N=J\mathcal H$，$\mathcal W=\mathcal V\ominus\mathcal N$ である．
+
+\begin{lemma}\label{lem:abelian-ideal}
+ほとんど至る所で，$\mathfrak n=\mathcal V$ には
+$\mathcal N$ を含む三次元の可換イデアル $\mathcal A$ がある．
+$\xi\in\mathcal W$ を $\mathcal A$ に直交する単位ベクトルとし，
+$F=J\xi$ とする．$L=\operatorname{ad}_\xi|_{\mathcal A}$ の
+歪対称部分は $F$ を零にする．
+$\mathfrak n$ が非可換ならこのイデアルは一意で，
+$B_\xi\ne0$ である．可換なら $B_v=0$ が全ての $v$ で成り立つ．
+\end{lemma}
+\begin{proof}
+\proofstep{イデアルの存在}
+$\mathfrak n'=[\mathfrak n,\mathfrak n]$ とする．
+非可換な冪零 Lie 代数では可換化の次元が二以上である．
+実際，一元で生成される可換化ならば
+$\mathfrak n'=[\mathfrak n,\mathfrak n']$ となる．
+従って $\dim\mathfrak n'\le2$ である．
+次元一なら $\mathfrak n'$ は中心にあり，中心の次元は二以上である．
+これは三次元商上の交代形式の核が非自明であることによる．
+$\mathcal N$ は可換なので，中心と合わせて三次元となれば
+それをとり，$\mathcal N$ 自身が中心なら一方向加えればよい．
+可換な場合も明らかである．
+
+$\dim\mathfrak n'=2$ とする．$\mathfrak n'$ は可換で，
+$[\mathfrak n,\mathfrak n']=\R d$ は中心の中の一次元空間である．
+実際，これは冪零性により二次元より小さく，零なら
+二次元可換化の外積から二次元に全射となってしまう．
+$\mathfrak n'$ への随伴作用は
+$\operatorname{Hom}(\mathfrak n'/\R d,\R d)$ に入る．その核 $I$ は
+$\mathfrak n'$ を含む三次元の可換イデアルである．
+正規直交基底 $a,b,c,d$ を
+$I=\langle b,c,d\rangle$，$\mathfrak n'=\langle c,d\rangle$ ととれば
+\[
+          [a,b]=\alpha c+\beta d,\qquad [a,c]=\gamma d,\qquad
+                          \alpha\gamma\ne0 .
+\]
+ここで $d$ は単位ベクトルにとり直した．
+$\mathcal N$ が $I$ に含まれないとすると，
+$\mathcal N\cap I$ は $I$ の外の元と可換なので $\R d$ である．
+従って $\mathcal N=\langle d,x\rangle$ と書ける．
+$\mathcal W$ の正規直交基底 $D,F=JD$ をとる．
+$d^\perp$ に $x,D,F$ の向きをとり，
+この三次元空間への括弧の射影を書くと，
+ある $\alpha'\ne0$ により
+\[
+              [y,z]_{d^\perp}=\alpha'\det(y,z,c)c .
+\]
+このとき第\ref{sec:surface-divergence}節での
+$q-p-u=2Jh=0$ の $x$ 成分は
+\[
+           -\alpha'\big(\langle c,D\rangle^2+\langle c,F\rangle^2
+                                          +\langle c,x\rangle^2\big)=0
+\]
+となり矛盾する．よって $\mathcal A=I$ が使える．
+
+\proofstep{歪対称部分}
+第\ref{sec:surface-divergence}節の $D$ に $\xi$ をとる．
+$[\mathcal N,F]=0$ なので $q=0$ であり，
+$p_i=-\langle L n_i,F\rangle$，$u_i=\langle LF,n_i\rangle$ である．
+従って $q-p-u=0$ より $L-L^*$ は $F$ を零にする．
+さらに $M_F=0$，$M_\xi=-\Pi_\mathcal N L|_{\mathcal N}$ だから，
+$B_F=0$ であり，$B_\xi$ は $L$ の歪対称部分の
+$\mathcal N$ への制限を $J$ で移したものである．
+対称かつ冪零な $L$ は零なので，非可換なら $B_\xi\ne0$ である．
+このとき $\mathcal A$ は $v\mapsto B_v$ の核に等しい．
+\end{proof}
+
+\begin{proposition}\label{prop:lagrangian-cubic}
+$\mathcal T=\mathcal H\oplus\R\xi$ とすると，
+$\mathcal T$ は Lagrange 三平面で $J\mathcal T=\mathcal A$ である．
+$K$ を $\mathcal T$ 上で $K|_\mathcal H=B_\xi$，$K\xi=0$ とする．
+$\mathcal T$ に跡のない完全対称三次テンソル $C$ があって，
+$C_X Y$ を $\langle C_X Y,Z\rangle=C(X,Y,Z)$ で定めると
+\begin{equation}\label{eq:lagrangian-cubic}
+ \begin{split}
+    S_\xi X&=KX,\quad S_\xi JX=JKX,\qquad
+    S_{JX}Y=J C_XY,\quad S_{JX}JY=-C_XY,\\
+                     J^{-1}LJ&=K-C_\xi
+                       \qquad (X,Y\in\mathcal T).
+ \end{split}
+\end{equation}
+$C$ を $\mathcal T^\perp$ の引数で零として $\mathcal E$ 上に延ばす．
+\end{proposition}
+\begin{proof}
+$\mathcal T$ が Lagrange であることは構成から明らかである．
+$[JX,JY]=0$ なので $S_{JX}Y=S_{JY}X$ である．
+その $\mathcal T$ 成分を $Z$ と対にすると，最初の二つの添字について
+対称で，最後の二つについて反対称となるから零である．
+$JZ$ と対にすると $\mathfrak{su}(3)$ の性質から完全対称で跡がない．
+これが $C$ を与える．
+$S_\xi JY=[\xi,JY]+S_{JY}\xi$ は $\mathcal A$ に入る．
+よって $S_\xi$ は $\mathcal T$ を保ち，その制限は $J^{-1}LJ$ の
+歪対称部分なので補題\ref{lem:abelian-ideal}から $K$ である．
+\end{proof}
+
+特に $H(X)\xi=0$，$H(X)JY=J C_XY$（$X\in\mathcal H$，
+$Y\in\mathcal T$）となる．また $\mathfrak n$ が可換なら
+$K=C_\xi=0$ で，$C$ は水平面だけの三次形式である．

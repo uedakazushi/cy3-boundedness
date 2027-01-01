@@ -1,0 +1,98 @@
+% !TeX root = ../limit-duality.tex
+\section{半平面における法線流束}\label{sec:mirror-flux}
+
+定理\ref{thm:surface-constant}の設定で，$Y$ 全体が二乗則を満たす．
+この節では，一つの勾配がある領域でベクトル場の発散の条件を
+その法線成分の球平均に関する条件に直す．
+
+\begin{lemma}\label{lem:mirror-flux}
+熱試験 $g$ に対して $|dg|>0$ である開集合をとり，
+$e=\nabla g/|dg|$ とする．$V$ はその上で局所有界な水平ベクトル場で，
+$\langle V,e\rangle=0$ とする．次の二条件を仮定する．
+\begin{enumerate}
+ \item 正の閾値の枠での微分 $DV$ が局所 $L^2$ に入り，
+   ほとんど全ての辺に沿って局所絶対連続で，その微分の式も使える．
+ \item $m$ に関する分布の発散 $\operatorname{div}_m V$ は局所 $L^2$ に入る．
+\end{enumerate}
+このときこの開集合内の全ての $k(x)=1$ の点で
+\begin{equation}\label{eq:mirror-flux}
+               \lim_{r\downarrow0}\frac{1}{m(B_r(x))}
+                               \int_{B_r(x)} |V|^2\,dm=0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+\proofstep{半平面上の定数}
+$k(x)=1$ とし，任意の半径列 $r\downarrow0$ で距離を $r$，
+測度を $r^2$ で割る．以下ベクトルの長さを保つ同一視を使い，
+微分と発散には新しい長さの単位を用いる．
+命題\ref{prop:surface-mirror}から部分列で極限は半平面
+$\{(z,y):y\ge0\}$ で，測度は面積の正の定数倍である．
+$g$ から中心の値を引いて $r|dg|(x)$ で割ったものは
+極限で $z$ とでき，$e$ はその勾配に局所二乗強収束する．
+これは同命題の証明の調和関数の議論である．
+
+固定半径の球において，拡大後の $DV$，$\operatorname{div}_m V$ の
+二乗積分は零に収束する．元の単位での縮小球上の積分に等しく，
+測度が原子をもたないからである．
+$|V|$ は局所 $W^{1,2}$ で $|d|V||\le |DV|$ である．
+この点は内球の切断を掛けて，辺上で内積を微分し
+\cite[補題20.9]{XLi}を使えばよい．局所的なこの適用では，
+切断の台を開集合の中にとり，辺の逆像の各開区間で微分を使い，
+両端で零になる区間を足し合わせる．
+よって Poincaré 不等式で部分列上 $|V|$ は内球で定数
+$a\ge0$ に二乗強収束する．
+
+\proofstep{法線成分の符号}
+第\ref{sec:normal-trace}節と同様に，半平面上の $y^2/2$ を
+大きな球で切って時刻一の熱流にかけた関数を $f_0$ とする．
+切断を十分大きくとると半径四の球で
+$\partial_y f_0\ge y/2$ である．これは偶延長と
+$\partial_y^2 f_0\ge1/2$ による．
+拡大後の熱試験 $f_r$ を $f_0$ に収束させる．
+勾配の内積は局所一様に収束し，
+$\mathcal S(f_r)$ の局所二乗積分は有界である．
+$\lambda_r=\langle df_r,V\rangle$ は有界で，微分も
+\[
+            |d\lambda_r|\le |V|\,|\mathcal S(f_r)|+|df_r|\,|DV|
+\]
+により局所二乗有界である．
+これは再び辺の条件を使って得られるスカラーの微分である．
+したがって半径三の球で部分列により $L^2$ 強収束し，
+極限 $\lambda$ は $W^{1,2}$ に入る．
+強収束には定理\ref{thm:normal-trace}の有限被覆の議論，
+微分の下半連続性には内球の切断と Sobolev 収束を使った．
+
+水平が二次元なので
+\[
+        \lambda_r^2=|V|^2\big(|df_r|^2-\langle df_r,e\rangle^2\big) .
+\]
+従って $\lambda^2=a^2(\partial_y f_0)^2$ である．
+$a>0$ とすると，連結な開半円板の内部で
+$\lambda/(a\partial_y f_0)$ は局所 $W^{1,2}$ で
+$\pm1$ に値をとるから，ある固定した符号 $\epsilon$ に等しい．
+
+\proofstep{流束の矛盾}
+$\rho_r$ を拡大後の中心からの距離，
+$\rho=(z^2+y^2)^{1/2}$ とする．
+$\rho_r$ の勾配は内球で $\rho$ の勾配に二乗強収束する．
+実際，関数は一様収束し，勾配の長さは両側でほとんど至る所一である．
+二次元での恒等式
+\[
+ \big(|df_r|^2-\langle df_r,e\rangle^2\big)\langle d\rho_r,V\rangle
+    =\lambda_r\big(\langle df_r,d\rho_r\rangle
+                   -\langle df_r,e\rangle\langle d\rho_r,e\rangle\big)
+\]
+により，$\langle d\rho_r,V\rangle$ は半径二の球で
+$\epsilon a\,y/\rho$ に $L^1$ 収束する．
+除算はまず $y$ が正の下界をもつ所で行い，残りは
+$V$ の有界性と直線が零測度であることを用いる．
+滑らかな非増加関数 $\chi$ を，$\rho\le1$ で一，$\rho\ge2$ で零とする．
+$\chi(\rho_r)$ に対して発散を使えば
+\[
+      \int\chi'(\rho_r)\langle d\rho_r,V\rangle\,d(m/r^2)
+                      \longrightarrow0 .
+\]
+一方，左辺の極限は $\epsilon a$ と
+$\chi'(\rho)y/\rho$ の半平面上の積分と正の定数の積であり，零ではない．
+従って $a=0$ である．任意の半径列でこの議論ができるので結論を得る．
+\end{proof}
