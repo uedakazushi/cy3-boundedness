@@ -1,0 +1,95 @@
+% !TeX root = ../mirror-lattice.tex
+\section{最後の二つの円周束}\label{sec:circle-tower}
+
+以下，定理\ref{thm:isotropic-pair}の仮定を続ける．
+半回転のある閉路を固定する．
+$T=\R/(\ell_3\Z)$ は $n_2$ 方向，最後の円周
+$\R/(\ell_4\Z)$ は $w_2$ 方向とする．
+以下では
+\[
+      h=\ell_3s_i,\qquad k=\ell_4v_i,\qquad
+      \xi^\sharp=n_2/\ell_3
+\]
+とおく．$h,k$ は円周の長さである．
+第\ref{sec:third-obstruction}節と同じく，底を
+$B=B_i(M)$ とし，$P=(F_i-b,\pi_i)$ とする．
+命題\ref{prop:thin-length}の条件を課し，この節では
+\eqref{eq:volume-push}を仮定しない．
+
+\begin{proposition}\label{prop:circle-tower}
+$B$ 上に周期 $h$ の主円周束 $L:\mathcal P\to B$，
+その接続一形式 $\vartheta$，および
+$P$ を持ち上げる滑らかな写像 $Q:U_i(M)\to\mathcal P$ が存在する．
+\begin{enumerate}
+ \item $\int_{L^{-1}(q)}\vartheta=h$ であり，
+ $d\vartheta$ が底で表す類を $h$ で割った Euler 類は，
+ $Y_i$ 上で $p=-e_i(\xi)$ である．
+ \item $s_i$ の単位の各底座標で，円周の弧長座標を $z_a$ として
+ \[
+         \vartheta=dz_a-\beta_a,\quad
+         \sup|\beta_a|=o(1),\qquad
+              |dQ|\le C .
+ \]
+ ここで $\mathcal P$ には $L^*g_B+\vartheta^2$ を入れる．
+ 底の局所座標間の円周の平行移動の一階微分，および
+ 二階微分に $s_i$ を掛けたものはともに $o(1)$ である．
+ \item 底の各 $s_i$ の大きさの座標近傍の逆像で，
+ $z_a\circ Q$ は同じ尺度で見た極限の円周座標に，定数の移動を除き
+ 一様に近づく．その微分は $(A_i n_2)^\flat$ に二乗平均で近づく．
+ \item \eqref{eq:volume-push}も成り立つときは，第二の条件を保ち，
+ $d\vartheta$ が $Y_i$ 上の平行二形式
+ $p h\,\omega_Y$ の引き戻しとなるようにできる．
+ $\omega_Y$ は $Y_i$ の積分一の平行二形式である．
+ このとき $|p|h\le C r_i u_i$，$|d\vartheta|\le C$ である．
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+$\varphi_a,g_{ab}$ を第\ref{sec:third-obstruction}節のものとする．
+$\varphi_a$ は \cite[補題31.3]{Short} に従って平滑化したものとし，
+\eqref{eq:third-local}のほか $|\Delta\varphi_a|\le C/s_i$ が成り立つ．
+各固定半径の球での収束を用い，平滑化に使う外側の半径を
+十分ゆっくり発散させればよい．
+以後，値を $\ell_3$ 倍し，$\varphi_a,g_{ab}$ の記号をそのまま使う．
+従って周期は $h$，三重の交わりでの和は $h n_{abc}$ となる．
+
+第\ref{sec:volume-average}節と同じく $G_{ab}=\mathcal T g_{ab}$ とする．
+分母の上下界と積分の係数の上界は
+系\ref{cor:pair-mass}と微分の近似だけを使ったものである．
+$g_{ab}$ の振幅は $o(s_i)$ なので，定数を引いて，
+平滑化の核の微分を使うと
+\begin{equation}\label{eq:stage-G}
+ |g_{ab}-G_{ab}\circ P|=o(s_i),\qquad
+       \|dG_{ab}\|_\infty+s_i\|D^2G_{ab}\|_\infty=o(1)
+\end{equation}
+となる．実際，$j$ 回微分した分母の上界は
+$C_j s_i^{-j} V_i p_i(s_i)/s_i^4$ であり，
+定数を引いた後の分子ではさらに $o(s_i)$ を掛けられる．
+この計算には $|\nabla A_i|$ の積分を用いない．
+
+円周座標の関係を $z_a-z_b=G_{ab}\bmod h$ とする．
+$\delta G=hn$ なので束が定まり，
+$\beta_a=\sum_c\chi_c\,dG_{ac}$ とすれば，
+$\beta_a-\beta_b=dG_{ab}$ で，$dz_a-\beta_a$ は接続を与える．
+第\ref{sec:third-obstruction}節の規約によれば
+$-d\beta_a/h$ は $-e_i(\xi)$ を表す．
+$Q$ は
+\begin{equation}\label{eq:stage-Q}
+ z_a\circ Q=\varphi_a-
+       \sum_c(\chi_c\circ P)\big(g_{ac}-G_{ac}\circ P\big)
+                                      \pmod h
+\end{equation}
+で定める．差は所定の $G_{ab}$ となる．
+$\chi_c$ には $|D^j\chi_c|\le C_j s_i^{-j}$ を課す．
+微分をとって一の分割に当たる項は一様に $o(1)$ であり，
+残りは $d\varphi_c$ の凸結合と一様に $o(1)$ の項になる．
+従って第二，第三の条件が従う．
+最後の条件には，$\beta_a$ を命題\ref{prop:third-curvature}の
+局所一形式の $\ell_3$ 倍に替え，
+さらに補題\ref{lem:small-primitive}で非定数部分の原始形式を引く．
+接続を替えても $G$ と $Q$ は変えなくてよい．
+\end{proof}
+
+この構成では，水平の二座標を一定の範囲で動かすには，
+最初からその範囲を含む一つの底を使える．
+境界付近でも関数と写像は少し広い範囲から制限して使う．

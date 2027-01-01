@@ -1,0 +1,88 @@
+% !TeX root = ../mirror-lattice.tex
+\section{二つの整数の同時消滅}\label{sec:mixed-euler}
+
+\begin{theorem}\label{thm:mixed-euler}
+内点の半回転の下で，命題\ref{prop:two-circle-stages}の
+$|b-b_0|<u_i$ において面積 $o(u_i^2)$ の部分を除き，
+$J=0$ である．従って整数 $q$ があり，
+\begin{equation}\label{eq:last-torsion}
+                      e=L^*(q[\omega_Y])\in H^2(P_b,\Z)
+\end{equation}
+となる．$p=0$ なら $q$ は一意，$p\ne0$ なら
+$q$ は $p$ を法として一意で，$p e=0$ である．
+\end{theorem}
+
+\begin{proof}
+\proofstep{二つの方向が最初のトーラス内にある場合}
+$r_i=u_i$ とする．半回転は最初のトーラスの格子を保ち，
+$n_1$ で負，$w_1$ で正の固有値をもつ．
+従って $n_1$ に平行な原始指標を選べる．
+命題\ref{prop:level-invariance}よりこの指標の過半の型は
+指標の符号を変えたときのものと一致する．
+命題\ref{prop:two-circle-stages}で $J$ を読むと
+この指標での値は零となる．
+命題\ref{prop:kahler-slope}の $\rho$ はこの指標と実一次独立なので
+$J=0$ である．
+
+\proofstep{第一が $n_1$ の場合}
+$u_i=o(r_i)$ とし，二つの円周に $\alpha_1,\alpha_2$ をとる．
+第一が $n_1$ なら，補題\ref{lem:local-first-value}の証明により
+$J(\alpha_1)=0$ である．
+実際，同補題の三つの実座標の議論は第二の段の次の
+方向の種類を用いず，第一の向きが反転することだけで
+零を得ている．今回の四次元の逆像でその値を読むには
+命題\ref{prop:two-circle-stages}を用いる．
+$\rho$ の第二の円周での積分は符号を除き
+$(\ell_2+o(1))u_i$ であるから，やはり $J=0$ である．
+
+\proofstep{第一が $w_1$ の場合}
+この場合は第二の角座標を選んだときの
+$j$ の\emph{符号}を比較する．符号は $-1,0,1$ の値をとる．
+同じ管の上での変更 \eqref{eq:second-change}によって，
+$J(\alpha_2)$ は
+$J(\alpha_2)+k_iJ(\alpha_1)$ へと移る．
+ここで $k_i$ は第一の円周上の関数の巻き数である．
+\eqref{eq:small-slope}と $|k_i|u_i/r_i=o(1)$ によって
+\[
+                  |k_iJ(\alpha_1)|\le o(1)|J(\alpha_2)|
+\]
+であるから，符号は変わらない．
+この不等式では変更前と変更後の過半の型を，
+同じ $N_b$ の上で読んでいる．実際，
+第\ref{sec:two-circle-stages}節の末尾により両方を同時に読める．
+
+次に閉路に沿って第二の指標を平行に移すと，
+この符号は一定である．定理\ref{thm:second-invariance}の証明で
+一つの管の上での変更の箇所にだけ，上記の符号の一致を使えばよい．
+すなわち，近い二つの中心では同じ第二の写像を使い，
+水平の座標を変更する分点では，線型補間を
+$u_i/i$ 以下の変化ごとに分ける．
+隣り合う二つの写像の補間の全ての時刻で正則な値を，
+補題\ref{lem:second-content}と命題\ref{prop:level-invariance}の
+体積の評価によって選ぶ．従って補間の両端では過半の型が一致する．
+途中で第二の指標を作り直しても，先ほどの符号は同じである．
+これらに必要な補題\ref{lem:isotropic-integral}の積分は，
+各中間の水平座標についても零である．
+このように符号の三つの値だけを移すので，比較の回数による
+誤差の和を抑える必要はない．
+
+閉路の終わりで第二の指標は負となる．
+初めと終わりを同じ写像で符号を反転して比べれば，
+符号は零でなければならない．よって $J(\alpha_2)=0$ であり，
+\eqref{eq:small-slope}により $J(\alpha_1)=0$ である．
+
+\proofstep{整係数の結論}
+円周束 $L$ の Gysin 列のうち
+\[
+   H^0(Y_i,\Z)\xrightarrow{\ \smile p[\omega_Y]\ }
+   H^2(Y_i,\Z)\xrightarrow{\,L^*\,} H^2(P_b,\Z)
+         \xrightarrow{\,L_*\,}H^1(Y_i,\Z)
+\]
+を使う．$J=0$ は $L_*e=0$ と同値である．
+これから \eqref{eq:last-torsion}と一意性の主張が従う．
+\end{proof}
+
+この定理で $p\ne0$ のとき，最後の Euler 類を実係数で計算すれば
+常に零となる．ただし，その原始形式の第三の円周に沿う積分は
+原始形式を替えても変えられない．この点が，底が三次元トーラスで
+全ての閉路での積分を調整できる場合と異なる．

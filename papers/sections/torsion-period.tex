@@ -1,0 +1,103 @@
+% !TeX root = ../mirror-lattice.tex
+\section{捩れを消した後の二つの周期}\label{sec:torsion-period}
+
+\begin{theorem}\label{thm:torsion-period}
+系\ref{cor:three-triangles}の変形点で，内点に半回転の錐点があるとする．
+第\ref{sec:vertical-primitive}節の条件を満たす始点の選択について，
+次の二つが成り立つ．
+\begin{enumerate}
+ \item $p=0$ ならば $q\ne0$ である．
+ \item $p\ne0$ ならば，
+ \begin{equation}\label{eq:holonomy-growth}
+                       |\operatorname{Av}_{Y_i}a|\longrightarrow\infty .
+ \end{equation}
+ 特に $\operatorname{Av}_{P_b}|K|^4\le C$ ならば
+ $\inf_{Y_i}|a|\to\infty$ である．
+\end{enumerate}
+ここでは各場合の部分列をとり，第一の主張は十分大きい $i$ でのものとする．
+\end{theorem}
+
+\begin{proof}
+反対に，補題\ref{lem:vertical-primitive}のいずれかの場合の部分列をとる．
+その $\zeta$ を用いると，
+$\theta-Q^*\zeta$ は閉じており，最後の円周で積分すると $k$ となる．
+\[
+                  m=\begin{cases}1 & (p=0),\\ |p| & (p\ne0)\end{cases}
+\]
+とおく．
+
+\proofstep{整周期のための補正}
+$\theta-Q^*\zeta$ の積分を $k\Z$ を法としてとると，
+$\mathcal P'$ の基本群から $\R/(k\Z)$ への準同型となる．
+これはファイバーの基本群上で零となるからである．
+さらに $m$ 倍すると，$p\ne0$ の場合にはこの準同型は
+$Y_i$ の基本群を経由する．
+実際，$P_b$ での第三の円周は一次ホモロジーで $p$ 倍すると零になる．
+これは命題\ref{prop:central-extension}の証明の一つの円周に対する
+計算からも分かる．
+二つの基底で剰余を長さ $k/2$ 以下に持ち上げると，
+$m$ 倍後の準同型を与える平行な一形式を $Y_i$ にとれ，
+その一様ノルムは $C k/u_i$ 以下である．
+
+$p=0$ ならば，平坦な接続 $\vartheta$ を使う．
+第三の円周での値を長さ $k/2$ 以下に持ち上げ，
+その値の $1/h$ 倍を $\vartheta$ に掛けた閉一形式を引くと，
+やはり $Y_i$ の基本群を経由する．
+よって両方の場合で，補正する閉一形式 $\tau$ を $\mathcal P'$ 上で
+$|\tau|\le C k/s_i=o(1)$ とできる．
+従って
+\[
+           \lambda'=\frac{m(\theta-Q^*\zeta)-Q^*\tau}{k}
+\]
+は整周期の閉一形式である．
+\eqref{eq:vertical-primitive}と \eqref{eq:fourth-connection}，余面積公式から
+\begin{equation}\label{eq:torsion-approximation}
+       \operatorname{Av}_{U'}
+          \left|\frac{k}{m}\lambda'-
+                         (A_i(w_2-t_i n_2))^\flat\right|^2=o(1)
+\end{equation}
+を得る．$m$ の一様上界は必要ない．
+
+\proofstep{正則三形式との積分}
+系\ref{cor:third-period}と同じく，
+$Y_i$ の整指標から $w_1$ 成分が非零の $\lambda$ をとり，
+その尺度を $l_i$ とする．今回は $f=(F_i-b)/v_i$ として，
+$\chi(f)df^1\wedge df^2$ との積の零延長で二つの整三次類
+$z,z'$ を作る．$\chi$ は $(-1,1)^2$ にコンパクトな台をもつ
+非負の滑らかな関数で積分一とする．
+余面積公式から $m_i(U')\asymp v_i^2$ および
+$\int_{U'}\chi(f)\,dm_i\asymp v_i^2$ である．
+また \eqref{eq:volume-push}より $\gamma_i(U')\le C v_i^2$ である．
+従って \cite[補題23.3，定理37.1の証明]{Short} と同じく，
+\[
+       \|z\|\le C\sqrt{V_i}/l_i,\qquad
+       \|z'\|\le C m\sqrt{V_i}/k,\qquad
+       a_{\Omega_i}(z,z')\ge c\,m V_i/(l_i k).
+\]
+実際，\eqref{eq:torsion-approximation}の二乗平均の誤差は
+$k/m$ を掛けた正規化で消え，水平の二つの微分は枠で一様に近似される．
+さらに平行三形式の極限 $\Theta_0$ について
+\[
+     \Theta_0(e_1,e_2,w_2-t_i n_2)=\Theta_0(e_1,e_2,w_2)
+                  =\sqrt{-1}\Theta_0(e_1,e_2,w_1)
+\]
+である．ここで $e_1,e_2$ は水平の正規直交基底であり，
+$n_2\in J\mathcal H$，$w_2=Jw_1$ を使った．
+従って二つの複素数の実面積には正の下界がある．
+
+\proofstep{分母と二つの長さの積}
+命題\ref{prop:circle-tower}より $m s_i\le C(s_i+r_i u_i)$ である．
+よって
+\begin{equation}\label{eq:torsion-product}
+           0<\frac{m V_i}{l_i k}
+                \le C\,\frac{r_i u_i}{l_i}(s_i+r_i u_i)
+                \longrightarrow0 .
+\end{equation}
+従って二つの周期の上記の下界は \cite[系18.2]{Short} に反する．
+最後の主張には補題\ref{lem:vertical-primitive}の振幅の評価を使う．
+\end{proof}
+
+定理\ref{thm:torsion-period}では $\delta_y$ の第四の成分の大きさを，
+そのトーラスでの接続を使って測った．
+$H_1(S_y,\Z)$ の基底での係数をそのまま使うと，
+$c_3$ を $c_3+d c_4$ に変更したときの整数 $d$ を制御できない．

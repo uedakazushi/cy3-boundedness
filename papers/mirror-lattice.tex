@@ -31,7 +31,7 @@
 \newcommand{\End}{\operatorname{End}}
 \title{Ricci 平坦多様体の熱核の交換子と\\鏡の反射による格子の保存}
 \author{}
-\date{2027年1月1日\quad v1.4}
+\date{2027年1月1日\quad v1.5}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -51,6 +51,8 @@ Ricci 平坦な閉多様体で関数とベクトル場の熱流を同時に用�
 内点の錐角は $\pi$ に限られる．
 半回転がある場合は，二つの垂直な方向が張るトーラス上で
 第三の指標の障害を比較し，第三と第四の方向とその順序を決める．
+さらに最後の二つの円周束を構成し，混合する二つの Euler 数の消滅を示す．
+このとき，捩れを消した二つの周期から第三の円周に沿う積分の発散条件を得る．
 \end{abstract}
 
 \section{序論}\label{sec:mirror-intro}
@@ -168,6 +170,19 @@ $\pi/2,\pi/3,\pi/4,\pi/6$ のいずれかであり，
 この整数の変換則から，最後の二つの方向の間で尺度が変わることと，
 各方向がどの固有空間に入るかが従う．
 
+第\ref{sec:circle-tower}節以後では，
+障害が零でなくても，水平二座標の適切な正則値の逆像を，
+二次元トーラスから始めて円周束を二回とることによって記述する．
+Kähler 形式を最後の円周上で積分し，第二の指標の変更による
+符号を比較する．これから定理\ref{thm:mixed-euler}では，
+最後の円周束の Euler 類が二次元トーラスから来ることを示す．
+この結論は整係数のものである．
+
+第\ref{sec:vertical-primitive}節と第\ref{sec:torsion-period}節では，
+最後の円周の Euler 類に捩れが残るときにも，
+第三の円周に沿う原始形式の積分を使って，二つの整周期を比較する．
+第三の段の整数の上界が，捩れを消すための分母を抑える．
+
 \input{sections/bundle-heat}
 \input{sections/heat-tail}
 \input{sections/heat-words}
@@ -196,6 +211,13 @@ $\pi/2,\pi/3,\pi/4,\pi/6$ のいずれかであり，
 \input{sections/small-primitive}
 \input{sections/third-transfer}
 \input{sections/third-direction}
+\input{sections/circle-tower}
+\input{sections/two-circle-stages}
+\input{sections/kahler-slope}
+\input{sections/mixed-euler}
+\input{sections/central-extension}
+\input{sections/vertical-primitive}
+\input{sections/torsion-period}
 
 \begin{thebibliography}{99}
 \bibitem{XLi} X. Li,

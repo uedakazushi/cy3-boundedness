@@ -1,0 +1,118 @@
+% !TeX root = ../mirror-lattice.tex
+\section{第三の円周に沿う積分を指定した原始形式}\label{sec:vertical-primitive}
+
+ここでは始点で，\eqref{eq:volume-push}と
+命題\ref{prop:two-circle-stages}の条件を課す．
+命題\ref{prop:circle-tower}の第四の条件により
+\[
+                  d\vartheta=L^*K_3,\qquad
+              K_3=p h\,\omega_Y,\qquad |K_3|\le C
+\]
+としておく．水平の幅を $v_i$ に制限し，底を
+$B'=(-v_i,v_i)^2\times Y_i$，$\mathcal P$ の制限を $\mathcal P'$，
+$Q$ の定義域を $U'$ とする．
+$\mathcal P'$ の計量は $g'=L^*g_{B'}+\vartheta^2$ とする．
+$B'$ と $\mathcal P'$ はそれぞれ $Y_i$ と $P_b$ に変形収縮する．
+二乗平均および四乗平均には，これらの計量の体積を使う．
+以下では $J=0$ とする．
+
+\begin{lemma}\label{lem:fourth-connection}
+$\alpha=(A_i w_2)^\flat$ とする．$Q$ の周期 $k$ の接続 $\theta$ を，
+ファイバーの弧長による作用について $\alpha$ を平均して作れる．
+このとき
+\begin{equation}\label{eq:fourth-connection}
+   \|\theta-\alpha\|_\infty=o(1),\qquad
+      d\theta=Q^*K,\qquad
+                 \operatorname{Av}_{\mathcal P'}|K|^4\le C .
+\end{equation}
+\end{lemma}
+\begin{proof}
+命題\ref{prop:two-circle-stages}の証明の局所座標で，
+$v_i$ の単位の弧長による作用は平行移動に $C^1$ で一様に近い．
+実際，最後の円周の積近傍で五つの座標が $C^2$ で射影に近く，
+計量が $C^1$ で平坦な積に近いので，弧長を積分して全長で割る
+座標変換で分かる．
+従って \cite[補題37.2]{Short} の証明と同じく，
+円作用を $\phi_t$，一周の時間を一，生成場を $T_4$ とし，
+\[
+        \bar\alpha=\int_0^1\phi_t^*\alpha\,dt,\qquad
+           \theta=k\bar\alpha/\bar\alpha(T_4)
+\]
+とする．$\bar\alpha(T_4)=(1+o(1))k$ で，
+$d(\bar\alpha(T_4))=-\iota_{T_4}d\bar\alpha$ だから，
+\begin{equation}\label{eq:fourth-average}
+       |K|(z)\le C\operatorname{Av}_{Q^{-1}(z)}|d\alpha|
+            \le C'\operatorname{Av}_{Q^{-1}(z)}|\nabla A_i| .
+\end{equation}
+ここで $dQ$ の非零の特異値は一に一様に近づく．
+余面積公式と $V_i\asymp r_i u_i s_i v_i$ から
+$m_i(U')\asymp v_i^2$ である．
+従って \eqref{eq:volume-push}と Jensen の不等式により
+四乗平均の上界を得る．
+\end{proof}
+
+$p\ne0$ なら命題\ref{prop:central-extension}により，
+各 $y\in Y_i$ において $S_y\subset N_b$ が定める $\delta_y$ がある．
+次の補題で指定する量は
+\begin{equation}\label{eq:third-holonomy}
+                    a(y)=\frac1h\int_{\delta_y}\theta
+\end{equation}
+である．これは実数であり，周期による剰余をとらない．
+
+\begin{lemma}\label{lem:vertical-primitive}
+次のいずれかを仮定する．
+\begin{enumerate}
+ \item $p=0,\ q=0$．
+ \item $p\ne0$ で，$|\operatorname{Av}_{Y_i}a|\le C$．
+\end{enumerate}
+このとき有界な実数 $t_i$ と $\mathcal P'$ 上の一形式 $\zeta$ があり，
+\begin{equation}\label{eq:vertical-primitive}
+          d\zeta=K,\qquad
+       \operatorname{Av}_{\mathcal P'}|\zeta-t_i\vartheta|^2=o(1)
+\end{equation}
+となる．第二の場合に，$|a(y)|\le C$ が一つの $y$ で成り立ち，
+$\operatorname{Av}_{P_b}|K|^4\le C$ ならば，平均の仮定は自動的に成り立つ．
+\end{lemma}
+
+\begin{proof}
+$[K]=0$ は仮定と \eqref{eq:last-torsion}から従う．
+任意の原始形式を $\zeta_0$ とする．
+第三の円作用を $\psi_\tau$，一周の時間を一，生成場を $T_3$ とし，
+この作用での平均を上線で表す．
+作用は等長で $|T_3|=h$ だから，
+\[
+        \xi=-\int_0^1(1-\tau)\psi_\tau^*(\iota_{T_3}K)\,d\tau
+\]
+とおくと $d\xi=K-\bar K$ であり，
+$\|\xi\|_2\le h\|K\|_2$ である．
+不変な一形式 $\bar\zeta_0$ は
+\[
+           \bar\zeta_0=(f\circ L)\vartheta+L^*\nu,\qquad
+           f(z)=\frac1h\int_{L^{-1}(z)}\zeta_0
+\]
+と書ける．よって $df$ と $fK_3+d\nu$ の四乗平均は有界である．
+$p=0$ ならば $\vartheta$ は閉じているので，定数倍を引いて
+$\operatorname{Av}_{B'} f=0$ としておく．
+
+$p\ne0$ の場合，命題\ref{prop:central-extension}により
+$f(0,y)=a(y)$ である．
+$Y_i$ での平均を $\tilde f$ とすると，幅 $v_i$ の水平二変数で
+$\operatorname{Av}|d\tilde f|^4\le C$ だから，
+単位正方形へ移した Morrey の不等式で
+$\sup|\tilde f-\tilde f(0)|\le C v_i$ である．
+従って $t_i=\operatorname{Av}_{B'} f$ は有界である．
+また，$P_b$ で $K$ の四乗平均が有界ならば，
+$a$ の微分の四乗平均も有界である．
+長さ $r_i,u_i$ に比較できる格子基底で
+$Y_i$ を単位トーラスに戻すと，勾配の四乗平均の四乗根は
+$C r_i$ 以下である．従って振幅は $O(r_i)$ であり，
+最後の主張を得る．
+
+いずれの場合も直積での Poincaré 不等式より
+$\operatorname{Av}_{B'}|f-t_i|^2\le C r_i^2$ である．
+$K_3$ の一様上界から $d\nu$ の二乗平均は有界である．
+$d\nu$ の原始形式 $\nu'$ で二乗平均が $C r_i^2$ 以下のものを，
+\cite[補題37.3]{Short} の証明で，区間二つと円周二つの積に
+対して同じ作用素を使ってとる．
+$\zeta=\xi+(f\circ L)\vartheta+L^*\nu'$ でよい．
+\end{proof}

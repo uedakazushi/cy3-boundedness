@@ -1,0 +1,100 @@
+% !TeX root = ../mirror-lattice.tex
+\section{四次元の逆像と二つの整数}\label{sec:two-circle-stages}
+
+第\ref{sec:isotropic-pair}節の $Y_i$ を，
+$\mathcal H,A,\R n_2,\R w_2$ の順で全体が正になるように向き付ける．
+$N_b$ を大きな球の内側の $F_i=b$ の逆像，
+$P_b$ を $\mathcal P$ の $\{0\}\times Y_i$ での制限とする．
+$P_b$ は $Y_i$ の向きの後に第三の円周の向きを置いて向き付ける．
+以下，制限写像にも $L,Q$ の記号を用いる．
+閉路のどの中心でも，水平の値には $|b_0|\le r_i$，
+$|b-b_0|<u_i$ を許す．
+
+\begin{proposition}\label{prop:two-circle-stages}
+$b$ の面積 $o(u_i^2)$ の部分を除き，次が成立する．
+\begin{enumerate}
+ \item $N_b$ は連結な閉四次元多様体で，
+ \[
+            N_b\xrightarrow{\,Q\,}P_b\xrightarrow{\,L\,} Y_i
+ \]
+ は順に，$w_2$ 方向，$n_2$ 方向の主円周束である．
+ 同じことが $|F_i-b|_\infty<v_i$ の水平二座標を加えた束についても
+ 成り立つ．$Q$ のファイバーの長さは一様に $(1+o(1))k$ である．
+ 全ての点で，枠を用いた $dP$ と $Q^*\vartheta$ は，
+ $\mathcal H\oplus A$ への射影と $n_2^\flat$ に一様に近づく．
+ \item $Q$ の Euler 類を $e\in H^2(P_b,\Z)$ とする．
+ \begin{equation}\label{eq:mixed-functional}
+    J(\alpha)=\int_{P_b}L^*\alpha\wedge e
+                       \qquad(\alpha\in H^1(Y_i,\Z))
+ \end{equation}
+ とおく．任意の原始指標を $\pi_i|_{N_b}$ に合成した写像の
+ 各値の逆像は，その指標の類 $\alpha$ について $j=J(\alpha)$ をもつ．
+ $u_i=o(r_i)$ では \eqref{eq:second-change}のグラフについても，
+ 対応する一次類に同じ結論が成り立つ．
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\proofstep{水平の値の選択}
+第\ref{sec:thin-length}節の円板と，補題\ref{lem:second-content}の
+最後で除く円板を合わせて除く．
+後者の証明は $r_i=u_i$ の場合にも，$u_i$ での最初の平坦な商を
+出発点として成立する．除く面積は $o(u_i^2)$ である．
+このとき $v_i\le t_i\le u_i$，$|F_i-b|=O(t_i)$ で，
+$t_i$ 以上の尺度で微分の比較と体積の評価がある．
+$P$ の角成分には第\ref{sec:travel-levels}節と
+第\ref{sec:second-gauges}節で構成した平滑化後の写像を使う．
+
+\proofstep{五つの座標の微分}
+$s_i$ の単位の各球上で，$P$ と $\varphi_a$ は，
+中心での値を引くとそれぞれ四つの実座標と最後の円周への射影になる．
+任意の $v_i\le t_i=o(s_i)$ で，$|F_i-b|=O(t_i)$ の点では，
+$t_i$ の単位で同じ座標の微分は対応する五つの一形式に
+二乗平均で近づく．実際，
+$|\Delta\varphi_a|\le C/s_i$ と
+\eqref{eq:pair-uniform}を使い，
+\cite[系31.2]{Short} を $s_i$ より十分ゆっくり小さい半径から用いる．
+\eqref{eq:stage-Q}を微分した式から同じことが $Q$ にも成り立つ．
+さらに $v_i$ の単位では，平坦な六次元極限
+$\R^5\times(\R/(\ell_4\Z))$ への局所的な滑らかな収束があり，
+座標の微分は一様に収束し，二階微分は零に近づく．
+$P,\varphi_a$ については \cite[定理36.1の証明]{Short} の
+平滑化の方程式の内部評価である．
+\eqref{eq:stage-Q}では $g_{ac}$ の微分，およびその二階微分に
+$v_i$ を掛けたものは，二つの局所の円周座標の差なので $o(1)$ である．
+従って \eqref{eq:stage-G}と分割の微分の上界から，
+この収束は局所座標 $z_a\circ Q$ についても成立する．
+ここでは接続自体の二階微分の上界を必要としない．
+
+\proofstep{全射性とファイバー}
+$|F_i-b|$ の最小値は補題\ref{lem:pair-model}で $o(s_i)$ である．
+もし $v_i$ の正の定数倍以上ならば，この最小値と $v_i$ の
+大きい方を単位にして，極限での水平座標の全射性に反する．
+従って幅 $v_i$ の管は空でない．
+$Q$ はそこで固有な劣浸なので全射である．
+同じファイバーの二点は補題\ref{lem:pair-model}で $O(s_i)$ 以内にあり，
+$s_i$ の単位の五座標が極限で単射になるので $o(s_i)$ 以内にある．
+もし距離が $v_i$ の有界倍を超えれば，その距離を単位にして，
+極限 $\R^5$ 上の五座標の単射性に反する．
+従ってファイバーは半径 $O(v_i)$ の球に入る．
+命題\ref{prop:second-bundles}と同じく，最後の円周の管での
+陰関数定理により，ファイバーは連結で長さ $(1+o(1))k$ の円周である．
+向きと弧長により主円周束となる．
+
+\proofstep{整数の読み取り}
+$Y_i$ 上の指標またはグラフの逆像は連結な円周である．
+その $L$ による逆像は円周上の向き付けられた円周束なので
+二次元トーラスで，その Poincaré 双対は $L^*\alpha$ である．
+さらに $Q$ による逆像に補題\ref{lem:signed-euler}を用いると
+\eqref{eq:mixed-functional}が従う．
+\end{proof}
+
+従って，例えば $u_i=o(r_i)$ で二つの指標の生成元を
+$\alpha_1,\alpha_2$ とすれば，$J(\alpha_1),J(\alpha_2)$ を
+命題\ref{prop:second-bundles}の末尾と同じく，
+二つの過半の型で同時に読むことができる．
+ここで用いるのは補題\ref{lem:local-first-value}の第一の主張と
+補題\ref{lem:second-majority}である．
+$r_i=u_i$ では任意の固定した有限個の原始指標に
+命題\ref{prop:level-invariance}を適用すればよい．
+いずれも各選択で除く水平の面積は $o(u_i^2)$ とできる．

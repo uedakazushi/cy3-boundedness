@@ -1828,4 +1828,31 @@ def third_obstruction63():
     assert simplify((r*u*s*v)/(s*r)-u*v)==0
 third_obstruction63()
 
+# Mirror lattice, Sections 30–36. Change of the section of the
+# torus fibre, the mixed signs and the cost of clearing torsion.
+def circle_tower64():
+    n,p,q,d,t = symbols("n64 p64 q64 d64 t64")
+    c3,c4 = Matrix([1,0]),Matrix([0,1])
+    assert (p*(c3+d*c4)+(q-p*d)*c4).expand()==p*c3+q*c4
+    assert Matrix([[1,0],[d,1]]).inv()*Matrix([p,q])==Matrix([p,q-p*d])
+    # Projection to W drops the n2 term.
+    pr = Matrix([[0,1,0,0],[0,0,0,1]])
+    v2 = pr*Matrix([0,0,-t,1])
+    assert Matrix.hstack(pr*Matrix([n,1,0,0]),v2).det()==1
+    for m in range(1,60):
+        for h in range(-m,m+1):
+            k = m*h
+            for J2 in (-3,0,2):
+                a = -R(J2,2*m*m)
+                val = J2+k*a
+                if J2:
+                    assert val*J2>0
+                else:
+                    assert val==0
+    r,u,s,v = symbols("r64 u64 s64 v64",positive=True)
+    vol = r*u*s*v
+    for ell in [r,u]:
+        assert simplify((1+r*u/s)*vol/(ell*v)-r*u/ell*(s+r*u))==0
+circle_tower64()
+
 print("Auxiliary equalities and finite checks passed.")

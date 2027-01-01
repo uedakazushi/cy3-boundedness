@@ -1,0 +1,109 @@
+% !TeX root = ../mirror-lattice.tex
+\section{Kähler 形式の円周積分と一次類の比}\label{sec:kahler-slope}
+
+\begin{lemma}\label{lem:isotropic-integral}
+命題\ref{prop:two-circle-stages}の束に対して，
+$y\in Y_i$ とし，二次元トーラス
+$S_y=(LQ)^{-1}(y)\subset N_b$ をとる．
+$h_i$ の Kähler 形式を $\kappa_i$ とすると
+\begin{equation}\label{eq:isotropic-integral}
+                             \int_{S_y}\kappa_i=0
+\end{equation}
+である．
+\end{lemma}
+
+\begin{proof}
+$S_y$ は向きをそろえれば，$F_i$ の水平二座標と
+$\pi_i$ の二つの角座標の同時逆像である．
+$F_i$ の相対基本類と $Y_i$ の二次の基本コホモロジー類との積を
+この写像で引き戻し，零延長して得る整四次類を $Z$ とする．
+$S_y$ はその Poincaré 双対を表す．
+相対基本類には $b$ の小近傍に台をもつものを使う．
+第\ref{sec:isotropic-pair}節で用いた大きな球と管の幅により，
+この逆像は定義域の内側にある．
+
+$r_i=u_i$ では，これは最初のトーラスの二つの指標を
+同時に用いた構成である．
+命題\ref{prop:level-invariance}の補間によって，閉路に沿って
+向きと指標を平行に取ったときに $Z$ は不変である．
+実際，近い二つの写像の間で，水平二成分の補間の間も
+所定の台の逆像は共通の球内にとどまり，
+トーラスの二つの成分を短い弧で補間できる．
+この比較には正則値を選び続ける必要はない．
+水平の値を動かすことも，底の基本類が変わらないので許される．
+半回転は最初のトーラスで行列式 $-1$ だから $Z=-Z$ となる．
+
+$u_i=o(r_i)$ の場合は，第一の円周座標をある値の近くで
+実座標に持ち上げ，水平二座標の後に置く．
+第二の指標の一次類との積をとると，同じ $Z$ になる．
+これは第一の円周の基本コホモロジー類に，小区間に台のある
+相対基本類の零延長を使うことによる．
+第一の円周の値には中心での値を選べる．
+まず $b_0=0$ の場合は命題\ref{prop:second-kahler}の証明の
+\eqref{eq:second-zero}を得る議論を用いる．
+$u_i$ の単位で，三つの実成分の指定した値の逆像の近くは
+系\ref{cor:second-width}により一つの固定半径の球に入る．
+三つの実座標と第二の指標を，命題\ref{prop:framed-loop}の
+道に沿って \cite[補題58.2]{Short} で移す．
+ここでは第一の円周の向きが変わる可能性もあるが，
+第二の指標との符号の積は常に $-1$ である．
+従って同じく $Z=-Z$ となる．
+
+$|b_0|\le r_i$ の場合，$b_0$ を長さ $u_i/i$ 以下の刻みで
+動かして比較できる．第一の円周座標を固定し，
+目標の三つの実座標で $o(u_i)$ だけ異なる二つの値の周りで，
+同じ大きな球の中のホモトピーを使えばよい．
+系\ref{cor:second-width}により，各部分の比較には
+$u_i$ の単位の有界な球で足り，第二の指標の選択の差はそこで
+定数を除いて $o(1)$ となる．
+水平の関数を分点で補間したものについても，
+第\ref{sec:second-invariance}節の水平座標の比較が使える．
+以上より常に $Z$ は実係数で零となり，所望の積分が消える．
+\end{proof}
+
+\begin{proposition}\label{prop:kahler-slope}
+$Y_i$ に平行な実一形式 $\rho$ があり，
+\begin{equation}\label{eq:kahler-slope}
+                 J([\rho])=0,\qquad
+                \|\rho-w_1^\flat\|_\infty=o(1)
+\end{equation}
+である．$J$ は \eqref{eq:mixed-functional}を実線型に延ばしたものとする．
+特に $u_i=o(r_i)$ で第一が $w_1$ の方向，第二が $n_1$ の方向なら，
+二つの整指標の正の生成元 $\alpha_1,\alpha_2$ に対し
+\begin{equation}\label{eq:small-slope}
+                 |J(\alpha_1)|\le o(1)\frac{u_i}{r_i}|J(\alpha_2)|
+\end{equation}
+である．
+\end{proposition}
+
+\begin{proof}
+$Q$ の円周上で $\kappa_i$ を積分し，$k$ で割った閉一形式を
+$\sigma$ とする．ファイバーの単位接ベクトルを第二引数に入れる．
+$L^*g_{Y_i}+\vartheta^2$ に関して
+\begin{equation}\label{eq:small-sigma}
+                    \|\sigma-L^*w_1^\flat\|_\infty=o(1)
+\end{equation}
+である．実際，$Q$ の単位接ベクトルの水平な持ち上げは枠で
+$A\oplus\R n_2$ の対応するベクトルに近づき，
+ファイバーの向きは $A_i w_2$ に近づく．
+$\kappa_i(\cdot,A_i w_2)$ は枠の極限で $w_1^\flat$ である．
+円周の長さは $(1+o(1))k$ であるから主張が従う．
+
+補題\ref{lem:isotropic-integral}より $\sigma$ の
+$L$ の各円周での積分は零である．
+従って $L$ の円作用で平均すると，生成場による縮約が零となり，
+$Y_i$ の閉一形式の引き戻しになる．
+平均は実コホモロジー類を変えない．また，この作用は
+$\vartheta$ を保つから \eqref{eq:small-sigma}の評価も残る．
+さらに $Y_i$ の平行移動で平均したものを $\rho$ とすれば，
+$[\sigma]=L^*[\rho]$ となる．
+$Q^*e$ は零だから，ファイバー積分の公式で
+$\int_{P_b}[\sigma]\smile e=0$ である．これで \eqref{eq:kahler-slope}を得る．
+
+最後の場合には，$\ell_1,\ell_2$ を順に第一，第二の
+極限円周の長さとして，
+\[
+          [\rho]=(\ell_1+o(1))r_i\alpha_1+o(u_i)\alpha_2
+\]
+である．$J$ を施すと \eqref{eq:small-slope}を得る．
+\end{proof}
