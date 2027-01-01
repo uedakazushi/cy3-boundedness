@@ -1,0 +1,47 @@
+% !TeX root = ../limit-duality.tex
+\section{三つの長さと垂直方向の括弧}\label{sec:bracket-and-lengths}
+
+本質次元三の極限について，垂直方向の括弧が零でなければ，
+最後の円周の長さがそれより大きい二方向の長さの積で抑えられることを示す．
+$\ell_{i,j}$ は \cite[定理9.1--9.2]{XLi} の直径一での長さである．
+以下
+\[
+          t_i=\ell_{i,4},\qquad s_i=\ell_{i,5},\qquad
+          v_i=\ell_{i,6},\qquad V_i\asymp t_i s_i v_i
+\]
+とする．$\kappa_i,\Omega_i$ は直径一での平行形式である．
+
+\begin{theorem}\label{thm:bracket-and-lengths}
+定理\ref{thm:horizontal-zero}の設定で，
+第\ref{sec:angular-data}節の外部入力，
+\cite[第9--10，18，20節]{XLi} の枠，標識つきのトーラスと熱核の変分，
+\cite[補題28.2，31.3，83.2]{Short} の滑らかな近似，円周座標と
+一形式の振動の減衰を用いる．もし
+\begin{equation}\label{eq:large-bottom}
+                        t_i s_i/v_i\longrightarrow0
+\end{equation}
+ならば，$[\mathcal V,\mathcal V]=0$ がほとんど至る所で成り立つ．
+\end{theorem}
+
+括弧は第\ref{sec:angular-data}節の可測な枠での弱極限である．
+一つの正則な球でトーラスを見つけるだけではこの量は定まらない．
+次節から第\ref{sec:bracket-vanishing}節までで証明する．
+
+\begin{enumerate}
+\item 三つの熱試験の値を固定する．半径 $t_i$ の単位で値を無作為に選ぶと，
+その逆像が小球に当たる確率には半径の三乗の上界がある．
+これにより，$t_i$ と $s_i$ が大きく離れても必要な全ての半径を扱える．
+\item 典型的な値での逆像を平坦な二次元トーラスの上の円周束にする．
+\cite[第36--37節]{Short} の方法で，Euler 数が
+$O(t_i s_i/v_i)$ であることを示す．
+ここでは底の角座標が二つであり，そのうち一つずつが異なる尺度で
+現れる場合もある．
+\item 枠の余標構 $\alpha_i,\beta_i$ について逆像上で
+$d\alpha_i\wedge\beta_i$ を積分する．Euler 数の消滅と，
+接続形式を円周で平均することにより，規格化した積分は零に近づく．
+\item 熱試験による測度の押し出しを有界変動の評価で調べ，
+さらに中心を平均して，弱極限の括弧が零であることを得る．
+\end{enumerate}
+
+最後の二段では，Euler 数が零になっても各点の接続の曲率が小さくなるとは
+仮定しない．また，枠を使える領域が極限で開集合になることも要しない．

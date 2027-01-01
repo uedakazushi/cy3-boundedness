@@ -1,0 +1,104 @@
+% !TeX root = ../limit-duality.tex
+\section{固定した三座標の逆像を調べる半径}\label{sec:fixed-level}
+
+前節の基点を固定し，距離と測度をそれぞれ $t_i,t_i^3$ で割る．
+この単位の球を $B'_h$，測度を $\mu_i$ と書く．
+\[
+      \rho_i=s_i/t_i,\qquad \sigma_i=v_i/t_i,\qquad
+      F_i=G(x)^{-1/2}(f_i-f_i(x_i))/t_i .
+\]
+$F_i$ は第一の尺度の平坦商の実三座標に収束する．
+$\R^3$ の固定した有界球から値 $p$ を一様に選ぶ．
+任意の固定した $R,C_0$ について，$B'_R(x_i)$ 内で
+\[
+                         |F_i(y)-p|\le C_0 h
+\]
+となる点 $y$ と半径 $h$ を考える．
+
+\begin{proposition}\label{prop:fixed-level}
+\eqref{eq:large-bottom}の下で，確率が一に近づく選択において，
+$\sigma_i\le h\le1$ の全ての上の点と半径について一様に
+\begin{align}
+   \mu_i(B'_h(y))&\asymp M_i(h):=h^4\min(1,h/\rho_i),
+                                                    \label{eq:fixed-mass}\\
+  \operatorname{Av}_{B'_h(y)}|g_i-g_i(x_i)|&=o(1),   \label{eq:fixed-values}\\
+   \sum_{h\le b\le1}
+     \left(b\operatorname{Av}_{B'_b(y)}t_i\Psi_i+
+           b^2\operatorname{Av}_{B'_b(y)}(t_i\Psi_i)^2\right)&=o(1).
+                                                     \label{eq:fixed-energy}
+\end{align}
+和は二進半径にわたる．$g_i$ は補題\ref{lem:three-vertical-scales}の
+各量である．固定した $c>0$ について $h\ge c\sigma_i$ でも，
+\eqref{eq:fixed-mass}の定数を変えてよいなら同じことが成り立つ．
+\end{proposition}
+\begin{proof}
+\proofstep{固定値が当たる確率}
+$f_*=t_i\Psi_i$ を $B'_{R+20}(x_i)$ に制限すると，
+\eqref{eq:one-centre-cost}から $\int f_*^2\,d\mu_i\le C_R t_i^2$ である．
+半径 $b$ について，$|F_i(y)-p|\le(C_0+1)b$ と
+$\mu_i(B'_b(y))>c_0 M_i(b)$ を満たす中心での
+$b^2\operatorname{Av}_{B'_b(y)} f_*^2$ の上限を $U_b$ とする．
+空集合では零とする．各球上で $|F_i-p|\le C b$ だから
+\[
+  U_b\le\frac{C b^2}{M_i(b)}
+             \int_{\{|F_i-p|\le C b\}} f_*^2\,d\mu_i,\qquad
+  \mathbf E U_b\le C t_i^2\frac{b^5}{M_i(b)} .
+\]
+ここで定数は $c_0$ にも依存してよい．
+確率として使ったのは $p$ が半径 $C b$ の球に入る確率が
+$C' b^3$ 以下となることだけである．
+$U_b$ の可測性が必要ならば，条件を狭義不等号に緩めて
+可算稠密な中心について上限をとればよい．
+
+$b\ge\rho_i$ で $b^5/M_i(b)=b$，
+$\sigma_i\le b<\rho_i$ で $b^5/M_i(b)=\rho_i$ だから，
+\[
+       \sum_b\mathbf E\sqrt{U_b}
+       \le C t_i\big(1+\sqrt{\rho_i}(1+\log(s_i/v_i))\big)
+                                    \longrightarrow0 .
+\]
+実際，\eqref{eq:large-bottom}より $s_i/v_i\le1/t_i$ である．
+$\log(t_i/s_i)$ はこの評価に入らない．
+$\sum_b U_b\le(\sum_b\sqrt{U_b})^2$ と Cauchy--Schwarz により，
+下界を満たす球に限れば \eqref{eq:fixed-energy}を得る．
+
+\proofstep{質量による打ち切りを外す}
+命題\ref{prop:uniform-motion}の下界の帰納法を用いる．
+半径一では基点での比較と倍加性による．
+二倍の半径まで $\mu_i(B'_b(y))\ge c_* M_i(b)$ ならば，
+次の半径でも倍加性から定数倍の下界があり，
+$c_0$ を十分小さくとればそこまでの前段の評価を使える．
+Poincaré 不等式と大きい方からの平均の差の和により
+\eqref{eq:fixed-values}が成り立つ．これを枠の Gram 成分および
+\eqref{eq:motion-diagonal}の熱時間 $(t_i h)^2$ の切断に用いると，
+$B'_h(y)$ のある点で Gram 行列式に正の下界があり，
+対角の対数に両側の上界がある．熱核の対角評価により，
+その点での半径 $h$ の球の質量は
+$t_i^{-3}U_i(t_i h)=M_i(h)$ と比較できる．
+従って倍加性により $y$ でも両側の評価が得られる．
+この比較定数は $c_*,c_0$ によらない．
+よって $c_*$ をこれに合わせて固定してから $c_0$ をとればよい．
+二進半径の間と最後の固定倍の主張は倍加性により従う．
+\end{proof}
+
+\begin{corollary}\label{cor:fixed-models}
+同じ選択で，$h$ における上の中心について，
+距離を $t_i h$ で割った拡大極限は
+補題\ref{lem:three-vertical-scales}の同じ尺度の標識つきの商である．
+隣接する異なる尺度の間では，それより大きい長さの本数だけの次元の
+Euclid 空間となる．$F_i$ は各中心の値を引き $h$ で割ると，
+水平な実三座標に収束する．
+\end{corollary}
+\begin{proof}
+命題\ref{prop:cylinder-frames}の証明と同様，
+\eqref{eq:fixed-values}と \eqref{eq:fixed-energy}より枠の
+Gram 行列とその尺度での共変微分は平均二乗で単位行列と零に近づく．
+よって \cite[命題10.3]{XLi} の商が得られる．
+$t_i$ の単位では同じ平坦商上の中心の移動である．
+残る二つの尺度では \eqref{eq:fixed-values}により標識の係数が
+基点でのものに一致するので，\cite[補題18.2]{XLi} の同定が使える．
+中間の尺度では \eqref{eq:fixed-mass}から大小の球の質量の指数が
+等しいのでトーラスも残らない．
+三座標の勾配は枠に含めてある．$F_i$ の主張はこの勾配の収束と
+Lipschitz 上界で従う．中間の実空間の方向は次節で角座標により確認する．
+\end{proof}

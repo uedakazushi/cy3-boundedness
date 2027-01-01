@@ -1,0 +1,90 @@
+% !TeX root = ../limit-duality.tex
+\section{中心を平均して得る括弧の消滅}\label{sec:bracket-vanishing}
+
+\begin{proof}[定理\ref{thm:bracket-and-lengths}の証明]
+$v_i\asymp s_i$ のときは第\ref{sec:three-vertical-scales}節の末尾で示した．
+$v_i=o(s_i)$ とする．熱試験の三つ組とそれを含む六つ組を固定し，
+正の Gram 行列式の閾値の上で \eqref{eq:bracket-scalar}の
+$H_i$ の弱極限 $H$ が零になることを示す．
+$\phi$ は零の近くで正，零を中心とする単位球に台をもつ
+非負の偶関数とする．大きい正整数 $R$ を固定し，
+$M_i(x)=m_i(B_{Rt_i}(x))$ とおく．
+\[
+ K_i(x,y)=
+  \frac{\boldsymbol 1_{\{d_{X_i}(x,y)<Rt_i\}}}
+       {\sqrt{M_i(x)M_i(y)}}\,
+              \phi\left(\frac{f_i(y)-f_i(x)}{t_i}\right)
+\]
+とし，同じ記号で $m_i$ を用いた積分作用素を表す．
+核は対称であり，倍加性により行と列の積分が一様有界である．
+従って $L^2$ 作用素ノルムは一様有界である．
+
+\proofstep{局所の消滅を使える集合}
+固定した $R$ について，極限の位置 $x$ で
+$\|G(x)^{-1/2}\|$ と第一のトーラスの直径がともに
+$R/10$ 未満である部分を $E_R$ とする．
+枠が正則な部分に制限し，$R$ は十分大きくとる．
+この集合は可測で，$R\to\infty$ で枠の部分を覆う．
+ここでは $P_0$ を $R/10$ にとって前節を適用できる．
+
+補題\ref{lem:three-vertical-scales}の結合で $x\in E_R$ なら，
+ほとんど確実に
+\[
+      M_i(x_i)/t_i^3\to M_R(x)>0,\qquad
+      \sup_{y\in B_{Rt_i}(x_i)}
+               |M_i(y)/M_i(x_i)-1|\longrightarrow0 .
+\]
+実際，第一の拡大極限は実空間と平坦トーラスの積で，
+測度はその平行移動不変測度であり，球面の測度は零である．
+従って \eqref{eq:one-centre-cost}と命題\ref{prop:fibre-averaging}から
+\[
+                       K_i H_i(x_i)\longrightarrow0
+\]
+である．また $K_i1(x_i)$ は正の定数 $k_R(x)$ に近づく．
+具体的には，第一の積の半径 $R$ の球での
+$\phi(G(x)^{1/2}z)$ の平均である．$z$ は水平の実三座標である．
+
+\proofstep{第零次の量との積分}
+$E_R$ に台をもつ有界可測な $\psi$ をとり，
+$\psi_i$ をその一様有界な強 $L^2$ 近似とする．
+これは極限上の連続関数による近似を対角にとればよい．
+$K_i H_i$ の大域的な二乗積分の上界と上の収束から
+\[
+            \int H_i K_i\psi_i\,dm_i
+                  =\int \psi_i K_iH_i\,dm_i\longrightarrow0 .
+\]
+一方 $K_i\psi_i-\psi_i K_i1\to0$ が強 $L^2$ で成立する．
+実際，共通空間の連続関数に対しては一様連続性と $Rt_i\to0$，
+一般の近似には作用素ノルムの上界を用いる．
+$\psi_i K_i1$ は上の結合で $\psi k_R$ に強収束する．
+このことは通常の強 $L^2$ 収束も与える．実際，極限の位置の
+関数に対しては共通空間の連続関数による近似で同じノルムの差を計算できる．
+よって $\int H\psi k_R\,dm=0$ を得る．
+$k_R>0$ なので $E_R$ 上で $H=0$ となる．
+
+\proofstep{枠の全ての組}
+$\alpha_i,\beta_i$ が六つ組のそれぞれ $U_i,V_i'$ の計量双対であるとし，
+極限の枠でそれらのベクトルを $U,V'$ とする．
+\cite[第18.1節]{XLi} の弱い接続の定義により，
+$H$ は \eqref{eq:bracket-scalar}で枠の係数を極限に移した式である．
+実際，閾値で切断すると Gram 行列の逆，向きと平行形式の成分は
+強収束し，残る共変微分は弱 $L^2$ 収束する．
+三勾配の外積を掛けたため，必要なのは垂直二方向 $v,z$ での
+\[
+      \langle S_v U,z\rangle-\langle S_z U,v\rangle
+                 =-\langle U,[v,z]\rangle
+\]
+だけである．等式は垂直方向での計量則とスカラーの微分の消滅による．
+従って $\mathcal V$ 上の二形式 $(v,z)\mapsto\langle U,[v,z]\rangle$ と
+$(V')^\flat|_{\mathcal V}$ の外積が零になる．
+全ての $V'$ を使えば二形式が零であり，全ての $U$ を使えば括弧が零である．
+可算個の枠を合わせて結論を得る．
+\end{proof}
+
+特に同じ極限の標識で括弧が非零の集合が正の測度をもつならば，
+\begin{equation}\label{eq:small-bottom}
+                          v_i\le C t_i s_i
+\end{equation}
+が十分大きい $i$ で成り立つ．
+実際，$v_i/(t_i s_i)$ が発散する部分列があれば，
+その上でも同じ弱極限の括弧を使えて矛盾する．

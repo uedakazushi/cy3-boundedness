@@ -2588,4 +2588,19 @@ def density_cutoff_exponents():
 
 density_cutoff_exponents()
 
+def fixed_level_powers():
+    b, t, s, v, D = symbols("b t s v D", positive=True)
+    rho = s/t
+    # h^5/M_i(h) on either side of the fifth scale.
+    assert simplify(b**5/b**4 - b) == 0
+    assert simplify(b**5/(b**4*b/rho) - rho) == 0
+    # The threshold v=t*s gives two scale comparisons.
+    V = t*s*v
+    assert simplify((V/t**2).subs(v,t*s)-s**2) == 0
+    assert simplify((V/s**2).subs(v,t*s)-t**2) == 0
+    assert simplify((D**R(15,2))**R(1,3)/D**4-D**R(-3,2)) == 0
+    assert simplify(D**12*(D**R(-3,2))**3-D**R(15,2)) == 0
+
+fixed_level_powers()
+
 print("Auxiliary equalities and finite checks passed.")

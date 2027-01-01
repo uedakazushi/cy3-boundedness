@@ -1,0 +1,86 @@
+% !TeX root = ../limit-duality.tex
+\section{切り口での Euler 数と三形式の積分}\label{sec:fibre-wedges}
+
+$N_i^a=E_i b_a$，$\omega_i^a=(N_i^a)^\flat$ とする．
+同じ記号で $F_{i,p}$ への引き戻しを表す．
+$F_{i,p}$ の向きは $Z_i$ の三座標と多様体の向きで定める．
+以下で体積に関する平均は常に正の測度でとる．
+
+\begin{lemma}\label{lem:fibre-wedges}
+前節の選択で，さらに
+\begin{equation}\label{eq:level-hessian}
+                    \operatorname{Av}_{F_{i,p}}|\nabla E_i|^2\le C_0
+\end{equation}
+とする．$C_0$ は $i$ によらない．
+$e_{i,p}\in\Z$ を向きつきの円周束の Euler 数とすると，
+\begin{equation}\label{eq:level-euler-bound}
+                 |e_{i,p}|\le C t_i s_i/v_i .
+\end{equation}
+さらに \eqref{eq:large-bottom}の下で，
+$a,b=1,2,3$ に対し
+\begin{equation}\label{eq:level-wedge}
+                 V_i^{-1}\int_{F_{i,p}}d\omega_i^a\wedge\omega_i^b
+                                      \longrightarrow0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+\proofstep{最後の円周の接続}
+$\theta_i$ の各ファイバーの弧長をその全長で割って，
+$\R/\Z$ の作用 $\varphi_\tau$ を定める．生成場を $T_i$ とする．
+$h_i=L_3 v_i$ と書けば
+$\sup_{F_{i,p}}|T_i/h_i-N_i^3|=o(1)$ である．
+また $v_i$ の単位で極限の円周を含む管を用いると，
+$\varphi_\tau$ は $0\le\tau\le1$ で一様に
+円周の平行移動に $C^1$ 収束する．
+実際，前節の $C^2$ 収束により，$\theta_i$ の局所座標と極限の円周座標を
+合わせた座標では，弧長密度が $C^1$ で定数に近づく．
+従って作用の微分とその逆に一様な上界がある．
+
+\cite[補題37.2]{Short} の平均と同様に
+\[
+       \bar\omega_i=\int_0^1\varphi_\tau^*\omega_i^3\,d\tau,\qquad
+       m_i'=\bar\omega_i(T_i),\qquad
+       \eta_i=\bar\omega_i/m_i'
+\]
+とする．作用の収束から
+$\|\bar\omega_i-\omega_i^3\|_\infty=o(1)$ で $m_i'/h_i\to1$ が一様に成り立つ．
+不変性から $d m_i'=-\iota_{T_i}d\bar\omega_i$ だから
+\[
+   \|h_i\eta_i-\omega_i^3\|_\infty=o(1),\qquad
+   \operatorname{Av}_{F_{i,p}}|d(h_i\eta_i)|^2
+          \le C\operatorname{Av}_{F_{i,p}}|d\omega_i^3|^2\le C' .
+\]
+$\eta_i$ はファイバー積分が一の不変な接続であり，
+$d\eta_i=\theta_i^*\mathcal K_i$ と書ける．
+前節の余面積と微分の評価から
+$\operatorname{Av}_{Y_i'}|h_i\mathcal K_i|^2\le C$ である．
+$\int_{Y_i'}\mathcal K_i$ は符号を除き Euler 数である．
+従って $h_i |e_{i,p}|\le C\operatorname{Area}(Y_i')$ となり，
+\eqref{eq:level-euler-bound}を得る．
+
+\proofstep{三つの余標構}
+$a=1,2$ では $\omega_i^a$ は底の平行一形式の引き戻しに
+一様に $o(1)$ 以内である．従って \eqref{eq:level-hessian}と
+Stokes の公式から $b=1,2$ について \eqref{eq:level-wedge}が成立する．
+$a=1,2$ の場合も，閉多様体での
+$\int d\alpha\wedge\beta=\int d\beta\wedge\alpha$ を使えばよい．
+同じ対称性と $d(h_i\eta_i)$ の上界により
+\[
+ \begin{split}
+      \int_{F_{i,p}}d\omega_i^3\wedge\omega_i^3
+          &= h_i^2\int_{F_{i,p}}d\eta_i\wedge\eta_i+o(V_i)\\
+          &=\pm h_i^2 e_{i,p}+o(V_i).
+ \end{split}
+\]
+実際，二つを一つずつ取り替え，微分を取り替えない側に移せば，
+誤差は一様な $o(1)$ と外微分の一乗積分の積で抑えられる．
+\eqref{eq:large-bottom}と整数性により十分先で $e_{i,p}=0$ となるから，
+最後の一組についても結論を得る．
+\end{proof}
+
+この証明では，接続の曲率が小さいという点ごとの結論も，
+接続一形式自身が閉一形式に一様に近いという結論も必要としない．
+また $E_i$ のうち垂直三方向以外に対応する余標構は
+$Z_i$ の各成分の微分だから，切り口上で零である．
+従って \eqref{eq:level-wedge}は正規直交化する前の六つ組の
+任意の二つの計量双対にも適用できる．

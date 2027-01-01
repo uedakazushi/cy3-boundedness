@@ -1,0 +1,92 @@
+% !TeX root = ../limit-duality.tex
+\section{切り口に関する平均と測度の押し出し}\label{sec:fibre-averaging}
+
+正規直交化する前の六つ組の二つの計量双対を
+$\alpha_i,\beta_i$ とし，直径一の単位で
+\begin{equation}\label{eq:bracket-scalar}
+  H_i=*\big(df_i^1\wedge df_i^2\wedge df_i^3\wedge d\alpha_i\wedge\beta_i\big)
+\end{equation}
+とする．$*$ は向きに関する Hodge 作用素である．
+$|H_i|\le C|\nabla E_i|$ であり，正規直交化の前の定義から
+$H_i$ には $x_i$ によらない大域的な $L^2(m_i)$ の上界がある．
+
+\begin{proposition}\label{prop:fibre-averaging}
+補題\ref{lem:three-vertical-scales}の標本で
+\eqref{eq:large-bottom}と $v_i=o(s_i)$ を仮定する．
+$\phi$ は $\R^3$ 上の滑らかなコンパクト台の関数とし，
+$|G(x)^{-1/2}u|\le P_0$ が $\phi$ の台で成立するとする．
+第\ref{sec:two-base-angles}節のように $R$ を十分大きく固定すると，
+\begin{equation}\label{eq:local-bracket-zero}
+     \frac1{t_i^3}\int_{B_{Rt_i}(x_i)}
+          \phi\left(\frac{f_i(y)-f_i(x_i)}{t_i}\right)H_i(y)\,dm_i(y)
+                      \longrightarrow0 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\proofstep{例外となる値の逆像}
+前の節までの良い選択を除いた値の Lebesgue 測度は零に近づく．
+逆像上での積分に移るため，$F_i$ による
+$\mu_i=t_i^{-3}m_i$ の押し出しの一様絶対連続性を極限で確かめる．
+$B_{Rt_i}(x_i)$ 内で作業し，$p$ の球を少し広げても，
+その逆像が外側の帯から離れているように $R$ を選ぶ．
+
+$t_i$ の単位の計量で $A_i$ を $F_i$ の三勾配の Gram 行列とする．
+$A_i$ は平均二乗で単位行列に近づき，その微分は
+$C t_i\Psi_i$ で抑えられる．単位行列の近くで一，正則行列の
+固定した近傍の外で零の滑らかな切断 $0\le\chi\le1$ をとる．
+各 $a=1,2,3$ で
+\[
+           X_{i,a}=\chi(A_i)\sum_b(A_i^{-1})_{ab}\nabla F_i^b
+\]
+とおき，切断の外では零とする．勾配と発散は今の単位でとる．
+これらの場は有界で，発散の絶対値は $C t_i\Psi_i$ で抑えられる．
+試験関数 $\psi$ が少し広い $p$ の球に台をもてば
+\[
+    \int(\partial_a\psi)(F_i)\chi(A_i)\,d\mu_i
+       =-\int\psi(F_i)\operatorname{div}X_{i,a}\,d\mu_i .
+\]
+従って $\chi(A_i)\mu_i$ の押し出しは，さらに $p$ の球で
+一となる滑らかなコンパクト台の切断を掛ければ，
+質量と全ての分布微分の全変動が一様有界である．
+これより密度は $L^1$ で相対コンパクトである．
+実際，平滑化して得る関数の $L^1$ ノルムと勾配の $L^1$ ノルムが
+一様有界なので，平行移動による $L^1$ の差は移動量の定数倍以下で，
+共通のコンパクトな台で区分平均により一様近似できる．
+平滑化を外すときもこの相対コンパクト性と測度の弱収束を使える．
+$\int(1-\chi(A_i))\,d\mu_i\to0$ であるから，結局
+\begin{equation}\label{eq:level-ui}
+  \lim_{\delta\downarrow0}\limsup_i
+      \sup_{\substack{E\subset B_{\R^3}(0,P_0)\\ |E|\le\delta}}
+        \mu_i\big(F_i^{-1}E\cap B_{Rt_i}(x_i)\big)=0 .
+\end{equation}
+
+\proofstep{各値における二乗平均}
+前節の円周束が得られる値の上で，
+\eqref{eq:level-hessian}を破る $p$ の測度は $C/C_0$ 以下である．
+実際，$F_i$ の三次の Jacobian は直径一では $C t_i^{-3}$ 以下で，
+余面積公式と \eqref{eq:one-centre-cost}から
+\[
+     \int_{|p|\le P_0}
+        \int_{F_{i,p}}|\nabla E_i|^2\,d\operatorname{vol}_{F_{i,p}}\,dp
+                      \le C V_i .
+\]
+良い値での各体積は $c V_i$ 以上なので主張を得る．
+\eqref{eq:level-ui}と Cauchy--Schwarz により，
+二種類の例外値の逆像での $|H_i|$ の $\mu_i$ 積分は，
+$i\to\infty$ の上極限をとり，次に $C_0\to\infty$ とすると零になる．
+
+\proofstep{有向積分}
+例外を除くと，\eqref{eq:local-bracket-zero}の左辺への寄与は
+\[
+       \frac{\sqrt{\det G(x)}}{V_i}
+       \int_{\text{例外を除く値}}\!
+                 \phi\big(G(x)^{1/2}p\big)
+                    \left(\int_{F_{i,p}}d\alpha_i\wedge\beta_i\right)\,dp
+\]
+である．実際，三つの微分の外積で $t_i^3\sqrt{\det G(x)}$ が出る．
+固定した $C_0$ で補題\ref{lem:fibre-wedges}の収束は一様に使える．
+これは，前節までの誤差を固定した有限個の条件ごとに一様に零に近づけ，
+その条件の数を十分遅く増やした上で，任意の列での収束を使う意味である．
+従ってこの寄与は零に近づき，主張を得る．
+\end{proof}

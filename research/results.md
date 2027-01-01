@@ -27,6 +27,10 @@ $d=H^3$、$c=Hc_2(X)$、$D$ は $H/d^{1/3}$ の Ricci 平坦計量の直径と�
 
 ## 二次元極限の密度とテンソルの近似
 
+**三次元における $D^{15/2}$ と第一極小値。** 指定した変形点で本質次元三とする。$N_*=\min(\log(2+c),\log(2+D))$ ならば、[極限双対性稿定理114.1](../papers/sections/shorter-minimum.tex) で
+$$d=o(D^{12}/N_*^3)\quad\Longrightarrow\quad\lambda_1=o(D^{-3/2}+d^{1/3}D^{-4}).$$
+従って $\liminf D^{3/2}\lambda_1>0$ ならば $d\ge c_*D^{12}\min(\lambda_1^3,N_*^{-3})$、$d/D^{15/2}\to\infty$ である。[同稿定理106.1](../papers/sections/bracket-and-lengths.tex) は、第四から第六の長さを $t,s,v$ として、垂直な括弧が正の測度の部分で非零ならば $v\le Cts$ を示す。[三座標の値の選択](../papers/sections/fixed-level.tex) で得る [円周束](../papers/sections/vertical-circle.tex) の上で [Euler 数と三形式の積分](../papers/sections/fibre-wedges.tex) を比較し、[値に関する平均](../papers/sections/fibre-averaging.tex) と [中心に関する平均](../papers/sections/bracket-vanishing.tex) で弱極限の括弧を得る。Xingying Li 第9–10、18、20節と短い整三次類稿の近似を用いる。
+
 **閉区間以外での直径と次数。** [極限双対性稿定理105.1](../papers/sections/diameter-branches.tex) は指定した変形点で $N=\log(2+c)$ として、本質次元二・三で
 $$d=o(D^{12}/N^3)\quad\Longrightarrow\quad \lambda_1=o(D^{-1}+d^{1/6}/D^2)$$
 を示す。$\liminf D\lambda_1>0$ なら $d\ge c_*D^{12}\min(\lambda_1^6,N^{-3})$ であり、$\liminf\lambda_1>0$ なら $c\to\infty$ である。三次元の最初の角が指定の一本なら、$tJ\to0$ のとき [定理104.1](../papers/sections/fifth-spacing.tex) で第五の長さ $s$ に対し $\lambda_1=o(\sqrt V/s)$ が必要である。$J=1+\log^+\min(t/s,t\sqrt{1+D^4 c/d^{1/3}})$。二次元では [短い整三次類稿定理90.2](../papers/sections/last-curvature.tex) と [同稿系91.3](../papers/sections/surface-chern.tex) を用いる。
