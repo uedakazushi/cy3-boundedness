@@ -31,7 +31,7 @@
 \newcommand{\GL}{\operatorname{GL}}
 \title{Picard 数一の Calabi--Yau 三次元多様体の\\原始偏極と普遍被覆の整三次形式}
 \author{}
-\date{2027年1月1日\quad v1.6}
+\date{2027年1月1日\quad v1.7}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -52,6 +52,7 @@
 有限射影のトレース形式と横断微分で評価する．
 特に普遍被覆が相対 Picard 数一の因子収縮を持ち，
 その Picard 数が三と異なる場合の有界性を得る．
+第三 Betti 数が四と異なる場合は，この最後の Picard 数の条件も外れる．
 \end{abstract}
 
 \section{主張}
@@ -138,6 +139,17 @@ $X$ 全体は射影的に有界である．ここでは Betti 数の仮定を置
 $\rho(Y)\ne3$ である場合も有界である．
 \end{theorem}
 
+\begin{theorem}\label{thm:cycle-chern-intro}
+普遍被覆 $Y$ に相対 Picard 数一の射影的双有理な因子収縮があり，
+$b_3(X)\ne4$ であるような $X$ 全体は射影的に有界である．
+因子収縮だけを仮定して $d$ が発散する列をとると，十分先で
+\[
+       b_3(X)=4,\qquad \rho(Y)=3,\qquad b_3(Y)=8,
+       \qquad 2\sqrt q\le c_2(Y)A\le15\cdot10^{15}
+\]
+となる．ここで $A$ は被覆変換で不変な豊富類の原始的生成元である．
+\end{theorem}
+
 \proofstep{既知の結果との関係}
 三次形式と第二 Chern 類を固定する Wilson \cite{W} の問題に関し，Mu-Lin Li \cite{Li1,Li2} は単連結で第二 Betti 数が三以上の場合を扱う．
 ここでは $Y$ が階数一の商を持つことを使い，第二 Chern 類を与えずに商の偏極を評価する．
@@ -206,6 +218,13 @@ Hilbert--Burch の分解を使う．
 四つの例外因子の和で小さい体積の nef 類を作る．
 これにより定理\ref{thm:orbit-symmetric-intro}で
 $Y$ の Picard 数への制限も外れる．
+
+第\ref{sec:nef-boundary-chern}節では $A$ と異なる半直線も使う．
+擬有効な整因子の不変方向への射影を用いて
+Xu \cite[第11節，定理12.1]{Xu} の仮定を点検する．
+行列式から得た傾きの評価を，有理曲線が無限本消える nef 境界に
+近づける．この境界と $A$ の間で第二 Chern 数を評価することが
+定理\ref{thm:cycle-chern-intro}の要点である．
 
 \section{降下指数と被覆次数}
 $G$ を被覆変換群とする．移送写像より $(\Lambda_{\Q})^G=\Q\,p^*H$ であり，
@@ -504,6 +523,7 @@ $C$ は直線を含まないので $\sum_{\sigma\in K}\sigma D_i=b_i A$ にお�
 \input{sections/contracted-center}
 \input{sections/center-discriminant}
 \input{sections/four-exceptional-divisors}
+\input{sections/nef-boundary-chern}
 
 \begin{thebibliography}{99}
 \bibitem{BCL} C.~R.~Brodie, A.~Constantin and A.~Lukas, \emph{Flops, Gromov--Witten invariants and symmetries of line bundle cohomology on Calabi--Yau three-folds}, \arx{2010.06597}.

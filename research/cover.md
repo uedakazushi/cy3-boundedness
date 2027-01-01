@@ -1,6 +1,6 @@
 # 普遍被覆の整三次形式と非常に一般の切断数
 
-2027-01-01　v1.4　[研究方針](PLAN.md) ｜ [普遍被覆稿](../papers/cover-cubic.tex) ｜ [整構造ノート第6節](rank-one.md)
+2027-01-01　v1.5　[研究方針](PLAN.md) ｜ [普遍被覆稿](../papers/cover-cubic.tex) ｜ [整構造ノート第6節](rank-one.md)
 
 ## どの結果がどの入力を使うか
 
@@ -47,6 +47,10 @@
 - [第20節](../papers/sections/contracted-center.tex) で一般横断型を二つに限る箇所は [Xu 補題9.1](https://arxiv.org/abs/2611.30618v3) 冒頭、cDV の判定は [Prokhorov 定理2.2](https://arxiv.org/abs/math/0312012v1) に明記された Reid の結果の Gorenstein の場合を確認した。[Reid の書誌](https://mreid.warwick.ac.uk/3folds/) と [Rossi 第4.3.3節](https://arxiv.org/abs/math/0412514v1) の参照を照合した。Reid の原著本文は未入手であり、Rossi の同節の中心の滑らかさは用いない。[Gross 定理1.4](https://arxiv.org/abs/alg-geom/9512002v1) の余法束の計算は滑らかな有理曲線の場合の先行例である。一般には余法加群の捩れを除く。$\det\mathcal Q$ と $\mathcal M$ は互いに逆であり、二つの行列式は $\mathcal M K_{C^\nu}^{-2}$ と $\mathcal M^2 K_{C^\nu}^{-6}$ に値をとる（$\mathcal M$ は引き戻している）。
 - [第21節](../papers/sections/center-discriminant.tex) の特異な中心の例で [check_cover.py](check_cover.py) は六行九列の行列の最大小行列式の最小位数を計算する。$A_1$ と $A_2$ の横断型を持つ平面の尖点の例も調べる。局所環の一般の主張は本文で論証したものであり、この有限計算はその形式検証ではない。
 - [第22節](../papers/sections/four-exceptional-divisors.tex) は軌道の長さの上界を外す。三つの添字が全て等しくない混合三重積 $b$ の上界だけからは $n^3 a<m^3 b$ であり、$m$ が発散するおそれがある。四つの例外因子の和はその台の各成分に豊富に制限される。これで有界次数の収縮先を得て、[Xu 補題4.1](https://arxiv.org/abs/2611.30618v3) の体積形式による比較で階数を抑える。
+
+## 不変でない nef 類での評価
+
+- [第23節](../papers/sections/nef-boundary-chern.tex) では [Xu 第11.1–11.2節と定理12.1](https://arxiv.org/abs/2611.30618v3) の格子と定数を確認した。$s$ は素因子だけでなく擬有効な非零整類全てを使う。$Y$ は単連結で正則な一次・二次形式を持たず、小変更を行わず $Y$ 自身で使える。第8節の行列式の重複度を使う際、非不変な $P$ では曲線の傾きの条件も非不変になる。ここでは不変な線型形式 $\theta$ を使い、行列式の各素成分の係数を一つずつ抑えた。近似で整有理曲線の次数が一様に小さくなるという仮定は置いていない。Xu 系1.2 は使っていない。
 
 ## 新規性の範囲
 

@@ -1,6 +1,6 @@
 # 原始次数と整構造
 
-2027-01-01　v10.0　本文と同じ仮定・記号を用いる。本文の証明は [曲線稿](../papers/cy3-boundedness.tex) を参照。
+2027-01-01　v10.1　本文と同じ仮定・記号を用いる。本文の証明は [曲線稿](../papers/cy3-boundedness.tex) を参照。
 
 ## 1. 目標の強さと曲線による帰着
 
@@ -395,3 +395,5 @@ $c_2(Y)=s\ell$ と書く。$s>0$ は値の最大公約数、$\ell$ は原始的�
 [同稿定理14.1](../papers/sections/exceptional-orbit.tex) では曲線に収縮される一つの素因子を移して、階数によらず三次形式の型を二つに限る。被覆変換が同じ軌道を持つ別の例外因子を区別するため、$X_{ij}=E_j F_i/(\mu h)$ と $P_{ij}=AE_iE_j/(a\mu^2)$ の二つの行列を使う。対称な場合には $P-X$ の階数が軌道の長さより一小さく、[命題15.1](../papers/sections/exceptional-simplex.tex) から $m=\rho(Y)$ 有界の下で $-E^3$ が $\sqrt{a n^3}$ 以上の速さで増大する。[系17.2](../papers/sections/center-normalization.tex) はそのとき中心の特異点での種数の低下も同様に増大することを示す。
 
 [第18–21節](../papers/sections/center-discriminant.tex) では曲線の局所環のトレース双対により、上で現れた種数の低下が大きい場合も $-E^3$ に第二 Chern 数による上界を与える。[第22節](../papers/sections/four-exceptional-divisors.tex) で対称な場合の次数の有界性が従う。$u=-E^3$、$b$ は三つの添字が全て等しくないときの混合三重積、$e=-EF$、$l=E'F$ とすると $ul^2=be(2l+e)$。従って $u$ は $\sqrt{2b}$ 以上であり、一方 $u=O(1+b^{1/3})$ である。$m$ が大きい場合は四つの例外因子の和が有界体積の nef 類となることを用いる。
+
+[定理23.1](../papers/sections/nef-boundary-chern.tex) は $\theta(D)=A^2D/a$、$\theta(\Lambda)=w^{-1}\mathbb Z$ と書き、$\nu(P)=(P^3)^{1/3}/\theta(P)$ を使う。$\nu(P)>400000w$ の範囲で Xu 定理12.1 により一般点でジェットを生成し、第二 Chern 数に $c_A\le96\cdot8000^2\nu(P)$ を得る。$\nu(P)$ を小さくできれば $c_A$ が抑えられる。nef 境界で有理曲線が無限本消えるときは、近似する行列式を固定した素因子に制限し、この範囲に入らないことが分かる。$b_3(X)\ne4$ なら $w\le q$ が既に有界である。$b_3(X)=4$ のときも、階数三の巡回型では $w\le3$ となる。

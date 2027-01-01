@@ -1,4 +1,4 @@
-"""2027-01-01 v1.2. Exact examples for papers/cover-cubic.tex, sections 2–3, 5, 8–10."""
+"""2027-01-01 v1.5. Exact identities, bounds and examples for papers/cover-cubic.tex."""
 from itertools import combinations_with_replacement, count, product
 from math import gcd, lcm, prod
 from sympy import Matrix, Poly, ZZ, diff, symbols
@@ -200,3 +200,10 @@ if __name__ == "__main__":
             assert degree*(2*length+degree) <= 8*length**2
     assert (18+21*10**10)**2 < 2*(2*10**11)**2
     print("Four-divisor volume and mixed intersection checks passed.")
+
+    # Volume on the nef boundary and c2 of the invariant polarization, Section 23.
+    C1, L0 = 8000, 400000
+    assert 123*12*1000 < 245*C1 and 48*C1 < L0
+    assert 48**2*2**3 < L0**2
+    assert max(96*C1**2*L0, 96*1600**2*L0, 10*76800**3+36) < 5*10**15
+    print("Nef boundary constants passed.")
