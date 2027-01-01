@@ -1,0 +1,63 @@
+% !TeX root = ../torus-variation.tex
+\section{調和関数の微分の外積の Laplacian}
+\label{sec:the-laplacian-of-a-harmonic-wedge}
+
+$B_r=B_r(o)$ と略記し，
+\[
+             \omega_1=du^1,\qquad \omega_2=du^1\wedge du^2,\qquad
+                            T^2=\sum_{j=1}^2|\nabla^2 u^j|^2
+\]
+とする．粗い Laplacian には $\Delta^\nabla=\tr\nabla^2$ を使う．
+
+\begin{lemma}\label{lem:the-laplacian-of-a-harmonic-wedge}
+\eqref{eq:two-harmonic-functions}の下で $l=1,2$ とすると，
+$\Delta|\omega_l|$ は局所有限な符号つき測度で，全変動は
+\begin{equation}\label{eq:the-laplacian-of-a-harmonic-wedge}
+       |\Delta|\omega_l|| (B_{3/2})\le C\int_{B_2} T^2\,dV
+\end{equation}
+を満たす．また $\omega_l\ne0$ で $e_l=\omega_l/|\omega_l|$ とおくと，
+\begin{equation}\label{eq:direction-of-a-harmonic-wedge}
+       \int_{B_{3/2}\cap\{\omega_l\ne0\}}|\omega_l||\nabla e_l|^2\,dV
+                      \le C\int_{B_2} T^2\,dV .
+\end{equation}
+\end{lemma}
+\begin{proof}
+$\omega=\omega_l$ と書く．Ricci 平坦性から
+$\Delta^\nabla du^j=0$ なので，積の微分で
+$|\Delta^\nabla\omega|\le C T^2$，$|\nabla\omega|\le C T$ である．
+$w=(|\omega|^2+\epsilon^2)^{1/2}$，$\epsilon>0$ に対し，
+\begin{equation}\label{eq:regularized-wedge-laplacian}
+            \Delta w
+           =\frac{|\nabla\omega|^2-|dw|^2}{w}
+              +\frac{\langle\Delta^\nabla\omega,\omega\rangle}{w}.
+\end{equation}
+第一項は非負である．
+$\av_{B_{7/4}} w\,dV\ge1/4$ は \eqref{eq:two-harmonic-functions}と
+$|\omega_2|\le2|\omega_1|$ による．従って
+\[
+                 \operatorname{vol}\{x\in B_{7/4}:w(x)<1/16\}
+                                    \le C\int_{B_2}T^2\,dV
+\]
+となる．実際，$B_{7/4}$ における $w$ の平均からの二乗偏差の積分は
+$C\int_{B_2}|dw|^2\,dV$ 以下である．この内側だけの
+Poincaré 不等式を次節の初めに確認する．
+
+$0\le\chi\le1$ を $B_{3/2}$ で一，$B_{7/4}$ に台をもつ，
+勾配が有界な切断とする．
+$0\le\psi\le1$ は $[0,1/32]$ で一，$[1/16,\infty)$ で零となる
+滑らかな関数とする．部分積分で
+\[
+      \int\chi\psi(w)\Delta w\,dV
+       =-\int\big(\psi(w)\langle d\chi,dw\rangle
+                         +\chi\psi'(w)|dw|^2\big)\,dV .
+\]
+第一項には上記の体積上界と Cauchy--Schwarz 不等式を使い，
+絶対値を $C\int_{B_2}T^2\,dV$ で抑えられる．第二項も同じである．
+$w\ge1/32$ では \eqref{eq:regularized-wedge-laplacian}の
+各項が $C T^2$ 以下である．
+従って $B_{3/2}$ で第一項の積分が所要の上界をもち，
+$\Delta w$ の絶対値の積分も同様である．
+$\epsilon\downarrow0$ とすると一方では分布の極限で全変動の上界を得る．
+他方，$\omega\ne0$ では第一項の極限は $|\omega||\nabla e_l|^2$ だから，
+Fatou の補題で \eqref{eq:direction-of-a-harmonic-wedge}が従う．
+\end{proof}

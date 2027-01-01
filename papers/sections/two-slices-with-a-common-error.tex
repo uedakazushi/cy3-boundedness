@@ -1,0 +1,52 @@
+% !TeX root = ../torus-variation.tex
+\section{多数の球での等位面の同時選択}
+\label{sec:two-slices-with-a-common-error}
+
+\cite[第40--42節]{Peaks}では，調和な二座標の特異半径の像を除いて，
+残った値の等位面上で二方向の分裂を得た．
+ここでは分裂条件のために除く面積と
+\eqref{eq:error-on-harmonic-levels}を同じ積分で扱う．
+
+\begin{corollary}\label{cor:two-slices-with-a-common-error}
+$i$ ごとに有限個の球 $B_2(o_{ij})$ があり，
+各球に \eqref{eq:two-harmonic-functions}を満たす調和関数の組があるとする．
+\[
+       \mathcal E_{ij}=\frac1{\operatorname{vol}B_1(o_{ij})}
+              \int_{B_2(o_{ij})}\sum_{\alpha=1}^2
+                                 |\nabla^2u^\alpha_{ij}|^2\,dV ,
+                    \qquad \sum_j\mathcal E_{ij}\to0
+\]
+と仮定する．各球の値の平面内で，Lebesgue 測度に対する確率密度が
+一様有界であるように $a_{ij}$ をとる．球の間の独立性は仮定しない．
+このときほとんど確実に全て正則値であり，
+\begin{equation}\label{eq:two-slices-with-a-common-error}
+       \sum_j \frac{1}{\operatorname{vol}B_1(o_{ij})}
+            \int_{F_{a_{ij}}\cap B_{3/2}(o_{ij})}
+                  \left(|Y_{a_{ij}}|^2+|q_{a_{ij}}|
+                          +\sum_{\alpha=1}^2|\nabla^X n_\alpha|^2\right)
+                    dV_{F_{a_{ij}}}\longrightarrow0
+\end{equation}
+が一乗平均で成立する．
+各球で \cite[第39--41節]{Peaks}の四次元球への収束と
+四次類の積分の下界，分裂写像の仮定が $j$ について一様に
+成り立つなら，確率が一に近づく集合上で，
+全ての $j$ について同稿定理42.1の第一の結論も同時に課せる．
+\end{corollary}
+\begin{proof}
+第一の主張は Sard の定理，積分の主張は
+定理\ref{thm:scalar-curvature-of-a-harmonic-level}と期待値の加法性による．
+\cite[第40節]{Peaks}の規格化した Laplacian の全変動の和を
+$H_{ij}$ と書くと，補題\ref{lem:the-laplacian-of-a-harmonic-wedge}により
+$H_{ij}\le C\mathcal E_{ij}$ となる．
+$\sum_j H_{ij}\to0$ であるから，共通の
+$\delta_i,\lambda_i>0$ を十分ゆっくり零に近づけ，
+\[
+                  \frac{\sum_j H_{ij}}{\lambda_i^2\delta_i}\to0
+\]
+とし，\cite[補題40.1]{Peaks}での分裂の誤差も一様に零に近づけられる．
+実際，任意の $j=j(i)$ で同じ仮定を使えるから，
+誤差と特異半径について一様に対角化できる．
+\cite[命題41.1]{Peaks}で得る例外面積を足すと上の比の定数倍以下である．
+密度の一様上界から選んだ全ての値がこの例外集合を避ける確率は
+一に近づく．
+\end{proof}

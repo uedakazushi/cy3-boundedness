@@ -1,0 +1,55 @@
+% !TeX root = ../torus-variation.tex
+\section{原始的な二形式と等位面のスカラー曲率}
+\label{sec:scalar-curvature-of-a-kahler-level}
+
+曲率は
+$R(A,B)=[\nabla_A,\nabla_B]-\nabla_{[A,B]}$，
+正規直交二枠の断面曲率は $\langle R(A,B)B,A\rangle$ とする．
+$F=F_a$ の向きは $n_1,n_2$ の後に続けて $X$ の複素の向きに合うように選ぶ．
+$F$ の点で $X$ の接空間上の二形式
+\[
+                        \Theta(A,B)=\langle R(A,B)n_2,n_1\rangle
+\]
+を考える．
+
+\begin{lemma}\label{lem:normal-sectional-curvature}
+$K_N=\Theta(n_1,n_2)$ とすると
+\begin{equation}\label{eq:normal-sectional-curvature}
+                       K_N\,dV_F=-\Theta|_F\wedge\kappa|_F .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Kähler 曲率の対称性から $\Theta$ は実 $(1,1)$ 形式であり，
+$\kappa$ との内積は Ricci 形式の $n_1,n_2$ での値に符号を掛けたもので
+零である．従って $*_X\Theta=-\Theta\wedge\kappa$ となる．
+実際，ユニタリ枠で $\Theta=\sum_{j=1}^3 c_j e^j\wedge (Je_j)^\flat$ と
+対角化すると，$\sum c_j=0$ によってこの式が得られる．
+これを $F$ に制限すると左辺は $K_N\,dV_F$ である．
+\end{proof}
+
+\begin{proof}[定理\ref{thm:scalar-curvature-of-a-harmonic-level}の証明]
+$F$ 上で $\beta=\langle\nabla^X n_2,n_1\rangle$ とすると
+\begin{align*}
+         d\beta &=\Theta|_F+B,\\
+         B(A,B')&=\langle\nabla^X_{B'}n_2,\nabla^X_A n_1\rangle
+                   -\langle\nabla^X_A n_2,\nabla^X_{B'}n_1\rangle .
+\end{align*}
+$F$ の第二基本形式を $\mathrm{II}$，その跡を $\mathbf H$ とする．
+Ricci 平坦性と Gauss の式により
+\[
+          S_F=2K_N+|\mathbf H|^2-|\mathrm{II}|^2 .
+\]
+実際，周囲のスカラー曲率から二つの法線方向の Ricci 曲率の和の
+二倍を引いたとき，法二平面の曲率を二度余分に引いている．
+$Y_a,q_a$ を
+\begin{align}
+    \iota_{Y_a}dV_F&=-2\beta\wedge\kappa|_F ,\\
+          q_a\,dV_F&=2B\wedge\kappa|_F+
+                           (|\mathbf H|^2-|\mathrm{II}|^2)dV_F
+\end{align}
+とすれば，\eqref{eq:normal-sectional-curvature}と $d\kappa=0$ から
+\eqref{eq:scalar-curvature-of-a-harmonic-level}を得る．
+$|Y_a|^2+|q_a|\le C\sum_j|\nabla^X n_j|^2$ であるから，
+命題\ref{prop:the-two-normal-directions}と余面積公式で
+\eqref{eq:error-on-harmonic-levels}が従う．
+\end{proof}

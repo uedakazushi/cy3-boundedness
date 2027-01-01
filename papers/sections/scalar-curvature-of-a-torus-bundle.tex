@@ -1,0 +1,53 @@
+% !TeX root = ../torus-variation.tex
+\section{不変計量のスカラー曲率の計算}
+\label{sec:scalar-curvature-of-a-torus-bundle}
+
+\begin{proposition}\label{prop:scalar-curvature-of-a-torus-bundle}
+\eqref{eq:a-metric-on-a-torus-bundle}で
+\begin{equation}\label{eq:scalar-curvature-of-a-torus-bundle}
+                             S_M=2K-2\Delta_B U-\mathcal P .
+\end{equation}
+\end{proposition}
+\begin{proof}
+$X_i$ は $e_i$ の水平持ち上げとし，
+$V,W$ は固定した Lie 代数の元に対応する垂直ベクトル場とする．
+$\mathcal F_{ij}=\mathcal F(e_i,e_j)$ は垂直場ともみなす．
+水平場の括弧の垂直成分は $-\mathcal F_{ij}$，
+$[X_i,V]=[V,W]=0$ である．Koszul の公式から
+\begin{align}
+ \nabla_{X_i}X_j
+       &=(\nabla^B_{e_i}e_j)^{\mathrm{hor}}-\tfrac12\mathcal F_{ij},\\
+ \nabla_{X_i}V=\nabla_V X_i
+       &=B_i V+\tfrac12\sum_j G(\mathcal F_{ij},V)X_j,\\
+ \nabla_V W&=-\sum_i G(B_i V,W)X_i .
+\end{align}
+$B_iV$ では垂直場を Lie 代数値の関数で表した．
+計算点で $\nabla^B e_i=0$ とし，その点で正規直交な
+二つの一定の垂直場を $V_a$ とする．
+
+\proofstep{水平な二方向}
+$\langle R(X_i,X_j)X_j,X_i\rangle$ の底での断面曲率との差は
+$-3|\mathcal F_{ij}|_G^2/4$ である．
+実際，$-\nabla_{X_j}\nabla_{X_i}X_j$ で係数 $-1/4$，
+$-\nabla_{[X_i,X_j]}X_j$ で係数 $-1/2$ が得られる．
+順序を数えた和は $2K-3|\mathcal F|_G^2/4$ となる．
+
+\proofstep{垂直な二方向}
+平坦なファイバーの第二基本形式は上の第三式である．
+従って Gauss の式から垂直成分の順序を数えた和は
+$-|dU|^2+|B_G|^2$ である．
+
+\proofstep{混合した二方向}
+$R(V_a,X_i)X_i$ の垂直成分は
+\[
+           -e_i(B_i)V_a-B_i^2 V_a
+              +\tfrac14\sum_jG(\mathcal F_{ij},V_a)\mathcal F_{ij}
+\]
+となる．実際，$\nabla_V\nabla_{X_i}X_i$ は計算点では零であり，
+残る $-\nabla_{X_i}\nabla_{V_a}X_i$ に上の三式を使った．
+ここで $e_i(B_i)$ は一定の垂直基底で成分を微分する．
+従って $a,i$ に関する跡は
+$-\Delta_B U-|B_G|^2+|\mathcal F|_G^2/4$ である．
+この項の二倍を最初の二つの和に加えると
+\eqref{eq:scalar-curvature-of-a-torus-bundle}を得る．
+\end{proof}

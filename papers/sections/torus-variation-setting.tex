@@ -1,0 +1,65 @@
+% !TeX root = ../torus-variation.tex
+\section{Introduction}\label{sec:torus-variation-setting}
+
+Ricci 平坦な Kähler 三次元多様体 $(X,g,\kappa)$ の球 $B_2(o)$ で，
+二つの実調和関数 $u^1,u^2$ を考える．$\overline B_2(o)$ はコンパクトとする．
+$u=(u^1,u^2)$，$J_u=|du^1\wedge du^2|$ と書き，
+\begin{equation}\label{eq:two-harmonic-functions}
+       |du^j|\le2,\qquad
+                  \av_{B_{7/4}(o)}J_u\,dV\ge1/2
+\end{equation}
+を仮定する．$a\in\R^2$ を正則値として，
+$F_a=u^{-1}(a)$ に誘導計量を入れる．
+法線の正規直交枠 $n_1,n_2$ は
+$\nabla u^1,\nabla u^2$ の順に Gram--Schmidt 法を用いたものとする．
+以下の発散と Laplacian は $\Delta=\operatorname{div}\nabla$ の規約による．
+
+\begin{theorem}\label{thm:scalar-curvature-of-a-harmonic-level}
+各 $F_a$ で滑らかな接ベクトル場 $Y_a$ と関数 $q_a$ をとり，
+スカラー曲率を
+\begin{equation}\label{eq:scalar-curvature-of-a-harmonic-level}
+                     S_{F_a}=\operatorname{div}_{F_a}Y_a+q_a
+\end{equation}
+と表せる．このとき絶対定数 $C$ によって
+\begin{equation}\label{eq:error-on-harmonic-levels}
+  \int_{\R^2}\int_{F_a\cap B_{3/2}(o)}
+   \left(|Y_a|^2+|q_a|+\sum_{j=1}^2 |\nabla^X n_j|^2\right)dV_{F_a}\,da
+                   \le C\int_{B_2(o)}\sum_{j=1}^2|\nabla^2u^j|^2\,dV .
+\end{equation}
+$n_j$ の微分には周囲の全ての方向を含めてよい．
+左辺は正則値上の積分である．
+\end{theorem}
+
+この主張で $J_u$ の各点での下界，単位球の体積の下界，
+周囲の曲率の上界は要らない．
+議論の一つ目の要点は，Cheeger と Naber \cite[定理1.26]{CN}の
+調和関数の微分の外積に対する Laplacian を，
+Hessian の二乗積分そのもので抑えることである．
+二つ目は，法二平面での断面曲率を法束の曲率に移すために，
+原始的な $(1,1)$ 形式の Hodge 星を用いることである．
+スカラー曲率の大きさそのものの一乗積分は評価しない．
+
+\subsection{崩壊極限での動機}
+
+Picard 数一の Calabi--Yau 三次元多様体で Betti 数の上界から
+原始偏極の次数の上界を得る問題は未解決である．
+候補列の直径一での極限が三次元のとき，
+\cite[定理132.1，142.1]{Peaks}は最後の二つの長さに条件を課し，
+二つの調和関数の等位面の近くにトーラス値写像を構成した．
+そこでは各点での短い整数基底に対し微分の大きさを抑えた．
+一つの整数基底を固定したときの長さの変化を知るために，
+本稿の後半では，二次元トーラスの主束が曲面上にあり，
+計量がトーラスの作用で不変な場合を調べる．
+
+この場合に \eqref{eq:scalar-curvature-of-a-harmonic-level}の形の
+スカラー曲率があれば，底曲面の Gauss 曲率に
+格子の計量の微分の二乗が現れる．
+Bérard と Castillon \cite[補題2.3]{BC}の動径関数に対する積分評価を使い，
+定理\ref{thm:area-and-the-energy-of-the-lattice}で
+距離球の面積と格子の変化を同時に評価する．
+さらに定理\ref{thm:a-logarithmic-test-for-the-lattice}により，
+大きい球で Euclid 平面の面積に近い下界があれば，
+小さい球上で格子の変化の二乗積分が小さくなる．
+この後半の計算には不変計量の仮定がある．
+\cite[定理130.1]{Peaks}の局所的な積表示だけからは
+そのような計量の存在とスカラー曲率の条件は直ちには従わない．

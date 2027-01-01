@@ -3304,4 +3304,44 @@ def check_two_torus_characters():
 
 check_two_torus_characters()
 
+# The primitive (1,1) star, the scalar curvature and the radial test.
+def check_scalar_of_two_levels():
+    from sympy import Rational as Q, symbols, Matrix, simplify, eye, zeros, diff
+    from itertools import combinations
+    J = zeros(6)
+    for i in (0,2,4):
+        J[i,i+1],J[i+1,i] = -1,1
+    omega = -J
+    # Project a basis onto the real primitive (1,1) space.
+    forms = []
+    for i,j in combinations(range(6),2):
+        A = zeros(6)
+        A[i,j],A[j,i] = 1,-1
+        A = (A+J.T*A*J)/2
+        A -= omega*(omega.T*A).trace()/6
+        forms.append(Matrix(A).reshape(36,1))
+        for k,l in combinations(range(6),2):
+            p,q,r,s = [h for h in range(6) if h not in (k,l)]
+            sign = eye(6)[:,[k,l,p,q,r,s]].det()
+            coeff = (A[p,q]*omega[r,s]+A[r,s]*omega[p,q]
+                     -A[p,r]*omega[q,s]-A[q,s]*omega[p,r]
+                     +A[p,s]*omega[q,r]+A[q,r]*omega[p,s])
+            assert sign*A[k,l] == -coeff
+    assert Matrix.hstack(*forms).rank() == 8
+    K,T,F,U,L = symbols("K T F U L")
+    horizontal = 2*K-Q(3,4)*F
+    vertical = -U+T
+    mixed = -L-T+F/4
+    assert horizontal+vertical+2*mixed == 2*K-2*L-U-T-F/4
+    assert Q(5,6)*Q(3,2)*Q(16,5) == 4
+    assert 1-Q(5,6)-Q(1,12) == Q(1,12)
+    assert 4-(Q(16,5)+Q(3,10)) == Q(1,2)
+    a,b,c = symbols("a b c", positive=True)
+    from sympy import log
+    chi = log((a+b)/(a+c))/L
+    assert simplify(diff(chi**2,c,2)-2*(1+L*chi)/(L**2*(a+c)**2)) == 0
+
+
+check_scalar_of_two_levels()
+
 print("Auxiliary equalities and finite checks passed.")

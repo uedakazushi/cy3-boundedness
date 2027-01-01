@@ -1,0 +1,42 @@
+% !TeX root = ../torus-variation.tex
+\section{距離球の面積と格子の計量の変化}
+\label{sec:area-and-the-energy-of-the-lattice}
+
+底曲面の点 $z$ と半径 $R>0$ をとる．以下
+$B_s=B_s^B(z)$，$V(s)=\operatorname{area}B_s$ とする．
+$\overline B_R$ はコンパクトで，その外部にも同じ連結成分の点があるとする．
+
+\begin{theorem}\label{thm:area-and-the-energy-of-the-lattice}
+\eqref{eq:a-metric-on-a-torus-bundle}と
+\eqref{eq:scalar-on-the-invariant-space}の下で
+\begin{equation}\label{eq:area-and-the-energy-of-the-lattice}
+          \frac1{48}\int_{B_{R/2}}\mathcal P\,dA
+              +\frac{V(R)}{2R^2}
+                    \le 4\pi+C\mathcal D(B_R).
+\end{equation}
+従って底の球に対する二次の面積上界を，この不等式を使う前に
+仮定する必要はない．
+\end{theorem}
+\begin{proof}
+$\chi$ を $[0,R]$ で非負，非増加，凸，$C^1$ かつ区分的 $C^2$，
+$\chi(R)=0$ とし，$r=d_B(z,\cdot)$ とする．
+Bérard と Castillon \cite[補題2.3，式(2.12)]{BC}により
+\begin{equation}\label{eq:fiala-with-a-radial-weight}
+             \int_{B_R}\chi(r)^2 K\,dA
+                 \le 2\pi\chi(0)^2-
+                         \int_{B_R}(\chi^2)''(r)\,dA .
+\end{equation}
+同論文では完備曲面を用いる．ここでは $\overline B_R$ を含む
+相対コンパクトな滑らかな境界をもつ連結領域を選び，
+境界近くで計量を大きくして完備な開曲面にすればよい．
+例えば境界への距離の逆数を長さに掛ける変更を，
+$\overline B_R$ の外側だけで行える．
+球に至る最短線は内部にとれるので，この変更は球の距離関数と
+そこでの計量に影響しない．
+
+$\chi(s)=1-s/R$ とし，球外で零に延長する．
+\eqref{eq:integral-on-the-base-surface}と
+\eqref{eq:fiala-with-a-radial-weight}で
+$2(\chi^2)''-(7/2)(\chi')^2=1/(2R^2)$ が左に残る．
+$B_{R/2}$ 上で $\chi\ge1/2$ を使えばよい．
+\end{proof}

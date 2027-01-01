@@ -1,0 +1,49 @@
+% !TeX root = ../torus-variation.tex
+\section{底曲面上での発散と二乗の項}
+\label{sec:the-equation-on-the-base-surface}
+
+$M$ 上で
+\begin{equation}\label{eq:scalar-on-the-invariant-space}
+                         S_M=\operatorname{div}_g Y+q
+\end{equation}
+と書かれているとする．$Y,q$ の不変性は仮定しない．
+$Z$ を $d\pi(Y)$ のファイバー上の平均，$Q$ を $q$ の同じ平均とする．
+底の開集合 $D$ に対し
+\[
+     \mathcal D(D)=\int_D (|Z|^2+|Q|)\,dA
+          \le\int_{\pi^{-1}(D)}\frac{|Y|^2+|q|}{f\circ\pi}\,dV_g .
+\]
+
+\begin{lemma}\label{lem:the-equation-on-the-base-surface}
+底曲面で
+\begin{equation}\label{eq:the-equation-on-the-base-surface}
+         \mathcal P+2\Delta_B U
+                 =2K-\operatorname{div}_B Z-\langle dU,Z\rangle-Q .
+\end{equation}
+また底の非負でコンパクト台をもつ Lipschitz 関数 $\chi$ に対し
+\begin{equation}\label{eq:integral-on-the-base-surface}
+    \frac1{12}\int_B\chi^2\mathcal P\,dA
+       \le 2\int_B\chi^2 K\,dA
+              +\frac72\int_B |d\chi|^2\,dA
+              +C\int_B\chi^2(|Z|^2+|Q|)\,dA .
+\end{equation}
+\end{lemma}
+\begin{proof}
+体積が局所的に $f\,dA\,d\theta^1d\theta^2$ なので，
+発散のファイバー平均は $f^{-1}\operatorname{div}_B(f Z)$ である．
+これは底からの試験関数との積分で分かる．
+命題\ref{prop:scalar-curvature-of-a-torus-bundle}から第一式が従う．
+これに $\chi^2$ を掛けて部分積分する．
+\eqref{eq:three-halves-of-the-area-derivative}により
+\[
+           4\chi|d\chi||dU|
+                  \le \tfrac56 \chi^2\mathcal P +\tfrac{16}5 |d\chi|^2 .
+\]
+さらに $2\chi|d\chi||Z|\le(3/10)|d\chi|^2+C\chi^2|Z|^2$，
+$\chi^2 |dU||Z|\le(1/12)\chi^2\mathcal P+C\chi^2|Z|^2$ を用いればよい．
+\end{proof}
+
+この評価で $|d\chi|^2$ の係数が四より小さいことを次節で使う．
+ファイバーの面積に正の数 $A$ による下界があれば，
+$\mathcal D(D)$ は $\pi^{-1}(D)$ での \eqref{eq:error-on-harmonic-levels}型の
+誤差の積分を $A$ で割ったもので抑えられる．

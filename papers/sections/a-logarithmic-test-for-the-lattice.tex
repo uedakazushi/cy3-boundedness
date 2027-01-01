@@ -1,0 +1,62 @@
+% !TeX root = ../torus-variation.tex
+\section{対数の切断と小さい二乗積分}
+\label{sec:a-logarithmic-test-for-the-lattice}
+
+\begin{theorem}\label{thm:a-logarithmic-test-for-the-lattice}
+前節の設定で $0<a\le R/4$，$0\le\epsilon\le1$ とする．
+\begin{equation}\label{eq:lower-area-for-the-lattice}
+                  V(s)\ge(1-\epsilon)\pi s^2\qquad(a\le s\le R)
+\end{equation}
+ならば
+\begin{equation}\label{eq:a-logarithmic-test-for-the-lattice}
+               \int_{B_a}\mathcal P\,dA
+                      \le C\left(\epsilon+\mathcal D(B_R)
+                                         +\frac1{\log(R/a)}\right).
+\end{equation}
+定数はトーラスの面積と直径の比や，最短の周期の長さによらない．
+\end{theorem}
+\begin{proof}
+$L=\log((a+R)/a)$ として
+\[
+             \chi(s)=\frac{\log((a+R)/(a+s))}{L}
+                                        \qquad(0\le s\le R)
+\]
+を使う．この関数は前節の条件を満たし，$\chi(0)=1$，
+$\chi(a)\ge1/2$ である．
+定理\ref{thm:area-and-the-energy-of-the-lattice}を各 $s$ で用いると
+$V(s)\le C s^2(1+\mathcal D(B_R))$ である．
+従って $B_a$ とその外側の二進半径の環に分け，
+\begin{equation}\label{eq:lattice-log-cutoff-cost}
+        \int_{B_R}|d\chi|^2\,dA
+                    \le \frac{C}{L}\big(1+\mathcal D(B_R)\big)
+\end{equation}
+を得る．
+
+$w(s)=(\chi^2)''(s)$ とおくと
+\[
+             w(s)=\frac{2(1+L\chi(s))}{L^2(a+s)^2}
+\]
+は正で減少する．距離の分布関数を用いて
+\begin{align*}
+        \int_{B_R}w(r)\,dA
+             &=w(R)V(R)+\int_0^R (-w'(s))V(s)\,ds\\
+             &\ge (1-\epsilon)
+            \left(\int_0^R 2\pi s w(s)\,ds
+                    -\int_0^a(-w'(s))\pi s^2\,ds\right).
+\end{align*}
+第一の積分は部分積分で $2\pi$ である．
+第二の積分は $\pi a^2 w(0)\le C/L$ 以下である．
+従って \eqref{eq:fiala-with-a-radial-weight}で
+$\int\chi^2 K\,dA\le 2\pi\epsilon+C/L$ となる．
+\eqref{eq:lattice-log-cutoff-cost}とともに
+\eqref{eq:integral-on-the-base-surface}へ代入し，結論を得る．
+\end{proof}
+
+例えば $R_i/a_i\to\infty$ で $\mathcal D(B_{R_i})\to0$ とする．
+任意の固定した $s\ge1$ で
+$\liminf_i V_i(sa_i)/(sa_i)^2\ge\pi$ なら，
+$\int_{B_{a_i}}\mathcal P_i\,dA_i\to0$ である．
+実際，任意の固定した $M\ge4$ で区間 $[1,M]$ に有限分割をとり，
+面積の単調性を使えば \eqref{eq:lower-area-for-the-lattice}を
+$R=M a_i$，任意の固定した $\epsilon>0$ で十分先に使える．
+その後 $\epsilon$ を零に，$M$ を無限大に送る．

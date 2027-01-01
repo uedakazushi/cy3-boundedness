@@ -1,0 +1,67 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hmargin=23mm,vmargin=23mm]{geometry}
+\usepackage[unicode,pdfusetitle,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\numberwithin{equation}{section}
+\theoremstyle{definition}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\renewcommand{\proofname}{証明}
+\newcommand{\proofstep}[1]{\par\addvspace{.35\baselineskip}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Rm}{Rm}
+\DeclareMathOperator{\av}{Av}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\clubpenalty=6000
+\widowpenalty=6000
+\newcommand{\Scal}{\operatorname{Scal}}
+\title{Ricci 平坦 Kähler 三次元多様体の等位面と\\曲面上のトーラスの周期の変化}
+\author{}
+\date{2027年1月1日\quad v1.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+Ricci 平坦な Kähler 三次元多様体の二つの実調和関数の
+正則等位面について，スカラー曲率を発散と誤差の和で表す．
+発散をとるベクトル場の二乗積分と誤差の一乗積分は，
+値の平面で積分すると，元の調和関数の Hessian の二乗積分で抑えられる．
+法二平面での断面曲率を原始的な二形式の Hodge 星で書き換える．
+また二次元トーラスの主束が曲面上にあり，計量が作用で不変であるとき，
+この形のスカラー曲率を用いて底の球の面積と格子の計量の変化を抑える．
+底の距離球の面積に Euclid 平面による下界が誤差つきで成り立つとき，
+固定した一次類の長さの対数の変化を，その誤差，発散と残りの項，
+半径比の対数の逆数を用いて二乗積分で評価する．
+\end{abstract}
+\input{sections/torus-variation-setting}
+\input{sections/the-laplacian-of-a-harmonic-wedge}
+\input{sections/the-two-normal-directions}
+\input{sections/scalar-curvature-of-a-kahler-level}
+\input{sections/two-slices-with-a-common-error}
+\input{sections/a-metric-on-a-torus-bundle}
+\input{sections/scalar-curvature-of-a-torus-bundle}
+\input{sections/the-equation-on-the-base-surface}
+\input{sections/area-and-the-energy-of-the-lattice}
+\input{sections/a-logarithmic-test-for-the-lattice}
+\input{sections/variations-of-a-fixed-character}
+
+\begin{thebibliography}{99}
+\bibitem{BC} P.~Bérard and P.~Castillon,
+\emph{Inverse spectral positivity for surfaces}, \arx{1111.5928v4}.
+\bibitem{CN} J.~Cheeger and A.~Naber,
+\emph{Regularity of Einstein manifolds and the codimension 4 conjecture},
+\arx{1406.6534v10}.
+\bibitem{Peaks}
+\emph{Calabi--Yau 三次元多様体の曲率の拡大極限，二方向の分裂と局所被覆}，
+\href{https://github.com/uedakazushi/cy3-boundedness/blob/main/papers/split-peaks.tex}
+{\texttt{split-peaks.tex}}，v2.4．
+\end{thebibliography}
+\end{document}

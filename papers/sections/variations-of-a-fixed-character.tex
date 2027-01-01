@@ -1,0 +1,36 @@
+% !TeX root = ../torus-variation.tex
+\section{固定した一次類の長さ}
+\label{sec:variations-of-a-fixed-character}
+
+$\xi\ne0$ を一定の実行ベクトルとし，
+$\ell_\xi=(\xi G^{-1}\xi^t)^{1/2}$ と書く．
+これはファイバーで $\xi\,d\theta$ の長さである．
+特に $\xi\in\Z^2$ はトーラス上の整一次類を指定する．
+
+\begin{corollary}\label{cor:variations-of-a-fixed-character}
+定理\ref{thm:a-logarithmic-test-for-the-lattice}と同じ仮定で
+\[
+          \int_{B_a}\sup_{\xi\ne0}|d\log\ell_\xi|^2\,dA
+                      \le C\left(\epsilon+\mathcal D(B_R)
+                                          +\frac1{\log(R/a)}\right).
+\]
+さらに $B_a$ 内で道 $\gamma$ に沿って格子を動かすとき，
+端点での長さの比の対数の絶対値は，全ての $\xi\ne0$ について
+$\int_\gamma \sqrt{\mathcal P}\,ds$ 以下となる．
+\end{corollary}
+\begin{proof}
+$v=G^{-1}\xi^t$ とすると $|v|_G^2=\ell_\xi^2$ であり，
+\[
+             e_i(\log\ell_\xi)
+                 =-\frac{G(B_i v,v)}{G(v,v)} .
+\]
+よって $|d\log\ell_\xi|^2\le |B_G|^2\le\mathcal P$ が点ごとに
+成り立つ．これを球または道に沿って積分すればよい．
+\end{proof}
+
+ここでは主束の整数格子を固定している．
+同じ計算は局所的な表示の間の線形部分が定数の整数行列である
+アフィントーラス束でも成り立つ．この場合，$\xi$ は局所的に一定であり，
+道に沿う主張ではその道での平行移動を用いる．
+二次元での二乗積分の小ささは，任意の道についての線積分の
+小ささを直接には意味しない．

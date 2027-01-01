@@ -1,0 +1,33 @@
+% !TeX root = ../torus-variation.tex
+\section{曲面上の二次元トーラス束}
+\label{sec:a-metric-on-a-torus-bundle}
+
+以下では，前半の等位面とは独立に，曲面 $(B,g_B)$ 上の
+二次元トーラスの主束 $\pi\colon M\to B$ を考える．
+構造群を $\R^2/\Z^2$，$M$ の不変計量を $g$ とし，
+$g_B$ は商計量とする．局所的に
+\begin{equation}\label{eq:a-metric-on-a-torus-bundle}
+      g=g_B+\sum_{a,b=1}^2 G_{ab}(d\theta^a+A^a)(d\theta^b+A^b)
+\end{equation}
+である．$A^a$ は底の一形式で，
+$G$ は正定値対称行列値の底の関数である．
+$\theta$ は各成分が周期一の座標で，$G$ は主束の局所切断のとり方によらない．
+$\mathcal F=(dA^1,dA^2)$，
+$f=\sqrt{\det G}$，$U=\log f$ とする．
+$f$ は一つのファイバーの面積である．
+
+底の局所正規直交枠 $e_i$ について
+\begin{align*}
+       B_i&=\tfrac12 G^{-1}e_i(G),&
+       |B_G|^2&=\sum_i\tr(B_i^2),&
+       |\mathcal F|_G^2&=\sum_{i,j}|\mathcal F(e_i,e_j)|_G^2,\\
+       \mathcal P&=|dU|^2+|B_G|^2+\tfrac14|\mathcal F|_G^2 .
+\end{align*}
+最後の $\mathcal F$ のノルムでは二つの添字の順序をともに数える．
+$B_i$ は $G$ について自己共役で $\tr B_i=e_i(U)$ である．
+特に $\mathcal P$ は非負で
+\begin{equation}\label{eq:three-halves-of-the-area-derivative}
+                \mathcal P\ge \tfrac32 |dU|^2 .
+\end{equation}
+$\mathcal P$ は整数基底を一定の行列で替えても変わらない．
+底のスカラー曲率は $2K$ と書く．

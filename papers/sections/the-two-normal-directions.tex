@@ -1,0 +1,48 @@
+% !TeX root = ../torus-variation.tex
+\section{二つの単位法線の微分}
+\label{sec:the-two-normal-directions}
+
+\subsection{内部の Poincaré 不等式}
+
+前節で用いた不等式の定数の一様性を記す．
+$z\in B_{7/4}$，$r=1/100$ とし，$B=B_{2r}(z)$ とおく．
+$B$ の二点を結ぶ最短線の後半に沿う非負関数 $f$ の積分を，
+二点について積分すると
+$C r\operatorname{vol}B\int_{B_{6r}(z)} f\,dV$ 以下となる．
+実際，始点を固定して終点に極座標を使う．
+終点までの距離 $s\le4r$ と後半の時刻 $t\in[s/2,s]$ で，
+極座標の体積密度は $s$ における値が $t$ における値の $2^5$ 倍以下である．
+従って $s$ を先に積分すればよい．最短線の非一意性は零集合でしか起きない．
+前半も端点を入れ替えればよい．
+$f=|dw|^2$ として線分上の Cauchy--Schwarz 不等式を使うと
+\[
+             \int_B |w-w_B|^2\,dV\le C r^2\int_{B_{6r}(z)}|dw|^2\,dV
+\]
+となる．$w_B$ は平均である．
+$B_{7/4}$ で $o$ を含む極大な $r$ 分離集合をとると，
+体積比較により個数は有界で，各 $r$ 球の体積は $B_2$ の体積の
+一定割合以上である．$r$ 球で覆われる $B_{7/4}$ は連結なので，
+各中心から $o$ まで，中心間の距離 $2r$ 以下の列で結べる．
+隣接する $2r$ 球の共通部分は半径 $r$ の球を含む．
+従ってそれらでの平均の差を上式で比較し，有限個を足せば
+前節の不等式を得る．
+
+\subsection{法線の微分の積分}
+
+\begin{proposition}\label{prop:the-two-normal-directions}
+$X$ の $J_u>0$ の部分で定まる法線に対し，
+\begin{equation}\label{eq:the-two-normal-directions}
+        \int_{B_{3/2}\cap\{J_u>0\}}J_u
+                  \big(|\nabla^X n_1|^2+|\nabla^X n_2|^2\big)\,dV
+                            \le C\int_{B_2}T^2\,dV
+\end{equation}
+である．
+\end{proposition}
+\begin{proof}
+$n_1$ の双対は $e_1$ であり，
+$e_2=n_1^\flat\wedge n_2^\flat$ である．
+$n_2^\flat=\iota_{n_1}e_2$ を微分すると
+$|\nabla^X n_2|\le C(|\nabla e_1|+|\nabla e_2|)$ だから，
+$J_u\le 2|\omega_1|$ と \eqref{eq:direction-of-a-harmonic-wedge}で
+直ちに従う．
+\end{proof}

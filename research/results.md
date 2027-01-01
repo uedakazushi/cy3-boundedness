@@ -27,6 +27,10 @@ $d=H^3$、$c=Hc_2(X)$、$D$ は $H/d^{1/3}$ の Ricci 平坦計量の直径と�
 
 ## 二次元極限の密度とテンソルの近似
 
+**等位面のスカラー曲率と格子の変化。** [トーラスの変化稿定理1.1](../papers/sections/torus-variation-setting.tex) は Ricci 平坦 Kähler 三次元多様体の二つの調和関数の等位面に対し、スカラー曲率を発散と誤差の和で表す。値について積分したとき、発散をとる場の二乗積分と誤差の一乗積分は元の二関数の Hessian の二乗積分で抑えられる。[系5.1](../papers/sections/two-slices-with-a-common-error.tex) は多数の球に同時に適用できる条件を与える。
+
+[定理9.1](../papers/sections/area-and-the-energy-of-the-lattice.tex) は曲面上の二次元トーラスの主束に不変計量を仮定して、底の球の面積と格子の変化を抑える。[定理10.1](../papers/sections/a-logarithmic-test-for-the-lattice.tex) と [系11.1](../papers/sections/variations-of-a-fixed-character.tex) はさらに底の距離球の面積に Euclid 平面での値からの下界を置き、固定した一次類の長さの対数の変化を二乗積分で評価する。実際の等位面で不変計量への変更とその誤差、面積下界を確かめる課題が残る。
+
 **二つの整一次類の移動。** [曲率の拡大極限稿定理132.1](../papers/sections/moving-both-characters-of-a-torus.tex) は定理129.1と同じ長さの条件で、一つの等位面の近くにトーラス値写像を与える。各中心のトーラスへの制限は微分同相である。各一次類の微分の長さに対し $A/\operatorname{area}\Sigma$ を掛けると、ファイバー上の調和代表の二乗平均の平方根に一様な相対誤差で一致する。
 
 [補題135.1](../papers/sections/the-cylinder-between-two-small-tori.tex) の円筒で二つの格子を比較し、[補題139.1](../papers/sections/averages-on-the-small-tori.tex) はその上の積分で角座標のずれを処理する。[定理142.1](../papers/sections/derivatives-at-both-lengths.tex) は局所基底で二つの微分に第五、第六の長さをそれぞれ掛けた量とその逆数の任意の有限次数の積分上界を与える。長い経路で固定した整数基底を用いた場合の増大は未解決である。
