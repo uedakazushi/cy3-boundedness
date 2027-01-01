@@ -1,0 +1,59 @@
+% !TeX root = ../tensor-limits.tex
+\section{四つの長さと内点での格子}\label{sec:critical-translation-data}
+
+定理\ref{thm:critical-constant}の設定で，
+平坦な内点部分を $Y^\circ$ と書く．
+$\cV=J\cH\oplus\cW$ には $Y^\circ$ 上に平行な格子がある．
+この節で内点の比較を記し，次節以後では
+\cite[定理9.1]{Mirror} の辺での比較を
+\eqref{eq:surface-critical}の下で行う．
+接錐での有限群を同定するだけでは，異なる小さい長さで
+見える格子の保存は直ちには従わない．
+
+\subsection{四つの長さの組}
+\cite[定理9.1--9.2]{XLi}で，直径一と比較できる二つを除く長さを
+\begin{equation}\label{eq:surface-four-lengths}
+           r_i\ge u_i\ge s_i\ge v_i,\qquad
+         r_i\to0,\qquad r_i u_i s_i v_i\asymp\operatorname{Vol}(X_i)
+\end{equation}
+とする．ここで $\operatorname{Vol}$ は確率測度にする前の体積である．
+部分列で隣接する比の極限を固定し，長さが比較できるものを
+まとめ，大きい順に各組の代表を $b_{i,1},\ldots,b_{i,k}$ とする．
+
+\begin{proposition}\label{prop:critical-translation-data}
+$Y^\circ$ で各組に対応する平行移動の群 $G_j$ は
+\begin{equation}\label{eq:surface-translation-flag}
+  K_0=\cV,\quad K_k=0,\qquad
+  G_j=K_j+\Lambda_j,\quad E_j=K_{j-1}\ominus K_j,\qquad
+        \Lambda_j\subset E_j
+\end{equation}
+と書ける．$K_j$ は $G_j$ のベクトル部分，$\Lambda_j$ は
+$E_j$ の全格子であり，$\dim E_j$ は第 $j$ の組の個数である．
+全て $D$ の水平方向の平行移動で保たれる．
+\end{proposition}
+\begin{proof}
+\cite[命題75.1]{Dual}の証明で \eqref{eq:surface-translation-flag}
+と次元の主張が得られている．この部分は
+\eqref{eq:surface-critical}の下で成立する．
+平行性には同稿命題94.1の証明を用いる．
+そこでは \cite[補題18.2，命題18.4]{XLi}の偶数次の多項式の変分を
+内点で行う．具体的には，熱勾配 $V$ の変分で $A(X)=D_X V$ とすると，
+$S=0$ により $A$ は垂直空間で零で，値は水平である．
+計量の変化 $2\operatorname{sym}A$ を元に戻すと，
+平行移動の群を固定したまま，挿入する場 $Z$ の変化は
+$D_V Z-AZ+AZ=D_V Z$ となる．
+従って局所平行枠に直して全ての多項式の係数は一定となる．
+この論法で必要な可積分性と近似は，
+熱勾配の二乗強収束，その微分の二乗強収束と $S=0$，
+平坦な内点上での平行枠への係数の滑らかさである．
+これらは補題\ref{lem:limit-tensor-components}，
+定理\ref{thm:critical-cubic-zero}，\ref{thm:critical-flat-surface}
+で得ている．
+同氏の (18.6) で時刻を調整した全偶数次の係数は
+平坦商上の正規化した熱核の Taylor 係数で，
+その最大値集合が $G_j$ を決める．これで主張が従う．
+\end{proof}
+
+以下，$\cH$ の平行正規直交枠をとるとき，
+その $J$ 倍と $\Omega$ を用いて $\cV$ も平行に標識する．
+この標識では各 $G_j$ は一つの固定した群である．

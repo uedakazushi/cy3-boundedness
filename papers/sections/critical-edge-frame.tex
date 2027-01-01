@@ -1,0 +1,62 @@
+% !TeX root = ../tensor-limits.tex
+\section{半円板全体で符号を共有する枠}\label{sec:critical-edge-frame}
+
+直線の境界の一点に，
+定理\ref{thm:critical-flat-surface}の閉半平面内の小さい半円板近傍をとる．
+座標は $(x,y)$，$y\ge0$，対応する単位方向を $e,n$ と書く．
+$\R^6=\langle e,n,Je,Jn\rangle\oplus\cW$ とし，
+$R$ は $e,Je$ を固定し，その直交補で $-I$ となる変換とする．
+$H=\{1,R\}\le SU(3)$ である．
+
+\begin{lemma}\label{lem:critical-edge-frame}
+近似列の全体に滑らかな $[0,1]$ 値の切断 $\chi_i$，
+$\{\chi_i>0\}$ で局所的な $SU(3)$ 枠 $A_i$ をとり，
+変換を $H$ の元の右作用に限ることができる．
+$\chi_i$ は上記の近傍に対応する部分に台をもち，
+\begin{equation}\label{eq:critical-mark-cost}
+       Y_i=|d\chi_i|+\chi_i|\nabla A_i|,\qquad
+                             \int Y_i^3\,dm_i\le C .
+\end{equation}
+半径を少し縮めた半円板に対応する部分では，$\int(1-\chi_i)\,dm_i\to0$
+である．その内点の各コンパクト部分では，印を定める
+$H$ 不変な全てのテンソルについて，$\chi_i A_i$ による近似は
+上記の平行枠での定テンソルに二乗強収束する．
+\end{lemma}
+\begin{proof}
+\proofstep{水平射影を平滑化する}
+定理\ref{thm:surface-projector-lift}で得た近似を $U_i$ とする．
+$DP=0$ なので $\|\nabla U_i\|_2\to0$ である．
+$\widehat P_i=\bP_{i,1}U_i$ とすると
+\[
+     \|\widehat P_i-U_i\|_2\le\|\nabla U_i\|_2,\qquad
+          \|\widehat P_i\|_\infty+\|\nabla\widehat P_i\|_3\le C .
+\]
+後者は補題\ref{lem:limit-tensor-smoothing}による．
+接線座標 $x$ は境界の法線微分が零の調和関数で，
+少し小さい半円板に対応する球上で調和近似 $x_i$ をとれる．
+実際，\cite[補題21.1]{Frame}の証明と同じく，
+切断した座標の強い Sobolev 近似の調和置換を使う．
+内球で局所一様収束と勾配の二乗強収束があり，
+勾配は一様有界である．
+$\int |\nabla^2x_i|^3\,dm_i\le C$ は同稿補題74.1を $dx_i$ に
+使えばよい．その右辺の二乗積分には局所 Bochner 公式を使える．
+$dx_i$ は成分の意味でも $e$ に二乗強収束する．
+これは内点で熱勾配との内積の収束をとり，
+残る境界付近の測度を小さくすればよい．
+
+\proofstep{軌道への射影}
+$SU(3)$ の下で，単位方向 $e$ と二平面 $\langle e,n\rangle$ の
+射影との組の固定群は $H$ である．
+実際，$n$ の符号を決めれば $Je,Jn$ への作用と，
+残る複素直線での作用も決まる．
+$(\nabla x_i,\widehat P_i)$ に対し，この組の軌道の小さい管状近傍で
+最近点射影をとり，さらに内側で一となる切断をとる．
+同変性と局所持ち上げにより $A_i$ が定まり，
+切断の微分と重み付きの枠の微分は上記二つの微分の
+定数倍で抑えられる．内側の球で一となる一様 Lipschitz な
+滑らかな切断も掛けて零延長すればよい．
+得た印の収束は軌道上での連続性による．
+\end{proof}
+
+ここでは \eqref{eq:critical-mark-cost} の一様上界だけを使い，
+微分の三乗積分が消えることは要求しない．

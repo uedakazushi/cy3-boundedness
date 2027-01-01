@@ -56,7 +56,7 @@
 \newcommand{\cL}{\mathcal L}
 \title{曲率の 3/2 乗平均が有界な崩壊での\\テンソルの近似と二次元極限}
 \author{}
-\date{2027年1月1日\quad v1.1}
+\date{2027年1月1日\quad v1.2}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -75,6 +75,9 @@ Picard 数一の Calabi--Yau 三次元多様体を直径一で考える．
 消滅を得る．極限は境界を許す平坦な曲面で，錐点は有限個である．
 平坦な錐の角の最初のモードを Euclid 空間の熱流で調べ，
 局所的に有限群の商となることも示す．
+直線の境界では，接続を変えた熱核の二成分の差から法線方向の
+ベクトル場を作り，その流束を用いて全ての長さの格子に対する
+反射の作用を得る．
 \end{abstract}
 
 \input{sections/limit-tensor-setting}
@@ -98,6 +101,13 @@ Picard 数一の Calabi--Yau 三次元多様体を直径一で考える．
 \input{sections/linear-tangent-plane}
 \input{sections/tangent-plane-group}
 \input{sections/critical-orbifold-disc}
+\input{sections/critical-translation-data}
+\input{sections/critical-edge-frame}
+\input{sections/odd-twisted-trace}
+\input{sections/translation-trace-limit}
+\input{sections/edge-trace-inside}
+\input{sections/edge-flux-lattice}
+\input{sections/critical-lattice-directions}
 
 \begin{thebibliography}{99}
 \bibitem{LS} A. Lytchak and S. Stadler,
@@ -111,6 +121,10 @@ Picard 数一の Calabi--Yau 三次元多様体を直径一で考える．
 \bibitem{Dual} \emph{非崩壊 RCD 空間の双対性と Calabi--Yau 三次元多様体の崩壊極限}，
 \href{https://github.com/uedakazushi/cy3-boundedness/blob/main/papers/limit-duality.tex}
 {\texttt{limit-duality.tex}}，v3.2．
+\bibitem{Mirror}
+\emph{Ricci 平坦多様体の熱核の交換子と鏡の反射による格子の保存}，
+\href{https://github.com/uedakazushi/cy3-boundedness/blob/main/papers/mirror-lattice.tex}
+{\texttt{mirror-lattice.tex}}，v1.6．
 \bibitem{Frame}
 \emph{曲率の積分が小さい Ricci 平坦多様体の枠の上での熱流とユークリッド運動群}，
 \href{https://github.com/uedakazushi/cy3-boundedness/blob/main/papers/frame-development.tex}

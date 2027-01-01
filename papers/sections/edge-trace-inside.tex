@@ -1,0 +1,48 @@
+% !TeX root = ../tensor-limits.tex
+\section{跡の差から得る極限の場}\label{sec:edge-trace-inside}
+
+\begin{proposition}\label{prop:edge-trace-inside}
+半円板の内点のコンパクト部分で
+\begin{equation}\label{eq:edge-constant}
+        Z_{i,b,\xi}\longrightarrow a_\xi n,\qquad
+        a_\xi=\frac{k_G(\xi)-k_G(R\xi)}{2k_G(0)}
+\end{equation}
+と一乗強収束する．
+\end{proposition}
+\begin{proof}
+$Z_i=Z_{i,b,\xi}$，$f_i=\langle Z_i,N_i\rangle$ とおく．
+補題\ref{lem:critical-local-trace}の中心について，拡大した各固定球で
+\[
+             \av_{B_{Lb}(z_i)} b|\nabla f_i|\,dm_i\to0
+\]
+となる．実際，\eqref{eq:odd-gradient}と
+$K_{i,Lb}(z_i)\le C_L K_{i,b}(z_i)$，および $N_i$ の微分の上界による．
+従って Poincaré 不等式で，固定球ごとに $f_i$ は平均値に
+一乗平均で近づく．
+
+固定球では $V_b(z_i)L_b$ は正の上下界をもつ．また，
+\[
+    V_b(z_i)L_b f_i-
+       \tr\big((T_{i,1}^2-T_{i,R}^2)Q_i^\xi(w,w)\big)
+                \longrightarrow0
+\]
+と一乗平均でいえる．実際，核の項は有界で，
+$\chi_i\to1$，$\min_{g\in H}|A_i g n-N_i|\to0$ が測度で成り立つ．
+後者は $\chi_i>1/2$ の部分でみればよい．そこで選ばれる
+$g$ について，$A_i g n$ の係数は正符号，
+$A_i gR n$ の係数は負符号に近づく．
+球内の非零の $\eta$ を使い，
+\eqref{eq:critical-trace-slot}と\eqref{eq:critical-trace-sum}で
+平均値の極限を求めると $a_\xi$ である．
+同じ印の収束と \eqref{eq:odd-trace} から
+$Z_i-f_iN_i$ も一乗平均で零に近づく．
+
+最後に最初の座標球の少し内側で中心を動かし，単位球上の
+$|Z_i-a_\xi N_i|$ の平均の期待値をとる．有界収束定理で零に近づく．
+元の単位で一点 $w$ にかかる密度はさらに内側で
+\[
+             \int_{B_b(w)}\frac{dm_i(z')}{V_b(z')}\ge c_0>0
+\]
+である．従って主張を得る．この議論は任意の部分列から始められ，
+有限被覆で所要の部分を覆える．
+\end{proof}

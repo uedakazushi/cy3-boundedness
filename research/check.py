@@ -2455,4 +2455,25 @@ def critical_cubic90():
     assert triples=={(2,3,6),(2,4,4),(3,3,3)}
 critical_cubic90()
 
+def critical_edge91():
+    from sympy import Matrix, eye
+    # With two slots the vector is unchanged by a change of local frame.
+    a,b=symbols("a91 b91")
+    for h in [1,-1]:
+        vals=[a,b] if h==1 else [b,a]
+        assert expand(h*(vals[0]-vals[1])-(a-b))==0
+    assert 2*(1-R(1,3))>1
+    # A square lattice seen along a diagonal realizes index two.
+    T=Matrix([[0,1],[1,0]])
+    P=(eye(2)+T)/2
+    Q=Matrix.diag(1,0)
+    assert P*P==P and Q*Q==Q and P*Q*P==P/2
+    assert P*Matrix([1,0])==Matrix([1,1])/2
+    assert (2*P).applyfunc(lambda t:int(t))==2*P
+    # All angles arising at a non-right corner.
+    from sympy import pi, cos
+    for m,c in [(3,R(1,4)),(4,R(1,2)),(6,R(3,4))]:
+        assert cos(pi/m)**2==c and 0<c<1 and (4*c).is_integer
+critical_edge91()
+
 print("Auxiliary equalities and finite checks passed.")

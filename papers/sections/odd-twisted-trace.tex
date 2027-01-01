@@ -1,0 +1,57 @@
+% !TeX root = ../tensor-limits.tex
+\section{接続を変えた熱核と法線の向き}\label{sec:odd-twisted-trace}
+
+補題\ref{lem:critical-edge-frame}の近似に
+\cite[第42--49節]{Frame}の接続の変更を使う．
+単位時間に対応する長さを $b>0$ とする．
+テンソル冪の直和に $H$ の正則表現を入れ，
+$A_i$ で移したその単位ベクトル $A_i w_h$ への直交射影を $\Pi_h$，
+和を $\Pi$ とする．
+添字 $i$ を省き，$\xi\in\R^6$ に対して
+\[
+ \nabla^\xi=\nabla+\frac{\sqrt{-1}}{b}\chi
+                   \sum_{h\in H}(A h\xi)^\flat\Pi_h,\qquad
+ P_t^\xi=\exp(-t(\nabla^\xi)^*\nabla^\xi)
+\]
+とする．積分核は $m_i$ に関してとる．
+$L_b$ は同稿第42節の正の対角の跡であり，
+$\chi>1/2$ では $\tr(\Pi P_{b^2}^0(z,z))$，
+全体で $V_b(z)^{-1}$ と比較できる．
+ここで $V_a(z)=m_i(B_a(z))$ と書く．
+
+$1/2$ 以下で零，$3/4$ 以上で一の滑らかな切断を $\psi$ とし，
+\begin{equation}\label{eq:odd-trace}
+     Z_{i,b,\xi}(z)=\frac{\psi(\chi)}{L_b(z)}
+       \sum_{h\in H}\tr(\Pi_h P_{b^2}^\xi(z,z))\,A h n
+\end{equation}
+とおく．$A$ の取り替えは二つの項を入れ替えるだけである．
+対角が非負 Hermite なのでこれは実ベクトル場である．
+
+\begin{lemma}\label{lem:odd-trace}
+$|Z_{i,b,\xi}|\le C$ である．$N_0>22$ を固定し
+\[
+       K_{i,a}(z)^3=V_a(z)^{-1}\int
+          (1+d_i(z,w)/a)^{-N_0}(Y_i^3+|\Rm_i|^{3/2})\,dm_i(w)
+\]
+とする．$b\le a$，$b K_{i,a}(z)\le1$ ならば
+\begin{equation}\label{eq:odd-gradient}
+    \int_{B_a(z)}|\nabla Z_{i,b,\xi}|\,dm_i
+        \le C_\xi V_a(z) K_{i,a}(z)\le C'_\xi V_a(z)^{2/3}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+熱核のスカラーの核による支配から値の上界を得る．
+微分は $\chi>1/2$ だけで評価すればよい．
+\cite[定理49.1の証明]{Frame}で，$h$ ごとに跡をとる
+全方向微分の式を使う．すなわち，
+$D_l^\xi=\chi\sum_h\Pi_h\nabla^\xi_{Ah e_l}$，$(e_l)$ を標準枠として
+\[
+    \left|\nabla\tr(\Pi_h P_{b^2}^\xi(z,z))\right|
+        \le C\left(\frac{Y_i(z)}{V_b(z)}
+              +\sum_l|[D_l^\xi,P_{b^2}^\xi](z,z)|\right).
+\]
+この式は $\xi=0$ で分母にも使える．切断と $Ahn$ の微分を合わせ，
+同稿命題48.1で交換子に $V_b$ を掛けた量の平均を評価すればよい．
+最後に \eqref{eq:surface-critical} と \eqref{eq:critical-mark-cost}
+を使った．
+\end{proof}

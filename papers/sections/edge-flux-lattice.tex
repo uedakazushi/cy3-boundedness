@@ -1,0 +1,52 @@
+% !TeX root = ../tensor-limits.tex
+\section{直線の境界での流束と格子の保存}\label{sec:edge-flux-lattice}
+
+\begin{theorem}\label{thm:edge-flux-lattice}
+定理\ref{thm:critical-constant}の仮定の下で，
+直線の境界の各小さい半円板において，接線 $e$ を固定する
+第\ref{sec:critical-edge-frame}節の $R$ について
+\[
+              R G_j=G_j,\qquad R E_j=E_j,\qquad
+                              R\Lambda_j=\Lambda_j
+                    \quad(1\le j\le k)
+\]
+である．この主張には原始偏極の三乗や第三 Betti 数への仮定は要らない．
+\end{theorem}
+\begin{proof}
+境界の中心を $o$，対応する点を $o_i$ とし，
+$\varphi$ は $[0,1)$ に台をもつ非負の滑らかな関数で
+零の近くで一とする．小さい $a>0$ を固定し，
+$\varphi_i=\varphi(d_i(o_i,\cdot)/a)$ とする．
+$\lim_i V_a(o_i)=c_* \pi a^2/2$ であり，$m=c_*\,dx\,dy$ とした．
+\eqref{eq:surface-critical} と \eqref{eq:critical-mark-cost} により
+十分先で $b K_{i,a}(o_i)\le1$ である．ゆえに
+\[
+  \limsup_i\left|\int\langle\nabla\varphi_i,Z_{i,b,\xi}\rangle\,dm_i\right|
+     \le\limsup_i\int_{B_a(o_i)}|\operatorname{div} Z_{i,b,\xi}|\,dm_i
+     \le C_\xi a^{4/3}
+\]
+となる．最後に補題\ref{lem:odd-trace}を用いた．
+
+内点のコンパクト部分では命題\ref{prop:edge-trace-inside}を使える．
+$\langle\nabla\varphi_i,N_i\rangle$ については，
+$\operatorname{div} N_i=0$ なので内点に台をもつ試験を掛けて
+部分積分すればよい．例えば試験は $x_i,y_i$ の滑らかな関数で作り，
+その勾配の成分の二乗強収束を用いる．境界に沿う細い部分の
+寄与は固定した $a$ で $C/a$ にその質量を掛けたもの以下である．
+従って上の絶対値の中の極限は，$o=(0,0)$ として
+\[
+   c_* a_\xi\int_{y>0}\partial_y\varphi\big(\sqrt{x^2+y^2}/a\big)\,dx\,dy
+        =-c_* a_\xi a\int_{\R}\varphi(|s|)\,ds
+\]
+である．$a\downarrow0$ とすれば $a_\xi=0$ となる．
+
+よって $k_G(\xi)=k_G(R\xi)$ が全ての $\xi$ で成り立つ．
+\eqref{eq:critical-heat-k}は $G$ 上の正の Gaussian 密度をもつ
+有限測度の Fourier 変換である．この測度の台は $G$ であり，
+変換の一意性により $RG=G$ を得る．各段のベクトル部分と
+その直交補をとって残りも従う．
+\end{proof}
+
+この証明で比較したのは直線の境界を含む球の流束である．
+小さい全ての球での一様な収束や，境界上の個々の点での
+熱核の跡の値は用いていない．

@@ -1,0 +1,65 @@
+% !TeX root = ../tensor-limits.tex
+\section{接線の方向の周期と第二の長さ}\label{sec:critical-lattice-directions}
+
+平坦部分で一点に運んだ $\cN=J\cH,\cW$ を用いる．
+直線の境界から内点を通って運べる全ての無向の接線を考える．
+単位ベクトル $e$ で表し，$P_e$ を $\cV$ から $\R Je$ への
+直交射影とする．定理\ref{thm:edge-flux-lattice}より
+\[
+                 2P_e\Lambda_j\subset\Lambda_j
+\]
+である．これは $\cV$ で $2P_e=1+R$ だからである．
+各 $E_j$ が $P_e$ を保つから，ただ一つの $E_j$ が $Je$ を含む．
+
+\begin{proposition}\label{prop:critical-lattice-directions}
+定理\ref{thm:critical-orbifold-disc}の設定で，
+平行でも直交でもない二つの接線 $e,f$ があるとする．
+このとき $\cN$ 全体が一つの $E_j$ に入り，その組の長さは
+$u_i$ 以上と比較できる．より詳しくは，次のいずれかである．
+\begin{enumerate}
+ \item $E_1=\cN$ または $E_1=\cN\oplus\R w$，$w\in\cW$ は単位，
+        $r_i\asymp u_i$．
+ \item $E_1=\R w\subset\cW$，$E_2=\cN$，
+        $v_i=o(s_i)$，$s_i\asymp u_i=o(r_i)$．
+\end{enumerate}
+さらに $P_e\Lambda_j\subset\Lambda_j$ と
+$P_f\Lambda_j\subset\Lambda_j$ は両立しない．
+少なくとも一方，例えば $e$ について，
+\begin{equation}\label{eq:critical-period-index}
+       [P_e\Lambda_j:\Lambda_j\cap\R Je]=2
+\end{equation}
+である．
+\end{proposition}
+\begin{proof}
+$Je$ と $Jf$ は直交しないから同じ $E_j$ に入り，$\cN$ を張る．
+他の段は $\cW$ 内にある．
+ここで初めて \cite[定理23.2，25.1]{Short} の整周期による制限を使う．
+すなわち $E_1$ の，また $\dim E_1=1$ のときは
+$E_1\oplus E_2$ の $\cW$ への射影の階数が一以下である．
+同稿の選択とこの稿の段の一致には
+\cite[命題75.1]{Dual} の方向の同定を使う．
+具体的には正の測度の内点部分で同稿の中心の選択に
+補題\ref{lem:critical-local-trace}での有限個の長さでの
+局所二乗近似を加える．前者で必要な調和三形式の質量比は
+極大不等式により一定以上の割合の点で抑えられ，
+後者は確率一に近づく．各長さでのトーラスの方向は
+同補題の方向微分の一致で決まる．
+体積比を用いて選び直す尺度についても，前後の隙間では
+極限が Euclid 空間となるので，固定した組の長さの正の有限倍で
+あり，方向を変えない．
+これで $j=1$ または $j=2$ とそのときの形が分かる．
+
+両射影が格子を保てば，$P_eP_f$ が格子
+$\Lambda_j\cap\R Je$ を保つ．これは階数一であり，
+その作用は $0<\langle e,f\rangle^2<1$ 倍なので不可能である．
+交わりの階数と指数については
+\[
+         2P_e\Lambda_j\subset\Lambda_j\cap\R Je\subset P_e\Lambda_j
+\]
+および $\Lambda_j$ が $E_j$ を張ることによる．
+\end{proof}
+
+三角形では二本の接線をそのままとれる．内点の錐角が $2\pi/3$
+の場合には，内点の周りを一周して一つの接線を運んでもよい．
+ここでの障害は指数二を除けるかどうかである．
+この問題には射影の実線型な不変性だけでは足りない．
