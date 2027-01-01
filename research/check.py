@@ -3588,4 +3588,26 @@ def check_surface_defect():
     assert simplify(D**2-(D-F)**2/a**2+(1/a**2-1)*D**2-(2*D*F-F**2)/a**2)==0
 check_surface_defect()
 
+# Surface characters §§41–58. In conformal coordinates, the
+# contraction from the two trace-free Hessians and the logarithmic test.
+def check_isothermal_cancellation():
+    from sympy import Matrix, sqrt
+    x,y,u1,u2,h1,h2,w,Q,delta,phi,F1,F2,P,s,t = symbols(
+        "x y u1 u2 h1 h2 w Q delta phi F1 F2 P s t")
+    M=Matrix([[x,y],[y,-x]])
+    assert M*M.T == (x**2+y**2)*Matrix.eye(2)
+    U=Matrix([u1,u2])
+    H=Matrix([h1,h2])
+    Dphi=Matrix([F1,F2])
+    G=Q*w
+    l=G/(G+delta)
+    Deta=(Dphi-phi*l*(U+H))/(G+delta)
+    lhs=-G*Deta.dot(U-H)-l*phi*(U.dot(U)+P/Q)
+    rhs=-l*Dphi.dot(U-H)-l*phi*((1-l)*U.dot(U)+l*H.dot(H)+P/Q)
+    assert simplify(lhs-rhs)==0
+    assert expand(s**2+(t-s)**2+t**2-R(3,2)*s**2-2*(t-s/2)**2)==0
+    assert 1+R(2,3)==R(5,3)
+    assert simplify(2/sqrt(R(2,3))-sqrt(6))==0
+check_isothermal_cancellation()
+
 print("Auxiliary equalities and finite checks passed.")

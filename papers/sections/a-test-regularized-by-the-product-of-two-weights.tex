@@ -1,0 +1,68 @@
+% !TeX root = ../surface-characters.tex
+\section{密度と座標の二乗長の積による正則化}
+\label{sec:a-test-regularized-by-the-product-of-two-weights}
+
+以下，等温座標の内側で平面積分を用いる．
+一次形式 $\xi$ に対し
+\[
+      \widehat\xi_j=Q^{-1}\xi(\nabla z_j),\qquad
+                   |\xi|^2=Q|\widehat\xi|^2
+\]
+とおく．局所的に $u\in\mathcal D$ なら
+$\widehat{du}=D\tilde u$ である．記号を
+\[
+       U=2\widehat{ds}/s,\qquad H_0=\widehat{h^\flat},\qquad
+       G=wQ,\qquad \lambda_\delta=\frac{G}{G+\delta}
+                   \quad(0<\delta\le1)
+\]
+とする．この節以降の $U,G$ は平面で用いるベクトルと正の関数である．
+ここでの $U,H_0$ を，まだ $\log Q,\log w$ の平面での
+分布微分と同一視しない．
+\eqref{eq:the-isothermal-energies}により局所的に
+\begin{equation}\label{eq:initial-weighted-integral-in-the-plane}
+     \int G(|U|^2+|H_0|^2)\,dz
+                  =\int (4|ds|^2+Q|h|^2)\,dm<\infty .
+\end{equation}
+
+\begin{lemma}\label{lem:a-test-regularized-by-the-product-of-two-weights}
+$L_\delta=\log(G+\delta)$ は局所的に $\mathcal D$ に属し，
+\begin{equation}\label{eq:the-derivative-of-the-regularized-logarithm}
+              D L_\delta=\lambda_\delta(U+H_0)
+\end{equation}
+となる．さらに内側の平面円板にコンパクトな台をもつ
+非負 Lipschitz 関数 $\varphi$ に対し
+\[
+                    \eta=\frac{\varphi}{G+\delta}
+\]
+は座標で移すと命題\ref{prop:local-tests-on-the-isothermal-disc}の
+試験に使える．
+\end{lemma}
+\begin{proof}
+$s_N=\min(s,N)$ とする．$s_N^2$ は局所的に有界 Sobolev で，
+$s_N^2 |h|\le N s |h|$ は局所二乗可積分である．
+従って \eqref{eq:weighted-multiplier-for-gradient}を
+内側で使うと，$w s_N^2$ の微分は $w(d(s_N^2)+s_N^2h^\flat)$ となる．
+$G_N=w s_N^2$，$\lambda_{\delta,N}=G_N/(G_N+\delta)$ とすると
+\[
+  \widehat{d\log(G_N+\delta)}
+             =\lambda_{\delta,N}\big(\boldsymbol 1_{\{s<N\}} U+H_0\big).
+\]
+この平面でのベクトルの二乗長は
+$C_\delta G(|U|^2+|H_0|^2)$ に抑えられる．
+これは \eqref{eq:initial-weighted-integral-in-the-plane}によって
+平面で可積分であり，元の一次形式が局所的に $L^2(\nu)$ に属することを示す．
+値についても $\int G^2\,d\nu=\int w Q^2\,dm$ は局所有限である．
+従って局所的な $\mathcal D$ で極限がとれ，
+命題\ref{prop:agreement-of-the-two-dirichlet-integrals}から
+\eqref{eq:the-derivative-of-the-regularized-logarithm}を得る．
+
+$\eta=\varphi\exp(-L_\delta)$ は有界で $\mathcal D$ に属する．
+\[
+         \int s^2|d\eta|^2\,dm
+             =\int G|D\eta|^2\,dz
+             \le C_\delta\int_{\operatorname{supp}\varphi}
+                     (|D\varphi|^2+\varphi^2|D L_\delta|^2)\,dz .
+\]
+これは $G/(G+\delta)^2$ の上界を用いた．
+従って試験の条件を満たす．
+\end{proof}

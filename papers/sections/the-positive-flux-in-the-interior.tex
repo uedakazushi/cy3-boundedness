@@ -1,0 +1,45 @@
+% !TeX root = ../surface-characters.tex
+\section{内部全体での正の発散}
+\label{sec:the-positive-flux-in-the-interior}
+
+\begin{theorem}\label{thm:the-positive-flux-in-the-interior}
+前節の仮定に加え $f\ge0$，$w V\in L^2(\nu)$ とする．
+$Y^\circ$ を位相曲面の内部とする．
+このとき $f\in L^1_{\mathrm{loc}}(Y^\circ,m)$ であり，
+任意の内部にコンパクトな台をもつ Lipschitz 関数 $\varphi$ に対して
+\begin{equation}\label{eq:the-positive-flux-in-the-interior}
+               \int\varphi f\,dm=-\int d\varphi(V)\,dm
+                                      =-\int d\varphi(wV)\,d\nu
+\end{equation}
+である．
+\end{theorem}
+\begin{proof}
+台の有限被覆と Lipschitz 関数の一の分割により，
+一つの等温座標の内側で考えればよい．
+まず $M$ を固定する．
+補題\ref{lem:extending-the-local-trace-to-an-isothermal-frame}に
+$\eta=\varphi\zeta_N$ を用いる．
+\eqref{eq:cutting-off-a-small-chart}と $m\le C\nu$ から
+$\eta\to\varphi$ が $W^{1,2}(m)$ で成り立つ．
+従って
+\begin{equation}\label{eq:removing-the-first-truncation}
+                  \int\varphi f_M\,dm=-\int d\varphi(V_M)\,dm
+\end{equation}
+を得る．
+
+次に $M\to\infty$ とする．$\psi$ は非増加とし，
+$f_M=\psi(S/M)f+M^{-1}\psi'(S/M)dS(V)$ を使う．
+後の項の絶対値の $m$ 積分は，試験の台 $K$ で
+\[
+        C'\int_{K\cap\{S\ge M\}} L\,|wV|\,d\nu\longrightarrow0 .
+\]
+これは \eqref{eq:an-interior-derivative-bound}と
+$wV\in L^2(\nu)$ による．
+\eqref{eq:removing-the-first-truncation}の右辺には優収束を使える．
+非負の試験で単調収束を用い，まず局所可積分性を得てから
+一般の試験で \eqref{eq:the-positive-flux-in-the-interior}を得る．
+\end{proof}
+
+この証明では $\zeta_N$ を外すときと $S$ の切断を外すときとで
+使う上界が異なる．特に $V$ が $m$ で全体で二乗可積分であるとの
+仮定を加えていない．

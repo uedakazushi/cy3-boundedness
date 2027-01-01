@@ -1,0 +1,51 @@
+% !TeX root = ../surface-characters.tex
+\section{等温座標の円環に置く右辺}
+\label{sec:sources-in-an-annulus-of-the-isothermal-chart}
+
+円板 $D$ は平行移動と拡大により単位円板とし，
+$D_r=\{z:|z|<r\}$ と書く．
+面積に対する弱調和関数は前節の対応で平面の弱調和関数となるから，
+滑らかな調和関数で表される．
+以下，$\mathcal D$ を定数で割った空間のノルムには
+$\mathcal A(u,u)^{1/2}$ を使う．
+
+\begin{lemma}\label{lem:sources-in-an-annulus-of-the-isothermal-chart}
+$O=\{z:1/2<|z|<3/4\}$ とし，$\xi$ を $O$ にコンパクトな台をもつ
+滑らかな関数で $\int \xi\,dz=0$ を満たすものとする．
+$\Phi(O)$ にコンパクトな台をもつ Lipschitz 関数 $F_j$ で
+$\int F_j\,d\nu=0$ を満たし，
+\begin{equation}\label{eq:sources-in-an-annulus-of-the-isothermal-chart}
+       \sup_{\mathcal A(v,v)\le1}
+             \left|\int_D \xi\,\tilde v\,dz-\int_Y F_j v\,d\nu\right|
+                                        \longrightarrow0
+\end{equation}
+となるものがある．
+\end{lemma}
+\begin{proof}
+$Q\xi$ は面積に関して可積分だが，その二乗の可積分性を
+仮定できない．まず平面の測度で切断する．
+$O$ のコンパクト部分で，$Q$ が有界で正の Lebesgue 測度をもつ
+可測集合 $B$ を選び，$\eta=\boldsymbol 1_B/|B|$ とする．
+\[
+       \xi_M=\xi\boldsymbol 1_{\{Q\le M\}}
+                   -\eta\int_D \xi\boldsymbol 1_{\{Q\le M\}}\,dz
+\]
+とすれば，$\xi_M\to\xi$ は $L^2(dz)$ で成り立ち，各平均は零である．
+$\tilde v$ から $D_{7/8}$ 上の平均を引いても積分は変わらないので，
+平面での Poincaré 不等式から
+\[
+        \left|\int(\xi-\xi_M)\tilde v\,dz\right|
+             \le C\|\xi-\xi_M\|_{L^2(dz)}\,\mathcal A(v,v)^{1/2}.
+\]
+
+一方，$Q\xi_M$ を $Y$ に移して零延長したものは
+有界で $\nu$ に関する平均が零である．
+これを $\Phi(O)$ にコンパクトな台をもつ Lipschitz 関数で
+$L^2(\nu)$ 近似し，積分一の固定した Lipschitz 関数の倍で
+平均を合わせる．この近似の誤差は
+\eqref{eq:the-area-poincare-inequality}によって
+\eqref{eq:sources-in-an-annulus-of-the-isothermal-chart}の
+上限でも零に近づく．
+$\int_D \xi_M\tilde v\,dz=\int_U (Q\xi_M)\circ\Phi^{-1}\,v\,d\nu$
+なので，対角選択で結論を得る．
+\end{proof}

@@ -1,0 +1,62 @@
+% !TeX root = ../surface-characters.tex
+\section{Laplacian の負の部分を置く集合}
+\label{sec:a-cutoff-with-negative-laplacian-on-a-fixed-set}
+
+\begin{theorem}\label{thm:a-cutoff-with-negative-laplacian-on-a-fixed-set}
+等温座標の内部で $H_0\in L^2_{\mathrm{loc}}(dz)$ である．
+従って $Y$ の位相的な内部で
+\[
+                        |h|\in L^2_{\mathrm{loc}}(\nu)
+\]
+となる．
+\end{theorem}
+\begin{proof}
+\proofstep{切断関数の構成}
+等温座標の内側の平面円板 $B$ をとり，その中にコンパクトに含まれる
+正の平面測度の Borel 集合 $A$ で $G\ge c>0$ のものをとる．
+これは $G>0$ がほとんど至る所成立するため可能である．
+$-\Delta_0 b=\boldsymbol 1_A$ を $B$ 上で零境界値で解く．
+$b$ は閉円板で Lipschitz かつ内部で正である．実際，
+円板の正の Green 関数を $A$ で積分すればよい．対数特異点の
+勾配の上界は距離の逆数の定数倍で，平面で可積分であり，
+$A$ が内側なので反転した極に由来する項の微分は一様有界である．
+
+$b_\tau=(b-\tau)_+$，$\tau>0$ とし，
+$\varphi=b_\tau^2$ とおく．これはコンパクトな台をもち
+\[
+              -\Delta_0\varphi\le 2 b_\tau\boldsymbol 1_A
+\]
+が分布で成り立つ．$2b_\tau$ を掛けた積の微分則による．
+特にこの不等式はコンパクトな台をもつ非負の
+$W^{1,2}(dz)$ 関数でも試験できる．
+
+\proofstep{対数の二つの部分}
+$L_\delta^+=\max(L_\delta,0)$，
+$L_\delta^-=\max(-L_\delta,0)$ とする．
+$\delta\le1/2$ のとき $L_\delta^+>0$ の上では $G\ge1/2$ だから，
+\eqref{eq:initial-weighted-integral-in-the-plane}と
+\eqref{eq:the-derivative-of-the-regularized-logarithm}より
+$\int_B|D L_\delta^+|^2\,dz\le C_B$ である．
+ここで $B$ の閉包も座標の内側とした．
+負の部分には前段の不等式を使う．
+必要なら $L_\delta^-$ に $\varphi$ と $A$ の台の近傍で一の切断を掛ける．
+これにより
+\[
+   -\int D\varphi\cdot D L_\delta\,dz
+      \le \|D\varphi\|_2\|D L_\delta^+\|_2+
+                       2\int_A b_\tau L_\delta^-\,dz\le C_{B,A,\tau}.
+\]
+この式のノルムは平面に関するもので，最後の積分には $G\ge c$ を使った．
+
+\proofstep{密度の勾配}
+\eqref{eq:energy-after-the-logarithm}の最後の項の絶対値は
+\[
+       4\left(\int\varphi\lambda_\delta|H_0|^2\,dz\right)^{1/2}
+                         \left(\int |D b_\tau|^2\,dz\right)^{1/2}
+\]
+以下である．従って $\int\varphi\lambda_\delta|H_0|^2\,dz$ は
+$\delta$ について有界である．$\delta\downarrow0$ で単調収束を用いる．
+任意のコンパクト部分で $\varphi$ に正の下界をもたせるように
+$\tau$ を選べるため $H_0$ は局所二乗可積分である．
+最後に $|h|^2=Q|H_0|^2$，$d\nu=dz/Q$ を用いる．
+\end{proof}

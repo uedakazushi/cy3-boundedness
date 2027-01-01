@@ -1,0 +1,51 @@
+% !TeX root = ../surface-characters.tex
+\section{平面接空間による計量微分の同定}
+\label{sec:the-conformal-factor-and-euclidean-tangents}
+
+\begin{lemma}\label{lem:the-conformal-factor-and-euclidean-tangents}
+前節の表示で，平面のほとんど至る所で
+$0<\lambda(z)<\infty$ なる可測関数 $\lambda$ があり，
+$\Phi$ の近似計量微分と面積は
+\[
+           F_\Phi(z)[a]=\lambda(z)|a|,\qquad
+           \Phi^*\nu=\lambda^2\,dz
+\]
+となる．さらに $\Phi,\Phi^{-1}$ の局所的な二次の弱上勾配には
+それぞれ $\lambda,\,1/(\lambda\circ\Phi^{-1})$ をとれる．
+ここでは両空間で二次元 Hausdorff 測度を用いる．
+\end{lemma}
+\begin{proof}
+\cite[命題3.14，4.8]{Iko} の近似計量微分と面積公式を使う．
+前節の零集合の対応より，零集合の像に残る面積はなく，
+$F_\Phi(z)$ はほとんど至る所ノルムである．
+同氏の (3.16) のコンパクト部分の密度点 $z$ をとり，
+$y=\Phi(z)$ を二次元 Euclid 正則点とする．
+これらの条件は同時にほとんど至る所で満たされる．
+
+任意の有限個の $a_j\in\R^2$ に対し，
+$z+s a_j$ を距離 $o(s)$ だけ動かしてこのコンパクト部分に入れられる．
+実際，ある正の比率の球がこの部分を避けると密度一に反する．
+$s$ で割った像の相互距離は，(3.16) により
+$F_\Phi(z)[a_j-a_k]$ に収束する．
+可算稠密部分で対角選択し，完備化すると，
+ノルム $F_\Phi(z)$ の平面は $y$ での Euclid 接平面に等長に入る．
+Euclid 平面の二点間の中点は一意なので，原点を保つこの等長写像は線型となる．
+従って $F_\Phi(z)$ は内積ノルムである．
+
+\cite[定理4.16(c),(e)]{Iko} を等温表示と恒等な座標変換に使うと，
+このノルムから Euclid ノルムへの恒等写像は
+Banach--Mazur 距離を実現する．二つの内積ノルムの間では
+作用素ノルムと逆のノルムの積の最小値は一なので，
+両者は定数倍となる．その点ごとの係数を $\lambda$ とする．
+面積公式の Jacobian は $\lambda^2$ となり，
+弱上勾配の主張は同氏の命題4.8--4.9から従う．
+\end{proof}
+
+以下，$U$ 上で
+\[
+                   z=(z_1,z_2)=\Phi^{-1},\qquad
+                   Q=(\lambda\circ\Phi^{-1})^{-2}
+\]
+と書く．平面上の積分では $Q,w$ などと $\Phi$ の合成を同じ記号で
+書き，$d\nu=Q^{-1}dz$，$dm=w Q^{-1}dz$ とする．
+平面での通常の微分を $D$，Laplacian を $\Delta_0$ と書く．

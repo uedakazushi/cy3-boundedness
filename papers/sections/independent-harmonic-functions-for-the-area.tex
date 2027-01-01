@@ -1,0 +1,46 @@
+% !TeX root = ../surface-characters.tex
+\section{内側で独立な二つの面積調和関数}
+\label{sec:independent-harmonic-functions-for-the-area}
+
+\begin{proposition}\label{prop:independent-harmonic-functions-for-the-area}
+$U_0=\Phi(D_{2/5})$ とする．
+定理\ref{thm:passage-to-the-area-poisson-equation}の解 $u_1,u_2$ で，
+右辺が $U_0$ の近傍で消え，$U_0$ 上で
+\begin{equation}\label{eq:independent-harmonic-functions-for-the-area}
+          \tfrac14 Q I\ \le\
+              \sum_{j=1}^2\nabla u_j\otimes\nabla u_j
+                                   \ \le\ 4Q I
+\end{equation}
+となるものがある．特に $\sqrt Q\,|h|\in L^2(U_0,m)$ である．
+\end{proposition}
+\begin{proof}
+平面で $\overline D_{1/2}$ の近傍で一，$D_{3/4}$ の外側の近傍で零の
+滑らかな $\chi$ をとる．$b_j(z)=\chi(z)z_j$，$\xi_j=\Delta_0 b_j$
+とし，$b_j\circ\Phi^{-1}$ を零延長した関数を $v_j$ とする．
+$\xi_j$ は前節の補題の仮定を満たす．
+命題\ref{prop:agreement-of-the-two-dirichlet-integrals}によって
+\[
+              \mathcal A(v_j,v)=-\int_D \xi_j\tilde v\,dz
+                         \qquad (v\in\mathcal D)
+\]
+となる．補題\ref{lem:sources-in-an-annulus-of-the-isothermal-chart}で
+右辺を近似した解 $u_{j,k}$ をとる．解の差で試験すれば
+$\mathcal A(u_{j,k}-v_j,u_{j,k}-v_j)\to0$ である．
+
+$D_{1/2}$ で $\tilde u_{j,k}$ は調和であり，
+$D\tilde u_{j,k}\to Dz_j$ が二乗積分の意味で成り立つ．
+勾配の各成分に平均値の定理を使えば
+$\overline D_{2/5}$ で一様収束する．
+従って $k$ を十分大きく固定すると二つの平面での勾配の行列の
+両方の特異値が $[1/2,2]$ に入る．
+\eqref{eq:agreement-of-the-two-dirichlet-integrals}から
+\eqref{eq:independent-harmonic-functions-for-the-area}を得る．
+この両辺を $\mathcal P$ で縮約し，
+定理\ref{thm:an-improved-square-for-the-density-gradient}と
+定理\ref{thm:passage-to-the-area-poisson-equation}を使うと
+$\int_{U_0}Q|h|^2\,dm<\infty$ である．
+\end{proof}
+
+このように，面積に関して調和な任意の関数を
+\eqref{eq:estimates-for-the-area-poisson-equation}の解と
+同一視する必要はない．必要な領域の外に置いた右辺を二つ選んでいる．

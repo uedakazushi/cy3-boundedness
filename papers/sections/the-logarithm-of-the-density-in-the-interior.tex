@@ -1,0 +1,38 @@
+% !TeX root = ../surface-characters.tex
+\section{内部での密度の対数のエネルギー}
+\label{sec:the-logarithm-of-the-density-in-the-interior}
+
+\begin{corollary}\label{cor:the-logarithm-of-the-density-in-the-interior}
+内部で $W=\log w$ は局所的に $\mathcal D$ に属し，
+$dW=h^\flat$ である．従って平面で
+\[
+                         W\in W^{1,2}_{\mathrm{loc}}(dz),
+                              \qquad D W=H_0 .
+\]
+\end{corollary}
+\begin{proof}
+前節から $h$ は内部で $\nu$，従って $m$ に関して局所二乗可積分である．
+\cite[補題11.7直後の乗数の議論]{XLi} に内部にコンパクトな台をもつ
+Lipschitz 乗数をとる．
+$W$ を滑らかに有界に切断したものは，局所的に $W^{1,2}(m)$ に属し，
+その微分は $h^\flat$ による連鎖律に従う．
+$W$ 自身は $L^2(\nu)$ に属する．実際，$w$ の上界と
+$w^{-1}\in L^{3/2}(m)$ から $|W|^2/w$ は $m$ に関して可積分である．
+切断の導関数を一様有界に，固定したどの有界区間上でも
+十分先で恒等写像とすれば，局所的に $\mathcal D$ で極限がとれる．
+命題\ref{prop:agreement-of-the-two-dirichlet-integrals}が
+平面での主張を与える．
+\end{proof}
+
+以下，平面上の関数 $L=\log G$ を用いる．
+これは局所可積分であり，$L_\delta\to L$ が局所 $L^1(dz)$ で成立する．
+正の部分については $L_\delta^+\le\log(1+G)$ で，後者は
+補題\ref{lem:a-test-regularized-by-the-product-of-two-weights}で
+$\delta=1$ としたものである．
+負の部分については
+\[
+            L_\delta^-\le |W|+(\log Q)^-\le |W|+Q^{-1}
+\]
+であり，$Q^{-1}dz$ は面積である．
+このように負の部分の可積分性には，前節で
+切断の Laplacian の負の部分を置く集合を指定したことが効いている．

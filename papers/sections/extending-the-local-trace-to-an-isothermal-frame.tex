@@ -1,0 +1,52 @@
+% !TeX root = ../surface-characters.tex
+\section{枠での発散を等温座標に移す}
+\label{sec:extending-the-local-trace-to-an-isothermal-frame}
+
+ここで第\ref{sec:transferring-flux-to-the-area-measure}節の
+$V,S$ に戻る．同節の仮定に加えて，
+\begin{equation}\label{eq:an-interior-derivative-bound}
+          L=C\big(1+|H|+|B|+|h|\big)
+\end{equation}
+を用いることができ，$S\le M$ での定数 $C_M$ は枠によらないとする．
+$|H|^2=\sum_i|H(e_i)|^2$，$|B|^2=\sum_v|B_v|^2$ である．
+すると $L\in L^2_{\mathrm{loc}}(\nu)$ が
+\eqref{eq:all-horizontal-connection-coefficients-in-area}により成立する．
+固定した $M$ では $V_M$ は有界で，$f_M$ は内部で局所的に
+$m$ に関して二乗可積分である．
+
+\begin{lemma}\label{lem:extending-the-local-trace-to-an-isothermal-frame}
+$\eta$ を等温座標の内側にコンパクトな台をもつ有界な
+$W^{1,2}(m)$ 関数とし，ある $\delta>0$ に対し
+$\eta=0$ が $\{Q\le\delta\}$ 上でほとんど至る所成立するとする．
+このとき
+\[
+                       \int\eta f_M\,dm=-\int d\eta(V_M)\,dm
+\]
+である．
+\end{lemma}
+\begin{proof}
+$\eta$ の台の近傍で $z_1,z_2$ に一致する $D(\Delta)$ の
+二つの関数をとり，その熱試験によるグラフノルム近似を $a_k,b_k$ とする．
+$\nabla a_k,\nabla b_k$ は二乗積分で強収束し，
+Hessian も二乗積分で強収束する．
+
+二つの勾配の Gram 行列に，行列式が $\delta^2/4$ 以下で零，
+$\delta^2/2$ 以上で一となる滑らかな切断を施す．
+さらに，跡が十分大きい部分では零にする．具体的には
+前節の内側での $Q$ の上界の二倍より大きい数 $R$ をとり，
+跡が $R$ までは一，$2R$ 以上では零とする切断を掛ける．
+得られた関数を $\theta_k$ とする．
+必要な上界は定理\ref{thm:the-subharmonic-logarithm-in-isothermal-coordinates}
+の直後に得たものである．
+
+これらの関数は $W^{1,2}(m)$ で極限の二勾配に対する関数
+$\theta$ に強収束する．実際，微分には Hessian の成分が線型に現れ，
+係数は勾配の連続な関数で，跡の切断により有界である．
+従って部分列での勾配の点ごとの収束と Hessian の強収束から従う．
+$\eta\theta_k$ は熱試験の一つの枠の正の閾値に局所化されるので
+\eqref{eq:localized-trace-for-area}が使える．
+$\eta\theta_k\to\eta\theta$ も強収束し，
+\eqref{eq:the-conformal-gram}と切断の選び方から
+$\eta\theta=\eta$ である．$f_M$ の局所二乗可積分性と $V_M$ の
+有界性により結論を得る．
+\end{proof}

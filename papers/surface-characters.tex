@@ -36,7 +36,7 @@
 \newcommand{\Div}{\operatorname{div}}
 \title{Calabi--Yau 三次元多様体の二次元への崩壊と\\二つの角座標から得られる水平な微分}
 \author{}
-\date{2027年1月1日\quad v1.3}
+\date{2027年1月1日\quad v1.4}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -61,6 +61,9 @@ Hausdorff 次元は少なくとも $1/2$ となる．
 球全体の面積の上界と尺度変更後の面積の収束を得る．
 面積に関する Poisson 方程式を正則化し，
 勾配の長さの微分と垂直方向の二次形式に対する積分評価も得る．
+等温座標に二つの Bochner 不等式を使い，
+密度の対数のエネルギーを内部で抑える．
+これにより発散の式は内部全体で使え，極限は閉円板と同相になる．
 \end{abstract}
 \input{sections/surface-characters-setting}
 \input{sections/the-first-two-scales-over-a-surface}
@@ -102,7 +105,29 @@ Hausdorff 次元は少なくとも $1/2$ となる．
 \input{sections/control-of-the-intrinsic-hessian}
 \input{sections/passage-to-the-area-poisson-equation}
 \input{sections/a-criterion-for-returning-to-the-measured-laplacian}
+\input{sections/isothermal-discs-in-the-interior-of-the-surface}
+\input{sections/the-conformal-factor-and-euclidean-tangents}
+\input{sections/agreement-of-the-two-dirichlet-integrals}
+\input{sections/sources-in-an-annulus-of-the-isothermal-chart}
+\input{sections/independent-harmonic-functions-for-the-area}
+\input{sections/fourth-powers-of-gradients-in-the-chart}
+\input{sections/the-measured-laplacian-of-isothermal-coordinates}
+\input{sections/local-tests-on-the-isothermal-disc}
+\input{sections/a-test-regularized-by-the-product-of-two-weights}
+\input{sections/the-weighted-energy-in-planar-coordinates}
+\input{sections/a-cutoff-with-negative-laplacian-on-a-fixed-set}
+\input{sections/the-logarithm-of-the-density-in-the-interior}
+\input{sections/the-subharmonic-logarithm-in-isothermal-coordinates}
+\input{sections/logarithmic-truncations-near-a-zero-of-the-chart}
+\input{sections/extending-the-local-trace-to-an-isothermal-frame}
+\input{sections/the-positive-flux-in-the-interior}
+\input{sections/excluding-closed-surfaces-as-collapsed-limits}
+\input{sections/a-boundary-distribution-for-the-four-fields}
 \begin{thebibliography}{99}
+\bibitem{BD}
+E. Bruè and Q. Deng,
+\emph{Topology of two-dimensional collapsed spaces with lower Ricci bounds},
+\arx{2606.19189v1}.
 \bibitem{BPS}
 E. Bruè, E. Pasqualetto and D. Semola,
 \emph{Rectifiability of RCD$(K,N)$ spaces via $\delta$-splitting maps},
@@ -114,9 +139,14 @@ E. Bruè, E. Pasqualetto and D. Semola,
 \bibitem{Han}
 B.-X. Han, \emph{Ricci tensor on $\mathrm{RCD}^*(K,N)$ spaces},
 \arx{1412.0441v4}.
+\bibitem{Iko} T. Ikonen,
+\emph{Uniformization of metric surfaces using isothermal coordinates},
+\arx{1909.09113v1}.
 \bibitem{KL} Y. Kitabeppu and S. Lakzian,
 \emph{Characterization of low dimensional $\mathrm{RCD}^*(K,N)$ spaces},
 \arx{1505.00420v3}.
+\bibitem{Raj} K. Rajala,
+\emph{Uniformization of two-dimensional metric surfaces}, \arx{1412.3348v2}.
 \bibitem{Short} \emph{Calabi--Yau 三次元多様体の変形と短い整三次類をもつ部分の体積}，
 \href{https://github.com/uedakazushi/cy3-boundedness/blob/main/papers/short-classes.tex}
 {\texttt{short-classes.tex}}，v4.0．

@@ -1,0 +1,86 @@
+% !TeX root = ../surface-characters.tex
+\section{二つの Dirichlet 積分の一致}
+\label{sec:agreement-of-the-two-dirichlet-integrals}
+
+\begin{proposition}\label{prop:agreement-of-the-two-dirichlet-integrals}
+局所的に $\mathcal D$ に属する $u,v$ について，
+$\tilde u=u\circ\Phi$，$\tilde v=v\circ\Phi$ は
+$W^{1,2}_{\mathrm{loc}}(D,dz)$ に属し，
+\begin{equation}\label{eq:agreement-of-the-two-dirichlet-integrals}
+          \langle du,dv\rangle\circ\Phi
+                   = Q\, D\tilde u\cdot D\tilde v
+\end{equation}
+である．逆に，平面で連続かつ局所的に $W^{1,2}$ に属する関数は
+$\Phi^{-1}$ で移すと局所的に $\mathcal D$ に属する．
+特に $z_1,z_2$ は面積に関して弱調和であり
+\begin{equation}\label{eq:the-conformal-gram}
+                 \langle dz_j,dz_k\rangle=Q\delta_{jk}
+\end{equation}
+となる．
+\end{proposition}
+\begin{proof}
+\proofstep{Lipschitz 関数の微分}
+まず $u$ を $Y$ 上の Lipschitz 関数とする．
+$\tilde u$ は前節の上勾配により平面で局所的に $W^{1,2}$ に属する．
+ほとんど全ての点で
+\begin{equation}\label{eq:the-pointwise-slope}
+      \operatorname{lip}u(\Phi(z))=\lambda(z)^{-1}|D\tilde u(z)|
+\end{equation}
+である．左辺はその点と近づく点との間の差商の絶対値の上極限である．
+実際，前節のコンパクト部分に制限した $\tilde u$ を
+Lipschitz 延長し，その可微分点かつコンパクト部分の密度点を用いる．
+そこでの微分は局所性により $D\tilde u$ である．
+コンパクト部分の像の中でとる差商には
+\cite[(3.16)]{Iko} の計量微分が使え，
+どの方向も近似できるので \eqref{eq:the-pointwise-slope}の右辺を得る．
+像の $m$ に関する密度点では，距離 $r$ の点を距離 $o(r)$ だけ動かして
+像に入れられる．これは倍加性による．
+従って差商を像の外にも許して同じ上極限を得る．
+
+ここで $\operatorname{lip}u=|du|$ が $m$ に関して成立することを
+本稿の最短線を用いて記す．$|du|\le\operatorname{lip}u$ であり，
+逆向きにはほとんど全ての $x$ に対し，ほとんど全ての $y$ で
+\[
+       |u(y)-u(x)|\le d(x,y)\int_0^1 |du|(\gamma_{xy}(s))\,ds
+\]
+を用いる．これは独立な二端点からの曲線の有界圧縮による．
+$x$ をさらに $|du|$ の Lebesgue 点とする．
+$y$ を $B_r(x)$ で平均し，右辺の積分内の $|du|$ と
+$|du|(x)$ との差の絶対値の平均を考える．
+$s\ge\delta$ の部分は測度収縮から
+$\delta^{-6}$ と $B_r(x)$ での平均振動の積以下であり，
+残りは $2\delta\operatorname{Lip}(u)$ 以下である．
+よって平均は $r\downarrow0$ で零に近づく．
+差商が $|du|(x)$ を一定量超える点列があると，
+その点を中心に，$x$ からの距離の一定割合の半径の球でも
+小さい一定量だけ超える．倍加性により，半径をその距離の二倍とした
+上記の平均に反する．従って逆向きも成立する．
+これで Lipschitz 関数について
+\eqref{eq:agreement-of-the-two-dirichlet-integrals}を偏極により得る．
+
+\proofstep{エネルギーによる延長}
+面積と \eqref{eq:the-pointwise-slope} から
+\[
+             \int_U |du|^2\,d\nu=\int_D |D\tilde u|^2\,dz
+\]
+である．命題\ref{prop:the-dirichlet-space-for-area}の近似をとると，
+平面で微分は $L^2$ で Cauchy となり，値は部分列で
+ほとんど至る所収束する．各内側の円板で平均を引いた列は
+Poincaré 不等式で $L^2$ に収束するから，定数も収束して
+$\tilde u$ の局所 Sobolev 性を得る．微分の一致は二乗積分の
+収束からほとんど至る所の部分列を使う．
+
+逆向きは，まず平面でコンパクトな台をもつ滑らかな関数 $b$ を
+$b\circ\Phi^{-1}$ に移す．前節の $\Phi^{-1}$ の弱上勾配を
+$\|Db\|_\infty$ 倍したものは，台の近傍で $\nu$ に関して二乗可積分で，
+$m\le C\nu$ により $m$ に関しても弱上勾配に使える．
+実際，$\nu$ のモジュラス零の曲線族は $m$ でもモジュラス零である．
+零延長は従って $\mathcal D$ に属する．
+次に連続でコンパクトな台をもつ Sobolev 関数は，平面での平滑化により
+一様かつ Dirichlet 積分で近似できる．一様収束は $Y$ 上でも使え，
+微分の収束には既に得た積分の一致を用いる．
+切断により局所的な主張も従う．
+
+最後に座標については，平面上の微分が定ベクトルであり，
+コンパクトな台をもつ Sobolev 関数との Dirichlet 積分は零である．
+\end{proof}

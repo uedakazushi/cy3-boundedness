@@ -1,0 +1,47 @@
+% !TeX root = ../surface-characters.tex
+\section{密度を除いた座標の二乗長の対数}
+\label{sec:the-subharmonic-logarithm-in-isothermal-coordinates}
+
+\begin{theorem}\label{thm:the-subharmonic-logarithm-in-isothermal-coordinates}
+平面の等温座標の内部で
+\begin{equation}\label{eq:the-subharmonic-logarithm-in-isothermal-coordinates}
+              \Delta_0\log(Q/w)\ \ge\
+                       |D W|^2+\mathcal P_0/Q
+                       \ \ge\ (1+c_0)|D W|^2
+\end{equation}
+が分布の意味で成立する．特に $\mathcal P_0/Q$ は局所可積分で，
+$\log(Q/w)$ は劣調和な代表をもつ．
+元の曲面の内部で
+\begin{equation}\label{eq:all-horizontal-connection-coefficients-in-area}
+             \sum_{i=1}^2 |H(e_i)|^2+2\sum_v |B_v|^2
+                                      \ \in L^1_{\mathrm{loc}}(\nu)
+\end{equation}
+である．
+\end{theorem}
+\begin{proof}
+\eqref{eq:the-weighted-energy-in-planar-coordinates}の左辺で
+$\varphi$ を非負の滑らかなコンパクトな台の関数とする．
+\[
+      \lambda_\delta(U-H_0)
+                  =D L_\delta-2\lambda_\delta DW
+\]
+である．従って部分積分と前節での局所 $L^1$ 収束により，
+左辺は
+\[
+          \int L\Delta_0\varphi\,dz+2\int D\varphi\cdot DW\,dz
+                   =\int \log(Q/w)\Delta_0\varphi\,dz
+\]
+に収束する．右辺で $(1-\lambda_\delta)|U|^2$ の項を落とし，
+他の項に単調収束を用いる．これで第一の不等式と局所可積分性を得る．
+正の分布が局所有限な測度であることと，
+平面上の分布的な劣調和関数の代表を用いればよい．
+最後に $\mathcal P_0/Q$ の平面積分は
+$\mathcal P_0$ の $\nu$ 積分であり，
+\eqref{eq:the-defect-of-the-vertical-trace}と
+定理\ref{thm:a-cutoff-with-negative-laplacian-on-a-fixed-set}から
+\eqref{eq:all-horizontal-connection-coefficients-in-area}が従う．
+\end{proof}
+
+とくに $\log(Q/w)$ は内側の各コンパクト部分で上に有界だから，
+そこで $Q\le Cw\le C'$ がほとんど至る所で成立する．
+座標の勾配が局所有界となるのはこの段階である．

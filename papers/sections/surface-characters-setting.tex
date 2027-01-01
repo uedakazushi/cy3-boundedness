@@ -196,3 +196,42 @@ $\HH^2(Y\setminus\mathcal R_2)=0$ である．
 面積に関する Poisson 方程式の解に対してこの二次形式の積分を抑える．
 元の測度に関する Laplacian の二乗積分が正則化の段階で
 一様に抑えられることは要しない．
+
+\subsection{閉円板への帰着}
+
+\begin{theorem}\label{thm:surface-limit-must-be-a-disc}
+定理\ref{thm:surface-characters}の設定で，極限 $Y$ は
+閉円板と同相である．さらに，$Y^\circ$ の各点の等温座標において，
+$Q$ を二つの座標の勾配の共通の二乗長，$\Delta_0$ を平面上の
+Laplacian とすれば，$\log w$ は平面で局所的に二乗可積分の微分をもち，
+\[
+                   \Delta_0\log(Q/w)\ge \tfrac53|D\log w|^2
+\]
+が分布で成立する．
+\end{theorem}
+
+位相曲面であることに Bruè--Deng \cite[定理1.3]{BD} を用いる．
+球の面積の上界から Rajala \cite[定理1.4，1.6]{Raj} と
+Ikonen \cite[命題4.2，定理4.16]{Iko} の等温表示を内部でとれる．
+第\ref{sec:agreement-of-the-two-dirichlet-integrals}--\ref{sec:the-measured-laplacian-of-isothermal-coordinates}節では，
+この座標と面積に関する方程式を対応させ，
+元の測度に関する Laplacian の定義域に座標が局所的に入ることを示す．
+第\ref{sec:local-tests-on-the-isothermal-disc}--\ref{sec:the-subharmonic-logarithm-in-isothermal-coordinates}節では，
+座標の二乗長と密度の積を用いて Bochner 不等式を正則化し，
+上の分布不等式を得る．
+第\ref{sec:logarithmic-truncations-near-a-zero-of-the-chart}--\ref{sec:excluding-closed-surfaces-as-collapsed-limits}節で
+この不等式から枠での発散を内部全体に延ばし，閉曲面を除く．
+境界はこの議論の対象に入っていない．
+第\ref{sec:a-boundary-distribution-for-the-four-fields}節で，
+境界の近くで非零となる流束を記述する．
+
+\begin{corollary}\label{cor:the-two-topological-possibilities}
+第\ref{sec:surface-characters-setting}節の変形点の選択と
+\cite[定理91.1]{Variation}を含む外部入力の下で，
+原始偏極の次数が発散するとき，直径一での極限の可能性は
+閉区間，または閉円板と同相な本質次元二の空間である．
+\end{corollary}
+\begin{proof}
+\cite[定理91.1]{Variation} の二つの場合のうち後者に
+定理\ref{thm:surface-limit-must-be-a-disc}を適用する．
+\end{proof}

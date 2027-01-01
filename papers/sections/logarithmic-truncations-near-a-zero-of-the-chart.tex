@@ -1,0 +1,55 @@
+% !TeX root = ../surface-characters.tex
+\section{等温座標の長さが小さい場所を除く切断}
+\label{sec:logarithmic-truncations-near-a-zero-of-the-chart}
+
+\begin{lemma}\label{lem:logarithmic-truncations-near-a-zero-of-the-chart}
+座標の内部のコンパクト部分の近傍で，
+局所的に $\mathcal D$ に属する $0\le\zeta_N\le1$ で，
+\begin{align}
+     &\zeta_N=0\ \text{ほとんど至る所で } \{Q\le e^{-4N}\}\text{ 上},
+           \qquad \zeta_N\longrightarrow1\quad\text{ほとんど至る所},\notag\\
+     &\hspace{30mm}\int |d\zeta_N|^2\,d\nu\longrightarrow0
+                                               \label{eq:cutting-off-a-small-chart}
+\end{align}
+を満たすものが存在する．積分はそのコンパクト部分でのものである．
+\end{lemma}
+\begin{proof}
+$P=\log(Q/w)$ の劣調和な代表をとり，平面でのやや大きい
+領域で $P\le C$ とする．
+$P_N=\max(P,-2N)$ について，内側で
+\begin{equation}\label{eq:the-energy-of-a-truncated-subharmonic-function}
+                   \int |D P_N|^2\,dz\le C'(1+N)
+\end{equation}
+となる．詳しくは $P_N$ を非負の核で内側で平滑化したものを $b$ とし，
+目的の部分で一，少し大きい領域でコンパクトな台をもつ非負の
+滑らかな $\eta$ をとる．$0\le C-b\le C+2N$ である．
+$\Delta_0 (C-b)^2=2|Db|^2-2(C-b)\Delta_0 b$ を用いれば
+\[
+      \int\eta |Db|^2\,dz
+        =\int\eta(C-b)\Delta_0 b\,dz
+              +\tfrac12\int(C-b)^2\Delta_0\eta\,dz .
+\]
+第一項では $\Delta_0 b\ge0$，
+$\int\eta\Delta_0 b\,dz=\int b\Delta_0\eta\,dz$ が一様有界である．
+第二項では $(C-b)^2\le(C+2N)(C-b)$ を使う．
+$P$ の局所可積分性と平滑化の極限で
+\eqref{eq:the-energy-of-a-truncated-subharmonic-function}を得る．
+
+$-2$ 以下で零，$-1$ 以上で一の $[0,1]$ 値の滑らかな関数を
+$\rho$ とし，
+\[
+                          \zeta_N=\rho(P_N/N)\rho(W/N)
+\]
+とおく．$\rho(P_N/N)$ は平面で Sobolev だが，
+連続性を仮定していない．そこで $b$ から作った
+$\rho(b/N)$ で近似する．これらは内側で一様有界で，
+面積による Dirichlet 積分も有界である．平面でのほとんど至る所の
+収束は $\nu$ に関しても使えるから，
+内側で切断し $\mathcal D$ の弱極限をとると
+$\rho(P_N/N)$ も局所的に $\mathcal D$ に属する．
+平面でのエネルギーは $C'(1+N)/N^2$ 以下である．
+$W$ の側には系\ref{cor:the-logarithm-of-the-density-in-the-interior}が使える．
+積は $\log Q=P+W\le-4N$ で零であり，
+\eqref{eq:agreement-of-the-two-dirichlet-integrals}から
+\eqref{eq:cutting-off-a-small-chart}が従う．
+\end{proof}

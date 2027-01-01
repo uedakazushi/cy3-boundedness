@@ -1,0 +1,97 @@
+% !TeX root = ../surface-characters.tex
+\section{近似列から得る局所 Bochner 不等式}
+\label{sec:local-tests-on-the-isothermal-disc}
+
+前節の座標円板の内側で考える．
+$Y$ 上の内積と微分を用いる．
+\[
+                    s=\sqrt Q,\qquad
+              \mathcal P_0=\sum_{j=1}^2\mathcal P(e_j)
+\]
+とする．$\mathcal P_0$ は正規直交基底によらない．
+
+\begin{proposition}\label{prop:local-tests-on-the-isothermal-disc}
+$\eta$ は円板の内側にコンパクトな台をもつ非負有界な
+$W^{1,2}(m)$ 関数で $s|d\eta|\in L^2(m)$ とする．このとき
+\begin{equation}\label{eq:local-tests-on-the-isothermal-disc}
+   -\int \langle d\eta,dQ-Qh^\flat\rangle\,dm
+          \ \ge\ \int\eta\left(4|ds|^2+Q\mathcal P_0\right)dm .
+\end{equation}
+$dQ=2s\,ds$ とする．
+\end{proposition}
+\begin{proof}
+\proofstep{熱試験}
+熱試験 $u$ に対し
+\begin{equation}\label{eq:weighted-ambient-bochner-inequality}
+   -\frac12\int\langle d\eta,d|du|^2\rangle\,dm
+        +\int\Delta u\langle d\eta,du\rangle\,dm
+     \ \ge\ \int\eta\left(|\mathcal S(u)|^2-(\Delta u)^2\right)dm
+\end{equation}
+である．実際，まず $\eta$ を共通のコンパクト空間上の
+非負連続関数の制限として，近似列上で
+$\tfrac12\Delta |du_i|^2-\langle du_i,d\Delta u_i\rangle=|\nabla^2u_i|^2$
+を使う．分布の極限をとるには，$\eta$ 自身が熱流の試験のときに
+最初の項を $\tfrac12\int |du_i|^2\Delta\eta_i\,dm_i$
+として扱う．具体的には非負連続関数を近似列で同じ正時刻の熱流にかけて
+$\eta_i$ とし，その極限をまず $\eta$ に使う．
+$u_i$ の勾配と Laplacian の強収束，
+$d\Delta u_i$ の弱収束，枠での Hessian の弱下半連続性から
+\eqref{eq:weighted-ambient-bochner-inequality}を得る．
+正時刻での収束は \cite[第14.2，18.1，23.3節]{XLi}で用いる熱試験の
+収束である．次に有界な非負の Sobolev 関数をこの形の関数で
+一様有界かつ $W^{1,2}$ の意味で近似する．
+正時刻での $L^2$ から $W^{1,2}$ への有界性を使って，
+熱流の初期値を非負連続関数で近似してから時刻を零に近づければよい．
+右辺は $L^1$ 関数との積なので，ほとんど至る所の収束を併用する．
+
+\proofstep{グラフノルムによる延長}
+次に $u\in D(\Delta)$，$|du|\,|d\eta|\in L^2$ とする．
+熱試験によるグラフノルム近似 $u_k$ をとる．
+$r_k=|du_k|$，$r=|du|$ とし，長さが点ごとに収束する部分列をとる．
+$\mathcal S(u_k)\to\mathcal S(u)$ は $L^2$ 強収束する．
+$d r_k$ は $\nabla^2u_k$ の第一引数に単位勾配を入れたものであり，
+勾配が零のところでは零とする．従って $d r_k\to d r$ も
+$L^2$ 強収束する．この最後の点を詳しく記す．
+$r>0$ の部分では Hessian の強収束と単位勾配の点ごとの収束を使う．
+$r=0$ の部分では $\nabla^2u=0$ がほとんど至る所で成立する．
+実際，各熱試験 $a$ との内積 $\langle du,da\rangle$ の
+微分は積分可能で，計量則により
+$\nabla^2u(\nabla a,\cdot)+\nabla^2a(\nabla u,\cdot)$ である．
+この局所性は $r$ が有界な範囲で切って
+$W^{1,2}$ の局所性に帰着できる．すなわち
+$\psi(r/M)\langle du,da\rangle$ の微分を近似列で計算すると，
+内積の微分に切断を掛けた項と，
+$\psi'(r/M)\langle du,da\rangle\,dr/M$ の和になる．
+後者は $dr_k$ の弱収束だけで極限がとれる．
+$r=0$ でこの微分が零であり，熱試験の勾配はほとんど至る所で張る．
+これで Hessian の消滅と $dr_k$ の強収束が従う．
+
+$\psi$ は一まで一，二以上で零の非負の滑らかな切断とし，
+\eqref{eq:weighted-ambient-bochner-inequality}を $u_k$ と
+$\eta\psi(r_k/M)$ で使う．
+固定した $M$ では $d\eta$ と掛かる勾配は有界に切られており，
+他の項は $dr_k,\Delta u_k,\mathcal S(u_k)$ の強収束で極限がとれる．
+切断を微分した項にも $r_k/M\le2$ が使える．
+次に $M\to\infty$ とする．切断の微分を含む項は
+$\{r\ge M\}$ 上で
+$C\|\eta\|_\infty (|dr|^2+|\Delta u|^2)$ に抑えられる．
+残りは $r|d\eta|\in L^2$ を使える．従って
+\eqref{eq:weighted-ambient-bochner-inequality}が成立する．
+
+\proofstep{二つの座標}
+$u=z_j$ を台の近傍で保つように切断して用いる．
+$\tr\nabla^2z_j=0$ なので，実二次の対称行列の跡が零なら
+任意の単位ベクトルでの像の二乗長が二乗ノルムの半分であることから
+\[
+                       |\nabla^2 z_j|^2=2|ds|^2 .
+\]
+ここで $s>0$ がほとんど至る所で成立する．また
+\[
+       \sum_j \Delta z_j\,dz_j=Q h^\flat,\qquad
+       |\mathcal S(z_j)|^2-(\Delta z_j)^2
+                  =|\nabla^2 z_j|^2+\mathcal P(\nabla z_j) .
+\]
+右辺の $\mathcal P$ の和は $Q\mathcal P_0$ である．
+よって二つの不等式を足すと \eqref{eq:local-tests-on-the-isothermal-disc}
+になる．
+\end{proof}

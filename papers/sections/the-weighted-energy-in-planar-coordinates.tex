@@ -1,0 +1,42 @@
+% !TeX root = ../surface-characters.tex
+\section{平面での重みつきのエネルギー不等式}
+\label{sec:the-weighted-energy-in-planar-coordinates}
+
+\begin{proposition}\label{prop:the-weighted-energy-in-planar-coordinates}
+前節の $\varphi$ に対し
+\begin{align}
+ -\int\lambda_\delta D\varphi\cdot(U-H_0)\,dz
+    \ \ge\ \int\varphi\lambda_\delta
+          \big((1-\lambda_\delta)|U|^2+\lambda_\delta|H_0|^2+
+                                       \mathcal P_0/Q\big)\,dz ,
+                                  \label{eq:the-weighted-energy-in-planar-coordinates}\\
+                    \mathcal P_0/Q\ \ge\ c_0 |H_0|^2 . \notag
+\end{align}
+\end{proposition}
+\begin{proof}
+\eqref{eq:local-tests-on-the-isothermal-disc}を平面で書くと
+\[
+               -\int G D\eta\cdot(U-H_0)\,dz
+                      \ge\int \eta G\big(|U|^2+\mathcal P_0/Q\big)\,dz .
+\]
+実際，$dQ-Qh^\flat$ の成分は $Q(U-H_0)$ であり，
+$4|ds|^2=Q^2|U|^2$ である．
+補題\ref{lem:a-test-regularized-by-the-product-of-two-weights}の
+$\eta$ を代入すれば，
+\[
+             G D\eta=\lambda_\delta D\varphi
+                           -\varphi\lambda_\delta^2(U+H_0) .
+\]
+従って交差項が打ち消し合い，
+$(U+H_0)\cdot(U-H_0)=|U|^2-|H_0|^2$ から主張を得る．
+最後の下界は \eqref{eq:lower-bound-for-the-vertical-defect}である．
+\end{proof}
+
+特に \eqref{eq:the-derivative-of-the-regularized-logarithm}を使うと
+\begin{equation}\label{eq:energy-after-the-logarithm}
+     c_0\int\varphi\lambda_\delta |H_0|^2\,dz
+           \le -\int D\varphi\cdot D L_\delta\,dz
+                     +2\int\lambda_\delta D\varphi\cdot H_0\,dz .
+\end{equation}
+ここでは $L_\delta$ の負の部分に一様な積分上界はまだない．
+右辺の第一項で $\varphi$ の Laplacian が負になる集合を選ぶ．

@@ -1,0 +1,43 @@
+% !TeX root = ../surface-characters.tex
+\section{等温座標の元の測度での Laplacian}
+\label{sec:the-measured-laplacian-of-isothermal-coordinates}
+
+\begin{theorem}\label{thm:the-measured-laplacian-of-isothermal-coordinates}
+本稿の二次元の崩壊に対し，内部の各点の近傍に
+第\ref{sec:isothermal-discs-in-the-interior-of-the-surface}節の等温座標
+$z_1,z_2$ があり，その上で
+\begin{align}
+ \langle dz_j,dz_k\rangle&=Q\delta_{jk},\qquad Q>0\quad\text{ほとんど至る所},
+                                                 \label{eq:isothermal-equality-of-lengths}\\
+ \Delta z_j&=\langle h,\nabla z_j\rangle,\qquad
+                               \tr\nabla^2 z_j=0 , \label{eq:local-laplacian-of-the-charts}\\
+ Q&\in L^2_{\mathrm{loc}}(m),\quad
+ \sqrt Q\in W^{1,2}_{\mathrm{loc}}(m),\quad
+                  \sqrt Q\,|h|\in L^2_{\mathrm{loc}}(m)
+                                                  \label{eq:the-isothermal-energies}
+\end{align}
+となる．各 $z_j$ は局所的に $D(\Delta)$ に属する．
+\end{theorem}
+\begin{proof}
+命題\ref{prop:agreement-of-the-two-dirichlet-integrals}，
+命題\ref{prop:independent-harmonic-functions-for-the-area}と
+補題\ref{lem:fourth-powers-of-gradients-in-the-chart}により
+\eqref{eq:isothermal-equality-of-lengths}と
+\eqref{eq:the-isothermal-energies}を得た．面積に関する弱調和性から，
+命題\ref{prop:a-criterion-for-returning-to-the-measured-laplacian}を
+$z_j$ 自身に使える．従って \eqref{eq:local-laplacian-of-the-charts}の
+第一式が弱い意味で成り立つ．
+
+内側のコンパクト部分に対して，近傍で一となり
+開集合にコンパクトな台をもつ Lipschitz 関数 $\eta$ で
+$\Delta\eta$ が有界なものをとる．例えば，二つの領域の間で
+一から零になる Lipschitz 関数を微小な正時刻の熱流で一様近似し，
+一と零の近くで一定な滑らかな関数を合成すればよい．
+積 $\eta z_j$ には弱い Laplacian の積の微分則を使える．
+各項が二乗可積分だから $\eta z_j\in D(\Delta)$ である．
+従って \eqref{eq:surface-test-hessian}の跡の式を近傍で適用でき，
+\eqref{eq:local-laplacian-of-the-charts}の第二式を得る．
+\end{proof}
+
+ここでの $Q$ の下界は各点での正値性を全測度集合で述べたもので，
+開集合上の正の一様下界を含まない．

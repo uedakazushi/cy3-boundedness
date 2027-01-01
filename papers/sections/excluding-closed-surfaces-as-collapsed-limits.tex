@@ -1,0 +1,53 @@
+% !TeX root = ../surface-characters.tex
+\section{境界のない曲面の除外}
+\label{sec:excluding-closed-surfaces-as-collapsed-limits}
+
+\begin{theorem}\label{thm:excluding-closed-surfaces-as-collapsed-limits}
+定理\ref{thm:surface-characters}の設定で，
+$Y$ は閉円板と同相である．
+\end{theorem}
+\begin{proof}
+\proofstep{正の発散を与える場}
+場合ごとの $V$ と $f$ を次の表にまとめる．
+記号は各行の参照先に従う．
+\[
+\begin{array}{c|c|c|c}
+      \text{条件}& V & f & \text{参照節}\\ \hline
+      \cN\subset A & Z & 2 & \ref{sec:shifting-the-weight-of-a-normal-direction}\\
+      \cN\subset E,\ \dim A=1,\ A\subset\cN &
+            (\arctan g)Ra/w & |a|^2/(1+g^2)
+              &\ref{sec:the-longest-circle-and-a-signed-potential}\\
+      \cN\subset E,\ \dim A=1,\ A\not\subset\cN &
+                     U/w^2 & 2/w^2
+               &\ref{sec:two-components-on-the-second-torus}\\
+      \cN\not\subset E &(\arctan g)K& |K|^2/(1+g^2)
+               &\ref{sec:lower-bounds-for-every-surface-limit}
+\end{array}
+\]
+全て $f>0$ がほとんど至る所で成り立つ．
+各節で用いた $S$ は順に
+\[
+           1+|Z|,\quad 1+|a|+w^{-1},\quad
+                     1+|U|+w^{-1},\quad 1+|K|
+\]
+である．$|C|\le |H|$ と各節での微分の計算から
+\eqref{eq:an-interior-derivative-bound}が使え，
+$S\le M$ での $V$ の上界と微分の係数は枠によらない．
+また，各節である $p_0>2$ に対する
+\eqref{eq:moment-for-the-area}を得ている．
+$\nu$ は有限なので $wV\in L^2(\nu)$ である．
+従って定理\ref{thm:the-positive-flux-in-the-interior}を適用できる．
+
+\proofstep{内部と境界}
+$Y$ に境界がなければ，コンパクト性により
+$\varphi=1$ を \eqref{eq:the-positive-flux-in-the-interior}で使える．
+これは $\int f\,dm>0$ に反する．
+\cite[定理93.1の位相の部分]{Short} により，
+$Y$ は球面，実射影平面，閉円板のいずれかと同相である．
+ここでは \cite[定理1.3，1.5(ii)]{BD} の位相の記述と
+近似列の基本群の有限性が使われている．
+従って閉円板だけが残る．
+\end{proof}
+
+この位相の結論は平坦性や境界での滑らかな反射を含まない．
+また，閉円板への崩壊の存在を主張するものでもない．

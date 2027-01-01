@@ -1,0 +1,38 @@
+% !TeX root = ../surface-characters.tex
+\section{勾配の四乗と等温座標の長さの微分}
+\label{sec:fourth-powers-of-gradients-in-the-chart}
+
+\begin{lemma}\label{lem:fourth-powers-of-gradients-in-the-chart}
+$U_0$ 上で $Q\in L^2_{\mathrm{loc}}(m)$，
+$\sqrt Q\in W^{1,2}_{\mathrm{loc}}(m)$ である．
+\end{lemma}
+\begin{proof}
+前節の $u=u_1$ を用いる．$\tilde u$ は平面で滑らかであるから，
+$u$ は $U_0$ で局所有界である．
+$s=|du|$ とすると $s\in W^{1,2}(m)$ であり，
+系\ref{cor:two-independent-solutions-for-the-measure}から
+$\Delta u\in L^2_{\mathrm{loc}}(U_0,m)$ を得る．
+ここでは $Q/4\le s^2\le 4Q$ も得ている．
+
+$\eta$ を $U_0$ にコンパクトな台をもつ Lipschitz 関数，
+$b=\min(s,M)$ とする．$u$ の弱い Laplacian を
+$\eta^2u b^2$ で試験する．局所有界性からこれは
+$W^{1,2}(m)$ の試験として使える．
+$A_M^2=\int\eta^2 s^2 b^2\,dm$ とすると
+\[
+         A_M^2\le A_M\left(\|\eta u\Delta u\|_2+
+                2\|ub |d\eta|\|_2+2\|\eta u |ds|\|_2\right).
+\]
+第一項には $b^2\le sb$，最後には $|db|\le|ds|$ を用いた．
+従って $M\to\infty$ により $s\in L^4_{\mathrm{loc}}(U_0,m)$，
+$Q\in L^2_{\mathrm{loc}}(U_0,m)$ である．
+
+次に $a=1/|D\tilde u|$ は $D_{2/5}$ で滑らかで有界である．
+\[
+                 \sqrt Q=(a\circ\Phi^{-1})s
+\]
+であり，内側では
+$|d(a\circ\Phi^{-1})|\le C\sqrt Q$ である．
+よって右辺の積の微分のうち $s\,d(a\circ\Phi^{-1})$ は
+二乗可積分である．$s$ を切断してから極限をとれば残る結論が従う．
+\end{proof}

@@ -32,6 +32,10 @@ $d=H^3$、$c=Hc_2(X)$、$D$ は $H/d^{1/3}$ の Ricci 平坦計量の直径と�
 
 ## 曲率の上界を課さない二次元の極限
 
+**閉曲面の除外。** [曲面の指標稿定理1.5、系1.6](../papers/sections/surface-characters-setting.tex) により、選んだ変形点で極限は閉区間または閉円板と同相な本質次元二の空間である。Xingying Li、Bruè–Deng などの引用した結果に依存する。曲率の積分上界を仮定しない。閉円板では平坦性や反射の正則性を結論しない。
+
+[同稿第41節](../papers/sections/isothermal-discs-in-the-interior-of-the-surface.tex) から Rajala、Ikonen の結果を使って等温座標をとり、面積についての Poisson 方程式の二つの解でこれを近似する。[定理53.1](../papers/sections/the-subharmonic-logarithm-in-isothermal-coordinates.tex) で座標の勾配の二乗長を密度で割った商の対数が劣調和となる。[定理56.1](../papers/sections/the-positive-flux-in-the-interior.tex) は、座標の勾配が小さいところも含む内部で発散の式を示す。[定理57.1](../papers/sections/excluding-closed-surfaces-as-collapsed-limits.tex) で格子の位置に応じた四つの正の発散を使い、球面と実射影平面を除く。[命題58.1](../papers/sections/a-boundary-distribution-for-the-four-fields.tex) は、境界の近傍に残る流束の極限を与える。
+
 **二つの測度の Poisson 方程式。** [曲面の指標稿定理34.1](../papers/sections/an-improved-square-for-the-density-gradient.tex) は、最後の複素直線に制限した垂直ブロックの二乗長を密度の対数の方向微分の二乗と対称三次形式の跡の二乗に分ける。四つの長さによる旗と熱核の変分を使い、格子の向きと曲率の積分に仮定を置かない。[命題35.1](../papers/sections/both-powers-of-the-volume-density.tex) は密度の逆数の弱二乗評価と、密度の六乗未満の球上の評価を与える。
 
 [命題36.1](../papers/sections/the-dirichlet-space-for-area.tex) で面積に関する Dirichlet 積分の定義域を決める。[命題37.1](../papers/sections/a-regularization-of-the-area-laplacian.tex) の正則化に対し、[命題38.1](../papers/sections/control-of-the-intrinsic-hessian.tex) で内在的な Hessian と垂直成分の一様上界を得る。[定理39.1](../papers/sections/passage-to-the-area-poisson-equation.tex) は面積に関する Poisson 方程式の解にこの上界の一部を移す。[系40.2](../papers/sections/a-criterion-for-returning-to-the-measured-laplacian.tex) で、二つの解の勾配の特異値が比較できれば、右辺が消える開集合上で元の測度の Laplacian が局所二乗可積分である。

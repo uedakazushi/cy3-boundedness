@@ -1,6 +1,6 @@
 # 原始次数と整構造
 
-2027-01-01　v21.2　本文と同じ仮定・記号を用いる。本文の証明は [曲線稿](../papers/cy3-boundedness.tex) を参照。
+2027-01-01　v21.3　本文と同じ仮定・記号を用いる。本文の証明は [曲線稿](../papers/cy3-boundedness.tex) を参照。
 
 ## 1. 目標の強さと曲線による帰着
 
@@ -807,3 +807,9 @@ $\lambda(B_s)\le C m(B_s)/s$ の境目で正の上密度があれば、補正熱
 [曲面の指標稿定理34.1](../papers/sections/an-improved-square-for-the-density-gradient.tex) では最後の二平面上で $H(X)$ のノルムを正確に計算する。そこに現れる方向微分 $t$ と Laplacian の作用素ノルムの比は一以下になる。一未満とは証明していない。そこで $t$ を引く際に一より少し小さい係数を使い、[命題38.1](../papers/sections/control-of-the-intrinsic-hessian.tex) で右辺の微分を用いる。元の Laplacian の二乗積分を一様に上から抑えず、勾配の長さの微分と垂直な残りを抑える。二方向にわたる残りの和には密度の対数の勾配の二乗長が含まれる。
 
 この非負の二次形式の評価と二つの解の特異値の比較を使って、[系40.2](../papers/sections/a-criterion-for-returning-to-the-measured-laplacian.tex) で元の測度に戻す。ここでは密度をそのまま Sobolev 関数として試験に使わず、解の勾配の長さが正の閾値を超えるところで掛ける。
+
+### 閉曲面を除くための対数の試験
+
+[曲面の指標稿第50節](../papers/sections/the-weighted-energy-in-planar-coordinates.tex) で等温座標の勾配の二乗長 $Q$ と密度 $w$ の積に $\delta>0$ を加えて割る。二つの対数の微分の打ち消しにより、右辺に非負の項が残る。この時点では $\log(wQ)$ の負の部分の微分には一様な二乗評価が無い。[第51節](../papers/sections/a-cutoff-with-negative-laplacian-on-a-fixed-set.tex) の切断は、負の Laplacian が正になる場所で積の下界を確保し、この負の部分を扱うためのものである。
+
+[第54節](../papers/sections/logarithmic-truncations-near-a-zero-of-the-chart.tex) で除く集合は等温座標の内部にある。[第58節](../papers/sections/a-boundary-distribution-for-the-four-fields.tex) の境界上の汎関数が零になることは、同じ切断からは従わない。円板の除外には境界に近づけたときの格子と反転の作用を調べる必要がある。

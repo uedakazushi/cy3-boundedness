@@ -1,0 +1,59 @@
+% !TeX root = ../surface-characters.tex
+\section{円板の境界に残る流束}
+\label{sec:a-boundary-distribution-for-the-four-fields}
+
+\begin{proposition}\label{prop:a-boundary-distribution-for-the-four-fields}
+定理\ref{thm:excluding-closed-surfaces-as-collapsed-limits}の表の
+いずれの行も $f\in L^1(m)$ を満たす．$Y$ 上の Lipschitz 関数に対して
+\[
+             \mathcal F(\varphi)=
+                  \int\varphi f\,dm+\int d\varphi(wV)\,d\nu
+\]
+とおくと，これは境界での値だけによって定まり，
+$\mathcal F(1)>0$ である．特に
+$\rho(x)=d(x,\partial Y)$ とおくと
+\begin{equation}\label{eq:the-collar-flux}
+          \lim_{\delta\downarrow0}
+             -\frac1\delta\int_{\{0<\rho<\delta\}}d\rho(wV)\,d\nu
+                      =\int_Y f\,dm>0 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+第一行の $f$ は定数，第二行は
+系\ref{cor:three-lengths-for-the-normal-plane}の $\phi^2$ 以下であり，
+第三行は同じ系で $w^{-1}\in L^{4,\infty}$ を使える．
+第四行では $K=k(b)$ の長さ $\phi$ が
+実は $L^{\sqrt6,\infty}(m)$ に属する．
+実際，$e=K/\phi$ とし，$a=C(\nabla v,e,e)$，
+$\ell=\tr C_{\nabla v}$ とすれば
+\[
+          |\mathcal S(v)|^2\ge |C_{\nabla v}|^2+\ell^2
+            \ge a^2+(\ell-a)^2+\ell^2\ge\tfrac32 a^2 .
+\]
+最初の評価は \eqref{eq:exact-decomposition-of-the-vertical-defect}に
+よる．$X\log\phi=-C(X,e,e)$ の切断の式に
+補題\ref{lem:an-estimate-with-a-shifted-trace}の
+$(c,L)=(0,\sqrt{2/3})$ を用いればよい．
+従っていずれも $f$ は可積分である．
+
+境界は $m$ 零集合である．実際，\cite[系11.5]{XLi}により
+ほとんど全ての辺は正則測地線である．
+\cite[系6.17，第12.5節]{BD}によりその内点は位相的な内点となる．
+時刻を始点に近づけ，境界の指示関数を連続関数で $L^1(m)$ 近似して
+圧縮の上界を使えばよい．
+
+$\varphi$ が境界で零なら $|\varphi|\le\operatorname{Lip}(\varphi)\rho$
+である．$\rho\le\delta$ で零，$\rho\ge2\delta$ で一の
+$1/\delta$-Lipschitz 切断を掛けて
+\eqref{eq:the-positive-flux-in-the-interior}を使う．
+切断の微分からの誤差は
+$2\operatorname{Lip}(\varphi)\int_{\{0<\rho<2\delta\}}|wV|\,d\nu$
+以下なので零に収束する．従って $\mathcal F(\varphi)=0$ である．
+特に $\varphi=\min(\rho/\delta,1)$ に使うと
+\eqref{eq:the-collar-flux}が従う．
+\end{proof}
+
+ここで $\mathcal F$ は境界上の関数に作用する線型汎関数である．
+その符号や弧長に対する密度を仮定していない．
+境界で法線成分を消すためには，たとえば角座標が境界の近傍で
+どのように反転するかについて新たな情報が必要である．
