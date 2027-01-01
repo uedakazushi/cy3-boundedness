@@ -26,7 +26,7 @@
 \newcommand{\Scal}{\operatorname{Scal}}
 \title{Ricci 平坦 Kähler 三次元多様体の等位面と\\曲面上のトーラスの周期の変化}
 \author{}
-\date{2027年1月1日\quad v1.8}
+\date{2027年1月1日\quad v1.9}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -56,6 +56,9 @@ Ricci 平坦な Kähler 三次元多様体の二つの実調和関数の
 端の等位面での整数と実関数のずれを評価する．
 水平の一座標を動かす積分を符号つきの領域の積分に帰着し，
 整四次類の移動で得る三形式と複素体積形式との対を計算する．
+これらを用いて，第三 Betti 数が有界で原始偏極の次数が
+発散する Picard 数一の列について，指定した変形点での
+直径一の極限の本質次元を一または二に制限する．
 \end{abstract}
 \input{sections/torus-variation-setting}
 \input{sections/the-laplacian-of-a-harmonic-wedge}
@@ -147,6 +150,18 @@ Ricci 平坦な Kähler 三次元多様体の二つの実調和関数の
 \input{sections/the-current-winding-number-at-a-joint}
 \input{sections/the-estimates-for-a-single-move}
 \input{sections/finitely-many-choices-at-each-index}
+\input{sections/excluding-three-dimensional-limits}
+\input{sections/a-finite-sample-and-its-frames}
+\input{sections/local-means-of-the-harmonic-forms}
+\input{sections/harmonic-replacements-at-the-subdivision-points}
+\input{sections/three-consecutive-coordinate-moves}
+\input{sections/parameters-shared-at-the-joints}
+\input{sections/compatible-angles-at-the-vertices}
+\input{sections/adding-the-estimates-over-the-graph}
+\input{sections/adding-the-displacements-in-the-horizontal-frame}
+\input{sections/closing-the-collection-of-integral-motions}
+\input{sections/the-two-fine-periods-give-a-contradiction}
+\input{sections/what-remains-below-essential-dimension-three}
 
 \begin{thebibliography}{99}
 \bibitem{BC} P.~Bérard and P.~Castillon,
@@ -158,6 +173,12 @@ Ricci 平坦な Kähler 三次元多様体の二つの実調和関数の
 \emph{非崩壊 RCD 空間の双対性と Calabi--Yau 三次元多様体の崩壊極限}，
 \href{https://github.com/uedakazushi/cy3-boundedness/blob/main/papers/limit-duality.tex}
 {\texttt{limit-duality.tex}}，v4.7．
+\bibitem{Short} \emph{Calabi--Yau 三次元多様体の変形と短い整三次類をもつ部分の体積}，
+\href{https://github.com/uedakazushi/cy3-boundedness/blob/main/papers/short-classes.tex}
+{\texttt{short-classes.tex}}，v4.0．
+\bibitem{Tensor} \emph{曲率の積分が有界な崩壊でのテンソルの近似と二次元極限}，
+\href{https://github.com/uedakazushi/cy3-boundedness/blob/main/papers/tensor-limits.tex}
+{\texttt{tensor-limits.tex}}，v2.2．
 \bibitem{XLi} X.~Li, \emph{The Morrison--Kawamata cone conjecture in dimension three},
 \href{https://hexagonmath.org/2612.03531v2}{Hexagon:2612.03531v2}.
 \bibitem{Peaks}

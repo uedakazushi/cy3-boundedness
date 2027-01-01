@@ -1,0 +1,43 @@
+% !TeX root = ../torus-variation.tex
+\section{辺に沿う調和三形式の二乗平均の和}
+\label{sec:local-means-of-the-harmonic-forms}
+
+$b_i=t_i/B$ とする．各区間をパラメータ幅が
+$\delta b_i$ 以上 $2\delta b_i$ 以下となるように等分する．
+$\delta>0$ は後で十分小さく固定する．
+これらの小区間を添字 $k$ で数え，
+対応する近似辺の左端の点を $x_k$，その右端を $x_k^+$ とする．
+以下，定数は標本，$B,\delta$ に依存してよい．
+
+\begin{lemma}\label{lem:local-means-of-the-harmonic-forms}
+各小区間で第\ref{sec:bounds-on-the-end-sections}節の
+$\mathcal U$ に $x_k$ を中心とする半径 $R$ の球を用い，
+$\mathcal J_i$ を $\mathcal J_{i,k}$ と書くと，
+任意に固定した大きい $R$ で
+\begin{equation}\label{eq:local-means-of-the-harmonic-forms}
+          \sum_k b_i\mathcal J_{i,k}^2\le C_R,\qquad
+                       \sum_k b_i\mathcal J_{i,k}\le C_R
+\end{equation}
+とできる．球の半径は $\hat g_i$ の単位である．
+\end{lemma}
+\begin{proof}
+$\int (H_i')^2\,dm_i\le b_3(X_i)^2$ である．
+任意に固定した正整数 $r$ について，近似辺 $x_i(u)$ の全体での
+\[
+              \int_0^1\av_{B_{r t_i}^{g_i}(x_i(u))}
+                                        (H_i')^2\,dm_i\,du
+\]
+の期待値は有界である．実際，各時刻の位置の分布は
+$m_i$ の定数倍で抑えられ，空間積分の順序を交換すると
+同じ半径の球の質量の比は倍加性で抑えられる．
+従って \cite[(20.11)]{XLi}と同様に可算個の変数として
+結合に加え，各標本で有界とできる．
+$r$ を十分大きく固定すれば，左端の $\mathcal U$ は小区間中の
+どの時刻の上の球にも含まれ，質量比は定数で抑えられる．
+$\operatorname{vol}_{\hat g_i}\mathcal U\asymp_R A_i$ と
+パラメータ幅の下界から，第一式を得る．
+$\sum_k b_i$ は有界なので，第二式も従う．
+\end{proof}
+
+ここでは半径の整数倍について辺全体での変数を先に入れている．
+標本を選んだ後に $B,\delta$ や分点を決めることができる．

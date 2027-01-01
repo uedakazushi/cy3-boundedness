@@ -1,0 +1,40 @@
+% !TeX root = ../torus-variation.tex
+\section{分点を共有する変数の選択}
+\label{sec:parameters-shared-at-the-joints}
+
+\begin{proposition}\label{prop:parameters-shared-at-the-joints}
+全ての小区間について，三回の各移動で
+定理\ref{thm:moving-one-of-the-horizontal-coordinates}を
+適用できるように $p_x$ を同時に選べる．
+定数 $M$ は一つを固定でき，すべての $o(1)$ は一様にとれる．
+\end{proposition}
+\begin{proof}
+全ての局所の座標と基底，枠の比較，弧の中心を変数の選択前に決める．
+各小区間の悪い事象を，その三つの移動の一つでも，
+二つ組または三つ組が次のどれかの例外に入ることとする．
+\begin{enumerate}
+\item 定理\ref{thm:a-single-character-all-around-the-circle}と
+ 系\ref{cor:the-measure-on-a-cylindrical-level}で除く値．
+\item 補題\ref{lem:bounds-on-the-end-sections}で除く値．
+\end{enumerate}
+前節の密度の上界から，各事象の確率は
+$C/M+o(1)$ 以下である．必要なら例外を開集合でわずかに拡げてよい．
+一様性は任意の小区間の列に前節までの議論が使えることによる．
+具体的には固定した精度と例外の測度の上限ごとに，
+どの小区間でも十分先でその精度と上限を達成できる．
+そうでないとき，反する小区間の列で辺と枠の区間を固定し，
+さらに時刻の収束する部分列をとれば矛盾する．
+有限個の条件にこの操作を行い，精度と測度の上限を
+十分ゆっくり零に近づける．
+
+一つの悪い事象は両端の二変数だけで決まる．
+他の事象と変数を共有する数は，元の有限グラフの
+最大次数による定数以下である．この上界を $D$ とし，
+$C/M<1/(8(D+1))$ としてから十分先で
+補題\ref{lem:finitely-many-choices-at-each-index}を用いればよい．
+帯の位置はこの選択の後で各移動ごとに独立に決められる．
+\end{proof}
+
+ここで正の確率は各 $i$ での存在を得るためにのみ使っている．
+標本の辺上の条件や二つの独立な周期をさらにこの事象で
+条件付ける必要はない．

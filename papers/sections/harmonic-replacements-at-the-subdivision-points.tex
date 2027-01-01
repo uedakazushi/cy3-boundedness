@@ -1,0 +1,56 @@
+% !TeX root = ../torus-variation.tex
+\section{分点における三つの調和座標}
+\label{sec:harmonic-replacements-at-the-subdivision-points}
+
+各分点 $x$ で三つの水平熱試験の列を $f$ とし，
+$T$ をその点の極限で勾配の Gram 行列を単位行列に直す行列とする．
+区間内では $f$ を共通にし，$T$ はパラメータに連続にとる．
+区間の両端では，隣の区間との比較に一方の組を，頂点では
+全ての辺に共通の一つの組を選ぶ．
+第\ref{sec:coordinates-with-small-hessians-on-the-cylinder}節で
+\[
+                         b_i^{-1}T(f-f(x))
+\]
+を調和関数に置き換え，$x$ での値を引いた三座標を $G_x$ とする．
+各分点で一度だけ選ぶ．十分広い固定球上で，
+置き換える前の三座標との差は一様に $o(1)$ である．
+
+\begin{lemma}\label{lem:harmonic-replacements-at-the-subdivision-points}
+各小区間において左端の極限水平枠と向きを使う．
+$G_{x_k},G_{x_k^+}$ にそれぞれ直交変換 $O_-,O_+$ を施して
+$G_-,G_+$ と書くと，
+\begin{align}
+            d_k=G_-(x_k^+),\qquad |d_k|&\le C\delta+o(1),
+                              \label{eq:the-horizontal-increment}\\
+                 G_+-G_-&=-d_k+o(1)
+                              \label{eq:the-difference-of-horizontal-coordinates}
+\end{align}
+とできる．最後は共通の広い固定球上で一様である．
+さらに，三成分のうち任意の添字集合について
+$G_-$ を $G_++d_k$ の同じ添字の成分に替えた三座標は，
+同じ第一の円周の座標 $w_i$ とともに
+第\ref{sec:a-single-character-all-around-the-circle}節の条件を満たす．
+\end{lemma}
+\begin{proof}
+$O_-$ は左端の二つの極限水平正規直交枠を合わせる．
+$O_+$ は右端で，小区間を含む区間の枠に合わせる．
+両時刻が近づくので，微分の枠での成分の差は共通の球で
+二乗平均が一様に零に近づく．
+区間の端や頂点で異なる熱試験を使う場合にも，
+全ての相互の内積の収束を使える．
+従って Poincaré 不等式と勾配の上界から二つの写像の差は
+定数に一様に近い．右端で計算すれば
+\eqref{eq:the-difference-of-horizontal-coordinates}を得る．
+左端で $G_-$ は零で，辺の速さは一以下だから
+\eqref{eq:the-horizontal-increment}も得る．
+
+どの成分を置き換えても微分の極限は同じで，調和性と Hessian の
+二乗積分の評価が保たれる．
+円周の座標は左端でとり，全ての置き換えで共通に使う．
+一様な距離近似と外側の帯での台の条件は
+\eqref{eq:the-difference-of-horizontal-coordinates}から保たれる．
+従って第\ref{sec:coordinates-with-small-hessians-on-the-cylinder}節を
+各局所球で適用できる．
+これらの一様性は，反する小区間を選び，辺と枠の区間を固定し
+両端の時刻が一つの時刻に収束する部分列をとれば分かる．
+\end{proof}

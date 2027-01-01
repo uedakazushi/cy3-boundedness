@@ -1,0 +1,48 @@
+% !TeX root = ../torus-variation.tex
+\section{水平の枠で見た変位の和}
+\label{sec:adding-the-displacements-in-the-horizontal-frame}
+
+\begin{proposition}\label{prop:adding-the-displacements-in-the-horizontal-frame}
+前節の右辺において
+\begin{equation}\label{eq:adding-the-displacements-in-the-horizontal-frame}
+             \sum_k b_i\eta'_k(d_k+p_+-p_-)
+                           \longrightarrow \sum_e\int_e\eta'_{b'_e}=I'
+\end{equation}
+である．
+\end{proposition}
+\begin{proof}
+$\eta'$ の成分は，水平の枠と角座標を運ぶ各閉区間で
+時刻の連続関数である．実際，\cite[命題56.2]{Dual}で
+$L$ と第五の長さの指標が，\cite[補題20.4]{XLi}で枠の各成分が
+連続であり，$w=QL$ である．
+
+\proofstep{分点の変数}
+閉区間の内部の各分点に対して，$p_x$ に掛かる係数は，
+この分点の両側から，同じ水平枠で比較した二つの
+$\eta'$ の係数の差に $b_i$ を掛けたものである．
+第\ref{sec:harmonic-replacements-at-the-subdivision-points}節の
+$O_+$ は右端で枠を合わせ，次の $O_-$ はそこで枠を合わせている．
+よって差は一様に $o(1)$ である．
+変数は有界であるから，これらの和は $o(1)$ である．
+有限個の閉区間の端の寄与も $O(b_i)$ で消える．
+この計算では選択後の変数に独立性を使わない．
+
+\proofstep{熱試験の増分}
+閉区間の端に接する有限個の小区間は
+\eqref{eq:the-horizontal-increment}で無視できる．
+残りの $b_i d_k$ は時刻 $u_k$ を小区間の左端として
+\[
+          T(u_k)\big(f(x_k^+)-f(x_k)\big)+o(b_i)
+\]
+である．これは調和関数に替えたときの一様誤差による．
+$f$ の近似辺への制限は一様 Lipschitz で，極限の辺上の
+対応する熱試験に一様に収束する．従って
+$\eta'_k T(u_k)$ を時刻の連続な係数として，増分との積の和は
+極限の熱試験の微分との積分に収束する．
+実際，連続な係数を区分線型に一様近似すれば，
+替える誤差は全変動の一様上界で抑えられ，区分線型では
+部分積分が使える．
+水平正規直交枠は $T$ による正規化で定義したから，
+この積分は極限の辺上の $\eta'$ の線積分である．
+全ての閉区間について足して主張を得る．
+\end{proof}

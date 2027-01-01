@@ -1,0 +1,41 @@
+% !TeX root = ../torus-variation.tex
+\section{辺全体での長さの評価}
+\label{sec:adding-the-estimates-over-the-graph}
+
+\begin{proposition}\label{prop:adding-the-estimates-over-the-graph}
+一つの釣り合いを固定する．各辺の始点と終点での
+基準の第一の角座標をつなぐ移動の三形式を $\gamma_e^0$ とする．
+各辺の始点での第五の指標の基準の角座標を，終点の基準のものに
+第一の角座標の整数倍 $k_e$ を加えたものにつなぐ
+移動の三形式を $\gamma_e$ とする．
+このとき，これらの移動と整数を選んで
+\begin{align}
+       t_i\sum_e\mathcal N_i(\gamma_e^0)+
+          s_i\sum_e\mathcal N_i(\gamma_e)&\le C,\qquad
+              \max_e\rho_i|k_e|=o(1),                  \label{eq:adding-the-estimates-over-the-graph}\\
+       t_i\sum_e|\mathcal I_i(\gamma_e^0)|&=o(1),       \label{eq:summing-the-coarse-periods}\\
+       s_i\sum_e\mathcal I_i(\gamma_e)&=
+             -\sum_k b_i\eta'_k(d_k+p_+-p_-)+o(1)     \label{eq:summing-the-fine-periods}
+\end{align}
+とできる．$\eta'_k$ はその辺の指標についての $\eta'_{b'}$ を
+小区間の左端の枠で見たものである．
+\end{proposition}
+\begin{proof}
+各辺の始点で $l_0=0$ とし，
+第\ref{sec:the-estimates-for-a-single-move}節の操作を順に使う．
+各分点で前節の角座標と
+命題\ref{prop:a-local-count-on-a-three-coordinate-tube}による
+交叉数の評価が使える．よって
+補題\ref{lem:the-current-winding-number-at-a-joint}により
+途中も含めて全ての整数の $\rho_i$ 倍が一様に零に近づく．
+定理\ref{thm:moving-one-of-the-horizontal-coordinates}を
+各移動に用い，両方の釣り合いと全ての移動に共通の幅をとる．
+一つの小区間で三回足すと，三回の巡回置換は全て向きを保ち，
+\eqref{eq:three-consecutive-coordinate-moves}と線型性から
+\eqref{eq:summing-the-fine-periods}の一項を得る．
+
+辺全体では $\sum_k b_i$ が有界なので，
+各移動の $o(b_i)$ の和は $o(1)$ である．
+$\mathcal N_i$ の上界には
+\eqref{eq:local-means-of-the-harmonic-forms}を使えばよい．
+\end{proof}

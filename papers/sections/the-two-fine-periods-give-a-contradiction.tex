@@ -1,0 +1,40 @@
+% !TeX root = ../torus-variation.tex
+\section{二つの周期と変形点での矛盾}
+\label{sec:the-two-fine-periods-give-a-contradiction}
+
+\begin{proof}[定理\ref{thm:excluding-three-dimensional-limits}の証明]
+本質次元三であれば，補題\ref{lem:a-finite-sample-and-its-frames}と
+定理\ref{thm:closing-the-collection-of-integral-motions}を使える．
+両方の釣り合いで得た整三次類を $u_i,v_i$ として，
+\[
+                        \varepsilon_i=V_i/s_i^2
+                                      \asymp t_i l_i/s_i\longrightarrow0
+\]
+とおく．Hodge ノルムは中間次元のため計量の定数倍で変わらない．
+\eqref{eq:closing-the-collection-of-integral-motions}から
+\begin{equation}\label{eq:the-two-fine-periods-give-a-contradiction}
+               \|u_i\wedge v_i\|\le C\varepsilon_i,\qquad
+               a_{\widehat\Omega_i^{\,1}}(u_i,v_i)\ge c\varepsilon_i
+\end{equation}
+となる．ここで左辺の外積は実コホモロジー空間の外積であり，
+右辺の $a$ は \cite[系18.2]{Short}での二つの周期の面積である．
+実際，二つの複素周期の一方の共役と他方との積の虚部は，
+$\varepsilon_i$ で割ると，符号を除き
+$\operatorname{Im}(\overline{I'_1} I'_2)/8$ に近づく．
+従って第二の不等式が従う．
+
+$b_3\ge4$ の場合，変形点の選択によりこの面積は
+$C'\|u_i\wedge v_i\|^{1+1/256}$ 以下である．これは
+\eqref{eq:the-two-fine-periods-give-a-contradiction}と両立しない．
+$b_3=2$ の場合には，$|Q_i(u_i,v_i)|\le\|u_i\wedge v_i\|<1$
+から整数性により交叉数が零である．実二次元の非退化交代形式で
+これが成り立てば二元は実一次従属であり，やはり矛盾である．
+ここで $b_3$ は有界なので部分列で一定としてよかった．
+
+よって本質次元三はなく，\cite[系29.2]{Dual}と合わせて主張を得る．
+\end{proof}
+
+本証明は，第四と第五の長さが急激に離れる場合も含む．
+移動全体の近くで枠の一様な近似を得るという条件を，
+二つの調和座標での等位面の積分評価と，
+三座標を固定した線での枠の同定に分けて用いた．

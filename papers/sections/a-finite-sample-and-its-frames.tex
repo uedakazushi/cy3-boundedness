@@ -1,0 +1,54 @@
+% !TeX root = ../torus-variation.tex
+\section{有限標本と辺に沿う枠}
+\label{sec:a-finite-sample-and-its-frames}
+
+本質次元三と仮定する．\cite[定理46.1，168.1，命題56.2]{Dual}により
+水平三平面 $\mathcal H$ は複素直線を含み，
+その中でこれに直交する単位方向を $\xi$ とすると，
+最初の円周は $\nu=-J\xi$ の方向である．
+$\mathcal W=(\mathcal H\oplus\R\nu)^\perp$ は複素直線である．
+第四から第六の長さを $t_i,s_i,l_i$ とし，
+\[
+           t_i\to0,\qquad s_i/t_i\to0,\qquad
+             l_i\le s_i,\qquad V_i\asymp t_i s_i l_i
+\]
+である．$r'$ を定め，第\ref{sec:a-character-in-the-frame-on-a-level}節の
+二つの場合の一つに入るように部分列をとる．
+$B$ を十分大きく固定してから $\rho_i=s_i/b_i$ とするが，
+この場合分けは $B$ の固定倍の変更には依存しない．
+第一の場合には必要に応じて $\alpha$ を小さくする．
+
+\begin{lemma}\label{lem:a-finite-sample-and-its-frames}
+ある有限標本と，その頂点を結ぶ有限個の辺について，
+第五の長さの二つの整数の釣り合いを選べて，
+\begin{equation}\label{eq:a-finite-sample-and-its-frames}
+             I'_h=\sum_e\int_e\eta'_{b'_{h,e}}\quad(h=1,2),
+                      \qquad \operatorname{Im}(\overline{I'_1}I'_2)\ne0
+\end{equation}
+となる．また各辺上で，
+第\ref{sec:the-inputs-on-balls-near-an-edge}節の条件と
+次節の二乗平均の和の条件を同時に課せる．
+\end{lemma}
+\begin{proof}
+\cite[定理147.1]{Dual}の前半によれば，正の確率で
+\eqref{eq:a-finite-sample-and-its-frames}の二つの釣り合いがある．
+これは第五の長さの指標を辺上で連続に運ぶ極限の主張であり，
+まだ近似多様体上での円周値写像の選択を含まない．
+固定した有限標本に対して，ほとんど確実に
+\cite[補題20.4]{XLi}と \cite[命題56.2，補題60.1]{Dual}の
+両尺度の条件が成り立つように結合しておく．
+第\ref{sec:the-inputs-on-balls-near-an-edge}節で加える変数と
+次節の変数も，その結合の際に初めから含める．
+これらは有界な確率の裾の評価をもち，元の標本の周辺分布を
+変えずに加えられる．従って正の確率の部分に一つの標本をとれる．
+\end{proof}
+
+釣り合いとは，各頂点で入る向きつきの指標の和と出るものの和が
+同じという条件である．辺に与える整数係数，指標の基底とその変更は，
+固定した有限標本でのものである．
+必要ならば零の指標を与えた辺を加えて連結としてよい．
+各辺のパラメータは $[0,1]$，速さは一以下とする．
+水平熱試験の三つの勾配を含む枠を連続に使える有限個の区間に分け，
+各閉区間で Gram 行列の行列式に正の下界をとる．
+さらに各区間で指標の基底と水平の向きを連続に選ぶ．
+始点と終点の標識は標本の頂点の標識と一致する．

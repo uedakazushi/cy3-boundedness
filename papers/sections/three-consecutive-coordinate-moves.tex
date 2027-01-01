@@ -1,0 +1,48 @@
+% !TeX root = ../torus-variation.tex
+\section{三回の連続した移動}
+\label{sec:three-consecutive-coordinate-moves}
+
+分点ごとに一つのベクトル $p_x$ を，半径 $\delta$ の
+三次元球から独立に一様に選ぶ．全ての小区間，両方の釣り合いで
+同じ変数を用いる．
+\[
+        p_-=O_-p_{x_k},\qquad
+        p_+=O_+p_{x_k^+},\qquad
+        Z^-=G_- -p_-,\quad Z^+=G_+ -p_+
+\]
+とする．$Z^-$ の三成分を順に $Z^+$ の成分に替える．
+各移動で替える添字を $j$ とするとき，三座標を巡回置換し，
+$j$ が第三になるようにする．
+
+\begin{proposition}\label{prop:three-consecutive-coordinate-moves}
+各移動には定理\ref{thm:moving-one-of-the-horizontal-coordinates}の
+座標の設定が使え，その $c_1'-c_0'$ は
+\begin{equation}\label{eq:three-consecutive-coordinate-moves}
+                    (d_k+p_+-p_-)_j
+\end{equation}
+となる．必要な二つ組と両端の三つ組はそれぞれ一様に有界な
+密度をもつ．
+\end{proposition}
+\begin{proof}
+$\widetilde G_+=G_++d_k$ とする．
+$j$ より前の添字には $\widetilde G_+$ を使って目標値は
+$d_k+p_+$ とし，後の添字には $G_-$ を使って目標値は
+$p_-$ とする．この二成分が共通の $u_i$ と $a$ を与える．
+$j$ 番目の成分には $G_-^j$ と $\widetilde G_+^j$ を用い，
+目標値をそれぞれ $(p_-)_j$ と $(d_k+p_+)_j$ とする．
+\eqref{eq:the-difference-of-horizontal-coordinates}で
+この二つの第三座標の差は一様に $o(1)$ である．
+\eqref{eq:the-horizontal-increment}から，$\delta$ を十分小さく固定して
+全ての目標値を定理の範囲にとれる．
+この選択は $c_3$ を先に決めて行える．枠と円周の長さの
+上界，下界は標本で固定され，$0<\delta<1$ の変更で変わらず，
+局所の球や弧の選択にも影響しない．
+
+各二つ組または三つ組は，二つの独立な三次元球の点の
+異なる成分の取り出しと固定平行移動である．
+直交変換を施した後にも各点は球上一様であり，
+平面や直線への正射影による密度は $\delta$ に応じて有界である．
+よって積の密度にも上界を得る．
+ここで小区間の両端は異なる分点である．
+元のグラフの頂点を共有しても，十分細かく分割すればこのことは保たれる．
+\end{proof}

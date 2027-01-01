@@ -1,0 +1,60 @@
+% !TeX root = ../torus-variation.tex
+\section{釣り合いを用いた整三次類の構成}
+\label{sec:closing-the-collection-of-integral-motions}
+
+\begin{theorem}\label{thm:closing-the-collection-of-integral-motions}
+本質次元三を仮定した
+補題\ref{lem:a-finite-sample-and-its-frames}の各釣り合いに対し，
+同じ部分列で $u_i\in H^3(X_i;\Z)/\mathrm{tors}$ が得られ，
+\begin{equation}\label{eq:closing-the-collection-of-integral-motions}
+   \|u_i\|_{\mathrm{Hodge}}=O(\sqrt{V_i}/s_i),\qquad
+      \frac{s_i Q_i(u_i,\widehat\Omega_i^{\,1})}{\sqrt{V_i}}
+                              \longrightarrow-\xi_0 I'/\sqrt8
+\end{equation}
+となる．ここで $Q_i$ は交叉形式，
+$\widehat\Omega_i^{\,1}$ は Hodge ノルム一の正則三形式，
+$\xi_0$ は両方の釣り合いに共通の絶対値一の定数で，
+\cite[命題58.1]{Dual}の規約による．
+$\hat\Omega_i$ は引き続き $\hat g_i$ での平行な形式に使う．
+\end{theorem}
+\begin{proof}
+\cite[第58節]{Dual}の三条件を確認する．
+第一の移動の積分の条件は
+\eqref{eq:adding-the-estimates-over-the-graph}，
+\eqref{eq:summing-the-coarse-periods}である．
+その交叉数 $n_i$ は全ての辺で保存され，グラフは連結なので共通であり，
+\eqref{eq:a-local-count-on-a-three-coordinate-tube}から
+$\delta_i n_i\to Q>0$ となる．
+第二の各頂点での第五の指標の交叉数の条件も
+同じ式で得る．ここで同稿の比 $s_i/t_i$ は本稿の $\rho_i/B$ である．
+第三は \eqref{eq:adding-the-estimates-over-the-graph}，
+\eqref{eq:summing-the-fine-periods}と
+\eqref{eq:adding-the-displacements-in-the-horizontal-frame}から従う．
+実座標には共通の $\epsilon$ で割ったものを用い，
+両端の角座標は定数も含めて指定の整数結合である．
+
+従って同稿命題58.1を適用できる．その補正と整数性を確認しておく．
+各辺では，始点と終点における第五の指標の交叉数の差は
+$k_e n_i$ である．頂点での釣り合いから全ての差の和は零であり，
+$n_i\ne0$ なので $\sum_e k_e=0$ である．
+従って第一の移動の整数倍をグラフの全域木に沿って加え，
+各頂点ごとに整数のずれを消せる．その係数は
+$\sum_e|k_e|=o(t_i/s_i)$ 以下にとれる．
+この補正による $\mathcal N_i$ と $|\mathcal I_i|$ の変化は
+$o(1/s_i)$ 以下である．
+
+三形式の総和は閉じて，\cite[第20.5.1節]{XLi}の相対鎖の議論で
+整数の周期をもつ．各局所写像は実座標の小さい閉球の上で固有で，
+角座標を定めた開集合の内側にこの逆像をとってある．
+従って各移動で区間と三サイクルの積を細分して押し出すと，
+実座標が単位球の外にある部分を法として，境界は両端の差となる．
+同じ分点の全角座標を一つのトーラス値写像で表すと，
+対応する不変一形式の符号つき和が零である．
+途中で直交変換の行列式が負ならば，径方向の三形式と
+円周値写像の両方に同じ符号がある．
+これで同節の相対三サイクル上の法一の評価が相殺する．
+この整数性には実座標の微分の階数の下界や，
+$\epsilon$ の下界は要らない．
+最後に同稿に従い調和射影をとって
+\eqref{eq:closing-the-collection-of-integral-motions}を得る．
+\end{proof}

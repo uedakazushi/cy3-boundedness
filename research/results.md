@@ -6,6 +6,10 @@
 
 $d=H^3$、$c=Hc_2(X)$、$D$ は $H/d^{1/3}$ の Ricci 平坦計量の直径とする。崩壊を調べるときは計量をさらに直径一にし、体積を全質量一にしている。変形点の選択と外部入力を含めた各命題の仮定はリンク先に記す。一般の含意の証明は得られていない。
 
+- [本質次元三の除外と等位面上の周期](#本質次元三の除外と等位面上の周期)
+- [曲率の拡大極限と整一次類](#曲率の拡大極限と整一次類)
+- [商の近似と曲率の集中](#商の近似と曲率の集中)
+- [三次元を仮定した中間結果](#三次元を仮定した中間結果)
 - [二次元極限の密度とテンソルの近似](#二次元極限の密度とテンソルの近似)
 - [枠の上での熱流](#枠の上での熱流)
 - [辺の反射と長方形](#辺の反射と長方形)
@@ -25,11 +29,17 @@ $d=H^3$、$c=Hc_2(X)$、$D$ は $H/d^{1/3}$ の Ricci 平坦計量の直径と�
 - [Chern 指標と Hodge 軌跡](#chern-指標と-hodge-軌跡)
 - [補助結果と文献への入口](#補助結果と文献への入口)
 
-## 二次元極限の密度とテンソルの近似
+## 本質次元三の除外と等位面上の周期
+
+**変形点を選んだ後の三次元極限の除外。** [トーラスの変化稿定理91.1](../papers/sections/excluding-three-dimensional-limits.tex) は、同定理に記した外部入力の下で、$b_3$ 有界かつ $d\to\infty$ のとき、[短い整三次類稿第18節](../papers/sections/all-scales.tex) の点で本質次元一、二に絞る。剛体の場合には点を変えない。
+
+三次元を仮定する。[命題96.1](../papers/sections/parameters-shared-at-the-joints.tex) で分点を共有する有限個の移動を選ぶ。[命題98.1](../papers/sections/adding-the-estimates-over-the-graph.tex) と [命題99.1](../papers/sections/adding-the-displacements-in-the-horizontal-frame.tex) は全辺での誤差を評価する。[定理100.1](../papers/sections/closing-the-collection-of-integral-motions.tex) は各頂点での釣り合いを使って二つの整三次類を得る。直径一での体積を $V_i$、第五の長さを $s_i$ とし、$\varepsilon_i=V_i/s_i^2\to0$ とおく。実コホモロジー空間での外積のノルムは $O(\varepsilon_i)$、二つの周期の面積は少なくとも定数倍の $\varepsilon_i$ になる。[第101節](../papers/sections/the-two-fine-periods-give-a-contradiction.tex) でこれが変形点の条件と矛盾する。
+
+[第102節](../papers/sections/what-remains-below-essential-dimension-three.tex) に残る閉区間と本質次元二について記す。以下の三次元に固有の主張は、除外の論証の中での必要条件、または別の仮定で使える補助結果である。
 
 **水平の一座標の移動。** [トーラスの変化稿定理81.1](../papers/sections/moving-one-of-the-horizontal-coordinates.tex) は同稿定理71.1の角座標を用い、水平の三座標のうち二つを共通にして残る一つを動かす。この移動で得る三形式に対し、調和三形式の長さを重みとした積分上界と複素体積形式との対の主項を示す。端で必要な条件を [補題82.1](../papers/sections/bounds-on-the-end-sections.tex) で評価する。
 
-[補題84.1](../papers/sections/shrinking-the-forms-in-the-horizontal-directions.tex) は先に時間方向に積分し、符号つきの領域の積分に帰着する。[補題88.1](../papers/sections/the-current-winding-number-at-a-joint.tex) は原始偏極との交叉数から途中の整数を一様に抑える。[補題90.1](../papers/sections/finitely-many-choices-at-each-index.tex) は分点の変数を共有する場合の局所補題である。辺全体で全ての条件を合わせ、周期の主項を足す課題が残る。
+[補題84.1](../papers/sections/shrinking-the-forms-in-the-horizontal-directions.tex) は先に時間方向に積分し、符号つきの領域の積分に帰着する。[補題88.1](../papers/sections/the-current-winding-number-at-a-joint.tex) は原始偏極との交叉数から途中の整数を一様に抑える。[補題90.1](../papers/sections/finitely-many-choices-at-each-index.tex) は分点の変数を共有する場合の局所補題である。同稿命題96.1でこの補題を適用する。
 
 **第一の円周の一周にわたる角座標。** [トーラスの変化稿定理71.1](../papers/sections/a-single-character-all-around-the-circle.tex) は同稿定理61.1の設定で、二つの水平座標の値を固定し、第一の円周の一周にわたって角座標をつなぐ。微分と指定した枠の成分との差を非負の連続関数で重み付けして一乗積分し、重みの二乗積分で評価する。
 
@@ -37,31 +47,33 @@ $d=H^3$、$c=Hc_2(X)$、$D$ は $H/d^{1/3}$ の Ricci 平坦計量の直径と�
 
 **等位面上での向きと枠の成分。** [トーラスの変化稿定理61.1](../papers/sections/a-character-in-the-frame-on-a-level.tex) は同稿定理51.1の下でさらに例外の値を除き、残った各等位面の内側で、第五の長さの格子の基底に対応する角座標を選ぶ。最後の二つの長さの比には条件を課さない。周囲での微分の各成分は第五の長さを掛けて等位面の上で二乗平均収束する。
 
-[命題65.1](../papers/sections/a-single-row-on-the-grid.tex) は縦横の線の交点を使って整数の周期を同定し、[命題66.1](../papers/sections/bounds-for-the-marked-rows.tex) は線の外での微分の二乗積分を評価する。[補題67.1](../papers/sections/an-ambient-family-of-local-lifts.tex) と [命題68.1](../papers/sections/correcting-the-angles-near-the-lines.tex) は周囲での平均収束を等位面上の評価に移す。[系70.1](../papers/sections/intersecting-an-additional-line.tex) は水平座標を一つ入れ替えるときの比較を与える。第一の円周の一周にわたる角座標の貼り合わせと周期への応用が残る。
+[命題65.1](../papers/sections/a-single-row-on-the-grid.tex) は縦横の線の交点を使って整数の周期を同定し、[命題66.1](../papers/sections/bounds-for-the-marked-rows.tex) は線の外での微分の二乗積分を評価する。[補題67.1](../papers/sections/an-ambient-family-of-local-lifts.tex) と [命題68.1](../papers/sections/correcting-the-angles-near-the-lines.tex) は周囲での平均収束を等位面上の評価に移す。[系70.1](../papers/sections/intersecting-an-additional-line.tex) は水平座標を一つ入れ替えるときの比較を与える。この比較を同稿第71–90節で用いる。
 
 **三座標を固定した線での標識。** [トーラスの変化稿定理51.1](../papers/sections/three-coordinates-on-a-product-with-a-circle.tex) は三次元極限で最短線に沿う標本をとり、近くの四次元球で四つの座標のうち三つの値を固定する。例外の値を除けばその線の逆像の近くでは、第五の長さの単位で、辺上の格子と枠をもつ積が極限となる。長さの比の対数を含む条件を要しない。
 
-[補題54.1](../papers/sections/an-estimate-for-the-inverse-images-of-three-values.tex) は体積の下界がある球で小球平均を評価する。[命題55.1](../papers/sections/the-frame-on-three-coordinate-levels.tex) は熱核の対角値から必要な下界を確認する。[系60.1](../papers/sections/two-families-of-lines-in-a-level.tex) で二つの調和座標を共通に使い、等位面の中で交差する二族の線を得る。固定した指標をこれらの線に沿って同定する課題が残る。
+[補題54.1](../papers/sections/an-estimate-for-the-inverse-images-of-three-values.tex) は体積の下界がある球で小球平均を評価する。[命題55.1](../papers/sections/the-frame-on-three-coordinate-levels.tex) は熱核の対角値から必要な下界を確認する。[系60.1](../papers/sections/two-families-of-lines-in-a-level.tex) で二つの調和座標を共通に使い、等位面の中で交差する二族の線を得る。
 
 **等位面ごとに固定した整数基底。** [トーラスの変化稿定理40.1](../papers/sections/a-fixed-pair-of-integral-characters.tex) は同稿定理29.1の下でさらに例外の値を除き、固定した小球にある等位面の全体で一つの基底を用いる。二つの指標の周囲での微分にそれぞれ第五、第六の長さを掛けると、その長さと逆数は規格化した面積で全ての有限の正の指数について定数と比較できる。定数からの差の積分は零に近づく。
 
-[定理41.1](../papers/sections/small-divergence-in-the-gauss-curvature.tex) は $K=\operatorname{div}W+q$ で $\int(|W|^2+|q|)$ が小さい平面型の曲面で等周不等式を与える。[命題46.1](../papers/sections/the-distortion-of-all-characters.tex) は全ての一次類の長さの比を同時に評価し、[命題49.1](../papers/sections/one-integer-basis-for-the-whole-region.tex) はこれを周囲での微分の長さに移す。指標の向きと異なる等位面での比較が残る。
+[定理41.1](../papers/sections/small-divergence-in-the-gauss-curvature.tex) は $K=\operatorname{div}W+q$ で $\int(|W|^2+|q|)$ が小さい平面型の曲面で等周不等式を与える。[命題46.1](../papers/sections/the-distortion-of-all-characters.tex) は全ての一次類の長さの比を同時に評価し、[命題49.1](../papers/sections/one-integer-basis-for-the-whole-region.tex) はこれを周囲での微分の長さに移す。
 
 **商曲面の格子の変化の消滅。** [トーラスの変化稿定理29.1](../papers/sections/a-planar-region-in-the-quotient.tex) は同稿定理20.1の仮定の下で例外の値をさらに除き、周囲の固定した小球にある全ての点を含む商曲面の内在的な距離球で、格子の変化の二乗積分が零に近づくことを示す。[系39.1](../papers/sections/a-disk-with-small-lattice-energy.tex) は同じ領域の Gauss 曲率を発散と誤差で表す。
 
-[命題32.1](../papers/sections/a-degree-one-map-of-the-base.tex) は平面の円板への次数一の写像を与え、[補題33.1](../papers/sections/almost-all-chords-of-the-base.tex) は線分の逆像からほとんどの点対での内在的な距離の収束を示す。[補題35.1](../papers/sections/strong-convergence-of-distance-differentials.tex) で距離を用いた切断の微分を比較し、[命題37.1](../papers/sections/the-euler-term-for-intrinsic-balls.tex) で距離球の Euler 標数の項を使う。長さの対数の勾配の評価を、固定した一次類の長さ自体の積分評価に移す課題が残る。
+[命題32.1](../papers/sections/a-degree-one-map-of-the-base.tex) は平面の円板への次数一の写像を与え、[補題33.1](../papers/sections/almost-all-chords-of-the-base.tex) は線分の逆像からほとんどの点対での内在的な距離の収束を示す。[補題35.1](../papers/sections/strong-convergence-of-distance-differentials.tex) で距離を用いた切断の微分を比較し、[命題37.1](../papers/sections/the-euler-term-for-intrinsic-balls.tex) で距離球の Euler 標数の項を使う。
 
 **等位面上のトーラス作用と固定した一次類。** [トーラスの変化稿定理12.1](../papers/sections/small-period-coordinates.tex) は曲率の拡大極限稿定理129.1の長さの条件で、各積近傍の角座標を平滑化する。周期方向に平均した計量との差は、任意の固定階の微分について第五の長さの任意の正の冪以下となる。[同稿定理20.1](../papers/sections/one-action-along-the-level.tex) は等位面の内側で一つのトーラス作用を構成し、計量を平均したときのスカラー曲率の誤差を抑える。
 
-[定理28.1と系28.2](../papers/sections/uniform-bounds-on-the-base.tex) で、例外を除いた等位面上の商曲面について、内在的な距離球の面積比と格子の変化の二乗積分に一様な上界を得る。従って、同じ一次類を固定したときの長さの対数の勾配も二乗積分で抑えられる。周囲の距離での平面への収束から内在的な距離での面積下界を得ることや、長さ自体の積分評価が残る。
+[定理28.1と系28.2](../papers/sections/uniform-bounds-on-the-base.tex) で、例外を除いた等位面上の商曲面について、内在的な距離球の面積比と格子の変化の二乗積分に一様な上界を得る。従って、同じ一次類を固定したときの長さの対数の勾配も二乗積分で抑えられる。
 
 **等位面のスカラー曲率と格子の変化。** [トーラスの変化稿定理1.1](../papers/sections/torus-variation-setting.tex) は Ricci 平坦 Kähler 三次元多様体の二つの調和関数の等位面に対し、スカラー曲率を発散と誤差の和で表す。値について積分したとき、発散をとる場の二乗積分と誤差の一乗積分は元の二関数の Hessian の二乗積分で抑えられる。[系5.1](../papers/sections/two-slices-with-a-common-error.tex) は多数の球に同時に適用できる条件を与える。
 
-[定理9.1](../papers/sections/area-and-the-energy-of-the-lattice.tex) は曲面上の二次元トーラスの主束に不変計量を仮定して、底の球の面積と格子の変化を抑える。[定理10.1](../papers/sections/a-logarithmic-test-for-the-lattice.tex) と [系11.1](../papers/sections/variations-of-a-fixed-character.tex) はさらに底の距離球の面積に Euclid 平面での値からの下界を置き、固定した一次類の長さの対数の変化を二乗積分で評価する。実際の等位面で不変計量への変更とその誤差、面積下界を確かめる課題が残る。
+[定理9.1](../papers/sections/area-and-the-energy-of-the-lattice.tex) は曲面上の二次元トーラスの主束に不変計量を仮定して、底の球の面積と格子の変化を抑える。[定理10.1](../papers/sections/a-logarithmic-test-for-the-lattice.tex) と [系11.1](../papers/sections/variations-of-a-fixed-character.tex) はさらに底の距離球の面積に Euclid 平面での値からの下界を置き、固定した一次類の長さの対数の変化を二乗積分で評価する。
+
+## 曲率の拡大極限と整一次類
 
 **二つの整一次類の移動。** [曲率の拡大極限稿定理132.1](../papers/sections/moving-both-characters-of-a-torus.tex) は定理129.1と同じ長さの条件で、一つの等位面の近くにトーラス値写像を与える。各中心のトーラスへの制限は微分同相である。各一次類の微分の長さに対し $A/\operatorname{area}\Sigma$ を掛けると、ファイバー上の調和代表の二乗平均の平方根に一様な相対誤差で一致する。
 
-[補題135.1](../papers/sections/the-cylinder-between-two-small-tori.tex) の円筒で二つの格子を比較し、[補題139.1](../papers/sections/averages-on-the-small-tori.tex) はその上の積分で角座標のずれを処理する。[定理142.1](../papers/sections/derivatives-at-both-lengths.tex) は局所基底で二つの微分に第五、第六の長さをそれぞれ掛けた量とその逆数の任意の有限次数の積分上界を与える。長い経路で固定した整数基底を用いた場合の増大は未解決である。
+[補題135.1](../papers/sections/the-cylinder-between-two-small-tori.tex) の円筒で二つの格子を比較し、[補題139.1](../papers/sections/averages-on-the-small-tori.tex) はその上の積分で角座標のずれを処理する。[定理142.1](../papers/sections/derivatives-at-both-lengths.tex) は局所基底で二つの微分に第五、第六の長さをそれぞれ掛けた量とその逆数の任意の有限次数の積分上界を与える。トーラスの変化稿第40節で固定した基底に移る。
 
 **体積比が消える球での曲率評価。** [曲率の拡大極限稿定理122.1](../papers/sections/regularity-with-vanishing-volume.tex) は Picard 数一で三次元以上の Euclid 球に十分近い球を扱う。体積比を $v=r^{-6}\operatorname{vol} B_r$ とすると、任意の $p>2$ に対し $E=r^{-2}\int_{B_r}|\mathrm{Rm}|^2\le\delta(p)v^p$ なら内部で $r^{2+j}|\nabla^j\mathrm{Rm}|\le C_j(p)\sqrt{E/v}$ となる。[命題125.1](../papers/sections/first-exit-in-the-curvature-window.tex) は [枠の展開稿定理1.1](../papers/sections/frame-setting.tex) で得る商の回転を排除して次元を上げる。
 
@@ -69,15 +81,15 @@ $d=H^3$、$c=Hc_2(X)$、$D$ は $H/d^{1/3}$ の Ricci 平坦計量の直径と�
 
 **第五の長さでの微分評価。** [曲率の拡大極限稿定理111.1](../papers/sections/bounds-for-the-area-weight.tex) は $b=t/B$ を単位とした第五の長さ $\rho=s/b$ と変化の半径 $R$ の比、逆比と $U/A$ を、中心によって異なる半径の球に広げた上で任意の有限次数の積分で抑える。[系120.1](../papers/sections/uniform-bounds-by-small-powers.tex) によりこれらは一様に $\rho^{o(1)}$ である。
 
-[定理121.1](../papers/sections/persistence-of-a-single-character.tex) で $l/s\le\rho^\alpha$ がある $\alpha>0$ について成り立てば、各等位面の近くの一つの整一次類の代表の微分は第五の長さを掛けた後に一つの共通の関数で抑えられ、その任意の有限次数の積分が有界である。$l/b=\rho^{1+o(1)}$ の場合の基底の選び方、第一の円周と経路の積での貼り合わせと積分が残る。
+[定理121.1](../papers/sections/persistence-of-a-single-character.tex) で $l/s\le\rho^\alpha$ がある $\alpha>0$ について成り立てば、各等位面の近くの一つの整一次類の代表の微分は第五の長さを掛けた後に一つの共通の関数で抑えられ、その任意の有限次数の積分が有界である。
 
 **等位面の整一次類の微分。** [曲率の拡大極限稿定理101.1](../papers/sections/norms-of-the-transported-characters.tex) は定理91.1の二つの場合ともに、局所の整数基底で書いた角座標の微分に $A_i R_i/U_i$ を掛けたものを一様に抑え、二乗平均には正の下界を与える。$A_i$ は共通の二次類の Kähler 面積である。$A_i/U_i$ の正の下界は要らない。
 
-[補題105.1](../papers/sections/the-triangle-for-averaging.tex) の三角形での相殺により、[命題106.1](../papers/sections/flat-constants-for-the-local-characters.tex) は角座標の補正に必要な定数を与える。[補題107.1](../papers/sections/horizontal-correction-of-the-character.tex) で実四座標の一次式を引き、[系110.1](../papers/sections/complex-rotation-of-a-local-period.tex) は複素体積形式との局所的な対の実部と虚部の直交性と長さを求める。大域的な整数基底の大きさ、等位面上で二つの範囲が混在する場合、閉じたサイクル上の二つの周期の構成が残る。
+[補題105.1](../papers/sections/the-triangle-for-averaging.tex) の三角形での相殺により、[命題106.1](../papers/sections/flat-constants-for-the-local-characters.tex) は角座標の補正に必要な定数を与える。[補題107.1](../papers/sections/horizontal-correction-of-the-character.tex) で実四座標の一次式を引き、[系110.1](../papers/sections/complex-rotation-of-a-local-period.tex) は複素体積形式との局所的な対の実部と虚部の直交性と長さを求める。
 
 **等位面上での一次類の移動。** [曲率の拡大極限稿定理91.1](../papers/sections/transport-on-a-harmonic-level.tex) は二つの調和関数の例外でない一つの等位面で $q_i=U_i/R_i^2$ を調べる。ある固定した球内の等位面で $q_i\le2\delta$ なら一つ、$q_i\ge\delta$ なら二つの整一次類を、内側の等位面の近傍にとれる。どの中心でもこれらが長さ $R_i$ 以下の閉路を同時に検出する。近傍の幅は局所の $R_i$ の定数倍である。
 
-[命題94.1](../papers/sections/coning-on-the-level.tex) の重心細分で基底変更と角座標の整数のずれを解消する。[命題100.1](../papers/sections/comparison-in-the-overlap-region.tex) は二つの条件が重なる領域での基底変更を制約する。両条件が混在する一般の場合の移動、および一次類の微分の評価は未解決である。
+[命題94.1](../papers/sections/coning-on-the-level.tex) の重心細分で基底変更と角座標の整数のずれを解消する。[命題100.1](../papers/sections/comparison-in-the-overlap-region.tex) は二つの条件が重なる領域での基底変更を制約する。
 
 **変化の半径と短い閉路。** [曲率の拡大極限稿定理82.1](../papers/sections/flatness-between-the-two-radii.tex) は定理44.1の半径と外側の半径の間のどの尺度でも四次元 Euclid 空間とその測度への収束を与える。[定理86.1](../papers/sections/a-lipschitz-torus-radius.tex) は四次元球からのずれを半径で積分し、上からの近似で Lipschitz 定数が零に近づく正の半径 $R_i$ を作る。指定した二つの調和座標の例外的な値を除いた中心で用いる。
 
@@ -119,6 +131,8 @@ $d=H^3$、$c=Hc_2(X)$、$D$ は $H/d^{1/3}$ の Ricci 平坦計量の直径と�
 
 [定理10.1](../papers/sections/quantitative-two-splittings.tex) は $r=|\mathrm{Rm}(p)|^{-1/2}$ の十分大きい固定倍の球での二方向の分裂近似と曲率上界を仮定する。このとき $B_r(p)$ で元の体積による曲率の二乗積分は $c_*r^2$ 以上である。[系11.1](../papers/sections/two-split-content.tex) はそのような球の和集合の二次元内容を抑える。[定理12.1](../papers/sections/curvature-selection-near-tori.tex) は三次元極限での集中点の集合との距離 $b$ に対し $r\le Cb/D$ を与える。点の選び直しで $b/r$ が大きくなる可能性と、分裂近似が失われる可能性がある。
 
+## 商の近似と曲率の集中
+
 **トーラスに共通の整係数の類。** [テンソルの近似稿定理122.1](../papers/sections/symplectic-torus-slices.tex) は本質次元三で、最後の二つの長さの比に条件を置かず、シンプレクティックな二次元トーラスを構成する。[第五の長さでの四つの値](../papers/sections/projection-at-fifth.tex) を同時に選ぶと、[半径ごとの誤差の和](../papers/sections/four-slice-probability.tex) が幾何級数で抑えられ、[最後の円周](../papers/sections/last-model-on-slice.tex) と [逆像の連結性](../papers/sections/circle-on-four-slice.tex) が分かる。[面積](../papers/sections/area-on-four-slice.tex) は $(Q+o(1))V/t$ で、[第二基本形式の二乗積分](../papers/sections/bending-on-four-slice.tex) は $o(l/s)$ となる。[細長い場合の計量](../papers/sections/flat-metric-on-four-slice.tex) と [体積で選んだ点での存在](../papers/sections/four-slices-on-edges.tex) も得る。
 
 [定理131.1](../papers/sections/common-torus-class.tex) はトーラスのホモロジー類を [四次元の球での局所的な類](../papers/sections/regular-ball-class.tex) により [最初の円周の指標](../papers/sections/changing-the-radius.tex) と同定する。[独立な二点](../papers/sections/torus-class-on-edges.tex) を使うと、一つの整係数の類で体積の大半の点を通れる。これらのトーラスへの偏極の制限は全て同じ次数 $n$ をもつ。[局所的な積束の場合](../papers/sections/two-length-class.tex) はその全てのファイバーで同じ類を得る。[系136.1](../papers/sections/torus-near-concentration.tex) は集中点の近くに互いに距離 $s$ 以上のこのようなトーラスを少なくとも $c_*t/s^3$ 個与える。正則曲線の存在は未証明である。
@@ -140,6 +154,8 @@ $d=H^3$、$c=Hc_2(X)$、$D$ は $H/d^{1/3}$ の Ricci 平坦計量の直径と�
 **長さの二乗を用いた評価。** [枠の展開稿定理107.1](../papers/sections/norm-square-test.tex) は、[二つの指数](../papers/sections/two-tensor-exponents.tex) をまとめて、テンソルの勾配には $14/5$ 乗、関数の Hessian には $8/3$ 乗の重みなしの上界を与える。後者では $|df|+|d\Delta f|$ が有界であればよく、極限双対性稿定理179.1で用いた $\int|\nabla^2\Delta f|$ の上界は不要である。[二階微分の分布](../papers/sections/tensor-weak-endpoint.tex) と [高い側の評価](../papers/sections/local-tensor-recovery.tex) を使い、[同稿定理110.2](../papers/sections/tensor-gradient-convergence.tex) で定理99.1の商上の滑らかなコンパクト台の同変テンソルを近似し、一階の誤差を $L^{14/5}$ で、二階の誤差を弱 $L^{7/5}$ で零に近づける。
 
 **Kähler 三次元での枠の展開。** [枠の展開稿定理99.1](../papers/sections/seven-fifths-setting.tex) は、基点の単位球で規格化して各固定球の $\int|\mathrm{Rm}|^{7/5}\,dm_i\to0$ を仮定し、実六次元の閉 Ricci 平坦 Kähler 多様体の極限をユークリッド運動群の閉部分群によるユークリッド空間の商として表す。[二種類の対称化](../papers/sections/tensor-complex-projection.tex) と [階数一の部分での消滅](../papers/sections/rank-one-gradient.tex) を使って [重みを残した勾配評価](../papers/sections/weighted-tensor-heat.tex) を得る。[高い切断での二階微分](../papers/sections/heat-high-level.tex) を抑え、[同稿定理104.1](../papers/sections/cutoff-commutator.tex) と [系105.1](../papers/sections/seven-fifths-quotient.tex) で熱流と微分の交換および座標の勾配を回復する。定理96.1の曲率の指数の変更は含まない。
+
+## 三次元を仮定した中間結果
 
 **曲率の $4/3$ 乗と Hessian の $8/3$ 乗。** [極限双対性稿定理179.1](../papers/sections/four-thirds-curvature.tex) は閉 Ricci 平坦 Kähler 三次元多様体で、確率体積測度を使い $|du|+|\Delta u|+|d\Delta u|\le L$、$\int|\nabla^2\Delta u|\le L$ として
 $$ \int|\nabla^2u|^{8/3}\le C_L\left(1+\int|\mathrm{Rm}|^{4/3}\right) $$
@@ -184,6 +200,8 @@ $$d=o(D^{12}/N^3)\quad\Longrightarrow\quad \lambda_1=o(D^{-1}+d^{1/6}/D^2)$$
 **三次元の第一極小値と閉区間への帰着。** 指定した変形点の三次コホモロジーの Hodge ノルムの第一極小値を $\lambda_1$ とする。[極限双対性稿定理100.1と系100.2](../papers/sections/fourth-minimum.tex) は本質次元三で第四の長さを $t$ とすると、最初のトーラスが水平面の複素直線の直交補方向を $J$ で移した一本の場合を除き、$D^3t\lambda_1\to0$、$D\lambda_1\to0$ を与える。[定理99.1](../papers/sections/angular-spacing.tex) では一つの原始指標から来る周期の閉群が実直線の全体になる。[補題96.1](../papers/sections/regular-heat-paths.tex) で熱試験の勾配による流れを用い、[系97.2](../papers/sections/scalar-path-rule.tex) で各指標の可積分性を示し、[補題98.1](../papers/sections/cylinder-characters.tex) で円筒の二つの関数のヤコビアンを積分する。二次元の [短い整三次類稿定理34.1](../papers/sections/diameter-power.tex) と合わせて、$d=O(D^6)$ かつ $\liminf D\lambda_1>0$ なら長さ一の閉区間だけが残る。密度の下界も曲率の積分の上界も課さない。
 
 **全ての候補で曲率の $3/2$ 乗平均が発散。** $b_3$ が有界で原始次数が発散し、[極限双対性稿系29.2](../papers/sections/one-phase.tex) の変形点を選ぶとする。[テンソルの近似稿定理62.1と系62.2](../papers/sections/curvature-mean-divergence.tex) は、直径一での曲率の $3/2$ 乗平均が無限大に発散することを示す。一次元は [枠の展開稿定理96.1](../papers/sections/interval-contradiction.tex)、三次元は [極限双対性稿定理74.3](../papers/sections/curvature-obstruction.tex) を用いる。以下の二次元での候補の分析は背理法の途中である。[テンソルの近似稿補題56.1](../papers/sections/short-controlled-paths.tex) と [命題58.1](../papers/sections/last-regular-centre.tex) で反射の手前まで積分を抑えて進む。[命題59.1](../papers/sections/sign-between-first-and-second.tex) と [命題60.1](../papers/sections/link-around-reflection.tex) で短い閉路に沿って第二の指標を反転させる。[定理61.1](../papers/sections/reflected-graph-sum.tex) では水平変位の寄与が帰りに加算され、定理55.1に反する。Betti 数だけからこの曲率積分の上界を導く問題は未解決である。
+
+## 二次元極限の密度とテンソルの近似
 
 **第二の指標を運ぶ経路の条件。** [テンソルの近似稿補題47.1](../papers/sections/two-angular-periods.tex) で、二つの整三次類のノルムの上界をそれぞれ $\sqrt V/r$、$\sqrt V/(ru)$ の定数倍とすると、同じ規格化で周期の面積は消える。[補題48.1](../papers/sections/second-torus-graph.tex) は辺で反射が符号を替える指標と水平変位の組合せが非零となる経路の組を極限で与える。[第49–52節](../papers/sections/curve-control-measure.tex) は近似列の経路上の集中と角座標を扱う。[補題53.1](../papers/sections/integral-transgression.tex) で角と三座標を移動して整三次類を作り、[命題54.1](../papers/sections/path-period-control.tex) で調和射影のノルムと周期の虚部を評価する。[定理55.1](../papers/sections/second-path-criterion.tex) は近似列で所定の条件を満たす経路の水平変位の和が消えることを示す。
 

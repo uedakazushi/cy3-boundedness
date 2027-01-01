@@ -3462,4 +3462,25 @@ def check_changing_one_coordinate():
 
 check_changing_one_coordinate()
 
+# Three successive replacements, common orientation and volume scale.
+def check_adding_the_three_moves():
+    from sympy import Matrix, symbols, eye, Rational as Q, simplify
+    minus,plus,d = [Matrix(symbols(name+"0:3")) for name in ("m","p","d")]
+    eta = Matrix([symbols("e0:3")])
+    current = minus.copy()
+    total = 0
+    for j in range(3):
+        cycle = eye(3)[:,[(j+1)%3,(j+2)%3,j]]
+        assert cycle.det() == 1
+        current[j] = plus[j]+d[j]
+        total += (eta*cycle)[2]*(current[j]-minus[j])
+    assert simplify(total-(eta*(d+plus-minus))[0]) == 0
+    t,s,l = symbols("t s l", positive=True)
+    assert simplify((t*s*l)/s**2-t*l/s) == 0
+    assert Q(1,128)/2 == Q(1,256)
+    assert (1+Q(1,256))-1 > 0
+
+
+check_adding_the_three_moves()
+
 print("Auxiliary equalities and finite checks passed.")
