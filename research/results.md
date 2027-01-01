@@ -27,6 +27,8 @@ $d=H^3$、$c=Hc_2(X)$、$D$ は $H/d^{1/3}$ の Ricci 平坦計量の直径と�
 
 ## 二次元極限の密度とテンソルの近似
 
+**一本の勾配と拡大極限の本質次元。** 本質次元三で水平三平面に複素直線があり、対数密度の球平均が負の無限大に向かう点を考える。熱試験 $v$ の勾配の長さの精密値が正で $r^2\operatorname{Av}_{B_r}|\mathcal S(v)|^2=O(r^{2a})$、$a>0$ とする。[極限双対性稿定理125.1](../papers/sections/persistence-of-dimension.tex) は、この点の全ての拡大極限が直線と本質次元二の空間の積になることを示す。$\mathcal S$ は持ち上げた Hessian の弱極限である。[横方向の成分と密度の積](../papers/sections/weighted-transverse-component.tex) の微分と [中央値](../papers/sections/logarithmic-balls.tex) により、[横方向の成分が消える](../papers/sections/normal-decay.tex) ことも得る。二次元に落ちる場合の [跡の計算](../papers/sections/lost-horizontal-trace.tex) と [対数平均の変化](../papers/sections/logarithmic-dimension-drop.tex) を使う。Xingying Li 第9、11、18、20節、RCD 空間の分裂と一次元の分類に依存する。
+
 **三次元に必要な次数の下界。** 指定した変形点で本質次元三とする。$t,s$ を直径一での第四、第五の長さとすると、[極限双対性稿定理117.1](../papers/sections/fifth-intersection.tex) と [定理118.1](../papers/sections/cubic-diameter.tex) により
 $$s\le C d^{1/3}/D^4,\qquad d\ge c_*D^3/t^3,\qquad d/D^3\to\infty.$$
 さらに $N_*=\min(\log(2+c),\log(2+D))$ として $d=o(D^{12}/N_*^3)$ なら $\lambda_1=o(d^{1/3}/D^4)$。最初の角方向で偏極を検出できないとき、[第二の指標を射影して運び](../papers/sections/second-vertical-character.tex)、[第五の長さまでの管](../papers/sections/tube-at-fifth-length.tex) から整四次類を作る。Xingying Li 第9–10、18、20節と同稿定理103.2、114.1を使う。

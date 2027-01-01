@@ -2616,4 +2616,20 @@ def second_polarization():
 
 second_polarization()
 
+def logarithmic_dimension_drop():
+    # Horizontal part of the derivative of w times the line component.
+    e, u, z, b, c, q, x, y, a, h = symbols("e u z b c q x y a h")
+    J = Matrix([[0,-1],[1,0]])
+    E, beta, horizontal = Matrix([e,u]), Matrix([b,c]), Matrix([x,y])
+    Bnu = J*(q*beta-z*horizontal)
+    assert simplify((z*horizontal-q*beta).dot(E)+Bnu.dot(J*E)) == 0
+    # Log mass change in 1D and 2D. The shorter arc can saturate.
+    r, L, H, K = symbols("r L H K", positive=True)
+    assert simplify(1/(r/r**3)-r**2) == 0
+    for short_u, short_one in [(r,1),(r,L),(L,L)]:
+        mass_ratio = (r*short_u*H)/(short_one*K)
+        assert simplify(H/K/(mass_ratio/r**3)-r**2*short_one/short_u) == 0
+
+logarithmic_dimension_drop()
+
 print("Auxiliary equalities and finite checks passed.")

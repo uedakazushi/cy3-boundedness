@@ -1,0 +1,110 @@
+% !TeX root = ../limit-duality.tex
+\section{二次元に落ちるときの水平方向の跡}\label{sec:lost-horizontal-trace}
+
+補題\ref{lem:single-splitting-gradient}で $d'=2$ とする．
+このとき $K$ は本質次元一の $\RCD(0,5)$ 空間であり，
+\cite[定理1.1]{KL} により直線，円周，半直線，閉区間のいずれかである．
+弧長座標を $y$ とし，極限測度を $dl\,h(y)\,dy$ と書く．
+$h^{1/5}$ は非負凹で内点で正である．直線または円周では $h$ は定数である．
+
+\begin{proposition}\label{prop:lost-horizontal-trace}
+以上に加え，元の $Y$ で $\sigma=\langle T,\xi\rangle$ が
+$B_{Rr}(x)$ 上で，各固定した $R>0$ に対して確率で零に近づくとする．
+このとき
+\begin{equation}\label{eq:lost-horizontal-trace}
+     W_\infty=\log h-\operatorname{Av}_{B_1(o)}\log h .
+\end{equation}
+\end{proposition}
+\begin{proof}
+\proofstep{平行な回転を使う}
+$J T_r$ は六次元の枠でとる．水平射影を $Y_r'$ とすれば，
+その計量双対は $B_r(T_r,\cdot)$ である．ここで $B_r$ は二形式 $B$ を
+拡大単位で表したものとする．
+$\operatorname{div}_{m_r}Y_r'=0$ は $S_B$ が閉じていることによる．
+六次元の垂直成分の長さは $|\sigma|$ であり，仮定と勾配の上界から
+各球で $Y_r'-J T_r$ は平均二乗で零に近づく．
+
+前節末尾の $u_r$ に対して $B_r(T_r,\nabla u_r)$ は局所的に
+$L^2$ 強収束する部分列をもつ．
+実際，\eqref{eq:cost-pair}と同じく，平行形式の微分は零であるから，
+固定した球上での微分の二乗積分は有界である．
+ここで $u_r$ には全空間での Laplacian の上界
+$\|\Delta u_r\|_2\le C$ と滑らかな近似列での積分 Bochner 公式を用いる．
+$v_r$ の持ち上げは局所的に Hessian の二乗積分が零に近づくようにできる．
+この最後の点を詳しく言うと，近似多様体上で
+$|\nabla v_r|^2-1$ の Laplacian を内側の切断と積分する．
+$\nabla\Delta v_r$ はもとの単位での熱試験の上界により
+拡大単位では $O(r^2)$ であり，勾配の長さは内球より広い球でも
+平均二乗で一に近い．Laplacian の一様有界な非負の切断と
+Bochner 公式により主張が従う．
+従って Rellich の定理を使える．
+
+\proofstep{残る一因子が端をもつ場合}
+まず $K$ が半直線または閉区間とする．$Y_r'$ の局所弱極限は
+$\partial_l$ に直交し発散零である．
+実際，局所有界なベクトルの弱収束は勾配との組で検査できる．
+各座標近傍の内側では，二本の座標勾配の強収束近似に対する成分をとり，
+強収束する任意の試験勾配には，極限でのその二成分による
+$L^2$ 近似を用いればよい．端の小近傍は質量が小さいので，
+有界勾配の試験には端を含めてもこの弱収束を使える．
+よって極限を $U(l,y)\partial_y$ とすると $\partial_y(hU)=0$ である．
+端で零になる条件を課さずコンパクト台の Lipschitz 関数で試験できるから，
+$hU=0$ である．従って前段により
+\[
+                    B_r(T_r,\nabla u_r)\to0
+                                 \quad\text{in }L^2_{\mathrm{loc}}
+\]
+である．
+
+内点でコンパクト台の試験 $u$ と $\psi$ をとる．
+$\psi$ の台の近くで $y$ に一致する $f$ をとり，前節の近似を行う．
+$h$ は内点で局所 Lipschitz，正であるから滑らかな内点切断を使える．
+$T_r,\nabla f_r,Y_r'$ は台の近くで元の三次元の水平空間の
+ほとんど正規直交する基底になる．これは各内積が平均二乗で
+所定の値に近づく意味であり，逆行列を使う必要はない．
+実際，これらの三本を列とする行列 $E$ について
+$|EE^t-I|^2=|E^t E-I|^2$ である．
+
+第三の方向における $\mathcal S_r(u_r)$ の値は，$Y_r'$ を $J T_r$ に
+替えても局所一乗で誤差が零に近づく．ところが
+\begin{equation}\label{eq:lost-j}
+                \int\psi_r\mathcal S_r(u_r)(J T_r,J T_r)\,dm_r\to0 .
+\end{equation}
+実際，滑らかな近似多様体上で $J T_r$ の発散は零である．
+部分積分すると，$J T_r$ 自身を微分する項は第一段の
+Hessian の評価で零に近づく．残る項は各 $r$ で極限に戻すと
+\[
+            -\int B_r(T_r,\nabla\psi_r) B_r(T_r,\nabla u_r)\,dm_r
+\]
+である．$\psi_r$ には一様 Lipschitz な強収束近似を用い，
+第二因子の収束を使う．
+前節末尾の二方向の式と合わせて
+\[
+       \int\psi_r\tr_{\mathcal H}\mathcal S_r(u_r)\,dm_r
+             \longrightarrow\int\psi (u_{ll}+u_{yy})\,dm_\infty
+\]
+となる．この計算は元の三次元の Hessian の跡を
+拡大極限の二次元の跡に置き換える際に必要である．
+
+\proofstep{密度を同定する}
+\eqref{eq:log-test-limit}から
+\[
+   \int W_\infty\operatorname{div}_{m_\infty}(\psi\nabla u)\,dm_\infty
+              =-\int\psi (h'/h)\,\partial_yu\,dm_\infty .
+\]
+$u$ を $\psi$ の台の近くで $y$ または $l$ とし，
+$\psi$ には $h$ の逆数を掛けた内点の滑らかな関数を使える．
+よって $W_\infty-\log h$ は連結な内部で分布微分が零である．
+単位球の平均により \eqref{eq:lost-horizontal-trace}を得る．
+
+\proofstep{端がない場合}
+$K$ が直線または円周ならば，局所で $y$ は調和な単位勾配の関数となる．
+この場合は $u$ として局所で $y$ に一致する滑らかな切断をとる．
+その台の内側の $y$ に一致する部分で，近似 $u_r$ の六次元の
+Hessian の二乗積分は局所的に零に近づく．
+実際，第一段の Bochner 公式の議論において，
+$\Delta u_r$ はそこで二乗積分で零に近づくから，
+$\nabla\Delta u_r$ を含む項は部分積分を一度行えばよい．
+従って \eqref{eq:log-test-limit}により $W_\infty$ は $y$ に関しても
+定数になり，\eqref{eq:lost-horizontal-trace}が成り立つ．
+\end{proof}

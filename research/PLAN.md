@@ -1,6 +1,6 @@
 # Calabi–Yau 三次元多様体の有界性　研究方針
 
-2027-01-01　v16.3　[再生成方法と資料一覧](../README.md) ｜ [作業指示](../AGENTS.md)
+2027-01-01　v16.4　[再生成方法と資料一覧](../README.md) ｜ [作業指示](../AGENTS.md)
 
 ## 本研究の方針
 
@@ -14,7 +14,7 @@
 4. **曲率の二乗平均の発散。** 上記の変形点では [枠の展開稿定理98.1](../papers/sections/diameter-curvature.tex) で $D_i^4 c_i/d_i^{1/3}\to\infty$、従って $d_i=o(D_i^{12}c_i^3)$ である。$b_3=4$ も含む。証明は [熱流と展開稿定理128.1](../papers/sections/exclude-rectangle.tex) による閉区間への帰着と、[枠の展開稿定理96.1](../papers/sections/interval-contradiction.tex) による $r_i^3\int|\mathrm{Rm}|^{3/2}d\mu_i$ の正の下界を使う。$r_i$ は区間の場合に直径を除く最大の長さである。[同稿定理1.1](../papers/sections/frame-setting.tex) の熱流による商の構成と [定理45.1](../papers/sections/twist-diagonal.tex) の接続を変えた熱核の跡を使い、[命題95.1](../papers/sections/fourth-angles.tex) で長い閉路の上の周期を得る。
 5. **曲率の $3/2$ 乗平均の発散。** [テンソルの近似稿定理62.1と系62.2](../papers/sections/curvature-mean-divergence.tex) は同じ変形点で直径一の $\int|\mathrm{Rm}|^{3/2}d\mu_i\to\infty$ を示す。背理法で残る二次元の [平坦な軌道体の閉円板](../papers/sections/critical-orbifold-disc.tex) を [反射による格子の保存](../papers/sections/edge-flux-lattice.tex)、[二次類の三重積](../papers/sections/first-angular-obstruction.tex)、[第二の指標を反転する経路](../papers/sections/reflected-graph-sum.tex) で排除する。
 6. **閉区間以外での第一極小値。** 三次コホモロジーの Hodge ノルムの第一極小値を $\lambda_1$ とする。[極限双対性稿定理100.1と系100.3](../papers/sections/fourth-minimum.tex) は、指定した点で $d=O(D^6)$ かつ $\liminf D\lambda_1>0$ ならば極限が閉区間であることを示す。[同稿定理105.1](../papers/sections/diameter-branches.tex) は閉区間以外で $d=o(D^{12}/\log^3(2+c))$ ならば $\lambda_1=o(D^{-1}+d^{1/6}/D^2)$ を与える。三次元では [円筒上の写像](../papers/sections/cylinder-characters.tex) と [第五の長さの周期](../papers/sections/fifth-spacing.tex)、二次元では [短い整三次類稿第91節](../papers/sections/surface-chern.tex) を使う。
-7. **三次元での指数。** [極限双対性稿定理106.1](../papers/sections/bracket-and-lengths.tex) は垂直な括弧が正の測度の部分で非零なら $v\le Cts$ を示す。$t,s,v$ は第四から第六の長さである。[同稿定理117.1](../papers/sections/fifth-intersection.tex) と [定理118.1](../papers/sections/cubic-diameter.tex) は本質次元三で $s\le C d^{1/3}/D^4$、$d/D^3\to\infty$ を示す。$N_*=\min(\log(2+c),\log(2+D))$ として $d=o(D^{12}/N_*^3)$ なら $\lambda_1=o(d^{1/3}/D^4)$。
+7. **三次元での指数。** [極限双対性稿定理106.1](../papers/sections/bracket-and-lengths.tex) は垂直な括弧が正の測度の部分で非零なら $v\le Cts$ を示す。$t,s,v$ は第四から第六の長さである。[同稿定理117.1](../papers/sections/fifth-intersection.tex) と [定理118.1](../papers/sections/cubic-diameter.tex) は本質次元三で $s\le C d^{1/3}/D^4$、$d/D^3\to\infty$ を示す。$N_*=\min(\log(2+c),\log(2+D))$ として $d=o(D^{12}/N_*^3)$ なら $\lambda_1=o(d^{1/3}/D^4)$。 [同稿定理125.1](../papers/sections/persistence-of-dimension.tex) は、密度が消え一本の勾配が残る点で Hessian の局所積分条件から、全ての接空間で三次元が保たれることを示す。
 
 [結果索引](results.md) に各稿の数値評価と証明箇所を、[整構造ノート](rank-one.md) に点検と障害を記す。階数一般については [nef 類の稿](../papers/nef-classes.tex)、Li I・II の初版については [検証資料](li-review.tex) を参照。外部結果への依存は [原稿一覧](../README.md) と各稿に示す。
 
@@ -26,7 +26,7 @@
 2. **低次数の部分スキームの構成。** $d$ が発散する列で、$\chi(\mathcal O_Z)<0$ かつ $HZ=o(d^{1/3})$ の一次元閉部分スキームを探す。最小の種数一の台だけを厚くしても負にはならない（系11.10）。固定した $n=8192$ での系13.3は、交点数二つと符号条件での代替になる。主稿定理19.1では曲面の次数を一に固定できる。次は $|H|$ の滑らかな曲面上で小さい類が曲線の差になる条件を調べる。さらに三次元内の曲線を厚くした基本変換により、一般曲面に含まれない曲線での傾きを調べる。
 3. **普遍被覆での除外範囲。** 被覆が階数三以上のとき、ファイブレーションを持つ双有理模型の有界次数の偏極を戻したとき、三乗の負の発散を排除する。[整構造ノート](rank-one.md) 第6節の不変な半直線と第二 Chern 類を使い、変換された偏極の第二 Chern 数の上界を調べる。普遍被覆自体に相対 Picard 数一の因子収縮がある場合は解決した。小収縮を経て初めて因子収縮が現れる場合、どこまで同じ方法が使えるか調べる。階数二では両端が小収縮になる場合に、フロップの前後の三乗と第二 Chern 数を比較する。
 4. **変形の境界。** [境界稿第6節](../papers/sections/branch-differential.tex) で $1+J_E\le l$ を確かめる。孤立特異点では第20節の $\delta_p=0$ のとき局所の枝が余次元一で正則か、$\delta_p=1$ のとき接錐の線型成分に重複がありうるかを調べる。特異曲線については一般の横断型が $A_1$ 以外の場合や曲線同士の交点で、局所の平滑化方向の数とリンクの周期を調べる。正規化の微分の消滅を許すなら、式 (2) の重み付き和を第三 Betti 数で抑える。
-5. **計量からの別経路。** [極限双対性稿第115節](../papers/sections/second-vertical-character.tex) の二つの指標の長さと、垂直な括弧が消えない場合の密度を調べる。[同稿第102節](../papers/sections/density-test.tex) の切断に必要な横方向の勾配の構成を広げる。三次元の [同稿定理68.1](../papers/sections/hessian-peaks.tex) の多数の球上での集中と、[テンソルの近似稿定理62.1](../papers/sections/curvature-mean-divergence.tex) の曲率の集中の排除も課題である。
+5. **計量からの別経路。** [極限双対性稿定理125.1](../papers/sections/persistence-of-dimension.tex) の直線に直交する曲面で、平行な回転から得られる等長変換の固定点を調べる。[同稿第102節](../papers/sections/density-test.tex) の切断に必要な横方向の勾配の構成を広げる。三次元の [同稿定理68.1](../papers/sections/hessian-peaks.tex) の多数の球上での集中と、[テンソルの近似稿定理62.1](../papers/sections/curvature-mean-divergence.tex) の曲率の集中の排除も課題である。
 6. **階数一般の稿の公表準備。** [nef ノート](nef.md) に沿い、極端半直線の次数評価、nef でない集合の閉性、解析的な鎖からの移行、Lutz との関係を重点的に再検査する。
 
 ## 共通の研究・保存原則と許可

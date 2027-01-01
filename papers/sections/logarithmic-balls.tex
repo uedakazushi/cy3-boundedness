@@ -1,0 +1,80 @@
+% !TeX root = ../limit-duality.tex
+\section{球上の対数平均を用いた規格化}\label{sec:logarithmic-balls}
+
+$W=\log w$ とおく．中心 $x$ を固定し，$0<r\le1$ について
+\[
+     b(r)=\operatorname{Av}_{B_r(x)} W,\qquad
+     M(r)=m(B_r(x)),\qquad
+     P(r)=b(r)-\log\big(M(r)/r^3\big)
+\]
+と定める．$P(r)$ は熱流の作用素とは異なる．
+
+\begin{lemma}\label{lem:logarithmic-balls}
+\cite[命題9.3，定理11.2，第11.5節]{XLi} の下で
+\begin{align}
+   &\operatorname{Av}_{B_r(x)}|W-b(r)|^2\le C,\qquad
+                  P(r)\ge-C,                                         \label{eq:log-osc}\\
+   &\operatorname*{ess\,sup}_{B_r(x)} W
+                                \le b(r)+P(r)+C .                      \label{eq:log-upper}
+\end{align}
+従って $b$ と $P$ は隣接する二進半径の間で有界な差しかもたない．
+\end{lemma}
+\begin{proof}
+平均二乗の上界は \cite[(9.2)]{XLi} による．
+同氏の $G(r^2,x)$ は $b(r)$，$N(r^2,x)$ は
+$\log(M(r)/r^3)$ と有界な差しかもたない．
+よって (11.6) から $P(r)$ の下界が従う．
+ほとんど全ての $y\in B_r(x)$ について，同氏の第11.5節から
+\[
+         W(y)\le2G(r^2,y)-N(r^2,y)+C
+                  \le 2b(r)-\log(M(r)/r^3)+C .
+\]
+最後の主張は倍加性と平均二乗の上界から従う．
+\end{proof}
+
+次の評価には，中心における全ての小さい半径での一つの熱試験の
+Hessian の積分を使う．$r_k=2^{-k}$，$b_k=b(r_k)$ とし，
+\begin{equation}\label{eq:one-heat-energy}
+       r^2\operatorname{Av}_{B_r(x)} A_v^2\le C_x r^{2a}
+                          \qquad (0<r<r_0)
+\end{equation}
+をある $a>0$ に対して仮定する．
+$S_v$ の $B_{r_k}(x)$ 上の中央値を一つ $s_k$ とする．
+
+\begin{lemma}\label{lem:median-variation}
+任意の固定した $R\ge1$ と $\epsilon>0$ に対し，
+十分大きい $k$ で
+\begin{equation}\label{eq:median-variation}
+     |S_v-s_k|\le C_{x,R,\epsilon}e^{b_k}r_k^a
+\end{equation}
+が，$B_{Rr_k}(x)$ での割合が $1-\epsilon$ 以上の部分で成立する．
+さらに
+\begin{equation}\label{eq:median-step}
+          0\le s_k\le C_x e^{b_k},\qquad
+          |s_{k+1}-s_k|\le C_x e^{b_k}2^{-ak}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+$B_{Rr_k}(x)$ から独立に二点をとる．二点の最短線の全体で
+$w\le C_{R,\delta} e^{b_k}$ が確率 $1-\delta$ 以上で成り立つ．
+実際，第一の端の値には \eqref{eq:log-osc}と倍加性を用いる．
+\cite[系9.4]{XLi} により，線分の全点で同じ半径の球の質量を
+同時に比較できる．線分上のほとんど全ての時刻では密度が通常の
+球の極限であるから，半径を零にして上の評価を得る．
+$w$ の連続な代表を用いれば全時刻に成立する．
+
+線分不等式と \eqref{eq:one-heat-energy}により，
+$A_v$ の弧長積分の期待値は $C_{x,R}r_k^a$ 以下である．
+従って補題\ref{lem:weighted-transverse-component}より，
+二点の $S_v$ の差は，確率 $1-2\delta$ 以上で
+$C_{x,R,\delta} e^{b_k}r_k^a$ 以下となる．
+一方の端を $B_{r_k}(x)$ の中で中央値以上の部分または以下の部分に
+制限しても，その確率は倍加性で下から抑えられる．
+よって $\delta$ を十分小さくすれば \eqref{eq:median-variation}を得る．
+半分の球の中央値にもこの評価を使える．
+中央値の上界は $S_v\le\Lip(v) w$ と \eqref{eq:log-osc}による．
+\end{proof}
+
+特に $s_k e^{-b_k}\to0$ の部分列では
+$|\sigma|\to0$ が任意の $B_{Rr_k}(x)$ で確率収束の意味で成立する．
+実際，$w e^{-b_k}$ とその逆数は確率に関して有界である．

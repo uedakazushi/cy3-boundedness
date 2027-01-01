@@ -1,0 +1,89 @@
+% !TeX root = ../limit-duality.tex
+\section{一本の勾配による分裂と対数密度の弱極限}\label{sec:single-splitting-gradient}
+
+\eqref{eq:one-heat-energy}を仮定し，$|T|$ の精密値が中心 $x$ で
+正であるとする．$v$ を定数倍してこの値を一とする．
+$r\downarrow0$ の列で
+\[
+     Y_r=(Y,r^{-1}d,M(r)^{-1}m,x),\qquad
+     v_r=(v-v(x))/r,\qquad W_r=W-b(r)
+\]
+とおく．以後の拡大は必要に応じて部分列で行う．
+$Y_r$ の測度を $m_r$ と書き，$T_r=\nabla v_r$ とする．
+スカラー関数 $W_r$ は $Y_r$ の対数密度から単位球での平均を引いたものに
+等しい．
+
+\begin{lemma}\label{lem:single-splitting-gradient}
+拡大極限 $(Y_\infty,m_\infty,o)$ は
+$\R\times K$ と測度も含めて分裂し，$v_r$ の極限は実座標 $l$ となる．
+$W_r$ は固定した球で $L^2$ 弱収束するようにでき，極限を $W_\infty$
+とすると
+\begin{equation}\label{eq:mean-change}
+ b(br)-b(r)\ \longrightarrow\
+      \operatorname{Av}_{B_b(o)} W_\infty
+                 \qquad\text{（各固定した $b>0$）}.
+\end{equation}
+本質次元 $d'$ は一，二，三のいずれかであり，三であれば
+\begin{equation}\label{eq:p-full}
+           P(r)\to\operatorname{Av}_{B_1(o)}
+                      \log(dm_\infty/d\HH^3).
+\end{equation}
+また $d'=1$ なら $W_\infty=0$ である．
+\end{lemma}
+
+\begin{proof}
+$|\nabla v_r|$ は平均二乗で一に近づき，$\Delta v_r$ は一様に零に近づく．
+従って \cite[補題9.6，定理22.2の証明]{XLi} の単位勾配の議論により，
+極限は調和な分裂座標となる．
+本質次元の上界は \cite[定理2.6]{BPS} による．
+\eqref{eq:log-osc}と倍加性で $W_r$ は各固定した球上で二乗積分が有界であり，
+球面の測度は零だから \eqref{eq:mean-change}を得る．
+$d'=3$ では \cite[命題9.12(1)]{XLi} を適用する．
+$Y_r$ での三次元密度の対数は $W-\log(M(r)/r^3)$ だから
+その単位球での平均が \eqref{eq:p-full}を与える．
+
+$d'=1$ のときを含めて，次の方向微分の式を使う．
+$u$ を $Y_r$ の熱試験，$\psi$ を有界 Lipschitz 関数とすると
+\begin{equation}\label{eq:log-test-limit}
+   \int W_r\operatorname{div}_{m_r}(\psi\nabla u)\,dm_r
+             =-\int\psi\big(\Delta u-\tr_{\mathcal H}\mathcal S_r(u)\big)\,dm_r .
+\end{equation}
+$\mathcal S_r$ は六次元の Hessian の弱極限を拡大単位で表したものとする．
+実際，\cite[(11.15)]{XLi} と \eqref{eq:angular-hessian}を使えばよい．
+$u=v_r$ について，右辺の係数の絶対値は
+$\sqrt3\,r A_v$ 以下であり，各固定した球で二乗積分が零に近づく．
+左辺では極限上のコンパクト台の Lipschitz 関数を
+共通の Lipschitz 上界と勾配の強収束で近似して $\psi$ とすれば，
+$\int W_\infty\partial_l\psi\,dm_\infty=0$ を得る．
+$d'=1$ では定数となり，単位球の平均が零だから結論を得る．
+\end{proof}
+
+\subsection{試験と二次の式の収束}
+
+次節で用いる近似を記す．$Y_\infty$ のコンパクト台の有界 Lipschitz 関数
+$u\in D(\Delta)$ で $\Delta u$ が有界なものを用いる．
+$u_r$ は，$u_r,\nabla u_r,\Delta u_r$ がそれぞれ強く収束し，
+関数，勾配，Laplacian が一様有界な熱試験で近似できる．
+実際，$u-\Delta u$ の一様有界な強収束近似に
+$(1-\Delta)^{-1}$ を作用させる．
+レゾルベントの収束とエネルギーの収束は \cite[第2節]{AH} の熱流の
+収束による．勾配の上界は熱流での $C/\sqrt t$ の上界を
+$e^{-t}\,dt$ で積分すればよい．
+さらに小さい正時刻の熱流を使い，各 $Y_r$ 上でグラフノルムの誤差を
+十分小さくしてよい．\eqref{eq:log-test-limit}はこの近似で使える．
+入力は各空間で有界 Lipschitz にとってよく，固定した $r$ ごとに
+もとの滑らかな近似列の上でも熱試験をとれる．
+
+$\mathcal S_r(u_r)$ は二乗積分が一様有界であり，
+$Y_\infty$ の勾配を強く近似する二つの勾配に入れたときは
+水平方向の Hessian の弱収束を使える．
+以下では片方を $T_r$ とするか，両方に上の近似で得る同じ
+$\nabla f_r$ を入れる．後者については
+\[
+  2\int\psi\,\operatorname{Hess}u_r(\nabla f_r,\nabla f_r)
+   =-2\int\operatorname{div}(\psi\nabla f_r)\langle du_r,df_r\rangle
+             +\int |df_r|^2\operatorname{div}(\psi\nabla u_r)
+\]
+から直接従い，$v_r$ については局所的に同じ式を用いる．
+これらの式の積分は $m_r$ に関する．
+$\psi$ は共通の有界な台にある一様 Lipschitz な強収束近似とする．

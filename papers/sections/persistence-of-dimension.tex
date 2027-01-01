@@ -1,0 +1,64 @@
+% !TeX root = ../limit-duality.tex
+\section{一本の勾配がある点で本質次元が保たれること}\label{sec:persistence-of-dimension}
+
+\begin{theorem}\label{thm:persistence-of-dimension}
+本質次元三で水平三平面が複素直線を含むとし，
+第\ref{sec:angular-data}節の熱試験と六次元の枠の外部入力，
+\cite[第9，11，20節]{XLi} の密度の比較と連鎖律，
+\cite{AH,BPS,Gigli,KL} の極限での解析，分裂と一次元の分類を用いる．
+ある一つの熱試験 $v$ について $|T|=|\nabla v|$ が $x$ で
+正の精密値をもち，\eqref{eq:one-heat-energy}と
+\eqref{eq:mean-dies}が成り立つとする．このとき
+\begin{enumerate}
+\item \eqref{eq:normal-decay}が成立する．
+\item $P(r)$ は $r\downarrow0$ で有界であり，
+\begin{equation}\label{eq:relative-cubic}
+    \operatorname*{ess\,sup}_{B_r(x)}w\le C_x M(r)/r^3,\qquad
+      M(ur)/M(r)\le C_x u^3\qquad(0<u\le1)
+\end{equation}
+となる．
+\item $x$ での任意の拡大極限は本質次元三であり，
+一本の実直線と本質次元二の因子とに測度も含めて分裂する．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+第一の主張は命題\ref{prop:normal-decay}である．
+第二のために $P_k=P(2^{-k})$ とする．
+補題\ref{lem:logarithmic-dimension-drop}の定数 $C$ に対し
+$-m\log 2+C<-2$ となる正整数 $m$ を固定する．
+ある $C_x$ があって
+\[
+                       P_k>C_x\quad\Longrightarrow\quad P_{k+m}<P_k-1
+\]
+である．実際，これに反する $P_k\to\infty$ の列で拡大すると，
+\eqref{eq:p-full}により $d'\le2$ である．
+第一の主張により \eqref{eq:logarithmic-drop}を $u=2^{-m}$ で用いて矛盾する．
+隣接する差は有界なので，各剰余類で $P_k$ は上に有界となる．
+補題\ref{lem:logarithmic-balls}により $P(r)$ は両側に有界である．
+従って \eqref{eq:log-upper}により \eqref{eq:relative-cubic}の第一式を得る．
+さらに $\log(M(ur)/(ur)^3)\le b(ur)+C$ を用いれば第二式が従う．
+
+最後に，もし $d'\le2$ となる拡大列が一つでもあれば，
+任意の $0<u\le1$ で \eqref{eq:logarithmic-drop}が使える．
+$P$ の両側の有界性と $u\downarrow0$ での右辺の発散は両立しない．
+よって補題\ref{lem:single-splitting-gradient}により第三の主張も従う．
+\end{proof}
+
+\begin{corollary}\label{cor:one-heat-measure}
+定理\ref{thm:entropy-gap}の $E_{\mathcal L}$ と測度 $\lambda$ をとり，
+試験の可算族には第\ref{sec:angular-data}節の全てを含める．
+$\lambda$ に関してほとんど全ての点で，長さの精密値が正の
+熱試験の各勾配について前定理の結論が成立する．
+\end{corollary}
+\begin{proof}
+$p<p'<2$ を選ぶ．固定した $v$ に対し Fubini と倍加性から
+\[
+  \int r^{p'}\operatorname{Av}_{B_r(x)}A_v^2\,d\lambda(x)
+       \le C r^{p'-p}\|A_v\|_2^2 .
+\]
+二進半径で和をとれば \eqref{eq:one-heat-energy}が
+$a=1-p'/2$ に対して成立する．
+$|T|$ の精密値の存在も Poincaré 不等式で従う．
+\eqref{eq:mean-dies}は定理\ref{thm:entropy-gap}の
+\eqref{eq:gap-power}による．
+\end{proof}

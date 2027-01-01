@@ -1,0 +1,54 @@
+% !TeX root = ../limit-duality.tex
+\section{密度が消える点に残る勾配の方向}\label{sec:normal-decay}
+
+\begin{proposition}\label{prop:normal-decay}
+補題\ref{lem:single-splitting-gradient}の設定で
+\begin{equation}\label{eq:mean-dies}
+                            b(r)\longrightarrow-\infty
+\end{equation}
+とする．このとき $r\downarrow0$ で
+\begin{equation}\label{eq:normal-decay}
+                    \operatorname{Av}_{B_r(x)}|\sigma|^2\longrightarrow0 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+\eqref{eq:median-step}から $s_k\to0$ である．
+$s_k e^{-b_k}\to0$ を示せば補題\ref{lem:median-variation}と
+$|\sigma|\le\Lip v$，倍加性により十分である．
+仮に $s_k\ge\delta e^{b_k}$ となる $k$ が無限にあるとし，
+そのような $k$ から始める．$A=a\log 2>0$ とおく．
+
+\proofstep{後の尺度での増大}
+十分大きい $k$ に対し，ある $n>k$ で
+\[
+                              b_n-b_k\ge An/2
+\]
+となる．実際，そのような $n$ が一つもなければ
+\[
+        \delta e^{b_k}\le s_k\le
+             \sum_{j\ge k}|s_{j+1}-s_j|
+                \le C_x e^{b_k}\sum_{j\ge k} e^{-Aj/2}
+\]
+に反する．このような最初の $n$ をとる．同じ和の評価から，
+$k\le j\le n$ の全てで $s_j\le C'_x e^{b_k}$ である．
+
+\proofstep{増大を拡大極限で見る}
+$k\le l<n$ で $b_l-b_k\le An/4$ となる最後の $l$ をとる．
+隣接する差が有界なので $b_l-b_k\ge An/4-C$ である．
+$l\le j\le n$ で $b_j-Aj/8$ を最小にする $j$ を選ぶ．
+終点での値は $l$ での値より少なくとも $An/8$ 大きいから，
+再び隣接差の上界で $n-j\to\infty$ である．
+さらに $b_j-b_k\ge An/4-C$ であり，$s_j e^{-b_j}\to0$ となる．
+従って $r=2^{-j}$ で拡大極限をとれば，
+補題\ref{lem:normalised-density-bounds}が使える．
+ところが任意の固定した正整数 $m$ に対し最小性から
+\[
+                     b(2^{-m}r)-b(r)\ge Am/8
+\]
+が最終的に成立する．これは同補題に反する．
+\end{proof}
+
+この議論では $b(r)$ の単調性を用いていない．
+\eqref{eq:mean-dies}だけからは，小さい半径の中で $e^{b(r)}$ が
+大きくなった後に再び減少する可能性がある．
+第二段で本質次元の低下を許した評価が必要なのはこのためである．

@@ -1,0 +1,59 @@
+% !TeX root = ../limit-duality.tex
+\section{本質次元が低下した場合の球質量の比}\label{sec:logarithmic-dimension-drop}
+
+\begin{lemma}\label{lem:logarithmic-dimension-drop}
+補題\ref{lem:single-splitting-gradient}の設定で $d'\le2$ とし，
+命題\ref{prop:lost-horizontal-trace}と同じ $\sigma$ の収束を仮定する．
+全ての $0<u\le1$ について
+\begin{align}
+             &\lim_{r\to0}\big(b(ur)-b(r)\big)\le C,               \label{eq:logarithmic-upper}\\
+             &\lim_{r\to0}\big(P(ur)-P(r)\big)\le \log u+C         \label{eq:logarithmic-drop}
+\end{align}
+である．極限は指定した拡大列でとり，$C$ は普遍定数である．
+\end{lemma}
+\begin{proof}
+$d'=1$ ならば $W_\infty=0$ であり，球質量が半径に比例するので
+それぞれ零と $2\log u$ である．
+
+$d'=2$ で $K$ の全長を $L\in(0,\infty]$，
+中心の $K$ への射影を $y_0$ とし，
+$H(u)=\sup_{B_u(y_0)}h$ とおく．中心を $o$ とする極限の球で
+\begin{align*}
+       m_\infty(B_u(o))&\asymp u\min(u,L)H(u),\\
+       \operatorname{Av}_{B_u(o)}\log h&=\log H(u)+O(1) .
+\end{align*}
+実際，円周では定数密度である．区間では $h^{1/5}$ の凹性により
+$H(u/2)\ge 2^{-5}H(u)$ である．
+さらに半径 $u/2$ の区間の長さの半分以上で
+$h\ge 2^{-5}H(u/2)$ である．これは上限に近い点に向かって
+区間を二分の一に縮めて得られる．
+$\R$ 成分での長さ $u$ の区間との積を使えば質量の下界を得る．
+第二の等式のために $0\le z\le1$ で $z|\log z|$ が有界であることを
+$z=h/H(u)$ に使う．
+
+従って \eqref{eq:lost-horizontal-trace}と
+\eqref{eq:mean-change}から
+\[
+  \lim_{r\to0}\big(b(ur)-b(r)\big)=\log(H(u)/H(1))+O(1)\le C .
+\]
+また
+\[
+  \lim_{r\to0}\big(P(ur)-P(r)\big)
+          =\log\left(\frac{u^2\min(1,L)}{\min(u,L)}\right)+O(1)
+          \le\log u+C
+\]
+となる．ここで測度を球質量で規格化しているため，
+短い閉区間や円周でも定数を替える必要がない．
+\end{proof}
+
+\begin{lemma}\label{lem:normalised-density-bounds}
+同じ $\sigma$ の収束をもつ拡大列では，$d'$ を指定しなくても
+\[
+         \sup_{0<u\le1}\lim_{r\to0}\big(b(ur)-b(r)\big)<\infty .
+\]
+\end{lemma}
+\begin{proof}
+$d'\le2$ では前補題，$d'=3$ では
+\eqref{eq:p-full}により $P(r)$ が有界であるため
+\eqref{eq:log-upper}を用いればよい．
+\end{proof}

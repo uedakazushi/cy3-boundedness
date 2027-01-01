@@ -1,0 +1,56 @@
+% !TeX root = ../limit-duality.tex
+\section{横方向の成分と密度の積の微分}\label{sec:weighted-transverse-component}
+
+本質次元三の極限 $Y$ で，水平三平面が複素直線 $\mathcal L$ を含むとする．
+第\ref{sec:angular-data}節の試験，枠，$\mathcal S$ と，
+第\ref{sec:complex-character}節の $\xi,\nu=-J\xi$ を用いる．
+ここからは垂直の括弧の像にも最初の指標の位置にも条件を課さない．
+$\mathcal L$ に沿う二本の試験を得られない点で，
+一本の試験だけが残る可能性を調べる．
+まず，一本の勾配が残る点の拡大において本質次元が低下しないための
+条件を与える．
+
+\begin{lemma}\label{lem:weighted-transverse-component}
+熱試験 $v$，$T=\nabla v$ について
+\[
+       \sigma=\langle T,\xi\rangle,\qquad
+       S_v=w|\sigma|,\qquad A_v=|\mathcal S(v)|
+\]
+とおく．$S_v\in W^{1,2}(Y)$ であり，
+\begin{equation}\label{eq:weighted-transverse-component}
+                      |d S_v|\le C w A_v
+\end{equation}
+となる．さらにほとんど全ての二点を結ぶ最短線に沿い，
+$S_v$ はこの上界に速度を掛けた量で微分が抑えられる
+絶対連続な代表をもつ．
+\end{lemma}
+\begin{proof}
+$T=\beta+\sigma\xi$ とし，符号を選んだ枠で計算する．
+$E\in\mathcal L$ に対して \eqref{eq:complex-geometry}から
+\[
+ \begin{split}
+    w^{-1}d(w\sigma)(E)
+       &=\mathcal S(v)(\xi,E)-q\langle \beta,E\rangle
+                                            +\sigma\langle a,E\rangle\\
+       &=\mathcal S(v)(\xi,E)-\mathcal S(v)(\nu,JE),\\
+    w^{-1}d(w\sigma)(\xi)
+       &=\mathcal S(v)(\xi,\xi)+\langle a,\beta\rangle+h_z\sigma
+         =\mathcal S(v)(\xi,\xi)+\tr_{\mathcal V}\mathcal S(v).
+ \end{split}
+\]
+第一式には \cite[系18.5の証明]{XLi} の
+$(B_\nu T)_{\mathcal L}=J(q\beta-\sigma a)$ を用いた．
+いずれの右辺にも $\mathfrak B$ の各係数を別に評価する必要がない．
+
+第\ref{sec:angular-data}節のように，ほとんど全ての辺を有限個の枠の
+区間で覆える．各区間で $w$ と勾配の成分の微分に上の式を用い，
+符号を外すと重なりで一致する．
+$w$ の上界，\eqref{eq:angular-hessian}と
+\cite[補題20.9]{XLi} により主張が従う．
+\end{proof}
+
+\cite[第23節]{XLi} の (23.5) は括弧の像が $\R\nu$ にある場合の
+$|\sigma|$ 自身の微分を扱う．\eqref{eq:weighted-transverse-component}
+では $w$ を微分して現れる項も合わせた．
+$w$ を除くことはできないので，球上での $w$ の大きさとともに
+$S_v$ の変化を追う．
