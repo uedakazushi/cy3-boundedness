@@ -1,0 +1,85 @@
+% !TeX root = ../limit-duality.tex
+\section{極限から得られる二つの周期}\label{sec:limiting-periods}
+
+$Q_i$ を三次の交叉形式とし，$\widehat\Omega_i=\Omega_i/\sqrt{8V_i}$ とする．
+この正則三形式の Hodge ノルムは一である．
+実三次類 $u,v$ に対し，その Hodge ノルムによる外積の長さと
+\[
+        a_i(u,v)=\big|\operatorname{Im}
+        (Q_i(u,\widehat\Omega_i)\overline{Q_i(v,\widehat\Omega_i)})\big|
+\]
+を比較する．第\ref{sec:horizontal-tests}節の通りに極限形式をとり，
+この節の $I$ は全て $m$ を使う．
+
+\begin{proposition}\label{prop:limiting-periods}
+$Y$ の次元によらず，$I_{C_1},I_{C_2}$ が実一次独立であれば，
+ある $c>0$，$A<\infty$ があり，十分先で三次の自由整格子に
+\begin{equation}\label{eq:period-lower}
+    \|u_i\|,\|v_i\|\le A\sqrt{V_i},\qquad Q_i(u_i,v_i)=0,\qquad
+                   a_i(u_i,v_i)\ge c V_i
+\end{equation}
+を満たす二元がある．従って第二極小値は $O(D_i^{-3})$ である．
+\end{proposition}
+
+\begin{proof}
+\proofstep{整三次類}
+整数値の三次コサイクル $c'$ に対して
+命題\ref{prop:degree-two-vanish}と同じ分割を使い
+$\alpha_i=W_{\chi_i}c'$ とする．この閉三形式の周期は整数である．
+実際，$i$ を省略し，
+\[
+ \eta_j=\sum_{abc}c'_{jabc}\chi_a\,d\chi_b\wedge d\chi_c,\quad
+ \theta_{jk}=\sum_{ab}c'_{jkab}\chi_a\,d\chi_b,\quad
+ g_{jkl}=\sum_a c'_{jkla}\chi_a
+\]
+とおくと，$\chi_j>0$ などの集合およびそれらの交わりで
+\[
+ d\eta_j=\alpha,\quad
+ \eta_j-\eta_k=d\theta_{jk},\quad
+ \theta_{kl}-\theta_{jl}+\theta_{jk}=dg_{jkl},\quad
+                      (\delta g)_{jklt}=-c'_{jklt}
+\]
+である．従って良い被覆に細分して Čech--de Rham 比較を行うと
+整数値の類になる．
+
+$\alpha_i$ は点ごとに一様有界である．調和代表が $L^2$ ノルムを最小にするので
+$u_i=[\alpha_i]$ に対し $\|u_i\|\le A\sqrt{V_i}$ である．
+また $\Omega_i$ に対する Hodge 星は一定の位相倍であるから，
+絶対値一の一定の複素数 $\xi$ を使って
+\begin{equation}\label{eq:limiting-periods}
+       \frac{Q_i(u_i,\widehat\Omega_i)}{\sqrt{V_i}}
+            \longrightarrow \frac{\xi}{\sqrt8}
+             \big(I_{C_1}([c'])+\sqrt{-1}I_{C_2}([c'])\big)
+\end{equation}
+となる．これは \eqref{eq:horizontal-tests}を分割の各項に適用した式である．
+
+\proofstep{二つの類の選択}
+整数値の類の像は実 Čech コホモロジーを張るから，
+右辺が実一次独立になる二つのコサイクルを選べる．
+対応する $u_i,v_i$ について \eqref{eq:limiting-periods}から面積の下界を得る．
+$|Q_i(u_i,v_i)|\le \|u_i\|\|v_i\|\to0$ と整数性から交叉数も零となる．
+\end{proof}
+
+\begin{corollary}\label{cor:weighted-four-selection}
+$b_3(X_i)$ が有界で，$b_3=2$ 以外では
+\cite[定理18.1，系18.2]{Short} の $r=1$ の変形点を選ぶ．
+このとき定理\ref{thm:weighted-four}の仮定を満たす四次元の極限は存在しない．
+Xingying Li \cite[定理11.1]{XLi} を使えば，
+本質次元四で $(Y,d,\HH^4)$ がいずれかの $K$ で
+$\RCD(K,4)$ である場合が全て排除される．
+\end{corollary}
+
+\begin{proof}
+定理\ref{thm:weighted-four}と命題\ref{prop:limiting-periods}から
+\eqref{eq:period-lower}を得る．$b_3=2$ では交叉形式の非退化性から
+独立な二元の交叉数は零にならない．$b_3\ge4$ では選んだ点で
+\[
+         cV_i\le a_i(u_i,v_i)\le C\|u_i\wedge v_i\|^{1+1/256}
+                          \le C'(V_i)^{1+1/256}
+\]
+となる．$V_i\to0$ なので矛盾した．
+\end{proof}
+
+特に，選んだ変形点では本質次元を仮定しなくても，
+位相回転により常に $I_{C_1}=0$ とできる．
+この帰結には \cite{XLi} を用いない．

@@ -29,7 +29,7 @@
 \widowpenalty=6000
 \title{非崩壊 RCD 空間の双対性と\\Calabi--Yau 三次元多様体の四次元極限}
 \author{}
-\date{2027年1月1日\quad v1.4}
+\date{2027年1月1日\quad v1.5}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -55,6 +55,10 @@ Ricci 平坦計量の直径が発散するとき，直径を一にした極限�
 負三乗の定数倍以下となる．
 同氏の五次元極限の構造定理の下で，平行二形式を用いて
 本質次元五は整三次類への仮定なしに排除する．
+距離を変えずに四次元非崩壊 RCD 空間となり，
+極限測度が有界な密度をもつ場合には，向き付けを仮定せずに
+二つの短い整三次類とその周期の面積の下界を得る．
+従って第三 Betti 数が有界ならば，この場合は変形の選択によって排除できる．
 \end{abstract}
 
 \section{序論}\label{sec:intro}
@@ -167,6 +171,15 @@ Dai--Liu \cite[系1.9]{DL} を用いると，$d$ の発散からその直径の�
 二形式を直接試験する．この幾何的な入力の下で，Picard 数一では
 整三次類の長さに条件を課さずに五次元を排除できる．
 
+第\ref{sec:chart-potential}–\ref{sec:limiting-periods}節では，
+極限測度が有界な密度をもつ場合を扱う．
+向き付けができない場合には，各座標で原始関数をとり，
+向きを逆にしたとき符号だけ変わるように定数項を選ぶ．
+定理\ref{thm:weighted-four}の証明で必要なのは
+二つの三形式のうち一つについてこのように選べることである．
+これにより有限被覆を仮定せずに周期の面積の下界を得て，
+\cite[系18.2]{Short} の上界と比較する．
+
 \input{sections/cocycle-passage}
 \input{sections/thick-loops}
 \input{sections/maximal-density}
@@ -180,6 +193,10 @@ Dai--Liu \cite[系1.9]{DL} を用いると，$d$ の発散からその直径の�
 \input{sections/quotient-forms}
 \input{sections/circular-band}
 \input{sections/five-dimensional-limit}
+\input{sections/chart-potential}
+\input{sections/signed-potential}
+\input{sections/weighted-four}
+\input{sections/limiting-periods}
 
 \begin{thebibliography}{99}
 \bibitem{AH} L. Ambrosio and S. Honda,

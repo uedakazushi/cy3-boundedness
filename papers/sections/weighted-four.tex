@@ -1,0 +1,80 @@
+% !TeX root = ../limit-duality.tex
+\section{有界な密度を許す四次元極限}\label{sec:weighted-four}
+
+\begin{theorem}\label{thm:weighted-four}
+第\ref{sec:horizontal-tests}節で，距離を変えずに
+$(Y,d,\mu)$，$\mu=\HH^4$ が非崩壊 $\RCD(K,4)$ 空間であり，
+$m=w\mu$，$w\in L^\infty(\mu)$ とする．このとき
+\begin{enumerate}
+ \item $Y$ は向き付け不可能であり，$P=0$ が $m$ に関してほとんど至る所で成り立つ．
+ \item $m$ による二つの線型形式 $I_{C_1},I_{C_2}$ は
+                  $\check H^3(Y)$ 上で実一次独立である．
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\proofstep{測度と向き}
+定理\ref{thm:oriented-four}と同様に境界はなく $H_1(Y)=0$ である．
+以下 $S$ と $I$ の積分には $\mu$ を使い，形式に密度を掛ける．
+実際，Lipschitz 関数の微分のノルムは両方の空間で
+点ごとの傾きにほとんど至る所で一致する．
+$m\ll\mu$ だから，偏極と生成する可算族を使って余接空間を
+$m$ に関してほとんど至る所で同一視できる．
+$w=0$ の所では積を零と定める．こうして
+\[
+   S_{wB},\ S_{wC_1},\ S_{wC_2},\ S_{wP}
+       \ \text{は閉じており，}\quad I_{wB}=0
+\]
+となる．向き付け可能ならば \cite[定理2.1]{BBP} により
+$wP=c\tau$ である．系\ref{cor:two-pairing}により
+\[
+      0=T(wB\wedge wB)=2T(w^2P)=2c\int_Y w\,d\mu=2c .
+\]
+このとき定理\ref{thm:duality}で $I_{wC_1}=I_{wC_2}=0$ となる．
+系\ref{cor:pointwise-primitive}に $wB,wC_1,wC_2$ を使い，
+定理\ref{thm:oriented-four}の四平面の計算を適用すれば
+$\int_Y w^3\,d\mu=0$ となるので矛盾する．
+よって向き付け不可能である．この場合は \cite[定理2.1]{BBP} から
+直ちに $wP=0$ を得る．
+
+\proofstep{一つの原始関数の定数を固定する}
+二つの線型形式が従属なら，複素体積形式を位相回転して
+$I_{wC_1}=0$ としてよい．補題\ref{lem:chart-potential}により
+$U$ を覆う各 $O$ 上で
+\[
+                wC_1=*_{O}du_O,\qquad wC_2=*_{O}dv_O
+\]
+となる．補題\ref{lem:signed-potential}により $u_O$ の定数項をとる．
+$v_O$ は微分だけを使う．$h(t)=\arctan t$ とすれば
+\[
+            \alpha|_O=h(u_O)\,dv_O,\qquad
+            \beta|_O=h'(u_O)\,du_O\wedge dv_O
+\]
+は $U$ 上の有界形式を定める．実際，向きを逆にすれば
+$u_O$ と $dv_O$ は両方符号を変え，$h$ は奇関数である．
+四平面の計算で $du_O\wedge dv_O=w^2B$ が成り立つ．
+
+\proofstep{余次元二の集合を越えた積分}
+$U$ にコンパクト台をもつ Lipschitz 関数 $\zeta$ に対し，
+\[
+                  S_{wB}(d\zeta\wedge\alpha+\zeta\beta)=0 .
+\]
+有限個の開集合 $O$ に従属する Lipschitz な一の分割を台の近くでとり，
+各項に閉性を使い，分割の微分の和が零となることを使えばよい．
+$\HH^3(Y\setminus U)=0$ と $\mu(B_r)\le c r^4$ により，
+$0\le\zeta\le1$，$\zeta\to1$ ほとんど至る所，
+$\int |d\zeta|\,d\mu\to0$ とできる．実際，補集合を
+半径の三乗の和が任意に小さい有限個の開球で覆い，
+各球で零，二倍の外で一となる切断関数の最小値を使う．
+従って
+\[
+               0=S_{wB}(\beta)=\int_U h'(u_O)\,w^3\,d\mu .
+\]
+ここで $|B|=1$ が $m$ に関してほとんど至る所で成り立ち，
+$h'(u_O)$ は $O$ によらず定まる正の関数である．$m(Y)=1$ に反する．
+\end{proof}
+
+この定理で必要な密度の上界は，極限の本質次元が四ならば
+Xingying Li \cite[定理11.1，式(11.2)]{XLi} からも従う．
+実際，$m(B_r(x))\le Cr^4$ より被覆の定義で $m\le C'\HH^4$ である．
+距離に関する $\RCD(K,4)$ の条件はこれだけからは結論していない．

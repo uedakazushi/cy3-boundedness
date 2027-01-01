@@ -1,0 +1,67 @@
+% !TeX root = ../limit-duality.tex
+\section{向きの符号と原始関数の定数項}\label{sec:signed-potential}
+
+次の補題では向き付けできない空間の最高次のコホモロジーが
+消えることを使う．
+
+\begin{lemma}\label{lem:signed-potential}
+補題\ref{lem:chart-potential}で $Y$ は向き付け不可能であり，
+$I_C=0$ とする．このとき $u_O$ の定数項を選び，
+重なりの各連結成分で
+\[
+                    u_{O'}=\epsilon u_O
+               \quad\text{if}\quad \tau_{O'}=\epsilon\tau_O,\qquad
+                        \epsilon\in\{1,-1\}
+\]
+が成り立つようにできる．
+\end{lemma}
+
+\begin{proof}
+\proofstep{二種類の試験の差}
+$U$ は \cite[補題2.2，定理2.1]{BBP} により連結な向き付け不可能の
+多様体である．従って $\HC^n(U)=0$ である．
+$\dim_{\mathrm H}(Y\setminus U)\le n-2$ とコンパクト台の完全列から
+$\check H^n(Y)=0$ を得る．
+
+$O$ を一つ固定し，$a$ を $O$ にコンパクト台をもつ
+$n$ 次のコサイクルとする．零延長も同じ文字で書く．
+組の径を十分小さくすると $Y$ 上に $\delta b=a$ となる
+$n-1$ 次コチェインが存在する．
+十分細かい一の分割で
+\begin{equation}\label{eq:discrepancy}
+          L_O(a)=T_O(u_O W_\chi a)+S_C(W_\chi b)
+\end{equation}
+とおく．$b$ の変更はコサイクルを加えるので，$I_C=0$ により値は同じである．
+$u_O$ は各計算で必要なコンパクト部分の近くから延長して使える．
+
+\proofstep{分割への非依存性}
+補題\ref{lem:whitney-test}と同じ一の分割のホモトピーで，
+そのパラメータ方向の係数の積分を $H$ と書けば
+\[
+        W_{\chi'}a-W_\chi a=dHa,\qquad
+        W_{\chi'}b-W_\chi b=dHb+Ha .
+\]
+$Ha$ は $O$ にコンパクト台をもつ．第一式を使った
+\eqref{eq:discrepancy}の第一項の差は
+$-T_O(du_O\wedge Ha)=-S_C(Ha)$ で，第二項の差と相殺する．
+さらに $O$ にコンパクト台をもつ $e$ によって $a=\delta e$ と書ければ，
+$b=e$ を使って同じ部分積分で $L_O(a)=0$ となる．
+このため $L_O$ は $\HC^n(O)$ 上の線型形式となる．
+
+\proofstep{定数の選択}
+$O$ は開球に同相なので $\HC^n(O)=\R$ である．
+$a\mapsto T_O(W_\chi a)$ はこの空間で非零である．
+実際，補題\ref{lem:top-test}の式\eqref{eq:simplex-test}の議論を
+座標 $F$ と $D$ の中のコンパクト台の非負な非零関数に使い，
+\eqref{eq:chart-push}を用いればよい．
+従って $u_O$ の定数項を一意に調整して $L_O=0$ とできる．
+
+重なりの連結成分で $u_{O'}-\epsilon u_O$ の微分は零なので，
+局所 Poincaré 不等式により定数である．
+その成分の小さい開球内に台をもつ上記の非零の試験を使い，
+共通の $b$ で二つの \eqref{eq:discrepancy}を引く．
+定数が零になることが分かる．
+\end{proof}
+
+この方法は，向き付け被覆の完備化について合成 Ricci 曲率の条件を
+必要としない．$\delta b=a$ の解の台と係数にも評価を必要としない．

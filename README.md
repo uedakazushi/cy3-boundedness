@@ -1,8 +1,10 @@
 # Calabi–Yau 三次元多様体の有界性
 
-2027-01-01　研究一式 v10.6　[研究方針](research/PLAN.md) から再開する。正本はこのリポジトリの `main`。
+2027-01-01　研究一式 v10.7　[研究方針](research/PLAN.md) から再開する。正本はこのリポジトリの `main`。
 
 複素数体上の滑らかな連結射影三次元多様体で $K_X\simeq\mathcal O_X$、$H^1(\mathcal O_X)=H^2(\mathcal O_X)=0$ を仮定する。主問題は **Picard 数が一のとき、$b_3$ の上界から原始豊富類 $H$ の次数 $H^3$ の上界を導けるか**。一般の場合は未解決である。単連結性を必要とする主張には個別に明記する。
+
+**四次元での二つの周期。** 極限測度が有界な密度をもち、同じ距離に $\mathcal H^4$ を入れると非崩壊 $\mathrm{RCD}(K,4)$ 空間になると仮定する。[極限双対性稿定理17.1](papers/sections/weighted-four.tex) と [命題18.1](papers/sections/limiting-periods.tex) は、向き付けの仮定なしで、長さ $O(D^{-3})$ の二つの整三次類で単位正則三形式の周期の張る面積が $cD^{-6}$ 以上になるものを与える。従って $b_3$ 有界で [短い整三次類稿系18.2](papers/sections/all-scales.tex) の点を選べば矛盾する。$b_3=2$ のときは変形を要しない。密度の上界には [Xingying Li 定理11.1](https://hexagonmath.org/2612.03531v2) も使える。
 
 **五次元極限の排除。** [極限双対性稿定理14.1](papers/sections/five-dimensional-limit.tex) は [Xingying Li の定理14.1と第15.4–15.6節](https://hexagonmath.org/2612.03531v2) の極限構造を用い、直径一での極限の本質次元が五となることを排除する。第三 Betti 数、整三次類の長さや変形点に条件を置かない。有限群の商上の二次類を試験に使い、特異な円周に沿って平行二形式を近似する。外部入力の証明全体は未検証。
 

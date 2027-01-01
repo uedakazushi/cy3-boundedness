@@ -1,0 +1,79 @@
+% !TeX root = ../limit-duality.tex
+\section{余次元一のカレントの局所的な原始関数}\label{sec:chart-potential}
+
+第\ref{sec:weak-duals}節では向き付けられた空間全体を使った．
+次に向き付けを仮定せず，正則な座標のある部分で個別に原始関数をとる．
+$Y$ をコンパクトで境界のない非崩壊 $\RCD(K,n)$ 空間，$n\ge3$，
+$\mu=\HH^n$ とする．$C$ を有界な実 $n-1$ 形式で，
+$S_C$ が閉じているものとする．
+
+\begin{lemma}\label{lem:chart-potential}
+ある開集合 $U\subset Y$ があり，$\dim_{\mathrm H}(Y\setminus U)\le n-2$
+で，$U$ は次のような開集合 $O$ で覆われる．
+$O$ は位相的開球で，局所的な向きの単位形式 $\tau_O$ をもつ．
+$O$ の中にコンパクト台をもつ試験に対して $T_O=S_{\tau_O}$ は閉じており，
+任意の上記 $C$ に対して局所 Lipschitz 関数 $u_O$ が $O$ 上に存在して
+\begin{equation}\label{eq:chart-potential}
+                C=*_{O}du_O,\qquad S_C(\gamma)=T_O(du_O\wedge\gamma)
+\end{equation}
+となる．重なりの各連結成分で $\tau_O$ は符号を除いて一致する．
+\end{lemma}
+
+\begin{proof}
+\proofstep{座標と測度}
+$U$ に \cite[式(1.3)，定理5.8，命題5.9，5.11，5.13]{BBP} の
+十分小さい定数での開集合 $A_\delta$ を使う．
+境界がないのでその補集合は余次元二以上である．
+各点の近くで，必要なら定数倍して，同論文の分解写像
+$F=(F_1,\ldots,F_n)$ が開集合への Lipschitz な同相写像となり，
+\[
+   J=|dF_1\wedge\cdots\wedge dF_n|>0\ \text{ a.e.},\qquad
+   J^{-1}\in L^p(\mu),\qquad
+   \tau_O=J^{-1}dF_1\wedge\cdots\wedge dF_n
+\]
+とできる．ここで $p>\max(n,4)$ を一つ先に固定しておく．
+$O$ はこの座標での小さい開球 $D$ の逆像とする．
+$\tau_O$ の重なりでの符号と局所的な閉性は同論文による．
+閉性を Lipschitz 関数の積で使うには，
+台の近くで一となる試験切断関数を使い，
+各関数を一様 Lipschitz な熱流近似で $W^{1,2}$ 強近似すればよい
+\cite[第6節]{BBP}．
+
+このとき
+\begin{equation}\label{eq:chart-push}
+                  F_*(J\mu|_O)=b\,dx\quad\text{on }D
+\end{equation}
+と書ける．実際，$D$ のコンパクト台の滑らかな $n-1$ 形式の微分を
+引き戻して $T_O$ に適用すれば，左辺の全ての分布微分が零となる．
+$D$ の連結性と $J>0$ によって $b$ は正定数である．
+
+\proofstep{ユークリッド空間での積分}
+$O$ 上の一形式 $\eta$ を $C=*_{O}\eta$ でとり，
+$\eta=\sum_j a_j dF_j$ と書く．余因子の評価で
+$|a_j|\le c\|C\|_\infty J^{-1}$ である．
+$D$ 上の一形式 $\sigma=\sum_j (a_j\circ F^{-1})dx_j$ は
+\eqref{eq:chart-push}より $L^p(dx)$ に属する．
+任意のコンパクト台の滑らかな $n-2$ 形式 $\beta$ に対し
+\[
+                  b\int_D\sigma\wedge d\beta
+               =T_O(\eta\wedge F^*d\beta)=S_C(dF^*\beta)=0 .
+\]
+係数のコンパクト台と鎖律により，全ての試験は $Y$ 上で行える．
+従って $\sigma=dv$，$v\in W^{1,p}_{\mathrm{loc}}(D)$ と書ける．
+これは同心の小球上で畳み込み，滑らかな原始関数に平均零の
+規格化と Poincaré 不等式を使い，重なりで定数を調整すれば従う．
+
+\proofstep{引き戻し}
+$v$ を局所的に滑らかな $v_k$ で $W^{1,p}$ 強近似する．
+$p>n$ より一様収束も局所的に成り立つ．
+$F_*\mu$ の密度 $b/(J\circ F^{-1})$ は \eqref{eq:chart-push}で
+$L^2_{\mathrm{loc}}(dx)$ に属するので，
+$p>4$ と $F$ の Lipschitz 性により
+\[
+                d(v_k\circ F)\longrightarrow\eta
+                            \quad\text{in } L^2_{\mathrm{loc}}(O,\mu).
+\]
+よって $u_O=v\circ F$ は局所 Sobolev 関数で，$du_O=\eta$ は有界である．
+$\RCD$ 空間の局所 Sobolev-to-Lipschitz 性により
+$u_O$ は局所 Lipschitz である．
+\end{proof}
