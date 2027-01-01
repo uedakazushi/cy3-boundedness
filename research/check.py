@@ -1056,4 +1056,24 @@ assert F(3,2)<2 and F(10,3)<4
 assert expand((t32**3)**2-(t32**2)**3)==0
 assert [diff(t32**a,t32).subs(t32,0) for a in (3,2)]==[0,0]
 
+# Secs. 21-25 in the boundary manuscript. Surface cohomology and the
+# weighted degrees in the Du Val table. The product computes the Milnor
+# number via the Hilbert series of the graded Jacobian complete intersection.
+g33,r33,h33,a33,k33,f33 = symbols("g33 r33 h33 a33 k33 f33")
+par33 = (2*g33-2+k33)*r33+a33 - (f33-a33)
+assert expand(par33-((2*g33-2)*r33+2*a33+k33*r33-f33))==0
+for rank33, weights33, degree33, cox33 in (
+    (r33, (r33+1,r33+1,2), 2*r33+2, r33+1),
+    (r33, (r33-1,r33-2,2), 2*r33-2, 2*r33-2),
+    (6, (6,4,3), 12, 12),
+    (7, (9,6,4), 18, 18),
+    (8, (15,10,6), 30, 30),
+):
+    x33,y33,z33 = weights33
+    assert expand((sum(weights33)-degree33)*cox33-degree33)==0
+    assert expand((degree33-x33)*(degree33-y33)*(degree33-z33)
+                  -rank33*x33*y33*z33)==0
+chi33 = (1+r33)*(2-2*g33)-r33*h33*(2*g33-2)
+assert expand(2-2*g33-chi33-r33*(h33+1)*(2*g33-2))==0
+
 print("Auxiliary equalities and finite checks passed.")

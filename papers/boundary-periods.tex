@@ -24,7 +24,7 @@
 \widowpenalty=6000
 \title{Calabi--Yau 三次元多様体の変形空間の境界と\\Weil--Petersson 計量の下界}
 \author{}
-\date{2026年12月31日\quad v1.3}
+\date{2027年1月1日\quad v1.4}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -49,6 +49,10 @@ Kodaira--Spencer 類と体積形式の縮約の Hodge ノルムで上から評�
 対応する大域の枝の滑らかさが従う．
 局所の各成分の接錐がその各既約成分の一般点で被約ならば，
 境界の一般点で正規化の微分の単射性を得る．
+特異集合が一次元ならば，関連する境界の一般点で，
+各特異曲線の正規化の種数は二以下であり，
+各一次元の連結成分に沿って全ての点で局所的に
+曲線と Du Val 曲面特異点の積となる場合は起こらない．
 \end{abstract}
 
 \section{序論}\label{sec:main}
@@ -208,6 +212,14 @@ $J_E=0$ を得る．
 境界での三次交叉形式の次元と各局所の接空間の極限を合わせることで，
 接錐の仮定を各成分の一般点での被約性に弱める．
 
+特異曲線のある場合，定理\ref{thm:curve-genus}では
+横断切片の二次コホモロジーの局所系を使い，特異曲線の種数と
+各点のモノドロミーを平滑化部分の三次交叉形式で制限する．
+特異集合の一つの連結成分に沿って横断型が一定であれば，
+定理\ref{thm:curve-filling}では判別式を用いてこの階数を計算する．
+その結果，種数一だけが残るが，定理\ref{thm:no-elliptic}で
+横断切片の周期の最初の非零項を用いて，これも排除する．
+
 上記の正規化の条件が一般に成り立つことや，
 $R(S)$ を抑えた場合の $d$ の上界までは得ていない．
 
@@ -274,6 +286,11 @@ $R(S_i)$ は有界であり，指定した点での第一極小値には
 \input{sections/branch-multiplicity}
 \input{sections/normal-tangent-cones}
 \input{sections/fixed-local-planes}
+\input{sections/transverse-surfaces}
+\input{sections/curve-discriminant}
+\input{sections/curve-filling}
+\input{sections/du-val-period}
+\input{sections/elliptic-curve-filling}
 
 \begin{thebibliography}{99}
 \bibitem{Alt}
@@ -289,6 +306,10 @@ R.~Friedman and R.~Laza,
 R.~Friedman and R.~Laza,
 \emph{The higher Du Bois and higher rational properties for isolated singularities},
 \arx{2207.07566v4}.
+\bibitem{SB}
+N.~I.~Shepherd-Barron, \emph{Weyl group covers for Brieskorn's resolutions
+in all characteristics and the integral cohomology of $G/P$},
+\arx{1711.10439v5}.
 \bibitem{Fuj}
 O.~Fujino, \emph{Semi-stable minimal model program for varieties with trivial canonical divisor},
 \arx{1010.2577v2}.

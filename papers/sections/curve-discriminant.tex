@@ -1,0 +1,150 @@
+% !TeX root = ../boundary-periods.tex
+\section{横断切片の判別式の最初の係数}\label{sec:curve-discriminant}
+
+この節から，$C$ は特異集合の一つの連結成分で，滑らかな完備曲線とする．
+$C$ の全ての点で $Z$ は解析的に曲線と固定した Du Val 曲面特異点との
+積であると仮定する．積構造や $C$ への正則な射影が
+曲線全体で与えられる必要はない．
+この節では $w_F$ の上界は仮定しない．
+
+曲面の方程式を $P(x)=0$，$x=(x_1,x_2,x_3)$ とし，
+正の重さを $(a_1,a_2,a_3)$，重み付き次数を $d_0$ とする．
+$h=d_0/(\sum_i a_i-d_0)$，$r=r_C$ とおく．
+用いる値は次の通りである．
+\[
+\begin{array}{c|c|c|r}
+ &P&(a_1,a_2,a_3)&h\\ \hline
+ A_r&x_1x_2+x_3^{r+1}&(r+1,r+1,2)&r+1\\
+ D_r&x_1^2+x_2^2x_3+x_3^{r-1}&(r-1,r-2,2)&2r-2\\
+ E_6&x_1^2+x_2^3+x_3^4&(6,4,3)&12\\
+ E_7&x_1^2+x_2^3+x_2x_3^3&(9,6,4)&18\\
+ E_8&x_1^2+x_2^3+x_3^5&(15,10,6)&30
+\end{array}
+\]
+
+$w$ を平滑化の底の座標，$u$ を曲線の局所座標とする．
+全空間を局所的に
+\begin{equation}\label{eq:curve-family}
+         f(w,u,x)=0,\qquad f(0,u,x)=P(x)
+\end{equation}
+と書ける．実際，中心の座標を持ち上げて局所埋め込みを得れば，
+平坦性により中心の方程式の持ち上げ一本で定義できる．
+曲線上で座標となる全空間の任意の正則関数を $u$ に使える．
+$x$ に関する臨界点の代数とその上での乗法の行列式を
+\[
+    \mathcal J_f=\OO_{w,u,x}/(f_{x_1},f_{x_2},f_{x_3}),\qquad
+    \mathfrak D_f(w,u)=\det(f:\mathcal J_f\to\mathcal J_f)
+\]
+とする．$\mathcal J_f$ は $(w,u)$ の上で階数 $r$ の有限自由加群である．
+実際，臨界点は中心で孤立し，三本の方程式による完全交叉が
+滑らかな二次元の底に有限なので平坦である．
+$w\ne0$ で $f=0$ は滑らかだから，$u$ の一般の値は正則値であり
+$\mathfrak D_f$ は恒等的には零でない．
+\[
+            \mathfrak D_f(w,u)=w^m d_f(u)+O(w^{m+1}),\qquad d_f\not\equiv0
+\]
+と書く．$m\ge1$ は一般の $u$ での位数である．
+
+\begin{lemma}\label{lem:disc-change}
+$x$ の座標変換で $\mathfrak D_f$ は変わらない．
+方程式を単元 $v$ 倍すると，$m$ は変わらず，$d_f$ は
+$v(0,u,0)^r$ 倍になる．さらに，曲線上で同じ座標を与えるように
+$u$ の延長を変えても，$m$ と $d_f$ は変わらない．
+\end{lemma}
+\begin{proof}
+$x$ の座標変換は臨界点の代数と乗法を保つ．
+他の二つの変更は，局所的に複素パラメータ $s$ によって
+$f_s=\exp(s\log v) f$ とするか，座標を
+$u_s=u+s H(w,u,x)$，$H(0,u,0)=0$ として
+方程式を新座標で書くことにより実現する．
+後者の逆変換は曲線に沿って全ての $s$ で存在する．
+パラメータの区間を有限個の複素近傍で覆って考える．
+各場合に，$f_s$ は
+\[
+                 \partial_s f_s=b f_s+\xi\,\partial_u f_s ,
+            \qquad \xi(0,u,0,s)=0
+\]
+を満たす．前者では $b=\log v$，$\xi=0$，
+後者では $b=0$ である．
+
+$(u,s)$ の有理型関数の体の代数閉包を係数体として，
+$w$ の Puiseux 級数で臨界点 $x_i$ を考える．
+重複度込みで $r$ 個であり，座標は全て $w$ について
+正の位数をもつか零である．$F_i=f_s(w,u,x_i)$ とすれば
+$\mathfrak D_{f_s}=\prod_i F_i$ である．これは臨界点の代数が
+非被約でも各局所因子の長さを重複度にすれば成り立つ．
+$\partial_s,\partial_u$ を係数に作用させると，
+$x$ についての偏微分が零なので
+\[
+      \partial_s\log\mathfrak D_{f_s}
+           =\sum_i \left( b(w,u,x_i,s)
+                     +\xi(w,u,x_i,s)\frac{\partial_u F_i}{F_i}\right).
+\]
+$\partial_u$ は $w$ の位数を下げない．従って定数項を比較すると，
+一般の $(s,u)$ での先頭係数 $d_s$ は
+\[
+                         \partial_s d_s=r b(0,u,0,s)d_s
+\]
+を満たす．これは正則な係数の恒等式であり，先頭係数が
+ある $s$ で $u$ について恒等的に消えることもない．
+ここから位数の不変性と二つの変換則を得る．
+同じ議論は補助パラメータを加えた正則な座標変換の族にも使える．
+\end{proof}
+
+\begin{lemma}\label{lem:ade-character}
+$P(\psi(x))=v(x)P(x)$ を満たす座標変換と単元について，
+$\lambda=\det d\psi_0/v(0)$ とすると
+$\lambda^h/v(0)$ は位数が $P$ だけで抑えられる一の冪根である．
+\end{lemma}
+\begin{proof}
+$\mathfrak m^{N+1}\subset\mathfrak m^2(P_{x_i})$ となる $N$ を選ぶ．
+$N$ 次ジェットで上の恒等式を満たす組は代数群をなし，
+上の比はその指標である．その微分が零になることを示す．
+原点で消えるベクトル場 $v'$ と関数 $b$ について
+$v'(P)-bP\in\mathfrak m^{N+1}$ とする．
+$v'$ から $b\sum a_i x_i\partial_{x_i}/d_0$ と
+二次以上の補正を引けば，$P$ を消すベクトル場が残る．
+偏微分は正則列だから，後者の係数は交代行列と $P$ の勾配の積である．
+その線型部分の跡は，交代行列と対称行列の積の跡なので零となる．
+よって
+\[
+                     \tr dv'_0=b(0)\sum_i a_i/d_0
+\]
+であり，指標の微分は零である．従って指標は有限な成分群を経由する．
+\end{proof}
+
+\begin{proposition}\label{prop:disc-section}
+各 $d_f$ の零因子は $C$ 上で貼り合わさる．その次数は
+\begin{equation}\label{eq:disc-degree}
+                             rh(2g_C-2)
+\end{equation}
+である．従って $g_C=0$ ならこのような平滑化は存在しない．
+$g_C=1$ なら $d_f$ は全ての点で非零である．
+\end{proposition}
+\begin{proof}
+中心の体積形式を
+\[
+               b_i(u_i,x_i)\operatorname{Res}
+                 \frac{du_i\wedge dx_{i,1}\wedge dx_{i,2}\wedge dx_{i,3}}{P(x_i)}
+\]
+と書き，$b_i$ の曲線上の値を $b_i^0$ とする．
+チャートの変換で $C$ 上 $u_j=\varphi(u_i)$，
+全空間の方程式は引き戻すと $f_j=v f_i$ とする．
+こうした周囲の座標変換は，座標を持ち上げて得られる．
+中心で $x_j=\psi(x_i)$ と書くと，$u_i$ をパラメータとして
+$P(\psi)=vP$ である．$\psi(0)=0$ なので，$C$ 上でヤコビ行列は
+ブロック三角となり，
+\[
+         b_i^0=b_j^0\varphi'\lambda,\qquad
+         \lambda=\det d_x\psi/v|_C .
+\]
+補題\ref{lem:disc-change}により，$d_{f_j}=v|_C^r d_{f_i}$ である．
+従って
+\[
+                   (b_i^0)^{rh} d_{f_i}(du_i)^{rh}
+\]
+はチャートの重なりで有限位数の定数倍しか違わない．
+実際，その比は補題\ref{lem:ade-character}の指標の冪である．
+一様な正の整数冪をとれば $K_C$ の対応する冪の
+零でない正則切断になる．これで次数の式を得る．
+\end{proof}

@@ -1,8 +1,12 @@
 # Calabi–Yau 三次元多様体の有界性
 
-2026-12-31　研究一式 v8.7　[研究方針](research/PLAN.md) から再開する。正本はこのリポジトリの `main`。
+2027-01-01　研究一式 v8.8　[研究方針](research/PLAN.md) から再開する。正本はこのリポジトリの `main`。
 
 複素数体上の滑らかな連結射影三次元多様体で $K_X\simeq\mathcal O_X$、$H^1(\mathcal O_X)=H^2(\mathcal O_X)=0$ を仮定する。主問題は **Picard 数が一のとき、$b_3$ の上界から原始豊富類 $H$ の次数 $H^3$ の上界を導けるか**。一般の場合は未解決である。単連結性を必要とする主張には個別に明記する。
+
+**境界の特異曲線。** [境界稿定理21.1](papers/sections/transverse-surfaces.tex) は下記の有限距離の境界の一般点で、横断切片の平滑化の二次コホモロジーを使う。特異曲線の各既約成分の正規化の種数は二以下である。種数二のものは高々一つで、その場合、一般の横断型は $A_1$ であり、二次コホモロジーの符号の局所系は正規化全体に延びて非自明である。
+
+さらに [境界稿系25.2](papers/sections/elliptic-curve-filling.tex) により、一次元の各連結成分には、曲線と Du Val 曲面特異点の積と局所的に書けない点がある。全ての点で積なら、曲線の種数を $g_C$、横断型の階数と Coxeter 数を $r,h$ として [定理23.1](papers/sections/curve-filling.tex) でこの部分の平滑化の第三 Betti 数が $r(h+1)(2g_C-2)$ になる。残る種数一を横断切片の周期の最初の非零項で排除する。特別な点のある曲線に同じ次数公式を適用することはできない。
 
 **局所の平滑化から大域の重複度へ。** [境界稿定理16.1](papers/sections/log-link-transversality.tex) では標準特異点をもつ射影的な Calabi–Yau 三次元多様体 $Z$ の $b_2=1$ の平滑化を扱う。特異点は孤立とし、各点で局所の平滑化成分 $C_p$ を選ぶ。それぞれの滑らかな点から原点へ向かう接空間の極限を独立に選んでも、直和と大域の一次変形の像は局所の一次変形空間全体を張る。[定理17.1](papers/sections/smoothing-transverse.tex) と [定理18.2](papers/sections/branch-multiplicity.tex) で、対応する大域の被約な解析的既約成分 $B$ について
 $$\dim T_0B-\dim B\le\sum_p(\dim T_0 C_p-\dim C_p),\qquad

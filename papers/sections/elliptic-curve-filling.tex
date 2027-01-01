@@ -1,0 +1,101 @@
+% !TeX root = ../boundary-periods.tex
+\section{楕円曲線上の先頭の周期}\label{sec:elliptic-curve-filling}
+
+\begin{theorem}\label{thm:no-elliptic}
+第\ref{sec:curve-discriminant}節の仮定の下で，$g_C=1$ ならば
+$b_2(X)=1$ の平滑化は存在しない．
+\end{theorem}
+\begin{proof}
+\proofstep{不変部分}
+命題\ref{prop:disc-section}により，判別式の先頭係数は消えない．
+従って定理\ref{thm:curve-filling}の証明で作った
+$p:F_C\to C$ は全体で滑らかな束となる．
+$\mathcal R$ をそのファイバーの二次コホモロジーの局所系とする．
+ファイバーの一次コホモロジーが零で，底の実次元が二なので
+束のスペクトル系列により
+\[
+                   b_2(F_C)=1+\dim H^0(C,\mathcal R).
+\]
+左辺が一であることは定理\ref{thm:curve-filling}の証明で見た．
+従って不変部分は零である．一方，局所系は有限モノドロミーをもつ．
+実際，補題\ref{lem:du-val-period}の同時解消により
+ファイバーの二次ホモロジーの交叉形式は負定値であり，
+モノドロミーはこの形式と整格子を保つ．
+
+\proofstep{局所的な周期}
+$C$ の局所座標 $u$ を平滑化の全空間の正則関数に延ばす．
+$w\ne0$ が十分小さければ，近くの切片は全て滑らかである．
+平滑化の相対双対化層の生成元を $\Omega$ とし，
+$X_w$ 上で $\Omega_w=du\wedge\omega_u$ と書く．
+切片上での $\omega_u$ は \eqref{eq:curve-family} の族の
+相対双対化層の生成元である．
+$w=\tau^N$ とし，平坦な二次サイクルに沿った $\omega_u$ の
+周期ベクトルを $\Pi(u,\tau)$ とおく．
+系\ref{cor:du-val-higher}で，これは $\tau=0$ まで正則で，
+$u$ の一般点で有限の正の位数をもつ．
+冪 $N$ は有限個の座標近傍および以下の比較に使う近傍に共通にとる．
+
+\proofstep{射影の変更}
+$C$ 上で同じ座標を与える二つの正則関数を
+$u_z=u+zH$，$0\le z\le1$，$H|_C=0$ によってつなぐ．
+複素パラメータ $z$ をこの区間の近くで動かし，切片を $u_z=a$ とする．
+補題\ref{lem:disc-change}により判別式の先頭係数は変わらないので，
+全ての小さい $w\ne0$ でこれらの切片も滑らかである．
+$\Omega_w=du_z\wedge\omega_z$ と書き，$\omega_z,H\omega_z$ の
+周期をそれぞれ $\Pi_z,\Pi_z^H$ とする．固定した $w$ について
+\[
+                         \Pi_z\,da-\Pi_z^H\,dz
+\]
+は $(a,z)$ の空間の閉一形式である．実際，切片の族から
+$X_w$ への射で $\Omega_w$ を引き戻し，平坦に動かした
+閉二次サイクルに沿って積分すればよい．
+$a,z$ の方向の持ち上げに対し，$X_w$ 側での $du_z$ の値は
+それぞれ $1,-H$ である．局所的にサイクルを滑らかに動かせ，
+Stokes の公式が使える．従って
+\begin{equation}\label{eq:projection-diff}
+                       \partial_z\Pi_z=-\partial_a\Pi_z^H .
+\end{equation}
+$(a,z)$ をパラメータとして系\ref{cor:du-val-higher}を使う．
+$\Pi_z$ の一般の位数を $k$ とすると，
+右辺は $\tau^{k+1}$ で割れる．従って $\tau^k$ の係数は
+$z$ によらず，どちらの端でも $a$ について恒等的に零ではない．
+また $u$ を $\varphi(u)$ に取り替えると $\Pi$ は
+$1/\varphi'$ 倍になる．
+
+\proofstep{貼り合わせ}
+以上の比較での二次コホモロジーの同一視について確認する．
+射影を変える際，小球との横断性は補題\ref{lem:curve-bundle}と同じく
+パラメータのコンパクト集合上で一様にとれる．
+二つの十分小さい半径の間の固定した閉環状領域では，
+$w=0$ で半径に臨界点がないので，小さい $w$ でも
+球を小さくして二次コホモロジーは変わらない．
+三つの延長を比べるときは，$C$ 上で同じ座標となるようにしてから
+三角形全体でアフィン結合を考える．その上でも同じ非消滅と横断性が
+成り立ち，三辺に沿う同一視の合成は恒等写像である．
+また $p$ の各ファイバーも，定理\ref{thm:curve-filling}の証明の通り，
+$C$ 上で $u$ に一致する正則関数の切片と表せ，
+この関数は底の点に沿って滑らかに選べる．
+従って，正則な切片を用いて計算した局所系は $\mathcal R$ と同一視できる．
+ここで $\tau$ には一つの共通の小さい非零の基点をとり，
+$\tau=0$ での係数はこの平坦な基底で読んでいる．
+
+$C$ は連結なので $k$ は共通であり，$\Pi\,du$ の $\tau^k$ の係数が
+零でない切断
+\[
+             \Phi\in H^0(C,K_C\otimes_{\C}\mathcal R_{\C})
+\]
+を与える．$K_C$ は自明であり，局所系を自明にする有限エタール被覆上で
+正則関数は定数である．従って $\Phi$ から零でない不変ベクトルが得られ，
+最初の結論に反する．
+\end{proof}
+
+\begin{corollary}\label{cor:curve-change}
+定理\ref{thm:two-remaining}の設定で，特異集合の一次元の連結成分は
+全て，少なくとも一点で，滑らかな曲線と Du Val 曲面特異点の
+解析的な積にならない．
+\end{corollary}
+\begin{proof}
+全ての点でそのような積なら，連結性により横断型は一定である．
+定理\ref{thm:curve-filling}により種数は一に限られ，
+定理\ref{thm:no-elliptic}に反する．
+\end{proof}
