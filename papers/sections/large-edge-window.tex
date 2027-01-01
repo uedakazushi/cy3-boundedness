@@ -1,0 +1,101 @@
+% !TeX root = ../signed-development.tex
+\section{辺に沿う大きな球と二種類の除外}\label{sec:large-edge-window}
+
+系\ref{cor:interval-rectangle}で長方形が現れるとし，
+定理\ref{thm:rectangle-third}の記号を使う．
+以下では $h_i=s_i$，$v_i=o(s_i)$ であり，
+$e=e_2$ を接線，$n=e_1$ を内向き法線とする．
+この $h_i$ と，第\ref{sec:four-dimensional-band}節での
+第三の円周の周長 $h$ は固定定数倍の違いがある．
+以下，$r=r_i,u=u_i,s=s_i,v=v_i$ と略記する．
+小さい文字 $c$ を使って接線の値を指定するときは，
+第二 Chern 数とは区別する．
+
+第\ref{sec:edge-collision}節で選んだ道のうち，
+極限の反射点に収束する中心 $o_i^*$ をとる．
+$W_i^+$ の極大関数を用いた選択も課す．
+$\delta=\delta_i\to0$ を十分ゆっくりとり，
+次の条件を満たすようにする．
+\begin{enumerate}
+ \item $r=o(\delta^m)$ が任意の固定した正整数 $m$ で成り立つ．
+ \item $o_i^*$ における長さ $\delta$ での拡大は，
+ 半平面とその境界の原点に収束し，
+ $(x_i-x_i(o_i^*))/\delta$ は接線座標に局所一様に収束する．
+\end{enumerate}
+これは固定半径での収束から対角列で選べる．
+以後は $x_i(o_i^*)=0$ としてよい．
+$L>100$ を十分大きく固定し，
+$B_{L\delta}(o_i^*)$ の中で計算する．
+外側の推定には必要な固定倍だけ大きい球をとる．
+
+\begin{lemma}\label{lem:large-edge-window}
+この球内の全ての中心に対し，$r\le t\le\delta$ の長さでは
+定理\ref{thm:near-the-path}の結論と \eqref{eq:scale-lift}が成り立つ．
+$[b,r]$，$v\le b\le r$ で \eqref{eq:late-good}を満たす
+中心では，この結論は $b\le t\le\delta$ に及ぶ．
+さらに，この後者の中心では
+\begin{equation}\label{eq:wide-k}
+ t K_t\le C
+      \begin{cases}
+              \sqrt t& (r\le t\le\delta),\\
+              r^{1/4}(t/r)^{\beta/4}&(b\le t\le r)
+      \end{cases}
+\end{equation}
+である．$K_t$ の四乗の積分には $W_i^+$ を使ってよい．
+\end{lemma}
+\begin{proof}
+第\ref{sec:weighted-exceptions}節で経路上の中心を $o_i^*$ とし，
+$a_i=\delta$ とする．$r\le t\le\delta$ では
+$p_i(t)\asymp t^2$ なので，$\alpha=1$ の \eqref{eq:scale-good}の
+右辺は $c\delta^{1/2}t^{-3/2}\ge c/\delta$ 以上である．
+従って $W_i^+$ の積分の大域上界で十分である．
+体積の比較を得た後で，同じ上界から
+$K_t\le C p_i(t)^{-1/4}$ が従う．
+
+$r$ から $b$ までは補題\ref{lem:late-good}の証明で，
+先に得た $r$ での体積の比較と \eqref{eq:scale-lift}を使う．
+具体的には，\eqref{eq:quarter-volume}を仮定した範囲で
+重みを二進環に分け，$r$ より外の部分に大域上界を用いると，
+\eqref{eq:wide-k}の第二の上界が従う．
+二つの上界の二進半径での和は $O(\sqrt\delta+r^{1/4})=o(1)$ である．
+従って命題\ref{prop:moving-medians}の証明で，
+熱時間を固定したまま中央値を長さ $\delta$ まで移せる．
+体積比が $1/4$ になる最大の半径をとる議論にも変更はなく，
+定理\ref{thm:near-the-path}の結論を得る．
+\end{proof}
+
+\subsection{第三の長さでの滑らかさの条件}
+\begin{lemma}\label{lem:wide-glide}
+長さの和が $o(\delta)$ の区間を接線座標から除けば，
+残した $c$ に対し $|x_i-c|\le C s$ の全ての中心で，
+長さ $s$ の極限は
+\[
+        W_s=\R^4\times\big(\R/\ell_3'\Z\big)
+\]
+か，その自由な対合による商である．
+ここで $\ell_3'>0$ は $n_2$ 方向の極限円周の周長で，
+対合は原点を変えれば
+\begin{equation}\label{eq:wide-glide}
+             (x,y,t_1,t_2,z)\longmapsto
+                        (x,-y,-t_1,-t_2,z+\ell_3'/2)
+\end{equation}
+である．$t_1,t_2$ は $A$ の実座標である．
+任意の固定 $C$ に対し同じ区間の除外を使える．
+\end{lemma}
+\begin{proof}
+$a_i=\delta,\ell=1,\alpha=1$ として
+補題\ref{lem:weighted-exceptions}を用いる．
+\eqref{eq:weighted-cost}により
+$\sum(d_j/\delta)^{1/2}\le C\delta^{5/3}$ となる．
+各球の中心の $x_i$ 値から $d_j$ の十分ゆっくり発散する倍数の
+半径の区間を除く．総長は $o(\delta)$ である．
+$x_i$ の Lipschitz 上界により，残る中心は
+長さ $s$ 以上で \eqref{eq:scale-good}を満たす．
+ここで $s=h_i$ なので定理\ref{thm:visible-translation}を使える．
+同定理と命題\ref{prop:edge-lengths}より主張を得る．
+\end{proof}
+
+前節までの切り口には $|c|\le r$ を使った．本節からは
+$|c|\le\delta$ を使い，除く区間の総長も $o(\delta)$ でよい．
+次節の除外は調和関数の境界条件を扱うためであり，
+上の固定点の排除とは役割が異なる．

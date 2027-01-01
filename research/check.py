@@ -2073,4 +2073,26 @@ def band_period75():
     assert simplify(d**3/(z*x)*(z*x*d)*d**(-2)-d**2)==0
 band_period75()
 
+# The same hole estimates when the odd normal is defined on a much
+# larger region, and the signed change of the second circle.
+def long_band76():
+    from sympy import Matrix
+    p,b=R(4,3),R(1,32)
+    n,m=(2-p)/b,(3-p)/(1+b)
+    assert n>2 and m>R(3,2)
+    assert (1+b)*n>2+R(1,8) and (2+b)*m>3+R(1,8)
+    assert (2+b)/n<1<(2+b)/m and 2>(3+b)/m
+    assert 1+b>(2+R(1,8))/n and 2+b>(3+R(1,8))/m
+    r,u=symbols("r76 u76", positive=True)
+    assert simplify((r**b*u)**n/(r**R(1,8)*u**2)
+                    -r**(b*n-R(1,8))*u**(n-2))==0
+    for k in range(-6,7):
+        shear=Matrix([[1,0],[k,1]])
+        assert shear.det()==1
+        assert (-shear).det()==1
+    glide=Matrix.diag(1,-1,-1,-1,1)
+    assert glide**2==Matrix.eye(5)
+    assert glide.det()==-1
+long_band76()
+
 print("Auxiliary equalities and finite checks passed.")

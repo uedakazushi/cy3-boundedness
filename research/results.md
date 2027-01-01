@@ -25,6 +25,8 @@ $d=H^3$、$c=Hc_2(X)$、$D$ は $H/d^{1/3}$ の Ricci 平坦計量の直径と�
 
 ## 辺の反射と長方形
 
+**第三の長さで反射をほどく。** 長方形で残る配置では、[定理95.1](../papers/sections/one-normal.tex) が第一の長さ $r$ より大きい $\delta$ を使い、法線の調和関数の微分を第三の長さ $s$ まで評価する。[定理100.1](../papers/sections/full-angular-map.tex) は高さの異なる帯で第二の角がずれることを許し、計量と角座標を定める。[命題101.1](../papers/sections/lift-of-band.tex)、[命題103.1](../papers/sections/smooth-signed-projection.tex) で接線の長さ $o(\delta)$ の区間を除き、二重被覆上に四座標の滑らかな固有写像を作る。
+
 **最後の円周から矛盾を得る十分条件。** 長方形で残る配置に対し、辺の接線座標を固定して [第86節](../papers/sections/four-dimensional-band.tex) の四次元の帯と [定理92.1](../papers/sections/obstruction-on-band.tex) の切り口があり、混合成分が消えると仮定する。[命題87.2](../papers/sections/extension-over-balls.tex) は第四の Euler 類が二倍で消えることを示す。[定理89.1](../papers/sections/two-slices.tex) は第三の円周に沿う積分を評価し、[命題91.1](../papers/sections/integral-on-slice.tex) が整周期を与える。これを使うと切り口から二つの周期を得て、変形点の選択と矛盾する。帯と切り口の構成および混合成分の消滅はこの十分条件に含まれない。
 
 **長方形で残る四つの方向。** [熱流と展開稿定理85.2](../papers/sections/rectangle-third.tex) は、下記の系37.2の仮定で長方形が現れるなら、最初の二方向 $n_1=Je_1,w_1$ の後、第三の方向は $n_2=Je_2$ で、第四の $w_2=Jw_1$ は第三より小さい位数の長さで現れることを示す。第三の段に $w_2$ があれば、[命題82.1](../papers/sections/thin-realization.tex) で円周の障害の消滅を滑らかな写像に移し、[命題84.2](../papers/sections/mean-primitive.tex) で貼り合わせると独立な二つの整三次類がともに短くなり、変形点の選択と矛盾する。

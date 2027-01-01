@@ -1,0 +1,88 @@
+% !TeX root = ../signed-development.tex
+\section{大きな球で作る関数の境界項}\label{sec:large-defect-cost}
+
+長さ $\delta$ で一つの法線座標をとるには，
+命題\ref{prop:defect-potential}の重みを大きくする必要がある．
+前節の球内で命題\ref{prop:late-defects}の構成を用いる．
+補題\ref{lem:large-edge-window}により，
+$W_i^+$ の大域積分の上界を使った全ての部分はそのままでよく，
+特に二つの和の上界 \eqref{eq:late-budgets}は同じである．
+球を $B_{d_j}(z_j)$ とし，
+\[
+        \widetilde w_j=(\delta/d_j)^P\,p_i(d_j)/d_j^2,\qquad
+        \widetilde\sigma=\sum_j\widetilde w_j\,\delta_{z_j}
+\]
+とする．ここで $P=4/3,\ \beta=1/32,\ \epsilon=r^{1/8}$ を用いる．
+
+\begin{proposition}\label{prop:large-defect-cost}
+長さの和が $o(u)$ の区間を除き，残した $c$ に対し，
+$s\le b\le u$，$|x_i(z)-c|\le C_0 b$ の全ての中心で，
+$b$ 以上での \eqref{eq:late-good}と，次の上界を得る．
+\begin{equation}\label{eq:large-defect-cost}
+ \frac{t^2}{p_i(t)}\,\widetilde\sigma(B_{C_1t}(z))\le
+ C\epsilon\begin{cases}
+                 (t/u)^\beta &(b\le t\le u),\\
+                 u/t         &(u\le t\le r),\\
+                 u/r         &(r\le t\le\delta).
+           \end{cases}
+\end{equation}
+$b=u$ のとき $x_i(z)$ に条件を課さなくてよい．
+また命題\ref{prop:defect-potential}と同じく，
+各点質量を $B_{C_2 d_j}(z_j)$ 内の同質量の正測度に替えてよい．
+$C_0,C_1,C_2$ は任意の固定数である．
+\end{proposition}
+\begin{proof}
+$\delta\le1$ として，$ru\widetilde w_j$ を
+$d_j\ge s$ のとき $C d_j^{2-P}$，
+$d_j<s$ のとき $C d_j^{3-P}/s$ で抑える．
+$n=(2-P)/\beta,\ m=(3-P)/(1+\beta)$ とすると，
+\eqref{eq:global-cost}に対応する上界は
+\[
+       ru\sum_j\widetilde w_j
+       \le C\left((r^\beta u)^n+
+                           s^{-1}(r^\beta us)^m\right)=o(\epsilon u^2).
+\]
+実際，$n>2,m>3/2$ であるから，$s\le u\le r$ により，
+$\epsilon u^2$ で割った二項はそれぞれ
+\[
+          Cr^{(1+\beta)n-2-1/8},\qquad
+          Cr^{(2+\beta)m-3-1/8}
+\]
+以下で，両方の指数が正である．
+従って $t\ge u$ の主張は $p_i(t)$ の比較から従う．
+
+$s\le t\le u$ では \eqref{eq:bad-potential}で
+$\sigma_i^0$ を $\widetilde\sigma$ に替える．
+命題\ref{prop:defect-potential}と同じく，二種類の寄与に分けて
+交わらない球を選び，その半径を $t_k$ とする．
+$a=1/n,\ a'=1/m$ として
+\[
+ \begin{split}
+   \sum_k t_k^{(2+\beta)a}
+       &\le C(u^\beta/\epsilon)^a r^\beta u,\\
+   \sum_k t_k^{(2+\beta)a'}
+       &\le C(u^\beta/(s\epsilon))^{a'} r^\beta u s
+ \end{split}
+\]
+をそれぞれ得る．$(2+\beta)a<1<(2+\beta)a'$ と
+$2-(3+\beta)a'>0$ を使うと，
+一つ目の族，二つ目の族の順に
+\[
+ \begin{split}
+  u^{-1}\sum_k t_k
+      &\le C r^{\beta-a/8} u^{1-2a}
+                    \le C r^{1+\beta-(2+1/8)a},\\
+  u^{-1}\sum_k t_k
+      &\le C r^{\beta-a'/8} u^{\beta a'}s^{2-(3+\beta)a'}
+                    \le C r^{2+\beta-(3+1/8)a'} .
+ \end{split}
+\]
+最後の二つの指数も正である．
+従って同命題と同じく，これらの球と $d_j\ge s/2$ の球の
+十分大きな倍を接線座標に射影して除けばよい．
+\end{proof}
+
+\eqref{eq:large-defect-cost}の最後の行は $t$ に依存しないが，
+$r\le t\le\delta$ の二進半径の個数は
+$C(1+\log(1/r))$ 以下であり，$\epsilon$ との積は零に近づく．
+他の二行も合わせ，二進半径での和は $o(1)$ となる．

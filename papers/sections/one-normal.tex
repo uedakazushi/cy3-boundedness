@@ -1,0 +1,80 @@
+% !TeX root = ../signed-development.tex
+\section{帯の全体に使う法線の座標}\label{sec:one-normal}
+
+長さ $\delta$ で極限は半平面であり，
+$t=\delta$ において $W$ は $\R^2$ である．
+従って一軌道で，対合は境界直線に関する反射である．
+第\ref{sec:odd-replacement}節の奇の調和関数 $Y_i$ を，
+この長さの単位で，法線方向の座標 $Y$ から作る．
+大きさを元に戻した後は $|Y_i|\le C_L\delta$ である．
+反射において原点を保つように $Y$ をとる．
+接線の符号は $x_i$ で指定する．
+以下，$c$ は補題\ref{lem:wide-glide}と
+命題\ref{prop:large-defect-cost}の双方で残った値である．
+
+\begin{theorem}\label{thm:one-normal}
+命題\ref{prop:large-defect-cost}の $b,z$ の範囲で，
+$b\le t\le\delta$，$B_{C t}(z)$ が外の球の端から
+$\delta$ の固定倍の余裕をもつとする．
+このとき，この球の上で
+\[
+        \av|\nabla Y_i|^{4/3}\le C',\qquad
+                  \av|\nabla Y_i-\chi_i A_i n|\to0
+\]
+となる．$b=u$ なら任意の中心でよい．
+さらに $r,u$ の単位の球で角を作ったとき，
+共通の範囲で定理\ref{thm:odd-gradients}の角の主張も成立する．
+\end{theorem}
+\begin{proof}
+補題\ref{lem:support-heat}で，調和関数を作る長さ $a$ の
+候補に $\delta$ を加える．同補題の小さい固定パラメータを
+$\delta$ の代わりに $\eta$ と書き，
+\eqref{eq:support-cost}の第二の上界を
+$C(\delta/d_j)^P p_i(d_j)$ とする．
+熱核の上界 \eqref{eq:cut-gaussian}は
+補題\ref{lem:large-edge-window}で $l\le\delta$ まで使える．
+切断を微分する誤差には \eqref{eq:large-defect-cost}を使う．
+実際，$d_j\le C(l+d(z,y))$ は区間の除外から同じく得られ，
+時間 $l^2$ での上界は
+\eqref{eq:large-defect-cost}の右辺の $t=l$ での値の
+$C/l^2$ 倍である．Gaussian の外の環で半径が $\delta$ を
+超えるときは総和の上界を用いればよい．
+前節末の和の収束により，時間積分した誤差は $o(1)$ である．
+$\eta$ の付いた外側の時間での評価と，内球での切断の除去にも
+変更はない．よって \eqref{eq:support-heat}の結論が成り立つ．
+
+系\ref{cor:support-mean}の試験で $|Y_i|\le C_L\delta$ を使えば，
+新しい \eqref{eq:support-cost}が得られ，第一の主張が従う．
+勾配の差については定理\ref{thm:odd-gradients}の
+$U_1$ に対する証明で，$E(l)$ を \eqref{eq:wide-k}の
+右辺に替えてよい．この関数も二進半径での和が $o(1)$ である．
+$\eta$ を固定したまま $\delta$ の単位での
+\eqref{eq:macroscopic-phase}を使い，最後に $\eta\downarrow0$
+とすればよい．角には元の定理の証明をそのまま適用できる．
+\end{proof}
+
+\subsection{異なる長さで作る座標の組}
+$Y_i$ と，$r$ または $u$ の長さで作った角を
+同時に用いるときは，第\ref{sec:signed-centering}節以後で
+$Y_i$ の大きい長さを $\delta$ とする．
+このとき命題\ref{prop:paired-values}，
+\ref{prop:sample-convergence}および系\ref{cor:sample-rules}が成り立つ．
+角を一つも入れず $x_i,|Y_i|$ のみを使うことも許す．
+実際，$t=o(\delta)$ なら，$Y_i$ は初めから実方向の成分であり，
+\eqref{eq:sample-osc}の法線成分には上の定理が使える．
+$t$ が $\delta$ と比較できるとき角は使わず，
+初めの収束を使う．任意の $t$ で，微分の一乗平均と
+$P$ 乗の上界を用いた定数項の処理は共通である．
+大きい項から符号を選ぶとき，いずれの成分でも他の向きが
+拡大後に無限に離れていればよい．
+従って各成分の元の長さが等しいという条件はない．
+
+法線の値だけを読む写像の非負の成分を
+$y_i^{[u]}$ または $y_i^{[s]}$ と書く．
+中心での値の割り当てをするとき，$u$ を使う場合は全ての点，
+$s$ を使う場合は $|x_i-c|\le C s$ の点を使う．
+両方が使えるところでは差は一様に $o(u)$ である．
+それぞれの写像を角の組に加えるときは，
+同じ長さでの法線の値をこれに一致させる．
+系\ref{cor:sample-rules}により変更はそれぞれ
+$o(u),o(s)$ でよい．
