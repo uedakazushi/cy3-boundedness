@@ -1,0 +1,48 @@
+% !TeX root = ../split-peaks.tex
+\section{本質次元五の極限での大域的な試験}
+\label{sec:global-test-on-five-limits}
+
+第\ref{sec:flat-four-dimensional-holonomy}節の収束で，
+本質次元五の場合を考える．本節からは極限を $Y$，測度を $m$ とし，
+開集合の平坦性も極限のコンパクト性も仮定しない．
+\[
+      w(y)=\lim_{r\downarrow0}\frac{m(B_r(y))}{\omega_5 r^5},\qquad
+                                    W=\log w
+\]
+をほとんど至る所で定める．
+
+\begin{theorem}\label{thm:global-test-on-five-limits}
+$W\in W^{1,2}_{\mathrm{loc}}(Y)$ であり，
+$Y$ 上で分布の意味で
+\begin{equation}\label{eq:global-test-on-five-limits}
+                 \Delta W\ge |dW|^2 .
+\end{equation}
+さらに，$Y$ が二本の直線を分裂すれば
+\begin{equation}\label{eq:global-test-on-split-five}
+                 \Delta W\ge 2|dW|^2 .
+\end{equation}
+従って $k$ をそれぞれ一，二として，任意の有界台の
+Lipschitz 関数 $\varphi$ について
+\[
+                   \int\varphi^2|dW|^2\,dm
+                           \le \frac4{k^2}\int |d\varphi|^2\,dm .
+\]
+$W$ が一定のときは \cite[系14.9]{XLi}の結論が成り立つ．
+特に $m$ は $\HH^5$ の定数倍であり，
+正則部分は開いて滑らかで Ricci 平坦となる．
+\end{theorem}
+
+Xingying Li \cite[命題14.3]{XLi}の局所不等式では，
+五つの勾配の Gram 行列式を下から抑えた範囲に
+試験関数を限る．同氏の定理14.1のコンパクトな場合には，
+その制限を外し，定数関数で試験して密度一定性を示している．
+ここではその証明を有界球で局所化し，
+極限が非コンパクトな場合にも，行列式の条件を課さずに用いる．
+このための熱核の評価と容量零の集合の取り扱いを明記する．
+とりわけ同氏の系13.5の非コンパクトな場合には非崩壊の仮定があり，
+その系を直接用いることはしない．
+
+$Y$ は完備な $\mathrm{RCD}(0,6)$ 空間であり，
+測度は全台をもち，有界集合上で有限である．
+容量は $W^{1,2}$ のノルム全体を用いる．
+準至る所とは容量零の集合を除く意味とする．

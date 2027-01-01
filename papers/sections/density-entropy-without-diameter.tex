@@ -1,0 +1,70 @@
+% !TeX root = ../split-peaks.tex
+\section{直径の上界を用いない密度と熱核の積分}
+\label{sec:density-entropy-without-diameter}
+
+$p=p_t(x,\cdot)$ を極限の熱核とし，$f=-\log p$，
+$D=\tr\operatorname{Hess} f-\Delta f$ とする．
+\cite[第11節]{XLi}の記号に合わせて
+\[
+ \begin{split}
+   I(t,x)&=\int |df|^2 p\,dm,\qquad G(t,x)=\int Wp\,dm,\\
+   N(t,x)&=\int fp\,dm-\tfrac52(1+\log(4\pi t)),\\
+   \mathcal W(t,x)&=N(t,x)+tI(t,x)-\tfrac52-2G(t,x)
+ \end{split}
+\]
+とおく．$g$ は接加群の計量テンソルである．
+
+\begin{proposition}\label{prop:density-entropy-without-diameter}
+全ての $x$ と $0<a<b$ について
+\begin{equation}\label{eq:density-entropy-without-diameter}
+ \mathcal W(a,x)-\mathcal W(b,x)\ge
+  2\int_a^b t\int
+       \left(\left|\operatorname{Hess}f-\frac{g}{2t}\right|^2+D^2\right)
+                                          p\,dm\,dt .
+\end{equation}
+$\mathcal W$ は正の時間で中心について連続である．
+\end{proposition}
+\begin{proof}
+Ren \cite[命題2.2，(2.10)]{Ren}を曲率次元条件での次元上界六，
+本質次元五，曲率下界零で用いる．正の時間のコンパクト区間で
+$I$ は連続で有界変動であり，
+\[
+  d_t I\le-2\int (|\operatorname{Hess} f|^2+D^2)p\,dm\,dt,\qquad
+              \partial_t N=I-\frac5{2t}
+\]
+である．また $tI$ は有界である．
+ここで $D^2$ の係数は $(6-5)^{-1}$ である．
+
+\proofstep{密度の項}
+\eqref{eq:log-volume-on-unbounded-limits}の大球での帰結と
+\cite[(11.9)]{XLi}の熱核，勾配，Laplacian の Gaussian 評価により，
+$G$ は有限で $\partial_t G=\int W\Delta p\,dm$ となる．
+時間微分は分布でよい．
+ほとんど全ての正の時間で \eqref{eq:log-volume-derivative}の
+$u$ に $f$ を局所化したものを，$\varphi$ に $p$ と
+大球の切断の積を使える．
+実際，正の時間の熱核は各有界球で正の下界をもつので，
+対数の合成は大球での局所的な計算に使える．
+$\chi$ を恒等写像とし $p\nabla f=-\nabla p$ を使う．
+切断の勾配の項は，$|W|$ の二乗平均平方根が高々対数増大であり，
+$|\nabla p|$ が Gaussian 減衰するので消える．
+$D$ の積分は上記の $I$ の評価で処理できる．
+従って
+\[
+          \partial_t G=-\int Dp\,dm,\qquad
+          \int (\tr\operatorname{Hess} f)p\,dm=I+\int Dp\,dm .
+\]
+第二の等式は $\int(\Delta f)p\,dm=I$ による．
+$|g|^2=5$ として平方を開き，$d_t I$ の不等式を用いれば
+\eqref{eq:density-entropy-without-diameter}となる．
+
+\proofstep{中心を動かす場合}
+正の熱時間を固定する．$N,G$ については熱核の連続性と
+上記の遠方の評価でよい．$I$ については，熱核を半分の時間の
+核に熱作用素を掛けたものとし，中心を動かすと前者は
+$L^2$ で連続，従って後者は $W^{1,2}$ で連続である．
+内球で分母の下界を使い，遠方では
+\cite[(2.1)--(2.2)]{Ren}のように，勾配の Gaussian 上界の二乗を
+核の下界で割ってなお Gaussian 減衰する評価を使う．
+中心が固定した有界集合を動くときには一様である．
+\end{proof}

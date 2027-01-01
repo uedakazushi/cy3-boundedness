@@ -1,0 +1,95 @@
+% !TeX root = ../split-peaks.tex
+\section{密度の対数が下から抑えられる点での極}
+\label{sec:poles-on-the-density-levels}
+
+\begin{lemma}\label{lem:poles-on-the-density-levels}
+各 $k>0$ について
+\[
+           \{W_*\ge-k\}\setminus\mathcal R_5
+\]
+の Hausdorff 次元は二以下であり，容量は零である．
+\end{lemma}
+\begin{proof}
+\proofstep{極が現れる条件}
+\cite[命題11.8，補題14.10，命題14.11]{XLi}の方法を用いる．
+中心 $x_i$ と尺度 $r_i\downarrow0$ で全ての $0<a<b$ について
+\[
+          \mathcal W(a r_i^2,x_i)-\mathcal W(b r_i^2,x_i)\to0
+\]
+ならば，単位を替え単位球の質量を一とした極限で，
+中心の極限 $p$ は
+\begin{equation}\label{eq:poles-on-the-density-levels}
+           u_p=\tfrac12 d(p,\cdot)^2,\qquad
+             \Delta u_p=5,\qquad \operatorname{Hess} u_p=g
+\end{equation}
+を満たす．この条件を満たす点を極と呼ぶ．
+実際，\eqref{eq:density-entropy-without-diameter}の右辺は
+測度の定数倍と，長さと時間の同時の単位変更で不変である．
+従って拡大後の熱核の負の対数について，正の時間区間で
+$\operatorname{Hess} f-g/(2t)$ と
+$\Delta f-5/(2t)$ が時空の局所二乗積分で零に近づく．
+後者には極限をとる前の階数五と第二の平方を使う．
+ここからは同氏の命題11.8の証明の最後の段落の
+局所収束の議論がそのまま使える．
+すなわち，部分列でほとんど全ての時刻に強い収束を得て，
+熱核の収束と
+\cite[定理4.4，4.6]{AH}で勾配の内積を扱い，
+Hessian の積の公式を熱流で試験して極限の Hessian と Laplacian を識別し，
+$d(|df|^2-f/t)=0$ を得る．熱方程式で
+$t(f(t,y)-f(t,p))$ が一定となり，短時間極限で $d(p,y)^2/4$ に等しい．
+これにより \eqref{eq:poles-on-the-density-levels}となる．
+この操作に拡大前の空間のコンパクト性は要らない．
+また \eqref{eq:poles-on-the-density-levels}から
+中心の全ての球の質量は半径の五乗に比例する．
+
+\proofstep{極をもつ接空間}
+$W_*(x)>-\infty$ ならば全ての接空間の中心が極である．
+このような点で一つでも Euclid 五次元接空間があれば
+$x\in\mathcal R_5$ である．
+実際，正規化した接空間の集合は連続な拡大の軌道の
+末尾の閉包の共通部分であり，コンパクトかつ連結である．
+五次元の Euclid 空間に近づくものは本質次元五である．
+上からの次元の制限と下からの制限は，
+それぞれ元の空間と収束する接空間の上で，
+正則な小球への調和近似により Gram 行列の階数を比較すればよい
+\cite[補題14.10の直後]{XLi}．
+こうした接空間は対角により元の閉六次元多様体の極限でもある．
+従って極をもつ場合の \cite[定理14.2]{XLi}の隔たりが適用でき，
+連結性から接空間は全て Euclid 五次元となる．
+
+\proofstep{極の集合での点の個数と次元}
+有界な閉球に制限する．
+問題の集合を，ある $j$ について全ての $0<r<1/j$ での
+正規化した拡大が Euclid 五次元から距離 $1/j$ 以上である
+部分に分ける．距離は点付き測度つき収束を与えるものを使う．
+各部分はコンパクトである．
+次元が二を超えるとし，このような部分に $s>2$ の
+Frostman 測度をとる．正の測度のコンパクト部分に制限して，
+$\mathcal W(t,\cdot)$ が $t\downarrow0$ で一様に有限値に
+収束するとしてよい．単調性と Egorov の定理による．
+この制限測度を $\lambda$ と書く．
+
+$r_i\downarrow0$，$x_i\in\operatorname{supp}\lambda$ を
+\[
+  \lambda(B_r(y))\le2(r/r_i)^s\lambda(B_{r_i}(x_i))
+       \qquad(0<r\le r_i,\ y\in\operatorname{supp}\lambda)
+\]
+としてとる．これは上限半径を零に送りながら質量と半径の $s$ 乗の
+比の上限の半分をとればよい．
+拡大後に閉単位球に限った $\lambda$ を
+$\lambda(B_{r_i}(x_i))$ で割る．
+その質量は一以上で一様有界であり，弱極限の台は次元が
+$s$ 以上である．一様収束から，この台の各点が同じ拡大極限の極である．
+
+これは \cite[命題14.11の証明]{XLi}の極の線型代数に反する．
+実際，極 $p,q$ について $u_p-u_q$ は調和で Hessian が零，勾配の
+長さは $d(p,q)$ であり，勾配同士の内積も定数である．
+従って一つの極との差の勾配で極の集合を Euclid 空間に等長に写せる．
+この主張には可算稠密集合から始めればよい．
+張る次元は三以上であり，三つの平行な正規直交勾配が得られる．
+\cite[補題14.5]{XLi}と上記の五乗の体積式で
+Euclid 五次元となり，最初の距離の下界に反する．
+これで次元が二以下である．
+\eqref{eq:local-density-upper-five}により，半径 $r<1$ の球の切断の
+容量の上界は $C r^3$ であるから，容量は零となる．
+\end{proof}

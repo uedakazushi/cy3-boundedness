@@ -3151,4 +3151,25 @@ def check_transverse_three_squares():
 
 check_transverse_three_squares()
 
+# Entropy drop, SU(2) norm and radial tests in split-peaks, Sections 66–72.
+def check_density_in_dimension_five():
+    from sympy import Matrix, symbols, eye, expand, simplify
+    t, I, A, D = symbols("t I A D", positive=True)
+    derivative = 2*I-5/(2*t)-2*t*(A+D**2)+2*D
+    square = A-(I+D)/t+5/(4*t**2)
+    assert expand(derivative+2*t*(square+D**2)) == 0
+    a,b,c = symbols("a b c", real=True)
+    S = Matrix([[0,-a,-b,-c], [a,0,-c,b], [b,c,0,-a], [c,-b,a,0]])
+    h2 = sum(x**2 for x in S[:,0])
+    assert S.T*S == h2*eye(4)
+    assert sum(x**2 for x in S[1:,1:]) == 2*h2
+    mass = symbols("m0:6", positive=True)
+    weights = [4**j/m for j,m in enumerate(mass)]
+    total = sum(weights)
+    energy = sum(m*(weights[j]/(2**j*total))**2 for j,m in enumerate(mass))
+    assert simplify(energy-1/total) == 0
+
+
+check_density_in_dimension_five()
+
 print("Auxiliary equalities and finite checks passed.")

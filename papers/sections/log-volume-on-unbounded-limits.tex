@@ -1,0 +1,68 @@
+% !TeX root = ../split-peaks.tex
+\section{非有界な極限での球の対数と方向微分}
+\label{sec:log-volume-on-unbounded-limits}
+
+$W_B$ を球 $B$ 上の $W$ の平均とする．
+$\mathrm{RCD}(0,6)$ 空間に対する \cite[命題9.3]{XLi}を
+任意の球で使うと，
+\begin{equation}\label{eq:log-volume-on-unbounded-limits}
+       W\in L^2_{\mathrm{loc}},\qquad
+                     \av_B |W-W_B|^2\,dm\le C .
+\end{equation}
+実際，ほとんど全ての二点で $W$ の差の絶対値は
+全半径にわたる二つの球の質量の対数の差の上限以下で，
+その上限には同命題の指数積分が使える．
+従って $R\ge1$ で固定中心の $B_R$ における
+$|W|$ の二乗平均平方根は $C(1+\log R)$ 以下である．
+以下，局所の定数には用いる球への依存を許す．
+
+\begin{lemma}\label{lem:log-volume-on-unbounded-limits}
+$u\in D(\Delta)$ とし，$\chi$ は有界な一階微分をもつ
+$C^1$ 関数とする．コンパクト台の Lipschitz 関数 $\varphi$ に対し
+\begin{equation}\label{eq:log-volume-derivative}
+  -\int\chi(W)\operatorname{div}(\varphi\nabla u)\,dm
+    =\int\varphi\chi'(W)
+          (\Delta u-\tr\operatorname{Hess}u)\,dm .
+\end{equation}
+\end{lemma}
+\begin{proof}
+$\chi$ が恒等写像の場合は \cite[定理1.3]{Ren}の対数密度に
+$\Phi=-W$ を用いる等式で，グラフノルムによる延長ができる．
+合成には \cite[第11.2--11.3節，補題11.7]{XLi}の
+強収束を局所的に使う．具体的に
+\[
+       k_r(x,y)=\tfrac12(r^2-d(x,y)^2)_+,\quad
+       A_r(x)=\int k_r(x,y)\,dm(y),\quad
+       Z_r(x)=\log\frac{7 A_r(x)}{\omega_5 r^7}
+\]
+とすると，$Z_r$ は各 $r>0$ で局所 Lipschitz であり，
+$Z_r\to W$ がほとんど至る所かつ局所 $L^2$ で成り立つ．
+後者は \eqref{eq:log-volume-on-unbounded-limits}と同じ
+二点の比較で，一つの良い点との全半径での差を抑えればよい．
+
+同氏の (11.8) は任意の内球で
+\[
+   \langle du,dZ_r\rangle
+     = A_r^{-1}\int k_r(\cdot,y)\Delta u(y)\,dm(y)
+           - S_r(\operatorname{Hess}u)
+          \longrightarrow\Delta u-\tr\operatorname{Hess}u
+                    \quad\text{in }L^2
+\]
+となる．ここで $S_r$ は $B_r(x)$ の各点への時間一の最短線の
+速度二本にテンソルを評価し，時間と終点で積分して
+$A_r(x)$ で割る作用素である．
+局所化について，$r<1$ では内球とその半径を二だけ増やした球の間で
+\cite[補題11.3]{XLi}の議論を使える．
+一方の端点に向かう圧縮の上界は区間を半分に分けると一様で，
+両端の半径 $r$ の球の質量は同じ定数倍の範囲にある．
+従って両作用素の $L^2$ 上界が得られる．
+\cite[補題11.4]{XLi}のテンソルの試験では，外側の球の中だけで
+Lipschitz 係数と二つの試験微分の積を用いればよい．
+定義域への延長では有限個の固有関数の和の代わりに，
+第\ref{sec:three-alternating-limit-tensors}節の
+レゾルベントの稠密族と \cite[系3.3.9]{DG}を使う．
+これで上記の強収束が従う．
+$\chi(Z_r)$ に対する積の微分で部分積分し，
+$\chi'(Z_r)$ の有界性とほとんど至る所の収束を使えば
+\eqref{eq:log-volume-derivative}を得る．
+\end{proof}

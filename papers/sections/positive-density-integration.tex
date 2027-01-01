@@ -1,0 +1,80 @@
+% !TeX root = ../split-peaks.tex
+\section{正の密度の範囲での積分と切断の除去}
+\label{sec:positive-density-integration}
+
+\begin{proof}[定理\ref{thm:global-test-on-five-limits}の証明]
+\proofstep{行列式の制限を外す}
+$\varphi$ を有界台の Lipschitz 関数，$\chi_k$ を
+$-k-1$ 以下で零，$-k$ 以上で一となる非減少の滑らかな関数とする．
+$\operatorname{supp}\varphi\cap\{W_*\ge-k-1\}$ はコンパクトで，
+補題\ref{lem:poles-on-the-density-levels}と
+命題\ref{prop:rank-on-noncompact-five-limits}により，
+準至る所でいずれかの五つ組の行列式の精密値が正である．
+\cite[補題14.6]{XLi}の容量による有限化を使う．
+すなわち任意に小さい容量の開集合を除けば，
+有限個の行列式の正の閾値で覆える．
+これは，行列式の準連続性を使い，例外を除いたコンパクト集合で
+相対開被覆の有限部分をとることによる．
+行列式の切断を二乗和の平方根で正規化して得る関数を $\sigma_j$ とし，
+例外の上で一，$0\le\zeta\le1$，$W^{1,2}$ ノルムが
+任意に小さい関数を $\zeta$ とする．
+$\sum_j\sigma_j^2$ は一以下で，例外の外の上記コンパクト集合上で一となる．
+実際，最初の切断の二乗和の平方根はこの範囲で正の下界をもち，
+下界より小さいところで分母を切ればよい．各切断の台には
+行列式の正の余裕を残し，必要な有界球の中で行う．
+
+$\lambda=1-\zeta$ とし，
+$\eta_j=\sigma_j\lambda\varphi\chi_k(W)$ を
+\eqref{eq:assembling-density-cutoffs}に用いる．
+補題\ref{lem:assembling-density-cutoffs}は
+$b=\sigma_j\lambda\varphi$ に適用できる．和をとると，
+$\sum_j\sigma_j d\sigma_j$ の項は
+$\lambda\varphi\chi_k(W)$ の非零の範囲で消え，
+$\chi_k'$ の項は非正なので
+\[
+       \int \lambda^2\varphi^2\chi_k(W)^2|B|^2\,dm
+        \le -2\int\lambda\varphi\chi_k(W)^2
+                         \langle d(\lambda\varphi),h\rangle\,dm .
+\]
+Cauchy の不等式で左辺は $4\int|d(\lambda\varphi)|^2\,dm$ 以下である．
+例外の容量を零に送り，次に $k\to\infty$ として Fatou の補題を使うと，
+$\int\varphi^2|B|^2\,dm\le4\int|d\varphi|^2\,dm$ が従う．
+従って $B,h$ の長さは局所二乗可積分である．
+元の不等式に戻って同じ極限をとれば
+\begin{equation}\label{eq:positive-density-integration}
+             \int\varphi^2 |B|^2\,dm
+                    \le-\int\langle d(\varphi^2),h\rangle\,dm .
+\end{equation}
+今度は $\varphi$ 自身で補題\ref{lem:assembling-density-cutoffs}を使い，
+$\chi$ を恒等写像の両端を切ったものから恒等写像に近づけると，
+$W\in W^{1,2}_{\mathrm{loc}}$，$dW=h^\flat$ である．
+ここでは \eqref{eq:log-volume-on-unbounded-limits}を使う．
+任意の非負の有界台の Lipschitz 関数 $\psi$ に対しては
+$\varphi=\sqrt{\psi+\epsilon}-\sqrt\epsilon$ として
+$\epsilon\downarrow0$ とすれば \eqref{eq:positive-density-integration}で
+$\varphi^2$ を $\psi$ にできる．
+
+\proofstep{二本の直線があるとき}
+二つの分裂座標の近似は第\ref{sec:co-closed-transverse-forms}節と同じく
+拡がる球で調和にとれ，Hessian の二乗平均は各固定球で零に近づく．
+従って前節の $S$ はその二つの勾配を消す．
+実際，\cite[第14.2.1--14.2.2節]{XLi}で，
+局所調和関数を枠の計算に加えられ，その勾配の
+法線方向の共変微分の弱極限は $S$ によって与えられる．
+ここではその共変微分自体が零に強収束する．
+
+その二つが複素一次独立なら $S=0$ である．
+複素直線を張れば $S$ は直交する実四次元上で
+$\mathfrak{su}(2)$ に属し，$\nu$ はこの空間に入る．
+従ってこの四次元で $S^*S=|S\nu|^2 I$ である．
+いずれの場合も
+\[
+                  |B|^2+2|h|^2=|S|^2=4|h|^2 .
+\]
+よって \eqref{eq:positive-density-integration}により
+\eqref{eq:global-test-on-split-five}を得る．
+一般の場合には $|B|^2\ge|h|^2$ を使えばよい．
+定理の積分上界は $\varphi^2$ で試験した後の Cauchy の不等式による．
+$W$ が一定なら \eqref{eq:positive-density-integration}から
+$B=h=0$ であり，\cite[系14.9]{XLi}を適用できる．
+\end{proof}

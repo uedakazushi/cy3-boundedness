@@ -27,6 +27,10 @@ $d=H^3$、$c=Hc_2(X)$、$D$ は $H/d^{1/3}$ の Ricci 平坦計量の直径と�
 
 ## 二次元極限の密度とテンソルの近似
 
+**五次元の密度の対数。** [曲率の拡大極限稿定理64.1](../papers/sections/global-test-on-five-limits.tex) は六次元の平行な特殊ユニタリ構造をもつ閉多様体の列の点付き測度つき極限 $Y$ の本質次元が五なら、密度の対数 $W$ は局所 Sobolev 関数であり $\Delta W\ge |dW|^2$、二直線を分裂すれば $\Delta W\ge2|dW|^2$ であることを示す。Xingying Li 命題14.3の試験関数の条件を、[熱核の積分の評価](../papers/sections/density-entropy-without-diameter.tex)、[勾配の階数](../papers/sections/rank-on-noncompact-five-limits.tex) と [切断の除去](../papers/sections/positive-density-integration.tex) で外す。
+
+[系72.1](../papers/sections/parabolic-orthogonal-factor.tex) は $Y=\mathbb R^2\times Z$ で直交因子の測度が $\sum_{j\ge1}4^j/\mu(B_{2^j})=\infty$ を満たせば、$W$ が一定で $Z$ は測度の定数倍を除き非崩壊 $\mathrm{RCD}(0,3)$ であることを示す。
+
 **二方向を分裂する本質次元四の極限。** [曲率の拡大極限稿定理56.1と系56.2](../papers/sections/four-dimensional-limits-with-two-lines.tex) は平行な特殊ユニタリ構造をもつ閉六次元多様体の点付き測度つき極限が本質次元四で $\mathbb R^2\times Z$ と分裂するとき、測度が四次元 Hausdorff 測度の定数倍となり、$Z$ が非崩壊 $\mathrm{RCD}(0,2)$ 空間であることを示す。[三つの交代形式](../papers/sections/three-alternating-limit-tensors.tex) の発散と [命題59.1](../papers/sections/trace-on-a-two-plane.tex) の跡の計算を使う。各点の面積密度は定理55.1の八つの値に限られ、無限遠の面積比が $5/6$ より大きければ平面である。
 
 [定理62.1](../papers/sections/gap-for-a-split-four-limit.tex) により本質次元四以下の同じ分裂をもつ極限では、大きい半径を単位として四次元 Euclid 球に十分近づくなら、極限自体が四次元 Euclid 空間である。[系63.1](../papers/sections/dimension-of-the-first-exit.tex) は三次元への崩壊の集中点の近くで、定理44.1の最初の半径での極限が本質次元五または六となることを示す。

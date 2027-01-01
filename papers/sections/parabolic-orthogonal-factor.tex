@@ -1,0 +1,48 @@
+% !TeX root = ../split-peaks.tex
+\section{直交因子での放物性}
+\label{sec:parabolic-orthogonal-factor}
+
+\begin{corollary}\label{cor:parabolic-orthogonal-factor}
+前節の本質次元五の場合に
+\[
+             Y=\R^2\times Z,\qquad m=\mathcal L^2\otimes\mu
+\]
+と分裂するとする．$z\in Z$ を固定し，
+\begin{equation}\label{eq:parabolic-orthogonal-factor}
+                    \sum_{j=1}^\infty
+             \frac{4^j}{\mu(B_{2^j}(z))}=\infty
+\end{equation}
+ならば $W$ は一定であり，
+$Z$ は測度の定数倍を除き非崩壊 $\mathrm{RCD}(0,3)$ 空間である．
+特に $R\ge2$ で $\mu(B_R(z))\le C R^2\log R$ ならばこれが成り立つ．
+\end{corollary}
+\begin{proof}
+$w$ は球の測度から定まるので，$\R^2$ の平行移動に不変である．
+従って $W$ を $Z$ の関数 $W_Z$ の引き戻しと書け，
+積の Sobolev 計算 \cite[定理6.1，系6.2]{Gigli}により
+$W_Z\in W^{1,2}_{\mathrm{loc}}$，$|dW|=|d W_Z|$ である．
+\eqref{eq:global-test-on-split-five}で
+$\R^2$ 上の非負の積分一の滑らかなコンパクト台の関数と
+$Z$ 上の非負の試験の積を使うと
+\[
+            \Delta_Z W_Z\ge2|dW_Z|^2,\qquad
+       \int_Z \varphi^2 |dW_Z|^2\,d\mu
+                               \le \int_Z |d\varphi|^2\,d\mu
+\]
+となる．
+
+$j_0\le j\le N$ について $a_j=4^j/\mu(B_{2^{j+1}}(z))$，
+$A=\sum_{j=j_0}^N a_j$ とする．
+$B_{2^{j_0}}(z)$ 上で一，各環状領域
+$[2^j,2^{j+1}]$ では距離に関して線型に $a_j/A$ だけ下げ，
+その外で零の関数を $\varphi$ とする．
+右辺は $\sum a_j^2\mu(B_{2^{j+1}})/(4^j A^2)=1/A$ 以下である．
+仮定により固定した $j_0$ に対し $A\to\infty$ とできるので，
+$|dW_Z|=0$ であり，連結性と Poincaré 不等式から一定となる．
+定理\ref{thm:global-test-on-five-limits}の最後の結論，
+\cite[定理1.4]{Gigli}，\cite[命題2.15]{NC}により測度の主張を得る．
+\end{proof}
+
+この十分条件は測度を指定した体積増大に関するものである．
+大きい球が四次元 Euclid 球に近いという距離についての条件から
+\eqref{eq:parabolic-orthogonal-factor}を直ちに結論することはできない．

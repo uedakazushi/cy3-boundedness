@@ -1,0 +1,61 @@
+% !TeX root = ../split-peaks.tex
+\section{密度の対数の切断と接続の成分}
+\label{sec:assembling-density-cutoffs}
+
+\cite[第14.2節]{XLi}の射影した接続を用いる．
+必要な定義と出力を明記する．前節の五つの勾配の
+Gram 行列式が $\delta>0$ を超える範囲を考える．
+近似列で五つの勾配を正規直交化し，
+残る単位法線 $\nu$ を向きで決める．
+極限では接加群を $H$ とし，これに形式的に $\R\nu$ を加える．
+行列式が $\delta/2$ 以下で零となる切断を使い，
+この枠での接続の係数の局所 $L^2$ 弱極限を用いる．
+可算な球と下界について同時に部分列をとる．
+法線方向の接続行列を $S$ とすると，同氏の (14.2) とその直前で
+\[
+ \begin{split}
+   &S\in\mathfrak{su}(3),\qquad S\nu=-h,\qquad
+       SX=B X+\langle h,X\rangle\nu\quad (X\in H),\\
+   &\langle h,\nabla u\rangle=\Delta u-\tr\operatorname{Hess}u
+                                      \qquad(u\in D(\Delta)).
+ \end{split}
+\]
+ここで $B$ は $H$ の交代作用素で，$h$ と $|B|$ は
+枠や法線の符号によらない．これらはほとんど至る所で定まり，
+指定した行列式の下界の下で局所二乗可積分である．
+$|B|$ は作用素の Hilbert--Schmidt ノルムとする．
+同氏の命題14.3は，この範囲の外でほとんど至る所零である
+有界なコンパクト台の Sobolev 関数 $\eta$ に対し
+\begin{equation}\label{eq:assembling-density-cutoffs}
+    |B|^2\ge |h|^2,\qquad
+      \int\eta^2|B|^2\,dm\le-2\int\eta\langle d\eta,h\rangle\,dm
+\end{equation}
+を与える．同氏の記号では $|B|^2=|R|^2+2|h_0|^2$ である．
+これは点付き極限に対する局所結論である．
+
+\begin{lemma}\label{lem:assembling-density-cutoffs}
+$b$ を有界台の有界 Sobolev 関数とし，$bh\in L^2$ とする．
+$\chi$ が有界な一階微分をもつ有界 $C^1$ 関数なら
+\[
+   b\chi(W)\in W^{1,2},\qquad
+          d(b\chi(W))=\chi(W)db+b\chi'(W)h^\flat .
+\]
+\end{lemma}
+\begin{proof}
+\cite[第11.6節，補題14.12]{XLi}の乗法を
+\eqref{eq:log-volume-derivative}で行う．
+$\varphi=b$ とすれば，$F=b\chi(W)$ と右辺の一形式 $Z$ について
+\[
+                     \int F\Delta u\,dm=-\int\langle Z,du\rangle\,dm
+\]
+がまず勾配有界のレゾルベントの稠密族で成り立つ．
+実際 $b$ を有界台で一様有界な Lipschitz 関数で
+$W^{1,2}$ 近似できる．さらにこの等式はグラフノルムで
+全ての $u\in D(\Delta)$ に延びる．従って
+$F$ は $W^{1,2}$ に入る．
+例えば $u$ に $F$ の $-\Delta$ のスペクトル区間
+$[0,L]$ への射影をとれば，
+$\|du\|_2^2\le\|Z\|_2\|du\|_2$ であり $L\to\infty$ とすればよい．
+同じ操作を $b$ に Lipschitz 試験を掛けて行えば，
+稠密族の各 $\nabla u$ での $dF$ の値は $Z$ の値に一致する．
+\end{proof}

@@ -1,0 +1,68 @@
+% !TeX root = ../split-peaks.tex
+\section{有界球上での密度の上界と正の高さの集合}
+\label{sec:density-levels-on-bounded-balls}
+
+\begin{lemma}\label{lem:density-levels-on-bounded-balls}
+$W_*(x)=-\lim_{t\downarrow0}\mathcal W(t,x)$ とおくと，
+$W_*$ は上半連続で，ほとんど至る所 $W$ に等しい．
+任意の固定した有界球の中心 $x$ と $0<r\le1$ について
+\begin{equation}\label{eq:local-density-upper-five}
+                            m(B_r(x))\le C r^5 .
+\end{equation}
+$Y$ の正規化した測度つき接空間が全て五次元 Euclid 空間となる
+点の集合を $\mathcal R_5$ とする．$x\in\mathcal R_5$ で
+$\theta_r=m(B_r(x))/(\omega_5 r^5)$ とすれば
+\begin{gather}
+  G(r^2,x)=\log\theta_r+o(1),\qquad
+                         \theta_r\to\exp W_*(x),          \label{eq:point-density-five}\\
+  w(y)\le C\theta_r(1+d(x,y)/r)^C
+                 \quad\text{ほとんど全ての }y ,          \label{eq:relative-density-five}
+\end{gather}
+ただし $y$ は任意に固定した有界球内，$r$ は十分小さいとする．
+また固定した $A>0$ で，$B_{Ar}(x)$ の測度を確率にして
+$w/\theta_r\to1$ が測度収束の意味で成り立つ．
+\end{lemma}
+\begin{proof}
+\eqref{eq:density-entropy-without-diameter}と正の時間での連続性により，
+$W_*$ は上半連続で局所有界な上界をもち，$-\infty$ も許す．
+\cite[第11.5--11.6節]{XLi}で必要な評価を局所的に確認する．
+
+$t=r^2$ とし $B=B_r(x)$ とすると，
+\cite[(2.2)]{Ren}のエントロピーの評価と
+\eqref{eq:log-volume-on-unbounded-limits}から
+\[
+    |N(t,x)-\log\theta_r|\le C,\qquad
+       |N(t,y)-N(t,x)|+|G(t,y)-W_B|\le C\qquad(y\in B).
+\]
+後者では $B_{2^j r}(x)$ 上での $|W-W_B|$ の平均の
+上界 $C(1+j)$ を，Gaussian 評価で足す．
+
+$x\in\mathcal R_5$ なら，距離を $r$ で割り測度を $r^5\theta_r$ で割ると，
+Lebesgue 測度つき Euclid 空間に収束する．
+\cite[命題9.12(1)]{XLi}を同じ本質次元の空間の列に使い，
+各固定倍の球の確率で $W-\log\theta_r\to0$ が $L^2$ で成り立つ．
+これで相対密度の測度収束を得る．
+特に $W_B-\log\theta_r\to0$ であり，
+上記の大球の和を使えば $G(t,x)-\log\theta_r\to0$ となる．
+同じ拡大での熱核収束と Gaussian 評価で
+$N(t,x)-\log\theta_r\to0$ を得る．
+固定倍の時刻でも $\theta_{Ar}/\theta_r\to1$ である．
+従って $\partial_t N=I-5/(2t)$ を
+$[t,At]$ と $[t/A,t]$，$A>1$ で積分し，
+$I$ の非増加性を使い $A\downarrow1$ とすれば $tI\to5/2$ である．
+これで \eqref{eq:point-density-five}が従い，
+特にほとんど至る所 $W=W_*$ となる．
+
+今度は中心は任意とする．ほとんど全ての $y$ で
+\[
+       W(y)\le-\mathcal W(t,y)\le2G(t,y)-N(t,y)+5/2 .
+\]
+$B$ で平均して $N(t,x)\le W_B+C$ を得る．
+$W_*$ の局所上界を用いれば \eqref{eq:local-density-upper-five}が従う．
+最後に $x\in\mathcal R_5$ で $L=1+d(x,y)/r$ とし，
+半径 $r$ の二球の平均を半径 $2Lr$ 程度の共通の球まで比較する．
+\eqref{eq:log-volume-on-unbounded-limits}と倍加性から
+$G(t,y)\le\log\theta_r+C(1+\log L)$ であり，
+体積比較から $N(t,y)\ge\log\theta_r-C(1+\log L)$ である．
+直前の不等式が \eqref{eq:relative-density-five}を与える．
+\end{proof}

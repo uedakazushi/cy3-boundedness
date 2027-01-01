@@ -25,7 +25,7 @@
 \widowpenalty=6000
 \title{Calabi--Yau 三次元多様体の曲率の拡大極限\\二方向の分裂と局所被覆}
 \author{}
-\date{2027年1月1日\quad v1.6}
+\date{2027年1月1日\quad v1.7}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -53,6 +53,9 @@ Picard 数一の射影三次元多様体については，開集合の正規被�
 余次元二の平坦な錐の回転の位数を制限する．
 二本の直線を分裂する本質次元四の極限では，横の曲面の測度を決め，
 その無限遠の面積比が $5/6$ より大きいなら平面であることを示す．
+本質次元五の点付き極限については，測度の密度の対数の
+Laplacian を下から抑える．二本の直線を分裂し，さらに直交因子が
+球の測度について放物性の十分条件を満たせば，密度は一定である．
 \end{abstract}
 
 \input{sections/split-peak-setting}
@@ -118,6 +121,15 @@ Picard 数一の射影三次元多様体については，開集合の正規被�
 \input{sections/cones-at-infinity-on-a-surface}
 \input{sections/gap-for-a-split-four-limit}
 \input{sections/dimension-of-the-first-exit}
+\input{sections/global-test-on-five-limits}
+\input{sections/log-volume-on-unbounded-limits}
+\input{sections/density-entropy-without-diameter}
+\input{sections/density-levels-on-bounded-balls}
+\input{sections/poles-on-the-density-levels}
+\input{sections/rank-on-noncompact-five-limits}
+\input{sections/assembling-density-cutoffs}
+\input{sections/positive-density-integration}
+\input{sections/parabolic-orthogonal-factor}
 
 \begin{thebibliography}{99}
 \bibitem{Benoist} O.~Benoist,
@@ -167,6 +179,8 @@ with Ricci curvature bounded from below}, \arx{1407.0809v1}.
 \bibitem{VC} G.~De Philippis and N.~Gigli,
 \emph{From volume cone to metric cone in the nonsmooth setting},
 \arx{1512.03113v1}.
+\bibitem{Ren} T.~Ren, \emph{The regular set of Ricci limit spaces},
+\arx{2610.41449v2}.
 \bibitem{XLi} X.~Li, \emph{The Morrison--Kawamata cone conjecture in dimension three},
 \href{https://hexagonmath.org/2612.03531v2}{Hexagon:2612.03531v2}.
 \bibitem{Tensor} \emph{曲率の積分が有界な崩壊でのテンソルの近似と二次元極限}，
