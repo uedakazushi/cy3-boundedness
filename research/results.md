@@ -25,6 +25,8 @@ $d=H^3$、$c=Hc_2(X)$、$D$ は $H/d^{1/3}$ の Ricci 平坦計量の直径と�
 
 ## 辺の反射と長方形
 
+**直交する辺を通るときの符号。** [補題113.1](../papers/sections/change-of-angular-forms.tex) は四次元の共通の切り口で二つの角座標を比較する。[命題117.1](../papers/sections/fibers-over-path.tex) は $w_1$ が第一のとき、$e_1$ に沿う辺で反射する経路上でも二段の円周束を与える。[定理119.1](../papers/sections/sign-along-path.tex)、[系120.1](../papers/sections/normal-character-after-reflection.tex) で、内点からこの辺で反射して戻ると、$Je_1$ の指標の逆像に現れる符号付き Euler 数が零となる。第二の角が $Je_1$ のときは、二次元の逆像上の Kähler 形式の積分の消滅を仮定する。
+
 **切り口で零にならない整数。** [命題104.1](../papers/sections/equivariant-circle.tex) で四座標に第三の円周を加え、[命題109.1](../papers/sections/fourth-fibration.tex) で半径の二乗和が $o(s^2)$ の球を除いて最後の円周束を作る。[命題110.1](../papers/sections/slice-of-five.tex) で接線座標を固定すると、四次元の帯で球の半径の和を $o(s)$ とできる。[定理111.1](../papers/sections/good-cut-of-strip.tex)、[命題112.1](../papers/sections/mixed-on-strip.tex) により、長方形が残るなら、最後の Euler 類を第三の円周で積分し、さらに $Je_1$ 方向の指標を掛けて積分した整数が零ではない。
 
 **第三の長さで反射をほどく。** 長方形で残る配置では、[定理95.1](../papers/sections/one-normal.tex) が第一の長さ $r$ より大きい $\delta$ を使い、法線の調和関数の微分を第三の長さ $s$ まで評価する。[定理100.1](../papers/sections/full-angular-map.tex) は高さの異なる帯で第二の角がずれることを許し、計量と角座標を定める。[命題101.1](../papers/sections/lift-of-band.tex)、[命題103.1](../papers/sections/smooth-signed-projection.tex) で接線の長さ $o(\delta)$ の区間を除き、二重被覆上に四座標の滑らかな固有写像を作る。

@@ -1,0 +1,82 @@
+% !TeX root = ../signed-development.tex
+\section{持ち上げの第二の長さより小さい球}\label{sec:small-products-on-cover}
+
+この節では被覆の上にいるとする．
+$z$ で長さ $b$ 以上の条件を課すとは，
+底に下ろした中心で，第\ref{sec:positive-errors}節の
+$W_i^+$ に対する \eqref{eq:scale-good}を $b$ 以上で課すこととする．
+
+\begin{proposition}\label{prop:small-products-on-cover}
+$z$ で $v\le t=o(u)$ 以上の条件が成り立つとする．
+この点のまわりで $t$ を単位として拡大すると，
+極限は始点における同じ長さでの平坦な積 $W$ である．
+$C_i$ の枠を用いて \eqref{eq:marked-weak}が成り立つように，
+$W$ 上の平行移動の作用を選べる．
+このとき $C_i$ の Gram 行列は各固定球で
+一様な上界をもち，二乗平均で単位行列に近づく．
+\end{proposition}
+\begin{proof}
+\proofstep{底での極限}
+$t=o(u)$ の各固定球は，底へ等長に写る．
+実際，所定の球の十分大きい固定倍の球が
+定理\ref{thm:edge-cover}の一つの座標球に入り，
+短い二点間の最短線もそこに入る．
+定理\ref{thm:near-the-path}，
+\ref{thm:visible-translation}を $a_i=r,d_i'=t$ で使うと，
+$t=o(h_i)$ なので二軌道であり，空間についての結論を得る．
+$t$ が $v$ と比較できるときは，さらに
+定理\ref{thm:free-edge}の証明のように局所的に滑らかな収束である．
+
+\proofstep{水平二座標}
+定理\ref{thm:cover-alignment}の第一段の証明を，
+下端の長さが $t$ となるまで行う．
+実際，補題\ref{lem:positive-errors}では $b_i=t$ を許している．
+従って \eqref{eq:unsigned-mean}がこの単位の各固定球で成り立つ．
+また $t^2\av|\nabla^2 y_i|^2\to0$ が成り立つ．
+最後の評価を，底へ等長に写る小球で確認する．
+単位を直して $|dy_i|^2\le M_i=1+o(1)$ とし，
+非負の $M_i-|dy_i|^2$ の平均が消えることを使う．
+固定球で一，二倍球の外で零の非負の切断を
+Laplacian の一様上界を付けてとり，Bochner 公式で
+切断の方へ Laplacian を移す．
+この切断には，中心からの距離の Lipschitz 切断を小さい固定時間だけ
+熱流で平滑化し，再び値で切るものを使える．
+Laplacian の上界には熱核の時間微分の一乗上界を使う．
+$x_i$ では \eqref{eq:scale-lift}と \eqref{eq:scale-good}を使う．
+すなわち $\nabla x_i$ は指定した $e_1$ 方向に近く，
+$\nabla y_i$ は $\nu_i$ の二つの向きのいずれかに近い．
+よって Gram 行列の主張が従う．
+
+\proofstep{作用の向き}
+ここでは，二つの軌道のうち，どちらで微分を読めばよいかを定める．
+$\chi_i$ の滑らかな関数 $\chi'_i$ を
+$\chi_i\le1/3$ で零，$\chi_i\ge2/3$ で一にとり，
+\[
+                       a_i=\chi'_i\langle\nabla y_i,\nu_i\rangle
+\]
+という奇の関数を用いる．
+$|a_i|$ は一に二乗平均で近づき，$a_i$ の微分の二乗平均は
+拡大後の単位で消える．
+後者では上記の Hessian と，
+$t^2\av Y_i^2\to0$ を使う．ここで $Y_i$ は
+\eqref{eq:edge-powers}の枠の微分を抑えるものである．
+命題\ref{prop:signed-compact}により，
+$a_i$ は部分列で局所二乗強収束し，極限は軌道ごとの定数である．
+同命題に必要な符号の試験は，\eqref{eq:signed-small}に従う
+拡大の代表列から補題\ref{lem:signed-tests}で得られる．
+二つの値は $1,-1$ であり，値 $1$ の軌道で作用を読む．
+選択の交換が極限格子を変えないのは，
+命題\ref{prop:edge-lengths}の不変性による．
+
+より詳しく，偶の列では $C_i$ の列を $\chi_i A_{i,j}$ に，
+奇の列では $a_i\chi_i A_{i,j}$ に
+局所二乗平均で消える誤差で替えられる．
+局所一様 Lipschitz な関数の微分と組み合わせ，
+偶の場合は普通の試験，奇の場合は $a_i$ を掛けた試験で，
+命題\ref{prop:signed-compact}の弱微分の結論を使う．
+このとき関数自身を $\chi'_i$ で切っても，
+切断を微分する誤差は消え，$a_i$ と試験の積は強収束する．
+極限での二軌道の平均は，いずれの場合も
+選んだ軌道での通常の方向微分となる．
+これが \eqref{eq:marked-weak}である．
+\end{proof}

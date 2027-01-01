@@ -2114,4 +2114,27 @@ def common_fiber77():
     assert simplify(E(0,1,3)+E(1,2,3)+E(2,0,3)-E(0,1,2))==0
 common_fiber77()
 
+# Reading the mixed number using angular forms on the same level.
+# Interpolate only shears permitted by the estimates.
+def angular_change78():
+    from sympy import Matrix
+    a,b=symbols("a78 b78", positive=True)
+    for j in range(-7,8):
+        for m,n in [(j,0),(0,j)]:
+            T=Matrix([[1,m],[n,1]])
+            assert T.det()==1
+            L=Matrix.diag(a,b)
+            assert (L*T*L.inv()).det()==1
+        for x in range(-12,13):
+            for y in range(-12,13):
+                if abs(j*y)*4<=abs(x):
+                    assert (x==y*j==0) or x*(x+j*y)>0
+    edge1=Matrix.diag(1,-1,1,-1,-1,-1)
+    edge2=Matrix.diag(-1,1,-1,-1,1,-1)
+    for M in [edge1,edge2]:
+        assert M.det()==1
+    assert edge1[:3,:3].det()==-1
+    assert edge2[:4,:4].det()==-1
+angular_change78()
+
 print("Auxiliary equalities and finite checks passed.")

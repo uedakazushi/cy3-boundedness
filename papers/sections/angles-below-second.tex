@@ -1,0 +1,74 @@
+% !TeX root = ../signed-development.tex
+\section{持ち上げた経路の角の微分と例外の大きさ}
+\label{sec:angles-below-second}
+
+\begin{lemma}\label{lem:angles-below-second}
+命題\ref{prop:small-products-on-cover}の拡大で
+$P=(F,p,q)$ の値を中心で引くと，
+極限は水平二方向と $w_1,n_1$ への直交射影である．
+微分は各固定球で $C_i$ を介して二乗平均で収束する．
+$t=s$ では $W=\R^4\times(\R/\ell'_3\Z)$ で，
+円周の弧長についても，固定球で滑らかな近似 $\varphi$ があり，
+\begin{equation}\label{eq:lifted-third-angle}
+ |d\varphi|+s|\Delta\varphi|\le C,\qquad
+                      \av|\nabla\varphi-C_i n_2|^2\to0
+\end{equation}
+となる．周期は $h=\ell_3's$ である．
+さらに $v\le t=o(s)$ で同じ条件を用いて拡大するとき，
+この $\varphi$ の微分の二乗平均での近似が保たれる．
+この場合は，$\varphi$ を定めた球の端から
+$s$ の正の固定倍の余裕をとる．
+$t=v$ では五つの座標は，中心の値を引き単位を直して，
+局所 $C^1$ で $\R^5$ への直交射影に収束する．
+\end{lemma}
+\begin{proof}
+$p,q$ について，\eqref{eq:other-characters}から
+補題\ref{lem:frame-error}と補題\ref{lem:positive-errors}で
+$b_i=t$ とすれば，微分の近似が従う．
+命題\ref{prop:small-products-on-cover}により
+関数の極限は指定した実座標になる．
+中心値を引いたとき，$t=o(u)$ だから固定球で角を
+実数に持ち上げてよい．
+
+$t=s$ のとき，円周座標の近似は
+命題\ref{prop:cover-characters}の構成で得られる．
+すなわち \eqref{eq:marked-weak}で小球ごとの弧長を
+一 Lipschitz な近似から作り，二乗平均で勾配を比較し，
+さらに内側で調和置換する．その後，固定した小球に対して
+命題\ref{prop:smooth-signed-projection}の証明の
+五つの実座標による一の分割を使ってつなぐ．
+$\varphi$ の微分の比較を $t=o(s)$ に移すには，
+補題\ref{lem:positive-errors}で $a_i=s$ とすればよい．
+実際，そこで必要なのは，初めの球の上での
+Laplacian の上界をもつ切断，体積の比較，
+\eqref{eq:heat-sum}の証明の $b_i$ 以上での評価である．
+切断は単位を直した $s$ の球でとれ，
+\eqref{eq:frame-error}の第二項の平均も
+命題\ref{prop:small-products-on-cover}の証明で消える．
+$f=\varphi$ の Laplacian の上界は $C/s$ でよい．
+これで五つの微分が比較できる．
+$t=v$ では収束が滑らかで，元の角の Laplacian の上界に
+$v$ を掛けたものは零に近づく．
+よって内球での $W^{2,p}$ 評価を $p>6$ で使えば，
+一階微分を含めて主張が成り立つ．
+\end{proof}
+
+\begin{lemma}\label{lem:thin-on-cover}
+$|b-b_0|<2u$ で面積 $o(u^2)$ の部分を除けば，
+残る全ての $b$ に対し，$v\le t\le r$，
+$|F(z)-b|\le C t$ ならば，$z$ で長さ $t$ 以上の条件が成り立つ．
+ここで $C$ は任意の固定した数である．
+\end{lemma}
+\begin{proof}
+命題\ref{prop:edge-capacity}の球とその二つの持ち上げを用いる．
+同命題の証明で，長さ $l$ で違反があれば，
+$2d_j\ge l$ の一つの五倍球がその点を含む．
+\eqref{eq:cover-two}で $\sum_j d_j^2=o(u^2)$ だから，
+持ち上げた各中心での $F$ の値のまわりに半径
+$\Lambda_i d_j$ の円板を除く．$\Lambda_i$ は十分ゆっくり発散させる．
+$F$ の Lipschitz 上界より，一つの違反があれば
+$b$ は除かれた円板内である．
+\end{proof}
+
+以上で，条件には上の経路での測度の二重の数え方を用いていない．
+特に，経路自身の上で二つのシートが現れる部分の長さの上界は不要である．

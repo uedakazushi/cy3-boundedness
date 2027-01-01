@@ -1,0 +1,49 @@
+% !TeX root = ../signed-development.tex
+\section{内点に戻ったときの法線の指標}\label{sec:normal-character-after-reflection}
+
+この節で用いる指標は，$e_2$ に沿う辺の内向き法線 $e_1$ に対し，
+その $J$ 倍である $n_1$ の正の指標である．
+$e_1$ に沿う辺では接線の $J$ 倍になる．
+二つの辺の役割を明確にして，得た結論を一つにまとめる．
+
+\begin{corollary}\label{cor:normal-character-after-reflection}
+長方形が現れるとし，内点に
+補題\ref{lem:matching-ends}の経路と比較できる中心をとる．
+その点の半径 $Lr$ の球内で水平二座標 $F$ をとる．
+原点はその中心での値とし，補題の経路をこの点から
+$e_1$ に沿う辺での反射を経てこの点に戻るようにとれるとする．
+$n_1$ の角の滑らかな近似を $f_n$ とする．
+\begin{enumerate}
+ \item $n_1\in E_1$ なら，最初のトーラスでの近似を使う．
+ $|b|<r$ で面積 $o(r^2)$ を除き，
+ $(F,f_n)$ の値 $(b,t)$ のある $t$ で，逆像は
+ 向きを逆にした自分自身と微分同相である．
+ \item $n_1\notin E_1$ なら，$w_1$ が第一で
+ \eqref{eq:other-edge-order}が成り立つ．
+ $|b_0|\le 3r$ の管の第二の角を $f_n$ とする．
+ \eqref{eq:path-four-test}がこの管で零なら，
+ $|b-b_0|<u$ で面積 $o(u^2)$ を除き，
+ $(F,f_n)$ の値 $(b,t)$ の全ての $t$ で，
+ 逆像は符号付き Euler 数が零の円周束である．
+\end{enumerate}
+第一の場合でも，逆像が全ての $t$ で同じ向き付き微分同相型の
+二次元トーラス上の主円周束なら，その符号付き Euler 数は零である．
+\end{corollary}
+
+\begin{proof}
+第一の場合，$n_1$ は最初の円周の方向か，
+直交する二つの円周の一つの方向である．
+その原始指標は $R_{e_1}$ で保たれる．
+従って命題\ref{prop:first-reflection}によって過半の型は
+その向きの反転に等しい．同命題で除いた体積は $o(1)$ であるから，
+Fubini の定理で主張を得る．
+符号付き Euler 数には \cite[補題11.1]{Mirror} を用いる．
+第二の場合は定理\ref{thm:sign-along-path}を適用する．
+\eqref{eq:path-four-test} の始点の管は，
+所定の $b_0$ のものから始めればよい．
+\end{proof}
+
+いずれの場合にも，結論は経路との比較の条件を満たす中心の
+任意の列に適用できる．
+この段階では，定理\ref{thm:good-cut-of-strip}での切り口が
+この系の $F$ の逆像として現れるとはまだ仮定していない．

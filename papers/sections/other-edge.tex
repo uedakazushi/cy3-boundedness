@@ -1,0 +1,75 @@
+% !TeX root = ../signed-development.tex
+\section{直交する辺での比較の設定}\label{sec:other-edge}
+
+定理\ref{thm:rectangle-third}の配置で，今度は
+$e_1$ を接線とする辺に進む．この辺では $h_i\ge u_i$ である．
+反射と水平面の複素方向の関係は
+\begin{equation}\label{eq:other-edge-matrix}
+ \begin{array}{c|rrrrrr}
+      &e_1&e_2&n_1&w_1&n_2&w_2\\ \hline
+ R_{e_1}&+1&-1&+1&-1&-1&-1\\
+ R_{e_2}&-1&+1&-1&-1&+1&-1 .
+ \end{array}
+\end{equation}
+$e_2$ はこの節で使う辺の内向きとする．
+反射で $n_1$ が保たれ，水平面の向きは逆になる．
+ここで $n_1$ が第一のトーラスに属するなら，
+既に命題\ref{prop:first-reflection}が使える．
+以下，これが第二のトーラスだけに属する場合に必要なことを示す．
+すなわち第\ref{sec:small-products-on-cover}--\ref{sec:sign-along-path}節では
+\begin{equation}\label{eq:other-edge-order}
+        u_i=o(r_i),\qquad
+   (E_1,E_2,E_3,E_4)=(\R w_1,\R n_1,\R n_2,\R w_2)
+\end{equation}
+とする．$r,u,s,v$ は今まで通り略記し，
+各円周の長さは $l_w\asymp r,l_n\asymp u,h\asymp s,k\asymp v$
+とする．定数は各段の極限の周長を使う．
+
+\subsection{管と目印}
+補題\ref{lem:matching-ends}のように，内点での経路を
+この辺で反射する持ち上げにつなぎ，再び内点を通って始点に戻る．
+この経路に沿って平行に動かした枠で方向を呼ぶ．
+持ち上げの上では第\ref{sec:cover-alignment}節の
+$F=(x_i,y_i)$ と $C_i=C(\nabla x_i,\nabla y_i)$ を使う．
+この節からの $x_i$ はこの辺の接線座標で，
+第\ref{sec:large-edge-window}節の接線座標とは異なる．
+内点の側では \cite[第12節]{Mirror} の調和座標とその枠を使い，
+同様に $F,C_i$ と書く．
+
+経路上の各点を中心に，$F$ の中心での値を引き，
+半径 $Lr$ の球を使う．$L$ は十分大きく固定し，
+必要なだけ広い球で関数を定めておく．
+周長 $l_w$ の第一の角を $p$，周長 $l_n$ の第二の角を $q$ とし，
+第一はこの大きい球，第二は
+\[
+                         |F-b_0|<M u,\qquad |b_0|\le 3r
+\]
+という管でとる．$M$ は十分大きい固定数である．
+$P=(F,p,q)$ と書く．角の順の変更は，向きについて明記する．
+各角の近似は弧長の単位で，
+\begin{equation}\label{eq:other-characters}
+ \begin{array}{ll}
+ |dp|+r|\Delta p|\le C,\qquad&
+             \av|\nabla p-C_i w_1|^2\to0,\\
+ |dq|+u|\Delta q|\le C,\qquad&
+             \av|\nabla q-C_i n_1|^2\to0
+ \end{array}
+\end{equation}
+を満たす．平均はそれぞれ $r,u$ の固定倍の内球でとる．
+後者では管の端から必要な余裕をとる．
+命題\ref{prop:unfolded-strip}，補題\ref{lem:sheet-gauges}の
+結論のうち，角の存在と三つの実座標の幅はこの場合にも成り立つ．
+実際，これらの証明は，第一の角が一つで，第二のトーラスが
+その次の長さで現れ，$h_i\ge u_i$ であることだけを使う．
+管の中心に用いる $3r$ は，固定した幅を増したものである．
+被覆では定理\ref{thm:cover-alignment}の第一項により，
+$\widehat A_i$ を $C_i$ に取り替えている．
+
+\subsection{必要となる比較}
+三座標 $(F,q)$ の逆像の符号付き Euler 数を比較する．
+$p$ の逆像が三次元トーラスであるとは仮定できないので，
+命題\ref{prop:torus-shear}を直接使うことはできない．
+そこで，$F$ の大部分の値で，
+二つの円周束の列を，持ち上げた経路の各点でも作る．
+このとき系\ref{cor:read-angular-sign}により，
+第二の角の選び方を変えたときの符号の一致を得る．

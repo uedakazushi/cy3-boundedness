@@ -1,0 +1,100 @@
+% !TeX root = ../signed-development.tex
+\section{近い二つの角座標による整数の読み取り}\label{sec:change-of-angular-forms}
+
+ここで，異なる方法で選んだ角座標を同じ四次元の逆像で比較する．
+この節では $T$ は二つの弧長座標 $z_n,z_w$ をもつ
+長方形トーラスとし，その周長を $l_n,l_w$ とする．
+$N\xrightarrow{Q}P\xrightarrow{L}T$ は主円周束の列であり，
+周期を順に $k,h$ とする．
+$k=o(h)$，$h=o(\min(l_n,l_w))$ と仮定する．
+$L$ の接続を $\vartheta_0$，$Q$ の生成場で一となる
+滑らかな一形式を $\theta$ とし，
+$\pi=LQ$ とする．
+$\theta$ の円作用による不変性は仮定しない．
+$N$ の計量について
+\begin{equation}\label{eq:change-coframe}
+              \pi^*dz_n,\quad\pi^*dz_w,\quad
+                              Q^*\vartheta_0,\quad\theta
+\end{equation}
+が正規直交余枠に一様に近づくとする．
+
+\begin{lemma}\label{lem:change-of-angular-forms}
+$a=n,w$ について，滑らかな写像
+$f_a:N\to\R/l_a\Z$ が
+\[
+                       \sup |df_a-\pi^*dz_a|=o(1)
+\]
+を満たすとする．このとき，
+$\lambda_a=[dz_a]/l_a\in H^1(T,\Z)$ として
+\begin{equation}\label{eq:integral-change}
+       [df_a]/l_a=\pi^*(\lambda_a+m_a\lambda_b),\qquad
+             m_a\in\Z,\qquad |m_a|l_a/l_b=o(1)
+\end{equation}
+である．ここで $b$ は $a$ と異なる添字である．
+写像は一つだけでもよい．$f_a$ は
+$z_a+m_a(l_a/l_b)z_b$ の引き戻しに，劣浸を通って変形できる．
+二つを同時に変更するときも，組を劣浸のままにできる．
+\end{lemma}
+\begin{proof}
+$Q$ の各ファイバーの長さは $O(k)$ である．
+また $L$ の一つのファイバーを，$\theta$ の水平な道として
+持ち上げ，両端を最後の円周で結ぶと長さは $O(h+k)$ である．
+実際，\eqref{eq:change-coframe}で測れば最初の道は
+第三の生成場を持ち上げたもので，その速さは一に近い．
+いずれの道でも $df_a$ の積分は $l_a$ の整数倍なので零である．
+$Q,L$ の順に円周束の一次の Gysin 列を使うと，
+$[df_a]/l_a$ は底からの整一次類の引き戻しとなる．
+この類は一意である．
+
+$T$ の各座標円を$\vartheta_0,\theta$ の核に水平に持ち上げ，
+終点を同じ $\pi$ のファイバー内で，第三，第四の順に動かして閉じる．
+$j=n,w$ の座標円を使ったときの長さは $O(l_j+h+k)=O(l_j)$ だから，
+$df_a$ の積分は
+$\delta_{aj}l_a+o(l_j)$ となる．
+整数性から \eqref{eq:integral-change}を得る．
+特に二つの写像のとき，$m_nm_w=0$ であり，
+二つの一次類の変更の行列式は一である．
+
+同じ整一次類を与える二つの写像の差は実数に持ち上がる．
+その持ち上げを使って補間すれば，両端の微分がともに
+$\pi^*dz_a$ に近いので，途中でも所要の階数が保たれる．
+\end{proof}
+
+$\mathcal J$ は第\ref{sec:mixed-on-strip}節と同じ定義を用いる．
+$N$ の向きは \eqref{eq:change-coframe}によるものとする．
+向きを反転して用いるときは以下の $j$ が全て反転する．
+
+\begin{corollary}\label{cor:read-angular-sign}
+$N$ の閉二形式 $\omega$ について
+\begin{equation}\label{eq:angular-kahler}
+    \int_{\pi^{-1}(a)}\omega=0\quad(a\in T),\qquad
+    \left\|\frac1k Q_*\omega-L^*dz_w\right\|_\infty=o(1)
+\end{equation}
+が成り立つとする．$P$ では底の計量と $\vartheta_0$ を使う．
+このとき，$f_n$ のどの値の逆像も一つの二次元トーラス上の
+主円周束で，その符号付き Euler 数 $j$ の符号は
+$\mathcal J(\lambda_n)$ の符号と一致する．
+二つの角を同時に取り替えても第一の積分は零である．
+\end{corollary}
+\begin{proof}
+命題\ref{prop:mixed-on-strip}の第二段の計算により，
+$\mathcal J$ の消滅の可能性も含めて
+\begin{equation}\label{eq:change-slope}
+                l_w|\mathcal J(\lambda_w)|
+                     \le o(1) l_n|\mathcal J(\lambda_n)|
+\end{equation}
+となる．
+補題\ref{lem:change-of-angular-forms}の変形に沿って，
+値の逆像は向きを保って微分同相である．
+実際，時間微分を写像の微分で打ち消すベクトル場の流れをとれる．
+終点では底の原始指標を用いている．その逆像の円周上で
+$L$ は自明な円周束だから，$P$ で二次元トーラスとなる．
+$Q$ をここに制限したときの Euler 数は，
+その二次元トーラスの Poincaré 双対により
+$\mathcal J(\lambda_n)+m_n\mathcal J(\lambda_w)$ である．
+\eqref{eq:integral-change}と \eqref{eq:change-slope}で第二項の絶対値は
+第一項の絶対値の $o(1)$ 倍である．
+\cite[補題11.1]{Mirror} により，これで $j$ の符号が分かる．
+二つの角では，終点で底のトーラスの自己同型を合成しただけなので，
+二次元の逆像での積分も変わらない．
+\end{proof}
