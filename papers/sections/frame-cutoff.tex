@@ -1,0 +1,77 @@
+% !TeX root = ../limit-duality.tex
+\section{勾配の枠を用いる切断関数}\label{sec:frame-cutoff}
+
+第\ref{sec:poles-rank}節の設定を保つ．
+四つの熱流の関数の組 $a$ についてその勾配の Gram 行列式を $D_a$ とする．
+これは有界な $W^{1,2}$ 関数である．
+
+\begin{theorem}\label{thm:frame-cutoff}
+任意の $\epsilon>0$ に対し，有限個の組 $a$ とそれぞれの正の閾値
+$\delta_a$，非負の有界な $W^{1,2}$ 関数 $\sigma_a$，
+$0\le\zeta_j\le1$ なる Lipschitz 関数の列を，次のようにとれる．
+\begin{align*}
+  &\sigma_a=0\ \text{on }\{D_a\le\delta_a\},\qquad
+        \sum_a\sigma_a\le1,\qquad
+        \zeta_j\downarrow\zeta,\qquad
+        \zeta\left(1-\sum_a\sigma_a\right)=0
+                      \quad m\text{-a.e.},\\
+  &\sup_j\int_Y w\big(1-\zeta_j+|d\zeta_j|\big)\,dm<\epsilon .
+\end{align*}
+\end{theorem}
+
+\begin{proof}
+\proofstep{精密値が相対的に連続であるコンパクト部分}
+勾配の内積 $g$ 一つにつき，$s<1/10$ で
+\[
+           \frac{s}{m(B_s(x))}\int_{B_{3s}(x)}|dg|^2\,dm>A
+\]
+となる中心を含む開集合を除く．
+具体的には条件を満たす $B_{3s}(x)$ から互いに素な族を選び，
+それらの五倍球を除く．除く開球 $B_{r_l}(x_l)$ について
+$\sum_l m(B_{2r_l}(x_l))/r_l\le C\|dg\|_2^2/A$ である．
+補集合上では Poincaré 不等式によって，半径 $s$ での平均二乗振動が
+$C A s$ 以下となる．従って精密値が存在し，相対的に連続である．
+実際，二進半径の平均の収束が一様であり，近い二点で球の平均を
+やや大きい球を介して比較できる．
+全ての可算個の内積にこれを行い，費用の和を任意に小さくとる．
+残ったコンパクト集合を $K$ とする．上記の各開球で一，
+その二倍球の外で零となる切断関数を Lipschitz 定数 $1/r_l$ でとる．
+$w$ は有界だから，これらの関数の $w\,dm$ に関する
+$L^1$ ノルムと微分の $L^1$ ノルムの和の総和は $\epsilon/3$ 未満にできる．
+
+\proofstep{階数の不足する点}
+$F=E\cap K$ はコンパクトである．
+$F$ 上で一以上となるように，有限個の球の指示関数の非負一次結合
+$\sum_l b_l{\boldsymbol 1}_{B_{s_l}(y_l)}$，$s_l<1/10$ をとる．このとき
+\[
+                 \inf \sum_l \frac{b_l}{s_l}\int_{B_{2s_l}(y_l)}w\,dm=0 .
+\]
+実際，$C(F)$ の各関数 $u$ に対して $u$ を上から押さえる同様の
+組合せの費用の下限を $p(u)$ とする．有限な劣線型汎関数であり，
+非正関数上で零である．$p(1)>0$ なら Hahn--Banach の定理により
+$L\le p$，$L(1)=p(1)$ の線型形式をとれる．これは正だから
+$F$ に台をもつ非零測度に対応する．一つの球の指示関数以下の
+非負連続関数に使うと \eqref{eq:weighted-border}が成り立ち，
+定理\ref{thm:poles-rank}に反する．
+
+各指示関数を前段と同様の切断関数で置き換えると，有限和 $b$ が
+$F$ の開近傍で一以上となり，
+$\int w(b+|db|)\,dm<\epsilon/3$ とできる．
+開近傍として，開球の指示関数の和が $1$ 以上の集合を使える．
+実際，和は有限個の値しかとらず下半連続である．
+
+\proofstep{枠の選択}
+$K$ からこの開近傍を除いたコンパクト部分では，
+相対的に連続な行列式のうち，少なくとも一つが正である．
+有限個の閾値つきの条件 $D_a>2\delta_a$ でこの部分を覆う．
+$\{D_a\le\delta_a\}$ で零，$\{D_a\ge2\delta_a\}$ で一の，
+$D_a$ の非負 Lipschitz 関数をとり，総和と一の大きい方で割って
+$\sigma_a$ とする．
+最初の段落の切断関数を $b_1',b_2',\ldots$ とし，
+$\zeta_j=(1-b-\sum_{l\le j} b_l')_+$ とすればよい．
+有限個しかないときは残りを零とする．
+\end{proof}
+
+ここでは $\zeta$ の $W^{1,2}$ ノルムを抑えていない．
+有界な一形式に $w$ が掛かった項と $d\zeta_j$ の積分には
+この定理の一乗の評価で十分である．

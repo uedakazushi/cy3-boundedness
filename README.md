@@ -1,8 +1,10 @@
 # Calabi–Yau 三次元多様体の有界性
 
-2027-01-01　研究一式 v10.7　[研究方針](research/PLAN.md) から再開する。正本はこのリポジトリの `main`。
+2027-01-01　研究一式 v10.8　[研究方針](research/PLAN.md) から再開する。正本はこのリポジトリの `main`。
 
 複素数体上の滑らかな連結射影三次元多様体で $K_X\simeq\mathcal O_X$、$H^1(\mathcal O_X)=H^2(\mathcal O_X)=0$ を仮定する。主問題は **Picard 数が一のとき、$b_3$ の上界から原始豊富類 $H$ の次数 $H^3$ の上界を導けるか**。一般の場合は未解決である。単連結性を必要とする主張には個別に明記する。
+
+**熱流による勾配の階数。** [極限双対性稿定理19.1](papers/sections/heat-distance.tex) は非負 Ricci 曲率の極限で、本質次元 $n$ に対し $m(B_s)\le Cs^n$ とすると、$s\lambda(B_s(x))/m(B_s(x))\to0$ が $\lambda$ に関してほとんど至る所で成立する任意の有限測度 $\lambda$ について、熱流にかけた距離関数の勾配が $n$ 方向を張ることを示す。[定理24.1](papers/sections/frame-cutoff.tex) は本質次元四で [Xingying Li 定理11.1–11.2と命題11.8](https://hexagonmath.org/2612.03531v2) を使い、枠がとれない部分を除く切断関数の微分を、密度 $w$ について $L^1(w\,dm)$ で小さくする。
 
 **四次元での二つの周期。** 極限測度が有界な密度をもち、同じ距離に $\mathcal H^4$ を入れると非崩壊 $\mathrm{RCD}(K,4)$ 空間になると仮定する。[極限双対性稿定理17.1](papers/sections/weighted-four.tex) と [命題18.1](papers/sections/limiting-periods.tex) は、向き付けの仮定なしで、長さ $O(D^{-3})$ の二つの整三次類で単位正則三形式の周期の張る面積が $cD^{-6}$ 以上になるものを与える。従って $b_3$ 有界で [短い整三次類稿系18.2](papers/sections/all-scales.tex) の点を選べば矛盾する。$b_3=2$ のときは変形を要しない。密度の上界には [Xingying Li 定理11.1](https://hexagonmath.org/2612.03531v2) も使える。
 

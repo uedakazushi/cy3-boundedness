@@ -1,0 +1,112 @@
+% !TeX root = ../limit-duality.tex
+\section{補正熱エントロピーと余次元一の測度}\label{sec:poles-rank}
+
+第\ref{sec:horizontal-tests}節に戻り，$Y$ の本質次元を四とする．
+第\ref{sec:heat-distance}節の可算族を用いる．
+この節以降に使う外部入力をまとめる．
+Xingying Li \cite[定理11.1--11.2，命題11.8]{XLi} によって，
+\eqref{eq:rank-mass}が成り立ち，$m$ の四次元密度
+\[
+          w(y)=\lim_{s\downarrow0}\frac{m(B_s(y))}{\omega_4 s^4}
+\]
+は $m$ に関してほとんど至る所で正であり，
+有界な上半連続の代表 $w_*$ をもつ．
+この代表は補正熱エントロピー $\mathcal W(t,y)$ により
+\[
+                w_*(y)=\exp\big(-\lim_{t\downarrow0}\mathcal W(t,y)\big)
+\]
+と書ける．$\mathcal W$ は正時刻で連続で，時刻について非増加である．
+$x_j\in Y,\ r_j\downarrow0$ に対して，各 $0<a<b$ で
+\[
+         \mathcal W(ar_j^2,x_j)-\mathcal W(br_j^2,x_j)\to0
+\]
+ならば，$x_j$ を中心に距離を $r_j$ で割り，単位球の質量を一とした
+任意の測度付き極限は，その極限点を頂点とする計量測度錐である．
+その頂点を中心とする球の質量は半径の四乗に比例する．
+同じ尺度で他の点を中心とする場合，測度を定数倍してもこの性質は同じである．
+ここで $\omega_4$ はユークリッド四次元単位球の体積である．
+
+\begin{lemma}\label{lem:pole-span}
+ある計量空間が頂点を変えて複数の仕方で全空間として計量錐になるとする．
+全てのそのような頂点の集合は距離を保って実 Hilbert 空間に写り，
+像はアフィン部分空間である．
+\end{lemma}
+\begin{proof}
+頂点 $p$ で比 $t>0$ の拡大を行うと，別の頂点 $q$ は再び頂点に移る．
+その像を $q_t$ とする．余弦公式から任意の $z$ に対し
+\[
+ d(q_t,z)^2=(1-t)d(p,z)^2+t d(q,z)^2-t(1-t)d(p,q)^2 .
+\]
+従って有限個の頂点 $p_i$ と確率重み $b_i$ について，
+二点ずつこの操作を繰り返すことにより，一つの頂点 $p_b$ が存在して
+\[
+       d(p_b,z)^2=\sum b_i d(p_i,z)^2
+                   -\frac12\sum b_i b_j d(p_i,p_j)^2 .
+\]
+実際，最後の二点の合成で上式を使い，その二点間の距離の二乗にも
+それまでの表示を用いればよい．
+別の確率重み $c$ との間では
+\[
+    d(p_b,p_c)^2=-\frac12\sum (b_i-c_i)(b_j-c_j)d(p_i,p_j)^2 .
+\]
+係数和が零の有限形式和はこのような差の定数倍である．よって右辺は
+その空間に半正定値二次形式を定める．核で割って完備化し，
+一点を基準として各頂点を基準点との差に送れば距離を保つ．
+拡大は像で二点を通るアフィン直線上の通常の拡大になる．
+中心と動かす点を入れ替えることもできるから，像はアフィン部分空間である．
+\end{proof}
+
+\begin{theorem}\label{thm:poles-rank}
+第\ref{sec:euclidean-frame}節の $E$ 内のコンパクト集合に台をもち，
+全ての十分小さい球に対し
+\begin{equation}\label{eq:weighted-border}
+              \lambda(B_s(y))\le \frac{C}{s}\int_{B_{2s}(y)}w\,dm
+\end{equation}
+を満たす有限な正測度は零である．
+\end{theorem}
+
+\begin{proof}
+\proofstep{薄い部分}
+$w$ は有界だから \eqref{eq:rank-border}を満たす．
+\eqref{eq:thin-measure}が成り立つ点の集合に制限すれば，
+その制限についても同じ極限が零だから定理\ref{thm:radial-rank}で
+測度が零になる．特に $w_*=0$ の集合は上半連続性でこれに含まれる．
+
+\proofstep{頂点になる尺度}
+$\lambda\ne0$ と仮定する．$w_*>0$ で正測度のコンパクト部分に制限して
+$\mathcal W(t,\cdot)$ が有限な極限に一様収束するとしてよい．
+実際，Egorov の定理を時刻の列に使ってから単調性を用いる．
+この制限後にも前段を適用し直すと，台の一点 $x$ と $r_j\downarrow0$ で
+\[
+               \lambda(B_{r_j}(x))\ge c\,m(B_{r_j}(x))/r_j
+\]
+となるものがある．この尺度で距離を割り，
+$m$ を $m(B_{r_j}(x))$ で，$\lambda$ を $\lambda(B_{r_j}(x))$ で割る．
+部分列で基点付き極限 $(Z,p)$ と二つの極限測度 $\mu,\lambda'$ をとる．
+後の測度も有界球上で一様に有界なのは
+\eqref{eq:rank-border}と体積比較による．閉単位球の $\lambda'$ 質量は一以上である．
+
+$p$ も $\lambda'$ の台の任意の点 $z$ も，錐の頂点である．
+実際，台の点に収束する中心を，上記の一様収束をもつコンパクト集合内に
+とれる．中心を変えたときの単位球の質量の比は，
+上と下から正の定数で抑えられるので，この節の冒頭の結果を適用できる．
+従って $\mu(B_s(z))=s^4\mu(B_1(z))$ である．
+\eqref{eq:rank-border}をこの点列に使い極限に移すと
+\[
+             \lambda'(B_s(z))\le C'\mu(B_{2s}(z))/s\le C''s^3
+                  \quad(z\in\supp\lambda'\cap\overline B_1(p),\ 0<s<1).
+\]
+よって台の Hausdorff 次元は三以上である．
+
+\proofstep{三つの直線}
+補題\ref{lem:pole-span}より $Z$ は $\R^3$ を距離を保って含む．
+ここで $Z$ は対角列によってもとの閉 Kähler 三次元多様体の
+拡大極限である．\cite[定理39.1]{Short}から，
+錐 $Z$ はユークリッド空間で $\mu$ はその体積の定数倍である．
+球の質量の冪から次元は四である．
+命題\ref{prop:euclidean-frame}と矛盾した．
+\end{proof}
+
+この議論では，有限な補正熱エントロピーをもつ各点について，
+一つの接錐がユークリッド空間なら全ての接錐が同じになるという
+主張を必要としない．極限で頂点が十分多い尺度を一つ選んでいる．

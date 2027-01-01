@@ -1,0 +1,98 @@
+% !TeX root = ../limit-duality.tex
+\section{熱流で近似した距離関数と勾配の階数}\label{sec:heat-distance}
+
+第\ref{sec:weighted-four}節の曲率条件を外すために，
+テスト関数の勾配が一次独立になる場所を調べる．
+ここから三節では Kähler 構造も非崩壊も仮定しない．
+
+\subsection{測度に関する階数の主張}
+
+$Y$ を，直径一，Ricci 曲率非負の閉じた連結 $N$ 次元 Riemann 多様体
+$(M_i,g_i)$ の，体積確率測度 $m_i$ に関する測度付き極限とする．
+距離を $d$，極限測度を $m$，本質次元を $n$ とし，
+\begin{equation}\label{eq:rank-mass}
+                  m(B_r(x))\le C r^n \qquad (x\in Y,\ 0<r\le1)
+\end{equation}
+とする．$N\ge2$ とする．$P_t$ を熱流とする．
+点での勾配の内積は，球上の平均二乗での精密値を使う．
+すなわち $b$ がその値なら球上の $|g-b|^2$ の平均が零に近づく．
+
+\begin{theorem}\label{thm:radial-rank}
+$Y$ の可算稠密部分集合の各点 $q$ と，
+$0<\delta<1/8$ なる有理数について
+\[
+          a_{q,\delta,r}=P_{r^2}\big(\psi_\delta(d(q,\cdot))\big),
+                   \qquad r=2^{-j},\quad j=1,2,\ldots
+\]
+とおく．ここで $\psi_\delta$ は $[0,\delta]$ で零，
+$[2\delta,\infty)$ で導関数一，$0\le\psi_\delta'\le1$ なる滑らかな関数である．
+$\lambda$ を有限な正の Borel 測度とし，
+$\lambda$ に関してほとんど全ての $x$ で
+\begin{equation}\label{eq:thin-measure}
+                         \lim_{s\downarrow0}
+                      \frac{s\lambda(B_s(x))}{m(B_s(x))}=0
+\end{equation}
+とする．このとき $\lambda$ に関してほとんど全ての $x$ で，
+上記の関数族の全ての勾配内積に精密値があり，
+その Gram 行列は階数 $n$ をもつ．
+\end{theorem}
+
+この条件の分母は本来の極限測度である．$m$ に関するほとんど至る所での
+階数だけでは，測度零の閉集合を除く切断関数の誤差を評価できない．
+証明では，近似列上の Hessian の二乗積分を測度にしたものを使う．
+\cite[第20.4節，式(20.10)]{XLi} にも，勾配内積の精密値を
+測地線の全点で得るための球上の積分の評価がある．ここでは端点を
+$\lambda$ によって指定し，その点からの全ての測地線を同時に扱う．
+
+\subsection{近似列での上界}
+
+稠密部分集合の各 $q$ を $q_i\in M_i$ で近似し，
+$u_i=\psi_\delta(d_i(q_i,\cdot))$，$a_i=P^{M_i}_{r^2}u_i$ とする．
+この節で $d_i$ は距離である．
+\begin{lemma}\label{lem:heat-distance}
+$r$ によらない定数で
+\begin{align}
+       \Lip a_i&\le1,\quad
+       \|u_i-a_i\|_\infty\le C r,\quad
+       \|\Delta a_i\|_\infty\le C/r,\label{eq:heat-distance}\\
+       \int_{M_i}|\operatorname{Hess}a_i|^2\,dm_i
+                      &\le C_\delta/r .\label{eq:heat-cost}
+\end{align}
+\end{lemma}
+\begin{proof}
+熱流の勾配評価を使う．距離の二乗の Laplacian は分布の意味で
+$2N$ 以下だから，時刻 $r^2$ の熱核について中心からの距離の平均は
+$\sqrt{2N}\,r$ 以下である．これで最初の二つを得る．
+また Bochner 公式と Jensen の不等式で
+\[
+    P_t |du_i|^2-|dP_tu_i|^2
+      \ge\frac2N\int_0^t P_{t-s}(\Delta P_s u_i)^2\,ds
+      \ge \frac{2t}{N}(\Delta P_t u_i)^2 .
+\]
+時刻零は熱流近似により扱える．これで \eqref{eq:heat-distance}が従う．
+距離の Laplacian 比較と $\psi_\delta'\ge0$ から
+$\Delta u_i\le C_\delta m_i$ が分布として成り立つ．
+全質量零よりこの符号付き測度の全変動は $2C_\delta$ 以下であり，
+$\|\Delta a_i\|_1\le2C_\delta$ である．従って積分した Bochner 公式で
+\[
+      \int|\operatorname{Hess}a_i|^2\,dm_i
+       \le \|\Delta a_i\|_1\|\Delta a_i\|_\infty\le C'_\delta/r .
+\]
+\end{proof}
+
+各 $r$ 固定で $a_i$ は $a=a_{q,\delta,r}$ に一様および
+$W^{1,2}$ で強く収束する．Laplacian も $L^2$ 強収束し，
+勾配内積は $L^1$ 強収束する \cite[第2節]{AH}．
+熱流についてはレゾルベントの収束からも従う．
+実際，非負のスペクトル変数 $s$ に対し
+$e^{-r^2s}$ と $s e^{-r^2s}$ は $(1+s)^{-1}$ の多項式で一様近似できる．
+従って関数と Laplacian の $L^2$ 強収束を得て，エネルギーの収束は
+部分積分による．一様収束は共通の Lipschitz 上界を使う．
+以下，共通のコンパクト空間に入れ，部分列をとって有限測度の弱極限
+\[
+             \nu_a=\lim_i |\operatorname{Hess}a_i|^2m_i
+\]
+を全ての $a$ についてとる．特に $\nu_a(Y)\le C_\delta/r$ である．
+他の可算個の Lipschitz 関数を固定した正時刻の熱流にかけたものも，
+一様 Lipschitz な近似を入力にとってこの族に加えてよい．
+その場合には関数ごとに有限であることだけを用いる．

@@ -1,0 +1,93 @@
+% !TeX root = ../limit-duality.tex
+\section{ユークリッド接錐の尺度での階数}\label{sec:euclidean-frame}
+
+前節の定理における測度の上界の端点を考える．
+以後の勾配の族には定理\ref{thm:radial-rank}の可算族を使う．
+付加した関数がある場合も，Gram 行列の階数がこれより小さくなることはない．
+$G$ の精密値のある点のうち，階数が $n$ に満たない集合を $E$ とする．
+
+\begin{proposition}\label{prop:euclidean-frame}
+$E$ に台をもつ有限測度 $\lambda$ があり，全ての小さい球で
+\begin{equation}\label{eq:rank-border}
+                         \lambda(B_s(y))\le C m(B_s(y))/s
+\end{equation}
+とする．ある $x$ と $r_j\downarrow0$ で，
+\[
+             \lambda(B_{r_j}(x))\ge c\,m(B_{r_j}(x))/r_j,\qquad c>0
+\]
+が成り立つとする．このとき距離を $r_j$ で割った空間が，
+単位球の質量を一として測度付きで $\R^n$ に収束することはない．
+\end{proposition}
+
+\begin{proof}
+\proofstep{熱流による近似座標}
+そのように収束するとし，$\rho=r_j$ とする．
+可算族の中に $n$ 個の関数 $a_l$ を $j$ ごとに選び，
+中心での値を引いて $\rho$ で割った関数をこの尺度での
+正規直交座標に局所一様に収束させる．さらに，
+$G_{lk}=\langle da_l,da_k\rangle$ について
+\begin{equation}\label{eq:euclidean-heat}
+  \frac{\int_{B_{30\rho}(x)} |G-I|^2\,dm+
+                  \rho^2\sum_l\nu_{a_l}(B_{30\rho}(x))}
+       {m(B_\rho(x))}\ \longrightarrow\ 0
+\end{equation}
+とすることができる．以下にその理由を述べる．
+
+$\rho$ 単位で遠くにある負の座標軸上の点を稠密集合の $q$ で近似する．
+先に固定した大きい距離 $R$ の点で近似し，$R$ を十分遅く増やせば，
+距離関数から中心の値を引いたものは極限の座標関数に近づく．
+$2\delta<\rho$ とし，熱流の長さ $r$ を $\rho\le r<2\rho$ でとる．
+近似列 $M_i$ においても，この有限個の選択ごとに十分先で
+同じ収束を使える．距離，関数の値，熱時間をそれぞれ
+$\rho,\rho,\rho^2$ で割った単位で考える．
+
+この単位での熱流は任意の固定有界時間で同じ座標関数に収束する．
+実際，初期時刻からの一様な差は $C\sqrt t$，
+空間 Lipschitz 定数は一以下，正時刻での時間微分の上界は
+$C/\sqrt t$ である．任意の局所一様収束部分列の極限は，
+\cite[定理4.4]{AH} によって正時刻でユークリッド空間の熱方程式を満たす．
+詳しくは時刻を固定して Laplacian の局所弱収束を使い，
+共通のコンパクト部分で近似した連続試験関数と組み合わせて
+正の時間区間で積分する．一様な上界で時間積分と極限を交換できる．
+初期の線型関数との差は有界で初期値零なので零である．
+従って時刻 $r^2/\rho^2\in[1,4]$ での勾配内積も局所平均で
+単位行列に近づく．ここでも \cite[定理4.4(3)]{AH}
+と勾配，Laplacian の上界を使った．
+
+\proofstep{Hessian の上界}
+同じ単位で一成分の熱流の値を $b$ とする．
+補題\ref{lem:heat-distance}の Bochner 評価により
+$|\Delta b|^2\le C(1-|db|^2)$ なので，Laplacian は局所二乗平均で零に近づく．
+$B_{32}$ 上で一，$B_{40}$ の外で零の距離切断関数 $\chi$ を
+$|d\chi|\le C$，$\Delta\chi\ge-C$ でとる．
+距離の滑らかな非増加関数に Laplacian 比較を使えばよい．
+近似多様体上で
+\[
+ \int\chi |\operatorname{Hess}b|^2
+   \le\tfrac12\int (|db|^2-1)\,\Delta\chi
+            +\int\chi(\Delta b)^2+\int\Delta b\,\langle d\chi,db\rangle
+\]
+である．第一項も $|db|\le1$ と下界 $\Delta\chi\ge-C$ から上極限は零以下である．
+これらの計算は，選択した各 $j$ について $i\to\infty$ とする際の
+誤差を任意に小さくしてから対角列に適用できる．
+実際，もし \eqref{eq:euclidean-heat}が失敗すれば，
+Gram 行列の強収束と開球における測度の下半連続性により，
+失敗を保ったまま近似多様体をとれる．これは以上の計算に反する．
+
+\proofstep{精密値までの和}
+$B_\rho(x)$ 上の $\lambda$ をその球の質量で割ったものを $\lambda_j$ とする．
+$s=2^{-k}\rho$，$k\ge0$ に対し，
+\eqref{eq:rank-border}と Fubini により
+\[
+       \int E_{a_l}(y,s)\,d\lambda_j(y)
+          \le C\,\frac{s\rho\,\nu_{a_l}(B_{12\rho}(x))}{m(B_\rho(x))}
+                                       =o(1)\,2^{-k}.
+\]
+$o(1)$ は $k$ によらない．球 $B_\rho(y)$ 上の $G$ の平均は，
+$y\in B_\rho(x)$ で一様に $I+o(1)$ である．
+補題\ref{lem:initial-slope}と同じ Poincaré 不等式から，
+連続する二進半径での平均の差は $C\sum_l E_{a_l}(y,s)^{1/2}$ 以下である．
+その $\lambda_j$ に関する積分を $k$ について足すと $o(1)$ となる．
+従って精密値までの差も $L^1(\lambda_j)$ で零に近づき，
+階数が $n$ 未満であることに矛盾する．
+\end{proof}

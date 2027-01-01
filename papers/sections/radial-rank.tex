@@ -1,0 +1,99 @@
+% !TeX root = ../limit-duality.tex
+\section{距離の全方向と動径上の測度}\label{sec:radial-rank}
+
+\begin{proof}[定理\ref{thm:radial-rank}の証明]
+\proofstep{例外測度による平均}
+測度を可算個の可測集合に制限して考え，
+\eqref{eq:thin-measure}の収束を一様としてよい．
+実際，半径を二進半径に制限して Egorov の定理を使い，
+中間の半径は倍加性で扱える．
+従って制限後の測度について，ある有界な $\epsilon(s)\to0$ で
+\[
+             \lambda(B_s(y))\le\epsilon(s)\,m(B_s(y))/s
+\]
+が全ての中心で成り立つ．集合の外の中心では球が集合と交わるとき
+半径を二倍してから体積比較を用いる．
+Fubini と倍加性により
+\begin{equation}\label{eq:average-heat-cost}
+              \int E_a(x,s)\,d\lambda(x)
+                       \le C\epsilon(10s)s\,\nu_a(Y).
+\end{equation}
+また一つの $a$ について
+\[
+      \lambda\{x:\sup_{0<s<1/10} E_a(x,s)/s>A\}
+                              \le C\nu_a(Y)/A .
+\]
+実際，条件を満たす球 $B_{10s}(x)$ から互いに素なものを選び，
+五倍球で覆えばよい．従って $\lambda$ に関してほとんど全ての
+$x$ で，補題\ref{lem:initial-slope}を可算族全体に適用できる．
+
+\proofstep{熱流の長さから始点まで}
+$q,\delta$ と正整数 $R$ を固定し，$a=a_{q,\delta,r}$，
+$s_j=2^{-j}Rr$ とする．\eqref{eq:average-heat-cost}と
+\eqref{eq:heat-cost}を合わせると
+\[
+      \int\sum_{j\ge0} E_a(x,s_j)^\beta\,d\lambda(x)
+         \le C_{\lambda,\delta,R}
+                  \sum_{j\ge0} 2^{-j\beta}\epsilon(10s_j)^\beta\to0 .
+\]
+ここで測度の有限性と $0<\beta<1$ を使った．
+部分列をとり，可算個全てについてほとんど至る所で左辺の
+被積分関数が零に近づくようにする．そのような $x$ を固定する．
+$q\ne x$ とし，$2\delta<d(x,q)$ とする．
+$\gamma$ を $x$ から $q$ への任意の単位速最短線とする．
+$\psi_\delta(d(q,\cdot))$ は始点の近くでこの線に沿い傾き $-1$ である．
+\eqref{eq:heat-distance}と \eqref{eq:initial-error}により
+\[
+       \limsup_{r\downarrow0}
+              |\ell_\gamma(a_{q,\delta,r})+1|\le 2C/R
+\]
+を選んだ部分列上で得る．前補題の $L$ は $R$ に依存してよい．
+各 $a$ の $G(x)$ での長さは一以下であり，$R$ は任意だから
+$\ell_\gamma$ のノルムは一である．
+
+\proofstep{固定した有限個の座標}
+$G(x)$ の階数を $k$ とし，正規直交基底となる有限一次結合を
+$F=(F_1,\ldots,F_k)$ とする．直前の議論から $k\ge1$ である．
+この組を固定すると，\eqref{eq:initial-error}の右辺は
+各成分について $E_a(x,s)=O_x(s)$ を用いることで，
+全ての測地線で $O_x(s^\beta)$ となる．
+$\ell_\gamma$ のノルムが一であることを $s=d(x,q)$ で使い，
+稠密性により $q$ を任意の $y$ に替えると，
+\begin{equation}\label{eq:radial-chart}
+                |F(y)-F(x)|=d(x,y)+O_x(d(x,y)^{1+\beta}) .
+\end{equation}
+必要なのは始点からの距離だけについての評価である．
+
+\proofstep{次元の同定}
+$U=|F-F(x)|^2/2$ とする．精密値，勾配の上界，Laplacian の上界より，
+$B_{Ar}(x)$ の平均について，任意の固定した $A$ で
+\[
+               \Delta U=k+o_{L^1}(1),\qquad
+                    |dU|^2=2U+o_{L^1}(r^2)
+\]
+となる．$r\downarrow0$ で距離を $r$ で割り，測度を $m(B_r(x))$ で割って
+任意の点付き極限をとる．その測度を極限の基点からの距離の二乗の半分で
+押し出したものを $\sigma$ とする．$\phi\in C_c^\infty([0,\infty))$ に対し
+$\phi(U/r^2)$ を $U$ の Laplacian の試験に使うと，
+\eqref{eq:radial-chart}により
+\[
+                      \int_{[0,\infty)}(k\phi(t)+2t\phi'(t))\,d\sigma(t)=0 .
+\]
+この試験には $x$ の近くで一となる固定した切断関数を掛けておく．
+\eqref{eq:radial-chart}が成り立つ範囲を小さくとれば，
+切断の微分の項は十分小さい $r$ で零である．
+
+正の半直線上でこの方程式は $\sigma=c t^{k/2-1}\,dt$ を与え，
+$k>0$ だから原点の原子もない．規格化により極限の半径 $R$ の
+球の質量は $R^k$ である．全ての部分列で同じなので
+\[
+                     \lim_{r\downarrow0}
+                \frac{m(B_{r/2}(x))}{m(B_r(x))}=2^{-k}.
+\]
+もし $k<n$ なら十分小さい半径で比は $2^{-(k+n)/2}$ 以上であり，
+反復すると \eqref{eq:rank-mass}に反する．従って $k=n$ である．
+\end{proof}
+
+ここで \eqref{eq:heat-cost} の $r^{-1}$ が重要である．
+勾配上界だけから得られる $r^{-2}$ では，
+\eqref{eq:thin-measure}だけを使って熱流の長さからの誤差を足すことができない．

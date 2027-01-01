@@ -1,0 +1,113 @@
+% !TeX root = ../limit-duality.tex
+\section{中点での誤差と始点での微分}\label{sec:midpoint-control}
+
+前節の一つの関数 $a$ とその近似 $a_i$ について
+\[
+                  E_a(x,s)=\frac{s^2\nu_a(B_{10s}(x))}{m(B_s(x))}
+\]
+とおく．$s$ は熱流の長さ $r$ と異なってよい．
+
+\begin{lemma}\label{lem:midpoint-control}
+$\Lip a_i\le L$，$s\|\Delta a_i\|_\infty\le L$ とする．
+$x$ から長さ $s$ の最短測地線の終点 $y$ と任意の中点 $z$ について
+\[
+              |a(x)+a(y)-2a(z)|\le C_L s E_a(x,s)^\beta ,
+                     \qquad \beta=1/(8N+2).
+\]
+\end{lemma}
+
+\begin{proof}
+\proofstep{中点だけを動かす}
+近似列で長さを $s$ で，関数の値も $s$ で割り，
+以下の計算ではこの尺度を使う．
+$x,y,z$ の近似点を $x_i,y_i,z_i$ とする．
+$z_i$ が近似列での正確な中点である必要はない．
+関数を $b$ と書けば，勾配と Laplacian の上界は $L$，
+$B_8(x_i)$ 上の Hessian の二乗平均 $E_i$ は
+$\limsup E_i\le E_a(x,s)$ を満たす．
+実際，元の尺度の半径 $8s$ の球の質量の下極限を
+$m(B_s(x))$ で，分子の上極限を $s^2\nu_a(B_{10s}(x))$ で評価する．
+
+$0<t<t_0(L)$，$\eta=t^2$ とする．$x_i,y_i,z_i$ の
+半径 $\eta$ の球からそれぞれ $p,q,w$ を独立に，体積確率で選ぶ．
+$w$ のみを $\nabla b$ の流れで $w_u$ に動かす．$|u|\le t$ で
+移動距離は $Lt$ 以下，押し出しの密度の増加は $e^{Lt}$ 倍以下である．
+ほとんど全ての選択と時刻において
+\[
+ \left|\frac d{du}\frac12 d(w_u,p)^2-(b(w_u)-b(p))\right|
+       \le d(w_u,p)^2\int_0^1|\operatorname{Hess}b|(\gamma(\ell))\,d\ell .
+\]
+ここで $\gamma$ は $p$ から $w_u$ への定速最短線であり，第一変分と
+$b\circ\gamma$ の二階微分の積分を使った．$q$ についても同じである．
+
+この右辺の期待値は $C_L\eta^{-2N}\sqrt{E_i}$ 以下である．
+実際，体積比較で両端の分布はそれぞれ $B_8(x_i)$ の体積確率の
+$C_L\eta^{-N}$ 倍以下である．最短線はこの球内にあり，
+前半では終点を，後半では始点を固定して体積の収縮不等式を使う．
+各時刻の分布を同じ体積確率の $C_L\eta^{-2N}$ 倍で抑えられる．
+最後に Cauchy--Schwarz を使う．
+
+\proofstep{両方向への変分}
+$\frac12(d(w_u,p)^2+d(w_u,q)^2)$ は常に $d(p,q)^2/4$ 以上であり，
+$u=0$ でこれとの差は $O(\eta)+o_i(1)$ である．
+上の第一変分を $0$ から $t$ および $-t$ まで積分して期待値をとる．
+$|b(w_u)-b(w)|\le L^2t$ と三点を半径 $\eta$ だけ動かした誤差を入れ，
+$t$ で割ると
+\[
+       |2b(z_i)-b(x_i)-b(y_i)|
+            \le C_L\big(t+\eta/t+\eta^{-2N}\sqrt{E_i}\big)+o_i(1)/t .
+\]
+$i\to\infty$ の後，$E_a(x,s)$ が正で小さいときは
+$t=E_a(x,s)^\beta$ をとる．零なら $t\downarrow0$ とし，
+大きい場合は Lipschitz 上界を使う．
+\end{proof}
+
+\begin{lemma}\label{lem:initial-slope}
+$x$ で，考える可算個の関数 $a$ のそれぞれについて
+$E_a(x,s)=O_{x,a}(s)$ が全ての小さい $s$ で成り立つとする．
+勾配の Gram 行列 $G(x)$ の精密値が存在し，その階数は $n$ 以下である．
+$x$ を始点とする任意の単位速最短測地線 $\gamma$ 上で
+\[
+       \ell_\gamma(a)=\lim_{s\downarrow0}
+                \frac{a(\gamma(s))-a(x)}s
+\]
+が存在する．これは Gram 行列で定まる内積空間上の
+ノルム一以下の線型形式を定める．また前補題の $L$ の条件の下で
+\begin{equation}\label{eq:initial-error}
+       \left|\ell_\gamma(a)-\frac{a(\gamma(s))-a(x)}s\right|
+                \le C_L\sum_{j\ge0} E_a(x,2^{-j}s)^\beta .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\proofstep{球上の平均と微分}
+近似列上の $\langle da_i,db_i\rangle$ の微分のノルムは，
+二つの Hessian のノルムの和の一定倍以下である．
+球上の Poincaré 不等式を適用して極限に移すと，
+$B_s(x)$ 上の勾配内積の平均二乗振動は
+$C_{a,b}(E_a(x,s)+E_b(x,s))$ 以下である．
+球は倍加性をもち，連続する二進半径で平均の差は $O(s^{1/2})$ である．
+従って精密値があり，中間の半径でも同様である．
+本質次元と全ての有限小行列の連続性から階数は $n$ 以下である．
+
+固定した有限実一次結合 $b$ でも同じ Hessian 評価を使える．
+任意の $s_i\downarrow0$ について距離と $b-b(x)$ を $s_i$ で割り，
+測度を単位球の質量で規格化して極限をとる．
+関数は局所一様収束し，Laplacian は局所的に一様に零に近づく．
+\cite[定理4.4]{AH} の局所的なエネルギー収束により，
+極限関数の勾配ノルムは $b$ の $G(x)$ での長さにほとんど至る所で等しい．
+従って Sobolev-to-Lipschitz 性により，その長さは極限関数の
+Lipschitz 定数の上界である．特に $G(x)$ で零になる組合せは
+$x$ からの増分が一様に $o(s)$ である．
+
+\proofstep{全ての測地線}
+補題\ref{lem:midpoint-control}から二進半径での差商は
+一様に収束し，\eqref{eq:initial-error}を得る．
+さらに上の任意の拡大極限で，関数は $x$ から出た測地線の極限に沿って
+アフィンである．実際，その各部分線分の中点の誤差についても，
+固定した正の長さの比ごとに，大きい同心球の Hessian 測度と
+体積比較を使うと同じ証明で零に近づく．
+従って半径の比が $[1/2,1]$ にあるとき二つの差商の差は一様に零に近づく．
+これで全ての半径での微分を得る．第一段落のノルムの上界を
+有限実一次結合に適用して線型形式の主張も従う．
+\end{proof}

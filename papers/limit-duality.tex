@@ -29,7 +29,7 @@
 \widowpenalty=6000
 \title{非崩壊 RCD 空間の双対性と\\Calabi--Yau 三次元多様体の四次元極限}
 \author{}
-\date{2027年1月1日\quad v1.5}
+\date{2027年1月1日\quad v1.6}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -59,6 +59,11 @@ Ricci 平坦計量の直径が発散するとき，直径を一にした極限�
 極限測度が有界な密度をもつ場合には，向き付けを仮定せずに
 二つの短い整三次類とその周期の面積の下界を得る．
 従って第三 Betti 数が有界ならば，この場合は変形の選択によって排除できる．
+また，非負 Ricci 曲率の極限で質量に本質次元の冪の上界があれば，
+余次元一の球の評価に比べて十分薄い測度に関して，
+熱流にかけた距離関数の勾配が本質次元の階数をもつことを示す．
+本質次元四では，Xingying Li の補正熱エントロピーの結果と合わせ，
+勾配の枠のない部分を除くための重み付き一乗の評価を得る．
 \end{abstract}
 
 \section{序論}\label{sec:intro}
@@ -180,6 +185,25 @@ Dai--Liu \cite[系1.9]{DL} を用いると，$d$ の発散からその直径の�
 これにより有限被覆を仮定せずに周期の面積の下界を得て，
 \cite[系18.2]{Short} の上界と比較する．
 
+第\ref{sec:heat-distance}–\ref{sec:radial-rank}節では，
+曲率条件を本来の測度についてだけ仮定する場合の準備として，
+本質次元を $n$ とし，$m(B_s(x))\le C s^n$ の下で，
+$s\lambda(B_s(x))/m(B_s(x))\to0$ が $\lambda$ に関してほとんど至る所で成り立つ
+任意の有限測度 $\lambda$ を考える．
+定理\ref{thm:radial-rank}は，この測度が検出する点において
+熱流による可算個の関数の勾配が $n$ 方向を与えることを示す．
+中点からの変分により Hessian の平均二乗を全ての測地線に対する
+始点での微分の評価に変える．
+
+第\ref{sec:euclidean-frame}–\ref{sec:frame-cutoff}節では
+余次元一の境目を扱う．\cite[命題14.11]{XLi} が五次元の極限で
+補正熱エントロピーから多数の錐の頂点を得る操作を，
+四次元で $m(B_s)/s$ と比較する測度に使う．
+一つの点で一列の尺度に沿ってユークリッド空間を得れば，
+その尺度での勾配の平均を精密値に移せる．
+定理\ref{thm:frame-cutoff}により切断関数の微分を
+$w\,dm$ に関する一乗の積分で小さくできる．
+
 \input{sections/cocycle-passage}
 \input{sections/thick-loops}
 \input{sections/maximal-density}
@@ -197,6 +221,12 @@ Dai--Liu \cite[系1.9]{DL} を用いると，$d$ の発散からその直径の�
 \input{sections/signed-potential}
 \input{sections/weighted-four}
 \input{sections/limiting-periods}
+\input{sections/heat-distance}
+\input{sections/midpoint-control}
+\input{sections/radial-rank}
+\input{sections/euclidean-frame}
+\input{sections/poles-rank}
+\input{sections/frame-cutoff}
 
 \begin{thebibliography}{99}
 \bibitem{AH} L. Ambrosio and S. Honda,
