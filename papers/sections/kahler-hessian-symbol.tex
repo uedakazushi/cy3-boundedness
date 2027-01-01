@@ -1,0 +1,119 @@
+% !TeX root = ../limit-duality.tex
+\section{Kähler 三次元での Hessian の微分の型}\label{sec:kahler-hessian-symbol}
+
+第\ref{sec:lorentz-hessian}節の下界を曲率の積分と結びつけたい．
+ここから数節では Ricci 平坦な Kähler 三次元多様体だけで用いる
+解析的な評価を示す．結論は
+\[
+              \int|\nabla^2u|^{8/3}
+                       \le C\left(1+\int|\mathrm{Rm}|^{4/3}\right)
+\]
+であり，正規化と $u$ の仮定は定理\ref{thm:critical-curvature}と同じである．
+単に三階の微分を二乗で抑える方法では，この指数で
+一つの方向の項の係数が零となる．
+型ごとの対称性に対応する直交射影をまず計算し，
+次に実対称三次形式への射影と比較する．
+
+\subsection{二つの部分空間}
+
+$V$ を複素次元三の Hermite 空間を実ベクトル空間としてみたもの，
+$g$ をその実内積とし，$S^2_0$ を実対称で跡零の双線型形式の空間とする．
+三階テンソルの添字は微分の方向を最初とする．
+実の空間 $V^*\otimes S^2_0$ の中で，次の部分空間を考える．
+\begin{itemize}
+\item $\mathcal R$ は全対称かつ全ての縮約が零の空間である．
+\item $\mathcal K$ はユニタリ枠で次の条件を満たす実テンソル $P$ の空間である．
+\begin{align}
+   &P_{ijk}=P_{(ijk)},\qquad \sum_j P_{\bar j jk}=0, \nonumber\\
+   &P_{ij\bar k}=P_{ji\bar k},\qquad \sum_j P_{ij\bar j}=0 .
+                                                       \label{eq:kahler-symbol}
+\end{align}
+括弧は全対称化で，最後の二添字の対称性と共役の式を含める．
+\end{itemize}
+$\mathcal R\subset\mathcal K$ である．直交射影をそれぞれ
+$\Pi_{\mathcal R},\Pi_{\mathcal K}$ と書く．
+複素化した共変テンソルの長さには Hermite 内積を用い，
+実テンソルでは実の長さと同じとする．
+
+\begin{lemma}\label{lem:kahler-symbol-error}
+Ricci 平坦な Kähler 三次元多様体上で
+\[
+        S=\nabla^2u-\tfrac16(\Delta u)g,\qquad P=\nabla S
+\]
+とおけば，
+\begin{align}
+    |P-\Pi_{\mathcal K}P|&\le C |d\Delta u|,\label{eq:kahler-symbol-error}\\
+    |P-\Pi_{\mathcal R}P|&\le C (|d\Delta u|+|\mathrm{Rm}|\,|du|).
+                                                      \label{eq:real-symbol-error}
+\end{align}
+\end{lemma}
+\begin{proof}
+$\nabla^3u$ で初めの二つの微分を交換した差は曲率と $du$ の積で，
+両方が正則方向ならば零となる．
+また $\sum_j(\nabla^3u)_{\bar j jk}$ は
+$\sum_j(\nabla^3u)_{j\bar j k}$ と Ricci 曲率の項を除いて等しい．
+後者は最後の二添字を交換し，次に正則な二方向を交換すれば
+$\tfrac12(d\Delta u)_k$ となる．
+よって \eqref{eq:kahler-symbol}での誤差は跡を引いた後も
+$C|d\Delta u|$ 以下である．
+実の全対称性には，交換した二方向が異なる型のときの曲率項も含める．
+いずれの場合も，条件を与える線型写像は核の直交補で下から有界なので
+二つの評価を得る．
+\end{proof}
+
+\subsection{射影の長さ}
+
+以下，$e$ は実の単位余ベクトル，$U\in S^2_0$ である．
+内積によってベクトルと余ベクトルを同一視する．
+
+\begin{proposition}\label{prop:kahler-symbol-norm}
+次が成り立つ．
+\begin{align}
+     |\Pi_{\mathcal K}(e\otimes U)|^2
+                  &\le\tfrac34 |U|^2, \label{eq:kahler-kato}\\
+     |\Pi_{\mathcal R}(e\otimes U)|^2
+                  &=\tfrac13 |U|^2+\tfrac12|Ue|^2 .
+                                                      \label{eq:real-kato}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+\proofstep{混合型}
+$U$ の $(1,1)$ 部分は跡零の Hermite 行列 $A$ に対応する．
+$e$ の $(1,0)$ 部分を長さ一にしたものを $z$ とする．
+この部分での二乗長の比は
+$z_i A_{j\bar k}$ の $i,j$ による対称化から跡を引いたときの比である．
+最後の二添字の交換と複素共役によって加わる各項は等しく，
+$|e^{1,0}|^2=1/2$ の係数も分母と分子で同じである．
+$A\ne0$ として $x=|A z|^2/|A|^2$ と書く．
+ここで $Az$ は $\sum_j A_{i\bar j}z_j$ である．
+対称化での比は $(1+x)/2$ で，対称化した後の縮約は $Az/2$ である．
+対称な二つの正則添字と一つの反正則添字の間の縮約を $C$ とすると，
+$C^*b$ は $(\delta_{jk}b_i+\delta_{ik}b_j)/2$ で，
+$CC^*=2I$ である．従って跡を引いた比は
+\[
+                 (1+x)/2-x/8=1/2+3x/8\le3/4.
+\]
+最後に，跡零の三つの固有値の各々の二乗は二乗和の $2/3$ 以下である．
+
+\proofstep{純型}
+$(2,0)$ 部分を複素対称行列 $B$ とし，$B\ne0$ とする．
+$x=\sum_k|\sum_j\bar z_j B_{jk}|^2/|B|^2\le1$ とする．
+$z_i B_{jk}$ の全対称化での二乗長の比は $(1+2x)/3$ である．
+$\bar z_i B_{jk}$ の縮約の二乗長は $x |B|^2$ なので，
+上と同じ $CC^*=2I$ を使い，縮約を除くと比は $1-x/2$ である．
+従って純型全体の比は
+\[
+               \tfrac12((1+2x)/3+1-x/2)=2/3+x/12\le3/4 .
+\]
+混合型と純型は互いに直交し，射影も別々に作用する．
+
+\proofstep{実の全対称化}
+$e\otimes U$ の全対称化の二乗長は
+$(|U|^2+2|Ue|^2)/3$ で，その跡は $2Ue/3$ である．
+実全対称三次形式の縮約を $C$ と書くと
+$C^*b$ は $b\otimes g$ の全対称化であり，
+$CC^*=(6+2)I/3$ である．
+従って跡の部分の二乗長は $|Ue|^2/6$ で，
+差をとれば \eqref{eq:real-kato}となる．
+\end{proof}

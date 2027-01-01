@@ -29,7 +29,7 @@
 \widowpenalty=6000
 \title{非崩壊 RCD 空間の双対性と\\Calabi--Yau 三次元多様体の崩壊極限}
 \author{}
-\date{2027年1月1日\quad v4.6}
+\date{2027年1月1日\quad v4.7}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -68,9 +68,9 @@ $d=H^3$，$c=Hc_2(X)$ について
 第五の長さでの二つの周期を用いて，離れた多数の球での
 熱試験の Hessian の集中を導く．各球で異なる多数の大きさが必要で，
 その $L^{2,1}$ ノルムには第四の長さの平方根の逆数による下界がある．
-本質次元三ではまた，
-直径一にした計量の曲率の $3/2$ 乗の平均が発散する．
-本質次元二でこの平均が有界ならば，極限の密度は連続である．
+本質次元三では，Hessian の三乗の跡で発散を補正することにより，
+直径一にした計量の曲率の $4/3$ 乗の平均が発散することを示す．
+本質次元二で曲率の $3/2$ 乗平均が有界ならば，極限の密度は連続である．
 二次元の半平面が接錐として現れなければ密度は一定である．
 曲率の二乗の平均が有界ならば，半平面の点を許しても密度は一定である．
 このとき六次元の枠での曲率の弱極限と，垂直方向の接続の作用は
@@ -472,6 +472,22 @@ Bochner 公式を一次元の端に近づけて積分する．
 これで第一の円周の方向が定まり，第五の長さの二つの独立な周期と
 定理\ref{thm:hessian-peaks}を使えるようになる．
 
+第\ref{sec:linear-motion-cost}--\ref{sec:lorentz-hessian}節では
+切り口に沿う一次平均の評価を使い，熱試験の Hessian の大きさを
+二倍ごとに分ける．定理\ref{thm:many-hessian-levels}では，
+離れた各球の中に，異なる多数の大きさでの集中が必要となる．
+定理\ref{thm:lorentz-hessian}は $L^{2,1}$ ノルムと
+対数を掛けた二乗積分に下界を与える．
+
+第\ref{sec:kahler-hessian-symbol}--\ref{sec:four-thirds-derivative}節では
+複素次元三での Hessian の型と，実の跡零の三次形式への射影を併用する．
+二つの射影で曲率項の扱いを変え，放射方向での等号を
+Hessian の三乗の跡で補正する．これにより
+定理\ref{thm:four-thirds-curvature}の指数 $4/3$ の曲率による評価を得る．
+定理\ref{thm:four-thirds-balls}は，本質次元三ならば
+第四の長さ $t_i$ について，離れた各球での曲率の $4/3$ 乗積分が
+$\exp(a/t_i)$ 以上になることを示す．
+
 \input{sections/cocycle-passage}
 \input{sections/thick-loops}
 \input{sections/maximal-density}
@@ -646,6 +662,12 @@ Bochner 公式を一次元の端に近づけて積分する．
 \input{sections/local-level-cost}
 \input{sections/many-hessian-levels}
 \input{sections/lorentz-hessian}
+\input{sections/kahler-hessian-symbol}
+\input{sections/two-hessian-projections}
+\input{sections/corrected-hessian-divergence}
+\input{sections/four-thirds-curvature}
+\input{sections/four-thirds-balls}
+\input{sections/four-thirds-derivative}
 
 \begin{thebibliography}{99}
 \bibitem{AKP} S. Alexander, V. Kapovitch and A. Petrunin,

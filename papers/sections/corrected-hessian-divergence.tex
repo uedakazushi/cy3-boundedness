@@ -1,0 +1,52 @@
+% !TeX root = ../limit-duality.tex
+\section{Hessian の三乗の跡による発散の補正}\label{sec:corrected-hessian-divergence}
+
+\begin{proposition}\label{prop:corrected-hessian-divergence}
+補題\ref{lem:kahler-symbol-error}の設定で
+\begin{equation}\label{eq:corrected-hessian}
+          B=H^{2/3}S-\tfrac12 H^{-4/3}\tr(S^3)g
+\end{equation}
+とおく．$S$ の積では計量により対称行列とみなす．
+このとき
+\begin{equation}\label{eq:corrected-divergence-bound}
+      |\operatorname{div} B|\le
+         C H^{2/3}\big(q+|d\Delta u|+|\mathrm{Rm}|\,|du|\big) .
+\end{equation}
+\end{proposition}
+\begin{proof}
+$\operatorname{div} S=5\,d\Delta u/6$ であり，
+$H^{-2/3}\operatorname{div} B-\operatorname{div} S$ は
+\[
+      \Phi(U,P)=\tfrac23 U(P:U)
+                    -\tfrac12\left(3P:U^2-\tfrac43\tr(U^3)(P:U)\right)
+\]
+である．$h=0$ ならば $q=|A|$ なので直ちに評価を得る．
+$h\ne0$ とし，補題\ref{lem:radial-hessian-error}の $e,U_0,D$ を用いる．
+$\Phi$ は第二変数に線型で，第一変数の単位球上で係数は
+一様 Lipschitz である．
+$P_0=\tfrac43\Pi_{\mathcal R}(e\otimes U_0)$ とおくと，
+\[
+          |\Phi(U,P)-|h|\Phi(U_0,P_0)|\le C D .
+\]
+
+$U_0e=\lambda_0 e$ と書けば，他の五つの固有値は
+$-\lambda_0/5$，$\lambda_0^2=5/6$ である．従って
+\[
+        U_0^2=\tfrac16 g+\tfrac45\lambda_0 U_0,\qquad
+           \tr(U_0^3)=\tfrac45\lambda_0 .
+\]
+また $P_0:U_0$ は $e$ を固定する直交群で不変であり，
+$e$ との内積は \eqref{eq:real-kato}より
+$\tfrac43(\tfrac13+\tfrac12\cdot\tfrac56)=1$ である．
+$P_0$ の跡は零だから $P_0:U_0^2=\tfrac45\lambda_0e$ となる．
+従って
+\[
+       \Phi(U_0,P_0)
+       =\left(\tfrac23-\tfrac12(3-\tfrac43)\tfrac45\right)
+                                      \lambda_0e=0 .
+\]
+\eqref{eq:real-symbol-error}を一次の評価で用いて結論を得る．
+\end{proof}
+
+補正項は $g$ の倍数である．従って $\nabla^2 u$ と縮約したとき
+その寄与は $\Delta u$ の倍数であり，$H^{8/3}$ の主項には影響しない．

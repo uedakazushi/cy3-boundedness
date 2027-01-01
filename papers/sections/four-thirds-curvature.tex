@@ -1,0 +1,76 @@
+% !TeX root = ../limit-duality.tex
+\section{曲率の 4/3 乗による Hessian の 8/3 乗の評価}\label{sec:four-thirds-curvature}
+
+\begin{theorem}\label{thm:four-thirds-curvature}
+実次元六の閉 Ricci 平坦 Kähler 多様体で $\mu$ を体積測度の定数倍とする．
+滑らかな実関数 $u$ が $|du|+|\Delta u|+|d\Delta u|\le L$ を満たすとする．
+滑らかな任意の非負関数 $\chi$ について，$L$ だけに依存する定数で
+\begin{align}
+   \int\chi\big(H^{8/3}+H^{-4/3}q^2\big)\,d\mu
+     &\le C\int\chi(1+|\mathrm{Rm}|^{4/3}+|\nabla^2\Delta u|)\,d\mu
+                                                     \notag\\
+     &\quad + C\int\left(|\Delta\chi| H^{2/3}
+                         +|d\chi| H^{5/3}\right)d\mu . \label{eq:four-thirds-local}
+\end{align}
+ここで $S$ は $\nabla^2u$ の跡零部分，$H=(1+|S|^2)^{1/2}$ で，
+$q$ は第\ref{sec:two-hessian-projections}節の量である．
+特に全質量一，$\int|\nabla^2\Delta u|\,d\mu\le L$ ならば
+\begin{equation}\label{eq:four-thirds-curvature}
+       \int|\nabla^2 u|^{8/3}\,d\mu
+                  \le C_L\left(1+\int|\mathrm{Rm}|^{4/3}\,d\mu\right).
+\end{equation}
+この上界に体積の下界，直径の上界は要らない．
+\end{theorem}
+
+\begin{proof}
+積分の測度を省略する．$P=\nabla S$，
+$A=\Pi_{\mathcal K}P$ で，$dH=P:U$，
+$h=A:U$ である．
+$X=\int\chi H^{8/3}$，$Y=\int\chi H^{-4/3}q^2$ とし，
+\eqref{eq:four-thirds-local}の右辺から定数を除いたものを $E$ と書く．
+
+\proofstep{三階の微分の一部を抑える}
+\eqref{eq:kahler-symbol-error}より $|P-A|\le C_L$ だから，
+\[
+      |P|^2-\tfrac43 |dH|^2
+             \ge q^2-C_L(1+|A|)
+             \ge \tfrac12 q^2-C_L' H^2 .
+\]
+最後に \eqref{eq:kahler-remainder}の $|A|\le Hq$ を用いた．
+粗い Laplacian は
+$|\nabla^*\nabla S|\le C(|\mathrm{Rm}| H+|\nabla^2\Delta u|)$
+を満たす．これは定理\ref{thm:critical-curvature}と同じ微分の交換を
+跡零部分に適用したものである．
+$\chi H^{-4/3}S$ で試験すると
+\begin{align*}
+ \int\chi H^{-4/3}\big(|P|^2-\tfrac43|dH|^2\big)
+    &=\int \chi H^{-4/3}\langle\nabla^*\nabla S,S\rangle
+                      +\tfrac32\int(\Delta\chi) H^{2/3}.
+\end{align*}
+実際，$H^{-4/3}\langle P,S\rangle=\tfrac32d(H^{2/3})$ である．
+従って任意の $\delta>0$ について
+\begin{equation}\label{eq:four-thirds-q}
+     Y\le C_L E+C_L\int\chi H^{2/3}(1+|\mathrm{Rm}|)
+                         \le \delta X+C_{\delta,L} E .
+\end{equation}
+ここでは $H^{2/3}$ と曲率に指数 $4,4/3$ を用いた．
+
+\proofstep{残った方向を発散から除く}
+\eqref{eq:corrected-hessian}の $B$ は $|B|\le C H^{5/3}$ を満たし，
+\[
+          B:\nabla^2 u=H^{8/3}-H^{2/3}
+                       -\tfrac12 H^{-4/3}\tr(S^3)\Delta u .
+\]
+この等式に $\chi$ を掛けて積分し，左辺で一度部分積分する．
+命題\ref{prop:corrected-hessian-divergence}から
+\[
+        X\le C_L E+C_L\int\chi
+                \left(H^{5/3}+H^{2/3}(q+1+|\mathrm{Rm}|)\right).
+\]
+$q$ との積は $H^{-2/3}q$ と $H^{4/3}$ の積である．
+よって Cauchy--Schwarz と Young の不等式により
+$X\le X/2+C_L'(E+Y)$ となる．
+ここで \eqref{eq:four-thirds-q}の $\delta$ を十分小さくとれば
+$X+Y\le C_L'' E$ を得る．$\chi=1$ とし，
+$|\nabla^2u|\le H+C_L$ を用いれば最後の主張も従う．
+\end{proof}

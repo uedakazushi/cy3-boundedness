@@ -1,0 +1,88 @@
+% !TeX root = ../limit-duality.tex
+\section{離れた球上での曲率の 4/3 乗の発散}\label{sec:four-thirds-balls}
+
+\begin{theorem}\label{thm:four-thirds-balls}
+定理\ref{thm:normal-circle-degree}の仮定の下で，
+正の定数 $a,c_*,R$ があり，十分大きい $i$ ごとに
+直径一の計量で互いに素な半径 $Rt_i$ の球を $c_*/t_i^2$ 個以上選べて，
+各球 $B$ に対し
+\begin{equation}\label{eq:four-thirds-balls}
+     m_i(B)\asymp t_i^3,\qquad
+     \int_{B\cap\{|\mathrm{Rm}_i|>\exp(a/t_i)\}}
+                    |\mathrm{Rm}_i|^{4/3}\,dm_i\ge \exp(a/t_i)
+\end{equation}
+となる．特に
+\[
+         \liminf_i t_i\log\left(\int|\mathrm{Rm}_i|^{4/3}\,dm_i\right)>0 .
+\]
+\end{theorem}
+\begin{proof}
+\proofstep{各球の Hessian}
+定理\ref{thm:many-hessian-levels}の球を $B_j$，
+その半径を $r=R_0t_i$ とする．各球で同定理の $T=T_{i,a(i)}$ に対し，
+\[
+ \begin{split}
+  c\sqrt{t_i}
+     &\le\sum_{\ell\in\mathcal A_i(B_j)} b_{i,a(i),\ell}(B_j)\\
+     &\le
+       \left(\sum_{2^\ell\ge\exp(a_0/t_i)}2^{-2\ell/3}\right)^{1/2}
+       \left(\int_{B_j}T^{8/3}\,dm_i\right)^{1/2} .
+ \end{split}
+\]
+ここで $T^{8/3}\ge2^{2\ell/3}T^2$ を使った．
+従って各球で右端の積分は
+$c t_i\exp(2a_0/(3t_i))$ 以上である．
+
+\proofstep{切断と曲率}
+非負の切断 $\chi$ を $B_j$ で一，二倍球の外で零となり
+$0\le\chi\le1$，$|d\chi|\le C/r$，$|\Delta\chi|\le C/r^2$
+を満たすようにとる．念のためこの構成を記す．
+距離から作る Lipschitz 定数 $1/r$ の切断 $f$ を
+時刻 $\tau=\epsilon r^2$ の熱流で平滑化する．
+$P_\tau$ を熱流とすると，Bochner 公式で
+$|dP_\tau f|\le1/r$ であり，
+\[
+    2\tau|\Delta P_\tau f|^2/6
+       \le P_\tau|df|^2-|dP_\tau f|^2\le1/r^2
+\]
+である．実際，$P_s|dP_{\tau-s} f|^2$ の微分で
+Hessian の二乗を跡の二乗の $1/6$ で下から抑え，Jensen の不等式を用いる．
+従って時刻について積分すると
+$\|P_\tau f-f\|_\infty\le C\sqrt\epsilon$ である．
+$\epsilon$ を十分小さく固定し，値が $1/4$ 以下で零，
+$3/4$ 以上で一となる滑らかな関数を合成すればよい．
+
+熱試験は有限個から選んでいるので，定理\ref{thm:critical-curvature}の
+直後の評価により，定理\ref{thm:four-thirds-curvature}の $L$ と
+$\int |\nabla^2\Delta u|\,dm_i$ は一様有界である．
+また $\int H^2\,dm_i$ も有界である．
+従って \eqref{eq:four-thirds-local}の切断の誤差は $O(t_i^{-2})$
+以下であり，
+\[
+       c t_i\exp(2a_0/(3t_i))
+                  \le C t_i^{-2}
+                         +C\int_{2B_j}|\mathrm{Rm}_i|^{4/3}\,dm_i .
+\]
+$a>0$ を $4a/3<2a_0/3$ となるように固定すれば，
+$|\mathrm{Rm}_i|\le\exp(a/t_i)$ の部分の寄与を引いても
+\eqref{eq:four-thirds-balls}の積分の下界を得る．
+
+\proofstep{球の選択}
+二倍球の中から互いに素なものを極大にとる．
+ある一つの二倍球に交わる二倍球は，元の球が互いに素であることと
+倍加性により一様に有界な個数しかない．
+従って選ばれたものも $c_*/t_i^2$ 個以上あり，
+質量の評価は元の球と倍加性から従う．
+\end{proof}
+
+\begin{corollary}\label{cor:four-thirds-remaining}
+指定した変形点で直径が発散するとき，
+直径一での曲率の $4/3$ 乗平均が有界ならば
+集積極限の本質次元は一または二である．
+\end{corollary}
+\begin{proof}
+系\ref{cor:remaining-dimensions}と定理\ref{thm:four-thirds-balls}による．
+\end{proof}
+
+ここで用いる $m_i$ は確率測度である．
+規格化しない体積測度の積分が発散することは結論していない．

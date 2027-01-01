@@ -1,0 +1,47 @@
+% !TeX root = ../limit-duality.tex
+\section{三階の微分の弱 4/3 乗評価}\label{sec:four-thirds-derivative}
+
+前節の応用には Hessian の評価だけで足りる．
+三階の微分に対しても同じ指数で分布関数の上界を得られる．
+
+\begin{proposition}\label{prop:four-thirds-derivative}
+定理\ref{thm:four-thirds-curvature}の
+\eqref{eq:four-thirds-curvature}と同じ仮定で
+\[
+       \sup_{\lambda>0}\lambda^{4/3}
+             \mu\{|\nabla^3u|>\lambda\}
+                    \le C_L\left(1+\int|\mathrm{Rm}|^{4/3}\,d\mu\right).
+\]
+\end{proposition}
+\begin{proof}
+右辺の定数を除いた量を $E$ とし，積分は $\mu$ による．
+$k\ge1$ で単調な滑らかな関数 $\psi_k$ を
+$1\le\psi_k\le3$，$0\le\psi_k'\le1/k$，
+$[k,2k]$ で $\psi_k'=1/k$ となるようにとる．
+$\nabla^*\nabla S$ を $H^{-4/3}\psi_k(H) S$ で試験すると
+\[
+  \int \psi_k(H)H^{-4/3}\left(|P|^2-\tfrac43|dH|^2\right)
+       +\int \psi_k'(H) H^{-1/3}|dH|^2
+   =\int\psi_k(H) H^{-4/3}\langle\nabla^*\nabla S,S\rangle .
+\]
+右辺は $C_LE$ 以下，左辺第一項は $-C_LE$ 以上である．
+いずれも定理\ref{thm:four-thirds-curvature}の証明と
+\eqref{eq:four-thirds-curvature}による．従って
+\[
+    \int_{k\le H\le2k}|dH|^2\le C_LE k^{4/3}.
+\]
+$|P|^2\le C_L(1+q^2+|dH|^2)$ だから，$q$ の評価を使い
+二進半径で $1$ から $K$ まで加えると
+$\int_{H\le K}|P|^2\le C_LE K^{4/3}$ を得る．
+$\lambda\ge1$ に対し $K=\sqrt\lambda$ と選べば
+\[
+   \mu\{|P|>\lambda\}
+      \le \mu\{H>K\}+\lambda^{-2}\int_{H\le K}|P|^2
+      \le C_LE\big(K^{-8/3}+\lambda^{-2}K^{4/3}\big)
+      =2C_LE\lambda^{-4/3}.
+\]
+$|\nabla^3u-P|$ は有界であり，$\mu$ は確率測度なのでこれで足りる．
+\end{proof}
+
+この最後の上界は弱 $L^{4/3}$ のものであり，
+$\int|\nabla^3u|^{4/3}\,d\mu$ に対する同じ上界はここからは従わない．

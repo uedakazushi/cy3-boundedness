@@ -27,6 +27,10 @@ $d=H^3$、$c=Hc_2(X)$、$D$ は $H/d^{1/3}$ の Ricci 平坦計量の直径と�
 
 ## 二次元極限の密度とテンソルの近似
 
+**曲率の $4/3$ 乗と Hessian の $8/3$ 乗。** [極限双対性稿定理179.1](../papers/sections/four-thirds-curvature.tex) は閉 Ricci 平坦 Kähler 三次元多様体で、確率体積測度を使い $|du|+|\Delta u|+|d\Delta u|\le L$、$\int|\nabla^2\Delta u|\le L$ として
+$$ \int|\nabla^2u|^{8/3}\le C_L\left(1+\int|\mathrm{Rm}|^{4/3}\right) $$
+を示す。[型ごとの射影](../papers/sections/kahler-hessian-symbol.tex) と [実の全対称化](../papers/sections/two-hessian-projections.tex) を比較し、[三乗の跡による発散の補正](../papers/sections/corrected-hessian-divergence.tex) を行う。[同稿命題181.1](../papers/sections/four-thirds-derivative.tex) は三階の微分に弱 $L^{4/3}$ 評価を与える。[定理180.1](../papers/sections/four-thirds-balls.tex) は選んだ変形点で本質次元三ならば、離れた少なくとも $c_*/t^2$ 個の半径 $Rt$ の球の各々で $|\mathrm{Rm}|>\exp(a/t)$ の部分に曲率の $4/3$ 乗積分が $\exp(a/t)$ 以上必要になることを示す。$t$ は直径一での第四の長さ。従って本質次元三では $4/3$ 乗平均が発散する。
+
 **一つの球の中で必要な高さの数。** [極限双対性稿定理174.1](../papers/sections/many-hessian-levels.tex) は、選んだ変形点で本質次元三のとき、第四の長さ $t$ の定数倍の互いに素な球を $c_0/t^2$ 個以上選び、各球で一つの熱試験の Hessian の長さ $T$ が $2^\ell\le T<2^{\ell+1}$ となる範囲が少なくとも $c_0/t$ 個必要となることを示す。添字は有限個から選び、各 $i$ で全ての球に共通である。$M=\min\{1/s,\sqrt{\mathcal B}\}$、$J=1+\log^+(tM)$ とすると、$\exp(a_0/t)\le 2^\ell<M$ で、各範囲の二乗積分は $c_0^2t/J^2$ 以上となる。[同稿定理175.1](../papers/sections/lorentz-hessian.tex) は $\|T\|_{2,1}\ge c_*/\sqrt t$、任意の $p>1$ で $\int T^2\log^p(2+T)\,dm\ge c_p/t^p$ を与える。[Bochner 公式による一次平均への帰着](../papers/sections/linear-motion-cost.tex)、[指示関数での和](../papers/sections/dyadic-motion-levels.tex)、[局所条件](../papers/sections/local-level-cost.tex) を使う。
 
 **三次元の極限における第一の円周と次数。** [極限双対性稿定理168.1](../papers/sections/exclude-tilted-circle.tex) は第一の円周の方向が $-J\xi$ であることを示す。$\xi$ は水平三平面内の複素直線の単位法線である。[同稿定理169.1](../papers/sections/normal-circle-degree.tex) と [系170.1](../papers/sections/three-collapse-consequences.tex) は、選んだ変形点で本質次元三なら

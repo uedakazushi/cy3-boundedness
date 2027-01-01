@@ -2757,4 +2757,53 @@ def motion_level_powers():
 
 motion_level_powers()
 
+def kahler_hessian_projections():
+    # By a unitary change of frame, the normalized (1,0) part of e is (1,0,0).
+    from sympy import I, conjugate, sqrt
+    x = symbols("x0:12", real=True)
+    def norm2(values):
+        return expand(sum(y*conjugate(y) for y in values))
+    def delta(i,j):
+        return R(int(i == j))
+    n = range(3)
+    z = [R(1),R(0),R(0)]
+    a, b, c = (x[i]+I*x[i+1] for i in (2,4,6))
+    M = [[x[0],a,b],[conjugate(a),x[1],c],[conjugate(b),conjugate(c),-x[0]-x[1]]]
+    def Mproj(i,j,k):
+        return (z[i]*M[j][k]+z[j]*M[i][k])/2-(delta(j,k)*M[i][0]+delta(i,k)*M[j][0])/8
+    assert all(expand(sum(Mproj(i,j,j) for j in n)) == 0 for i in n)
+    mixed = norm2(Mproj(i,j,k) for i,j,k in product(n,repeat=3))
+    assert expand(mixed-norm2(M[i][j] for i,j in product(n,repeat=2))/2
+                  -R(3,8)*norm2(M[i][0] for i in n)) == 0
+    a,b,c,d,e,f = (x[i]+I*x[i+1] for i in range(0,12,2))
+    B = [[a,b,c],[b,d,e],[c,e,f]]
+    def Hol(i,j,k):
+        return (z[i]*B[j][k]+z[j]*B[k][i]+z[k]*B[i][j])/3
+    def Anti(i,j,k):
+        return z[i]*B[j][k]-(delta(i,j)*B[0][k]+delta(i,k)*B[0][j])/4
+    assert all(expand(sum(Anti(j,j,k) for j in n)) == 0 for k in n)
+    pure = sum(norm2(P(i,j,k) for i,j,k in product(n,repeat=3))
+               for P in (Hol,Anti))/2
+    assert expand(pure-R(2,3)*norm2(B[i][j] for i,j in product(n,repeat=2))
+                  -R(1,12)*norm2(B[0])) == 0
+    # Trace-free symmetric part and cancellation of the radial contribution.
+    n = range(6)
+    w = [sqrt(R(5,6))]+[-1/sqrt(30)]*5
+    def P0(i,j,k):
+        return R(4,9)*sum(delta(h,0)*delta(l,m)*(w[l]-w[0]/4)
+                          for h,l,m in ((i,j,k),(j,k,i),(k,i,j)))
+    assert all(simplify(sum(P0(i,j,j) for j in n)) == 0 for i in n)
+    assert simplify(norm2(P0(i,j,k) for i,j,k in product(n,repeat=3))-R(4,3)) == 0
+    for i in n:
+        dh = sum(P0(i,j,j)*w[j] for j in n)
+        assert simplify(dh-delta(i,0)) == 0
+        phi = R(2,3)*w[i]*dh-R(3,2)*sum(P0(i,j,j)*w[j]**2 for j in n)
+        phi += R(2,3)*sum(a**3 for a in w)*dh
+        assert simplify(phi) == 0
+    H,K = symbols("H K", positive=True)
+    assert simplify((H**R(-2,3)*K)*(H**R(4,3))-H**R(2,3)*K) == 0
+    assert simplify(H**R(-8,3)+H**(-4)*H**R(4,3)-2*H**R(-8,3)) == 0
+
+kahler_hessian_projections()
+
 print("Auxiliary equalities and finite checks passed.")

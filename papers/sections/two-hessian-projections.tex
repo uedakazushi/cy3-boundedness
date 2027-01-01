@@ -1,0 +1,70 @@
+% !TeX root = ../limit-duality.tex
+\section{二つの射影と放射方向}\label{sec:two-hessian-projections}
+
+$H=(1+|S|^2)^{1/2}$，$U=S/H$ とおく．
+以下 $P:U$ は最後の二つの添字での縮約とし，
+\[
+      A=\Pi_{\mathcal K}P,\qquad h=A:U,\qquad
+           q^2=|A|^2-\tfrac43|h|^2
+\]
+と書く．$P=\nabla S$ なら $P:U=dH$ である．
+命題\ref{prop:kahler-symbol-norm}により
+\begin{equation}\label{eq:kahler-remainder}
+              |h|\le\tfrac{\sqrt3}2 |A|\,|U|,\qquad
+                    q^2\ge |A|^2/H^2 .
+\end{equation}
+
+\begin{lemma}\label{lem:radial-hessian-error}
+$h\ne0$ とし，$e=h/|h|$，
+$D=q+|P-\Pi_{\mathcal R}P|$ とする．
+次の二つの単位テンソルのうち一つを $U_0$ として
+\[
+             U_0=\pm\sqrt{6/5}\,(e\otimes e-g/6)
+\]
+と書く．この選択を適当に行えば，
+\begin{equation}\label{eq:radial-hessian-error}
+       |h|\,|U-U_0|+
+          |P-\tfrac43 |h|\Pi_{\mathcal R}(e\otimes U_0)|\le C D .
+\end{equation}
+\end{lemma}
+\begin{proof}
+$K=\Pi_{\mathcal K}(e\otimes U)$，
+$R=\Pi_{\mathcal R}(e\otimes U)$ とおく．
+$\langle A,K\rangle=|h|$ であり，
+\begin{equation}\label{eq:projection-remainder}
+   |A-\tfrac43|h|K|^2+
+            \tfrac{16}{9}|h|^2(\tfrac34-|K|^2)=q^2
+\end{equation}
+である．二つの項は非負である．
+第一項に $\mathcal R$ の直交補への射影を用いれば
+$|h|\,|K-R|\le C D$ を得る．
+実際，$\mathcal R\subset\mathcal K$ なので
+$|A-\Pi_{\mathcal R}A|\le|P-\Pi_{\mathcal R}P|$ である．
+第二項と $|K|^2-|R|^2=|K-R|^2$ から
+\[
+                    |h|^2(3/4-|R|^2)\le C D^2 .
+\]
+
+ここで \eqref{eq:real-kato}により
+\begin{equation}\label{eq:radial-deficit-kahler}
+      \tfrac34-|R|^2
+        =\tfrac34(1-|U|^2)
+                  +\tfrac12(\tfrac56|U|^2-|Ue|^2).
+\end{equation}
+$e$ 方向を初めにとり，$U$ を
+$\left(\begin{smallmatrix}\lambda&v^t\\v&W-\lambda I/5\end{smallmatrix}\right)$
+と書く．$W$ は跡零である．
+最後の括弧は $\tfrac23|v|^2+\tfrac56|W|^2$ となる．
+$\lambda$ と同符号の固有値を $e$ 方向にもつ方を $U_0$ とする．
+$\lambda=0$ のときはどちらでもよい．
+$U$ の $U_0$ 成分は $\sqrt{6/5}\,|\lambda|\in[0,1]$ で，
+直交成分の二乗長は $2|v|^2+|W|^2$ である．従って
+$|U-U_0|^2\le C(3/4-|R|^2)$ となる．
+これと \eqref{eq:projection-remainder}に
+$|P-A|\le |P-\Pi_{\mathcal R}P|$ を組み合わせればよい．
+\end{proof}
+
+この比較では，曲率を含む誤差を
+\eqref{eq:kahler-remainder}の $q^2$ の中には入れない．
+\eqref{eq:radial-hessian-error}を一次のまま使うことにより，
+曲率の二乗積分が現れるのを避ける．
