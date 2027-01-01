@@ -56,7 +56,7 @@
 \newcommand{\cL}{\mathcal L}
 \title{曲率の積分が有界な崩壊での\\テンソルの近似と二次元極限}
 \author{}
-\date{2027年1月1日\quad v2.0}
+\date{2027年1月1日\quad v2.1}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -108,6 +108,8 @@ Picard 数一の Calabi--Yau 三次元多様体を直径一で考える．
 Hessian の局所四乗評価と細分により与える．
 第五と第六の長さが同程度なら，この下界の一定倍の半径の球で
 二本の閉路が独立に残り，半径を単位にした曲率は一様に零に近づく．
+最後の二つの長さが離れる場合にも，体積の比較を最小の長さまで
+保てる条件を与え，その下で局所的な二次元トーラスの積束を構成する．
 \end{abstract}
 
 \input{sections/limit-tensor-setting}
@@ -221,8 +223,20 @@ Hessian の局所四乗評価と細分により与える．
 \input{sections/two-length-rank}
 \input{sections/first-loss-length}
 \input{sections/small-scale-regularity}
+\input{sections/two-length-window}
+\input{sections/fifth-sixth-balls}
+\input{sections/last-radius-flat}
+\input{sections/curvature-in-the-window}
+\input{sections/regular-neighborhood}
+\input{sections/smooth-coordinate-lifts}
+\input{sections/two-torus-levels}
+\input{sections/fiber-diameter}
+\input{sections/two-length-loss}
+\input{sections/degree-and-extended-window}
 
 \begin{thebibliography}{99}
+\bibitem{Gigli} N.~Gigli,
+\emph{The splitting theorem in non-smooth context}, \arx{1302.5555v2}.
 \bibitem{ChN} J.~Cheeger and A.~Naber,
 \emph{Regularity of Einstein manifolds and the codimension 4 conjecture},
 \arx{1406.6534v10}.

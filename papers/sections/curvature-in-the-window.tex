@@ -1,0 +1,45 @@
+% !TeX root = ../tensor-limits.tex
+\section{最小の長さからの曲率評価}\label{sec:curvature-in-the-window}
+
+以下で用いる局所評価を一度まとめる．
+Ricci 平坦計量で半径 $h$ の球上 $h^2 S\le C$ とし，
+$\av_{B_h} h^4 S^2\,dm\to0$ ならば，
+内側の半径 $h/2$ の球で $\sup h^2 S\to0$ となる．
+これは系\ref{cor:small-scale-regularity}の証明の熱流による比較であり，
+体積の下界を仮定しない．
+
+\begin{proposition}\label{prop:curvature-in-the-window}
+命題\ref{prop:fifth-sixth-balls}の状況で，任意の固定した $R>0$ に対し
+\begin{equation}\label{eq:curvature-in-the-window}
+                \sup_{B_{R b_i}(x_i)} b_i^2 S_i\longrightarrow0 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+\proofstep{全ての中心の平均}
+$y\in B_{2R b_i}(x_i)$，$l_i\le h\le R b_i$ とする．
+\eqref{eq:hit-absolute}を中心 $x_i$，半径 $3R b_i$ で使い，
+\eqref{eq:fifth-sixth-balls}で割ると
+\begin{equation}\label{eq:local-curvature-average}
+       \av_{B_h(y)} h^4 S_i^2\,dm_i
+        \le C\frac{h^4}{P_i(h)}\frac{M_i b_i^3}{t_i}
+        \le C' M_i b_i^3\max(1,s_i/h)=o(1)
+\end{equation}
+となる．最後は \eqref{eq:two-length-small}である．
+下端は $c l_i$ までなら，任意の固定した $c>0$ について
+倍加性で延ばせる．
+
+\proofstep{曲率が大きい点}
+\eqref{eq:curvature-in-the-window}の左辺が有界でなければ，
+部分列で閉 $2Rb_i$ 球上の
+$(2R b_i-d(x_i,y))^2 S_i(y)$ の最大値が発散する．
+最大点 $y_i$ をとり，$h_i=S_i(y_i)^{-1/2}$ とする．
+$h_i$ は外側までの余裕に比べて零に近づき，
+$B_{h_i}(y_i)$ で $h_i^2 S_i\le4$ となる．
+一方 \eqref{eq:last-radius-flat}で $h_i\ge c l_i$ だから，
+\eqref{eq:local-curvature-average}が使える．
+従って本節の初めの局所評価により $h_i^2 S_i(y_i)\to0$ となり矛盾する．
+
+これで \eqref{eq:curvature-in-the-window}の左辺は任意の固定した
+$R$ で有界である．二倍球でのこの有界性と，中心 $x_i$ の
+二倍球での平均の収束に，もう一度局所評価を使えばよい．
+\end{proof}

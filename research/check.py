@@ -2967,4 +2967,22 @@ def fifth_loop_length_and_subdivision():
 
 fifth_loop_length_and_subdivision()
 
+def two_torus_range():
+    # tensor-limits, §§112--121. Units suppress bounded positive factors.
+    b,h,t,s,l,M,D,C,U=symbols("b h t s l M D C U",positive=True)
+    assert simplify(h**4/(h**5/(t*s))/t-s/h)==0
+    assert simplify(h**4/(h**4/t)/t-1)==0
+    assert simplify(b**(-6)*(t*s*l)*b**4/t-s*l/b**2)==0
+    assert simplify(M*((M*U)**(-R(1,3)))**3*U-1)==0
+    assert simplify((s**2/l+M*s**4/l).subs({l:D**(-6)/(t*s),M:C/t})
+                    - D**6*(t*s**3+C*s**5))==0
+    B=D**(-2)*t**(-R(1,5))
+    assert simplify(D**6*t*B**3-t**R(2,5))==0
+    assert simplify(D**10*t*B**5-1)==0
+    assert simplify(D**6*t*B**2-D**2*t**R(3,5))==0
+    assert simplify(D**4*B**3*(D**2*t**R(3,5))-1)==0
+    assert simplify(B*D**2*t**R(3,5)-t**R(2,5))==0
+
+two_torus_range()
+
 print("Auxiliary equalities and finite checks passed.")

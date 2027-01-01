@@ -1,0 +1,39 @@
+% !TeX root = ../tensor-limits.tex
+\section{最小の長さでの平坦な非崩壊極限}\label{sec:last-radius-flat}
+
+\begin{lemma}\label{lem:last-radius-flat}
+命題\ref{prop:fifth-sixth-balls}の状況で
+$y_i\in B_{R b_i}(x_i)$ を任意にとる．$l_i$ の単位での
+$y_i$ での全ての点付き極限は，六次元の平坦な多様体である．
+特に，各固定した $R$ に対して
+\begin{equation}\label{eq:last-radius-flat}
+                  \sup_{B_{R b_i}(x_i)} l_i^2 S_i\le C_R
+\end{equation}
+である．
+\end{lemma}
+\begin{proof}
+$l_i$ の固定倍の全ての球で，命題\ref{prop:fifth-sixth-balls}と
+その証明の $p=2$ の評価から，正規化した六つの場の
+Gram 行列が単位行列に平均二乗で近づき，
+この単位での共変微分も平均二乗で零に近づく．
+必要なら辺，時刻と枠の収束部分列で考えればよい．
+発散も一様有界なので，\cite[命題10.3]{XLi}で極限は平行移動商となる．
+$0<h\le l_i$ では $P_i(h)=h^6/(t_i s_i l_i)$ だから，
+$l_i$ の単位での小球の体積は，六次元の体積と比較できる．
+比較定数の一様性を確認すると，実際
+\[
+           \operatorname{vol}_{l_i^{-2}g_i} B_1(y_i)
+               \asymp l_i^{-6} V_i P_i(l_i)\asymp1
+\]
+であるから，半径一以下では Bishop--Gromov 比較と Euclid 上界を使える．
+従って Haar 測度に対する局所の成長次数は六であり，
+平行移動群は離散である．特に各極限のある小球は
+六次元 Euclid 球である．
+\eqref{eq:last-radius-flat}に反する点を $y_i$ に選ぶと，
+この小球に \cite[定理2.7]{NZ}を使って調和半径の正の下界を得る．
+調和座標で Ricci 平坦計量の内部評価を用いると曲率は有界であり，
+矛盾する．
+\end{proof}
+
+この段階で平行移動の格子の変分や，最後の円周の角座標の
+一斉の貼り合わせは用いていない．

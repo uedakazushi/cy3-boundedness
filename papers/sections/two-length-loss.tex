@@ -1,0 +1,38 @@
+% !TeX root = ../tensor-limits.tex
+\section{二次元トーラスの二本の閉路を追う}\label{sec:two-length-loss}
+
+\begin{proof}[定理\ref{thm:two-length-window}の証明]
+最初の長さの比較は補題\ref{lem:two-length-radius}で示した．
+命題\ref{prop:regular-neighborhood}で $K_i$ を選ぶ．
+第三の主張は同命題による．
+任意の $x_i\in K_i$ に対し，部分列で
+補題\ref{lem:smooth-coordinate-lifts}，命題\ref{prop:two-torus-levels}，
+補題\ref{lem:fiber-diameter}を用いれば，第一の主張を得る．
+ここで $c=c_0/100$ をとれる．
+内在直径の係数と面積の比較定数は，十分先では全ての $x_i$ で
+一様にとれる．実際，固定した半径の係数 $c$ に対し
+いかなる積表示でもそのような定数が発散する中心があれば，
+その列に同じ構成を適用すればよい．
+
+$C$ を直径の係数よりも大きく固定する．$x$ を通るトーラスの
+二つの生成元を $x$ を基点とした閉路で表すと，それらは $B_{Cs_i}(x)$ に
+入り，$U$ の一次ホモロジーの基底に写る．
+$B_{c A_i^*}(x)$ が $U$ に入るから，その球でも実一次独立である．
+これで $\rho_i(x)$ の下界を得る．上界は
+定理\ref{thm:first-loss-length}の証明の後半で，
+$s_i=o(t_i)$ と定理\ref{thm:rank-at-fourth-length}を使えばよい．
+ここで必要な定数を含むように $C$ を大きくしても，
+$Cs_i<c A_i^*$ と $Cs_i<\delta B t_i$ は十分先で成り立つ．
+\end{proof}
+
+\begin{corollary}\label{cor:two-length-covering}
+同じ仮定で，ある定数 $c',v>0$ に対し
+$W_i(x,c'A_i^*)\ge v$ が全ての $x\in K_i$ で成り立つ．
+\end{corollary}
+\begin{proof}
+$b=c A_i^*/3$ として命題\ref{prop:covering-rank-criterion}を
+$\R^4$ で用いる．球の収束があり，
+$Cs_i<\delta b$ だから二本の閉路が
+$\Gamma_{\delta,b}(x)$ の実アーベル化で独立になる．
+従って $W_i(x,b/16)<v$ はあり得ない．
+\end{proof}

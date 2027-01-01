@@ -1,0 +1,52 @@
+% !TeX root = ../tensor-limits.tex
+\section{最後の二つの長さが離れるときの半径}\label{sec:two-length-window}
+
+第\ref{sec:retained-fifth-characters}節の設定を続ける．
+二本の閉路を保つことについて，$l_i=o(s_i)$ の場合も含む
+一つの十分条件を与える．
+\begin{equation}\label{eq:two-length-window}
+     \frac{s_i^2}{l_i}+\frac{M_i s_i^4}{l_i}\longrightarrow0
+\end{equation}
+とする．$L_i^*$ は \eqref{eq:retained-fifth-scale}のもので，
+\begin{equation}\label{eq:two-length-radius}
+     U_i^*=(L_i^*)^3+s_i/l_i,\qquad
+      A_i^*=\min\{(M_i U_i^*)^{-1/3},(U_i^*)^{-1}\}
+\end{equation}
+とおく．
+
+\begin{theorem}\label{thm:two-length-window}
+\eqref{eq:two-length-window}の下で $s_i=o(A_i^*)$，$A_i^*=o(t_i)$ である．
+定理\ref{thm:geodesic-concentration}の $K_i$ を選び，ある $c,C>0$ により
+十分先で，全ての $x\in K_i$ について次が成り立つようにできる．
+\begin{enumerate}
+\item $B_{c A_i^*}(x)$ は $X_i$ の開集合 $U$ に含まれ，
+$U$ は四次元の開球と二次元トーラスの積に微分同相である．
+$x$ を通るトーラスは $B_{Cs_i}(x)$ に含まれる．
+\item 定理\ref{thm:first-loss-length}と同じく，
+この $C$ で定めた半径について
+\begin{equation}\label{eq:two-length-loss}
+                     c A_i^*\le \rho_i(x)\le C t_i .
+\end{equation}
+\item $\sup_{x\in K_i}\sup_{B_{c A_i^*}(x)} (A_i^*)^2 S_i\to0$ である．
+\end{enumerate}
+\end{theorem}
+
+\begin{lemma}\label{lem:two-length-radius}
+\eqref{eq:two-length-window}は $s_i=o(A_i^*)$ と同値である．
+この条件の下で $M_i(A_i^*)^3\to0$ となり，
+$s_i=o(b_i)$，$b_i=o(A_i^*)$ なら
+\begin{equation}\label{eq:two-length-small}
+     (M_i b_i^3+b_i)\big((1+\log(b_i/s_i))^3+s_i/l_i\big)\to0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+$s_i=o(A_i^*)$ は $s_i U_i^*+M_i s_i^3 U_i^*\to0$ と同値で，
+直ちに \eqref{eq:two-length-window}を含む．
+逆に \eqref{eq:two-length-window}なら $M_i s_i^3\to0$ なので
+$L_i^*\to\infty$，$M_i s_i^3(L_i^*)^3\to0$ である．
+$M_i\ge1$ より $s_i(L_i^*)^3\to0$ でもある．
+従って同値性と $M_i(A_i^*)^3\le1/U_i^*\to0$ を得る．
+また $A_i^*\le a_i^*=o(t_i)$ である．
+$b_i\le A_i^*$ ならば $1+\log(b_i/s_i)\le L_i^*$ であるから，
+最後の主張も \eqref{eq:two-length-radius}による．
+\end{proof}

@@ -1,0 +1,46 @@
+% !TeX root = ../tensor-limits.tex
+\section{局所被覆によらない四座標の微分の収束}
+\label{sec:smooth-coordinate-lifts}
+
+\begin{lemma}\label{lem:smooth-coordinate-lifts}
+前節末尾の $B_i$ の単位で，必要なら部分列をとると，
+$B_{20}(x_i)$ に滑らかな写像 $F_i$ をとり，$F_i(x_i)=0$，
+$F_i$ は極限の $\R^4$ の直交座標に局所一様に収束し，
+\begin{equation}\label{eq:smooth-coordinate-lifts}
+        \sup_{B_{16}(x_i)}
+           \left(|dF_i(dF_i)^t-I_4|+|\nabla^2 F_i|\right)\to0
+\end{equation}
+とできる．
+\end{lemma}
+\begin{proof}
+\proofstep{二乗収束}
+単位球の質量で規格化する．極限測度は Lebesgue 測度の定数倍である．
+実際，極限は全ての方向に直線をもつ完備な $\RCD(0,6)$ 空間であり，
+Gigli の分裂定理 \cite[定理1.4，1.5]{Gigli} を四回用いればよい．
+極限の半径 $30$ の球上で直交座標に一致するコンパクト台の滑らかな
+四関数に \cite[補題10.2]{XLi}を使い，中心の値を引く．
+$\nabla F_i,\Delta F_i,\nabla\Delta F_i$ は一様有界であり，
+式 \eqref{eq:smooth-coordinate-lifts}の二項には
+半径 $20$ の球で二乗収束がある．
+
+\proofstep{球を持ち上げる}
+各 $y\in B_{17}(x_i)$ の接空間の半径四の開球上で，指数写像から
+計量を引き戻す．曲率の一様な減衰により，Jacobi 場の比較で
+この写像には臨界点がなく，引き戻した計量は一様に Euclid 計量に近い．
+ここで指数写像の単射性は要求しない．
+引き戻した計量は Ricci 平坦で原点の単位球は非崩壊であるから，
+\cite[定理2.7]{NZ}による調和半径の下界を使える．
+この調和座標で計量の一階までの上界と
+$g^{ab}\partial_a\partial_b g=Q(g^{-1},\partial g)$ より，
+内部 $W^{2,p}$ 評価と Schauder 評価で全ての階の内部上界を得る．
+いずれも $y$ に一様である．
+
+従って同じ座標で $F_i$ の引き戻しに対しても，
+$\Delta F_i$ の有界性と Lipschitz 性により，
+固定した $0<\alpha<1$ で内部 $C^{2,\alpha}$ 上界を得る．
+式 \eqref{eq:smooth-coordinate-lifts}の二つのノルムの
+連続性の度合いは下でも一様である．実際，近い二点の一方を
+$y$ とし，もう一方への最短線を原点からの線分に持ち上げればよい．
+倍加性によって $B_{16}(x_i)$ 内の各点の固定小半径の球には
+一様な質量下界がある．従って二乗収束が一様収束を与える．
+\end{proof}

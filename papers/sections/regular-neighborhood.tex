@@ -1,0 +1,47 @@
+% !TeX root = ../tensor-limits.tex
+\section{最短線に沿う一定倍の近傍}\label{sec:regular-neighborhood}
+
+\begin{proposition}\label{prop:regular-neighborhood}
+\eqref{eq:two-length-window}の下で，
+定理\ref{thm:geodesic-concentration}の $K_i$ を選び，
+ある $c_0>0$ で
+\begin{equation}\label{eq:regular-neighborhood}
+          \sup_{x\in K_i}\ \sup_{B_{c_0 A_i^*}(x)}(A_i^*)^2 S_i\to0
+\end{equation}
+とできる．これまでの $K_i$ での結論も同時に保てる．
+\end{proposition}
+\begin{proof}
+$a=A_i^*$，$\mathcal E_i$ を一つの標本の全ての辺の像の和集合とする．
+ほとんど全ての標本で，ある整数 $j\ge1$ に対し，十分大きい $i$ で
+\[
+               \sup_{\{d(\cdot,\mathcal E_i)\le a/j\}} a^2 S_i\le j^2
+\]
+となる．反すれば $j\to\infty$ とし，$i=i(j)\to\infty$ と
+$x_i\in\mathcal E_i$ を選んで $x_i$ から距離 $a/j$ 以下で
+$a^2 S_i>j^2$ とできる．このとき
+$b_i=2a/j+\sqrt{a s_i}$ は $s_i=o(b_i)$，$b_i=o(a)$ となり，
+命題\ref{prop:curvature-in-the-window}に反する．
+この上界の事象は $j$ について単調であり，
+標本の辺の位置を変数とする可測な条件である．
+
+命題\ref{prop:two-length-rank}の証明と同様に，
+正の一様な通過確率を保ったまま $j$ を固定し，
+$K_i$ の点にこの上界を課す．
+詳細には，$y\mapsto \sup_{\overline B_{a/j}(y)} a^2 S_i$ は
+最短線があることと $S_i$ の連続性により連続である．
+従ってこの追加条件は閉条件であり，始めの通過確率の下界の
+半分未満に例外確率を抑えられる．
+$x\in K_i$ の半径 $a/j$ の球では
+\eqref{eq:hit-profile}と \eqref{eq:hit-absolute}により
+$a^4 S_i^2$ の平均が $C_j M_i a^3\to0$ なので，
+第\ref{sec:curvature-in-the-window}節の初めの局所評価で
+$c_0=1/(2j)$ として結論を得る．
+\end{proof}
+
+以後 $x_i\in K_i$ を任意にとり，長さの単位を
+\[
+                  B_i=c_0 A_i^*/100
+\]
+とする．この単位で $x_i$ の周りの半径 $100$ の球では
+曲率が一様に零に近づき，点付き極限は
+命題\ref{prop:uniform-hitting-centers}により $\R^4$ である．

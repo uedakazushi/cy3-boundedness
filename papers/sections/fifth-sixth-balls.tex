@@ -1,0 +1,44 @@
+% !TeX root = ../tensor-limits.tex
+\section{五次元の体積を使う同心球の和}\label{sec:fifth-sixth-balls}
+
+第\ref{sec:curvature-along-edges}節の標本を確率一の集合で固定し，
+任意の辺上の点 $x_i$ と，$s_i=o(b_i)$，$b_i=o(A_i^*)$ を選ぶ．
+
+\begin{proposition}\label{prop:fifth-sixth-balls}
+\eqref{eq:two-length-window}の下で，任意の固定した $R\ge1$，$c>0$ について
+$y\in B_{Rb_i}(x_i)$，$c l_i\le h\le R b_i$ で一様に
+\begin{equation}\label{eq:fifth-sixth-balls}
+            m_i(B_h(y))\asymp P_i(h)
+\end{equation}
+となる．また命題\ref{prop:profiles-in-small-balls}と同じ $f_i$ に対し
+\eqref{eq:small-ball-mark}もこの範囲で成り立つ．
+\end{proposition}
+\begin{proof}
+$h\ge s_i$ では \eqref{eq:two-length-small}から
+命題\ref{prop:profiles-in-small-balls}が使える．
+$l_i\le h\le s_i$ では $P_i(h)=h^5/(t_i s_i)$ である．
+この間の二進半径のうち，$m_i(B_h(y))\ge c'P_i(h)$ を
+満たすものについて，$p=1,2$ として
+\begin{align*}
+      h^p\av_{B_h(y)}\Psi_i^p\,dm_i
+         &\le C \left(\frac{t_i s_i}{h}
+                       \int_{B_{2Rb_i}(x_i)}\Psi_i^4\,dm_i\right)^{p/4}\\
+         &\le C'\left(\frac{s_i}{h}(M_i b_i^3+b_i)\right)^{p/4}.
+\end{align*}
+第二の不等式で補題\ref{lem:local-heat-fourth}を使った．
+従って和は最小半径の項の定数倍であり，
+\eqref{eq:two-length-small}により $o(1)$ となる．
+
+ここから先は \eqref{eq:ball-fourth-vanish}に続く
+命題\ref{prop:profiles-in-small-balls}の帰納法を使う．
+具体的に，$h$ の二倍で下界 $c_*P_i(2h)$ があれば
+倍加性により半径 $h$ で $m_i(B_h(y))\ge(c_*/4)P_i(h)$ となる．
+$c'<c_*/4$ を用いて上の和から各平均の偏差を抑え，
+この $h$ の対角の熱核を一点で比較すれば，
+$c_*$ に依存しない下界を得る．よって第\ref{sec:profiles-in-small-balls}節と
+同じ順に定数を選べる．最下端の固定倍までは倍加性を使う．
+\end{proof}
+
+指数五の場合には，対数の冪の代わりに長さの比 $s_i/l_i$ が
+\eqref{eq:two-length-small}に現れる．これは最後の円周を調べるために
+体積の比較を $l_i$ まで要求したことによる．
