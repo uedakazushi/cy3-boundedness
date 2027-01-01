@@ -1,0 +1,55 @@
+% !TeX root = ../torus-variation.tex
+\section{値を固定したときの面積の余り}
+\label{sec:no-excess-area-for-typical-levels}
+
+$D=B_{1/4}^2(0)$ とし，$(a,w)\in D\times D$ に対し，
+$P_i$ の逆像は半径 $1/2$ の球の中でとる．
+半径 $1/2$ の球面では $D\times D$ に近づかないので，
+この範囲で $P_i$ は固有である．
+$u_i$ の正則値 $a\in D$ に対し，第二の $D$ 上の測度を
+\[
+         \mu_{i,a}(E)=A_i^{-1}
+                \operatorname{vol}_4\{u_i=a,\ v_i\in E\}
+\]
+とする．ここで四次元体積は $\hat g_i$ の誘導計量である．
+
+\begin{proposition}\label{prop:no-excess-area-for-typical-levels}
+各正則値で $\mu_{i,a}\ge(1-o(1))\mathcal L^2|_D$ である．
+さらに面積の零に近づく例外集合を除けば，
+\begin{equation}\label{eq:no-excess-area-for-typical-levels}
+               \|\mu_{i,a}-\mathcal L^2|_D\|_{\mathrm{TV}}\to0
+\end{equation}
+が一様に成り立つ．左辺は測度の差の全変動である．
+\end{proposition}
+\begin{proof}
+$P_i$ の局所向きの類の双対は，符号を除いて
+\cite[命題43.1]{Peaks}の $\alpha_i$ に一致する．
+実際，同稿定理42.1の証明の通り，外側の四座標との比較で
+直交変換の後に境界上で零を避けて補間できる．
+$D\times D$ 内で目標値を動かしても類は変わらない．
+従って正則値 $a$ に対し，向きの符号を選ぶと
+任意の滑らかなコンパクト台の二形式 $\psi$ について
+\begin{equation}\label{eq:area-of-the-pulled-back-disk}
+               \int_{\{u_i=a\}}\hat\kappa_i\wedge v_i^*\psi
+                                        = A_i\int_D\psi .
+\end{equation}
+ここで $\hat\kappa_i$ は $\hat g_i$ の Kähler 形式である．
+例えば $v_i$ の制限の正則値での逆像を用いれば，
+その基本類は全体での四座標の逆像の類である．
+Sard の定理と積分で式を得る．
+$v_i$ の二成分の勾配の長さの上界と
+$\hat\kappa_i$ の正規直交二枠での上界一から
+測度の下界が従う．
+
+余面積公式により
+\[
+        \int_D\mu_{i,a}(D)\,da
+         =\frac1{A_i}\int_{\{P_i\in D\times D\}}J_{u_i}\,dV_{\hat g_i}
+                       \ \longrightarrow\ |D|^2 .
+\]
+ここで $J_{u_i}\to1$ が二乗平均で成り立つことと
+\eqref{eq:calibrated-volume-at-the-outer-radius}を使った．
+従って，先に得た測度の下界を引いた非負測度の質量は
+$a$ について積分すると零に近づく．
+Markov の不等式で \eqref{eq:no-excess-area-for-typical-levels}を得る．
+\end{proof}

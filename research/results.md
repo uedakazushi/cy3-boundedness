@@ -27,6 +27,10 @@ $d=H^3$、$c=Hc_2(X)$、$D$ は $H/d^{1/3}$ の Ricci 平坦計量の直径と�
 
 ## 二次元極限の密度とテンソルの近似
 
+**商曲面の格子の変化の消滅。** [トーラスの変化稿定理29.1](../papers/sections/a-planar-region-in-the-quotient.tex) は同稿定理20.1の仮定の下で例外の値をさらに除き、周囲の固定した小球にある全ての点を含む商曲面の内在的な距離球で、格子の変化の二乗積分が零に近づくことを示す。[系39.1](../papers/sections/a-disk-with-small-lattice-energy.tex) は同じ領域の Gauss 曲率を発散と誤差で表す。
+
+[命題32.1](../papers/sections/a-degree-one-map-of-the-base.tex) は平面の円板への次数一の写像を与え、[補題33.1](../papers/sections/almost-all-chords-of-the-base.tex) は線分の逆像からほとんどの点対での内在的な距離の収束を示す。[補題35.1](../papers/sections/strong-convergence-of-distance-differentials.tex) で距離を用いた切断の微分を比較し、[命題37.1](../papers/sections/the-euler-term-for-intrinsic-balls.tex) で距離球の Euler 標数の項を使う。長さの対数の勾配の評価を、固定した一次類の長さ自体の積分評価に移す課題が残る。
+
 **等位面上のトーラス作用と固定した一次類。** [トーラスの変化稿定理12.1](../papers/sections/small-period-coordinates.tex) は曲率の拡大極限稿定理129.1の長さの条件で、各積近傍の角座標を平滑化する。周期方向に平均した計量との差は、任意の固定階の微分について第五の長さの任意の正の冪以下となる。[同稿定理20.1](../papers/sections/one-action-along-the-level.tex) は等位面の内側で一つのトーラス作用を構成し、計量を平均したときのスカラー曲率の誤差を抑える。
 
 [定理28.1と系28.2](../papers/sections/uniform-bounds-on-the-base.tex) で、例外を除いた等位面上の商曲面について、内在的な距離球の面積比と格子の変化の二乗積分に一様な上界を得る。従って、同じ一次類を固定したときの長さの対数の勾配も二乗積分で抑えられる。周囲の距離での平面への収束から内在的な距離での面積下界を得ることや、長さ自体の積分評価が残る。

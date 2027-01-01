@@ -1,0 +1,40 @@
+% !TeX root = ../torus-variation.tex
+\section{周囲の球の上での格子の変化の二乗積分}
+\label{sec:a-disk-with-small-lattice-energy}
+
+\begin{proof}[定理\ref{thm:a-planar-region-in-the-quotient}の証明]
+$D_i$ を命題\ref{prop:the-euler-term-for-intrinsic-balls}でとる．
+$z_i$ は $d_X(z_i,p_i)\to0$ を満たす．
+\eqref{eq:one-direction-of-distance-comparison}から
+閉包は $F(r_*/16)$ に入り，コンパクトである．
+$r_1=R_3/1000$ とする．
+\eqref{eq:distance-in-the-outer-coordinates}と
+\eqref{eq:the-euler-term-for-intrinsic-balls}から，
+$\partial D_i$ は $F(20r_1)$ に入らない．
+従って補題\ref{lem:short-paths-for-the-extrinsic-distance}で
+$B_i\cap F(r_1)$ のどの点も $D_i$ の中心 $z_i$ と
+境界を横切らずに結べる．これで最初の包含を得る．
+最後の積分の収束は定理\ref{thm:vanishing-energy-in-an-intrinsic-ball}による．
+\end{proof}
+
+\begin{corollary}\label{cor:a-disk-with-small-lattice-energy}
+$K$ を商曲面の Gauss 曲率とする．
+$D_i$ 上で接ベクトル場 $W$ と実関数 $q$ があり，
+\begin{equation}\label{eq:a-disk-with-small-curvature-error}
+         K=\operatorname{div}_B W+q,\qquad
+                   \int_{D_i}(|W|^2+|q|)\,dA\longrightarrow0 .
+\end{equation}
+また
+\begin{equation}\label{eq:a-disk-with-small-lattice-energy}
+                  \int_{D_i}\sup_{\xi\ne0}|d\log\ell_\xi|^2\,dA\to0 .
+\end{equation}
+\end{corollary}
+\begin{proof}
+\eqref{eq:the-equation-on-the-base-surface}で
+$W=\nabla U_i'+Z/2$，
+$q=(\mathcal P_i+\langle dU_i',Z\rangle+Q)/2$ とすれば第一の結論となる．
+ここで $\mathcal D(B_i)\to0$ と
+$|dU_i'|^2\le 2\mathcal P_i/3$ を用いた．
+第二の結論は系\ref{cor:variations-of-a-fixed-character}の
+証明での点ごとの評価による．
+\end{proof}

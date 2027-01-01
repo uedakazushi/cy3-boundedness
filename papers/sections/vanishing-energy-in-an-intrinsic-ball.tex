@@ -1,0 +1,37 @@
+% !TeX root = ../torus-variation.tex
+\section{固定した半径の内在球での格子の変化の消滅}
+\label{sec:vanishing-energy-in-an-intrinsic-ball}
+
+\begin{theorem}\label{thm:vanishing-energy-in-an-intrinsic-ball}
+任意の固定した $0<R<r_2$ について
+\begin{equation}\label{eq:vanishing-energy-in-an-intrinsic-ball}
+                  \int_{B_R^{B_i}(z_i)}\mathcal P_i\,dA\longrightarrow0 .
+\end{equation}
+\end{theorem}
+\begin{proof}
+$R<R'<r_2$ を固定し，$w_i=(R'-r)_+$ とする．
+\eqref{eq:the-equation-on-the-base-surface}に $w_i^2$ を掛け，
+$\Delta_B U=\Delta_B U_i'$ を使って部分積分すると
+\begin{equation}\label{eq:the-two-vanishing-integrals}
+         \int_{B_i} w_i^2\mathcal P_i\,dA
+                          =2\int_{B_i}w_i^2 K\,dA+o(1)
+\end{equation}
+である．実際，$U_i'$ の微分の項は前節の
+\eqref{eq:area-term-tested-by-distance}で零に近づく．
+残る項には $\mathcal D(B_i)\to0$ と
+定理\ref{thm:uniform-bounds-on-the-base}での面積と二乗積分の上界を使う．
+\eqref{eq:fiala-with-a-radial-weight}によれば
+\[
+                 \int_{B_i}w_i^2 K\,dA
+                   \le 2\pi (R')^2-2\operatorname{area}B_{R'}^{B_i}(z_i)
+                          \longrightarrow0
+\]
+の右辺で抑えられる．左の \eqref{eq:the-two-vanishing-integrals}の
+被積分関数は非負であり，$B_R^{B_i}(z_i)$ で
+$w_i\ge R'-R$ だから主張が従う．
+\end{proof}
+
+ここでは動径の一次関数を用いた．
+定理\ref{thm:a-logarithmic-test-for-the-lattice}が与える
+半径の比の対数による誤差も，
+\eqref{eq:small-area-log-on-the-base}と前節の強い収束により消えている．

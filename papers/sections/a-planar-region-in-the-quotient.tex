@@ -1,0 +1,32 @@
+% !TeX root = ../torus-variation.tex
+\section{商曲面で周囲の小球を含む領域}
+\label{sec:a-planar-region-in-the-quotient}
+
+第\ref{sec:one-action-along-the-level}節と同じ設定で，
+$B_i$ は角座標が零の切り口であり，商計量 $\hat g_B$ をもつ．
+$\hat g_i$ の周囲の距離を $d_X$，$\hat g_B$ の内在的な距離を $d_B$ と書く．
+距離の単位はともに $b_i=t_i/B$ に戻している．
+
+\begin{theorem}\label{thm:a-planar-region-in-the-quotient}
+\eqref{eq:small-period-width}を仮定する．
+\cite[命題43.1]{Peaks}の $K_i$ をこれまでの条件を保って選び，
+各 $o_i\in K_i$ で，さらに面積が零に近づく値の集合を除く．
+すると，ある固定した $r_1>0$ について，
+十分先の各 $p_i$ に対し $B_i$ の連結な開集合 $D_i$ で
+\begin{equation}\label{eq:a-planar-region-in-the-quotient}
+   B_i\cap F(r_1)\subset D_i,\qquad
+   \overline D_i\subset B_i\cap F(r_*/16),\qquad
+              H^1(D_i;\R)=0,\qquad
+         \int_{D_i}\mathcal P_i\,dA\longrightarrow0
+\end{equation}
+となるものがある．$\overline D_i$ はコンパクトであり，
+$D_i$ は商曲面の内在的な距離球にとれる．
+さらにその境界は $F(2r_1)$ と交わらない．
+\end{theorem}
+
+最初の包含では，$p_i$ は四次元の等位面の点であり，
+$F(r_1)$ は周囲の距離による等位面の部分である．
+この包含と $\mathcal P_i$ の積分の収束が同じ領域で成立することが重要である．
+証明では，まず等位面を値で平均して余分な面積がないことを示す．
+次に平面の線分の逆像を使って，内在的な距離をほとんどの点対で比較する．
+最後に距離球の Euler 標数の項を用い，点対の比較で残る例外を扱う．

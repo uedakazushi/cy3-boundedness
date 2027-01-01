@@ -1,0 +1,36 @@
+% !TeX root = ../torus-variation.tex
+\section{選んだ中心での内在球の面積}
+\label{sec:areas-of-intrinsic-disks}
+
+$r_2=r_0'/4$ と固定する．
+\begin{proposition}\label{prop:areas-of-intrinsic-disks}
+ある $z_i\in O_i$ を選び，$V_i(z_i)\to0$，かつ
+$V_i^{-1}(D'')$ 上，面積に関する測度収束で
+\begin{equation}\label{eq:typical-intrinsic-distance}
+                d_B(z_i,\cdot)-|V_i|\longrightarrow0
+\end{equation}
+とできる．従って全ての固定した $0<R\le r_2$ で
+\begin{equation}\label{eq:areas-of-intrinsic-disks}
+           \operatorname{area} B_R^{B_i}(z_i)\longrightarrow\pi R^2 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+前節で $\lambda$ を十分ゆっくり零に近づけ，
+例外の二点の組の測度が零に近づくようにする．
+さらにこの測度よりも十分ゆっくり面積が零に近づく
+原点を中心とする小円板から第一の点 $a_i\in E_i'$ を選べば，
+第二の点についての例外面積が零に近づく．
+$z_i=\sigma_i(a_i)$ とする．
+$|a_i|\to0$ と $(V_i)_*(dA|_{O_i})$ の全変動収束により
+\eqref{eq:typical-intrinsic-distance}を得る．
+
+\eqref{eq:distance-in-the-outer-coordinates}と
+\eqref{eq:one-direction-of-distance-comparison}により
+$d_B(z_i,\cdot)\le r_2$ の部分は $V_i^{-1}(D'')$ に入る．
+従って距離の測度収束と，平面の円周の面積が零であることから
+\eqref{eq:areas-of-intrinsic-disks}が従う．
+\end{proof}
+
+以下 $r=d_B(z_i,\cdot)$ と略記する．
+開球を考えるとき $r$ は $z_i$ と異なる連結成分では無限大とし，
+$(R-r)_+$ をそこでは零とする．

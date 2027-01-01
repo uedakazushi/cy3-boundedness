@@ -1,0 +1,67 @@
+% !TeX root = ../torus-variation.tex
+\section{距離による切断の微分の強い収束}
+\label{sec:strong-convergence-of-distance-differentials}
+
+$0<R<r_2$ を固定し，
+$w_i=(R-r)_+$，$w(y)=(R-|y|)_+$ とおく．
+
+\begin{lemma}\label{lem:strong-convergence-of-distance-differentials}
+$O_i$ で
+\begin{equation}\label{eq:strong-convergence-of-distance-differentials}
+          \|w_i-w(V_i)\|_{L^2}+
+                \|dw_i-d(w(V_i))\|_{L^2}\longrightarrow0 .
+\end{equation}
+また
+\begin{equation}\label{eq:area-term-tested-by-distance}
+                       \int_{O_i} w_i\langle dw_i,dU_i'\rangle\,dA
+                                                      \longrightarrow0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+\proofstep{横向きの微分を使った部分積分}
+値の収束は前節と一様有界性から従う．
+二次元で一形式の Hodge 星を用いると，
+$\psi\in C^\infty_c(D'')$ について
+\[
+        \|*_B d(\psi(V_i))-V_i^*(*_{\R^2}d\psi)\|_{L^2(O_i)}\to0 .
+\]
+実際，向きを保つ等長行列では差は零であり，
+\eqref{eq:oriented-derivative-on-the-base}と微分の一様上界を使えばよい．
+$\|dw_i\|_2^2=\operatorname{area}B_R^{B_i}(z_i)\to\pi R^2$ である．
+従って
+\begin{align*}
+  \int_{O_i}\langle dw_i,d(\psi(V_i))\rangle\,dA
+    &=\int_{O_i}dw_i\wedge V_i^*(*_{\R^2}d\psi)+o(1)\\
+    &=-\int_{O_i}w_i\,(\Delta\psi)(V_i)\det dV_i\,dA+o(1)\\
+    &\longrightarrow-\int_{D''}w\,\Delta\psi\,dy.
+\end{align*}
+最後は $w_i$ を $w(V_i)$ に替えて次数を使う．
+ここでは Lipschitz 関数についての部分積分で足りる．
+
+$\psi$ を $w$ の平滑化で近似する．
+これらは勾配を一様有界に選べ，勾配はほとんど至るところ
+$dw$ に収束する．$(V_i)_*(dA|_{O_i})$ の全変動収束と
+$|dV_i|\le C$ により，$i$ に関する上極限で
+$\|d(\psi(V_i))-d(w(V_i))\|_2$ を任意に小さくできる．
+$w$ の微分が定まらない値の逆像についても面積が零に近づくので，
+この結論には影響しない．
+同じ理由と \eqref{eq:oriented-derivative-on-the-base}により
+$\|d(w(V_i))\|_2^2\to\pi R^2$ である．
+従って内積が二つの二乗ノルムと同じ極限をもち，
+\eqref{eq:strong-convergence-of-distance-differentials}が従う．
+
+\proofstep{面積の対数}
+$R<R'<r_2$ とする．定理\ref{thm:uniform-bounds-on-the-base}により
+$B_{R'}^{B_i}(z_i)$ 上で $\|dU_i'\|_2$ が一様有界である．
+$r\le R$ で一，$r\ge R'$ で零となる固定した距離の切断を
+$\chi$ とし，$b_i'=\chi U_i'$ とおく．
+\eqref{eq:small-area-log-on-the-base}から $b_i'\to0$ が $L^2$ で成り立ち，
+$\|db_i'\|_2$ は有界である．
+前段の部分積分で $w_i$ を $b_i'$ に替えると，
+$\int\langle db_i',d(\psi(V_i))\rangle\,dA\to0$ となる．
+今度は $\psi$ で $w^2/2$ を近似し，
+$w_i\,dw_i$ を \eqref{eq:strong-convergence-of-distance-differentials}により
+$d(w^2(V_i)/2)$ へ替える．
+$w_i$ の台で $db_i'=dU_i'$ がほとんど至るところ成り立つから
+\eqref{eq:area-term-tested-by-distance}を得る．
+\end{proof}

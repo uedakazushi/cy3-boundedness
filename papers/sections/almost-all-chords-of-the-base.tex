@@ -1,0 +1,65 @@
+% !TeX root = ../torus-variation.tex
+\section{平面の線分の逆像}
+\label{sec:almost-all-chords-of-the-base}
+
+$D''=B^2_{r_0'/2}(0)$ とおく．
+$D'$ の中で正則値であり逆像が一点だけの値の集合を $E_i'$ とし，
+その逆写像を $\sigma_i$ と書く．
+
+\begin{lemma}\label{lem:almost-all-chords-of-the-base}
+$|D'\setminus E_i'|\to0$ である．さらに
+任意の $\lambda>0$ に対して，$D''\times D''$ の二点 $a,b$ で，
+$a,b\in E_i'$ かつ
+\[
+       \big|d_B(\sigma_i(a),\sigma_i(b))-|a-b|\big|\le\lambda
+\]
+を満たさないものの測度は零に近づく．
+異なる連結成分の距離は無限大とする．
+\end{lemma}
+\begin{proof}
+各正則値で符号つきの点の数は一であり，
+重複度を数える点の数の積分は
+$\int_{O_i}|\det dV_i|\,dA=|D'|+o(1)$ である．
+従って最初の主張を得る．
+固有性から $E_i'$ は開で，逆写像は滑らかである．
+
+$e$ を平面の単位ベクトル，$n$ をこれと正の向きの直交枠をなす
+単位ベクトルとする．実数 $t$ に対して直線上のパラメータの区間を
+$I_t=\{s:tn+se\in D''\}$ と書く．
+$s_1<s_2$ を $I_t$ からとり，$a=tn+s_1e$，$b=tn+s_2e$ とし，
+\[
+           L_i(t,s_1,s_2,e)=\HH^1\big(V_i^{-1}([a,b])\big)
+\]
+とおく．ほとんど全ての $t$ について $t$ は $n\cdot V_i$ の正則値である．
+従って両端が $E_i'$ にあれば，線分の逆像は
+境界がちょうど二点のコンパクトな一次元多様体である．
+二点を結ぶ弧を含むので，
+\begin{equation}\label{eq:chord-length-sandwich}
+      L_i(t,s_1,s_2,e)\ge d_B(\sigma_i(a),\sigma_i(b))
+                          \ge (s_2-s_1)-o(1).
+\end{equation}
+第二の不等式は
+\eqref{eq:one-direction-of-distance-comparison}と
+\eqref{eq:distance-in-the-outer-coordinates}による．
+距離が有界でない場合にも，周囲の距離を使って下から評価する
+不等式を解けば同じ加法誤差となる．
+
+一方，$W(tn+se)=(s-\inf I_t)(\sup I_t-s)$ とすると，
+余面積公式と Fubini の定理から
+\[
+     \int L_i(t,s_1,s_2,e)\,dt\,ds_1\,ds_2
+          =\int_{V_i^{-1}(D'')} W(V_i)|d(n\cdot V_i)|\,dA
+          =\int_{D''} W(w)\,dw+o(1).
+\]
+領域は両端が $D''$ に入る $s_1<s_2$ の組であり，
+右辺の最後の等式は
+\eqref{eq:oriented-derivative-on-the-base}と測度の全変動収束による．
+誤差は $e$ について一様である．
+最後の主項は $(s_2-s_1)$ を左辺と同じパラメータで積分した値である．
+両端のいずれかが $E_i'$ の外にある組の測度は
+$C|D''\setminus E_i'|$ 以下だから，
+\eqref{eq:chord-length-sandwich}により
+$|L_i-(s_2-s_1)|$ の積分が零に近づく．
+$e$ についても積分し，平面の二点への変数変換の Jacobian が
+$s_2-s_1$ で有界であることを使えば結論を得る．
+\end{proof}

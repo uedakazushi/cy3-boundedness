@@ -1,0 +1,75 @@
+% !TeX root = ../torus-variation.tex
+\section{距離球の Euler 標数の項}
+\label{sec:the-euler-term-for-intrinsic-balls}
+
+$R_3=r_2/2$ とする．
+\begin{proposition}\label{prop:the-euler-term-for-intrinsic-balls}
+十分先で $R_3/3<s_i'<R_3/2$ を選び，
+$D_i=B_{s_i'}^{B_i}(z_i)$ が
+\begin{equation}\label{eq:the-euler-term-for-intrinsic-balls}
+        H^1(D_i;\R)=0,\qquad
+                    \partial D_i\cap\{|V_i|<R_3/10\}=\varnothing
+\end{equation}
+を満たすようにできる．境界は $B_i$ でとる．
+\end{proposition}
+\begin{proof}
+\proofstep{Euler 標数と長さ}
+$B_s=B_s^{B_i}(z_i)$，$G(s)=\int_{B_s}K\,dA$ と書く．
+\eqref{eq:the-equation-on-the-base-surface}と
+定理\ref{thm:vanishing-energy-in-an-intrinsic-ball}から
+\begin{equation}\label{eq:small-radial-curvature}
+                        \int_0^{R_3}|G(s)|\,ds\to0 .
+\end{equation}
+実際，$\mathcal P_i$ と誤差の一乗積分は零に近づく．
+発散の項には $2\nabla U_i'+Z$ が現れ，
+そのノルムの $B_{R_3}$ 上の一乗積分も零に近づく．
+この項の球での積分は，ほとんど全ての半径について球面の流束であり，
+絶対値を半径で積分すると上記の一乗積分以下になる．
+この流束の式は距離の切断で部分積分し余面積公式を使えばよい．
+
+$L(s)=\HH^1(\partial B_s)$ とする．
+第\ref{sec:area-and-the-energy-of-the-lattice}節と同じ完備化を行い，
+Bérard と Castillon \cite[第2.1節，式(2.1)--(2.3)]{BC}にある
+Fiala の不等式と長さ関数の積分評価を用いる．
+正則な半径の全測度の集合上で $b(s)=1-\chi(B_s)$ とすると，
+$B_s$ は連結で非コンパクトな開曲面なので
+$b(s)=\dim H^1(B_s;\R)\ge0$ であり，
+\[
+       L(s)\le2\pi s-2\pi\int_0^s b(t)\,dt
+                               -\int_0^s G(t)\,dt .
+\]
+ここでは将来の Euler 標数の上限をとる前の式を積分した．
+$0<s<R_3$ でさらに積分し，
+$\int_0^{R_3}L(s)\,ds\to\pi R_3^2$ と
+\eqref{eq:small-radial-curvature}を使うと
+\[
+   \int_0^{R_3}(R_3-s)b(s)\,ds\to0,\qquad
+                     \int_0^{R_3}|L(s)-2\pi s|\,ds\to0 .
+\]
+第二の式は $L(s)\le2\pi s+o(1)$ と積分の収束による．
+
+\proofstep{境界の連結性}
+\eqref{eq:typical-intrinsic-distance}と余面積公式から
+\[
+    \int_{R_3/3}^{R_3/2}
+         \HH^1(\partial B_s\cap\{|V_i|<R_3/5\})\,ds\to0 .
+\]
+従ってこの区間で $s=s_i'$ を選び，
+$b(s)=0$，$L(s)>\pi R_3/3$ で，この被積分関数が零に近づくようにできる．
+
+$D_i=B_s$ の境界は連結である．
+実際，向きつけられた開曲面で $H^1(D_i;\R)=0$ だから
+Poincaré 双対性で $H^1_c(D_i;\R)=0$ である．
+境界が二つの空でない互いに素なコンパクト集合に分かれると，
+それぞれの近くで零と一となる滑らかな関数をとれる．
+この関数の微分は $D_i$ 内でコンパクト台をもち，
+コンパクト台の原始関数をもつはずである．
+$D_i$ の連結性により二つの原始関数の差は定数で，
+境界での二つの値に矛盾する．
+
+長さの下界から境界には $|V_i|\ge R_3/5$ となる点がある．
+もし $|V_i|<R_3/10$ となる点もあれば，
+連結性によりその間の値を全てとる．
+$|dV_i|\le 2$ なので，$|V_i|<R_3/5$ にある境界の長さは
+$R_3/20$ 以上となり矛盾する．
+\end{proof}

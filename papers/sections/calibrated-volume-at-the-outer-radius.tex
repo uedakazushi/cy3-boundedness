@@ -1,0 +1,46 @@
+% !TeX root = ../torus-variation.tex
+\section{外側の四次元球での測度の係数}
+\label{sec:calibrated-volume-at-the-outer-radius}
+
+\begin{lemma}\label{lem:calibrated-volume-at-the-outer-radius}
+$K_i$ を選ぶ際に，$\hat g_i$ での半径一の閉球上の収束に
+\begin{equation}\label{eq:calibrated-volume-at-the-outer-radius}
+                A_i^{-1}\,dV_{\hat g_i}\longrightarrow\mathcal L^4
+\end{equation}
+を同時に課せる．
+\end{lemma}
+\begin{proof}
+\cite[命題43.1]{Peaks}で使った最短線の標本で，
+$t_i$ を単位とすると，$m_i/t_i^3$ は積
+$\R^3\times(\R/L\Z)$ 上の四次元体積の $Q$ 倍に収束する．
+ここで $m_i$ は直径一の計量 $g_i$ の確率体積，
+$V_i$ はその体積，$L$ は極限の円周の長さである．
+これは \cite[補題56.1，命題56.2の証明]{Dual}の $w/L=Q$ と
+\cite[補題20.4]{XLi}での測度つきの連続性による．
+特に，標本の辺を動く任意の時刻の列に対して，時刻の極限で
+円周の長さが変わってもこの係数は同じである．
+
+$100/B<L$ なので，$b_i=t_i/B$ の単位で見る固定した半径一の球には
+トーラスの同一視が現れない．$m_i/(t_i^3/B^4)$ の極限は
+$Q\mathcal L^4$ であり，
+\[
+           A_i=(Q+o(1))\,\frac{V_i}{t_i b_i^2},\qquad
+           \frac{dV_{\hat g_i}}{A_i}
+                        =\frac{1}{Q+o(1)}\frac{t_i}{b_i^4}\,m_i
+\]
+であるから \eqref{eq:calibrated-volume-at-the-outer-radius}が従う．
+この条件も \cite[命題43.1]{Peaks}の証明での選択に加えることができる．
+実際，固定した精度ごとに全ての時刻においてその精度となる
+開始番号を，正の通過確率を残して一様にとればよい．
+測度つきの近似は球面が体積零であることから中心について連続な距離で
+指定でき，閉包に移すこともできる．
+\end{proof}
+
+半径 $4/5$ の球上で，$u_i$ に残る二座標 $v_i=(v_i^1,v_i^2)$ を加え，
+$P_i=(u_i,v_i)$ が四次元 Euclid 球の一様な距離近似となり，
+$v_i(o_i)=0$，$|dv_i^j|\le1+o(1)$ とする．
+これは \cite[定理42.1の証明]{Peaks}のように $u_i$ の任意の
+部分列極限が直交二座標であることによる．
+残る各成分は加法的な距離誤差のある $1$-Lipschitz 関数を
+距離による下限で一様近似してから，滑らかにすればよい
+\cite[補題38.1の証明]{Peaks}．

@@ -3357,4 +3357,22 @@ def check_small_period_derivatives():
 
 check_small_period_derivatives()
 
+# Jacobian of the parametrization of pairs by chords; selected radii.
+def check_planar_chords():
+    from sympy import symbols, Matrix, cos, sin, trigsimp, Rational as Q
+    t,a,b,u = symbols("t a b u", real=True)
+    e,n = Matrix([cos(u),sin(u)]), Matrix([-sin(u),cos(u)])
+    endpoints = (t*n+a*e).col_join(t*n+b*e)
+    jacobian = trigsimp(endpoints.jacobian([t,a,b,u]).det())
+    from sympy import integrate, simplify, pi
+    assert simplify(jacobian-a+b) == 0
+    R,r = symbols("R r", positive=True)
+    assert simplify(integrate((2*pi*r),(r,0,R))-pi*R**2) == 0
+    assert simplify(integrate((R-r)**2*2*pi*r,(r,0,R))-pi*R**4/6) == 0
+    assert Q(1,1000)*20 < Q(1,10)
+    assert 1+2*Q(2,3)/(1-Q(2,3)) == 5
+
+
+check_planar_chords()
+
 print("Auxiliary equalities and finite checks passed.")

@@ -1,0 +1,82 @@
+% !TeX root = ../torus-variation.tex
+\section{商曲面から平面の円板への次数一の写像}
+\label{sec:a-degree-one-map-of-the-base}
+
+系\ref{cor:uniform-bounds-on-the-base}と
+命題\ref{prop:no-excess-area-for-typical-levels}の例外を除いておく．
+$r_0'=r_*/100$，$D'=B^2_{r_0'}(0)$ とし，商曲面 $B_i$ 上に
+\[
+            V_i(s)=\int_{T_0}v_i(\Phi(s,z))\,dz-v_i(p_i)
+\]
+を定める．$dz$ は Haar 確率測度であり，以後 $V_i$ はこの写像を表す．
+$O_i=V_i^{-1}(D')$ とする．
+
+\begin{proposition}\label{prop:a-degree-one-map-of-the-base}
+$V_i\colon O_i\to D'$ は固有であり，向きを選べば次数一である．
+各成分は $|dV_i^j|\le1+o(1)$ を満たし，$s,s'\in B_i$ で一様に
+\begin{equation}\label{eq:distance-in-the-outer-coordinates}
+    \big|d_X(s,s')-|V_i(s)-V_i(s')|\big|=o(1),\qquad
+              d_X(s,p_i)=|V_i(s)|+o(1).
+\end{equation}
+さらに $f_i$ を $\hat g_F^0$ でのファイバーの面積とすると
+\begin{align}
+       \operatorname{area} O_i&\to |D'|,\qquad
+        \int_{O_i}\big|f_i/A_i-1\big|\,dA\to0 ,
+                                      \label{eq:no-excess-in-the-base}\\
+       \int_{O_i}\left(
+          |\det dV_i-1|+\big|dV_i(dV_i)^t-I_2\big|^2\right)dA&\to0 .
+                                      \label{eq:oriented-derivative-on-the-base}
+\end{align}
+ここで行列式には符号を含める．
+\end{proposition}
+\begin{proof}
+各軌道の直径は $o(1)$ なので
+$V_i(s)=v_i(s)-v_i(p_i)+o(1)$ となる．
+$u_i$ が一定だから $P_i$ の距離近似から
+\eqref{eq:distance-in-the-outer-coordinates}が従う．
+従って $O_i$ の閉包は $F(r_*/16)$ に入り，
+第\ref{sec:uniform-bounds-on-the-base}節と同様にコンパクトである．
+$D'$ のコンパクト部分の逆像もコンパクトである．
+トーラス平均は不変計量に関して等長な写像による平均であり，
+平均後の成分は底から来るので，$|dV_i^j|\le1+o(1)$ となる．
+
+軌道は $\hat\kappa_i$ の積分が正になる向きとし，
+全体の向きには \eqref{eq:area-of-the-pulled-back-disk}の符号を用いる．
+底の向きはこの二つから決める．
+$\psi$ を $D'$ に台をもつ二形式とする．
+\eqref{eq:area-of-the-pulled-back-disk}の $v_i$ から
+$v_i(p_i)$ を引き，$\psi$ の台をそれに合わせる．
+この台の逆像は $F(r_*/4)$ に入り，従って $\mathcal W_i$ 内にある．
+$\mathcal W_i$ 内で $v_i-v_i(p_i)$ を
+商写像と $V_i$ の合成に直線で補間しても，
+台の逆像は同じく $F(r_*/4)$ にとどまる．
+よって $\hat\kappa_i$ の閉性と軌道の Kähler 面積から
+\[
+                   A_i\int_{O_i}V_i^*\psi=A_i\int_{D'}\psi
+\]
+が従い，次数を得る．ここでは $p_i\in B_{1/8}^{\hat g_i}(o_i)$ より
+$a=u_i(p_i)$ と $v_i(p_i)+D'$ が前節の範囲に入る．
+
+一方，$O_i$ の上の軌道の全体は $v_i-v_i(p_i)$ の値が
+$D'$ の $o(1)$ 近傍に入る．従って計量の比較と
+\eqref{eq:no-excess-area-for-typical-levels}から
+\[
+              \int_{O_i}\frac{f_i}{A_i}\,dA\le |D'|+o(1).
+\]
+$f_i/A_i\ge1-o(1)$ と
+$\int_{O_i}\det dV_i\,dA=|D'|$，
+$|\det dV_i|\le1+o(1)$ を合わせると
+\eqref{eq:no-excess-in-the-base}と行列式の主張を得る．
+行の長さがともに $1+o(1)$ 以下で行列式が一に近ければ
+二行は正規直交に近い．一様有界性から
+\eqref{eq:oriented-derivative-on-the-base}の残りも従う．
+\end{proof}
+
+特に $(V_i)_*(dA|_{O_i})$ は $D'$ の Lebesgue 測度に
+全変動で収束する．これは次数の積分と行列式の評価による．
+また $U_i'=\log(f_i/A_i)$ と書けば
+\begin{equation}\label{eq:small-area-log-on-the-base}
+               \int_{O_i}|U_i'|^2\,dA\to0,\qquad
+                               |dU_i'|^2\le\tfrac23\mathcal P_i .
+\end{equation}
+実際，$s\ge1/2$ では $|\log s|^2\le C|s-1|$ である．

@@ -26,7 +26,7 @@
 \newcommand{\Scal}{\operatorname{Scal}}
 \title{Ricci 平坦 Kähler 三次元多様体の等位面と\\曲面上のトーラスの周期の変化}
 \author{}
-\date{2027年1月1日\quad v1.2}
+\date{2027年1月1日\quad v1.3}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -44,6 +44,8 @@ Ricci 平坦な Kähler 三次元多様体の二つの実調和関数の
 不変計量に替える誤差を二階を含む全ての固定階で評価する．
 さらに等位面の内側で一つのトーラス作用を構成し，
 底の距離球上で格子の計量の変化の二乗積分を抑える．
+平面の線分の逆像と距離球の Euler 標数を用いて，
+周囲の固定した小球を覆う範囲でこの二乗積分が零に近づくことを示す．
 \end{abstract}
 \input{sections/torus-variation-setting}
 \input{sections/the-laplacian-of-a-harmonic-wedge}
@@ -73,6 +75,17 @@ Ricci 平坦な Kähler 三次元多様体の二つの実調和関数の
 \input{sections/averaging-along-the-whole-level}
 \input{sections/transfer-of-the-scalar-error}
 \input{sections/uniform-bounds-on-the-base}
+\input{sections/a-planar-region-in-the-quotient}
+\input{sections/calibrated-volume-at-the-outer-radius}
+\input{sections/no-excess-area-for-typical-levels}
+\input{sections/a-degree-one-map-of-the-base}
+\input{sections/almost-all-chords-of-the-base}
+\input{sections/areas-of-intrinsic-disks}
+\input{sections/strong-convergence-of-distance-differentials}
+\input{sections/vanishing-energy-in-an-intrinsic-ball}
+\input{sections/the-euler-term-for-intrinsic-balls}
+\input{sections/short-paths-for-the-extrinsic-distance}
+\input{sections/a-disk-with-small-lattice-energy}
 
 \begin{thebibliography}{99}
 \bibitem{BC} P.~Bérard and P.~Castillon,
@@ -80,6 +93,12 @@ Ricci 平坦な Kähler 三次元多様体の二つの実調和関数の
 \bibitem{CN} J.~Cheeger and A.~Naber,
 \emph{Regularity of Einstein manifolds and the codimension 4 conjecture},
 \arx{1406.6534v10}.
+\bibitem{Dual}
+\emph{非崩壊 RCD 空間の双対性と Calabi--Yau 三次元多様体の崩壊極限}，
+\href{https://github.com/uedakazushi/cy3-boundedness/blob/main/papers/limit-duality.tex}
+{\texttt{limit-duality.tex}}，v4.7．
+\bibitem{XLi} X.~Li, \emph{The Morrison--Kawamata cone conjecture in dimension three},
+\href{https://hexagonmath.org/2612.03531v2}{Hexagon:2612.03531v2}.
 \bibitem{Peaks}
 \emph{Calabi--Yau 三次元多様体の曲率の拡大極限，二方向の分裂と局所被覆}，
 \href{https://github.com/uedakazushi/cy3-boundedness/blob/main/papers/split-peaks.tex}
