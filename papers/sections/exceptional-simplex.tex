@@ -1,0 +1,114 @@
+% !TeX root = ../cover-cubic.tex
+\section{対称な場合の三次形式}\label{sec:exceptional-simplex}
+
+\begin{proof}[定理\ref{thm:exceptional-basis}の証明]
+命題\ref{prop:orbit-graph}より，全ての辺が対称な場合を扱えばよい．
+
+\proofstep{二つの組の一次独立性}
+$U$ の正規直交基底を選び，列がそれぞれ $u_i,z_i$ である行列を $L,Z$ とする．
+$Z^{\mathsf t}L=P-X$ は対称で，行和は零，グラフの各辺での
+非対角成分は負，他の非対角成分は零である．従って
+\[
+     b^{\mathsf t}(P-X)b
+            =\sum_{i<j}(X_{ij}-P_{ij})(b_i-b_j)^2
+\]
+は定数ベクトル以外で正である．グラフの連結性を使った．
+$\sum_i u_i=\sum_i z_i=0$ であるから，$L,Z$ の階数はともに $m-1$ で，
+両者の核も一致する．補題\ref{lem:positive-cstar}より $r=m$ であり，
+$D_i=A+u_i$ は基底をなす．
+
+\proofstep{対称作用素}
+$u_i=R z_i$ を満たす $U$ 上の線型写像 $R$ がただ一つある．
+$Z^{\mathsf t}RZ=P-X$ より $R$ は対称正定値である．
+$M=ZZ^{\mathsf t}$ とすると \eqref{eq:frame-averages} は
+$M=m I+RMR$ である．$R$ の正規直交固有基底で対角成分を比べると
+全ての固有値は一より小さい．従って非対角成分を比べると $M$ も対角であり，
+$M=m(I-R^2)^{-1}$ となる．よって
+\[
+        Z^{\mathsf t}Z-L^{\mathsf t}L
+                 =m Z^{\mathsf t} M^{-1}Z
+                 =m I-\mathbf 1\mathbf 1^{\mathsf t}.
+\]
+最後に定数ベクトルに直交する空間への正射影を用いた．
+$L^{\mathsf t}L=\mathbf1\mathbf1^{\mathsf t}-P$ なので
+$Z^{\mathsf t}Z=m I-P$ である．
+
+\proofstep{辺の方向}
+\eqref{eq:rank-two-factor}における $D_i D_j v$，$v\in U$ の計算で
+$i$ と $j$ を交換すると，各辺について
+\[
+       u_i-u_j=(X_{ij}/P_{ij}-1)(z_i-z_j)
+\]
+となる．従って $z_i-z_j$ は $R$ の固有ベクトルである．
+共通の頂点を持つ二辺について
+\[
+     \langle z_i-z_j,z_j-z_k\rangle
+                  =-P_{ij}+P_{ik}-(m-p)-P_{jk}<0 .
+\]
+ここで $P$ の各行の非対角成分の和が $m-p$ であり，
+各成分が非負であることを使った．
+ゆえに隣接する辺の固有値は等しく，連結性から全て等しい．
+辺に沿う差は $U$ を張るので $R$ は正のスカラー倍である．
+
+従って $z_i=\gamma u_i$，$\gamma>1$ と書ける．
+すると $Z^{\mathsf t}Z=mI-P$ と $L^{\mathsf t}L=\mathbf1\mathbf1^{\mathsf t}-P$
+より，$i\ne j$ なら $P_{ij}=\gamma^2/(\gamma^2-1)$ となる．
+全ての辺が存在し，$X_{ij}$ も非対角で一定である．
+\eqref{eq:rank-two-factor}で $i$ と異なる $j,k$ をとると
+$D_iD_jD_k$ は $j=k$ かどうかによらず一定である．
+これで定理が従う．
+\end{proof}
+
+\begin{proposition}\label{prop:symmetric-volume}
+定理\ref{thm:exceptional-basis}(1) の場合に
+$z=1/\delta=\mu h/e$，$B_i=A+(h/e)E_i$ とおく．このとき
+\begin{align}
+ p &=\frac{m-\delta^2}{m+1+2\delta},\qquad
+   E_j F_i = e\,\frac{m z+1}{m-1} \quad (j\ne i),  \label{eq:orbit-p}\\
+ -E_i^3&=a\mu^3\frac{2m z+m+1}{z((m+1)z+2)},&
+ B_i^3&=a\,\frac{(z+1)^2(mz+2)}{(m+1)z+2}.            \label{eq:symmetric-volume}
+\end{align}
+$m$ のみで決まる正定数 $K_m$ が存在し，
+\begin{equation}\label{eq:orbit-denom}
+         z\le K_m a,\qquad z^2\le K_m a n^3,\qquad
+                     -E_i^3\ge K_m^{-1}\sqrt{a n^3}.
+\end{equation}
+$B_i$ は nef かつ big で，対応する収縮で潰れる曲線に限って零となる．
+\end{proposition}
+\begin{proof}
+$(p+\delta)^2=\langle z_i,u_i\rangle^2=(m-p)(1-p)$ であるから
+$p$ の式が従う．行和より $X_{ij}=(m+\delta)/(m-1)$ である．
+$D_i^3/a=p^2-(p+\delta)^2$ と $B_i=A+zD_i$ により
+\eqref{eq:symmetric-volume} を得る．
+$B_i$ の $E_i$ への制限は，補題\ref{lem:exceptional-form}の証明より
+収縮先の豊富類の制限の倍数である．実際，$A|_{E_i},E_i|_{E_i}$
+は独立である．これは
+\eqref{eq:rank-two-factor} と $\zeta_i(D_i)=c_*>0$ による．
+$A B_i E_i=\mu a(1+zp)=\mu a z c_*>0$ によりその倍数は正であり，
+nef 性と零曲線の主張を得る．
+
+\proofstep{分母}
+$u=2m z=2nh/e$ は $n$ の正の整数倍である．
+\eqref{eq:symmetric-volume} により
+\begin{equation}\label{eq:symmetric-integer}
+       -m E_i^3=\frac{4a n^3 (u+m+1)}{u((m+1)u+4m)} .
+\end{equation}
+$u+m+1$ と $u$ の最大公約数は $m+1$ 以下であり，
+$u+m+1$ と $(m+1)u+4m$ の最大公約数は $(m-1)^2$ の約数である．
+従って $u((m+1)u+4m)\le4(m+1)(m-1)^2a n^3$ である．
+また $(m+1)u+4m$ と $n$ の最大公約数は $4m$ の約数だから，
+$(m+1)u+4m\le4(4m)^3(m-1)^2 a$ である．
+この二つの評価と \eqref{eq:symmetric-volume} で
+\eqref{eq:orbit-denom} が従う．
+\end{proof}
+
+\begin{corollary}\label{cor:bounded-center-orbit}
+対称な場合，ある一つの収縮先の被約な中心曲線の算術種数と
+軌道の長さ $m$ を抑えれば $a$ は有界である．
+第1節の普遍被覆であれば $d,q$ も有界である．
+\end{corollary}
+\begin{proof}
+$c_2(Y)E_i=\mu c_A$ である．補題\ref{lem:two-center}と同様に
+$-E_i^3=\mu c_A/2+6(p_a(C)-1)$ を得る．
+\eqref{eq:orbit-denom} と定理\ref{thm:equivariant-chern}を用いればよい．
+\end{proof}

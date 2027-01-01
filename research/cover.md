@@ -1,6 +1,6 @@
 # 普遍被覆の整三次形式と非常に一般の切断数
 
-2027-01-01　v1.2　[研究方針](PLAN.md) ｜ [普遍被覆稿](../papers/cover-cubic.tex) ｜ [整構造ノート第6節](rank-one.md)
+2027-01-01　v1.3　[研究方針](PLAN.md) ｜ [普遍被覆稿](../papers/cover-cubic.tex) ｜ [整構造ノート第6節](rank-one.md)
 
 ## どの結果がどの入力を使うか
 
@@ -33,6 +33,12 @@
 - [同節の命題11.3](../papers/sections/two-exceptional-divisors.tex) では $s=2nAF/e$ が整数になる。これは $e=-EF$ が一か二であることによる。$\gcd(s+3,s(3s+8))=\gcd(s,3)$ が要点である。[check_cover.py](check_cover.py) は交点式の代入を恒等式で、分母を $1\le s\le10000$ で検算する。最大公約数の一般の計算は本文にある。
 - [第12節](../papers/sections/small-nef-image.tex) では [J. Liu 定理1.2](https://arxiv.org/abs/1809.00481v1) から $4L$ の自由性を用いる。$L$ が nef かつ big の場合、$16L$ は収縮先の非常に豊富な線束を引き戻したものである。収縮先の特異曲線の被約構造を用いる理由は $f_*\mathcal O_E=\mathcal O_{f(E)_{\mathrm{red}}}$ だからである。[Brown–Wemyss 命題9.14・注意9.17](https://arxiv.org/abs/2610.31073v1) には特異な中心曲線の局所例がある。全ての中心が滑らかという前提を置かず、$\chi(\mathcal O_E)$ には算術種数を使う。
 - [第13節](../papers/sections/orbit-contraction.tex) の中間被覆への移行では、先に不変部分上で $T(E,-,-)$ の符号を調べ、その次に $B=A+tE$ の例外因子上での符号を調べる。これにより収縮先に対する群作用の存在を仮定せずに済む。軌道の長さ二は $G$ の位数二や普遍被覆の Picard 数二より弱い。
+
+## 例外因子の全ての像の関係
+
+- [第14節](../papers/sections/exceptional-orbit.tex) と [第15節](../papers/sections/exceptional-simplex.tex) の交点行列の論証で、初めに同じ素因子を保つ部分群が収縮曲線の数値的半直線を保つことは仮定していない。最初は各元への移動を一つだけ選べばよい。$c_*>0$ を得るまでは行和と三重積の対称性だけを使い、その後に曲線の方向の一意性と列和の等式を用いる。対称な場合の正定値作用素の議論で $z_i-z_j$ の交点に使うのは $P_{ik}\le m-p$ である。$m$ はこれらの節では軌道の長さで、[第3節](../papers/cover-cubic.tex) の格子への像の位数とは区別する。
+- [第16節](../papers/sections/exceptional-cycle.tex) で一つの交点数が零のときは、同じ曲線が一方の収縮で垂直、他方で水平になる。一般ファイバー全体と特殊ファイバーの一成分の次数を比較する。特殊ファイバーでの次数比較では、中心の正規化上で解消を用いる。表示式と符号は [check_cover.py](check_cover.py) で検算する。
+- [第17節](../papers/sections/center-normalization.tex) では $C$ の正規化へのコホモロジーの全射を使い、例外因子の近傍に類を延長した上で射影公式を適用する。これにより例外因子の非正規性を許す。$b_3(X)\ne4$ での [系17.2](../papers/sections/center-normalization.tex) は系9.1を使い、$b_3(Y)$ を別途仮定しない。正規化による種数の低下は一次コホモロジーへの作用だけでは抑えられない。
 
 ## 新規性の範囲
 

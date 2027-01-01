@@ -1,0 +1,144 @@
+% !TeX root = ../cover-cubic.tex
+\section{例外因子の軌道が張る空間}\label{sec:exceptional-orbit}
+
+第\ref{sec:orbit-contraction}節で使った階数二の制限を軌道全体について考える．
+この節から第\ref{sec:exceptional-cycle}節までは
+\eqref{eq:equivariant-ray} と $K_Y\simeq\OO_Y$ の下で論じる．
+有限群 $G$ の作用の自由性も単連結性も仮定しない．
+$r=\rho(Y)$ とする．ここでは $m$ で例外素因子の軌道の長さを表し，
+第3節の格子への像の位数とは区別する．
+
+$E_1$ は相対 Picard 数一の射影的双有理収縮によって曲線に写される
+素因子，$E_1,\ldots,E_m$ は $G$ による相異なるその像とする．
+対応する収縮の一般ファイバーの成分を $F_i$ とする．
+まず $F_1$ を選び，$E_1$ を $E_i$ に写す群の元を一つずつ使って
+$F_i$ を移す．$E_i$ は $F_i$ と負に交わるので，$m\ge2$ である．
+$i\ne j$ のとき $E_i,E_j$ は数値的に異なる．実際，一般の $F_i$
+は $E_j$ と非負に交わる．
+\[
+ \sum_i E_i=nA,\quad \mu=\frac nm,\qquad D_i=E_i/\mu,\qquad
+   e=-E_i F_i\in\{1,2\},\quad h=AF_i,\quad \delta=\frac{e}{\mu h}.
+\]
+$n$ は正整数で，$e$ の制限は補題\ref{lem:exceptional-form}による．
+数値的同値を示す記号を省略した．
+
+\begin{theorem}\label{thm:exceptional-basis}
+$m=r$ であり，$E_i$ は数値的因子類の実基底となる．
+異なる二つの例外因子は必ず交わる．
+$\ell_i(L)=LF_i/h$ は $F_i$ を移す群の元によらず，$G$ 同変な組をなす．
+次のいずれかが成り立つ．
+\begin{enumerate}
+\item 全ての $i\ne j$ で $E_jF_i$ は一定である．
+三重積 $E_iE_jE_k$ は，三つの添字が全て等しい場合を除き一定である．
+\item $r=3$ で，番号を巡回順にとると $E_{i+1}F_i$ と $E_{i-1}F_i$ は
+それぞれ一定で互いに異なる．このとき $G$ の因子類への像は位数三である．
+\end{enumerate}
+\end{theorem}
+
+\subsection{階数二の形式の表示}
+
+$Q(L,M)=ALM/a$，
+$U=\{v:A^2v=0\}$ とし，$U$ に内積 $\langle v,w\rangle=-Q(v,w)$ を入れる．
+$Q(A,D_i)=1$ なので $D_i=A+u_i$，$u_i\in U$ と書ける．
+$Q(D_i,-)-\ell_i$ は $A$ で零だから，ある $z_i\in U$ を用いて
+この線型形式を $\zeta_i(bA+v)=\langle z_i,v\rangle$ と書く．
+全ての実因子類 $L,M$ について
+\begin{equation}\label{eq:rank-two-factor}
+    \frac{D_i L M}{a}
+        =Q(D_i,L)Q(D_i,M)-\zeta_i(L)\zeta_i(M).
+\end{equation}
+実際，$\ell_i(L)=\ell_i(M)=0$ ならば両者の $E_i$ への制限は
+収縮先からの類の制限の倍数であり，交点は零である．
+これは補題\ref{lem:exceptional-form}の証明による．
+一般の場合は $L=\ell_i(L)A+(L-\ell_i(L)A)$ と $M$ の同じ分解を使えばよい．
+
+\[
+ P_{ij}=Q(D_i,D_j)=1-\langle u_i,u_j\rangle,\quad
+ X_{ij}=\ell_i(D_j),\quad p=P_{ii},\quad c_*=p+\delta
+\]
+とおく．$X_{ii}=-\delta$，$P,X$ はともに行和 $m$ の行列である．
+$\zeta_i(D_j)=P_{ij}-X_{ij}$ である．
+異なる $i,j$ について，$P_{ij},X_{ij}\ge0$ であり，
+$P_{ij}-p=\|u_i-u_j\|^2/2>0$ である．
+$P_{ij}=0$ は $E_i,E_j$ が交わらないことと同値で，
+このとき $X_{ij}=X_{ji}=0$ となる．
+$P_{ij}>0$ のときに辺で結んだグラフは連結である．
+実際，$\sum E_i$ は豊富なのでその台は連結である
+（小平消滅と Serre 双対性を用いる）．
+
+\begin{lemma}\label{lem:positive-cstar}
+$c_*>0$ であり，$\ell_i$ は $D_i$ から一意に定まる．
+$z_i$ は $U$ を張り，$\sum_i z_i=0$ である．
+\end{lemma}
+\begin{proof}
+\eqref{eq:rank-two-factor}で $D_i^2D_j$ を二通りに計算すると
+\begin{equation}\label{eq:two-rows}
+       c_* X_{ij}-\delta P_{ij}
+              = 2P_{ij}X_{ji}-X_{ji}^2 .
+\end{equation}
+もし $c_*\le0$ なら，全ての辺で $X_{ji}>2P_{ij}$ となる．
+ところが各行の対角成分を除く $X-P$ の和は $c_*$ であり矛盾する．
+従って $c_*>0$ である．
+\eqref{eq:rank-two-factor}によれば
+\[
+           c_*\zeta_i(L)=pQ(D_i,L)-D_i^2L/a .
+\]
+よって $\ell_i$ は選択によらず，$z_i$ は $G$ 同変に移る．
+$\sum_i z_i$ は $U$ 内の不変ベクトルだから零である．
+さらに \eqref{eq:rank-two-factor} を $U$ に制限して $i$ で平均すると
+\begin{equation}\label{eq:frame-averages}
+           \sum_i z_i z_i^{\mathsf t}
+                    =m I_U+\sum_i u_i u_i^{\mathsf t}.
+\end{equation}
+ここで $v v^{\mathsf t}$ は $w\mapsto\langle v,w\rangle v$ である．
+右辺は正定値なので $z_i$ は $U$ を張る．
+\end{proof}
+
+\subsection{辺での向きの比較}
+
+辺 $\{i,j\}$ について $P=P_{ij},\,x=X_{ij},\,y=X_{ji}$ と略記する．
+\eqref{eq:two-rows} と添字を交換した式の差より
+\[
+                (x-y)(c_*+2P-x-y)=0 .
+\]
+$x=y$ の辺を対称と呼ぶ．この場合は
+$x^2+(c_*-2P)x-\delta P=0$ であり，左辺は $x=P$ で
+$P(p-P)<0$ であるから $x>P$ となる．
+対称でない辺では
+\begin{equation}\label{eq:asymmetric-pair}
+             x+y=2P+c_*,\qquad xy=c_*(x+y)-\delta P .
+\end{equation}
+
+\begin{proposition}\label{prop:orbit-graph}
+全ての辺が対称であるか，グラフは三角形で全ての辺が対称でないかの
+いずれかである．後者では $m=r=3$ である．
+\end{proposition}
+\begin{proof}
+$G$ の推移性から，対称でない辺の各頂点での本数 $j$ は一定である．
+全ての有向辺で $X_{ik}-P_{ik}$ を足すと $m c_*$ となる．
+対称でない辺一つの寄与は $c_*$ で，対称な辺の寄与も正である．
+よって $mj/2\le m$ である．
+$X$ は行和が一定で同時置換の推移的対称性を持つから，列和も $m$ である．
+従って各頂点で，ただ一本の辺だけが対称でないことはない．
+$j>0$ なら $j=2$ で，全ての辺が対称でない．
+
+この場合，連結性からグラフは一つの閉路となる．
+$P_{ik}$ の辺での値は一定である．実際，一つの頂点から出る二つの
+$X_{ik}-X_{ki}$ の符号は反対であるから，大きい方を向きとして
+各辺を向き付けると，どの頂点からも出る辺が一本ある．
+よって推移性は向き付きの辺の推移性を与える．
+
+この共通の値を $P$ とし，$S=x+y=2P+c_*$ とおく．
+頂点 $i$ の両隣 $j,k$ が辺で結ばれていなければ
+$E_j\cap E_k=\varnothing$ である．従って
+\eqref{eq:rank-two-factor}による $D_iD_jD_k/a$ の計算から
+$PS-xy=0$ となる．\eqref{eq:asymmetric-pair}より
+$c_*=P(1+\delta/S)<2P$ である．ここで行和から $S=m+\delta$ を使った．
+すると $S<4P$ となり $(x-y)^2=S(S-4P)<0$ である．
+この矛盾より $m=3$ である．
+$P_{ij}$ の行列は対角 $p$，非対角 $P>p$，行和三なので正則であり，
+三つの $D_i$ は独立である．
+一方，補題\ref{lem:positive-cstar}より $r-1\le m-1$ である．
+よって $r=3$ となる．向きを保つ置換は巡回置換に限られるので，
+格子への像についても主張が従う．
+\end{proof}

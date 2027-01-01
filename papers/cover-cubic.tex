@@ -31,7 +31,7 @@
 \newcommand{\GL}{\operatorname{GL}}
 \title{Picard 数一の Calabi--Yau 三次元多様体の\\原始偏極と普遍被覆の整三次形式}
 \author{}
-\date{2027年1月1日\quad v1.4}
+\date{2027年1月1日\quad v1.5}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -46,6 +46,8 @@
 これにより商の第三 Betti 数が四と異なれば，基本群の位数は絶対定数以下となる．
 普遍被覆に二つの像を持つ例外素因子の収縮が存在すれば，
 第三 Betti 数を仮定せず原始偏極の次数を抑えられる．
+一般の軌道では，その長さは普遍被覆の Picard 数に一致し，
+交点数に二つの型しかないことを示す．
 \end{abstract}
 
 \section{主張}
@@ -101,6 +103,18 @@ $X$ の第二 Chern 数を $c=Hc_2(X)$ とする．このとき
 特に $\rho(Y)=2$ でそのような因子収縮がある場合を含む．
 \end{theorem}
 
+\begin{theorem}\label{thm:orbit-normalization-intro}
+普遍被覆 $Y$ 上で相対 Picard 数一の射影的双有理収縮が
+素因子 $E$ を曲線 $C$ に写すとする．
+$E$ の被覆変換による相異なる像は $H^2(Y,\mathbb R)$ の基底をなす．
+異なる二つの像は必ず交わる．
+$F$ を一般ファイバーの成分とすると，$E$ と異なる全ての像 $E'$
+について $E'F$ は一定であるか，または $\rho(Y)=3$ である．
+一定である場合，$b_3(X)\ne4$ ならば
+$p_a(C)-g(C^\nu)$ の上界だけから $d$ の上界が従う．
+ここで $C^\nu$ は被約な中心の正規化である．
+\end{theorem}
+
 \proofstep{既知の結果との関係}
 三次形式と第二 Chern 類を固定する Wilson \cite{W} の問題に関し，Mu-Lin Li \cite{Li1,Li2} は単連結で第二 Betti 数が三以上の場合を扱う．
 ここでは $Y$ が階数一の商を持つことを使い，第二 Chern 類を与えずに商の偏極を評価する．
@@ -143,6 +157,14 @@ Brown--Wemyss \cite[注意9.17]{BW} を踏まえ，
 中心の曲線の滑らかさは用いない．最後に第\ref{sec:orbit-contraction}節で，
 例外因子に制限した交点形式の階数から，必要な中間被覆の Picard 数が
 二であることを示す．
+
+第\ref{sec:exceptional-orbit}節以降では，素因子を曲線へ写す
+相対 Picard 数一の双有理収縮について
+Xu \cite[補題3.3の証明]{Xu} でも使われた制限の階数二を，
+軌道中の全ての因子の間の関係に用いる．
+非対角の交点数が一定になる場合と，長さ三の巡回する場合を区別する．
+前者では三次形式が具体的に決まり，正規化による種数の低下が
+有界な場合に定理\ref{thm:orbit-normalization-intro}を得る．
 
 \section{降下指数と被覆次数}
 $G$ を被覆変換群とする．移送写像より $(\Lambda_{\Q})^G=\Q\,p^*H$ であり，
@@ -432,6 +454,10 @@ $C$ は直線を含まないので $\sum_{\sigma\in K}\sigma D_i=b_i A$ にお�
 \input{sections/two-exceptional-divisors}
 \input{sections/small-nef-image}
 \input{sections/orbit-contraction}
+\input{sections/exceptional-orbit}
+\input{sections/exceptional-simplex}
+\input{sections/exceptional-cycle}
+\input{sections/center-normalization}
 
 \begin{thebibliography}{99}
 \bibitem{BCL} C.~R.~Brodie, A.~Constantin and A.~Lukas, \emph{Flops, Gromov--Witten invariants and symmetries of line bundle cohomology on Calabi--Yau three-folds}, \arx{2010.06597}.

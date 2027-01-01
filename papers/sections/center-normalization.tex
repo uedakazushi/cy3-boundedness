@@ -1,0 +1,67 @@
+% !TeX root = ../cover-cubic.tex
+\section{収縮先の正規化と Betti 数}\label{sec:center-normalization}
+
+\begin{lemma}\label{lem:normalized-center}
+補題\ref{lem:exceptional-form}の収縮で，$C^\nu$ を $C$ の正規化とする．
+このとき $2g(C^\nu)\le b_3(V)-2$ である．
+\end{lemma}
+\begin{proof}
+$E$ の解消からの二つの射を $j:\widetilde E\to V$，
+$\pi:\widetilde E\to C^\nu$ とする．
+$\alpha,\beta\in H^1(C^\nu,\Q)$ に対して
+\begin{equation}\label{eq:ruled-cylinder}
+       \int_V j_*\pi^*\alpha\smile j_*\pi^*\beta
+               =-2\int_{C^\nu}\alpha\smile\beta
+\end{equation}
+となる．$E$ が非正規の場合も含めて確認する．
+正規化写像 $\nu:C^\nu\to C$ について，定数層の単射
+$\Q_C\to\nu_*\Q_{C^\nu}$ の余核は有限個の点に台を持つ．
+有限射の高次順像は零なので
+$H^1(C,\Q)\to H^1(C^\nu,\Q)$ は全射である．
+従って $\alpha$ の持ち上げを $E$ に引き戻すと，解消上で
+$\pi^*\alpha$ になる類を得る．
+対 $(V,E)$ の三角形分割により $E$ に変形収縮する開近傍をとり，
+その上への延長を $\alpha'$ と書く．
+この近傍で射影公式を使うと $j_*\pi^*\alpha$ の制限は
+$c_1(\OO_V(E))\smile\alpha'$ である．
+実際，$j_*1=[E]$ であり，解消上では $j^*\alpha'=\pi^*\alpha$ である．
+これを $j$ で引き戻すと $j^*c_1(\OO_V(E))\smile\pi^*\alpha$ となる．
+従って左辺は
+$\int_{\widetilde E} j^*c_1(\OO_V(E))\smile\pi^*(\alpha\smile\beta)$
+であり，前節で計算した一般ファイバー上の次数 $-2$ より
+\eqref{eq:ruled-cylinder} が従う．
+この非退化性から $j_*\pi^*$ は単射であり，その複素化の像は
+型 $(2,1),(1,2)$ に入る．$h^{3,0}(V)=1$ なので結論を得る．
+\end{proof}
+
+曲線の正規化写像を $\nu:C^\nu\to C$ とし，
+\[
+         \Delta_C=\operatorname{length}
+              \bigl(\nu_*\OO_{C^\nu}/\OO_C\bigr)
+\]
+とおく．これは $p_a(C)-g(C^\nu)$ である．
+
+\begin{corollary}\label{cor:orbit-normalization}
+第1節の普遍被覆に定理\ref{thm:exceptional-basis}(1) の収縮があるとする．
+$m$ と $\Delta_C$ が有界ならば $d$ は有界である．
+$b_3(X)\ne4$ の場合には $\Delta_C$ の上界だけでよい．
+特に $b_3(X)\ne4$ で中心が滑らかな場合を含む．
+\end{corollary}
+\begin{proof}
+$d$ の大きい範囲だけを扱う．$m=\rho(Y)$ と被覆の Euler 数から
+\[
+        b_3(Y)=2+2m-q(4-b_3(X)).
+\]
+右辺の最後の項は系\ref{cor:large-fundamental-order}より絶対値が有界である．
+$b_3(X)\ne4$ ならば $m\le q$ も有界である．
+従って補題\ref{lem:normalized-center}により $p_a(C)$ が有界で，
+系\ref{cor:bounded-center-orbit}を適用できる．
+\end{proof}
+
+定理\ref{thm:orbit-normalization-intro}は定理\ref{thm:exceptional-basis}と
+系\ref{cor:orbit-normalization}を合わせたものである．
+ここで $Y$ は単連結なので，数値的因子類の実ベクトル空間は
+$H^2(Y,\mathbb R)$ に一致する．
+
+特異な中心で $\Delta_C$ が発散する場合を排除するには，
+正規化に由来する三次類とは別の入力が必要である．

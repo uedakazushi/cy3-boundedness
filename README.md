@@ -1,8 +1,10 @@
 # Calabi–Yau 三次元多様体の有界性
 
-2027-01-01　研究一式 v9.8　[研究方針](research/PLAN.md) から再開する。正本はこのリポジトリの `main`。
+2027-01-01　研究一式 v9.9　[研究方針](research/PLAN.md) から再開する。正本はこのリポジトリの `main`。
 
 複素数体上の滑らかな連結射影三次元多様体で $K_X\simeq\mathcal O_X$、$H^1(\mathcal O_X)=H^2(\mathcal O_X)=0$ を仮定する。主問題は **Picard 数が一のとき、$b_3$ の上界から原始豊富類 $H$ の次数 $H^3$ の上界を導けるか**。一般の場合は未解決である。単連結性を必要とする主張には個別に明記する。
+
+**収縮される素因子の軌道。** [普遍被覆稿定理1.6](papers/cover-cubic.tex) では、普遍被覆 $Y$ 上に相対 Picard 数一の射影的双有理収縮があり、例外素因子 $E$ の像が曲線 $C$ であるとする。被覆変換による $E$ の相異なる像は $H^2(Y,\mathbb R)$ の基底をなし、互いに交わる。一般ファイバーの一成分 $F$ と $E$ 以外の像の交点数は、[第14節](papers/sections/exceptional-orbit.tex) により全て等しいか、三つの像が巡回する。[第15節](papers/sections/exceptional-simplex.tex) と [第17節](papers/sections/center-normalization.tex) は、全て等しく $b_3(X)\ne4$ なら、正規化による種数の低下 $p_a(C)-g(C^\nu)$ の上界だけから $d$ を抑える。特に中心が滑らかな場合を含む。[第16節](papers/sections/exceptional-cycle.tex) は巡回して二つの交点数が異なり一方が零なら $A^3\le243$ を与える。
 
 **軌道に二つの像を持つ例外因子。** [普遍被覆稿定理1.5](papers/cover-cubic.tex) は、普遍被覆に相対 Picard 数一の射影的双有理収縮があり、収縮する素因子の被覆変換による軌道の長さが二なら、$b_3$ に条件を置かず $d$ の有界性を与える。特に普遍被覆の Picard 数が二で因子収縮がある場合を含む。[第13節](papers/sections/orbit-contraction.tex) で中間の二重被覆の Picard 数が二であると分かる。[第11節](papers/sections/two-exceptional-divisors.tex) はこの階数で $E+E'\equiv nA$ と書き、交点数の整数性から $-E^3>\sqrt{2n^3 A^3}/3$ を得る。小さい整 nef 類がなければ Xu の行列式を使い、あれば [第12節](papers/sections/small-nef-image.tex) で収縮先を有界な族に入れる。特異曲線の滑らかさは仮定しない。
 

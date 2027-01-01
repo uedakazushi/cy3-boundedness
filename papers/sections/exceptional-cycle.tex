@@ -1,0 +1,75 @@
+% !TeX root = ../cover-cubic.tex
+\section{三つの例外因子を巡回する場合}\label{sec:exceptional-cycle}
+
+定理\ref{thm:exceptional-basis}(2) の場合について，
+$z=1/\delta=\mu h/e$，$B_i=A+(h/e)E_i$ とおく．
+添字を三を法として
+\[
+     l=E_{i+1}F_i,\qquad l'=E_{i-1}F_i,\qquad
+        x=\frac{l}{e z},\qquad y=\frac{l'}{e z}
+\]
+と書く．$l,l'$ は異なる非負整数で，$l+l'=e(3z+1)$ である．
+
+\begin{proposition}\label{prop:cycle-volume}
+次の等式が成り立つ．
+\begin{equation}\label{eq:cycle-cubic}
+ p=\frac{2xy-3\delta-2\delta^2}{3(2+\delta)},\qquad
+             -E_i^3=a\mu^3\frac{4ll'/e^2-1}{3z^2(2z+1)} .
+\end{equation}
+$l l'=0$ ならば $z\le1$，$a\mu^3\le9$ である．
+特にこの場合は $a\le243$ となる．
+\end{proposition}
+\begin{proof}
+$P_{ij}=(3-p)/2$ $(i\ne j)$ だから
+\eqref{eq:asymmetric-pair} の積の式を $p$ について解けば
+第一式を得る．$D_i^3/a=-2\delta p-\delta^2$ より第二式が従う．
+
+\proofstep{一般ファイバー全体の次数}
+$E_i$ を収縮する射を $f_i$，像の曲線を $C_i$ とする．
+一般の一点上の被約ファイバー全体を $\Gamma_i$ とする．
+補題\ref{lem:exceptional-form}の一般曲面 $S$ 上で，
+$\Gamma_i$ は連結な $(-2)$ 曲線の被約な和である．
+実際，$E_i|_S$ は異なる点上で交わらない被約ファイバーの和であり，
+各和は $S|_S$ に直交して負の平方を持つ．
+連結性から各和の平方は $-2$ 以上であり，偶数だから $-2$ となる．
+よって $E_i\Gamma_i=-2$ で $A\Gamma_i=2t$，ただし $t=h/e$ とした．
+
+特殊なファイバーの各被約成分 $P$ に対しても $AP\le2t$ である．
+実際，$E_i$ の解消 $\widetilde E_i$ から
+$C_i$ の正規化への射をとる．
+この射は曲面から滑らかな曲線への全射なので平坦である．
+$A$ の引き戻しのファイバー次数は常に $2t$ で，
+$P$ を支配する曲線があるファイバーに含まれる．
+ここで $E_i$ の一般ファイバーが可約でも，解消による一次元の
+押し出しは各成分を一回ずつ数える．
+
+\proofstep{水平な曲線の次数}
+$E_i$ 上で $B_i$ は $C_i$ 上の数値類の引き戻しであり，その次数 $b$ は
+\[
+               2tb=A B_i E_i=a\mu(1+zp)>0
+\]
+で決まる．これは補題\ref{lem:exceptional-form}と
+$1+zp=z c_*>0$ による．
+$l l'=0$ とし，$E_j F_i=0$，$i\ne j$ としてよい．
+$E_i\cap E_j\ne\varnothing$ であり，その各曲線成分 $P$ は $f_i$ で
+点に写る．さもなければ $E_j\Gamma_i>0$ となるからである．
+相対 Picard 数が一なので $E_j P=0$ である．
+一方，$f_j$ は $P$ を曲線に写す．実際，点に写すなら $E_jP<0$ となる．
+従って
+\[
+                  b\le B_j P=AP\le2t .
+\]
+ここで異なる収縮についても $b$ は同じである．
+\eqref{eq:cycle-cubic} より $\eta=E_i^3$ は正整数であり，
+\[
+       \eta z^2(3z+1)=a\mu^3(1+zp)=2t b\mu^2\le4z^2 .
+\]
+よって $z\le1$ である．さらに
+$ a\mu^3=3\eta z^2(2z+1)\le12z^2(2z+1)/(3z+1)\le9$
+を得る．
+\end{proof}
+
+$l,l'$ がともに正のとき，互いに異なるので $4ll'>e^2$ である．
+従ってこの場合 $E_i^3<0$ である．
+\eqref{eq:cycle-cubic} の分子には二つの交点数の積が含まれ，
+\eqref{eq:symmetric-integer} の分母の議論はそのままでは使えない．

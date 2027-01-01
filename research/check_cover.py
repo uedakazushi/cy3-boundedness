@@ -99,3 +99,36 @@ if __name__ == "__main__":
         neg_cube = 2*U*(j+3)//den
         assert j*j < 2*U and 9*neg_cube**2 > 2*U
     print("Two exceptional divisors: identities and denominator checks passed.")
+
+    # Sections 14-17. Symmetry of T, then the two possible intersection tables.
+    P, x, y, de, p = symbols("P x y delta p")
+    star = p + de
+    diff_xy = star*x-de*P-2*P*y+y*y
+    diff_yx = star*y-de*P-2*P*x+x*x
+    assert (diff_xy-diff_yx-(x-y)*(star+2*P-x-y)).expand() == 0
+    assert (diff_xy.subs(y, 2*P+star-x)
+            - (star*(2*P+star)-de*P-x*(2*P+star-x))).expand() == 0
+    m, z = symbols("m z", positive=True)
+    mu, de = n/m, 1/z
+    p = (m-de**2)/(m+1+2*de)
+    assert cancel((p+de)**2 - (m-p)*(1-p)) == 0
+    P, x = (m-p)/(m-1), (m+de)/(m-1)
+    mixed = 2*P*x-x*x
+    assert cancel(mixed-((p+de)*x-de*P)) == 0
+    diag = p**2-(p+de)**2
+    assert cancel(diag+(2*m*z+m+1)/(z*((m+1)*z+2))) == 0
+    assert cancel(1+3*z+3*p*z**2+diag*z**3
+                  -(z+1)**2*(m*z+2)/((m+1)*z+2)) == 0
+    u = 2*m*z
+    assert cancel(-m*mu**3*diag-4*n**3*(u+m+1)/(u*((m+1)*u+4*m))) == 0
+    assert cancel(diag.subs(m, 2)+(3+4*z)/(z*(2+3*z))) == 0
+    # Asymmetric three-cycle. x,y are the two normalized intersections.
+    x = symbols("x")
+    y = 3+de-x
+    p = (2*x*y-3*de-2*de**2)/(3*(2+de))
+    P = (3-p)/2
+    diag = p**2-(p+de)**2
+    assert cancel((p+de)*x-de*P-2*P*y+y*y) == 0
+    assert cancel(diag+(4*x*y*z**2-1)/(3*z**2*(2*z+1))) == 0
+    assert cancel((1+z*p-diag*z**2*(3*z+1)).subs(x, 0)) == 0
+    print("Symmetric orbit and asymmetric cycle identities passed.")
