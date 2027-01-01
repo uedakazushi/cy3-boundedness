@@ -1,0 +1,71 @@
+% !TeX root = ../limit-duality.tex
+\section{消える勾配の評価と三次元の場合の二つの条件}\label{sec:one-gradient-decay}
+
+\begin{corollary}\label{cor:one-gradient-decay}
+定理\ref{thm:zero-rank-orders}の $j=0$ または $r=2$ の測度に関して
+ほとんど全ての $x$ と，可算族の全ての熱試験 $v$ について，
+\[
+    0<\beta<\tfrac12\left(1-\frac1{\sqrt{12}-1}+\epsilon\right)
+\]
+ならば，十分小さい $s$ に対して
+\begin{equation}\label{eq:one-gradient-decay}
+   \left(\operatorname{Av}_{B_s(x)}|dv|^2\right)^{1/2}
+          \le C_{x,v,\beta}s^\beta,\qquad
+   \sup_{B_s(x)}|v-v(x)|\le C'_{x,v,\beta}s^{1+\beta}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+前系の証明の $D_x(s)$ の評価から，測度を可算分割すれば
+$\lambda(B_s(y))\le C m(B_s(y))/s^p$ とできる．
+ここで $p>\sqrt{12}/(\sqrt{12}-1)-\epsilon$ は任意に近くとれる．
+分割の部分の外に中心がある場合も，その部分との交点で半径を二倍して
+倍加性を使えばよい．
+$p<p'<2-2\beta$ として，
+系\ref{cor:one-heat-measure}の証明を $|d|dv||^2$ に使うと
+\[
+                s^2\operatorname{Av}_{B_s(x)} |d|dv||^2
+                      \le C_x s^{2-p'}
+\]
+となる．$|dv|$ の精密値が零なので，Poincaré 不等式を二進半径で
+和をとって \eqref{eq:one-gradient-decay}の第一式を得る．
+$\beta$ の値は可算列で十分である．
+
+第二式には \cite[定理11.2の証明で用いる熱核評価]{XLi} と
+勾配評価を用いる．$v=\mathsf P_{s^2}v-
+\int_0^{s^2}\mathsf P_t\Delta v\,dt$ において，
+後の積分の Lipschitz 定数は $s^2\Lip(\Delta v)$ 以下である．
+前者については
+$|d\mathsf P_{s^2}v|^2\le\mathsf P_{s^2}|dv|^2$ である．
+$B_{2s}(x)$ で，第一式を大きい方の半径にも用いれば
+Gaussian 上界と倍加性により右辺は $C_{x,v,\beta}s^{2\beta}$ 以下である．
+第一式の半径の範囲の外では勾配の一様上界を使える．
+従って局所の Sobolev 関数の勾配から Lipschitz 定数を得る性質で
+第二式が従う．この最後の段階では，ほとんど全ての二点間の最短線で
+勾配の積分を用い，連続性で両端を近似してもよい．
+\end{proof}
+
+\begin{corollary}\label{cor:zero-rank-degree}
+同じ変形点と外部入力で，三次元の極限について
+\[
+    E(a)=\{x\in F_\epsilon\cap E_0:\gamma(x)\le a\}
+\]
+とする．
+\begin{enumerate}
+\item $\dim_{\mathrm H}E(1/(\sqrt{21}-1))
+       <2-1/(\sqrt{12}-1)+2\epsilon$ ならば，
+$r=1$，$j\ne0$ であり，$d_i\ge c_* D_i^{15/2}$ を得る．
+\item $\dim_{\mathrm H}E(1/2)\le3/2$ ならば，
+$r=1$，$A=\R\nu$ であり，系\ref{cor:one-test-outside}の
+$c_i$ と $d_i$ の下界を得る．
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+第一は系\ref{cor:faster-zero-rank}と
+定理\ref{thm:cubic-diameter}の $j\ne0$ の場合の証明による．
+第二は定理\ref{thm:zero-rank-orders}，系\ref{cor:zero-rank-measure}により，
+最初の角および第五の長さの障害となる測度がいずれも存在しない．
+従って系\ref{cor:one-test-outside}の証明を適用できる．
+\end{proof}
+
+ここで用いるのは上半連続な密度の球上の上限の下極限指数である．
+一点での密度が零であることだけからは，これらの次元条件は従わない．

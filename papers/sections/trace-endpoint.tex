@@ -1,0 +1,57 @@
+% !TeX root = ../limit-duality.tex
+\section{跡の補正を入れた弱型評価}\label{sec:trace-endpoint}
+
+\begin{lemma}\label{lem:trace-endpoint}
+$0<y<\infty$ とし，$\mathcal E$ 上の有界な対称作用素 $P$ によって
+\begin{equation}\label{eq:trace-endpoint-input}
+    \int\chi(y)\Delta f\,dm
+           =-\int y\chi'(y) P:\mathcal S(f)\,dm
+\end{equation}
+が成り立つとする．ここで $f$ は熱試験，$\chi$ は
+$\chi(s)$ と $s\chi'(s)$ が有界な滑らかな関数とする．
+$b>0$，$K>1$ とし，
+\[
+                |I-bP|_{\mathrm{HS}}\le K,\qquad a_*=b/(K-1)
+\]
+ならば
+\begin{equation}\label{eq:trace-endpoint}
+       \sup_{M>0} M^{2a_*} m\{y>M\}
+         \le \left(1+\frac{a_*}b\right)^2\left(\int y^{a_*}\,dm\right)^2
+                    <\infty .
+\end{equation}
+また $|P|_{\mathrm{HS}}\le K_0$，$K_0>0$ とすると，
+$a_*=1/K_0$ として右辺の括弧 $1+a_*/b$ を一に替えた式も成り立つ．
+\end{lemma}
+\begin{proof}
+$F=\chi(y)$，$G=y\chi'(y)$ とし，$0\le G\le aF$ とする．
+$D=bF+G$ とおけば，\eqref{eq:trace-endpoint-input}により
+\[
+  \left|\int D\Delta f\,dm\right|
+     =\left|\int G (I-bP):\mathcal S(f)\,dm\right|
+                  \le K\|G\|_2\|\Delta f\|_2 .
+\]
+平均を上線で表す．グラフノルムの近似と
+$\Delta f=D-\bar D$ を用いると
+\begin{equation}\label{eq:trace-endpoint-variance}
+                  \|D\|_2^2-\bar D^2\le K^2\|G\|_2^2 .
+\end{equation}
+$0<a<a_*$ では $K G\le K aD/(b+a)$ で $Ka/(b+a)<1$ だから，
+$\chi(s)=s^a/(1+s^a/N)$ について $\|D\|_2\le C_a\bar D$ を得る．
+$y$ が大きい部分の確率を十分小さくすれば，
+その部分の $\bar D$ への寄与は Cauchy--Schwarz で左辺に吸収できる．
+残りでは $D$ が $N$ によらず有界であり，よって $y^a\in L^2$ である．
+特に $y^{a_*}$ は一乗可積分である．
+
+$m\{y=M\}=0$ となる $M$ に対して
+$\chi(s)=\min(s^{a_*},M^{a_*})$ を滑らかな切断で近似する．
+対数変数で平滑化すればよい．
+$\{y<M\}$ では $G=a_* F$，
+$D=(b+a_*)F=K G$ となる．
+$\{y>M\}$ では $G=0$，$D=bM^{a_*}$ である．
+よって \eqref{eq:trace-endpoint-variance}から
+$b^2 M^{2a_*}m\{y>M\}\le\bar D^2$ を得る．
+$\bar D\le(b+a_*)\int y^{a_*}\,dm$ を用い，
+残る $M$ は上から近づければよい．
+$K_0$ の場合は $D=F$ とし，\eqref{eq:trace-endpoint-variance}の
+右辺に $K_0$ を使って同じ証明を行う．
+\end{proof}

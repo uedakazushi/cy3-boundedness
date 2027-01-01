@@ -1,0 +1,50 @@
+% !TeX root = ../limit-duality.tex
+\section{直交する二つの指標の長さを使う場合}\label{sec:two-orthogonal-characters}
+
+定理\ref{thm:zero-rank}により残る集合をさらに調べるため，
+$|\alpha|/w$ の可積分性を強める．
+系\ref{cor:remaining-dimensions}の変形点で本質次元三とし，
+次のいずれかの場合を考える．
+\begin{enumerate}
+\item 最初のトーラスで $j=0$ である．
+\item 最初のトーラスで $r=2$ である．
+\end{enumerate}
+第\ref{sec:complex-character}節の $\lambda$ をとり，$y_1=|\lambda|$ とする．
+この二つの場合には，$\lambda$ は $\mathcal W$ に含まれ
+\[
+                      |\alpha|=w y_1 .
+\]
+
+\begin{lemma}\label{lem:two-orthogonal-characters}
+命題\ref{prop:second-vertical-character}と命題\ref{prop:scalar-path-rule}の
+外部入力を用いる．正の可測関数 $y_2$ と垂直空間内の直交する二本の
+無向単位方向 $e_1,e_2$ により，ほとんど至る所で
+\begin{equation}\label{eq:two-orthogonal-characters}
+          w y_2\ge c_*>0,\qquad
+          d\log y_j(X)=-\langle H(X)e_j,e_j\rangle\quad (j=1,2)
+\end{equation}
+が成り立つ．微分はほとんど全ての最短線上の微分であり，
+対数の有界な滑らかな切断には枠上での Sobolev 微分も使える．
+\end{lemma}
+\begin{proof}
+$e_1=\lambda/y_1$ を符号を除いてとる．その微分のうち長さの式は
+\eqref{eq:angular-transport}である．
+$j=0$ なら，命題\ref{prop:second-vertical-character}の
+$y_2=1/L_2$ と $e_2=b_2$ を使う．
+\eqref{eq:projected-transport}の内積を $\lambda'$ 自身ととり，
+\eqref{eq:second-vertical-character}を使えばよい．
+
+$r=2$ では最初の指標の実空間に $j(b)=1$ の元をとる．
+そのベクトルの $\lambda$ に直交する射影を $\lambda_2$ とする．
+これは同じ向きであれば一意であり，向きを反転すれば符号が変わる．
+$y_2=|\lambda_2|$，$e_2=\lambda_2/y_2$ とすれば，
+$w|\langle\lambda_2,\nu\rangle|=1$ より下界が従う．
+辺上では $j(b)=1$ の元を運び，そのベクトルから $\lambda$ の
+関数倍を引くことで $\lambda_2$ を得る．
+係数を微分する項は $\lambda_2$ との内積で消えるから
+\eqref{eq:angular-transport}により微分の式を得る．
+ここで $j$ の核が整指標で生成されるとは仮定していない．
+対数の切断に関する主張は
+系\ref{cor:fixed-angular-weight}と同じく
+\cite[補題20.9]{XLi} による．
+\end{proof}

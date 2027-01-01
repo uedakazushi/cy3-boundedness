@@ -2632,4 +2632,24 @@ def logarithmic_dimension_drop():
 
 logarithmic_dimension_drop()
 
+def mixed_angular_moments():
+    from sympy import sqrt
+    q, p, b, delta, gamma = symbols("q p b delta gamma", positive=True)
+    eigen = [delta+gamma-1, delta, delta+gamma]
+    mean = sum(eigen)/3
+    norm2 = 3 + sum((1-b*x)**2 for x in eigen)
+    assert simplify(norm2-3-3*(1-b*mean)**2-
+                    b**2*(R(1,2)+R(2,3)*(gamma-R(1,2))**2)) == 0
+    assert simplify(3+b**2/2-(1+b/sqrt(3))**2-(b-sqrt(12))**2/6) == 0
+    boundary = 1-sqrt(9-3*q**2/4)
+    B = 3/(2+boundary)
+    assert simplify(3+(1-B*boundary)**2+B**2*q**2/2-(1+2*B)**2) == 0
+    q0 = sqrt(R(48,7))
+    assert simplify((q-boundary).subs(q,q0)-sqrt(21)+1) == 0
+    assert simplify((q-boundary).diff(q).subs(q,q0)) == 0
+    assert simplify((sqrt(12)-(sqrt(12)-1)*p)/(sqrt(12)-1)-
+                    (1+1/(sqrt(12)-1)-p)) == 0
+
+mixed_angular_moments()
+
 print("Auxiliary equalities and finite checks passed.")

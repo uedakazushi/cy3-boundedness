@@ -1,0 +1,59 @@
+% !TeX root = ../limit-duality.tex
+\section{密度と角座標の混合した冪}\label{sec:mixed-angular-powers}
+
+密度の減る速さに対する上界には，
+\eqref{eq:angular-endpoints}の二つの指数の間を直線で補間するよりも，
+密度の負の冪を増やしてから可積分性を評価する方が有効である．
+
+\begin{proposition}\label{prop:mixed-angular-powers}
+定理\ref{thm:weighted-angular-endpoints}の設定で，$0<q\le\sqrt{12}$ とし
+\[
+              p(q)=q-1+\sqrt{9-3q^2/4}
+\]
+と定める．このとき
+\begin{equation}\label{eq:mixed-angular-powers}
+              |\alpha|^q w^{-p(q)}\in L^{1,\infty}(m).
+\end{equation}
+特に $q_0=\sqrt{48/7}$ として
+\[
+         p(q_0)=\sqrt{21}-1,\qquad
+         |\alpha|^{q_0} w^{1-\sqrt{21}}\in L^{1,\infty}(m).
+\]
+\end{proposition}
+
+\begin{proof}
+$\delta=q-p(q)$ とおけば $-2<\delta\le1$ である．
+\[
+    b^{-1}=(2+\delta)/3,\qquad
+    \gamma=q/2+b^{-1}-\delta=q/2+2(1-\delta)/3
+\]
+とし，$y=w^\delta y_1^q(w y_2)^\gamma$ とおく．
+\eqref{eq:two-orthogonal-characters}から
+$|\alpha|^q w^{-p(q)}\le C y$ である．
+\eqref{eq:trace-endpoint-input}の $P$ の垂直三成分の固有値は
+\[
+          \delta+\gamma-q,\quad\delta,\quad\delta+\gamma
+\]
+で，残りは零である．従って
+\begin{align*}
+ |I-bP|_{\mathrm{HS}}^2-(1+2b)^2
+   &=3+(1-b\delta)^2+b^2q^2/2-(1+2b)^2\\
+   &= b^2\big(\delta^2+q^2/2-4-(2+\delta)^2/3\big)=0 .
+\end{align*}
+最後は $(\delta-1)^2+3q^2/4=9$ による．
+補題\ref{lem:trace-endpoint}に $K=1+2b$ を使えば $a_*=1/2$ であり，
+弱一乗の主張を得る．
+$q+\sqrt{9-3q^2/4}$ は $q=q_0$ で最大値 $\sqrt{21}$ をとる．
+実際，$(\sqrt3 q/2,\sqrt{9-3q^2/4})$ の長さは三であり，
+$(2/\sqrt3,1)$ との内積に Cauchy--Schwarz を用いればよい．
+\end{proof}
+
+\begin{corollary}\label{cor:mixed-angular-powers}
+同じ設定で $0<q<\sqrt{12}$，$p<p(q)$ ならば
+$|\alpha|^q w^{-p}\in L^1(m)$ である．
+\end{corollary}
+\begin{proof}
+$q'>q$ を十分近く選び $q p(q')/q'>p$ とする．
+\eqref{eq:mixed-angular-powers}の $q'$ の式の左辺の関数を
+$q/q'$ 乗すれば一乗可積分である．$w$ は有界なので主張を得る．
+\end{proof}

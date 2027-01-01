@@ -1,0 +1,62 @@
+% !TeX root = ../limit-duality.tex
+\section{二つの指標から得る積分指数}\label{sec:weighted-angular-endpoints}
+
+\begin{theorem}\label{thm:weighted-angular-endpoints}
+第\ref{sec:two-orthogonal-characters}節のいずれかの場合とし，
+同節の外部入力を用いる．$L^{q,\infty}(m)$ は弱 $L^q$ を表す．
+このとき
+\begin{align}
+             &y_1\sqrt{w y_2}\in L^{2\sqrt2,\infty}(m),\qquad
+             w^{1/\sqrt{12}} y_1\sqrt{w y_2}\in L^{2\sqrt3,\infty}(m),
+                                                     \label{eq:mixed-endpoints}\\
+             &\frac{|\alpha|}{w}\in L^{2\sqrt2,\infty}(m),\qquad
+             \frac{|\alpha|}{w^{1-1/\sqrt{12}}}\in L^{2\sqrt3,\infty}(m).
+                                                     \label{eq:angular-endpoints}
+\end{align}
+また $w^{-1}\in L^{2,\infty}(m)$ である．
+\end{theorem}
+\begin{proof}
+垂直空間の残る単位方向を $e_3$ とし，$\Pi_j=e_j\otimes e_j$ とする．
+$\delta\ge0$ に対し
+\[
+       y=w^\delta y_1\sqrt{w y_2},\qquad
+       P=\delta\Pi_{\mathcal V}+\tfrac12(\Pi_3-\Pi_1)
+\]
+とおく．\eqref{eq:two-orthogonal-characters}による対数微分と
+命題\ref{prop:scalar-path-rule}から
+\eqref{eq:trace-endpoint-input}が成り立つ．
+実際，$d\log w(X)=\tr H(X)$ であり，
+$\log y$ の切断の微分は各枠上で二乗可積分である．
+従って系\ref{cor:fixed-angular-weight}のように
+積を作った後で切断を行える．
+
+$\delta=0$ のとき $|P|_{\mathrm{HS}}^2=1/2$ だから
+補題\ref{lem:trace-endpoint}の最後の主張を使う．
+$\delta=1/\sqrt{12}$ のときは $b=\sqrt{12}$ として
+\[
+    |I-bP|_{\mathrm{HS}}^2
+                     =3+3(1-b\delta)^2+b^2/2=9 .
+\]
+よって $a_*=\sqrt3$ となり，\eqref{eq:mixed-endpoints}が従う．
+$w y_2$ の正の下界から \eqref{eq:angular-endpoints}を得る．
+最後に $y_2$ 自身に $P=-\Pi_2$ を使えば弱二乗評価を得るから，
+$1/w\le C y_2$ で結論を得る．
+\end{proof}
+
+この指数の選び方を説明する．$y=w^\delta y_1(w y_2)^\gamma$ として，
+$\delta,\gamma\ge0$ なら $y_1\le C w^{-\delta}y$ である．
+$P$ の垂直成分の固有値は
+$\delta+\gamma-1,\delta,\delta+\gamma$ となる．
+この三数の平均を $l$ とすると
+\[
+        |I-bP|_{\mathrm{HS}}^2
+          =3+3(1-bl)^2+b^2\left(\tfrac12+
+                                    \tfrac23(\gamma-\tfrac12)^2\right).
+\]
+従って $b>0$ を固定すると，$\gamma=1/2$，$\delta=1/b$ が
+右辺を最小にする．
+さらに $3+b^2/2-(1+b/\sqrt3)^2=(b-\sqrt{12})^2/6$ より，
+この形の評価で $a_*$ を最大にするのが \eqref{eq:mixed-endpoints}の
+第二の選択である．$\delta=0$ で跡の補正を入れないときには
+$|P|_{\mathrm{HS}}^2=(\gamma-1)^2+\gamma^2$ を最小にすればよい．
+これらはこの二通りの計算の範囲での比較である．

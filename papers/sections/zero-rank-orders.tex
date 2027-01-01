@@ -1,0 +1,102 @@
+% !TeX root = ../limit-duality.tex
+\section{障害となる測度の上で密度が減る指数の範囲}\label{sec:zero-rank-orders}
+
+以下，$w_*$ は補正熱エントロピーによる上半連続な代表とする．
+\[
+        \gamma(x)=\liminf_{s\downarrow0}
+                  \frac{\log\sup_{B_s(x)}w_*}{\log s}
+\]
+とおく．$s<1$ なので分母が負であることに注意する．
+
+\begin{lemma}\label{lem:order-test}
+有限正測度 $\lambda$ は $E_0$ に集中し，全ての小さい球で
+\[
+            \lambda(B_s(x))\le C s^{-1}
+                          \int_{B_{2s}(x)} |Z|\,dm
+\]
+を満たすとする．$q>1$，$p>0$ で
+$|Z|^q w^{-p}$ が一乗可積分ならば，
+定理\ref{thm:radial-rank}の下で
+\begin{equation}\label{eq:order-test}
+                         \gamma(x)\le 1/p
+                            \qquad\lambda\text{-a.e.}
+\end{equation}
+である．さらに $\lambda$ に関してほとんど全ての点で，
+$0\le a<\gamma(x)$ とするか $a=0$ とすると
+\begin{equation}\label{eq:trace-power}
+     D_x(s):=\frac{\lambda(B_s(x))}{m(B_s(x))}
+           \le C_{x,a}\,s^{-(q-ap)/(q-1)}
+                              \quad (0<s<s_{x,a})
+\end{equation}
+である．
+\end{lemma}
+
+\begin{proof}
+$\nu=|Z|^q w^{-p}m$ とする．
+定理\ref{thm:fast-density-set}の小球の比較により，
+ほとんど全ての $x$ で
+$\nu(B_{2s}(x))\le C_x\lambda(B_{10s}(x))$ となる．
+$\sup_{B_{2s}(x)}w_*\le C_a s^a$ が小さい全ての $s$ で成立すれば，
+Hölder 不等式と倍加性から
+\[
+          D_x(s)\le C_{x,a}s^{-1+ap/q}D_x(10s)^{1/q}.
+\]
+これを固定した半径まで反復して \eqref{eq:trace-power}を得る．
+$a=0$ では $w_*$ の上界を使えばよい．
+$\gamma(x)>1/p$ ならば $ap>1$ となる $a$ をとれるので，
+$s D_x(s)\to0$ である．この部分への $\lambda$ の制限に
+定理\ref{thm:radial-rank}を使えば，
+ほとんど全ての点で三勾配の Gram 行列が正則になる．
+これは $E_0$ への集中に反するから，この部分は零集合である．
+\end{proof}
+
+\begin{theorem}\label{thm:zero-rank-orders}
+系\ref{cor:zero-rank-measure}の外部入力の下で，
+最初の角で定理\ref{thm:fast-density-set}の測度が得られるとき，
+その測度に関してほとんど全ての点で
+\begin{equation}\label{eq:zero-rank-orders}
+  \epsilon\le\gamma(x)\le
+        \begin{cases}
+          1/(\sqrt{21}-1) & (j=0\ \text{または } r=2),\\
+          1/2              & (j\ne0,\ r=1)
+        \end{cases}
+\end{equation}
+である．最初の角で $A=\R\nu$ かつ $r=1$ で，
+第五の長さで実一次独立な二つの周期が得られない場合，
+そのときの障害となる測度について
+\[
+                         \epsilon\le\gamma(x)\le1/4
+\]
+が成り立つ．
+\end{theorem}
+\begin{proof}
+下界は $F_\epsilon$ への集中による．
+補題\ref{lem:order-test}を使う．初めの二つでは $Z=\alpha$ とし，
+一つ目には系\ref{cor:mixed-angular-powers}を $q=q_0$ として
+$p\uparrow\sqrt{21}-1$ で用いる．二つ目には
+系\ref{cor:weak-band}の弱二乗評価を用い，
+$p=q\uparrow2$ とする．
+第五の長さの場合には，$r'=1$ でなければならない．
+$Z=\alpha'$ として $|\alpha'|/w=Q'/Q$ に
+命題\ref{prop:fifth-weight}を使い，$p=q\uparrow4$ とすればよい．
+\end{proof}
+
+\begin{corollary}\label{cor:faster-zero-rank}
+$j=0$ または $r=2$ で，$G$ を
+$F_\epsilon\cap E_0$ のうち $\gamma(x)\le1/(\sqrt{21}-1)$ を満たす部分
+とすると，
+\[
+                \dim_{\mathrm H}G\ge
+              3+\epsilon-\frac{\sqrt{12}-(\sqrt{12}-1)\epsilon}
+                                      {\sqrt{12}-1}
+                =2-\frac1{\sqrt{12}-1}+2\epsilon .
+\]
+\end{corollary}
+\begin{proof}
+$G$ に集中する非零の測度が存在する．
+系\ref{cor:mixed-angular-powers}で $q\uparrow\sqrt{12}$，
+$p\to\sqrt{12}-1$ とし，
+\eqref{eq:trace-power}を $a\uparrow\epsilon$ で用いる．
+$m(B_s(x))\le s^{3+\epsilon}$ と合わせ，定数と半径の閾値をそろえた
+正の測度の部分集合に Hausdorff 次元の評価を適用する．
+\end{proof}
