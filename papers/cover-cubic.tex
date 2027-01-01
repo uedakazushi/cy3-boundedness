@@ -31,7 +31,7 @@
 \newcommand{\GL}{\operatorname{GL}}
 \title{Picard 数一の Calabi--Yau 三次元多様体の\\原始偏極と普遍被覆の整三次形式}
 \author{}
-\date{2027年1月1日\quad v1.7}
+\date{2027年1月1日\quad v1.8}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -50,9 +50,10 @@
 交点数に二つの型しかないことを示す．
 収縮先の曲線を正規化するときの種数の低下を，
 有限射影のトレース形式と横断微分で評価する．
-特に普遍被覆が相対 Picard 数一の因子収縮を持ち，
-その Picard 数が三と異なる場合の有界性を得る．
-第三 Betti 数が四と異なる場合は，この最後の Picard 数の条件も外れる．
+さらに，固定素因子の次数と可動錐の境界での体積を比較し，
+三つの像を巡回する場合にも一般ファイバーとの交点数の比を抑える．
+これにより，普遍被覆に相対 Picard 数一の因子収縮があれば，
+Betti 数の仮定なしに原始偏極の次数が有界であることを示す．
 \end{abstract}
 
 \section{主張}
@@ -142,12 +143,17 @@ $\rho(Y)\ne3$ である場合も有界である．
 \begin{theorem}\label{thm:cycle-chern-intro}
 普遍被覆 $Y$ に相対 Picard 数一の射影的双有理な因子収縮があり，
 $b_3(X)\ne4$ であるような $X$ 全体は射影的に有界である．
-因子収縮だけを仮定して $d$ が発散する列をとると，十分先で
+また，定理\ref{thm:orbit-normalization-intro}で交点数が一定でない場合，
+$b_3(X)$ によらず，不変な豊富類の原始的生成元 $A$ に対して
 \[
-       b_3(X)=4,\qquad \rho(Y)=3,\qquad b_3(Y)=8,
-       \qquad 2\sqrt q\le c_2(Y)A\le15\cdot10^{15}
+                       2\sqrt q\le c_2(Y)A\le15\cdot10^{15}
 \]
-となる．ここで $A$ は被覆変換で不変な豊富類の原始的生成元である．
+となる．
+\end{theorem}
+
+\begin{theorem}\label{thm:divisorial-final}
+普遍被覆 $Y$ に相対 Picard 数一の射影的双有理な因子収縮があるような
+$X$ 全体は射影的に有界である．特に $d$ と $q$ は絶対定数以下である．
 \end{theorem}
 
 \proofstep{既知の結果との関係}
@@ -225,6 +231,19 @@ Xu \cite[第11節，定理12.1]{Xu} の仮定を点検する．
 行列式から得た傾きの評価を，有理曲線が無限本消える nef 境界に
 近づける．この境界と $A$ の間で第二 Chern 数を評価することが
 定理\ref{thm:cycle-chern-intro}の要点である．
+
+最後の定理\ref{thm:divisorial-final}では，巡回する場合にも Betti 数の
+仮定を外す．Kawamata \cite[定理2.6，系2.7]{KawCone} により
+フロップ後の模型も含めて可動錐の境界を考える．
+第\ref{sec:movable-boundary-volume}節では，固定素因子と
+体積零の整可動類の次数の下限を用いて，この境界での体積を抑える．
+Xu \cite[式(3.6)，定理12.1]{Xu} の方法に，
+big な整可動類に対する J.~Liu \cite[定理1.2]{JL} の自由性を組み合わせる．
+第\ref{sec:cyclic-hessian}節で三次形式の Hessian とフロップ前後の
+三重積を用いて必要な下限を得る．第\ref{sec:cyclic-bound}節では
+一般ファイバーに直交する超平面への線分を使い，二つの交点数の比を抑える．
+ここまでに用いたのは可動錐の big な範囲での局所有限性であり，
+錐予想や双有理模型の有限性を仮定しない．
 
 \section{降下指数と被覆次数}
 $G$ を被覆変換群とする．移送写像より $(\Lambda_{\Q})^G=\Q\,p^*H$ であり，
@@ -524,6 +543,9 @@ $C$ は直線を含まないので $\sum_{\sigma\in K}\sigma D_i=b_i A$ にお�
 \input{sections/center-discriminant}
 \input{sections/four-exceptional-divisors}
 \input{sections/nef-boundary-chern}
+\input{sections/movable-boundary-volume}
+\input{sections/cyclic-hessian}
+\input{sections/cyclic-bound}
 
 \begin{thebibliography}{99}
 \bibitem{BCL} C.~R.~Brodie, A.~Constantin and A.~Lukas, \emph{Flops, Gromov--Witten invariants and symmetries of line bundle cohomology on Calabi--Yau three-folds}, \arx{2010.06597}.
@@ -537,6 +559,12 @@ J.~Dai and G.~Liu,
 \bibitem{EF} P.~Engel, S.~Filipazzi, F.~Greer, M.~Mauri and R.~Svaldi, \emph{Boundedness of some fibered $K$-trivial varieties}, \arx{2507.00973v1}.
 \bibitem{EH} N.~Epstein and M.~Hochster, \emph{Continuous closure, axes closure, and natural closure}, \arx{1106.3462}.
 \bibitem{GLSW} C.~Gachet, H.~Y.~Lin, I.~Stenger and L.~Wang, \emph{The effective cone conjecture for Calabi--Yau pairs}, \arx{2406.07307}.
+\bibitem{GrossD} M.~Gross, \emph{Deforming Calabi--Yau threefolds}, \arx{alg-geom/9506022v2}.
+\bibitem{KawCone} Y.~Kawamata, \emph{On the cone of divisors of Calabi--Yau fiber spaces}, \arx{alg-geom/9701006v1}.
+\bibitem{KawLength} Y.~Kawamata, \emph{On the length of an extremal rational curve}, \href{https://doi.org/10.1007/BF01232281}{Invent. Math. 105 (1991), 609--611}.
+\bibitem{KolFlop} J.~Koll\'ar, \emph{Flops}, \href{https://doi.org/10.1017/S0027763000001240}{Nagoya Math. J. 113 (1989), 15--36}.
+\bibitem{NW} N.~Nabijou and M.~Wemyss, \emph{GV and GW invariants via the enhanced movable cone}, \arx{2109.13289v2}.
+\bibitem{WilsonFlop} P.~M.~H.~Wilson, \emph{Flops, Type III contractions and Gromov--Witten invariants on Calabi--Yau threefolds}, \arx{alg-geom/9707008v4}.
 \bibitem{GrossP} M.~Gross, \emph{Primitive Calabi--Yau threefolds}, \arx{alg-geom/9512002v1}.
 \bibitem{JL} J.~Liu, \emph{Note on quasi-polarized canonical Calabi--Yau threefolds}, \arx{1809.00481v1}.
 \bibitem{LOP} V.~Lazi\'c, K.~Oguiso and T.~Peternell, \emph{Nef line bundles on Calabi--Yau threefolds, I}, \arx{1601.01273}.

@@ -1,4 +1,4 @@
-"""2027-01-01 v1.5. Exact identities, bounds and examples for papers/cover-cubic.tex."""
+"""2027-01-01 v1.6. Exact identities, bounds and examples for papers/cover-cubic.tex."""
 from itertools import combinations_with_replacement, count, product
 from math import gcd, lcm, prod
 from sympy import Matrix, Poly, ZZ, diff, symbols
@@ -207,3 +207,39 @@ if __name__ == "__main__":
     assert 48**2*2**3 < L0**2
     assert max(96*C1**2*L0, 96*1600**2*L0, 10*76800**3+36) < 5*10**15
     print("Nef boundary constants passed.")
+
+    # Moving to a marked model and rescaling the jet count, Section 24.
+    assert 200**2 > 48**2*2**3 and 200*9 < 10**9
+    assert 4*200 <= 2000
+    assert 123*2000*1000 < 245*(2*10**6) and 48*(2*10**6) < 10**9
+
+    # Cyclic Hessian and tight frame, Section 25.
+    t, x, y, L = symbols("t x y L")
+    G = t**3-3*t*(x**2+y**2)+L*(x**3-3*x*y**2)
+    form = hessian(G, (t, x, y))/6
+    assert (form.det()-G-(4-L**2)*t*(x**2+y**2)).expand() == 0
+    de = symbols("delta", positive=True)
+    y = 3+de-x
+    p = (2*x*y-3*de-2*de**2)/(3*(2+de))
+    assert cancel(de**2+x**2+y**2-3-3*(2+de)*(1-p)) == 0
+    assert cancel(p.subs(x, (3+de)/2)-(3-de**2)/(2*(2+de))) == 0
+
+    # The full ternary cubic in the basis of exceptional divisors, Section 26.
+    x, y, u = symbols("xi eta u", positive=True)
+    A, B, C = symbols("A B C")
+    R, S = u*(x*x-y)/(x*y-1), u*(y*y-x)/(x*y-1)
+    b, bp, mixed = R*y/4, S*x/4, (R*x+S*y)/8
+    assert cancel(u*x-4*b-S) == cancel(u*y-4*bp-R) == 0
+    assert cancel(u*u-R*S-u*u*(x**3+y**3-3*x*y+1)/(x*y-1)**2) == 0
+    G = (-u*(A**3+B**3+C**3)
+         + 3*b*(A*A*B+B*B*C+C*C*A) + 3*bp*(A*A*C+B*B*A+C*C*B)
+         + 6*mixed*A*B*C)
+    assert cancel(diff(G, A)/3-(-2*A+x*B+y*C)*(2*u*A+S*B+R*C)/4) == 0
+    assert cancel(G.subs({A: 1, B: 1, C: 1})
+                  - 3*u*(x+y-2)**2*(x+y+1)/(4*(x*y-1))) == 0
+    path = G.subs({A: 1, B: t, C: 1})
+    assert cancel(diff(path, t)-3*(x+y-2*t)*(2*u*t+R+S)/4) == 0
+    tail_poly = 3*x**3-5*x*x*y+6*x*x+x*y*y-8*x*y+8*x-4*y+8
+    assert cancel(path.subs(t, (2-y)/x)
+                  - u*(x+y-2)**2*tail_poly/(4*x**3*(x*y-1))) == 0
+    print("Movable boundary, cyclic Hessian, integrality and segment identities passed.")

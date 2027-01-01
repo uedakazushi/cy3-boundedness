@@ -1,0 +1,136 @@
+% !TeX root = ../cover-cubic.tex
+\section{巡回する例外因子と Hessian の符号}\label{sec:cyclic-hessian}
+
+定理\ref{thm:exceptional-basis}(2) の状況で $l,l'$ は正とする．
+第\ref{sec:exceptional-orbit}節の $Q,U,\ell_i,p,\delta$ と
+第\ref{sec:nef-boundary-chern}節の $\theta$ を用いる．
+\[
+                 \mu=n/3,\quad D_i=E_i/\mu,\quad u=-E_i^3>0 .
+\]
+$D=tA+v$ $(v\in U)$ と書くと
+$\theta(D)=t$，$AD^2/a=t^2-\|v\|^2$ である．
+
+\begin{proposition}\label{prop:cyclic-height}
+$Y$ に非零の整 nef 類で三乗が零のものがないとする．
+このとき定理\ref{thm:movable-boundary-volume}の二種類の類は全て
+\begin{equation}\label{eq:cyclic-height}
+                     \theta(D)\ge \frac{\mu}{(4u)^{1/3}}
+\end{equation}
+を満たす．
+\end{proposition}
+
+\subsection{三次形式とその二階微分}
+
+$G$ の像は $U$ 上 $120$ 度の回転で生成される．
+$U$ の正規直交座標 $(s_1,s_2)$ を選び，$v=(s_1,s_2)$ とする．
+$v$ だけの不変な三次式は $(s_1+\sqrt{-1}s_2)^3$ の実部と虚部の
+線型結合である．座標をさらに回転すれば，ある $\lambda\ge0$ に対して
+\[
+        F(D)/a=t^3-3t\|v\|^2+\lambda(s_1^3-3s_1s_2^2)
+\]
+となる．この基底で $T_Y(D,-,-)/a$ の行列は
+\[
+ \mathcal H(D)=
+   \begin{pmatrix}
+       t&-s_1&-s_2\\
+       -s_1&-t+\lambda s_1&-\lambda s_2\\
+       -s_2&-\lambda s_2&-t-\lambda s_1
+   \end{pmatrix}.
+\]
+直接展開して
+\begin{equation}\label{eq:cyclic-hessian}
+     \det\mathcal H(D)=F(D)/a+(4-\lambda^2)t\|v\|^2,\qquad
+        4-\lambda^2=\frac{u}{a\mu^3(1-p)} .
+\end{equation}
+第二式は $D=D_i$ で $\det\mathcal H(D_i)=0$ となることによる．
+実際 \eqref{eq:rank-two-factor} によりその階数は二以下である．
+さらに \eqref{eq:cycle-cubic} で $x+y=3+\delta$ より
+\[
+           p\le\frac{3-\delta^2}{2(2+\delta)}\le\frac34 .
+\]
+
+\begin{lemma}\label{lem:cyclic-positive-square}
+$E_i$ 以外の素因子 $D$ について $AD^2>0$ が成り立つ．
+また，そのような素因子および全ての可動類 $D\in\mathcal M$ に対して
+\begin{equation}\label{eq:cyclic-negative-bound}
+                   D_Y^3\ge -4u\,\theta(D)^3/\mu^3
+\end{equation}
+である．
+\end{lemma}
+\begin{proof}
+$\sum_i\ell_i(D)=3t$ である．$U$ 上の不変な二次形式は内積の定数倍だから，
+\begin{equation}\label{eq:cyclic-frame}
+          \sum_i(\ell_i(D)-t)^2=3(2+\delta)\|v\|^2 .
+\end{equation}
+係数を求めるには $D_1$ を代入する．三つの値は
+$-\delta,x,y$ であり，\eqref{eq:cycle-cubic} より
+$\delta^2+x^2+y^2-3=3(2+\delta)(1-p)$ である．
+$D$ が $E_i$ 以外の素因子なら一般の各 $F_i$ との交点数は非負である．
+よって左辺は $6t^2$ 以下であり，
+$\|v\|^2\le2t^2/(2+\delta)<t^2$ を得る．
+
+素因子 $D$ に対して，その解消に制限した因子類の交点形式は正の方向を
+高々一つ持つ．$A^2D>0$ なので $\det\mathcal H(D)\ge0$ である．
+$D\in\mathcal M$ についてもこの符号が成り立つ．
+実際，可動線型系の積と極限により，固定成分のない線型系の
+正の有理倍で近似し，豊富な系を少し足すことで定める写像を
+双有理としてよい．Bertini の定理でその一般元は素因子である．
+可動類は $\ell_i$ とも非負に交わる．
+従っていずれについても \eqref{eq:cyclic-hessian} と
+$\|v\|^2\le t^2$ より \eqref{eq:cyclic-negative-bound} が従う．
+\end{proof}
+
+\subsection{可動錐の内外での三乗}
+
+\begin{lemma}\label{lem:movable-equal-cube}
+非零の $D\in\mathcal M$ が $\operatorname{vol}(D)=0$ を満たすなら，
+$D_Y^3\le0$ である．等号なら $D$ は $Y$ 上 nef である．
+\end{lemma}
+\begin{proof}
+任意の模型 $Z$ に対し $\operatorname{vol}(D)\ge D_Z^3$ である．
+実際，big な可動類では nef になる模型をとり補題\ref{lem:drop}を使えばよく，
+一般には $D+\epsilon A$ で近似する．
+$D$ が $Y$ 上 nef でなければ，$A$ から $D$ に向かう線分は
+$D$ に達する前に nef 錐の big な境界点を通る．
+その点を含む余次元一の面の一つをとると，$D$ は対応する極端半直線上で負である．
+$D$ は可動なので収縮は小さく，フロップした模型 $Z$ では
+\[
+                         D_Y^3<D_Z^3\le0 .
+\]
+ここで最初の不等号は Wilson \cite[式(2.1.1)]{WilsonFlop} による．
+係数が正である点は，フロップする各局所模型で，残る頂点の
+単純根の像が制限正根となることと Nabijou--Wemyss
+\cite[第2.3節，系3.1]{NW} による
+\cite[式(3.1)]{Xu}．曲線の大域的な数値類は同じ半直線上で正である．
+\end{proof}
+
+\begin{lemma}\label{lem:rigid-negative-cube}
+$D$ が $E_i$ 以外の固定素因子なら $D_Y^3<0$ である．
+\end{lemma}
+\begin{proof}
+$D_Y^3\ge0$ とする．$D$ は big ではない．
+$D\in\mathcal M$ なら補題\ref{lem:movable-equal-cube}で nef，
+系\ref{cor:nef}で半豊富となり，固定素因子であることに反する．
+従って $A$ と $D$ の間に big な $P\in\partial\mathcal M$ がある．
+正の倍数をとって $P=A+bD$，$b>0$ と書く．
+補題\ref{lem:wall-functional}で $Z,E,\gamma$ を選ぶ．
+$\gamma(A)>0$ より $\gamma(D)<0$ であり，$E=D$ となる．
+従って $T_Z(P,P,D)=0$ である．一方，補題\ref{lem:drop}により
+\[
+     T_Z(P,P,P)\ge T_Y(P,P,P),\qquad
+     T_Z(A,P,P)\le T_Y(A,P,P)
+\]
+である．後者では $Y,Z$ を入れ替えた．差をとると
+\[
+              0=bT_Z(P,P,D)\ge bT_Y(P,P,D)
+                 =b(A^2D+2bAD^2+b^2D^3_Y)>0
+\]
+となる．最後は補題\ref{lem:cyclic-positive-square}による．
+\end{proof}
+
+\begin{proof}[命題\ref{prop:cyclic-height}の証明]
+$E_i$ 自身は $\theta(E_i)=\mu$ で $u\ge1$ である．
+それ以外の固定素因子と，体積零の非零整可動類は
+直前の二つの補題と仮定により $D_Y^3\le-1$ を満たす．
+よって \eqref{eq:cyclic-negative-bound} から従う．
+\end{proof}

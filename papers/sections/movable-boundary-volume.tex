@@ -1,0 +1,144 @@
+% !TeX root = ../cover-cubic.tex
+\section{固定素因子の次数と可動錐の境界}\label{sec:movable-boundary-volume}
+
+以下 $Y$ は普遍被覆とし，$\mathcal M$ は閉可動錐，
+$\mathcal P$ は擬有効錐とする．フロップで得られる滑らかな射影的模型の
+因子類は狭義変換で同一視する．この同一視で $\Lambda,\mathcal M,\mathcal P$
+および体積 $\operatorname{vol}$ は共通である．三重積は模型を添字で示す．
+以後，素因子 $E$ が $h^0(mE)=1$ $(m\ge1)$ を満たすとき
+固定素因子という．これも模型によらない．
+
+\begin{theorem}\label{thm:movable-boundary-volume}
+$\vartheta$ を $\mathcal P\setminus\{0\}$ 上で正の線型形式，
+$M>0$ とする．次の二種類の類 $D$ の全てについて
+$\vartheta(D)\ge M$ と仮定する．
+\begin{enumerate}
+\item 固定素因子．
+\item $\mathcal M\cap\Lambda$ の零でない元で体積が零のもの．
+\end{enumerate}
+このとき
+\begin{equation}\label{eq:movable-boundary-volume}
+       M\operatorname{vol}(P)^{1/3}\le10^9\vartheta(P)
+                       \qquad(P\in\partial\mathcal M).
+\end{equation}
+\end{theorem}
+
+Xu \cite[定理3.1，式(3.6)]{Xu} はファイブレーションがある模型を
+先に除き，big で可動な整類の体積の最小値を少なくとも $27$ として
+行列式を作った．ここではそのどちらの制限も置かない．
+体積の小さい big な整可動類は，それ自身の切断で一点での分離を与える．
+このため，固定素因子に対する下限と，第二の条件の体積が
+\emph{零}の場合だけを調べればよい．
+
+\proofstep{使う錐の性質}
+Kawamata \cite[定理1.9，2.3，2.6，系2.7]{KawCone}，
+Xu \cite[第3.1--3.2節]{Xu} により，big な範囲では $\mathcal M$ は
+局所有理多面錐であり，局所有限個の模型の nef 錐に分解される．
+big な $P\in\mathcal M$ はある模型 $Z$ で nef で，
+$\operatorname{vol}(P)=P_Z^3$ である．
+さらに $P\in\partial\mathcal M$ ならば，そのような $Z$ と
+$Z$ 上の相対 Picard 数一の因子収縮を，$P$ が収縮される曲線に
+直交するようにとれる．実際，$P$ を含む境界の余次元一の面のうち
+一つに沿う部屋をとればよい．小収縮ならばフロップで
+反対側にも部屋がある．ここでは全ての部屋の個数についての有限性は不要である．
+三次元の滑らかな模型からのフロップで滑らかさが保たれることを使う
+\cite[定理2.4，系4.11]{KolFlop}．
+
+\begin{lemma}\label{lem:wall-functional}
+上の $P,Z$ と因子収縮に対し，例外素因子 $E$ は固定素因子で，
+$E$ を覆う $P$ 次数零の有理曲線族がある．
+さらに，$\Lambda$ 上整数値の線型形式 $\gamma$ で
+\[
+     \gamma(P)=0,\quad \gamma(\mathcal M)\ge0,\quad
+     -9\le\gamma(E)<0,\quad \gamma(T)\ge0
+                    \quad(E\ne T\text{ は素因子})
+\]
+を満たすものがある．
+\end{lemma}
+\begin{proof}
+有理曲線による被覆は Kawamata \cite{KawLength} の定理の特別な場合で，
+ここでは直接にも分かる．曲線への収縮では一般ファイバーの成分は
+有理曲線で，その成分との交点を $\gamma$ として
+$-\gamma(E)\in\{1,2\}$ である．
+点への収縮では $-K_E=-E|_E$ は豊富である．
+解消 $\pi:S\to E$ と十分大きい $m$ に対し $H=-mK_E$ とおく．
+一般の $B\in|H|$ は整曲線で，$\pi^*B$ はその正規化である．
+実際，解消は有限個の点の外で有限だから，その点を避けて
+Bertini の定理を使えばよい．
+従って随伴公式と $g(\pi^*B)\le p_a(B)$ から
+$K_S\pi^*H\le K_EH<0$ となる．
+$S$ は小平次元が負なので曲面の分類により有理曲線で覆われる．
+この場合は $\gamma(T)=-E^2T$ とすれば他の素因子とは非負に交わり，
+$1\le E^3\le9$ である．
+最後の上界は Gross \cite[定理5.2]{GrossD} と
+Xu \cite[補題3.3の証明]{Xu} による．
+超曲面特異点の場合には，$f$ を収縮として $f_*\OO_Z(-E)$ が
+極大イデアル，$f_*\OO_Z(-2E)$ がその二乗を含む．
+相対消滅と Riemann--Roch を用いると
+$1+E^3=h^0(E,\OO_E(-E))\le4$ である．
+いずれの場合も $\gamma$ は可動な類で非負である．
+$mE$ と同値な有効因子は $E$ を少なくとも $m$ 回含むので
+$E$ は固定素因子である．
+\end{proof}
+
+\begin{lemma}\label{lem:small-pseudo-moves}
+定理\ref{thm:movable-boundary-volume}の仮定の下で，
+$D\in\mathcal P\cap\Lambda$，$0<\vartheta(D)<M/9$ なら，
+$D$ は big で $\mathcal M$ に属する．
+\end{lemma}
+\begin{proof}
+$D\notin\mathcal M$ とすると，豊富類から $D$ への線分は
+$D$ に達する前に big な $P\in\partial\mathcal M$ を通る．
+補題\ref{lem:wall-functional}の $\gamma$ は出発点で正なので
+$\gamma(D)<0$，従って $\gamma(D)\le-1$ である．
+全ての素因子で $\vartheta+(M/9)\gamma$ が非負だから
+$\mathcal P$ 上でも非負となり，$\vartheta(D)\ge M/9$ に反する．
+よって $D\in\mathcal M$ で，仮定 (2) により big である．
+\end{proof}
+
+\begin{lemma}\label{lem:small-movable-jets}
+同じ仮定の下，ある模型 $Z$ 上の豊富な整類 $L$ について
+$R=(L^3_Z)^{1/3}$，$x=L/R$ とする．
+$M>10^9\vartheta(x)$ ならば非常に一般の点 $z\in Z$ で
+$\varepsilon(L;z)\ge R/2000$ である．
+\end{lemma}
+\begin{proof}
+$s(x)$ は第\ref{sec:nef-boundary-chern}節の量とする．
+$s(x)<1/(48\cdot2^{3/2})$ なら Xu \cite[定理12.1]{Xu} による．
+それ以外ならば，$1/200<1/(48\cdot2^{3/2})$ より
+$0\ne D\in\Lambda\cap\mathcal P$ で $x-D/200\in\mathcal P$ となるものがある．
+$\vartheta(D)\le200\vartheta(x)<M/9$ だから，補題\ref{lem:small-pseudo-moves}
+より，$D$ はある模型 $Z'$ で big かつ nef になる．
+J.~Liu \cite[定理1.2]{JL} より $|4D|$ は $Z'$ 上自由で，
+$D$ が big だから定める射は生成的に有限である．
+従って $Z$ 上の対応する線型系も一般の点の近傍で射を定め，
+その点でのファイバーの局所次元は零である．
+よって一般の $z$ を通る任意の整曲線 $B$ に対し
+$4D B\ge\mult_z B$ となる．
+また，擬有効類 $x-D/200$ を有効な実因子の類の列で近似し，
+それらの台を避けて $z$ をとると，このような全ての $B$ に対して
+$(x-D/200)B\ge0$ となる．これで $xB\ge\mult_z B/800$ を得る．
+\end{proof}
+
+\begin{proof}[定理\ref{thm:movable-boundary-volume}の証明]
+big な $P\in\partial\mathcal M$ が \eqref{eq:movable-boundary-volume}
+に反するとする．補題\ref{lem:wall-functional}で $Z,E$ を選ぶ．
+$P/\operatorname{vol}(P)^{1/3}$ に $Z$ 上の豊富な有理類を
+その三乗が一となるように正規化して近づける．
+十分近い正規化類 $x$ では $M>10^9\vartheta(x)$ である．
+補題\ref{lem:small-movable-jets}と
+補題\ref{lem:equivariant-determinant}の証明を使う．
+ここでは $q_0=\lfloor n R/2000\rfloor-3$ として
+$123\cdot2000/0.245<2\cdot10^6=:C_2$ を使えばよい．
+従ってある有効因子 $D_0\equiv b x$，$b>0$ があり，
+$x$ 次数 $1/(2C_2)$ 以下の整有理曲線上の各点で，重複度が
+$b/(48C_2)$ 以上である．
+
+$E$ を覆う族の一般の整有理曲線の数値類は一定なので，近似が十分なら
+その $x$ 次数は $1/(2C_2)$ 以下である．
+従って $D_0\ge bE/(48C_2)$ を得る．これから
+\[
+        \vartheta(x)\ge\vartheta(E)/(48C_2)\ge M/(48C_2)
+\]
+となり，$48C_2<10^9$ に反する．
+\end{proof}

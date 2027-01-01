@@ -1,0 +1,106 @@
+% !TeX root = ../cover-cubic.tex
+\section{交点数の比と巡回型の有界性}\label{sec:cyclic-bound}
+
+第\ref{sec:cyclic-hessian}節の仮定を保つ．番号の向きを選んで
+\[
+            \xi=2l/e>\eta=2l'/e\ge1
+\]
+とおく．これは一般ファイバー全体 $\Gamma_i$ に対する
+$E_{i+1},E_{i-1}$ の交点数であり，整数である．
+第\ref{sec:exceptional-cycle}節の $x,y$ とは正規化が異なる．
+
+\begin{proposition}\label{prop:cycle-integers}
+$b=E_1^2E_2$，$b'=E_1^2E_3$，
+$R=u\eta-4b'$，$S=u\xi-4b$ とおくと
+\begin{align}
+ R&=u\frac{\xi^2-\eta}{\xi\eta-1},&
+ S&=u\frac{\eta^2-\xi}{\xi\eta-1},\label{eq:cycle-rs}\\
+ J&=u^2-RS=u^2\frac{\xi^3+\eta^3-3\xi\eta+1}{(\xi\eta-1)^2}
+                \in\Z_{>0},\qquad&
+ n^3a&=\frac{3u(\xi+\eta-2)^2(\xi+\eta+1)}{4(\xi\eta-1)} .
+ \label{eq:cycle-j}
+\end{align}
+\end{proposition}
+\begin{proof}
+$D=r_1E_1+r_2E_2+r_3E_3$ とする．
+$D\Gamma_1=0$ なら $E_1D^2=0$ なので，二次式は
+$-2r_1+\xi r_2+\eta r_3$ で割れる．
+$r_1$ を含む項の係数を比較すると
+\begin{equation}\label{eq:cycle-factored}
+      E_1D^2=\tfrac14(-2r_1+\xi r_2+\eta r_3)
+                              (2u r_1+S r_2+R r_3).
+\end{equation}
+$r_2^2,r_3^2$ の比較で $4b'=\xi S$，$4b=\eta R$ となる．
+従って $u\xi=\eta R+S$，$u\eta=R+\xi S$ であり，
+\eqref{eq:cycle-rs} が従う．これを $J$ に代入する．
+分子の正値性は $\xi,\eta,1$ が全て等しくないことによる．
+最後の式は $\xi+\eta-2=6z$ と \eqref{eq:cycle-cubic} による．
+\end{proof}
+
+\begin{theorem}\label{thm:cycle-ratio}
+$Y$ に非零の整 nef 類で三乗が零のものがなければ，
+$\xi/\eta$ は絶対定数以下である．
+\end{theorem}
+\begin{proof}
+$\xi/\eta\to\infty$ となる列を仮定する．
+$nA$ から $E_2$ の係数だけを減らした線分
+\[
+      D_t=E_1+tE_2+E_3,\qquad
+          t_0=(2-\eta)/\xi\le t\le1
+\]
+をとる．$D_{t_0}\Gamma_1=0$ である．可動類は $\Gamma_1$ と非負に
+交わるから，$D_{t_0}$ は $\mathcal M$ の内部にない．従ってある
+$t_*\in[t_0,1)$ で $D_{t_*}\in\partial\mathcal M$ となる．
+
+\proofstep{線分上の三乗の下限}
+\eqref{eq:cycle-factored} を巡回置換して
+\[
+            \frac{d}{dt}D_t^3=3 E_2D_t^2
+              =\tfrac34(\xi+\eta-2t)(2ut+R+S)
+\]
+を得る．$\xi/\eta\to\infty$ のとき $t_0\to0$，
+$(R+S)/u\sim\xi/\eta$ であり，十分先で線分上の微分は正である．
+また \eqref{eq:cycle-factored} とその巡回置換から
+\begin{align*}
+ D_{t_0}^3
+   &=\frac{u(\xi+\eta-2)^2}{4\xi^3(\xi\eta-1)}
+      \bigl(3\xi^3-5\xi^2\eta+6\xi^2+\xi\eta^2-8\xi\eta
+                      +8\xi-4\eta+8\bigr)\\
+   &\sim \frac{3u\xi}{4\eta}.
+\end{align*}
+従って $\operatorname{vol}(D_{t_*})\ge D_{t_*}^3\ge D_{t_0}^3$ より
+$\operatorname{vol}(D_{t_*})/u\to\infty$ である．
+最初の不等式は補題\ref{lem:movable-equal-cube}の証明による．
+
+\proofstep{可動錐の境界での上限}
+一方，命題\ref{prop:cyclic-height}より
+$\vartheta=\theta$，$M=\mu/(4u)^{1/3}$ として
+定理\ref{thm:movable-boundary-volume}を使える．
+$\theta(D_{t_*})=(2+t_*)\mu\le3\mu$ なので
+\[
+             \operatorname{vol}(D_{t_*})\le4u(3\cdot10^9)^3 .
+\]
+これは上の発散に反する．線分の途中に小収縮の壁がいくつあるかは
+この議論に影響しない．
+\end{proof}
+
+\begin{proof}[定理\ref{thm:divisorial-final}の証明]
+そのような因子収縮を持ち $d\to\infty$ となる列を仮定する．
+系\ref{cor:nef}により十分先で非零の整 nef 類の三乗は零にならない．
+命題\ref{prop:point}，定理\ref{thm:orbit-symmetric-intro}および
+命題\ref{prop:cycle-volume}により，$\xi>\eta>0$ の巡回型に限られる．
+定理\ref{thm:cycle-chern-intro}で $c_A$ は有界である．
+定理\ref{thm:contracted-intro}より
+\[
+              1\le u\le18+\tfrac72\mu c_A=O(n).
+\]
+定理\ref{thm:cycle-ratio}で $\xi/\eta$ は有界なので
+$\xi\eta-1\ge\xi\eta/2\gg\xi^2$ である．
+従って \eqref{eq:cycle-j} の二つの式から順に
+\[
+          1\le J\ll u^2/\xi,\qquad
+          n^3a\ll u\xi\ll u^3\ll n^3
+\]
+となり $a$ は有界である．命題\ref{prop:descent}の $d\mid a^2$ に反する．
+これと系\ref{cor:bounded}で結論を得る．
+\end{proof}
