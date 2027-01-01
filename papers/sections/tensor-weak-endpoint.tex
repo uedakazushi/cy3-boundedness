@@ -1,0 +1,61 @@
+% !TeX root = ../frame-development.tex
+\section{テンソルの二階微分の分布}\label{sec:tensor-weak-endpoint}
+
+\begin{proposition}\label{prop:tensor-weak-endpoint}
+表 \eqref{eq:two-tensor-exponents}の二つの場合について，
+$\eta$ が一となる集合を $B$ とすると
+\begin{align}
+ \int_{B\cap\{H\le K\}} |P|^2
+                  &\le C E_\eta K^{2-\beta}\qquad(K\ge1),
+                                                    \label{eq:tensor-weak-shell}\\
+ \mu(B\cap\{|P|>\lambda\})
+                  &\le C E_\eta
+                      \begin{cases}
+                        \lambda^{-2}&(0<\lambda\le1),\\
+                        \lambda^{-p}&(\lambda\ge1)
+                      \end{cases} .                 \label{eq:tensor-weak-endpoint}
+\end{align}
+\end{proposition}
+\begin{proof}
+$h\ge1$ で，滑らかな非減少関数 $\varphi_h$ を
+$1\le\varphi_h\le3$，$0\le\varphi_h'\le1/h$，
+$[h,2h]$ で $\varphi_h'=1/h$，$[3h,\infty)$ で一定とする．
+$w=H^\beta$ について関数 $\Theta_h$ を
+$\Theta_h(1)=0$，$\Theta_h'(w)=\varphi_h(H)$ と定める．
+すると
+\[
+       \Delta\Theta_h(w)
+          =\varphi_h(H)\Delta w+
+                 \beta H^{\beta-1}\varphi_h'(H)|dH|^2 .
+\]
+この式に $\eta$ を掛け，$\Delta w$ に
+\eqref{eq:two-tensor-lower}を用いる．
+左辺の積分は $\Delta$ を切断に移せば，
+$|\Theta_h(w)|\le3(w-1)\le C|T|^2$ によって $C E_\eta$ 以下となる．
+右辺の $\nabla Lu$ を移す計算は定理\ref{thm:norm-square-test}の
+証明で $B$ を一にして $\varphi_h(H)$ を加えたものである．
+新たに現れる $|\varphi_h'(H)|\,|T|$ は一様有界なので
+$I$ と同じ上界を使える．従って \eqref{eq:norm-square-test}より
+\[
+              \int\eta H^{\beta-1}\varphi_h'(H)|dH|^2\le C E_\eta .
+\]
+\eqref{eq:two-tensor-P}で $|P|^2$ を抑え，
+$h\le H\le2h$ において積分すると
+$C E_\eta h^{2-\beta}$ 以下である．$h=1,2,4,\ldots$ で和をとれば
+\eqref{eq:tensor-weak-shell}を得る．
+
+$K\ge2$ なら $\mu(B\cap\{H>K\})\le C E_\eta K^{-2p}$ である．
+従って $K=\max(2,\sqrt\lambda)$ と選んで
+\[
+        \mu(B\cap\{|P|>\lambda\})
+                  \le C E_\eta(K^{-2p}+\lambda^{-2} K^{2-\beta})
+\]
+を用いれば \eqref{eq:tensor-weak-endpoint}が従う．
+\end{proof}
+
+特に質量が有界な集合では，$E_\eta\to0$ ならば
+$P$ の弱 $L^p$ ノルムが零に近づく．
+実際，小さい $\lambda$ においては
+$\mu(B)$ と $C E_\eta\lambda^{-2}$ の小さい方を使い，
+$\lambda^p$ を掛けて上限をとればよい．
+従って任意の $1\le q'<p$ に対し $L^{q'}$ ノルムも零に近づく．

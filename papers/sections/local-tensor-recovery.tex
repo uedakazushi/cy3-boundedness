@@ -1,0 +1,98 @@
+% !TeX root = ../frame-development.tex
+\section{有界な勾配を近似するときの大きい値}\label{sec:local-tensor-recovery}
+
+以下 $\|h\|_{L^{p,\infty}(B)}=\sup_{\lambda>0}
+\lambda\, m_i(B\cap\{|h|>\lambda\})^{1/p}$ とする．
+
+\begin{proposition}\label{prop:local-tensor-recovery}
+\eqref{eq:two-tensor-exponents}のいずれかを用い，
+各固定球で $\int|\Rm_i|^p\,dm_i\to0$ とする．
+テンソル $u_i$ に対し，$T_i=\nabla u_i$ と同じ型の $v_i$ を考える．
+全ての固定球上で，ある $r>2p$ に対して
+\begin{align}
+    &\|u_i\|_\infty+\|v_i\|_\infty+
+          \|Lu_i\|_r+\|\nabla Lu_i\|_2+\|L v_i\|_2\le C,\nonumber\\
+    &\|T_i-v_i\|_2\to0,\qquad
+                |\nabla v_i|^2\text{ は一様可積分}           \label{eq:recovery-assumptions}
+\end{align}
+であるとする．すると全ての固定球上で
+\begin{equation}\label{eq:stronger-recovery}
+        \|T_i-v_i\|_{2p}+
+           \|\nabla T_i-\nabla v_i\|_{L^{p,\infty}}\longrightarrow0 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\proofstep{切断の高い側での試験}
+固定した $B_R$ に対し，$B_{4R}$ の上界を使う．添字 $i$ を省く．
+定理\ref{thm:norm-square-test}により
+$\int_{B_{2R}} H^{2p}$ は有界である．
+大きい固定した $K>2$ を $\|v\|_\infty+2$ より大きく選べば，
+$B_{2R}$ 内で $H>K$ の部分の質量は零に近づく．
+同じ部分で
+\begin{equation}\label{eq:recovery-lower-errors}
+ \int\left\{H^\beta(|\Rm|+|Lu|^2)+|\nabla Lu|
+                             +H^\beta(1+|T|+|Lu|)\right\}=o(1).
+\end{equation}
+実際，$H^\beta$ は $L^{2p/\beta}$ 有界で，
+その共役指数は $p$ である．$|Lu|^2$ には $r/2>p$，
+$|T|$ には $2p>p$ を使う．
+
+$[1,K]$ で零，$[2K,\infty)$ で一の滑らかな非減少関数を
+$\psi$ とする．さらに滑らかな非減少関数 $\varphi$ を
+$1\le\varphi\le3$ とし，$\Theta(1)=0$，
+$\Theta'(w)=\psi(H)\varphi(H)$ とする．
+$\eta$ を $B_R$ で一，$B_{2R}$ の外で零となる切断として，
+$\Delta\Theta(w)$ に $\eta B$ を掛ける．$B$ は
+定理\ref{thm:norm-square-test}で使った $1+C_0^2-|u|^2$ である．
+今回は $\nabla Lu$ の項を \eqref{eq:recovery-lower-errors}で直接抑える．
+$\Theta(w)$ は $H>K$ のみで寄与し $3H^\beta$ 以下，
+$H\ge4K$ では $c H^\beta$ 以上である．
+従って同定理の部分積分により
+\begin{align}
+  &\int_{B_R\cap\{H\ge4K\}} H^{2p}
+       +\int_{B_R\cap\{H\ge2K\}}
+           \left(H^{\beta-2}q^2+H^{\beta-1}\varphi'(H)|dH|^2\right)
+                  \le \epsilon_i \longrightarrow0 .       \label{eq:high-recovery}
+\end{align}
+右辺は $\varphi$ の選択によらない．
+特に $T-v$ の $L^{2p}$ 収束は，
+$H\le4K$ では有界性と二乗収束，それ以外では第一項によって従う．
+
+\proofstep{高い側での二階微分}
+$\varphi$ を命題\ref{prop:tensor-weak-endpoint}の
+$\varphi_h$ とし，$h\ge2K$ とする．
+\eqref{eq:two-tensor-P}と \eqref{eq:high-recovery}より，
+$H\in[h,2h]$ での $|P|^2$ の積分は
+$\epsilon_i' h^{2-\beta}$ 以下となる．
+ここで $\epsilon_i'\to0$ は $h$ によらない．
+$\lambda\ge(4K)^2$ ならば，
+$2K\le H\le\sqrt\lambda$ に対しては二倍ごとの上界の和，
+$H>\sqrt\lambda$ には \eqref{eq:high-recovery}の第一項を使うと
+\[
+   \lambda^p m_i(B_R\cap\{H\ge2K,\ |P|>\lambda\})\le C(\epsilon_i'+\epsilon_i).
+\]
+小さい $\lambda$ には $H>K$ の部分の質量を使える．
+$\nabla v$ の二乗積分もこの部分で消えるため，
+高い側での第二の結論を得る．
+
+\proofstep{有界な側}
+これまでの議論を少し広い球で行い，
+$2K$ から $4K$ の間で一から零に移る滑らかな切断 $\theta(H)$ を使う．
+$Z=T-v$ として
+\[
+           L Z=\nabla Lu-Lv+\mathcal R,\qquad
+                     |\mathcal R|\le C|\Rm|\,|T|
+\]
+に $\eta^2\theta(H)^2 Z$ を掛けて積分する．
+右辺の最初の二項には $Z$ の二乗収束，残りには
+切断上の $T,Z$ の上界と曲率の一乗積分の消滅を使う．
+左辺では部分積分し，交差項には
+\[
+        \int |Z|^2 |d(\eta\theta(H))|^2
+           \le C\int_{\supp\eta}|Z|^2
+                 +C_K\int_{\supp\eta\cap\{2K\le H\le4K\}}|P|^2=o(1)
+\]
+を用いる．従って $\int\eta^2\theta(H)^2|\nabla Z|^2\to0$ である．
+固定球の質量は一様有界で $p<2$ だからこれで十分である．
+\end{proof}

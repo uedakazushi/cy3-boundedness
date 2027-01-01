@@ -1,0 +1,80 @@
+% !TeX root = ../frame-development.tex
+\section{長さの二乗を用いる試験}\label{sec:norm-square-test}
+
+$0\le\eta\le1$ を滑らかな切断とし，
+$|u|\le C_0$ を $\supp\eta$ の上で仮定する．
+$\mu$ による積分の記号を用い，
+\begin{equation}\label{eq:tensor-local-cost}
+      E_\eta=\int_{\supp\eta}\big(
+           |T|^2+|Lu|+|Lu|^{2p}+|\Rm|+|\Rm|^p\big)
+\end{equation}
+とおく．以下の定数は $C_0,k$ と $|d\eta|,|\Delta\eta|$ の上界だけに
+依存してよい．
+
+\begin{theorem}\label{thm:norm-square-test}
+\eqref{eq:two-tensor-exponents}のいずれの場合にも
+\begin{equation}\label{eq:norm-square-test}
+      \int\eta\left(|T|^{2p}+H^{\beta-2}q^2\right)\le C E_\eta .
+\end{equation}
+特に，確率体積測度で $|df|+|d\Delta f|\le C_0$ のとき
+$\int|\nabla^2 f|^{8/3}\le C(1+\int|\Rm|^{4/3})$ である．
+\end{theorem}
+\begin{proof}
+\proofstep{一つの式に二つの正の項を入れる}
+$B=1+C_0^2-|u|^2$ とすると，切断の台で $B\ge1$ であり，
+\[
+            \Delta B=-2|T|^2+2\langle Lu,u\rangle,\qquad
+                                |dB|\le C|T|.
+\]
+\eqref{eq:two-tensor-lower}に $\eta B$ を掛ける．左辺は
+\[
+    \int\eta B\Delta w=
+       \int(w-1)\big(\eta\Delta B+B\Delta\eta+2\langle d\eta,dB\rangle\big)
+\]
+である．$\beta\le1$ なので
+\[
+   (w-1)(1+|T|)\le C|T|^2,\qquad
+   (w-1)|T|^2\ge |T|^{2+\beta}-|T|^2 .
+\]
+定数一を引いたことで，切断の微分の寄与も $E_\eta$ の定数倍となる．
+$X=\int\eta |T|^{2p}$，$Y=\int\eta H^{\beta-2} q^2$ とおくと
+\begin{align}
+      2X+cY
+       &\le C E_\eta+C\int\eta H^\beta
+                         (|Lu|+|Lu|^2+|\Rm|)+ C |I| ,\label{eq:norm-square-raw}\\
+      I&=\int\eta B H^{\beta-2}\langle\nabla Lu,T\rangle .\nonumber
+\end{align}
+
+\proofstep{粗い Laplacian の微分を外す}
+$I$ で $\nabla$ を他の因子に移す．
+$|d(H^{\beta-2})|\,|T|\le C H^{\beta-2}|P|$ と
+$H^{\beta-2}|T|\le1$ を用いれば
+\[
+      |I|\le C E_\eta+C\int\eta |Lu|
+                                   (H^\beta+H^{\beta-2}|P|).
+\]
+\eqref{eq:two-tensor-P}の $|P|\le Hq+C|Lu|$ を使い，
+任意の $\delta>0$ で
+\[
+     |I|\le \delta Y+C_\delta E_\eta
+                        +C_\delta\int\eta H^\beta(|Lu|+|Lu|^2)
+\]
+となる．ここで $H^{\beta-1}q|Lu|$ を
+$H^{(\beta-2)/2}q$ と $H^{\beta/2}|Lu|$ の積に分けた．
+
+\proofstep{指数の確認}
+$H^\beta\le1+|T|^\beta$ とし，$|T|^\beta$ の項に
+指数 $(2+\beta)/\beta$ と $(2+\beta)/2=p$ の Young の不等式を用いる．
+$|Lu|^p$ と $|Lu|^2$ は $|Lu|+|Lu|^{2p}$ 以下である．
+従って $\int\eta H^\beta(|Lu|+|Lu|^2+|\Rm|)$ は
+任意に小さい正の定数倍の $X$ と $E_\eta$ の定数倍の和以下となる．
+\eqref{eq:norm-square-raw}において先に $Y$，次に $X$ を吸収して
+\eqref{eq:norm-square-test}を得る．
+最後の主張では $\eta=1$ とし，
+$\int|\nabla^2 f|^2=-\int\langle df,d\Delta f\rangle$ を用いる．
+\end{proof}
+
+この証明は $|u|$ の上界を微分不等式の試験に使う．
+\cite[第178節]{Dual} で三乗の跡を発散の中に入れた証明は，
+微分不等式が退化する方向で一次の誤差だけを抜き出す
+別の恒等式を与えている．

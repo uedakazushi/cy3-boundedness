@@ -27,6 +27,8 @@ $d=H^3$、$c=Hc_2(X)$、$D$ は $H/d^{1/3}$ の Ricci 平坦計量の直径と�
 
 ## 二次元極限の密度とテンソルの近似
 
+**長さの二乗を用いた評価。** [枠の展開稿定理107.1](../papers/sections/norm-square-test.tex) は、[二つの指数](../papers/sections/two-tensor-exponents.tex) をまとめて、テンソルの勾配には $14/5$ 乗、関数の Hessian には $8/3$ 乗の重みなしの上界を与える。後者では $|df|+|d\Delta f|$ が有界であればよく、極限双対性稿定理179.1で用いた $\int|\nabla^2\Delta f|$ の上界は不要である。[二階微分の分布](../papers/sections/tensor-weak-endpoint.tex) と [高い側の評価](../papers/sections/local-tensor-recovery.tex) を使い、[同稿定理110.2](../papers/sections/tensor-gradient-convergence.tex) で定理99.1の商上の滑らかなコンパクト台の同変テンソルを近似し、一階の誤差を $L^{14/5}$ で、二階の誤差を弱 $L^{7/5}$ で零に近づける。
+
 **Kähler 三次元での枠の展開。** [枠の展開稿定理99.1](../papers/sections/seven-fifths-setting.tex) は、基点の単位球で規格化して各固定球の $\int|\mathrm{Rm}|^{7/5}\,dm_i\to0$ を仮定し、実六次元の閉 Ricci 平坦 Kähler 多様体の極限をユークリッド運動群の閉部分群によるユークリッド空間の商として表す。[二種類の対称化](../papers/sections/tensor-complex-projection.tex) と [階数一の部分での消滅](../papers/sections/rank-one-gradient.tex) を使って [重みを残した勾配評価](../papers/sections/weighted-tensor-heat.tex) を得る。[高い切断での二階微分](../papers/sections/heat-high-level.tex) を抑え、[同稿定理104.1](../papers/sections/cutoff-commutator.tex) と [系105.1](../papers/sections/seven-fifths-quotient.tex) で熱流と微分の交換および座標の勾配を回復する。定理96.1の曲率の指数の変更は含まない。
 
 **曲率の $4/3$ 乗と Hessian の $8/3$ 乗。** [極限双対性稿定理179.1](../papers/sections/four-thirds-curvature.tex) は閉 Ricci 平坦 Kähler 三次元多様体で、確率体積測度を使い $|du|+|\Delta u|+|d\Delta u|\le L$、$\int|\nabla^2\Delta u|\le L$ として

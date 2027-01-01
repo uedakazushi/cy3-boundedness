@@ -1,0 +1,65 @@
+% !TeX root = ../frame-development.tex
+\section{二種類のテンソルに対する指数}\label{sec:two-tensor-exponents}
+
+ここでは $\sigma$ を掛けないときの $14/5$ 乗の評価を得る．
+勾配の長さの冪に対する微分不等式を，
+元のテンソルの長さの二乗を定数から引いた関数で試験する．
+関数の勾配に限れば \cite[定理179.1]{Dual} の別証明にもなり，
+仮定から $\nabla^2\Delta u$ の一乗積分を除くことができる．
+
+$M$ は実六次元の閉 Ricci 平坦 Kähler 多様体，
+$\mu$ は体積測度の定数倍とする．$u$ は滑らかな実共変テンソルで，
+$L=\nabla^*\nabla$ とする．同じ階数のテンソルの有限直和でもよい．
+次の二つの場合を扱う．
+\begin{equation}\label{eq:two-tensor-exponents}
+ \begin{array}{c|ccc}
+        &\beta & p=1+\beta/2 & 2p\\ \hline
+   u\in E_k & 4/5 & 7/5 & 14/5\\
+   u=df\quad(f\text{ は実関数}) & 2/3 & 4/3 & 8/3
+ \end{array}
+\end{equation}
+$T=\nabla u$，$P=\nabla T$，
+$H=(1+|T|^2)^{1/2}$，$U=T/H$，$w=H^\beta$ とする．
+$u=df$ の場合には $T$ は跡も含めた Hessian であり，
+$Lu=-d\Delta f$ である．
+
+\begin{lemma}\label{lem:two-tensor-exponents}
+表のそれぞれの場合に，直交射影 $\Pi$ があり，
+$A=\Pi P$，$h=A:U$ とすると
+\[
+       |P-A|\le C |Lu|,\qquad
+          q^2:=|A|^2-(2-\beta)|h|^2\ge |A|^2/H^2
+\]
+となる．また
+\begin{align}
+    |P|&\le Hq+C|Lu|,\qquad
+              |P|^2\le C(q^2+|dH|^2+|Lu|^2),\label{eq:two-tensor-P}\\
+    \Delta w&\ge c H^{\beta-2}q^2
+             - C H^\beta (|\Rm|+|Lu|^2)
+             -\beta H^{\beta-2}\langle\nabla Lu,T\rangle .
+                                                   \label{eq:two-tensor-lower}
+\end{align}
+\end{lemma}
+\begin{proof}
+第一の場合は第\ref{sec:tensor-complex-projection}節の $\Pi_1$ を使う．
+補題\ref{lem:tensor-two-projections}の最初の上界で定数となった
+項は $Lu$ の定数倍である．
+第二の場合は \cite[第176節]{Dual} の $\Pi_{\mathcal K}$ を
+まず最後の二添字の跡を除いてから作用させる．
+除いた部分の長さは $|d\Delta f|/\sqrt6$ で，射影の誤差は
+$C|d\Delta f|$ 以下となる．また $e\otimes U$ の射影に対する
+同節のノルム評価は，$U$ の跡零部分の長さが $|U|$ 以下であるため，
+跡を含めても成立する．これらの評価は共通に
+\[
+          |\Pi(e\otimes U)|^2\le (2-\beta)^{-1}|U|^2
+                            \qquad (|e|=1)
+\]
+である．従って $(2-\beta)|h|^2\le |U|^2 |A|^2$ であり，
+$|dH-h|\le C|Lu|$ から \eqref{eq:two-tensor-P}も従う．
+
+最後に，$|P|^2-(2-\beta)|dH|^2$ は
+$q^2-C(|Lu|\,|A|+|Lu|^2)$ 以上である．
+$|A|\le Hq$ を使うと $\tfrac12 q^2-C' H^2|Lu|^2$ 以上となる．
+$\Delta w$ の等式と交換公式 \eqref{eq:frame-commutator}により
+\eqref{eq:two-tensor-lower}を得る．
+\end{proof}

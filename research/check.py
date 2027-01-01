@@ -2831,4 +2831,19 @@ def tensor_kahler_weight():
 
 tensor_kahler_weight()
 
+def tensor_norm_square_powers():
+    for beta, p, factor in [(R(4,5),R(7,5),R(5,6)),(R(2,3),R(4,3),R(3,4))]:
+        assert (2-beta)*factor == 1
+        assert beta+2 == 2*p
+        assert beta/(2+beta)+1/p == 1
+        assert beta-1 == (beta-2)/2+beta/2
+        assert -2+(2-beta)/2 == -p
+        assert 1/p+beta/(beta+2) == 1
+        assert 2*p < R(29,10) < 3
+    assert -1+3/R(29,10) > 0
+    x, z, A = symbols("x z A", positive=True)
+    assert simplify(diff((1+x**2)**(R(2,5)),x)-R(4,5)*x*(1+x**2)**R(-3,5)) == 0
+
+tensor_norm_square_powers()
+
 print("Auxiliary equalities and finite checks passed.")

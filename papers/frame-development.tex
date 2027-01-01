@@ -46,7 +46,7 @@
 \newcommand{\Id}{\mathrm{Id}}
 \title{曲率の積分が小さい Ricci 平坦多様体の\\枠の上での熱流とユークリッド運動群}
 \author{}
-\date{2027年1月1日\quad v1.9}
+\date{2027年1月1日\quad v2.0}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -58,6 +58,8 @@
 Kähler 三次元では曲率の $7/5$ 乗平均の消滅で同じ商を得る．
 勾配が階数一のとき曲率との内積が消えることを用い，
 勾配を一定の高さで切ってから熱流と微分を交換する．
+この場合，商の上のテンソルの近似で一階微分の誤差を $L^{14/5}$ で，
+二階微分の誤差を弱 $L^{7/5}$ で零に近づけられる．
 近似列での枠の存在も，球の体積の一様な下界も仮定しない．
 全ての階数のテンソルの接続の熱流に対して，平均した微分を
 反復する．これを枠で評価した同時分布の台を使って極限の空間を作り，
@@ -181,6 +183,11 @@ $c=Hc_2(X)$ とすると $d=o(D^{12}c^3)$ を示す．
 \input{sections/heat-high-level}
 \input{sections/cutoff-commutator}
 \input{sections/seven-fifths-quotient}
+\input{sections/two-tensor-exponents}
+\input{sections/norm-square-test}
+\input{sections/tensor-weak-endpoint}
+\input{sections/local-tensor-recovery}
+\input{sections/tensor-gradient-convergence}
 
 \begin{thebibliography}{99}
 \bibitem{KW}

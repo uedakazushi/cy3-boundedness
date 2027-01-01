@@ -1,0 +1,67 @@
+% !TeX root = ../frame-development.tex
+\section{商の上の滑らかなテンソルの二階までの近似}\label{sec:tensor-gradient-convergence}
+
+\begin{lemma}\label{lem:local-derivative-embedding}
+第\ref{sec:frame-setting}節の体積の規格化で，任意の固定球と
+$2<r<3$ について
+\[
+      \|f\|_{L^r(B_R)}\le C_{R,r}
+            \big(\|f\|_{L^2(B_{2R})}+\|\nabla f\|_{L^2(B_{2R})}\big)
+\]
+がテンソル $f$ に成り立つ．
+\end{lemma}
+\begin{proof}
+切断を掛けた $|f|$ を用いて，台のある実関数について示せばよい．
+$s\in(0,1]$ で
+$\|f-\sH_s f\|_2\le\sqrt{s}\,\|df\|_2$ である．
+\eqref{eq:frame-upper}と半群性から，
+$\sH_s$ は大域の $L^2$ から $B_R$ の $L^\infty$ に
+$C_Rs^{-3/2}$ 以下のノルムをもつ．
+$L^2$ 縮小性との補間により
+\[
+   \|\sH_s f-\sH_{2s} f\|_{L^r(B_R)}
+           \le C_R s^{-3(1/2-1/r)}\sqrt s\,\|df\|_2.
+\]
+$-1+3/r>0$ だから，$s=1/2,1/4,\ldots$ で和をとり，
+時刻一での上界を加えればよい．
+\end{proof}
+
+\begin{theorem}\label{thm:tensor-gradient-convergence}
+定理\ref{thm:seven-fifths}と系\ref{cor:seven-fifths-mark}の下で，
+$\cF$ 上の滑らかなコンパクト台の同変関数 $F$ をとる．
+$F,\partial F,\partial^2 F$ に対する \eqref{eq:recovered}の近似を
+$u_i,v_i,z_i$ とする．このとき，全ての固定球で
+\begin{equation}\label{eq:tensor-gradient-convergence}
+    \|\nabla u_i-v_i\|_{14/5}
+        +\|\nabla^2 u_i-z_i\|_{L^{7/5,\infty}}\to0 .
+\end{equation}
+特に $\Gamma$ の線型部分が固定する定テンソルには，
+各固定球で成分が局所二乗強収束する一様有界な近似 $u_i$ があり，
+\begin{equation}\label{eq:seven-fifths-constant}
+      \|\nabla u_i\|_{14/5}+
+              \|\nabla^2u_i\|_{L^{7/5,\infty}}\to0 .
+\end{equation}
+\end{theorem}
+\begin{proof}
+それぞれの微分も添字を左に加えた滑らかな同変関数であり，
+同じ枠の極限を使う．
+$\nabla u_i-v_i$ の二乗積分は，両方が $\partial F$ に
+局所二乗強収束するので零に近づく．
+同じく $\nabla v_i-z_i$ の二乗積分も零に近づく．
+従って $z_i$ の一様有界性から $|\nabla v_i|^2$ は一様可積分である．
+さらに $Lu_i,\nabla Lu_i,Lv_i$ は各固定球で $L^2$ 有界である．
+補題\ref{lem:local-derivative-embedding}を $Lu_i$ に用いれば
+$14/5<r<3$ で局所 $L^r$ 有界となる．
+以上により命題\ref{prop:local-tensor-recovery}の仮定が満たされる．
+$\nabla v_i-z_i$ の二乗収束をもう一度使えば主張を得る．
+
+定テンソルについては定理\ref{thm:recover-frame}の証明での
+コンパクト台への切断を行い，固定球を広げる対角列を選ぶ．
+$\nabla u_i,Lu_i,\nabla Lu_i$ は各固定球で二乗平均が消えるので，
+$v_i=0$ として命題\ref{prop:local-tensor-recovery}を使える．
+\end{proof}
+
+この結論は二階微分の強 $L^r$ での近似も $1\le r<7/5$ で与える．
+指数 $7/5$ そのものでは分布関数による上界を用いている．
+また一階微分に対する $14/5$ は三より小さいので，
+三乗を必要とする切り口の議論にこのまま適用することはできない．
