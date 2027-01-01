@@ -3089,4 +3089,25 @@ def transverse_chern_integral():
 
 transverse_chern_integral()
 
+# Gram matrix in a unitary frame and scaling in split-peaks, Sections 41–47.
+def check_transition_plane():
+    from sympy import Matrix, symbols, simplify, sqrt, eye, expand
+    p, x = symbols("p x", real=True)
+    h = sqrt(1-p**2)
+    a,b,c,d,e,f = (eye(6)[:, j] for j in range(6))
+    gram_frame = Matrix.hstack(a, p*b+h*c, b, -p*a+h*d, h*e, -h*f)
+    gram = simplify(gram_frame.T * gram_frame)
+    assert expand(gram[:4,:4].charpoly(x).as_expr().subs(
+        gram[:4,:4].charpoly(x).gen, x) - ((x-1)**2-p**2)**2) == 0
+    assert simplify(gram.det()-(1-p**2)**4) == 0
+    r, t, s, ell, lam, delta, nu, b = symbols(
+        "r t s ell lam delta nu b", positive=True)
+    mass_lower = lam**2 * r**4
+    assert simplify(r**2/mass_lower * (r**2 * nu/delta)
+                    - nu/(lam**2*delta)) == 0
+    assert simplify((t*s*ell)/(t*b**2)/(r/b)**2 - s*ell/r**2) == 0
+
+
+check_transition_plane()
+
 print("Auxiliary equalities and finite checks passed.")

@@ -1,6 +1,6 @@
 # 原始次数と整構造
 
-2027-01-01　v18.8　本文と同じ仮定・記号を用いる。本文の証明は [曲線稿](../papers/cy3-boundedness.tex) を参照。
+2027-01-01　v18.9　本文と同じ仮定・記号を用いる。本文の証明は [曲線稿](../papers/cy3-boundedness.tex) を参照。
 
 ## 1. 目標の強さと曲線による帰着
 
@@ -663,3 +663,9 @@ $\lambda(B_s)\le C m(B_s)/s$ の境目で正の上密度があれば、補正熱
 [曲率の拡大極限稿第28–37節](../papers/sections/local-cover-energy.tex) では Ricci 平坦計量の局所被覆の上で体積の下界を仮定する。被覆を完全な Ricci 平坦多様体に延長することは仮定しない。余次元四の商への収束には Cheeger–Colding–Tian や Chen–Donaldson の積分下界が知られている。[命題32.1](../papers/sections/axis-energy-cost.tex) では平行な複素体積形式を使って境界の枠をとり、接続の積分と整数の差から係数を直接出す。切り口の第二基本形式は要らない。
 
 元の球での $E=r^{-2}\int|\mathrm{Rm}|^2dV$ の上界だけでは、[第36節](../papers/sections/downstairs-small-energy.tex) の被覆での上界にならない。被覆での多重度を戻すと $F=r^4\operatorname{Av}|\mathrm{Rm}|^2$ が必要になる。集中点の近くで $F$ は $M r^3$ の定数倍で抑えられるが、大きい半径での $W$ の下界はまだ得ていない。
+
+### 四次元球から離れるときの二方向
+
+[曲率の拡大極限稿第38–42節](../papers/sections/integral-radius-in-four-dimensions.tex) は四座標による局所的な整四次類への Kähler 形式の積分を、六次元での体積の比較に加える。四次元球への近似が続く半径以上では、体積の下界の指数が四となり、二座標による切断の際に Cheeger–Naber の行列式と特異半径の二乗が正確に相殺する。その半径の $\lambda$ 倍までは $\lambda^{-2}$ の損失で済む。
+
+[第43–47節](../papers/sections/concentration-and-outer-class.tex) での複素直線からの傾きは、半径ごとの行列で変換した二つの勾配の張る平面で測る。外側で二方向を複素一次独立に選べても、小さい半径まで傾きの下界が残るとはまだいえない。また大きい球で $E$ が小さくても、より小さい球での $E$ が一様に小さいのは例外の値を除いた点に限られる。

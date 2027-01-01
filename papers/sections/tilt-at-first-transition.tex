@@ -1,0 +1,56 @@
+% !TeX root = ../split-peaks.tex
+\section{分裂する二平面の複素直線からの傾き}
+\label{sec:tilt-at-first-transition}
+
+定理\ref{thm:two-directions-at-first-transition}で，$g'_i$ に関して
+$e_i=\nabla v_i^1$，$f_i=\nabla v_i^2$，
+$\kappa'_i=r_i^{-2}\kappa_i$ とおく．
+
+\begin{proposition}\label{prop:tilt-at-first-transition}
+部分列で，ある $p\in[-1,1]$ に対し全ての固定した球で
+\[
+          \av_{B_R^{g'_i}(x_i)}
+               |\kappa'_i(e_i,f_i)-p|^2\,dV_{g'_i}\to0 .
+\]
+$|p|<1$ ならば，極限は $\R^6$ の閉平行移動群による商となり，
+単位球の体積で規格化した測度の極限は Haar 測度に比例する．
+\end{proposition}
+\begin{proof}
+平行性から $\kappa'_i(e_i,f_i)$ の勾配の長さは
+$2(|\nabla^2 v_i^1|+|\nabla^2 v_i^2|)$ 以下である．
+\eqref{eq:two-coordinate-limits}と球での Poincaré 不等式により
+各固定球で平均からの二乗平均偏差は零に近づく．
+ここで倍の球での勾配の平均を使えばよく，
+例えば第\ref{sec:flat-singular-strata}節の最短線による積分を
+両端が同じ球に属する場合に用いる．
+単位球で平均の極限 $p$ を部分列でとると，
+体積比較により他の半径でも同じ極限である．
+Gram 行列の収束から $|p|\le1$ である．
+
+$|p|<1$ とし，平行な複素体積形式を $\Omega'_i$ と書く．六つの場
+\[
+  e_i,\ f_i,\ J_i e_i,\ J_i f_i,\quad
+       (\operatorname{Re}\Omega'_i(e_i,f_i,\cdot))^\sharp,\quad
+       (\operatorname{Im}\Omega'_i(e_i,f_i,\cdot))^\sharp
+\]
+をとる．全て一様有界で，共変微分は各固定球の二乗平均で零に近づく．
+発散は零である．最初の二つでは調和性，次の二つでは
+Hessian の対称性と $J_i$ の交代性，最後の二つでも
+二つの Hessian の対称性と三形式の交代性を使う．
+
+Gram 行列は定数の正定値行列に二乗平均で近づく．
+実際，最初の四つでは $e_i,f_i$ の Gram 行列と
+$\kappa'_i(e_i,f_i)$ の値で決まり，
+極限の固有値は $1+p,1-p$ が各二個である．
+最後の二つは互いに直交し，前の四つと直交する．長さの二乗は
+\[
+       |e_i|^2 |f_i|^2-\langle e_i,f_i\rangle^2
+                                    -\kappa'_i(e_i,f_i)^2\to1-p^2
+\]
+である．これは $e_i$ を第一の実方向に，
+$f_i$ のその複素直線への直交成分を第二の実方向に合わせた
+ユニタリ枠で分かる．
+従って一定の行列で線形結合して極限の Gram 行列を単位行列にできる．
+測度つき収束を部分列でとり，閉 Ricci 平坦多様体上の
+\cite[命題10.3]{XLi}をこの六つの場に使えば結論を得る．
+\end{proof}

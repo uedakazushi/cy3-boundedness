@@ -1,0 +1,56 @@
+% !TeX root = ../split-peaks.tex
+\section{局所的な四次類からの体積下界}
+\label{sec:mass-from-the-four-class}
+
+閉 Ricci 平坦 Kähler 三次元多様体の列 $(X_i,g_i,o_i)$ で，
+$\overline B_{20}(o_i)$ が中心つきで四次元の同じ半径の
+Euclid 球に収束するとする．
+前節の $\eta$ を固定し，$x\in B_1(o_i)$ で
+\begin{align}
+    a_i(x)&=\max\{0<h\le1: d_4(x,h)\ge\eta\}, \label{eq:mass-stop-radius}\\
+    A_i&=|\langle[\kappa_i],\alpha(o_i,1)\rangle|,\qquad
+    \mu_i=(\operatorname{vol}B_1(o_i))^{-1}dV_{g_i}.       \label{eq:mass-stop-data}
+\end{align}
+十分先の項だけを用いる．以下，ある $c_0>0$ で
+\begin{equation}\label{eq:mass-stop-hyp}
+                         A_i\ge c_0\operatorname{vol}B_1(o_i)
+\end{equation}
+を仮定する．この仮定を三次元極限から得る方法を
+第\ref{sec:concentration-and-outer-class}節に記す．
+
+\begin{proposition}\label{prop:mass-from-the-four-class}
+$a_i(x)$ は正で，
+\[
+             \sup_{x\in B_1(o_i)}a_i(x)\to0,\qquad
+                              d_4(x,a_i(x))=\eta .
+\]
+一様な正の定数 $c$ によって
+\begin{align}
+                a_i(x)&\ge c\sqrt{A_i},                       \label{eq:mass-stop-lower}\\
+            \mu_i(B_h(x))&\ge c h^4\min\{1,(h/a_i(x))^2\}
+                                      \qquad (0<h\le1).       \label{eq:mass-stop-growth}
+\end{align}
+\end{proposition}
+\begin{proof}
+各点の接空間は六次元だから，小さい半径では $d_4>\eta$ となる．
+一方 $0<b<1$ を固定すると，外側の収束により
+$b\le h\le1$，$x\in B_1(o_i)$ で一様に $d_4(x,h)\to0$ である．
+実際，反する点と半径を選んで部分列で収束させ，
+最短線により内球の収束を使えばよい．
+閉球の Hausdorff 連続性から半径に関して $d_4$ は連続である．
+従って最大値は存在し，最初の二つの主張を得る．
+
+$a_i(x)\le h\le1$ では
+\[
+                       \alpha(x,h)=\alpha(o_i,1)
+\]
+である．実際，初めに半径を一に固定して $o_i$ から $x$ まで
+最短線を使い，次に $x$ で半径を下げて
+\cite[補題132.1]{Tensor}の局所一定性を使えばよい．
+前節により $\operatorname{vol}B_h(x)\ge c A_i h^4$ を得る．
+$h=a_i(x)$ として体積の上界 $\omega_6 h^6$ と比べれば
+\eqref{eq:mass-stop-lower}が従う．
+\eqref{eq:mass-stop-hyp}によりこの範囲で
+\eqref{eq:mass-stop-growth}が従い，より小さい半径では
+$a_i(x)$ の球からの Bishop--Gromov 比較を使う．
+\end{proof}

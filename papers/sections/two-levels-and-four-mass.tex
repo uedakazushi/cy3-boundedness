@@ -1,0 +1,59 @@
+% !TeX root = ../split-peaks.tex
+\section{最初の変化の半径より下までの二方向の分裂}
+\label{sec:two-levels-and-four-mass}
+
+\begin{theorem}\label{thm:two-levels-and-four-mass}
+第\ref{sec:mass-from-the-four-class}節と
+第\ref{sec:normalized-singular-scales}節の仮定の下で，
+$\lambda_i,\varepsilon_i\to0$ を正にとり，開集合 $E_i\subset\R^2$ を
+$|E_i|\to0$ として，次のようにできる．
+\begin{enumerate}
+\item $x\in B_1(o_i)$，$u_i(x)\notin E_i$，
+$\lambda_i a_i(x)\le h\le1/2$ ならば，
+ある可逆な下三角行列 $T$ により
+$T(u_i-u_i(x))$ は $B_h(x)$ で誤差 $\varepsilon_i$ の分裂写像である．
+\item 任意に指定した正の有限測度 $\sigma_i$ が
+$\sigma_i(B_2(o_i))\to0$ を満たしていれば，同時に
+\begin{equation}\label{eq:two-levels-and-four-mass}
+       \sup_{\substack{x\in B_1(o_i),\ u_i(x)\notin E_i\\0<h<1/4}}
+                          h^{-2}\sigma_i(B_h(x))\to0
+\end{equation}
+とできる．
+\item $B_{1/2}^2$ のうち $u_i(B_1(o_i))\setminus E_i$ に含まれない
+部分の面積は零に近づく．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+$H_i/\delta_i\to0$ であるから $\lambda_i\to0$ を
+$H_i/(\lambda_i^2\delta_i)\to0$ として選べる．
+命題\ref{prop:projecting-singular-balls}の例外の像を除く．
+測度については命題\ref{prop:projecting-tube-loss}の証明をそのまま使い，
+$\sigma_i(B_2(o_i))$ より十分ゆっくり零に近づく閾値を使えばよい．
+二つの例外集合を覆う開集合を，面積が零に近づくようにとる．
+
+最後の主張を確認する．部分列で $u_i$ の一様極限を
+半径 $4/5$ の閉球上でとる．これは極限の四次元 Euclid 球での
+二つの正規直交な線形座標である．
+実際，\cite[補題1.21(1)]{CN}で $B_1(o_i)$ 上の積の近似がとれ，
+その $\R^2$ 成分は $u_i$ である．
+他方の成分を中心と同じにした点で，
+$\R^2$ 成分が標準基底の $3/4$ 倍となる二点を近似する．
+極限でのこれらの点 $y_1,y_2\in\R^4$ は長さ $3/4$ で直交する．
+任意の点 $z$ の中心までの距離の二乗と $y_j$ までの
+距離の二乗の差を，積の近似と Euclid 球の双方で計算すれば，
+極限の第 $j$ 成分は $\langle z,y_j\rangle/(3/4)$ である．
+
+こうして得た二つの極限座標に他の二つを加え，
+追加した座標は距離の近似から連続に持ち上げる．
+この写像の像は $\R^4$ の半径 $1/2$ の開球全体を含む．
+実際，$B_{3/5}(o_i)$ の境界にその球の点は写らない．
+原点での局所向きの類は零でない．
+これは，同じ四座標を外側での $\alpha(o_i,1)$ を定めた写像と
+内側で直交変換を除いて一様に近くとれ，
+半径 $3/5$ の球面上で零を避けて補間できるからである．
+ここで外側の写像は誤差が零に近づくものを選べ，
+その内側での部分列極限は Euclid 球の等長座標である．
+\eqref{eq:mass-stop-hyp}から類は非零である．
+目標値を原点から動かしても類が変わらないので，全ての値が実現する．
+二成分に戻し，例外集合を除けば第三の主張を得る．
+\end{proof}

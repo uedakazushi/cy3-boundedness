@@ -1,0 +1,56 @@
+% !TeX root = ../split-peaks.tex
+\section{平行移動による商の場合のトーラス}
+\label{sec:transition-flat-torus}
+
+\begin{theorem}\label{thm:transition-flat-torus}
+定理\ref{thm:two-directions-at-first-transition}の点付き極限が
+$\R^6$ の閉平行移動群による商ならば，その形は
+\[
+                     \R^4\times T^j,\qquad j=1,2
+\]
+に限られる．ここで $T^j$ は平坦な実 $j$ 次元トーラスである．
+$j=1$ のときは $r_i/\sqrt{s_i l_i}\to\infty$ である．
+$j=2$ と $g'_i$ の単位球での非崩壊は同値である．
+$j=2$ のとき，命題\ref{prop:smallest-transition-radius}の滑らかな収束で
+$\kappa'_i\to\kappa'$ とすれば
+\begin{equation}\label{eq:transition-flat-torus}
+          \left|\int_{\{0\}\times T^2}\kappa'\right|
+                  =\lim_i A_i/a_i^2
+                  =\lim_i\frac{Q V_i}{t_i r_i^2}.
+\end{equation}
+特に $r_i/\sqrt{s_i l_i}\to\infty$ ならば右辺は零である．
+\end{theorem}
+\begin{proof}
+閉平行移動群の連結成分を除き，残る離散群の張る部分空間を
+用いると，商は $\R^k\times T^j$，$k+j\le6$ である．
+大きい半径を単位として極限をとれば $\R^k$ となるので
+\eqref{eq:first-transition-exit}の不等式と $\eta$ の選択で $k=4$ である．
+同じ式の等号で $j=0$ が除かれる．
+$X_i$ は Ricci 平坦な閉六次元多様体であるから
+\cite[定理1.2]{NC}により，極限の Hausdorff 次元が六であることと
+単位球での非崩壊は同値である．
+従って $j=1$ ならば \eqref{eq:smallest-transition-volume}の右辺は
+零に近づく．
+
+$j=2$ とする．$R$ を $T^2$ の直径に対して十分大きい固定数とする．
+極限で $\R^4$ への射影を使い，
+中心の値を引いた四座標を滑らかな収束によって
+$g'_i$ での半径 $10R$ の閉球の近くに移す．
+その距離の誤差は $\operatorname{diam} T^2+o(1)$ 以下であり，
+像は半径 $5R$ の球を含む．実際，滑らかな収束の同定を
+十分大きい球でとっておけば，内側での距離は一様に収束し，
+半径 $5R+1$ 以下の値の逆像の積トーラスも同定の範囲に入る．
+このとき零点の類は原点に収束する値での一枚の積トーラスで計算できる．
+\cite[補題132.1]{Tensor}を適用でき，$a_i\le R a_i\le1$ だから，
+命題\ref{prop:mass-from-the-four-class}の証明によりその類は
+符号を除いて $\alpha_i$ である．
+$\kappa'_i$ の積分をとり \eqref{eq:concentration-and-outer-class}を
+使えば \eqref{eq:transition-flat-torus}を得る．
+\end{proof}
+
+従って，非崩壊の場合と，崩壊しても分裂する二平面が複素直線から
+離れる場合に上記の積が得られる．
+残る場合には $r_i/\sqrt{s_i l_i}\to\infty$ であり，
+二平面が複素直線に近づく．
+また積が得られた場合にも，そのトーラスの短い閉路が
+より大きい球の中で独立に残ることは，これだけでは従わない．

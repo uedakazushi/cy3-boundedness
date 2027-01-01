@@ -1,0 +1,52 @@
+% !TeX root = ../split-peaks.tex
+\section{二つの調和関数の特異半径}
+\label{sec:normalized-singular-scales}
+
+前節の列で，$u_i=(u_i^1,u_i^2)$ を $B_2(o_i)$ 上の
+調和な分裂写像とし，分裂の誤差が零に近づくとする．
+中心での値は零とする．
+$\omega_{i,1}=du_i^1$，$\omega_{i,2}=du_i^1\wedge du_i^2$ とし，
+\[
+    \nu_{i,l}=\frac{|\Delta|\omega_{i,l}||}{\operatorname{vol}B_1(o_i)}
+                      \qquad(l=1,2),\qquad
+    H_i=\sum_{l=1}^2\nu_{i,l}(B_{3/2}(o_i))
+\]
+とおく．分子では分布の Laplacian の全変動測度を使う．
+\cite[定理1.26(2)]{CN}と体積比較から $H_i\to0$ である．
+
+$\delta>0$ とし，$x\in B_1(o_i)$ に対し
+\begin{equation}\label{eq:normalized-singular-scales}
+ s_{i,\delta}(x)=\sup\left\{0<h<1/2:
+    h^2\nu_{i,l}(B_h(x))>
+                 \delta\int_{B_h(x)}|\omega_{i,l}|\,d\mu_i
+                       \text{ となる }l\in\{1,2\}\text{ がある}\right\}
+\end{equation}
+とおく．空集合の上限は零とする．
+これは \cite[定義1.30]{CN}の特異半径である．
+等号となる半径での端点の取り扱いを避けるため，
+変換定理は $s_{i,\delta}(x)$ より厳密に大きい半径で用いる．
+
+\begin{lemma}\label{lem:normalized-singular-scales}
+十分ゆっくり $\delta_i\downarrow0$ とすれば，
+$s_i'(x)=s_{i,\delta_i}(x)$ として次の条件を同時に課せる．
+\begin{enumerate}
+\item $H_i/\delta_i\to0$，$\sup_{B_1(o_i)}s_i'\to0$．
+\item $s_i'(x)<h\le1/2$ では，ある正の対角成分をもつ下三角行列
+$T=T_{i,x,h}$ があり，$T(u_i-u_i(x))$ は
+$B_h(x)$ 上で誤差 $\varepsilon_i\to0$ の分裂写像である．
+$\varepsilon_i$ は $x,h$ によらない．
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+任意の固定した $b>0$ について $b\le h<1/2$ なら
+$\mu_i(B_h(x))$ は正の下界をもつ．
+また $\int_{B_{3/2}(o_i)}\big||\omega_{i,l}|-1\big|\,d\mu_i\to0$ は，
+勾配の上界と分裂写像の Gram 行列の近似から従う．
+従って $H_i/\delta_i\to0$ とすればそのような半径は
+\eqref{eq:normalized-singular-scales}の集合に入らない．
+第二の条件には \cite[定理1.32]{CN}を用いる．
+その定理で各 $\varepsilon=1/j$ に対し $\delta$ をまず固定し，
+分裂写像の誤差と $H_i/\delta$ を十分小さくして対角にとる．
+$\delta$ を小さくすることは，分裂写像に対する仮定を強くし，
+使用する半径の範囲を狭くするので許される．
+\end{proof}

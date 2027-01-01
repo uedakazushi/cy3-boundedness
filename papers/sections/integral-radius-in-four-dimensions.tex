@@ -1,0 +1,61 @@
+% !TeX root = ../split-peaks.tex
+\section{四次元に近い球から初めて離れる半径}
+\label{sec:integral-radius-in-four-dimensions}
+
+第\ref{sec:projecting-tube-loss}節で残った分裂写像の条件を，
+四次元 Euclid 球への近似が続く範囲で調べる．
+$X$ を閉連結な Kähler 三次元多様体，
+$x\in X$，$h>0$ とし，中心つきの距離で
+\[
+       d_4(x,h)=h^{-1}d_{\mathrm{GH}}
+           \left(\overline B_{10h}(x),\overline B_{10h}^{\,4}(0)\right)
+\]
+とおく．球の距離には周囲の距離を使う．
+$\eta>0$ を十分小さく固定する．特に，
+半径十の四次元球と六次元球の間の距離，および四次元球と
+各 $j=0,1,2,3,5$ の $j$ 次元球の間の距離より小さくする．
+$d_4(x,h)\le\eta$ のときには \cite[補題132.1]{Tensor}の
+局所向きの類が定義されるようにする．
+
+\begin{lemma}\label{lem:integral-radius-in-four-dimensions}
+$d_4(x,h)\le\eta$ とする．
+$\alpha(x,h)\in H_2(X;\Z)/\{\pm1\}$ を上記の類とし，
+$\kappa$ を計量の Kähler 形式とする．絶対定数 $c>0$ により
+\begin{equation}\label{eq:integral-radius-in-four-dimensions}
+        \operatorname{vol} B_h(x)\ \ge\
+                         c\,|\langle[\kappa],\alpha(x,h)\rangle|\,h^4 .
+\end{equation}
+また $d_4(x,h)\to0$ となる列では
+$c$ を $\omega_4-o(1)$ にできる．
+ここで $\omega_4$ は Euclid 四次元単位球の体積である．
+\end{lemma}
+\begin{proof}
+$\delta=d_4(x,h)$ とし，まず $h=1$ に直す．
+距離近似の四座標を第\ref{sec:cutting-a-quotient-axis}節と同じく
+各々 $1$-Lipschitz に近似し，さらに滑らかにして
+$P=(P^1,\ldots,P^4)$ とする．
+閉球の近くまで定義し，中心の値を引く．
+各成分の勾配の上界を $1+\delta$ とし，元の近似からの
+値の誤差は $C\delta$ 以下にできる．
+閉球の外まで定義するには，距離による最小値の延長を用いればよい．
+従って \cite[第132節]{Tensor}での距離の誤差と像の稠密性の条件を満たす．
+
+$B_{1-C'\delta}^{\,4}(0)$ 内の非負の滑らかな密度 $\phi$ を
+積分一でとる．$C'$ は十分大きく固定する．
+零点での局所向きの類は，$\phi(P)dP^1\wedge\cdots\wedge dP^4$
+の零延長で実係数に移せる．すなわち，零点を含む上記の四次元の
+開球の中のコンパクト台の向きの類を引き戻す．
+この形式の台は $B_1(x)$ に入る．
+任意の正規直交二枠上で $|\kappa|\le1$ だから
+\[
+    |\langle[\kappa],\alpha(x,1)\rangle|
+      \le \|\phi\|_\infty(1+\delta)^4\operatorname{vol} B_1(x).
+\]
+実際，四つの微分の外積の長さと，その直交補の単位二枠での
+Kähler 形式の値を掛ければよい．
+$\|\phi\|_\infty$ の下限は
+$(\omega_4(1-C'\delta)^4)^{-1}$ である．
+これで特に第二の主張が従い，$\eta$ を一様に小さくして第一の
+主張を得る．距離の単位を戻すとき，
+体積は $h^6$ 倍，Kähler 形式は $h^2$ 倍である．
+\end{proof}

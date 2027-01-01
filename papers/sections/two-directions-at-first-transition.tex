@@ -1,0 +1,59 @@
+% !TeX root = ../split-peaks.tex
+\section{最初に四次元球から離れたときに残る二方向}
+\label{sec:two-directions-at-first-transition}
+
+前節の $\hat g_i,o_i,u_i$ に定理\ref{thm:two-levels-and-four-mass}を
+$\sigma_i=|\Rm_{\hat g_i}|^2dV_{\hat g_i}$ として使い，
+そこで得た例外集合を $E_i$ とする．
+
+\begin{theorem}\label{thm:two-directions-at-first-transition}
+任意に
+\[
+   x_i\in B_1^{\hat g_i}(o_i),\qquad u_i(x_i)\notin E_i,\qquad
+   a_i=a_i(x_i),\quad r_i=b_i a_i,\quad g'_i=r_i^{-2}g_i
+\]
+ととる．ここで $a_i(x_i)$ は $\hat g_i$ で計算する．
+次が成り立つ．
+\begin{enumerate}
+\item $c\sqrt{s_i l_i}\le r_i=o(t_i)$ であり，各固定した $R>0$ で
+\begin{equation}\label{eq:first-transition-energy}
+         \int_{B_R^{g'_i}(x_i)}|\Rm_{g'_i}|^2\,dV_{g'_i}\to0 .
+\end{equation}
+\item $g'_i$ の任意の点付き極限 $(Y,x)$ は $\R^2\times Z$ と等長である．
+$d_4$ を同じ定義で極限の閉球に用いると
+\begin{equation}\label{eq:first-transition-exit}
+             d_4(x,1)=\eta,\qquad d_4(x,R)\le\eta\quad (R\ge1).
+\end{equation}
+\item 拡がる球上の調和関数
+\[
+              v_i=a_i^{-1}T_i(u_i-u_i(x_i))
+\]
+を，$g'_i,x_i$ で \eqref{eq:two-coordinate-limits}を満たし，
+各成分の勾配が二以下となるようにとれる．
+$T_i$ は可逆な下三角行列で，部分列で $v_i$ の極限を
+上記の $\R^2$ への射影とできる．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+命題\ref{prop:mass-from-the-four-class}と
+\eqref{eq:concentration-and-outer-class}から $r_i$ の範囲が従う．
+$\hat g_i$ での半径 $R a_i$ で
+\eqref{eq:two-levels-and-four-mass}を使い，
+積分を $a_i^{-2}$ 倍すると \eqref{eq:first-transition-energy}を得る．
+また各固定した $R\ge1$ で十分先に $R a_i\le1$ であるから，
+閉球の収束で \eqref{eq:first-transition-exit}が従う．
+
+十分ゆっくり $R_i\to\infty$ として $R_i a_i\le1/2$，
+$R_i^6\varepsilon_i^2\to0$ とする．
+定理\ref{thm:two-levels-and-four-mass}を半径 $R_i a_i$ で用い，
+行列 $T_i$ をとる．単位を替えると $v_i$ は半径 $R_i$ の球で
+誤差 $\varepsilon_i$ の分裂写像である．
+体積比較で各固定した半径 $R$ に制限すると，
+二乗平均に $(R_i/R)^6$ 以下の損失を許して
+\eqref{eq:two-coordinate-limits}を得る．
+\cite[補題1.21(1)]{CN}で，任意の固定した半径の上で
+$v_i$ を一つの成分とする積の近似が得られる．
+半径をゆっくり増やし対角にとると，同じ $v_i$ の局所一様極限が
+大域的な積の射影となる．実際，もう一つの因子は積の球の
+被覆数の上界により部分列で点付き極限をもつ．
+\end{proof}

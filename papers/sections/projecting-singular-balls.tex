@@ -1,0 +1,53 @@
+% !TeX root = ../split-peaks.tex
+\section{特異半径にある球の平面への像}
+\label{sec:projecting-singular-balls}
+
+\begin{proposition}\label{prop:projecting-singular-balls}
+十分先で，任意の $0<\lambda\le1$ に対し
+\begin{equation}\label{eq:projecting-singular-balls}
+ \left|u_i\{x\in B_1(o_i):s_i'(x)\ge\lambda a_i(x)\}\right|
+                    \le \frac{C H_i}{\lambda^2\delta_i}.
+\end{equation}
+ここで左辺は二次元の Lebesgue 外測度である．
+\end{proposition}
+\begin{proof}
+指定された各 $x$ で $s_i'(x)/2<h\le s_i'(x)$ となる
+\eqref{eq:normalized-singular-scales}内の半径を一つとる．
+十分先で全ての $x$ について $6h<1/2$ である．
+半径 $6h$ で補題\ref{lem:normalized-singular-scales}の
+行列をとり，$v=T(u_i-u_i(x))$ と書く．
+$|dv^1\wedge dv^2|$ は $B_{6h}(x)$ の平均で一に近づき，
+体積比較から $B_h(x)$ の平均でも一に近づく．
+従って
+\begin{align}
+  (\det T)^{-1}
+     &\le\frac{2}{\mu_i(B_h(x))}
+                      \int_{B_h(x)}|\omega_{i,2}|\,d\mu_i,       \label{eq:projecting-gram}\\
+  |u_i(B_{5h}(x))|
+     &\le C h^2(\det T)^{-1}.                                \label{eq:projecting-area}
+\end{align}
+第二式は $v$ の勾配上界による．
+$h>(\lambda/2)a_i(x)$ だから
+\eqref{eq:mass-stop-growth}から
+$\mu_i(B_h(x))\ge c\lambda^2 h^4$ である．
+さらに $|\omega_{i,2}|\le 2|\omega_{i,1}|$ である．
+この二点と $h$ の選び方を順に使うと，ある $l$ について
+\[
+ \begin{split}
+   |u_i(B_{5h}(x))|
+    &\le C\lambda^{-2}h^{-2}\int_{B_h(x)}|\omega_{i,l}|\,d\mu_i\\
+    &\le C\lambda^{-2}\delta_i^{-1}\nu_{i,l}(B_h(x)).
+ \end{split}
+\]
+従って五倍被覆補題で $B_h(x)$ の互いに素な部分族を選ぶと，
+その五倍球が指定された点を全て覆い，
+像の面積の和は \eqref{eq:projecting-singular-balls}の右辺以下となる．
+\end{proof}
+
+この証明は \cite[第1.2，4節]{CN}で使われた外積と行列式の相殺を
+二つの座標に適用したものである．
+特に $\det T$ の上界は要求していない．
+六次元で通常の体積比較だけを使うと
+$h^2/\mu_i(B_h(x))\le C h^{-4}$ しか得られない．
+ここでは四次類の積分で与えた下界により $h^{-2}$ となり，
+\eqref{eq:normalized-singular-scales}の左辺の二乗に合う．

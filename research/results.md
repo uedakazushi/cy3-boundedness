@@ -27,6 +27,10 @@ $d=H^3$、$c=Hc_2(X)$、$D$ は $H/d^{1/3}$ の Ricci 平坦計量の直径と�
 
 ## 二次元極限の密度とテンソルの近似
 
+**二つの調和座標の分裂が続く半径。** [曲率の拡大極限稿補題38.1](../papers/sections/integral-radius-in-four-dimensions.tex) は四次元 Euclid 球に近い半径 $h$ の球で、局所的な四次類の Poincaré 双対と Kähler 形式のペアリングの絶対値 $A$ を用い、体積に $c A h^4$ の下界を与える。[命題41.1](../papers/sections/projecting-singular-balls.tex) と [定理42.1](../papers/sections/two-levels-and-four-mass.tex) は Cheeger–Naber の特異半径を用い、面積が消える値を除いて二つの座標の分裂が、四次元球から初めて離れる半径の小さい倍数まで続くことを示す。座標の線形変換を許す。
+
+[命題43.1](../papers/sections/concentration-and-outer-class.tex) と [定理44.1](../papers/sections/two-directions-at-first-transition.tex) は三次元極限の集中点にこれを適用する。良い値の上では最初に四次元球から離れる半径 $r$ は $c\sqrt{s l}\le r=o(t)$ を満たし、その単位で二方向が分裂し曲率の二乗積分は消える。[命題45.1](../papers/sections/smallest-transition-radius.tex)、[命題46.1](../papers/sections/tilt-at-first-transition.tex) と [定理47.1](../papers/sections/transition-flat-torus.tex) は非崩壊なら極限が $\mathbb R^4\times T^2$ となることと Kähler 形式の積分の値を示す。崩壊しても二平面が複素直線から離れれば $\mathbb R^4\times S^1$ を得る。
+
 **局所被覆での小さい曲率の二乗積分。** [曲率の拡大極限稿定理28.1](../papers/sections/local-cover-energy.tex) は Picard 数一で平行な特殊ユニタリ構造をもつ射影三次元多様体の開集合の正規被覆で、$\operatorname{vol} B_r\ge v r^6$、$E=r^{-2}\int_{B_r}|\mathrm{Rm}|^2dV\le\epsilon(v)$ なら内側の半径 $r/2$ の球で $r^{2+j}|\nabla^j\mathrm{Rm}|\le C_j(v)\sqrt E$ を示す。閉 $16r$ 球がコンパクトであることを仮定する。
 
 [境界の接続](../papers/sections/relative-chern-integral.tex) を [三次元球面商](../papers/sections/sphere-transgression.tex) 上で積分し、[切り口](../papers/sections/cutting-a-quotient-axis.tex) を動かすと [命題32.1](../papers/sections/axis-energy-cost.tex) により $\mathbb R^2\times(\mathbb R^4/\Gamma)$ への非崩壊の収束で $\liminf E\ge32\pi^3/|\Gamma|$ となる。[接錐](../papers/sections/cones-with-vanishing-energy.tex) をとって [残る錐の分類](../papers/sections/flat-singular-strata.tex) と孤立商の排除を合わせる。[定理36.1](../papers/sections/downstairs-small-energy.tex) は元の球での二乗平均を用いる。[系37.1](../papers/sections/energy-at-controlled-radii.tex) は三次元極限の集中点で、最後の長さ $l$ の固定倍の球上で $l^{2+j}|\nabla^j\mathrm{Rm}|\le C_j D^{-5/2}t^{-3/4}$ を与える。

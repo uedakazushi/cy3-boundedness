@@ -25,7 +25,7 @@
 \widowpenalty=6000
 \title{Calabi--Yau 三次元多様体の曲率の拡大極限\\二方向の分裂と局所被覆}
 \author{}
-\date{2027年1月1日\quad v1.3}
+\date{2027年1月1日\quad v1.4}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -45,6 +45,9 @@ Picard 数一の射影三次元多様体については，開集合の正規被�
 球面商に近い環状領域を調べ，非自明な孤立平坦商への非崩壊の収束を除く．
 さらに，実余次元四の商の境界で接続を積分することで，
 非崩壊の正規被覆上の小さい曲率の二乗積分から内部の正則性を導く．
+三次元への崩壊では，局所的な四次類を積分して球の体積を下から抑え，
+四次元球への近似が初めて失われるときの二方向の分裂を，
+二つの調和関数のほとんどの値に対して得る．
 \end{abstract}
 
 \input{sections/split-peak-setting}
@@ -84,6 +87,16 @@ Picard 数一の射影三次元多様体については，開集合の正規被�
 \input{sections/small-energy-on-covers}
 \input{sections/downstairs-small-energy}
 \input{sections/energy-at-controlled-radii}
+\input{sections/integral-radius-in-four-dimensions}
+\input{sections/mass-from-the-four-class}
+\input{sections/normalized-singular-scales}
+\input{sections/projecting-singular-balls}
+\input{sections/two-levels-and-four-mass}
+\input{sections/concentration-and-outer-class}
+\input{sections/two-directions-at-first-transition}
+\input{sections/smallest-transition-radius}
+\input{sections/tilt-at-first-transition}
+\input{sections/transition-flat-torus}
 
 \begin{thebibliography}{99}
 \bibitem{Benoist} O.~Benoist,
@@ -113,6 +126,11 @@ Picard 数一の射影三次元多様体については，開集合の正規被�
 \bibitem{Dual} \emph{非崩壊 RCD 空間の双対性と Calabi--Yau 三次元多様体の崩壊極限}，
 \href{https://github.com/uedakazushi/cy3-boundedness/blob/main/papers/limit-duality.tex}
 {\texttt{limit-duality.tex}}，v4.7．
+\bibitem{NC} G.~De Philippis and N.~Gigli,
+\emph{Non-collapsed spaces with Ricci curvature bounded from below},
+\arx{1708.02060v3}.
+\bibitem{XLi} X.~Li, \emph{The Morrison--Kawamata cone conjecture in dimension three},
+\href{https://hexagonmath.org/2612.03531v2}{Hexagon:2612.03531v2}.
 \bibitem{Tensor} \emph{曲率の積分が有界な崩壊でのテンソルの近似と二次元極限}，
 \href{https://github.com/uedakazushi/cy3-boundedness/blob/main/papers/tensor-limits.tex}
 {\texttt{tensor-limits.tex}}，v2.2．

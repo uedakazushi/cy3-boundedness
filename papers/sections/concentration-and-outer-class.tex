@@ -1,0 +1,65 @@
+% !TeX root = ../split-peaks.tex
+\section{集中点を中心とする外側の四次類}
+\label{sec:concentration-and-outer-class}
+
+\cite[定理92.1，定理131.1，系136.1]{Tensor}の列に戻り，
+原始偏極を $H_i$，その三乗を $d_i$，トーラスの類を
+$\alpha_i$ とする．この節から $g_i,\kappa_i$ は直径一の
+計量とその Kähler 形式，球や作用素の単位を替えたときは明記する．
+\cite[定理169.1]{Dual}の定数 $Q>0$ を使う．
+
+\begin{proposition}\label{prop:concentration-and-outer-class}
+上記の $K_i$ を結論を保って選び直し，ある固定した十分大きい
+$B$ をとると，任意の $o_i\in K_i$ について次が成り立つ．
+\[
+        b_i=t_i/B,\qquad \hat g_i=b_i^{-2}g_i,\qquad
+                             \hat\kappa_i=b_i^{-2}\kappa_i
+\]
+とおく．以下の球と体積は $\hat g_i$ による．
+半径二十の閉球は四次元の同じ半径の Euclid 球に収束し，
+$B_2(o_i)$ 上で第\ref{sec:normalized-singular-scales}節の
+$u_i$ をとれる．また
+\begin{align}
+   \alpha(o_i,1)&=[\alpha_i]_\pm,\qquad
+   A_i=|\langle[\hat\kappa_i],\alpha_i\rangle|
+       =(Q+o(1))\frac{V_i}{t_i b_i^2}
+                \asymp\frac{s_i l_i}{b_i^2}
+                \asymp\operatorname{vol}B_1(o_i),       \label{eq:concentration-and-outer-class}\\
+   \int_{B_2(o_i)}|\Rm_{\hat g_i}|^2\,dV_{\hat g_i}
+                        &\le C D_i^{-2}\longrightarrow0 . \label{eq:concentration-and-outer-energy}
+\end{align}
+\end{proposition}
+\begin{proof}
+\cite[命題96.1，系136.1]{Tensor}の選択で，
+\cite[命題133.1，定理131.1]{Tensor}の類の一致も課す．
+具体的には，ほとんど全ての標本で，十分大きい整数 $A$ があり，
+十分先で全ての辺上の点において半径 $[A s_i,t_i/A]$ での類が
+$[\alpha_i]_\pm$ となる．類の局所一定性により，該当する写像の
+存在と類の指定は開条件で，辺と半径の閉区間がコンパクトなので
+この条件を用いても可測である．通過確率の正の下界を残して
+$A$ と開始番号を一様にできる．
+
+$t_i$ の単位での積極限 $\R^3\times(\R/L\Z)$ について
+$L$ の正の下界を一様に選んであり，$B>A$ を
+$100/B<L$ となるように固定する．
+このとき $K_i$ の各点で一様に半径 $20 b_i$ の球が
+$b_i$ の単位で四次元 Euclid 球に近づく．
+従って半径 $b_i$ での類は $K_i$ 上で局所一定で，
+$[\alpha_i]_\pm$ となる条件を加えて閉包をとっても変わらない．
+こうして類を指定し，\cite[第96，97，136節]{Tensor}と同じく
+通過点とその測度を選べる．
+また，$t_i$ の単位での点付き極限は二方向を分裂するから，
+\cite[補題1.21(2)]{CN}を用いて $u_i$ をとれる．
+ここでは $B$ が固定であり，$b_i$ の単位でも積極限となる．
+
+$n_i=\alpha_i\cdot H_i$ とおく．
+$[\kappa_i]=H_i/(D_i^2d_i^{1/3})$ であり
+$6D_i^4t_i n_i/d_i^{1/3}\to Q$ だから
+\eqref{eq:concentration-and-outer-class}の等式を得る．
+比較には $V_i\asymp t_i s_i l_i$ と，
+直径一での球に対する \cite[定理92.1]{Tensor}の上下界
+$\operatorname{vol}_{g_i}B_{b_i}(o_i)\asymp V_i b_i^4/t_i$ を使う．
+同じ定理で半径 $2b_i$ での曲率の二乗積分は
+$C D_i^{-2} b_i^3/t_i$ 以下である．$b_i^{-2}$ 倍して
+\eqref{eq:concentration-and-outer-energy}が従う．
+\end{proof}

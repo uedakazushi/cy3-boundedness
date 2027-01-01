@@ -1,0 +1,40 @@
+% !TeX root = ../split-peaks.tex
+\section{非崩壊の場合と半径の下限}
+\label{sec:smallest-transition-radius}
+
+\begin{proposition}\label{prop:smallest-transition-radius}
+定理\ref{thm:two-directions-at-first-transition}で，
+$g'_i$ での単位球の体積に正の下界があるとする．
+特に $r_i\le C\sqrt{s_i l_i}$ ならこれが成り立つ．
+このとき各 $R>0$，$j\ge0$ で
+\[
+           \sup_{B_R^{g'_i}(x_i)}|\nabla^j\Rm_{g'_i}|\to0
+\]
+である．部分列の点付き滑らかな極限は
+$\R^6$ の離散的な平行移動群による商となる．
+\end{proposition}
+\begin{proof}
+\eqref{eq:integral-radius-in-four-dimensions}を半径 $a_i$ で使うと
+\begin{equation}\label{eq:smallest-transition-volume}
+   \operatorname{vol}_{g'_i} B_1^{g'_i}(x_i)
+                 \ge c A_i/a_i^2\ge c' s_i l_i/r_i^2
+\end{equation}
+であり，特に述べた十分条件を得る．
+単位球での下界を仮定すると，固定した $R>1$ で
+半径 $2R$ の球の体積比にも $R$ による正の下界がある．
+\eqref{eq:first-transition-energy}と定理\ref{thm:local-cover-energy}を，
+$X_i$ 自身と恒等被覆に使えば曲率の主張が従う．
+同定理の証明により各固定球で調和半径にも正の下界がある．
+従って滑らかな収束をとれ，極限は平行な $\mathrm{SU}(3)$ 構造をもつ
+完備平坦多様体である．$v_i$ は内部評価で滑らかに収束し，
+極限の二つの勾配は平行な正規直交系となる．
+
+普遍被覆 $\R^6$ 上で，任意の被覆変換の線形部は
+この二方向を固定し $\mathrm{SU}(3)$ に属する．
+二方向が複素一次元を張れば直交補では $\mathrm{SU}(2)$ に属し，
+複素二次元を張れば線形部は恒等である．
+前者で直交補での作用が非自明なら，その上で固有値一をもたない．
+さらに二方向の成分は大域的な関数から得ているので，
+その平面内に平行移動成分はない．
+従ってこの被覆変換が不動点をもち，矛盾である．
+\end{proof}
