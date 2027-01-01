@@ -27,6 +27,10 @@ $d=H^3$、$c=Hc_2(X)$、$D$ は $H/d^{1/3}$ の Ricci 平坦計量の直径と�
 
 ## 二次元極限の密度とテンソルの近似
 
+**被覆内の強擬凸領域と孤立商。** [曲率の拡大極限稿定理22.1](../papers/sections/small-complex-cores.tex) は Picard 数一の滑らかな射影三次元多様体の開集合の正規被覆を扱う。強擬凸領域の中のコンパクトな正次元解析集合が、直径より境界までの距離が大きい部分に収まれば、領域内に [コンパクトな因子](../papers/sections/pulling-back-a-prime-divisor.tex) はない。[四次コホモロジー](../papers/sections/fourth-homology-of-the-domain.tex) は消え、Kähler 形式が境界で完全なら領域は Stein である。
+
+[系25.1](../papers/sections/contact-links-in-covers.tex) では Zhou の Weinstein 充填の障害を使う。[球面商の環状領域](../papers/sections/round-annuli-in-covers.tex) を除くことにより、[定理27.1](../papers/sections/isolated-quotient-limit.tex) は Ricci 平坦で非崩壊のとき、非自明な孤立平坦商の頂点の球への収束を除外する。これは曲率の積分に上界を課さず、被覆の次数を制限しない。
+
 **等位面に沿う極限。** [曲率の拡大極限稿定理13.1](../papers/sections/flat-tube-at-a-level.tex) では二つの調和関数による分裂を仮定する。曲率上界を一つの等位面から距離一未満に限っても、単位球の体積または各固定球での曲率の二乗積分が零に近づけば、この範囲の内部で曲率が消える。[等位面上の上限](../papers/sections/returns-on-a-level.tex) を使い、[法線方向](../papers/sections/flatness-in-normal-directions.tex) に平坦性を伝える。[内在距離](../papers/sections/intrinsic-level-distances.tex) での [指数写像](../papers/sections/exponential-map-of-the-level.tex) を使うと、横方向の極限は [平行移動による商](../papers/sections/subgroup-on-the-level.tex) である。
 
 [定理19.1](../papers/sections/loss-on-a-level.tex) は二つの条件を等位面の上で全ての小半径 $r$ に要求する。一つは行列の変更を許す二方向の分裂、もう一つは $r^{-2}\int_{B_r}|\mathrm{Rm}|^2dV$ の小ささである。曲率を制御できる半径が消えるなら、極限は崩壊し、半径を決める高曲率点は等位面に垂直な方向にある。[系20.1](../papers/sections/location-of-tube-loss.tex) は等位面をその方向へ動かすと半径が一次で減少することを示す。[命題21.1](../papers/sections/projecting-tube-loss.tex) で二番目の条件は小面積の例外を除いて成立する。

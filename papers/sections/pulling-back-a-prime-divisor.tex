@@ -1,0 +1,65 @@
+% !TeX root = ../split-peaks.tex
+\section{像の素因子の引き戻しと交点数}
+\label{sec:pulling-back-a-prime-divisor}
+
+\begin{lemma}\label{lem:pulling-back-a-prime-divisor}
+定理\ref{thm:small-complex-cores}の仮定の下で
+$W$ はコンパクトな既約因子を含まない．
+\end{lemma}
+\begin{proof}
+そのような因子 $E$ があるとし，
+$D=\pi(E)\subset X$ を被約構造で考える．
+$E$ はコンパクトで $\pi$ は局所双正則だから，像は閉じた既約解析的
+超曲面である．従って射影多様体 $X$ の素因子であり，豊富である．
+
+\proofstep{引き戻した因子の成分}
+$\pi^*D$ を $\widetilde U$ 上の因子とし，
+$K$ に交わる既約成分を考える．
+$z\in K\cap\pi^{-1}(D)$ なら，ある $e\in E$ と被覆変換 $\gamma$ があり
+$z=\gamma e$ とできる．しかも
+\[
+             \gamma E\subset W,\qquad \gamma E\subset K .
+\]
+第一の包含は $\operatorname{diam} E\le\operatorname{diam}K$
+と \eqref{eq:small-complex-cores}による．実際，$z$ から
+$W$ の外へ行く曲線は必ず $\partial W$ を通る．第二の包含は
+コンパクトな既約解析集合であることによる．
+恒等被覆ではこの二つの包含は直接成り立つ．
+
+$\pi^{-1}(D)$ は集合として $E$ の被覆変換による像の和集合であり，
+この族は局所有限である．局所有限性は $E$ のコンパクト性と
+被覆変換の固有不連続性から従う．
+従って $K$ に交わる成分は全てコンパクトで，有限個であり，
+他の成分はこれらと交わらない．重複度を入れたこれらの和を $D_0$ とすれば，
+$D_0$ は零でなく，その台の近くで $\pi^*D$ と一致する．
+これが，写像の単射性がなくても交点数に使える性質である．
+
+\proofstep{正則関数の零因子との比較}
+$f(E)$ で零になり恒等的には零でない $S$ 上の正則関数を選び，
+その $W$ への引き戻しを $g$ とする．これは Stein 空間の
+点の分離により選べる．
+$\operatorname{div}(g)=A+B'$ と分け，$A$ は $D_0$ と共通な
+成分をその重複度つきで全て集めたものとする．
+$E$ が含まれるから $A\ne0$ である．
+$\widetilde\kappa$ を引き戻した Kähler 形式として
+\begin{align}
+   0&=D_0\cdot\operatorname{div}(g)\cdot[\widetilde\kappa]\notag\\
+    &=A\cdot D_0\cdot[\widetilde\kappa]
+                   +D_0\cdot B'\cdot[\widetilde\kappa]>0 .
+                                                    \label{eq:positive-negative-pullback}
+\end{align}
+最初の等号は主因子の線束の自明性による．
+第二項は，共通成分のない有効因子の固有交叉が有効であり，
+その台がコンパクトであることから非負である．
+第一項は $A$ の各成分上で
+$\mathcal O(D_0)=\pi^*\mathcal O_X(D)$ を使う．
+$D$ が豊富なので右辺の第一 Chern 類に正の代表があり，
+Kähler 形式との積の積分は正である．
+
+ここでコンパクトな因子二つの交叉の対称性は，
+台つき第一 Chern 類の積でみればよい．
+すなわち，一方の台つきの類を通常の類に送って他方の因子上で
+積分したものは，二つの台つきの類と閉形式の積の積分である．
+特異な因子上でも正の代表の積分は正則部分の積分で計算できる．
+以上の矛盾で主張を得る．
+\end{proof}

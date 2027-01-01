@@ -1,0 +1,67 @@
+% !TeX root = ../split-peaks.tex
+\section{開集合の被覆内の強擬凸領域}
+\label{sec:small-complex-cores}
+
+ここからは Picard 数一の条件を局所被覆の曲率の問題に使う．
+まずは Ricci 平坦性を仮定しない．
+
+$X$ は滑らかな連結複素射影三次元多様体，$\rho(X)=1$ とする．
+$U\subset X$ は連結開集合，
+$\pi\colon\widetilde U\to U$ は連結な正規被覆とする．すなわち
+分岐をもたず，被覆変換群は各ファイバーに推移的に作用する．
+恒等写像も含める．$X$ の Kähler 計量を引き戻して使い，
+距離は $\widetilde U$ の中で測る．
+$W\Subset\widetilde U$ を空でない滑らかな境界をもつ
+連結な強擬凸領域とする．
+$\overline W$ はコンパクトである．
+
+\begin{theorem}\label{thm:small-complex-cores}
+$W$ の中の全ての正次元のコンパクト既約解析集合が
+一つのコンパクト集合 $K\subset W$ に含まれ，
+\begin{equation}\label{eq:small-complex-cores}
+                     \operatorname{diam} K<d(K,\partial W)
+\end{equation}
+を満たすとする．このとき次が成り立つ．
+\begin{enumerate}
+\item $W$ はコンパクトな複素曲面を含まない．
+\item $H^4(W;\R)=0$ であり，
+$H^2(\overline W;\R)\to H^2(\partial W;\R)$ は単射である．
+\item $W$ の Kähler 形式の類が $\partial W$ で零ならば
+$W$ は Stein である．特に $H^2(\partial W;\R)=0$ ならばそうである．
+\end{enumerate}
+$\pi$ が恒等写像であれば \eqref{eq:small-complex-cores}は不要である．
+\end{theorem}
+
+ここで $\rho(X)=1$ を使うのは，$X$ の任意の素因子が豊富であることに
+限られる．実際，豊富な類との混合交点数の正値性によりその数値類は
+豊富な類の正の倍数である．
+開集合の被覆は有限枚とは限らず，$\pi$ が $W$ 上で単射であることも
+仮定していない．
+
+\subsection{Stein 空間への固有写像}
+
+以下で使用する複素解析の事実を明記する．
+強擬凸性から境界の近くで滑らかな強多重劣調和な定義関数をとれる．
+実際，負の側を領域とする定義関数 $\varphi$ に対して
+$\varphi+C\varphi^2$ を使い，大きい $C$ で複素法線の方向を補えばよい．
+従って \cite[定理3.1]{Sibony}により $W$ は Stein 空間の固有な
+モディフィケーションである．同定理の関数には，この定義関数の定数倍を
+境界の近くで使える．強い Levi 形式の下界は定数倍で得られ，
+$\epsilon\log|\varphi|$ との比較は関数が有界なので成り立つ．
+
+正規化を経由し，Stein 分解をとると，正規 Stein 空間 $S$ と
+連結ファイバーをもつ固有双有理正則写像
+\[
+                             f\colon W\longrightarrow S
+\]
+を得る．ここでは Stein 空間上の有限写像の全空間も Stein であることを
+用いた．$S$ は複素次元三である．
+正次元のファイバーをもつ点の集合 $B$ は固有写像のファイバー次元の
+上半連続性に関する解析集合の定理から解析的である．
+これは $f(K)$ に含まれるからコンパクトで，Stein 空間上の
+コンパクト解析集合は有限集合なので $B$ は有限である．
+恒等被覆で \eqref{eq:small-complex-cores}を仮定しないときも，
+強多重劣調和な定義関数の最大値原理で，境界に十分近い帯を避けて
+このようなコンパクト集合 $K$ を選べる．
+$f$ は $S\setminus B$ の上で同型であり，
+$W$ の任意のコンパクト既約解析集合は $f$ で一点に写る．

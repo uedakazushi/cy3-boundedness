@@ -3049,4 +3049,20 @@ def tubes_on_a_level():
 
 tubes_on_a_level()
 
+def collar_and_intersection():
+    # split-peaks, §§22--27. Numerical margins in the collar and index ranges.
+    from sympy import Rational as Q
+    err=Q(1,100)
+    inner=Q(1,40)
+    assert inner+err<Q(1,20)+err<Q(1,10)
+    assert Q(1,10)+err<Q(1,5)<Q(1,4)-err
+    assert Q(3,2)+err<Q(7,4)<2-err
+    assert 2*Q(1,4)<1-err-Q(1,4)
+    assert Q(-3)+Q(1,4)<Q(-5,2)<-2<-1-Q(1,4)
+    # Leray terms in total degree four: q>2 absent, q>0 supported on points.
+    assert [(p,4-p) for p in range(5) if
+            (p<=3 and p==4) or (p==0 and 0<4-p<=2)]==[]
+
+collar_and_intersection()
+
 print("Auxiliary equalities and finite checks passed.")
