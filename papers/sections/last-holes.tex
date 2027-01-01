@@ -1,0 +1,130 @@
+% !TeX root = ../mirror-lattice.tex
+\section{最後の円周を作る底の除外球}\label{sec:last-holes}
+
+比較の単位を $s$ にとる．
+命題\ref{prop:horizontal-avoidance}の道の一つの中心 $x$ で，
+$F(x)=0$ とし，最初の二つの角座標を $\pi$ とする．
+分点では，前後の調和座標を中心で零にして線型補間したものを，
+各部分での変化が $B_{L_0 r}(x)$ で一様に $s$ 以下となるように分ける．
+各部分の時間を $0\le t\le1$ と書き直す．
+従って $F_t$ は $t$ の一次関数，
+$\sup|\partial_t F_t|\le s$ である．
+横の角座標 $\pi$ にはこの間共通のものを使える．
+実際，第一の角座標と $F_t$ の三座標での管の定義域が
+$O(s)=o(u)$ だけ変わり，第二の角座標に必要な条件は
+一つの少し広い管で得られる．
+分点以外では単に $F_t=F$ とする．
+
+$M$ は十分大きい固定定数とし，以下の写像にはさらに広い定義域を使う．
+\[
+   P_t=(F_t,\pi),\qquad B=(-M s,M s)^2\times Y_i .
+\]
+この節の $P_t$ は四座標の写像である．
+第\ref{sec:two-circle-stages}節の円周束の全空間 $P_b$ とは区別する．
+$t=0$ で命題\ref{prop:circle-tower}の束 $\mathcal P$ をとり，
+\eqref{eq:stage-Q}で $P$ を $P_t$ に替えて $Q_t$ を作る．
+$D_a$ に使う関数の定義域を大きくしておけば，
+$\varphi_a,g_{ac},G_{ac}$ は同じものでよい．
+$\mathcal P$ 上では常に $\beta_a=\sum_c\chi_c dG_{ac}$ を使ってよい．
+特に $\|d\vartheta\|_\infty=o(1)/s$ が成り立つ．
+この上界は \eqref{eq:stage-G}で分割を微分して従う．
+以下，時間方向の計量を $s^2dt^2$ とする．
+
+\begin{proposition}\label{prop:last-holes}
+$[0,1]\times\mathcal P$ において，各時刻の除外部分を
+\[
+              \bigcup_j B_{d_j'}(q_j(t)),\qquad
+       \sum_j(d_j')^2=o(s^2),\quad d_j'\ge v,\quad
+                         |\dot q_j(t)|\le C s
+\]
+と選べる．$F_t$ が不変のとき $q_j$ は定数でよい．
+除外部分の外では
+\[
+                  (t,z)\longmapsto(t,Q_t(z))
+\]
+は主円周束となり，各ファイバーの長さは $(1+o(1))k$，
+その向きは $A_iw_2$ に一様に近い．
+時刻ごとに五座標は命題\ref{prop:two-circle-stages}の
+微分の条件を満たす．時間を含めた束にも，
+$\alpha=(A_iw_2)^\flat$ の引き戻しを平均して接続を作れ，
+その曲率 $\widehat K$ は
+\begin{equation}\label{eq:swept-curvature}
+       |\widehat K|(t,q)\le C\operatorname{Av}_{Q_t^{-1}(q)}
+                                                  |\nabla A_i|
+\end{equation}
+を満たす．ここで枠はこの一つの比較の間は固定する．
+特に，各指定した時刻で $|b|<C_0s$，
+$C_0<M$ において，面積 $o(s^2)$ の部分を除き，
+$F_t=b$ 上で二段の束の全体が得られる．
+\end{proposition}
+
+\begin{proof}
+\proofstep{小さい尺度での閾値}
+$v\le a\le s$ で
+$p_i(a)\asymp a^5/(r u s)$ である．
+\eqref{eq:bad-four}に代えて，
+$\epsilon=(r u)^{1/8}$ とし，閾値を
+\[
+        \epsilon^4\,\frac{a}{s}\,\frac{p_i(a)}{a^4}
+                \ge c\epsilon^4 a^2/(r u s^2)
+\]
+とする．これを超える球の中からの互いに素な選択で，
+五倍した球の半径の二乗和は $C\sqrt{r u}\,s^2$ 以下である．
+この球を $Q_t$ により底に移す．
+必要なのはその球が少なくとも一つの時刻で管に達するときだけで，
+このとき球と中心は十分広い管に常に入る．
+$Q_t$ は一様 Lipschitz で，$\partial_t Q_t$ は
+\eqref{eq:stage-Q}から $O(s)$ である．
+従って，中心の像を $q_j(t)$ とし，半径を十分ゆっくり発散する
+倍率で大きくして主張の半径を得る．
+
+\proofstep{除外後の近似}
+残した $q$ から距離 $O(a)$ 以内に $Q_t(z)$ があるならば，
+$z$ では $a$ 以上 $s$ 以下の閾値の比較が全て使える．
+実際，そのいずれかに違反すれば，中心は選んだ同程度以上の
+球の五倍の中にあり，$q$ も除外される．
+$s$ 以上は \eqref{eq:horizontal-avoidance}を使う．
+よって定理\ref{thm:thin-defects}の証明と同じく
+体積，作用，微分の和の評価を得る．
+$Q_t$ は $s$ の単位で $\R^4\times T$ の四座標と円周座標に
+定数の移動を除いて一致する．
+実際，命題\ref{prop:circle-tower}の第三の条件と同じく，
+\eqref{eq:stage-Q}の補正は一様に $o(s)$ である．
+$F_t-F_0$ の $s$ の単位での極限は定数である．
+これは二つの水平の関数に同じ枠で
+命題\ref{prop:thin-length}の微分の比較を使えばよい．
+各逆像の幅に使う補題\ref{lem:pair-model}も各 $t$ で成立する．
+
+各 $q$ は $Q_t$ の像から $o(s)$ 以内にある．
+実際，まず四つの成分を補題\ref{lem:pair-model}で近似し，
+その点での $s$ の極限で円周成分も指定すればよい．
+もし距離の最小値が $v$ の正の定数倍以上なら，
+その値と $v$ の大きい方を単位にして上の比較を使える．
+命題\ref{prop:two-circle-stages}の証明の五座標が
+極限で全射であることに反する．従って最小値は $o(v)$ である．
+$v$ での五座標の微分の一様収束から逆像は空でない．
+同命題と同じ直径の議論と陰関数定理で，
+各逆像は一つの滑らかな円周である．
+
+\proofstep{時間を含めた接続}
+$v$ の単位で局所的に見れば，時間成分も含めて
+写像は平坦な射影に有界な時間方向の線型項を加えた写像に
+部分列で $C^2$ 収束する．
+実際，空間の二階微分については
+命題\ref{prop:two-circle-stages}の証明を使う．
+$\partial_t F_t$ の空間微分は有界で，$\partial_t^2 F_t=0$ である．
+時間を $st$ で測った二階微分では，
+$G$ や $\chi_c$ に一つ時間微分が当たるごとに，
+空間での一階微分と同じ上界を使える．
+\eqref{eq:stage-Q}において $g_{ac},\varphi_a$ は時間によらない．
+従って時間を含む二階微分も $v$ 倍すれば $O(v/s)=o(1)$ である．
+境界時刻では補間を少し延長して同じことが成り立つ．
+
+従って時間を含めても円作用と逆の微分は一様有界で，
+写像の非零の特異値には一様な正の下界がある．
+補題\ref{lem:fourth-connection}の Cartan の公式の計算から，
+時間を含む接続の曲率にも \eqref{eq:swept-curvature}が成り立つ．
+接続を一つの時刻に制限すれば，その時刻だけで平均した接続である．
+最後に固定した時刻での除外球を水平面に射影すれば
+面積の主張が従う．
+\end{proof}

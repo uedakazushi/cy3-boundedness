@@ -1,0 +1,88 @@
+% !TeX root = ../mirror-lattice.tex
+\section{二次元トーラスの変更の誤差}\label{sec:changing-tori}
+
+補題\ref{lem:fiber-comparison}の比較で，$J=0$，$p\ne0$ とする．
+前後の枠から作った一形式を $\alpha,\alpha'$ とする．
+枠を変更しないときは $\alpha'=\alpha$ である．
+\eqref{eq:two-slice-interpolation}のパラメータを $\tau$ と書いて，
+所定の $b$ での解を $S_\tau$ とする．
+この節では向きをそろえた後の比較を行う．
+時間の計量を $s^2d\tau^2$ として
+\[
+       \mathcal S=\{(\tau,z):z\in S_\tau\},\qquad
+                    U=B_{C s}(x)
+\]
+とする．$C$ は以下の全ての $S_\tau$ を含むように固定する．
+$\mathcal S$ の計量は直積から入れる．
+
+\begin{lemma}\label{lem:changing-tori}
+両端で選んだ接続について \eqref{eq:third-holonomy}の値を
+$a,a'$ と書く．このとき
+\begin{align}
+ |a'-a|\le C\big(&s\operatorname{Av}_{\mathcal S} |d\alpha|
+      +s\operatorname{Av}_{S_1}(|d\alpha|+|d\alpha'|)
+          +\operatorname{Av}_{S_1}|\alpha'-\alpha|\big) .
+                                  \label{eq:changing-tori}
+\end{align}
+右辺の形式の大きさは，元の空間での大きさを用いる．
+\end{lemma}
+
+\begin{proof}
+\proofstep{同じ第三の角座標の使用}
+補題\ref{lem:fiber-comparison}で固定した最初の第三の角座標を
+$\varphi$ と書く．$\mathcal S$ 上で
+$(\tau,z)\mapsto(\tau,\varphi(z))$ は
+区間と周期 $h$ の円周の積上の円周束である．
+各ファイバーの長さは $(1+o(1))k$ である．
+この束の各点で，射影の非零の特異値は一様に上下から抑えられ，
+弧長による円作用とその逆の微分は有界である．
+以下，これを確かめる．
+
+$F=b$ 上で五つの座標の空間微分は両方の表示で
+同じ直交射影に一様に近く，その二階微分は $v$ 倍して $o(1)$ である．
+これは第\ref{sec:two-circle-stages}節の証明と同じ局所収束である．
+座標を $\pi_\tau=(1-\tau)(\pi-y)+\tau(\pi'-y')$ とすると，
+$\partial_\tau\pi_\tau=O(s)$，その空間微分は $O(1)$ である．
+従って $v$ の単位での $s\tau$ を含む座標
+\[
+                (s\tau,F-b,\pi_\tau,\varphi)
+\]
+は，極限で有界な時間の線型項を含む射影に局所 $C^2$ で収束する．
+各点での最後の円周を含む固定近傍上で，
+陰関数定理によりこれらの座標を指定した解は円周上の
+小さなグラフになる．$S_\tau$ 上の $\varphi$ のファイバーが
+連結であることは補題\ref{lem:fiber-comparison}の証明で示したので，
+このグラフがファイバー全体である．
+命題\ref{prop:last-holes}と同じ弧長の計算が適用できる．
+これで上記の主張が従う．
+また $\operatorname{Vol}(\mathcal S)\asymp s h k$，
+$\operatorname{Vol}(S_\tau)\asymp h k$ である．
+
+\proofstep{円筒での積分}
+$\alpha$ の引き戻しを $\mathcal S$ のこの円作用で平均し，
+補題\ref{lem:fourth-connection}の接続を作る．
+各時刻での制限は $S_\tau$ だけで同じ平均をとった接続である．
+$\mathcal S$ 上では $S_\tau$ での第三の次数一の元
+$\delta$ を，初めのものから運ぶ．
+終点でこれは指定した元に等しい．
+実際，$N_b$ で消える条件と次数一の条件が保たれることと
+命題\ref{prop:central-extension}の一意性による．
+底の円筒上の切断をとると，$\delta$ は各時刻でその切断が与える
+一次ホモロジー類に，ファイバーの類の同じ実数倍を加えたものである．
+後者の接続の積分は常に同じである．
+よって Stokes の公式と \eqref{eq:fourth-average}の証明により，
+両端の値の差を $h$ で割った絶対値は
+$C s\operatorname{Av}_{\mathcal S}|d\alpha|$ 以下である．
+
+\proofstep{終点での角座標の変更}
+$S_1$ 上では，先ほどの $\varphi$ と新しい表示の第三の角座標が
+同じ次数を与える．二つの円作用に補題\ref{lem:normalized-circle}を
+適用できる．実際，向き付きのファイバーはどちらも枠で
+$w_2$ の向きに近く，平均した $\alpha,\alpha'$ の生成場での値は
+$(1+o(1))k$ である．この補題の右辺を足せば
+\eqref{eq:changing-tori}となる．
+\end{proof}
+
+上の議論で，$\mathcal S$ 上の接続を作るときには，
+後の選択の $\alpha'$ はまだ使わない．枠を変更する際に
+$\alpha$ と $\alpha'$ を比較するのは最後の一つのトーラス上だけである．

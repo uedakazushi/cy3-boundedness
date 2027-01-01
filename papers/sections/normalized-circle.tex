@@ -1,0 +1,68 @@
+% !TeX root = ../mirror-lattice.tex
+\section{円作用を変更したときの積分の差}\label{sec:normalized-circle}
+
+$p\ne0$ の場合には，命題\ref{prop:euler-sweep}の最後の評価を使う．
+そのために，まず同じ二次元トーラス $S$ の上で，
+第四の円周の表示を変更したときの誤差を抑える．
+$\delta$ は $H_1(S,\R)$ の元である．
+以下の補題の要点は，$\delta$ の大きさを用いないことである．
+
+\begin{lemma}\label{lem:normalized-circle}
+向きをもつ二次元トーラス $S$ に，周期 $h$ の円周への
+二つの劣浸 $l_0,l_1$ があり，同じ原始的な一次類を与えるとする．
+$d l_j$ の長さとその逆は有界で，向き付けた各ファイバーの長さは
+$k$ と比較でき，$k\le C h$ とする．
+弧長による円作用 $\phi_{j,t}$，$0\le t\le1$ と逆の微分は
+一様有界とし，生成場を $T_j$ とする．
+一様有界な一形式 $\alpha_0,\alpha_1$ に対し，
+\[
+  \bar\alpha_j=\int_0^1\phi_{j,t}^*\alpha_j\,dt,\qquad
+  f_j=\bar\alpha_j(T_j)/k,\qquad \theta_j=\bar\alpha_j/f_j
+\]
+とおく．$f_j\ge c>0$ とする．
+$\delta$ の $l_j$ での次数が一ならば
+\begin{equation}\label{eq:normalized-circle}
+    \left|\frac1h\int_\delta(\theta_1-\theta_0)\right|
+        \le C\operatorname{Av}_S
+                \big(|\alpha_1-\alpha_0|+h|d\alpha_0|+h|d\alpha_1|\big).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+二つの $\theta_j$ は円周上の円周束の接続だから閉じており，
+ファイバーの共通の類 $c_4$ でいずれも積分が $k$ である．
+従って $\theta_1-\theta_0$ の類は $[d l_0]$ の倍である．
+$S$ での外積を用いれば
+\begin{equation}\label{eq:angle-wedge}
+    \left|\frac1h\int_\delta(\theta_1-\theta_0)\right|
+                  =\frac1{h k}\left|\int_S\theta_1\wedge\theta_0\right| .
+\end{equation}
+ここでは $l_j$ が与える同じ整一次類は $[d l_j/h]$ のことである．
+
+$\bar\alpha_1=f_1\theta_1$ とし，$f_1$ を底の円周上の関数とみなす．
+Cartan の公式より
+\[
+       |df_1|\le C |d\bar\alpha_1|,\qquad
+                 \operatorname{osc} f_1\le C h\operatorname{Av}_S|d\alpha_1| .
+\]
+後者は底の長さ $h$ の円周で微分の絶対値を積分し，
+余面積公式と作用の微分の上界を使えばよい．
+よって \eqref{eq:angle-wedge}の右辺の $\theta_1$ を
+$\bar\alpha_1$ と取り替えて，
+定数倍と $C h\operatorname{Av}_S|d\alpha_1|$ の誤差で上から抑えられる．
+ここで $\operatorname{Vol}(S)\asymp h k$ と
+$\|\theta_j\|_\infty\le C$ を用いた．
+
+各 $j$ で $\bar\alpha_j-\alpha_j$ は，
+完全形式と，絶対値の平均が $C k\operatorname{Av}_S|d\alpha_j|$ 以下の
+一形式の和である．実際，$\phi_{j,t}^*\alpha_j$ を微分し，
+Cartan の公式を $t$ で積分すれば，完全形式のほかには
+$\phi_{j,t}^*\iota_{T_j}d\alpha_j$ の重み付き積分しかない．
+閉じた $\theta_0$ との積分では完全形式は消え，
+$\bar\alpha_0\wedge\theta_0=0$ である．従って
+\[
+ \frac1{h k}\left|\int_S\bar\alpha_1\wedge\theta_0\right|
+ \le C\operatorname{Av}_S\big(|\alpha_1-\alpha_0|+k|d\alpha_0|+k|d\alpha_1|\big).
+\]
+これで \eqref{eq:normalized-circle}を得る．
+\end{proof}

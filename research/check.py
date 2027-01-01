@@ -1855,4 +1855,26 @@ def circle_tower64():
         assert simplify((1+r*u/s)*vol/(ell*v)-r*u/ell*(s+r*u))==0
 circle_tower64()
 
+# Mirror lattice, Sections 37–47. Probabilities for the support of
+# a relative chain, scale of the coarea estimate and the comparison of
+# circle integrals without dependence on the winding in the fourth circle.
+def relative_sweep65():
+    r,u,s,v,t,d,rho,h,k = symbols("r65 u65 s65 v65 t65 d65 rho65 h65 k65",positive=True)
+    assert simplify((r*u/d**2)*(d**4/(r*u))-d**2)==0
+    assert simplify(t/s*(t**5/(r*u*s))/t**4-t**2/(r*u*s**2))==0
+    assert simplify((r*u*s*v)*s**4/(r*u)-s**4*s*v)==0
+    assert simplify(rho**(-1)*rho**(-2)*rho**5-rho**2)==0
+    assert simplify(s/(h*k*s**4)*(s**4*h*k)-s)==0
+    a,b,z,p,q = symbols("a65 b65 z65 p65 q65")
+    theta0,theta1 = Matrix([a,k]),Matrix([b,k])
+    delta = Matrix([1,z])
+    assert expand(Matrix.hstack(theta1,theta0).det()-k*(theta1-theta0).dot(delta))==0
+    assert R(11,100)+R(2,5)<1
+    # On reversing the orientation of both Y and circle 3, p is
+    # unchanged. The class of circle 4 is unchanged and E reverses.
+    rev = Matrix.diag(-1,1)
+    assert -rev*Matrix([p,q])==Matrix([p,-q])
+    assert rev*Matrix([0,1])==Matrix([0,1])
+relative_sweep65()
+
 print("Auxiliary equalities and finite checks passed.")

@@ -1,0 +1,77 @@
+% !TeX root = ../mirror-lattice.tex
+\section{平坦な円板の内点の錐点の排除}\label{sec:no-interior-cone}
+
+\begin{theorem}\label{thm:no-interior-cone}
+系\ref{cor:three-triangles}で二次元の極限は
+平坦な長方形または平坦な三角形である．
+三角形の角は順序を除いて
+\begin{equation}\label{eq:last-triangles}
+    (\pi/2,\pi/3,\pi/6),\qquad
+    (\pi/2,\pi/4,\pi/4),\qquad
+    (\pi/3,\pi/3,\pi/3)
+\end{equation}
+のいずれかである．
+\end{theorem}
+
+\begin{proof}
+内点に錐点があるとする．
+定理\ref{thm:halfturn-cones}により内点の回転は半回転である．
+これを与える閉路を使う．定理\ref{thm:isotropic-pair}により，
+二つの円周束を扱う第\ref{sec:circle-tower}節以後の仮定が満たされる．
+命題\ref{prop:small-variation}の巡回列をとる．
+選ばれた始点で $J=0$，$p\ne0$ である．
+
+第三の角座標の正方向を $n_2$，最後の円周の正方向を $w_2$ として，
+各辺の両端で量 $a$ を測る．
+一つの辺の中では，$E$ とその第三の次数 $p$ が保たれる．
+従って $\delta=E/p$ は同じ元として運ばれる．
+一つの頂点でも，第三の次数と全空間で零になる条件から
+$\delta$ を一致させて比較できる．
+命題\ref{prop:small-variation}によって，
+最初の向きを平行に運んだときの $a$ の変化の総和は，
+最後の始点での比較を含めて絶対値が $o(1)$ である．
+
+一周した後には，$w_2$ は変わらず，$n_2$ は $-n_2$ となる．
+従って始点で，同じトーラスに戻して見ると，
+四次元の逆像で零になる実直線は同じであり，
+その中で第三の次数一となる元は $-\delta$ である．
+最後の円周の向きとそれに用いる $\alpha$ は変わらない．
+実際，始めと終わりでは同じ二つの調和関数を同時に負にしており，
+$\Theta_i$ にその二つの勾配を入れた一形式は同じである．
+始点での角座標を，この向きに合わせて終点でも使えば，
+同じ接続に対して $a$ は $-a$ となる．
+より明示的には，最後の頂点では始点の表示で
+第三の角座標を負にし，$Y_i$ の $n_1$ の向きも変えてから
+補題\ref{lem:changing-tori}を使う．
+この変更は第四の円作用を変えないので，
+比較の最後の数は始点での数のちょうど負である．
+
+従って始点で $2|a|=o(1)$ である．
+これは補題\ref{lem:initial-slice}と
+定理\ref{thm:torsion-period}の第二の主張に反する．
+以上で内点に錐点がないことが従った．
+このとき円板は \cite[定理95.1]{Dual} の
+長方形または三角形であり，角は系\ref{cor:three-triangles}による．
+\end{proof}
+
+\begin{corollary}\label{cor:polygon-or-interval}
+Picard 数一の滑らかな複素射影 strict Calabi--Yau 三次元多様体で，
+$b_3$ に上界を置き，原始偏極の次数 $d_i$ が発散するとする．
+\cite[系29.2]{Dual} の変形点で，
+体積 $1/6$ の計量の直径 $D_i$ と $c_i=H_ic_2(X_i)$ について
+\[
+                             D_i^4 c_i/d_i^{1/3}=O(1)
+\]
+ならば，十分先で $b_3=4$ となる．直径を一にしたときの
+集積極限は，閉区間，平坦な長方形，
+または \eqref{eq:last-triangles}の三角形のいずれかに限られる．
+\end{corollary}
+\begin{proof}
+系\ref{cor:three-triangles}と定理\ref{thm:no-interior-cone}を合わせる．
+\end{proof}
+
+内点に閉路をとるこの議論では，境界を反射して進む道での
+二次鎖の比較を行っていない．
+特に，長方形や三角形の頂点を，円板の二重化による
+内点の錐点として定理\ref{thm:no-interior-cone}に適用することはできない．
+また，曲率の上界を $b_3$ の仮定から導く問題も残っている．

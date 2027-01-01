@@ -1,0 +1,112 @@
+% !TeX root = ../mirror-lattice.tex
+\section{誤差の総和}\label{sec:small-variation}
+
+定理\ref{thm:nonzero-third}の証明の巡回列を使う．
+一つの辺または頂点での中心 $x$ とそこに使う枠 $A_i$ について
+\[
+        B_x=B_{C s}(x),\qquad
+          D_i(x)=s\operatorname{Av}_{B_x}|\nabla A_i|
+\]
+とする．$C$ は十分大きく固定し，近接する二つの中心では
+一方を選んで半径を増やしてよい．
+二つの枠を変更する頂点ではさらに
+\[
+     D_i'(x)=s\operatorname{Av}_{B_x}|\nabla A_i'|
+                  +\operatorname{Av}_{B_x}|\alpha'-\alpha|
+\]
+を用い，他では $D_i'=0$ とする．
+
+\begin{proposition}\label{prop:small-variation}
+定理\ref{thm:nonzero-third}の比較の全てを保って，
+始点の $p$ を非零とし，さらに次の条件を同時に課せる．
+各辺での \eqref{eq:third-holonomy}の値の差は絶対値で $C D_i(x)$ 以下，
+各頂点では向きをそろえたときに $C(D_i(x)+D_i'(x))$ 以下となる．
+これらの上界の巡回列全体での和は $o(1)$ である．
+\end{proposition}
+
+\begin{proof}
+\proofstep{一回の比較の体積}
+各辺で使う $z_t=(b_t,y_t)$ は，時刻を固定すると
+密度が $C s^{-4}$ 以下である．
+各頂点で \eqref{eq:two-slice-interpolation}を使うときにも，
+$(b,(1-\tau)y+\tau y')$ は，それぞれの角座標で定数を引いて
+同じ上界をもつ．これは二つの $y$ の選択が独立で，
+始点の $b$ の選択も密度が $C s^{-2}$ 以下だからである．
+
+各時刻での二次元の逆像が，この比較で用いる良い選択に対して
+$B_x$ の中にあることを確認する．
+頂点では補題\ref{lem:fiber-comparison}で示した．
+辺では，$F_t(x)$ と $\pi(x)$ からのずれが $O(s)$ であり，
+補題\ref{lem:pair-model}によって同じ上界を得る．
+また
+\begin{equation}\label{eq:local-average-mass}
+           \operatorname{Vol}(B_x)\asymp V_i p_i(s)
+                       \asymp s^4 h k
+\end{equation}
+である．これは命題\ref{prop:framed-loop}と
+$p_i(s)\asymp s^4/(r u)$ による．
+
+\proofstep{辺と頂点の期待値}
+各辺で \eqref{eq:euler-variation}の右辺を，
+命題\ref{prop:euler-sweep}で許された組についてだけ積分し，
+他では零とする．この量は $p\ne0$ かどうかにかかわらず
+円筒が除外球を避けたときに定義できる．
+\eqref{eq:swept-curvature}と $|\dot z_t|\le C s$ より，その上界は
+\[
+       \frac{C s}{h k}\int_0^1
+                \int_{S_{z_t}}|\nabla A_i|\,dV_{S_{z_t}}\,dt
+\]
+となる．実際，円筒では第三の円周方向を弧長で測り，
+時間方向の持ち上げを長さ $C s$ 以下でとれる．
+各 $S_{z_t}$ の第三の円周への写像は，一様有界な微分をもち，
+最後のファイバーの長さは $(1+o(1))k$ である．
+従って円周の平均からこの上界に移れる．
+ここで四座標の写像 $P_t$ に余面積公式を使う．
+その四次 Jacobian は有界なので，
+\eqref{eq:local-average-mass}より期待値は
+\begin{equation}\label{eq:local-average-bound}
+        \frac{C s}{h k}\frac1{s^4}
+                       \int_{B_x}|\nabla A_i|\,dV_{h_i}
+                        \le C' D_i(x)
+\end{equation}
+以下である．悪い選択を零として上から評価する際には，
+$B_x$ 内の正則な部分の積分を全体に広げてよい．
+
+頂点では，\eqref{eq:changing-tori}の右辺を同様に扱う．
+$\mathcal S$ の時間方向には長さが $C s$ 以下の持ち上げがある．
+これは \eqref{eq:two-slice-interpolation}の時間微分が $O(s)$ で，
+空間微分の非零の特異値に一様な正の下界があるためである．
+従って $\mathcal S$ での平均は，
+各 $S_\tau$ での平均を $0\le\tau\le1$ で積分したものの定数倍以下である．
+$S_\tau$ は $F$ と $(1-\tau)\pi+\tau\pi'$ の四座標の逆像だから，
+同じ計算で右辺の期待値は $C(D_i(x)+D_i'(x))$ 以下である．
+ここでも，この右辺を定めるのに $E$ の選択を必要としない．
+
+\proofstep{同時選択}
+以上の期待値の上界に十分大きい固定定数を掛けたものを
+各辺と頂点での上界とする．
+Markov の不等式により，各箇所で追加して除く確率は
+$1/1000$ 以下にできる．
+始点での $b$ には，定理\ref{thm:nonzero-third}で得た
+$p\ne0$ の集合を使う．
+この集合が面積 $c s^2$ 以上であるから，密度の上界は保たれる．
+各辺での $1-o(1)$ の結論は，この新しい分布にも使える．
+従って補題\ref{lem:finite-chain}で全てを同時に課せる．
+$J=0$ と $p\ne0$ は移動によって保たれるので，
+選択した後に \eqref{eq:euler-variation}と
+\eqref{eq:changing-tori}を適用できる．
+
+\proofstep{上界の和}
+道の長さ $\epsilon_0s/2$ 以上 $\epsilon_0s$ 以下の各部分で，
+任意の点 $w$ をとる．
+中心の移動と体積比較により
+$\operatorname{Av}_{B_x}|\nabla A_i|\le C H_i(w)$ である．
+従って道に沿う部分の $D_i(x)$ の和は
+$C\int H_i\,d\ell=o(1)$ 以下である．
+各分点での補間は，もとの関数の差が定数を引いて
+$C r$ 以下であるから，$C(1+r/s)$ 回以下に分けられる．
+同じ分点 $x$ における $H_i(x)$ は $o(1)$ なので，
+ここでの和も $C(s+r)H_i(x)=o(1)$ である．
+枠を変更するのは固定回数だけであり，各 $D_i'(x)=o(1)$ は
+命題\ref{prop:framed-loop}の分点での条件から従う．
+\end{proof}

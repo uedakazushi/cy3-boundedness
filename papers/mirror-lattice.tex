@@ -31,7 +31,7 @@
 \newcommand{\End}{\operatorname{End}}
 \title{Ricci 平坦多様体の熱核の交換子と\\鏡の反射による格子の保存}
 \author{}
-\date{2027年1月1日\quad v1.5}
+\date{2027年1月1日\quad v1.6}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -44,15 +44,16 @@ Ricci 平坦な閉多様体で関数とベクトル場の熱流を同時に用�
 二次元に崩壊する Calabi--Yau 三次元多様体の平坦な極限で，
 この発散を使って鏡による反射が各尺度の垂直格子を保つことを示す．
 その結果，境界の角を含めて平坦な軌道体となる．
-さらに内点の閉路で，三座標の正則な逆像の向き付き微分同相型を比較する．
-これにより，最初のトーラスの方向が水平面の複素構造による像を含む場合に，
-指定した変形点で内点の錐点を排除する．
-さらに，異なる尺度の円周の間で指標の選択に伴う整数の不定性を除くと，
-内点の錐角は $\pi$ に限られる．
-半回転がある場合は，二つの垂直な方向が張るトーラス上で
-第三の指標の障害を比較し，第三と第四の方向とその順序を決める．
-さらに最後の二つの円周束を構成し，混合する二つの Euler 数の消滅を示す．
-このとき，捩れを消した二つの周期から第三の円周に沿う積分の発散条件を得る．
+この設定で Picard 数一の滑らかな複素射影 strict Calabi--Yau 三次元多様体の
+第三 Betti 数が有界で，原始偏極の次数が発散すると仮定する．
+短い整三次類の周期を制御する変形点を選び，
+直径一の計量について曲率の二乗平均に上界を置く．
+このとき第三 Betti 数は十分先で四になり，集積極限は
+閉区間，長方形，三通りの角度の三角形に限られる．
+内点の錐点を排除するため，異なる尺度の円周束の Euler 類を
+正則な逆像と相対二次鎖で比較する．
+捩れを消して作った整三次類の周期と，
+接続の積分の閉路に沿う変化の評価を組み合わせる．
 \end{abstract}
 
 \section{序論}\label{sec:mirror-intro}
@@ -183,6 +184,21 @@ Kähler 形式を最後の円周上で積分し，第二の指標の変更によ
 第三の円周に沿う原始形式の積分を使って，二つの整周期を比較する．
 第三の段の整数の上界が，捩れを消すための分母を抑える．
 
+この比較を閉路に沿って行うために，
+第\ref{sec:horizontal-avoidance}節以後では，水平二座標の
+正則な逆像だけを連続に選ぶことを避ける．
+第三の円周束の中で二次鎖を動かし，
+係数と無関係な台の被覆によって例外部分を避ける．
+命題\ref{prop:euler-sweep}と定理\ref{thm:nonzero-third}では，
+二次元トーラスの中心拡大の交換子を比べる．
+
+第\ref{sec:normalized-circle}節から第\ref{sec:no-interior-cone}節では，
+交換子に対応する実一次ホモロジー類と最後の接続を組にして比較する．
+第三の円周の向きが変わると符号が変わる積分を，
+道に沿って誤差の和が零に近づくように移す．
+定理\ref{thm:no-interior-cone}ではこれが発散条件に反することを用いる．
+系\ref{cor:polygon-or-interval}に次数が発散する列への帰結をまとめた．
+
 \input{sections/bundle-heat}
 \input{sections/heat-tail}
 \input{sections/heat-words}
@@ -218,6 +234,17 @@ Kähler 形式を最後の円周上で積分し，第二の指標の変更によ
 \input{sections/central-extension}
 \input{sections/vertical-primitive}
 \input{sections/torsion-period}
+\input{sections/horizontal-avoidance}
+\input{sections/initial-slice}
+\input{sections/last-holes}
+\input{sections/relative-grid}
+\input{sections/euler-sweep}
+\input{sections/fiber-comparison}
+\input{sections/nonzero-third}
+\input{sections/normalized-circle}
+\input{sections/changing-tori}
+\input{sections/small-variation}
+\input{sections/no-interior-cone}
 
 \begin{thebibliography}{99}
 \bibitem{XLi} X. Li,
