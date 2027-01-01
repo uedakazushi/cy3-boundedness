@@ -29,7 +29,7 @@
 \widowpenalty=6000
 \title{非崩壊 RCD 空間の双対性と\\Calabi--Yau 三次元多様体の崩壊極限}
 \author{}
-\date{2027年1月1日\quad v2.1}
+\date{2027年1月1日\quad v2.2}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -59,6 +59,7 @@ Whitney 形式を使って閉カレントを試験する．応用として，
 消えることを示す．角座標の一つの実周期と発散の公式，
 および非崩壊空間上で方向微分を Bochner 不等式の差で抑えられる
 関数についての指数可積分性を用いる．
+さらにこの場合の最初の角方向と原始偏極の交叉数との関係を与える．
 \end{abstract}
 
 \section{序論}\label{sec:intro}
@@ -245,7 +246,7 @@ Xingying Li \cite[第20節，定理20.1]{XLi} では
 系\ref{cor:product-obstruction}はさらに一つの因子を掛けた積についての
 必要条件を与える．
 
-最後に，第\ref{sec:directional-bmo}--\ref{sec:all-moments}節では
+第\ref{sec:directional-bmo}--\ref{sec:all-moments}節では
 非崩壊空間上の独立した可積分性定理を示す．
 関数の方向微分の二乗積分を，Laplacian と Hessian の
 二乗積分の差で抑えることが仮定である．
@@ -255,6 +256,19 @@ Xingying Li \cite[第20節，定理20.1]{XLi} では
 系\ref{cor:product-obstruction}の必要条件と矛盾する．
 従って定理\ref{thm:horizontal-zero}により，本質次元三では
 水平三平面はほとんど至る所で複素直線を含む．
+
+第\ref{sec:complex-angular-plane}節ではこの複素直線を用いて，
+\cite[第22--23節]{XLi} の跡と発散の議論に必要な角座標の原始関数が
+一つの実成分で足りる場合を調べる．
+最初のトーラスの次元は二以下となる．
+第\ref{sec:integral-angle}節では同氏の角座標による四次類を
+原始偏極と組み合わせ，極限の実線型形式が非零なら
+$d_i/D_i^6\to\infty$ となることを示す．
+第\ref{sec:complex-character}--\ref{sec:planar-rank}節では
+一つの実成分の微分の対称性と平面への射影による二方向の試験を使う．
+極限密度に正の下界があれば，半空間への拡大も許して，
+最初のトーラスが水平三平面に複素構造を作用させて得られる
+一方向に限られることを示す．
 
 \input{sections/cocycle-passage}
 \input{sections/thick-loops}
@@ -301,6 +315,11 @@ Xingying Li \cite[第20節，定理20.1]{XLi} では
 \input{sections/density-porosity}
 \input{sections/all-moments}
 \input{sections/horizontal-zero}
+\input{sections/complex-angular-plane}
+\input{sections/integral-angle}
+\input{sections/complex-character}
+\input{sections/planar-test}
+\input{sections/planar-rank}
 
 \begin{thebibliography}{99}
 \bibitem{AH} L. Ambrosio and S. Honda,

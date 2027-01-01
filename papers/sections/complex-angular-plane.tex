@@ -1,0 +1,108 @@
+% !TeX root = ../limit-duality.tex
+\section{垂直な複素直線の二つの指標}\label{sec:complex-angular-plane}
+
+定理\ref{thm:horizontal-zero}の状況で，以下では
+\[
+       \mathcal H=\mathcal L\oplus\R\xi,\qquad
+       \mathcal V=\R\nu\oplus\mathcal W,\qquad
+       \nu=-J\xi
+\]
+とする．$\mathcal L$ は水平な複素直線，
+$\mathcal W=(\mathcal H+J\mathcal H)^\perp$ は垂直な複素直線である．
+$\nu$ はこの節以降は測度ではなく単位ベクトルを表す．
+$\xi$ は水平の向きと一緒に符号を変える．
+単位ベクトル $e\in\mathcal L$ で $(e,Je,\xi)$ を正とする．
+このとき \eqref{eq:angular-one-form}の $j$ は
+\[
+                      j(o\otimes\lambda)=-w\langle\nu,\lambda\rangle
+\]
+である．$|B|=1$ であり，\cite[定理17.1(2)]{XLi} から，
+$|du|=w$，$\nabla u\in\R\xi$ なる非定数 Lipschitz 関数 $u$ が存在する．
+実際，$b_2=1$ で非零の実二次類は二乗が非零だから，
+同氏の $\Lambda_{02,i}$ は無限大である．
+ここでは $C$ による向きの選択は使えず，$\nabla u$ は
+ほとんど至る所 $\pm w\xi$ である．
+
+\begin{proposition}\label{prop:complex-angular-plane}
+定理\ref{thm:horizontal-zero}の仮定の下で，
+さらに \cite[第22節，第23.2--23.6節]{XLi} の横方向の跡，
+Poisson 方程式と発散の議論を用いる．このとき
+\[
+                         \mathcal W\subset A\quad m\text{-a.e.}
+\]
+となることはない．特に $r=3$ は起こらない．
+$r=2$ ならば，ほとんど至る所で $j$ の指標空間への制限は非零である．
+\end{proposition}
+
+\begin{proof}
+\proofstep{外部入力の仮定}
+$\mathcal W\subset A$ がほとんど至る所で成り立つと仮定する．
+\cite[定理23.1]{XLi} の仮定のうち $t_i\Lambda_{3,i}\to\infty$ は
+ここでは与えられていない．同氏の第23.1節で列挙される四つの入力を
+次のように得る．
+\begin{enumerate}
+\item 角座標の運搬とスカラーの判定は第\ref{sec:angular-data}節の通りで，
+水平な複素直線の存在は定理\ref{thm:horizontal-zero}による．
+\item $r=2$ では $A=\mathcal W$ である．$r=3$ では
+$\ker j$ が向きを付した $\mathcal W$ である．各々この実二平面を
+最短線に沿って運べる．$r=2$ では $L'=L$，$r=3$ では $L'=1$ とすると，
+\[
+                     w/L'\in L^2,\qquad w/\sqrt{L'}\in L^2
+\]
+が命題\ref{prop:angular-growth}と $w$ の上界から従う．
+角座標の原始関数は命題\ref{prop:angular-phase}から
+$\mathcal W$ に制限した一つの実線型形式をとる．
+以降 $\Omega$ を $-\sqrt{-1}\,\Omega$ と書き直せば，
+微分は \eqref{eq:angular-one-form}の実部で与えられる．
+\item \eqref{eq:angular-bracket}により垂直の括弧の像は
+$\R\nu$ に含まれ，$r=3$ では零である．
+\item 上で得た $u$ と \cite[定理22.2]{XLi} を用いる．
+後者は，複素直線の存在を仮定して，熱流の勾配の
+$\xi$ 成分の長さに課した Sobolev 条件と積分条件から
+枠のない部分でのその長さの消滅を与える．
+\end{enumerate}
+
+\proofstep{実部だけを使う箇所}
+上記の入力からの含意を \cite[第23.2--23.6節]{XLi} の式に沿って記す．
+同氏の (23.2)--(23.5) は括弧の像が $\R\nu$ に含まれるときの式で，
+これにより熱流の各試験について同氏の定理22.2の条件が確認できる．
+同氏の補題23.2は (23.8) の Hessian の評価と
+$\Delta v=w^2(u-\bar u)$ を使い，非定数の $v\in D(\Delta)$ で
+$\nabla v\in\R\xi$ なるものを与える．$\bar u$ は $w^2m$ による平均である．
+$s=|\nabla v|$ は $W^{1,2}$ に属し，枠のない所で容量零を除いて零で，
+\[
+                  (\nabla s)_{\mathcal L}=s a,\qquad a=h_{\mathcal L}
+\]
+を満たす．ここまでに角座標の原始関数は要らない．
+
+同氏の第23.4節で原始関数を用いるのは実部についてである．
+その実線型形式を表す $\mathcal W$ のベクトルを $U'$ とすると，
+\[
+     \langle R' E,\lambda\rangle=\operatorname{Re}\Omega(JE,\xi,\lambda),
+        \qquad E\in\mathcal L,\quad \lambda\in\mathcal W
+\]
+は反複素線型の等長写像 $R'$ を与え，
+運んだ $\lambda$ について $X\langle U',\lambda\rangle
+=w\langle R' X_{\mathcal L},\lambda\rangle$ である．
+従って同氏の (23.10)--(23.12) がそのまま使える．
+$Z=(L')^{-1/2}(R')^{-1}U'$ は符号によらず，
+同氏の補題23.3と (23.15) から
+\[
+          Z\in L^2,\qquad
+        \operatorname{div}_m Z=2w/\sqrt{L'}-\langle a,Z\rangle
+                                   \quad\text{（枠上）}
+\]
+である．同氏の第23.6節の容量切断と $s$ の小さい値での切断により
+$s_M=\min(s,M)$ に対し
+\[
+    2\int s_M w/\sqrt{L'}\,dm
+        =\int\big(s_M\langle a,Z\rangle-\langle ds_M,Z\rangle\big)\,dm .
+\]
+右辺は $s_M |a|\le|ds|$ と $Z\in L^2$ により零に収束する．
+左辺は正の数に収束し，矛盾を得る．
+ここで引用した各節の解析的な主張は外部入力である．
+
+最後に $r=2$ で $j$ が零となるかどうかはほとんど全ての二点で一致する．
+これは第\ref{sec:angular-phase}節の運搬で $j$ が保たれるためである．
+零ならば $A=\mathcal W$ がほとんど至る所で成立して矛盾する．
+\end{proof}

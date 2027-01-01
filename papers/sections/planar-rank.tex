@@ -1,0 +1,122 @@
+% !TeX root = ../limit-duality.tex
+\section{半空間に接する平面と切断}\label{sec:planar-rank}
+
+第\ref{sec:planar-test}節の状況で，第\ref{sec:heat-distance}節の
+熱流の可算族を用いる．$B(\nabla f_1,\nabla f_2)$ の精密値のどれかが
+存在しないか，全てが零である点の集合を $E_{\mathcal L}$ とする．
+
+\begin{theorem}\label{thm:planar-rank}
+定理\ref{thm:horizontal-zero}と命題\ref{prop:complex-angular-plane}の
+設定と外部入力の下で，さらに $w$ に正の下界があるとする．このとき
+\[
+           \dim_{\mathrm H}E_{\mathcal L}\le1,\qquad
+           r=1,\qquad A=\R\nu\quad m\text{-a.e.}
+\]
+である．特に $d_i\ge c_1D_i^{12}t_i^3$，$d_i/D_i^6\to\infty$ となる．
+\end{theorem}
+
+\begin{proof}
+\proofstep{例外集合を拡大する}
+$W=\log w$ は有界である．\cite[(11.2)--(11.6)]{XLi} より
+$m(B_s(x))\asymp s^3$ であり，補正熱エントロピーの零時刻での極限は
+全点で有限である．実際，$G$ の有界性から $N$ の上下界が従い，
+熱核の球による評価を使えばよい．
+また各 $b_{12}=B(\nabla f_1,\nabla f_2)$ について，
+\begin{equation}\label{eq:cost-pair}
+           |db_{12}|^2 m\le C(\nu_{f_1}+\nu_{f_2})
+\end{equation}
+である．近似多様体上で平行二形式と二勾配の組を微分し，
+共通の Lipschitz 上界と第\ref{sec:horizontal-tests}節の強収束を使う．
+
+定理\ref{thm:cutoff-three}の証明の最初の二段で，勾配内積を $b_{12}$
+に替え，$1<\alpha<\beta<2$ とする．
+精密値が連続なコンパクト集合 $K$ で
+$F=K\cap E_{\mathcal L}$ に台をもつ非零の測度で
+$\lambda(B_s)\le C s^\alpha$ となるものがあると仮定する．
+すると，同じくコンパクト部分に制限してから
+$x_j,\rho_j,\lambda_j$ を \eqref{eq:subcritical-measure}のように選べる．
+従って \cite[命題11.8]{XLi} と補題\ref{lem:pole-span}により，
+測度を $\rho_j^3$ で割った拡大極限は $\R^2$ を含む非崩壊三次元錐である．
+系\ref{cor:two-lines}の証明の分裂までを適用すると，
+極限は $\R^3$ または閉半空間で，測度は Lebesgue 測度の正の定数倍である．
+今は半空間を排除する必要はない．
+
+\proofstep{内点での二形式と面の法線}
+この極限で $B$ は内点で一定のノルム一の二形式となり，
+半空間であればその核は面の法線である．
+この事実は \cite[定理22.2の証明]{XLi} の平坦な半球での議論である．
+中心が動く場合にも使うため詳細を記す．
+距離を $\rho_j$ で割った単位で二形式は $\rho_j^{-2}B$ とする．
+極限の同じアフィン座標を，内点にとった各球の少し大きい球上で
+調和近似する．命題\ref{prop:no-halfspace}の証明のように，
+固定した $j$ ごとに滑らかな多様体へも調和近似する．
+内側の球では Gram 行列が単位行列に強収束し，
+近似多様体上で Hessian の二乗積分が零に近づく．
+後者には一様に有界な Laplacian をもつ切断を用い，
+調和関数 $a$ について $\Delta(|da|^2-1)=2|\operatorname{Hess}a|^2$
+を使う．ここでの切断は非負で内球で一，外球の外で零であり，
+二つの半径を固定した Ricci 下界の下での切断である．
+
+従って二形式を二勾配で評価した成分の微分の二乗積分も零に近づく．
+各 $j$ で \eqref{eq:horizontal-tests}と局所下半連続性を使ってから
+Poincaré 不等式を適用すれば，各成分の極限は定数である．
+$|B|=1$ と Gram 行列の収束から，正規直交化の誤差が小さい部分で
+三成分の二乗和は一に近づく．重なる球では勾配の強収束により
+定数が一致し，可算個の球で連結な内部を覆えば主張の前半を得る．
+極限の二形式を $B_\infty$ とする．
+
+半空間で接方向の座標を $l$，境界まで滑らかなコンパクト台の関数を
+$\psi$ とすると
+\[
+                  \int B_\infty(dl,d\psi)\,dx=0 .
+\]
+実際，$l$ も台の近くを保って切断し，二関数を一様 Lipschitz かつ
+勾配が強収束するように近似して $S_B$ の閉性を使う．
+内部のコンパクト部分では上で求めた成分と強収束により極限がとれ，
+面の薄い帯の寄与はその質量で抑えられる．
+$\psi$ の境界値は任意なので，部分積分により $B_\infty$ は面の法線を消す．
+
+\proofstep{精密値への復元}
+$B_\infty(dl_1,dl_2)=1$ となる正規直交座標二つをとる．
+半空間では両方とも面に接する方向である．
+命題\ref{prop:euclidean-frame}の前半をこの二方向に適用すると，
+$\rho=\rho_j$ ごとに可算族の中の $f_1,f_2$ を選んで
+\[
+    \sum_{l=1}^2\nu_{f_l}(B_{30\rho}(x_j))=o(\rho),\qquad
+   \frac{1}{\rho^3}\int_{B_{30\rho}(x_j)}|b_{12}-1|^2\,dm=o(1)
+\]
+とできる．実際，遠い二点を接方向にとればその距離関数の極限は
+定数を除いて $l_1,l_2$ となる．半空間の熱方程式は弱い Neumann 条件で，
+解を偶延長して全空間の一意性を使える．従って勾配の収束と
+\eqref{eq:euclidean-heat}の証明の Bochner 評価はそのまま使える．
+第二式は内部での成分の収束と帯の質量の上界による．
+
+$s=2^{-k}\rho$ に対し \eqref{eq:cost-pair}と
+\eqref{eq:subcritical-measure}から
+\[
+     \int \frac{s^2}{m(B_s(y))}
+            \int_{B_{10s}(y)} |db_{12}|^2\,dm\,d\lambda_j(y)
+                         \le o(1)\,2^{-k(\alpha-1)} .
+\]
+定理\ref{thm:cutoff-three}の証明と同じく，平方根の和を使うと
+$b_{12}$ の精密値が $L^1(\lambda_j)$ で一に近づく．
+これは $\lambda_j$ の台で精密値が全て零であることに反する．
+よって同定理の球被覆への変換と切断を用いて，
+$\dim_{\mathrm H} E_{\mathcal L}\le1$ と二つの試験の閾値条件による
+$p=5/3$ の切断を得る．
+
+\proofstep{発散の積分}
+命題\ref{prop:planar-div}に $\varphi=\zeta_j\sigma_a$ を入れて
+有限個の $a$ について和をとる．$\zeta_j$ は $W^{1,5/3}$ で
+部分列が弱収束し，$\zeta\sum\sigma_a=\zeta$ である．
+$Z\in L^{5/2}$ なので極限で
+\[
+                0\le\int\zeta g\,dm\le\epsilon^{3/5}\|Z\|_{5/2}
+\]
+を得る．$g\in L^1$ と $\int(1-\zeta)\,dm\le\epsilon$ から
+$\int g\,dm=0$，従って $\alpha=0$ がほとんど至る所で成り立つ．
+$r=2$ ならば $b_*$ は零でなく $\lambda\in\mathcal W$ だから
+\eqref{eq:complex-character-length}に反する．
+$r=1$ では同式により $A=\R\nu$ であり，
+$j\ne0$ なので命題\ref{prop:integral-angle}が適用できる．
+\end{proof}

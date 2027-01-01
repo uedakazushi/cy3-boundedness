@@ -1,0 +1,123 @@
+% !TeX root = ../limit-duality.tex
+\section{一つの実位相での角座標の微分}\label{sec:complex-character}
+
+第\ref{sec:complex-angular-plane}節の状況で，$r=1,2$ のとき
+\cite[定理20.1の証明]{XLi} の向きつきの実指標
+$b_*=o\otimes\lambda$ を次のようにとる．
+$r=1$ なら生成元，$r=2$ なら向きつきの指標の基底 $b_1,b_2$ で
+\[
+                          b_*=j(b_1)b_2-j(b_2)b_1
+\]
+とする．後者は基底に関して行列式倍される．
+前者でも後者でも符号を除きほとんど全ての最短線に沿って運ばれる．
+この符号と水平の向きとは別の選択である．
+
+$z=F(b_*)$ とし，$\alpha\in\mathcal L$ を
+\[
+      \langle\alpha,X\rangle=\operatorname{Im}\eta_{b_*}(X)
+\]
+で定める．第\ref{sec:complex-angular-plane}節で一時的に替えた
+$\Omega$ の位相は命題\ref{prop:angular-phase}のものに戻す．
+$\alpha,z$ は $b_*$ の符号とともに変わる．
+沿って運んだ符号で $Xz=\langle\alpha,X\rangle$ が成り立つ．
+また
+\begin{equation}\label{eq:complex-character-length}
+       |\alpha|=w|\lambda_{\mathcal W}|,\qquad
+       w|\lambda|=
+       \begin{cases}
+          Q & (r=1),\\
+          w Q|\Pi_A\nu| & (r=2).
+       \end{cases}
+\end{equation}
+特に両方の長さは $L^{5/2}$ に属する．
+実際，$\mathcal L$ から $\mathcal W$ への反複素線型等長写像 $R$ を
+\[
+               \langle R E,\lambda'\rangle
+                   =\operatorname{Im}\Omega(JE,\xi,\lambda'),
+                            \qquad \lambda'\in\mathcal W
+\]
+で与えると $\alpha=wR^{-1}\lambda_{\mathcal W}$ となる．
+残りは余体積の式と命題\ref{prop:angular-growth}である．
+
+\subsection{垂直な括弧の位置を指定しない計算}
+
+$X=E+\sigma\xi$，$E\in\mathcal L$ とし，
+$D,D'=JD$ を $\mathcal W$ の正規直交基底とする．
+$H_{v v'}$ は $\langle H_{v v'},X\rangle=\langle H(X)v,v'\rangle$
+で定め，$t_{v v'}=\langle H_{v v'},\xi\rangle$ とする．
+$\nu,D,D'$ の順での垂直の外積を用いて
+\[
+    [v,v']=\mathfrak B(v\times v'),\qquad
+    k=\tfrac12\tr\mathfrak B,\qquad a=h_{\mathcal L},
+    \qquad h_z=\langle h,\xi\rangle,\quad q=h_z-k
+\]
+とする．$\mathfrak B$ は対称である．これは
+\cite[第18.1，18.6節]{XLi} の跡と括弧の式による．
+
+同氏の系18.5とその証明から
+\begin{equation}\label{eq:complex-geometry}
+   \nabla_E\xi=-q E,\qquad \nabla_\xi\xi=a,\qquad
+   \nabla^\perp_X\nu=P_0(E),\qquad
+   P_0(E)=\langle p,E\rangle D+\langle Jp,E\rangle D'
+\end{equation}
+である．ここで $p=(H_{\nu D})_{\mathcal L}$ とした．
+第三式は $\nu=-J\xi$ と
+$B_D\xi=-Jp$，$B_{D'}\xi=p$ による．
+さらに，$K(E)$ を $H(E)$ の $\mathcal W$ ブロックとし，
+$P=(H_{DD})_{\mathcal L}$ とおくと
+\[
+ K(E)=\begin{pmatrix}
+       P\cdot E & JP\cdot E\\
+       JP\cdot E&-P\cdot E
+       \end{pmatrix},\qquad
+ (H(\xi)v)_{\mathcal W} = k v_{\mathcal W}-(\mathfrak B v)_{\mathcal W}.
+\]
+後者は同氏の系18.5の証明での行列の下二行の式である．
+$\mathfrak B$ の像は \eqref{eq:angular-bracket}で $A$ に直交するので，
+$\mathfrak B\lambda=0$ である．ここではこの像が
+$\R\nu$ に含まれるとは仮定していない．
+
+\begin{lemma}\label{lem:complex-character}
+運んだ符号を用いる枠の計算において，$j_*=j(b_*)$ と書くと
+\begin{align}
+     \nabla_X^{\mathcal L}\alpha
+         &=(a\cdot E+q\sigma)\alpha
+           -\langle Ja,E\rangle J\alpha
+           -R^{-1}K(E)R\alpha+2j_*R^{-1}P_0(E),
+                                  \label{eq:complex-character}\\
+     \langle\nabla_X\alpha,\xi\rangle
+         &=q\langle E,\alpha\rangle-\sigma\langle a,\alpha\rangle .
+                                  \label{eq:complex-character-line}
+\end{align}
+従って $\nabla\alpha$ は対称で
+\begin{equation}\label{eq:complex-trace}
+            \tr\nabla\alpha+\langle h,\alpha\rangle=0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+$\lambda_\nu=\langle\lambda,\nu\rangle$ とおく．
+\eqref{eq:angular-transport}の $\mathcal W$ 成分から
+\[
+    \nabla_X^{\mathcal W}\lambda_{\mathcal W}
+     =-K(E)\lambda_{\mathcal W}-k\sigma\lambda_{\mathcal W}
+                                      -2\lambda_\nu P_0(E)
+\]
+である．最後の二つの寄与は $H(E)\nu$ の $\mathcal W$ 成分と
+$\nabla_X^\perp\nu$ から来る．
+また $\nabla_X R=\langle Ja,E\rangle R J$ である．
+実際，$\langle\nabla^{\mathcal E}_X\xi,\nu\rangle
+=\langle B_\nu\xi,X\rangle=-\langle Ja,E\rangle$ で，
+$\xi$ の属する複素直線内の微分が
+$\langle Ja,E\rangle J\xi$ となる．
+他の複素直線に入る項は複素体積形式の交代性により消える．
+$X\log w=a\cdot E+h_z\sigma$，$j_*=-w\lambda_\nu$ と合わせて
+\eqref{eq:complex-character}を得る．
+\eqref{eq:complex-character-line}は $\alpha\perp\xi$ による．
+
+\eqref{eq:complex-character}の $E$ による線型写像は
+反複素線型である．実際，最初の二項の $E$ による部分は直接確認でき，
+$K(JE)=JK(E)$，$P_0(JE)=JP_0(E)$ と $RJ=-JR$ で残りも従う．
+従って対称かつ跡零である．混合成分はどちらも
+$q\langle E,\alpha\rangle$ だから，対称性と \eqref{eq:complex-trace}を得る．
+\end{proof}

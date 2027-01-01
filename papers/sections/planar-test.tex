@@ -1,0 +1,113 @@
+% !TeX root = ../limit-duality.tex
+\section{平面に射影した二つの試験}\label{sec:planar-test}
+
+第\ref{sec:complex-character}節の状況を保つ．
+熱流の試験関数 $f_1,f_2$ に対し，$T_i=\nabla f_i$，
+\[
+           b_{12}=B(T_1,T_2),\qquad
+           A_{12}=|\mathcal S(f_1)|+|\mathcal S(f_2)|
+\]
+とする．$b_{12}$ は有界で $W^{1,2}$ に属する．
+$|b_{12}|>\delta$ を二つの試験の閾値条件という．
+この条件は三つの勾配に関する条件を含まない．
+
+\begin{lemma}\label{lem:planar-test}
+上の閾値条件の下で
+\[
+        |a|+|q|+|p|+|P|\le C_\delta A_{12},\qquad
+        |\nabla\alpha|\le C_\delta A_{12}(|\alpha|+|j_*|)
+\]
+である．定数は二つの試験の Lipschitz 定数にも依存してよい．
+\end{lemma}
+\begin{proof}
+$T_1,T_2$ の張る平面と $\mathcal L$ の交わりに単位ベクトル $E$ をとる．
+二つの射影の張る面積が $\delta$ より大きいので，$E$ は係数が
+有界な $T_1,T_2$ の一次結合である．
+\eqref{eq:angular-hessian}の混合・垂直ブロックから
+$|H(E)|+|B_\nu E|\le C_\delta A_{12}$ である．
+これらのブロックは勾配の値だけで決まり，係数の微分は現れない．
+\cite[系18.5の証明]{XLi} により
+\[
+            H(E)_{\nu\nu}=a\cdot E,\qquad
+            B_\nu E=qJE+\langle Ja,E\rangle\xi .
+\]
+よって $|a|,|q|$ が抑えられ，$H(E)$ の
+$\nu,\mathcal W$ 成分と $\mathcal W$ ブロックから $|p|,|P|$ も抑えられる．
+最後は補題\ref{lem:complex-character}による．
+\end{proof}
+
+\begin{proposition}\label{prop:planar-div}
+$H(t)=\arctan t$ とし，
+\[
+                    Z=H(z)\alpha,\qquad g=H'(z)|\alpha|^2
+\]
+とおく．二つの試験の正の閾値で切断した任意の有界な
+$\varphi\in W^{1,2}$，すなわち $\{|b_{12}|\le\delta\}$ で零となる
+ものについて
+\begin{equation}\label{eq:planar-div}
+                 \int\langle d\varphi,Z\rangle\,dm+
+                             \int\varphi g\,dm=0
+\end{equation}
+である．$Z$ と $g$ は $b_*$ の符号によらず，
+$Z\in L^{5/2}$，$g\in L^{5/4}$ である．
+\end{proposition}
+
+\begin{proof}
+\proofstep{大域的に発散の消える二方向}
+$Y_i$ を $\langle Y_i,X\rangle=B(T_i,X)$ で定める．
+$S_B$ は閉じているから $\operatorname{div}_m Y_i=0$ が大域的に成り立つ．
+$Y_i$ の長さの上界と Sobolev 近似により，試験には $W^{1,2}$ 関数を使える．
+二つのベクトルは $\mathcal L$ に入り，面積が $|b_{12}|$ である．
+枠の上で $Y_i$ の微分を調べる．$Y_i$ は $JT_i$ の水平成分で，
+$B$ 自身の微分には水平空間の変化も現れる．
+直接には $Y_i=J(T_i-\langle T_i,\xi\rangle\xi)$ であり，
+$\mathcal L$ に射影した接続は $J$ を保つ．
+\eqref{eq:complex-geometry}より，少なくとも二つの試験の閾値の上では
+\[
+                         |\nabla Y_i|\le C_\delta A_{12}
+\]
+となる．以下ではこの最後の評価だけを用いる．
+
+\proofstep{成分を微分する}
+$Z_N=\chi(|\alpha|/N)Z$ とする．$\chi$ は $[0,1]$ で一，
+$[2,\infty)$ で零となる滑らかな切断とする．
+各辺上で $b_*$ の符号を運ぶ．
+$|j_*|$ はほとんど全ての辺の両端で同じで，従って一定である．
+補題\ref{lem:planar-test}により，二つの試験の閾値の上で，
+$Z_N$ の成分の微分は固定した $N$ ごとに二乗可積分な上界をもつ．
+具体的には，$\langle Z_N,Y_i\rangle$ と $\langle Y_j,Y_i\rangle$ は
+その上で有界で，辺上の微分の上界は速度の
+$C_{\delta,N}(1+A_{12})$ 倍である．
+これらの量に $|b_{12}|$ の滑らかな切断を掛け，
+\cite[補題20.9]{XLi} を適用する．
+実際，辺上では三つの勾配を使える有限個の区間で計算でき，
+$|b_{12}|$ の小さい所に零延長する際には切断後の絶対連続性が保たれる．
+各開区間での絶対連続な代表は切断が零となる端で連続に零になり，
+微分の絶対値の積分は有限だからである．
+
+従って $Z_N=\sum_i c_i Y_i$ の成分 $c_i$ は，
+少し小さい閾値を用いた切断の後で有界 Sobolev 関数となる．
+実際，$Y_1,Y_2$ の Gram 行列の逆を使えばよい．
+$\operatorname{div}_m Y_i=0$ を $\varphi c_i$ で試した式の和をとる．
+ほとんど至る所では三つの勾配による枠上の計算も可能なので，
+$\sum_i dc_i(Y_i)$ はそこで
+$\tr\nabla Z_N+\langle h,Z_N\rangle$ と一致する．
+この点で $\operatorname{div}_m Y_i=0$ は三方向の枠での同じ公式でも
+零であることを使った．
+
+\proofstep{長さの切断を除く}
+\eqref{eq:complex-trace}により
+$\tr\nabla Z+\langle h,Z\rangle=g$ である．
+長さの切断の微分から来る項は，定数倍の
+\[
+           {\boldsymbol 1}_{|\alpha|\ge N}
+                    A_{12}(|\alpha|+|j_*|)
+\]
+以下であり，積分で零に近づく．
+\eqref{eq:complex-character-length}から他の項にも極限をとれて，
+\eqref{eq:planar-div}が従う．
+\end{proof}
+
+特に二つの試験の閾値での分割と，微分が $L^{5/3}$ で小さい切断が
+定理\ref{thm:cutoff-three}と同じように存在すれば，
+$\int g\,dm=0$ により $\alpha=0$ である．

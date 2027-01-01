@@ -1396,4 +1396,34 @@ def radial_deficit48():
     assert 1/(R(1,20)+R(2,5))==R(20,9)>2
 radial_deficit48()
 
+# Limit duality, Sections 47–51: the angular normalization, the
+# anti-complex-linear part, the transverse trace and the cutoff exponents.
+def complex_character49():
+    from sympy import eye
+    D,t,d = symbols("D49 t49 d49", positive=True)
+    delta = 6*D**4*t/d**(R(1,3))
+    assert simplify(t/(R(1,6)*D**-6)/(D**2*d**R(1,3))-delta)==0
+    assert simplify(delta**3*d-216*D**12*t**3)==0
+    a,b,x,y,u,v,l,m,c,s,q,j = symbols("a49 b49 x49 y49 u49 v49 l49 m49 c49 s49 q49 j49")
+    J = Matrix([[0,-1],[1,0]])
+    R0 = Matrix([[c,s],[s,-c]])
+    alpha = Matrix([u,v])
+    A = Matrix([a,b])
+    P0 = Matrix([[l,-m],[m,l]])
+    K0 = Matrix([[x,-y],[-y,-x]])
+    assert R0*J+J*R0==Matrix.zeros(2)
+    blocks=[]
+    for i,K in enumerate((K0,J*K0)):
+        E=eye(2)[:,i]
+        blocks.append(A.dot(E)*alpha-(J*A).dot(E)*J*alpha
+                      -R0.T*K*R0*alpha+2*j*R0.T*P0*E)
+    F=Matrix.hstack(*blocks)
+    assert (F-F.T).applyfunc(expand)==Matrix.zeros(2)
+    assert (F*J+J*F).applyfunc(expand)==Matrix.zeros(2)
+    hess = F.row_join(q*alpha).col_join((q*alpha).T.row_join(Matrix([-A.dot(alpha)])))
+    assert (hess-hess.T).applyfunc(expand)==Matrix.zeros(3)
+    assert expand(hess.trace()+A.dot(alpha))==0
+    assert R(2,5)+R(3,5)==1 and 3-R(5,3)>1
+complex_character49()
+
 print("Auxiliary equalities and finite checks passed.")

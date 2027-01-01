@@ -1,0 +1,77 @@
+% !TeX root = ../limit-duality.tex
+\section{角座標から来る整数と原始次数}\label{sec:integral-angle}
+
+定理\ref{thm:horizontal-zero}の状況で
+$D_i$ は直径を規格化する前の直径，$d_i=H_i^3$ とし，
+$t_i=\ell_{i,4}$ は直径一での第四の長さとする．
+\begin{equation}\label{eq:angle-unit}
+                         \delta_i=6D_i^4 t_i/d_i^{1/3}
+\end{equation}
+とおく．
+
+\begin{proposition}\label{prop:integral-angle}
+ほとんど全ての点で向きつきの各指標 $b$ を固定すると，
+さらに部分列をとって整数 $N_i(b)$ により
+\[
+                              \delta_i N_i(b)\to j(b)
+\]
+と書ける．この整数は，近似多様体の局所で作った整四次類と
+原始偏極の交叉数である．
+特に $j$ が非零であれば
+\begin{equation}\label{eq:angle-lower-degree}
+                  d_i\ge c_1 D_i^{12}t_i^3,\qquad
+                   d_i/D_i^6\longrightarrow\infty
+\end{equation}
+となる．$c_1>0$ は列に依存してよい．
+\end{proposition}
+
+\begin{proof}
+\cite[補題20.4，20.10の証明]{XLi} の標本で一つの頂点をとる．
+\eqref{eq:angular-product}の単位で実方向の座標 $z$，
+$b$ の角座標 $\theta\in\R/\Z$ を近似多様体に持ち上げる．
+与えた向きでの実三次元単位球に台をもつ全積分一の滑らかな三形式を
+$\alpha$ とし，$z^*\alpha\wedge d\theta$ を零延長して $\sigma_i$ とする．
+角座標のトーラス全体を含むように半径を固定して十分大きくとれば，
+外側の帯では $z^*\alpha$ が消える．
+これは $\R^3$ のコンパクト台の整数類と円周の整数類の外積を
+引き戻して零延長したものなので整四次類を定める．
+基底の選択は一度にでき，整数結合は基底の円周値写像の和で実現する．
+従って $N_i(b)=\int_{X_i}\sigma_i\wedge H_i$ は整数である．
+
+各微分は $t_i^{-1}$，球の $m_i$ 質量は $t_i^3$ の尺度であり，
+実座標と角座標の微分の平均二乗収束と一様上界により
+\[
+    \frac{t_i}{V_i}\int_{X_i}\sigma_i\wedge\kappa_i
+        =t_i\int_{X_i}\langle\sigma_i,\kappa_i^2/2\rangle\,dm_i
+                                 \longrightarrow j(b).
+\]
+ここで $\kappa_i$ の類は $H_i/(D_i^2 d_i^{1/3})$，
+$V_i=1/(6D_i^6)$ だから左辺は \eqref{eq:angle-unit}の
+$\delta_i N_i(b)$ である．
+
+$j\ne0$ のとき，もし $\delta_i$ が非有界ならば無限大に発散する
+部分列で上の構成を行い，極限で非零の値をとる一つの $b$ を選べる．
+これは整数性に反する．よって $\delta_i$ が有界であり，
+\eqref{eq:angle-lower-degree}の第一式を得る．
+命題\ref{prop:complex-angular-plane}により $r\le2$ だから
+\[
+                   D_i^6 t_i^3\asymp
+                      \frac{t_i^2}{\ell_{i,5}\ell_{i,6}}\to\infty
+\]
+である．従って第二式も成り立つ．
+\end{proof}
+
+\begin{corollary}\label{cor:angle-position}
+同じ設定で $d_i=O(D_i^6)$ ならば，$r=1$ で $A\subset\mathcal W$ が
+ほとんど至る所で成り立つ．
+一方，$r=2$ ならば \eqref{eq:angle-lower-degree}が成り立つ．
+\end{corollary}
+\begin{proof}
+前者ならば $j=0$ である．命題\ref{prop:complex-angular-plane}と
+$j$ の式から $r=1$，$A\subset\mathcal W$ となる．
+後者ならば $j\ne0$ である．
+\end{proof}
+
+これは $d_i$ の上界ではない．特にこの段階では
+$A=\R\nu$ を仮定することも，任意の本質次元三の極限で
+$d_i/D_i^6\to\infty$ とすることもできない．
