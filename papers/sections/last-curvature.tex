@@ -1,0 +1,85 @@
+% !TeX root = ../short-classes.tex
+\section{最後の円周までの比較と原始次数の範囲}\label{sec:last-curvature}
+
+本質次元二で，$r_i\ge u_i\ge s_i\ge v_i$ は
+第\ref{sec:surface-log}節の四つの半径とする．
+命題\ref{prop:fourth-frame}の選択を用いる．
+
+\begin{proposition}\label{prop:last-curvature}
+$s_i=o(u_i)$，$v_i=o(s_i)$ および
+\begin{equation}\label{eq:last-curvature}
+    r_i u_i\,\mathfrak l_i(u_i,s_i)\to0,\qquad
+                       r_i u_i s_i\,\sqrt{\mathcal B_i}\to0
+\end{equation}
+を仮定する．このとき系\ref{cor:final-comparison}の結論が成り立つ．
+特に $\kappa_0|_S\ne0$ なら定理\ref{thm:final-circle}と
+定理\ref{thm:circle-euler}を適用できる．
+\end{proposition}
+\begin{proof}
+$P_{3,i}=r_i u_i s_i$ とする．定理\ref{thm:curvature-slice}の証明の
+最後で $b_i$ を選ぶときに，さらに $f_i^2\mu_i$ の押し出しにも
+同じ $C t^2$ の上界を課す．これは $L^{2/p}$ での極大不等式と
+\eqref{eq:bounded-frame} から従う．
+$v_i\le t\le s_i$ では
+$\mu_i(B(x_i,t))\asymp t^5/P_{3,i}$ である．
+\eqref{eq:slice-test} の中心で，まずこの体積の比較を仮定して，
+$|F_i(z_i)-b_i|\le C_0 t$ ならば
+\begin{equation}\label{eq:two-four-curve}
+     t\left(\mathop{\mathrm{Av}}_{B(z_i,2t)} f_i^2\right)^{1/2}
+       \le C\min\left\{\sqrt{\frac{P_{3,i}}t},
+                      (\mathcal B_i P_{3,i} t)^{1/4}\right\} .
+\end{equation}
+実際，第一項は二乗積分で，第二項は四乗積分で，
+いずれも $F_i$ の微分の上界と押し出しの上界を用いる．
+二項が等しくなるのは $t=(P_{3,i}/\mathcal B_i)^{1/3}$ であり，
+それより大きい側で第一項，小さい側で第二項を使えば，
+半径を半減させたときの和は
+\[
+                   C'(P_{3,i}\sqrt{\mathcal B_i})^{1/3}=o(1)
+\]
+以下である．交点がこの範囲の外でも同じである．
+従って命題\ref{prop:surface-cost}で最後の区間にも
+補題\ref{lem:weaker-path}と補題\ref{lem:linear-oscillation}が使える．
+これで体積の比較を仮定せずに，$v_i$ まで同じ結論を得る．
+\end{proof}
+
+\begin{theorem}\label{thm:last-curvature}
+定理\ref{thm:anisotropic-degree}と同じく Picard 数一，
+$b_3$ 有界，$D_i\to\infty$，本質次元二とする．
+$b_3=2$ または定理\ref{thm:all-scales}の $r=1$ の点を使い，
+$\liminf_i D_i\lambda_i>0$ とする．
+$r_i u_i\,\mathfrak l_i(u_i,s_i)\to0$ ならば
+定理\ref{thm:final-circle}の円周束が存在し，
+\begin{equation}\label{eq:last-chern-euler}
+            s_i\le C/(D_i^3\lambda_i),\qquad
+            (e_{i,13},e_{i,23})\ne(0,0),\qquad v_i\le C r_i s_i .
+\end{equation}
+特に，この結論の十分条件として
+\begin{equation}\label{eq:last-degree}
+                       d_i=o\big(D_i^{12}/(\log D_i)^3\big)
+\end{equation}
+を使える．
+\end{theorem}
+\begin{proof}
+定理\ref{thm:degree-or-period}の証明から
+$E=JH_0,\ S=W,\ s_i=o(u_i)$ かつ
+\begin{equation}\label{eq:last-product-degree}
+            r_i u_i\le C d_i^{1/3}/D_i^4
+\end{equation}
+となる．従って仮定した対数の条件の下で，
+定理\ref{thm:curvature-slice}により定理\ref{thm:two-large}が使える．
+これで $v_i=o(s_i)$ と
+$\lambda_i\le C\sqrt{V_i}/s_i=C'/(D_i^3s_i)$ を得る．
+特に $D_i^2 s_i\le C''$ である．補題\ref{lem:chern-frame}で
+$\sqrt{\mathcal B_i}\le C D_i^2$ なので，$r_i u_i\to0$ と合わせて
+\eqref{eq:last-curvature} の二つの条件がそろう．
+前命題と定理\ref{thm:circle-euler}から
+\eqref{eq:last-chern-euler} を得る．
+最後に $\mathfrak l_i(u_i,s_i)\le C\log D_i$ と
+\eqref{eq:last-product-degree} を使えば十分条件が従う．
+\end{proof}
+
+定理\ref{thm:anisotropic-degree}で円周束を得る十分条件は
+$d_i=o(D_i^9)$ であった．ここでの四乗積分は，
+最後の円周が極端に小さい場合にもその一つ前の尺度から比較するのに効く．
+Euler 類が非零の束はこの議論では排除していない．

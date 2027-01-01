@@ -1,0 +1,117 @@
+% !TeX root = ../short-classes.tex
+\section{第二 Chern 数と枠の微分の四乗積分}\label{sec:fourth-frame}
+
+以下では，直径による対数を小さくするために代数的な数をもう一つ使う．
+Picard 数一とし，$d_i=H_i^3$ とともに
+\[
+              c_i=H_i c_2(X_i),\qquad
+              \mathcal B_i=1+D_i^4 c_i/d_i^{1/3}
+\]
+とおく．$h_i$ は直径一の Ricci 平坦計量で，$\mu_i$ は確率測度である．
+$\mathcal B_i$ は定数倍を除いて，一にこの計量での曲率の二乗平均を
+加えた量である．
+
+\begin{lemma}\label{lem:chern-frame}
+ある絶対定数 $C$ について
+\[
+      \int_{X_i}|\operatorname{Rm}(h_i)|^2\,d\mu_i
+            \le C(\mathcal B_i-1),\qquad
+              1\le\mathcal B_i\le 1+C D_i^4
+\]
+である．
+\end{lemma}
+\begin{proof}
+接束の Chern 接続の曲率は，Ricci 平坦性により跡が零で，
+各成分は原始的な $(1,1)$ 形式である．その Hodge 星は
+Kähler 形式との積の負であるから，Chern--Weil 公式で
+曲率の二乗積分は正の定数倍を除いて
+$c_2(X_i)[\kappa_i]$ となる．ここでは通常の体積要素を用いた．
+$[\kappa_i]=H_i/(D_i^2 d_i^{1/3})$ であり，
+確率測度に直すと $6D_i^6$ 倍となる．これで第一式と非負性を得る．
+
+$d_i$ が十分大きいときの $c_i/d_i^{1/3}$ の絶対上界には
+Xu \cite[定理3.1]{Xu} の階数一の場合を使う．
+実際，標識した nef 錐の正の部分は一つの半直線で，
+同定理での $u_0$ は $d_i$，$x=H_i/d_i^{1/3}$ に対する
+素因子の $x^2$ 次数は $d_i^{1/3}$ 以上である．
+従って体積と素因子の次数に課す二つの下界をともに満たす．
+行列式の構成を含むこの場合の証明は \cite[補題2.1，付録]{MainCY} にある．
+ここでは Betti 数の上界に関する結果を用いない．
+$d_i$ が有界な範囲は初等的である．実際，添字を省くと
+$h^0(H)=d/6+c/12$ である．この次元が二以上ならば
+$|H|$ を解消し，像の次元を $m$，可動部分を $M$，$H$ の引き戻しを $H'$ とする．
+像は非退化であり，一般ファイバーの各成分上で $(H')^{3-m}$ の次数は正なので
+\[
+                 h^0(H)-m\le\deg(\operatorname{im}|H|)
+                         \le (H')^{3-m}M^m\le d .
+\]
+最後は $H',M$ が nef で $H'-M$ が有効であることによる．
+従って常に $c\le10d+36$ である．
+\end{proof}
+
+\begin{lemma}\label{lem:fourth-field}
+Ricci 平坦な多様体の開集合で一形式 $B$ が
+$\nabla^*\nabla B=\sigma B$ を満たすとする．$0\le\sigma\le M$，
+$|B|\le M$ とし，$0\le\chi\le1$ はコンパクトな台をもつ
+Lipschitz 関数で $|d\chi|\le M$ とする．このとき
+\begin{equation}\label{eq:fourth-field}
+   \int\chi^4\big(|\nabla B|^4+|\nabla^2 B|^2\big)
+       \le C\int_{\operatorname{supp}\chi}
+                       \big(1+|\operatorname{Rm}|^2+|\nabla B|^2\big)
+\end{equation}
+である．積分には体積要素の任意の定数倍を使い，定数は $M$ と次元だけによる．
+\end{lemma}
+\begin{proof}
+$T=\nabla B$ とおく．共変微分を交換すると
+\[
+             |\nabla^*\nabla T|\le(\sigma+C|\operatorname{Rm}|)|T|
+\]
+である．曲率の微分の項は
+$(\nabla^a R_{ab c}{}^d)B_d$ の形で，縮約した第二 Bianchi 恒等式により零である．
+$\chi^4 T$ を試験し，切断関数の微分の項を吸収すれば
+\[
+      \int\chi^4|\nabla T|^2
+       \le C\int_{\operatorname{supp}\chi}|T|^2+
+                                    C\int\chi^4|\operatorname{Rm}|\,|T|^2 .
+\]
+一方，$\int\chi^4\langle\nabla B,|T|^2 T\rangle$ で部分積分して
+$B$ の上界を使うと
+\[
+  \int\chi^4|T|^4
+     \le C\int(\chi^3|T|^3+\chi^4|\nabla T|\,|T|^2)
+     \le \tfrac12\int\chi^4|T|^4+
+                      C'\int_{\operatorname{supp}\chi}(|T|^2+\chi^4|\nabla T|^2).
+\]
+最初の不等式の最後の積を
+$\delta\int\chi^4 |T|^4+C_\delta\int\chi^4|\operatorname{Rm}|^2$
+で抑え，$\delta>0$ を十分小さくとって合わせればよい．
+\end{proof}
+
+\begin{proposition}\label{prop:fourth-frame}
+命題\ref{prop:bounded-frame}の中心を選ぶとき，さらに
+\begin{equation}\label{eq:fourth-frame}
+      \sup_{0<t\le a_i}\mathop{\mathrm{Av}}_{B(x_i,t)}
+                              |\nabla A_i|^4\le C_y\,\mathcal B_i
+\end{equation}
+を課せる．閉区間の場合にも，定理\ref{thm:interval-frame}で
+\eqref{eq:bounded-frame} を課す点において，同時に課せる．
+いずれも極限での測度に関してほとんど全ての該当する点を扱う．
+\end{proposition}
+\begin{proof}
+命題\ref{prop:bounded-frame}の固定した球で，調和関数の微分に
+補題\ref{lem:fourth-field}を適用する．
+Ricci 平坦性により $\sigma=0$ で使え，右辺で曲率以外の積分は
+固定した球ごとに有界である．
+従って内側の球で $\mathcal B_i^{-1}\sum_b|\nabla u_{i,b}|^4\,\mu_i$
+の質量は有界である．これを \eqref{eq:bounded-maximal} の分子の
+測度に加え，同じ極大不等式と密度点の議論を用いればよい．
+勾配を変換する行列は有界であり，枠はこれらの勾配と平行なテンソルの
+積からなるので \eqref{eq:fourth-frame} を得る．
+
+閉区間の場合には $df_i$ のほか $B_i,C_{\Phi_i}B_i$ を使う．
+後二者は補題\ref{lem:one-eigen}により固有値も一様ノルムも有界である．
+従って同じく内側の小区間で，定理\ref{thm:interval-frame}の
+$\mathcal E_i$ に対し $\mathcal B_i^{-1}\mathcal E_i^2\,\mu_i$ の質量が有界である．
+この測度も加えて極限での上微分が有限となる点を用いれば，
+\eqref{eq:modified-frame} から主張を得る．
+\end{proof}

@@ -1181,4 +1181,18 @@ assert diff(val38,eta38).subs(u34,0)==aa38
 assert simplify(pencil38.subs(v38,-aa38/u34) - m38
                 + aa38*bb38/u34 - a38*aa38**2/u34**2)==0
 
+# Short class manuscript, Secs. 89-92. Compare integrands to the
+# slice mass t^h and the lower volume profile t^q/P, q=h+2 or h+3.
+B39,P39,R39,t39 = symbols("B39 P39 R39 t39", positive=True)
+for h39 in (1,2,3):
+    assert simplify(t39**4 * B39*R39*t39**h39/P39
+                    / (t39**(h39+2)/P39) - B39*R39*t39**2)==0
+# On the final five-dimensional plateau the two bounds have equal
+# size at t=(P/B)^(1/3); here we compare their fourth powers.
+t_cross39 = (P39/B39)**R(1,3)
+assert simplify((P39/t_cross39)**2-B39*P39*t_cross39)==0
+assert simplify(B39*P39*t_cross39-(P39*B39**R(1,2))**R(4,3))==0
+r39,u39,s39 = symbols("r39 u39 s39", positive=True)
+assert simplify((r39*u39*s39)**2/(u39*s39)**3-r39**2/(u39*s39))==0
+
 print("Auxiliary equalities and finite checks passed.")

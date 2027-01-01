@@ -1,0 +1,93 @@
+% !TeX root = ../short-classes.tex
+\section{区間と第二 Chern 数の対数}\label{sec:interval-chern}
+
+\begin{theorem}\label{thm:interval-chern}
+定理\ref{thm:interval-directions}の設定で，
+命題\ref{prop:fourth-frame}の中心を使う．
+すなわち Picard 数一，$b_3$ 有界，$D_i\to\infty$ とし，
+直径一の極限を閉区間とする．$\sup_i\tau_i<\infty$ とし，
+$b_3=2$ ならばそのまま，それ以外では定理\ref{thm:all-scales}の
+$r=1$ の点を選ぶ．このとき
+\begin{equation}\label{eq:interval-chern-energy}
+                       \liminf_i r_i u_i\log\mathcal B_i>0 .
+\end{equation}
+従って $\mathcal B_i\to\infty$ である．
+さらに $D_i^3\lambda_i/\log D_i\to\infty$ ならば
+\[
+                    c_i\to\infty,\qquad \liminf_i r_i s_i N_i>0 .
+\]
+特に $\liminf_i\lambda_i>0$ ならば
+\begin{equation}\label{eq:interval-chern-growth}
+           \liminf_i u_i s_i N_i>0,\qquad
+           \liminf_i u_i s_i\log\mathcal B_i>0,\qquad
+           \frac{d_i N_i^{9/2}}{D_i^{12}}\longrightarrow\infty .
+\end{equation}
+\end{theorem}
+\begin{proof}
+$a,b$ を最初の二方向が張る平面 $A$ の正規直交基底とする．
+定理\ref{thm:curvature-slice}を用いると，
+第\ref{sec:interval-angle}節の \eqref{eq:interval-first-cost} と
+\eqref{eq:interval-second-cost} はそれぞれ
+\[
+ \begin{aligned}
+ \Theta_0(e_1,a,b)\ne0 &\quad\Longrightarrow\quad
+                \liminf_i r_i u_i\mathfrak l_i(u_i,s_i)>0,\\
+ \kappa_0(a,b)\ne0 &\quad\Longrightarrow\quad
+                \liminf_i r_i s_i\mathfrak l_i(s_i,t_i)>0
+ \end{aligned}
+\]
+となる．実際，いずれも命題\ref{prop:two-slice}を適用する条件だけを
+変更すれば，その後の整類の構成と周期の計算は変わらない．
+左辺の二条件の少なくとも一つは成り立つ．
+$s_i\le u_i$ と $\mathfrak l_i(R,S)\le1+\frac12\log\mathcal B_i$
+から \eqref{eq:interval-chern-energy} を得る．
+
+$D_i^3\lambda_i/\log D_i\to\infty$ ならば，
+定理\ref{thm:interval-log}から $A$ は複素直線であり，
+$d_i\ge c D_i^{12} P_i^3$，$P_i=r_i u_i s_i$ である．
+$P_i\ge(r_i s_i)^2$ だから，第二の条件と補題\ref{lem:chern-log}により
+$\liminf_i r_i s_i N_i>0$ となる．
+
+$\liminf_i\lambda_i>0$ なら
+$\liminf_i u_i s_i\mathfrak l_i(s_i,t_i)>0$ も成り立つ．
+実際，これに反すれば命題\ref{prop:interval-one-pair}の証明で
+$L_i=u_i,\ R_i=s_i$ とする一組に定理\ref{thm:curvature-slice}を使える．
+ここで $u_i=o(r_i)$ が必要な場合は，
+$r_i s_i\mathfrak l_i(s_i,t_i)$ の下界から，問題の部分列でこれが従う．
+同命題で得る $\lambda_i^2\le C(u_i s_i/r_i)(v_i/t_i)\le C s_i$ は矛盾である．
+従って $u_i s_i\log\mathcal B_i$ に正の下界があり，
+$P_i\ge (u_i s_i)^{3/2}$ なので補題\ref{lem:chern-log}から
+$u_i s_i N_i$ にも正の下界がある．
+最後に $P_i^2/(u_i s_i)^3=r_i^2/(u_i s_i)\to\infty$ である．
+これは $s_i=o(u_i)$ を使っている．よって
+$P_i N_i^{3/2}\to\infty$ であり，次数についての結論が従う．
+\end{proof}
+
+\begin{corollary}\label{cor:bounded-chern-collapse}
+Picard 数一，$b_3$ 有界で $d_i\to\infty$ とする．
+$c_i=H_i c_2(X_i)$ が有界であり，$b_3>2$ の場合には
+第1節の族で $R(S_i)$ も有界とする．
+$b_3=2$ ならばそのまま，それ以外では定理\ref{thm:all-scales}の
+$r=1$ の点を選ぶ．このとき次が成り立つ．
+\begin{enumerate}
+ \item 直径一での測度付き集積極限の本質次元は二にならない．
+ \item 閉区間に収束する部分列では $\tau_i\to\infty$ である．
+ \item コンパクトな Riemann 軌道体に収束する部分列は，
+             閉区間に収束し $\tau_i\to\infty$ となる場合に限られる．
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+部分列で $b_3$ を固定する．\cite[系1.9]{DL}により
+$D_i\to\infty$ である．$b_3>2$ ならば
+定理\ref{thm:band-general}と定理\ref{thm:all-scales}により
+$\lambda_i$ に正の下界がある．$b_3=2$ では変形の議論は不要で，
+この場合は \cite[第22節]{MainCY} の
+$b_3\ne4$ での次数の上界自体が仮定に反する．
+従って定理\ref{thm:surface-chern}と定理\ref{thm:interval-chern}を使える．
+第三の主張は系\ref{cor:mirror-reduction}と第一，第二の主張による．
+\end{proof}
+
+$c_i$ が有界でも \cite[第22節]{MainCY} の数値的な次数評価が
+適用できないのは $b_3=4$ の場合である．この系はその場合にも適用できる．
+一般の測度付き極限の特異点の構造，$\tau_i$ の上界，および
+$c_i$ の上界は得ていない．

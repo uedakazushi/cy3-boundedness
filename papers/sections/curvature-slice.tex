@@ -1,0 +1,92 @@
+% !TeX root = ../short-classes.tex
+\section{曲率の二乗平均による対数の打ち切り}\label{sec:curvature-slice}
+
+第\ref{sec:two-directions}節の二方向を残す構成を用いる．
+$\log^+x=\max(0,\log x)$ とし，
+\[
+      \mathfrak l_i(R,S)=1+\log^+\min\{R/S,\ R\sqrt{\mathcal B_i}\},
+                 \qquad 0<S\le R\le1
+\]
+と書く．$S$ が非常に小さくても，$R\sqrt{\mathcal B_i}$ が有界なら
+この数は有界である．
+
+\begin{theorem}\label{thm:curvature-slice}
+命題\ref{prop:fourth-frame}のように中心を選ぶ．
+命題\ref{prop:two-slice}で仮定 \eqref{eq:two-scale-cost} を
+\begin{equation}\label{eq:curvature-slice}
+                       L_i R_i\,\mathfrak l_i(R_i,S_i)\to0
+\end{equation}
+に緩められる．また，本質次元二では，
+命題\ref{prop:surface-cost}の \eqref{eq:surface-cost} も
+$r_i u_i\,\mathfrak l_i(u_i,s_i)\to0$ に緩められる．
+\end{theorem}
+\begin{proof}
+\proofstep{同じ二方向での積分}
+補題\ref{lem:two-coarse}で \eqref{eq:two-pushed} の測度に
+$\mathcal B_i^{-1}|\nabla A_i|^4\mu_i$ を加える．
+第一の選び方では \eqref{eq:fourth-frame} から，
+第二の選び方では \eqref{eq:two-tube} で用いた閉路の選択で
+この測度を加えることから，同じ上界が得られる．
+実際，閉路を選ぶ大きい方の球でのこの測度と $\mu_i$ の比の上界を
+\eqref{eq:fourth-frame} で確保してある．
+
+命題\ref{prop:two-slice}の証明でとった $1<p<2$ と
+$f_i=(\mathcal M(|\nabla A_i|^p\mathbf1_{\{|F_i|\le4R_i\}}))^{1/p}$
+を使う．すると $L^{4/p}$ での極大不等式により
+\[
+          \int f_i^4\,d\mu_i
+                        \le C\mathcal B_i L_i R_i^{q-1}/P_i .
+\]
+よって \eqref{eq:two-push} の測度にはさらに
+$\mathcal B_i^{-1} f_i^4\mu_i$ を加えられる．
+以下この条件を満たす $b_i$ をとる．
+$t_*=\mathcal B_i^{-1/2}$ とおく．
+
+\proofstep{大きい半径}
+補題\ref{lem:slice-kernel}の和を $t\ge t_*$ の半径に限る．
+この和には $C\mathfrak l_i(R_i,S_i)$ 個以下の項がある．
+同補題で下端を $\max(S_i,t_*)$ に替えれば，
+$R_i^{-h}$ 倍した二乗積分は
+$C L_i R_i\mathfrak l_i(R_i,S_i)$ 以下である．
+$t_*>R_i$ なら空和でよい．従って $b_i$ には，この範囲に限った
+\eqref{eq:two-small-kernel} も同時に課せる．
+
+\proofstep{小さい半径}
+$|F_i(z_i)-b_i|\le C_0 t$ とし，$t\le\delta R_i$ で
+$\delta$ を十分小さくとる．命題\ref{prop:two-slice}と同じく，
+半径 $t$ での体積の比をまず $1/2$ 以上，二以下と仮定する．
+$S_i\le t\le R_i$ での \eqref{eq:two-volume} と
+強めた \eqref{eq:two-push} により
+\begin{equation}\label{eq:fourth-slice}
+     t\left(\mathop{\mathrm{Av}}_{B(z_i,2t)} f_i^4\right)^{1/4}
+                 \le C(\mathcal B_i L_i R_i)^{1/4}\sqrt t .
+\end{equation}
+実際，分子は $C\mathcal B_i L_i R_i t^h/P_i$ 以下で，
+分母は $c t^{h+2}/P_i$ 以上である．
+$t<t_*$ の範囲で半径を半減しながら右辺を足すと
+$C'(L_i R_i)^{1/4}\to0$ である．
+従って小さい半径でも
+$t\operatorname{Av} f_i$ の和と $t^2\operatorname{Av}|\nabla A_i|^2$
+の和がともに零に近づく．
+
+これで道の線積分に必要な和と補題\ref{lem:linear-oscillation}の
+$j_i(2t)$ による和が全範囲で零に近づく．
+大きい半径での二乗の項には \eqref{eq:two-maximal} と
+半径の個数の積を用いた．$\delta R_i$ 以上の半径と
+極大関数の大きい半径の部分は命題\ref{prop:two-slice}と同じである．
+従って同命題の証明のように，補題\ref{lem:weaker-path}で体積の比を
+仮定せずに済み，以下の写像と微分の比較が全て成り立つ．
+
+\proofstep{本質次元二での切片}
+命題\ref{prop:surface-cost}で半径 $r_i$ の円板から $b_i$ を選ぶときも，
+$\mathcal B_i^{-1}|\nabla A_i|^4\mu_i$ と
+$\mathcal B_i^{-1} f_i^4\mu_i$ を加えられる．
+ここで $f_i$ は同命題での固定倍の $r_i$ の球を用いて作る．
+この二つの測度の全質量の上界は \eqref{eq:fourth-frame} と
+極大不等式により $C r_i^2$ である．
+$F_i$ で押し出した測度を半径 $t$ の円板で測る上界は $C t^2$ となる．
+従って $s_i\le t\le u_i$ に対して，\eqref{eq:fourth-slice} の
+$L_i R_i$ を $r_i u_i$ に替えた評価が得られる．
+$t\ge t_*$ の部分は同命題で下端を替えて扱えばよい．
+その上と下の区間には変更が要らない．
+\end{proof}

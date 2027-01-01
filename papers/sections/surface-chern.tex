@@ -1,0 +1,80 @@
+% !TeX root = ../short-classes.tex
+\section{本質次元二と第二 Chern 数の対数}\label{sec:surface-chern}
+
+以下 $N_i=\log(2+c_i)$ とおく．この節と次節での $N_i$ は
+第\ref{sec:flag-periods}節の半径の積とは異なる．
+
+\begin{lemma}\label{lem:chern-log}
+$0<P_i\le1$ として $d_i\ge c D_i^{12}P_i^3$ ならば
+\begin{equation}\label{eq:chern-log}
+      \mathcal B_i\le1+C c_i/P_i,\qquad
+      \mathfrak l_i(R,S)\le C'\big(N_i+\log(1/P_i)\big)
+                         \qquad(0<S\le R\le1)
+\end{equation}
+である．従って $0<Q_i\to0,\ P_i\ge c' Q_i^m$ となる固定した
+$m>0$ があれば，$Q_i N_i\to0$ のとき
+$Q_i\,\mathfrak l_i(R,S)\to0$ が一様に成り立つ．
+\end{lemma}
+\begin{proof}
+$d_i^{1/3}\ge c^{1/3}D_i^4 P_i$ を $\mathcal B_i$ の定義に代入する．
+第二式は $R\le1$ から，最後は $Q_i\log(1/Q_i)\to0$ から従う．
+\end{proof}
+
+\begin{theorem}\label{thm:surface-chern}
+Picard 数一，$b_3$ 有界，$D_i\to\infty$ とし，直径一の
+測度付き極限の本質次元を二とする．
+変形点の選び方によらず，$\liminf_i D_i\lambda_i>0$ ならば
+\begin{equation}\label{eq:surface-chern-degree}
+             d_i\ge c D_i^{12}\min\{\lambda_i^6,N_i^{-3}\}
+\end{equation}
+である．より詳しく，命題\ref{prop:fourth-frame}による中心と部分列で
+$P_i=r_i u_i$ とすると
+\[
+                     P_i\ge c'\min\{\lambda_i^2,N_i^{-1}\}.
+\]
+特に $\liminf_i\lambda_i>0$ ならば
+\begin{equation}\label{eq:surface-chern-growth}
+         c_i\to\infty,\qquad
+         \liminf_i P_i N_i>0,\qquad
+         \liminf_i P_i\log\mathcal B_i>0 .
+\end{equation}
+\end{theorem}
+\begin{proof}
+\eqref{eq:last-product-degree} までの議論に変形の選択は要らない．
+$P_i N_i\to0$ となる部分列では，補題\ref{lem:chern-log}から
+$P_i\,\mathfrak l_i(u_i,s_i)\to0$ である．
+定理\ref{thm:curvature-slice}と \eqref{eq:third-length} により
+\[
+                    \lambda_i^2\le C P_i v_i/s_i\le C P_i .
+\]
+従って $P_i/\min\{\lambda_i^2,N_i^{-1}\}$ が零に近づく部分列はない．
+\eqref{eq:last-product-degree} から \eqref{eq:surface-chern-degree} を得る．
+元の列で定数が選べない場合には，両辺の比が零に近づく部分列で
+中心を選び直せば矛盾する．
+
+$\liminf_i\lambda_i>0$ の下では $P_i\to0$ なので，
+$P_i N_i$ に正の下界があり，特に $c_i\to\infty$ である．
+$P_i\log\mathcal B_i\to0$ となる部分列があっても，
+$\mathfrak l_i(u_i,s_i)\le1+\frac12\log\mathcal B_i$ から
+同じく $\lambda_i^2\le C P_i\to0$ となって矛盾する．
+\end{proof}
+
+\begin{corollary}\label{cor:surface-chern}
+定理\ref{thm:surface-chern}で $b_3=2$ または
+定理\ref{thm:all-scales}の $r=1$ の点を用いる．
+$\liminf_i D_i\lambda_i>0$ ならば
+\[
+             d_i\ge c D_i^{12}\min\{(u_i/r_i)\lambda_i^4,N_i^{-3}\}.
+\]
+さらに $d_i=o(D_i^{12}/N_i^3)$ ならば
+\eqref{eq:last-chern-euler} が成り立つ．
+\end{corollary}
+\begin{proof}
+$d_i=o(D_i^{12}/N_i^3)$ の部分列では $P_i N_i\to0$ である．
+従って定理\ref{thm:last-curvature}により
+$v_i/s_i\le C r_i$ であり，
+$\lambda_i^2\le C P_i r_i$ となる．
+よって $(u_i/r_i)\lambda_i^4\le C P_i^3$ が従う．
+この次数の条件を満たす部分列だけを考えればよいのは
+定理\ref{thm:surface-log}の証明と同じである．
+\end{proof}
