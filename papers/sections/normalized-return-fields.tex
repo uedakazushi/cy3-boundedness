@@ -1,0 +1,67 @@
+% !TeX root = ../split-peaks.tex
+\section{変位と微分で規格化した局所 Killing 場}
+\label{sec:normalized-return-fields}
+
+引き続き補題\ref{lem:normal-return}の写像を用いる．
+\[
+     d_i=|v_i|,\qquad
+     \tau_i=d_i+|\bar A_i-I| .
+\]
+補題\ref{lem:fixed-slice-return}で $\tau_i\to0$ である．
+
+\begin{lemma}\label{lem:normalized-return-fields}
+次の比は，\eqref{eq:two-split-flat-input}と
+\eqref{eq:two-coordinate-limits}を満たす全ての列と全ての帰還写像で，
+一様な定数による上極限の上界をもつ．
+\begin{equation}\label{eq:return-rotation-rate}
+                      |\bar A_i-I|/d_i .
+\end{equation}
+原点における変位 $d_i$ で割ると，部分列で小球上の正規座標において
+\begin{equation}\label{eq:normalized-return-fields}
+          \frac{\phi_i-\mathrm{id}}{d_i}\longrightarrow K
+                \quad\text{滑らかに},\qquad |K(o)|=1 .
+\end{equation}
+$K$ は平行な構造を保つ Killing 場で，$du(K)=0$ である．
+\end{lemma}
+\begin{proof}
+初めは $d_i$ の代わりに $\tau_i$ で割る．
+正規座標で局所等長写像の表示は
+\[
+    z\longmapsto \exp^{\widetilde g_i}_{v_i}
+                          \big(P_{o,v_i}\bar A_i z\big)
+\]
+である．$P_{o,v_i}$ は放射方向の平行移動である．
+この式で $(v_i,\bar A_i)=(o,I)$ とすれば恒等写像となる．
+計量の滑らかな収束により，各階での差は $\tau_i$ の定数倍以下である．
+従って部分列で極限場 $Y$ が得られる．
+\[
+    Y(o)=\lim_i v_i/\tau_i,\qquad
+             \nabla Y(o)=\lim_i(\bar A_i-I)/\tau_i .
+\]
+第二式では，正規座標での平行移動の行列が $I+O(d_i^2)$ であることを使った．
+特に $|Y(o)|+|\nabla Y(o)|=1$ である．
+
+写像が保つ任意の収束する滑らかなテンソル $T_i$ について，
+$(\phi_i^* T_i-T_i)/\tau_i$ の極限は $\mathcal L_Y T$ である．
+従って $Y$ は Killing 場，$\nabla Y$ は
+$\mathfrak{su}(3)$ 値である．また $du(Y)=0$ であり，
+極限の二つの微分が平行であるため
+$\nabla Y$ は像が $E^\perp$ に入り，歪対称性により $E$ を消す．
+
+$Y(o)=0$ と仮定すれば，$\nabla Y(o)\ne0$ である．
+補題\ref{lem:complex-line-stabilizer}により $E$ は複素直線で，
+$\nabla Y(o)$ の $E^\perp$ への制限は可逆である．
+前節のグラフ座標で $\phi_i|_{N_i}$ と恒等写像との差を
+$\tau_i$ で割ると，$Y|_N$ の座標成分に一階まで収束する．
+グラフの座標を一定の四次元への線形射影でとれば，
+これは周囲での差の収束とグラフの収束から直ちに従う．
+従って前節と同じ固定点の矛盾を得る．
+
+以上により $Y(o)\ne0$ であり，$d_i/\tau_i$ が零に近づく列はない．
+比の上極限が一様でなければ，各列から第 $j$ 番の選択で
+この比 \eqref{eq:return-rotation-rate} が $j$ 以上，$d_i<1/j$，
+曲率上界と関数の定義が半径 $j$ まで有効で，単位球の体積と
+\eqref{eq:two-coordinate-limits}の平均が各整数半径 $1,\ldots,j$ で
+十分小さいようにとる．この対角列に同じ証明を使って矛盾する．
+これで $d_i$ による規格化も可能となり，主張を得る．
+\end{proof}

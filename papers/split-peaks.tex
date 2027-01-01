@@ -1,0 +1,73 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hmargin=23mm,vmargin=23mm]{geometry}
+\usepackage[unicode,pdfusetitle,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\numberwithin{equation}{section}
+\theoremstyle{definition}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\renewcommand{\proofname}{証明}
+\newcommand{\proofstep}[1]{\par\addvspace{.35\baselineskip}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Rm}{Rm}
+\DeclareMathOperator{\av}{Av}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\clubpenalty=6000
+\widowpenalty=6000
+\title{二方向が分裂する Calabi--Yau 三次元多様体の\\曲率の拡大極限}
+\author{}
+\date{2027年1月1日\quad v1.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+平行な $\mathrm{SU}(3)$ 構造をもつ完備な六次元多様体の列で，
+基点の周りの拡がる球上で曲率が有界，単位球の体積が零に近づき，
+点付き極限が二つの実方向を分裂するとき，
+曲率は各固定球上で一様に零に近づく．
+指数写像の同じファイバー内の二点から得る局所等長変換を，
+二つの調和関数の等位面上で調べる．
+変位で規格化した極限の Killing 場の長さの逆二乗は調和関数となり，
+対数勾配の上限から平行性が従う．
+また，曲率を一にする長さでの非崩壊から，曲率の二乗積分による
+球の二次元内容の評価を導く．
+\end{abstract}
+
+\input{sections/split-peak-setting}
+\input{sections/two-coordinate-limits}
+\input{sections/return-maps-on-normal-balls}
+\input{sections/complex-line-stabilizer}
+\input{sections/fixed-slice-return}
+\input{sections/normalized-return-fields}
+\input{sections/transverse-killing-length}
+\input{sections/supremum-over-returns}
+\input{sections/two-directions-noncollapse}
+\input{sections/quantitative-two-splittings}
+\input{sections/two-split-content}
+\input{sections/curvature-selection-near-tori}
+
+\begin{thebibliography}{99}
+\bibitem{CN} J.~Cheeger and A.~Naber,
+\emph{Regularity of Einstein manifolds and the codimension 4 conjecture},
+\arx{1406.6534v10}.
+\bibitem{NZ} A.~Naber and R.~Zhang,
+\emph{Topology and $\epsilon$-regularity theorems on collapsed manifolds with Ricci curvature bounds},
+\arx{1412.1326v2}.
+\bibitem{SZ} S.~Sun and R.~Zhang,
+\emph{Collapsing geometry of hyperkähler 4-manifolds and applications},
+\arx{2108.12991v2}.
+\bibitem{Xu} K.~Xu, \emph{Picard ranks and Hodge numbers of Calabi--Yau varieties},
+\arx{2611.30618v3}.
+\bibitem{Tensor} \emph{曲率の積分が有界な崩壊でのテンソルの近似と二次元極限}，
+\href{https://github.com/uedakazushi/cy3-boundedness/blob/main/papers/tensor-limits.tex}
+{\texttt{tensor-limits.tex}}，v2.2．
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,61 @@
+% !TeX root = ../split-peaks.tex
+\section{全ての短い帰還での上限}\label{sec:supremum-over-returns}
+
+補題\ref{lem:normalized-return-fields}の全ての入力列と全ての
+部分列極限に対して
+\[
+                        M=\sup |\nabla K(o)|^2
+\]
+とおく．入力列があるときだけ考える．
+同補題の一様性と $|K(o)|=1$ により $M<\infty$ である．
+
+\begin{lemma}\label{lem:supremum-over-returns}
+この上限はある列の極限場で達成される．
+また任意の極限場について原点の近傍で
+\[
+                     \frac{|\nabla K|^2}{|K|^2}\le M
+\]
+が成り立つ．
+\end{lemma}
+\begin{proof}
+達成は補題\ref{lem:normalized-return-fields}の最後と同様の対角列による．
+具体的には，極限の値が $M-1/j$ より大きい列で，
+$d_i<1/j$，$R_i>j$，両関数が半径 $j$ で定義され，
+単位球の体積と両関数の各整数半径 $1,\ldots,j$ での誤差が $1/j$ 未満，
+かつ $|\bar A_i-I|^2/d_i^2$ がその極限値に $1/j$ 以内となる項をとる．
+この列も全ての仮定を満たし，部分列で極限場をとれる．
+
+次に一つの極限場 $K$ と原点に近い点 $z$ で $K(z)\ne0$ とする．
+元の多様体の中心を $\pi_i(z)$ に替え，接空間の枠は
+$d\pi_i|_z$ を使い引き戻した計量での収束する正規直交枠からとる．
+新しい正規座標の指数写像は，原点の一様な近傍で
+\[
+                      \pi_i\circ \exp_z^{\widetilde g_i}
+\]
+に一致する．$z$ と $\phi_i(z)$ をともに含む小さい正規座標域の内側で
+$\phi_i$ をこの新しい座標で書けば，それも帰還写像である．
+実際，新しい原点の像は原点と異なり，同じ点 $\pi_i(z)$ に写る．
+写像の芽の一意性から補題\ref{lem:normal-return}の写像と一致する．
+新しい変位を元の $d_i$ で割ると $|K(z)|$ に収束する．
+従って新しい規格化で極限場は，座標の変換を除き
+$K/|K(z)|$ となる．ここで分母は点 $z$ での一定の値である．
+計量と座標変換の滑らかな収束から，
+新しい原点での共変微分の二乗長は
+$|\nabla K(z)|^2/|K(z)|^2$ となる．
+第\ref{sec:two-coordinate-limits}節より中心を移した列も
+仮定を全て満たすため，これは $M$ 以下である．
+\end{proof}
+
+\begin{proposition}\label{prop:return-parallel}
+$M=0$ であり，すべての極限場は原点の近くで平行である．
+\end{proposition}
+\begin{proof}
+補題\ref{lem:supremum-over-returns}で上限を達成する極限場をとる．
+$|df|^2$ は原点で局所最大値 $M$ をとる．
+\eqref{eq:transverse-killing-bochner}からその点で
+\[
+        0\ge |\nabla^2 f|^2\ge \tfrac16(\Delta f)^2=M^2/6 .
+\]
+従って $M=0$ となる．同補題の第二の結論により，
+任意の極限場で原点の近傍全体において $\nabla K=0$ である．
+\end{proof}

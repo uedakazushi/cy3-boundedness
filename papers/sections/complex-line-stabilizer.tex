@@ -1,0 +1,30 @@
+% !TeX root = ../split-peaks.tex
+\section{二つの方向を固定する特殊ユニタリ作用}\label{sec:complex-line-stabilizer}
+
+\begin{lemma}\label{lem:complex-line-stabilizer}
+平行な $\mathrm{SU}(3)$ 構造をもつ六次元の開球で，
+平行な正規直交系 $e_1,e_2$ が与えられたとする．
+$E=\R e_1+\R e_2$ とおく．
+\begin{enumerate}
+\item $E$ が複素直線でないならば，計量は平坦であり，
+各点で $E$ を点ごとに固定する $\mathrm{SU}(3)$ の元は恒等写像である．
+\item $E$ が複素直線ならば，その点ごとの固定群は
+$E^\perp$ に $\mathrm{SU}(2)$ として作用する．
+恒等写像でない各元は $E^\perp$ 内に非零固定ベクトルをもたない．
+$A\in\mathfrak{su}(3)$ が $E$ を消すとき，ある $\lambda\ge0$ に対し
+\begin{equation}\label{eq:su-two-length}
+       A^* A=\lambda^2\Pi_{E^\perp},\qquad |A|^2=4\lambda^2 .
+\end{equation}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+二つの平行場が複素一次独立であれば，複素体積形式に入れて得る
+複素一形式から残る複素直線にも平行場をとれる．
+その実部と虚部，もとの四方向で平行枠ができる．
+同じ議論で点ごとの固定群も自明である．
+複素一次従属なら $E$ は複素直線であり，
+直交補での作用は二次の特殊ユニタリ行列で尽くされる．
+固有値は $z,\bar z$ であるから固定ベクトルの主張を得る．
+無限小作用の固有値は $\sqrt{-1}\lambda,-\sqrt{-1}\lambda$ であり，
+実四次元で二乗長をとって \eqref{eq:su-two-length}を得る．
+\end{proof}

@@ -1,0 +1,46 @@
+% !TeX root = ../split-peaks.tex
+\section{二方向の分裂と曲率の長さでの非崩壊}
+\label{sec:two-directions-noncollapse}
+
+\begin{proof}[定理\ref{thm:two-split-flat}の証明]
+第\ref{sec:two-coordinate-limits}節の通り
+\eqref{eq:two-coordinate-limits}を使える．
+曲率が零に近づかないなら，部分列で中心を有界距離だけ動かし
+$S_i(p_i)\ge c>0$ とできる．
+補題\ref{lem:normal-return}で帰還写像をとり，
+補題\ref{lem:normalized-return-fields}で極限場を得る．
+$E$ が複素直線でないとき，持ち上げた極限計量は既に平坦である．
+複素直線なら，命題\ref{prop:return-parallel}により，
+原点の近くで $E$ に直交する単位平行場がある．
+よって複素一次独立な二つの平行場があり，
+補題\ref{lem:complex-line-stabilizer}の第一の議論で平坦である．
+いずれも局所等長な引き戻しの原点で曲率のノルムが $c$ 以上であることに
+矛盾する．
+\end{proof}
+
+\begin{corollary}\label{cor:two-coordinate-noncollapse}
+完備で平行な $\mathrm{SU}(3)$ 構造をもつ列で，
+$S_i(p_i)=1$，$R_i\to\infty$，$\sup_{B_{R_i}(p_i)}S_i\le4$ とする．
+二方向の分裂または \eqref{eq:two-coordinate-limits}を仮定すれば，
+$\liminf_i\operatorname{vol}B_1(p_i)>0$ である．
+後者では調和性と微分の上界も第\ref{sec:two-coordinate-limits}節の
+通り仮定する．
+\end{corollary}
+\begin{proof}
+下極限が零なら，零に近づく部分列に直前の証明を適用できる．
+\end{proof}
+
+\subsection{四次元の場合}
+
+同じ議論は，平行な $\mathrm{SU}(2)$ 構造をもつ完備な
+実四次元多様体の列で，
+$S_i(p_i)=1$，$\sup_{B_{R_i}(p_i)}S_i\le4$，$R_i\to\infty$ なら，
+分裂仮定なしに単位球の体積が零に近づかないことを与える．
+これは \cite[補題3.24の証明]{SZ}で使われた非崩壊である．
+本稿の証明では，二つの調和関数を使わず，$E=0$ とし，
+グラフ $N_i$ は四次元の座標域そのものをとる．
+補題\ref{lem:complex-line-stabilizer}の第二の固定群と
+\eqref{eq:su-two-length}はそのまま成立する．
+上限の証明の最後の係数は $1/4$ になり，平行な単位場を得る．
+そのベクトルを固定する $\mathrm{SU}(2)$ の部分群は自明だから
+平坦である．

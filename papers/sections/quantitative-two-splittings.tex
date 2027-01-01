@@ -1,0 +1,56 @@
+% !TeX root = ../split-peaks.tex
+\section{二方向の近似がある点での二乗積分}\label{sec:quantitative-two-splittings}
+
+一つの完備な多様体と $S(p)>0$ となる点で
+\[
+                            r=S(p)^{-1/2}
+\]
+とおく．$A>2$，$\delta>0$ に対し，次の条件の少なくとも一つが
+成り立つことを $P(A,\delta;p,r)$ と書く．
+\begin{enumerate}
+\item ある固有測地空間 $(Z,z)$ に対し，$r^{-2}g$ の単位で
+$\overline B_A(p)$ が $\R^2\times Z$ の $\overline B_A(0,z)$ と
+中心つき Gromov--Hausdorff 距離で $\delta$ 未満である．
+\item $B_{Ar}(p)$ 上に $|du^a|\le2$ の二つの調和関数があり，
+$g$ の単位で
+\begin{equation}\label{eq:quantitative-two-coordinate}
+ \av_{B_{Ar}(p)}\left(\sum_{a,b=1}^2
+       |\langle du^a,du^b\rangle-\delta_{ab}|^2+
+                r^2\sum_{a=1}^2|\nabla^2 u^a|^2\right)dV_g<\delta .
+\end{equation}
+\end{enumerate}
+
+\begin{theorem}\label{thm:quantitative-two-splittings}
+絶対定数 $A>2$，$\delta,c>0$ が存在し，完備な平行
+$\mathrm{SU}(3)$ 構造の下で
+\begin{equation}\label{eq:quantitative-two-splittings}
+           \sup_{B_{Ar}(p)} S\le 4r^{-2},\qquad
+                             P(A,\delta;p,r)
+\end{equation}
+ならば
+\begin{equation}\label{eq:two-coordinate-energy}
+              \operatorname{vol}B_r(p)\ge c r^6,\qquad
+                   \int_{B_r(p)} S^2\,dV_g\ge c r^2
+\end{equation}
+となる．
+\end{theorem}
+\begin{proof}
+体積の主張が偽ならば，$A=j$，$\delta=j^{-12}$ で
+$r^{-6}\operatorname{vol}B_r(p)<1/j$ とできる．
+$r$ を単位とし，関数も $r$ で割る．
+第一の場合が続けば，体積比較による被覆数の上界から部分列で
+点付き極限をとれる．積の因子 $Z$ にもこの被覆数の上界が移るので，
+対角列でその極限をとれば二方向が分裂する．
+第二の場合が続けば，任意の固定半径の内球で
+\eqref{eq:quantitative-two-coordinate}の平均は
+$O_R(j^6 j^{-12})$ 以下である．
+いずれも系\ref{cor:two-coordinate-noncollapse}と矛盾する．
+体積の主張を得た後，$r$ の単位で $S(p)=1$ と曲率の上界から，
+補題\ref{lem:bounded-normal-balls}の調和座標での内部評価により
+内側の固定小半径の球で $S\ge1/2$ である．
+この部分には二つの関数は要らない．体積比較で第二の下界も得る．
+\end{proof}
+
+ここでの $r$ は評価する点自身での曲率によって決まる．
+固定した半径での分裂近似だけから
+\eqref{eq:quantitative-two-splittings}は出ない．

@@ -1,0 +1,37 @@
+% !TeX root = ../split-peaks.tex
+\section{Killing 場の長さの逆二乗}\label{sec:transverse-killing-length}
+
+\begin{lemma}\label{lem:transverse-killing-length}
+補題\ref{lem:normalized-return-fields}の極限場 $K$ が消えない所で，
+$w=|K|^{-2}$，$f=\log w$ とすると
+\begin{gather}
+    \Delta w=0,\qquad \Delta f=-|df|^2,\qquad
+         |df|^2=|\nabla K|^2/|K|^2,                     \label{eq:transverse-killing-length}\\
+    \tfrac12\Delta |df|^2
+        =|\nabla^2 f|^2-\langle df,d|df|^2\rangle .       \label{eq:transverse-killing-bochner}
+\end{gather}
+ここで $\Delta=\operatorname{div}\nabla$ である．
+\end{lemma}
+\begin{proof}
+$A=\nabla K$ は $E$ を消す $\mathfrak{su}(3)$ の元である．
+$E$ が複素直線でなければ $A=0$ である．
+複素直線の場合は $K\perp E$ と \eqref{eq:su-two-length}により
+$|A^* K|^2=|A|^2|K|^2/4$ である．
+従って $h=|K|^2$ とすると，いずれも
+\[
+                 |dh|^2=|A|^2 h,\qquad
+                        \Delta h=2|A|^2
+\]
+を満たす．第二式は Killing 方程式と Ricci 平坦性による．
+実際，$\nabla_j K_k=-\nabla_k K_j$ をもう一度微分し，
+$\operatorname{div}K=0$ と曲率の縮約が零であることを使えば，
+$\nabla^j\nabla_j K_k=0$ となる．
+$\Delta(h^{-1})=2h^{-3}|dh|^2-h^{-2}\Delta h$ に代入し，
+対数をとれば \eqref{eq:transverse-killing-length}となる．
+次いで関数の Bochner 公式で \eqref{eq:transverse-killing-bochner}を得る．
+\end{proof}
+
+この調和関数の式は四次元での Gibbons--Hawking 表示における
+長さの逆二乗に対応する．
+\cite[第3.1.1節]{SZ}では商の計量を等角に変えた上で調和性を使っている．
+ここでは持ち上げた六次元の Ricci 平坦計量で式を使う．

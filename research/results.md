@@ -27,6 +27,10 @@ $d=H^3$、$c=Hc_2(X)$、$D$ は $H/d^{1/3}$ の Ricci 平坦計量の直径と�
 
 ## 二次元極限の密度とテンソルの近似
 
+**二方向が分裂する曲率の拡大極限。** [曲率の拡大極限稿定理1.1](../papers/sections/split-peak-setting.tex) は平行な $\mathrm{SU}(3)$ 構造をもつ完備六次元多様体で、拡がる球で曲率が有界、単位球の体積が零に近づき、極限が $\mathbb R^2$ を分裂するとき、各固定球で曲率が一様に零に近づくことを示す。指数写像の [帰還写像](../papers/sections/return-maps-on-normal-balls.tex) を [等位面](../papers/sections/fixed-slice-return.tex) 上で調べる。[極限の Killing 場の長さの逆二乗](../papers/sections/transverse-killing-length.tex) は調和であり、[対数勾配の上限](../papers/sections/supremum-over-returns.tex) をとると平行性が従う。
+
+[定理10.1](../papers/sections/quantitative-two-splittings.tex) は $r=|\mathrm{Rm}(p)|^{-1/2}$ の十分大きい固定倍の球での二方向の分裂近似と曲率上界を仮定する。このとき $B_r(p)$ で元の体積による曲率の二乗積分は $c_*r^2$ 以上である。[系11.1](../papers/sections/two-split-content.tex) はそのような球の和集合の二次元内容を抑える。[定理12.1](../papers/sections/curvature-selection-near-tori.tex) は三次元極限での集中点の集合との距離 $b$ に対し $r\le Cb/D$ を与える。点の選び直しで $b/r$ が大きくなる可能性と、分裂近似が失われる可能性がある。
+
 **トーラスに共通の整係数の類。** [テンソルの近似稿定理122.1](../papers/sections/symplectic-torus-slices.tex) は本質次元三で、最後の二つの長さの比に条件を置かず、シンプレクティックな二次元トーラスを構成する。[第五の長さでの四つの値](../papers/sections/projection-at-fifth.tex) を同時に選ぶと、[半径ごとの誤差の和](../papers/sections/four-slice-probability.tex) が幾何級数で抑えられ、[最後の円周](../papers/sections/last-model-on-slice.tex) と [逆像の連結性](../papers/sections/circle-on-four-slice.tex) が分かる。[面積](../papers/sections/area-on-four-slice.tex) は $(Q+o(1))V/t$ で、[第二基本形式の二乗積分](../papers/sections/bending-on-four-slice.tex) は $o(l/s)$ となる。[細長い場合の計量](../papers/sections/flat-metric-on-four-slice.tex) と [体積で選んだ点での存在](../papers/sections/four-slices-on-edges.tex) も得る。
 
 [定理131.1](../papers/sections/common-torus-class.tex) はトーラスのホモロジー類を [四次元の球での局所的な類](../papers/sections/regular-ball-class.tex) により [最初の円周の指標](../papers/sections/changing-the-radius.tex) と同定する。[独立な二点](../papers/sections/torus-class-on-edges.tex) を使うと、一つの整係数の類で体積の大半の点を通れる。これらのトーラスへの偏極の制限は全て同じ次数 $n$ をもつ。[局所的な積束の場合](../papers/sections/two-length-class.tex) はその全てのファイバーで同じ類を得る。[系136.1](../papers/sections/torus-near-concentration.tex) は集中点の近くに互いに距離 $s$ 以上のこのようなトーラスを少なくとも $c_*t/s^3$ 個与える。正則曲線の存在は未証明である。

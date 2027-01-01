@@ -1,0 +1,36 @@
+% !TeX root = ../split-peaks.tex
+\section{曲率の大きい点の球の二次元内容}
+\label{sec:two-split-content}
+
+前節の定数を固定し，$X$ は閉多様体とする．
+$P_X$ を $S(p)>0$ で \eqref{eq:quantitative-two-splittings}を
+満たす点全体とし，$r(p)=S(p)^{-1/2}$ と書く．
+$\HH^2_\infty$ は球による被覆で半径の二乗和の下限をとった内容とする．
+
+\begin{corollary}\label{cor:two-split-content}
+$L\ge1$ に対し，ある絶対定数 $C$ によって
+\begin{equation}\label{eq:two-split-content}
+  \HH^2_\infty\left(\bigcup_{p\in P_X}B_{Lr(p)}(p)\right)
+                      \le C L^2\int_X S^2\,dV_g .
+\end{equation}
+同じ上界は，$1$-Lipschitz 写像による像の二次元内容にも成り立つ．
+\end{corollary}
+\begin{proof}
+$P_X$ の各点で \eqref{eq:two-coordinate-energy}により半径には上界がある．
+五倍被覆補題で $B_{Lr(p)}(p)$ の互いに素な部分族をとれば，
+小さい方の $B_{r(p)}(p)$ も互いに素である．
+従ってその $r(p)^2$ の和は $c^{-1}\int_X S^2\,dV_g$ 以下である．
+五倍球で覆えば $C=25/c$ が使える．
+像については同じ半径の球を像の中心で使う．
+\end{proof}
+
+直径を一とした \cite[第92節]{Tensor}の列では
+$D_i$ を体積 $1/6$ での直径として，
+\begin{equation}\label{eq:diameter-energy}
+                 \int_{X_i} S_i^2\,dV_{g_i}\le C D_i^{-2}
+\end{equation}
+である．これは \cite[補題93.1の証明]{Tensor}の通り，
+Chern--Weil 公式と \cite[定理3.1]{Xu} の
+$H_i c_2(X_i)/(H_i^3)^{1/3}$ の上界から従う．
+従って \eqref{eq:two-split-content}の右辺は $L=o(D_i)$ のとき零に近づく．
+この議論では $S_i^2$ の積分を確率体積でとると必要な減衰が失われる．

@@ -1,0 +1,82 @@
+% !TeX root = ../split-peaks.tex
+\section{三次元の極限での集中点からの距離}
+\label{sec:curvature-selection-near-tori}
+
+\cite[定理92.1，系136.1]{Tensor}と同じ仮定を課す．
+特に $b_3(X_i)$ は有界で $D_i\to\infty$，
+選んだ変形点で直径一の極限は本質次元三である．
+$t_i\ge s_i\ge l_i$ は \cite[第92節]{Tensor}の第四から第六の長さで，
+$t_i\to0$，$s_i=o(t_i)$ とし，
+\[
+    P_i(b)=b^3\min(1,b/t_i)\min(1,b/s_i)\min(1,b/l_i)
+\]
+とおく．$K_i$ は同定理の集中点の集合である．その全ての点 $x$ で，
+固定した正の $C,c,R$ に対し
+\begin{align}
+ \int_{B_b(x)} S_i^2\,dV_{g_i}
+       &\le C D_i^{-2}P_i(b)/b\qquad(0<b\le1),\label{eq:peak-hit-upper}\\
+ \int_{B_{Rt_i}(x)} S_i^{4/3}\,dm_i
+       &\ge \exp(c/t_i),                                 \label{eq:peak-hit-lower}
+\end{align}
+ここで $m_i$ は確率体積である．
+
+\begin{theorem}\label{thm:curvature-selection-near-tori}
+ある $C_0>0$ について，十分先の全ての $p\in P_{X_i}$ で
+$b=d(p,K_i)$ とすると
+\begin{equation}\label{eq:peak-distance}
+             b>0,\qquad
+             r(p)\le C_0 D_i^{-1}\sqrt{P_i(b)/b}
+                               \le C_0 D_i^{-1}b
+\end{equation}
+である．特に $b\le t_i$ なら
+$r(p)\le C_0 D_i^{-1}b^{3/2}/\sqrt{t_i}$，
+$b\le l_i$ なら $r(p)\le C_0 D_i^{2} b^{5/2}$ である．
+\end{theorem}
+\begin{proof}
+$r=r(p)$ とすると \eqref{eq:two-coordinate-energy}と
+\eqref{eq:diameter-energy}から $r\le C D_i^{-1}$ である．
+$b\ge1/2$ の場合はこれでよい．
+$b<1/2$ ならば，$K_i$ の最近点 $x$ で
+$B_r(p)\subset B_{b+r}(x)$ を使って
+\[
+        c' r^2\le C D_i^{-2} P_i(b+r)/(b+r)
+                              \le C D_i^{-2}(b+r)^2
+\]
+となる．従って十分先では $r\le b$ である．
+$P_i(2b)\le2^6P_i(b)$ を使えば \eqref{eq:peak-distance}を得る．
+最後の二つの不等式は，$P_i(b)\le b^4/t_i$ および
+$P_i(b)\le b^6/(t_i s_i l_i)$ と
+$t_i s_i l_i\asymp D_i^{-6}$ による．
+\end{proof}
+
+\begin{corollary}\label{cor:nearby-curvature-choice}
+各 $x\in K_i$ の周りの $B_{2Rt_i}(x)$ に，
+$S_i(p)>0$，$r(p)\le\exp(-a/t_i)$ を満たし，
+\[
+                         \sup_{B_{A r(p)}(p)} S_i\le4r(p)^{-2}
+\]
+となる点 $p$ がある．ここで $a>0$ は固定である．
+従って，この点で $P(A,\delta;p,r(p))$ が成り立たないか，
+$r(p)\le C_1 t_i/D_i$ となる．
+\end{corollary}
+\begin{proof}
+\eqref{eq:peak-hit-lower}で $m_i$ は確率だから，
+$B_{Rt_i}(x)$ で $r\le\exp(-a/t_i)$ となる点がある．
+例えば $a=c/4$ でよい．
+曲率上界が成立しない限り，距離 $Ar$ 以内の点で $r$ を半分未満にできる．
+移動距離の和は $2A\exp(-a/t_i)<Rt_i$ である．
+各 $X_i$ はコンパクトなので有限回で停止する．
+そこで \eqref{eq:peak-distance}を使えばよい．
+\end{proof}
+
+\subsection{残る問題}
+
+\eqref{eq:peak-distance}は，曲率半径の固定倍の球が集中点を含むならば
+二方向の分裂と曲率上界が同時には成り立たないことを示す．
+一方，点を選び直す手順が与える距離の上界は，
+初めの曲率半径の定数倍である．
+最後の点の曲率半径との比が発散する可能性は残る．
+また，第四の長さでの極限に円周と三つの実方向があり，
+第五の長さでのトーラスに沿って四つの実座標があることから，
+選び直した点の曲率の単位で二方向が分裂するとは結論できない．
+この二つが，本稿の非崩壊を原始偏極の次数の問題に用いる際の課題である．

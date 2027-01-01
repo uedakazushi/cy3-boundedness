@@ -3008,4 +3008,27 @@ def calibrated_four_slices():
 
 calibrated_four_slices()
 
+def two_split_su3():
+    # split-peaks, §§4--8 and §§10--12.
+    from sympy import eye, Matrix
+    a,b,c,h,A,q,t,s,l,r,D=symbols("a b c h A q t s l r D",positive=True)
+    # The three skew matrices are a quaternionic triple on E-perp.
+    M=Matrix([[0,-a,-b,-c],[a,0,-c,b],[b,c,0,-a],[c,-b,a,0]])
+    assert M.T+M==M*0
+    ll=a*a+b*b+c*c
+    assert (M.T*M-ll*eye(4)).applyfunc(simplify)==M*0
+    assert simplify(M.det()-ll**2)==0
+    assert simplify((M.T*M).trace()-4*ll)==0
+    # A=|nabla K|^2, Delta h=2A, |dh|^2=A h.
+    def lap_on_h(f):
+        return simplify(f.diff(h)*2*A+f.diff(h,2)*A*h)
+    from sympy import log
+    assert lap_on_h(h**-1)==0
+    assert simplify(lap_on_h(-log(h))+A/h)==0
+    assert 6-2*2==2 and 12>6 and 2*2-2==2
+    assert simplify(D**-2*(r**4/t)/r-D**-2*r**3/t)==0
+    assert simplify((D**-2*r**5/(t*s*l)).subs(l,D**-6/(t*s))-D**4*r**5)==0
+
+two_split_su3()
+
 print("Auxiliary equalities and finite checks passed.")
