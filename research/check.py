@@ -1,4 +1,4 @@
-"""Check auxiliary identities for the main, Hodge locus, short class, boundary, limit duality, mirror lattice, signed development and frame development manuscripts. Python 3.10+ and SymPy."""
+"""Check auxiliary identities for the main, Hodge locus, short class, boundary, limit duality, mirror lattice, signed development, frame development and tensor limits manuscripts. Python 3.10+ and SymPy."""
 from fractions import Fraction as F
 from itertools import combinations, product
 from math import ceil, comb, gcd, isqrt
@@ -2390,5 +2390,32 @@ def fourth_pair88():
     assert simplify(A**3*d-(r*D)**12*c**3)==0
     assert simplify((V/r**5)/(V*D**5)-(r*D)**-5)==0
 fourth_pair88()
+
+
+def jet_weight89():
+    from sympy import Matrix, eye
+    # Normalize (1,T) before differentiating either of the two Hessians.
+    # Verify the squared norm and radial coercivity by a polynomial identity.
+    x,y,z,u,v,w=symbols("x89 y89 z89 u89 v89 w89",real=True)
+    T=Matrix([x,y,z])
+    U=Matrix([u,v,w])
+    q=1+T.dot(T)
+    p=T.dot(U)
+    W2q=expand(U.dot(U)*q-p**2)
+    grad=q*U-p*T
+    assert expand(p**2+grad.dot(grad)-q*W2q)==0
+    Z=T.cross(U)
+    assert expand(W2q-U.dot(U)-Z.dot(Z))==0
+    # Rank-one jet after dropping the known tangential direction.
+    A,B,D,E=symbols("A89 B89 D89 E89")
+    W=Matrix([[A,B],[B,D]])
+    e=Matrix([1,0])
+    R0=eye(2)-e*e.T
+    t=W.trace()+E-(e.T*W*e)[0]
+    assert R0*W*R0+t*e*e.T-t*eye(2)==-E*R0
+    # Heat-gradient truncation and dimension of the exceptional set.
+    assert (1-R(2,3))*3==1
+    assert R(3,4)+R(1,4)==1 and R(3,4)*2==R(3,2)
+jet_weight89()
 
 print("Auxiliary equalities and finite checks passed.")

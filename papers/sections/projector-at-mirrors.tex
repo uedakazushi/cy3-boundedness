@@ -1,0 +1,46 @@
+% !TeX root = ../tensor-limits.tex
+\section{一つの勾配のある領域での射影}\label{sec:projector-at-mirrors}
+
+\begin{proposition}\label{prop:projector-at-mirrors}
+第\ref{sec:normalized-second-jet}節の開集合で
+$\bar t P$ は局所的に $\mathfrak D_2$ に入る．
+階数二の開集合では $P$ 自身が局所的に $\mathfrak D_2$ に入る．
+\end{proposition}
+\begin{proof}
+階数二であれば，二つの熱勾配での逆 Gram 行列と
+二つの勾配の積から $P$ を作ることができる．
+逆行列は正の閾値の上で用い，コンパクトな台に対して
+有限個の枠と Lipschitz な一の分割を用いる．
+各勾配は $\mathfrak D_2$ に入り，値が有界なので結論を得る．
+
+次に $0\le\theta_\epsilon\le1$ を $|V|$ の滑らかな切断で，
+$\epsilon$ 以下で一，$2\epsilon$ 以上で零，
+$|d\theta_\epsilon|\le C|DV|/\epsilon$ とする．
+$|V|^2$ は勾配の内積から作る連続関数である．
+各固定した $\epsilon>0$ で
+\[
+               Q_\epsilon=\theta_\epsilon A+
+                                   (1-\theta_\epsilon)\bar t P
+\]
+は局所的に $\mathfrak D_2$ に入る．
+実際，第二項は二つの勾配が独立な部分に台をもち，
+補題\ref{lem:normalized-second-jet}と階数二の場合を使える．
+
+$Q_\epsilon\to\bar t P$ は局所二乗強収束で，微分も局所二乗強収束する．
+まず $V=0$ の所では $A-\bar tP=0$ で，微分もほとんど至る所零である．
+水平微分には正の閾値の枠でのスカラー微分の局所性，
+垂直微分には代数性を使う．
+$\theta_\epsilon D(A-\bar t P)$ の項は二乗可積分な関数で抑えられる．
+残りについて \eqref{eq:jet-error}から
+\[
+        |d\theta_\epsilon||A-\bar tP|
+             \le C\one_{\{\epsilon<|V|<2\epsilon\}}|S|
+\]
+である．ここで微分 $DV$ の上界に出る $H_*$ は
+誤差に含まれる $H_*^{-1}$ と打ち消し合う．
+$S\in L^3$ なので右辺は二乗で消える．
+切断を掛けた上で \eqref{eq:recovery-weak}を用いればよい．
+\end{proof}
+
+この操作では $T$ の微分の二乗積分に対する上界を使わず，
+$\mathfrak D_2$ の局所的な積についても一様有界な因子だけを用いた．

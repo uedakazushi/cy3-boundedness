@@ -1,0 +1,64 @@
+% !TeX root = ../tensor-limits.tex
+\section{二つの微分の交換と密度の一定性}\label{sec:critical-surface-density}
+
+$D$ 微分の方向を添字で示し，繰り返す添字は六つの方向で足す．
+$\cR_{ij}$ は $\cR(e_i,e_j)$ であり，
+$\cR_{ijkl}=\langle\cR_{ij}e_k,e_l\rangle$ とする．
+$\cR_{ij}\cdot A$ はテンソルの各共変添字に負号付きで作用させた和である．
+
+\begin{proposition}\label{prop:critical-commutation}
+$A,B\in\mathfrak D_2$ で，$B$ の最初の二つの添字を示すとき，
+\begin{equation}\label{eq:critical-commutation}
+   \int\{\langle\cR_{ij}\cdot A,B_{ij}\rangle
+      +\langle D_j A,D_i B_{ij}\rangle
+      -\langle D_i A,D_j B_{ij}\rangle\}\,dm=0 .
+\end{equation}
+また $V\in\mathfrak D_2$ がベクトルならば
+$\operatorname{div}_m(PV)=D_i V_i$ が分布の意味で成り立つ．
+\end{proposition}
+\begin{proof}
+定理\ref{thm:tensor-energy-recovery} による近似を用いる．
+近似列上での共変微分を交換し，部分積分すると同じ式を得る．
+微分は二乗強収束し，値の積は一様有界で三乗強収束する．
+$\Rm_i$ は $L^{3/2}$ 弱収束するので全ての項で極限をとれる．
+発散の式はスカラーの熱試験に対して部分積分し，
+その稠密性を使えばよい．
+\end{proof}
+
+\begin{proof}[定理\ref{thm:critical-constant}の証明]
+定理\ref{thm:surface-projector-lift}から，
+$P$ に \eqref{eq:critical-commutation}を使える．
+具体的には，近似列上の対称二階テンソルに対する
+\cite[第79節]{Dual}の部分積分を用いると，
+Ricci 縮約は零であるから
+\[
+        0=\int\{|\delta P|^2-D_iP_{jk}D_jP_{ik}
+                                      +\cR_{ijkl}P_{jk}P_{il}\}\,dm ,
+        \qquad (\delta P)_k=D_iP_{ik}
+\]
+となる．ここでも全ての項が上の収束で移る．
+
+被積分関数は \cite[定理76.1，補題80.1]{Dual} の点ごとの計算で
+$-2|h|^2$ である．実際，$\delta P=h$，
+$D_iP_{jk}D_jP_{ik}=\sum_a|H(e_a)|^2-\sum_b|B_{v_b}|^2$
+である．$e_a$ は水平，$v_b$ は垂直の正規直交基底とする．
+Ricci 縮約が零なので水平での二重の跡は垂直での二重の跡に等しく，
+後者は
+\[
+       -\tfrac14\sum_{b,c}|[v_b,v_c]|^2-|h|^2+\sum_a|H(e_a)|^2
+\]
+である．従って同稿定理76.1の第二の等号を使えばよい．
+これらの点ごとの計算に必要な可積分性は
+$S\in L^3$，$\cR\in L^{3/2}$ で足りる．
+
+以上より $h=0$ である．$d\log w=h^\flat$ と Poincaré 不等式，
+$w$ の連続性で，全体で正の定数となる．
+$\Delta f=\tr\operatorname{Hess}_Y f$ であるから，
+\cite[系78.2]{Dual} の最後と同じく改良 Bochner 不等式により
+非崩壊 $\RCD(0,2)$ の主張を得る．
+\end{proof}
+
+従って \eqref{eq:surface-critical}の下で
+$O=Y$ となり，$m(B_r)\asymp r^2$ を全体で一様に用いられる．
+ここまでの結果は原始次数の発散する列で
+\eqref{eq:surface-critical}そのものを排除するものではない．

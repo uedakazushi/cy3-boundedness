@@ -1,0 +1,123 @@
+% !TeX root = ../tensor-limits.tex
+\section{半平面での法線方向の検出}\label{sec:second-jet-detection}
+
+\begin{proposition}\label{prop:second-jet-detection}
+$O$ の階数一の点で，Hausdorff 次元零以下の例外を除き
+\[
+                |dg|(x)>0,\qquad \bar t(f,g,c)(x)\ne0
+\]
+となる可算族中の組が存在する．$\bar t$ は球平均の極限で評価する．
+\end{proposition}
+\begin{proof}
+$O$ のコンパクト部分 $K$ に中心を限る．
+\cite[補題81.1]{Dual}により，局所有界な $W^{1,2}$ 関数の
+球平均は Hausdorff 次元零以下の例外集合の外で極限をもつ．
+これは局所的な二乗則と Poincaré 不等式の結果である．
+
+\proofstep{拡大した単位での評価}
+階数一の点 $x\in K$ と小さい $r$ に対し，距離を $r$，
+測度を $r^2$ で割る．任意の半径列で部分列をとれば
+極限は半平面 $\{(z,y):y\ge0\}$，測度は面積の定数倍である．
+$z$ と $y^2/2$ に大きな半円板で滑らかな切断を入れ，
+時刻一の熱流にかけて $g_0,f_0$ とする．偶延長の熱核で，
+半径八まで $g_0,f_0$ はそれぞれ $z,y^2/2+1$ に
+$C^2$ でいくらでも近くできる．
+$|dg_0|>3/4$，$t_0>3/4$ と固定する．ここで $t_0$ は
+\eqref{eq:jet-weight}の重みで割る前の式を半平面で使ったものである．
+
+この試験を拡大した $Y$ で近似する．
+初期値を一様に近似し，元の単位の熱時間を
+$r^2(1+o(1))$ にとる．元の単位で $f,g$ の初期値は
+上記の近似のそれぞれ $r^2,r$ 倍，$c/r\to1$ とする．
+従って $t$ と $\bar t$ は拡大後に，それぞれ $f/r^2,g/r,c/r$ を
+使って計算した値と同じである．
+以下この段落の積分は拡大後の単位による．
+\cite[命題78.1]{Dual}の証明から，内球で勾配内積は一様収束し，
+$|dg|>1/2$ を使える．さらに
+\begin{equation}\label{eq:detect-jet-cost}
+   \int_{B_5} (|dt|^{3/2}+|t|^3+H_*^3+|d\bar t|^2)\,dm\le C_K
+\end{equation}
+となる．
+
+実際，各固定半径で近似列へ戻ると，拡大後の内球での曲率の
+$3/2$ 乗積分は $O_K(r)$ である．
+同命題の内点評価で，両方の Hessian の三乗積分とその微分の
+$3/2$ 乗積分は有界である．よって $t$ の積の微分も使える．
+共通の重みの評価では補題\ref{lem:limit-tensor-smoothing}の
+$P'$ に内点切断 $\zeta^2$ を入れる．
+$T_i/H_i$ を使うときの切断の微分の項は
+$2\int\zeta|d\zeta||\nabla T_i|\,dm_i$ 以下であり，
+直前の上界により有界である．
+\eqref{eq:joint-normalization}で $|d\bar t|^2$ の上界が従う．
+ここでは $c/r$ が一と比較できる．
+
+\proofstep{規格化前の成分と重みの極限}
+$t$ は内球で二乗強収束して $t_0$ になる．
+実際 \eqref{eq:detect-jet-cost}の下で小球の平均を
+Lipschitz な一の分割で結べば，Poincaré 不等式で
+$L^1$ の誤差は半径の定数倍以下となり，
+三乗上界との補間により二乗のコンパクト性を得る．
+極限の同定には
+\[
+   |dg|^2 T(e,e)=
+     \langle dg,d\langle df,dg\rangle\rangle
+     -\tfrac12\langle df,d|dg|^2\rangle
+     -\tfrac a2\langle dg,d|dg|^2\rangle
+\]
+を用いる．勾配の内積は一様収束し，各内積の微分は弱収束する．
+後者は試験関数と熱勾配の積に対して部分積分すればよい．
+$\Delta f,\Delta g$ も熱流の収束で極限が定まる．
+
+次に $H_*$ は内球で二乗強収束して
+$(1+|\operatorname{Hess} f_0|^2+|\operatorname{Hess} g_0|^2)^{1/2}$
+となる．ここで全ての成分の強収束を仮定しない．
+$u=f,g$ の各々について $|\cS(u)|$ は同じコンパクト性をもつ．
+実際，近似列で $|d|\nabla^2u_i||\le|\nabla^3u_i|$ を使って
+各固定半径で下半連続性を用いればよい．
+その二乗の極限は
+\[
+       \tfrac12\Delta |du|^2=
+                         |\cS(u)|^2+\langle du,d\Delta u\rangle
+\]
+で決まる．この式は近似列の Bochner 公式から
+補題\ref{lem:limit-tensor-components}と Hessian の二乗強収束により
+得られる．拡大後の極限への移行では，左辺を一回部分積分する．
+試験には台を内球にとった Lipschitz 関数の強い Sobolev 近似を使い，
+$|du|^2$ の微分の二乗上界と，$\Delta u$ の勾配の弱収束を使える．
+この試験の近似はスカラーの熱流による強近似に，
+少し外側で零の距離の切断を掛けても得られる．
+半平面では上記二関数の偶延長についての Bochner 公式があるため，
+二乗の極限は通常の Hessian の二乗となる．
+この議論は境界の零測度性により内点の試験だけでも同定できる．
+
+\proofstep{例外集合}
+従ってある絶対定数 $b>0$ があり，任意の $\eta>0$ と各 $x$ に対し，
+十分小さい全ての $r$ で上の組を選び，元の単位で
+\begin{equation}\label{eq:normalized-detection}
+   \inf_{B_{5r}}|dg|\ge1/2,\qquad
+   \int_{B_{5r}}|d\bar t|^2\,dm\le C_K,\qquad
+   \int_{B_{2r}}(b-\bar t)_+^2\,dm\le\eta r^2
+\end{equation}
+とできる．$C_K$ は $\eta$ によらない．
+実際，半平面で切断半径を一度固定し，極限での
+$t_0/H_{*,0}$ の正の下界より $b$ を小さくとればよい．
+
+\cite[定理81.2]{Dual}の最後の被覆の議論を明記する．
+$\alpha>0$，$0<\lambda<1/4$ に対し $\eta$ を十分小さくすると，
+$B_r(x)$ 内の任意の $z$ の $B_{\lambda r}(z)$ で
+$\bar t$ の平均は $b/2$ 以上となる．
+全ての組でこの代表が零となる点 $z$ では，ある $s=2^{-j}\lambda r$ で
+\[
+      \int_{B_{3s}(z)}|d\bar t|^2\,dm
+                            \ge c_{\alpha,K}(s/(\lambda r))^\alpha
+\]
+となる．そうでなければ Poincaré 不等式で二進半径の平均の差を
+足した値が $b/2$ に届かない．三倍球を互いに素にとり五倍して覆えば，
+半径の $\alpha$ 乗の和は $C_{\alpha,K}(\lambda r)^\alpha$ 以下である．
+$\lambda$ を十分小さくするとこれは $r^\alpha/2$ 以下で，
+各半径も $r/2$ 以下である．
+\eqref{eq:normalized-detection}の使える上端半径に
+$1/n$ の下界をもつ例外点だけに限り，各世代でその集合の点を
+中心にとって繰り返せば，$\alpha$ 次元 Hausdorff 測度は零である．
+$n$ とコンパクト部分の可算和をとればよい．
+\end{proof}

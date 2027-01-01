@@ -1,0 +1,67 @@
+% !TeX root = ../tensor-limits.tex
+\section{開集合全体での水平射影の近似}\label{sec:surface-projector-lift}
+
+\begin{theorem}\label{thm:surface-projector-lift}
+$P\in\mathfrak D_2$ である．
+とくに $X_i$ 上で一様有界な滑らかな対称二階テンソル $P_i$ をとり，
+$P_i$ と $\nabla P_i$ をそれぞれ $P$ と $DP$ に二乗強収束させられる．
+$P_i$ が各点で射影であることは求めない．
+\end{theorem}
+\begin{proof}
+\proofstep{コンパクト部分}
+$O$ にコンパクトな台 $K$ をもつ Lipschitz 関数 $\psi$ を固定する．
+命題\ref{prop:second-jet-detection}の各 $\bar t$ に，
+その定義域の中にコンパクトな台をもつ Lipschitz な切断を掛ける．
+各組についてこのような切断を，近傍で一になる範囲が開集合を覆うように
+可算個とる．階数二の開集合にコンパクトな台をもつ切断も同様に加える．
+こうして得られる有界な $W^{1,2}$ スカラー $u$ は，
+命題\ref{prop:projector-at-mirrors}により $uP\in\mathfrak D_2$ を満たす．
+
+$\delta>0$ とする．\cite[補題81.1]{Dual} と
+命題\ref{prop:second-jet-detection}により，
+階数零の点，例外集合，可算個のスカラーの連続性のために除く集合を
+開球 $B_j$ で覆って，その半径 $s_j$ について $\sum_j s_j<\delta$
+とできる．すなわち $K'=K\setminus\bigcup_j B_j$ 上で全ての代表は
+連続であり，共通の零点をもたない．
+$K'$ が空でなければ，有限個 $u_1,\ldots,u_l$ をとり
+$L=\sum u_a^2\ge\beta>0$ とできる．
+$\theta$ を $[0,\beta/2]$ で零，$[\beta,\infty)$ で一となる
+滑らかな $[0,1]$ 値関数とすると
+\[
+                 \Theta P=\theta(L)P
+                       =\sum_a \frac{u_a\theta(L)}{L}\,(u_a P)
+                                         \ \in\mathfrak D_2
+\]
+である．係数は $L=0$ では零とする．$K'$ が空なら $\Theta=0$ とする．
+
+\proofstep{球の費用}
+$\rho_j$ を $B_j$ で零，$2B_j$ の外で一，
+Lipschitz 定数が $1/s_j$ 以下の $[0,1]$ 値関数とし，
+$\rho^{(l)}=\min_{j\le l}\rho_j$ とおく．
+球の中心は $K$ 内にとってよい．局所二乗則より
+\[
+       \int|d\rho^{(l)}|\,dm\le C_K\delta,\qquad
+                m\{\rho^{(l)}\ne1\}\le C_K\delta^2 .
+\]
+$\psi\rho^{(l)}\Theta P$ は $\mathfrak D_2$ に入る．
+$\rho^{(l)}$ は各 $B_j$ 上で十分先で零であり，
+$K'$ では $\Theta=1$，$d\Theta=0$ がほとんど至る所で成り立つ．
+従って $l\to\infty$ とすれば，$\rho^{(l)}\psi\,d\Theta$ は
+一乗で零に近づき，$\psi\rho^{(l)}\Theta P$ と $\psi P$ の
+値の差の二乗ノルムおよび微分の差の一乗ノルムは上極限で
+$C_{\psi,K}\delta$ 以下である．
+微分で $DP$ が掛かる項には $DP\in L^2$ と
+上の測度の上界を使った．
+従って $\delta\downarrow0$ として $\psi P\in\mathfrak D$ である．
+
+\proofstep{密度の正の部分の外}
+$\chi$ は $(-\infty,-2]$ で零，$[-1,\infty)$ で一の滑らかな
+$[0,1]$ 値関数とする．$\chi_N=\chi((\log w)/N)$ は
+$O$ にコンパクトな台をもち $|d\chi_N|\le C|h|/N$ である．
+$\chi_N$ を $W^{1,2}$ で一様有界な Lipschitz 関数で近似し，
+台の近傍で一の切断を掛ければ，前段で $\chi_N P\in\mathfrak D$
+を得る．最後に $N\to\infty$ で \eqref{eq:recovery-weak}を使い，
+$P\in\mathfrak D$ を得る．$DP\in L^3$ であるから
+定理\ref{thm:tensor-energy-recovery}により結論を得る．
+近似列を対称化してよい．
+\end{proof}

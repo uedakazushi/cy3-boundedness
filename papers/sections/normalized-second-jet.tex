@@ -1,0 +1,53 @@
+% !TeX root = ../tensor-limits.tex
+\section{二つの Hessian に共通の重み}\label{sec:normalized-second-jet}
+
+熱試験 $f,g$，正の有理数 $c$ をとる．$|dg|$ に正の下界がある
+$O$ の開集合で次の記号を用いる．
+\begin{align}
+       e&=\nabla g/|dg|,\qquad a=\langle df,dg\rangle/|dg|^2,\qquad
+                      V=\nabla f-a\nabla g,\notag\\
+       T&=\cS(f)-a\cS(g),\qquad
+       t=\Delta f-a\Delta g-T(e,e),\notag\\
+       H_*&=(1+|\cS(f)|^2+c^2|\cS(g)|^2)^{1/2},\qquad
+             \bar t=t/H_* .                                      \label{eq:jet-weight}
+\end{align}
+$R=I-e\otimes e$ として
+\begin{equation}\label{eq:jet-projection}
+              A=R(T/H_*)R+\bar t\,e\otimes e
+\end{equation}
+とおく．「局所的に $\mathfrak D_2$ に入る」とは，
+この開集合にコンパクトな台をもつ任意の Lipschitz な切断との積が
+$\mathfrak D_2$ に入ることとする．
+
+\begin{lemma}\label{lem:normalized-second-jet}
+$A,\bar t$ は局所的に $\mathfrak D_2$ に入る．
+特に $\bar t$ は局所的に有界な $W^{1,2}$ 関数である．
+また $C$ を固定した試験と $c$，閾値による定数として
+\begin{equation}\label{eq:jet-error}
+    |A-\bar t P|\le C|S||V|/H_*,
+          \qquad |DV|\le C H_* .
+\end{equation}
+\end{lemma}
+\begin{proof}
+補題\ref{lem:limit-tensor-smoothing}で
+$(df_i,c\,dg_i)$ を用いると
+$1/H_*,\cS(f)/H_*,c\cS(g)/H_*$ は
+一様有界で微分に二乗上界のあるテンソルの二乗強極限である．
+従って全て $\mathfrak D_2$ に入る．
+熱勾配，$\Delta f,\Delta g$ についても同じである．
+$1/|dg|$ の関数は閾値より小さい所で滑らかに切って使える．
+これで $A,\bar t$ の主張が従う．
+有界なスカラーで近似列の微分の二乗上界があるときには，
+スカラーの熱流による近似で $W^{1,2}$ に入る．
+
+$e$ に直交する単位水平ベクトルを $n$ とすれば，
+$T(n,n)=t-\langle h,V\rangle$ である．
+$T$ の混合成分と垂直ブロックは第\ref{sec:limit-tensor-components}節の
+表示で $C|S||V|$ 以下である．
+$R$ により $e$ の行と列が除かれるので第一の上界を得る．
+熱勾配の内積の微分には $C(|\cS(f)|+|\cS(g)|)$ の上界があり，
+$a,V$ を微分すれば第二の上界も従う．
+\end{proof}
+
+$c$ を含めた理由は，次節で $f$ に二次の単位，$g$ に一次の単位を
+用い，拡大後も $c\cS(g)$ の大きさを保つためである．

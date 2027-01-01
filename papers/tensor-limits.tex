@@ -1,0 +1,96 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hmargin=23mm,vmargin=23mm]{geometry}
+\usepackage[unicode,pdfusetitle,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\theoremstyle{definition}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\renewcommand{\proofname}{証明}
+\newcommand{\proofstep}[1]{\par\addvspace{.35\baselineskip}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\HC}{\check H_c}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\DeclareMathOperator{\RCD}{RCD}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\AVR}{AVR}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Lip}{Lip}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\clubpenalty=6000
+\widowpenalty=6000
+\newcommand{\Rm}{\operatorname{Rm}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\av}{\operatorname{Av}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\sH}{\mathsf H}
+\newcommand{\bP}{\mathsf P}
+\newcommand{\tZ}{\widetilde Z}
+\newcommand{\tm}{\widetilde m}
+\newcommand{\tA}{\mathcal A}
+\DeclareMathOperator{\osc}{osc}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\qF}{\mathfrak p}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cL}{\mathcal L}
+\title{曲率の 3/2 乗平均が有界な崩壊での\\テンソルの近似と二次元極限}
+\author{}
+\date{2027年1月1日\quad v1.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+Picard 数一の Calabi--Yau 三次元多様体を直径一で考える．
+曲率の $3/2$ 乗平均が有界で，本質次元二の空間に崩壊するとき，
+極限測度は二次元 Hausdorff 測度の定数倍であることを示す．
+半平面の接錐を許し，第三 Betti 数に上界を仮定しない．
+極限上の六次元の束において，熱試験の Hessian の大きさを調整し，
+一つの勾配しか残らない点で水平射影を検出する．
+また，微分が弱くしか近似できないテンソルに対し，
+接続の熱流を試験に用い，極限での微分の二乗積分に
+誤差のない近似を得る方法を与える．
+\end{abstract}
+
+\input{sections/limit-tensor-setting}
+\input{sections/limit-tensor-components}
+\input{sections/limit-tensor-smoothing}
+\input{sections/tensor-energy-recovery}
+\input{sections/normalized-second-jet}
+\input{sections/second-jet-detection}
+\input{sections/projector-at-mirrors}
+\input{sections/surface-projector-lift}
+\input{sections/critical-surface-density}
+
+\begin{thebibliography}{99}
+\bibitem{XLi} X. Li,
+\emph{The Morrison--Kawamata cone conjecture in dimension three},
+\href{https://hexagonmath.org/2612.03531v2}{Hexagon:2612.03531v2}.
+\bibitem{Dual} \emph{非崩壊 RCD 空間の双対性と Calabi--Yau 三次元多様体の崩壊極限}，
+\href{https://github.com/uedakazushi/cy3-boundedness/blob/main/papers/limit-duality.tex}
+{\texttt{limit-duality.tex}}，v3.2．
+\bibitem{Frame}
+\emph{曲率の積分が小さい Ricci 平坦多様体の枠の上での熱流とユークリッド運動群}，
+\href{https://github.com/uedakazushi/cy3-boundedness/blob/main/papers/frame-development.tex}
+{\texttt{frame-development.tex}}，v1.8．
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,89 @@
+% !TeX root = ../tensor-limits.tex
+\section{微分の二乗積分を保つ近似}\label{sec:tensor-energy-recovery}
+
+$\cE$ 上の有界なテンソル $Q$ について，次の近似を考える．
+有界なテンソルの列 $Q^l$ をとり，
+\begin{equation}\label{eq:recovery-weak}
+  \sup_l\|Q^l\|_\infty<\infty,\qquad
+           Q^l\to Q\ \text{in }L^2,\qquad DQ^l\to DQ\ \text{in }L^1
+\end{equation}
+とする．各 $l$ で $Q^l$ は $X_i$ 上の滑らかな $Q_i^l$ の二乗強極限で
+\begin{equation}\label{eq:recovery-lift}
+          \sup_{i,l}\|Q_i^l\|_\infty<\infty,\qquad
+                  \sup_i\|\nabla Q_i^l\|_{p_l}<\infty,\quad p_l\ge3/2
+\end{equation}
+とする．微分の上界は $l$ に依存してよい．
+この二条件を満たすものの族を $\mathfrak D$ と書く．
+値の範囲が有界ならば，近似列に固定した滑らかな有界切断を施してよい．
+従って \eqref{eq:recovery-lift} の値の上界は，
+各 $l$ で一様なものが得られれば $l$ でも一様にできる．
+
+\begin{theorem}\label{thm:tensor-energy-recovery}
+$Q\in\mathfrak D$ で $DQ\in L^2$ とする．
+$X_i$ 上の一様有界な滑らかなテンソル $A_i$ で，
+$A_i\to Q$，$\nabla A_i\to DQ$ がともに二乗強収束するものがある．
+\end{theorem}
+\begin{proof}
+値のみ二乗強収束する一様有界な $Q_i$ を固定する．
+固定 $t>0$ で $V_i=\bP_{i,t} Q_i$ とおく．
+スペクトル分解により
+\[
+    E_i(t):=\|\nabla\bP_{i,t/2}Q_i\|_2^2
+          =\int\langle Q_i,L_i V_i\rangle\,dm_i
+          \ge\|\nabla V_i\|_2^2 .
+\]
+$E(t)=\limsup_i E_i(t)$ を実現する部分列で
+補題\ref{lem:limit-tensor-smoothing}を使う．
+$T_i=\nabla V_i$ は $DV$ に二乗強収束する．
+
+\proofstep{試験の微分を切る順序}
+まず $Q_i$ を $Q_i^l$ に置き換えると，$i$ についての上極限で
+誤差は $C_t\|Q-Q^l\|_2$ 以下である．
+部分積分して得られる $\int\langle\nabla Q_i^l,T_i\rangle\,dm_i$
+で $T_i$ に $\chi_M(T_i)=\chi(|T_i|/M)$ を掛ける．
+この誤差には再び微分を $T_i$ の側に移して
+\[
+ \left|\int\langle\nabla Q_i^l,(1-\chi_M(T_i))T_i\rangle\,dm_i\right|
+      \le C\int_{\{|T_i|\ge M\}}|\nabla T_i|\,dm_i
+      \le C_t/M
+\]
+を得る．最後には \eqref{eq:limit-heat-cost} を使った．
+この誤差は $l$ によらない．
+
+切断を入れた後は試験が有界かつ二乗強収束するので，
+補題\ref{lem:limit-tensor-components}で $i\to\infty$ として
+\[
+           \int\langle DQ^l,\chi_M(DV)DV\rangle\,dm
+\]
+を得る．
+固定した $M$ で \eqref{eq:recovery-weak}によって $l\to\infty$ とし，
+次に $M\to\infty$ とすれば
+\[
+                 E(t)=\int\langle DQ,DV\rangle\,dm
+                          \le\|DQ\|_2\sqrt{E(t)} .
+\]
+従って全ての $t>0$ で $E(t)\le\|DQ\|_2^2$ である．
+
+\proofstep{時刻を零に近づける}
+$\lim_{s\downarrow0}\limsup_i\|\bP_{i,s}Q_i-Q_i\|_2=0$ である．
+実際，第\ref{sec:limit-tensor-components}節の枠の有限和で
+値だけを任意の精度で二乗近似すれば，その近似の持ち上げは
+微分の二乗積分が $i$ で一様有界である．
+これには $\|\bP_{i,s}U_i-U_i\|_2\le\sqrt{s}\|\nabla U_i\|_2$
+を使え，残りには二乗ノルムの縮小性を使える．
+従って十分ゆっくり $s_i\downarrow0$ とすれば
+$A_i=\bP_{i,s_i}Q_i$ の値は二乗強収束し，
+$\limsup_i\|\nabla A_i\|_2\le\|DQ\|_2$ となる．
+補題\ref{lem:limit-tensor-components}とノルムの上界から
+微分の強収束を得る．
+\end{proof}
+
+$\mathfrak D$ は有界な範囲での滑らかな作用，積，縮約と，
+\eqref{eq:recovery-weak}での極限で閉じている．
+積の場合は一つの微分と有界な係数との積で，
+係数の測度収束と微分の一乗強収束を使えばよい．
+極限の場合は二重列から一列をとり，値の切断を用いる．
+有界な $W^{1,2}$ スカラーは熱流近似で $\mathfrak D$ に入る．
+また，$DQ\in L^2$ まで満たすものの族を $\mathfrak D_2$ と書く．
+これは定理\ref{thm:tensor-energy-recovery}の結論にある
+近似ができることと同値である．

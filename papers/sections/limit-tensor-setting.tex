@@ -1,0 +1,54 @@
+% !TeX root = ../tensor-limits.tex
+\section{曲率の仮定と二次元の極限}\label{sec:limit-tensor-setting}
+
+$X_i$ を滑らかな連結複素射影三次元多様体で
+\[
+   K_{X_i}\simeq\mathcal O_{X_i},\qquad
+   H^1(X_i,\mathcal O)=H^2(X_i,\mathcal O)=0,\qquad \rho(X_i)=1
+\]
+となるものとする．Ricci 平坦 Kähler 計量を直径一とし，
+体積を全質量一に直した測度を $m_i$ とする．
+次の二条件を課す．
+\begin{enumerate}
+\item $(X_i,d_i,m_i)$ は測度付き Gromov--Hausdorff 収束して，
+     極限 $(Y,d,m)$ は本質次元二である．ここで $d_i$ は距離を表す．
+\item 次の上界がある．
+\begin{equation}\label{eq:surface-critical}
+                 \sup_i\int_{X_i}|\Rm_i|^{3/2}\,dm_i<\infty .
+\end{equation}
+\end{enumerate}
+
+\begin{theorem}\label{thm:critical-constant}
+上の仮定の下で，$m$ は $\HH^2$ の正の定数倍である．
+測度を定数倍すれば $Y$ は非崩壊 $\RCD(0,2)$ 空間となる．
+\end{theorem}
+
+Xingying Li \cite[第9--11，14.2，18節]{XLi} による
+崩壊の長さ，平坦な拡大極限とその変分を用いる．
+別稿 \cite[命題75.1から系78.2]{Dual} では同じ仮定の下で，
+密度を $w=dm/d\HH^2$ とし，$w>0$ の点の接錐に
+半平面が現れない場合にこの結論を得た．
+半平面が現れる場合には同稿定理82.1で
+$\sup_i\int|\Rm_i|^2\,dm_i<\infty$ を課した．
+そこで用いた Hessian の微分の二乗積分の評価では，
+曲率に Hessian を二つ掛けて積分するため，
+\eqref{eq:surface-critical}からは同じ議論ができない．
+
+ここでは二通りの操作を用いる．
+まず，近似列に戻したテンソルの粗い Laplacian の熱流を使う．
+熱流の勾配は二乗強収束するので，弱い近似からでも
+微分の二乗積分を保つ近似に移れる．
+次に，二つの Hessian を共通の正の重みで割ってから
+法線方向を検出する．このとき微分の大きい成分の方向を用いた
+\cite[定理70.1]{Dual} と \cite[命題3.1]{Frame} の部分積分で，
+重みを付けたテンソルの微分には二乗上界が残る．
+
+原始偏極の次数の問題との関係を述べる．第三 Betti 数が有界で
+原始次数が発散する列で，\cite[系29.2]{Dual} の変形点を使うと，
+本質次元は一，二，三だけが残る．
+一と三はそれぞれ \cite[定理96.1]{Frame} と \cite[定理74.3]{Dual}で
+\eqref{eq:surface-critical}に反する．
+従ってこの曲率の仮定を調べるときは二次元が問題になる．
+定理\ref{thm:critical-constant}自体には，第三 Betti 数の上界も
+変形点の選択も用いない．この定理の証明を第\ref{sec:critical-surface-density}節で
+完結する．
