@@ -1,0 +1,76 @@
+% !TeX root = ../tensor-limits.tex
+\section{体積を規格化しない曲率の二乗積分}\label{sec:two-curvature-measures}
+
+ここから定理\ref{thm:critical-orbifold-disc}の仮定を置く．
+距離の記号 $d_i$ と区別して原始偏極 $H_i$ の三乗を
+$\mathfrak d_i$ と書き，$c_i=H_i c_2(X_i)$ とする．
+$H_i/\mathfrak d_i^{1/3}$ の Ricci 平坦計量の直径を $D_i$ とすれば，
+直径一の計量で
+\[
+       V_i=\operatorname{Vol}(X_i)=(6D_i^6)^{-1},\qquad
+                         dV_i=V_i\,dm_i
+\]
+である．以下の二つの測度を同時に使う．
+$\mathcal U_i$ は補題\ref{lem:critical-edge-frame}で用いた
+$(\nabla x_i,\widehat P_i)$ で，$x_i$ の微分を
+滑らかな切断で局所化する．切断は勾配が一様有界で，
+$\chi_i$ の台の近くでは一とする．
+\[
+  B_i=1+|\nabla\mathcal U_i|+Y_i+|\Rm_i|^{1/2},\qquad
+             d\beta_i=B_i^3\,dm_i,\qquad d\gamma_i=B_i^4\,dV_i .
+\]
+
+\begin{lemma}\label{lem:two-curvature-measures}
+$\varepsilon_i=D_i^{-2}$ とおけば
+\begin{equation}\label{eq:two-curvature-measures}
+       \beta_i(X_i)\le C,\qquad
+       \gamma_i(X_i)\le C\varepsilon_i,\qquad
+       \frac{\varepsilon_i}{u_i}\le C r_i^{1/3}\to0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+最初は補題\ref{lem:critical-edge-frame}の証明による．
+\cite[補題88.1]{Short}の Chern--Weil 公式と，
+Xu \cite[定理3.1]{Xu} の階数一の場合
+（\cite[補題2.1，付録]{MainCY}）より
+\[
+     \int|\Rm_i|^2\,dV_i=C_6 D_i^{-2}c_i/\mathfrak d_i^{1/3}
+                                   \le C D_i^{-2}.
+\]
+これには第三 Betti 数の上界を与える主張は使わない．
+また \eqref{eq:surface-four-lengths} より
+$D_i^{-6}\le C r_i u_i^3$ で最後の評価が従う．
+
+テンソル $U$ の四乗評価を確認する．$|U|\le C$ とし，
+$L=\nabla^*\nabla$ とする．$T=\nabla U$ とおく．
+調和一形式の場合は $LU=0$ とし，半径 $a$ の球で
+二倍の球内に台をもつ切断 $\zeta$ を用いる．
+$0\le\zeta\le1$，内球で一，$|d\zeta|\le C/a$ とする．
+$\widehat P_i$ の場合は全空間で $\zeta=1$ とする．
+$T$ 一つの部分積分により
+\[
+ \int\zeta^4 |T|^4\le C\int
+       \big(\zeta^3|d\zeta|\,|T|^3+\zeta^4|\nabla T|\,|T|^2\big)
+   \le \tfrac12\int\zeta^4 |T|^4+C'\int(|d\zeta|^4+\zeta^4|\nabla T|^2).
+\]
+ここで積分は $dV_i$ による．
+$|LT-\nabla LU|\le C|\Rm_i|\,|T|$ なので，$\zeta^4 T$ で試験し，
+$\nabla LU$ を部分積分すると任意の $\delta>0$ で
+\[
+ \int\zeta^4|\nabla T|^2
+   \le\delta\int\zeta^4|T|^4+C_\delta\int
+                 (|d\zeta|^4+\zeta^4(|\Rm_i|^2+|LU|^2)).
+\]
+$\delta$ を小さくとる．$\widehat P_i$ はスペクトル分解から
+$\int|L\widehat P_i|^2\,dV_i\le C V_i$ である．
+局所の $dx_i$ には固定半径を用いる．
+$Y_i\le C(1+|\nabla\mathcal U_i|)$ と合わせて主張を得る．
+\end{proof}
+
+同じ証明により，局所調和関数 $g_i$ の勾配が有界なとき
+\begin{equation}\label{eq:local-edge-four}
+   \int_{B_a}|\nabla^2 g_i|^4\,dV_i
+     \le C\left(a^{-4} V_i\,m_i(B_{2a})
+                               +\int_{B_{2a}}|\Rm_i|^2\,dV_i\right)
+\end{equation}
+が小さい半径でも成り立つ．

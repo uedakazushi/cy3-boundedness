@@ -1,0 +1,37 @@
+% !TeX root = ../tensor-limits.tex
+\section{斜めに交わる二方向が必要とする長さの差}\label{sec:orthogonal-critical-edges}
+
+\begin{theorem}\label{thm:orthogonal-critical-edges}
+定理\ref{thm:critical-orbifold-disc}の列で，極限が三角形，
+または内点の錐角が $2\pi/3$ の円板ならば
+\begin{equation}\label{eq:critical-edge-log}
+        \liminf_i (r_i s_i)^{1/3}\log(s_i/v_i)>0 .
+\end{equation}
+従って，ある $c>0$ について
+\[
+        v_i\le s_i\exp\big(-c(r_i s_i)^{-1/3}\big),\qquad
+               \liminf_i r_i s_i(\log D_i)^3>0
+\]
+である．特に $s_i(\log D_i)^3$ が有界なら，
+残る形は長方形と，内点の錐角が $\pi$ または $\pi/2$ である
+三種類の円板に限られる．
+\end{theorem}
+\begin{proof}
+命題\ref{prop:critical-lattice-directions}の二方向をとれる．
+どちらも $h_i=u_i$ であるから \eqref{eq:edge-one-range}が成立する．
+もし \eqref{eq:critical-edge-log} の左辺が零ならば，対応する部分列で
+\eqref{eq:edge-two-range}が $l_i'=v_i$ に対して成立する．
+従って定理\ref{thm:free-critical-involution}より
+どちらの射影も格子を保つ．これは
+\eqref{eq:critical-period-index}に反する．
+長さを同じ組で揃えたことは，対数の有界な差と各長さの有界比しか
+生じないので，もとの長さでも主張が成り立つ．
+$v_i\ge c' D_i^{-6}$ は \eqref{eq:surface-four-lengths} によるから，
+$\log(s_i/v_i)\le6\log D_i+O(1)$ である．
+最後に $r_i\to0$ を用いる．
+\end{proof}
+
+この議論は \cite[定理36.1]{Signed} の固定点の排除において，
+第一と第二の値の選択に異なる体積の規格化を同時に使ったものである．
+\eqref{eq:critical-edge-log}は極端に短い最後の円周の可能性を残す．
+曲率の $3/2$ 乗の仮定だけから三角形を全て除いたわけではない．

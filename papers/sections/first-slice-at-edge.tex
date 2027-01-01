@@ -1,0 +1,55 @@
+% !TeX root = ../tensor-limits.tex
+\section{辺に沿う一座標での値の選択}\label{sec:first-slice-at-edge}
+
+辺の直線部分で，接線座標 $x$ の固定した小区間をとる．
+$0<l_i\le r_i$ に対し，次の条件を考える．
+\begin{equation}\label{eq:edge-one-range}
+    \sum_{l_i\le a\le r_i}\left(\frac{a^4}{p_i(a)}\right)^{1/3}
+                       \longrightarrow0,\qquad
+                 \varepsilon_i=o(l_i).
+\end{equation}
+$u_i\le l_i\le r_i$ ならこれは自動的である．
+実際，$u_i\le a\le r_i$ では $a^4/p_i(a)\asymp r_i a$ であり，
+補題\ref{lem:two-curvature-measures}が使える．
+
+\begin{proposition}\label{prop:first-slice-at-edge}
+小区間内に $\alpha_i\to\alpha$ を選び，次を満たせる．
+$\alpha_i$ の選択は $l_i$ によらない．
+\eqref{eq:edge-one-range}の下で，縮めた半円板に収束する中心
+$z_i$ と半径 $l_i\le t_i\to0$ が
+$|x_i(z_i)-\alpha_i|=O(t_i)$ を満たすなら，
+定理\ref{thm:marked-ball-volumes}の全ての結論が成り立つ．
+また固定した $A>0$ について
+\begin{equation}\label{eq:first-strip-bound}
+            \gamma_i(B_{At_i}(z_i))\le C_A\varepsilon_i t_i=o(t_i^2)
+\end{equation}
+である．
+\end{proposition}
+\begin{proof}
+少し広い近傍上で
+$\beta_i+\varepsilon_i^{-1}\gamma_i$ を $x_i$ で押し出す．
+全質量が有界なので，直線上の極大不等式で，$\alpha_i$ を中心とする
+全ての半径 $a$ の区間に対しその質量を $C a$ 以下とできる．
+よって $x_i$ の Lipschitz 上界で \eqref{eq:first-strip-bound}を得る．
+同じ理由で，$a\ge t_i$ で
+\begin{equation}\label{eq:first-dyadic-bound}
+         V_a(z_i)\widehat K_{i,a}(z_i)^3\le C a
+\end{equation}
+である．実際，半径 $2^j a$ の球での $\beta_i$ の上界は
+$C2^j a$ であり，固定した近傍の外に達した後は全質量の上界を使う．
+
+もし小さい固定した $\delta_0$ まで $a\ge t_i$ で
+$V_a(z_i)\ge p_i(a)/4$ ならば，
+\eqref{eq:first-dyadic-bound}により
+\eqref{eq:small-edge-sum}が成立する．
+実際，$a\ge r_i$ では $a^4/p_i(a)\asymp a^2$ なので
+$\delta$ までのその部分の和は $O(\delta^{2/3})$，それ以下は
+\eqref{eq:edge-one-range}による．
+
+下界が破れるなら $V_a(z_i)=p_i(a)/4$ となる最大の $a$ を
+$t_i'$ とする．これは零に近づく．実際，固定した正の半径での極限では
+平面の球の面積の少なくとも半分があり，半径を動かしても同じである．
+$t_i'$ を使うと上の仮の下界があるから
+定理\ref{thm:marked-ball-volumes}により
+$V_{t_i'}(z_i)/p_i(t_i')$ の下極限は $1/2$ 以上となり矛盾する．
+\end{proof}

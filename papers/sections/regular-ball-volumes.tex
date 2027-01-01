@@ -1,0 +1,79 @@
+% !TeX root = ../tensor-limits.tex
+\section{比較する球の質量と平行移動}\label{sec:regular-ball-volumes}
+
+$T_j=E_j/\Lambda_j$，$m=c_*\,dA$ とし，$b_{i,j}$ は
+第\ref{sec:critical-translation-data}節でとった長さとする．
+各組の長さを代表に揃え，$r_i,u_i,s_i,v_i$ も同じ記号で表す．
+平坦な積 $\R^2\times\prod_j b_{i,j} T_j$ 上で，測度を平面の
+$c_*\,dA$ と各トーラスの確率体積の積とする．球の質量 $p_i(t)$ は
+中心によらず連続な関数で，
+\begin{equation}\label{eq:critical-ball-mass}
+        p_i(t)\asymp t^2\prod_{l_i=r_i,u_i,s_i,v_i}\min(1,t/l_i).
+\end{equation}
+この積は比較のために作ったものである．
+$t_i\to0$ に対し全ての $t_i/b_{i,j}$ の極限をとり，
+\begin{equation}\label{eq:critical-ref-group}
+    G_*=\bigoplus_j L_j,\qquad
+    L_j=\begin{cases}
+       E_j & t_i/b_{i,j}\to\infty,\\
+       \tau^{-1}\Lambda_j & t_i/b_{i,j}\to\tau\in(0,\infty),\\
+       0 & t_i/b_{i,j}\to0
+    \end{cases}
+\end{equation}
+とする．$W_*=\R^6/G_*$，その平坦な体積を $dV_*$ とし，
+単位球の体積を $\omega_*$ とおく．
+固定した $A>0$ で
+$p_i(At_i)/p_i(t_i)\to\operatorname{Vol}_*(B_A)/\omega_*$ となる．
+
+\begin{lemma}\label{lem:regular-ball-volumes}
+平坦な内点の座標球内で，比較点 $y_i$ を選び，
+任意の $t_i\to0$ で
+\begin{equation}\label{eq:critical-volume-ref}
+                 V_{t_i}(y_i)/p_i(t_i)\to1
+\end{equation}
+とできる．$t_i$ を単位とすると内点の枠で平行移動の群は
+\eqref{eq:critical-ref-group}である．
+また半径 $\delta$ の内球で，比較点に
+\begin{equation}\label{eq:reference-maximal}
+   \sup_{a>0}\frac{\beta_i(B_a(y_i))}{V_a(y_i)}
+                                      \le C\delta^{-2}
+\end{equation}
+を課してよい．$C$ は小さい $\delta$ によらない．
+\end{lemma}
+\begin{proof}
+\cite[定理26.1]{Short} の中心の選択を使う．
+同稿の定理23.1で調和三形式の質量の極大関数に上界を課す際，
+$\beta_i$ を加えても全質量は有界である．
+具体的には半径 $\delta$ の内球で
+\eqref{eq:reference-maximal}を満たさない集合の質量を，
+弱型の極大不等式により，内球の質量の四分の一以下にできる．
+同様に調和三形式の条件も課せる．
+中心の極限は，この正の質量をもつ集合に制限した測度の
+弱極限の台のうち，必要な全測度の条件を満たす点にとればよい．
+実際，弱極限は $m$ 以下である．その点を含む固定小球で他の条件を
+確率一に近づけ，球を十分ゆっくり縮める．
+このとき同稿の証明での分裂写像は調和座標近似でとれる．
+内球で固定した極限の座標の Hessian は六次元でも零であり，
+調和近似では Bochner 公式を内側で積分して
+Hessian の二乗平均も零にできる．
+これらの選択は \cite[命題26.1の証明]{Signed}の内点での選択と同じである．
+
+各 $b_{i,j}$ で補題\ref{lem:critical-local-trace}の局所平均の
+条件も同時に課すと，標識した各トーラスは $T_j$ である．
+内側の調和枠との印の差，$1-\chi_i$，調和枠の Gram 行列の誤差と
+微分の二乗についても，この内球の少し外で切って極大関数を
+零に近づける．積分が消えるので可能である．
+これで任意の縮小する球で，平行移動に用いる枠と印の枠は
+$H$ の違いを除いて二乗平均で一致する．
+本節と \cite[定理26.1]{Short}の段の長さの取り方の違いを説明する．
+後者の段と比較できる長さでは，トーラスは長さの比を用いた
+相似で移る．異なる二段の間ではトーラスはない．
+従って各 $b_{i,j}$ が後者のいずれか一段と比較でき，
+トーラス次元の総和が四なので，対応は全単射である．
+このとき同定理の各段および間の体積の式は，密度が $c_*$ なので
+ちょうど \eqref{eq:critical-volume-ref}である．
+最初の段より前で分裂写像の初めの半径以上の長さについては，
+その初めの半径を十分ゆっくり零に近づけ，固定半径での
+面積への収束からも同じ結論を課しておく．
+各段の間での平行移動の方向も同定理による．
+\end{proof}

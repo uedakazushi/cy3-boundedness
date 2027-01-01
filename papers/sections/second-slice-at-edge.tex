@@ -1,0 +1,125 @@
+% !TeX root = ../tensor-limits.tex
+\section{二つの座標で切ったときの比較}\label{sec:second-slice-at-edge}
+
+$h_i$ の拡大で $Je$ が見えると，値の選択に二つの座標を使える．
+第二の段以降の範囲について次の条件を記す．
+$v_i\le l_i'\le h_i$ として
+\begin{equation}\label{eq:edge-two-range}
+              \left(\frac{r_i u_i s_i}{h_i}\right)^{1/3}
+                     (1+\log^+(s_i/l_i'))\to0 ,
+       \qquad \log^+ x=\max(0,\log x).
+\end{equation}
+以下 $h_i\ge s_i$ とする．このとき $l_i'\ge s_i$ なら
+\eqref{eq:edge-two-range}は自動的である．
+最小の長さ $v_i$ を使うには，ここで対数に関する条件が残る．
+
+\begin{proposition}\label{prop:second-slice-at-edge}
+命題\ref{prop:first-slice-at-edge}で $l_i=h_i$ とし，
+長さを $h_i$ で割ったとき $H'=H$，かつ対合が
+固定点をもつと仮定する．
+$l_i'=o(h_i)$ で \eqref{eq:edge-two-range}を課す．
+固定点に収束する点を $q_i$ とする．
+十分小さい一定の $d>0$ に対し，$B_{4d h_i}(q_i)$ 上に
+二つの一様 Lipschitz な調和関数 $F_i=(x_i,g_i)$ があり，
+$F_i(q_i)$ から $o(h_i)$ 以内に値 $\sigma_i\in\R^2$ をとって，
+次を満たせる．
+\begin{enumerate}
+ \item $h_i$ を単位とすると，$F_i$ は定数を除き
+      $e,Je$ の二座標に収束する．
+ \item $z_i\in B_{d h_i}(q_i)$，
+     $l_i'\le t_i=o(h_i)$，$|F_i(z_i)-\sigma_i|=O(t_i)$ とする．
+     このとき定理\ref{thm:marked-ball-volumes}の結論が成り立ち，
+     $(F_i-F_i(z_i))/t_i$ は $e,Je$ の二座標に局所一様収束する．
+     さらに任意の固定した $A>0$ で
+     \begin{equation}\label{eq:second-strip-bound}
+                \gamma_i(B_{At_i}(z_i))=o(t_i^2).
+     \end{equation}
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\proofstep{固定点の近傍}
+$h_i$ の拡大では $K_j\subset P_-$ である．
+固定点を原点にし，格子の非零の最短長の十分小さい
+定数倍以下の球をとれば，$P_+$ は二つの実直線を与え，
+対合が両方を固定する．
+特に $Je$ の座標は商の測度について調和である．
+十分小さい $d$ をとり，これを調和置換で近似する．
+元の単位に戻したものを $g_i$ とし，$g_i(q_i)=0$ とする．
+内側で勾配は一様有界で，
+\begin{equation}\label{eq:edge-Je-gradient}
+           \sup_{B_{4d h_i}(q_i)}|\nabla g_i-J\nabla x_i|\to0 .
+\end{equation}
+実際，より大きい球で調和近似をとり，
+\cite[補題21.1の証明]{Frame}と同じく勾配の二乗積分の収束を得る．
+枠の成分の弱収束は，極限での試験一形式を近似して
+部分積分すれば得られる．極限は $Je$ に対応する不変な定一形式なので，
+ノルムの収束と定理\ref{thm:marked-ball-volumes}により
+$\nabla g_i-J\nabla x_i$ は二乗平均で零に近づく．
+両方のベクトル場が接続の意味で調和なので，
+差の二乗長は劣調和である．内球で平均値評価を使うと
+\eqref{eq:edge-Je-gradient}が従う
+（\cite[命題31.1]{Signed}の証明）．
+
+\proofstep{二次元への押し出し}
+$B_{3d h_i}(q_i)$ 内で $\beta_i+\varepsilon_i^{-1}\gamma_i$ を
+$F_i$ で押し出す．全質量は第一の座標の選択により $O(h_i)$ である．
+$M_i$ を十分ゆっくり無限大に近づける．
+極大不等式で $\sigma_i$ を中心とする任意の半径 $a$ の円板で
+押し出した質量が $M_i a^2/h_i$ 以下となるようにできる．
+実際，除く面積が $O(h_i^2/M_i)$ なので，
+$|\sigma_i-F_i(q_i)|=o(h_i)$ も課せる．
+
+第二項の条件の下で $t_i\le a\le d h_i$ なら，Lipschitz 上界から
+\[
+    \beta_i(B_a(z_i))+\varepsilon_i^{-1}\gamma_i(B_a(z_i))
+                                           \le C M_i a^2/h_i .
+\]
+$a\ge d h_i$ でも $C a$ の上界がある．
+従って $M_i\varepsilon_i/h_i\to0$ として
+\eqref{eq:second-strip-bound}を得る．
+重みの二進環に対しても同様に
+\[
+             V_a(z_i)\widehat K_{i,a}(z_i)^3
+                       \le C M_i a^2/h_i\qquad(t_i\le a\le h_i)
+\]
+である．
+
+\proofstep{第五の実方向まで見える範囲}
+まず $V_a(z_i)\ge p_i(a)/4$ が $t_i\le a\le h_i$ で成立するとする．
+$a\widehat K_{i,a}(z_i)$ の三乗は
+$C M_i a^5/(h_i p_i(a))$ 以下であり，
+\begin{equation}\label{eq:second-edge-powers}
+ \frac{a^5}{h_i p_i(a)}\asymp
+  \begin{cases}
+    r_i a^2/h_i & u_i\le a\le h_i,\\
+    r_i u_i a/h_i & s_i\le a\le \min(u_i,h_i),\\
+    r_i u_i s_i/h_i & v_i\le a\le s_i .
+  \end{cases}
+\end{equation}
+第一と第二の範囲では三乗根の二進和は
+$O((r_i h_i)^{1/3}+(r_i u_i)^{1/3})$ である．
+最後の範囲での和は \eqref{eq:edge-two-range}の左辺の定数倍以下である．
+これらに $M_i^{1/3}$ を掛けても零に近づくようにとる．
+$h_i$ 以上には第一の座標を使えるから
+\eqref{eq:small-edge-sum}が従う．
+
+体積の仮の下界が破れるなら，命題\ref{prop:first-slice-at-edge}
+のように比が $1/4$ となる最大の半径をとる．
+それが $h_i$ と比較できれば，同命題で得た $h_i$ の拡大において
+中心を動かし \eqref{eq:controlled-ratio}に反する．
+従って $o(h_i)$ である．今証明した二進和の評価を
+この半径まで使えば定理\ref{thm:marked-ball-volumes}に反する．
+よってもとの $t_i$ に同定理を適用できる．
+最後に \eqref{eq:edge-Je-gradient}と $dx_i$ の収束により
+$F_i$ の主張を得る．
+\end{proof}
+
+なお \eqref{eq:second-strip-bound}だけで上の二進和を処理すると，
+$a\widehat K_{i,a}(z_i)$ の四乗に対して
+\[
+    C M_i\frac{\varepsilon_i}{h_i}\frac{a^6}{V_i p_i(a)}
+     \asymp C M_i\frac{\varepsilon_i}{h_i}\frac{a}{v_i}
+                      \quad(v_i\le a\le s_i)
+\]
+という上界になる．これは最小尺度で有効だが，
+$a/v_i$ が大きい範囲の評価には注意が要る．

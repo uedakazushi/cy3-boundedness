@@ -2476,4 +2476,26 @@ def critical_edge91():
         assert cos(pi/m)**2==c and 0<c<1 and (4*c).is_integer
 critical_edge91()
 
+def critical_edge92():
+    from sympy import prod
+    r,u,s,v,h,a=symbols("r92 u92 s92 v92 h92 a92",positive=True)
+    L=(r,u,s,v)
+    p=lambda j:a**(2+j)/prod(L[:j])
+    V=prod(L)
+    # First slice. Second slice down to the last circle.
+    assert simplify(a**4/p(1)-r*a)==0
+    for j,bound in enumerate([r*a**2/h,r*u*a/h,r*u*s/h],start=1):
+        assert simplify(a**5/(h*p(j))-bound)==0
+    # Unnormalized square cost has a loss, not a gain, above the last scale.
+    assert simplify(a**6/(V*p(3))-a/v)==0
+    assert simplify(V*p(4)/a**6-1)==0
+    assert simplify((r*u*s/h).subs(h,u)-r*s)==0
+    for lengths in [(1,1,1,1),(128,32,8,1),(125,125,125,5),(90,45,1,1)]:
+        r0,u0,s0,v0=lengths
+        assert prod(lengths)<=r0*u0**3
+        for t in lengths:
+            mass=t**2*prod(min(1,R(t,w)) for w in lengths)
+            assert R(t**6,prod(lengths))/mass>=R(t,v0)
+critical_edge92()
+
 print("Auxiliary equalities and finite checks passed.")

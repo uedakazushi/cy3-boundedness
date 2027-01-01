@@ -1,0 +1,76 @@
+% !TeX root = ../tensor-limits.tex
+\section{最小尺度への移行と固定点の排除}\label{sec:free-critical-involution}
+
+\begin{theorem}\label{thm:free-critical-involution}
+$h_i\ge s_i$，$l_i=h_i$ で \eqref{eq:edge-one-range}，
+$l_i'=v_i$ で \eqref{eq:edge-two-range}を課す．
+命題\ref{prop:first-slice-at-edge}で長さを $h_i$ で割った極限では，
+$H'=H$ ならば対合の作用は自由である．
+従って $Je\in E_j$ に対して
+\begin{equation}\label{eq:critical-split}
+     \Lambda_j=\lambda\Z Je\oplus(\Lambda_j\cap P_-)
+                         \qquad(\lambda>0).
+\end{equation}
+\end{theorem}
+\begin{proof}
+\proofstep{非崩壊の単位}
+$h_i=v_i$ なら，\eqref{eq:critical-ball-mass} と
+\eqref{eq:controlled-ratio} により
+$V_i V_{h_i}(z_i)\ge c h_i^6$ であり，
+\eqref{eq:first-strip-bound}で
+拡大後の各固定球の曲率の二乗積分は，規格化前の体積で零に近づく．
+このとき，もし対合が固定点をもてば，その固定点でさらに小さい
+一定半径を単位にして
+$\R^2\times(\R^4/\{\pm1\})$ の原点の八倍球を得る．
+これは \cite[定理24.1]{Signed} に反する．
+実際，$G_j$ は離散で，原点を移せば対合は $R$ である．
+中心の移動と固定比での半径の変更をしても，体積比の正の下界と
+拡大後の曲率の積分の消滅が保たれる．
+
+\proofstep{二つの値を追う}
+$v_i=o(h_i)$ の場合，対合の固定点の存在を仮定し，
+命題\ref{prop:second-slice-at-edge}の $q_i,F_i,\sigma_i$ をとる．
+十分ゆっくり小さくした $\delta_i\downarrow0$ に対し
+$a_i=\delta_i h_i\gg v_i$ とし，
+\[
+              |F_i(q_i)-\sigma_i|\le a_i,\qquad
+                           V_{a_i}(q_i)/p_i(a_i)\le3/4
+\]
+とできる．これは固定点で各固定した小さい比 $\delta>0$ について
+球の質量比の極限が $1/2$ となるからである．
+
+補題\ref{lem:edge-involution-at-scale}と同様に，
+次の半径が $v_i$ 以上である限り，中心を以前の半径の三倍以内で
+動かし，上の二つの不等式を満たすようにして半径を半減する．
+全移動距離は $o(h_i)$ である．
+止まった半径 $t_i$ が $v_i=o(t_i)$ を満たす部分列があれば，
+命題\ref{prop:second-slice-at-edge}の拡大で $H'=H$ であり，
+$G_*\subset P_-$ である．
+このとき $P_+$ は全て実直線方向で，対合の平行移動成分は
+そこでは零となる．
+再び最短の代表 $c\in P_-$ は $|c|\le2$ を満たし，
+$[c/2]$ は固定点である．$P_+$ の二座標を
+$(\sigma_i-F_i(z_i))/t_i$ の極限にしても固定点で，中心からの距離は
+二以下である．これに近づく点で $F_i$ の値の誤差は $o(t_i)$，
+半径 $t_i/2$ での質量比は $1/2$ に近づく．
+従ってさらに半減できる．
+
+よって止まった半径は $v_i$ と比較できる．
+このときも $H'=H$，$G_*\subset P_-$ であり，
+対合は必ず固定点をもつ．一方で $G_*$ は離散で，
+\eqref{eq:second-strip-bound}が使えるので前半と同じ
+非崩壊の議論に反する．これで自由性が従う．
+
+\proofstep{格子の射影}
+補題\ref{lem:edge-involution-at-scale}により $H'=H$ の極限がある．
+原点を移し負の方向の平行移動を消すと，対合は
+$[w]\mapsto[Rw+c]$，$c\in\R Je$ で，
+$2c\in\Lambda_j\cap\R Je$ である．
+固定点が存在することは $c\in P_e\Lambda_j$ と同値である．
+実際，方程式 $(1-R)w=c\bmod G_j$ の負の成分は必ず解ける．
+そこで $\Lambda_j\cap\R Je=\lambda\Z Je$ とすると，
+自由性により $P_e\Lambda_j$ は半周期を含まない．
+$2P_e\Lambda_j\subset\lambda\Z Je$ なので
+$P_e\Lambda_j=\lambda\Z Je$ である．
+これで \eqref{eq:critical-split}を得る．
+\end{proof}

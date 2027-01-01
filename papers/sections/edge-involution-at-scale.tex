@@ -1,0 +1,54 @@
+% !TeX root = ../tensor-limits.tex
+\section{接線の複素方向が見える尺度での対合}\label{sec:edge-involution-at-scale}
+
+$Je\in E_j$ とし，$h_i=b_{i,j}$ とおく．
+$P_+=\langle e,Je\rangle$，$P_-=P_+^\perp$ とする．
+命題\ref{prop:first-slice-at-edge}で半径 $h_i$ まで扱えるとき，
+その尺度で反射の線型部分をもつ対合が実際に現れることを示す．
+
+\begin{lemma}\label{lem:edge-involution-at-scale}
+$l_i=h_i$ で \eqref{eq:edge-one-range}を満たすとする．
+$z_i\to(\alpha,0)$，$|x_i(z_i)-\alpha_i|=O(h_i)$ として
+長さを $h_i$ で割った極限において
+$H'=H$ となるものをとれる．
+\end{lemma}
+\begin{proof}
+まず $h_i=o(t_i)$ の範囲で
+$|x_i(z_i)-\alpha_i|\le t_i$，
+$V_{t_i}(z_i)/p_i(t_i)\le3/4$ とする．
+命題\ref{prop:first-slice-at-edge}の拡大により $H'=H$ である．
+しかも \eqref{eq:controlled-ratio} で二つの単位球が正の体積で重なる．
+よって持ち上げた中心とその対合による像との距離は二以下である．
+このとき $\R Je\subset G_*$ なので $W_*$ の正の固有方向は
+$e$ の実直線のみである．
+$e$ に沿う対合の移動は零であり，これは二乗が恒等であることによる．
+中心を原点とし，対合を $[w]\mapsto[Rw+c]$ と書いて，
+$c\in P_-$ を最短の代表にとると $|c|\le2$ であり，
+$[c/2]$ が固定される．
+さらに $e$ の座標を $(\alpha_i-x_i(z_i))/t_i$ の極限に
+移しても固定される．
+そこで近似列に戻せば，中心から $3t_i$ 以内に
+\[
+             |x_i(z_i')-\alpha_i|\le t_i/2,\qquad
+                  V_{t_i/2}(z_i')/p_i(t_i/2)\le3/4
+\]
+となる点がある．実際，移動後の中心でのこの比は $1/2$ に収束する．
+これは \eqref{eq:controlled-ratio}の測度の同定を動く球に使ったもの
+で，球面は零測度である．
+
+最初に $(\alpha,0)$ に収束する点をとり，十分ゆっくり小さくなる
+半径 $a_i\gg r_i$ を使えば，面積への収束で上の二つの条件を
+半径 $a_i$ において満たす．
+次の半径が $h_i$ 以上の間，以前の中心から以前の半径の三倍以内で
+同じ条件を保って半減を繰り返す．
+移動の総距離は $6a_i$ 以下である．
+もし止まった半径と $h_i$ との比が無限大に発散する部分列があれば，
+前半でさらに半減できる．
+従って止まった半径は $h_i$ と比較でき，
+\eqref{eq:controlled-ratio}によりその極限で $H'=H$ である．
+長さの単位を有界比で変えても同じ表示を使える．
+特に $h_i$ の単位での群は $G_j$ となる．
+\end{proof}
+
+以下では一つの極限に対合が現れたとき，その作用に固定点があるかを
+問題にする．反射の線型部分が格子を保つことだけではこの問題は決まらない．

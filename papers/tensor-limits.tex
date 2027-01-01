@@ -56,7 +56,7 @@
 \newcommand{\cL}{\mathcal L}
 \title{曲率の 3/2 乗平均が有界な崩壊での\\テンソルの近似と二次元極限}
 \author{}
-\date{2027年1月1日\quad v1.2}
+\date{2027年1月1日\quad v1.3}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -78,6 +78,9 @@ Picard 数一の Calabi--Yau 三次元多様体を直径一で考える．
 直線の境界では，接続を変えた熱核の二成分の差から法線方向の
 ベクトル場を作り，その流束を用いて全ての長さの格子に対する
 反射の作用を得る．
+第三 Betti 数が有界で原始次数が発散する列の変形点を選ぶと，
+三角形または内点に錐角 $2\pi/3$ をもつ円板が残るためには，
+最後の円周が第三の長さに対し指数関数的に短いことが必要となる．
 \end{abstract}
 
 \input{sections/limit-tensor-setting}
@@ -108,8 +111,26 @@ Picard 数一の Calabi--Yau 三次元多様体を直径一で考える．
 \input{sections/edge-trace-inside}
 \input{sections/edge-flux-lattice}
 \input{sections/critical-lattice-directions}
+\input{sections/two-curvature-measures}
+\input{sections/regular-ball-volumes}
+\input{sections/marked-ball-volumes}
+\input{sections/first-slice-at-edge}
+\input{sections/edge-involution-at-scale}
+\input{sections/second-slice-at-edge}
+\input{sections/free-critical-involution}
+\input{sections/orthogonal-critical-edges}
 
 \begin{thebibliography}{99}
+\bibitem{Xu}
+K.~Xu, \emph{Picard ranks and Hodge numbers of Calabi--Yau varieties},
+\arx{2611.30618v3}.
+\bibitem{MainCY}
+\emph{Picard 数一の Calabi--Yau 三次元多様体上の曲線の正規化次数と算術種数}，
+\href{https://github.com/uedakazushi/cy3-boundedness/blob/main/papers/cy3-boundedness.tex}
+{\texttt{cy3-boundedness.tex}}，v5.8．
+\bibitem{Signed} \emph{符号の不定性をもつ平行枠と熱流による平坦な商への展開}，
+\href{https://github.com/uedakazushi/cy3-boundedness/blob/main/papers/signed-development.tex}
+{\texttt{signed-development.tex}}，v2.3．
 \bibitem{LS} A. Lytchak and S. Stadler,
 \emph{Ricci curvature in dimension 2}, \arx{1812.08225v1}.
 \bibitem{XLi} X. Li,
