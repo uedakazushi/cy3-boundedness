@@ -1,0 +1,80 @@
+% !TeX root = ../boundary-periods.tex
+\section{アフィン二次曲面の球面から作る周期}\label{sec:jump-period}
+
+引き続き \eqref{eq:one-jump} と $a\ne0$ を仮定する．
+$S_2\setminus Q$ は $q(Z')+a=0$ で定まるアフィン二次曲面である．
+その中の球面
+\[
+                        K=\sqrt{-a}\,S^2\subset\C^3
+\]
+をとる．$K$ の上で $S_2$ に垂直な小さい円周を動かして得られる
+三次サイクルを $\Gamma$ とし，$b$ により $U\setminus C$ に移す．
+
+\begin{theorem}\label{thm:jump-period}
+$b_2(F_C)=1$ ならば，一変数平滑化での周期は
+\[
+                  \int_{\Gamma_w}\Omega_w=\kappa c\,w^b+O(w^{b+1}),
+                                \qquad\kappa\ne0
+\]
+である．$b,c$ は命題\ref{prop:jump-leading}のものである．
+従って $s\ge1$ である．また $T^1_Z$ 上で
+\begin{equation}\label{eq:jump-period-jet}
+                 P_\Gamma=\int_\Gamma\varpi
+                            =\kappa' A_1+\kappa B_1
+\end{equation}
+となる．
+\end{theorem}
+\begin{proof}
+$V\ne0$ のチャートで $X=v Z'$ とし，$v$ を例外因子の局所方程式にとる．
+$v\ne0$ のところで \eqref{eq:jump-F}, \eqref{eq:jump-G} を
+それぞれ $v,v^2$ で割る．このとき
+\[
+          \widehat F= u+\lambda+L Z'+O(v)+A/v,\qquad
+          \widehat G= q(Z')+a(u)+O(v)+O(w)+B/v+M(w,u)/v^2 .
+\]
+ここで $O(v),O(w)$ の項は $K$ の近くで $v=0$ を含め正則である．
+相対体積形式は正則な単元を $h$ として
+\[
+              \operatorname{Res}_{\widehat F=\widehat G=0}
+              \frac{h\,du\wedge dZ'_1\wedge dZ'_2\wedge dZ'_3\wedge dv}
+                         {\widehat F\,\widehat G}
+\]
+である．変数変換の $v^3$ は分母から出る $v^3$ と打ち消し合う．
+$h$ は元の座標の単元の引き戻しであり，
+$w=u=v=0$ で $Z'$ によらない非零の定数である．
+
+\proofstep{円周に沿う積分}
+まず $A/v,B/v,M/v^2$ の項を除いた式では，
+$w,v$ をパラメータとし，$\widehat F$ で $u$ を消去してから
+$K$ を運べる．実際，中心の $v=0$ では $\widehat F=u$ であり，
+残る式は $q(Z')+a$ である．
+運んだ二次サイクル上で留数による二形式を積分すると，
+$w,v$ に正則な関数が得られる．
+これはコンパクトなサイクルの近傍だけでよく，
+二重の小さい管に対する留数積分を固定した管で表してもわかる．
+従って $|v|=\rho$ で $dv$ を掛けて積分すると零である．
+これは $A,B,M$ と無関係な項に $w$ の低次の変化があっても成り立つ．
+
+次に $A/v,B/v$ を独立なパラメータ $r_1,r_2$ として加えても，
+球面上の積分は $w,v,r_1,r_2$ に正則な関数 $\Phi$ である．
+固定した小さい $\rho>0$ に対し，\eqref{eq:jump-leading} では
+$A/v$ と $M/v^2$ の寄与は $O(w^{b+1})$ である．
+従って $w^b$ の係数は向きの選択を除き
+\[
+                          2\pi\sqrt{-1}\,c\,\partial_{r_2}\Phi(0)
+\]
+である．$w=v=r_1=0$ では，$\Phi$ は非零の定数を除いて
+$q(Z')+a+r_2=0$ の球面上の留数積分である．
+$Z'=\sqrt{-a-r_2}\,x$ とすれば，これは
+$\sqrt{-a-r_2}$ と単位球面上の
+$\operatorname{Res}(dx_1\wedge dx_2\wedge dx_3/(q(x)-1))$ の
+積分の積となる．この積分は符号を除いて球面積の半分である．
+従って $\partial_{r_2}\Phi(0)\ne0$ である．
+
+$v$ の円周上で運んだ球面は，中心では $\Gamma$ を与える．
+これは $K$ に沿う例外因子の法線の座標を $v$ にとったことによる．
+襟を使って $L$ に移せば，周期の非消滅は $s\ge1$ を与える．
+任意の大域の一次変形では $M$ は一次まで零である．
+上の計算で $A_1/v,B_1/v$ の両項を残すと
+\eqref{eq:jump-period-jet} を得る．
+\end{proof}

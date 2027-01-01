@@ -1,0 +1,99 @@
+% !TeX root = ../boundary-periods.tex
+\section{非退化な二次曲面と平滑化の先頭項}\label{sec:jump-leading}
+
+\eqref{eq:one-jump} とし，さらに $a\ne0$，すなわち
+第\ref{sec:jump-surfaces}節の $S_2$ が滑らかとする．
+一変数の平滑化の局所方程式を補題\ref{lem:jump-equations}の形にとる．
+
+\begin{proposition}\label{prop:jump-leading}
+$b=\min(\operatorname{ord}_w A,\operatorname{ord}_w B)$ とおくと
+\[
+              b<\infty,\qquad \operatorname{ord}_w M\ge2b .
+\]
+さらに $b_2(F_C)=1$ ならば
+\begin{equation}\label{eq:jump-leading}
+          \operatorname{ord}_w A>b,\qquad
+          B=cw^b+O(w^{b+1}),\quad c\ne0,\qquad
+          \operatorname{ord}_w M>2b .
+\end{equation}
+\end{proposition}
+\begin{proof}
+\proofstep{極の位数}
+$u\ne0$ で $F$ により $v$ を消去すると，
+中心での体積形式の留数表示には $1/u$ の因子が現れる．
+実際，$F_v|_C=u$ で，残る式の二次部分はちょうど $q$ である．
+従って命題\ref{prop:simple-disc}の証明での $\Theta$ は，
+消去後の臨界値の最初の非零の係数に，$u^{-2}$ と
+$p$ でも正則な単元を掛けて得られる．
+これは $C\setminus\{p\}$ で正則な非零の二次微分なので，
+有理型に延びるときの $p$ での極の位数は四以上である．
+
+$A=B=0$ なら $X=0$ は消去後の臨界点であり，臨界値は $M$ である．
+これが恒等的に零なら平滑化にならず，零でなければ極の位数に反する．
+従って $b<\infty$ である．$A,B$ の $w^b$ の係数をそれぞれ
+$\alpha,\gamma$ とおく．$u\ne0$ を固定すると，
+$X=0$ において $v=-w^b\alpha/u+O(w^{b+1})$，
+$\partial_X v=O(w)$ である．$G$ を制限した式の $X$ についての
+一次の係数は $O(w^{b+1})$ なので，臨界値は
+\begin{equation}\label{eq:jump-critical}
+                M+w^{2b}\left(-\frac{\alpha\gamma}{u}
+                       +\frac{a(u)\alpha^2}{u^2}\right)+O(w^{2b+1})
+\end{equation}
+となる．$\operatorname{ord}_w M<2b$ なら極の位数は高々二になり，
+不可能である．$\alpha=0$ のときも同様に
+$\operatorname{ord}_w M>2b$ が必要である．
+
+\proofstep{二次曲面の二つの直線族}
+$\alpha\ne0$ と仮定する．$a\ne0$ なので $\Theta$ の極はちょうど
+四位で，$C\setminus\{p\}$ に零点はない．
+小さい $u$ の円板全体で，$X,v$ の関数
+\[
+                              G+w^b\eta F
+\]
+の原点に近い臨界値を零にする $\eta=\eta(w,u)$ をとる．
+実際，中心では四変数の二次部分が非退化である．
+臨界点を代入して $w^{2b}$ で割った値は正則であり，$w=0$ で
+\[
+               M_{2b}(u)+\alpha\eta
+                           -\frac{(\gamma+u\eta)^2}{4a(u)}
+\]
+となる．ここで $M_{2b}$ は $M$ の $w^{2b}$ の係数である．
+これは $X,v$ の一次の係数がそれぞれ
+$O(w^{b+1}),w^b(\gamma+u\eta)+O(w^{b+1})$ であることから従う．
+$u=0$ で $\eta$ の係数は $\alpha\ne0$ だから陰関数定理を使える．
+この臨界点での $F$ の値は，$w^b$ で割って $(w,u)=(0,0)$ で
+$\alpha$ となる．従って $w\ne0$ なら頂点は $F=G=0$ に属さない．
+
+パラメータ付き Morse の補題を使って $G+w^b\eta F=0$ を
+固定した非退化な二次形式の零錐にする．頂点を除いて射影化し，
+滑らかな二次曲面 $\PP^1\times\PP^1$ の一方の直線族の線束
+$\OO(1,0)$ を引き戻せば，$p$ に近い範囲の平滑化上に二次類を得る．
+
+\proofstep{横断切片での制限}
+小さい $u\ne0$ を固定し，$X=w^b X'$, $v=w^b V'$ とする．
+$F$ を $w^b$，$G$ を $w^{2b}$ で割った式の極限は
+\[
+               uV'+\alpha=0,\qquad
+               q(X')+a(u)(V')^2+\gamma V'+M_{2b}(u)=0
+\]
+である．これは \eqref{eq:jump-critical} の先頭項が非零なので
+滑らかなアフィン二次曲面である．
+$G+w^b\eta F$ に対応する二次錐では
+$W'=V'+(\gamma+u\eta(0,u))/(2a(u))$ として
+$q(X')+a(u)(W')^2=0$ であり，この切片で $W'$ は非零の定数である．
+従って射影化は，極限で滑らかな二次曲面から
+超平面切断である滑らかな二次曲線を除いた部分への同型になる．
+その上で $\OO(1,0)$ の第一 Chern 類は非零である．
+実際，Gysin 列で二次の制限の核は $(1,1)$ の張る直線である．
+Morse の座標変換は臨界点を引いた後の可逆な一次変換と二次以上の項から
+なるので，この極限での射影化の記述は二次曲面の自己同型を除き
+その座標変換にも適用できる．
+アフィン二次曲面の二次ホモロジーの生成元となるコンパクトな球面をとり，
+滑らかに小さい $w$ へ移せば，得られた二次類は横断切片で非零である．
+
+$\Theta$ の零点がないので，補集合の閉円板上では横断切片の束をとれる．
+命題\ref{prop:two-drops}の証明と同様に，重なりの環帯と
+閉円板での二次コホモロジーは一つの切片への制限で同型である．
+よって二次類は $F_C$ 全体に延び，曲線からの二次類と独立である．
+これは $b_2(F_C)=1$ なら不可能である．
+\end{proof}

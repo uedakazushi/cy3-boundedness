@@ -1,0 +1,86 @@
+% !TeX root = ../boundary-periods.tex
+\section{埋め込み次元五の一点での二本の方程式}\label{sec:jump-equations}
+
+系\ref{cor:embedding-jump}で残った場合
+\begin{equation}\label{eq:one-jump}
+               C\simeq\PP^1,\qquad D_C=0,\qquad R_C=p
+\end{equation}
+を扱う．$p$ の近くで $u$ を $C$ の座標とし，$u(p)=0$ とする．
+$X=(x_1,x_2,x_3)^{\mathsf t}$，$v$ を残りの座標とし，
+$I=(x_1,x_2,x_3,v)$ で $C$ を定める．
+$Z$ の二本の方程式は
+\begin{equation}\label{eq:jump-center}
+     f=uv+f_{\ge2},\qquad
+     g=q(X)+a(u)v^2+g_{\ge3},\qquad q=\sum_{i=1}^3x_i^2
+\end{equation}
+と書ける．添字は $I$ に関する次数の下界である．
+実際，曲線上での一次部分を単因子により $uv,0$ とできる．
+$D_C=0$ なので，$g$ の二次部分の $v=0$ への制限は非退化である．
+$X$ について平方完成すればよい．以下 $a=a(0)$ とおく．
+
+\begin{lemma}\label{lem:jump-equations}
+変形のパラメータを $w$ とする．中心で \eqref{eq:jump-center} となる
+局所方程式を
+\begin{align}
+      F&=A(w)+\big(u+\lambda(w,u)\big)v+L(w,u)X+F_{\ge2},
+                         \label{eq:jump-F}\\
+      G&=M(w,u)+B(w)v+G_{\ge2} \label{eq:jump-G}
+\end{align}
+と正規化できる．$A,B$ は $u$ によらず，$A,B,M,\lambda,L$ は
+中心で零である．この操作は多変数の底でも正則にできる．
+$F=f+\varepsilon f_1$，$G=g+\varepsilon g_1$ から始めたときの
+$A,B$ の一次の係数は
+\begin{equation}\label{eq:jump-jets}
+         A_1=f_1(p),\qquad
+         B_1=\partial_v g_1(p)-2a\,\partial_u f_1(p)
+\end{equation}
+となり，局所の一次変形の空間上の一次式を定める．
+\end{lemma}
+\begin{proof}
+$X,v$ を $u$ の関数 $\chi,\nu$ だけ平行移動し，
+第二式に第一式の $h(u)$ 倍を加える．移動後の原点 $X=v=0$ で，
+第一式の値を $A$，第二式の $X,v$ に関する偏微分を $0,B$ とする．
+この条件の左辺から右辺を引いたものの中心での微分は
+\[
+ (\chi,\nu,h,A,B)\longmapsto
+                (u\nu-A,\,2\chi,\,2a(u)\nu+uh-B).
+\]
+補題\ref{lem:linear-jet}と同じ小さい閉円板上の関数空間で，
+これは有界な逆をもつ．順に定数項を除いて $u$ で割ればよい．
+陰関数定理を使ってから変形の底に制限する．
+微分の式で $\nu(0)=-\partial_u f_1(p)$ となるので
+\eqref{eq:jump-jets} を得る．微小な座標変換のうち $v$ 方向の
+平行移動の寄与は $B_1$ で打ち消し合い，他の成分の寄与は零である．
+二本の方程式の倍数を加えても，各方程式が $p$ で二次以上なので変わらない．
+\end{proof}
+
+局所の $\mathcal V_p$ を第\ref{sec:punctured-lifting}節と同じく
+$\mathcal T^1_Z$ の $p$ に台をもつ部分として定める．
+$\mathcal V_p$ に入る条件は $g_1|_C=0$ である．
+このとき \eqref{eq:jump-G} の $M$ は一次まで零である．
+$\mathcal L\simeq K_C$ なので大域の一次変形はこの条件を満たす．
+写像 $j_p^{\mathrm{loc}}:\mathcal V_p\to\C^2$ を $(A_1,B_1)$ で定め，
+大域からの合成を $j_p$ とする．
+
+\begin{proposition}\label{prop:jump-obstruction}
+ある $\xi_p\in\C$ に対して
+\begin{equation}\label{eq:jump-obstruction}
+                              A_1(B_1+\xi_p A_1)
+\end{equation}
+がスキームとしての $\operatorname{TC}_0 T$ 上で消える．
+\end{proposition}
+\begin{proof}
+定理\ref{thm:second-discriminant}の $R,\mathfrak n$ を用いる．
+$M$ は $\mathfrak n^2$ に値をとる．$u\ne0$ で $F=0$ により $v$ を
+消去すると，$X=0$ で $v=-A/u\bmod\mathfrak n^2$ であり，
+$X$ によるその偏微分は $\mathfrak n$ に入る．
+従って $G$ の $X$ に関する一次の係数は $\mathfrak n^2$ に入り，
+臨界値は
+\[
+                       M-\frac{AB}{u}+\frac{a(u)A^2}{u^2}
+\]
+となる．$G$ の成分は $p$ まで $\mathcal L$ の局所枠を与えている．
+$\mathcal L\simeq K_C$ でこの枠が $e(u)\,du$ に写るとすると，
+$e(0)\ne0$ であり，留数の消滅から
+$\xi_p=-(ea)'(0)/e(0)$ として主張が従う．
+\end{proof}

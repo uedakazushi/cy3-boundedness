@@ -24,7 +24,7 @@
 \widowpenalty=6000
 \title{Calabi--Yau 三次元多様体の変形空間の境界と\\Weil--Petersson 計量の下界}
 \author{}
-\date{2027年1月1日\quad v1.8}
+\date{2027年1月1日\quad v1.9}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -40,8 +40,8 @@ Kodaira--Spencer 類と体積形式の縮約の Hodge ノルムで上から評�
 この平均は第三 Betti 数だけで抑えられる．
 この条件を，孤立特異点は局所完全交叉または解析的にトーリック，
 特異集合の一次元の連結成分は滑らかな曲線で，
-その周囲は超曲面であり一般の横断型は $A_1$ である場合に示す．
-二次形式の階数の下がり方には仮定を置かない．
+その周囲は局所完全交叉であり一般の横断型は $A_1$ である場合に示す．
+二次形式の階数の下がり方や埋め込み次元の上がり方には仮定を置かない．
 
 孤立点では局所の平滑化成分の接空間の極限に対する
 大域変形の横断性を示す．特異曲線を含む場合には，
@@ -136,12 +136,12 @@ $E_j$ の一般点において単射ならば
 \begin{enumerate}
 \item 各孤立特異点は局所完全交叉または解析的にトーリックである．
 \item 特異集合の一次元の各連結成分は滑らかな曲線で，
-       その近くで $Z$ は局所的に超曲面であり，
+       その近くで $Z$ は局所完全交叉であり，
        一般の横断型は $A_1$ である．
 \end{enumerate}
 第一の条件は，各孤立点での平滑化成分の接錐がその各既約成分の
 一般点で被約であるという条件に緩められる
-（定理\ref{thm:quadratic-boundary}）．
+（定理\ref{thm:lci-boundary}）．
 \end{theorem}
 
 \proofstep{証明の要点と既存の結果}
@@ -286,6 +286,16 @@ $Z$ が局所完全交叉なら，枝の接空間の次元と枝の次元の差�
 超曲面よりも埋め込み次元の高い局所完全交叉を許し，
 一次微分の階数の低下による次数の補正を与える．
 
+定理\ref{thm:lci-boundary}ではこの次数に追加の仮定を置かず，
+一般の横断型が $A_1$ で曲線が滑らかな場合の結論を得る．
+残るのは有理曲線の一点で二本の局所方程式が必要となる場合である．
+曲線のブローアップの例外曲面の交わりと，頂点があればその点から
+一形式の一次類を得る．例外曲面の交わり全体でブローアップが
+特異な場合も含め，反射化による余核の大域切断を調べ，
+\cite[系14.2]{GKKP} の台付きコホモロジーの消滅を用いる．
+さらに滑らかな二次曲面が現れる場合には，その二つの直線族と
+アフィン二次曲面の球面上での留数積分を用いる．
+
 上記の正規化の条件が一般に成り立つことや，
 $R(S)$ を抑えた場合の $d$ の上界までは得ていない．
 
@@ -304,9 +314,13 @@ $R(S)$ を抑えた場合の $d$ の上界までは得ていない．
 上界の和に寄与しない．残りでは定理\ref{thm:branch-order}を用いて
 \eqref{eq:main} を得る．微分が単射ならば $J_{E_j}=0$ なので
 $l_j\ge1$ により対応する項は零である．
-最後に \eqref{eq:lambda-input} と系\ref{cor:lci}を使う．
-トーリックな孤立特異点を許す部分は
-後の系\ref{cor:toric-ratio}で示す．
+第一極小値の評価は \eqref{eq:lambda-input} による．
+孤立した局所完全交叉だけの場合には系\ref{cor:lci}，
+トーリックな孤立特異点を許す場合には系\ref{cor:toric-ratio}が使える．
+特異曲線のある場合を含む最後の十分条件は
+後の定理\ref{thm:lci-boundary}で示す．
+孤立した局所完全交叉とトーリック特異点での接錐の条件については
+定理\ref{thm:mixed-boundary}の証明を参照されたい．
 \end{proof}
 
 \begin{corollary}\label{cor:diameter}
@@ -382,6 +396,14 @@ $R(S_i)$ は有界であり，指定した点での第一極小値には
 \input{sections/global-linear-coordinates}
 \input{sections/quadratic-boundary}
 \input{sections/embedding-jump}
+\input{sections/jump-equations}
+\input{sections/jump-surfaces}
+\input{sections/jump-differentials}
+\input{sections/jump-restriction}
+\input{sections/jump-leading}
+\input{sections/jump-period}
+\input{sections/jump-link}
+\input{sections/lci-boundary}
 
 \begin{thebibliography}{99}
 \bibitem{Alt}

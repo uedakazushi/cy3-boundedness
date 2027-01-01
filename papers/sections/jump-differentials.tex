@@ -1,0 +1,105 @@
+% !TeX root = ../boundary-periods.tex
+\section{二つの曲面の交わりに沿う反射化}\label{sec:jump-differentials}
+
+引き続き第\ref{sec:jump-surfaces}節の記号を使う．
+$Y$ が $Q$ 全体に沿って特異な場合も含めて，解消に引き戻したときに
+$P_p^0$ の元が失われないことを示す．
+
+\begin{lemma}\label{lem:jump-differentials}
+$\mathcal T^1_Y=\mathcal E xt^1_Y(\Omega^1_Y,\OO_Y)$ とすると
+\[
+       H^1(Y,\mathcal T^1_Y)=0,\qquad
+       H^0(Y,\Omega^{[1]}_Y/\Omega^1_Y)=0 .
+\]
+従って解消 $\mu:\widehat U\to Y$ への引き戻し
+\[
+               H^1(Y,\Omega^1_Y)\longrightarrow H^1(\widehat U,\Omega^1_{\widehat U})
+\]
+は単射である．
+\end{lemma}
+\begin{proof}
+$\mathcal T^1_Y$ の台は $Q$ と有限集合に含まれる．
+$Q$ が台に含まれないときは一次の消滅は明らかである．
+以下 $Q$ が台に含まれるとする．
+
+\proofstep{曲線を含む台の厚さ}
+$Q$ に沿い $g/t^2$ の式は滑らかなので，これを消去する．
+残る $f/t$ は $t=0$ で $uV$ である．$Q$ の局所座標を $z$ とし，
+$t,z$ をパラメータとする Morse の補題で，局所方程式を
+\[
+                         U_1U_2+t^m P(z,t)=0
+\]
+と書ける．$t$ はここで $S$ の局所方程式である．
+$P(z,0)$ は恒等的には零でなく，$m\ge2$ である．
+実際，残る関数が恒等的に零なら正規性に反し，
+$m=1$ なら $Q$ の一般点で滑らかになる．
+$\mathcal T^1_Y$ の点に台をもつ最大の部分を除いた商を $\mathcal D$ とする．
+上記の方程式で偏微分のイデアルをとれば，$\mathcal D$ は局所的に
+$\OO/(U_1,U_2,t^{m-1})$ と同型である．
+実際，この商への全射は $P(z,0)\ne0$ で同型であり，
+商は点に台をもつ部分をもたない．従って $m-1$ は
+$\mathcal D$ の一般点での長さであり，$Q$ 上で共通にとれる．
+
+\proofstep{次数}
+$Q$ への制限 $\mathcal T^1_Y|_Q=\mathcal D|_Q$ は
+$f/t$ の方程式の法束の制限 $\OO_Q(1)$ である．
+実際，$Q$ 上で $d(g/t^2)$ は非零であり，$d(f/t)$ は零である．
+後者の $t$ 方向の微分も，$Q$ 全体が特異であることから零となる．
+また $f/t$ の定める因子は周囲でブローアップの例外因子の負に
+線型同値である．従って $\OO_Y(-jS)\mathcal D$ による
+フィルトレーションの商は
+\[
+                 \OO_Q(j+1)=\OO_{\PP^1}(2j+2),
+                         \qquad 0\le j\le m-2 .
+\]
+ここでは局所表示で $t^j$ による乗法が各商を同一視することを使った．
+よって $H^1(Y,\mathcal D)=0$ であり，点に台をもつ部分も
+一次には寄与しない．
+
+\proofstep{反射化}
+余接の長さ一の表示を二回双対化すると
+\[
+             \Omega^{[1]}_Y/\Omega^1_Y
+                         =\mathcal E xt^2_Y(\mathcal T^1_Y,\OO_Y)
+\]
+となる．$\mathcal T^1_Y$ の台は固有で余次元二以上であり，
+$Y$ は双対化層の自明な Gorenstein 三次元多様体である．
+従って右辺の大域切断は $\operatorname{Ext}^2_Y(\mathcal T^1_Y,\OO_Y)$ であり，
+固有な台をもつ層の双対性により $H^1(Y,\mathcal T^1_Y)^\vee=0$ である．
+これは曲線のブローアップを射影的にとって，その上の $p$ の
+ファイバーに台をもつ層に Serre 双対性を使ってもよい．
+以上から $H^1(Y,\Omega^1_Y)\to H^1(Y,\Omega^{[1]}_Y)$ は単射となる．
+\cite[定理1.4]{GKKP} と Leray の端の単射で結論を得る．
+\end{proof}
+
+$\pi=b\circ\mu$ が $U$ の対数的特異点解消であり，
+$E=(\mu^{-1}S)_{\mathrm{red}}$ が単純正規交叉因子となるようにとる．
+
+\begin{proposition}\label{prop:jump-beta}
+$P_p^0$ の $\widehat U$ への引き戻しは $E$ の全ての成分上で零である．
+さらに
+\[
+           \beta_C\ \ge\ \operatorname{length}_p R^1\pi_*\mathcal A
+                        \ \ge\ \dim P_p^0\ \ge\ e_p .
+\]
+\end{proposition}
+\begin{proof}
+$\widetilde\Omega^1_E$ を各成分の一形式で二重交叉上の制限が一致するものの
+層とする．単純正規交叉の座標で
+\[
+       0\longrightarrow\mathcal A\longrightarrow\Omega^1_{\widehat U}
+                 \longrightarrow\widetilde\Omega^1_E\longrightarrow0
+\]
+が完全である．実際，各座標微分の係数を，その座標が恒等的に零でない
+成分上で貼り合わせてから周囲に延ばせばよい．
+$Y$ の一形式からこの右端への射は $S$ の $\mathcal R$ を経由する．
+各成分から $S_i$ への射で引き戻し，$S_2$ の反射的一形式には
+\cite[定理5.2]{Keb} を使う．像が $Q$ に入るときには
+$\mathcal R$ の条件により二つの引き戻しが一致する．
+これで二重交叉上の一致も従う．
+よって $P_p^0$ は $H^1(E,\widetilde\Omega^1_E)$ に零で写り，
+補題\ref{lem:jump-differentials}からその次元以上の一次類が
+$H^1(\widehat U,\mathcal A)$ に存在する．
+$U$ は Stein で $R^1\pi_*\mathcal A$ はこの範囲では
+$p$ にしか台をもたないから主張を得る．
+\end{proof}

@@ -1162,4 +1162,23 @@ for count37 in range(1,9):
         for j37, var37 in enumerate(vec37):
             assert diff(eq37,var37).subs(origin37)==int(i37==j37)*units37[i37]*l37
 
+# Secs. 51, 55 of the boundary manuscript. Residue from the two
+# equations and the critical value of their pencil on the rescaled chart.
+aa38,bb38,v38,eta38,m38 = symbols("A38 B38 v38 eta38 M38")
+a038,a138,e038,e138 = symbols("a038 a138 e038 e138")
+a38 = a038 + a138*u34
+e38 = e038 + e138*u34
+polar38 = e38*(-u34*aa38*bb38+a38*aa38**2)
+xi38 = -diff(e38*a38,u34).subs(u34,0)/e038
+assert simplify(diff(polar38,u34).subs(u34,0)
+                + e038*aa38*(bb38+xi38*aa38))==0
+pencil38 = a38*v38**2+bb38*v38+m38+eta38*(u34*v38+aa38)
+vc38 = -(bb38+u34*eta38)/(2*a38)
+val38 = m38+aa38*eta38-(bb38+u34*eta38)**2/(4*a38)
+assert simplify(diff(pencil38,v38).subs(v38,vc38))==0
+assert simplify(pencil38.subs(v38,vc38)-val38)==0
+assert diff(val38,eta38).subs(u34,0)==aa38
+assert simplify(pencil38.subs(v38,-aa38/u34) - m38
+                + aa38*bb38/u34 - a38*aa38**2/u34**2)==0
+
 print("Auxiliary equalities and finite checks passed.")

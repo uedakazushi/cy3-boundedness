@@ -1,0 +1,147 @@
+% !TeX root = ../boundary-periods.tex
+\section{局所完全交叉の特異曲線に対する境界定理}\label{sec:lci-boundary}
+
+\begin{theorem}\label{thm:lci-boundary}
+定理\ref{thm:main}の一つの $j\in\mathcal B$ に対し，
+境界の一般点で次を仮定する．
+\begin{enumerate}
+\item 特異集合の一次元の連結成分は滑らかな曲線であり，
+       $Z$ はその近くで局所完全交叉である．
+       各曲線で一般の横断型は $A_1$ である．
+\item 各孤立点で，選んだ局所の被約な平滑化成分の接錐は，
+       その各既約成分の一般点で被約である．
+\end{enumerate}
+このとき $J_{E_j}=0$ である．各曲線について
+\begin{equation}\label{eq:lci-list}
+     \big(g_C,\deg(D_C+2R_C)\big)
+                 \in\{(0,2),(0,3),(0,4),(1,1)\}.
+\end{equation}
+全ての $j$ で上の二条件が成り立てば
+\[
+                   R(S)\le C_g,\qquad
+                   \sup_S\lambda_1\ge c_g/\sqrt{C_g}.
+\]
+\end{theorem}
+\begin{proof}
+\proofstep{数値}
+$d_C=\deg(D_C+2R_C)$ とする．
+定理\ref{thm:embedding-boundary}の証明で扱わなかったのは
+\eqref{eq:one-jump} の場合だけである．
+この場合にも命題\ref{prop:jump-beta}から
+$a_C'=\beta_C-1+m_C\ge0$ となる．
+従って全ての寄与が非負であり，定理\ref{thm:log-euler}から
+\eqref{eq:quadratic-count} と \eqref{eq:quadratic-budget} が成り立つ．
+定理\ref{thm:quadratic-count}と同じく \eqref{eq:lci-list} を得る．
+
+$\epsilon_1=0$ の場合は定理\ref{thm:mixed-boundary}による．
+$\epsilon_1>0$ の場合には
+\[
+                 \mathcal P_*=\{C:g_C=0,\ d_C=2,\ m_C=0\}
+\]
+が空でない．実際，$h^0(\mathcal Q_C)-m_C$ が正となるのは
+この集合に属する場合だけである．
+$D_C+2R_C$ が二つの異なる点の和ならば，命題\ref{prop:two-drops}で
+$m_C\ge1$ なので，$\mathcal P_*$ の各曲線で
+$D_C+2R_C=2p$ である．この点の集合を $P_*$ とする．
+次の表で二つの場合を区別する．右の列の不等式は
+$\mathcal P_*$ に属する曲線についてのものである．
+\[
+\begin{array}{c|c|c|c}
+ &D_C=2p & R_C=p & \text{必要な不等式}\\ \hline
+ {\mathrm{I}}  &\rk q_0=2 & a\ne0 &s\ge1,\ \beta_C\ge1\\
+ {\mathrm{II}} &\rk q_0=1 & a=0   &\beta_C\ge2
+\end{array}
+\]
+超曲面の場合は第\ref{sec:double-conic-forms}節と
+第\ref{sec:double-root-period}節，
+二式の場合は命題\ref{prop:jump-beta}と定理\ref{thm:jump-period}を使った．
+\eqref{eq:quadratic-budget} により，I があれば全て I で
+$s=1,\ w_F=0$ となる．II があればその一本だけで
+$s=0,\ w_F=2$ となる．
+どちらの場合も全ての孤立点で $\delta_q=0$ であり，
+$\mathcal P_*$ の外では $a_C'=0$ である．
+従って系\ref{cor:double-root-list}の証明と同じく
+\[
+     r=\#P_*=\epsilon_1,\qquad H^0(Z,\mathcal T)=0,\qquad
+     \dim H'=n+r .
+\]
+ここで $H'=H\cap\rho_1^{-1}J$ である．
+孤立点に関する仮定と補題\ref{lem:linear-components}により
+選んだ局所の成分は滑らかであり，$T_0 B\subset H'$ である．
+
+\proofstep{大域の一次式}
+各 $p\in P_*$ に対し，超曲面では第\ref{sec:conic-functional}節，
+二式では第\ref{sec:jump-surfaces}節の $P_p^0$ をとる．
+局所の二つの一次式を次のように統一して $(x_p,y_p)$ と書く．
+\[
+\begin{array}{c|c|c}
+ &D_C=2p &R_C=p\\ \hline
+ {\mathrm{I}}  &(b_0,b_1)&(A_1,B_1)\\
+ {\mathrm{II}} &(b_y,b_z)&(A_1,B_1)
+\end{array}
+\]
+命題\ref{prop:conic-functional}と命題\ref{prop:jump-restriction}により
+局所の双対空間で $P_p^0$ の像は二式の張る空間に含まれ，
+I で少なくとも一次元，II で二次元である．
+I のときはさらに
+\[
+                      P_{\Gamma_p}=\kappa'_p x_p+\kappa_p y_p,
+                                   \qquad \kappa_p\ne0
+\]
+が命題\ref{prop:period-coordinate}と \eqref{eq:jump-period-jet} で得られる．
+
+補題\ref{lem:independent-lifts}の一次独立性はこの場合にも成り立つ．
+変更点を記す．二式の点で $P_p^0$ の元は，
+命題\ref{prop:jump-restriction}で $H^1(U',\mathcal H)$ に単射し，
+解消上に持ち上げると命題\ref{prop:jump-beta}で全ての例外成分に
+零で制限される．I で一つの点 $p_0$ の周期を加えたとき，
+それが二式の点なら，局所因子 $D$ に代えて補題\ref{lem:jump-link}の
+$\mathcal N$ を使う．この線束の第一 Chern 類は $U'$ で
+$\eta_{p_0}$ の引き戻しであり，$p_0$ の外で底に降りる．
+従って同補題と \eqref{eq:dual-H} により，
+一次関係から得られる一形式の一次類を解消上で同じように貼り合わせられる．
+そのリンクでの値は $K_F$ の元と，周期の係数倍の
+$c_1(\mathcal N)$ との和である．$H^2(C)$ からの補正は $K_F$ に入る．
+実際の平滑化の体積形式との対で，後者の係数は
+定理\ref{thm:jump-period}により零となる．
+後は $b_2(X)=1$ と $H^1(U',\mathcal H)$ の正則部分への制限の
+単射性により，補題\ref{lem:independent-lifts}と同じ結論を得る．
+
+I では $s=1$ と \eqref{eq:varpi} により，全ての $P_{\Gamma_p}$
+は $H'$ 上で互いに非零の定数倍である．
+従って各 $P_p^0$ からの一次式を $x_p$ に替え，
+定理\ref{thm:linear-coordinates}と同じく，
+全ての $x_p$ と一つの $P_{\Gamma_{p_0}}$ は $H'$ 上で一次独立となる．
+II では一つの点の $x_p,y_p$ が一次独立である．
+
+\proofstep{境界と横断方向}
+境界に沿う方向 $Y_0$ では $j_p$ が零である．超曲面の点では
+定理\ref{thm:quadratic-boundary}の証明を用いる．
+二式の点では，各中心で特異曲線を固定するように座標をとる．
+埋め込み次元五の点は一般の境界の上で動く．
+実際，埋め込み次元が五以上の相対的な閉集合のうち曲線上にあるものをとり，
+底の一般点で考えると，その被約な台は有限エタールにできる．
+この点も $u=0$ に固定してよい．第一式は曲線上で消え，
+第二式の $v$ 微分はこの点で零である．
+従って \eqref{eq:jump-jets} はともに零である．
+
+補題\ref{lem:divisor-mult}の正規化上の横断する弧の先頭項を $v_*$ とし，
+$\operatorname{TC}_0 B$ の台を $P=Y_0\oplus\C v_*$ とする．
+I では各 $p$ で $x_p(v_*)=0$ である．これは
+命題\ref{prop:double-root-leading}または命題\ref{prop:jump-leading}で，
+$x_p$ に対応する係数がもう一方より高い位数をもつことから従う．
+ここでも弧で $b_2(F_C)=1$ であることは
+定理\ref{thm:quadratic-boundary}の証明と同じである．
+$H'/Y_0$ は $r+1$ 次元なので，残る座標 $P_{\Gamma_{p_0}}$ は
+$v_*$ で零でなく，全ての $y_p(v_*)$ が非零である．
+よって \eqref{eq:second-discriminant} と \eqref{eq:jump-obstruction} の
+各二次式は $v_*$ の近くで単元を除いて $x_p$ である．
+II では $H'/Y_0$ の座標 $x_p,y_p$ に対し
+$x_p(y_p+\xi_p x_p)=0$ が成り立つ．超曲面の場合は $\xi_p=0$ とする．
+$v_*$ では一方の因子だけが零であり，この場合も
+$\operatorname{TC}_0 B$ は $v_*$ の近くでスキームとして $P$ に含まれる．
+
+従って定理\ref{thm:quadratic-boundary}の証明の最後と同じく
+$\operatorname{mult}_0 B=1$，すなわち $J_{E_j}=0$ である．
+全ての $j$ についての結論は \eqref{eq:main} と \eqref{eq:lambda-input} による．
+\end{proof}

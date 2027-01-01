@@ -1,0 +1,106 @@
+% !TeX root = ../boundary-periods.tex
+\section{曲線のブローアップと二つの例外曲面}\label{sec:jump-surfaces}
+
+\eqref{eq:one-jump} の下で $p$ の小さい Stein 近傍を $U$ とし，
+$C\cap U$ を円板とする．曲線に沿うブローアップを $b:Y_U\to U$，
+その例外因子を $S$ と書く．必要なら $U$ を縮める．
+簡単のため，局所的に $Y_U$ を $Y$ とも書く．
+
+\begin{lemma}\label{lem:jump-surfaces}
+$Y$ は標準特異点をもつ局所完全交叉であり，
+$K_Y=b^*K_U$ である．$S$ は被約な Cartier 因子で，
+$[X:V]\in\PP^3$ を用いて
+\[
+ S=S_1\cup S_2,\qquad
+ S_1=\{V=q(X)=0\},\qquad
+ S_2=\{u=0,\ q(X)+aV^2=0\}
+\]
+と書ける．$S_1$ は円板と滑らかな二次曲線の積で，
+$Q=S_1\cap S_2$ はその中心のファイバーである．
+$S$ は $Q$ に沿い単純正規交叉である．$Y$ の特異点は
+$Q$ 上と，$a=0$ の場合の $S_2$ の頂点にしかない．
+\end{lemma}
+\begin{proof}
+周囲のブローアップで $(X_{\mathrm{old}},v_{\mathrm{old}})=t(X,V)$ とし，
+$f,g$ をそれぞれ $t,t^2$ で割る．$t=0$ 上の方程式は
+$uV=q(X)+a(u)V^2=0$ であり，余次元二で被約である．
+従って割った二式は完全交叉を定め，$t$ はその上の非零因子である．
+これが狭義変換なので，曲線のブローアップに一致する．
+$S$ の表示と $Q$ に沿う交叉の記述はこの式から従う．
+$S$ が滑らかな点では $Y$ も滑らかであり，$Y$ は $S$ の外で
+滑らかなので正規である．周囲での相対標準因子の係数は三，
+二本の方程式の重複度の和も三なので随伴公式で
+$K_Y=b^*K_U$ である．従って標準特異点をもつ．
+\end{proof}
+
+$S$ 上の層 $\mathcal R$ を
+\[
+  \mathcal R=\ker\left(\Omega^1_{S_1}\oplus\Omega^{[1]}_{S_2}
+                          \xrightarrow{\ \mathrm{差}\ }\Omega^1_Q\right)
+\]
+とする．右辺への射は全射であり，$Q$ は $S_2$ の滑らかな部分にある．
+\[
+     P_p^0=\ker\big(H^1(Y,\Omega^1_Y)\longrightarrow H^1(S,\mathcal R)\big),
+     \qquad
+     e_p=\begin{cases}1&a\ne0,\\2&a=0\end{cases}
+\]
+とおく．
+
+\begin{proposition}\label{prop:jump-surfaces}
+$P_p^0$ は $R^1b_*\Omega^1_Y$ の $p$ に台をもつ切断からなり，
+$\dim P_p^0\ge e_p$ である．
+\end{proposition}
+\begin{proof}
+\proofstep{例外因子への全射}
+$S$ 上で $\OO_S(-S)=\OO_S(1)$ は $\PP^3$ からの超平面束である．
+$r=b|_S$ とおく．$m\ge1$ ならば
+\begin{equation}\label{eq:jump-vanish}
+          R^2r_*\OO_S(m)=0,\qquad
+          R^2r_*\big((\Omega^1_{\PP^3})|_S(m)\big)=0 .
+\end{equation}
+実際，$S_1,S_2$ 上の制限から $Q$ 上の差をとる列を使う．
+$S_1$ は相対次元一で，$S_2$ では二次超曲面の列と Euler 列により
+両層の二次コホモロジーが消える．
+$Q$ 上の一次の消滅には，さらに
+$H^0(Q,\OO_Q(m-1))^{\oplus4}\to H^0(Q,\OO_Q(m))$ の全射性を使う．
+これは平面の二次曲線の等質座標環から従う．
+
+周囲のブローアップは円板と $\OO_{\PP^3}(-1)$ の全空間の積の開集合である．
+その余接を $S$ に制限したものは，底の余接，$\Omega^1_{\PP^3}$，
+$\OO_{\PP^3}(1)$ の制限からなる．
+従って \eqref{eq:jump-vanish} は $\Omega^1_Y|_S(m)$ の二次直像の
+消滅も与える．ここで $r$ のファイバーの次元は高々二なので，
+商をとっても二次直像の消滅は保たれる．
+$\Omega^1_Y$ は捩れをもたない．実際，余接の長さ一の表示と
+余次元一での正則性を使えばよい．
+曲線のイデアルの引き戻しは $\OO_Y(-S)$ なので，
+無限小近傍の列と形式関数定理から
+$R^2b_*\Omega^1_Y(-S)=0$ を得る．
+また $\Omega^1_Y|_S\to\Omega^1_S$ の核は $\OO_S(1)$ の像である．
+以上と $U$ が Stein であることから
+\[
+                       H^1(Y,\Omega^1_Y)\longrightarrow H^1(S,\Omega^1_S)
+\]
+が全射である．$p$ の外では $S$ は滑らかな二次曲線の族であり，
+\eqref{eq:conic-restrict} の証明により一次直像での写像は同型である．
+
+\proofstep{交わりの曲線と頂点}
+$\mathcal R_0$ を $\mathcal R$ の定義で $\Omega^{[1]}_{S_2}$ を
+$\Omega^1_{S_2}$ としたものとする．完全列
+\[
+ 0\to N^*_{Q/S_1}\otimes N^*_{Q/S_2}\to\Omega^1_S\to\mathcal R_0\to0
+\]
+がある．実際，$z_1z_2=0$ の座標では左の項は
+$z_1\,dz_2=-z_2\,dz_1$ で生成され，生成元の変換は二つの
+余法線束の積である．$Q$ は $S_1$ のファイバーで，$S_2$ の超平面切断である．
+よって左の項は $\OO_{\PP^1}(-2)$ となる．
+また $\mathcal R/\mathcal R_0$ は，$a\ne0$ なら零，
+$a=0$ なら定理\ref{thm:double-conic-forms}の証明と同じく
+頂点で長さ一である．
+$\mathcal R$ の大域切断は全て円板上の一形式から来る．
+これは $S_1$ の積構造と，$S_2$ の解消が有理曲面であることによる．
+これらの切断は $\Omega^1_S$ に持ち上がる．
+従って $H^1(S,\Omega^1_S)\to H^1(S,\mathcal R)$ の核は，
+交わりの曲線からの一次元と，頂点があればそこからの一次元をもつ．
+以上で主張を得る．
+\end{proof}
