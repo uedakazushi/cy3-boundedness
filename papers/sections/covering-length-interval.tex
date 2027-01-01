@@ -1,0 +1,52 @@
+% !TeX root = ../tensor-limits.tex
+\section{閉区間への崩壊で全体に必要な局所被覆の崩壊}
+\label{sec:covering-length-interval}
+
+\begin{theorem}\label{thm:covering-length-interval}
+定理\ref{thm:seven-fifths-divergence}の列が閉区間に
+測度付き収束するとし，$r_i$ を \cite[定理120.1]{Frame}の
+直径を除く最大の長さとする．任意の $0<v<\omega_6$ について
+\begin{equation}\label{eq:covering-length-interval}
+     \lim_{A\to\infty}\limsup_i m_i\{h_v>A r_i\}=0,
+                     \qquad \sup_{X_i}h_v\to0 .
+\end{equation}
+特に各固定した $b_0>0$ について
+\begin{equation}\label{eq:covering-volume-interval}
+               \sup_{y\in X_i,\ b_0\le b\le1} W_i(y,b)\to0 .
+\end{equation}
+また中心に無関係な定数 $\delta>0$ があり，十分先で全ての
+$y\in X_i$，$b_0\le s\le1$ について
+$\operatorname{rank}\Gamma_{\delta,s}(y)\le4$ である．
+$\delta$ は $b_0$ に依存してよい．
+\end{theorem}
+\begin{proof}
+$p=14/5$，$F_i=r_i^p|\Rm_i|^{p/2}$ とする．$0<\eta<1$ に対し，
+\cite[定理120.1]{Frame} により $R\ge1$ と $\delta_1>0$ があり，
+$m_i$ 質量が $\eta$ 未満の例外を除いて
+$\av_{B_{Rr_i}(x)} F_i\,dm_i\ge\delta_1$ が成立する．
+$A\ge16R$ とし $h=h_v$ とおく．
+$h(x)>Ar_i$ なら $B_{Rr_i}(x)$ 上で $h>Ar_i/2$ であるから，
+積分の交換と倍加性により
+\[
+ \delta_1 (m_i\{h>Ar_i\}-\eta)
+  \le\int_{\{h>Ar_i\}}\av_{B_{Rr_i}(x)}F_i\,dm_i\,dm_i(x)
+  \le 2^6 \int_{\{h>Ar_i/2\}} F_i\,dm_i\le C(v)A^{-p} .
+\]
+最後に \eqref{eq:covering-length-local}を使った．
+先に $A\to\infty$，次に $\eta\downarrow0$ とすれば第一式を得る．
+従って $h\to0$ が測度収束で成り立つ．直径一のため
+$m_i(B_a(x))\ge a^6$ が全ての $0<a\le1$ で成立し，$h$ の
+Lipschitz 性から一様収束も従う．よって
+\eqref{eq:covering-volume-interval}を得る．
+
+距離を $s\in[b_0,1]$ で割った極限の基点付き閉区間は
+コンパクトな族をなし，どれも本質次元一である．
+各極限に命題\ref{prop:covering-rank-criterion}を適用し，その
+Gromov--Hausdorff 距離の条件に余裕をもたせて有限個の近傍で覆う．
+十分先の球は全てこのいずれかの条件を満たす．
+\eqref{eq:covering-volume-interval}により必要な局所被覆の条件も満たす．
+有限個の $\delta$ の最小をとれば，部分群についての単調性で結論を得る．
+\end{proof}
+
+この結果で得るのは，$h_v/r_i$ の分布の一様な上側の制御と，
+$h_v$ 自身の一様収束である．$h_v/r_i$ の最大値の有界性までは分からない．

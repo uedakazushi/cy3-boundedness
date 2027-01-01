@@ -1,0 +1,46 @@
+% !TeX root = ../tensor-limits.tex
+\section{原始偏極の次数と局所被覆の体積}\label{sec:covering-volume-divergence}
+
+\begin{theorem}\label{thm:covering-volume-divergence}
+定理\ref{thm:seven-fifths-divergence}と同じ発散列と変形点を使う．
+$0<v<\omega_6$，$u_i=M_i^{-5/6}$ とし，$M_i$ は
+系\ref{cor:seven-fifths-radii}の値とする．このとき
+\begin{equation}\label{eq:covering-volume-divergence}
+          \int_{X_i}\max(h_v,u_i)^{-14/5}\,dm_i\to\infty .
+\end{equation}
+さらに任意の $\epsilon>0$ に対し，$u_i\le a_i\to0$ と
+開集合 $E_i$ を選べて，
+\begin{align}
+       &\frac{(1+|\log a_i|)^{1+\epsilon}}{a_i^{14/5}}m_i(E_i)
+                                                       \to\infty ,
+                                                    \label{eq:covering-volume-mass}\\
+       &\sup_{\substack{2a_i\le b\le1\\d(y,E_i)< b/16}} W_i(y,b)
+                                                       \to0 .\label{eq:covering-volume-zero}
+\end{align}
+従って $b_3$ の上界に加え，ある $v>0$，$\alpha>14/5$ に対し
+各 $0<b\le1$ で $W(x,b)<v$ となる点の外測度が $Cb^\alpha$ 以下なら，
+原始偏極の次数は有界である．
+\end{theorem}
+\begin{proof}
+$4-14/5=6/5$ だから，系\ref{cor:covering-length-log}を
+定理\ref{thm:seven-fifths-divergence}に使えば第一式となる．
+さらにこの発散を保つように十分ゆっくり $v_i\downarrow0$ とする．
+$h=h_{v_i}$ とおくと
+\[
+  \int\max(h,u_i)^{-14/5}\,dm_i
+      \le 1+C_\epsilon
+          \max_{0\le j\le\log_2(1/u_i)}
+        (1+j)^{1+\epsilon}2^{14j/5}m_i\{h<2^{-j}\} .
+\]
+実際，$0<\max(h,u_i)<1$ を二進区間に分け，
+$\sum_{j\ge0}(1+j)^{-1-\epsilon}$ を使う．
+最大となる整数 $j_i$ は発散し，$a_i=2^{-j_i}$，
+$E_i=\{h<a_i\}$ とすれば \eqref{eq:covering-volume-mass}が成り立つ．
+\eqref{eq:covering-volume-zero}の範囲で $W_i(y,b)\ge v_i$ ならば
+ある $x\in E_i$ で $h(x)>b/2\ge a_i$ となり矛盾する．
+最後の主張は $b=2a_i$ で直ちに従う．
+\end{proof}
+
+ここで小さくなるのは，開球ごとに普遍被覆をとり直したときの
+体積比である．多様体全体の普遍被覆で同じ中心と半径の球を
+測れば，体積はこれ以下であり得る．

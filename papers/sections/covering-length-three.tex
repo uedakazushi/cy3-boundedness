@@ -1,0 +1,42 @@
+% !TeX root = ../tensor-limits.tex
+\section{三次元極限で離れた球に必要な局所被覆の崩壊}
+\label{sec:covering-length-three}
+
+\begin{theorem}\label{thm:covering-length-three}
+\cite[定理169.1]{Dual}と同じ仮定を課し，本質次元三の極限をとる．
+$t_i$ を第四の長さ，$M_i$ を系\ref{cor:seven-fifths-radii}の値とする．
+正の定数 $a,c,R$ と $v_i\downarrow0$ があり，互いに素な半径
+$Rt_i$ の球を $c/t_i^2$ 個以上選べて，各球 $B$ で
+\begin{equation}\label{eq:covering-length-three}
+  m_i(B)\asymp t_i^3,\qquad
+  \int_B\max(h_{v_i},M_i^{-3/4})^{-8/3}\,dm_i\ge\exp(a/t_i)
+\end{equation}
+となる．ここで $v_i$ は局所被覆の体積の閾値である．
+特に $B$ ごとに点 $x_{i,B}\in B$ を選んで
+\begin{equation}\label{eq:covering-length-three-point}
+    \sup_B\ \sup_{\substack{\exp(-a/(4t_i))\le b\le1\\
+                          d(y,x_{i,B})<b/16}}W_i(y,b)\to0
+\end{equation}
+とできる．
+\end{theorem}
+\begin{proof}
+\cite[定理180.1]{Dual}で半径 $R_0t_i$ の球 $B'$ を選ぶと，
+$\int_{B'} S_i^{4/3}\,dm_i\ge\exp(a_0/t_i)$ となる．
+$p=8/3$，$u_i=M_i^{-3/4}$ とし，系\ref{cor:covering-length-log}と
+同じ切断を行うと，失う積分は各球で一以下である．
+\eqref{eq:covering-length-moment}を $E=B'$ に用いる．
+右辺の領域で $2B'$ の外では $h_v\ge32 R_0t_i$ なので，
+この部分の右辺への寄与は $C(v)t_i^{-8/3}$ 以下である．
+よって $v_i\downarrow0$ を十分遅くし $0<a<a_0$ をとれば，
+$B=2B'$ 上で \eqref{eq:covering-length-three}が成立する．
+もとの球が互いに素なので，二倍球の極大な互いに素な部分族を
+選んでも，倍加性により定数倍の個数は残る．
+各球で $h_{v_i}<\exp(-a/(3t_i))$ となる点がある．
+実際，逆ならば $8/9<1$ より積分の下界に反する．
+この点を $x_{i,B}$ とし，\eqref{eq:local-covering-length}を使えば
+\eqref{eq:covering-length-three-point}を得る．
+\end{proof}
+
+これらの結論は被覆における体積比の下界を追加する場合に
+原始次数を抑える．第三 Betti 数だけから局所被覆の体積比や
+短い閉路の群の階数の下界を得る問題は残る．

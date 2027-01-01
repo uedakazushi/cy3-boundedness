@@ -1,0 +1,63 @@
+% !TeX root = ../tensor-limits.tex
+\section{短い閉路が作る群の階数}\label{sec:covering-rank-criterion}
+
+$0<\delta<1$ と $0<s\le1$ に対し
+\begin{equation}\label{eq:covering-rank-group}
+     \Gamma_{\delta,s}(y)=\operatorname{im}\big[
+            \pi_1(B_{\delta s}(y),y)\to\pi_1(B_{2s}(y),y)\big]
+\end{equation}
+とする．有限指数の有限生成冪零部分群をもつ場合，その部分群の
+多重巡回列で無限巡回商の数を階数とする．定義の独立性と部分群に
+対する単調性には \cite[第2.4節]{NZ}を用いる．
+
+\begin{proposition}\label{prop:covering-rank-criterion}
+$(Z,z)$ を本質次元 $k$ の完備な Ricci 極限空間とする．
+$Z$ と基点に応じた $\delta,v>0$ があり，直径一の
+閉 Ricci 平坦六次元多様体で
+\begin{equation}\label{eq:covering-rank-criterion}
+      d_{\mathrm{GH}}\big((B_{2s}(y),s^{-1}d),(B_2(z),d_Z)\big)<\delta ,
+                      \qquad h_v(y)<s/16
+\end{equation}
+ならば $k\le5$ であり，$\Gamma_{\delta,s}(y)$ は
+有限指数の有限生成冪零部分群をもち
+\[
+                      \operatorname{rank}\Gamma_{\delta,s}(y)\le5-k .
+\]
+同じ結論は第二条件を $W(y,s/16)<v$ に替えても成り立つ．
+\end{proposition}
+\begin{proof}
+距離を $s$ で割り，Naber--Zhang
+\cite[定理2.27，命題5.9]{NZ}を使う．同命題の証明で
+$\delta_0$ は定理2.27の $\epsilon_0$ 以下にとれる．従って
+$\delta=\delta_0$ に対して階数は $6-k$ 以下であり，
+等号なら $B_1(y)$ の普遍被覆で持ち上げの周りの
+半径 $1/2$ の球の体積は $v_0(Z,z)>0$ 以上である．
+体積比較によりこの単位で半径 $1/16$ の球の体積も
+$8^{-6}v_0$ 以上である．従って元の単位で
+$W(y,s/16)\ge 2^6 v_0$ であり，
+$v<\min(2^6v_0,\omega_6)$ にとればよい．
+\end{proof}
+
+\begin{corollary}\label{cor:covering-rank-criterion}
+定理\ref{thm:covering-volume-divergence}の $E_i,a_i$ をとる．
+$32a_i\le s_i\le1$，$d(y_i,E_i)<s_i/256$ とする．
+距離を $s_i$ で割った $y_i$ での任意の点付き極限の本質次元 $k$ は
+五以下であり，その収束部分列で，ある固定した $\delta>0$ に対し
+十分先では $\operatorname{rank}\Gamma_{\delta,s_i}(y_i)\le5-k$ である．
+\end{corollary}
+\begin{proof}
+\eqref{eq:covering-volume-zero}を $b=s_i/16$ に適用し，
+極限を $(Z,z)$ とした前の命題を使う．
+\end{proof}
+
+同じ事実を閉路の個数でも記せる．$B_{16b}(y)$ 内で基点を固定して
+ホモトピーをとり，長さ $b$ 以下の閉路を含む類の数を $N_b(y)$ とする．
+各類に対応する $\widetilde y$ の像は半径 $b$ の閉球に入り，
+そこから $B_b(y)$ の任意の点への最短線を持ち上げられる．従って
+\[
+         N_b(y)\operatorname{vol}B_b(y)
+             \le \operatorname{vol} B_{2b}(\widetilde y)
+             \le 2^6 b^6 W(y,b) .
+\]
+よって \eqref{eq:covering-volume-zero}の範囲で
+$N_b(y)=o(b^6/\operatorname{vol}B_b(y))$ が一様に必要である．

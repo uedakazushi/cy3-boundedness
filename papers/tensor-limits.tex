@@ -56,7 +56,7 @@
 \newcommand{\cL}{\mathcal L}
 \title{曲率の積分が有界な崩壊での\\テンソルの近似と二次元極限}
 \author{}
-\date{2027年1月1日\quad v1.7}
+\date{2027年1月1日\quad v1.8}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -97,6 +97,10 @@ Picard 数一の Calabi--Yau 三次元多様体を直径一で考える．
 直線の境界での流束の誤差は半径の $9/7$ 乗以下となり，
 経路に沿う二つの長さでの格子も比較できる．これらにより，
 上記の変形点では曲率の $7/5$ 乗平均も無限大に発散する．
+また，球の普遍被覆での体積下界が成り立つ長さの負の冪で
+曲率積分を抑える．閉区間への崩壊では全ての固定半径で，
+三次元極限では多数の球の中で指数関数的に小さい半径まで，
+局所被覆上の体積比の消滅が必要となる．
 \end{abstract}
 
 \input{sections/limit-tensor-setting}
@@ -181,8 +185,26 @@ Picard 数一の Calabi--Yau 三次元多様体を直径一で考える．
 \input{sections/surface-low-signs}
 \input{sections/surface-low-graph}
 \input{sections/seven-fifths-divergence}
+\input{sections/local-power-bound}
+\input{sections/tangent-content}
+\input{sections/three-lines-regularity}
+\input{sections/local-covering-volume}
+\input{sections/covering-length-moment}
+\input{sections/covering-volume-divergence}
+\input{sections/covering-rank-criterion}
+\input{sections/covering-length-interval}
+\input{sections/covering-length-three}
 
 \begin{thebibliography}{99}
+\bibitem{ChN} J.~Cheeger and A.~Naber,
+\emph{Regularity of Einstein manifolds and the codimension 4 conjecture},
+\arx{1406.6534v10}.
+\bibitem{JN} W.~Jiang and A.~Naber,
+\emph{$L^2$ curvature bounds on manifolds with bounded Ricci curvature},
+\arx{1605.05583v2}.
+\bibitem{NZ} A.~Naber and R.~Zhang,
+\emph{Topology and $\epsilon$-regularity theorems on collapsed manifolds with Ricci curvature bounds},
+\arx{1412.1326v2}.
 \bibitem{Xu}
 K.~Xu, \emph{Picard ranks and Hodge numbers of Calabi--Yau varieties},
 \arx{2611.30618v3}.

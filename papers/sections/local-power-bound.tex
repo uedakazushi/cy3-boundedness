@@ -1,0 +1,60 @@
+% !TeX root = ../tensor-limits.tex
+\section{被覆の内側で用いる曲率の積分評価}\label{sec:local-power-bound}
+
+曲率の大きい部分を，局所被覆の体積で調べる．
+非崩壊の場合の曲率の $q$ 乗平均の評価は
+Cheeger--Naber \cite[定理1.8]{ChN} による．同じ仮定で
+Jiang--Naber \cite[定理1.6]{JN} は指数二も得た．
+以下では $q<2$ で足りる．球の普遍被覆に移ると，外側に完備な
+Ricci 平坦計量の延長があるとは限らない．そこで，用いる球の範囲を
+明示し，Naber--Zhang \cite[第1.1節，定理2.7，補題2.9]{NZ}
+の局所的な結果から必要な評価を導いておく．
+
+\begin{proposition}\label{prop:local-power-bound}
+滑らかな Ricci 平坦な実六次元 Riemann 多様体の点 $o$ で，
+$B_{16}(o)$ の閉包が多様体内でコンパクトであり，
+$\operatorname{vol} B_1(o)\ge v>0$ とする．このとき $0<q<2$ に対して
+\begin{equation}\label{eq:local-power-bound}
+                    \int_{B_1(o)}|\Rm|^q\,dV\le C(q,v) .
+\end{equation}
+\end{proposition}
+
+\subsection{反例の積分を規格化する}
+$\beta=6-2q>2$ とし，
+\[
+             I(x,r)=r^{-\beta}\int_{B_r(x)}|\Rm|^q\,dV
+\]
+とおく．これは長さの単位によらない．
+$I(o_i,1)\to\infty$ となる列があると仮定する．
+各多様体で $(x,r)=(o_i,1)$ から始め，
+$z\in B_{2r}(x)$ と $0<s\le r/4$ で
+$I(z,s)>2I(x,r)$ となるものがあれば $(z,s)$ に移る．
+中心の移動の総和は $8/3$ 以下であり，この範囲の閉球で各計量の
+曲率は有界なので，各 $i$ ごとに有限回で止まる．
+
+最後の中心を $p_i$，半径を新しい長さの単位とし，
+新しい計量での値を $\Lambda_i=I(p_i,1)\to\infty$ とおく．
+$B_2(p_i)$ で測度
+\[
+              \sigma_i=\Lambda_i^{-1}|\Rm_i|^q\,dV_i
+\]
+を考えると
+\begin{equation}\label{eq:local-sigma}
+      \sigma_i(B_1(p_i))=1,\qquad
+      \sigma_i(B_s(z))\le 2s^\beta
+        \quad (z\in B_{3/2}(p_i),\ 0<s\le1/4)
+\end{equation}
+である．新しい $B_2(p_i)$ の各点で，半径一以下の球の体積は
+半径の六乗と一様に比較できる．実際，元の単位で各点と $o_i$ の
+距離は $5$ 未満であるから，半径六の球が $B_1(o_i)$ を含み，
+Bishop--Gromov 比較を使える．
+
+倍加性により，閉 $3/2$ 球を共通のコンパクト距離空間で
+収束させる．距離は周囲からの距離であり，以下は内点でのみ使う．
+$\sigma_i$ をこの閉球に制限すると，有限個の小球で覆うことで
+質量は一様有界である．その弱極限を $\sigma$ とすると，極限の
+閉単位球上の質量は一以上であり，内側で
+$\sigma(B_s(z))\le 2s^\beta$ が小さい球について成り立つ．
+後者では開球について弱収束を使い，近似する中心で半径を少し増やした後に戻す．
+従って $\supp\sigma$ と閉単位球の共通部分は正の
+$\beta$ 次元 Hausdorff 内容をもつ．

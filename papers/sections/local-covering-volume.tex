@@ -1,0 +1,58 @@
+% !TeX root = ../tensor-limits.tex
+\section{局所被覆から元の球への平均の移行}\label{sec:local-covering-volume}
+
+$X$ を閉 Ricci 平坦六次元多様体，$m$ を確率体積とする．
+$x\in X$，$0<a\le1$ に対して，開球 $B_{16a}(x)$ の普遍被覆を
+引き戻した計量で考え，その上での球と体積を使って
+\begin{equation}\label{eq:local-covering-volume}
+             W(x,a)=a^{-6}\operatorname{vol}
+                               B_a(\widetilde x)
+\end{equation}
+とおく．$\widetilde x$ は $x$ の任意の持ち上げでよい．
+$\omega_6$ を六次元 Euclid 単位球の体積とし，$0<v<\omega_6$ に対して
+\begin{equation}\label{eq:local-covering-length}
+ h_v(x)=\sup\{a-8d(x,y):0<a\le1,\ y\in X,\ W(y,a)\ge v\}
+\end{equation}
+と定める．$h_v$ は $8$-Lipschitz で $0<h_v\le1$ である．
+実際，小さい球は単連結で体積比は $\omega_6$ に近づく．
+特に $h_v(x)<r$ ならば $r\le a\le1$ の全てで $W(x,a)<v$ である．
+
+\begin{lemma}\label{lem:local-covering-mean}
+$0<q<2$ とする．$0<b\le h_v(x)/64$ のとき
+\begin{equation}\label{eq:local-covering-mean}
+                   \av_{B_b(x)}|\Rm|^q\,dm\le C(v,q)b^{-2q} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+\proofstep{中心の移動}
+\eqref{eq:local-covering-length}の中で
+$a-8d(x,y)>h_v(x)/2$ となるものをとる．
+$B_{16a}(y)$ の普遍被覆で，$\widetilde y$ から最短線を持ち上げた
+終点を $\widetilde x$ とする．この被覆で $\widetilde y$ を中心とする
+半径 $16a$ 未満の閉球はコンパクトである．実際，その長さまで
+測地線は下で延長でき，経路を持ち上げられる．従って指数写像で
+閉球に達するところまでの Hopf--Rinow の議論が使える．
+$d(\widetilde x,\widetilde y)<a/8$，$b<a/32$ であるから
+$\overline B_{48b}(\widetilde x)$ もコンパクトである．
+$B_{2a}(\widetilde x)$ が $B_a(\widetilde y)$ を含むので，体積比較で
+$\operatorname{vol}B_b(\widetilde x)\ge 2^{-6}v b^6$ となる．
+よって命題\ref{prop:local-power-bound}を長さの単位 $3b$ で使えて，
+\[
+            \int_{B_{3b}(\widetilde x)}|\Rm|^q\,dV
+                     \le C(v,q)b^{6-2q} .
+\]
+
+\proofstep{持ち上げの個数}
+$z\in B_b(x)$ について，$B_b(\widetilde x)$ 内の $z$ の持ち上げの
+個数を $N(z)$ とする．任意の $w\in B_b(x)$ に対し
+$z$ から $x$ を経て $w$ に至る長さ $2b$ 未満の道を一つとる．
+この道を上の $N(z)$ 個の点から持ち上げると，終点は互いに異なり
+$B_{3b}(\widetilde x)$ に入る．従ってこの大きい球での $w$ の
+持ち上げの個数は $N$ の平均
+\[
+      \frac{\operatorname{vol}B_b(\widetilde x)}
+           {\operatorname{vol}B_b(x)}
+\]
+以上である．非負関数 $|\Rm|^q$ をこの重複度で積分し，
+上の二つの評価を使うと \eqref{eq:local-covering-mean}を得る．
+\end{proof}

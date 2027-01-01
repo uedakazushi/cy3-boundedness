@@ -2910,4 +2910,24 @@ def lower_edge_flux_and_weight():
 
 lower_edge_flux_and_weight()
 
+def local_covering_powers():
+    # Exponents and ball inclusions for tensor-limits, sections 83--91.
+    for p, cut in [(R(14,5),R(5,6)),(R(8,3),R(3,4))]:
+        assert 6-p > 2
+        assert cut*(4-p) == 1
+        j = symbols("j",integer=True,positive=True)
+        assert simplify((2**(-j))**(-p)-2**(p*j)) == 0
+    assert R(8,3)*R(1,3) == R(8,9) < 1 and R(1,3)>R(1,4)
+    assert R(2)/(1-R(1,4)) == R(8,3)
+    assert R(8,3)+2 < 5 and 5+6 < 16
+    assert 48*R(1,32)+R(1,8) < 16
+    assert 1-8*R(1,128)==R(15,16)>R(1,2)
+    assert 2+8*R(1,128)<3 and 2*R(1,128)<R(1,32)
+    assert R(1,16)*R(1,16)==R(1,256)
+    assert R(1,16)*32==2
+    # A covering ball at radius 1/16, from the lower bound at 1/2.
+    assert R(1,8)**6*16**6 == 2**6
+
+local_covering_powers()
+
 print("Auxiliary equalities and finite checks passed.")

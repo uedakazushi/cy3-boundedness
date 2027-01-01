@@ -1,0 +1,56 @@
+% !TeX root = ../tensor-limits.tex
+\section{局所被覆での長さの負の冪}\label{sec:covering-length-moment}
+
+\begin{proposition}\label{prop:covering-length-moment}
+$0<p<4$，$S=|\Rm|$ とし，$h=h_v$ を
+\eqref{eq:local-covering-length}で定める．任意の可測集合 $E\subset X$，
+$0<a\le1$ に対し
+\begin{equation}\label{eq:covering-length-local}
+ \int_{E\cap\{h\ge a\}}S^{p/2}\,dm
+     \le C(v,p)a^{-p}\,
+       m\{z:d(z,E)<a/64,\ h(z)>a/2\} .
+\end{equation}
+さらに $0\le u\le1$ について
+\begin{equation}\label{eq:covering-length-moment}
+ \int_E\min(S^{p/2},u^{-p})\,dm
+     \le C(v,p)\int_{\{z:d(z,E)\le h(z)/32\}}
+                            \max(h,u)^{-p}\,dm .
+\end{equation}
+$u=0$ では左辺に切断を施さない．
+\end{proposition}
+\begin{proof}
+$b=a/128$ とする．任意の $x\in E\cap\{h\ge a\}$ で
+$B_b(x)$ 内の $z$ は $h(z)\ge15a/16$ を満たす．
+従って補題\ref{lem:local-covering-mean}で
+$\av_{B_b(z)} S^{p/2}\,dm\le C a^{-p}$ である．
+一方
+\[
+            \int_{B_b(x)}\frac{dm(z)}{m(B_b(z))}\ge2^{-6}
+\]
+である．これを $S(x)^{p/2}$ に掛けて積分し，順序を替えると
+\eqref{eq:covering-length-local}が従う．
+
+同じ証明を $x\in E\cap\{a\le h<2a,\ h\ge u\}$ について使う．
+右辺の積分範囲は
+\[
+             d(z,E)<a/64,\qquad a/2<h(z)<3a
+\]
+に限ってよい．この範囲で $d(z,E)\le h(z)/32$，
+$u<2a$ のとき $\max(h(z),u)\le3a$ である．
+$a=2^{-j}$，$j=0,1,\ldots$ として加えると各 $z$ は
+有界回しか数えられない．残る $h<u$ では被積分関数を
+$u^{-p}$ で抑えればよい．
+\end{proof}
+
+\begin{corollary}\label{cor:covering-length-log}
+同じ記号で $0<p<4$ とし，$M=1+\int S^2\,dm$ とする．
+$u=M^{-1/(4-p)}$ に対して
+\[
+        \int S^{p/2}\,dm
+           \le 1+C(v,p)\int\max(h_v,u)^{-p}\,dm .
+\]
+\end{corollary}
+\begin{proof}
+$S>u^{-2}$ では $S^{p/2}\le u^{4-p} S^2$ であり，
+この部分の積分は一以下となる．
+\end{proof}
