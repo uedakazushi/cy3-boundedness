@@ -1,0 +1,148 @@
+% !TeX root = ../limit-duality.tex
+\section{対称二階テンソルの積分と極限の誤差}\label{sec:tensor-defect}
+
+第\ref{sec:surface-nilpotence}節の仮定で以下
+\begin{equation}\label{eq:square-curvature}
+                   \sup_i \int |\operatorname{Rm}(X_i)|^2\,dm_i<\infty
+\end{equation}
+とする．目標は半平面の点があっても密度一定を示すことである．
+そのため，二つの勾配での水平射影に代えて，熱試験の Hessian を用いる．
+その微分と曲率の両方が弱収束にとどまる場合に使える積分式を示す．
+
+$D=\nabla^{\mathcal E}$ と略記し，六方向の正規直交基底に関して
+$\mathcal R_{ijkl}=\langle\mathcal R(e_i,e_j)e_k,e_l\rangle$
+とする．この節からテンソルの添字の繰り返しは和を表す．
+$Q$ を $\mathcal E$ 上の対称二階テンソル，
+$(\delta Q)_k=D_i Q_{ik}$，$(d^D Q)_{ijk}=D_iQ_{jk}-D_j Q_{ik}$
+と書く．微分は正の閾値の枠で計算する．
+$Q\in L^4$，$DQ\in L^2$ のとき
+\begin{equation}\label{eq:tensor-functional}
+ \mathcal I(Q)=
+  \int\left\{|\delta Q|^2-|DQ|^2+\tfrac12 |d^D Q|^2
+                   +\mathcal R_{ijkl}Q_{jk}Q_{il}\right\}\,dm
+\end{equation}
+とおく．二つの微分の項の和は $-D_i Q_{jk}D_j Q_{ik}$ である．
+近似列の各閉多様体上で対応する式を $\mathcal I_i$ と書くと，
+全ての滑らかな $Q_i$ に対して $\mathcal I_i(Q_i)=0$ である．
+実際，この積の一つ目の微分を移し，二つの微分を交換すると，
+Ricci 縮約の項は消え，曲率の項が打ち消される．
+もう一度部分積分すれば発散の二乗も消える．
+
+\begin{lemma}\label{lem:tensor-defect}
+$f_a$ は有限個の固定した熱試験で，$c_a$ は連続な $W^{1,4}$ 関数とする．
+$G$ を熱試験の勾配の対称積の有限和に，
+それぞれ $W^{1,2}\cap L^4$ の係数を掛けて作る．
+またはそのようなものの $L^4$ と微分の $L^2$ に関する極限とする．
+このとき
+\begin{equation}\label{eq:tensor-defect}
+  Q=\sum_a c_a\mathcal S(f_a)+G,\qquad U=\sum_a c_a\nabla f_a
+ \quad\Longrightarrow\quad
+     \mathcal I(Q)\ge-C\big(\|U\|_\infty+\|U\|_\infty^2\big) .
+\end{equation}
+定数は \eqref{eq:square-curvature}の上界，$f_a$ と
+$\max_a\|c_a\|_\infty$ にだけ依存し，$G$ と $dc_a$ に依存しない．
+\end{lemma}
+
+\begin{proof}
+\proofstep{熱試験の二回の微分}
+補題\ref{lem:motion-fourth}，\ref{lem:connection-compactness}と
+命題\ref{prop:surface-nilpotence}から，固定した熱試験について
+\[
+   T_i(f)=\nabla^2 f_i,\qquad
+   \|T_i(f)\|_4+\|\nabla T_i(f)\|_2\le C_f .
+\]
+ここで $f_i$ は持ち上げた試験である．
+$T_i(f)$ は $\mathcal S(f)$ に $L^2$ 強収束し，
+$\nabla T_i(f)$ は $D\mathcal S(f)$ に $L^2$ 弱収束する．
+実際，枠の成分の微分について \eqref{eq:coefficient-lift}を
+指数二で使い，内積の微分に現れる枠の微分と Hessian の積は
+$L^1$ 強収束かつ $L^2$ 有界である．
+枠として $f$ 自身の勾配を含まないときも，
+\eqref{eq:connection-coefficient}の中央だけに $\nabla f_i$ を入れればよい．
+
+これらの収束で枠から全体に戻す際は，Gram 行列式の
+連続な切断の上で正規直交化する．有限個の切断で覆い，
+残りの測度を任意に小さくできる．二乗の強収束での残りは
+四乗上界で消え，二乗の弱収束には有界な試験で十分である．
+同じ理由で，$L^2$ 弱収束のノルムの下半連続性，
+および有界な連続な切断を掛けたテンソルと曲率との積の極限を使える．
+
+\proofstep{係数の近似}
+まず $c_a$ と $G$ の係数を固定時間の熱流とする．
+$G$ の場合には最後に熱流近似してよい．係数が $L^4$ 強収束し，
+微分が $L^2$ 強収束すれば，勾配が有界でその微分が $L^4$ に入るから
+主張の二つのノルムで近似できる．
+$c_a$ は熱流で一様かつ $W^{1,4}$ で近似できる．
+後者は $|dP_t c_a|^4\le P_t(|dc_a|^4)$，弱収束と一様凸性による．
+よって $c_a\mathcal S(f_a)$ の値と微分がそれぞれ $L^4$，$L^2$ で収束し，
+$\|U\|_\infty$ の上界にも誤差を生じない．
+初期値を $L^2$ で連続関数により近似することも，
+正の時刻での熱流の値と勾配の上界により許される．
+
+近似列では $c_{i,a}$ を熱流の持ち上げとし，
+$U_i=\sum_a c_{i,a}\nabla f_{i,a}$ とおく．このとき
+\begin{equation}\label{eq:uniform-combination}
+                  \limsup_i\|U_i\|_\infty\le \|U\|_\infty .
+\end{equation}
+実際，最大点の部分列の極限を $x$ とする．係数は $c_a(x)$ に固定できる．
+$u_i=\sum_a c_a(x) f_{i,a}$ に対して Bochner 公式で
+$\Delta |du_i|^2\ge-C$ である．
+正の時刻 $s$ の熱流で上から評価して極限をとれば，
+上極限の二乗は $P_s|\sum_a c_a(x)\nabla f_a|^2(x)+Cs$ 以下である．
+係数の連続性と熱核の集中により $s\downarrow0$ で主張が従う．
+
+\proofstep{Hessian の四乗の集中}
+$A_i=\sum_a c_{i,a} T_i(f_a)$ とおく．以下の $C$ は補題の依存性をもち，
+係数の微分に依存してよい定数だけを $C'$ とする．
+\[
+ \|A_i\|_4\le C,\quad |\nabla U_i-A_i|\le C',\qquad
+ |\nabla A_i|\le C\sum_a|\nabla T_i(f_a)|+C'\sum_a|T_i(f_a)| .
+\]
+$E_{i,M}=\{|A_i|>M\}$ とおくと
+\[
+ \limsup_{M\to\infty}\limsup_i
+               \|\nabla A_i\|_{L^2(E_{i,M})}\le C
+\]
+となる．実際，$m_i(E_{i,M})\le C M^{-4}$ で，
+$C'$ の掛かる項には四乗上界がある．
+$\theta$ は $[0,1]$ 値の滑らかな関数で $[0,1]$ で零，
+$[2,\infty)$ で一とする．
+$A_i$ と $\theta(|A_i|/M)|A_i|^2 A_i$ の内積の積分で
+$A_i$ を $\nabla U_i$ で置き換えて部分積分すれば
+\[
+ \int_{E_{i,2M}} |A_i|^4\,dm_i
+ \le C\|U_i\|_\infty
+       \|\nabla A_i\|_{L^2(E_{i,M})}\|A_i\|_4^2
+                  +C'\int_{E_{i,M}} |A_i|^3\,dm_i .
+\]
+さらに右辺の $\|A_i\|_4$ は $E_{i,M}$ に制限してよい．従って
+\begin{equation}\label{eq:hessian-tail}
+        \limsup_{M\to\infty}\limsup_i
+               \|A_i\|_{L^4(E_{i,M})}^2\le C\|U\|_\infty .
+\end{equation}
+ここでは左辺の量の二乗を同じ量の定数倍で抑え，
+\eqref{eq:uniform-combination}を使った．
+
+\proofstep{積分の極限}
+$Q_i=A_i+G_i$ とする．
+$G_i$ は一様有界で，$\nabla G_i$ は $L^2$ 強収束する．
+$\delta A_i$ は $d\Delta f_{i,a}$ と $dc_{i,a}$ と $T_i(f_a)$ の
+積の公式により $L^2$ 強収束する．ここで
+$\operatorname{div}(\nabla^2 f_{i,a})=d\Delta f_{i,a}$ と，
+$\Delta f_{i,a}$ がそれ自身固定正時刻の熱流の持ち上げであることを使った．
+$d^\nabla A_i$ でも係数の微分の項は $L^2$ 強収束する．
+残りは微分交換により $\operatorname{Rm}(X_i)$ と $U_i$ の縮約である．
+従って
+\[
+ \limsup_i\|d^\nabla Q_i\|_2^2
+                \le\|d^D Q\|_2^2+C\|U\|_\infty^2 .
+\]
+実際，強収束する部分との交差項は収束し，残りの二乗だけで損失を測れる．
+
+曲率の項では $G_i$ を含む積および $A_i$ に有界な切断を入れた積は，
+曲率以外の因子が $L^2$ 強収束するから極限をとれる．
+切断で失う量は \eqref{eq:hessian-tail}により
+$C\|U\|_\infty$ 以下である．極限側は $Q\in L^4$ なので切断を除ける．
+最後に $-\|\nabla Q_i\|_2^2$ には上半連続性を使うと，
+$0=\mathcal I_i(Q_i)$ から \eqref{eq:tensor-defect}が従う．
+\end{proof}

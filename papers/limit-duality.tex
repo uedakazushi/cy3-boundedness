@@ -29,7 +29,7 @@
 \widowpenalty=6000
 \title{非崩壊 RCD 空間の双対性と\\Calabi--Yau 三次元多様体の崩壊極限}
 \author{}
-\date{2027年1月1日\quad v2.8}
+\date{2027年1月1日\quad v2.9}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -70,6 +70,7 @@ Hausdorff 次元 $3/2$ を超えることを示す．
 直径一にした計量の曲率の $3/2$ 乗の平均が発散することを示す．
 本質次元二でこの平均が有界ならば，極限の密度は連続である．
 二次元の半平面が接錐として現れなければ密度は一定である．
+曲率の二乗の平均が有界ならば，半平面の点を許しても密度は一定である．
 \end{abstract}
 
 \section{序論}\label{sec:intro}
@@ -342,6 +343,15 @@ $1/t_i$ について少なくとも指数関数的に増加する．
 半平面となる場合を除けば，調和性を使えない点は局所有限となる．
 これにより密度が一定になる条件を得る．この部分には変形点の選択を使わない．
 
+第\ref{sec:tensor-defect}--\ref{sec:surface-capacity}節では，
+本質次元二で半平面の点を許す場合を扱う．直径一で曲率の二乗平均が
+有界ならば，定理\ref{thm:surface-constant}で密度が一定になる．
+近似列上の対称二階テンソルの部分積分を用い，Hessian を含む是正項から
+生じうる極限の誤差を対応する勾配の大きさで評価する．
+一つの勾配しか使えない点では法線方向の二階微分を加えて水平射影を作る．
+半平面での熱流への拡大により，この方法で検出できない点の集合が
+Hausdorff 次元零以下となることを示す．
+
 \input{sections/cocycle-passage}
 \input{sections/thick-loops}
 \input{sections/maximal-density}
@@ -419,6 +429,10 @@ $1/t_i$ について少なくとも指数関数的に増加する．
 \input{sections/surface-divergence}
 \input{sections/surface-density}
 \input{sections/surface-mirror}
+\input{sections/tensor-defect}
+\input{sections/normal-projector}
+\input{sections/normal-trace}
+\input{sections/surface-capacity}
 
 \begin{thebibliography}{99}
 \bibitem{AH} L. Ambrosio and S. Honda,

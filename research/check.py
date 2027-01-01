@@ -1579,4 +1579,45 @@ def nilpotent_vertical55():
     assert R(3,4)*R(2,3)+R(1,4)==R(3,4)
 nilpotent_vertical55()
 
+# Limit duality, Sections 79–82. Derivatives of the horizontal projector,
+# both gradient cross terms, and the Codazzi skew part with both orders.
+def horizontal_projector56():
+    r = symbols("r56")
+    a,b = symbols("a56 b56")
+    h = [0,1]
+    v = [2,3,4,5]
+    V = symbols("v56_0:4")
+    Z = symbols("z56_0:20")
+    D = [Matrix.zeros(6) for _ in range(6)]
+    P = Matrix.diag(1,1,0,0,0,0)
+    H = [Matrix.zeros(4),Matrix.zeros(4)]
+    for i in h:
+        for (j,k),value in zip(combinations(range(5),2),Z[10*i:10*i+10]):
+            H[i][j,k-1] = H[i][k-1,j] = value
+        for j,m in enumerate(v):
+            for k,n in enumerate(v):
+                D[m][i,n] = D[m][n,i] = H[i][j,k]
+    for n,y in zip(v,V):
+        D[0][1,n] = D[0][n,1] = -y
+        D[1][0,n] = D[1][n,0] = y
+    I = range(6)
+    grad = Matrix([a,b,0,0,0,0])
+    A = [r*D[i]+grad[i]*P for i in I]
+    div = sum((A[i][i,:].T for i in I),Matrix.zeros(6,1))
+    mean = Matrix([H[0].trace(),H[1].trace(),0,0,0,0])
+    assert (div-grad-r*mean).applyfunc(expand)==Matrix.zeros(6,1)
+    mixed = sum(A[i][j,k]*A[j][i,k] for i,j,k in product(I,repeat=3))
+    alt = sum((A[i][j,k]-A[j][i,k])**2 for i,j,k in product(I,repeat=3))
+    assert expand(alt/2+mixed-sum((M*M).trace() for M in A))==0
+    hh = sum((T*T).trace() for T in H)
+    bb = 2*sum(y**2 for y in V)
+    assert expand(mixed-grad.dot(grad)-r**2*(hh-bb))==0
+    rr = hh-bb-3*mean.dot(mean)
+    assert expand(div.dot(div)-mixed+r**2*rr
+                  +2*r**2*mean.dot(mean)-2*r*grad.dot(mean))==0
+    assert R(1,8)+R(1,8)+R(1,4)==R(1,2)
+    assert 2-R(4,3)==R(2,3)
+    assert R(3,4)+R(1,4)==1
+horizontal_projector56()
+
 print("Auxiliary equalities and finite checks passed.")

@@ -1,0 +1,96 @@
+% !TeX root = ../limit-duality.tex
+\section{半平面を含む二次元極限の密度一定性}\label{sec:surface-capacity}
+
+\begin{theorem}\label{thm:surface-constant}
+Picard 数一の Calabi--Yau 三次元多様体の直径一での測度付き極限を
+$Y$ とする．第\ref{sec:surface-nilpotence}節の外部入力を用いる．
+本質次元二で
+\[
+                      \sup_i \int|\operatorname{Rm}(X_i)|^2\,dm_i<\infty
+\]
+ならば，$w$ は正の定数で，測度を定数倍して
+$Y$ は非崩壊 $\RCD(0,2)$ 空間である．
+半平面の接錐を許す．この結論に変形点の選択も第三 Betti 数の上界も要らない．
+\end{theorem}
+
+\begin{proof}
+\proofstep{二階微分で作る試験の和}
+まず $O$ にコンパクトな台 $K$ をもつ Lipschitz 関数 $\psi$ で
+$\mathcal J(\psi)\ge0$ を示す．$\delta>0$ とする．
+$K$ の階数零の点と定理\ref{thm:normal-trace}の例外点，および
+補題\ref{lem:surface-exception}での連続性を得るための部分を，
+半径 $s_j$ の開球 $B_j$ で覆い
+\[
+                         \sum_j s_j^{2/3}<\delta
+\]
+とする．ここでは $|\nabla g|>0$ にコンパクトな台をもつ Lipschitz
+関数を掛けた $t(f,g)$ を可算個用いる．例えば $O$ の可算個の内球を
+使い，$|\nabla g|$ の正の下界も可算個に分ければよい．
+台は必ず $O$ に含める．
+各点で非零な値があるという定理\ref{thm:normal-trace}の結論は，
+球平均の極限のある点でこの切断を掛けても，切断が近傍で一なら保たれる．
+このほか $\{k=2\}$ の内球の切断だけも族に加える．
+
+コンパクト集合 $K'=K\setminus\bigcup_j B_j$ では
+これらの関数は全て連続で，共通の零点がない．
+従って有限個 $u_1,\ldots,u_l$ と $\beta>0$ があり
+\[
+                  L=\sum_{\nu=1}^l u_\nu^2\ge\beta
+                         \quad\text{on } K'
+\]
+となる．滑らかな $\theta$ を $[0,\beta/2]$ で零，
+$[\beta,\infty)$ で一，値域を $[0,1]$ とする．
+$\Theta=\theta(L)$ とすれば
+\[
+               \Theta=\sum_{\nu=1}^l u_\nu\,b_\nu,\qquad
+          b_\nu=u_\nu\,\theta(L)/L\quad (L>0),\qquad b_\nu=0\quad (L=0) .
+\]
+$\Theta,b_\nu$ はいずれも有界で $W^{1,2}$ に入る．
+実際，これらは $u_\nu$ の組の有界な Lipschitz 関数である．
+従って任意の Lipschitz 関数 $\rho$ に対して
+命題\ref{prop:normal-projector}から
+\begin{equation}\label{eq:surface-theta}
+                       \mathcal J(\psi\rho\Theta)\ge0
+\end{equation}
+を得る．$K'$ が空のときは $\Theta=0$ を使う．
+
+\proofstep{小さい集合を除く費用}
+$\rho_j$ は $B_j$ で零，$2B_j$ の外で一，
+$[0,1]$ 値で Lipschitz 定数が $1/s_j$ 以下の関数とする．
+$\rho^{(l)}=\min_{j\le l}\rho_j$，$\rho=\inf_j\rho_j$ とおく．
+$m(B_s)\le Cs^2$ なので
+\[
+        \int |d\rho^{(l)}|^{4/3}\,dm
+              \le C\sum_j s_j^{2-4/3}<C\delta,\qquad
+           m\{\rho<1\}\le C\sum_j s_j^2 .
+\]
+有限個の最小値の微分には Sobolev 微分の局所性を使った．
+よって $\rho^{(l)}\downarrow\rho$ で，微分は部分列で $L^{4/3}$ 弱収束する．
+極限の微分は，例えば凸結合で強収束させて定義できる．
+この微分の一意性は熱試験の勾配での部分積分による．
+\eqref{eq:surface-theta}に $\rho^{(l)}$ を入れ，$l\to\infty$ とすると，
+$h\in L^4$ と他の因子の有界収束で
+$\mathcal J(\psi\rho\Theta)\ge0$ が従う．
+ここで $\rho=0$ が全ての $B_j$ で成り立ち，$K'$ では $\Theta=1$ だから
+$\psi\rho\Theta=\psi\rho$ であり，その微分も等しい．
+$\delta\downarrow0$ とすると $d\rho$ の上界と再び $h\in L^4$ により
+$\mathcal J(\psi)\ge0$ を得る．
+
+\proofstep{全体での結論}
+定理\ref{thm:surface-density}の後の $\chi_N$ は，
+$O$ の中にコンパクトな台をもつ一様有界な Lipschitz 近似を
+$W^{1,2}$ でとれる．よって $\mathcal J(\chi_N)\ge0$ である．
+すると
+\[
+          2\int \chi_N^2 |h|^2\,dm
+              \le 2\int\chi_N\langle d\chi_N,h\rangle\,dm
+              \le \frac C N\int |h|^2\,dm .
+\]
+$N\to\infty$ で $h=0$ を得る．
+系\ref{cor:surface-no-mirror}の最後と同様に結論が従う．
+\end{proof}
+
+ここでは $|d\rho|^2$ の積分を小さくしてはいない．
+補題\ref{lem:projector-form}で水平射影のスカラー倍をとると
+微分の二乗が消えることを用いた．
+また密度一定から境界の消滅や計量の平坦性はまだ従わない．

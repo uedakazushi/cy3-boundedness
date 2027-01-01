@@ -1,0 +1,165 @@
+% !TeX root = ../limit-duality.tex
+\section{法線方向の二階微分から水平射影を作る}\label{sec:normal-projector}
+
+$P$ を $\mathcal E$ の水平への直交射影とし，対称二階テンソルともみなす．
+次の二次形式を用いる．
+\begin{equation}\label{eq:surface-test}
+      \mathcal J(\varphi)
+       = \int\left\{-2\varphi^2 |h|^2
+                             +2\varphi\langle d\varphi,h\rangle\right\}\,dm .
+\end{equation}
+
+\begin{lemma}\label{lem:projector-form}
+$\varphi\in W^{1,2}\cap L^4$ に対して，
+枠の上で計算した微分を使うと
+$\mathcal I(\varphi P)=\mathcal J(\varphi)$ である．
+\end{lemma}
+\begin{proof}
+$DP$ の二つのテンソル引数について，非零成分は混合成分だけである．
+水平な $X,Y$ と垂直な $v,z$ について
+\[
+        D_X P(Y,v)=-\langle B_v X,Y\rangle,\qquad
+        D_v P(Y,z)=\langle H(Y)v,z\rangle .
+\]
+従って $DP\in L^4$，$\delta P=h$ であり，
+\[
+         D_iP_{jk}D_jP_{ik}
+                    =\sum_a |H(e_a)|^2-\sum_b|B_{v_b}|^2 .
+\]
+ここで $e_a$，$v_b$ はそれぞれ水平，垂直の正規直交基底である．
+$\mathcal R$ の Ricci 縮約が零だから，水平二方向でとった曲率の和は
+垂直二方向でとった和と等しい．よって第\ref{sec:surface-divergence}節での
+二つの跡の計算により
+\[
+ |\delta P|^2-D_iP_{jk}D_jP_{ik}+\mathcal R_{ijkl}P_{jk}P_{il}
+          =\sum_b |B_{v_b}|^2+\mathrm{Scal}_{\mathfrak n}=-2|h|^2 .
+\]
+$\varphi P$ を入れたとき $|d\varphi|^2$ は消え，
+$D_i(\varphi P)_{jk}D_j(\varphi P)_{ik}$ の交差項は
+$d\varphi$ が水平で $DP$ が混合成分だけをもつから零である．
+従って発散の二乗の交差項だけが残り，主張を得る．
+\end{proof}
+
+$O$ で $|\nabla g|>0$ となる開集合上，熱試験 $g,f$ に対して
+\begin{align}
+ e&=\frac{\nabla g}{|\nabla g|},\quad
+ a=\frac{\langle\nabla f,\nabla g\rangle}{|\nabla g|^2},\quad
+ V=\nabla f-a\nabla g,\quad T=\mathcal S(f)-a\mathcal S(g),
+                                           \label{eq:normal-data}\\
+ t(f,g)&=\Delta f-a\Delta g-T(e,e) .          \label{eq:normal-scalar}
+\end{align}
+$t(f,g)$ は二次元の平坦な半平面で $g$ が接線方向の座標なら，
+$f$ の法線方向の二階微分である．
+$e$ の微分は局所 $L^4$ であり，$T$ の微分は局所 $L^2$ に入る．
+$t(f,g)$ はこの開集合で局所的に $W^{1,2}\cap L^4$ に属する．
+特にこのスカラーには階数一の集合を避けない微分がある．
+実際，$\mathcal S(f)(\nabla g,\nabla g)$ は
+補題\ref{lem:connection-compactness}でのスカラーの議論を
+指数二で用いて $W^{1,2}$ に入る．
+この適用には六つの場の独立性は要らず，
+$\nabla T_i(f)$ の二乗と $T_i(f),T_i(g)$ の四乗の上界だけを使う．
+$\nabla g$ の長さの正の閾値の上での割り算は，
+連続な $W^{1,4}$ のスカラーに対するものである．
+
+\begin{proposition}\label{prop:normal-projector}
+次の二種類のスカラーの有限和 $\varphi$ に対して
+$\mathcal J(\varphi)\ge0$ となる．
+\begin{enumerate}
+ \item $\{k=2\}\subset O$ にコンパクトな台をもつ有界な
+                         $W^{1,2}$ 関数．
+ \item $|\nabla g|>0$ である $O$ の開集合にコンパクトな台をもつ有界な
+                $W^{1,2}$ 関数 $b$ と，\eqref{eq:normal-scalar}から作る $b\,t(f,g)$．
+\end{enumerate}
+この主張は積 $b\,t(f,g)$ 自体が $W^{1,2}$ であることを要しない．
+\end{proposition}
+
+\begin{proof}
+\proofstep{熱勾配の積で作れる項}
+階数二では，二つの勾配とその逆 Gram 行列で $P$ を書ける．
+コンパクトな台に対しては有限個の正の閾値と Lipschitz な一の分割を
+使えばよい．逆行列は閾値の上で有界でその微分は $L^4$ なので，
+第一の型の $\varphi P$ は補題\ref{lem:tensor-defect}の $G$ に使える．
+また，このときのスカラーは $W^{1,2}\cap L^4$ ならば有界でなくてもよい．
+
+次に熱試験 $f,g$ について $u=\langle df,dg\rangle$ とすると，
+$du\in L^4$ で $u\in D(\Delta)$ となる．実際，近似列で
+Bochner の公式を偏極して，部分積分と
+補題\ref{lem:tensor-defect}の証明での強収束により
+\[
+        \Delta u=\langle d\Delta f,dg\rangle+\langle df,d\Delta g\rangle
+                                   +2\langle\mathcal S(f),\mathcal S(g)\rangle
+                      \ \in L^2 .
+\]
+このため $u_s=P_s u$ は $s\downarrow0$ で $du_s\to du$ が $L^4$，
+$\Delta u_s\to\Delta u$ が $L^2$ で成り立ち，
+\eqref{eq:angular-hessian}で $\mathcal S(u_s)$ も $L^2$ 収束する．
+その極限を $D\nabla u$ とできるのは，枠で内積の微分をとり，
+$\nabla u_s$ と枠の微分との積の $L^2$ 強収束を使えば分かる．
+従って，熱勾配と $\nabla u$ の対称積に有界な $W^{1,4}$ の
+係数を掛けたものも $G$ に使える．
+
+\proofstep{一つの勾配がある領域}
+まず第二の型で $b$ が Lipschitz の場合を扱う．
+$b$ の台の近傍で
+\[
+  L=\frac{\nabla\langle df,dg\rangle-a\nabla|dg|^2}{|\nabla g|},
+ \qquad
+  A=T-e\otimes L-L\otimes e+(\Delta f-a\Delta g)e\otimes e
+\]
+とおく．内積によるベクトルと余ベクトルの同一視を用いた．
+$A$ のうち $T$ 以外の項は上で述べた $G$ として使える．
+ここで
+\[
+      L=T e+|\nabla g|^{-1}\mathcal S(g)V,\qquad
+      |A-t(f,g)P|\le C |V|\big(|S|+|\mathcal S(g)|\big) .
+\]
+第二式を見るには，$L$ を $Te$ に置き換え，$e$ とそれに直交する
+一つの水平方向で水平ブロックを書く．
+$e,e$ 成分は $t(f,g)$ で，非対角項は消える．
+他方の対角成分は $t(f,g)-\langle h,V\rangle$ となる．
+混合と垂直の成分には \eqref{eq:angular-connection}直後の
+$\mathcal S$ の表示を使う．
+
+$0\le\theta_\epsilon\le1$ は $|V|\le\epsilon$ で一，
+$|V|\ge2\epsilon$ で零の $|V|$ の切断とし，
+$|d\theta_\epsilon|\le C|DV|/\epsilon$ とする．
+これは勾配内積から作る連続な $W^{1,4}$ 関数である．
+$t=t(f,g)$ と略記し，
+\[
+       Q_\epsilon=b\{\theta_\epsilon A+(1-\theta_\epsilon)tP\}
+\]
+とおく．第二項は二つの勾配が独立な閾値の上に台をもち，
+上述の $G$ に入る．補題\ref{lem:tensor-defect}の $U$ は
+$b\theta_\epsilon V$ となり，その大きさは $2\epsilon\|b\|_\infty$ 以下である．
+
+一方，$Q_\epsilon\to btP$ が $L^4$ で，微分も $L^2$ で成り立つ．
+実際，$A-tP$ の値は $V=0$ で零であり，その微分もそこで
+ほとんど至る所零である．後者は正の閾値の枠成分の
+Sobolev 微分の局所性および垂直な微分の代数性を使う．
+$d\theta_\epsilon$ の項は
+\[
+         C\,\mathbf 1_{\{\epsilon<|V|<2\epsilon\}}
+                    |DV| (|S|+|\mathcal S(g)|)
+\]
+以下で，これは $L^2$ で零に収束する．
+よって有限和について同じ $\epsilon$ を用い，
+\eqref{eq:tensor-defect}の定数が $\epsilon$ と無関係であることから
+$\mathcal I(\varphi P)\ge0$ を得る．
+補題\ref{lem:projector-form}を使えば主張となる．
+
+\proofstep{係数の一般化}
+$O$ の中では有界な $W^{1,2}$ 関数 $b$ を，指定した開集合内で
+コンパクトな台をもち，一様有界な Lipschitz 関数で
+$W^{1,2}$ およびほとんど至る所近似できる．
+上で得た $\mathcal J$ の式において，$d b$ の項には
+$t_j t_l h$ が掛かる．これは局所 $L^2$ に入る．
+実際，局所的に二乗則と Poincaré 不等式があるので，
+$W^{1,2}$ はコンパクト部分で任意の有限指数の $L^q$ に入る．
+この最後の点は球平均の差の和からも分かる．
+半径 $r$ における差の $L^\infty$ 上界は局所微分の二乗ノルムの
+定数倍で，$L^2$ 上界にはさらに $r$ が掛かる．
+補間すると $q>2$ に対して $r^{2/q}$ が掛かり，二進半径で足せる．
+従って $t_j,t_l$ に $q=8$ を使い，$h\in L^4$ と合わせればよい．
+$dt_j$ を含む項は同様に可積分である．
+よって $\mathcal J$ で極限をとって結論を得る．
+\end{proof}
