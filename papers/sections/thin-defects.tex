@@ -1,0 +1,133 @@
+% !TeX root = ../mirror-lattice.tex
+\section{小さい二次元内容の集合を除いた微分の比較}\label{sec:thin-defects}
+
+命題\ref{prop:framed-loop}の道上の任意の中心 $a_i$ と，
+そこで使う一つの枠 $A_i$ をとる．
+$L$ は任意の大きい固定定数とする．
+
+\begin{theorem}\label{thm:thin-defects}
+$B_{Lr_i}(a_i)$ において，有限個の球 $B_{b_{i,j}}(z_{i,j})$ で
+\begin{equation}\label{eq:bad-two-content}
+                      \sum_j b_{i,j}^2=o(r_i^2)
+\end{equation}
+となるものを除く．この選び方により，残った任意の点列 $z_i$ に
+次を同時に課せる．
+\begin{enumerate}
+ \item $v_i\le t_i\le r_i$ ならば，$m_i(B_{t_i}(z_i))/p_i(t_i)\to1$．
+ $t_i$ を単位としたとき \cite[定理22.1]{Short} の仮定が成立し，
+ その極限は作用を含めて $o_i$ のものと同じである．
+ \item 固定した $0<\tau<1$ と $v_i\le R_i\le r_i$ に対して
+ \begin{equation}\label{eq:thin-sum}
+       \sum_{j\ge0:\ \tau^j R_i\ge v_i}\tau^j R_i
+                  \left(\operatorname{Av}_{B_{\tau^j R_i}(z_i)}
+                           |\nabla A_i|^2\right)^{1/2}\longrightarrow0 .
+ \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\proofstep{四乗積分による被覆}
+$\epsilon_i=r_i^{1/4}$ とし，
+ある $v_i\le t\le r_i$ について
+\begin{equation}\label{eq:bad-four}
+ \int_{B_{10t}(z)}|\nabla A_i|^4\,dm_i>
+              \epsilon_i^4\,\frac{t}{r_i}\,\frac{p_i(t)}{t^4}
+\end{equation}
+となる点 $z$ を除く．該当する球から互いに交わらないものを選び，
+その五倍の球で被覆する．半径に $10v_i$ の下界があるので
+各 $i$ では有限個でよい．
+\eqref{eq:five-profile}により右辺は
+$c\epsilon_i^4 t^2/r_i^4$ 以上である．よって
+\eqref{eq:travel-frame}より，五倍した球の半径の二乗和は
+$C r_i^4\epsilon_i^{-4}=C r_i^3$ 以下となる．
+ここでは元の単位での四乗積分が内球全体で有界であればよい．
+
+\proofstep{体積比の仮定の下での道}
+除いた球の外の $z_i$ と $v_i\le t_i\le r_i$ に対し，
+まず $m_i(B_t(z_i))\ge p_i(t)/2$ を $t_i\le t\le r_i$ で仮定する．
+\eqref{eq:bad-four}の逆から
+\begin{equation}\label{eq:thin-scale}
+    t\left(\operatorname{Av}_{B_{10t}(z_i)}|\nabla A_i|^2\right)^{1/2}
+                          \le C\epsilon_i(t/r_i)^{1/4}.
+\end{equation}
+$H_i$ は前節の極大関数の平方根とし，半径の上限は同じものを使う．
+半径 $4t$ 以下の極大関数については，弱型不等式を積分して
+$B_{2t}(z_i)$ での $H_i$ の平均に
+$C\epsilon_i(t/r_i)^{1/4}/t$ の上界を得る．
+半径 $4t$ から $r_i$ までは中心を $z_i$ に移して
+\eqref{eq:thin-scale}を用いる．
+
+これより大きい半径 $a$ に対する平均も評価しておく．
+道上の $a_i$ の前後，弧長 $r_i$ の範囲に
+$r_iH_i=o(1)$ の点がある．区間が足りないときは分点を使えばよい．
+従って $B_{C r_i}(a_i)$ の任意の点で
+$[r_i,\text{固定上限}]$ の半径の球の $|\nabla A_i|^2$ の平均の
+平方根は $o(1)/r_i$ 以下である．ここで $C$ は固定してよい．
+体積比較で中心を移す際に上限を超える大きい半径は，
+固定した内球上の \eqref{eq:travel-frame}で扱う．
+以上より
+\begin{equation}\label{eq:thin-max}
+       t\operatorname{Av}_{B_{2t}(z_i)}H_i
+             \le C\epsilon_i(t/r_i)^{1/4}+o(1)t/r_i .
+\end{equation}
+
+$a_i$ から $B_{r_i}(z_i)$ に至る道と，
+そこから $t_i$ まで半径を半減する道をとる．
+より詳しくは，出発点には，今用いた $a_i$ から道上で
+長さ $r_i$ 以内にある点を使う．そこから確率的に
+$B_{r_i}(z_i)$ 上の一様分布の点に至るには，
+\cite[命題32.1の証明]{Short} と同じく，出発点中心の半径
+$(L+4)r_i$ 以下の同心球で選んだ点を順に結ぶ．
+極大関数の上界，体積比較と測地線分の積分不等式により，
+この部分の $H_i$ の線積分の期待値は $o(1)$ である．
+以後は $z_i$ 中心の同心球で選んだ点を結び，
+\eqref{eq:thin-max}を足す．固定倍の大きい球での平均が必要なら
+体積比較と，半径をその固定倍にした同じ評価を使う．
+従って全期待値は $o(1)$ である．
+$t_i$ より下へ固定した回数だけ半減を続けても，
+体積比較により最後の項の固定した定数倍で足りる．
+回数を十分ゆっくり発散させれば，$z_i$ の $o(t_i)$ 以内まで
+線積分が $o(1)$ である道が得られる．
+
+\proofstep{全ての半径への適用}
+$t_i=o(r_i)$ のときは，今の道をその区間の始めから出発点までの道に
+続けて，命題\ref{prop:framed-loop}の証明を適用する．
+線積分は零に近づき，区間の始点での仮定は変わらない．
+従って体積比は一に近づき，作用も一致する．
+中心を $o(t_i)$ だけ動かすとき，体積比には Bishop--Gromov 比較を，
+枠の平均には少し大きい球での上界を使えばよい．
+$t_i/r_i$ が正の値に近づく場合は，$r_i$ での平坦な商の
+斉次性から直接同じことが従う．
+体積の仮定が破れるなら，体積比が $1/2$ になる最大の半径で
+以上の議論が使えて矛盾する．従って $v_i$ まで仮定が満たされる．
+\eqref{eq:thin-scale}の幾何級数により \eqref{eq:thin-sum}も従う．
+\end{proof}
+
+\begin{corollary}\label{cor:thin-derivative}
+$r_i$ を単位とする半径 $2L$ の球で，実数値または円周値の関数
+$g_i$ が一様 Lipschitz で，この単位で Laplacian が一様有界とする．
+この単位での勾配が，$A_i$ の一定の線型結合に二乗平均で近づくとする．
+枠自体も単位を変えるとき長さを保って移す．
+このとき定理\ref{thm:thin-defects}で残した部分で，
+同じ勾配の近似が一様に成り立ち，枠は一様に正規直交枠に近づく．
+\end{corollary}
+\begin{proof}
+任意の残した点列 $z_i$ をとる．
+$v_i=o(r_i)$ ならば，$R_i/r_i\to0$ を十分ゆっくりとして
+$R_i$ の球での二乗平均の近似と $v_i=o(R_i)$ を両立させる．
+このとき \cite[系31.2]{Short} を，
+元の単位での関数 $r_i g_i$ の微分に
+\eqref{eq:thin-sum}とともに適用する．
+発散上界に $R_i$ を掛けたものは $O(R_i/r_i)$ である．
+従って $v_i$ での二乗平均近似を得る．
+$v_i=r_i$ ならこれは仮定に含まれる．
+
+$v_i$ での極限は非崩壊の平坦六次元多様体である．
+\cite[補題28.2，定理36.1の証明]{Short} で使った Ricci 平坦計量の
+内部正則性によって，この単位で局所の滑らかな収束がある．
+枠は調和関数の微分と平行形式から作ったので局所一様収束する．
+$r_i g_i$ は，必要なら小球で持ち上げ，中心の値を引いてから
+$v_i$ で割ると，Lipschitz 定数と Laplacian が一様有界である．
+内部の $W^{2,p}$ 評価を固定した $p>6$ で使えば，勾配まで局所一様に
+収束する部分列をとれる．よって二乗平均での近似は中心でも成り立つ．
+\end{proof}

@@ -1744,4 +1744,30 @@ def mirror_heat60():
     assert good==[(2,3,6),(2,4,4),(3,3,3)]
 mirror_heat60()
 
+# Mirror lattice, Sections 11–16. The Euler functional is the cup product
+# with e12*x1*x2 + e13*x1*x3 + e23*x2*x3. Check the orientation sign and
+# the proper rotational fixed spaces, and the powers in the covering estimate.
+def signed_euler61():
+    from sympy import eye, pi, sin, cos, zeros
+    x,y,z,f,g,h = symbols("x61 y61 z61 f61 g61 h61")
+    E = Matrix([h,-g,f])
+    assert E.dot(Matrix([x,y,z]))==x*h-y*g+z*f
+    P = Matrix([[1,0,0],[0,0,1],[0,1,0]])
+    assert P.det()==-1
+    for d in (2,3,4,6):
+        a = 2*pi/d
+        C = Matrix([[cos(a),-sin(a)],[sin(a),cos(a)]])
+        R3 = eye(3)
+        R3[:2,:2] = C
+        assert (eye(2)-C).det()!=0
+        assert (R3-eye(3)).nullspace()==[Matrix([0,0,1])]
+        assert R3.det()==1
+    r,t,u,s = symbols("r61 t61 u61 s61",positive=True)
+    assert simplify(t/r*(t**5/r**3)/t**4-t**2/r**4)==0
+    assert r**4/(r**R(1,4))**4==r**3
+    for vol,cost in [(t**3/r,r*t**3),(t**4/(r*u),r*u*t**2),
+                     (t**5/(r*u*s),r*u*s*t)]:
+        assert simplify(t**4*t**2/vol-cost)==0
+signed_euler61()
+
 print("Auxiliary equalities and finite checks passed.")

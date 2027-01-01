@@ -31,7 +31,7 @@
 \newcommand{\End}{\operatorname{End}}
 \title{Ricci 平坦多様体の熱核の交換子と\\鏡の反射による格子の保存}
 \author{}
-\date{2027年1月1日\quad v1.1}
+\date{2027年1月1日\quad v1.2}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -44,6 +44,9 @@ Ricci 平坦な閉多様体で関数とベクトル場の熱流を同時に用�
 二次元に崩壊する Calabi--Yau 三次元多様体の平坦な極限で，
 この発散を使って鏡による反射が各尺度の垂直格子を保つことを示す．
 その結果，境界の角を含めて平坦な軌道体となる．
+さらに内点の閉路で，三座標の正則な逆像の向き付き微分同相型を比較する．
+これにより，最初のトーラスの方向が水平面の複素構造による像を含む場合に，
+指定した変形点で内点の錐点を排除する．
 \end{abstract}
 
 \section{序論}\label{sec:mirror-intro}
@@ -133,6 +136,16 @@ $\pi/2,\pi/3,\pi/4,\pi/6$ のいずれかであり，
 極限の円板は平坦トーラスの有限等長群による商である．
 三角形ならば形は三通りに限られる．
 
+第\ref{sec:signed-euler}節以後は，平坦な内点での回転の別の制限を扱う．
+\cite[定理37.1]{Short} では，最後の円周束の Euler 類が零であれば
+二つの周期が得られる．本稿では，この類が零でない場合に，
+トーラス上の指標と組にして三次元の逆像からその整数を読み取り，
+内点の閉路に沿って比較する．
+定理\ref{thm:thin-defects}で二乗和の小さい被覆を用い，
+命題\ref{prop:level-invariance}で逆像の型を保つ．
+その結果が定理\ref{thm:rotating-euler}と
+系\ref{cor:rotation-alternatives}である．
+
 \input{sections/bundle-heat}
 \input{sections/heat-tail}
 \input{sections/heat-words}
@@ -142,6 +155,12 @@ $\pi/2,\pi/3,\pi/4,\pi/6$ のいずれかであり，
 \input{sections/mirror-lifts}
 \input{sections/reflected-lattices}
 \input{sections/integer-triangles}
+\input{sections/signed-euler}
+\input{sections/regular-travel}
+\input{sections/thin-defects}
+\input{sections/travel-levels}
+\input{sections/first-euler}
+\input{sections/rotating-euler}
 
 \begin{thebibliography}{99}
 \bibitem{XLi} X. Li,
@@ -150,6 +169,9 @@ $\pi/2,\pi/3,\pi/4,\pi/6$ のいずれかであり，
 \bibitem{MainCY} \emph{Picard 数一の Calabi--Yau 三次元多様体上の曲線の正規化次数と算術種数}，
 \href{https://github.com/uedakazushi/cy3-boundedness/blob/main/papers/cy3-boundedness.tex}
 {\texttt{cy3-boundedness.tex}}，v5.8．
+\bibitem{Short} \emph{Calabi--Yau 三次元多様体の変形と短い整三次類をもつ部分の体積}，
+\href{https://github.com/uedakazushi/cy3-boundedness/blob/main/papers/short-classes.tex}
+{\texttt{short-classes.tex}}，v4.0．
 \bibitem{Dual} \emph{非崩壊 RCD 空間の双対性と Calabi--Yau 三次元多様体の崩壊極限}，
 \href{https://github.com/uedakazushi/cy3-boundedness/blob/main/papers/limit-duality.tex}
 {\texttt{limit-duality.tex}}，v3.2．

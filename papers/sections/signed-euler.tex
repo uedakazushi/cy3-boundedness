@@ -1,0 +1,74 @@
+% !TeX root = ../mirror-lattice.tex
+\section{向き付けられた三次元の逆像と Euler 数}\label{sec:signed-euler}
+
+以下では，平坦な閉円板の内点の錐点を制限する．
+系\ref{cor:three-triangles}と同じ設定で本質次元を二とし，
+平坦な内点の部分を $O$ とする．
+$\mathcal N=J\mathcal H$ とおく．
+$\mathcal V=\mathcal N\oplus\mathcal W$ の大きい側から最初の
+トーラスの方向を $E_1$，周期格子を $\Gamma_1$ とする．
+本節からの目的は，$\mathcal N\subset E_1$ ならば
+$O$ の平行移動が自明であることを示すことである．
+最初のトーラスが $\mathcal N$ の一方向しか含まない場合についても
+結論の一部が使える．
+
+\cite[定理36.1，37.1]{Short} では，最後の円周束の Euler 類が零なら，
+独立な二つの周期により矛盾を得ている．
+しかし Euler 類自体は，接続の曲率の評価で円周の長さの逆数が入った後に
+計算するため，零には近づかないことがある．
+ここではその整数を動かさずに比較する．
+
+\begin{lemma}\label{lem:signed-euler}
+向き付けられた閉三次元多様体 $M$ が向き付けた二次元トーラス上の
+主円周束であり，底の向きと円周の向きの順で $M$ を向き付ける．
+束の Euler 数を，円周の積分が一の接続形式 $\eta$ の
+外微分が表す底の類で計算する．
+この整数 $j(M)$ は向き付けた微分同相型だけで決まり，
+$j(-M)=-j(M)$ である．
+\end{lemma}
+\begin{proof}
+底の正の整一次基底を表す閉一形式を $a,b$ とし，
+引き戻しにも同じ記号を使う．底で原始形式をとり接続を変更して
+$d\eta=j a\wedge b$ とできる．
+$j=0$ は $b_1(M)=3$ と同値であり，$j\ne0$ なら
+$a,b$ は $H^1(M,\Z)$ の基底を与える．
+これは円周束の Gysin 列の一次の部分
+\[
+   0\longrightarrow H^1(T^2,\Z)\longrightarrow H^1(M,\Z)
+           \longrightarrow H^0(T^2,\Z)
+             \xrightarrow{\ \smile e\ } H^2(T^2,\Z)
+\]
+による．
+
+$j\ne0$ のとき，$d\zeta=a\wedge b$ を満たす実一形式により
+\begin{equation}\label{eq:signed-helicity}
+                  \int_M\zeta\wedge d\zeta=1/j
+\end{equation}
+を得る．実際 $\eta/j$ を使えばよく，閉一形式を足しても積分は変わらない．
+基底の整数行列による変換では行列式の二乗が掛かるだけである．
+さらに代表を閉一形式のまま動かしても変わらない．
+例えば $a$ を $a+df$ に変更したとき $\zeta$ を $\zeta+fb$ に変更すると，
+積分の差は $2\int_M fb\wedge a\wedge b=0$ である．
+$b$ の変更も同様である．従って \eqref{eq:signed-helicity}は
+$M$ とその向きだけで決まる．
+\end{proof}
+
+\begin{corollary}\label{cor:linear-euler}
+向き付けた三次元トーラス $T$ の上の主円周束 $q:N\to T$ に
+同じ規約で向きを入れる．$\xi\in H^1(T,\Z)$ が原始的なら，
+これを表す指標と $q$ の合成の逆像 $M_\xi$ は連結である．
+逆像を，正の法線を先に置く規約で向き付けると
+\begin{equation}\label{eq:euler-functional}
+                j(M_\xi)=\int_T \xi\wedge e,\qquad e=[d\eta]_{\mathrm{base}}.
+\end{equation}
+特に右辺は $\xi$ の整線型形式である．
+\end{corollary}
+\begin{proof}
+底での指標の逆像は向き付けられた二次元部分トーラスの平行移動で，
+$\xi$ の Poincaré 双対である．円周束をそこに引き戻せばよい．
+\end{proof}
+
+この系で重要なのは，$\xi$ 一つの値の比較には，
+三次元トーラスへの射影の全体を運ぶ必要がないことである．
+実際，水平な二つの実座標と，一つの円周座標で，
+向き付き三次元多様体そのものを比較できる．

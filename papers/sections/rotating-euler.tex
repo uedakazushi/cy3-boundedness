@@ -1,0 +1,88 @@
+% !TeX root = ../mirror-lattice.tex
+\section{内点の回転による制限}\label{sec:rotating-euler}
+
+\begin{theorem}\label{thm:rotating-euler}
+系\ref{cor:three-triangles}の設定で，平坦な閉円板が極限であるとする．
+最初のトーラスの方向 $E_1$ が $\mathcal N=J\mathcal H$ を含むなら，
+内点には錐点がない．従って円板は長方形または同系の三つの形の
+三角形に限られる．
+\end{theorem}
+\begin{proof}
+\cite[定理23.2]{Short} により $E_1$ の $\mathcal W$ への射影は
+階数一以下である．これは最初の格子の指標から得る二つの整三次類に
+同稿系18.2を使った結果である．
+従って仮定より第\ref{sec:first-euler}節の (a) で $r_i=u_i$，
+または (b) である．
+
+内点の錐点があるとし，その周りの平坦部分で一周する．
+その水平の平行移動 $R$ は自明でない回転であり，
+$\mathcal N$ でも同じ回転，$\mathcal W$ では恒等になる．
+命題\ref{prop:framed-loop}によれば，その作用は最初の格子を保つ．
+最初の指標格子上の対応する作用を $R_*$ と書く．
+一組の基底とその $R_*$ による像に対して
+命題\ref{prop:level-invariance}と命題\ref{prop:first-euler}を適用する．
+閉路で水平面の向きは変わらない．よって十分先で
+\begin{equation}\label{eq:invariant-euler}
+                  J_i(R_*\xi)=J_i(\xi)\qquad(\xi\in\Gamma_1^*)
+\end{equation}
+となる．実際，有限個の基底ベクトルで得た等式を整線型性で延ばせる．
+
+(a) では $1-R_*$ が実一次類の上で可逆であり，
+\eqref{eq:invariant-euler}は最初のトーラスへの制限が非零であることに
+反する．(b) では，不変な線型形式は $w$ による評価の倍だけである．
+一方 $\sigma_i$ は十分先で $w$ において零でなく，
+$J_i(\sigma_i)=0$ である．
+よって $J_i=0$，従って $e_i=0$ となる．
+いずれも命題\ref{prop:first-euler}に反する．
+内点に錐点がないときの形は \cite[定理95.1]{Dual} と
+系\ref{cor:three-triangles}による．
+\end{proof}
+
+\begin{corollary}\label{cor:rotation-alternatives}
+同じ設定で内点の錐点があるとする．
+\begin{enumerate}
+ \item $\mathcal W$ への $E_1$ の射影が零ならば，
+ 全ての内点の錐角は $\pi$ で，$E_1$ は $\mathcal N$ 内の直線である．
+ さらに第二の段も $\mathcal N$ 内なら，
+ 第\ref{sec:first-euler}節の (a) で
+ $e_{i,23}=0$，$e_{i,13}\ne0$ である．
+ \item $\mathcal W$ への $E_1$ の射影が非零ならば，
+ 整三次類の第一極小値について
+ \[
+              \lambda_1(X_i)\le C D_i^{-3}/r_i\le C' D_i^{-3/2}.
+ \]
+ 特に \cite[定理12.1，18.1]{Short} の積分比に
+ $R(S_i)\ge c D_i^6 r_i^2\ge c' D_i^3$ を要する．
+ \item 錐角が $\pi$ でない内点の錐点があるならば，
+ $E_1$ は $\mathcal W$ 内の直線であり，
+ 第二のトーラスの方向は $\mathcal N$ 全体である．
+ 残るのは $\mathcal W$ 内の最後の円周である．
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+第一の主張では定理\ref{thm:rotating-euler}により
+$E_1$ は実直線である．その直線を保つ自明でない回転は
+角 $\pi$ のものに限られる．第二の段も $\mathcal N$ 内なら
+(a) の最初の指標に \eqref{eq:invariant-euler}を適用し，
+$J_i(\xi)=J_i(-\xi)$ より $e_{i,23}=0$ となる．
+従って $e_{i,13}\ne0$ である．
+第二の主張では \cite[定理23.2]{Short} により，
+ノルムが $C\sqrt{V_i}/r_i$ 以下で非零の周期をもつ類がある．
+$r_i^4\ge r_i u_i s_i v_i\asymp V_i$ から上界を得る．
+系\ref{cor:three-triangles}で $b_3=4$ なので同稿の
+変形点の選択による下界 $\lambda_1\ge c R(S_i)^{-1/2}$ が使える．
+
+最後に $\pi$ でない錐角なら，$\mathcal N$ の実表現は既約で
+固定ベクトルをもたない．従って直交不変部分空間 $E_1$ が
+$\mathcal N$ に非零の射影をもてば，回転から恒等を引くことにより
+$\mathcal N$ を含み，定理\ref{thm:rotating-euler}に反する．
+$E_1$ は $\mathcal W$ 内で高々一次元なので，そこに含まれる直線である．
+\cite[定理25.1]{Short} によれば，このとき
+$E_1$ と次のトーラスの方向を合わせても $\mathcal W$ への射影は
+階数一以下である．よって第二の方向は $\mathcal N$ に含まれる．
+命題\ref{prop:framed-loop}をその尺度にも使うと同じ回転で不変なので，
+$\mathcal N$ 全体でなければならない．
+\end{proof}
+
+ここでは平坦な内点の閉路で三次元の逆像を比較した．
+境界で反射する道に同じ比較を適用したわけではない．
