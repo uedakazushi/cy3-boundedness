@@ -1,0 +1,126 @@
+% !TeX root = ../boundary-periods.tex
+\section{孤立点と特異曲線が併存する場合}\label{sec:mixed-equations}
+
+第\ref{sec:degree-two-classes}節の設定で，$\Sigma$ を
+孤立点の集合 $\Sigma_0$ と一次元の連結成分の和 $\Sigma_1$ に分ける．
+$F_i,L_i$ はそれぞれ $\Sigma_i$ に対応する部分である．
+$F_0$ の各部分は従来通り $F_p$ と書く．
+$\mathcal Q_1$ は $\mathcal Q$ のうち $\Sigma_1$ に台をもつ直和因子とする．
+\[
+          k_1=b_2(F_1)-e_\Sigma,\qquad
+          \epsilon_1=h^0(Z,\mathcal Q_1)-k_1
+\]
+とおく．$\Sigma_0$ 上の点だけについて
+第\ref{sec:link}節の $f:T\to\prod S_p$，$C=\prod C_p$，
+$\rho_1=df_0:T^1_Z\to V=\bigoplus T^1_p$ をとる．
+各局所成分の選び方も同じであり，$f(B)\subset C$ とする．
+第\ref{sec:fixed-local-planes}節の $D'_p,J_p$ を使い，
+$J=\bigoplus_{p\in\Sigma_0}J_p$ とおく．
+
+\begin{theorem}\label{thm:mixed-equations}
+定理\ref{thm:link-equations}で $L_1$ だけから得る $k_1$ 本の
+一次式の共通核を $H\subset T^1_Z$ とする．このとき
+\begin{equation}\label{eq:mixed-equations}
+          T_0B\subset H,\qquad \rho_1(H)+J=V .
+\end{equation}
+特に，孤立点の各局所成分の接空間の任意の極限の直和と
+$\rho_1(H)$ は $V$ を張る．
+さらに $\epsilon_1\ge0$ で，
+\begin{equation}\label{eq:mixed-tangent}
+     0\le\dim T_0B-n\le\epsilon_1+
+              \sum_{p\in\Sigma_0}(\dim T_0 C_p-\dim C_p).
+\end{equation}
+$\epsilon_1=0$ ならば
+\begin{equation}\label{eq:mixed-mult}
+                  \operatorname{mult}_0B
+                     \le\prod_{p\in\Sigma_0}\operatorname{mult}_0 C_p .
+\end{equation}
+\end{theorem}
+\begin{proof}
+\proofstep{一次式の独立性}
+$k_1$ 本の一次式をとるときは，線束を孤立点の近くでは自明にとる．
+これらの一次式の線型結合と
+$\eta_p\in D'_p\subset (T^1_p)^\vee$ の組の $\rho_1$ による
+引き戻しとの和が零であると仮定する．
+前者の線型結合を定理\ref{thm:link-equations}の証明のように
+$\delta[\eta]$ と書き，対応する $L_1$ 上の二次類を $k$ とする．
+後者も，孤立点の穴あき近傍での一次類からの同じ連結写像である．
+実際，第\ref{sec:log-link-transversality}節の局所双対性と
+大域の双対性の両立性を使えばよい．
+孤立点の近くでは $\Omega^1_Z\to\Omega^{[1]}_Z$ の核と余核の台は
+その点だけだから，二次の台付きコホモロジーは変わらない．
+
+$E_0$ を $\Sigma_0$ 上の被約例外因子とする．
+関係式から，定理\ref{thm:link-equations}の証明と同様に
+$\gamma\in H^1(Z^\circ,\Omega^1)$ が得られる．
+$\Sigma_1$ の近傍では $\gamma=[\eta]+\beta$ で，
+$\beta$ はその近傍の $\Omega^1_Z$ の一次類である．
+孤立点では $\gamma|_{U_p}=\eta_p$ である．
+ここで $U_p$ は穴あき近傍であり，穴を埋めた Stein 近傍上では
+$\Omega^1_Z$ の一次コホモロジーが零である．
+従って，局所の持ち上げと貼り合わせて
+\[
+ \widehat\gamma\in H^1(\widehat Z,\Omega^1_{\widehat Z}(\log E_0))
+                              =H^2(\widehat Z\setminus E_0,\C)
+\]
+を得る．この等号には対数 Hodge スペクトル系列の退化と
+$H^2(\widehat Z,\OO_{\widehat Z})=
+  H^0(\widehat Z,\Omega^2_{\widehat Z}(\log E_0))=0$ を使った．
+右辺は重さ二，型 $(1,1)$ である．実際，Hodge フィルトレーションの
+段階商は添字一以外で零なので，重さごとに共役対称性を使えばよい．
+よってこの類は $\widehat Z$ 全体の二次類の制限であり，
+第一 Chern 類で表せる．
+
+$L_0$ への制限は $(\lambda_p(\eta_p))_p$ であり $K_{F_0}$ に入る．
+$L_1$ への制限は補題\ref{lem:descent-two}(2) から
+$k$ と $A_\Sigma$ の元の和であり $K_{F_1}$ に入る．
+従って $\widehat\gamma$ の $M$ への制限は
+$X$ 上の類に延びるので超平面類の定数倍である．
+よって $k\in A_\Sigma$ である．また，$Z^\circ$ 上で $\gamma$ は
+対応する第一 Chern 類の定数倍だから，全ての $\eta_p$ は零である．
+これで線型関係は自明となり，\eqref{eq:mixed-equations} を得る．
+第\ref{sec:fixed-local-planes}節での $J_p\subset\Lambda_p$ は
+孤立点ごとの主張なので引き続き使える．
+
+\proofstep{次元}
+命題\ref{prop:nonisolated-tangent}と命題\ref{prop:limiting-tangents}から
+\begin{equation}\label{eq:mixed-dimension}
+      \dim H=n+\epsilon_1+\sum_{p\in\Sigma_0}q_p,\qquad
+      q_p=\dim T^1_p-\dim C_p .
+\end{equation}
+$H\cap\rho_1^{-1}(T_0 C)$ は $T_0B$ を含み，
+$T_0 C\supset J$ なので次元を計算すれば \eqref{eq:mixed-tangent} を得る．
+
+$\epsilon_1\ge0$ を示すため，$B$ 自身の接空間の極限を一つとる．
+これは $H$ に入る．実際，$H$ は $T_0B$ を含む．
+さらに，適切な極限の組について，この平面の $\rho_1$ による像は
+$\bigoplus_p\Lambda_p$ に入る．
+ここでは各 $f_p(B)$ が $C_p$ の特異集合に入る可能性も扱う．
+$C_p$ の滑らかな部分の接空間のグラフの閉包を $N_p$ として，
+\[
+                       B\times_C\prod_p N_p\longrightarrow B
+\]
+の $B$ を支配する被約既約成分をとる．
+一般の滑らかな点でこの射の微分は全射であり，
+$N_p$ から $C_p$ への微分は選んだ平面に入る．
+後者は，解消をとれば稠密な開集合上で成り立つ閉条件である．
+従って，このような点から原点に近づき，各平面の極限をとればよい．
+この議論では大域の接空間の極限もこの点列に沿って選ぶ．
+\eqref{eq:mixed-equations} と \eqref{eq:mixed-dimension} により
+$H\cap\rho_1^{-1}(\bigoplus_p\Lambda_p)$ は次元 $n+\epsilon_1$ である．
+この中に $n$ 次元の平面が入るので $\epsilon_1\ge0$ である．
+
+\proofstep{重複度}
+$\epsilon_1=0$ とする．$T$ 上で $B$ に沿って消える
+$k_1$ 個の正則関数で，一次の部分が $H$ を定義するものがある．
+実際，$T_0B\subset H$ であり，Zariski 接空間の定義を用いればよい．
+これらの零点空間を $T'$ とすると $B\subset T'$ で，
+$T_0T'=H$ である．
+第\ref{sec:branch-multiplicity}節で $T$ を $T'$ に，
+$A_0$ を $\rho_1(H)$ に，$r_0$ を $\dim\ker(\rho_1|_H)$ に替える．
+$s_0=\operatorname{codim}_V\rho_1(H)$ とすると，
+\eqref{eq:mixed-dimension} は $n=r_0+\dim C-s_0$ を与える．
+従って補題\ref{lem:cone-intersection}と定理\ref{thm:mult-product}の
+埋め込み，接錐の次元と有限射の議論がそのまま使え，
+\eqref{eq:mixed-mult} が従う．
+\end{proof}

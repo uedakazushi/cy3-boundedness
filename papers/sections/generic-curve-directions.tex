@@ -1,0 +1,109 @@
+% !TeX root = ../boundary-periods.tex
+\section{特異曲線の一般点での変形方向}\label{sec:generic-curve-directions}
+
+$\mathcal T^1_Z$ を有限個の点に台をもつ最大の部分層で割った商を
+$\mathcal T$ とし，一次変形の制限を
+\[
+                         a:T^1_Z\longrightarrow H^0(Z,\mathcal T)
+\]
+とする．$\mathcal T$ は被約な曲線上の層とは限らず，
+曲線の一般点に沿う冪零方向も残している．
+
+\begin{theorem}\label{thm:generic-directions}
+第\ref{sec:mixed-equations}節の設定で
+\begin{equation}\label{eq:generic-directions}
+       h^0(Z,\mathcal T)=h^1(Z,\mathcal Q_1),\qquad
+      (a,\rho_1\bmod J):H\longrightarrow H^0(Z,\mathcal T)\oplus V/J
+                          \quad\text{は全射である．}
+\end{equation}
+定理\ref{thm:two-remaining}の境界の一般点では
+\begin{equation}\label{eq:generic-count}
+      h^0(Z,\mathcal T)+\sum_{p\in\Sigma_0}\delta_p
+                              \le 1+\epsilon_1 .
+\end{equation}
+特に $\epsilon_1=0$ ならば，特異曲線の一般点での変形方向は
+全成分を合わせて高々一つである．
+\end{theorem}
+\begin{proof}
+\proofstep{双対空間}
+$\mathcal B_0$ を $\Omega^1_Z$ を捩れで割った層，
+$\mathcal P=\Omega_Z^{[1]}/\mathcal B_0$ とする．
+命題\ref{prop:nonisolated-tangent}の証明から，
+$\Omega^1_Z$ の捩れは有限個の点に台をもち，
+$\mathcal P\to\mathcal Q$ は全射で核も有限個の点に台をもつ．
+従って $H^1(\mathcal P)=H^1(\mathcal Q_1)$ である．
+完全列
+$0\to\mathcal B_0\to\Omega_Z^{[1]}\to\mathcal P\to0$
+の双対化により
+\[
+  \mathcal E xt^1_Z(\Omega_Z^{[1]},\OO_Z)\longrightarrow
+    \mathcal T^1_Z\longrightarrow
+       \mathcal E xt^2_Z(\mathcal P,\OO_Z)\longrightarrow0
+\]
+を得る．実際，捩れは二次以下の $\mathcal E xt$ に寄与しない．
+反射層の深さと Gorenstein 局所双対性により左端は有限個の点に
+台をもち，$\mathcal E xt^2_Z(\Omega_Z^{[1]},\OO_Z)=0$ である．
+一方 $\mathcal E xt^2_Z(\mathcal P,\OO_Z)$ は有限個の点に台をもつ
+非零の部分層をもたない．実際，$\mathcal P$ から零次元の部分を
+除いてもこの二次の層は変わらず，残りは一次元 Cohen--Macaulay 層で，
+その双対も一次元 Cohen--Macaulay である．
+従って右端の層が $\mathcal T$ である．
+
+$\mathcal P$ の $\mathcal E xt$ は二次未満で零なので
+\[
+          H^0(Z,\mathcal T)=\operatorname{Ext}^2_Z(\mathcal P,\OO_Z)
+                               =H^1(Z,\mathcal P)^\vee .
+\]
+この同一視で $a$ の双対は連結写像
+\[
+   H^1(Z,\mathcal P)\longrightarrow H^2(Z,\mathcal B_0)
+                     = H^2(Z,\Omega^1_Z)
+\]
+である．これは大域の $\operatorname{Ext}$ の連結写像と
+層の $\mathcal E xt$ の連結写像の両立性による．
+命題\ref{prop:reflexive-one}の一次元は $\mathcal B_0$ から来るので，
+この双対射は単射であり，像は
+$H^2(Z,\Omega^1_Z)\to H^2(Z,\Omega_Z^{[1]})$ の核である．
+
+\proofstep{他の条件との独立性}
+定理\ref{thm:mixed-equations}の証明での一次関係が，
+$H^2(Z,\Omega_Z^{[1]})$ に送って初めて零になる場合を考える．
+その証明で被覆の列に使う層を $\Omega^1_Z$ から
+$\Omega_Z^{[1]}$ に替えればよい．
+孤立点の Stein 近傍ではやはり一次コホモロジーは零である．
+また $\Sigma_1$ の近傍で $\beta$ が反射的一形式の一次類になっても，
+解消上に持ち上がり，各点の小さい Stein 近傍の
+逆像でその一次類は零となる．
+従って $\widehat\gamma$ の二次類から曲率の類を引いた差は，
+各ファイバーに制限して零である．
+実際，補題\ref{lem:descent-two}(2) を各 Stein 近傍の逆像で，
+$H^1(\Omega^1)$ の類が零である場合に適用すればよい．
+よって同補題 (1) により差は底の近傍から来る．
+残りの議論に変更はなく，関係の係数は全て零となる．
+これは $a$ の双対の像と合わせた一次独立性であり，
+\eqref{eq:generic-directions} が従う．
+
+\proofstep{境界での接方向}
+命題\ref{prop:mixed-tangent}の $Y_0$ は $a$ の核に入る．
+実際，同命題の接方向の類は
+$\Omega^2_{\widehat Z}(\log E)(-E)$ の一次類で表された．
+この層の一次直像は特異曲線の一般点で零である．
+補題\ref{lem:log-direct}の一般の横断切片を使えば，
+制限は $\Omega^1_{\widehat S}(\log G)(-G)$ と
+$\Omega^2_{\widehat S}$ の拡大となる．
+両方とも一次コホモロジーは零である．前者は
+\cite[補題2.5]{FLh} による．後者は Du Val 特異点が有理であることと
+双対性から従う．従って中山の補題により主張を得る．
+よって小さい Stein 近傍の正則部分上で変形の類は零である．
+この近傍の一次変形は正則部分で検出できる．
+実際，$\Omega^1_Z$ の局所自由分解の双対の各項で，
+余次元二以上の特異集合に台をもつコホモロジーは二次未満で零であり，
+一次の $\operatorname{Ext}$ の正則部分への制限は単射である．
+以上から特異曲線の各一般点で局所の一次変形は零となる．
+
+従って $n-1$ 次元の $Y_0$ は
+\eqref{eq:generic-directions} の全射の核に含まれる．
+\eqref{eq:mixed-dimension} で核の次元を計算すると
+$n+\epsilon_1-h^0(\mathcal T)-\sum_p\delta_p$ であるから，
+\eqref{eq:generic-count} を得る．
+\end{proof}

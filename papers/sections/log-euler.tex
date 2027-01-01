@@ -1,0 +1,164 @@
+% !TeX root = ../boundary-periods.tex
+\section{特異曲線を含む場合の対数一形式の Euler 標数}\label{sec:log-euler}
+
+引き続き第\ref{sec:degree-two-classes}節の解消を用い，
+\[
+       \mathcal A=\Omega^1_{\widehat Z}(\log E)(-E),\qquad
+       \mathcal G=\Omega^2_{\widehat Z}(\log E)
+\]
+とおく．$\nu:\coprod_C\bar C\to Z$ は特異曲線の各既約成分の
+正規化の和とする．次の二つの数を使う．
+\[
+    \beta_1=\operatorname{length}_{\Sigma_1} R^1\pi_*\mathcal A,\qquad
+    \sigma_\Sigma=\operatorname{length}\operatorname{coker}
+              \left(\Omega_Z^{[1]}\longrightarrow
+                         \nu_*\Omega^1_{\coprod\bar C}\right).
+\]
+最初は $\Sigma_1$ に台をもつ直和因子の長さを表す．
+二つ目の射は klt 空間への反射微分形式の引き戻し
+（Kebekus \cite[定理5.2]{Keb}）である．
+特に $\Sigma_1$ が滑らかなら，既に Kähler 一形式から全射なので
+$\sigma_\Sigma=0$ である．
+
+\begin{theorem}\label{thm:log-euler}
+上の長さは有限であり，$Z$ の特異点が孤立するとは限らない場合に
+\begin{equation}\label{eq:log-euler}
+   \frac{w_F}{2}+\epsilon_1
+      =\sum_{p\in\Sigma_0}\delta_p+
+        \beta_1-\sigma_\Sigma+h^1(Z,\mathcal Q_1)
+\end{equation}
+である．ここで $\delta_p=\beta_p+b_2(F_p)-q_p\ge0$ は
+第\ref{sec:fixed-local-planes}節の孤立点ごとの数である．
+\end{theorem}
+
+\begin{lemma}\label{lem:log-direct}
+$\pi_*\mathcal A$ は $\Omega_Z^{[1]}\to\nu_*\Omega^1_{\coprod\bar C}$
+の核である．この射の余核と $R^1\pi_*\mathcal A$ は
+有限集合に台をもち，$R^2\pi_*\mathcal A=0$ である．
+\end{lemma}
+\begin{proof}
+\proofstep{直接像}
+$\pi_*\Omega^1_{\widehat Z}=\Omega_Z^{[1]}$ である．
+単純正規交叉の座標で，$\mathcal A$ は $E$ の各成分に制限して
+零となる正則一形式の層である．
+滑らかな各成分から $Z$ への射は，一点または一つの $\bar C$ を経由する．
+$Z$ は標準特異点をもつので klt である．
+従って \cite[定理5.2]{Keb} の関手性を，$Z$ の開集合，
+その逆像，各成分および正規化された曲線に適用すれば，
+点に写る成分上への制限は零で，曲線に写る成分上では
+$\bar C$ への引き戻しをさらに引き戻したものである．
+正規化された曲線から支配的な射での引き戻しは単射である．
+これで核の主張を得る．余核は曲線の滑らかな点では零である．
+
+\proofstep{一般の横断切片}
+特異曲線の一般の点で，曲線に横断的な超平面の逆像を
+$\widehat S$，その上の被約例外因子を $G$ とする．
+近傍を縮めて Du Val 特異点の良い解消とできる．
+切片と $E$ の横断性から
+\[
+   0\longrightarrow\OO_{\widehat S}(-G)
+     \longrightarrow\mathcal A|_{\widehat S}
+     \longrightarrow\Omega^1_{\widehat S}(\log G)(-G)\longrightarrow0
+\]
+がある．左端の一次コホモロジーは有理性と $G$ の連結性から零で，
+右端の一次も \cite[補題2.5]{FLh} により零である．
+切片の方程式による $\mathcal A$ の乗法の列と中山の補題から
+$R^1\pi_*\mathcal A$ はこの点で零である．
+
+\proofstep{二次直像}
+まず制限
+\[
+ H^1(\widehat Z,\mathcal G)\longrightarrow H^1(Z^\circ,\Omega^2_{Z^\circ})
+\]
+は単射である．実際，左辺は対数 Hodge スペクトル系列により
+$\operatorname{Gr}^2_F H^3(Z^\circ)$ に等しい．
+$F^2$ への持ち上げを $Z^\circ$ 上の閉形式
+$\alpha^{3,0}+\alpha^{2,1}$ で表す．
+制限が零であれば $\alpha^{2,1}=\bar\partial\xi$ と書け，
+$d\xi$ を引いて正則三形式を得る．これは $\Omega$ の定数倍で，
+解消に正則に延びるから，もとの類は $\operatorname{Gr}^2_F$ で零である．
+
+任意の例外ファイバーの無限小近傍 $G_m$ をとる．
+$H^2(\widehat Z,\mathcal A)\to H^2(G_m,\mathcal A|_{G_m})$
+の双対は
+\[
+      \operatorname{Ext}^1_{\widehat Z}(\mathcal A|_{G_m},\omega_{\widehat Z})
+                      \longrightarrow H^1(\widehat Z,\mathcal G)
+\]
+である．ここで左辺では閉埋め込みによる順像を略した．
+この像は正則部分に制限して零だから，上の単射性により零である．
+一方 $R^2\pi_*\mathcal A$ は二次元のファイバーをもつ有限個の点に
+台をもつ．Leray スペクトル系列で
+$H^2(\widehat Z,\mathcal A)\to H^0(Z,R^2\pi_*\mathcal A)$ は全射である．
+実際，$H^2(Z,R^1\pi_*\mathcal A)=0$ であり，
+$H^3(Z,\pi_*\mathcal A)=H^3(Z,\Omega_Z^{[1]})=0$
+は上の核の記述と双対性による．
+形式関数定理によって各点での完備化への射は
+$G_m$ への制限の逆極限であるから零である．
+よって二次直像は零となる．
+\end{proof}
+
+\begin{proof}[定理\ref{thm:log-euler}の証明]
+特異点が孤立する場合は \eqref{eq:delta-identity} である．
+以下 $\Sigma_1\ne\varnothing$ とし，$g_\Sigma=\sum_C g_C$ とする．
+
+\proofstep{コンパクト台の二次}
+$H^0(\mathcal A)=H^3(\mathcal A)=0$ は
+第\ref{sec:smoothing-one-forms}節と同じである．また
+\[
+         h^1(\mathcal A)=\dim\operatorname{Gr}^1_F H^2_c(Z^\circ)
+                            =g_\Sigma .
+\]
+実際，$H^2(\widehat Z)\to H^2(E)$ は単射である．
+核の類は $M$ 上で境界に制限して零なので，
+$F$ 上の零と貼り合わせて $X$ の二次類を得る．
+超平面類は $L_1$ への制限が零でないから，その二次類は零である．
+従って補題\ref{lem:descent-two}(3) が使える．
+よって対の列と $H^1(\widehat Z)=0$ から
+$H^2_c(Z^\circ)=H^1(E)$ である．
+補題\ref{lem:descent-two}(1) で $H^1(E)=H^1(\Sigma)$ となり，
+その $\operatorname{Gr}^1_F$ は各正規化の正則一形式の直和である．
+
+\proofstep{リンクに制限される三次}
+$H^3(Z^\circ)\to H^3(L)$ の像 $I_M$ は，
+$H^3(Z^\circ)$ の商として型 $(2,2)$ である．
+これを，リンクの混合 Hodge 構造を別に計算せずに示す．
+$H^2(L)$ は，$E$ 上の代数的な第一 Chern 類を使って張れる．
+実際，定理\ref{thm:curved-link}の線束の $E$ への制限は
+射影的な空間上の正則線束なので代数的であり，
+$H^2(\Sigma)$ の生成元にも各成分の滑らかな点の因子を使える．
+これらの類で $H^3(L)$ を評価することと，
+\[
+       H^3(Z^\circ)\longrightarrow H^4_E(\widehat Z)
+                           =H^2(E)^\vee(-3)
+\]
+に続けて $E$ 上で同じ類を評価することは，符号を除いて等しい．
+これは境界写像と積の両立性である．
+各評価は従って $\mathbf Q(-2)$ への混合 Hodge 構造の射であり，
+共通核が $W_M$ となるので所要の型を得る．
+対数 de Rham 複体と双対性により
+\[
+ h^2(\mathcal A)=h^1(\mathcal G)
+      =\dim\operatorname{Gr}^2_F H^3(Z^\circ)
+      =w_M/2-1+\dim I_M .
+\]
+最後は補題\ref{lem:exterior-hodge}を用いた．
+
+\proofstep{二通りの Euler 標数}
+補題\ref{lem:log-direct}と $\chi(K_{\bar C})=g_C-1$ から
+\[
+ \begin{aligned}
+    \chi(\Omega_Z^{[1]})
+       &=\chi(\mathcal A)+\sum_{p\in\Sigma_0}\beta_p+\beta_1
+                        +g_\Sigma-e_\Sigma-\sigma_\Sigma\\
+       &= w_M/2-1+\dim I_M-e_\Sigma+\sum_{p\in\Sigma_0}\beta_p
+                                  +\beta_1-\sigma_\Sigma .
+ \end{aligned}
+\]
+他方，平滑化との比較では
+$\chi(\Omega_Z^{[1]})=n-1+\sum_{p\in\Sigma_0}q_p+\chi(\mathcal Q_1)$
+である．また $K_M\cap K_F$ は超平面類で張られる一次元の空間なので
+$\dim I_M-s=b_2(F)-1$ である．
+これと $w_M+w_F+2s=2n+2$ を代入して整理すれば
+\eqref{eq:log-euler} を得る．
+\end{proof}

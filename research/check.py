@@ -1095,4 +1095,27 @@ for p34 in range(2,60):
     assert 2*(-2)+2*p34 >= 0
     assert max(0,3-p34)==int(p34==2)
 
+# Secs. 32-36 of the boundary manuscript. The correction sigma is the
+# length of the missing regular differentials on normalized curves.
+q035,b035,b135,sg35,h035,h135,e35,f035,f135,s35,w35,n35,g35 = symbols(
+    "q035 b035 b135 sg35 h035 h135 e35 f035 f135 s35 w35 n35 g35")
+wm35 = 2*n35+2-w35-2*s35
+im35 = s35+f035+f135-1
+chiA35 = wm35/2-1+im35-g35
+left35 = chiA35+b035+b135+g35-e35-sg35
+right35 = n35-1+q035+h035-h135
+delta35 = b035+f035-q035
+eps35 = h035-f135+e35
+assert expand(left35-right35-(delta35+b135-sg35+h135-w35/2-eps35))==0
+# A conic bundle with simple discriminant. For g >= 2 use 3g-3+p >= 3.
+cases35 = []
+for g_35, p_35 in product(range(12), range(40)):
+    if g_35==0 and p_35<2 or g_35==1 and p_35==0:
+        continue
+    h1_35 = int((g_35,p_35)==(0,2))
+    h0_35 = 3*g_35-3+p_35+h1_35
+    if h0_35<=1:
+        cases35.append((g_35,p_35,h0_35,h1_35))
+assert cases35==[(0,2,0,1),(0,3,0,0),(0,4,1,0),(1,1,1,0)]
+
 print("Auxiliary equalities and finite checks passed.")

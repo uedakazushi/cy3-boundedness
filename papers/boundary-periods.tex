@@ -24,7 +24,7 @@
 \widowpenalty=6000
 \title{Calabi--Yau 三次元多様体の変形空間の境界と\\Weil--Petersson 計量の下界}
 \author{}
-\date{2027年1月1日\quad v1.5}
+\date{2027年1月1日\quad v1.6}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -59,6 +59,8 @@ Kodaira--Spencer 類と体積形式の縮約の Hodge ノルムで上から評�
 これにより局所完全交叉の場合，特異曲線が互いに交わらず，
 各点で方程式が $xy+z^2=0$ または $xy+uz^2=0$ となるときにも
 被約な平滑化の枝の滑らかさが従う．
+このような特異曲線と，孤立した局所完全交叉または
+孤立したトーリック特異点の併存も許される．
 \end{abstract}
 
 \section{序論}\label{sec:main}
@@ -143,9 +145,9 @@ $E_j$ の一般点において単射ならば
 特に各 $j$ について $Z$ が滑らかであるか，
 特異点が全て孤立し，各点で局所完全交叉または
 解析的にトーリックであればこの結論が成り立つ．
-また，いずれの $j$ に対しても，$Z$ が局所完全交叉で，
-孤立しない特異点での方程式が $xy+z^2=0$ または
-$xy+uz^2=0$ となる場合を許してよい．
+さらにこれらの孤立特異点とともに，局所方程式が $xy+z^2=0$
+または $xy+uz^2=0$ となる特異曲線があってもよい
+（定理\ref{thm:mixed-boundary}）．
 \end{theorem}
 
 \proofstep{証明の要点と既存の結果}
@@ -251,6 +253,18 @@ $Z$ が局所完全交叉なら，枝の接空間の次元と枝の次元の差�
 次数六の例外曲面に関係する場合である．ここでは滑らかな三次元多様体
 からの原始的な収縮を仮定しない．
 
+定理\ref{thm:mixed-equations}では，曲線から得る一次式と
+孤立点で選ぶ局所の平滑化成分の条件を同時に扱う．
+定理\ref{thm:log-euler}は平滑化部分の交叉形式と各成分の寄与を結ぶ．
+単純に退化する横断二次形式をもつ曲線については
+定理\ref{thm:conic-contribution}で，有限距離の境界の一般点で
+有理曲線上の退化点は二点から四点，楕円曲線上では一点に限られ，
+それより高い種数は起こらないことを示す．
+また定理\ref{thm:three-sphere}により有理曲線上の二点の場合は，
+リンクの両側から来る三次類の空間が非零となる．
+さらに定理\ref{thm:generic-directions}で，特異曲線の一般点を変える
+一次変形の方向をリンクの方程式と独立に数える．
+
 上記の正規化の条件が一般に成り立つことや，
 $R(S)$ を抑えた場合の $d$ の上界までは得ていない．
 
@@ -328,6 +342,12 @@ $R(S_i)$ は有界であり，指定した点での第一極小値には
 \input{sections/link-equations}
 \input{sections/simple-drops}
 \input{sections/two-drops}
+\input{sections/mixed-equations}
+\input{sections/log-euler}
+\input{sections/transverse-conics}
+\input{sections/mixed-boundary}
+\input{sections/three-sphere}
+\input{sections/generic-curve-directions}
 
 \begin{thebibliography}{99}
 \bibitem{Alt}
@@ -353,6 +373,9 @@ M.~A.~A.~de Cataldo and L.~Migliorini, \emph{The Hodge theory of algebraic maps}
 \bibitem{GrossII}
 M.~Gross, \emph{Primitive Calabi--Yau threefolds},
 \arx{alg-geom/9512002v1}.
+\bibitem{Keb}
+S.~Kebekus, \emph{Pull-back morphisms for reflexive differential forms},
+\arx{1210.3255v2}.
 \bibitem{Fuj}
 O.~Fujino, \emph{Semi-stable minimal model program for varieties with trivial canonical divisor},
 \arx{1010.2577v2}.

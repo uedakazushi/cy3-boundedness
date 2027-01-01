@@ -1,0 +1,104 @@
+% !TeX root = ../boundary-periods.tex
+\section{横断二次形式が単純に退化する曲線の寄与}\label{sec:transverse-conics}
+
+$\Sigma_1$ の各連結成分が第\ref{sec:simple-drops}節の
+\eqref{eq:two-models} の方程式をもつとする．
+この節では $\Sigma_0$ 上の点は局所完全交叉とは限らない．
+
+\begin{lemma}\label{lem:conic-direct}
+$\Sigma_1$ に沿って各 $C$ のブローアップを使えば，
+$\beta_1=0$ である．
+\end{lemma}
+\begin{proof}
+各 $C$ の近くで，そのブローアップは滑らかであり，
+例外因子 $E_C$ は滑らかな曲面である．
+実際，局所的にブローアップは
+\[
+       E_C\subset\Delta_u\times\PP^2,\qquad
+               xy+z^2=0\quad\text{または}\quad xy+uz^2=0
+\]
+上の $\OO_{E_C}(-1)$ の全空間の零切断の近傍である．
+係数が $u$ の場合，射 $p:E_C\to\Delta_u$ は一つの節点 $o$ をもつ
+可約なファイバーを $u=0$ にもつ．
+補題\ref{lem:log-direct}により，この場合に二次形式の階数が下がる点の
+上での一次直像の消滅を示せばよい．
+
+$\OO_{E_C}(m)$ と書くときは上の $\PP^2$ からの捩りを使う．
+$m\ge0$ なら
+$H^1(E_C,\OO_{E_C}(m))=0$ は平面二次曲線の列でわかる．
+また
+\[
+       0\longrightarrow p^*\Omega^1_{\Delta_u}
+         \longrightarrow\Omega^1_{E_C}
+         \longrightarrow\mathcal I_o\otimes\omega_{E_C/\Delta_u}
+         \longrightarrow0
+\]
+であり，$\omega_{E_C/\Delta_u}\simeq\OO_{E_C}(-1)$ である．
+右辺は節点で $u=-xy$ と書き，相対一形式から
+$dx/x=-dy/y$ を生成元とする相対双対化層への射をとるとわかる．
+$m\ge1$ ならば $\OO_{E_C}(m-1)$ の切断の $o$ での値は任意なので
+\[
+                       H^1(E_C,\Omega^1_{E_C}(m))=0 .
+\]
+
+$-\!E_C$ の制限は $\OO_{E_C}(1)$ である．
+従って $j\ge0$ での留数の列
+\[
+0\to\Omega^1_{E_C}(j+1)\to
+     \mathcal A(-jE_C)|_{E_C}\to\OO_{E_C}(j+1)\to0
+\]
+の中央の一次コホモロジーも零になる．
+曲線のイデアルの引き戻しは $\OO(-E_C)$ であるから，
+無限小近傍の列と曲線に沿う形式関数定理により
+$R^1\pi_*\mathcal A$ はこの点でも零となる．
+\end{proof}
+
+\begin{theorem}\label{thm:conic-contribution}
+この節の仮定の下で，$\epsilon_1=0$ であり，
+\begin{equation}\label{eq:conic-contribution}
+             \frac{w_F}{2}
+                =\sum_{p\in\Sigma_0}\delta_p
+                   +\sum_C h^0\big(C,K_C^2(P)\big).
+\end{equation}
+特に定理\ref{thm:two-remaining}の境界の一般点では
+各曲線について可能な数値は次の表に限られる．
+\[
+\begin{array}{c|c|c|c}
+  g_C&p_C & h^0(K_C^2(P)) & h^1(K_C^2(P))\\ \hline
+   0&2&0&1\\
+   0&3&0&0\\
+   0&4&1&0\\
+   1&1&1&0
+\end{array}
+\]
+下二行に該当する曲線は合わせて高々一つであり，
+それがあれば $s=0$ で全ての $\delta_p$ は零である．
+この表は存在を主張するものではない．
+\end{theorem}
+\begin{proof}
+$\Sigma_1$ の近傍で命題\ref{prop:nonisolated-tangent}の
+局所完全交叉の場合の計算を使える．より詳しくは，
+補題\ref{lem:simple-T}の $\mathcal L=K_C^2(P)$ に対し，
+$\mathcal Q$ の $C$ に台をもつ部分は
+\[
+         \mathcal E xt_Z^2(\mathcal T^1_Z,\OO_Z)|_C
+                              \simeq\mathcal L^{-1}\otimes K_C
+\]
+である．実際，点に台をもつ核は二次以下の $\mathcal E xt$ に
+寄与せず，閉埋め込み $C\to Z$ の双対性を使えばよい．
+従って $h^0(\mathcal Q_1)$ は
+$g_C=0,\ p_C=2$ となる成分の数である．
+定理\ref{thm:simple-smooth}の証明と同じく，
+命題\ref{prop:two-drops}により $k_1\ge h^0(\mathcal Q_1)$ を得る．
+逆向きは定理\ref{thm:mixed-equations}から従うので $\epsilon_1=0$ である．
+一方 $h^1(\mathcal Q_1)=\sum_C h^0(K_C^2(P))$ である．
+補題\ref{lem:conic-direct}と $\sigma_\Sigma=0$ から
+定理\ref{thm:log-euler}を適用すれば \eqref{eq:conic-contribution} となる．
+
+境界の一般点では $w_F/2+s\le1$ である．
+$g_C\ge2$ なら $h^0(K_C^2(P))=3g_C-3+p_C\ge3$ となる．
+$g_C=1$ では定理\ref{thm:no-elliptic}により $p_C\ge1$ で，
+$h^0(K_C^2(P))=p_C$ となる．$g_C=0$ では
+命題\ref{prop:simple-disc}と $h^0(K_C^2(P))=\max(0,p_C-3)$ を使う．
+これで表と残りの主張が従う．
+\end{proof}

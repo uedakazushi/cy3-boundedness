@@ -1,0 +1,84 @@
+% !TeX root = ../boundary-periods.tex
+\section{境界の接方向と孤立点への制限}\label{sec:mixed-boundary}
+
+定理\ref{thm:two-remaining}の境界の一般点で
+第\ref{sec:mixed-equations}節の記号を使う．
+$B$ の正規化の上の境界因子の一般点で，因子の接空間の像を
+$Y_0\subset T_0B$ とする．補題\ref{lem:divisor-mult}の座標で
+$y$ の方向が張る $n-1$ 次元の空間である．
+
+\begin{proposition}\label{prop:mixed-tangent}
+任意の特異集合に対し
+\[
+              \rho_1(Y_0)\subset J,\qquad
+              \sum_{p\in\Sigma_0}\delta_p\le1+\epsilon_1 .
+\]
+\end{proposition}
+\begin{proof}
+境界に沿う中心の族と，その特異集合の逆像が相対単純正規交叉因子となる
+同時解消をとる．第\ref{sec:exterior-three}節と同じく，
+境界の一般点上で解消をとって広げればよい．
+第\ref{sec:branch-differential}節で作った有限被覆の境界からの写像は，
+境界因子上では一般点で階数 $n-1$ をもつ．
+従ってこの族の接ベクトルで $Y_0$ を調べられる．
+
+解消の上で底の接ベクトルを例外因子の各成分に接するように
+局所的に持ち上げる．持ち上げの差を延長された正則三形式で縮約すると
+\[
+      T_{\widehat Z}(-\log E)\otimes\omega_{\widehat Z}
+                       \simeq\Omega^2_{\widehat Z}(\log E)(-E)
+\]
+に値をとる一次類を得る．孤立点の穴あき近傍上では，
+これは $\rho_1$ による像を $\Omega$ で縮約したものである．
+この類と $D_p$ の元との積は，
+解消上で $\omega_{\widehat Z}$ に値をとる二次類として定義される．
+$(-E)$ により対数極が消えることを使った．
+十分小さい Stein 近傍の解消でこの二次類は零である．
+実際，$Z$ は有理 Gorenstein 特異点なので
+$R\pi_*\omega_{\widehat Z}=\omega_Z$ が
+$R\pi_*\OO_{\widehat Z}=\OO_Z$ と双対性から従う．
+よって穴あき近傍での積の局所トレースは零である．
+補題\ref{lem:punctured-duality}により $\rho_1(Y_0)$ は
+$\bigoplus D_p$ を消すから，特に $J$ に含まれる．
+
+定理\ref{thm:mixed-equations}と \eqref{eq:mixed-dimension} から
+\[
+    n-1=\dim Y_0\le\dim(H\cap\rho_1^{-1}J)
+           =n+\epsilon_1-\sum_{p\in\Sigma_0}\delta_p
+\]
+となる．
+\end{proof}
+
+\begin{theorem}\label{thm:mixed-boundary}
+定理\ref{thm:main}の各 $j\in\mathcal B$ で，選んだ中心と枝について
+$\epsilon_1=0$ とする．この条件は，非孤立部分が
+\eqref{eq:two-models} の二つの局所方程式で覆われる場合に成り立つ．
+対応する孤立点で選んだ局所の被約な平滑化成分の重複度の積を
+$\mu_j$ とする．孤立点がないときは $\mu_j=1$ とする．
+このとき系\ref{cor:mult-ratio}の評価が成り立つ．
+さらに各局所成分 $C_p$ のスキームとしての接錐が
+その各既約成分の一般点で被約ならば
+\[
+                    J_{E_j}=0,\qquad R(S)\le C_g,\qquad
+                      \sup_S\lambda_1\ge c_g/\sqrt{C_g}.
+\]
+特に全ての孤立点が局所完全交叉または解析的にトーリックである場合に
+これらの結論を得る．
+\end{theorem}
+\begin{proof}
+局所方程式についての主張は定理\ref{thm:conic-contribution}による．
+重複度の上界は定理\ref{thm:mixed-equations}と
+補題\ref{lem:divisor-mult}による．
+命題\ref{prop:mixed-tangent}から各 $\delta_p$ は零か一で，
+一となる点は高々一つである．
+従って定理\ref{thm:generic-tc}の証明を使える．
+具体的には，第\ref{sec:mixed-equations}節の $T'$ の中で
+$A_0=\rho_1(H)$ として，$A_0+J=V$ を用いる．
+$\delta_p=0$ の点では一般点での被約性から重複度が一となる．
+$\delta_p=1$ の点が一つある場合には，
+$K\cap A_0$ の各成分の一般点は $J$ の外にあって，
+ただ一つの線型成分の上にある．同じブローアップの議論により
+$K$ はそこで滑らかで，定理\ref{thm:normal-tangent}の証明から結論を得る．
+局所完全交叉では局所の変形空間は滑らかで，
+孤立トーリックの場合も \cite[(8.1)]{Alt} により各被約な成分は滑らかである．
+\end{proof}
