@@ -2603,4 +2603,17 @@ def fixed_level_powers():
 
 fixed_level_powers()
 
+def second_polarization():
+    D, t, s, d, n = symbols("D t s d n", positive=True)
+    volume = 1/(6*D**6)
+    # The class of the diameter-one form and the second angular period.
+    assert simplify(s/volume * n/(D**2*d**R(1,3)) - 6*D**4*s*n/d**R(1,3)) == 0
+    lower = D**3*n**3/t**3
+    assert simplify((t*d**R(1,3)/(D**4*n)).subs(d,lower)-D**(-3)) == 0
+    assert simplify((D**12*t**3/(D**3/t**3)).subs(t,D**R(-3,2))-1) == 0
+    # The fifth-length tube, in diameter-one units.
+    assert simplify((t/s)*(s**4/t)/s**3-1) == 0
+
+second_polarization()
+
 print("Auxiliary equalities and finite checks passed.")

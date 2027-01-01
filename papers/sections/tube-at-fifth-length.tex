@@ -1,0 +1,77 @@
+% !TeX root = ../limit-duality.tex
+\section{第五の長さで止めた管の質量}\label{sec:tube-at-fifth-length}
+
+$s_i=o(t_i)$，$v_i=o(s_i)$ とし，
+補題\ref{lem:three-vertical-scales}で一つの典型的な基点の列をとる．
+$F_i,\mu_i,\rho_i=s_i/t_i$ は第\ref{sec:fixed-level}節と同じとし，
+$B_{R t_i}(x_i)$ 内で作業する．$|p|\le1$ として外側の帯を
+第\ref{sec:two-base-angles}節のようにとる．
+以下では \eqref{eq:large-bottom} を仮定しない．
+
+\begin{lemma}\label{lem:tube-at-fifth-length}
+$\phi\in C^\infty_c(B_{\R^3}(0,1))$ を非負，全積分一とする．
+ある $p_i\in B_{\R^3}(0,1)$ と
+$Z_i=t_i(F_i-p_i)$ に対して
+\begin{equation}\label{eq:tube-at-fifth-length}
+       s_i^{-3}\int_{B_{Rt_i}(x_i)}\phi(Z_i/s_i)\,dm_i\longrightarrow w(x)
+\end{equation}
+が成り立つ．さらに $|Z_i|\le 2s_i$ の上に滑らかな円周値関数
+$\theta_{i,2}$ を周期 $s_i L_2$ でとれて，微分は直径一の単位で
+一様有界である．$|Z_i|\le s_i$ を満たす任意の中心で，
+半径 $s_i$ の球上の微分は枠で平均二乗で $b_2^\flat$ に近づく．
+必要なら定義域を $|Z_i|\le M s_i$ の近傍に拡げてよい．
+ここで $M$ は任意の固定定数である．
+\end{lemma}
+\begin{proof}
+\proofstep{押し出しの強収束}
+$F_i$ による $\mu_i$ の押し出しを $B_{\R^3}(0,2)$ に制限すると，
+極限の $w(x)\,dz$ に全変動で収束する．
+実際，命題\ref{prop:fibre-averaging}の証明の第一段では，
+\eqref{eq:one-centre-cost}と第一の尺度の収束だけを用いている．
+同じく少し大きい球で一となる切断を掛けると，
+Gram 行列の切断を入れた測度の密度は $L^1$ で相対コンパクトであり，
+捨てた測度の全質量は零に近づく．
+弱極限は \eqref{eq:angular-product}による．
+従って
+\[
+    p\longmapsto\int \rho_i^{-3}
+             \phi\big((F_i-p)/\rho_i\big)\,d\mu_i
+\]
+は単位球上で $w(x)$ に $L^1$ 収束する．これは全変動と
+平滑化の核の一乗積分が一であることから従い，
+$\rho_i\to0$ の速さによらない．
+
+\proofstep{最後の円周の一つ前まで}
+命題\ref{prop:fixed-level}と系\ref{cor:fixed-models}で，
+半径を $h\ge\rho_i$ に制限する．
+この範囲に必要な和は
+$\sum_{b\ge\rho_i}\mathbf E\sqrt{U_b}\le C t_i$ であり，
+最小の長さについての仮定は要らない．
+従って単位球から一様に選んだ $p$ について，確率が一に近づく部分で，
+第一の尺度から第五の長さまでの同じ結論が成り立つ．
+固定倍の半径については倍加性を使う．前段の積分の収束とともに
+用いることのできる $p_i$ を選ぶ．これが \eqref{eq:tube-at-fifth-length}を与える．
+
+命題\ref{prop:two-base-angles}の証明で，
+第一の円周の微分を $s_i$ まで保持し，
+$\R^4$ と第二の円周の積の上で第二の角を貼り合わせる所までを使う．
+そこでは $s_i$ より小さい尺度への伝播を使っていない．
+固定した $M$ を十分大きくとり，緩やかに拡げて平滑化すれば，
+指定した微分をもつ $\theta_{i,2}$ を得る．
+\end{proof}
+
+\begin{corollary}\label{cor:tube-average}
+補題の選択において，$|Z_i|\le s_i$ を中心とする各固定倍の $s_i$ の球で，
+一様有界なスカラー関数 $g_i$ が同じ定数 $g$ に平均一乗で収束するとする．
+このとき
+\[
+        s_i^{-3}\int_{B_{Rt_i}(x_i)}\phi(Z_i/s_i)g_i\,dm_i\to w(x)g .
+\]
+\end{corollary}
+\begin{proof}
+命題\ref{prop:two-base-angles}の証明の幅の評価から，
+$|Z_i|\le s_i$ を半径 $C s_i$ の球 $O(t_i/s_i)$ 個で覆える．
+実際，第一の円周を長さ $s_i$ 以下の弧に分ければよい．
+各球の $m_i$ 質量は \eqref{eq:fixed-mass}から
+$O(s_i^4/t_i)$ である．平均一乗の誤差を足し合わせて結論を得る．
+\end{proof}

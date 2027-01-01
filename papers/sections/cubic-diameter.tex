@@ -1,0 +1,79 @@
+% !TeX root = ../limit-duality.tex
+\section{直径の三乗を超える次数の必要性}\label{sec:cubic-diameter}
+
+\begin{theorem}\label{thm:cubic-diameter}
+定理\ref{thm:fifth-intersection}の設定と外部入力の下で
+\begin{equation}\label{eq:cubic-diameter}
+               d_i\ge c_*D_i^3/t_i^3,\qquad
+                             d_i/D_i^3\to\infty .
+\end{equation}
+さらに $N_i^*=\min\{\log(2+c_i),\log(2+D_i)\}$ とすると，
+\begin{equation}\label{eq:minimum-degree}
+  d_i=o\big(D_i^{12}/(N_i^*)^3\big)
+       \quad\Longrightarrow\quad
+  \lambda_{1,i}=o\big(d_i^{1/3}/D_i^4\big).
+\end{equation}
+$j=0$ ならば \eqref{eq:fifth-intersection}の部分列で，次数の条件なしに
+\[
+                   d_i\ge c_* D_i^3 n_i^3/t_i^3,\qquad
+                   \lambda_{1,i}=o\big(d_i^{1/3}/(D_i^4 n_i)\big).
+\]
+正定数 $c_*$ は列に依存してよい．
+\end{theorem}
+
+\begin{proof}
+\proofstep{最初の交叉数の極限が零のとき}
+定理\ref{thm:shorter-minimum}の第一の場合であり，
+$V_i\le C t_i^2 s_i^2$，$\lambda_{1,i}=o(s_i)$ である．よって
+\[
+   D_i^{-3}\le C t_i s_i\le C'\frac{t_i d_i^{1/3}}{D_i^4 n_i}
+\]
+が成り立つ．これと $n_i\ge1$ から全ての主張が従う．
+
+\proofstep{最初の交叉数の極限が非零のとき}
+命題\ref{prop:integral-angle}より $t_i\le C d_i^{1/3}/D_i^4$ である．
+$t_i\ge c D_i^{-3/2}$ を確認すれば，
+$D_i^{12}t_i^3\ge c' D_i^3/t_i^3$ だから
+\eqref{eq:cubic-diameter}を得る．
+$t_i=o(D_i^{-3/2})$ の部分列を仮定すると，
+$J_i\le C\log(2+D_i)$ から $t_i J_i\to0$ となる．
+ここで $J_i$ の上界は $s_i^2\ge cV_i/t_i$ による．
+従って定理\ref{thm:shorter-minimum}の第一または第二の場合となり
+$V_i\le C t_i^4$ に反する．$t_i\to0$ なので次数の比は発散する．
+
+\eqref{eq:minimum-degree}の左辺が成立すれば
+$t_i=o(1/N_i^*)$ となり，定理\ref{thm:shorter-minimum}の証明の通り
+$t_iJ_i\to0$ である．同定理の第一の場合には
+$\lambda_{1,i}=o(s_i)$，第二の場合には $\lambda_{1,i}=o(t_i)$
+となるから，いずれも結論を得る．
+\end{proof}
+
+\begin{corollary}\label{cor:cubic-diameter}
+系\ref{cor:remaining-dimensions}の変形点について以下が成り立つ．
+\begin{enumerate}
+\item $d_i=O(D_i^3)$ ならば，極限の本質次元は一または二である．
+\item 本質次元三で $d_i=o(D_i^{15/2})$ ならば $j=0$ で
+\[
+                  D_i^{3/2}t_i\to\infty,\qquad
+                  D_i^{3/2}s_i\to0 .
+\]
+\item 本質次元三で $b_3\ge4$，$d_i=o(D_i^{12}/(N_i^*)^3)$ ならば
+変形空間の積分比について
+\[
+                        R(S_i)\,d_i^{2/3}/D_i^8\to\infty .
+\]
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+第一の主張は \eqref{eq:cubic-diameter}による．第二について，
+$j\ne0$ では前定理の証明で $t_i\ge c D_i^{-3/2}$ と
+$d_i\ge c' D_i^{12}t_i^3$ を得たので次数の仮定と矛盾する．
+二つの長さの主張は \eqref{eq:cubic-diameter}と
+\eqref{eq:fifth-unconditional}から従う．第三は
+\cite[定理12.1，18.1]{Short} の第一極小値の下界と
+\eqref{eq:minimum-degree}による．
+\end{proof}
+
+\eqref{eq:cubic-diameter}は本質次元三に限った次数の下界である．
+一般の三次元多様体について $D_i$ と $d_i$ をこの向きに比較する主張や，
+原始次数の上界はここから得られていない．

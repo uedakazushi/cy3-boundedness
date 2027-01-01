@@ -1,0 +1,82 @@
+% !TeX root = ../limit-duality.tex
+\section{最初の交叉数の極限が消えるときの第二の指標}\label{sec:second-vertical-character}
+
+第\ref{sec:bracket-and-lengths}節の三つの長さを用いる．
+系\ref{cor:remaining-dimensions}の変形点で本質次元三とし，
+最初のトーラスの全ての指標で $j=0$ となる場合を調べる．
+このときには
+\begin{equation}\label{eq:first-tangent}
+          r=1,\quad A\subset\mathcal W,\quad
+             s_i=o(t_i),\quad v_i\le C t_i s_i=o(s_i)
+\end{equation}
+である．実際，初めの二つは命題\ref{prop:complex-angular-plane}と
+$j$ の式による．残りは $r$ の定義と定理\ref{thm:shorter-minimum}による．
+
+\begin{proposition}\label{prop:second-vertical-character}
+命題\ref{prop:second-angular-data}と定理\ref{thm:angular-bracket-image}の
+外部入力を用いる．$j=0$ のとき，補題\ref{lem:three-vertical-scales}で
+$b_1$ を最初の円周，$b_2$ を第二の円周，$b_3$ を最後の円周の
+単位方向とし，$s_i$ の単位での第二の円周の長さを $L_2$ とする．
+このときほとんど至る所で
+\begin{equation}\label{eq:second-vertical-character}
+  [\mathcal V,\mathcal V]\subset\R b_3,\qquad
+  j_2:=\frac w{L_2}|\langle b_2,\nu\rangle|
+                     \quad\text{は正の定数}
+\end{equation}
+である．
+\end{proposition}
+\begin{proof}
+\proofstep{指標を運ぶ平面}
+$U=\mathcal V\ominus A$ とおく．
+命題\ref{prop:second-angular-data}の証明の「二つの尺度での標本」と
+「第四の実座標と質量」は，$\R\nu$ を $A$，
+$\mathcal W$ を $U$ に替えて使える．
+これらの段階では $\nu$ の平行性も $Q$ が定数であることも要らない．
+実座標を増やす部分は補題\ref{lem:three-vertical-scales}でも確認した．
+特に $s_i$ での平行移動部分群は
+$\R b_3+L_2\Z b_2$ で，その実包は $U$ である．
+\cite[命題18.4，(18.8)]{XLi} により
+$[\mathcal V,U]\subset\R b_3$ であり，
+$U$ は余次元一なので括弧についての主張を得る．
+
+\proofstep{直交射影した微分}
+$\lambda'=b_2/L_2$ の符号を最短線に沿って選ぶ．
+このとき
+\begin{equation}\label{eq:projected-transport}
+       \Pi_U\big(\nabla^\perp_X\lambda'+H(X)\lambda'\big)=0
+\end{equation}
+である．実際，\eqref{eq:angular-transport}により，
+最初の指標の核 $U$ は $\nabla^\perp_X-H(X)$ で保たれる．
+すなわち $z$ が $U$ の切断で最初の指標を $\lambda$ とすると，
+\[
+  0=X\langle z,\lambda\rangle
+       =\langle\nabla^\perp_Xz-H(X)z,\lambda\rangle .
+\]
+$U$ に適合した動く正規直交枠で，
+命題\ref{prop:second-angular-data}の証明の「水平の微分」を用いる．
+$D=\Gamma_X-H(X)$ が $U$ を保つので，
+部分群の元での微分に双対な行列は $(D|_U)^t$ となる．
+従って \eqref{eq:projected-transport} が成立する．
+$A$ に沿う成分をこの式から零とすることはできない．
+
+\proofstep{射影だけで決まる成分}
+$\nu\in U$ である．$\mathfrak B$ の像は $\R b_3$ に入り，
+対称性により $\mathfrak B\lambda'=0$ である．
+第\ref{sec:complex-character}節の $X=E+\sigma\xi$ に対し
+\[
+       H(X)\nu-\nabla^\perp_X\nu
+             =\langle h,X\rangle\nu-\sigma\mathfrak B\nu .
+\]
+実際，$E$ による $\mathcal W$ 成分はともに $P_0(E)$ で打ち消し合い，
+$\xi$ による $\nu$ 成分は
+$\tr H(\xi)-2k+\tr_{\mathcal W}\mathfrak B
+=h_z-\langle\mathfrak B\nu,\nu\rangle$ である．
+よって \eqref{eq:projected-transport}から
+$X(w\langle\lambda',\nu\rangle)=0$ となる．
+符号を合わせた有限個の枠の区間での絶対連続性を使い，
+ほとんど全ての二点で絶対値が等しいことを得る．
+
+この定数が零ならば $\nu\perp b_1,b_2$ だから
+$\R b_3=\R\nu$ となる．定理\ref{thm:angular-bracket-image}から
+$A=\R\nu$ が従い，\eqref{eq:first-tangent}に反する．
+\end{proof}

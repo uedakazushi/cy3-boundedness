@@ -1,0 +1,71 @@
+% !TeX root = ../limit-duality.tex
+\section{第五の長さに対応する整四次類と原始偏極}\label{sec:fifth-intersection}
+
+$\kappa_i$ は直径一での Kähler 形式である．
+$t_i$ の単位での第一の角座標との交叉数については
+命題\ref{prop:integral-angle}を用いた．今度は $t_i$ の長さに沿って
+$s_i$ の長さの指標を動かす．
+
+\begin{theorem}\label{thm:fifth-intersection}
+系\ref{cor:remaining-dimensions}の変形点で本質次元三とし，
+定理\ref{thm:shorter-minimum}，命題\ref{prop:second-vertical-character}と
+補題\ref{lem:tube-at-fifth-length}の外部入力を用いる．
+$j=0$ ならば，部分列をとって，整四次類と原始偏極の交叉数の絶対値
+$n_i$ により
+\begin{equation}\label{eq:fifth-intersection}
+              \frac{6D_i^4 s_i}{d_i^{1/3}} n_i\longrightarrow j_2>0
+\end{equation}
+と書ける．特に $j$ の値にかかわらず，三次元では
+\begin{equation}\label{eq:fifth-unconditional}
+                       s_i\le C d_i^{1/3}/D_i^4
+\end{equation}
+が成立する．
+\end{theorem}
+\begin{proof}
+$j=0$ とする．\eqref{eq:first-tangent}より
+補題\ref{lem:tube-at-fifth-length}を使える．$Z_i$ の成分を $Z_i^a$ として
+$B_{Rt_i}(x_i)$ 内で
+\[
+    \sigma_i=s_i^{-3}\phi(Z_i/s_i)
+       \,dZ_i^1\wedge dZ_i^2\wedge dZ_i^3\wedge
+                  \frac{d\theta_{i,2}}{s_i L_2}
+\]
+とし，零延長する．この四形式は整類を与える．
+実際，$\phi(z)\,dz^1\wedge dz^2\wedge dz^3$ は単位球での
+コンパクト台の整三次類の実係数像であり，
+$\theta_{i,2}/(s_i L_2)$ は周期一の円周値関数である．
+$|Z_i|<s_i$ の部分から開単位球と円周の積への写像は固有で，
+外側の帯には近づかないから，外積を引き戻して零延長できる．
+そこで
+\[
+                        n_i=\left|\int_{X_i}\sigma_i\wedge H_i\right|
+\]
+とする．$H_i$ は原始偏極の類を表す．
+
+$*(dZ_i^1\wedge dZ_i^2\wedge dZ_i^3\wedge d\theta_{i,2}\wedge\kappa_i)$
+を $g_i$ とする．三つの勾配は正規直交化した熱試験の勾配で，
+角の微分の極限は $b_2^\flat$ だから，系\ref{cor:tube-average}の
+平均一乗の仮定が満たされる．向きを固定すると，極限の定数の絶対値は
+\[
+        |\kappa(b_1,b_3)|=|\langle\nu,b_2\rangle|
+\]
+である．これは垂直三平面での $\kappa$ が
+$\mathcal W$ の面積形式で，その核が $\R\nu$ であることによる．
+従って
+\[
+ \frac{s_i}{V_i}\left|\int_{X_i}\sigma_i\wedge\kappa_i\right|
+   =\frac1{L_2}\left|s_i^{-3}\int\phi(Z_i/s_i)g_i\,dm_i\right|
+                   \longrightarrow\frac w{L_2}|\langle\nu,b_2\rangle|.
+\]
+左辺は $[\kappa_i]=H_i/(D_i^2d_i^{1/3})$ と $V_i=1/(6D_i^6)$ により
+\eqref{eq:fifth-intersection}の左辺である．
+極限は命題\ref{prop:second-vertical-character}により正である．
+
+従って $n_i\ge1$ が最終的に成り立ち，\eqref{eq:fifth-unconditional}を得る．
+$j\ne0$ では命題\ref{prop:integral-angle}と $s_i\le t_i$ を使う．
+元の列で上界が破れるなら比が発散する部分列から始めればよい．
+\end{proof}
+
+ここで使った管は第二の円周の尺度までの近似である．
+最小の円周までの近似を要しないため，
+$s_i/v_i$ が任意に速く増大する場合にも同じ交叉数を使える．

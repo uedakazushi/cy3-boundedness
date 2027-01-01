@@ -27,6 +27,10 @@ $d=H^3$、$c=Hc_2(X)$、$D$ は $H/d^{1/3}$ の Ricci 平坦計量の直径と�
 
 ## 二次元極限の密度とテンソルの近似
 
+**三次元に必要な次数の下界。** 指定した変形点で本質次元三とする。$t,s$ を直径一での第四、第五の長さとすると、[極限双対性稿定理117.1](../papers/sections/fifth-intersection.tex) と [定理118.1](../papers/sections/cubic-diameter.tex) により
+$$s\le C d^{1/3}/D^4,\qquad d\ge c_*D^3/t^3,\qquad d/D^3\to\infty.$$
+さらに $N_*=\min(\log(2+c),\log(2+D))$ として $d=o(D^{12}/N_*^3)$ なら $\lambda_1=o(d^{1/3}/D^4)$。最初の角方向で偏極を検出できないとき、[第二の指標を射影して運び](../papers/sections/second-vertical-character.tex)、[第五の長さまでの管](../papers/sections/tube-at-fifth-length.tex) から整四次類を作る。Xingying Li 第9–10、18、20節と同稿定理103.2、114.1を使う。
+
 **三次元における $D^{15/2}$ と第一極小値。** 指定した変形点で本質次元三とする。$N_*=\min(\log(2+c),\log(2+D))$ ならば、[極限双対性稿定理114.1](../papers/sections/shorter-minimum.tex) で
 $$d=o(D^{12}/N_*^3)\quad\Longrightarrow\quad\lambda_1=o(D^{-3/2}+d^{1/3}D^{-4}).$$
 従って $\liminf D^{3/2}\lambda_1>0$ ならば $d\ge c_*D^{12}\min(\lambda_1^3,N_*^{-3})$、$d/D^{15/2}\to\infty$ である。[同稿定理106.1](../papers/sections/bracket-and-lengths.tex) は、第四から第六の長さを $t,s,v$ として、垂直な括弧が正の測度の部分で非零ならば $v\le Cts$ を示す。[三座標の値の選択](../papers/sections/fixed-level.tex) で得る [円周束](../papers/sections/vertical-circle.tex) の上で [Euler 数と三形式の積分](../papers/sections/fibre-wedges.tex) を比較し、[値に関する平均](../papers/sections/fibre-averaging.tex) と [中心に関する平均](../papers/sections/bracket-vanishing.tex) で弱極限の括弧を得る。Xingying Li 第9–10、18、20節と短い整三次類稿の近似を用いる。
