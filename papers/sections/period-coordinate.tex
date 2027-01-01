@@ -1,0 +1,104 @@
+% !TeX root = ../boundary-periods.tex
+\section{リンク上の周期の一次の係数}\label{sec:period-coordinate}
+
+ここで，定理\ref{thm:link-equations}の周期の微分を
+$T_0B$ よりも大きい $T^1_Z$ 上で使う．
+
+\begin{lemma}\label{lem:first-period}
+$T^1_Z$ から $I_M\subset H^3(L,\C)$ への線型写像
+$\varpi$ が次のように定まる．
+体積形式を各一次変形に延ばし，リンクの三次サイクルの周期を
+一次まで計算したとき，その一次の係数は $\varpi$ との対である．
+また，例外集合の近傍の第一 Chern 類の制限と $\varpi$ の対は，
+\eqref{eq:period-pairing} の一次式である．
+$H^0(Z,\mathcal T)=0$ のときは
+\begin{equation}\label{eq:varpi}
+               \varpi(H\cap\rho_1^{-1}J)\subset I_M\cap I_F .
+\end{equation}
+\end{lemma}
+\begin{proof}
+双対数上の変形は相対 Gorenstein であり，
+$H^1(Z,\omega_Z)=0$ なので $\Omega$ は相対双対化層の
+生成元に持ち上がる．正則部分では一次までの相対座標をとり，
+中心と滑らかに同一視して三形式を一次まで引き戻す．
+一次の係数を $\alpha$ とすれば，補題\ref{lem:branch-periods}の
+最初の計算と同じく
+\[
+        d\alpha=0,\qquad \alpha=\alpha^{3,0}+\alpha^{2,1},\qquad
+             [\alpha^{2,1}]=\iota_v\Omega
+\]
+である．具体的には局所的な持ち上げを一の分割で合わせて
+微分すればよい．同一視の変更は完全形式を加える．
+$\Omega$ の延長の違いは一次係数に $\Omega$ の定数倍を加えるだけである．
+解消上での $\Omega$ は各例外成分に制限して零であり，
+補題\ref{lem:exterior-hodge}から $L$ への制限も零である．
+従って $\varpi(v)=[\alpha]|_L$ は一意である．
+局所的な持ち上げの一次の計算から線型である．
+
+\eqref{eq:period-pairing} での切断関数の計算は
+$\alpha$ が存在すればそのまま成立する．
+以下 $H^0(Z,\mathcal T)=0$ とする．
+$A_\Sigma$ の類との対は全ての一次変形で零になる．
+実際，各特異曲線の一般の点に対応する二次類をとる．
+これとの対は，その点の横断切片のリンクでの積分である．
+これを見るには，曲線の小円板に台をもつ積分一の二形式をとり，
+積の座標でリンクの束に引き戻して零で延ばせばよい．
+これは $H^2(\Sigma)$ でその成分の次数一を与える類の制限である．
+仮定から一般の点では一次変形は局所自明であり，
+体積形式の一次の係数はそこで正則三形式で表せる．
+従って横断切片での積分は零である．
+これと $H$ の定義から，$H$ 上では $K_{F_1}$ との対が全て零になる．
+
+孤立点では $K_{F_p}$ の各類を解消の近傍で第一 Chern 類の
+線型結合に持ち上げる．定理\ref{thm:curved-link}がここでも使える．
+その一形式の一次類を対数一形式に写すと
+\eqref{eq:dp} での $\lambda_p$ はまさにもとの二次類を与える．
+これは対数複体への制限と第一 Chern 類との両立性である．
+従ってこの一次類は $D'_p$ に入り，$\rho_1^{-1}J$ の元を消す．
+第\ref{sec:mixed-equations}節と同じ双対性で，
+対応する周期の微分は零である．よって \eqref{eq:varpi} を得る．
+\end{proof}
+
+\begin{proposition}\label{prop:period-coordinate}
+第\ref{sec:double-root-leading}節の場合に，
+定理\ref{thm:double-root-period}で作った $\Gamma$ に対し，
+$T^1_Z$ 上の一次式
+\[
+                        P_{\Gamma}(v)=\int_{\Gamma}\varpi(v)
+\]
+は $a_0 b_0+a_1 b_1$ と書け，$a_1\ne0$ である．
+ここでサイクルは襟により $L$ に移している．
+また，局所の因子
+\[
+                          D=\{y=0,\ u^2+z^k=0\}\subset Z
+\]
+の $L$ 上での第一 Chern 類と $\varpi$ との対が，
+符号を除いて $P_\Gamma$ である．
+\end{proposition}
+\begin{proof}
+局所方程式を一次まで \eqref{eq:double-root-family} と同じ形にする．
+$A$ の一次係数は $\mathcal L$ の大域切断なので零である．
+$B_0,B_1$ の一次係数が $b_0,b_1$ である．
+定理\ref{thm:double-root-period}の積分を一次まで行うと
+$V$ の変化による項は，二つの根の和で正則になるので消える．
+残る根の変位の一次係数は
+\[
+                         -\frac{b_0+b_1u_0}{2u_0z}
+\]
+である．従って二つの係数だけが現れ，$b_1$ の係数は
+同定理の $\kappa\ne0$ である．
+この計算は双対数上でも使える．実際，局所方程式と留数の単元を
+円板上の族に任意に持ち上げてから，一次の係数だけをとればよい．
+サイクルの近くは中心で滑らかであり，その外で平滑化が得られることは
+使っていない．
+
+$D$ は $C$ と $p$ だけで交わるので，$p$ を除いた近傍では
+Cartier であり，曲線に沿って外側では零因子と貼り合わさる．
+中心での $\Gamma$ は，$D$ の正規化で $|x|\le\lambda,\ |z|\le\rho$
+とした部分の境界の像である．実際，第一と第三の部分がその境界をなし，
+第二の部分は中心では退化する．従って $D$ の基本類を，
+より小さい $L$ で切ったものにホモローグである．
+ここで $D$ が可約なら両成分を重複度一でとる．
+正規化の各部分で二つの境界の間をとって押し出せばこの同値を得る．
+ゆえに $L$ 上の Poincaré 双対は $\OO(D)$ の第一 Chern 類である．
+\end{proof}

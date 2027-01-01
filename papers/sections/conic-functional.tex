@@ -1,0 +1,75 @@
+% !TeX root = ../boundary-periods.tex
+\section{例外曲面の二重点から得られる一次式}\label{sec:conic-functional}
+
+第\ref{sec:punctured-lifting}節の記号を使い，$S_U$ を
+$Y_U$ の例外曲面とする．$\ell=3-\rk q_0$ として
+\[
+     P_p^0=\ker\big(H^1(Y_U,\Omega^1_{Y_U})\longrightarrow
+                                  H^1(S_U,\Omega_{S_U}^{[1]})\big)
+\]
+をとる．ここでの $P_p^0$ は孤立点での $P_p(\gamma)$ とは異なる．
+
+\begin{proposition}\label{prop:conic-functional}
+$\dim P_p^0=\ell$ であり，制限によって自然な単射
+\begin{equation}\label{eq:conic-functional}
+      P_p^0\lhook\joinrel\longrightarrow H^1(U',\mathcal H)
+             =\mathcal V_p^\vee
+\end{equation}
+が得られる．その像は
+$(j_p^{\mathrm{loc}})^* W_p^\vee$ に含まれる．
+\end{proposition}
+\begin{proof}
+\proofstep{制限の単射性}
+\eqref{eq:conic-restrict} と定理\ref{thm:double-conic-forms}の
+証明の最後の計算で，$P_p^0$ は $S_U$ の $\ell$ 個の二重点での
+$\Omega^{[1]}_{S_U}/\Omega^1_{S_U}$ の切断の直和である．
+この同一視には $U$ が Stein であることを使った．
+特に $R^1 b_*\Omega^1_{Y_U}$ におけるこれらの切断は
+$p$ だけに台をもつ．
+
+$b_*\Omega^1_{Y_U}=\mathcal H|_U$ である．
+実際，$\Omega^1_{Y_U}$ は反射的で，解消と
+\cite[定理1.4]{GKKP} を使って計算できる．
+$Y'=b^{-1}U'$ における Leray スペクトル系列の端の列で，
+$P_p^0$ から $H^1(Y',\Omega^1_{Y'})$ への制限は
+$H^1(U',\mathcal H)$ の像に入る．
+$b^{-1}(p)$ は余次元二であり，反射層の深さから
+$H^1(Y_U,\Omega^1_{Y_U})\to H^1(Y',\Omega^1_{Y'})$ は単射なので，
+\eqref{eq:conic-functional} が得られる．
+
+\proofstep{持ち上がる変形との対}
+$\zeta\in P_p^0$，$v\in\ker j_p^{\mathrm{loc}}$ とする．
+補題\ref{lem:lift-conic}による $Y_U$ の一次変形を
+$\widetilde v\in\operatorname{Ext}^1_{Y_U}(\Omega^1_{Y_U},\OO_{Y_U})$
+と書く．この拡大の連結写像で $\zeta$ を送った類は
+\[
+                               H^2(Y_U,\OO_{Y_U})=0
+\]
+に入る．ここで $b$ のファイバーの次元が一以下であり，
+$U$ が Stein であることを使う．
+$Y'$ 上でこの連結写像は，
+局所自明な変形の接ベクトル場との縮約で与えられる．
+$U'$ 上の変形の自明化の差は，ブローアップしたときに
+$Y'$ 上での自明化の差に持ち上がる．
+また $\zeta|_{Y'}$ は \eqref{eq:conic-functional} で得られた
+一次類の引き戻しである．従って縮約の結果は $U'$ での積の
+引き戻しである．実際，切断の縮約が一致することは
+正則部分の稠密開集合で確かめればよい．
+$U'$ は有理特異点をもち，$Y'\to U'$ は解消なので
+$H^2(U',\OO)\to H^2(Y',\OO)$ は同型である．
+以上から $U'$ での積も零であり，
+補題\ref{lem:curve-local-dual}により $\zeta$ と $v$ の対は零となる．
+\end{proof}
+
+\begin{lemma}\label{lem:conic-fiber-restriction}
+$\zeta\in P_p^0$ を第\ref{sec:double-conic-forms}節の解消に引き戻す．
+$\pi$ の各ファイバーの各既約成分の解消に制限した一形式の一次類は零である．
+\end{lemma}
+\begin{proof}
+$S_U$ の解消上では $H^1(S_U,\Omega^{[1]}_{S_U})$ を経由するから零である．
+実際，Kähler 一形式の引き戻しと反射的一形式の引き戻しは
+滑らかな部分上で一致するので，解消上で一致する．
+さらに $\mu$ の例外因子は点に写るので，
+そこでも $Y_U$ からの一形式は零となる．
+これらの部分で $\pi$ の例外集合を覆える．
+\end{proof}

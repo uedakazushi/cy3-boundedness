@@ -1,0 +1,99 @@
+% !TeX root = ../boundary-periods.tex
+\section{曲線上の一点に台をもつ一次変形の双対}\label{sec:punctured-lifting}
+
+第\ref{sec:quadratic-locus}節の曲線上で，$D_C=2p$，
+$C\simeq\PP^1$ とする．点 $p$ の小さい Stein 近傍を $U$，
+$U'=U\setminus\{p\}$ とする．
+$U'$ には $C$ の点が残る．
+$\mathcal H=\Omega_Z^{[1]}$ とおき，
+\[
+ \mathcal V_p=\ker\big((\mathcal T^1_Z)_p\to\mathcal L_p\big)
+\]
+をとる．右辺の $\mathcal L_p$ は曲線上の線束の茎である．
+$\mathcal V_p$ は有限長である．第\ref{sec:second-discriminant}節の
+$j_p$ はこの空間を経由し，局所的な写像を
+$j_p^{\mathrm{loc}}:\mathcal V_p\to W_p$ と書く．
+
+\begin{lemma}\label{lem:curve-local-dual}
+双対化層の自明化を固定すると
+\begin{equation}\label{eq:curve-local-dual}
+  \mathcal V_p=\operatorname{Ext}^1_U(\mathcal H,\OO_U),
+  \qquad \mathcal V_p^\vee=H^1(U',\mathcal H).
+\end{equation}
+対は，$U'$ に制限した一次変形の $H^1(U',T_Z)$ の類と
+右辺の類を縮約し，$H^2(U',\OO)$ で局所トレースをとるものである．
+このとき，$U'$ で変形は局所自明である．
+\end{lemma}
+\begin{proof}
+\proofstep{余接層の置き換え}
+$\Omega^1_Z$ は $U$ 上で捩れをもたない．
+商 $\mathcal H/\Omega^1_Z$ は余次元二に台をもつ．
+その一次以下の層 $\mathcal E xt$ は零であるから，
+定理\ref{thm:generic-directions}の双対化の列で
+$\mathcal E xt^1_Z(\mathcal H,\OO_Z)$ は $\mathcal T^1_Z$ に
+単射し，像が点に台をもつ部分に一致する．
+$U$ 上でこの部分は $p$ にしか台をもたない．
+従って第一の等式が従う．また $U'$ 上ではこの一次変形は
+局所自明なので $H^1(U',T_Z)$ の類を与える．
+
+\proofstep{局所双対性}
+局所環での双対性で
+$\operatorname{Ext}^1(\mathcal H,\OO)$ の双対は
+$H^2_p(\mathcal H)=H^1(U',\mathcal H)$ となる．
+ここで穴あき近傍上に特異点が残る場合の比較を確認する．
+$\mathcal H,T_Z$ は共に反射層であり，$p$ の外では
+Cohen--Macaulay 層である．実際，積となる部分では
+Du Val 曲面の反射層と曲線方向の自由な項で記述できる．
+従ってその部分では，どちらからも $\OO$ への正の次数の
+層 $\mathcal E xt$ は零である．$T_Z$ の自由分解を双対化すると
+$U'$ 上では $\mathcal H$ の右分解になる．
+$U'$ 上の自由層の一次コホモロジーは深さ三で消えるので，
+$H^1(U',\mathcal H)$ はこの複体の切断の一次コホモロジー，
+すなわち $\operatorname{Ext}^1_U(T_Z,\OO_U)$ である．
+従ってこの群は有限長で，局所環のスペクトルでも解析的近傍でも
+同じ自由分解で計算できる．
+
+局所双対性の対は $\mathcal H$ の拡大の連結写像で
+$H^2_p(\mathcal H)\to H^3_p(\OO)$ としてから局所トレースをとる．
+穴あき近傍では拡大は局所的に分裂しており，
+その分裂の差が $T_Z=\mathcal H^*$ の一次類を与える．
+従って連結写像は主張の縮約である．
+この記述は自由分解と両立するので，解析的な対に移してもよい．
+より具体的には，局所環のスペクトルから解析的な穴あき近傍への
+比較で上の二つの有限長の一次群が一致し，
+最高次の局所コホモロジーの各有限な極の部分の比較は単射である．
+実際，パラメータ系による有限写像で小さい三次元多重円板に移す．
+$U$ は Cohen--Macaulay なので構造層の順像は自由であり，
+原点の逆像は $\{p\}$ にとれる．
+従って多重円板の原点での比較に帰着する．
+三つの座標のいずれかが非零となる開集合で覆うと，
+三つの指数が全て負の Laurent 単項式の有限和は
+解析的 Čech コホモロジーでも零でない限り消えない．
+これらが局所環での最高次の台付きコホモロジーを表す．
+\end{proof}
+
+\begin{lemma}\label{lem:lift-conic}
+$b:Y_U=b^{-1}U\to U$ を第\ref{sec:double-conics}節の
+ブローアップとする．$j_p^{\mathrm{loc}}$ は全射である．
+その核の元は $Y_U$ の一次変形に持ち上がり，
+$U'$ 上では曲線を中心とするブローアップによって得られる．
+\end{lemma}
+\begin{proof}
+局所方程式に $x,y,z$ の一次式を加える任意の一次変形は
+$\mathcal V_p$ に入る．よって全射性が従う．
+$f+\varepsilon g$ で $j_p^{\mathrm{loc}}$ が零なら，
+$x,y,z$ を $u$ の関数の $\varepsilon$ 倍だけ平行移動して，
+$g$ の一次項を消すことができる．定数項も最初から零である．
+従って $f+\varepsilon g\in(x,y,z)^2$ とできる．
+周囲で曲線をブローアップし，方程式の引き戻しを
+例外因子の方程式の二乗で割る．
+得られる各チャートの方程式は中心で非零因子なので，
+これらは平坦な一次変形を与える．
+また $U'$ 上では横断二次形式が非退化であり，
+曲線を保つ座標で変形は局所的に自明である．
+実際，横断偏微分は曲線のイデアルを生成し，
+$g$ はその二乗に入るため，曲線上で消えるベクトル場により
+$g$ を消去できる．
+従ってブローアップ後の変形も $U'$ の上では局所的に自明で，
+自明化の差はもとのベクトル場の持ち上げである．
+\end{proof}

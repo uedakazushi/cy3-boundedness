@@ -1,0 +1,102 @@
+% !TeX root = ../boundary-periods.tex
+\section{一般の横断型が二重点の場合の境界定理}\label{sec:quadratic-boundary}
+
+\begin{theorem}\label{thm:quadratic-boundary}
+定理\ref{thm:main}の一つの $j\in\mathcal B$ に対し，
+境界の一般点で次を仮定する．
+\begin{enumerate}
+\item 特異集合の一次元の連結成分は滑らかな曲線であり，
+       $Z$ はその近くで局所的に超曲面である．
+       各曲線で一般の横断型は $A_1$ である．
+\item 各孤立点で，選んだ局所の被約な平滑化成分の接錐は，
+       その各既約成分の一般点で被約である．
+\end{enumerate}
+このとき $J_{E_j}=0$ である．行列式の零点の重複度に仮定はない．
+各 $j$ でこの二条件が成り立つならば
+\[
+                  R(S)\le C_g,\qquad
+                  \sup_S\lambda_1\ge c_g/\sqrt{C_g}.
+\]
+\end{theorem}
+\begin{proof}
+$\mathcal P_*$ が空ならば系\ref{cor:quadratic-exception}と
+定理\ref{thm:mixed-boundary}を使えばよい．
+以下，空でないとし，第\ref{sec:global-linear-coordinates}節の
+$H'$ と $P_*$ を用いる．
+
+\proofstep{接錐の台}
+全ての孤立点 $q$ で $\delta_q=0$ である．
+補題\ref{lem:linear-components}と仮定により
+$\operatorname{mult}_0 C_q=1$ で，$C_q$ は滑らかであり，
+$T_0C_q=J_q$ である．よって
+\[
+                          T_0 B\subset H' .
+\]
+補題\ref{lem:divisor-mult}により $\operatorname{TC}_0B$ の台は
+$n$ 次元の線型空間 $P$ であり，境界の接方向 $Y_0$ を含む．
+同補題の正規化上の座標で $y=0$ とした弧をとり，
+周囲の空間でその最初の非零係数を $v$，位数を $\mu$ とすれば
+\[
+                  P=Y_0\oplus\C v,\qquad
+                  \mu=\operatorname{mult}_0 B=1+J_{E_j}.
+\]
+一般の点で考えているので，この弧は $t\ne0$ で平滑化を与える．
+実際，平滑でない部分の逆像のうち，境界因子と異なる成分を
+避けておけばよい．
+
+\proofstep{境界に沿う一次項}
+各 $p\in P_*$ で $j_p(Y_0)=0$ となる．
+実際，中心の族で特異集合の被約な一次元の部分をとり，
+底の一般点で考えれば各 $C$ は滑らかな曲線の族として動く．
+ここでは第\ref{sec:mixed-boundary}節と同じ境界の底を用い，
+必要なら成分を分けるための有限エタール被覆をとる．
+より詳しくは，相対特異集合のうち底を支配する成分を被約にとり，
+一般のファイバーでその被約性と曲線の滑らかさを使えば，
+固有性により底を縮めてよい．
+曲線を座標で固定すると，中心の方程式は曲線のイデアルの二乗に入る．
+これは各ファイバーで曲線に沿って方程式と全ての一次の係数が
+消え，底が被約であることによる．
+従ってその微分は第\ref{sec:second-discriminant}節の余核で零である．
+
+\proofstep{二次形式の階数が二の場合}
+系\ref{cor:double-root-list}(1) とする．
+定理\ref{thm:linear-coordinates}の $r+1$ 本の一次式は
+$Y_0$ で零である．$\dim H'=n+r$，$\dim Y_0=n-1$ なので
+これらは $H'/Y_0$ の座標を与える．
+全ての $p\in P_*$ について
+\[
+                  b_{0,p}(v)=0,\qquad b_{1,p}(v)\ne0
+\]
+となることを示す．
+補題\ref{lem:linear-jet}の $B_0,B_1$ は $T$ の正則関数として
+選べるので，正規化上の弧に沿って共に位数は $\mu$ 以上で，
+$t^\mu$ の係数はそれぞれ $b_{0,p}(v),b_{1,p}(v)$ である．
+この弧でも $b_2(F_C)=1$ である．実際，リンクを固定して
+$B$ の平滑化の開集合で外側と内側の対を動かせば，
+定理\ref{thm:link-equations}で用いたように各部分の位相型は一定である．
+命題\ref{prop:double-root-leading}により
+$B_0$ の位数は $B_1$ の位数より大きい．従って
+$b_{0,p}(v)=0$ である．一方 $v\notin Y_0$ なので，残る座標
+$P_{\Gamma_{p_0}}(v)$ は非零である．
+全ての $P_{\Gamma_p}$ は $H'$ 上でこれの非零の定数倍であり，
+命題\ref{prop:period-coordinate}から全ての $b_{1,p}(v)$ が非零となる．
+
+定理\ref{thm:second-discriminant}の二次式で，
+$b_{1,p}+\xi_p b_{0,p}$ は $v$ の近くで単元となる．
+よって $\operatorname{TC}_0B$ は $v$ の近くで，スキームとして
+$H'$ の中の $r$ 本の独立な一次式 $b_{0,p}=0$ で定まる
+線型空間に含まれる．この空間は $P$ 自身であり，
+従って接錐はその一般点で被約である．
+
+\proofstep{二次形式の階数が一の場合}
+系\ref{cor:double-root-list}(2) では $r=1$ であり，
+$H'/Y_0$ の座標は $b_y,b_z$ である．
+$P/Y_0$ は $b_y b_z=0$ を満たす直線なので二つの座標軸のいずれかである．
+$v$ で一方は非零であるから，やはり接錐は $v$ の近くで
+その台をなす線型空間にスキームとして含まれ，一般点で被約となる．
+
+いずれの場合も，接錐の台は一つの線型空間でその一般点での長さが一である．
+重複度の加法公式により $\operatorname{mult}_0 B=1$ となる．
+従って $J_{E_j}=0$ を得る．全ての $j$ でこれを使った結論は
+\eqref{eq:main} と \eqref{eq:lambda-input} による．
+\end{proof}

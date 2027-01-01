@@ -1146,4 +1146,20 @@ y36,z36 = symbols("y36 z36")
 fy36 = u34*y36*z36+by36*y36+bz36*z36
 assert simplify(fy36.subs({y36:-bz36/u34,z36:-by36/u34})+by36*bz36/u34)==0
 
+# Secs. 45-49 of the boundary manuscript. In the rank-two case, the
+# normal coordinates are the r constant terms and one period l. Once
+# b1_i is expressed in those coordinates, only a unit times b0_i*l
+# survives in the derivative along the line b0=0.
+for count37 in range(1,9):
+    vec37 = symbols(f"t0:{count37}")
+    units37 = symbols(f"u0:{count37}")
+    scales37 = symbols(f"s0:{count37}")
+    l37 = symbols("l37")
+    origin37 = {x:0 for x in vec37}
+    for i37, z37 in enumerate(vec37):
+        eq37 = z37*(units37[i37]*l37+scales37[i37]*z37)
+        assert diff(eq37,l37).subs(origin37)==0
+        for j37, var37 in enumerate(vec37):
+            assert diff(eq37,var37).subs(origin37)==int(i37==j37)*units37[i37]*l37
+
 print("Auxiliary equalities and finite checks passed.")

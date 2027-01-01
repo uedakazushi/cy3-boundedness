@@ -1,0 +1,123 @@
+% !TeX root = ../boundary-periods.tex
+\section{曲線上で埋め込み次元が上がる場合の次数}\label{sec:embedding-jump}
+
+特異集合の一次元の連結成分が滑らかな曲線で，一般の横断型は
+$A_1$ とする．この節ではその近くで $Z$ は局所完全交叉とだけ仮定する．
+曲線上の例外的な点では超曲面でない場合を許す．
+
+一つの成分 $C$ を固定し，滑らかな射影空間 $W$ に $Z$ を埋め込む．
+$Z$ の余次元を $c$ とし，
+\[
+                N=N_{C/W},\qquad B=N_{Z/W}|_C,\qquad A:N\to B
+\]
+と書く．$A$ は各方程式の一次微分による写像であり，
+$N,B$ の階数はそれぞれ $c+2,c$ である．一般の階数は $c-1$ である．
+$\mathcal V=\ker A$，$\mathcal J=\operatorname{im} A$，
+$\mathcal J'$ を $B$ の中での $\mathcal J$ の飽和とし，
+\[
+     \mathcal L=B/\mathcal J',\qquad
+     R_C=\sum_{p\in C}\operatorname{length}_p(\mathcal J'/\mathcal J)\,p
+\]
+とおく．$\mathcal V$ は階数三，$\mathcal L$ は階数一の束である．
+$R_C$ は $\mathcal T^1_Z|_C$ の捩れ部分の長さを表す．
+
+\begin{proposition}\label{prop:embedding-jump}
+方程式の二次部分の $\mathcal V$ への制限を $\mathcal L$ に射影すると，
+$\mathcal L$ に値をとる二次形式が定まり，一般点で非退化である．
+その行列式の零因子を $D_C$ とすると
+\begin{equation}\label{eq:embedding-jump}
+       \mathcal T|_C=\mathcal L\simeq K_C^2(D_C+2R_C),\qquad
+       \mathcal Q_C\simeq K_C^{-1}(-D_C-2R_C).
+\end{equation}
+また $R_C$ の台は，$C$ 上で埋め込み次元が五以上となる点の集合である．
+\end{proposition}
+\begin{proof}
+余接の表示から $\operatorname{coker}A=\mathcal T^1_Z|_C$ である．
+一般の横断型が $A_1$ なので，曲線のイデアルは
+$\mathcal T^1_Z$ のうち $C$ に台をもつ部分に作用しても，
+像は有限集合に台をもつ．従って点に台をもつ最大の部分を除いた商は
+$\mathcal L$ となる．$A$ の階数が落ちる点はちょうど
+$\mathcal J'/\mathcal J$ の台であり，$W$ の次元から
+その点での $A$ の階数を引いたものが埋め込み次元である．
+
+二次形式がよく定義されることは，局所的に $W$ 上で
+$C$ に沿う座標と $C$ のイデアルの生成元をとって確かめられる．
+方程式の生成系を変えたときの二次の補正は
+一次の係数と方程式の一次部分の積であり，$\mathcal V$ 上で消える．
+法座標の二次の変更による補正は $A$ の像に入る．
+さらに曲線の座標の延長の変更で生じる $A$ の微分の項も，
+$\mathcal V$ に制限して $\mathcal L$ に射影すると零になる．
+実際，$\mathcal V$ の局所切断 $v$ に対して $Av=0$ を微分すればよい．
+一般点で $c-1$ 本の方程式を消去すれば通常の横断二次形式になり，
+従って一般点で非退化である．
+
+随伴公式と二つの束の行列式の計算で
+\[
+ \det N=K_C\otimes\det B,\qquad
+ \det\mathcal V=K_C\otimes\mathcal L(R_C).
+\]
+従って行列式の線束
+$(\det\mathcal V^*)^2\otimes\mathcal L^3$ は
+$K_C^{-2}\otimes\mathcal L(-2R_C)$ である．
+これで $\mathcal L$ の式を得る．$\mathcal Q_C$ の式は
+定理\ref{thm:conic-contribution}と同じ局所完全交叉の双対性による．
+\end{proof}
+
+\begin{corollary}\label{cor:embedding-jump}
+一変数平滑化があり，$b_2(X)=1$ とする．
+$R_C\ne0$ のとき，$h^0(\mathcal Q_C)$ が正となる可能性は
+\[
+                   C\simeq\PP^1,\qquad D_C=0,\qquad R_C=p
+\]
+だけである．この場合には $h^0(\mathcal Q_C)=1$ であり，
+$p$ の埋め込み次元は五，局所方程式は二本である．
+特に全ての $C$ について
+\[
+       \deg(D_C+2R_C)\ge3\quad(g_C=0),\qquad
+       \deg(D_C+2R_C)\ge1\quad(g_C=1)
+\]
+なら $\epsilon_1=0$ である．
+\end{corollary}
+\begin{proof}
+$R_C\ne0$ ならば $\deg(D_C+2R_C)\ge2$ である．
+\eqref{eq:embedding-jump} と線束の次数から最初の主張を得る．
+$R_C=p$ なら $A$ の階数は $p$ で一だけ落ちる．
+従って $c-2$ 本の方程式を消去した後には二本が残る．
+最後の条件の下では $h^0(\mathcal Q_1)=0$ なので
+定理\ref{thm:mixed-equations}と $k_1\ge0$ から従う．
+\end{proof}
+
+\begin{theorem}\label{thm:embedding-boundary}
+定理\ref{thm:quadratic-boundary}の局所超曲面の仮定を局所完全交叉に
+替え，埋め込み次元が上がる点をもつ有理曲線についてだけ
+$\deg(D_C+2R_C)\ge3$ と仮定しても，同じ結論が成り立つ．
+また，各曲線について
+\[
+               \big(g_C,\deg(D_C+2R_C)\big)
+                 \in\{(0,2),(0,3),(0,4),(1,1)\}.
+\]
+\end{theorem}
+\begin{proof}
+$d_C$ を $\deg(D_C+2R_C)$ に読み替える．
+埋め込み次元が上がる曲線は $h^0(\mathcal Q_C)=0$，
+$3g_C-3+d_C\ge0$ を満たす．
+よって定理\ref{thm:quadratic-count}の
+$a_C'=\beta_C+3g_C-3+d_C+m_C$ はこの場合にも非負である．
+定理\ref{thm:log-euler}は局所完全交叉を要しないので
+\eqref{eq:quadratic-count} と \eqref{eq:quadratic-budget} が成り立ち，
+数値の制限を得る．
+
+$h^0(\mathcal Q_C)>0$ となる曲線では，もとの
+第\ref{sec:quadratic-locus}節の仮定が成り立つ．
+従って $\epsilon_1>0$ なら系\ref{cor:double-root-list}と同様に，
+$\mathcal P_*$ は空でなく，そこに現れる点と $s$ は同じ二つの場合に限られる．
+他の曲線では $a_C'=0$ なので $h^1(\mathcal Q_C)=0$ であり，
+$h^0(\mathcal Q_C)=m_C$ となる．
+よって $\epsilon_1=\#\mathcal P_*$ であり，
+\eqref{eq:dual-H} も成り立つ．
+第\ref{sec:global-linear-coordinates}節の $C'$ で用いたのは
+定理\ref{thm:mixed-equations}によるリンクの一次式と
+$H^0(Z,\mathcal T)=0$ だけであるから，
+同節と定理\ref{thm:quadratic-boundary}の議論がそのまま使える．
+$\epsilon_1=0$ の場合は定理\ref{thm:mixed-boundary}による．
+\end{proof}

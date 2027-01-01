@@ -1,0 +1,151 @@
+% !TeX root = ../boundary-periods.tex
+\section{二次の障害に現れる大域の一次式}\label{sec:global-linear-coordinates}
+
+系\ref{cor:double-root-list}の設定で $\mathcal P_*$ が空でないとする．
+$p$ は以下，$\mathcal P_*$ に属する曲線の二重零点を表す．
+そのような点の集合を $P_*$ とおき，$r=\#P_*$ とする．
+$\Sigma_0$ の点は $q$ と書く．
+\[
+                        H'=H\cap\rho_1^{-1}J\subset T^1_Z
+\]
+とおく．系\ref{cor:double-root-list}から
+$\epsilon_1=r,\ \delta_q=0$ であり，
+\eqref{eq:mixed-equations} と \eqref{eq:mixed-dimension} から
+$\dim H'=n+r$ である．また全ての $C$ で
+$h^0(\mathcal L)=h^1(\mathcal Q_C)=0$ である．
+実際，$\mathcal P_*$ の外では $a_C'=0$ であり，
+$3g_C-3+d_C$ が正とはなれない．
+従って $H^0(Z,\mathcal T)=0$ であり，
+定理\ref{thm:generic-directions}の証明から
+\begin{equation}\label{eq:dual-H}
+          H^2(Z,\mathcal H)=H^2(Z,\Omega^1_Z)=(T^1_Z)^\vee .
+\end{equation}
+
+\begin{theorem}\label{thm:linear-coordinates}
+$H'$ 上で次の一次式が一次独立である．
+\begin{enumerate}
+\item 系\ref{cor:double-root-list}(1) では，各 $p\in P_*$ の
+       $b_{0,p}$ と，一つの $p_0\in P_*$ での $P_{\Gamma_{p_0}}$．
+       さらに全ての $P_{\Gamma_p}$ は $H'$ 上互いに非零の定数倍である．
+\item 同系 (2) では，ただ一つの点での $b_y,b_z$．
+\end{enumerate}
+\end{theorem}
+
+\begin{lemma}\label{lem:independent-lifts}
+各 $p\in P_*$ の $P_p^0$ の基底をとり，
+命題\ref{prop:conic-functional}から得る一次式を $T^1_Z$ に引き戻す．
+これらの $H'$ への制限は全て一次独立である．
+さらに (1) の場合，任意の一点 $p_0$ での
+$P_{\Gamma_{p_0}}$ を加えても一次独立である．
+\end{lemma}
+\begin{proof}
+\proofstep{台をもつ類}
+各点で $\zeta_p\in P_p^0$ をとり，対応する一次式の和に，
+(1) の場合には $a P_{\Gamma_{p_0}}$ を加えたものが
+$H'$ 上で零とする．これは $T^1_Z$ 上で
+$H$ を定める一次式と $(\bigoplus_q D'_q)$ の $\rho_1$ による
+引き戻しとの線型結合である．
+
+\eqref{eq:dual-H} で，$\zeta_p$ の一次式は
+\eqref{eq:conic-functional} の類を
+\[
+              H^1(U',\mathcal H)=H^2_p(U,\mathcal H)
+                       \longrightarrow H^2(Z,\mathcal H)
+\]
+に送ったものである．実際，\eqref{eq:dual-H} の双対によって
+$T^1_Z=\operatorname{Ext}^1_Z(\mathcal H,\OO_Z)$ であり，
+その局所への制限は \eqref{eq:curve-local-dual} での制限である．
+積の後に台を忘れる写像と局所トレースの両立性は
+第\ref{sec:log-link-transversality}節と同じである．
+
+$P_{\Gamma_{p_0}}$ も，命題\ref{prop:period-coordinate}の
+$D$ の $U'$ 上の第一 Chern 類を $\mathcal H$ の一次類として，
+同じ射で送ったものに共通の規約による非零定数を掛けたものである．
+実際，$D$ を $p_0$ の外で曲線の近傍に零で延ばし，
+$\Sigma$ を除いた部分で \eqref{eq:period-pairing} を使えばよい．
+台を $\{p_0\}$ から $\Sigma$ に広げる射と
+連結写像の自然性により，この二つの表示は一致する．
+以後，この非零定数は $a$ に含める．
+
+\proofstep{解消での貼り合わせ}
+$\Sigma_1$ のうち $\mathcal P_*$ に属さない曲線の和を $C'$ とする．
+$\mathcal P_*$ に属する成分上では $b_2(F_C)=1$ なので，
+$H$ の方程式は全て $C'$ の近くの線束から選べる．
+従って上の一次関係に対し，$Z$ から
+\[
+                           \Sigma_0\cup C'\cup P_*
+\]
+を除いた開集合と，これらの互いに交わらない近傍とを用いて
+$\mathcal H$ の Mayer--Vietoris 列を使える．
+するとこの開集合上の $\mathcal H$ の一次類 $\gamma$ があり，
+重なりにおいて次の制限をもつ．
+\begin{itemize}
+\item 各孤立点では，$D'_q$ の元である．
+\item $C'$ の近くでは，$H$ の方程式を与える曲率の線型結合に，
+      $C'$ を含む近傍上の $\mathcal H$ の一次類を加えたものである．
+\item $p\in P_*$ では \eqref{eq:conic-functional} の
+      $\zeta_p$ の像である．ただし (1) の $p_0$ では，
+      さらに $a$ 倍した $D$ の第一 Chern 類を加える．
+\end{itemize}
+各一点の近傍は Stein にとったので，そこから加わる一次類はない．
+
+以上を解消に引き戻し，定理\ref{thm:mixed-equations}の証明と
+同じく $\widehat\gamma\in H^1(\widehat Z,\Omega^1_{\widehat Z}(\log E_0))$
+に貼り合わせる．$P_*$ での貼り合わせを詳しく述べる．
+$U'$ の上では \eqref{eq:conic-functional} の類の引き戻しは，
+$\zeta_p$ の $Y'$ 上への制限そのものである．
+従って解消の上で $\zeta_p$ を使える．
+$D$ については解消上の狭義変換を使う．
+これは $U'$ の上で $D$ の引き戻しに一致する．
+実際，$D$ は $U'$ 上の曲線と交わらない．
+よって重なりで一次類が一致し，層コホモロジーの被覆の列を使える．
+
+\proofstep{リンクでの比較}
+$\widehat\gamma$ は $\widehat Z\setminus E_0$ 上で
+$\widehat Z$ の二次類の制限であり，第一 Chern 類で表せる．
+リンク上でのその値を考える．
+各 $p\in P_*$ の近くで $\zeta_p$ の寄与は，
+ファイバー上の各成分の解消に制限して零である
+（補題\ref{lem:conic-fiber-restriction}）．
+また，同じ曲線の $p$ 以外の点では，解消の二次類を考える際に
+底の反射的一形式の一次類から来る部分は，
+Stein 近傍に制限すれば零である．
+従って，(1) の場合には $a$ 倍の $D$ の狭義変換の類を引いた上で，
+各曲線に沿う近傍で補題\ref{lem:descent-two}の証明を使える．
+すなわち，差を第一 Chern 類で表し，ファイバーの各成分の解消で
+零となることからファイバー全体でも零となり，その曲線に沿って底に降りる．
+$C'$ に沿っては先に指定した曲率の線型結合を引いて同じ議論をする．
+
+結局，リンクへの制限像は $K_F$ の元と，
+(1) の場合に限って加わる $a$ 倍の $D$ の類との和である．
+この和は $K_M$ に属する．
+(1) では実際の平滑化の体積形式の $L$ 上での類をとる．
+これは $I_M\cap I_F$ に入るので $K_M+K_F$ を消すが，
+$D$ の類との対は定理\ref{thm:double-root-period}と
+命題\ref{prop:period-coordinate}から零でない．
+従って $a=0$ である．
+
+これで $\widehat\gamma$ の $M$ 上の類は $X$ に延び，
+超平面類の倍数である．特に，$p\in P_*$ の各 $U\setminus C$ 上で
+$\zeta_p$ の表す一形式の一次類は零である．
+ここで $\mathcal H$ は反射層なので，余次元二の部分を除く制限
+\[
+               H^1(U',\mathcal H)\longrightarrow
+                               H^1(U\setminus C,\Omega^1)
+\]
+は単射である．よって \eqref{eq:conic-functional} から全ての
+$\zeta_p$ が零である．
+\end{proof}
+
+\begin{proof}[定理\ref{thm:linear-coordinates}の証明]
+(2) の場合は $\ell=2$ であり，命題\ref{prop:conic-functional}と
+補題\ref{lem:independent-lifts}から直ちに従う．
+(1) の場合，\eqref{eq:varpi} と $s=1$ により
+$P_{\Gamma_p}$ は全て $H'$ 上の一つの一次式の倍数である．
+補題\ref{lem:independent-lifts}により各倍数は非零である．
+各 $p$ で $P_p^0$ の一つの基底元から来る一次式は
+$b_{0,p},b_{1,p}$ の線型結合であり，$P_{\Gamma_p}$ と一次独立である．
+命題\ref{prop:period-coordinate}で後者の $b_{1,p}$ の係数は非零である．
+従って，この基底元から来る式を $b_{0,p}$ に替えても
+$P_{\Gamma_{p_0}}$ と合わせた一次独立性は変わらない．
+\end{proof}
