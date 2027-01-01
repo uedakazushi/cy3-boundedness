@@ -1,0 +1,55 @@
+% !TeX root = ../surface-characters.tex
+\section{面積に関する Poisson 方程式への極限}
+\label{sec:passage-to-the-area-poisson-equation}
+
+\begin{theorem}\label{thm:passage-to-the-area-poisson-equation}
+$F$ は Lipschitz で $\int F\,d\nu=0$ とする．面積に関する解
+\[
+     \mathcal A(u,v)=-\int Fv\,d\nu\quad(v\in\mathcal D),
+                        \qquad \int u\,dm=0
+\]
+は
+\begin{equation}\label{eq:estimates-for-the-area-poisson-equation}
+     |du|\in W^{1,2}(m),\qquad
+     \int\left(|d|du||^2+\mathcal P(\nabla u)\right)dm
+                                \le C\|F\|_\infty\|dF\|_2
+\end{equation}
+を満たす．
+\end{theorem}
+\begin{proof}
+\proofstep{右辺とエネルギーの弱極限}
+$\omega_\epsilon\to w^{-1}$ は $L^{3/2}(m)$ で成立し，
+$c_\epsilon\to0$ となる．
+\eqref{eq:energy-of-the-area-regularization}により，部分列をとり
+$u_\epsilon\rightharpoonup u$ を $W^{1,2}(m)$ 及び $L^3(m)$ で，
+$\sqrt{\omega_\epsilon}\,du_\epsilon\rightharpoonup \beta$ を
+$L^2(m)$ で得る．有界な一形式に対し
+$\sqrt{\omega_\epsilon}$ の $L^2(m)$ 収束が使えるので，
+$\beta=w^{-1/2}du$ である．従って $u\in\mathcal D$ となる．
+\eqref{eq:test-of-the-area-regularization}で Lipschitz な $v$ を
+固定して同じ極限をとり，
+命題\ref{prop:the-dirichlet-space-for-area}の稠密性を使えば，
+$u$ は指定した解である．
+
+\proofstep{勾配の強収束}
+\eqref{eq:energy-of-the-area-regularization}の右辺の積分には
+$L^3$ の弱収束と $L^{3/2}$ の強収束を使える．従って
+\[
+       \lim_{\epsilon\downarrow0}
+           \int\omega_\epsilon|du_\epsilon|^2\,dm
+                       =-\int Fu\,d\nu=\int|du|^2\,d\nu .
+\]
+よって $\sqrt{\omega_\epsilon}\,du_\epsilon\to w^{-1/2}du$ は
+$L^2(m)$ 強収束である．$1/\sqrt{\omega_\epsilon}$ が一様有界で
+$\sqrt w$ にほとんど至る所収束するので，
+$du_\epsilon\to du$ も $L^2(m)$ 強収束する．解の一意性から
+元の列でこの収束を得る．
+
+\proofstep{長さの微分}
+$|du_\epsilon|$ の微分の長さは $|\nabla^2u_\epsilon|$ 以下である．
+これは熱試験での計量則とグラフノルムの近似から従う．
+従って命題\ref{prop:control-of-the-intrinsic-hessian}と弱下半連続性を
+使える．さらに勾配がほとんど至る所収束する部分列で，
+非負な二次形式 $\mathcal P$ に Fatou の補題を用いれば
+\eqref{eq:estimates-for-the-area-poisson-equation}が従う．
+\end{proof}

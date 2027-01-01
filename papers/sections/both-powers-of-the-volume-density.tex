@@ -1,0 +1,60 @@
+% !TeX root = ../surface-characters.tex
+\section{密度とその逆数の両側の冪}
+\label{sec:both-powers-of-the-volume-density}
+
+以下，$\nu=\HH^2=w^{-1}m$ を使用する．
+$W=\log w$，$W_B$ は $m$ による平均である．
+
+\begin{proposition}\label{prop:both-powers-of-the-volume-density}
+本稿の二次元の崩壊では $w^{-1}\in L^{2,\infty}(m)$ であり，
+全ての球で
+\begin{equation}\label{eq:both-powers-of-the-volume-density}
+    \|w^{-1}\|_{a,B}\le C_a e^{-W_B}\quad(0<a<2),\qquad
+    \|w\|_{b,B}\le C_b e^{W_B}\quad(0<b<6)
+\end{equation}
+が成り立つ．
+\end{proposition}
+\begin{proof}
+$y=w^{-1}$ については $A(v)=-T(v)$，$B(v)=0$ だから，
+補題\ref{lem:an-estimate-with-a-shifted-trace}に
+\eqref{eq:shift-for-all-surface-branches}の $(c,L)=(-1/3,2/3)$ を
+適用して弱二乗評価を得る．
+次に命題\ref{prop:reverse-holder-estimates-for-the-density}と
+定理\ref{thm:area-without-the-volume-density}での小さい冪の評価から
+\eqref{eq:both-powers-of-the-volume-density}の第一式を得る．
+ここで球の平均を $2B$ から $B$ に変えるときには
+$|W_{2B}-W_B|\le C$ を用いた．
+
+第二式では同命題の証明を $y=w$，指数 $b/2$ で行う．
+$F=y^{b/2}/(1+y^{b/2}/N)$，
+$G=(b/2)F/(1+y^{b/2}/N)$ とすると，今度は
+$U=F+G/3$ として
+\[
+    \int\eta U\Delta v\,dm
+           =-\int\eta G(T(v)-\Delta v/3)\,dm
+                             -\int F\langle d\eta,dv\rangle\,dm .
+\]
+従って $\theta=(b/3)/(1+b/6)<1$ であり，
+同じ補間と小さい冪での指数平均の評価から主張を得る．
+\end{proof}
+
+$M_m,M_\nu$ をそれぞれの測度の中心つき球平均の極大作用素とする．
+
+\begin{corollary}\label{cor:maximal-control-in-area}
+任意の可測関数 $g$ について
+\[
+        M_m g\le C\big(M_\nu(|g|^{3/2})\big)^{2/3},
+             \qquad \|M_m g\|_{L^2(\nu)}\le C'\|g\|_{L^2(\nu)} .
+\]
+\end{corollary}
+\begin{proof}
+球上での Hölder 不等式により
+\[
+ \left(\frac1{m(B)}\int_B |g|\,dm\right)^{3/2}
+     \le \frac1{\nu(B)}\int_B |g|^{3/2}\,d\nu\,
+              \frac{\nu(B)}{m(B)}\|w\|_{2,B}.
+\]
+後の二因子の積は \eqref{eq:both-powers-of-the-volume-density}により
+一様有界である．系\ref{cor:reverse-holder-for-area}による倍加性から
+$M_\nu$ は $L^{4/3}(\nu)$ 上有界であり，結論を得る．
+\end{proof}

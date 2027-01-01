@@ -1,0 +1,32 @@
+% !TeX root = ../surface-characters.tex
+\section{内在的な Hessian と垂直成分の一様評価}
+\label{sec:control-of-the-intrinsic-hessian}
+
+\begin{proposition}\label{prop:control-of-the-intrinsic-hessian}
+$F$ を Lipschitz 関数とする．前節の解に対して
+\begin{equation}\label{eq:control-of-the-intrinsic-hessian}
+   \|\nabla^2u_\epsilon\|_2^2+
+        \int\mathcal P(\nabla u_\epsilon)\,dm+
+           \epsilon\|\Delta u_\epsilon\|_2^2
+               \le C\|F\|_\infty\|dF\|_2 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+$a=a_\epsilon$，$D=\Delta u_\epsilon$，$F_0=F-c_\epsilon$ と書く．
+\eqref{eq:hessian-of-the-area-equation}の右辺は
+\[
+     \|D\|_2^2-\frac1{a^2}\|D-F_0\|_2^2
+        =-(a^{-2}-1)\|D\|_2^2
+           -2a^{-2}\int\langle du_\epsilon,dF\rangle\,dm
+           -a^{-2}\|F_0\|_2^2
+\]
+である．$a^{-2}-1\ge\epsilon$，$a\ge1/2$ と
+\eqref{eq:energy-of-the-area-regularization}から主張を得る．
+\end{proof}
+
+ここで $\Delta u_\epsilon$ の二乗積分を一様に抑えるために，
+\eqref{eq:shift-for-all-surface-branches}から
+$\|T(v)\|_2\le\theta\|\Delta v\|_2$，$\theta<1$ としてはならない．
+得ている係数は一である．一方，
+\eqref{eq:control-of-the-intrinsic-hessian}には
+$\epsilon$ の係数なしで $\mathcal P$ が残る．

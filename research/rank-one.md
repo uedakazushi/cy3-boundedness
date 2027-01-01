@@ -1,6 +1,6 @@
 # 原始次数と整構造
 
-2027-01-01　v21.1　本文と同じ仮定・記号を用いる。本文の証明は [曲線稿](../papers/cy3-boundedness.tex) を参照。
+2027-01-01　v21.2　本文と同じ仮定・記号を用いる。本文の証明は [曲線稿](../papers/cy3-boundedness.tex) を参照。
 
 ## 1. 目標の強さと曲線による帰着
 
@@ -801,3 +801,9 @@ $\lambda(B_s)\le C m(B_s)/s$ の境目で正の上密度があれば、補正熱
 [定理23.1](../papers/sections/area-without-the-volume-density.tex) では、密度の逆数の積分を定数で抑えるだけでは球の半径の二乗が出ない。球内で平均を引いてから Poisson 方程式を解き、局所 Sobolev 不等式の半径で切断の微分を相殺する。[補題25.1](../papers/sections/a-pointwise-exhaustion-in-the-heat-frames.tex) では、正則点ごとの体積下界の定数を近傍で共通とはできない。そこで密度の対数を使った有界関数の平均に正の下界を置き、近くの点で半径を半減するごとに質量を回復した。これで枠と場の大きさを同時に切れる。
 
 定理1.4で二次元測度が零と分かっても、境界や一次元の集合は残る。特に [定理32.1](../papers/sections/convergence-of-area-under-changing-the-scale.tex) の面積の収束だけから、一様な面積の下界、測度の密度の下界、接空間の一意性は結論できない。
+
+### 体積確率測度から面積への移行
+
+[曲面の指標稿定理34.1](../papers/sections/an-improved-square-for-the-density-gradient.tex) では最後の二平面上で $H(X)$ のノルムを正確に計算する。そこに現れる方向微分 $t$ と Laplacian の作用素ノルムの比は一以下になる。一未満とは証明していない。そこで $t$ を引く際に一より少し小さい係数を使い、[命題38.1](../papers/sections/control-of-the-intrinsic-hessian.tex) で右辺の微分を用いる。元の Laplacian の二乗積分を一様に上から抑えず、勾配の長さの微分と垂直な残りを抑える。二方向にわたる残りの和には密度の対数の勾配の二乗長が含まれる。
+
+この非負の二次形式の評価と二つの解の特異値の比較を使って、[系40.2](../papers/sections/a-criterion-for-returning-to-the-measured-laplacian.tex) で元の測度に戻す。ここでは密度をそのまま Sobolev 関数として試験に使わず、解の勾配の長さが正の閾値を超えるところで掛ける。

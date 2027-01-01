@@ -32,6 +32,10 @@ $d=H^3$、$c=Hc_2(X)$、$D$ は $H/d^{1/3}$ の Ricci 平坦計量の直径と�
 
 ## 曲率の上界を課さない二次元の極限
 
+**二つの測度の Poisson 方程式。** [曲面の指標稿定理34.1](../papers/sections/an-improved-square-for-the-density-gradient.tex) は、最後の複素直線に制限した垂直ブロックの二乗長を密度の対数の方向微分の二乗と対称三次形式の跡の二乗に分ける。四つの長さによる旗と熱核の変分を使い、格子の向きと曲率の積分に仮定を置かない。[命題35.1](../papers/sections/both-powers-of-the-volume-density.tex) は密度の逆数の弱二乗評価と、密度の六乗未満の球上の評価を与える。
+
+[命題36.1](../papers/sections/the-dirichlet-space-for-area.tex) で面積に関する Dirichlet 積分の定義域を決める。[命題37.1](../papers/sections/a-regularization-of-the-area-laplacian.tex) の正則化に対し、[命題38.1](../papers/sections/control-of-the-intrinsic-hessian.tex) で内在的な Hessian と垂直成分の一様上界を得る。[定理39.1](../papers/sections/passage-to-the-area-poisson-equation.tex) は面積に関する Poisson 方程式の解にこの上界の一部を移す。[系40.2](../papers/sections/a-criterion-for-returning-to-the-measured-laplacian.tex) で、二つの解の勾配の特異値が比較できれば、右辺が消える開集合上で元の測度の Laplacian が局所二乗可積分である。
+
 **長さの比を仮定しない特異集合の次元。** [曲面の指標稿定理1.3、1.4](../papers/sections/surface-characters-setting.tex) を参照。選んだ変形点の列の二次元極限では、二次元 Euclid 正則点の補集合は Hausdorff 次元が少なくとも $7/23$ で、二次元 Hausdorff 測度は零である。下界は第一のトーラスが水平二平面の $J$ 倍を含むとき $(7-\sqrt3)/8$、最初の二方向を含む空間 $E$ もこれを含まないとき $(19-\sqrt{105})/16$ となる。高々可算の特異点だけをもつ極限は除かれる。境界をもつ曲面は一般に残る。
 
 [定理23.1](../papers/sections/area-without-the-volume-density.tex) は本質次元二のコンパクトな $\mathrm{RCD}(0,6)$ 空間で面積を抑える。Han の改良 Bochner 不等式、Xingying Li の密度の方向微分と熱エントロピーを用い、[命題22.1](../papers/sections/reverse-holder-estimates-for-the-density.tex) で密度の逆数の小球での逆 Hölder 不等式を示す。[命題31.1](../papers/sections/hausdorff-area-of-the-nonregular-set.tex) で面積の評価を球全体に移す。[定理32.1](../papers/sections/convergence-of-area-under-changing-the-scale.tex) で、尺度を変えた場合にも本質次元二が保たれれば面積が収束し、一次元になれば消える。ここでも Xingying Li の本質次元が同じ場合の対数密度の収束を用いる。

@@ -1,0 +1,53 @@
+% !TeX root = ../surface-characters.tex
+\section{面積による Dirichlet 積分の定義域}
+\label{sec:the-dirichlet-space-for-area}
+
+$du$ は $\mathrm{RCD}$ 構造の微分とし，
+\begin{equation}\label{eq:the-dirichlet-space-for-area}
+       \mathcal D=\{u\in W^{1,2}(Y,m):\ |du|\in L^2(\nu)\},\qquad
+          \mathcal A(u,v)=\int\langle du,dv\rangle\,d\nu
+\end{equation}
+と定める．$\mathcal D$ の要素の値や微分を $m,\nu$ の
+どちらに関して用いても，零集合は同じである．
+
+\begin{proposition}\label{prop:the-dirichlet-space-for-area}
+$\mathcal D\subset L^2(\nu)$ であり，
+\begin{equation}\label{eq:the-area-poincare-inequality}
+     \left\|u-\int u\,dm\right\|_{L^2(\nu)}
+                                \le C\mathcal A(u,u)^{1/2}.
+\end{equation}
+$\mathcal D$ は $L^2(\nu)$ ノルムの二乗と
+$\mathcal A(u,u)$ の和で定まる Hilbert 空間で，
+Lipschitz 関数が稠密である．
+\end{proposition}
+\begin{proof}
+$M=M_m(|du|)$ とする．元の空間での一次の Poincaré 不等式を
+半径を半減して足すと，Lebesgue 点で
+\[
+    |u(x)-\textstyle\int u\,dm|\le CM(x),\qquad
+    |u(x)-u(y)|\le C d(x,y)\big(M(x)+M(y)\big)
+\]
+となる．第二式では二点間の距離と同程度の球まで足してから，
+両方を含む球で平均を比較すればよい．可算な半径での精密値と
+倍加性を用いれば，固定した全測度集合の全ての二点で使える．
+系\ref{cor:maximal-control-in-area}から第一式は
+\eqref{eq:the-area-poincare-inequality}を与える．
+$m\le C\nu$ なので，指定ノルムで Cauchy の列は
+$W^{1,2}(Y,m)$ で極限をもち，関数と微分の $L^2(\nu)$ 極限の同定もできる．
+これで完備性を得る．
+
+次に $\{M\le j\}$ の上から $2Cj$-Lipschitz 延長 $u_j$ をとる．
+平均を引いておけば，値も定数倍の $j$ 以下にとれる．
+この集合では関数も微分も一致する．補集合での
+$|u_j|^2+|du_j|^2$ の $\nu$ 積分は $C'j^2\nu\{M>j\}=o(1)$ である．
+従って指定ノルムでの稠密性を得る．
+\end{proof}
+
+特に $F\in L^2(\nu)$，$\int F\,d\nu=0$ に対しては
+\[
+              \mathcal A(u,v)=-\int Fv\,d\nu
+                            \qquad (v\in\mathcal D)
+\]
+を満たす $u\in\mathcal D$ が定数を除いて一意に存在する．
+以下，これを面積に関する Poisson 方程式の解と呼ぶ．
+この定義は先に $D(\Delta)$ への所属を要求しない．

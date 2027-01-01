@@ -3565,4 +3565,27 @@ def check_surface_area_exponents():
     assert R(39,16)+1<4
 check_surface_area_exponents()
 
+# Surface characters §§33–40. Entries of H on the complex line, traces
+# of the two adjoint matrices, and the regularized energy.
+def check_surface_defect():
+    from sympy import Matrix
+    t,p,q,g,b,c,u,v,s,eps,D,F = symbols("t p q g b c u v s eps D F")
+    d,f = t-q, t+p
+    uv = q-p-2*t
+    assert expand(d+f+uv)==0
+    assert expand(d**2+f**2+2*g**2-t**2-(t+uv)**2-2*(g**2+p*q))==0
+    h1,h2,u1,u2,p1,p2,q1,q2,g1,g2=symbols("h1 h2 u1 u2 p1 p2 q1 q2 g1 g2")
+    M1,M2=Matrix(2,2,symbols("A:4")),Matrix(2,2,symbols("B:4"))
+    adD=Matrix([[-M1[0,0],-M1[0,1],0,u1],[-M1[1,0],-M1[1,1],0,u2],
+                [-g1,-g2,0,b],[-p1,-p2,0,c]])
+    adF=Matrix([[-M2[0,0],-M2[0,1],-u1,0],[-M2[1,0],-M2[1,1],-u2,0],
+                [-q1,-q2,-b,0],[g1,g2,-c,0]])
+    assert expand((adD**2).trace()-(M1**2).trace()+2*(p1*u1+p2*u2)-c*c)==0
+    assert expand((adF**2).trace()-(M2**2).trace()-2*(q1*u1+q2*u2)-b*b)==0
+    assert expand((s-t)**2/2+t*t-s*s-R(3,2)*((t-s/3)**2-R(4,9)*s**2))==0
+    assert 2/(R(2,3)-R(1,3))==6 and 2/(R(2,3)+R(1,3))==2
+    a = 1-eps
+    assert simplify(D**2-(D-F)**2/a**2+(1/a**2-1)*D**2-(2*D*F-F**2)/a**2)==0
+check_surface_defect()
+
 print("Auxiliary equalities and finite checks passed.")

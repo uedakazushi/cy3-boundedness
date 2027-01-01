@@ -1,0 +1,80 @@
+% !TeX root = ../surface-characters.tex
+\section{密度の方向微分と非負の残り}
+\label{sec:an-improved-square-for-the-density-gradient}
+
+正規直交垂直基底を $v$ とし，水平ベクトル $X$ に対して
+\begin{equation}\label{eq:the-defect-of-the-vertical-trace}
+       \mathcal P(X)=|H(X)|^2+2\sum_v |B_vX|^2-\langle h,X\rangle^2
+\end{equation}
+とおく．
+
+\begin{theorem}\label{thm:an-improved-square-for-the-density-gradient}
+本稿の二次元の崩壊で
+\begin{equation}\label{eq:lower-bound-for-the-vertical-defect}
+        \mathcal P(X)\ge0,\qquad
+           \sum_{i=1}^2\mathcal P(e_i)\ge c_0 |h|^2
+\end{equation}
+となる絶対定数 $c_0>0$ がある．
+従って $T(v)=\Delta v-\tr\nabla^2v$ として全ての $v\in D(\Delta)$ に対し
+\begin{align}
+      \int \big(|\nabla^2 v|^2+\mathcal P(\nabla v)\big)\,dm
+          &\le\|\Delta v\|_2^2-\|T(v)\|_2^2 ,
+                                  \label{eq:hessian-of-the-area-equation}\\
+      \|T(v)-\Delta v/3\|_2&\le \tfrac23\|\Delta v\|_2 .
+                                  \label{eq:shift-for-all-surface-branches}
+\end{align}
+\end{theorem}
+\begin{proof}
+\proofstep{複素直線における二乗長}
+補題\ref{lem:the-brackets-on-four-collapsing-directions}から
+\begin{align*}
+ |H(X)|_{\cW\times\cW}^2
+   &:=\big|H(X)|_{\cW\times\cW}\big|^2\\
+   &=\tfrac12\big(u_X^2+(p_X+q_X)^2+4g_X^2\big)\\
+   &=\tfrac12\big(u_X^2+(q_X-p_X)^2\big)
+     = t_X^2+\ell_X^2 .
+\end{align*}
+従って，$H(X)$ の $\cW$ から $\cN$ へのブロックを $L_X$ とすれば
+\begin{equation}\label{eq:exact-decomposition-of-the-vertical-defect}
+     \mathcal P(X)=|C_X|^2+\ell_X^2+2|L_X|^2+2\sum_v |B_v X|^2 .
+\end{equation}
+
+\proofstep{二方向を足したときの下界}
+$\ell$ は $\ell_X$ に対応するベクトルとする．
+$\ell=h+u$，$q-p=2h+u$ だから
+$\langle u,p-q\rangle=|h|^2-|\ell|^2$ である．
+\eqref{eq:surface-bracket-traces}より
+\[
+        2(|h|^2-|\ell|^2)
+            \le 3\big(|M_D|^2+|M_{F_0}|^2\big)
+\]
+となる．実際，二次の行列で跡の二乗は二乗長の二倍以下である．
+$z=D,F_0$ に対し
+\[
+       \langle M_z n_i,n_j\rangle
+                =-\langle z,JH(e_j)n_i\rangle-\langle B_z e_i,e_j\rangle .
+\]
+ゆえに $|M_D|^2+|M_{F_0}|^2$ は
+$2\sum_i |L_{e_i}|^2+2\sum_v|B_v|^2$ 以下である．
+\eqref{eq:exact-decomposition-of-the-vertical-defect}と合わせると
+例えば $c_0=2/3$ が使える．
+
+\proofstep{積分評価}
+\eqref{eq:surface-test-hessian}のブロックを分けると
+\eqref{eq:hessian-of-the-area-equation}を熱試験に対して得る．
+$\Delta$ のグラフノルムでの近似で各ブロックも $L^2$ 収束する．
+実際，試験の差に同じ上界を使い，勾配の点ごとの部分列極限から
+混合と垂直のブロックを同定すればよい．
+特に $T(v)=\langle h,\nabla v\rangle$ である．
+最後に
+\[
+              \tfrac12\|\Delta v-T(v)\|_2^2+\|T(v)\|_2^2
+                              \le\|\Delta v\|_2^2
+\]
+を平方完成すると \eqref{eq:shift-for-all-surface-branches}となる．
+\end{proof}
+
+二方向を足す前の $\mathcal P(X)$ だけで
+$\langle h,X\rangle^2$ を抑えたわけではない．
+このため，以下では正則化した方程式から
+$\mathcal P$ の積分を先に取り出す．

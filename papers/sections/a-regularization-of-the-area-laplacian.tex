@@ -1,0 +1,79 @@
+% !TeX root = ../surface-characters.tex
+\section{面積に関する Laplacian の正則化}
+\label{sec:a-regularization-of-the-area-laplacian}
+
+$F$ は有界な実関数とする．$0<\epsilon\le1/2$ に対して
+\[
+         a_\epsilon=1-\epsilon,\qquad
+         \omega_\epsilon=w^{-a_\epsilon},\qquad
+         c_\epsilon=\frac{\int F\omega_\epsilon\,dm}{\int\omega_\epsilon\,dm}
+\]
+とおく．命題\ref{prop:both-powers-of-the-volume-density}から
+$\omega_\epsilon\in L^2(m)$，$\omega_\epsilon\ge c>0$，
+$\sup_\epsilon\|\omega_\epsilon\|_{3/2}<\infty$ が分かる．
+以下 $c$ は $\epsilon$ によらない正の定数とする．
+
+\begin{proposition}\label{prop:a-regularization-of-the-area-laplacian}
+$\int u_\epsilon\,dm=0$ として
+\begin{equation}\label{eq:a-regularization-of-the-area-laplacian}
+       \Delta u_\epsilon-a_\epsilon T(u_\epsilon)=F-c_\epsilon
+\end{equation}
+を満たす $u_\epsilon\in D(\Delta)$ が一意に存在する．
+任意の有界な $v\in\mathcal D$ に対して
+\begin{equation}\label{eq:test-of-the-area-regularization}
+    \int\omega_\epsilon\langle du_\epsilon,dv\rangle\,dm
+           =-\int\omega_\epsilon (F-c_\epsilon)v\,dm .
+\end{equation}
+さらに
+\begin{equation}\label{eq:energy-of-the-area-regularization}
+     \int\omega_\epsilon|du_\epsilon|^2\,dm
+            =-\int\omega_\epsilon (F-c_\epsilon)u_\epsilon\,dm
+                          \le C\|F\|_\infty^2
+\end{equation}
+となる．
+\end{proposition}
+\begin{proof}
+まず $v$ が Lipschitz，$u\in D(\Delta)$ のとき
+\[
+  \int\omega_\epsilon\langle du,dv\rangle\,dm
+       =-\int v\omega_\epsilon(\Delta u-a_\epsilon T(u))\,dm
+\]
+を示す．$w$ の対数 $W$ に対する
+$\chi_N(W)=\omega_\epsilon/(1+\omega_\epsilon/N)$ は
+値と導関数が有界である．\cite[補題11.7]{XLi}の分布での式により
+\[
+   \int\chi_N(W)\langle du,dv\rangle\,dm
+      =-\int v\big(\chi_N(W)\Delta u+\chi_N'(W)T(u)\big)\,dm .
+\]
+$N\to\infty$ で $v$ が Lipschitz の場合には，
+$\omega_\epsilon\in L^2$ と他の因子の二乗可積分性により極限がとれる．
+$v$ が有界 Sobolev のときにも $\chi_N$ についての式は
+固定した $N$ で成立する．実際，一様有界な Lipschitz 近似を用いればよい．
+
+$L^2_0(m)$ を平均零の部分空間とし，$P$ をそこへの直交射影とする．
+\eqref{eq:hessian-of-the-area-equation}から
+$\|PT\Delta^{-1}\|_{L^2_0\to L^2_0}\le1$ である．
+従って $I-a_\epsilon PT\Delta^{-1}$ は可逆であり，
+$P$ を作用させた \eqref{eq:a-regularization-of-the-area-laplacian}に
+平均零の解を一意にとれる．残った定数は上の積分の式で
+$v=1$ とすると $-c_\epsilon$ である．
+
+エネルギーの式には $v$ として $u_\epsilon$ を
+$[-M,M]$ に切ったものを $\chi_N$ の式で使う．
+左辺の被積分関数は非負で $N$ に関して増大し，
+右辺は優収束を使える．次いで $M\to\infty$ とする．
+補題\ref{lem:a-local-poisson-estimate-for-mean-zero-data}の証明の
+Sobolev 不等式で $Y$ 全体を使うと
+$\|u_\epsilon\|_3\le C\|du_\epsilon\|_2$ である．
+従って
+\[
+      c\|du_\epsilon\|_2^2\le
+        \int\omega_\epsilon|du_\epsilon|^2\,dm
+             \le C'\|F\|_\infty\|du_\epsilon\|_2 ,
+\]
+ここでは $\omega_\epsilon$ の $L^{3/2}$ 上界を使った．
+これで \eqref{eq:energy-of-the-area-regularization}を得る．
+$\omega_\epsilon\le C/w$ なので，$u=u_\epsilon$ の場合の
+最初の式は命題\ref{prop:the-dirichlet-space-for-area}の
+Lipschitz 近似で $v\in\mathcal D$ に延びる．
+\end{proof}

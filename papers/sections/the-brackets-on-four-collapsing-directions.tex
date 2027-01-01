@@ -1,0 +1,68 @@
+% !TeX root = ../surface-characters.tex
+\section{四つの垂直方向における括弧の係数}
+\label{sec:the-brackets-on-four-collapsing-directions}
+
+二次元の極限の内部を調べるため，以下では $J\cH\subset E$ を仮定せず，
+密度の方向微分をより強く抑える．最初に
+\cite[定理76.1の証明]{Dual} の括弧の計算から使う部分を記す．
+とくに同定理の曲率の式はここでは用いない．
+
+$n_i=Je_i$，$i=1,2$ とし，$D,F_0=JD$ を $\cW$ の
+正規直交基底とする．この節と次節では $i$ はこの基底の添字である．
+$\cN=J\cH$ の係数を水平二平面の係数と同一視し，
+\begin{align}
+         [n_i,D]&=M_D n_i+g_i D+p_i F_0,\notag\\
+         [n_i,F_0]&=M_{F_0} n_i+q_i D-g_i F_0,
+                                \label{eq:the-surface-bracket-components}\\
+         [D,F_0]&=Ju+b D+c F_0\notag
+\end{align}
+と書く．$M_D,M_{F_0}$ は $\cN$ 上の実行列であり，
+$g,p,q,u$ は水平ベクトルである．
+
+\begin{lemma}\label{lem:the-brackets-on-four-collapsing-directions}
+$X$ を水平ベクトルとし，$g_X=\langle g,X\rangle$ 等と書く．
+\eqref{eq:the-surface-bracket-components}の表示が可能で，
+$t_X=\langle h,X\rangle$，$\ell_X=\tr C_X$ として
+\begin{align}
+          g_X^2+p_X q_X&=0,\qquad
+             q-p-u=2h,\qquad \ell_X=t_X+u_X,
+                                             \label{eq:surface-bracket-linear-parts}\\
+  H(X)|_{\cW\times\cW}
+      &=\begin{pmatrix}t_X-q_X&g_X\\g_X&t_X+p_X\end{pmatrix},
+                                             \label{eq:surface-bracket-complex-block}\\
+     c&=\tr M_D,\qquad b=-\tr M_{F_0},\notag\\
+     \tr M_D^2+\tr M_{F_0}^2
+          &=2\langle u,p-q\rangle-b^2-c^2 .  \label{eq:surface-bracket-traces}
+\end{align}
+\end{lemma}
+\begin{proof}
+補題\ref{lem:the-normal-plane-and-the-last-complex-line}の証明の
+四つの長さの旗は $J\cH\subset E$ を要しない．
+従って任意の $z\in\cV$ で $[z,\cdot\,]$ は冪零である．
+同証明の $B_{n_i}=0$，$S_{n_i}e_j=S_{n_j}e_i$，
+$[n_i,n_j]=0$ も一般に成立する．
+従って $[JX,\cdot\,]$ は $\cN$ を零にし，
+商 $\cV/\cN$ でも冪零である．商での跡が零なので表示を得て，
+行列式が零なので $g_X^2+p_X q_X=0$ を得る．
+$[D,\cdot\,]$ の跡と二乗の跡は順に
+\[
+       -\tr M_D+c,\qquad
+            \tr M_D^2-2\langle u,p\rangle+c^2
+\]
+である．$[F_0,\cdot\,]$ では
+$-\tr M_{F_0}-b$，$\tr M_{F_0}^2+2\langle u,q\rangle+b^2$
+となる．これらは零である．
+
+$S_{JX}$ の複素の跡が零であることから
+$\langle S_{JX}D,F_0\rangle=-\ell_X$ となる．
+$H(X)$ の $\cW$ ブロックの二つの対角成分を $a_X,d_X$ とおくと，
+$S_z J=J S_z$ によって
+\[
+            p_X=-\ell_X-a_X,\qquad
+            q_X=\ell_X+d_X,\qquad
+            u_X=-a_X-d_X .
+\]
+同様に $[JX,D]$ の $D$ 成分が $H(X)$ のこのブロックの
+非対角成分である．
+$t_X=\ell_X+a_X+d_X$ と合わせると残りの等式を得る．
+\end{proof}

@@ -1,0 +1,77 @@
+% !TeX root = ../surface-characters.tex
+\section{元の測度の Laplacian に戻す条件}
+\label{sec:a-criterion-for-returning-to-the-measured-laplacian}
+
+開集合 $O\subset Y$ で考える．以下，局所的な $\mathcal D$ は
+各コンパクト部分の近傍で $\mathcal D$ の関数に一致することをいう．
+局所的な $W^{1,2}(m)$ も同じとする．
+
+\begin{proposition}\label{prop:a-criterion-for-returning-to-the-measured-laplacian}
+$u$ は $O$ で局所的に $\mathcal D$ に属し，
+コンパクトな台をもつ Lipschitz 試験に対して
+\[
+             \int\langle du,dv\rangle\,d\nu=0
+\]
+とする．さらに
+\begin{equation}\label{eq:local-weight-conditioned-on-the-gradient}
+       s=|du|\in W^{1,2}_{\mathrm{loc}}(O,m),\qquad
+                             s |h|\in L^2_{\mathrm{loc}}(O,m)
+\end{equation}
+ならば，$O$ で弱い意味で
+\[
+                  \Delta u=\langle h,\nabla u\rangle\in L^2_{\mathrm{loc}}(O,m)
+\]
+である．
+\end{proposition}
+\begin{proof}
+$\varphi$ を $O$ にコンパクトな台をもつ Lipschitz 関数とし，
+$\rho_\delta$ は $[0,\delta]$ で零，$[2\delta,\infty)$ で一，
+$0\le\rho_\delta\le1$，$|\rho_\delta'|\le C/\delta$ とする．
+$b=\varphi\rho_\delta(s)$ とおけば
+$b\in W^{1,2}(m)\cap L^\infty$ で $b h\in L^2(m)$ である．
+\cite[補題11.7直後の乗数の議論]{XLi}により
+\begin{equation}\label{eq:weighted-multiplier-for-gradient}
+         bw\in W^{1,2}(m),\qquad d(bw)=w(db+b h^\flat) .
+\end{equation}
+実際，熱試験 $v$ について
+$b(\Delta v-\tr\nabla^2 v)=\langle b h,\nabla v\rangle$ であり，
+$w$ は $W=\log w$ の値域で有界な，導関数有界の関数である．
+さらに $w$ の上界より
+$\int |d(bw)|^2\,d\nu\le C\int(|db|^2+b^2|h|^2)\,dm$ となる．
+従って $bw\in\mathcal D$ である．
+
+命題\ref{prop:the-dirichlet-space-for-area}の近似に，
+台の近傍で一の Lipschitz 切断を掛けると $v=bw$ でも試験できる．
+従って
+\[
+       0=\int\big(\rho_\delta(s)\langle du,d\varphi\rangle
+          +\varphi\rho_\delta(s)\langle h,\nabla u\rangle
+          +\varphi\rho_\delta'(s)\langle du,ds\rangle\big)\,dm .
+\]
+最後の項は積分で零に近づく．実際，被積分関数の絶対値は
+$C_\varphi\boldsymbol 1_{\{0<s\le2\delta\}}|ds|$ 以下である．
+他の二項には優収束を使えばよい．
+\end{proof}
+
+\begin{corollary}\label{cor:two-independent-solutions-for-the-measure}
+定理\ref{thm:passage-to-the-area-poisson-equation}の二つの解
+$u_1,u_2$ の右辺が $O$ で零とする．
+ある $C$ があって，ほとんど至る所で
+\begin{equation}\label{eq:comparable-singular-values-for-two-harmonics}
+       (|du_1|^2+|du_2|^2) I
+               \le C\big(\nabla u_1\otimes\nabla u_1+
+                          \nabla u_2\otimes\nabla u_2\big)
+\end{equation}
+ならば，両方の解に前の命題が適用できる．
+\end{corollary}
+\begin{proof}
+\eqref{eq:comparable-singular-values-for-two-harmonics}を
+非負な二次形式 $\mathcal P$ と縮約し，
+\eqref{eq:lower-bound-for-the-vertical-defect}を使えば
+\[
+       c_0(|du_1|^2+|du_2|^2)|h|^2
+                 \le C\big(\mathcal P(\nabla u_1)+\mathcal P(\nabla u_2)\big) .
+\]
+右辺は可積分であり，長さの微分の評価も
+\eqref{eq:estimates-for-the-area-poisson-equation}に含まれる．
+\end{proof}
