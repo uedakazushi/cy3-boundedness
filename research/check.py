@@ -2652,4 +2652,27 @@ def mixed_angular_moments():
 
 mixed_angular_moments()
 
+def alternating_divergence():
+    # Columns are derivatives in a pointwise orthonormal horizontal frame.
+    w, F, q, g, a, b, z, h, r, s, t = symbols("w F q g a b z h r s t")
+    A, B, C, E, I, K, u, p, m = symbols("A B C E I K u p m")
+    T = Matrix([r,s,t])
+    DT = Matrix([[A,B,C],[B,E,I],[C,I,K]])
+    X = Matrix([0,0,1])
+    DX = Matrix([[-q,0,a],[0,-q,b],[0,0,0]])
+    Z = Matrix([z,h,0])
+    DZ = Matrix([[u,p,q*z],[p,g-u,q*h],[q*z,q*h,-a*z-b*h]])
+    drift = Matrix([a,b,m])
+    sigma, eta = T.dot(X), T.dot(Z)
+    ds, de = DT.T*X+DX.T*T, DT.T*Z+DZ.T*T
+    W = sigma*Z-eta*X
+    DW = Z*ds.T+sigma*DZ-X*de.T-eta*DX
+    assert simplify(DW.trace()-sigma*g) == 0
+    derived = W*(X-F/w*drift).T+F/w*DW
+    assert simplify(derived.trace()+F/w*drift.dot(W)-F/w*sigma*g+eta) == 0
+    assert X.dot(W) == -eta
+    assert R(12)-3*R(3,2) == R(15,2)
+
+alternating_divergence()
+
 print("Auxiliary equalities and finite checks passed.")

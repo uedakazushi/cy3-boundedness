@@ -1,0 +1,88 @@
+% !TeX root = ../limit-duality.tex
+\section{角座標と横方向から作る交代形式の発散}\label{sec:transverse-divergence}
+
+第\ref{sec:vanishing-on-faces}節の $u$ と
+\eqref{eq:signed-transverse-primitive}の $F$ を固定する．
+第\ref{sec:planar-test}節の $Z,g$ を用い，
+\[
+       T=\nabla v,\quad \sigma=\langle T,\xi\rangle,\quad
+       \eta=\langle T,Z\rangle,\quad
+       K_v=\frac{F}{w}(\sigma Z-\eta\xi)
+\]
+とおく．$v$ は可算族の熱試験とする．
+$F,\xi,\sigma$ は水平三平面の向きを替えると符号を変え，
+$Z$ は指標の符号によらないので，$K_v$ は大域的に定まる．
+
+\begin{lemma}\label{lem:transverse-divergence}
+\begin{equation}\label{eq:better-two}
+              Y_*:=|\alpha|/w\in L^l(m)
+                             \qquad\text{となる }l>2\text{ がある}
+\end{equation}
+とする．このとき
+\begin{align}
+ |K_v|&\le(\pi/2) u |T|Y_* ,                                  \label{eq:k-size}\\
+ \operatorname{div}_m K_v
+             &=G_v:=\frac{F}{w}\sigma g-\eta                     \label{eq:k-div}
+\end{align}
+である．第二式は各三つ組の正の閾値で切断した
+有界 Sobolev 関数に対する発散の等式である．
+$G_v$ は全体で $L^1(m)$ に属する．
+\end{lemma}
+\begin{proof}
+$Z\perp\xi$ で，$Z= (\arctan z)\alpha$ であるから
+\eqref{eq:k-size}が従う．
+$g/w\le |\alpha|^2/w=w Y_*^2$，$w\le C$ により可積分性も分かる．
+
+\proofstep{枠上の相殺}
+$\operatorname{div}_0$ は水平方向の共変微分の跡とする．
+\eqref{eq:complex-geometry}，\eqref{eq:complex-character}，
+\eqref{eq:complex-character-line}と $dz(\xi)=0$ により
+\[
+    \nabla_Z\xi=-qZ,\qquad
+    \nabla_\xi Z=q Z-\langle a,Z\rangle\xi,\qquad
+    \operatorname{div}_0\xi=-2q,\qquad
+    \operatorname{div}_0 Z=g-\langle a,Z\rangle .
+\]
+$W_v=\sigma Z-\eta\xi$ とする．$T$ の微分を含む二項は
+$\operatorname{Hess}v$ の対称性で消え，
+\[
+ \begin{split}
+    \operatorname{div}_0 W_v
+       &=\sigma(g-\langle a,Z\rangle)+2q\eta
+                  +\langle T,\nabla_Z\xi-\nabla_\xi Z\rangle\\
+       &=\sigma g .
+ \end{split}
+\]
+重み付き発散に加わる $h$ は $1/w$ の微分で消え，
+$dF(W_v)=-w\eta$ である．これで \eqref{eq:k-div}を得る．
+
+\proofstep{枠上で許される試験}
+形式計算を積分の形にする．正の閾値を少し下げ，
+まず $w$ を小さい値で，$|\alpha|$ を大きい値で切断する．
+これらの切断を掛けた $K_v$ の三つの勾配への係数は，
+さらに枠の切断を掛ければ有界 Sobolev 関数となる．
+実際，$F$ には補題\ref{lem:signed-transverse-primitive}を，
+$w$ には \cite[第11.6節]{XLi} を，$Z$ の成分には
+命題\ref{prop:planar-div}の成分を微分する議論を使う．
+三本が独立ならば，逆 Gram 行列と $B$ を用いて $\xi$ の成分も
+向きを指定した枠で微分できる．$h$ と枠の接続の長さは
+$\sum_{j=1}^3|\mathcal S(v_j)|$ の定数倍以下であり，二乗可積分である．
+各係数と試験の積に対して各勾配の発散の式を使って加えれば，
+$\Delta v_j=\operatorname{div}_0\nabla v_j+\langle h,\nabla v_j\rangle$
+により前段の計算が適用できる．
+
+$w$ の下限を固定し，先に $|\alpha|$ の切断を外す．
+帯 $N\le|\alpha|\le2N$ 上で切断の微分から来る項は
+\[
+       C |K_v|\,(1+|j_*|/N)\sum_j|\mathcal S(v_j)|
+\]
+で抑えられる．これは補題\ref{lem:complex-character}と
+三本の勾配での接続の評価，または補題\ref{lem:planar-test}による．
+次に $w$ の下限を零にする．$\delta\le w\le2\delta$ の帯では
+$C|K_v||h|$ が上界である．いずれも \eqref{eq:k-size}により
+可積分な上界があり，帯が消えるから誤差の積分は零に近づく．
+\end{proof}
+
+特に，$\operatorname{div}_m Z=g$ が初めから全空間で成立するとは
+仮定していない．$K_v$ の導入によって，元の発散の式にはなかった
+$u|T|$ が \eqref{eq:k-size}に現れる．

@@ -1,0 +1,48 @@
+% !TeX root = ../limit-duality.tex
+\section{横方向の試験を極限にとること}\label{sec:global-angular-trace}
+
+\begin{theorem}\label{thm:global-angular-trace}
+系\ref{cor:remaining-dimensions}の変形点で本質次元三とし，
+定理\ref{thm:vanishing-on-faces}の外部入力を用いる．
+補題\ref{lem:transverse-divergence}の設定で
+\eqref{eq:better-two}が成り立つとする．このとき
+\begin{equation}\label{eq:global-angular-trace}
+                          \alpha=0\qquad m\text{-a.e.}
+\end{equation}
+である．
+\end{theorem}
+\begin{proof}
+可算な熱試験に $U=u^2/2$ を時刻 $1/j$ の熱流にかけた関数を加える．
+$u$ は前節までの枠の選択によらず，補題\ref{lem:transverse-caps}と
+\cite[第17節]{XLi} により定められている．
+定理\ref{thm:zero-rank}以下の可算族にはこの拡大した族を使える．
+実際，可算性，熱試験としての近似および最初の稠密族を含むことしか
+必要としない．
+
+この族の任意の $v$ に対し $S=u|\nabla v|$ とおく．
+各 Gram 行列式を $D_a$ とすれば，$U_3$ は全測度で，
+$S$ は非負有界な $W^{1,2}$ 関数である．
+$S_* = u|\nabla v|_*$ だから
+定理\ref{thm:vanishing-on-faces}を $p=l/(l-1)<2$ に対して使える．
+補題\ref{lem:transverse-divergence}と
+命題\ref{prop:vanishing-product-cutoff}により
+\begin{equation}\label{eq:global-angular-test}
+                \int \frac{F}{w}\langle\nabla v,\xi\rangle g\,dm
+                         =\int\langle\nabla v,Z\rangle\,dm .
+\end{equation}
+$U$ は Lipschitz であり，その熱流の勾配は一様に有界で
+$L^2$ で $\nabla U$ に収束する．部分列でほとんど至る所の収束を使い，
+$g/w$ と $Z$ の一乗可積分性から $v=U$ とできる．
+すると \eqref{eq:signed-transverse-primitive}より
+\[
+                    \int u^2 g\,dm=0 .
+\]
+$u>0$ がほとんど至る所で成立し，$g=|\alpha|^2/(1+z^2)$ であるから
+結論を得る．
+\end{proof}
+
+同じ結論は第五の長さでの $z',\alpha'$ についても，
+補題\ref{lem:complex-character}の等式と
+\eqref{eq:better-two}が成立すれば使える．
+元の角座標の発散を試験一に直接適用する箇所はない．
+特に $\{u>0\}$ の大域的な向きや $z$ の大域的な符号を選ぶ必要もない．

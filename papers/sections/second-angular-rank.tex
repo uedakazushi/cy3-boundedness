@@ -1,0 +1,33 @@
+% !TeX root = ../limit-duality.tex
+\section{最初の円周が横方向に対応する場合の第五の長さ}\label{sec:second-angular-rank}
+
+\begin{theorem}\label{thm:second-angular-rank}
+定理\ref{thm:first-circle}の設定で，$A=\R\nu$ が
+ほとんど至る所で成立するとする．命題\ref{prop:second-angular-data}，
+定理\ref{thm:fifth-periods}の外部入力を用いれば，
+ある有限標本で正の確率で第五の長さの二つの整数の釣り合いの周期が
+実一次独立となる．さらに定理\ref{thm:hessian-peaks}と
+定理\ref{thm:fifth-chern}の外部入力の下で，
+\eqref{eq:many-large-centres}，\eqref{eq:peak-ball}と
+\eqref{eq:chern-angle-growth}，\eqref{eq:chern-angle-degree}が，
+\eqref{eq:fifth-period-condition}を追加せず成立する．
+\end{theorem}
+\begin{proof}
+$r'=2$ ならば定理\ref{thm:fifth-periods}をそのまま使える．
+$r'=1$ で独立な二周期が得られなければ，
+同定理の証明の $z',\alpha'$ を使う．
+$\mathfrak B\lambda'=0$ と \eqref{eq:second-angular-transport}により
+補題\ref{lem:complex-character}の等式が成り立つ．
+$Q$ は正の定数だから，命題\ref{prop:fifth-weight}により
+\[
+                0<|\alpha'|/w=Q'/Q\in L^3(m) .
+\]
+これは定理\ref{thm:global-angular-trace}に反する．
+従ってどちらの場合も二周期が得られる．
+定理\ref{thm:hessian-peaks}の証明はこの二周期の存在にのみ
+\eqref{eq:fifth-period-condition}を用いたから，その結論が従う．
+定理\ref{thm:fifth-chern}の証明を続けて用いれば二つの評価も従う．
+\end{proof}
+
+特に $s_i/v_i$ に上界を要求せず，また熱試験の全ての勾配が消える
+集合の Hausdorff 次元を制限する必要がない．

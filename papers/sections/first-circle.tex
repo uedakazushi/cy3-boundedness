@@ -1,0 +1,48 @@
+% !TeX root = ../limit-duality.tex
+\section{最初のトーラスの次元と交叉数の極限}\label{sec:first-circle}
+
+\begin{theorem}\label{thm:first-circle}
+系\ref{cor:remaining-dimensions}の変形点で本質次元三とし，
+定理\ref{thm:global-angular-trace}，
+定理\ref{thm:weighted-angular-endpoints}および
+命題\ref{prop:complex-angular-plane}の外部入力を用いる．
+このとき，最初のトーラスについて
+\begin{equation}\label{eq:first-circle}
+                       r=1,\qquad j\ne0,\qquad s_i=o(t_i)
+\end{equation}
+である．特に $A$ は $\mathcal W$ に含まれない．
+また $A=\R\nu$ がほとんど至る所で成り立たない場合，
+この円周の原始指標に対し
+\begin{equation}\label{eq:circle-endpoint}
+     |\lambda_{\mathcal W}|\in L^{2,\infty}(m),\qquad
+     |\lambda_{\mathcal W}|\notin L^l(m)\quad\text{for every }l>2 .
+\end{equation}
+\end{theorem}
+\begin{proof}
+命題\ref{prop:complex-angular-plane}により $r=1,2$ であり，
+$r=2$ なら $j\ne0$ である．
+$j=0$ または $r=2$ では，第\ref{sec:complex-character}節で選んだ
+$b_*$ は，$\mathcal W$ の非零の実指標を与える．
+従って $|\alpha|=w|\lambda|>0$ である．
+定理\ref{thm:weighted-angular-endpoints}により
+$|\alpha|/w\in L^{2\sqrt2,\infty}$ なので，例えば $l=5/2$ で
+\eqref{eq:better-two}が成り立つ．
+定理\ref{thm:global-angular-trace}に矛盾する．
+従って $r=1,\ j\ne0$ でなければならない．第四と第五の長さの比に
+ついては，最初のトーラスが円周であることと同値である．
+比が収束しなければ，零に近づかない部分列で再び同じ議論を行えばよい．
+
+この場合の原始指標の $\mathcal W$ 成分は，
+$|\lambda_{\mathcal W}|=|\alpha|/w$ を満たす．
+零でない部分が正の測度をもつなら，定理\ref{thm:global-angular-trace}
+によりどの $l>2$ に対しても $L^l$ に入らない．
+弱二乗評価は系\ref{cor:weak-band}による．
+\end{proof}
+
+\cite[定理23.1]{XLi} の仮定のうち，整三次類の第一極小値に
+第四の長さを掛けた量の発散はここでは課していない．
+実際，\eqref{eq:circle-endpoint}の場合には
+定理\ref{thm:fourth-minimum}で同氏の単位での積が零に近づく．
+ここでは代わりに変形点の選択を使った一つの実位相，
+二つの直交する実指標の混合した冪，および横方向の原始関数の
+境界値を用いた．

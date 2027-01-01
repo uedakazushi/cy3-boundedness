@@ -1,0 +1,87 @@
+% !TeX root = ../limit-duality.tex
+\section{枠の外で積が消えるときの発散の等式}\label{sec:vanishing-product-cutoff}
+
+\begin{proposition}\label{prop:vanishing-product-cutoff}
+可算個の有界な $W^{1,2}$ 関数 $D_a\ge0$ をとり，
+精密値が一つでも正となる集合を $U_3$ と書き，$m(Y\setminus U_3)=0$ とする．
+$S\ge0$ は有界な $W^{1,2}$ 関数であり，$1<p<2$ のある $p$ に対して，
+\eqref{eq:face-measure}を満たす全ての有限正測度に関して，
+$U_3$ の外でほとんど至る所 $S_*=0$ とする．
+$K$ はベクトル場，$G\in L^1$ とし，
+\[
+                  |K|\le S Y_*,\qquad
+                       Y_*\in L^l,\qquad 1/p+1/l=1
+\]
+とする．各 $D_a$ の正の閾値で切断した有界 Sobolev 関数 $\varphi$ に対し
+$\int\varphi G\,dm=-\int d\varphi(K)\,dm$ ならば
+\begin{equation}\label{eq:vanishing-product-cutoff}
+                               \int G\,dm=0 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+$n=1+Y_*$ とし，$Y_*$ は非負としてよい．
+\proofstep{正の閾値のところ}
+$\delta>0$ を固定し，$[0,\delta]$ で零，$[2\delta,\infty)$ で一の
+$[0,1]$ 値の滑らかな関数 $\rho$ を $|\rho'|\le C/\delta$ としてとる．
+$\varphi=\rho(S)$ を用いた等式を示す．
+定理\ref{thm:fast-density-set}の証明と同じく，$D_a$ と $S$ の
+精密値が全て相対的に連続となるコンパクト集合 $C_0$ をとる．
+除いた開球の列に対応する切断の最初の $j$ 個の最大値を $c_j$ とすると
+\[
+               \sup_j\int n(c_j+|dc_j|)\,dm<\epsilon
+\]
+とできる．実際，$s^p\operatorname{Av}_{B_{3s}}|dD_a|^2$ または
+$S$ に対する同様の量が大きいところを除くので，各切断の
+$W^{1,p}$ ノルムの $p$ 乗の和がいくらでも小さくなる．
+残りでの平均二乗偏差の上界は半径の $2-p$ 乗の定数倍である．
+
+コンパクト集合 $C_1=C_0\cap\{S_*\ge\delta\}\setminus U_3$ に台をもつ
+有限正測度で
+\begin{equation}\label{eq:product-cost}
+                     \lambda(B_s(y))\le s^{-1}\int_{B_{2s}(y)}n\,dm
+\end{equation}
+を満たすものは零である．実際，定理\ref{thm:fast-density-set}の
+小球の比較を $\nu=n^l m$ に使う．
+$D(s)=\lambda(B_s(y))/m(B_s(y))$ とすると，
+$\lambda$ に関してほとんど全ての $y$ で
+\[
+               D(s)\le C_y s^{-1}D(10s)^{1/l}
+                         \quad\Longrightarrow\quad
+               D(s)\le C'_y s^{-p} .
+\]
+定数と半径の閾値で可算個に分ければ，各制限が
+\eqref{eq:face-measure}を満たす．従って仮定に反する非零の制限はない．
+
+定理\ref{thm:frame-cutoff}の Hahn--Banach の議論を
+\eqref{eq:product-cost}の費用に使い，$C_1$ の開近傍で一の
+Lipschitz 切断 $0\le c\le1$ で
+$\int n(c+|dc|)\,dm<\epsilon$ となるものをとる．
+$C_0\cap\{S_*\ge\delta\}$ からこの近傍を除いたコンパクト集合上で，
+有限個の $D_a$ の正の閾値による分割 $\sigma_a$ をとる．
+$\zeta_j=(1-c-c_j)_+\downarrow\zeta$ とすれば
+$\rho(S)\zeta(1-\sum_a\sigma_a)=0$ がほとんど至る所で成り立つ．
+
+\proofstep{分割の消去と積の小さいところ}
+$\rho(S)\zeta_j\sigma_a$ を試験して加える．分割は固定しているので，
+$j\to\infty$ で分割の微分の和の項は零となる．
+実際，$\rho(S)\zeta>0$ の上では $\sum_a\sigma_a=1$ だから
+局所性によりその微分は零である．
+$\rho(S)=0$ では $d\rho(S)=0$ でもある．
+$d\zeta_j$ の項の絶対値の積分は $2\|S\|_\infty\epsilon$ 以下である．
+また $\int(1-\zeta)\,dm\le2\epsilon$ であり，
+$|G|+|d\rho(S)|\,|K|$ は固定した $\delta$ で可積分である．
+$\epsilon\downarrow0$ として
+\[
+                  \int \rho(S)G\,dm=-\int\rho'(S)dS(K)\,dm
+\]
+を得る．右辺は $\delta\le S\le2\delta$ における
+$C\int |dS| Y_*\,dm$ 以下で，$\delta\downarrow0$ で零となる．
+よって $\int_{\{S>0\}}G\,dm=0$ である．
+
+最後に $G=0$ が $\{S=0\}$ 上ほとんど至る所で成立することを確認する．
+有界な Lipschitz 関数と正の閾値の切断を試験として使う．
+各枠上で有界な試験に $1-\rho(S)$ を掛ければ，同じ帯の評価で
+$\delta\downarrow0$ のとき右辺は零となる．
+従って $\{S=0\}$ に制限した $G$ は各閾値上で零である．
+可算個の枠を合わせて \eqref{eq:vanishing-product-cutoff}を得る．
+\end{proof}

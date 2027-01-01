@@ -1,0 +1,87 @@
+% !TeX root = ../limit-duality.tex
+\section{三次元の極限で次数に必要な増大率}\label{sec:three-degree-threshold}
+
+\begin{theorem}\label{thm:three-degree-threshold}
+系\ref{cor:remaining-dimensions}の変形点で本質次元三とする．
+定理\ref{thm:first-circle}，\ref{thm:second-angular-rank}，
+\ref{thm:shorter-minimum}と命題\ref{prop:integral-angle}の
+外部入力を用いる．このとき
+\begin{equation}\label{eq:three-degree-threshold}
+             D_i^{3/2}t_i\longrightarrow\infty,\qquad
+             \frac{d_i}{D_i^{15/2}}\longrightarrow\infty .
+\end{equation}
+さらに，$N_i^*=\min\{\log(2+c_i),\log(2+D_i)\}$ とすると，
+次のいずれかが成り立つ．
+\begin{enumerate}
+\item $A=\R\nu$ がほとんど至る所で成立し，
+\[
+   \liminf_i t_i N_i^*>0,\qquad c_i\to\infty,\qquad
+          d_i\ge c_* D_i^{12}/(N_i^*)^3 .
+\]
+\item \eqref{eq:circle-endpoint}が成り立ち，
+\[
+       v_i\le C t_i s_i,\quad
+       D_i^3 t_i\lambda_{1,i}\to0,\quad
+       \lambda_{1,i}=o(s_i),\quad \liminf_i\lambda_{2,i}>0 .
+\]
+この場合，原始指標の向きを $j>0$ とし，
+命題\ref{prop:integral-angle}の整数を $n_i$ とすれば，その部分列で
+\begin{equation}\label{eq:tilted-degree}
+       d_i\asymp n_i^3 D_i^{12}t_i^3,\qquad
+       d_i/(D_i^{15/2}n_i^3)\to\infty,\qquad
+       \lambda_{1,i}=o(D_i n_i/d_i^{1/3}) .
+\end{equation}
+\end{enumerate}
+定数は列に依存してよい．
+\end{theorem}
+
+\begin{proof}
+定理\ref{thm:first-circle}により $s_i=o(t_i)$ かつ $j$ は非零である．
+まず $A=\R\nu$ のとき，定理\ref{thm:second-angular-rank}より
+\eqref{eq:chern-angle-growth}が成り立つ．
+特に $c_i\to\infty$ で，$t_i\log(2+c_i)$ は零から離れる．
+また $D_i^{-6}\asymp t_i s_i v_i\le C t_i s_i^2$ より
+$t_i/s_i\le C D_i^3$ である．
+従って $t_i\log(2+D_i)$ も零から離れる．これで
+$D_i^{3/2}t_i\to\infty$ および第一の場合の各結論を得る．
+
+そうでなければ，定理\ref{thm:first-circle}の最後の主張と
+定理\ref{thm:shorter-minimum}の第一の場合が適用できる．特に
+\[
+         D_i^{-6}\le C t_i^2s_i^2=o(t_i^4)
+\]
+であり，再び $D_i^{3/2}t_i\to\infty$ となる．第一極小値と
+第二極小値の残りの評価は \eqref{eq:fourth-minimum}による．
+
+両方の場合に \eqref{eq:angle-lower-degree}より
+\[
+            d_i/D_i^{15/2}\ge c_1(D_i^{3/2}t_i)^3\to\infty .
+\]
+$n_i$ をとった部分列では $6D_i^4t_i n_i/d_i^{1/3}\to j>0$ である．
+よって $d_i\asymp n_i^3D_i^{12}t_i^3$ であり，
+$D_i n_i/d_i^{1/3}\asymp 1/(D_i^3t_i)$ を使って
+\eqref{eq:tilted-degree}も従う．
+\end{proof}
+
+\begin{corollary}\label{cor:three-degree-threshold}
+同じ変形点で $d_i=O(D_i^{15/2})$ ならば，
+どの集積極限の本質次元も一または二である．
+また本質次元三で
+\[
+   \sup_i c_i<\infty
+       \quad\text{または}\quad d_i=o\big(D_i^{12}/(N_i^*)^3\big)
+\]
+ならば，必ず定理\ref{thm:three-degree-threshold}の第二の場合であり，
+$D_i^{3/2}\lambda_{1,i}\to0$ となる．
+\end{corollary}
+\begin{proof}
+最初の主張は系\ref{cor:remaining-dimensions}と
+\eqref{eq:three-degree-threshold}による．
+最後の主張は第一の場合の評価と矛盾するので，
+第二の場合の $D_i^3 t_i\lambda_{1,i}\to0$ と
+\eqref{eq:three-degree-threshold}を使えばよい．
+\end{proof}
+
+累乗の指数 $15/2$ は $12-3\cdot(3/2)$ から来る．
+第三 Betti 数のみで三次元の可能性を排除するには，なお両方の場合を
+扱う必要がある．
