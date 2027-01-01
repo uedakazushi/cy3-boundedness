@@ -1,0 +1,51 @@
+% !TeX root = ../frame-development.tex
+\section{一つの拡大領域からの二つの周期}\label{sec:local-interval-periods}
+
+\begin{proof}[定理\ref{thm:interval-many-balls}の証明]
+\eqref{eq:many-small-centers} を仮定し，
+補題\ref{lem:first-local-centers}で選んだ中心のまわりで
+命題\ref{prop:local-lattice-transfer}，
+\ref{prop:interval-low-cones} と第\ref{sec:interval-low-sign}節の
+結論を用いる．
+補題\ref{lem:shorter-pair} は，第一の因子の正則部分の
+一つの球で二つの円周を残して得られる．
+この構成に必要な \eqref{eq:pair-summation} は
+命題\ref{prop:local-lattice-transfer}の証明の通りであり，
+$\gamma_i$ に関する上界も同じである．
+従って任意の $0\ne\xi\in\Lambda_4^*$ に対し
+\eqref{eq:shorter-pair}の整三次類を得る．
+
+もう一つの類には命題\ref{prop:fourth-low-sum}と
+補題\ref{lem:interval-low-sign}を使う．
+\eqref{eq:fourth-sum} の和は \eqref{eq:interval-low-sign}の
+$j_i(a)$ の和の定数倍以上である．
+実際，ここで使う全ての球は $B_i'$ 内にあり，
+$\vartheta$ は半径 $a$ の球上で $c/V_a$ 以上である．
+補題\ref{lem:harmonic-third-circle}の貼り合わせで得た第三の角を
+含む四つの座標について，命題\ref{prop:fourth-projection}の証明で
+\eqref{eq:odd-preservation} を使える．
+この後，格子の横断方向を同定して局所の角を貼り合わせる際には，
+体積比較，印と平行移動の同定，一様 Lipschitz の近似の収束，
+及び \eqref{eq:fourth-gamma} を用いる．
+よって命題\ref{prop:fourth-angles}の証明で同じ $\xi$ に対して
+\eqref{eq:longer-pair} が成り立つ．
+
+二つの類のノルムは，定数倍を除きそれぞれ
+$\eta_i^0=\sqrt{V_i}/(r_i t_i)$，$\eta_i^1=\sqrt{V_i}/(u_i t_i)$
+以下である．$(\eta_i^0)^2\le(\eta_i^1)^2\le C r_i$ であり，
+これらで規格化した周期は非零で互いに直交する二つの極限をもつ．
+定理\ref{thm:interval-contradiction}の最後と同じく，
+$b_3>2$ なら \eqref{eq:frame-small-area} に，
+$b_3=2$ なら交叉数の整数性に反する．
+これで \eqref{eq:interval-many-balls} が成立する．
+
+最後に任意の半径 $\rho>0$ と非負可測関数 $F$ に対して
+\[
+        \int_{X_i}\left(\av_{B_\rho(x)} F(y)\,d\mu_i(y)\right)d\mu_i(x)
+                        \le 2^6\int_{X_i}F\,d\mu_i .
+\]
+実際，$d(x,y)<\rho$ のときは
+$\mu_i(B_\rho(y))\le 2^6\mu_i(B_\rho(x))$ である．
+$\eta=1/2$ で得た半径と $F=F_i$ に適用すれば
+\eqref{eq:interval-low-global} が従う．
+\end{proof}

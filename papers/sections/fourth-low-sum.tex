@@ -1,0 +1,60 @@
+% !TeX root = ../frame-development.tex
+\section{第四の長さまで足し合わせるときの残りの冪}\label{sec:fourth-low-sum}
+
+\begin{proposition}\label{prop:fourth-low-sum}
+\eqref{eq:many-small-centers}の下で，定理\ref{thm:fourth-marked-volume}
+の結論は \eqref{eq:interval-low-cones}，\eqref{eq:cone-weak-low}
+を用いて成立する．
+\end{proposition}
+\begin{proof}
+\proofstep{二つの横断座標}
+補題\ref{lem:two-selected}で高さの帯に対する上界が
+$\epsilon_i^p t$ となったので，$\lambda_i^*$ を選んで
+\begin{equation}\label{eq:fourth-cost-low}
+ \int_{\mathcal T_i(t,\lambda_i^*,A_0)} D_i^0\,dm_i
+       \le C_{A_0}\epsilon_i^p
+                \frac{t^{3/2} C_i^{1/2}}{B_i}
+                            \qquad (T_i\le t\le C_i)
+\end{equation}
+とできる．実際，$\lambda$ の積分による因子は $2A_0 t/B_i$，
+二進半径の和をとるときの損失は $(C_i/t)^{1/2}$ のままでよい．
+\eqref{eq:fourth-gamma}も同時に課す．
+
+\proofstep{半径の和}
+$T_i\le b_i=o(C_i)$，$q_i\in\mathcal T_i(b_i,\lambda_i^*,A_0)$
+とし，まず $V_a(q_i)\ge c_0 V_a(y_i)$ を
+$b_i$ から固定半径まで課す．
+$a\ge C_i$ の範囲は \eqref{eq:cone-power-low}で扱える．
+$b_i\le a\le C_i$ ならば，
+$V_a(y_i)\asymp a^4/(B_i C_i)$ であり，
+\eqref{eq:fourth-cost-low}と高さの帯，遠方の積分の上界を
+順に使って
+\begin{align*}
+  V_a(q_i)K_{i,a}(q_i)^p
+      &\le C\epsilon_i^p\left(
+        \frac{a^{3/2}C_i^{1/2}}{B_i}
+               +C_i(a/C_i)^{N_0}\right)+o(1)a^{N_0},\\
+  (aK_{i,a}(q_i))^p
+      &\le C'\epsilon_i^p\left(C_i^{3/2}a^{3/10}
+               +B_i C_i^{4/5}(a/C_i)^{N_0-6/5}\right)
+              +o(1) B_i C_i a^{N_0-6/5} .
+\end{align*}
+$o(1)$ は半径によらない．この計算では
+$p+3/2-4=3/10>0$ であることが重要である．
+各項の $1/p$ 乗をとっても幾何級数の和で抑えられ，
+\eqref{eq:fourth-sum}の誤差の和が零に近づく．
+
+\proofstep{体積比の下界}
+補題\ref{lem:twist-localization}と
+系\ref{cor:lower-twist-path}を用いて跡の比を比較し，
+\eqref{eq:cone-weak-low} を得る．
+第\ref{sec:interval-low-cones}節と同じく，
+極限での跡の式を使えるから \eqref{eq:fourth-group} と
+\eqref{eq:exact-ball} が従う．
+$C_i$ 以上での体積比較と，その固定倍での極限は
+命題\ref{prop:interval-low-cones}に含まれている．
+従って体積比が $1/(2N)$ に下がる最大の半径があれば
+$o(C_i)$ であり，その半径に対して上の式が適用できる．
+\eqref{eq:exact-ball} による比の下界に反するので
+体積比の仮定を除ける．
+\end{proof}

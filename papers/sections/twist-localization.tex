@@ -1,0 +1,44 @@
+% !TeX root = ../frame-development.tex
+\section{交換子の評価に必要な曲率の範囲}\label{sec:twist-localization}
+
+第\ref{sec:lower-twist-target}節の閉 Kähler 多様体で
+$U_\chi=\supp\chi$ とおく．
+
+\begin{lemma}\label{lem:twist-localization}
+定理\ref{thm:lower-twist-target} と系\ref{cor:lower-twist-path}で，
+\begin{equation}\label{eq:twist-localization}
+   d_0=Y^p+\one_{U'} S^{p/2},\qquad
+      U'\supset \{w:d(w,U_\chi)<10 b\}
+\end{equation}
+としてよい．ここで $U'$ は可測集合であり，$p=14/5$ である．
+中央値を比較する大きい方の半径 $r$ でこの近傍を広げる必要はない．
+\end{lemma}
+\begin{proof}
+再び $b=1$ の単位で考える．
+\eqref{eq:twist-form}では，$S$ の付く全ての項は，
+部分積分の前に $D^a$ を係数にもつ項である．
+$D^a$ もその微分も $U_\chi$ の外で零であり，
+$Y$ の台も $U_\chi$ 内である．
+補題\ref{lem:twist-moving-cut}の証明で切断の微分から出る項にも，
+$D^a$ またはその微分が掛かる．
+従って \eqref{eq:cut-twist-derivative} の $B_0$ には
+$\one_{U_\chi}$ を掛けてよい．
+また，命題\ref{prop:lower-twist-diagonal}で，二つの端の差の
+上界に使った $\one_{\{H_*\ge M\}}H_*$ にも
+$\one_{U_\chi}$ を掛けてよい．これは $s=0$ では $x$ に，
+$s=1/2$ では積の途中の点 $w$ に掛ける．
+
+従って \eqref{eq:column-global} と \eqref{eq:column-global-shell}
+の積分領域は $U_\chi$ 内に限ってよい．
+その証明で $U_\chi$ に交わる単位球だけを残すと，
+それぞれの八倍球は $U'$ に入る．そこでの
+補題\ref{lem:column-weighted-energy} と
+補題\ref{lem:column-parabolic-cut} の局所計算には
+\eqref{eq:twist-localization} の曲率だけで足りる．
+積分領域を限るのは非負の上界をとった後なので，
+$U_\chi$ や $U'$ の境界での微分は生じない．
+熱核の零階と Laplacian の上界，及び短い時間の核についての
+補題\ref{lem:small-kernel-rows}は曲率の積分によらない．
+これで命題\ref{prop:lower-twist-diagonal} が従い，
+跡と中央値の比較にはそのほかに $Y$ しか使われない．
+\end{proof}

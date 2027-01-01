@@ -1,0 +1,65 @@
+% !TeX root = ../frame-development.tex
+\section{正則な部分の格子に使う指数}\label{sec:local-lattice-transfer}
+
+\begin{proposition}\label{prop:local-lattice-transfer}
+補題\ref{lem:first-local-centers}の中心において，
+定理\ref{thm:first-singular} の二つの場合に帰着する．
+第\ref{sec:finite-reduction}--\ref{sec:typical-lift}節で使う
+枠，正則部分での座標と開被覆の積分評価は $p=14/5$ となる．
+\end{proposition}
+\begin{proof}
+\proofstep{最初の因子}
+第\ref{sec:smooth-basic}節の滑らかな関数の近似では，
+枠の上での熱流，関数の一様近似と微分の二乗強収束があればよい．
+これは系\ref{cor:seven-fifths-mark}で得られる．
+命題\ref{prop:nerve-frame}の閉形式は固定個数の一様 Lipschitz の
+関数で作る．従ってその内積の極限に必要な微分の積も収束する．
+命題\ref{prop:first-degree}と定理\ref{thm:first-factor}の証明は
+この収束，$\gamma_i$ の局所上界，及び
+\eqref{eq:frame-small-area}（$b_3>2$ のとき）を用いるので変わらない．
+
+\proofstep{枠の微分}
+定理\ref{thm:finite-reduction}で $H$ を固定群とするテンソルの組を
+定理\ref{thm:tensor-gradient-convergence}の
+\eqref{eq:seven-fifths-constant}で近似する．
+管状近傍への切断と射影で微分は定数倍以下なので
+\eqref{eq:finite-reduction} を $p=14/5$ で得る．
+補題\ref{lem:local-linear}の証明で，切断したアフィン関数に対する
+\eqref{eq:recovered}を用いて，調和近似 $v_i$ の一階微分までの
+収束と $\nabla^2 v_i$ の二乗積分の消滅を得る．
+最後の段階では補題\ref{lem:zero-offset-harmonic}を $u=dv_i$ に
+用い，$|\nabla^2 v_i|^p$ の積分の消滅を得る．
+半径は各座標球で固定してある．従って
+命題\ref{prop:flat-open}の貼り合わせにおける Hessian の積分も
+$p$ 乗で消える．命題\ref{prop:oriented-frame}で使う
+平行テンソルと有界な勾配の積には積の微分を用いればよい．
+これで \eqref{eq:open-energy}が成り立つ．
+
+\proofstep{球の間の比較}
+中心での \eqref{eq:open-center} は $B_i^p$ の極大関数を用いて選ぶ．
+第\ref{sec:transport-on-open}節の $K_i=(\mathcal M_\delta B_i^2)^{1/2}$
+には $p/2=7/5>1$ での強い極大不等式が使える．
+この評価は被覆上の固定した小球ごとに使え，
+$\int K_i^p\,d\nu_i\le C\epsilon_i^p$，さらに
+中心の各球での同じ平均の上界を得る．後者は球の二倍以内で
+強い極大不等式を，それより大きい半径では
+\eqref{eq:open-center}を用いる．
+命題\ref{prop:lower-blocks}は \eqref{eq:open-center} のうち
+二乗までの上界と \eqref{eq:lift-size}で得られ，
+補題\ref{lem:open-transport}での移動には道に沿う $K_i$ の
+一乗積分を用いる．これらから得る回転の作用と
+命題\ref{prop:loop-periods}の整周期には長さと質量の次数だけが残る．
+
+さらに二つの円周を残すとき，補題\ref{lem:two-codimensions}で
+\[
+     t\left(\av_{B_{2t}(z_i)}K_i^p\right)^{1/p}
+           \le C\epsilon_i (L_i R_i)^{1/p}t^{2/7}
+\]
+となる．正の冪であるため \eqref{eq:pair-summation} が従う．
+命題\ref{prop:pair-balls}による体積下界の回復，
+定理\ref{thm:pair-full}の逆像の比較はこの和と移動の結果による．
+その後の角の補正と周期では一様 Lipschitz の座標の微分の
+二乗強収束と体積を使う．従って命題\ref{prop:angle-trivial}と
+定理\ref{thm:transverse-complex}も使え，
+定理\ref{thm:first-singular}と同じ結論を得る．
+\end{proof}

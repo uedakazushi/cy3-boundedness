@@ -2863,4 +2863,21 @@ def moving_twist_cut():
 
 moving_twist_cut()
 
+def interval_local_powers():
+    p = R(14,5)
+    assert 1-2/p == R(2,7) and 1-1/p == R(9,14)
+    assert 1-2/p + R(5,7) == 1
+    assert p + R(3,2)-4 == R(3,10)
+    assert p - 4 == -R(6,5)
+    assert 1-p == -R(9,5) and 2-p/2 == R(3,5)
+    B,C,a = symbols("B C a",positive=True)
+    N = symbols("N",positive=True)
+    V = a**4/(B*C)
+    first = a**R(3,2)*C**R(1,2)/B
+    assert simplify(a**p*first/V-C**R(3,2)*a**R(3,10)) == 0
+    assert simplify(a**p*C*(a/C)**N/V-B*C**R(4,5)*(a/C)**(N-R(6,5))) == 0
+    assert simplify(a**p*a**N/V-B*C*a**(N-R(6,5))) == 0
+
+interval_local_powers()
+
 print("Auxiliary equalities and finite checks passed.")

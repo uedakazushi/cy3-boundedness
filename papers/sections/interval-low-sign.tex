@@ -1,0 +1,56 @@
+% !TeX root = ../frame-development.tex
+\section{二方向の同時反転と小さい指数}\label{sec:interval-low-sign}
+
+第\ref{sec:sign-components}節の $Q,a$ を用い，
+\begin{equation}\label{eq:interval-low-sign}
+            j(t)=t\left(\av_{B_t}(Y^p+|\Rm|^{p/2})\right)^{1/p}
+\end{equation}
+とする．
+
+\begin{lemma}\label{lem:interval-low-sign}
+閉 Ricci 平坦 Kähler 三次元多様体で
+定理\ref{thm:oscillation-sign-decay}，系\ref{cor:two-odd-gradients}
+は \eqref{eq:interval-low-sign} で成り立つ．
+\end{lemma}
+\begin{proof}
+\eqref{eq:sign-energy}の第一式は変わらない．
+第二式は補題\ref{lem:zero-offset-harmonic}をそれぞれの一形式に
+適用して
+\[
+          \int_{B_{3/4}}|\nabla\beta|^p\,dm\le C(a(1)+j(1)^p)
+\]
+となる．補題\ref{lem:oscillation-boost}の $e_i=a_i(1)$，
+$j_i(1)=o(e_i)$ において，$Y_i$ の二乗平均は $o(e_i^2)$ である．
+従って \eqref{eq:small-matrix}の証明を使え，
+符号を復元する際の例外集合 $D_i$ の質量は $o(e_i)$ となる．
+この集合では
+\[
+         \int_{D_i}|\nabla\beta_i|^2\,dm_i
+             \le C m_i(D_i)^{2/7}
+                         \big(e_i+j_i(1)^p\big)^{5/7}=o(e_i).
+\]
+よって同じ試験 $\eta^2(\beta_i-U_i)$ を使い，
+\eqref{eq:oscillation-boost}を得る．
+平均からの差を $e_i$ で割った量の弱い Laplacian の評価と，
+補題\ref{lem:lone-quotient}による減衰はこの二乗積分による．
+従って \eqref{eq:sign-decay} が成り立ち，その反復による
+\eqref{eq:odd-preservation}も従う．
+\end{proof}
+
+命題\ref{prop:interval-low-cones} の設定で，
+$C_i\le t_i=o(B_i)$ とし，第\ref{sec:regularity-down-to-third}節の
+反射の固定点の像を避けた中心 $q_i$ をとる．
+$t_i$ 以上で $B_i$ の小さい固定倍までの各半径 $a$ に対し，
+\eqref{eq:cone-power-low} より $j_i(a)\le C\epsilon_i' a^{2/7}$
+である．したがって補題\ref{lem:interval-low-sign}の下で
+命題\ref{prop:propagate-oriented}を使える．その証明では
+\eqref{eq:small-curvature-frame}を \eqref{eq:seven-fifths} に替え，
+\eqref{eq:finite-weak}と，調和一形式の微分の二乗平均の消滅を使う．
+これで定理\ref{thm:regularity-down}の結論が従う．
+特に円環の座標の向きとその微分について
+第\ref{sec:long-axis-planes}節以降で用いた収束が成り立つ．
+長い方の周期の貼り合わせには，角の局所近似の一様誤差と
+微分の二乗平均及び各帯の質量を使う．従って
+定理\ref{thm:third-is-normal}の証明で
+\eqref{eq:normal-four-flag} が得られ，
+第\ref{sec:fourth-torus-setting}節の設定になる．

@@ -1,0 +1,45 @@
+% !TeX root = ../frame-development.tex
+\section{曲率の小さい中心が多数あるときの選択}\label{sec:first-local-centers}
+
+以下，定理\ref{thm:interval-many-balls}の第一の結論に反するとする．
+ある $\eta>0$ があり，部分列を $i$ で取り直して
+\begin{equation}\label{eq:many-small-centers}
+      \mu_i(A_i^*)\ge\eta,\qquad
+      A_i^*=\left\{x:\av_{B_{i r_i}(x)}F_i\,d\mu_i<i^{-8}\right\}
+\end{equation}
+とできる．長さの比には部分列で極限をとる．
+
+\begin{lemma}\label{lem:first-local-centers}
+あらかじめ内点の開区間を指定する条件を外せば，
+$o_i\in A_i^*$ をとり，補題\ref{lem:first-scale}，
+\ref{lem:typical-lift}の結論を得られる．ただし枠の上での
+展開には定理\ref{thm:seven-fifths}を用いる．特に
+$\widehat h_i=r_i^{-2}h_i$，$m_i=\mu_i/\mu_i(B_{r_i}(o_i))$，
+$B_R'=B_{\widehat h_i}(o_i,R)$ で
+\begin{equation}\label{eq:first-local-curvature}
+            \int_{B_i'}|\Rm(\widehat h_i)|^{7/5}\,dm_i\le i^{-2}
+\end{equation}
+となる．ここで $B_i'$ の半径は添字の $i$ 自身である．
+\end{lemma}
+\begin{proof}
+$\gamma_i$ の質量の上界を使い，その $\mu_i$ に関する極大関数が
+十分大きい定数を越える集合の質量を $\eta/4$ 以下とする．
+補題\ref{lem:typical-lift}の証明で除く集合の質量も
+$\eta/4$ 以下とする．さらに，極限測度が端点に
+原子をもたないので，その質量が $\eta/4$ より小さい近傍を除ける．
+実際，非自明な区間の内部の一点に向かう測度収縮不等式を
+端点から使えば，端点の正の質量から相異なる可算無限個の
+点に一様な正の質量が生じる．
+残った集合と $A_i^*$ の共通部分の質量は一様に正だから，
+\cite[定理9.2]{XLi}を使い，$o_i$ を得る．
+ここでは初めから開区間を指定せず，部分列で極限の内点を選ぶ．
+\eqref{eq:many-small-centers}と $m_i(B_i')\le i^6$ により
+\eqref{eq:first-local-curvature}となる．
+よって各固定球で定理\ref{thm:seven-fifths}の仮定を満たす．
+系\ref{cor:frame-lines}は商の表示と距離を用いるので適用できる．
+残りは補題\ref{lem:first-scale}と同じく，球の質量と
+$\gamma_i$ の極大関数の選択による．
+\end{proof}
+
+以後，補題\ref{lem:first-scale}を用いた主張において，
+この中心を使い，$\widehat h_i,m_i$ を基準にさらに拡大する．

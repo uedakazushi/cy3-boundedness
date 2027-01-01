@@ -1,0 +1,58 @@
+% !TeX root = ../frame-development.tex
+\section{区間で曲率の積分が消えない集合}\label{sec:interval-curvature-measure}
+
+\begin{corollary}\label{cor:interval-disjoint-balls}
+定理\ref{thm:interval-many-balls}の仮定の下で，
+任意の $\alpha>0$ に対して $R\ge1,c>0$ があり，
+十分大きい全ての $i$ と $\mu_i(A)\ge\alpha$ なる任意の可測集合
+$A$ に対し，$A$ 内に中心をもつ $c/r_i$ 個以上の互いに素な
+半径 $Rr_i$ の球をとれる．そのそれぞれで
+\begin{equation}\label{eq:interval-disjoint-balls}
+       c r_i\le\mu_i(B)\le c^{-1}r_i,\qquad
+               \int_B |\Rm(h_i)|^{7/5}\,d\mu_i\ge c r_i^{-9/5}
+\end{equation}
+である．特に，測度付き収束を共通のコンパクト距離空間で実現し，
+部分列で $F_i\mu_i$ が有限測度 $\nu$ に弱収束するならば，
+閉区間上の極限測度 $m$ は $\nu$ に関して絶対連続である．
+\end{corollary}
+\begin{proof}
+$0<\alpha\le1$ とし，
+$\eta=\alpha/4$ で定理\ref{thm:interval-many-balls}を使う．
+さらに \cite[定理9.1]{XLi}の例外の質量を $\alpha/4$ 以下とする．
+両方の条件を満たす $A$ の点の質量は $\alpha/2$ 以上である．
+その各点で，固定した $R$ に対し，半径 $Rr_i$ と $2Rr_i$ の
+球の質量はいずれも $r_i$ と比較できる．
+従って半径 $Rr_i$ について \eqref{eq:interval-disjoint-balls}となる．
+互いに素な球の極大族の二倍球がこれらの点を覆うので個数の下界を得る．
+
+$m(K)>0$ なる閉集合 $K$ とその任意の閉 $\rho$ 近傍をとる．
+十分先では $\rho/2$ の開近傍は $\mu_i$ 質量が
+$\alpha=m(K)/2$ 以上である．その中に上記の中心をとると，
+球は全て閉 $\rho$ 近傍に入る．各球の $F_i\mu_i$ 質量は
+$c r_i$ 以上であるから，和は $\rho$ によらない正の下界をもつ．
+閉集合について弱収束を使い，$\rho\downarrow0$ とすると
+$\nu(K)>0$ である．$m$ の内部正則性から結論を得る．
+\end{proof}
+
+\begin{corollary}\label{cor:interval-nonvanishing-range}
+同じ仮定で，さらに
+$r_i^4D_i^4 c_i/d_i^{1/3}$ が有界ならば，
+任意の極限区間内の正の長さの開区間 $J$ に対し，
+$0<\delta<1$ があり，十分先で
+\[
+       \mu_i\left(J_i\cap
+          \{\delta\le r_i^2|\Rm(h_i)|\le\delta^{-1}\}\right)\ge\delta .
+\]
+ここで $J_i$ は共通の距離空間で $J$ 上の点に対応する部分，
+より正確には，極限区間への誤差が消える近似写像での
+$J$ の逆像とする．
+\end{corollary}
+\begin{proof}
+$J$ の内側の小さい開区間をとり，その逆像で前の系を用いると，
+対応する球は $J_i$ に入り，$\int_{J_i}F_i\,d\mu_i\ge c>0$ である．
+$S_i'=r_i^2|\Rm(h_i)|$ の二乗積分は Chern--Weil 公式で有界である．
+従って $S_i'<a$ と $S_i'>A$ からの寄与はそれぞれ
+$a^{7/5}$ と $C A^{-3/5}$ 以下である．
+二つの寄与を合わせて $c/2$ 以下にとると，
+残る部分の質量は $c/(2 A^{7/5})$ 以上となる．
+\end{proof}

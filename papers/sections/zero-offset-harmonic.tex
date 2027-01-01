@@ -1,0 +1,50 @@
+% !TeX root = ../frame-development.tex
+\section{調和テンソルの微分の小ささを保つ評価}\label{sec:zero-offset-harmonic}
+
+\begin{lemma}\label{lem:zero-offset-harmonic}
+実六次元の閉 Ricci 平坦 Kähler 多様体の単位球上で，
+\eqref{eq:two-tensor-exponents} のどちらかの $u$ が
+$Lu=0$，$|u|\le C_0$ を満たすとする．
+この補題では $p$ は同表の最右列，すなわち
+$14/5$ と $8/3$ のそれぞれである．任意の同心球 $B_r,B_R$，
+$0<r<R\le1$ に対して
+\begin{equation}\label{eq:zero-offset-harmonic}
+       \int_{B_r}|\nabla u|^p\,dm
+          \le C\int_{B_R}\big(|\nabla u|^2+|\Rm|^{p/2}\big)\,dm .
+\end{equation}
+定数は $R-r,C_0$ とテンソルの型によってよく，
+$m$ は体積測度の任意の定数倍である．
+\end{lemma}
+\begin{proof}
+$T=\nabla u$，$H=(1+|T|^2)^{1/2}$，$\beta=p-2$ とし，
+$w=H^\beta-1$ を使う．補題\ref{lem:two-tensor-exponents}で
+$Lu=0$ なら $P=A$ だから
+$|P|^2-(2-\beta)|dH|^2\ge0$ である．
+\eqref{eq:frame-commutator}の曲率項は $C|\Rm|\,|T|$ 以下なので
+\[
+       \Delta w\ge -C|\Rm|\,H^{\beta-2}|T|^2
+                          \ge -C|\Rm|\,|T|^\beta .
+\]
+勾配と Laplacian が有界な非負切断 $\zeta$ を $B_r$ で一，
+$B_R$ の内側に台をもつようにとる．
+この不等式を $\zeta(1+C_0^2-|u|^2)$ で試験する．
+$\Delta |u|^2=2|T|^2$ と
+\[
+            0\le w(1+|T|)\le C |T|^2,\qquad
+       |T|^p\le C\big(w|T|^2+|T|^2\big)
+\]
+を用いて
+\[
+      \int\zeta |T|^p\,dm
+          \le C\int_{B_R}|T|^2\,dm+
+                    C\int\zeta |\Rm|\,|T|^\beta\,dm
+\]
+を得る．ここでは $0<\beta<1$ と $H^\beta-1=O(|T|^2)$
+（$|T|\le1$）を用いた．最後の項に $2/p+\beta/p=1$ による
+Young の不等式を使えばよい．
+\end{proof}
+
+右辺に体積の定数倍が出ないので，最初の項が小さくなる速さを
+第\ref{sec:oscillation-boost}節と同様に利用できる．
+また，局所アフィン座標の近似で Hessian の二乗平均の消滅が
+分かれば，$u=dv_i$ を一般の一形式として $p=14/5$ を使える．

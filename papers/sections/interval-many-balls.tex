@@ -1,0 +1,36 @@
+% !TeX root = ../frame-development.tex
+\section{閉区間で第一の長さの球の多くに必要な曲率}
+\label{sec:interval-many-balls}
+
+定理\ref{thm:interval-contradiction}の設定に戻る．
+すなわち第\ref{sec:interval-rescaling}節の $X_i,h_i,\mu_i$ で
+$b_3$ は有界，直径一で閉区間に測度付き収束し，
+$b_3>2$ ならば \eqref{eq:frame-small-area} を課す．
+\eqref{eq:first-scale-small} は仮定しない．
+$r_i$ を \eqref{eq:first-five} の最初の長さとし，
+\[
+          p=14/5,\qquad
+          F_i=\big(r_i^2|\Rm(h_i)|\big)^{p/2}
+\]
+とおく．本節の球は $h_i$ の球である．
+
+\begin{theorem}\label{thm:interval-many-balls}
+任意の $0<\eta<1$ に対し，$R\ge1$ と $\delta>0$ があり，
+十分大きい全ての $i$ で
+\begin{equation}\label{eq:interval-many-balls}
+       \mu_i\left\{x\in X_i:
+             \av_{B_{Rr_i}(x)} F_i\,d\mu_i<\delta\right\}<\eta .
+\end{equation}
+特に
+\begin{equation}\label{eq:interval-low-global}
+           \liminf_i r_i^{14/5}\int_{X_i}|\Rm(h_i)|^{7/5}\,d\mu_i>0 .
+\end{equation}
+\end{theorem}
+
+指数を下げることと，一部の球の曲率を見なくてよいことの
+二点を同時に示す．特に $\int F_i\,d\mu_i$ を上から抑える仮定もない．
+証明には第\ref{sec:interval-rescaling}--\ref{sec:interval-contradiction}節
+での格子と周期の議論を使う．その際に変更する解析的な条件を示し，
+いくつかの長さで現れる次数を区別する．
+例えば半径 $a$ の球で第三の長さまでに現れる $a^3$ は
+体積の次数であり，$a^p$ に替えるのは曲率や枠の微分の項だけである．

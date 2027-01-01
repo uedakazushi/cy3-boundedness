@@ -1,0 +1,99 @@
+% !TeX root = ../frame-development.tex
+\section{曲率を限られた範囲で用いる高さの帯}\label{sec:interval-low-cones}
+
+$D_i^0,K_{i,a}$ をこの節から次のようにとる．
+$\widehat h_i,m_i$ の単位で，ゆっくり発散する $R_i^*$ に対し
+$\chi_i$ を第\ref{sec:height-with-cones}節と同じく
+$B_{2R_i^*}'$ の外で零にし，
+\begin{equation}\label{eq:interval-low-cones}
+   D_i^0=Y_i^p+\one_{B_i'}|\Rm(\widehat h_i)|^{p/2},
+       \qquad K_{i,a}^p=\int\vartheta D_i^0\,dm_i
+\end{equation}
+とする．$B_i'$ は補題\ref{lem:first-local-centers}の球，
+$\vartheta$ は \eqref{eq:twist-weight}で $r=a$ とした重みである．
+$2R_i^*+20<i$ とし，$b\le1$ なら
+補題\ref{lem:twist-localization}が使える．
+$B_i'$ の記号は球であり，長さの比 $B_i=u_i/r_i$ と区別する．
+
+\begin{proposition}\label{prop:interval-low-cones}
+\eqref{eq:many-small-centers} の下で，定理\ref{thm:slower-interval}の
+結論が成立する．このとき反射を含む帯で
+命題\ref{prop:third-marked-volume}の結論も成立する．ただし，
+ここから \eqref{eq:cone-weak} は
+\begin{equation}\label{eq:cone-weak-low}
+       \av_{B_{A b_i}(z_i)}
+              (b_i^p D_i^0+1-\chi_i)\,dm_i\to0
+                                \qquad(A\text{ は固定})
+\end{equation}
+に替える．
+\end{proposition}
+\begin{proof}
+\proofstep{印を使った極限}
+ある尺度 $b_i\le1$ で \eqref{eq:cone-weak-low} を得たとする．
+中心が $o_i$ の固定距離内ならば，この尺度で各固定球は
+十分先で $B_i'$ 内に入る．従って \eqref{eq:seven-fifths} と
+\eqref{eq:finite-weak} が成り立つ．
+補題\ref{lem:compact-tensor-input} の入力と印を使い，
+第\ref{sec:finite-heat-space}--\ref{sec:twist-marking}節の
+極限を得られる．実際，同補題の部分積分に必要な微分までの近似は
+系\ref{cor:seven-fifths-mark}に含まれる．
+命題\ref{prop:twist-convergence}では粗い Laplacian までの近似を使い，
+接続を変える項は一様有界な係数と，その微分の二乗平均の消滅による．
+定理\ref{thm:twist-diagonal}の核の近似はこの収束と
+正の熱時間での熱流の微分の二乗平均の上界を使う．
+従ってこの段階では $Y_i$ の三乗は不要である．
+
+\proofstep{帯と中央値}
+高さ $x_i$ の調和近似は $e$ が固定されるため
+前節の局所アフィン関数と同じ方法で得られ，\eqref{eq:height-mark}
+の Hessian の指数は $p$ となる．
+曲率には \eqref{eq:first-local-curvature}を用い，
+$R_i^*$ を十分ゆっくり発散させて \eqref{eq:far-energy}を得る．
+固定球で実直線に押し出して $a_i$ を選び，
+\eqref{eq:second-slab-mass}と同時に
+\[
+    \int_{\{|x_i-a_i|<a\}}
+          (D_i^0+|\nabla^2x_i|^p)\,dm_i\le\epsilon_i^p a,\qquad
+                              \epsilon_i\to0
+\]
+とできる．補題\ref{lem:regular-reference}では
+\eqref{eq:interval-low-cones}での $D_i^0$ を用いて
+追加の中心の条件を課せば，正則点の全ての小さい半径で
+$K_{i,a}$ が一様に消える．この上界は $S_i$ より小さい
+半径でも保たれる．
+
+\eqref{eq:cone-trial}の体積下界の下で，帯の点 $z_i$ において
+\eqref{eq:cone-power}と同じ環ごとの和により
+\begin{equation}\label{eq:cone-power-low}
+  a\left(K_{i,a}(z_i)
+      +\left(\av_{B_{2a}(z_i)}|\nabla^2x_i|^p\,dm_i\right)^{1/p}\right)
+     \le \epsilon_i' a^{1-(q-1)/p},\qquad \epsilon_i'\to0 .
+\end{equation}
+実際，固定距離までの重み付き積分は
+$C\epsilon_i^p a/V_a(z_i)$ 以下，その外は
+$o(1)a^{N_0}/V_a(z_i)$ 以下である．
+$q=2,3$ なら指数はそれぞれ $9/14,2/7$ である．
+従って系\ref{cor:lower-twist-path} と補題\ref{lem:twist-localization}で
+二つの中心の小球と大きい固定球での中央値を比較でき，
+\eqref{eq:two-medians}，\eqref{eq:cone-weak-low}，
+\eqref{eq:cone-height} を得る．最後の式には
+$|dx_i-\chi_i(A_i^0e)^\flat|$ の微分の上界を用いる．
+
+\proofstep{第二，第三の長さ}
+ここからは定理\ref{thm:volume-through-cones}の
+\eqref{eq:two-heat-ratios} と補題\ref{lem:mark-unique}を使う．
+跡の極限により平行移動と \eqref{eq:exact-ball} が決まり，
+体積比が初めて小さくなる半径にもこの結論が適用できるので，
+\eqref{eq:cone-trial}を外せる．
+反射の場合に第二の長さでの帯を使う
+第\ref{sec:rotations-at-second}--\ref{sec:two-reflected-directions}節
+では，これらの局所極限，印，帯の質量，整形式の周期を用いる．
+従って定理\ref{thm:two-reflected}が成り立つ．
+命題\ref{prop:third-marked-volume}では
+$V_a(y_i)\asymp a^3/B_i$ の範囲でも
+$V_a(y_i)\ge c a^3$ なので \eqref{eq:cone-power-low} の
+$q=3$ の場合を使える．この後の平面での切断と閉路における
+誤差は，第三の長さでの一様近似，微分の二乗強収束と
+帯の質量で抑える．これで定理\ref{thm:wedge-on-cap}が成り立ち，
+定理\ref{thm:slower-interval}の証明を使える．
+\end{proof}
