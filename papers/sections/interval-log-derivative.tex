@@ -1,0 +1,69 @@
+% !TeX root = ../limit-duality.tex
+\section{一次元の端で失われた跡を積分する}\label{sec:interval-log-derivative}
+
+前節の $Y_\infty=\R\times I$ を考える．単位球の測度は一で，
+そこでの $W_\infty$ の平均は零である．
+\[
+       B(u)=\operatorname{Av}_{B_u(o)} W_\infty,\qquad
+       P_\infty(u)=B(u)-\log\big(m_\infty(B_u(o))/u^3\big) .
+\]
+
+\begin{lemma}\label{lem:interval-log-derivative}
+$W_\infty$ が基点の近傍でほとんど至る所下に有界であれば，
+\begin{equation}\label{eq:interval-log-derivative}
+                \inf_{0<u\le1}B(u)>-\infty,\qquad
+                \sup_{0<u\le1}P_\infty(u)<\infty .
+\end{equation}
+定数はこの拡大極限によってよい．
+\end{lemma}
+\begin{proof}
+第一式は直接従う．基点の $I$ 成分が内点ならば
+$W_\infty$ は局所 $W^{1,2}$ であり連続な代表をもち，
+球の質量は $u^2$ と同程度だから第二式も従う．
+
+\proofstep{一つの対数区間の評価}
+端の場合，端を零として $y>0$ をそこからの距離とする．
+小さい $u_0>0$ を $[0,3u_0]\subset I$ ととり，$0<u\le u_0$ とする．
+$g=\log h$ について $|y g'(y)|\le C$ である．
+実際，正の凹関数 $h^{1/5}$ の傾きは
+左端と $3u_0$ に向かう二つの弦の傾きの間にある．
+同じ比較より
+\[
+             h(y)\le C h(u)\quad(0<y<u),\qquad
+             h(y)\ge 2^{-5} h(u)\quad (u/2\le y\le u).
+\]
+従って $m_\infty(B_u(o))\asymp u^2h(u)$ である．
+
+$0<w_0<w_1\le u_0$ で，命題\ref{prop:missing-trace-energy}に
+$y$ を掛けて積分し，Stieltjes 積分の部分積分を使うと
+\begin{equation}\label{eq:weighted-gpp}
+  \int_{w_0}^{w_1}y\big((g'-W_\infty')^2+(W_\infty')^2/3\big)\,dy
+                               \le g(w_1)-g(w_0)+C
+\end{equation}
+となる．端の項は $|yg'|$ で抑えられ，片側微分を使ってよい．
+特に $w_1/w_0\le2$ のとき右辺は有界であり，
+$dy/y$ と Cauchy--Schwarz 不等式を使えば，
+この区間内での $W_\infty$ の振動も有界である．
+二進区間について和をとり，
+$|W_\infty(y)-W_\infty(u)|\le C(1+\log(u/y))$ を得る．
+前段の質量の比較から $B(u)=W_\infty(u)+O(1)$ である．
+
+\proofstep{係数一の上界}
+$L=\log(u_0/u)$，$D=(g-W_\infty)(u_0)-(g-W_\infty)(u)$ とおく．
+\eqref{eq:weighted-gpp}と $W_\infty$ の下界により
+\[
+       D^2\le L\int_u^{u_0}y(g'-W_\infty')^2\,dy
+                    \le L(g(u_0)-g(u)+C)\le L(D+C') .
+\]
+従って $D\le L+C'$ としてよい．
+球の質量と平均の評価を使うと
+\[
+            P_\infty(u)=W_\infty(u)-g(u)+\log u+O(1)
+                         =D-L+O(1)\le C'' .
+\]
+これで結論を得る．
+\end{proof}
+
+$|g'|\le C/y$ のみからは最後の $D$ の上界で $\log(u_0/u)$ の
+係数を一にできない．水平方向のうち失われる次元が一であり，
+その方向の跡の二乗に係数一が付くことを用いた．

@@ -1,0 +1,60 @@
+% !TeX root = ../limit-duality.tex
+\section{半径を変えたときの差の三通りの極限}\label{sec:three-scale-alternatives}
+
+第\ref{sec:heat-bracket-transfer}節の $x$ で
+$b_j=b(2^{-j})$，$P_j=P(2^{-j})$ とする．
+以下，$j$ は元の固定した極限 $Y$ の中でとる半径の添字である．
+$j_i\to\infty$ とし，$m=1,2,\ldots$ に対して
+\begin{equation}\label{eq:scale-differences}
+           b_{j_i+m}-b_{j_i}\to B_m,\qquad
+           P_{j_i+m}-P_{j_i}\to C_m,\qquad P_{j_i}\to P_*
+\end{equation}
+とする．$P_*$ は $+\infty$ を許す．各差は隣り合う差の上界から
+必ず部分列で同時に収束させられる．
+
+\begin{proposition}\label{prop:three-scale-alternatives}
+上の極限は次の三通りの少なくとも一つを満たす．
+\begin{enumerate}
+\item $P_*<\infty$ かつ $\inf_m B_m>-\infty$．
+\item $P_*=+\infty$，$\inf_m B_m>-\infty$，$\sup_m C_m<\infty$．
+\item $P_*=+\infty$ かつ $\limsup_m C_m/m\le-\log 2$．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+$r_i=2^{-j_i}$ の単位で拡大極限をとる．
+補題\ref{lem:single-splitting-gradient}と
+\eqref{eq:one-heat-little}より，極限は実直線と残りの因子に分裂し，
+$u=2^{-m}$ とすると
+\[
+      B_m=\operatorname{Av}_{B_u(o)}W_\infty,\qquad
+      C_m=B_m-\log\big(m_\infty(B_u(o))/u^3\big).
+\]
+極限の本質次元が三であれば \eqref{eq:p-full}より $P_*<\infty$ である．
+逆に $P_*<\infty$ なら，定理\ref{thm:no-full-transverse-tangent}の
+球の質量を用いた証明をこの列について適用し，極限の本質次元は三となる．
+
+\proofstep{中央値が残る極限}
+さらに部分列で $e^{-b(r_i)}s(r_i)$ の極限をとる．
+これが正であれば $W_\infty$ は下に有界である．
+実際，\eqref{eq:median-small-error}と
+$S\le(\Lip v)w$ により，各固定球である共通の定数 $c$ について
+$W-b(r_i)\ge c$ となる割合が一に近づく．
+局所二乗積分の上界を使って弱極限にも下界が移る．
+従って $\inf_m B_m>-\infty$ である．
+このとき本質次元三ならば第一の場合，二ならば
+補題\ref{lem:interval-log-derivative}により第二の場合である．
+本質次元一ならば $W_\infty=0$ であり $C_m=-2m\log2$ となる．
+
+\proofstep{中央値が消える極限}
+$e^{-b(r_i)}s(r_i)\to0$ ならば
+\eqref{eq:unit-tangent}の平均二乗の条件が成立する．
+定理\ref{thm:no-full-transverse-tangent}より極限の本質次元は二以下である．
+補題\ref{lem:logarithmic-dimension-drop}の証明で
+\eqref{eq:one-heat-energy}の代わりに
+\eqref{eq:one-heat-little}を使う．
+実際，命題\ref{prop:lost-horizontal-trace}で固定した勾配の
+持ち上げの Hessian の局所二乗平均が零になることは
+補題\ref{lem:heat-bracket-transfer}で確認した．
+他の使用箇所は \eqref{eq:log-test-limit}の右辺での収束だけである．
+従って $C_m\le -m\log2+C$ となり，第三の場合を得る．
+\end{proof}

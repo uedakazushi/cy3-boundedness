@@ -1,0 +1,55 @@
+% !TeX root = ../limit-duality.tex
+\section{隣接する半径での対数平均の差の和}\label{sec:shifts-of-log-averages}
+
+\begin{lemma}\label{lem:shifts-of-log-averages}
+$b_j,P_j$ を隣接差が有界な実数列とする．
+$b_j$ は上に有界，$P_j$ は下に有界とする．
+\eqref{eq:scale-differences}を満たすどの部分列についても
+命題\ref{prop:three-scale-alternatives}の三通りのいずれかが
+成立するならば $b_j/j\to0$ である．
+\end{lemma}
+\begin{proof}
+$P_j$ に定数を加えて非負とし，
+$X_j=(b_{j+1}-b_j,P_{j+1}-P_j,P_j)$ と書く．
+各成分の値域に，最初の二つでは十分大きい有界閉区間，
+第三では $[0,\infty]$ をとる．
+この直積に値をもつ片側無限列 $Z_j=(X_j,X_{j+1},\ldots)$ と
+左シフト $T$ を考える．
+任意の $n\to\infty$ の列に対して，部分列で
+\[
+                    \frac1n\sum_{j=0}^{n-1}\delta_{Z_j}\to\pi
+\]
+とできる．$\pi$ はコンパクト距離空間上の $T$ 不変な確率測度である．
+実際，不変性は連続関数の和で最初と最後の値しか残らないことによる．
+台の各点は $j_i\to\infty$ なる $Z_{j_i}$ の極限である．
+
+\proofstep{第三成分が有限の部分}
+無限列の最初の項の三成分を $b',p',P_*$ とする．
+隣接差の有界性により $P_*<\infty$ の集合と $P_*=\infty$ の集合は
+それぞれ逆像をとっても変わらない．
+台の上で $B_m,C_m$ はそれぞれ最初の $m$ 項の第一，第二成分の和である．
+有限の部分では $P_*\circ T=P_*+p'$ なので，
+$\min(P_*,R_0)$ のシフト前後の差を積分し，$R_0\to\infty$ とすれば
+\[
+                      \int_{\{P_*<\infty\}}p'\,d\pi=0 .
+\]
+ここでは差の絶対値が $|p'|$ 以下であることを使った．
+
+\proofstep{第三成分が無限大の部分}
+全体での $p'$ の積分は $(P_n-P_0)/n$ の部分列極限で非負である．
+無限大の部分では仮定により $\limsup_m C_m/m\le0$ である．
+$\pi$ の不変性と $|C_m/m|\le\sup|p'|$ を使えば
+\[
+ 0\le \int_{\{P_*=\infty\}}p'\,d\pi
+     =\lim_m\int_{\{P_*=\infty\}}(C_m/m)\,d\pi
+     \le\int_{\{P_*=\infty\}}\limsup_m(C_m/m)\,d\pi\le0 .
+\]
+従って第三の場合は $\pi$ 零集合である．
+残る二つの場合には $\liminf_m B_m/m\ge0$ である．
+同様に不変性と Fatou の補題から
+$\int b'\,d\pi\ge0$ となる．これは $(b_n-b_0)/n$ の部分列極限であり，
+$b_n$ の上界により零である．初めの列は任意だから主張が従う．
+\end{proof}
+
+差の和にこの補題を使う理由は，命題\ref{prop:three-scale-alternatives}の
+各上界，下界に拡大極限を動かしたときの一様性がないためである．

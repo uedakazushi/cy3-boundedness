@@ -1,0 +1,49 @@
+% !TeX root = ../limit-duality.tex
+\section{一本の勾配が残る点での密度の対数平均}\label{sec:sublinear-log-density}
+
+\begin{theorem}\label{thm:sublinear-log-density}
+本質次元三で水平三平面が複素直線を含むとし，
+定理\ref{thm:no-full-transverse-tangent}と
+命題\ref{prop:missing-trace-energy}の設定と外部入力を用いる．
+可算な熱試験の全ての Gram 成分および $B$ との組の精密値をもつ点 $x$ で，
+後者が全て零であり，一つでも熱試験の勾配の長さが正の精密値をもつならば
+\begin{equation}\label{eq:sublinear-log-density}
+            \frac{\operatorname{Av}_{B_r(x)}\log w}{\log(1/r)}
+                      \longrightarrow0\qquad(r\downarrow0).
+\end{equation}
+特に任意の $a>0$ に対して，ある $\delta>0$ があり，
+十分小さい $r$ で
+\begin{equation}\label{eq:rare-small-density}
+    m\big(B_r(x)\cap\{w<r^a\}\big)\le C r^\delta m(B_r(x)).
+\end{equation}
+\end{theorem}
+\begin{proof}
+$w$ の上界により $b(r)$ は上に有界であり，
+補題\ref{lem:logarithmic-balls}により $P(r)$ は下に有界である．
+命題\ref{prop:three-scale-alternatives}と
+補題\ref{lem:shifts-of-log-averages}を使い，
+$b(2^{-j})/j\to0$ となる．隣接する二進半径の間での差の上界で
+\eqref{eq:sublinear-log-density}が従う．
+
+さらに \cite[(9.2)，第11.5節]{XLi} より，ある $\beta>0$ で
+$\operatorname{Av}_{B_r(x)}\exp(\beta|W-b(r)|)\le C$ である．
+実際，独立な二点の $W$ の差の絶対値の指数モーメントを
+第二点で Jensen の不等式により平均すればよい．
+$b(r)\ge-(a/2)\log(1/r)$ となる半径では，
+$\{w<r^a\}$ で $|W-b(r)|\ge(a/2)\log(1/r)$ である．
+$\delta=\beta a/2$ とすれば \eqref{eq:rare-small-density}を得る．
+\end{proof}
+
+\begin{corollary}\label{cor:fast-point-zero-rank}
+$F_\epsilon$ 上で全ての Gram 成分と $B$ との組の精密値をもつ点では，
+全ての熱試験の勾配の長さの精密値が零である．
+特にこれは $F_\epsilon$ 上で容量零の集合を除いて成立する．
+\end{corollary}
+\begin{proof}
+$F_\epsilon$ の定義により $b(r)\le-\epsilon\log(1/r)$ である．
+従って正の長さの精密値が一つあれば前定理に矛盾する．
+可算個の有界 Sobolev 関数の精密代表を用いれば後半も従う．
+\end{proof}
+
+この段階では $F_\epsilon$ に集中する特定の測度に対してだけの結論でなく，
+各点の精密値に関する結論を得ている．

@@ -27,6 +27,8 @@ $d=H^3$、$c=Hc_2(X)$、$D$ は $H/d^{1/3}$ の Ricci 平坦計量の直径と�
 
 ## 二次元極限の密度とテンソルの近似
 
+**勾配が一本残る点での密度の減少。** [極限双対性稿定理164.1](../papers/sections/sublinear-log-density.tex) では、熱試験の Gram 成分と水平 Kähler 形式の値が精密値をもち、後者が全て零で一本の勾配は残る点で、密度の対数平均が $o(\log(1/r))$ となることを示した。特に任意の $a>0$ で球内の $w<r^a$ の部分の割合は半径の正の冪以下の定数倍となる。二次元に落ちた拡大で [二つの跡の二乗](../papers/sections/missing-trace-energy.tex) を Bochner 公式で抑え、[一次元の端での積分](../papers/sections/interval-log-derivative.tex)、同稿定理159.1、[半径による三つの場合](../papers/sections/three-scale-alternatives.tex) と [隣接する半径での差の和](../papers/sections/shifts-of-log-averages.tex) を使う。
+
 **回転の固定点と一点での勾配の値。** [極限双対性稿定理159.1](../papers/sections/no-full-transverse-tangent.tex) は、熱試験の組による水平 Kähler 形式の値が全て零で一本の勾配が残る点で、三次元のままその勾配の横方向成分が零に近づく拡大を排除した。[二つの Hessian の熱核による評価](../papers/sections/heat-bracket-transfer.tex) により [拡大の基点が回転の共通固定点となること](../papers/sections/fixed-point-at-a-single-center.tex) を導く。Bruè–Deng 定理1.3、[固定点の近くの周期](../papers/sections/periods-near-fixed-points.tex) と [単位速度の流れに対する矛盾](../papers/sections/unit-speed-obstruction.tex) を使う。この点での熱試験の精密値を仮定し、特異集合に載せた測度の増大率を仮定しない。
 
 **傾いた円周での二乗可積分性。** [極限双対性稿定理154.1](../papers/sections/tilted-square-integrability.tex) では定理148.1の第二の場合に、最初の円周の指標 $\lambda$ の垂直な複素直線への射影 $\lambda_{\mathcal W}$ が二乗可積分であることを示した。実際には $w|\lambda|$ の正の冪も掛けられる。定理146.1により二を超える冪は全て不可積分である。[第二の指標の修正](../papers/sections/tilted-covectors.tex) を用いて、[回転した勾配の積分公式](../papers/sections/rotated-path-rule.tex) と [二方向の微分](../papers/sections/tilted-derivatives.tex) を組み合わせ、[二つの線型条件](../papers/sections/two-projection-defects.tex) によるノルムの減少を [Poisson 方程式の補正](../papers/sections/rotated-correction.tex) に使った。

@@ -1,0 +1,104 @@
+% !TeX root = ../limit-duality.tex
+\section{二次元に落ちるときの二種類の跡の二乗}\label{sec:missing-trace-energy}
+
+第\ref{sec:heat-bracket-transfer}節の一点 $x$，熱試験 $v$ と
+拡大列をとる．
+補題\ref{lem:single-splitting-gradient}の証明では
+\eqref{eq:one-heat-energy}について，拡大単位で $A_v$ が
+局所二乗平均で零に近づくことだけを使った．
+従って \eqref{eq:one-heat-little}で同じ結論を得る．
+さらに $W_\infty$ は分裂した実直線の方向で一定である．
+この節では拡大極限が二次元の
+$\R\times I$ で，測度は $dl\,h(y)\,dy$ とする．
+$I$ は一次元の $\RCD(0,5)$ 空間で，$h^{1/5}$ は内点で正かつ凹である．
+この節の $y$ は $I$ の弧長座標である．
+
+\begin{proposition}\label{prop:missing-trace-energy}
+$g=\log h$ とおく．$W_\infty$ は $I$ の内部で局所的に $W^{1,2}$ であり，
+内点で測度として
+\begin{equation}\label{eq:missing-trace-energy}
+         \left((g'-W_\infty')^2+\tfrac13(W_\infty')^2\right)dy
+                                       \le -g''
+\end{equation}
+が成立する．ここでは $\sigma$ が零に近づくことを仮定しない．
+\end{proposition}
+\begin{proof}
+\proofstep{極限の弧長座標の持ち上げ}
+分裂した実座標を $l$ とする．
+内点の座標長方形上で，少し広い長方形まで $y$ に等しい
+コンパクト台の滑らかな関数 $f$ をとる．
+$g$ は内点で局所 Lipschitz なので，$\Delta f$ は有界であり，
+長方形上で $\Delta f=g'$ である．
+第\ref{sec:single-splitting-gradient}節末尾に従い，
+$Y_j$ 上で $f_j,\nabla f_j,\Delta f_j$ が強収束する
+一様に有界な関数，勾配，Laplacian の組をとる．
+$S_j=\mathcal S_j(f_j)$ は二乗積分が有界である．
+以下，極限はこの長方形の内側でとる．
+
+$D_j=\tr_{\mathcal V} S_j$ の弱極限を $D$ とする．
+\eqref{eq:log-test-limit}により
+\[
+     \int W_\infty (\partial_y\psi+g'\psi) h\,dl\,dy
+                           =-\int \psi D h\,dl\,dy .
+\]
+$\psi$ に $1/h$ を掛けられるから，
+$W_\infty$ は局所的に $W^{1,2}$ で $D=W_\infty'$ である．
+
+\proofstep{水平三平面で残る一本の跡}
+$T_j,\nabla f_j$ を列とする行列を $E_j$ とおき，
+水平三平面上で $Q_j=I_{\mathcal H}-E_j E_j^t$ とする．
+Gram 行列の強収束により $|Q_j|^2\to1$ が局所平均で成立する．
+また
+\[
+           S_j(T_j,T_j)\rightharpoonup0,\qquad
+           S_j(\nabla f_j,\nabla f_j)\rightharpoonup0 .
+\]
+これは水平 Hessian の収束であり，
+第\ref{sec:single-splitting-gradient}節末尾の積分の式でも確認できる．
+具体的には $T_j$ の二つの場所で $\operatorname{Hess} f_j$ を
+評価するときは
+\[
+  S_j(T_j,T_j)=d\langle df_j,dv_j\rangle(T_j)
+                      -\operatorname{Hess} v_j(T_j,\nabla f_j)
+\]
+の第一項で $T_j$ を部分積分し，第二項で
+\eqref{eq:one-heat-little}を使う．
+従って
+\[
+                     Q_j:S_j\rightharpoonup g'-W_\infty' .
+\]
+$Q_j$ と垂直射影は直交し，後者のノルムの二乗は三である．
+ゆえに任意の非負な内点の滑らかな切断 $\chi$ と
+その一様有界，非負かつ強収束する近似 $\chi_j$ に対し
+\begin{equation}\label{eq:missing-lower}
+ \int\chi\left((g'-W_\infty')^2+(W_\infty')^2/3\right)h\,dl\,dy
+                         \le\liminf_j\int\chi_j |S_j|^2\,dm_j .
+\end{equation}
+実際，$|S_j|^2$ を $2S_j:C_j-|C_j|^2$ で下から抑え，
+$C_j$ を $Q_j$ と垂直射影の有界な関数係数の和にとる．
+強収束近似と極限での上限により主張が従う．
+
+\proofstep{Bochner 公式からの上界}
+$\chi_j$ はコンパクトな内点の切断 $\chi$ の近似として
+勾配と Laplacian も強収束するものを使う．
+非負性にはまず $\chi=\zeta^2$ として $\zeta$ を近似して二乗すればよい．
+滑らかな近似空間上で Bochner 公式を部分積分し，
+枠ごとの弱下半連続性を使うと
+\[
+ \int\chi_j |S_j|^2\,dm_j
+   \le \int\left(\tfrac12\Delta\chi_j|\nabla f_j|^2+
+              \chi_j(\Delta f_j)^2+
+              \Delta f_j\langle d\chi_j,df_j\rangle\right)dm_j .
+\]
+上の強収束は全空間でとり，関数，勾配の一様上界を使う．
+右辺の極限で，第一項は $\chi$ の台上で $|\nabla f|=1$ だから零である．
+残りは
+\[
+       \int \big(\chi (g')^2+g'\partial_y\chi\big)h\,dl\,dy
+                             =\int\chi h\,dl\,d(-g'') .
+\]
+$g$ は凹であるから最後の式は測度の積分である．
+\eqref{eq:missing-lower}と合わせ，$l$ 方向に固定した切断の二乗を
+使い，$y$ 方向には連続な非負関数を二乗で一様近似すると，
+$h$ の正値性から \eqref{eq:missing-trace-energy}を得る．
+\end{proof}

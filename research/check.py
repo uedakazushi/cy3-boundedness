@@ -2712,4 +2712,20 @@ def tilted_squares():
 
 tilted_squares()
 
+def lost_trace_on_interval():
+    # At an endpoint model h = y^a, W = b log y the missing trace is (a-b)/y.
+    a, b, x, v = symbols("a b x v", real=True)
+    d = a-b
+    assert simplify(d*d+b*b*R(1,3)-a-
+                    ((d-R(1,2))**2+(b-R(3,2))**2/3-1)) == 0
+    assert simplify(d*(d-1)-(d*d+b*b*R(1,3)-a)-(b-b*b*R(1,3))) == 0
+    # In the weighted integral estimate, D = L + c + x with x>0
+    # makes the defect strictly positive.
+    L, c = symbols("L c", positive=True)
+    D = L+c+x
+    assert simplify(D**2-L*(D+c)-(c+x)**2-L*x) == 0
+    assert simplify((v**2+(d-v)**2)-d**2/2-2*(v-d/2)**2) == 0
+
+lost_trace_on_interval()
+
 print("Auxiliary equalities and finite checks passed.")
