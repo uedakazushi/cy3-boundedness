@@ -1,0 +1,124 @@
+% !TeX root = ../boundary-periods.tex
+\section{二重零点における一形式の一次直像}\label{sec:double-conic-forms}
+
+第\ref{sec:double-conics}節の $Y$ をさらに解消し，$S$ の狭義変換と
+追加の例外因子の和が単純正規交叉となるようにする．
+この解消を $\mu:\widehat Z\to Y$ とし，$o_i$ の外では変えない．
+$\pi=b\circ\mu$，$\widehat S$ を $S$ の狭義変換，
+$G$ を $o_i$ 上の被約例外因子とする．
+各 $o_i$ の逆像は全て $G$ に含まれるようにする．
+以下の計算は $p$ の上の近傍で行う．
+他の点での解消と合わせるには，曲線をブローアップした後，
+この近傍の外でも必要に応じて対数的特異点解消を行えばよい．
+
+\begin{theorem}\label{thm:double-conic-forms}
+第\ref{sec:log-euler}節の一次直像に対する $p$ の寄与は
+\begin{equation}\label{eq:double-conic-forms}
+     \operatorname{length}_p R^1\pi_*\mathcal A
+       =\ell+\sum_{i=1}^\ell\left\lfloor\frac{k_i-1}{2}\right\rfloor .
+\end{equation}
+\end{theorem}
+\begin{proof}
+\proofstep{ブローアップでの制限}
+$S$ の二次曲線の族を $r:S\to C$ と書く．
+まず自然な射
+\begin{equation}\label{eq:conic-restrict}
+                R^1 b_*\Omega^1_Y\longrightarrow R^1 r_*\Omega^1_S
+\end{equation}
+は同型である．右辺は $Z$ 上の層として考える．
+実際，$S$ は $Y$ 上の Cartier 因子で，
+$\OO_S(-S)=\OO_S(1)$ は平面の超平面束の制限である．
+各 $m\ge1$ について
+\[
+      R^1r_*\OO_S(m)=0,\qquad R^1r_*\Omega^1_S(m)=0 .
+\]
+第一の式は平面での列からわかり，$m=0$ でもよい．
+第二の式には，曲線上で局所的に $S\subset \PP^2\times C$ とし，
+余接の列と射影平面の Euler 列を使う．
+実際，$r_*\OO_S(m-1)^{\oplus 3}\to r_*\OO_S(m)$ は全射である．
+これは平面上の同次多項式に持ち上げて計算できることによる．
+従って $R^1r_*((\Omega^1_{\PP^2})|_S(m))=0$ となる．
+底からの一形式の項も一次直像は零で，$r$ のファイバーの次元は
+高々一なので，余接の商 $\Omega^1_S(m)$ の一次直像は零である．
+この計算では $S$ が二重直線のファイバーをもつ場合も許している．
+
+$S$ が整で一般点で滑らかなので
+\[
+ 0\longrightarrow\OO_S(1)\longrightarrow
+     \Omega^1_Y|_S\longrightarrow\Omega^1_S\longrightarrow0
+\]
+が完全である．$\Omega^1_Y$ は捩れをもたず，
+曲線のイデアルの引き戻しが $\OO_Y(-S)$ である．
+従って上の消滅と無限小近傍の列を用いると，
+$\Omega^1_Y(-S)$ の一次直像は曲線に沿う形式関数定理により零である．
+二次直像も零だから，$\Omega^1_Y$ の $S$ への制限で一次直像は変わらず，
+\eqref{eq:conic-restrict} を得る．
+
+\proofstep{解消してからの制限}
+次の三つの層を比較する．
+\[
+ \begin{aligned}
+ \mathcal A&=\Omega^1_{\widehat Z}(\log(G+\widehat S))(-G-\widehat S),\\
+ \mathcal A_Y&=\Omega^1_{\widehat Z}(\log G)(-G),\\
+ \mathcal A_S&=\Omega^1_{\widehat S}(\log(G|_{\widehat S}))(-G|_{\widehat S}).
+ \end{aligned}
+\]
+単純正規交叉の座標で
+\[
+                 0\to\mathcal A\to\mathcal A_Y\to\mathcal A_S\to0
+\]
+が完全である．$Y$ は滑らかな点と孤立した標準超曲面特異点だけをもつ．
+第\ref{sec:smoothing-one-forms}節の局所計算により
+\[
+    \mu_*\mathcal A_Y=\Omega_Y^{[1]}=\Omega_Y^1,\qquad
+    \operatorname{length}_{o_i}R^1\mu_*\mathcal A_Y=b^{1,1}(Y,o_i).
+\]
+反射性は余接の長さ一の表示と孤立性による．
+滑らかな点を解消の中心としたときは，そこでは一点の
+ブローアップをとれる．実際，$\widehat S$ は通常二重点の解消となり，
+例外平面と横断する．この場合の一次直像の消滅は，
+例外平面上で $\Omega^1_{\PP^2}(m),\OO_{\PP^2}(m)$ の
+$m\ge1$ での一次コホモロジーが零となることから，
+補題\ref{lem:conic-direct}と同じく従う．
+
+一方，$S$ は $A_1$ 特異点しかもたないので
+$\mu_*\mathcal A_S=\Omega_S^{[1]}$，
+$R^1\mu_*\mathcal A_S=0$ である．
+ここでも正則一形式は例外曲線で零となり，
+消滅には \cite[補題2.5]{FLh} を使う．
+さらに $r_*\Omega^{[1]}_S=\Omega^1_C$ である．
+実際，一般ファイバーは射影直線なのでその上での制限は零であり，
+滑らかな族の部分で一形式は底から来る．
+悪いファイバーの上で極があれば，その既約成分の一般点への
+引き戻しにも極が現れる．重複度が $m$ の成分でも，
+底の座標を局所的に $v^m$ とすれば，単純極は単純極のままなので
+この結論は変わらない．よって底で正則である．
+これらの一形式は $Z$ の局所関数 $u$ の微分の倍数として
+$Y$ から来る．従って
+\[
+             R^1\pi_*\mathcal A
+              =\ker(R^1\pi_*\mathcal A_Y\to R^1r_*\Omega_S^{[1]}).
+\]
+
+\proofstep{余核の長さ}
+二次元の $A_1$ 特異点において
+$\Omega_S^1\to\Omega_S^{[1]}$ は単射で余核の長さは一である．
+実際，孤立超曲面なので余接は捩れをもたず，
+命題\ref{prop:nonisolated-tangent}の二回の双対化の計算で
+余核は $\mathcal E xt^2_S(\mathcal T^1_S,\OO_S)$ に等しい．
+$\mathcal T^1_S$ は長さ一であり，局所双対性を使えばよい．
+$r_*\Omega_S^1\to r_*\Omega_S^{[1]}$ は上で見たように全射であるから，
+$R^1r_*\Omega_S^1\to R^1r_*\Omega_S^{[1]}$ は全射で，
+核の長さは $\ell$ となる．
+
+最後に Leray スペクトル系列と $R^2b_*=0$ により
+\[
+    0\to R^1b_*\Omega_Y^1\longrightarrow R^1\pi_*\mathcal A_Y
+                   \longrightarrow b_* R^1\mu_*\mathcal A_Y\to0 .
+\]
+左端から $R^1r_*\Omega_S^{[1]}$ への合成は
+\eqref{eq:conic-restrict} の同型に続く上記の全射である．
+従って所要の核の長さは $\ell$ と
+$\sum_i b^{1,1}(Y,o_i)$ の和である．
+補題\ref{lem:three-A}から \eqref{eq:double-conic-forms} を得る．
+\end{proof}

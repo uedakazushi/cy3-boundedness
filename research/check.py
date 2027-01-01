@@ -1118,4 +1118,32 @@ for g_35, p_35 in product(range(12), range(40)):
         cases35.append((g_35,p_35,h0_35,h1_35))
 assert cases35==[(0,2,0,1),(0,3,0,0),(0,4,1,0),(1,1,1,0)]
 
+# Secs. 38-43 of the boundary manuscript. Check the finite order
+# monodromy trace on the suspension X^2+UV+t^k and its invariant rank.
+for k36 in range(1,201):
+    traces36 = [(-1)**j*(k36*int(j%k36==0)-1) for j in range(2*k36)]
+    assert sum(traces36)==2*k36*int(k36%2==0)
+    assert k36-1-int(k36%2==0)==2*((k36-1)//2)
+    assert (1+(k36-1)//2<=2)==(k36<=4)
+assert [(i,j) for i,j in product(range(1,10),repeat=2)
+        if 2+(i-1)//2+(j-1)//2<=2]==[(1,1),(1,2),(2,1),(2,2)]
+g36,d36,m36,beta36 = symbols("g36 d36 m36 beta36")
+assert expand(beta36+m36+(4*g36-4+d36+1-g36)
+              -(beta36+3*g36-3+d36+m36))==0
+# Critical value of the leading deformed quadratic in the double-root chart.
+b036,b136 = symbols("b036 b136")
+a36 = u34**2*z34**2+(b036+b136*u34)*z34
+c36 = -(b036+b136*u34)/(2*u34**2)
+assert simplify(diff(a36,z34).subs(z34,c36))==0
+assert simplify(a36.subs(z34,c36)+(b036+b136*u34)**2/(4*u34**2))==0
+
+# Residues in Sec. 44 of the boundary manuscript.
+a036,a136,by36,bz36 = symbols("a036 a136 by36 bz36")
+b36 = b036+b136*u34
+assert expand(diff((a036+a136*u34)*b36**2,u34).subs(u34,0)
+              -2*a036*b036*(b136+a136*b036/(2*a036)))==0
+y36,z36 = symbols("y36 z36")
+fy36 = u34*y36*z36+by36*y36+bz36*z36
+assert simplify(fy36.subs({y36:-bz36/u34,z36:-by36/u34})+by36*bz36/u34)==0
+
 print("Auxiliary equalities and finite checks passed.")

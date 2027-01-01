@@ -1,0 +1,75 @@
+% !TeX root = ../boundary-periods.tex
+\section{横断二次形式が重根をもつ場合の次数制限}\label{sec:quadratic-count}
+
+第\ref{sec:quadratic-locus}節の仮定の下で
+\[
+ \beta_C=\operatorname{length}_{C}R^1\pi_*\mathcal A,\qquad
+ m_C=b_2(F_C)-1,\qquad
+ a_C'=\beta_C+3g_C-3+d_C+m_C
+\]
+とおく．ここで $m_C\ge0$ である．解消は二重零点では
+第\ref{sec:double-conic-forms}節のものを用いる．
+
+\begin{theorem}\label{thm:quadratic-count}
+各 $a_C'$ は非負で，
+\begin{equation}\label{eq:quadratic-count}
+                  \frac{w_F}{2}=\sum_{p\in\Sigma_0}\delta_p+\sum_C a_C'
+\end{equation}
+となる．従って定理\ref{thm:two-remaining}の境界の一般点では
+\[
+      (g_C,d_C)\in\{(0,2),(0,3),(0,4),(1,1)\}.
+\]
+ここで次数は二次形式の行列式の零点を重複度込みで数えたものである．
+さらに次の制限がある．
+\begin{enumerate}
+\item $d_C=4$ のとき，ちょうど二重の零点はない．
+$d_C=3$ で二重零点があれば，そこでの二次形式の階数は二で，
+\eqref{eq:two-variable-A} の指数は一または二である．
+\item $D_C=2p$ なら，次のいずれかに限られる．
+\begin{enumerate}
+\item 二次形式の階数が二で，もとの方程式は
+       $xy+z^2(u^2+z^k)=0$，$1\le k\le4$ である．
+\item 二次形式の階数が一で，ブローアップの上の二点の
+       \eqref{eq:three-A} の指数はともに一または二である．
+\end{enumerate}
+前者で $k=3,4$ のときと後者では，$m_C=0$，$s=0$ である．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+$\sigma_\Sigma=0$ である．
+補題\ref{lem:quadratic-locus}と Riemann--Roch の公式により
+\[
+            h^1(\mathcal Q_C)-h^0(\mathcal Q_C)=3g_C-3+d_C .
+\]
+定理\ref{thm:log-euler}の $\epsilon_1$ を左辺から右辺に移し，
+成分ごとにまとめると \eqref{eq:quadratic-count} を得る．
+$3g_C-3+d_C$ が負となるのは $g_C=0$，$d_C=2$ の場合だけである．
+このとき $D_C$ が二点の和ならば命題\ref{prop:two-drops}で
+$m_C\ge1$ となり，二重零点ならば定理\ref{thm:double-conic-forms}で
+$\beta_C\ge1$ となる．従って全ての $a_C'$ は非負である．
+
+境界の一般点では
+\begin{equation}\label{eq:quadratic-budget}
+          s+\sum_{p\in\Sigma_0}\delta_p+\sum_C a_C'\le1 .
+\end{equation}
+従って $3g_C-3+d_C\le1$ となり，次数の主張を得る．
+特に $d_C=4$ では $\beta_C=0$，
+$d_C=3$ では $\beta_C\le1$，
+$d_C=2$ では $\beta_C+m_C\le2$ となる．
+定理\ref{thm:double-conic-forms}を適用すれば残りの主張が従う．
+\end{proof}
+
+\begin{corollary}\label{cor:quadratic-exception}
+定理\ref{thm:two-remaining}の境界の一般点で
+第\ref{sec:quadratic-locus}節の仮定を満たすとする．
+$\epsilon_1>0$ ならば，前定理 (2) のいずれかの型で
+$b_2(F_C)=1$ となる有理曲線が少なくとも一つある．
+従ってそのような曲線がない場合には，
+孤立点だけについて定理\ref{thm:mixed-boundary}の
+局所の接錐の仮定を確かめればよい．
+\end{corollary}
+\begin{proof}
+$\epsilon_1$ は $h^0(\mathcal Q_C)-m_C$ の和である．
+この差が正なら $g_C=0$，$d_C=2$，$m_C=0$ となる．
+命題\ref{prop:two-drops}により $D_C$ は二重零点である．
+\end{proof}

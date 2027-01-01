@@ -1,0 +1,80 @@
+% !TeX root = ../boundary-periods.tex
+\section{一つの二重零点での平滑化の一次項}\label{sec:double-root-leading}
+
+この節では $C$ は有理曲線で $D_C=2p$，$p$ での二次形式の階数は二とする．
+中心で \eqref{eq:two-variable-A} の座標を使う．
+定理\ref{thm:quadratic-count}での指数の制限はまだ必要ない．
+
+\begin{lemma}\label{lem:linear-jet}
+$Z$ の一変数の平滑化を $p$ の近くで
+\begin{equation}\label{eq:double-root-family}
+ xy+G(w,u,z)=0,\qquad
+ G=A(w,u)+(B_0(w)+uB_1(w))z+z^2 V(w,u,z)
+\end{equation}
+と書ける．ここで $V(0,u,z)=u^2+z^k$ である．
+座標は，さらに補助パラメータのある変形でも正則に選べる．
+特に中心での微分をとると，$B_0,B_1$ は
+局所の一次変形のうち $z$ の係数を $u^2$ で割った余りを与える．
+\end{lemma}
+\begin{proof}
+$x,y$ の二変数を Morse の補題により分離して，残りを
+$G'(w,u,z)$ とする．$z$ を正則な関数 $\eta(w,u)$ だけ平行移動して
+\[
+                      G'_z(w,u,\eta(w,u))=B_0(w)+u B_1(w)
+\]
+としたい．小さい閉円板上で連続で内部で正則な $u$ の関数の
+Banach 空間を上限ノルムでとる．この関数の空間と $\C^2$ の積から
+関数の空間への上の方程式の微分は
+\[
+                          (\eta,b_0,b_1)\mapsto 2u^2\eta-b_0-u b_1
+\]
+である．これは Taylor 展開の二項を除いて $u^2$ で割れば
+有界な逆をもつ．正則な陰関数定理から主張が従う．
+底が特異であっても方程式を周囲に持ち上げてこの操作を行える．
+一次変形では，元の方程式に偏微分の倍数を足しても
+$x=y=0$ とした後の $z$ の係数は $u^2$ を法として変わらない．
+\end{proof}
+
+\begin{proposition}\label{prop:double-root-leading}
+\eqref{eq:double-root-family} で
+$b=\min(\operatorname{ord}_w B_0,\operatorname{ord}_w B_1)$ とおく．
+一変数の平滑化では $b<\infty$，$\operatorname{ord}_w A\ge2b$ である．
+さらに $b_2(F_C)=1$ ならば
+\begin{equation}\label{eq:linear-leading}
+     \operatorname{ord}_w B_0>b,\qquad
+     B_1=c w^b+O(w^{b+1}),\quad c\ne0,\qquad
+     A=\tfrac14 c^2w^{2b}+O(w^{2b+1}).
+\end{equation}
+\end{proposition}
+\begin{proof}
+$C\setminus\{p\}$ での二次微分 $\Theta$ を
+命題\ref{prop:simple-disc}の証明と同様にとる．
+中心で $u\ne0$ のとき $z$ を $z\sqrt{u^2+z^k}$ に替えると，
+曲線上の留数表示の係数は $1/u$ 倍になる．
+従って $\Theta$ の係数は，$G$ の小さい臨界値の
+最初の非零係数に $u^{-2}$ と正則な単元を掛けたものである．
+$\Theta$ が $p$ で有理型ならば，そこでの極の位数は四以上でなければならない．
+これは $C$ が有理曲線で，他の極がないことによる．
+
+$B_0=B_1=0$ ならば $A$ 自身が臨界値となり，
+$\Theta$ の極は高々二位だから不可能である．
+$B_0+uB_1=w^b(c_0+c_1u)+O(w^{b+1})$ と書けば，$u\ne0$ での臨界値は
+\[
+           A(w,u)-w^{2b}\frac{(c_0+c_1u)^2}{4u^2}+O(w^{2b+1})
+\]
+となる．$\operatorname{ord}_w A<2b$ でもやはり極が高々二位になり，
+従って $\operatorname{ord}_w A\ge2b$ である．
+
+$c_0\ne0$ とすると，$\Theta$ の極はちょうど四位となり，
+$C\setminus\{p\}$ に零点がない．
+$z=w^b\zeta$ として $G=0$ を $w^{2b}$ で割れば，
+$w=u=0$ で一次の係数が $c_0$ となる一次方程式だから，
+命題\ref{prop:two-drops}の証明と同じく正則な一つの根を得る．
+従ってこの点の近くに一般の切片で非零の二次類が得られる．
+今回は補集合が円板なので，その上の切片の束に同じ二次類を延ばせる．
+実際，円板上と重なりの環帯上のいずれでも
+一つの切片への二次の制限は同型である．よって $b_2(F_C)\ge2$ となる．
+$b_2(F_C)=1$ ならば $c_0=0$，$c_1\ne0$ であり，
+臨界値の $w^{2b}$ の係数が消えなければ極が高々二位になってしまう．
+従って \eqref{eq:linear-leading} を得る．
+\end{proof}

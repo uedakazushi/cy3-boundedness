@@ -24,7 +24,7 @@
 \widowpenalty=6000
 \title{Calabi--Yau 三次元多様体の変形空間の境界と\\Weil--Petersson 計量の下界}
 \author{}
-\date{2027年1月1日\quad v1.6}
+\date{2027年1月1日\quad v1.7}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -61,6 +61,9 @@ Kodaira--Spencer 類と体積形式の縮約の Hodge ノルムで上から評�
 被約な平滑化の枝の滑らかさが従う．
 このような特異曲線と，孤立した局所完全交叉または
 孤立したトーリック特異点の併存も許される．
+一般の横断型が $A_1$ で特異曲線が滑らか，周囲が超曲面なら，
+二次形式の行列式の零点を重複度込みで数えても，
+境界の一般点では有理曲線上で四以下，楕円曲線上で一である．
 \end{abstract}
 
 \section{序論}\label{sec:main}
@@ -265,6 +268,19 @@ $Z$ が局所完全交叉なら，枝の接空間の次元と枝の次元の差�
 さらに定理\ref{thm:generic-directions}で，特異曲線の一般点を変える
 一次変形の方向をリンクの方程式と独立に数える．
 
+第\ref{sec:quadratic-locus}--\ref{sec:quadratic-count}節では，
+特異曲線が滑らかで周囲が超曲面，一般の横断型が $A_1$ の場合に，
+二次形式の行列式に重根があっても次数を制限する．
+特に二重零点で，曲線に沿うブローアップの例外曲面と
+三次元多様体の特異点から，対数一形式の一次直像の長さを計算する．
+定理\ref{thm:mixed-boundary}の曲線についての条件が満たされないとすれば，
+系\ref{cor:quadratic-exception}で，行列式の零因子が
+一点の二倍となる有理曲線が必要になる．
+系\ref{cor:double-root-list}ではさらに，二重零点の近くの
+三次サイクルで周期を計算して残る場合を二つに分ける．
+定理\ref{thm:second-discriminant}では，二次までの変形に
+有理曲線上の留数定理を使い，接錐が満たす二次方程式を与える．
+
 上記の正規化の条件が一般に成り立つことや，
 $R(S)$ を抑えた場合の $d$ の上界までは得ていない．
 
@@ -348,6 +364,13 @@ $R(S_i)$ は有界であり，指定した点での第一極小値には
 \input{sections/mixed-boundary}
 \input{sections/three-sphere}
 \input{sections/generic-curve-directions}
+\input{sections/quadratic-locus}
+\input{sections/double-conics}
+\input{sections/double-conic-forms}
+\input{sections/quadratic-count}
+\input{sections/double-root-leading}
+\input{sections/double-root-period}
+\input{sections/second-discriminant}
 
 \begin{thebibliography}{99}
 \bibitem{Alt}

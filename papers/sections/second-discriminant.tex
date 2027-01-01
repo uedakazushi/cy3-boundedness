@@ -1,0 +1,92 @@
+% !TeX root = ../boundary-periods.tex
+\section{二重零点での二次の障害}\label{sec:second-discriminant}
+
+$g_C=0$，$D_C=2p$ とする．局所方程式 $f=0$ の一次変形を
+$f+\varepsilon g=0$ と書く．
+$\mathcal L\simeq\OO_{\PP^1}(-2)$ に非零の大域切断がないので，
+大域変形から来る場合には $g|_C=0$ である．
+$x,y,z$ に関する一次の係数を列ベクトルにし，これを
+$f$ の曲線上での横断 Hessian 行列 $M(u)$ の像で割って
+\[
+                  j_p:T^1_Z\longrightarrow W_p=\operatorname{coker}M(u)
+\]
+を定める．$W_p$ はここでは局所環 $\C\{u\}$ 上の余核で，
+複素数体上二次元である．局所座標と方程式を固定しておく．
+方程式の倍数および微小な座標変換はこの剰余類を変えない．
+特に $j_p$ の定義に，曲線からの座標 $u$ の持ち上げを
+変形の全空間上で大域的に選ぶ必要はない．
+
+補題\ref{lem:double-conics}の座標で
+$W_p$ の二つの座標を次のように書く．
+\begin{itemize}
+\item 階数二なら $z$ の係数を $u^2$ で割った余り $b_0+u b_1$ をとる．
+\item 階数一なら $x^2+uyz$ の表示で $y,z$ の係数の
+       $u=0$ での値 $b_y,b_z$ をとる．
+\end{itemize}
+これらを $j_p$ により $T^1_Z$ 上の一次式とみなす．
+
+\begin{theorem}\label{thm:second-discriminant}
+ある定数 $\xi_p\in\C$ が存在し，
+\begin{equation}\label{eq:second-discriminant}
+  \begin{cases}
+       b_0(b_1+\xi_p b_0) & (\rk q_0=2),\\
+       b_y b_z & (\rk q_0=1)
+  \end{cases}
+\end{equation}
+は $T^1_Z$ 上の二次式として，横断切片 $T$ の
+スキームとしての接錐上で消える．従って
+$\operatorname{TC}_0 B$ 上でも消える．
+\end{theorem}
+\begin{proof}
+\proofstep{二次までの臨界値}
+$R=\OO_{T,0}/\mathfrak m_{T,0}^3$，$\mathfrak n=\mathfrak m_R$ とし，
+$T$ 上の族の $R$ への制限を使う．
+中心の超曲面の座標と一つの方程式を局所的に $R$ 上に持ち上げられる．
+持ち上げた方程式を，$X=(x,y,z)^{\mathsf t}$ として
+\[
+        f(u,X)+A(u)+B(u)^{\mathsf t}X+O(\mathfrak n\,|X|^2)
+\]
+と書く．最後の項は $\mathfrak n(x,y,z)^2$ に入ることを表す．
+$B$ の係数は $\mathfrak n$ に入り，
+$A$ の係数は上で見た一次変形の制限の消滅から
+$\mathfrak n^2$ に入る．
+$C\setminus\{p\}$ では $X$ に関する臨界点で
+$X\equiv-M^{-1}B\bmod\mathfrak n^2$ なので，
+$\mathfrak n^3=0$ により臨界値は
+\begin{equation}\label{eq:jet-critical}
+                           A-\tfrac12B^{\mathsf t}M^{-1}B
+\end{equation}
+である．
+
+\proofstep{線束と留数}
+この臨界値は $\mathcal L\otimes_{\C}\mathfrak n^2$ の切断となる．
+実際，$u$ を保つ $X$ の変換では値は不変である．
+単元を掛けた場合や $C$ 上で同じ値をもつ別の $u$ に取り替えた場合に，
+もとの臨界点で横断微分が新たにもつ値は
+$\mathfrak n^2$ に入る．前者では臨界値自身がこのイデアルに入り，
+後者では，もとの臨界点での $u$ による偏微分が臨界値の微分に
+等しいことを使えばよい．従って臨界点の補正は $\mathfrak n^2$ の
+範囲内で済み，値には影響しない．
+単元については曲線上の定数項の倍が残る．
+これは局所方程式の法束 $\mathcal L$ の変換則である．
+$p$ でも \eqref{eq:jet-critical} は有理型である．
+
+$\mathcal L\simeq K_C$ の同型を固定すると，
+\eqref{eq:jet-critical} は $p$ 以外で正則な
+$\mathfrak n^2$ に値をとる有理型一形式を与える．
+従って $p$ での留数は零である．
+階数二の場合，極をもちうる項は，正則な単元 $a(u)$ を用いて
+\[
+                     -a(u)\frac{(b_0+u b_1)^2}{4u^2}\,du
+\]
+となる．階数一の場合には $-a(u)b_y b_z\,du/u$ となる．
+前者で $\xi_p=a'(0)/(2a(0))$ とすれば，
+どちらの場合も \eqref{eq:second-discriminant} が
+$\mathfrak n^2=\mathfrak m_{T,0}^2/\mathfrak m_{T,0}^3$ で零となる．
+ここで一次式の積は $\mathfrak n/\mathfrak n^2$ から
+$\mathfrak n^2$ への積としている．以上が接錐上での主張である．
+\end{proof}
+
+この計算は，滑らかな弧に沿って実現される一次変形に
+二次式が消えることよりも強い．ただし $j_p$ の像が直線に限られれば，
+この式だけから接錐の重複度を決めることはできない．

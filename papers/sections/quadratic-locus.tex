@@ -1,0 +1,66 @@
+% !TeX root = ../boundary-periods.tex
+\section{一般の横断型が二重点である滑らかな特異曲線}\label{sec:quadratic-locus}
+
+第\ref{sec:degree-two-classes}節に戻る．
+この節から $\Sigma_1$ は滑らかで，各連結成分 $C$ に沿って
+$Z$ は局所的に超曲面であり，一般の横断型は $A_1$ とする．
+二次形式の階数の下がり方には仮定を置かない．
+$C$ のイデアルを $\mathcal I$ とし，
+\[
+        \mathcal N=(\mathcal I/\mathcal I^2)^*,\qquad
+        \mathcal L=\mathcal T^1_Z|_C
+\]
+とおく．局所方程式は $u$ を曲線の座標として
+\begin{equation}\label{eq:quadratic-locus}
+       q_u(x,y,z)+G(u,x,y,z)=0,\qquad G\in(x,y,z)^3
+\end{equation}
+と書ける．$q_u$ は $\mathcal N$ 上の $\mathcal L$ に値をとる二次形式で，
+行列式の零因子を $D_C$，その次数を $d_C$ とする．
+$d_C$ は重複度を含む数である．
+
+\begin{lemma}\label{lem:quadratic-locus}
+$\mathcal L=K_C^2(D_C)$ であり，$C$ 上では
+$\mathcal T=\mathcal L$ となる．
+$\mathcal Q_C$ を $\mathcal Q$ の $C$ に台をもつ直和因子とすると
+\[
+      \mathcal Q_C\simeq K_C^{-1}(-D_C),\qquad
+      h^1(\mathcal Q_C)=h^0(K_C^2(D_C)).
+\]
+平滑化があるとき，$g_C=0$ ならば $d_C\ge2$，
+$g_C=1$ ならば $d_C\ge1$ である．
+従って $h^0(\mathcal Q_C)$ は $g_C=0,\ d_C=2$ のとき一で，
+他は零である．
+\end{lemma}
+\begin{proof}
+$Z$ の方程式とその偏微分は曲線上で消えるから
+$\mathcal I/\mathcal I^2$ は階数三の束であり，$\mathcal L$ は線束である．
+$\mathcal T^1_Z$ の $\mathcal L$ への制限の核は
+一般の横断型が $A_1$ なので有限個の点に台をもつ．
+よって点に台をもつ部分を除いた商は $\mathcal L$ である．
+補題\ref{lem:simple-T}の二次形式の行列式と随伴公式の計算は
+重根があっても成立し，$\mathcal L$ の式を得る．
+$\mathcal Q_C$ については定理\ref{thm:conic-contribution}の証明と同じである．
+
+行列式が非零なら，パラメータ付き Morse の補題で
+曲線と $A_1$ の積となる．行列式が単純零点をもつところでは，
+二次形式の階数は二なので二変数を分離して
+$xy+z^2 H(u,z)=0$ と書ける．$H(u,0)$ が単純零点をもつから，
+$H$ を新しい $u$ とすれば $xy+uz^2=0$ となる．
+従って $d_C\le1$ の場合には第\ref{sec:simple-drops}節を使え，
+命題\ref{prop:simple-disc}と定理\ref{thm:no-elliptic}から
+所要の制約が従う．最後は線束の次数による．
+\end{proof}
+
+\begin{corollary}\label{cor:quadratic-no-double}
+$g_C=0$，$D_C=2p$ となる曲線が一つもなければ，
+$\epsilon_1=0$ である．特に，この場合には重根があっても
+定理\ref{thm:mixed-boundary}の孤立点での判定を使える．
+\end{corollary}
+\begin{proof}
+$h^0(\mathcal Q_C)=1$ ならば $D_C$ は異なる二点の和である．
+このとき命題\ref{prop:two-drops}により $b_2(F_C)\ge2$ である．
+その他の場合にも $b_2(F_C)\ge1$ は補題\ref{lem:degree-two-classes}と
+定理\ref{thm:curved-link}による．
+従って $h^0(\mathcal Q_1)\le b_2(F_1)-e_\Sigma$ であり，
+定理\ref{thm:mixed-equations}により等号である．
+\end{proof}

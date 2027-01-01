@@ -1,0 +1,117 @@
+% !TeX root = ../boundary-periods.tex
+\section{二重零点の上の二つの根の周期}\label{sec:double-root-period}
+
+\begin{theorem}\label{thm:double-root-period}
+第\ref{sec:double-root-leading}節の仮定の下で
+$b_2(F_C)=1$ ならば，$p$ の近くの正則部分に閉三次サイクル
+$\Gamma$ が存在し，平滑化での相対体積形式の周期は
+\begin{equation}\label{eq:double-root-period}
+             \int_{\Gamma_w}\Omega_w=\kappa c\, w^b+O(w^{b+1})
+                         \qquad(\kappa\ne0)
+\end{equation}
+となる．$b,c$ は \eqref{eq:linear-leading} のものである．
+特に $s\ge1$ である．
+\end{theorem}
+\begin{proof}
+\proofstep{サイクル}
+\eqref{eq:double-root-family} を使う．小さい正数 $\rho$ を固定し，
+曲線 $u^2+z^k=0$ の $|z|\le\rho$ の部分の正規化を $D$ とする．
+$D$ は一つまたは二つの閉円板であり，境界は
+$|z|=\rho$ の上を合わせて二回まわる．$\partial D$ 上での根を
+$u_0$ と書く．$w$ が十分小さければ，
+$|z|=\rho$ の近くで $G(w,u,z)=0$ において $u_0$ に近い根
+$u_w$ が一意にとれる．
+
+十分小さい $\lambda>0$ を固定し，次の三つの部分を向きを合わせて貼る．
+\begin{enumerate}
+\item $D$ 上で $|x|=\lambda$，$y=-G(w,u,z)/x$ とする．
+\item $\partial D$ 上で $u_0$ から $u_w$ への線分に沿い
+       $|x|=\lambda$，$y=-G(w,u,z)/x$ とする．
+\item $\partial D$ 上で $u=u_w$，$y=0$，$|x|\le\lambda$ とする．
+\end{enumerate}
+これにより閉三次サイクル $\Gamma_w$ を得る．
+$w=0$ で第一の部分は $x\ne0$，第三の部分は
+$z\ne0$ かつ $G_u\ne0$ であり，合成したサイクルは
+$Z^\circ$ の中にある．
+定理\ref{thm:three-sphere}と同じく，十分小さい座標近傍の中で作り，
+$L$ の襟に入れて移動できる．
+
+\proofstep{円周積分}
+$x\ne0$ で体積形式を
+\[
+                a(w,u,x,y,z)\frac{dx}{x}\wedge du\wedge dz
+\]
+と書く．$a$ は正則な単元である．
+第一と第三の部分では $(u,z)$ が複素曲線上にあるので積分は零となる．
+第二の部分で先に $x$ に沿って積分する．
+\[
+ a_*(w,u,z)=\frac1{2\pi\sqrt{-1}}
+    \int_{|x|=\lambda}a(w,u,x,-G(w,u,z)/x,z)\frac{dx}{x}
+\]
+は，$\lambda$ を固定してから他の変数の範囲を十分小さくとれば
+原点を含めて正則であり，
+$a_*(0,0,0)=a(0,0,0,0,0)\ne0$ である．
+従って符号と $2\pi\sqrt{-1}$ の因子を除いて積分は
+\[
+                \int_{|z|=\rho}\ \sum_{u_0^2+z^k=0}
+                        \left(\int_{u_0}^{u_w}a_*(w,u,z)\,du\right) dz
+\]
+となる．
+
+\proofstep{二つの根の和}
+$V(w,u,z)=0$ の $u_0$ に近い根を $u'_w$ とする．
+上の内側の積分で $u_0$ から $u'_w$ までの部分は，
+二つの根について足してから $z$ に沿って積分すると零である．
+実際，$a_*$ の $u$ についての正則な原始関数をとれば，
+$V$ の二つの根での値の和は Weierstrass の準備定理により
+$|z|\le\rho$ を含む近傍で正則である．
+$u_0$ の二つの値についても同様である．
+この段階で $V$ の $w$ による低い次数の変化を全て除ける．
+
+一方 \eqref{eq:linear-leading} と $|z|=\rho$ 上の陰関数定理で
+\[
+         u_w-u'_w=-\frac{w^b c\,u_0 z}{2u_0 z^2}+O(w^{b+1})
+                        =-\frac{c}{2z}w^b+O(w^{b+1}).
+\]
+よって $w^b$ の係数には
+$\sum_{u_0^2+z^k=0}a_*(0,u_0,z)$ の $z=0$ での値
+$2a_*(0,0,0)$ が寄与する．これで
+$\kappa=\pm(2\pi\sqrt{-1})^2 a_*(0,0,0)$ として
+\eqref{eq:double-root-period} を得る．
+周期が非零なので $I_M\cap I_F\ne0$ である．
+\end{proof}
+
+\begin{corollary}\label{cor:double-root-list}
+定理\ref{thm:quadratic-count}の境界の一般点で
+\[
+      \mathcal P_*=\{C:g_C=0,\ D_C=2p\ \text{となる点があり},
+                                    \ b_2(F_C)=1\}
+\]
+とおく．この集合が空でなければ次のいずれか一方が成り立つ．
+\begin{enumerate}
+\item $\mathcal P_*$ の各曲線の二重零点で二次形式の階数は二で，
+       局所方程式は \eqref{eq:two-variable-A} の $k=1,2$ のいずれかである．
+       このとき $s=1$，$w_F=0$ である．
+\item $\mathcal P_*$ は一つの曲線からなり，二重零点で階数は一である．
+       \eqref{eq:three-A} の二つの指数は一または二であり，
+       $s=0$，$w_F=2$ である．
+\end{enumerate}
+どちらの場合も全ての孤立点で $\delta_p=0$ であり，
+$\epsilon_1=\#\mathcal P_*$ である．
+\end{corollary}
+\begin{proof}
+階数二のものがあれば定理\ref{thm:double-root-period}により
+$s=1$ である．\eqref{eq:quadratic-budget} の残りの項は
+全て零になるから，定理\ref{thm:double-conic-forms}により
+各二重零点の寄与は，$\mathcal P_*$ 上では一に限られる．
+よって (1) を得る．
+階数一のものは $\beta_C\ge2$ で $a_C'\ge1$ なので，
+それがあれば他はなく (2) となる．
+
+いずれの場合も，$\mathcal P_*$ の外の曲線は $a_C'=0$ を満たす．
+補題\ref{lem:quadratic-locus}により $h^0(\mathcal Q_C)=0$ なら
+$3g_C-3+d_C\ge0$ なので $m_C=0$ である．
+$h^0(\mathcal Q_C)=1$ なら $m_C\ge1$ であり，
+$a_C'=0$ により $m_C=1$ である．
+従って $\epsilon_1$ には $\mathcal P_*$ の各曲線だけが一ずつ寄与する．
+\end{proof}
