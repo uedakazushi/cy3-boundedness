@@ -1,0 +1,143 @@
+% !TeX root = ../limit-duality.tex
+\section{平行形式を極限で試験する}\label{sec:horizontal-tests}
+
+以下では，$X_i$ は滑らかな複素射影三次元多様体で
+\[
+ K_{X_i}\simeq\mathcal O_{X_i},\qquad
+ H^1(X_i,\mathcal O_{X_i})=H^2(X_i,\mathcal O_{X_i})=0,\qquad
+ \rho(X_i)=1
+\]
+とし，連結とする．従って $b_2=1$ である．
+捩れを除いた Picard 群の正の生成元を $H_i$，
+$d_i=H_i^3$ とし，$H_i/d_i^{1/3}$ に属する Ricci 平坦
+Kähler 計量の直径を $D_i$ とする．
+距離を $D_i$ で割った計量 $h_i$ について
+\[
+                    V_i=\operatorname{vol}_{h_i}(X_i)=1/(6D_i^6),
+                 \qquad m_i=V_i^{-1}dV_{h_i}
+\]
+とおく．$D_i\to\infty$ とし，測度付き Gromov--Hausdorff 極限を
+$(Y,d,m)$ とする．
+$h_i$ に関する Kähler 形式を $\kappa_i$，
+平行な正則三形式を $\Omega_i$ とする．後者の規格化は，
+実正規直交余標構での標準形を
+\[
+   \kappa_0=\sum_{j=1}^3 dx_j\wedge dy_j,\qquad
+   \Omega_0=\bigwedge_{j=1}^3(dx_j+\sqrt{-1}\,dy_j)
+\]
+とするものである．
+
+\subsection{極限のカレント}
+
+この節だけは $\RCD(0,6)$ 空間 $(Y,d,m)$ の非崩壊を仮定しない．
+$S_C$ の積分には $m$ を用いる．組の上のコサイクルと
+補題\ref{lem:whitney-test}はこの場合も全く同じである．
+$\Phi_i$ は $\kappa_i,\operatorname{Re}\Omega_i,\operatorname{Im}\Omega_i,
+\kappa_i^2/2$ のいずれかとし，次数を $k$ とする．
+
+\begin{proposition}\label{prop:horizontal-tests}
+部分列をとると，ほとんど全ての $y$ で線型等長埋め込み
+$j_y:T_yY\to\R^6$ があり，四つの有界可測形式
+$\Phi(y)=j_y^*\Phi_0$ について
+\begin{equation}\label{eq:horizontal-tests}
+ \lim_i\int_{X_i}f_{i,0}\langle\Phi_i,
+                    df_{i,1}\wedge\cdots\wedge df_{i,k}\rangle\,dm_i
+              = S_\Phi(f_0\,df_1\wedge\cdots\wedge df_k)
+\end{equation}
+となる．ここで $f_{i,j}$ は一様 Lipschitz で，近似を介して $f_j$ に
+一様に収束する任意の関数である．特に $S_\Phi$ は閉じている．
+\end{proposition}
+
+滑らかな極限での \cite[命題21.4]{Short} と同じスカラー成分を使う．
+一般の極限で平行形式を水平部分に制限する操作については
+Xingying Li \cite[第17.2節]{XLi} も参照されたい．
+
+\begin{proof}
+\proofstep{可算個の試験関数}
+共通のコンパクト距離空間に入れて考える．$Y$ の Lipschitz 関数の
+可算族をとり，任意の Lipschitz 関数が定数を一様に抑えて
+一様近似でき，かつ $W^{1,2}$ で線型包が稠密とする．
+これは有界な Lipschitz 定数と上限を指定した族の一様可分性と，
+$W^{1,2}$ の可分性から従う．各 $f$ を等 Lipschitz で延長し
+$X_i$ 上で一様近似によって滑らかにして $f_i$ とする．
+平滑化で Lipschitz 定数は固定倍まで許す．
+正の有理数 $t$ ごとに非正の Laplacian を使い
+\[
+                    u_i-t\Delta_{h_i}u_i=f_i
+\]
+を解く．最大値原理と Bochner 公式により $\|u_i\|_\infty,\Lip u_i$
+は $i,t$ によらず有界である．また $t$ 固定で Laplacian は一様有界，
+Hessian の $L^2(m_i)$ ノルムも一様有界である．
+Ambrosio--Honda \cite[定理2.5，2.7--2.8]{AH} により，
+$u_i$ は $u=(1-t\Delta)^{-1}f$ に一様および $W^{1,2}$ で強く収束し，
+勾配の Gram 行列の成分は $L^1$ で強く収束する．
+実際，任意の一様収束部分列について弱い方程式を極限に移すか，
+二乗距離と Dirichlet 積分の和の最小性を使えば，極限は一意である．
+$t\downarrow0$ で $u\to f$ は $W^{1,2}$ と一様の両方で成り立つ．
+前者はスペクトル定理，後者は共通の Lipschitz 定数による．
+
+\proofstep{同じ部分空間への制限}
+これらの勾配で $\Phi_i$ を評価すると，スカラー値は一様有界で，
+平行性からその微分の $L^2$ 上界が Hessian の上界で得られる．
+\cite[定理2.5]{AH} のコンパクト性により，可算個全てについて
+部分列で $L^2$ 強極限をとれる．任意の有限組について，Gram 行列と
+四つの形式の評価値は極限でも，同じ六次元の空間内のベクトルの
+Gram 行列と標準形式の評価値である．これは有界なベクトルの組から
+得られるデータの集合がコンパクトであることから従う．
+生成族のうち基底となる有限個の組に注目すると，
+他の勾配の係数は Gram 行列で決まるので，
+一つの $j_y$ を使える．基底の選択を可算個の可測部分に分ければ，
+得られる形式は可測である．
+
+\proofstep{任意の一様 Lipschitz 近似}
+まず上記の可算族の $f$ について，微分がある項の $f_i$ を同じ添字の
+$u_i$ に一つずつ替える．積分の差は，$X_i$ 上の平行形式に対する
+Stokes 公式で微分を先頭の関数に移して，
+定数倍の $\|u_i-f_i\|_\infty$ で抑えられる．この上界で
+$i\to\infty$ の後に $t\downarrow0$ とすれば，極限空間側での
+$W^{1,2}$ 強収束と一様な勾配の上界により
+\eqref{eq:horizontal-tests}を得る．同じ方法で可算族を $W^{1,2}$
+稠密性だけに頼らずに拡張するために，先に $S_\Phi$ の閉性を確かめる．
+上の $u$ については既に分かっている．可算族には，任意の
+Lipschitz 関数を一様な Lipschitz 定数で $W^{1,2}$ 強近似するものを
+含めておける．実際，上限と Lipschitz 定数を整数で抑えた各集合は
+$W^{1,2}$ 距離についても可分である．従って閉性は全ての
+Lipschitz 関数で成り立つ．
+両側とも第\ref{sec:whitney-test}節の一様収束に対する連続性を
+使えるので，任意の一様 Lipschitz 近似で結論を得る．
+\end{proof}
+
+\subsection{二次のコサイクル}
+
+四つの極限形式をそれぞれ $B,C_1,C_2,P$ と書く．
+\begin{proposition}\label{prop:degree-two-vanish}
+                           $I_B=0$ である．
+\end{proposition}
+\begin{proof}
+コンパクト空間の実 Čech コホモロジーは有限被覆の神経から得られるから，
+整数係数から来る類だけで調べればよい．
+整数値の二次コサイクル $c$ と十分細かい分割 $\chi_a$ を使う．
+各 $\chi_a$ を $X_i$ 上の滑らかな非負関数で一様 Lipschitz に近似し，
+同じく一の分割に直す．台はあらかじめ少し拡大してよい．実際，
+$\chi_a$ の延長の平滑化後，小さい値の部分を滑らかに零にしてから
+和で割ればよい．従って対応する頂点の組は全て $c$ の尺度内にある．
+この分割を $(\chi_{i,a})$ と書き $\alpha_i=W_{\chi_i}c$ とする．
+
+$\alpha_i$ は閉じた整二形式である．実際，
+$\{\chi_{i,a}>0\}$ 上で $\theta_a=\sum_{bc'} c_{abc'}\chi_{i,b}\,d\chi_{i,c'}$
+とおく．ここで $c_{abc'}=c(p_a,p_b,p_{c'})$ である．
+コサイクル条件より
+\[
+     d\theta_a=\alpha_i,\qquad
+     \theta_a-\theta_b=dg_{ab},\qquad
+     g_{ab}=\sum_{c'}c_{abc'}\chi_{i,c'},\qquad
+     g_{ab}+g_{bc'}+g_{c'a}=c_{abc'}
+\]
+である．最後の等式を三重の交わりで使えば，
+$\exp(2\pi\sqrt{-1}\,g_{ab})$ から得られる直線束の接続の式となる．
+分割の個数を固定しているので $\alpha_i$ は一様有界である．
+従って $\int_{X_i}\alpha_i^3$ は整数であり絶対値が $O(V_i)$ だから
+十分先で零である．$b_2(X_i)=1$ と豊富類の存在から
+$\alpha_i$ は完全である．$\kappa_i$ との積分内積は零となり，
+\eqref{eq:horizontal-tests}により $I_B([c])=0$ を得る．
+\end{proof}

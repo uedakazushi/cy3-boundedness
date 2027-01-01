@@ -1,0 +1,89 @@
+% !TeX root = ../limit-duality.tex
+\section{二次の積と余次元一の原始関数}\label{sec:weak-duals}
+
+\subsection{二次の積}
+
+\begin{corollary}\label{cor:two-pairing}
+定理\ref{thm:triangle-dual}の設定で，$C$ が
+\eqref{eq:closed-functional}を満たす $L^2$ の $n-2$ 形式であり，
+$I_C$ が $\check H^{n-2}(Y)$ 上で零であるとする．このとき
+\[
+                         \int_Y\langle C,*B\rangle\,d\mu=0 .
+\]
+特に $n=4$ のとき，$I_B=0$ ならば
+$T(B\wedge B)=0$ である．
+\end{corollary}
+\begin{proof}
+$\alpha_r$ を \eqref{eq:triangle-alpha}の形式とする．
+仮定より $S_C(\alpha_r)=0$ である．
+\eqref{eq:weak-star}により結論を得る．
+\end{proof}
+
+\subsection{余次元一の積分}
+
+\begin{theorem}\label{thm:primitive-current}
+同じ $Y$ 上で $C$ が \eqref{eq:closed-functional}を満たす
+有界な実 $n-1$ 形式であり，$I_C=0$ とする．
+このとき Lipschitz 関数 $u$ が存在して
+\begin{equation}\label{eq:primitive-current}
+              C=*du,\qquad
+              S_C(\gamma)=T(du\wedge\gamma)
+\end{equation}
+となる．特に $H_1(Y)=0$ ならば，常にこの結論が成り立つ．
+\end{theorem}
+\begin{proof}
+\proofstep{頂点上での積分}
+第\ref{sec:triangle-dual}節の頂点と辺を使う．
+長さ $6r$ 以下の辺 $ij$ に
+\[
+                           w_{ij}=-S_C(\gamma_{ij})
+\]
+を割り当てる．閉路に沿って $b_{ij}$ を足すとコサイクルだから，
+$I_C=0$ により $w_{ij}$ の和は零である．
+グラフは連結であり，$u_j-u_i=w_{ij}$ となる実数 $u_i$ が存在する．
+\eqref{eq:triangle-sizes}より $|w_{ij}|\le Cr\|C\|_\infty$ である．
+従って $u_r=\sum_i u_i\phi_i$ は一様 Lipschitz である．
+実際，近い二点では一つの頂点の値を引いてから差を測り，
+遠い二点は測地線でつなげばよい．定数を調整し，部分列で一様極限 $u$ をとる．
+
+\proofstep{微分の比較}
+任意の Lipschitz 関数 $g$ について $g'_i=T(g\,\xi_i)$，
+$g_r=\sum g'_i\phi_i$ とおく．前節で示したように $g_r$ は
+一様 Lipschitz で $g$ に一様収束する．
+\eqref{eq:triangle-d}で
+$g'_j-g'_i=-T(dg\wedge\gamma_{ij})$ だから，定数 $A$ により
+\[
+ \begin{split}
+ |(u_j-g'_j)-(u_i-g'_i)|
+     &\le A r^{1-n}\int_{B_{Ar}(x_i)}|C-*dg|\,d\mu,\\
+ |d(u_r-g_r)|(y)
+     &\le A' r^{-n}\int_{B_{A'r}(y)}|C-*dg|\,d\mu .
+ \end{split}
+\]
+二行目はほとんど至る所での評価である．
+右辺は一様有界で，Lebesgue の微分定理から $|C-*dg|$ の
+一定倍に $L^2$ 収束する．左辺の微分が弱収束するので，
+任意の可測集合上での $L^2$ ノルムの下半連続性を使って
+\[
+                          |du-dg|\le A''|C-*dg|
+\]
+を得る．$A''$ は $g$ に依存しない．
+ほとんど至る所で微分が稠密になる可算個の $g$ を使って，
+点ごとに $*dg$ を $C$ に近づける．このような族は余接加群を
+生成する可算個の Lipschitz 関数の有理線型包でよい．
+これで \eqref{eq:primitive-current}が従う．
+最後の主張では定理\ref{thm:duality}とコンパクト性を使う．
+\end{proof}
+
+\begin{corollary}\label{cor:pointwise-primitive}
+$n=4$ とする．$B$ は有界な実二形式，$C_1,C_2$ は有界な実三形式で，
+いずれも \eqref{eq:closed-functional} を満たすとする．
+$I_{C_1}=I_{C_2}=0$ ならば
+\[
+                        S_B(*C_1\wedge *C_2)=0 .
+\]
+\end{corollary}
+\begin{proof}
+$C_j=*du_j$ と書けば $*C_j=-du_j$ である．
+結論は $B$ に対する \eqref{eq:closed-functional} である．
+\end{proof}

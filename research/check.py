@@ -1,4 +1,4 @@
-"""Check auxiliary identities for the main, Hodge locus, short class and boundary manuscripts. Python 3.10+ and SymPy."""
+"""Check auxiliary identities for the main, Hodge locus, short class, boundary and limit duality manuscripts. Python 3.10+ and SymPy."""
 from fractions import Fraction as F
 from itertools import combinations, product
 from math import ceil, comb, gcd, isqrt
@@ -1213,5 +1213,46 @@ for l41,t41 in product(range(1,101),repeat=2):
     den41 = l41//gcd(l41,t41)
     assert k41//gcd(k41,t41**2)==den41
     assert l41**2//gcd(k41,l41**2)==den41
+
+# Limit duality, Sec. 7. Verify the ordered-triangle sign and the
+# second cancellation on the alternating boundary of a tetrahedron.
+# The error array need not be alternating.
+def orientation42(indices):
+    return (-1)**sum(x > y for k, x in enumerate(indices) for y in indices[k+1:])
+
+def triangle_pairing42():
+    f, g, h = (symbols(name+"0:4") for name in ("f42_", "g42_", "h42_"))
+    err = symbols("e42_0:16")
+    total = 0
+    for a, b, c in product(range(4), repeat=3):
+        if len({a,b,c}) < 3:
+            continue
+        missing = 6-a-b-c
+        z = orientation42((missing,a,b,c))
+        def edge(i, j):
+            return g[i]*(h[i]-h[j])+err[4*i+j]
+        total += z*(-f[a]*(edge(b,c)-edge(a,c)+edge(a,b))
+                    - f[a]*g[b]*h[c]+(f[a]-f[b])*err[4*b+c])
+    assert expand(total) == 0
+triangle_pairing42()
+
+# Limit duality, Sec. 11. Differentiate q times the inverse Gram
+# matrix at a nonorthogonal frame. Use formal symmetric Hessians.
+def cofactor_divergence43():
+    from sympy import Matrix
+    gram = Matrix([[4,1,-1,2],[1,5,2,0],[-1,2,3,1],[2,0,1,6]])
+    assert gram.is_positive_definite
+    inv = gram.inv()
+    def h(i,j,k):
+        return symbols(f"H43_{i}_{min(j,k)}_{max(j,k)}")
+    def dg(a,b,c):
+        return h(a,b,c)+h(b,a,c)
+    for i in range(4):
+        coeff = 0
+        for j,a,b in product(range(4), repeat=3):
+            coeff += ((inv[i,j]*inv[a,b]/2-inv[i,a]*inv[b,j])*dg(a,b,j)
+                      + inv[i,j]*inv[a,b]*h(j,a,b))
+        assert expand(coeff) == 0
+cofactor_divergence43()
 
 print("Auxiliary equalities and finite checks passed.")

@@ -1,0 +1,54 @@
+% !TeX root = ../limit-duality.tex
+\section{四次元の向き付けられた極限}\label{sec:oriented-four}
+
+\begin{theorem}\label{thm:oriented-four}
+第\ref{sec:horizontal-tests}節の $(Y,d,m)$ が，測度を定数倍して
+向き付け可能な非崩壊 $\RCD(K,4)$ 空間になることはない．
+$K$ は任意の実数でよい．第三 Betti 数の上界も，
+変形による点の選択も必要ない．
+\end{theorem}
+
+\begin{proof}
+\proofstep{境界と一次ホモロジー}
+$\R^3\times[0,\infty)$ は \cite[系39.3]{Short} により
+どの点の接錐にもならない．ここで必要な条件は，近似列が閉 Kähler
+三次元多様体で平行な複素体積形式をもつことである．
+従って非崩壊空間の境界は空である．また
+Wang \cite[系1.2]{Wang} により十分先で
+$\pi_1(X_i)\to\pi_1(Y)$ は全射となる．従って $H_1(Y)=0$ である．
+
+\proofstep{二形式と三形式}
+$m$ を $\mu=\HH^4$ に取り替える．積分が一つの定数倍となるだけなので
+$S_B,S_{C_1},S_{C_2},S_P$ は閉じていて $I_B=0$ である．
+系\ref{cor:two-pairing}により
+\[
+                            T(B\wedge B)=0 .
+\]
+ところが $B\wedge B=2P$ で，$P$ は有界な最高次の形式である．
+\cite[定理2.1]{BBP} の一意性により $P$ は $\tau$ の定数倍である．
+従って $P=0$ がほとんど至る所で成り立つ．
+また $H_1(Y)=0$ だから，定理\ref{thm:duality}と
+系\ref{cor:pointwise-primitive}により
+\begin{equation}\label{eq:two-primitive-zero}
+                   \int_Y\langle B,*C_1\wedge *C_2\rangle\,d\mu=0 .
+\end{equation}
+
+\proofstep{四平面上での計算}
+ほとんど全ての点で $j_y$ の像の四平面は複素直線を含む．
+実際，その $J$ 倍との交わりの実次元が二以上である．
+$P=0$ だからその直交補二平面上では $\kappa_0$ は零である．
+よって適当なユニタリ基底で四平面は $e_1,Je_1,e_2,e_3$ で張られる．
+この順の双対基底を $a,b,c,d$ とすると
+\[
+          B=a\wedge b,\qquad
+          C_1+\sqrt{-1}C_2=e^{\sqrt{-1}\theta}
+                     (a+\sqrt{-1}b)\wedge c\wedge d .
+\]
+従って向きにかかわらず $*C_1\wedge *C_2=a\wedge b$ である．
+\eqref{eq:two-primitive-zero}の被積分関数が一となり矛盾した．
+\end{proof}
+
+以上の計算は \cite[補題43.2]{Short} の四平面の式の特殊な場合である．
+そこでの平滑化には大域的な双 Lipschitz パラメータを用いた．
+ここでは \eqref{eq:weak-star}と \eqref{eq:primitive-current}を使うので，
+位相多様体や軌道体を仮定しない．

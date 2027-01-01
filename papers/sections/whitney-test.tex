@@ -1,0 +1,141 @@
+% !TeX root = ../limit-duality.tex
+\section{コサイクルによる微分形式の試験}\label{sec:whitney-test}
+
+$n\ge3$ とし，定理\ref{thm:uniform-fill}の $Y$ を固定する．
+$\mu=\HH^n$ とする．以下，余接加群とその外積上での点ごとの
+内積と外積を使う．
+\cite[定理2.1，6.3，命題6.2]{BBP} により，単位の実 $n$ 形式 $\tau$ を
+\[
+ T(\beta)=\int_Y\langle\tau,\beta\rangle\,d\mu,\qquad
+               T(df_1\wedge\cdots\wedge df_n)=0
+\]
+となるようにとれる．$f_j$ は任意の実 Lipschitz 関数である．
+Hodge 星 $*$ は $\tau$ により定める．
+
+\subsection{有限和での Stokes 公式}
+
+$1\le k\le n$ に対し，$k$ 形式 $C\in L^2$ から定まる汎関数を
+\[
+ S_C(\gamma)=\int_Y\langle C,\gamma\rangle\,d\mu
+\]
+と書く．本稿でこれを閉じたカレントと呼ぶ条件は
+\begin{equation}\label{eq:closed-functional}
+          S_C(df_1\wedge\cdots\wedge df_k)=0
+                      \qquad(f_j\in\Lip(Y))
+\end{equation}
+である．$C$ 自身には余微分が零という条件に当たる．以下の
+$S_C(d\eta)=0$ は $\eta$ が $f_0 df_1\wedge\cdots\wedge df_{k-1}$
+の有限和で，各項の $f_0$ を微分するという意味で用いる．
+積の微分の公式は Lipschitz 関数の積の微分の公式だけから従う．
+また $S_C(f_0 df_1\wedge\cdots\wedge df_k)$ は，
+各関数の Lipschitz 定数を抑えた一様収束について連続である．
+実際，一つずつ置き換え，微分のある項の差は
+\eqref{eq:closed-functional}で微分を $f_0$ に移せばよい．
+
+有限個の点 $p_a\in Y$ と Lipschitz な一の分割 $\chi_a$ をとり，
+$\supp\chi_a\subset B_t(p_a)$ とする．尺度 $s>2t$ で与えられた
+交代コチェイン $c$ に対し Whitney 形式
+\begin{equation}\label{eq:whitney-test}
+ W_\chi c=\sum_{a_0,\ldots,a_k}
+       c(p_{a_0},\ldots,p_{a_k})\,\chi_{a_0}
+                             d\chi_{a_1}\wedge\cdots\wedge d\chi_{a_k}
+\end{equation}
+をとる．全ての順序で和をとり，台の交わりのない項は無視する．
+$d W_\chi c=W_\chi\delta c$ である．実際，$\delta c$ の交代和で
+最初の項だけが $\sum\chi_a=1$ により残り，
+他は $\sum d\chi_a=0$ で消える．
+
+\begin{lemma}\label{lem:whitney-test}
+\eqref{eq:closed-functional}を満たすとき，コサイクル $c$ に対する
+$S_C(W_\chi c)$ は $\check H^k(Y)$ 上の線型形式 $I_C$ を定める．
+\end{lemma}
+\begin{proof}
+固定した分割ではコバウンダリーを消す．二つの分割は
+$(1-u)\chi_a$ と $u\chi'_b$ を合わせた分割により結ぶ．
+$u$ の微分も含めて \eqref{eq:whitney-test}を書き，
+$du$ を含む部分の係数を $0\le u\le1$ で積分する．
+$u$ について多項式であり，コサイクル条件より両端の差は
+積分した形式の微分になる．従って両端で値は同じである．
+組の径を小さくしてから成り立つ等式には，先に十分細かい分割に
+替えればよい．これで主張が従う．
+\end{proof}
+
+\subsection{最高次での非消滅}
+
+\begin{lemma}\label{lem:top-test}
+$I_\tau:\check H^n(Y)\to\R$ は同型である．
+ある $s_0>0$ と $C_0$ があり，任意の十分小さい $r>0$ と $x\in Y$ に対し，
+$B_r(x)$ に台をもつ尺度 $s_0 r$ の $n$ 次コサイクル $a$ を
+\[
+                         I_\tau([a])=1,\qquad
+                         \|a\|_\infty\le C_0
+\]
+となるようにとれる．
+\end{lemma}
+
+\begin{proof}
+\proofstep{一点での検出}
+$\check H^n(Y)=\R$ なので，まず $I_\tau$ の非消滅を示す．
+正測度の可測集合 $E$ と Lipschitz 写像 $F=(F_1,\ldots,F_n):Y\to\R^n$ を，
+$E$ 上で双 Lipschitz で，かつ
+\[
+                 J=\langle\tau,dF_1\wedge\cdots\wedge dF_n\rangle
+\]
+が $E$ でほとんど至る所非零になるようにとる．
+実際，整流可能性 \cite[定理2.13]{NC} による座標を延長すればよい．
+逆写像を通じて各 Lipschitz 関数は $E$ 上で $F$ の Lipschitz 関数になる．
+従って微分の局所性と鎖律により，その微分は $dF_j$ の張る部分にある．
+この最後の主張は $\R^n$ 上の Lipschitz 関数を一様な微分の上界で
+平滑化し，一様収束と微分の $L^2$ 弱収束を用いてもよい．
+微分は余接加群を生成し，その階数は $n$ である．
+
+$E$ の密度点 $y$ で $J$ の Lebesgue 点，$J(y)\ne0$ をとる．
+$r$ を小さくすると $B_{2r}(y)$ の各点は $E$ と距離 $o(r)$ である．
+実際，固定割合の半径の空球があれば体積比較と密度点の性質に反する．
+従って $r/2\le d(x,y)\le 2r$ で $|F(x)-F(y)|>c r$ とできる．
+$\R^n$ 上で $F(y)$ の近くで正，半径 $cr/4$ の球に台をもつ
+非負な滑らかな関数 $\psi$ を，固定した関数の平行移動と拡大縮小でとる．
+$B_r(y)$ 内で
+\[
+  a(x_0,\ldots,x_n)=\int_{[F(x_0),\ldots,F(x_n)]}
+                             \psi\,du_1\wedge\cdots\wedge du_n
+\]
+とおく．積分は向き付きアフィン単体上でとる．外部では零とする．
+十分小さい尺度で環状領域に接する単体では積分が零になるので，
+Stokes 公式によりコサイクルとなる．
+
+このとき
+\begin{equation}\label{eq:simplex-test}
+              I_\tau([a])=\int_{B_r(y)}\psi(F)J\,d\mu .
+\end{equation}
+実際，いま $r$ は固定する．極大 $t$-分離集合による半径 $2t$ の球上で
+台の重複度を抑え，$\Lip\chi_j\le C/t$ の分割をとる．これは
+$(2t-d(p_j,\cdot))_+$ を和で割ればよい．
+$\psi$ 一定なら，行列式を展開して
+$W_\chi a=\psi\,dF_{t,1}\wedge\cdots\wedge dF_{t,n}$ となる．
+ここで $F_t=\sum_j\chi_j F(p_j)$ であり，単体の係数 $1/n!$ は
+全順序の和で消える．係数 $\psi$ を各点で $\psi(F)$ に置き換えた誤差は，
+単体積分の誤差 $O(t^{n+1})$ と分割の微分の積の上界から $O(t)$ である．
+環状領域で零なので右辺には $B_r(y)$ 内の Lipschitz な切断関数を挿入できる．
+$F_t$ は一様 Lipschitz で $F$ に一様収束し，
+\eqref{eq:closed-functional}の後で確かめた連続性により
+\eqref{eq:simplex-test}を得る．右辺は $r$ が十分小さければ非零である．
+実際，$J$ を $J(y)$ に置き換えた誤差は $o(\mu(B_r(y)))$，
+$\psi(F)$ の積分は $\mu(B_r(y))$ の正の定数倍以上となる．
+
+\proofstep{一様な正規化}
+コンパクト性と体積比較により，十分小さい任意の半径 $r$ と中心 $x$ で
+$\Theta_r^{-\kappa}(x)$ に共通の正下界がある．
+第\ref{sec:thick-loops}節の第1の操作により，$B_r(x)$ 内に
+半径が $r$ の固定割合で，十分ユークリッドに近い座標球をとれる．
+補題\ref{lem:top-bump}のように球面の固定した向きのコサイクルを
+引き戻す．その際，球面のコサイクルは有界な整係数の代表を用いる．
+例えば固定した三角形分割の星形近傍で細分し，近い組を頂点に送る．
+交代化は整単体コチェインを頂点上で交代的に延長することで行う．
+座標の距離の誤差を先に十分小さくとれば，
+尺度 $s_0 r$ で定義できる．
+多様体部分の一点での向きの生成元は，
+最高次の零延長の同型により，符号を除いてどこでも同じ類である．
+従って $I_\tau$ の値の絶対値は一つの正定数であり，
+それを使って正規化すればよい．
+\end{proof}

@@ -27,9 +27,9 @@
 \raggedbottom
 \clubpenalty=6000
 \widowpenalty=6000
-\title{境界のない非崩壊 RCD 空間の双対性と\\コンパクト台のコサイクル}
+\title{非崩壊 RCD 空間の双対性と\\Calabi--Yau 三次元多様体の四次元極限}
 \author{}
-\date{2027年1月1日\quad v1.0}
+\date{2027年1月1日\quad v1.3}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -43,6 +43,16 @@
 その空間は計量錐でなければならない．
 リンクのコホモロジーを次元に関する帰納法で計算して矛盾を得る．
 さらに，コンパクト空間上の小球で台と係数を制御した原始コチェインを構成する．
+この評価を使い，余微分が零である二形式の Hodge 双対を，Čech コサイクルに
+対応する Whitney 形式で弱近似する．また，三次元以上で余次元一の
+有界な閉カレントが Čech コホモロジー上で零ならば，
+Lipschitz な原始関数が存在する．
+応用として，Picard 数一の Calabi--Yau 三次元多様体の体積を固定した
+Ricci 平坦計量の直径が発散するとき，直径を一にした極限が
+測度の定数倍を除いて向き付け可能な四次元非崩壊 RCD 空間となることを排除する．
+さらに Xingying Li の水平四平面に関する定理を用いると，
+極限の本質次元が四ならば整三次類の第一極小値が元の直径の
+負三乗の定数倍以下となる．
 \end{abstract}
 
 \section{序論}\label{sec:intro}
@@ -107,12 +117,62 @@ Mondino--Wei \cite[定理1.2，1.6]{MW} と Wang \cite[主定理，系1.1]{Wang}
 本稿の議論では，極限そのものが多様体または有理ホモロジー多様体であることや，
 局所可縮性を仮定しない．
 
+\subsection{閉じたカレントの検出}
+
+$Y$ を定理\ref{thm:duality}の条件を満たすコンパクト空間とし，$n\ge3$ とする．
+$k$ 形式 $C$ に対応するカレント $S_C$ は，試験 $k$ 形式との
+内積を積分することで定める．$S_C$ が閉じているとき，
+Čech コサイクルの Whitney 形式に $S_C$ を施して得る汎関数を
+$I_C$ と書く．定義には有限個の Lipschitz 関数の微分と積しか用いない．
+
+\begin{theorem}\label{thm:dual-intro}
+$S_B$ が閉じている $L^2$ の二形式 $B$ に対し，
+$*B$ は $n-2$ 次コサイクルの Whitney 形式の $L^2$ 弱極限になる．
+さらに，$S_C$ が閉じている有界な $n-1$ 形式 $C$ について
+$I_C=0$ ならば，Lipschitz 関数 $u$ により $C=*du$ と書ける．
+\end{theorem}
+
+前半は第\ref{sec:triangle-dual}節，後半は第\ref{sec:weak-duals}節で証明する．
+詳細には，網の各頂点で最高次の向きの類を表し，辺ごとに差の原始コチェインを
+とる．三角形に沿う和は $n-1$ 次なので，第\ref{sec:uniform-cochains}節で
+もう一度原始コチェインをとれる．$S_B$ の係数を掛けて和をとり，
+二回の部分積分で弱極限を同定する．この方法で得るのは
+Čech コホモロジーによる試験である．一般の特異空間で
+二種類の Hodge Laplacian の定義域が一致することは用いない．
+
+\subsection{四次元極限への応用}
+
+第\ref{sec:horizontal-tests}節では，捩れを除いた原始豊富類を $H$，
+$d=H^3$ とし，$H/d^{1/3}$ の Ricci 平坦計量を考える．
+Dai--Liu \cite[系1.9]{DL} を用いると，$d$ の発散からその直径の発散が従う．
+実際，体積が $1/6$ であるから，直径の有界な部分列があれば
+向き付き微分同相型は有限となり，階数一の整二次コホモロジーの
+生成元の三乗の絶対値も有限個しかない．
+定理\ref{thm:oriented-four}は，直径を一にして得られる極限のうち，
+測度を定数倍して向き付け可能な非崩壊 $\RCD(K,4)$ 空間になるものを排除する．
+この定理では第三 Betti 数を仮定しない．
+単に極限の本質次元が四というだけでは，測度と向き付けの条件はついてこない．
+
+命題\ref{prop:complex-horizontal}はこの二つの条件を
+水平四平面の複素性から導く．従って Xingying Li \cite[定理17.1(1)]{XLi}
+と合わせると，系\ref{cor:four-short}の三次類の上界が得られる．
+\cite{XLi} はプレプリントであり，その解析的入力の全証明の検証は
+本稿の範囲外である．
+
 \input{sections/cocycle-passage}
 \input{sections/thick-loops}
 \input{sections/maximal-density}
 \input{sections/uniform-cochains}
+\input{sections/whitney-test}
+\input{sections/triangle-dual}
+\input{sections/weak-duals}
+\input{sections/horizontal-tests}
+\input{sections/oriented-four}
+\input{sections/volume-trace}
 
 \begin{thebibliography}{99}
+\bibitem{AH} L. Ambrosio and S. Honda,
+\emph{Local spectral convergence in $\RCD^*(K,N)$ spaces}, \arx{1703.04939v1}.
 \bibitem{BBP} C. Brena, E. Bruè and A. Pigati,
 \emph{Lower Ricci Curvature Bounds and the Orientability of Spaces},
 \arx{2412.19288v1}.
@@ -122,18 +182,26 @@ Mondino--Wei \cite[定理1.2，1.6]{MW} と Wang \cite[主定理，系1.1]{Wang}
 \bibitem{CMMP} N. Cavallucci, D. Marti, A. Mondino and R. Perales,
 \emph{Orientability of metric manifolds and metric spaces with curvature bounds},
 \arx{2610.03968v1}.
+\bibitem{DL} J. Dai and G. Liu,
+\emph{Holomorphic functions, limits and deformation finiteness for
+noncollapsed Kähler manifolds}, \arx{2612.26793v2}.
 \bibitem{VC} G. De Philippis and N. Gigli,
 \emph{From volume cone to metric cone in the nonsmooth setting},
 \arx{1512.03113v1}.
 \bibitem{NC} G. De Philippis and N. Gigli,
 \emph{Non-collapsed spaces with Ricci curvature bounded from below},
 \arx{1708.02060v3}.
+\bibitem{HS} S. Honda and S. Sun,
+\emph{From almost smooth spaces to RCD spaces}, \arx{2502.20998v2}.
 \bibitem{KM} V. Kapovitch and A. Mondino,
 \emph{On the topology and the boundary of $N$-dimensional RCD$(K,N)$ spaces},
 \arx{1907.02614v3}.
 \bibitem{Ket} C. Ketterer,
 \emph{Cones over metric measure spaces and the maximal diameter theorem},
 \arx{1311.1307v3}.
+\bibitem{XLi} X. Li,
+\emph{The Morrison--Kawamata cone conjecture in dimension three},
+\href{https://hexagonmath.org/2612.03531v2}{Hexagon:2612.03531v2}.
 \bibitem{MW} A. Mondino and G. Wei,
 \emph{On the universal cover and the fundamental group of an
 $\RCD^*(K,N)$-space}, \arx{1605.02854v2}.
@@ -143,5 +211,8 @@ $\RCD^*(K,N)$-space}, \arx{1605.02854v2}.
 \bibitem{Wang} J. Wang,
 \emph{$\RCD^*(K,N)$ spaces are semi-locally simply connected},
 \arx{2211.07087v1}.
+\bibitem{Short} \emph{Calabi--Yau 三次元多様体の変形と短い整三次類をもつ部分の体積}，
+\href{https://github.com/uedakazushi/cy3-boundedness/blob/main/papers/short-classes.tex}
+{\texttt{short-classes.tex}}，v4.0．
 \end{thebibliography}
 \end{document}

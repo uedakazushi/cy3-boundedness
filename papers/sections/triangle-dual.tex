@@ -1,0 +1,139 @@
+% !TeX root = ../limit-duality.tex
+\section{三角形に対応する形式}\label{sec:triangle-dual}
+
+\begin{theorem}\label{thm:triangle-dual}
+境界のない向き付けられたコンパクトな非崩壊 $\RCD(K,n)$ 空間
+$Y$，$n\ge3$ で考える．$B$ を \eqref{eq:closed-functional} を満たす
+$L^2$ の実二形式とする．有限個の点と Lipschitz な一の分割からなる
+\eqref{eq:whitney-test} の形の $n-2$ 形式 $\alpha_r$ を，
+コサイクルを使って作り，
+\begin{equation}\label{eq:weak-star}
+       \alpha_r\rightharpoonup *B\quad\text{in }L^2,\qquad
+                   \|\alpha_r\|_2\le C\|B\|_2
+\end{equation}
+とできる．$r\downarrow0$ は分割の尺度であり，$C$ は $Y$ だけによる．
+$B$ が有界なら $\|\alpha_r\|_\infty\le C\|B\|_\infty$ でもある．
+\end{theorem}
+
+\subsection{頂点・辺・三角形のコチェイン}
+
+十分小さな $r>0$ で極大 $r$-分離集合 $(x_i)$ をとり，
+半径 $2r$ の球に従属する一の分割 $(\phi_i)$ を
+$\Lip\phi_i\le C/r$ でとる．台の端を含めるため必要なら
+半径を $3r$ としてよい．以下，直径 $6r$ 以下の頂点組だけを考える．
+任意の固定された $A$ について，一つの $B_{Ar}$ に含まれる頂点数には
+$r$ によらない上界がある．
+
+各頂点に補題\ref{lem:top-test}のコサイクル $a_i$ をとる．
+$I_\tau([a_i])=1$ なので $[a_j-a_i]=0$ である．
+定理\ref{thm:uniform-fill}をまず最高次で使って
+\[
+                \delta b_{ij}=a_j-a_i,\qquad b_{ji}=-b_{ij}
+\]
+とする．次に $b_{jk}-b_{ik}+b_{ij}$ はコサイクルなので，
+同定理を次数 $n-1$ で使って
+\[
+                       \delta c_{ijk}=b_{jk}-b_{ik}+b_{ij}
+\]
+とする．$c_{ijk}$ は添字に関して交代的にとる．ここで全ての
+$a,b,c$ は尺度 $s r$ で定義でき，台は関係する各頂点から距離
+$Ar$ 以内にあり，係数は $A$ 以下の絶対値をもつ．
+$s>0,A$ は $Y$ だけで決められる．実際，定理の使用ごとに
+もとの台の半径を定数倍にし，その半径に対する尺度の割合を固定し直せばよい．
+
+全てに共通の，より細かい分割 $\chi$ を，尺度 $sr/10$ の網でとる．
+\[
+          \xi_i=W_\chi a_i,\qquad
+          \gamma_{ij}=W_\chi b_{ij},\qquad \beta_{ijk}=W_\chi c_{ijk}
+\]
+とおくと，
+\begin{equation}\label{eq:triangle-d}
+       T(\xi_i)=1,\qquad d\gamma_{ij}=\xi_j-\xi_i,\qquad
+                d\beta_{ijk}=\gamma_{jk}-\gamma_{ik}+\gamma_{ij}.
+\end{equation}
+台は各頂点から距離 $Cr$ 以内で，
+\begin{equation}\label{eq:triangle-sizes}
+   |\xi_i|\le C r^{-n},\quad
+   |\gamma_{ij}|\le C r^{1-n},\quad
+   |\beta_{ijk}|\le C r^{2-n}.
+\end{equation}
+
+\subsection{閉じたカレントの係数}
+
+$S=S_B$ と略記し，
+\[
+             z_{ijk}=S(\phi_i\,d\phi_j\wedge d\phi_k)
+\]
+とおく．$S(d(\phi_i\phi_j)\wedge d\phi_k)=0$ により，
+$z$ は三つの添字に関して交代的である．また
+\begin{equation}\label{eq:triangle-z}
+ \sum_i z_{ijk}=0,\qquad
+ |z_{ijk}|\le C r^{-2}\int_{B_{3r}(x_i)}|B|\,d\mu,\qquad
+                  \sum_{ijk}|z_{ijk}|\le C r^{-2}\|B\|_1 .
+\end{equation}
+非零の項では三つの台が交わる．以下，順序を全て含め
+\begin{equation}\label{eq:triangle-alpha}
+                   \alpha_r=-\sum_{ijk}z_{ijk}\,\beta_{ijk}
+\end{equation}
+とおく．\eqref{eq:triangle-z}と交代性から
+$-\sum z_{ijk}c_{ijk}$ はコサイクルである．この意味で
+$\alpha_r$ は閉じている．また
+\[
+               |\alpha_r(y)|\le C r^{-n}\int_{B_{Cr}(y)}|B|\,d\mu .
+\]
+体積比較，Cauchy--Schwarz の不等式と積分順序の交換で
+\eqref{eq:weak-star}のノルムの主張を得る．
+
+\subsection{二回の部分積分}
+
+\begin{proof}[定理\ref{thm:triangle-dual}の証明の続き]
+固定した Lipschitz 関数 $f,g,h$ に対し
+\[
+ T(f\,dg\wedge dh\wedge\alpha_r)
+                              \longrightarrow S(f\,dg\wedge dh)
+\]
+を示せばよい．実際，この形の試験二形式の線型包は $L^2$ において
+稠密である．これは Lipschitz 関数の微分が余接加群を生成することと，
+係数の有界可測関数を $L^2$ で Lipschitz 関数により近似できることから従う．
+
+$f_i=f(x_i)$，$g_i=g(x_i)$，$h'_i=T(h\,\xi_i)$ とおく．
+$h'_i=h(x_i)+O(r)$ である．誤差の定数には三つの関数への依存を許す．
+まず \eqref{eq:triangle-alpha}の各項で $f$ を $f_i$ に替える．
+$\int|\beta_{ijk}|\,d\mu\le Cr^2$ なので，全体の誤差は
+$O(r\|B\|_1)$ である．一方
+\[
+ \begin{split}
+    T(dg\wedge dh\wedge\beta_{ijk})
+       &=T(g\,dh\wedge d\beta_{ijk})\\
+       &= A_{jk}-A_{ik}+A_{ij},\qquad
+               A_{jk}=T(g\,dh\wedge\gamma_{jk}).
+ \end{split}
+\]
+$f_i z_{ijk}$ を掛けて和をとると，右辺の後ろの二項は
+\eqref{eq:triangle-z}で消える．さらに
+\[
+     T(dh\wedge\gamma_{jk})=h'_j-h'_k,\qquad
+     A_{jk}=g_j(h'_j-h'_k)+E_{jk},\quad |E_{jk}|\le Cr^2
+\]
+である．最後の上界は $\int|\gamma_{jk}|\,d\mu\le Cr$ による．
+$E_{jk}$ の寄与にはもう一度辺ごとの消滅を使う．すなわち
+\[
+ \left|\sum_{ijk}z_{ijk} f_i E_{jk}\right|
+    =\left|\sum_{ijk}z_{ijk}(f_i-f_j) E_{jk}\right|
+                                        \le Cr\|B\|_1 .
+\]
+この差をとらなければ零に近づく評価にはならない．
+$g_j h'_j$ の項は $k$ の和で消えるから
+\[
+ \begin{split}
+ T(f\,dg\wedge dh\wedge\alpha_r)
+       &=\sum_{ijk}z_{ijk} f_i g_j h'_k+O(r\|B\|_1)\\
+       &= S\left(\left(\sum_i f_i\phi_i\right)
+                  d\left(\sum_j g_j\phi_j\right)
+                        \wedge d\left(\sum_k h'_k\phi_k\right)\right)
+                 +O(r\|B\|_1).
+ \end{split}
+\]
+最後の三つの関数は一様 Lipschitz でそれぞれ $f,g,h$ に一様収束する．
+従って第\ref{sec:whitney-test}節の連続性で結論を得る．
+\end{proof}

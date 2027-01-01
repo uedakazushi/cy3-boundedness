@@ -1,0 +1,91 @@
+% !TeX root = ../limit-duality.tex
+\section{水平四平面が複素平面になる場合}\label{sec:volume-trace}
+
+第\ref{sec:horizontal-tests}節の空間で $Y$ の本質次元を四とする．
+確率測度 $m$ をそのまま使う．
+
+\begin{proposition}\label{prop:complex-horizontal}
+$|P|=1$ が $m$ に関してほとんど至る所で成り立つことはない．
+従って $j_y(T_yY)$ が複素二平面でない部分は正の測度をもつ．
+\end{proposition}
+\begin{proof}
+$|P|=1$ とする．向きと測度を同時に調べる．
+第\ref{sec:horizontal-tests}節で使った $u$ の有理線型包を $\mathcal F$
+とする．$t=1$ の場合だけでも $\mathcal F$ は $\Delta$ のグラフノルムで
+稠密である．$u_j\in\mathcal F$，$1\le j\le4$ とし，
+\[
+      G_{jk}=\langle\nabla u_j,\nabla u_k\rangle,\qquad
+      q=P(\nabla u_1,\ldots,\nabla u_4)
+\]
+とおく．これらは有界な $W^{1,2}$ 関数である．実際，命題
+\ref{prop:horizontal-tests}のスカラー成分の $W^{1,2}$ の上界と
+\cite[定理2.5]{AH} を使えばよい．また $q^2=\det G$ である．
+
+$P$ の第 $i$ 変数を空け，残りに $\nabla u_j$ を入れたベクトル場 $V_i$ は
+$S_P$ が閉じているので発散零である．$q\ne0$ では
+\[
+                        V_i=q\sum_j G^{ij}\nabla u_j,\qquad
+                             (G^{ij})=G^{-1}.
+\]
+この等式を微分するときには $|q|$ が正の閾値以下で零になる
+滑らかな切断関数を $q$ に合成し，両辺に掛ける．
+発散の弱い等式は有界な $W^{1,2}$ の関数も試験に使える．
+切断が定数一である範囲で，積の微分と
+\cite[定理2.14]{HS} の Hessian の式により
+\begin{align*}
+ 0&=\sum_j q G^{ij}\Delta u_j+
+                   \sum_j\langle d(qG^{ij}),du_j\rangle\\
+  &=\sum_j qG^{ij}(\Delta u_j-\tr\operatorname{Hess}u_j).
+\end{align*}
+実際，$dq/q=\frac12\sum_{a,b}G^{ab}\,dG_{ab}$，
+$dG^{ij}=-\sum_{a,b}G^{ia}G^{bj}\,dG_{ab}$ を代入する．
+$dG_{ab}$ の二項は
+$\operatorname{Hess}u_a(\nabla u_b,\cdot)$ と
+$\operatorname{Hess}u_b(\nabla u_a,\cdot)$ であり，
+逆行列の微分から来る前者が負の跡となり，後者は $dq$ の項と相殺する．
+
+従ってこの四つが基底を与える所で各 $\Delta u_j$ は Hessian の跡に等しい．
+全ての組について同時に零集合を除く．任意の $u\in\mathcal F$ と
+基底の第一項 $u_1$ に対し，$u_1$ を $u_1+a u$ に替えても，
+高々一つを除く全ての有理数 $a$ で基底となる．よって $u$ にも等式が成り立つ．
+\cite[定理2.14]{HS} の積分した Bochner 不等式により Hessian は
+グラフノルムについて連続である．従って等式は $D(\Delta)$ 上で成立する．
+Honda--Sun \cite[定理2.15(2)]{HS} により $m$ は $\HH^4$ の定数倍であり，
+$(Y,d,\HH^4)$ は非崩壊 $\RCD(0,4)$ 空間となる．
+境界は \cite[系39.3]{Short} により空である．
+$S_P$ は非零で閉じているから，\cite[定理2.1]{BBP} により
+向き付け可能であり，定理\ref{thm:oriented-four}に反する．
+
+最後に，四平面内の複素直線を除いた実二平面における
+$\kappa_0$ の絶対値が $|P|$ である．これが一になることと
+四平面の複素性は同値なので後半が従う．
+\end{proof}
+
+\begin{corollary}\label{cor:four-short}
+第\ref{sec:horizontal-tests}節で測度付き極限の本質次元が四または五とする．
+Xingying Li \cite[定理15.1，17.1(1)]{XLi} を外部入力とする．
+三次の自由整格子の Hodge ノルムの第一極小値を $\lambda_i$ とすると，
+\[
+                                \lambda_i=O(D_i^{-3}) .
+\]
+定数は収束列に依存してよい．
+\end{corollary}
+\begin{proof}
+五次元は \cite[定理15.1]{XLi} そのものである．
+四次元で $D_i^3\lambda_i$ が非有界なら発散する部分列に移る．
+中間次数の Hodge ノルムは計量の定数倍で変わらない．
+\cite[第17.1節]{XLi} の $R_i=D_i$，$B_i=1/6$ とすれば
+$\Lambda_{3,i}=\sqrt6\,D_i^3\lambda_i\to\infty$ である．
+同定理17.1(1) により $|P|=1$ がほとんど至る所で成り立つ．
+ここでの極限テンソルは命題\ref{prop:horizontal-tests}のものでよい．
+実際，固定した各試験関数の微分の積に対する積分は，両方の構成で
+\eqref{eq:horizontal-tests}の左辺の極限となり，これが各形式を決定する．
+こうして命題\ref{prop:complex-horizontal}に矛盾する．
+\end{proof}
+
+特に $b_3$ が有界で，\cite[定理12.1]{Short} の積分比が一様に
+抑えられる変形族から第一極小値が一様に正の点を選べば，
+$d_i\to\infty$ に対して残る本質次元は一，二，三である．
+実際，六は \cite[定理1.2]{NC} の次元の落ちる場合により排除される．
+ここで四次元の排除に使った \cite{XLi} の主張は解析的な定理17.1(1)
+である．同論文の錐予想の結論は用いていない．
