@@ -1,0 +1,94 @@
+% !TeX root = ../short-classes.tex
+\section{巡回部分群での三次ホモロジーの障害}\label{sec:torsion-hopf}
+
+定理\ref{thm:disc-limit}で必要になった大きい巡回群について，
+普遍被覆の第二ホモロジーから位数の制限を与える．
+以下，有限アーベル群の指数は零群に対して一とする．
+
+\begin{proposition}\label{prop:torsion-hopf}
+$X$ は連結な閉多様体で基本群 $G$ は有限とし，普遍被覆を $U$ とする．
+$f:X\to S^2$ は $f^*[\omega]\in H^2(X,\Z)$ の位数が $l<\infty$ で
+$\mathfrak h(f)=0$ を満たすとする．
+\eqref{eq:torsion-character} で対応する指標を $\chi$ とする．
+$\chi(g)$ の位数が $l$ となる $g\in G$ を任意にとり，
+\[
+        k=\operatorname{ord}(g),\quad
+        M_g=\operatorname{ord}\big(g\mid H_2(U,\Z)/\mathrm{tors}\big),\quad
+        T=\exp H_2(U,\Z)_{\mathrm{tors}}
+\]
+とする．このとき
+\begin{equation}\label{eq:torsion-hopf}
+                              l^2\mid k M_g T .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\proofstep{指標の分類写像}
+$C_j$ を位数 $j$ の巡回群とする．$l>1$ としてよい．
+補題\ref{lem:hopf-class}で用いた Euler 数 $l$ の三次元円周束 $P$ に
+$f$ を持ち上げ $F:X\to P$ とする．
+$P$ の基本群は $C_l$，$H^2(P,\Z)$ は $\pi^*[\omega]$ で生成される
+$\Z/l\Z$ である．前者はホモトピー完全列，後者は Gysin 完全列による．
+従って $\chi$ は $F_*$ と $C_l$ の忠実な指標の合成である．
+一方 $P$ の向きの類の引き戻しは実係数で $l\mathfrak h(f)=0$ だから
+$F_*:H_3(X,\Z)\to H_3(P,\Z)\simeq\Z$ は零である．
+よって $\chi$ の分類写像 $X\to BC_l$ も第三ホモロジーで零を誘導する．
+
+\proofstep{巡回被覆}
+$X_g=U/\langle g\rangle$ の基本群 $C_k$ から $C_l$ への全射を
+$\chi$ の制限で定める．$X_g\to BC_k\to BC_l$ は $X$ を経由する
+分類写像とホモトピックなので，この合成も第三ホモロジーで零である．
+整数係数で，$X_g$ の被覆の分類写像の Serre スペクトル系列は
+\[
+         E^2_{a,b}=H_a(C_k,H_b(U,\Z))
+                                  \ \Longrightarrow\ H_{a+b}(X_g,\Z)
+\]
+である．ここでは $U\to EC_k\times_{C_k}U\to BC_k$ を使った．
+$H_1(U,\Z)=0$ なので，$(3,0)$ の項の唯一ありうる微分は
+\[
+     d_3:H_3(C_k,\Z)\longrightarrow H_2(U,\Z)_{C_k}
+\]
+である．下添字は $g-1$ の像で割った群を表す．従って
+$H_3(X_g,\Z)\to H_3(C_k,\Z)$ の像は $\ker d_3$ である．
+よって $H_3(C_k,\Z)\to H_3(C_l,\Z)$ は $\operatorname{im}d_3$ を
+経由し，その像の指数は $H_2(U,\Z)_{C_k}$ の捩れの指数を割る．
+
+\proofstep{両側の位数}
+右辺の捩れの指数は $M_g T$ を割る．実際，自由部分で
+$1+g+\cdots+g^{M_g-1}$ は余不変群から自由アーベル群への写像を定め，
+捩れを零に送る．余不変群に戻せば $M_g$ 倍である．
+もとの捩れを戻すときは余不変群をとる操作の右完全性により，
+さらに $T$ 倍すれば十分である．
+
+他方，$H^*(BC_j,\Z)=\Z[u_j]/(j u_j)$，$\deg u_j=2$ で，
+$u_j$ は標準指標の第一 Chern 類である．これは無限次元球面の
+$C_j$ による商を $\C P^\infty$ 上の Euler 類が $j$ 倍の円周束と見て，
+Gysin 完全列から従う．生成元を合わせれば，$u_l$ は
+$(k/l)u_k$ に引き戻される．従って $u_l^2$ の引き戻しの位数は
+\[
+                    \frac{k}{\gcd(k,(k/l)^2)}
+                      =\frac{l}{\gcd(l,k/l)}
+\]
+となる．有限群の正の次数の有理コホモロジーは零なので
+$H^4(BC_j,\Z)=H^3(BC_j,\mathbb Q/\Z)$ は第三ホモロジーの双対である．
+ゆえにこの位数は $H_3(C_k,\Z)\to H_3(C_l,\Z)$ の像の指数である．
+これが $M_g T$ を割ることは \eqref{eq:torsion-hopf} と同値である．
+\end{proof}
+
+\begin{corollary}\label{cor:torsion-hopf}
+定理\ref{thm:disc-limit}の球面の場合は $X_i$ で，実射影平面の場合は
+同定理の証明の二重被覆 $Z_i$ で，そこでの $l_i$ と指標について
+\eqref{eq:torsion-hopf} が成り立つ．
+特に普遍被覆 $U_i$ の $b_2$ と $H_2(U_i,\Z)$ の捩れの指数がともに有界ならば，
+いずれの閉曲面の場合も，もとの基本群には位数が $c l_i^2$ 以上の元がある．
+\end{corollary}
+\begin{proof}
+定理\ref{thm:all-hopf}を，球面または持ち上げた球面への写像に用いればよい．
+$M_g$ は $r=b_2(U_i)$ について $|\mathrm{GL}_r(\mathbb F_3)|$ を割る．
+実際，法三の還元の核に有限位数の非自明な元はない．
+もし素数位数 $p$ の元が $1+3^t A$，$t\ge1$，$A\not\equiv0\bmod3$ の形なら，
+$p$ 乗と単位行列の差の三進位数は $t$ または $t+1$ であり矛盾する．
+\end{proof}
+
+位数と指数の条件は区別を要する．ここで普遍被覆の $b_2$ を抑えても，
+整数係数の第二ホモロジーの捩れの指数に対する一様な上界は得ていない．

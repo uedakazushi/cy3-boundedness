@@ -1,0 +1,77 @@
+% !TeX root = ../short-classes.tex
+\section{閉曲面への収束に必要な基本群の商}\label{sec:disc-limit}
+
+\begin{theorem}\label{thm:disc-limit}
+定理\ref{thm:hopf-deformation}の仮定の下で，部分列と変形点を選び，
+$X_i$ が直径一で $Y$ に収束したとする．
+\begin{enumerate}
+ \item $Y$ が球面と同相ならば，ある $l_i\to\infty$ に対し
+ $\pi_1(X_i)$ は位数 $l_i$ の巡回商をもつ．
+ \item $Y$ が実射影平面と同相ならば，ある $n_i\to\infty$ に対し
+ $\pi_1(X_i)$ は位数 $2n_i$ の二面体商をもつ．
+\end{enumerate}
+特に基本群の各元の位数が一様有界ならば，全ての極限は閉円板と同相である．
+\end{theorem}
+
+\begin{proof}
+\proofstep{球面}
+第\ref{sec:topological-surface}節の $p_i:X_i\to S^2$ を
+\eqref{eq:lift-approx} を満たすようにとる．
+$p^*\mathcal L$ は位数無限である．$p_i^*[\omega]$ は自乗が零なので
+整数係数では有限位数 $l_i$ である．定理\ref{thm:hopf-deformation}と
+\eqref{eq:lift-obstruction}より $l_i\epsilon_i\ge c$ であり，$l_i\to\infty$
+となる．完全列 $\Z\to\R\to\R/\Z$ の連結準同型は
+$H^1(X_i,\R)=0$ により
+\begin{equation}\label{eq:torsion-character}
+       \operatorname{Hom}(\pi_1(X_i),\R/\Z)
+                   \simeq H^2(X_i,\Z)_{\mathrm{tors}}
+\end{equation}
+を与える．これで巡回商が得られる．
+
+\proofstep{実射影平面の二重被覆}
+$p_i:X_i\to\R P^2$ で標準二重被覆を引き戻して
+$\pi_i:Z_i\to X_i$ とする．この被覆は十分先で連結である．
+実際，$Y$ 上の生成閉路の分点を $X_i$ で近似し，最短測地線で結んだ閉路は，
+分割が十分細かく $i$ が十分大きいとき，
+$p_i$ による像が標準曲面上の生成閉路とホモトピックになる．
+被覆変換を $\iota_i$ とする．
+$d(z,\iota_i z)$ は引き戻し計量で一様に正の下界をもつ．
+両者を結ぶ道は $\R P^2$ で非自明な閉路に写り，
+$p_i$ の Lipschitz 定数が有界だからである．
+
+従って前節のように極限をとると，極限の対合は固定点をもたず，
+商は $Y$ である．よって被覆の極限は連結な二重被覆で，球面と同相である．
+$p_i$ の持ち上げ $\widetilde p_i:Z_i\to S^2$ の部分列での極限は，
+同相写像とホモトピックな $p:Y\to\R P^2$ の持ち上げだから次数は $\pm1$ である．
+実際，$p$ と同相写像を結ぶホモトピーを持ち上げればよい．
+$\widetilde p_i$ は局所等長な被覆により一様 Lipschitz である．
+
+$\xi_i=\widetilde p_i^*[\omega]$ は被覆変換で符号が変わる．
+補題\ref{lem:surface-invariant}から $\xi_i$ の位数 $l_i$ は有限である．
+定理\ref{thm:hopf-covers}と定理\ref{thm:limiting-line}から
+$l_i\to\infty$ である．ここでは $Z_i$ の直径を一に直した収束部分列を使い，
+\eqref{eq:lift-approx} の近似は $\widetilde p_i$ と十分先で
+ホモトピックであることを用いる．どの部分列からも同じ議論ができる．
+
+\proofstep{二面体商}
+$G_i=\pi_1(X_i)$，$K_i=\pi_1(Z_i)$ とし，$t\in G_i\setminus K_i$ をとる．
+\eqref{eq:torsion-character} を $Z_i$ に用いて $\xi_i$ に対応する指標
+$\chi_i$ をとれば，$\chi_i(tkt^{-1})=-\chi_i(k)$ である．
+従って $\ker\chi_i$ は $G_i$ で正規であり，これで割ると位数 $l_i$ の
+巡回群に $t$ が反転で作用する．$t^2$ の像は反転で不変なので位数が
+高々二である．さらにこの元で割れば，巡回部分の位数 $n_i$ は $l_i$
+または $l_i/2$ となり，位数 $2n_i$ の二面体群を得る．
+最後の主張は定理\ref{thm:surface-gap}の位相の分類による．
+\end{proof}
+
+\begin{corollary}\label{cor:closed-cover}
+上の定理で $H_1(X_i,\Z)$ の指数が有界なら球面は起こらない．
+また $\pi_1(X_i)$ が可換なら実射影平面は起こらない．
+特に単連結の場合は閉円板だけが残る．
+\end{corollary}
+
+一つの変形点だけを見て球面を排除する結論にはなっていない．
+例えば単連結で球面に収束する列では，変形全体の仮定を外しても
+定理\ref{thm:limiting-line}より $\sigma_i\to0$ が必要で，
+定理\ref{thm:hopf-period}より $D_i^3\lambda_i\sqrt{\sigma_i}\le C$
+となる．後者には $l_i=1$ を用いた．

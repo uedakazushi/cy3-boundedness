@@ -1,0 +1,59 @@
+% !TeX root = ../short-classes.tex
+\section{完全二形式の原始形式の一様評価}\label{sec:bounded-primitive}
+
+ここからは，前節で得た一形式の固有値の下界を，極限の二次の
+コホモロジーを制限するために使う．まず，極限の次元によらない評価を述べる．
+
+\begin{lemma}\label{lem:bounded-primitive}
+$(M,h)$ を実六次元，直径一の連結な閉 Ricci 平坦多様体とし，
+$\sigma$ を一形式の Hodge Laplacian の最小の正の固有値とする．
+滑らかな完全二形式 $\alpha$ に対して
+\[
+         d\theta=\alpha,\qquad d^*\theta=0,\qquad
+         \theta\perp\ker\Delta_1
+\]
+で定まる一形式は，絶対定数 $C$ により
+\begin{equation}\label{eq:bounded-primitive}
+              \|\theta\|_\infty\le C(1+\sigma^{-1/2})\|\alpha\|_\infty
+\end{equation}
+を満たす．
+\end{lemma}
+
+\begin{proof}
+体積を確率測度 $\mu$ に直す．$\|\alpha\|_\infty=1$ としてよい．
+Hodge 分解で一意に定まる $\theta$ について $\|\theta\|_2\le\sigma^{-1/2}$
+である．
+
+\proofstep{一様 Sobolev 不等式}
+滑らかな実関数 $u$ に対して
+\[
+                     \|u\|_{5/2}\le C(\|u\|_2+\|du\|_2)
+\]
+を確認する．$r=2^{-j}$，$j\ge0$ とし，中心 $x$ の半径 $r$ の球での
+平均を $A_r u(x)$ とする．体積比較と球の Poincaré 不等式から
+\[
+            |A_{r/2}u-A_r u|\le Cr(A_{2r}|du|^2)^{1/2}
+\]
+である．ここでは命題\ref{prop:horizontal}の証明のように球の二点を結ぶ
+最短測地線に沿って積分すればよい．右辺は $L^2$ で $Cr\|du\|_2$ 以下，
+一様ノルムで $Cr^{-2}\|du\|_2$ 以下である．
+前者は積分の順序を替えて，近い中心の球の体積を比較することによる．
+後者では $\mu(B(x,r))\ge r^6$ を使った．補間で $L^{5/2}$ ノルムは
+$Cr^{2/5}\|du\|_2$ 以下となり，$j$ について和をとって主張を得る．
+
+\proofstep{冪の反復}
+$v=(1+|\theta|^2)^{1/2}$，$p\ge2$ とおく．
+$\nabla^*\nabla\theta=d^*\alpha$ を $v^{p-2}\theta$ で試験する．
+左辺で $v^{p-2}$ を微分した項は非負であり，右辺では $\alpha$ を微分せず，
+\[
+ \int v^{p-2}|\nabla\theta|^2\,d\mu
+            \le Cp\int v^{p-2}|\nabla\theta|\,d\mu .
+\]
+従って $\|d(v^{p/2})\|_2^2\le Cp^4\int v^p\,d\mu$ である．
+前段で $u=v^{p/2}$ とすれば
+\[
+                     \|v\|_{5p/4}\le(Cp^4)^{1/p}\|v\|_p .
+\]
+$p=2$ から反復すると係数の積は有限である．これで
+$\|\theta\|_\infty\le C\|v\|_2$ となり結論を得る．
+\end{proof}

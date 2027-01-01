@@ -27,7 +27,7 @@
 \widowpenalty=6000
 \title{Calabi--Yau 三次元多様体の変形と\\短い整三次類をもつ部分の体積}
 \author{}
-\date{2027年1月1日\quad v3.9}
+\date{2027年1月1日\quad v4.0}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -126,6 +126,8 @@ $Hc_2(X)$ と計量の積分比が有界なら，次数が発散する列で選�
 極限は球面と同相で，Hopf 不変量から得る三次類の周期は零でない．
 正の次元の変形族の列で，全ての変形の集積極限が本質次元二ならば，
 この固有値は直径一の尺度で一様に正となる．
+この下界は次数を抑えた有限被覆にも及び，基本群の元の位数が一様有界なら，
+全ての極限が閉円板と同相になる．
 \end{abstract}
 
 \section{主定理}
@@ -550,6 +552,19 @@ Hopf 不変量により定める有理三次類の周期が非零となる．
 この類は二次元の正則な小球で定義して変形に沿って比較できる．
 定理\ref{thm:hopf-deformation}では，変形全体での本質次元を二と仮定すると，
 この仮定の下での第一固有値の一様な下界に至る．
+
+第\ref{sec:bounded-primitive}節から第\ref{sec:disc-limit}節ではこの固有値の
+下界の帰結を述べる．完全二形式の原始形式の一様評価を使い，
+極限の直線束の近似が持つ捩れの位数を下から抑える．
+また第\ref{sec:hopf-deformation}節の議論を，次数を固定した有限被覆へ移す．
+被覆の二次のコホモロジーが一次元でなくても，小球の類を比較して
+Hodge 指数定理を使える．結果として，全ての変形の集積極限が本質次元二なら，
+球面への収束には基本群に大きい巡回商が必要であり，実射影平面への収束には
+大きい二面体商が必要である．
+第\ref{sec:local-surface-degree}節で正則点の小球の位相的な局所次数を調べ，
+Hopf 不変量の消滅を一様 Lipschitz な球面への全ての写像に広げる．
+第\ref{sec:torsion-hopf}節では，この消滅から，巡回商の位数の二乗に
+対する整除条件を得る．
 
 \section{余体積の微分}
 $\nabla=D+\theta+\theta^*$ は平坦接続の Hodge 分解で，$D$ は型を保つ計量接続である．
@@ -1011,6 +1026,12 @@ $H^1(\OO_X)=H^2(\OO_X)=0$ から偏極が延長する．切断は小平消滅に
 \input{sections/circle-action}
 \input{sections/hopf-period}
 \input{sections/hopf-deformation}
+\input{sections/bounded-primitive}
+\input{sections/limiting-line-bundles}
+\input{sections/hopf-covers}
+\input{sections/disc-limit}
+\input{sections/local-surface-degree}
+\input{sections/torsion-hopf}
 \begin{thebibliography}{99}
 \bibitem{AH}
 L.~Ambrosio and S.~Honda,

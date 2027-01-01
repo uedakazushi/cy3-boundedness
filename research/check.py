@@ -1205,4 +1205,13 @@ for j40 in range(1,7):
         rhs40 = contraction(j40,theta14).get((a40,b40),0)
         assert simplify(coeff40.get(tuple(range(1,7)),0)-I*rhs40)==0
 
+# Secs. 97 and 102 of the short class manuscript. Dyadic interpolation
+# and the order of the pullback of the degree-four cyclic group generator.
+assert R(4,5)-2*R(1,5)==R(2,5)
+for l41,t41 in product(range(1,101),repeat=2):
+    k41 = l41*t41
+    den41 = l41//gcd(l41,t41)
+    assert k41//gcd(k41,t41**2)==den41
+    assert l41**2//gcd(k41,l41**2)==den41
+
 print("Auxiliary equalities and finite checks passed.")

@@ -1,0 +1,110 @@
+% !TeX root = ../short-classes.tex
+\section{極限の直線束と捩れの位数}\label{sec:limiting-line-bundles}
+
+以下，コンパクト距離空間上の複素直線束を考える．その分類には
+整数係数の Čech コホモロジー $\check H^2$ を使う．
+特に，極限が多様体であることも，局所可縮であることも仮定しない．
+各直線束はある $\C P^N$ への連続写像による普遍部分直線束 $\mathcal L$
+の引き戻しである．実際，有限個の局所自明化と一の分割で
+有限階数の自明束の部分束として表せる．
+写像はホモトピーで Lipschitz としてよい．
+以下，位数が無限とは，どの正のテンソル冪も自明でないことをいう．
+
+\begin{theorem}\label{thm:limiting-line}
+$M_i$ を補題\ref{lem:bounded-primitive}の多様体とし，
+$H^1(M_i,\R)=0$ とする．$M_i$ がコンパクト距離空間 $Y$ に収束し，
+共通の距離空間での Hausdorff 距離が $\epsilon_i\to0$ 以下とする．
+$\epsilon_i>0$ とする．$Y$ 上の位数無限の直線束を
+$p:Y\to\C P^N$ による引き戻しで表す．
+$p$ に対応する一様 Lipschitz な滑らかな写像 $p_i:M_i\to\C P^N$ は
+\begin{equation}\label{eq:lift-approx}
+         d(p_i(x),p(y))\le C\epsilon_i\quad
+                      (x\in M_i,\ y\in Y,\ d(x,y)\le2\epsilon_i)
+\end{equation}
+を満たすようにとれる．
+$p_i^*\mathcal L$ が有限位数 $l_i$ ならば，一形式の第一固有値を
+$\sigma_i$ として，十分先で
+\begin{equation}\label{eq:lift-obstruction}
+                   l_i\epsilon_i(1+\sigma_i^{-1/2})\ge c>0
+\end{equation}
+である．定数は $p$ と近似の定数に依存してよい．
+\end{theorem}
+
+\begin{proof}
+$\C P^N$ をユークリッド空間に埋め，$p$ の各成分を Lipschitz に延長し，
+$M_i$ 上で $\epsilon_i$ 未満の誤差で滑らかに近似して管状近傍から戻す．
+滑らかな近似では，小さい正規座標球上の畳み込みと一の分割を用い，
+一の分割の微分の項が一以下になるまで各誤差を小さくすれば，
+Lipschitz 定数の上界を一様にできる．これで \eqref{eq:lift-approx} を得る．
+また $p$ に一様収束する別の近似写像とも十分先でホモトピックである．
+
+\proofstep{単位切断}
+$\mathcal L$ に自明束の直交射影による接続を入れ，曲率を
+$2\pi\sqrt{-1}\,\omega$ とする．$\alpha_i=p_i^*\omega$ は一様有界で，
+$l_i$ が有限なので完全である．$d\theta_i=\alpha_i$ を
+補題\ref{lem:bounded-primitive}で解く．
+$(p_i^*\mathcal L)^{\otimes l_i}$ は自明であり，その単位切断を一つとる．
+接続形式を $2\pi\sqrt{-1}$ で割った一形式と $l_i\theta_i$ との差は閉じていて，
+$H^1(M_i,\R)=0$ により完全である．よって単位切断の位相を変え，
+その接続形式を $2\pi\sqrt{-1}\,l_i\theta_i$ とできる．
+この切断を自明束の中で
+\[
+                  s_i:M_i\longrightarrow(\C^{N+1})^{\otimes l_i}
+\]
+と書く．その微分は
+\begin{equation}\label{eq:unit-lift}
+                     |d s_i|\le C l_i(1+\sigma_i^{-1/2})
+\end{equation}
+を満たす．実際，直線に沿う部分は接続形式，直交部分は
+$p_i$ の微分と $\mathcal L$ の第二基本形式によって評価できる．
+後者もテンソル積の微分で $l_i$ 項の和になる．
+
+\proofstep{極限空間での射影}
+\eqref{eq:lift-obstruction} の左辺が零に近づく部分列があるとする．
+$Y$ の有限 $\epsilon_i$-網 $(y_a)_a$ と，$d(x_a,y_a)\le\epsilon_i$
+となる $x_a\in M_i$ を選ぶ．網の球に従属する一の分割 $(\chi_a)_a$ で
+\[
+          v_i(y)=\sum_a\chi_a(y)s_i(x_a)
+\]
+とおく．ある $y$ で使う $x_a$ 同士の距離は $4\epsilon_i$ 以下だから，
+\eqref{eq:unit-lift} から $|v_i(y)|\ge1-o(1)$ が一様に成り立つ．
+$P(z)$ を $z\in\C P^N$ の表す直線への直交射影とすると，
+$\|P(z)^{\otimes l}-P(z')^{\otimes l}\|\le C l d(z,z')$ である．
+従って \eqref{eq:lift-approx} により
+\[
+        |P(p(y))^{\otimes l_i}v_i(y)-v_i(y)|
+                               \le C l_i\epsilon_i=o(1) .
+\]
+これで $(p^*\mathcal L)^{\otimes l_i}$ の消えない連続切断を得る．
+どの $l_i>0$ に対しても不可能であるから矛盾した．
+\end{proof}
+
+\begin{corollary}\label{cor:limit-picard}
+Picard 数一の $X_i$ で $D_i\to\infty$ とし，
+直径一の計量での極限を $Y$ とする．
+$H_1(X_i,\Z)$ の指数（全ての元を零にする最小の正整数）が有界で
+$\liminf_i\sigma_i>0$ ならば，$Y$ 上の複素直線束は全て有限位数である．
+特に
+\[
+                           \check H^2(Y,\mathbb Q)=0 .
+\]
+\end{corollary}
+\begin{proof}
+もし $p^*\mathcal L$ が位数無限なら，定理\ref{thm:limiting-line}の
+$p_i$ を選ぶ．$\alpha_i$ が一様有界で $\Vol_{h_i}(X_i)=1/(6D_i^6)$ だから
+\[
+                           \left|\int_{X_i}\alpha_i^3\right|
+                                         \le C D_i^{-6} .
+\]
+左辺は整数なので十分先で零である．$b_2(X_i)=1$ と $H_i^3>0$ より
+$\alpha_i$ は完全である．従って $l_i$ は有限で，
+普遍係数定理から $H_1(X_i,\Z)$ の指数以下である．
+これは \eqref{eq:lift-obstruction} に反する．
+最後の等式では，コンパクト距離空間の Čech コホモロジーを
+有限開被覆の神経のコホモロジーの順極限で計算すれば，
+整数から有理数への係数拡大がこの順極限と可換であることを使った．
+\end{proof}
+
+この系では極限の本質次元を指定しない．$D_i\to\infty$ は
+三乗の積分を整数値のまま零にするために使った．
+球面への写像のように二形式の自乗が零である場合はこの仮定を使わずに済む．
