@@ -1,0 +1,117 @@
+% !TeX root = ../surface-characters.tex
+\section{Introduction}\label{sec:surface-characters-setting}
+
+$X_i$ を滑らかな連結複素射影三次元多様体とし，
+\[
+ K_{X_i}\simeq\mathcal O_{X_i},\qquad
+ H^1(X_i,\mathcal O_{X_i})=H^2(X_i,\mathcal O_{X_i})=0,\qquad
+ \rho(X_i)=1,\qquad \sup_i b_3(X_i)<\infty
+\]
+とする．捩れを除いた原始豊富類を $H_i$ とする．
+$H_i/(H_i^3)^{1/3}$ の Ricci 平坦計量を直径一に直して $g_i$ とし，
+その体積を $V_i$，確率体積測度を $m_i$ とする．
+平行な Kähler 形式を $\kappa_i$，平行な正則三形式で
+各点での二乗長が八のものを $\Omega_i$ とし，実三次類の周期を
+\begin{equation}\label{eq:surface-period-normalization}
+        Z_i(z)=(8V_i)^{-1/2}\int_{X_i}
+                     \langle z,\Omega_i\rangle\,dV_{g_i}
+\end{equation}
+と書く．類の代表に関する内積は複素双線型に延ばす．
+三次コホモロジーのノルムは通常の体積による調和代表の二乗積分の平方根とする．
+
+\subsection{変形点と二次元の極限}
+$b_3\ge4$ のとき，変形点を \cite[定理18.1，系18.2]{Short}の
+$r=1$ で選ぶ．全ての整三次類 $z,z'$ に対して
+\begin{equation}\label{eq:surface-period-area}
+   |\im(\overline{Z_i(z)}Z_i(z'))|
+         \le C\|z\wedge z'\|^{1+1/256}
+\end{equation}
+となる．右辺の外積は実三次コホモロジーの外冪である．
+Hodge 星は複素体積形式に絶対値一の定数を掛けるので，
+交叉形式による規約と同じ評価である．
+$b_3=2$ のときは点を変えない．このとき
+$\|z\wedge z'\|<1$ なら交叉数が零なので二元は実一次従属であり，
+左辺は零になる．以下この場合も含める．
+
+原始次数 $H_i^3$ が発散する場合，
+\cite[定理91.1]{Variation}の外部入力の下に，
+直径一の極限に残るのは閉区間と本質次元二である．
+本稿では
+\[
+               (X_i,g_i,m_i)\longrightarrow (Y,d,m),
+                            \qquad \dim_{\mathrm{ess}}Y=2
+\]
+を仮定する．収束は測度付き Gromov--Hausdorff 収束である．
+二次元の解析には，原始次数の発散自体や
+\cite[定理91.1]{Variation}の三次元の排除は使わない．
+
+\subsection{二つの尺度}
+Xingying Li \cite[第9節]{XLi}の長さを用いる．
+一と同程度の二つを除き，長い順に $r_i,u_i,s_i,v_i$ とする．
+$r_i\to0$，$V_i\asymp r_i u_i s_i v_i$ である．
+比が収束するよう部分列をとる．
+水平二平面を $\cH$，その直交補を $\cV$ とすると，
+\[
+      \cV=J\cH\oplus\cW,\qquad
+      \cW=(\cH+J\cH)^\perp
+\]
+となる．$J$ は極限の六次元の枠での複素構造である．
+$r_i$ で初めて現れる平坦トーラスの方向を $A$ とし，
+$\dim A=1$ なら $u_i$ で現れる次のトーラスの方向を $A'$ とする．
+\begin{equation}\label{eq:surface-first-space}
+    E=
+    \begin{cases}
+         A&(\dim A\ge2),\\
+         A\oplus A'&(\dim A=1)
+    \end{cases}
+\end{equation}
+とおく．格子とその運搬を第\ref{sec:the-first-two-scales-over-a-surface}節で説明する．
+
+\begin{theorem}\label{thm:surface-characters}
+第\ref{sec:the-first-two-scales-over-a-surface}節に明記する
+\cite{XLi}の平坦商，測度，熱核の変分と最短線での比較を用いる．
+このとき，ほとんど至る所で次のいずれか一方が共通に成り立つ．
+\begin{enumerate}
+\item $E=J\cH$ である．
+\item $E$ の $\cW$ への射影の階数は一で，実位相は全域で共通である．
+次の空間 $P$ は階数一または二である．
+\[
+   P=\begin{cases}
+       -JA&(\dim A=1,\ A\subset J\cH),\\
+       -J(E\cap J\cH)&(\text{それ以外}) .
+     \end{cases}
+\]
+第\ref{sec:one-or-two-angular-factors}節の整数格子 $\cB$ に対し，
+実線型写像 $k_x:\cB_x\otimes\R\to P_x$ と
+$G_x:\cB_x\otimes\R\to\R$ の可測な族があり，
+$k_x$ は全射である．ほとんど全ての二点を結ぶ最短線 $\gamma$ に沿い，
+運ばれる任意の実係数 $b$ について，
+\begin{equation}\label{eq:surface-characters}
+   \frac{d}{dt}G_{\gamma(t)}(b(t))=\langle k(b),\dot\gamma\rangle,
+          \qquad
+   \nabla_{\dot\gamma} k(b)=-C_{\dot\gamma} k(b)
+\end{equation}
+が絶対連続な代表で成り立つ．$C$ は対称三次形式である．
+$T\mapsto-C_T k(b)$ の跡は $-\langle h,k(b)\rangle$ であり，
+$h$ は枠での密度の対数の勾配である．
+\end{enumerate}
+いずれの場合も，向きの変換を含めた第一の指標
+$\lambda=Ja+z$，$z\in\cW$ に対し，
+$-w\langle R\dot\gamma,a\rangle$ を辺上の微分とする
+実線型なポテンシャルが存在する．
+ここで $w=dm/d\HH^2$，$R$ は向きに応じた水平な正の直角回転である．
+\end{theorem}
+
+\cite[定理23.2，25.1]{Short}は，一点での拡大から
+$\cW$ への射影の階数を制限する．
+\cite[第47--55節]{Tensor}では，平坦な円板の上で
+$A\subset\cW$ のときに第二の角座標を運んだ．
+本稿では平坦性も曲率の積分の上界も仮定せず，
+$A$ の方向を指定しない．
+\cite[第20.5--20.6節]{XLi}の移動と線型方程式を用いる際，
+同じ尺度の二つの指標には角座標の外積を用いる．
+この場合の整数性では，トーラス上の二形式に起因する二を因子として残す．
+
+式\eqref{eq:surface-characters}は一般には符号または基底の変換を伴う．
+特に，一価の大域的な調和関数の存在や，
+枠が退化する集合を通じた発散定理までは主張しない．

@@ -1,0 +1,71 @@
+% !TeX root = ../surface-characters.tex
+\section{水平変位と周期の虚部}
+\label{sec:the-imaginary-part-of-a-horizontal-displacement}
+
+\begin{proposition}\label{prop:the-imaginary-part-of-a-horizontal-displacement}
+前節の構成で
+\begin{align}
+    r_i\int_{X_i}\langle\beta_i^0,\kappa_i\rangle\,dm_i
+                      &\longrightarrow I^0 ,                  \label{eq:surface-first-movement}\\
+    \frac{r_i u_i}{\sqrt{V_i}}\im Z_i([\beta_i])
+                      &\longrightarrow
+                    -\frac{\chi}{\sqrt8}\,I ,                 \label{eq:surface-second-movement}\\
+        \chi&=
+        \begin{cases}
+          2\lim_i(u_i/r_i)&(p\ge2),\\
+          1&(p=1).
+        \end{cases} \notag
+\end{align}
+特に $\chi>0$ である．
+\end{proposition}
+\begin{proof}
+実座標を $y-t\Delta y$ に動かす一歩では，時間方向の縮約から
+$-\iota_{\Delta y}\vol_{\R^a}$ が現れる．
+前節の表の各々で，$\Delta y$ の水平二成分を $X$ とする．
+実変数で動径密度を積分すると一，角変数で Haar 確率測度を
+積分しても一である．
+
+第一行では，$r_i$ を掛けた後の寄与は
+\[
+           -r_i w\,\kappa(RX,\lambda)+o(r_i)
+                       = r_i\eta^0(X)+o(r_i)
+\]
+となる．ここでは二つの空間微分の $r_i^{-2}$ と
+質量の $r_i^2$ が相殺する．
+第二行では，三つの空間微分と質量から $r_i^{-1}$ が残る．
+\eqref{eq:surface-second-movement}の左辺で
+$\sqrt8$ を掛けて計算すると，
+\[
+       -2u_i w\,\im\Omega(RX,\lambda,\mu)+o(u_i)
+                         =-2u_i\eta(X)+o(u_i)
+\]
+となる．ここで外積を一項だけ書いた．
+
+第三行では，実変位に $A$ 方向の成分 $d_0$ がある．
+$A$ の正の単位ベクトルを $e$ とし，第二の指標を $\mu$ とする．
+同じく $\sqrt8$ を掛けて計算すると，
+$u_i^{-3}(u_i^3/r_i)=1/r_i$ だから，
+\[
+  -u_i(w/L)\,\im\{\Omega(RX,e,\mu)+d_0\Omega(e_1,e_2,\mu)\}+o(u_i)
+                         =-u_i\eta(X)+o(u_i)
+\]
+となる．実際，$\Omega(e_1,e_2,\mu)$ は実数であり，
+第一項には $\lambda=e/L$ で
+\eqref{eq:the-horizontal-imaginary-part}を使う．
+従って $d_0$ については一様上界で十分であり，
+近似する辺が円周方向に進む速さの極限は使わない．
+
+各一歩の誤差は一様である．実際，時刻と有界な変位が収束する部分列で
+\eqref{eq:surface-two-quotients}を用いる．
+動径密度の因子は一様収束，微分は一様有界で成分は二乗平均収束する．
+小さい補間の項では時間微分が $o(1)$ であり，
+この分を含めて一歩の誤差が $o(\ell_i)$ となる．
+枠を替える箇所と最後の位相を戻す箇所は有限個で各 $O(\ell_i)$ となる．
+
+最後に水平二成分の $\ell_i X$ は熱試験の増分に
+分点での正規化行列を掛けたものである．
+各枠の区間で，その行列と各積分の係数は連続な極限に一様収束する．
+辺上での熱試験の値は一様収束し，時間微分は一様有界なので，
+\cite[(20.16)の後]{XLi}のようにその微分の弱収束で辺積分に移れる．
+以上で主張を得る．
+\end{proof}

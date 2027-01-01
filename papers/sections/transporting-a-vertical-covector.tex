@@ -1,0 +1,69 @@
+% !TeX root = ../surface-characters.tex
+\section{垂直な一次形式と平行三形式}
+\label{sec:transporting-a-vertical-covector}
+
+水平な向きつき正規直交枠を $e_1,e_2$ として，垂直なベクトルに対し
+\[
+     j(\lambda)=w\,\Omega(e_1,e_2,\lambda)
+\]
+とおく．$\Omega$ は枠での $\Omega_i$ の極限である．
+$e_1,e_2$ の向きを替えると $j$ も符号を変える．
+
+\begin{proposition}\label{prop:transporting-a-vertical-covector}
+$\lambda\in E$ を，前節末のように
+$\nabla_X^\perp\lambda=-H(X)\lambda$ により辺に沿って運ぶと，
+$j(\lambda)$ は向きを保って比較する限り一定である．
+従って $j|_E$ の像は符号を問わずほとんど至る所で共通である．
+\end{proposition}
+\begin{proof}
+枠での微分の代数計算を記す．
+一点で垂直な $\lambda$ の水平微分を形式的に
+\[
+   D_X\lambda=B_\lambda X-H(X)\lambda,\qquad
+   D_v\lambda=S_v\lambda
+\]
+と指定する．この指定を全ての $X$ について同時に実現する近傍の
+切断は仮定しない．$\lambda$ の計量双対の外微分の
+垂直二成分は $-\langle\lambda,[v,z]\rangle=0$ であり，
+混合成分も $H(X)$ の対称性で零となる．
+
+$\tau=\iota_\lambda\Omega$ とし，同じ微分の指定で計算する．
+$Y$ を水平とし，$\cE$ の正規直交基底 $b$ にわたって
+\[
+   \sum_b (D_b\tau)(b,Y)=\sum_b\Omega(D_b\lambda,b,Y)=0
+\]
+である．実際，$\Omega$ は平行なので中央の式となり，
+$\lambda$ の外微分は水平二成分しかもたず，水平空間の次元は二である．
+
+$\tau_\cH$ を制限とし，垂直正規直交基底を $v$ と書く．
+水平方向の和は
+\[
+      \sum_i(\nabla_{e_i}\tau_\cH)(e_i,Y)
+           +\sum_{i,v}\tau(e_i,v)\langle B_v e_i,Y\rangle
+       =\sum_i(\nabla_{e_i}\tau_\cH)(e_i,Y)+\sum_v\tau(v,B_vY)
+\]
+である．垂直方向の和は
+$\tau(h,Y)-\sum_v\tau(v,B_vY)$ である．ここで
+$\sum_v\tau(v,H(Y)v)=0$ と $\sum_v S_v v=-h$ を使った．
+後者の垂直成分が零であるのは
+$\tr(z\mapsto[v,z])=0$ による
+\cite[第18.1節]{XLi}．
+
+以上から $\tau_\cH=f\,\vol_\cH$ と書けば $X f=-\langle h,X\rangle f$ である．
+この結論で速度 $X$ について必要な $\lambda$ の微分は $D_X\lambda$ だけである．
+従って辺上の $\lambda$ に適用できる．
+$X\log w=\langle h,X\rangle$ は各閾値上の切断で成立し，
+$w$ は辺で正かつ連続なので，有限個の区間で切断を外せる．
+ゆえに $wf=j(\lambda)$ は一定である．
+辺の両端は独立な標本なので，像はほとんど至る所で同じとなる．
+\end{proof}
+
+同じ計算で $\Omega$ を $\kappa$ に替えたときには，
+水平の外微分と $\kappa$ の内積が零である．
+$\lambda=Ja+z$，$a\in\cH$，$z\in\cW$ と書くと，
+$\iota_\lambda\kappa|_\cH=-a^\flat$ だから
+\begin{equation}\label{eq:surface-weighted-trace}
+               \tr\nabla a+\langle h,a\rangle=0
+\end{equation}
+を得る．ここでも $\nabla a$ は一点での微分の指定による．
+大域的な弱発散の消滅はこの計算に含まれない．

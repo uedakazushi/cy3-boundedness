@@ -1,0 +1,85 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hmargin=23mm,vmargin=23mm]{geometry}
+\usepackage[unicode,pdfusetitle,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\numberwithin{equation}{section}
+\theoremstyle{definition}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\renewcommand{\proofname}{証明}
+\newcommand{\proofstep}[1]{\par\addvspace{.35\baselineskip}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Rm}{Rm}
+\DeclareMathOperator{\av}{Av}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\ii}{\sqrt{-1}}
+\newcommand{\Div}{\operatorname{div}}
+\title{Calabi--Yau 三次元多様体の二次元への崩壊と\\二つの角座標から得られる水平な微分}
+\author{}
+\date{2027年1月1日\quad v1.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+Picard 数一，第三 Betti 数有界の Calabi--Yau 三次元多様体の列で，
+短い整三次類の複素周期の面積を抑えた変形点を使う．
+直径一に直した Ricci 平坦計量の極限の本質次元を二とする．
+最初の二つの短い長さで現れるトーラスの方向を，
+水平二平面の複素包に直交する複素直線に射影する．
+この射影が非零の場合，ほとんど全ての最短線に沿って
+一つまたは二つの水平な方向を与えるポテンシャルを構成する．
+二つの長さが同程度なら整数係数の二形式を動かし，
+長さが離れれば先の円周を実直線に持ち上げる．
+ポテンシャルの微分には格子の変換と向きの変換が作用し，
+枠での共変微分は対称で測度に関する跡が零である．
+\end{abstract}
+\input{sections/surface-characters-setting}
+\input{sections/the-first-two-scales-over-a-surface}
+\input{sections/moving-the-marked-quotients-at-two-scales}
+\input{sections/an-equation-for-the-two-normal-spaces}
+\input{sections/transporting-a-vertical-covector}
+\input{sections/a-common-phase-at-the-two-scales}
+\input{sections/one-or-two-angular-factors}
+\input{sections/integral-motion-of-a-torus-two-form}
+\input{sections/the-cost-of-the-motions-over-a-surface}
+\input{sections/the-imaginary-part-of-a-horizontal-displacement}
+\input{sections/the-linear-equations-for-horizontal-fields}
+\input{sections/a-symmetric-derivative-and-its-trace}
+\begin{thebibliography}{99}
+\bibitem{Dual}
+\emph{非崩壊 RCD 空間の双対性と Calabi--Yau 三次元多様体の崩壊極限}，
+\href{https://github.com/uedakazushi/cy3-boundedness/blob/main/papers/limit-duality.tex}
+{\texttt{limit-duality.tex}}，v4.7．
+\bibitem{Short} \emph{Calabi--Yau 三次元多様体の変形と短い整三次類をもつ部分の体積}，
+\href{https://github.com/uedakazushi/cy3-boundedness/blob/main/papers/short-classes.tex}
+{\texttt{short-classes.tex}}，v4.0．
+\bibitem{Tensor} \emph{曲率の積分が有界な崩壊でのテンソルの近似と二次元極限}，
+\href{https://github.com/uedakazushi/cy3-boundedness/blob/main/papers/tensor-limits.tex}
+{\texttt{tensor-limits.tex}}，v2.2．
+\bibitem{XLi} X.~Li, \emph{The Morrison--Kawamata cone conjecture in dimension three},
+\href{https://hexagonmath.org/2612.03531v2}{Hexagon:2612.03531v2}.
+\bibitem{Variation}
+\emph{Ricci 平坦 Kähler 三次元多様体の等位面と曲面上のトーラスの周期の変化}，
+\href{https://github.com/uedakazushi/cy3-boundedness/blob/main/papers/torus-variation.tex}
+{\texttt{torus-variation.tex}}，v1.9．
+\end{thebibliography}
+\end{document}

@@ -3483,4 +3483,34 @@ def check_adding_the_three_moves():
 
 check_adding_the_three_moves()
 
+# Two horizontal and up to two angular directions over a surface.
+def check_surface_motions():
+    from sympy import I, Matrix, symbols, simplify, im
+    x,y,d,c,t,w,e = symbols("x y d c t w e", real=True)
+    a,h,b,k = symbols("a h b k", real=True)
+    X = Matrix([x,y])
+    A,B = Matrix([a,h]),Matrix([b,k])
+    L = Matrix([I*a,I*h,d])
+    M = Matrix([I*b,I*k,c])
+    RX = Matrix([-y,x,0])
+    omega = Matrix.hstack(RX,L,M).det()
+    assert simplify(omega-I*X.dot(d*B-c*A)) == 0
+    assert simplify(im(omega+t*c)-X.dot(d*B-c*A)) == 0
+    assert simplify(w*(d*(M+e*L)-(c+e*d)*L)-w*(d*M-c*L)) == Matrix.zeros(3,1)
+    # Orientation reversal changes the signed column and the phase axis.
+    assert ((-d)*B-(-c)*A) == -(d*B-c*A)
+    # Twice the relative filling contributed by the angular triangle.
+    for i in range(-4,5):
+        for j in range(-4,5):
+            assert (2*(i*k-j*b)/2).expand() == i*k-j*b
+    r,u,s,v = symbols("r u s v", positive=True)
+    V = r*u*s*v
+    assert simplify((r*u)*r**2/r**3-u) == 0
+    assert simplify((r*u)*(u**3/r)/u**3-u) == 0
+    for ref in [r,u]:
+        assert simplify(V/(ref*r*u)-s*v/ref) == 0
+
+
+check_surface_motions()
+
 print("Auxiliary equalities and finite checks passed.")

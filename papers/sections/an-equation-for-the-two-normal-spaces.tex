@@ -1,0 +1,60 @@
+% !TeX root = ../surface-characters.tex
+\section{第二の指標に加わる第一の方向}
+\label{sec:an-equation-for-the-two-normal-spaces}
+
+\begin{lemma}\label{lem:an-equation-for-the-two-normal-spaces}
+\eqref{eq:surface-first-space}の $E$ に対して
+\begin{equation}\label{eq:surface-image-of-the-bracket}
+                  [\cV,\cV]\subset\cV\ominus E
+\end{equation}
+である．辺に沿って第一の実指標 $\lambda$，$p=1$ ならさらに
+第二の実指標 $\lambda'$ を運ぶ．
+$\lambda'$ は $\cV$ の中で $A$ に直交するようにとる．
+$X=\dot\gamma$ に対して
+\begin{align}
+          \nabla_X^\perp\lambda&=-H(X)\lambda ,
+                               \label{eq:surface-first-transport}\\
+          \nabla_X^\perp\lambda'&=-H(X)\lambda'+\delta_X,\qquad
+                       \delta_X\in A             \label{eq:surface-second-transport}
+\end{align}
+となる．いずれも辺に沿って絶対連続な代表での等式である．
+\end{lemma}
+\begin{proof}
+\cite[命題18.4，(18.8)]{XLi}で，垂直な場を作るには
+同氏の第18.5節のように二勾配への射影を除き，
+閾値の切断を掛ける．各尺度の平行移動部分群を $G$，
+そのベクトル部分を $K$ として，$[\cV,G]\subset K$ を得る．
+第一では $G=\Lambda+(\cV\ominus A)$ が $\cV$ を張るので
+$[\cV,\cV]\subset\cV\ominus A$ である．
+$p=1$ では，第二の $G=\Lambda'+(\cV\ominus E)$ が $\cV\ominus A$ を張る．
+このとき $[\cV,\cV\ominus A]\subset\cV\ominus E$ であり，
+$A$ が実直線だから \eqref{eq:surface-image-of-the-bracket}となる．
+ここで Jacobi 恒等式や曲率の極限は要らない．
+
+第一の式\eqref{eq:surface-first-transport}は
+\cite[補題20.5]{XLi}の証明をそのまま使う．
+第二の式にも同じ一次変分を使うが，
+第二の $G$ の実包が動くことに注意する．
+垂直な正規直交枠での接続行列を $\Gamma_X$ とすると，
+その証明にある通り，水平な熱勾配による変分で $G$ は一次まで
+\[
+                        (1-\epsilon(\Gamma_X-H(X)))G
+\]
+に動く．この記述は各段の熱核の微分に関する
+同氏の命題18.4とその証明末尾の局所逆写像を使っている．
+運んだ指標と運んだ $G$ の元との内積は，整数であり一定である．
+従って $\lambda'$ の成分の微分から
+$(\Gamma_X-H(X))^t\lambda'$ を引いたものは，$\cV\ominus A$ と直交する．
+これが \eqref{eq:surface-second-transport}である．
+元の $G$ の実包を固定して計算してはいない．
+係数を実線型に延ばすこと，及び熱勾配での微分から
+最短線に沿う微分へ移すことは，同氏の補題20.5の証明末尾と同じである．
+\end{proof}
+
+従って $E$ の中の任意の初期値を
+$\nabla^\perp_X\lambda=-H(X)\lambda$ で運べる．
+実際 $p=1$ では，第一の双対格子の運んだ生成元を $\lambda_0$ とし，
+$\delta_X=b_X\lambda_0$ と書けば，
+$\lambda'-(\int b_X\,dt)\lambda_0$ がこの式を満たす．
+$b_X$ は辺上可積分である．
+$E$ の中のこの運搬は，第二の格子単独の運搬とは区別する．

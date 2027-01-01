@@ -6,6 +6,7 @@
 
 $d=H^3$、$c=Hc_2(X)$、$D$ は $H/d^{1/3}$ の Ricci 平坦計量の直径とする。崩壊を調べるときは計量をさらに直径一にし、体積を全質量一にしている。変形点の選択と外部入力を含めた各命題の仮定はリンク先に記す。一般の含意の証明は得られていない。
 
+- [曲率の上界を課さない二次元の極限](#曲率の上界を課さない二次元の極限)
 - [本質次元三の除外と等位面上の周期](#本質次元三の除外と等位面上の周期)
 - [曲率の拡大極限と整一次類](#曲率の拡大極限と整一次類)
 - [商の近似と曲率の集中](#商の近似と曲率の集中)
@@ -28,6 +29,12 @@ $d=H^3$、$c=Hc_2(X)$、$D$ は $H/d^{1/3}$ の Ricci 平坦計量の直径と�
 - [曲面上の類と曲線の種数](#曲面上の類と曲線の種数)
 - [Chern 指標と Hodge 軌跡](#chern-指標と-hodge-軌跡)
 - [補助結果と文献への入口](#補助結果と文献への入口)
+
+## 曲率の上界を課さない二次元の極限
+
+**二つの角座標から得られる水平な微分。** [曲面の指標稿定理1.1](../papers/sections/surface-characters-setting.tex) で、本質次元二の平坦商の最初の二方向を含む空間 $E$ は、水平二平面の $J$ 倍に等しいか、これと残る複素直線の実一方向との直和の中にある。第二の場合には、一つまたは二つの水平な方向を与えるポテンシャルがある。向きと係数格子は最短線に沿って運ぶ。二つの長さの比は問わない。
+
+[命題3.1](../papers/sections/moving-the-marked-quotients-at-two-scales.tex) と [補題4.1](../papers/sections/an-equation-for-the-two-normal-spaces.tex) は Xingying Li の平行移動商と熱核の変分を使う。[命題5.1](../papers/sections/transporting-a-vertical-covector.tex) は密度を掛けた複素周期の保存、[命題6.1](../papers/sections/a-common-phase-at-the-two-scales.tex) は実位相の存在を示す。[補題8.1](../papers/sections/integral-motion-of-a-torus-two-form.tex) では二つの指標を使う移動の二倍の整数性を示す。[命題10.1](../papers/sections/the-imaginary-part-of-a-horizontal-displacement.tex) は第一の円周を持ち上げる場合の余分な実成分を周期の虚部で消す。[定理11.1](../papers/sections/the-linear-equations-for-horizontal-fields.tex) で三つの閉二形式の台と整三次類の周期面積を使い、辺積分をポテンシャルの差にする。[第12節](../papers/sections/a-symmetric-derivative-and-its-trace.tex) は枠での共変微分の対称性と測度に関する跡の消滅を示す。
 
 ## 本質次元三の除外と等位面上の周期
 

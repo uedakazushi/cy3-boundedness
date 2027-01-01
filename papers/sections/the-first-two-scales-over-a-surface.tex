@@ -1,0 +1,73 @@
+% !TeX root = ../surface-characters.tex
+\section{二つの尺度で使う外部入力}
+\label{sec:the-first-two-scales-over-a-surface}
+
+\subsection{熱勾配による枠}
+\cite[第14.2，18.1節]{XLi}の弱い接続の構成を用いる．
+可算な正時刻の熱試験から独立な二勾配をとれる範囲で，
+二勾配，その $J$ 倍，平行な複素体積形式の実部，虚部と二勾配との
+二つの縮約を用いる．$\kappa|_{\cH}=0$ なのでこれらは枠を与える．
+実際，二次元正則点で熱勾配の内積，Kähler 形式の値の Lebesgue 点を
+拡大し，二勾配を正規直交化する．
+\cite[命題20.5]{Short}の平面への近似で得る向きの類の実係数像は，
+自乗零と Picard 数一により零である．
+従ってその類と $\kappa_i^2/2$ の積を用いると，
+同命題または \cite[命題75.1の証明の冒頭]{Dual} の通り
+$\kappa|_{\cH}=0$ を得る．これには曲率の仮定は要らない．
+
+枠の Gram 行列の行列式に正の閾値を設け，近似列上で必要なら
+より小さい閾値に切って計算する．
+極限で得た実六次元の空間を $\cE=\cH\oplus\cV$ とし，
+計量接続を $\nabla^\cE$，二つの射影接続を $\nabla,\nabla^\perp$ とする．
+$\nabla$ は $Y$ の接束の内在的な接続である．
+$X$ が水平，$v$ が垂直のとき
+\begin{equation}\label{eq:surface-horizontal-connection}
+ \begin{split}
+   S_v&=\nabla^\cE_v\in\mathfrak{su}(3),\qquad
+        S_v X=B_v X+H(X)v,\\
+   (\nabla^\cE_X v)_{\cH}&=B_v X,\qquad
+         B_v^*=-B_v,\qquad H(X)^*=H(X),\qquad
+                 \tr H(X)=\langle h,X\rangle .
+ \end{split}
+\end{equation}
+垂直な微分ではスカラーの微分がなく，$[v,z]=S_v z-S_z v$ は垂直となる．
+これらは \cite[第18.1節]{XLi}の計量則と Hessian の対称性による．
+特に $\nabla^\cE$ は平行形式 $J,\Omega$ を保つ．
+各枠の閾値の上で係数は二乗可積分である．
+\cite[補題11.7，(11.15)]{XLi}により $\log w$ の滑らかな有界な
+切断の微分は $h$ による連鎖律に従う．
+測度は $m=w\HH^2$，$0<w\le C$ がほとんど至る所で成り立つ．
+上界には同氏の定理11.1を用いる．
+
+\subsection{格子と長さ}
+\cite[定理9.1--9.2，系9.4，命題9.12，10.3，補題18.2，命題18.4]{XLi}
+の比較を用いる．
+長さ $r_i$ と同程度の短い長さの個数を $p$，
+$p=1$ のとき $u_i$ と同程度の個数を $q$ とする．
+典型的な点で，以下の平行移動商と測度を使う．
+\begin{equation}\label{eq:surface-two-quotients}
+ \begin{array}{c|c|c|c}
+  \text{長さの単位}&\text{測度}&\text{積}&\text{積の測度}\\ \hline
+   r_i&m_i/r_i^2&\cH\times(A/\Lambda)&w\,dz\,d\mu_\Lambda\\
+   u_i\ (p=1)&r_i m_i/u_i^3&(\cH\oplus A)\times(A'/\Lambda')
+                       &(w/L)\,dz\,d\mu_{\Lambda'}
+ \end{array}
+\end{equation}
+ここで $A\subset\cV$ は $p$ 次元，$A'\subset\cV\ominus A$ は
+$q$ 次元であり，$L$ は第一の格子の余体積である．
+$\mu_\Lambda,\mu_{\Lambda'}$ はそれぞれの Haar 確率測度，
+$dz$ は実成分の体積である．格子の双対の元を指標と呼び，
+枠の計量でベクトルとも同一視する．
+指標による写像は円周 $\R/\Z$ に値をとる．
+
+\subsection{標本と辺}
+有限個の独立な $m$ の標本を頂点にとり，任意の二頂点を
+一意な最短線で結ぶ．時間は $[0,1]$ にとる．
+以下「辺上」とはこの構成でのほとんど全ての標本に対しての意味である．
+\cite[第20.2節，補題20.4--20.5]{XLi}の証明のうち，次の解析的入力を用いる．
+近似列での独立な $m_i$ の標本，対応する最短線，熱試験に関する
+可算個のスカラーとその切断を同時に結合し，経路についての評価を使う．
+同氏の第20節の極限の本質次元は三なので，どの部分を二に移すかを
+次節に示す．同氏の (20.1) の Hodge ノルムの下界や，
+同氏の定理20.1の結論は使わない．
+これら外部論文の証明全体の独立な検証は本稿には含まれない．

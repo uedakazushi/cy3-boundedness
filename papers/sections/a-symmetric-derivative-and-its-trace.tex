@@ -1,0 +1,50 @@
+% !TeX root = ../surface-characters.tex
+\section{微分の対称性と測度に関する跡}
+\label{sec:a-symmetric-derivative-and-its-trace}
+
+水平な $X,Y,Z$ に対して
+\begin{equation}\label{eq:the-symmetric-cubic-on-a-surface}
+       C(X,Y,Z)=\langle H(X)JY,JZ\rangle,\qquad
+                    \langle C_X Y,Z\rangle=C(X,Y,Z)
+\end{equation}
+とする．
+
+\begin{proof}[定理\ref{thm:surface-characters}の証明]
+命題\ref{prop:a-common-phase-at-the-two-scales}により二つの場合を得る．
+第二の場合は補題\ref{lem:surface-vector-formula}と
+定理\ref{thm:the-linear-equations-for-horizontal-fields}から，
+$G$ と $k$ の表示及び \eqref{eq:surface-characters}の第一式を得る．
+第一の格子に対する $F$ も同定理で得ている．
+
+$C$ は後ろの二引数について対称である．また
+\[
+   C(X,Y,Z)=\langle S_{JY}X,JZ\rangle
+                      =\langle S_{JY}Z,JX\rangle
+\]
+である．実際，$S_{JY}$ が歪対称かつ $J$ と可換である．
+従って $C$ は完全に対称である．
+
+$K=k(b)$ として \eqref{eq:transport-the-combination}を用いると，
+\[
+   \langle\nabla_X K,Z\rangle
+           =\langle\nabla_X^\perp JK,JZ\rangle
+           =-\langle H(X)JK,JZ\rangle
+           =-C(X,K,Z)
+\]
+となる．最初の等号は $J$ の平行性による．
+これで第二式を得る．
+さらに \eqref{eq:surface-weighted-trace}を $\lambda=JK$ に用いると，
+$\tr C_K=\langle h,K\rangle$ である．
+\end{proof}
+
+特に $\dim P=1$ のときでも，この計算だけでは
+$K$ が一価な勾配になるとは限らない．
+$\dim P=2$ のときには二つの独立な微分があり，
+\[
+               \sum_{j=1}^2 C(e_j,e_j,\cdot)=h^\flat
+\]
+が得られる．この対称性と跡の式は最短線で得た微分に関するもので，
+近似列の Hessian の二乗積分の収束を主張するものではない．
+また，$E=J\cH$ の場合には \eqref{eq:the-horizontal-imaginary-part}に
+非零の値が現れない．その場合の第三の方向や，二次元への崩壊全体の除外は，
+以上の結果からは得られない．

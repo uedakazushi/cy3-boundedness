@@ -1,0 +1,67 @@
+% !TeX root = ../surface-characters.tex
+\section{係数に含まれる向きと格子}
+\label{sec:one-or-two-angular-factors}
+
+$\mathrm{or}(U)$ は実内積空間 $U$ の向きに対応する階数一の整数加群とする．
+まず常に
+\[
+   \cB^0=\mathrm{or}(\cH)\otimes_\Z\Lambda^*,\qquad
+   \eta^0_{o\otimes\lambda}(X)=-w\langle RX,a\rangle,\qquad
+                         \lambda=Ja+z,\quad z\in\cW
+\]
+とおく．$o$ に関して $R e_1=e_2$ である．
+
+$j|_E\ne0$ のとき次の格子を用いる．
+\begin{equation}\label{eq:the-two-types-of-coefficients}
+        \cB=
+        \begin{cases}
+          \mathrm{or}(\cH)\otimes_\Z\bigwedge^2\Lambda^*
+                                                         &(p\ge2),\\
+          \mathrm{or}(\cH\oplus A)\otimes_\Z(\Lambda')^*
+                                                         &(p=1).
+        \end{cases}
+\end{equation}
+$p\ge2$ では $b=o\otimes(\lambda\wedge\mu)$ と書き，和に延ばす．
+$p=1$ では $\cH$ の向き $o$ と合わせて $\cH\oplus A$ の指定の向きを与える
+$A$ の正の単位ベクトルを $e$ とし，
+$\lambda=e/L$，$\mu\in(\Lambda')^*$ として，同じ外積に移す．
+これは $\cB$ を $\mathrm{or}(\cH)\otimes \bigwedge^2 E$ に入れる写像である．
+どちらでも
+\begin{align}
+    \lambda&=Ja+dD,\qquad \mu=Jb_1+cD, \notag\\
+    Jk(b)&=j(\lambda)\mu-j(\mu)\lambda
+                 =w(d\mu-c\lambda),\qquad
+             \eta_b(X)=\langle k(b),X\rangle .       \label{eq:surface-vector-formula}
+\end{align}
+$d,c$ は実係数である．向きを替えたとき $j$ の符号も変わり，
+この式は格子の元についてよく定まる．
+
+\begin{lemma}\label{lem:surface-vector-formula}
+$k:\cB\otimes\R\to P$ は全射であり，運んだ $b$ について
+\begin{equation}\label{eq:transport-the-combination}
+                       \nabla^\perp_X Jk(b)=-H(X)Jk(b)
+\end{equation}
+が成り立つ．さらに
+\begin{equation}\label{eq:the-horizontal-imaginary-part}
+                 w\,\im\Omega(RX,\lambda,\mu)=\eta_b(X)
+\end{equation}
+である．
+\end{lemma}
+\begin{proof}
+$Jk(b)$ は $E$ における $j$ の核に入る．
+$p\ge2$ では $j(\lambda)\ne0$ として任意の核の元を $\mu$ にとればよい．
+$p=1$ では $j(\lambda)\ne0$ なら $A'$ から核に単射となり次元が等しい．
+$j(\lambda)=0$ のときには $j|_{A'}$ は非零である．
+この場合，$Jk$ の像はちょうど $A=JP$ である．
+特に $\dim A'=2$ で $j(\lambda)=0$ のときは，
+$\ker (j|_E)$ の中のもう一方向の微分を与えるものではない．
+
+微分の式について，$p\ge2$ なら
+\eqref{eq:surface-first-transport}と
+命題\ref{prop:transporting-a-vertical-covector}による．
+$p=1$ では $\mu$ に $\lambda$ の実数倍を加えても右辺は変わらない．
+従って第\ref{sec:an-equation-for-the-two-normal-spaces}節末の
+補正を行ってから同じ議論を使えばよい．
+最後に $\Omega(RX,\lambda,\mu)=\ii(d\langle X,b_1\rangle
+-c\langle X,a\rangle)$ を用いる．
+\end{proof}

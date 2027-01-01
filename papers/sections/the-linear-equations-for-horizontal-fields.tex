@@ -1,0 +1,70 @@
+% !TeX root = ../surface-characters.tex
+\section{二つの釣り合いとポテンシャル}
+\label{sec:the-linear-equations-for-horizontal-fields}
+
+\begin{theorem}\label{thm:the-linear-equations-for-horizontal-fields}
+各有限標本でほとんど確実に，全ての釣り合いについて
+$I^0=0$ であり，$j|_E\ne0$ なら $I=0$ である．
+従って，それぞれの格子に可測な実線型写像
+$F:\cB^0\otimes\R\to\R$，$G:\cB\otimes\R\to\R$ があり，
+ほとんど全ての辺で，運んだ係数に対する値の差が
+対応する $\eta^0,\eta$ の辺積分となる．
+\end{theorem}
+\begin{proof}
+\proofstep{三つの台}
+ある有限標本で $I^0\ne0$ の釣り合いをもつ確率が正とする．
+格子の基底と運搬は可測に選べるので，釣り合いの選択は
+整数の列挙によってよい．独立な三組をとると，
+三組ともこの条件を満たす確率は正である．
+
+一方，極限において三組の辺の和集合の共通部分は，
+ほとんど確実に空である．実際，固定した中心の半径 $a$ の球に
+一つの辺が当たる確率は，その二倍の球で少なくとも $a$ の時間を
+費やすことと有界圧縮から，$C m(B_{2a})/a\le C'a$ である．
+最後は \cite[定理11.1]{XLi}の質量の上界による．
+第一組の辺を $O(1/a)$ 個の半径 $a$ の球で覆うと，
+そのいずれかに第二組も第三組も当たる条件つき確率は $O(a)$ である．
+$a\downarrow0$ とすればよい．
+
+この三組を同時に結合し，命題\ref{prop:the-cost-of-the-motions-over-a-surface}
+と \eqref{eq:surface-first-movement}を使う．
+得られる三つの閉二形式はいずれも $\kappa_i^2$ と非零の積分をもち，
+台の共通部分は十分先で空である．
+これは実二次コホモロジーが $[\kappa_i]$ の張る直線であり，
+$[\kappa_i]^3\ne0$ であることに反する
+\cite[補題37.2]{Tensor}．
+
+\proofstep{周期の面積}
+$j|_E\ne0$ とする．命題\ref{prop:a-common-phase-at-the-two-scales}の
+列で標本を結合する．
+\eqref{eq:surface-real-period}の尺度と
+\eqref{eq:the-cost-of-the-motions-over-a-surface}の尺度の積は
+\[
+           \frac{V_i}{t_i r_i u_i}\asymp\frac{s_i v_i}{t_i}
+                                       \le s_i\longrightarrow0 .
+\]
+従って \eqref{eq:surface-period-area}と
+\eqref{eq:surface-second-movement}を使えば $I=0$ となる．
+ここでは規格化した第二の周期の実部も有界であることを使った．
+これは \eqref{eq:the-cost-of-the-motions-over-a-surface}から従う．
+標本に応じた整数係数の選択は可算であり，同時に結論を得る．
+
+\proofstep{実線型写像}
+\cite[補題20.7--20.8]{XLi}の証明を使う．
+各点で可測な整数基底をとり，辺の両端の未知の線型写像の差を
+辺積分に等置する．整数行列の転置の核は整数の釣り合いで実線型に張られる．
+従って有限標本での全ての方程式がほとんど確実に解ける．
+Fubini により一つの基点を固定し，そこから各点への辺で
+各点の値を基点での値により表す．残った二点の方程式は，
+基点の値を未知数とするアフィン方程式である．
+定数項を含む行がほとんど確実に入る最小の線型空間をとり，
+これを張る有限個の行を独立な二点の組で選ぶ．
+これは正の確率で可能であり，それらの方程式は同時に解ける．
+従ってその一つの解を使えばほとんど全ての二点についての式を得る．
+
+固定時刻 $0<t<1$ で，始点と中間点の組も中間点と終点の組も
+$m\otimes m$ に関し絶対連続である．これは一方の端を固定した
+測度収縮不等式から従う．従って各部分の辺での式と Fubini により，
+辺に沿う値は絶対連続な代表をもち，端で指定の値をとり，
+時間微分がそれぞれの被積分関数である．
+\end{proof}
