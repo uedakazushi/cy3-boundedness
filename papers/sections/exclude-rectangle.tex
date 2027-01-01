@@ -1,0 +1,52 @@
+% !TeX root = ../signed-development.tex
+\section{区間と一形式の固有値への帰着}\label{sec:exclude-rectangle}
+
+\begin{theorem}\label{thm:exclude-rectangle}
+滑らかな複素射影三次元多様体 $X_i$ で，標準束は自明，
+$h^1(\mathcal O)=h^2(\mathcal O)=0$，Picard 数一とする．
+捩れを除いた原始豊富類を $H_i$，
+$d_i=H_i^3,\ c_i=H_ic_2(X_i)$ とする．
+$b_3(X_i)$ は有界，$d_i\to\infty$ とし，
+\cite[系29.2]{Dual} での変形点を選ぶ．
+$H_i/d_i^{1/3}$ の Ricci 平坦計量の直径 $D_i$ に対して
+\[
+                          D_i^4 c_i/d_i^{1/3}=O(1)
+\]
+を仮定する．このとき次の三つが成り立つ．
+\begin{enumerate}
+ \item 十分先で $b_3(X_i)=4$ である．
+ \item 直径を一にした距離空間は閉区間 $[0,1]$ に
+       Gromov--Hausdorff 収束する．
+ \item 直径一の計量で
+ \begin{equation}\label{eq:necessary-tau}
+      \tau_i=\inf_{\substack{0\ne B\in C^\infty(TX_i)\\
+                   \operatorname{div} B=\operatorname{div}(JB)=0}}
+         \frac{\int|\nabla B|^2\,d\mu_i}
+              {\int|B|^2\,d\mu_i}
+                       \longrightarrow\infty .
+ \end{equation}
+\end{enumerate}
+ここで $\mu_i$ は体積を全体で一にした測度である．
+\end{theorem}
+\begin{proof}
+系\ref{cor:interval-rectangle}により第一の結論と，
+集積極限の候補が閉区間と長方形に限られることを得る．
+定理\ref{thm:same-euler-number}により長方形は現れない．
+Ricci 曲率が非負で直径が一であるから，
+どの部分列にも測度付きで収束する部分列がある．
+距離空間としての極限は必ず $[0,1]$ であり，
+第二の主張が従う．測度の一意性は使っていない．
+
+最後の主張で，$\tau_i$ は
+\cite[第79節]{Short} で定めた一形式の部分空間上の第一固有値である．
+もし発散しなければ，$\tau_i$ が有界で閉区間への
+測度付き収束をもつ部分列をとれる．
+$D_i\to\infty$ であり，変形点は同稿定理18.1の
+$r=1$ の条件を満たすので，
+同稿定理92.1により $1+D_i^4c_i/d_i^{1/3}$ は無限大に発散する．
+これは仮定に反する．
+\end{proof}
+
+この結果でまだ残るのは，曲率の二乗平均が有界であっても，
+区間への収束と \eqref{eq:necessary-tau}が両立する可能性である．
+また，この曲率の上界自体を第三 Betti 数の上界から得ていない．

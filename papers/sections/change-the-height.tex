@@ -1,0 +1,88 @@
+% !TeX root = ../signed-development.tex
+\section{正の側でだけ高さを替えること}\label{sec:change-the-height}
+
+$[0,1]$ に値をとる滑らかな関数 $\lambda(X,Y)$ を
+\[
+ |X|<2,\quad 1/2<Y<5/2
+\]
+の長方形の中に台をもち，
+$|X|\le5/4,\ 3/4\le Y\le9/4$ で一となるようにとる．
+第\ref{sec:one-normal}節末の二種類の高さに対し
+\begin{equation}\label{eq:height-switch}
+    \tilde y_i^{[b]}=y_i^{[b]}
+       +\lambda(x_i/\delta,y_i^{[b]}/\delta)
+                                     (f_i^0-y_i^{[b]}),\qquad b=u,s
+\end{equation}
+とする．係数が零のときは $f_i^0$ を定めなくてよい．
+この式は角の組を貼り合わせる前に用いる．
+
+\begin{proposition}\label{prop:change-the-height}
+高さの点ごとの割り当てを \eqref{eq:height-switch}に替え，
+内球での正の側では平滑化するときも $f_i^0$ を用いると，
+命題\ref{prop:normal-projection}から
+命題\ref{prop:mixed-on-strip}までの構成と結論が保たれる．
+さらに $|x_i|\le 6\delta/5$ で，もとの
+$y_i^{[s]}$ が $[4\delta/5,11\delta/5]$ にあるとき，
+正の側で
+\begin{equation}\label{eq:common-height}
+                       y\circ P_0=f_i^0\circ\rho
+\end{equation}
+が厳密に成り立つ．ここでは $P_0$ の定義域の内側を使う．
+\end{proposition}
+
+\begin{proof}
+\proofstep{長さを変えた極限}
+$\delta$ の単位では \eqref{eq:height-switch}による変更は
+一様に $o(1)$ である．これは法線成分を
+命題\ref{prop:sample-convergence}で読み，
+内点の調和座標も同じ極限になることによる．
+特に，係数の台で $f_i^0$ は定義される．
+$b\le t=o(\delta)$ の拡大では，変更は定数を除いて
+各固定球内の対象の点で一様に $o(t)$ である．
+実際，高さと $x_i$ の振動は $O(t)$ で，係数の振動は
+$O(t/\delta)$，掛ける差は $o(\delta)$ である．
+差自身の振動は命題\ref{prop:oscillation-of-height}による．
+また，$b=u,s$ の双方が使える点で
+$\tilde y_i^{[s]}-\tilde y_i^{[u]}=o(u)$ である．
+係数の差が $o(u/\delta)$ であることを使えばよい．
+高さの符号を負にした側では変更の符号を逆にする．
+
+\proofstep{角の貼り合わせと幅}
+角との組では，もとの組のうち法線成分だけを替える．
+変更のある場所では $t=o(\delta)$ に対して高さを
+$t$ で割った値が無限大に近づくので，正の側の選択は変わらない．
+どの $t$ の拡大でも，値の原点を合わせた極限の微分と，
+同時にとった角の表示は同じである．
+反転の固定部分の近くでは変更を行っていない．
+ゆえに命題\ref{prop:normal-projection}の軌道と射影の記述を保ち，
+新しい高さによる像の距離を用いた同命題の証明により
+到達距離と幅の二つの主張も従う．
+
+この新しい高さで定理\ref{thm:wide-first}の分点と中心を
+初めから選び直す．角の局所的な選択はその各中心で可能である．
+重なりで角をそろえるとき使うのは，
+大きい単位での共通の極限と，より小さい単位での差の振動である．
+いずれも今示した比較を使える．
+従って同定理を得て，第二の角の区間も新しい高さでとれば，
+同じ理由で補題\ref{lem:local-angles-band}と
+補題\ref{lem:successive-angular-gauges}が成り立つ．
+特に，分点が以前の分点から $o(u)$ 以内にあることは
+仮定も使用もしない．
+以上で定理\ref{thm:full-angular-map}の証明がそのまま成立する．
+
+\proofstep{被覆と平滑化}
+第\ref{sec:lift-of-band}節からの二重被覆と距離の比較は，
+長さ $s$ の単位での定理\ref{thm:full-angular-map}によっている．
+命題\ref{prop:smooth-signed-projection}の局所調和関数では，
+係数が恒等的に一の部分の内側で，法線成分に
+正の側で $f_i^0$，負の側で $-f_i^0$ を用いる．
+中心値を合わせればこの小球で指定した極限をもち，
+勾配の差も，調和性と値の $o(s)$ の差により
+内球で一様に $o(1)$ である．
+一の分割の平均をとると，\eqref{eq:common-height}で指定した場所では
+全ての項で同じ $f_i^0$ が使われ，等式を得る．
+それより外側の平均はもとの局所調和関数も含めてよい．
+従って同命題以後の小さい長さで必要な仮定は全て成立する．
+二度の切り口を選ぶ際に用いる大域積分はもとの $W_i^+$ と
+調和三形式に関するものであり，変更による新しい項はない．
+\end{proof}

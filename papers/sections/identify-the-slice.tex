@@ -1,0 +1,60 @@
+% !TeX root = ../signed-development.tex
+\section{四次元の逆像の同定}\label{sec:identify-the-slice}
+
+$F^0=(x_i,f_i^0)$ とする．二つの水平座標の順は，
+必要なら経路上での初めの順に入れ替える．
+$f_i^0$ を定めた内球では，例えば
+\[
+        |x_i|<11\delta/10,\qquad
+              9\delta/10<f_i^0<21\delta/10
+\]
+の部分を $D_i^+$ とする．この条件を満たす点は，
+内球のさらに内側だけでとる．
+
+\begin{lemma}\label{lem:identify-the-slice}
+命題\ref{prop:change-the-height}を用いた後，
+定理\ref{thm:good-cut-of-strip}の選択により
+$b=(c',y)$ とし，$N$ を同定理の切り口とする．
+このとき $\rho$ は $N$ を
+\[
+                         (F^0)^{-1}(b)\cap D_i^+
+\]
+へ等長に微分同相に写す．
+この逆像の任意の二点間の $X_i$ での距離は
+$(\diam T_1+o(1))r$ 以下である．
+また，その上で $\nabla f_i^0,\nabla x_i$ とこれらから作る枠，
+および二つの角の勾配は，所定の六方向と
+その対応する二方向に一様に近い．
+\end{lemma}
+
+\begin{proof}
+$y\in[\delta,2\delta]$ で，$|c'|\le\delta+s$ である．
+$P_0$ と $\widehat P^*$ の差は $o(s)$ で，
+もとの高さと変更した高さの差は $o(\delta)$ である．
+従って $N$ の点は全て \eqref{eq:common-height}の
+正の側にあり，$D_i^+$ に下りる．
+
+逆に $D_i^+$ 内の上記の逆像にある点は，
+$\delta$ の単位での収束から $B_{L\delta}(o_i^*)$ 内にあり，
+$|x_i-c|\le s$ だから，もとの $s$ の高さの対象の点である．
+もとの高さと $f_i^0$ の差は $o(\delta)$ なので，
+二重被覆の二つの点で高さは絶対値が $\delta$ と比較でき，
+一つだけが正の側にある．
+\eqref{eq:common-height}よりこの点は $P_0$ の定義域内で
+二つの水平座標の値が $(c',y)$ である．
+例外球を避ける $P_y$ 全体の上で $Q_0$ が円周束だから，
+この点は $N$ に含まれる．
+被覆の射影は局所等長な微分同相なので，最初の主張が従う．
+
+全てのこれらの点で $\tilde y_i^{[u]}=f_i^0$ でもある．
+従って命題\ref{prop:normal-projection}を変更した高さに適用し，
+任意に小さい正の $C$ で幅の不等式を用いれば，距離の上界を得る．
+最後の主張は，命題\ref{prop:five-gradients}と
+系\ref{cor:five-uniform}で，$N$ の各点に $b=v$ の条件があり，
+正の側の法線成分が $f_i^0$ そのものであることによる．
+\end{proof}
+
+$\rho$ のこの制限を以下では同一視とする．特に
+$\operatorname{Vol}_4(N)\ge c V_i$ であり，
+$G_i$ の積分の上界もこの一つの逆像に対して成立している．
+ここでの積分には二つのシートを同時に足していない．

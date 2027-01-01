@@ -1,0 +1,114 @@
+% !TeX root = ../signed-development.tex
+\section{内点の球と水平座標で除く集合}\label{sec:interior-balls-and-values}
+
+系\ref{cor:normal-character-after-reflection}で除いた部分の
+面積の評価を，$c$ と $c'$ を選ぶ前に使う．
+$b$ は大きな球の一つの原点から読んだ $F^0$ の値とする．
+
+\begin{proposition}\label{prop:interior-balls-and-values}
+$\delta$ を十分ゆっくり零に近づければ，
+\[
+      D_i^{\mathrm{bad}}\subset D_i^+,\qquad
+      E_i^{\mathrm{bad}}\subset
+      [-11\delta/10,11\delta/10]\times[\delta,2\delta]
+\]
+を
+\begin{equation}\label{eq:bad-of-both}
+       \mu_i(D_i^{\mathrm{bad}})=o(\delta^2),\qquad
+                      |E_i^{\mathrm{bad}}|=o(\delta^2)
+\end{equation}
+となるようにとれる．次のことが成り立つ．
+$z\in D_i^+\setminus D_i^{\mathrm{bad}}$ で
+$b=F^0(z)$ がこの長方形内の $E_i^{\mathrm{bad}}$ の外なら，
+$z$ から $r/4$ 以内に系\ref{cor:normal-character-after-reflection}を
+適用できる中心がある．
+その点の半径 $Lr$ の球を用い，$F^0$ の原点を移して読むと，
+$b$ は次の条件を満たす．
+\begin{enumerate}
+ \item $n_1\in E_1$ のとき，同系の第一の主張がこの $b$ で成立し，
+ 正の指標の滑らかな近似の微分は
+ この球の $F^0=b$ で $C_i^0 n_1$ の双対に一様に近い．
+ ここで $C_i^0$ は $F^0$ の二勾配で作った枠である．
+ \item $n_1\notin E_1$ のとき，$|b-b_0|<u$ となる管があり，
+ その $(p,q)$ には命題\ref{prop:fibers-over-path}の結論が
+ この $b$ で成立する．
+ さらに \eqref{eq:path-four-test}が零であれば，
+ 同系の第二の主張がこの $b$ で成立する．
+\end{enumerate}
+$L$ は $\diam T_1$ に応じて十分大きく固定してよい．
+\end{proposition}
+
+\begin{proof}
+\proofstep{経路につなげる点}
+まず $\delta>0$ を固定する．
+\cite[第12節]{Mirror} の内球において，
+$C_i^0$ の Gram 行列の単位行列との差および
+$|\nabla C_i^0|^2$ の極大関数が零に近づくことを課す．
+半径は少し広い内球に入る固定した小さい半径までとする．
+これらは元の関数が一乗で零に近づくから，
+$\mu_i$ で $o_\delta(1)$ の除外で，一様に成り立つようにできる．
+この除外を $D_i^{\mathrm{bad}}$ とする．
+
+残る任意の点の列を，補題\ref{lem:matching-ends}の
+内点の経路の端点として用いることができる．
+実際，同補題と \cite[命題12.1の証明]{Mirror} では，
+決めた端点からの接続に，この極大関数の条件を使っている．
+内点を通り共通の基点に達するには，端点の極限をとり，
+固定した有限個の内球でつなげばよい．
+基点からこの端点へ進むときに各長さのトーラスの目印も移され，
+既に基点で決めたものが使える．
+最初に使う内球では $F^0$ の二座標をそのまま使う．
+途中の座標との比較は分点で行えばよく，
+この端点で別の枠との比較を課す必要はない．
+
+\proofstep{球の個数}
+残った集合の極大 $r/4$ 分離集合をとる．
+その各点で半径 $r/8$ の球の測度は $c r^2$ 以上である．
+実際，経路の比較により基点とその半径での体積比が一に近く，
+\eqref{eq:edge-profile}を使える．
+この下界は残した点で一様である．従って半径 $r/4$ の球で
+残りを覆い，その個数は $C r^{-2}$ 以下である．
+これらの中心の半径 $Lr$ の球は，水平二座標を用いる
+固定した内球の内部にある．
+$F^0$ は微分の作用素ノルムが $2$ 以下であり，
+$z$ を覆う中心の像から $F^0(z)$ までの距離は $r/2$ 以下である．
+
+\proofstep{一つの球内の値}
+$n_1\in E_1$ なら，系\ref{cor:normal-character-after-reflection}の
+第一の主張のために面積 $o_\delta(r^2)$ を除く．
+さらに \cite[系13.2]{Mirror} で微分の比較のために除いた球の
+$F^0$ による像を覆う円板も除く．
+半径の二乗和が $o_\delta(r^2)$ だから同じ面積の上界でよい．
+
+$n_1\notin E_1$ の場合は，中心の像の半径 $r$ の円板を
+半径 $u$ の高々 $C(r/u)^2$ 個の開円板で覆う．
+各円板は水平の中心 $b_0$ が大きい円板の中心から $2r$ 以内に
+あるものを使う．
+各管で一組の角を選び，
+命題\ref{prop:fibers-over-path}により $o_\delta(u^2)$ を除く．
+また，この管で \eqref{eq:path-four-test}が零ならば，
+系\ref{cor:normal-character-after-reflection}の第二の主張で除く
+$o_\delta(u^2)$ も初めから除いておく．
+この零の判定は管と写像が決まればでき，$c$ や $c'$ にはよらない．
+一つの大きい球での面積の和は $o_\delta(r^2)$ である．
+
+ここで $o_\delta$ は，$\delta$ を固定し $i\to\infty$ とすると
+比が零に近づくことを表す．各球と各管での評価は
+同時に一様とできる．
+もし与えられた正の誤差で可能でない球があれば，
+その中心を順に選び，経路の比較と上の議論を行えばよい．
+その球の中で管が増えるときも，同様に不可能な一つの管を選べばよい．
+特に積分に関する条件付きの主張の適用で，
+反例となる管では必ず積分が零であり，
+その列に経路での証明を適用できる．
+
+\proofstep{対角列}
+除く水平の値の集合は，元の $F^0$ の座標へ戻した後，
+全ての球について合わせても面積 $o_\delta(1)$ である．
+これを指定の長方形に限って $E_i^{\mathrm{bad}}$ とする．
+各集合は必要なら測度の上界を保って開集合で覆っておく．
+$\delta$ を小さい固定値の列で順にとり，
+各段階でこれら二つの測度を $\delta^3$ 以下に，
+微分の比較の誤差も $\delta$ 以下にして次に進めば，
+\eqref{eq:bad-of-both}と主張を得る．
+\end{proof}

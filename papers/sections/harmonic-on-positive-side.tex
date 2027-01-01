@@ -1,0 +1,71 @@
+% !TeX root = ../signed-development.tex
+\section{正の側で内点の調和座標を用意すること}
+\label{sec:harmonic-on-positive-side}
+
+再び，$e_2$ を接線，$e_1$ を内向き法線とする辺を使う．
+記号は第\ref{sec:large-edge-window}節に戻す．
+二つの構成を同じ四次元の逆像で比較するため，
+$y$ が $\delta$ と比較できる部分で，
+$P_0$ の高さを内点の調和座標に正確に一致させる．
+
+\subsection{内球と極限をとる順序}
+平坦な半円板の $(0,10\delta)$ を中心とする半径
+$9.9\delta$ の円板をとる．
+$|x|\le2\delta,\ \delta/2\le y\le5\delta/2$ の長方形は，
+半径を $9.8\delta$ としても内側に入る．
+まず $\delta$ の各固定した小さい値に対し，
+\cite[第12節]{Mirror} の内球の調和関数 $f_i^0$ を
+$y$ 座標に対してとる．
+近似した中心の球を用い，その境界には固定した正の割合の余裕をとる．
+$x$ 座標は $x_i$ を用いる．
+固定した $\delta$ でこの二つは内点の調和座標のすべての条件を満たす．
+特に \cite[第12節]{Mirror} のように，
+二つの勾配による枠の微分の二乗平均は零に近づく．
+四乗積分の上界はこの段階では $\delta$ に依存してよい．
+
+次に $\delta$ を零に近づける対角列をとる．
+固定した $\delta$ での収束から，$\delta$ を長さの単位として，
+内球で $f_i^0$ は法線方向の座標に局所一様かつ Sobolev 強収束し，
+\begin{equation}\label{eq:interior-height}
+       |df_i^0|\le1+o(1),\qquad
+       \av\big(||df_i^0|^2-1|+\delta^2|\nabla^2 f_i^0|^2\big)\to0
+\end{equation}
+とできる．最初の上界は二乗長の劣調和性を使う．
+以下の議論のうち，内点での経路の選択と系
+\ref{cor:normal-character-after-reflection}の適用は，
+同様に各固定した $\delta$ で行ってから対角列に移す．
+一方，第\ref{sec:large-edge-window}節の条件と
+それ以降の構成はこのように十分ゆっくりとった
+$\delta=\delta_i$ に対して用いる．
+反射点の $x_i$ の原点のずれも $\delta$ の単位で消えるようにする．
+
+\begin{lemma}\label{lem:harmonic-on-positive-side}
+上の長方形と，その $\delta$ の小さい固定倍の近傍において，
+\begin{equation}\label{eq:positive-direction}
+       \av\big|\nabla |Y_i|-\nabla f_i^0\big|\to0,\qquad
+       \av|(1-S_i)\nabla f_i^0|^2\to0 .
+\end{equation}
+ここでは $Y_i$ は第\ref{sec:one-normal}節の奇の関数であり，
+$|Y_i|$ は零延長である．
+\end{lemma}
+\begin{proof}
+$\delta$ の単位で，$|Y_i|$ と $f_i^0$ は同じ関数に収束する．
+前者は測度収束と一様有界性を使い，元の単位で
+$\av\big||Y_i|-f_i^0\big|=o(\delta)$ となる．
+内側で一，勾配の長さが $C/\delta$ 以下の非負の切断 $\zeta$ を
+この内球にとる．$f_i^0$ の調和性より
+\[
+ \int\zeta\langle\nabla (|Y_i|-f_i^0),\nabla f_i^0\rangle\,d\mu_i
+       =-\int(|Y_i|-f_i^0)\langle\nabla\zeta,\nabla f_i^0\rangle
+                                                      \,d\mu_i .
+\]
+右辺は $o(\delta^2)$ である．
+他方，定理\ref{thm:one-normal}により
+$\nabla |Y_i|$ は
+$\operatorname{sgn}(Y_i)\chi_i\nu_i$ に一乗平均で近い．
+$\operatorname{sgn}(0)=0$ とする．
+これは長さが一以下で，$\nabla f_i^0$ との内積の切断を付けた
+平均は \eqref{eq:interior-height}から一に近づく．
+従って差の二乗平均は消える．
+$S_i=\chi_i\nu_i\otimes\nu_i$ であるから両方の結論を得る．
+\end{proof}

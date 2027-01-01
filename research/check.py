@@ -2137,4 +2137,21 @@ def angular_change78():
     assert edge2[:4,:4].det()==-1
 angular_change78()
 
+# The common slice must lie well inside the harmonic ball. Covering
+# the interior by tubes and measuring their exceptional sets.
+def common_level79():
+    assert 2**2+(10-R(1,2))**2<R(98,10)**2
+    assert R(98,10)<R(99,10)<10
+    assert 1<R(6,5)<R(5,4)<2
+    assert R(3,4)<R(4,5)<1<2<R(11,5)<R(9,4)
+    d,r,u,s,e=symbols("d79 r79 u79 s79 e79", positive=True)
+    assert simplify(r**(-2)*(r/u)**2*(e*u**2)-e)==0
+    assert simplify((2*s)*(d**2*e/(d/4))/(s/2)-16*d*e)==0
+    from sympy import Matrix
+    for m in range(-12,13):
+        T=Matrix([[1,m],[0,1]])
+        assert T.det()==1
+        assert T*Matrix([1,0])==Matrix([1,0])
+common_level79()
+
 print("Auxiliary equalities and finite checks passed.")

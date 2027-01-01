@@ -25,6 +25,8 @@ $d=H^3$、$c=Hc_2(X)$、$D$ は $H/d^{1/3}$ の Ricci 平坦計量の直径と�
 
 ## 辺の反射と長方形
 
+**長方形の排除と区間への帰着。** [熱流と展開稿定理128.1](../papers/sections/exclude-rectangle.tex) は、$b_3$ 有界、$d_i\to\infty$ で [極限双対性稿系29.2](../papers/sections/one-phase.tex) の変形点を選び、$D_i^4c_i/d_i^{1/3}$ が有界と仮定すると、十分先で $b_3=4$、直径一の距離空間は閉区間に収束し、一形式の部分空間の第一固有値 $\tau_i$ は発散することを示す。[命題123.1](../papers/sections/change-the-height.tex) では辺の側と内点で高さを一致させ、[補題126.1](../papers/sections/simultaneous-value.tex) では二つの座標値を選ぶ。[定理127.1](../papers/sections/same-euler-number.tex) は下記の命題112.1と系120.1を同じ逆像に適用する。以下の長方形に対する必要条件はこの排除の中間段階である。一般にこの曲率の上界を得ること、区間への収束を排除することは未解決。
+
 **直交する辺を通るときの符号。** [補題113.1](../papers/sections/change-of-angular-forms.tex) は四次元の共通の切り口で二つの角座標を比較する。[命題117.1](../papers/sections/fibers-over-path.tex) は $w_1$ が第一のとき、$e_1$ に沿う辺で反射する経路上でも二段の円周束を与える。[定理119.1](../papers/sections/sign-along-path.tex)、[系120.1](../papers/sections/normal-character-after-reflection.tex) で、内点からこの辺で反射して戻ると、$Je_1$ の指標の逆像に現れる符号付き Euler 数が零となる。第二の角が $Je_1$ のときは、二次元の逆像上の Kähler 形式の積分の消滅を仮定する。
 
 **切り口で零にならない整数。** [命題104.1](../papers/sections/equivariant-circle.tex) で四座標に第三の円周を加え、[命題109.1](../papers/sections/fourth-fibration.tex) で半径の二乗和が $o(s^2)$ の球を除いて最後の円周束を作る。[命題110.1](../papers/sections/slice-of-five.tex) で接線座標を固定すると、四次元の帯で球の半径の和を $o(s)$ とできる。[定理111.1](../papers/sections/good-cut-of-strip.tex)、[命題112.1](../papers/sections/mixed-on-strip.tex) により、長方形が残るなら、最後の Euler 類を第三の円周で積分し、さらに $Je_1$ 方向の指標を掛けて積分した整数が零ではない。
@@ -43,7 +45,7 @@ $d=H^3$、$c=Hc_2(X)$、$D$ は $H/d^{1/3}$ の Ricci 平坦計量の直径と�
 
 **反射をほどく二重被覆。** [熱流と展開稿定理42.1、系42.2](../papers/sections/edge-cover.tex) は、下記の長方形の辺の接線 $e$ に対し、$Je$ の属する段の長さが垂直な四方向のうち第二の長さ以上なら、反射する経路の近傍に法線の符号を選ぶ二重被覆を作る。[定理44.1](../papers/sections/unfolded-balls.tex) は第一と第二の長さの間の任意の長さに対し、被覆上の拡大の各成分を、対合で割る前の平坦な積と同定する。被覆は近似列の開集合上にある。
 
-**三角形の排除。** [熱流と展開稿定理37.1、系37.2–3](../papers/sections/edge-triangles.tex) は $b_3$ 有界、$d_i\to\infty$ とし、[極限双対性稿系29.2](../papers/sections/one-phase.tex) の変形選択後に $D_i^4 c_i/d_i^{1/3}$ が有界ならば、十分先で $b_3=4$、直径一の極限を**閉区間または平坦な長方形**に限定する。[定理35.1](../papers/sections/visible-translation.tex) と[定理36.1](../papers/sections/edge-half-period.tex) は辺の接線 $e$ の複素方向 $Je$ への直交射影が、その方向の属する段の格子を保つことを導く。二つの射影の反復で、辺は平行または直交となる。長方形と区間の排除、曲率の上界なしの主張は未解決である。
+**三角形の排除。** [熱流と展開稿定理37.1、系37.2–3](../papers/sections/edge-triangles.tex) は $b_3$ 有界、$d_i\to\infty$ とし、[極限双対性稿系29.2](../papers/sections/one-phase.tex) の変形選択後に $D_i^4 c_i/d_i^{1/3}$ が有界ならば、十分先で $b_3=4$、直径一の極限を**閉区間または平坦な長方形**に限定する。[定理35.1](../papers/sections/visible-translation.tex) と[定理36.1](../papers/sections/edge-half-period.tex) は辺の接線 $e$ の複素方向 $Je$ への直交射影が、その方向の属する段の格子を保つことを導く。二つの射影の反復で、辺は平行または直交となる。このうち長方形は上記の定理127.1で排除する。
 
 **非崩壊の長さでの固定点の排除。** [熱流と展開稿定理24.1](../papers/sections/half-energy.tex) は、六次元の非崩壊 Ricci 平坦多様体が $\mathbb R^2\times(\mathbb R^4/\{\pm1\})$ に近い球で曲率の二乗積分に正の下界を与える。[定理25.1](../papers/sections/free-edge.tex) は、下記の経路上の拡大で平行移動部分群が離散ならば、残る対合が自由に作用し、辺の単位接線 $e$ に対する $Je$ の方向の直交直和因子で半周期の移動を伴うことを示す。
 

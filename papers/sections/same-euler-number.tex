@@ -1,0 +1,77 @@
+% !TeX root = ../signed-development.tex
+\section{同じ三次元の逆像における矛盾}\label{sec:same-euler-number}
+
+\begin{theorem}\label{thm:same-euler-number}
+系\ref{cor:interval-rectangle}の条件で，
+長方形を極限とする部分列は存在しない．
+\end{theorem}
+
+\begin{proof}
+長方形が現れるとし，定理\ref{thm:rectangle-pair}，
+\ref{thm:rectangle-third}で残った四方向を用いる．
+補題\ref{lem:simultaneous-value}を使い，
+$e_2$ に平行な辺から構成した $N$ と，
+$e_1$ に平行な辺への経路を使える内球での $F^0=b$ を一致させる．
+前者で $\pi=LQ:N\to T_y$ と書き，
+第\ref{sec:mixed-on-strip}節の記号を使う．
+命題\ref{prop:mixed-on-strip}より
+\begin{equation}\label{eq:nonzero-at-common}
+              \int_{\pi^{-1}(a)}\omega_i=0\quad(a\in T_y),
+                    \qquad \mathcal J(\lambda_n)\ne0 .
+\end{equation}
+また，同命題の証明で $Q_*\omega_i/k$ の評価があるので，
+\eqref{eq:angular-kahler}の二条件を満たしている．
+
+\proofstep{内点での角を読む}
+命題\ref{prop:interior-balls-and-values}で，
+$n_1$ に対する正の角の近似を $f_n$ とする．
+内点の枠でも，方向には同じ直線の正の向きを使う．
+実際，$n_j=Je_j$ は水平座標から決まり，
+$w_1$ には平行三形式に二つの水平ベクトルを挿入した
+実部，虚部の同じ線型結合を使える．
+水平座標の順を入れ替えればこの結合の係数の符号も合わせる．
+これらの向きの選択は各段の格子を直交直線に分けている
+定理\ref{thm:rectangle-pair}と両立する．
+よって補題\ref{lem:identify-the-slice}により
+\[
+                   \sup_N |df_n-\pi^*dz_n|=o(1).
+\]
+$n_1$ が第二の場合には $f_n=q$ であり，
+$p$ についても $\sup_N |dp-\pi^*dz_w|=o(1)$ である．
+補題\ref{lem:simultaneous-value}で
+命題\ref{prop:interior-balls-and-values}の除外を先に済ませたので，
+これらは切り口全体での上界である．
+
+系\ref{cor:read-angular-sign}を $N$ に適用すると，
+$f_n$ のどの値 $t$ の逆像も二次元トーラス上の主円周束であり，
+\eqref{eq:nonzero-at-common}より符号付き Euler 数は零でない．
+この逆像は，\eqref{eq:simultaneous-level}により，
+経路に沿って用いる球全体における
+$(F^0,f_n)$ の値 $(b,t)$ の逆像そのものである．
+向きの規約により全体の符号が異なる可能性は，
+非消滅には影響を与えない．
+
+\proofstep{二つの場合}
+$n_1$ が第一のトーラスに属すれば，
+命題\ref{prop:interior-balls-and-values}の第一項から，
+ある $t$ でこの符号付き Euler 数は零であり，矛盾である．
+
+残りは \eqref{eq:other-edge-order}である．
+ここで \eqref{eq:path-four-test}の仮定を確認する．
+系\ref{cor:read-angular-sign}の最後の主張と
+\eqref{eq:nonzero-at-common}により，
+$N$ で $(q,p)$ の任意の逆像の上の $\omega_i$ の積分は零である．
+この $b$ は管の内部で，
+微分の比較から四つの微分は逆像全体で独立である．
+命題\ref{prop:vanishing-along-path}の証明の最初の計算により，
+この管で \eqref{eq:path-four-test}が零となる．
+よって命題\ref{prop:interior-balls-and-values}の第二項から，
+同じ $b$ の全ての $t$ で符号付き Euler 数が零である．
+これも矛盾である．
+\end{proof}
+
+一方の辺での反射では，第四の円周束を構成できた部分から
+例外球を埋めて二次類を延ばし，第三の円周に沿う原始形式の積分を比べた．
+他方の辺では，三次元の逆像そのものに向きの反転を使った．
+前者で整数の非消滅を，後者で消滅を得るために，
+二つの水平の値とそこでの逆像の全体をそろえた．

@@ -1,0 +1,59 @@
+% !TeX root = ../signed-development.tex
+\section{二つの座標の値を同時に選ぶこと}\label{sec:simultaneous-value}
+
+\begin{lemma}\label{lem:simultaneous-value}
+命題\ref{prop:change-the-height}を用いて
+定理\ref{thm:good-cut-of-strip}の $c,c',y$ を選び，
+$b=(c',y)$ が命題\ref{prop:interior-balls-and-values}の
+結論を満たすようにできる．
+このとき同命題で用いる大きい球の内側で，
+\begin{equation}\label{eq:simultaneous-level}
+                            (F^0)^{-1}(b)=N
+\end{equation}
+である．左辺では球全体での逆像をとる．
+\end{lemma}
+
+\begin{proof}
+\proofstep{あらかじめ取り除ける値}
+$\operatorname{Vol}_4(N)\ge c_0 V_i$ となる共通の定数 $c_0>0$ をとる．
+これは二つの円周束の周長と計量の比較によるので，
+選び方に依存しない．
+$E_i^{\mathrm{bad}}$ に
+\[
+    \left\{ b:\ \HH^4\big((F^0)^{-1}(b)\cap D_i^{\mathrm{bad}}\big)
+                                      \ge c_0 V_i/2\right\}
+\]
+を加えて $E_i'$ とする．
+$F^0$ の Jacobian は有界であるから，余面積公式で
+加える部分の面積は $C\mu_i(D_i^{\mathrm{bad}})=o(\delta^2)$ 以下である．
+面積零の集合は加えてよい．
+
+\proofstep{二度の切り口}
+$E_i'$ の縦の切り口が $[\delta,2\delta]$ で長さ
+$\delta/4$ 以上となる接線の値を $B_i'$ とする．
+その長さは $o(\delta)$ である．
+さらに
+\[
+   \int_{-\delta}^{\delta}
+             |[c-s,c+s]\cap B_i'|\,dc
+                    \le 2s|B_i'|=o(s\delta)
+\]
+である．よって命題\ref{prop:slice-of-five}の最初の選択で
+$|[c-s,c+s]\cap B_i'|<s/2$ を課せる．
+この $c$ を固定してから帯を構成する．
+同命題の二度目の選択では $c'\notin B_i'$ を課せるから，
+定理\ref{thm:good-cut-of-strip}による $y$ を選び
+$(c',y)\notin E_i'$ とできる．
+この順序であるため，帯を作る個々の関数を
+$c$ の可測関数として選ぶ必要がない．
+
+\proofstep{球全体での一致}
+補題\ref{lem:identify-the-slice}と $E_i'$ の選択から，
+$N$ の少なくとも一点 $z$ は $D_i^{\mathrm{bad}}$ の外にある．
+従って命題\ref{prop:interior-balls-and-values}を使える．
+$z$ から大きい球の中心までの距離は $r/4$ 以下で，
+$N$ の全体は幅の上界によりこの球の内側にある．
+逆に，$z$ から $O(r)$ 以内の点は全て
+内球の中で，$F^0=b$ なら $D_i^+$ に含まれる．
+従って同じ補題により \eqref{eq:simultaneous-level}が成立する．
+\end{proof}

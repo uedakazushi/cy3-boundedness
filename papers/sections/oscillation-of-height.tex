@@ -1,0 +1,95 @@
+% !TeX root = ../signed-development.tex
+\section{高さの差の小球での振動}\label{sec:oscillation-of-height}
+
+中心は前節の長方形の近くにとる．
+厳密には $\delta$ の単位でその長方形から
+十分小さい固定距離以内とし，下端を $2\delta/5$ より上にとる．
+$b=u$ のときは全ての中心，
+$b=s$ のときは第\ref{sec:one-normal}節の $c$ と
+$|x_i-c|\le C b$ の中心を用いる．
+$C$ は任意に固定できる．
+
+\begin{proposition}\label{prop:oscillation-of-height}
+$b\le t=o(\delta)$ のとき，これらの中心の各固定倍の $t$ 球で
+\begin{equation}\label{eq:small-height-grad}
+                  \av\big|\nabla |Y_i|-\nabla f_i^0\big|\to0.
+\end{equation}
+また，距離が $O(t)$ である二中心で
+$y_i^{[b]}-f_i^0$ の値の差は $o(t)$ である．
+\end{proposition}
+
+\begin{proof}
+\proofstep{向きを忘れた直線}
+元の $t$ 球で
+\begin{equation}\label{eq:height-line}
+ \av\big(||df_i^0|^2-1|+|(1-S_i)\nabla f_i^0|^2
+                                 +t^2|\nabla^2 f_i^0|^2\big)\to0
+\end{equation}
+である．実際，\eqref{eq:wide-k}の右辺の二進半径での和は
+$b$ から $\delta$ まで $o(1)$ である．
+よって \eqref{eq:last-heat}の証明と同じく，
+熱核に対する $(W_i^+)^{1/2}$ の時間積分は $t^2$ から
+$\delta^2$ の小さい固定倍まで零に近づく．
+補題\ref{lem:one-axis}を用いた命題\ref{prop:heat-telescope}の証明で，
+初めの球に $\delta$ の小さい固定倍の球を，
+平均の仮定に \eqref{eq:interior-height}と
+\eqref{eq:positive-direction}を使えば，最初の二項が従う．
+固定倍の球に移すときは，半径を大きくしてこの議論を適用し，
+小さい方へは体積比較を使う．
+最後の項はさらに一段大きな球で Bochner 公式を積分して得る．
+
+\proofstep{向きの決定}
+$H_i=|Y_i|$ とおく．$B_{At}$ の平均を $m_{At}$ と書く．
+定理\ref{thm:one-normal}の勾配の上界と Poincaré 不等式により，
+$t$ から $\epsilon\delta$ までの二進半径での $H_i$ の
+平均の変化の和は $C\epsilon\delta$ 以下である．
+ここで $\epsilon>0$ は小さく固定してから零にする．
+$\epsilon\delta$ の球での平均は，中心での $f_i^0$ から
+$C\epsilon\delta+o_\epsilon(\delta)$ 以内である．
+従って
+\[
+       m_{At}|H_i-f_i^0|=o(\delta)
+\]
+である．特に $H_i<\delta/3$ である相対測度は消える．
+
+$\sigma$ を $[-1,1]$ に値をとる滑らかな奇関数で，
+$[1/3,\infty)$ で一とし，$\chi'_i$ は
+命題\ref{prop:small-products-on-cover}の証明のものとする．
+底の上の関数
+\[
+          U_i=\sigma(Y_i/\delta)\chi'_i
+                            \langle\nabla f_i^0,\nu_i\rangle
+\]
+をとる．この積は符号によらず，零延長して使える．
+\eqref{eq:height-line}より $|U_i|$ は一に平均で近づく．
+さらに
+\[
+    t m_{At}|dU_i|
+      \le C t m_{At}\left(\frac{|\nabla Y_i|}{\delta}
+                 +|\nabla^2 f_i^0|+(W_i^+)^{1/4}\right)\to0 .
+\]
+最後の項は \eqref{eq:wide-k}を用いた．
+従って $U_i$ の平均は $1,-1$ のいずれかに近い．
+$\delta$ と比較できる十分小さい固定倍の球では，
+補題\ref{lem:harmonic-on-positive-side}の証明で一に近い．
+半径を連続に動かすと，全ての中間の半径の列について
+絶対値が一に近いことから，符号は正である．
+よって $\operatorname{sgn}(Y_i)\chi_i\nu_i$ と $\nabla f_i^0$ は
+二乗平均で近い．定理\ref{thm:one-normal}と合わせ
+\eqref{eq:small-height-grad}を得る．
+
+\proofstep{中心に割り当てた値}
+$H_i-f_i^0$ の一乗平均振動は，
+Poincaré 不等式で $B_{At}$ において $o(t)$ である．
+二中心を含むように $A$ をとる．
+この球での平均を引き $t$ で割った差は，測度収束で零に近づく．
+命題\ref{prop:paired-values}と
+命題\ref{prop:sample-convergence}の法線成分の結論から，
+$H_i$ はこの単位で中心をそろえた後，測度収束で連続な極限をもち，
+$y_i^{[b]}$ は各中心の列でその極限の値に近づく．
+一方，$f_i^0$ は一様 Lipschitz で局所一様な極限をもつ．
+両極限の差は定数である．実際，平均を引いた差の測度収束により，
+中心をそろえる際の定数の差から先ほどの平均を引いた値は，
+$t$ で割っても有界であり，その任意の極限でこの主張が従う．
+従って二中心に割り当てた値の差に対しても結論を得る．
+\end{proof}

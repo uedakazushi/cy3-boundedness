@@ -39,7 +39,7 @@
 \DeclareMathOperator{\osc}{osc}
 \title{符号の不定性をもつ平行枠と\\熱流による平坦な商への展開}
 \author{}
-\date{2027年1月1日\quad v2.2}
+\date{2027年1月1日\quad v2.3}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -70,32 +70,15 @@ Ricci 平坦多様体の列で，正規直交枠が一部の方向の同時反�
 直径一での集積極限は閉区間または平坦な長方形に限られる．
 さらに，辺に対応する円周が大きい二つの長さのいずれかで現れるとき，
 近似列上に二重被覆を構成し，反射で割る前の平坦な積をその極限として得る．
-これにより長方形では，最初のトーラスの方向が
-水平面の $J$ 倍を含む場合を排除する．
-さらに第二のトーラスの指標の変化を有限被覆で比較し，
-初めの二方向が水平面の $J$ 倍とその垂直方向での直交補に
-一方向ずつ属することを示す．
-小さい方の二つの長さに対応する辺では，辺に沿う座標の
-短い区間を除き，符号付き調和関数の微分を第三の長さまで比較する．
-微分の平均によって座標の値を各中心に割り当て，
-反転の固定点の近くでも第三の長さでの逆像の直径を評価する．
-第三の方向が垂直な複素直線に成分をもつ場合，
-切り口上で，その円周を貼り合わせる障害が零になることを示す．
-さらに，滑らかな写像でその消滅を実現し，
-二乗平均で微分を近似する円周値関数を作る．
-これにより二つの独立な短い整三次類を得るため，この場合も排除される．
-残る配置では，四次元の帯における二次類の延長と
-反射での積分の奇性を使い，最後の円周から矛盾を得る十分条件を与える．
-帯の構成に向け，接線座標の短い区間を除き，
-反射の近くの細長い領域で二重被覆と四座標の滑らかな写像を得る．
-さらに，第三の円周束を作り，その上で例外球を除いて
-最後の円周束を得る．切り口を選んで上記の十分条件を調べ，
-長方形が残る場合に零にならない整数を特定する．
-これとは直交する辺に向かい，反射を通る経路で
-三次元の逆像の向きと符号付き Euler 数を比較する．
-ある二次元の逆像での積分が零なら，
-第二の角を選び直してもその符号が保たれ，
-反射で保たれる指標では整数が零になる．
+長方形の二組の辺から得る円周束について，
+符号付き Euler 数を同じ三次元の逆像で比較する．
+一方の辺では，最後の円周の Euler 類を
+四次元の帯に延ばし，第三の円周に沿う積分の奇性と
+二つの短い整三次類の周期を使って，ある整数が零ではないことを示す．
+他方の辺では反射により同じ整数の符号が逆になる．
+両者の切り口が一致するように内点での調和座標を用いると，
+長方形も排除される．従ってこの曲率の仮定の下で，極限は閉区間であり，
+関数の勾配とその $J$ 倍に直交する一形式の第一固有値が発散する．
 \end{abstract}
 
 \input{sections/signed-setting}
@@ -218,6 +201,14 @@ Ricci 平坦多様体の列で，正規直交枠が一部の方向の同時反�
 \input{sections/vanishing-along-path}
 \input{sections/sign-along-path}
 \input{sections/normal-character-after-reflection}
+\input{sections/harmonic-on-positive-side}
+\input{sections/oscillation-of-height}
+\input{sections/change-the-height}
+\input{sections/identify-the-slice}
+\input{sections/interior-balls-and-values}
+\input{sections/simultaneous-value}
+\input{sections/same-euler-number}
+\input{sections/exclude-rectangle}
 
 \begin{thebibliography}{99}
 \bibitem{ChN} J. Cheeger and A. Naber,
