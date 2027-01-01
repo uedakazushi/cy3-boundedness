@@ -1,0 +1,78 @@
+% !TeX root = ../limit-duality.tex
+\section{密度を掛ける前の指標の弱二乗評価}\label{sec:weak-angular-bound}
+
+第\ref{sec:complex-character}節の指標を考える．
+密度が零に近づく部分で，発散の式の試験を行うための評価を示す．
+$L^{2,\infty}(m)$ は
+$\sup_{M>0} M^2 m\{|F|>M\}<\infty$ を満たす関数 $F$ の空間を表す．
+
+\begin{lemma}\label{lem:angular-weak}
+系\ref{cor:fixed-angular-weight}と同じ設定で
+\begin{equation}\label{eq:angular-weak}
+              |\lambda|\in L^{2,\infty}(m)
+\end{equation}
+となる．
+\end{lemma}
+\begin{proof}
+$y=|\lambda|$，$P=\widehat\lambda\otimes\widehat\lambda$ とする．
+系\ref{cor:fixed-angular-weight}の証明の枠上の連鎖律と
+命題\ref{prop:scalar-path-rule}を，今度は $w^{2/3}$ を掛けずに使う．
+すなわち，$\chi$ と $s\chi'(s)$ が有界な滑らかな切断に対し
+\begin{equation}\label{eq:weak-truncation}
+     \int\chi(y)\Delta f\,dm
+                  =\int y\chi'(y)P:\mathcal S(f)\,dm .
+\end{equation}
+符号は \eqref{eq:angular-transport}による．
+$\mathcal S$ の二乗の評価により，式はグラフノルム近似で
+$f\in D(\Delta)$ にも成立する．
+
+$0<a<1$ とし，$\chi(s)=s^a/(1+s^a/N)$ を用いる．
+零での平滑化には $s$ を $s+\delta$ に替えてから
+$\delta\downarrow0$ とすればよい．
+$F=\chi(y)$，$\bar F=\int F\,dm$ と書き，
+$\Delta f=F-\bar F$ を解く．$|P|=1$ と
+\eqref{eq:angular-hessian}より
+\[
+       \|F-\bar F\|_2\le a\|F\|_2,\qquad
+       (1-a^2)\|F\|_2^2\le\bar F^2 .
+\]
+$y$ はほとんど至る所有限なので，$M$ を十分大きく固定して
+$\bar F\le M^a+m\{y>M\}^{1/2}\|F\|_2$ とすれば右辺の尾部を吸収できる．
+$N\to\infty$ として $y\in L^{2a}$ を得る．特に $y\in L^1$ である．
+
+次に $m\{y=M\}=0$ となる $M$ で $\chi(s)=\min(s,M)$ を
+滑らかに近似し，同じ右辺の Poisson 方程式を使う．
+\eqref{eq:weak-truncation}で $y\chi'(y)=y\boldsymbol 1_{\{y<M\}}$ となり，
+\[
+     \|\min(y,M)\|_2^2-\left(\int\min(y,M)\,dm\right)^2
+                             \le\int_{\{y<M\}}y^2\,dm .
+\]
+よって $M^2m\{y>M\}\le(\int y\,dm)^2$ である．
+可算個の除外値にも上から近づけて結論を得る．
+\end{proof}
+
+\begin{corollary}\label{cor:weak-band}
+命題\ref{prop:planar-div}における $\alpha$ について
+\[
+     Y=|\alpha|/w\in L^{2,\infty}(m),\qquad
+     \int_{\{w\ge\delta\}}Y^2\,dm\le C(1+|\log\delta|)\quad(0<\delta<1).
+\]
+第\ref{sec:fifth-periods}節の $r'=1$ の指標についても，
+虚部の計量双対を $\alpha'$ とすると $Y'=|\alpha'|/w$ で同じ式が成り立つ．
+\end{corollary}
+\begin{proof}
+$r=1$ では $Y\le|\lambda|$ だから補題\ref{lem:angular-weak}を用いる．
+$r=2$ では \eqref{eq:complex-character-length}より
+$Y\le Q\in L^{5/2}$ である．また $Y'=Q'/Q$ は
+命題\ref{prop:fifth-weight}より二乗可積分である．
+
+弱二乗の上界を $1\le Y\le\delta^{-5}$ で積分すれば対数の上界が従う．
+残りの大きい部分について
+\[
+   \int_{\{w\ge\delta,\ Y>\delta^{-5}\}} Y^2\,dm
+            \le \delta^{5/2}\int_{\{w\ge\delta\}} Y^{5/2}\,dm
+            \le\int|\alpha|^{5/2}\,dm
+\]
+である．最後は命題\ref{prop:angular-growth}と
+\eqref{eq:complex-character-length}を用いた．
+\end{proof}

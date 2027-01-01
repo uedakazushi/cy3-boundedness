@@ -1,0 +1,78 @@
+% !TeX root = ../limit-duality.tex
+\section{第五の長さでの周期の間隔}\label{sec:fifth-spacing}
+
+定理\ref{thm:angular-bracket-image}のうち
+\eqref{eq:bracket-line}を除いた仮定で，
+$r=1,\ A=\R\nu$ とする．このとき
+$s_i=\ell_{i,5}=o(t_i)$，$v_i=\ell_{i,6}\le s_i$ である．
+$J_i$ は第\ref{sec:motion-curvature}節のものとする．
+
+\begin{theorem}\label{thm:fifth-spacing}
+第\ref{sec:random-motion}--\ref{sec:local-choices}節の
+角座標の移動についての外部入力を用いる．
+\[
+                       t_iJ_i\longrightarrow0
+\]
+ならば，次の全てが成り立つ．
+\begin{enumerate}
+ \item $v_i=o(s_i)$ であり，$[\mathcal V,\mathcal V]$ の
+ $\mathcal W$ への射影が非零の集合は正の測度をもつ．
+ \item 第五の長さの指標格子の生成元について，
+ 第\ref{sec:cylinder-characters}節の符号つきの周期の閉群は
+ 一つの実直線の全体である．
+ \item 次の長さの評価が成り立つ．
+ \begin{equation}\label{eq:fifth-spacing}
+        \lambda_{1,i}=o(\sqrt{V_i}/s_i)
+                 =o\big(\sqrt{t_i v_i/s_i}\big),\qquad
+        \liminf_i\lambda_{2,i}>0.
+ \end{equation}
+ $b_3\ge4$ では \cite[定理18.1]{Short} の第二の場合となる．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+第一の主張のうち括弧については系\ref{cor:bracket-peaks}の対偶による．
+$v_i\asymp s_i$ の部分列なら \eqref{eq:second-angular-transport}から
+括弧は零であり，同じ結論に反する．
+
+$t_iJ_i\to0$ なら定理\ref{thm:local-choices}が適用できる．
+実際，$A_i=t_i^{-2}$，各固定した $R,a$ について，
+球平均の $L^1$ 上界と補題\ref{lem:motion-fourth}から
+\[
+         \int_{\mathcal U_i(R)} e_{i,a}(x;A_i,R)\,dm_i(x)
+                             \le C_{a,R}J_i t_i^2=o(t_i).
+\]
+従ってほとんど全ての有限標本について，
+命題\ref{prop:angle-corrections}から
+\eqref{eq:fifth-integral}を使える．
+ここで $\sqrt{V_i}/s_i\asymp\sqrt{t_i v_i/s_i}\to0$ だから，
+命題\ref{prop:angular-phase}の位相の議論で，
+符号つきの周期は全て一つの実直線に入る．
+実際，独立な二標本を組み合わせて適用することができる．
+
+第五の長さでの微分の式 \eqref{eq:fifth-form}は
+\eqref{eq:angular-one-form}と同じで，
+指標の向きは同じ水平三平面の向きを使っている．
+$|\eta'_{b'}|\le\sqrt2 w/L'$ は命題\ref{prop:fifth-weight}で
+二乗可積分である．従って補題\ref{lem:cylinder-characters}を適用でき，
+指標は $\mathcal W$ に入る非零の元だから周期群は離散的ではあり得ない．
+これで第二の主張が従う．
+最後に定理\ref{thm:fourth-minimum}の実直線上の間隔の議論を，
+$a_i$ を $\sqrt{V_i}/s_i$ に替えて適用する．
+このとき最短元の整数倍の係数を調べるために必要なのは
+\eqref{eq:fifth-integral}での整数性である．
+補正した実三形式の係数そのものが整数である必要はない．
+\end{proof}
+
+\begin{corollary}\label{cor:peaks-large-minimum}
+$r=1,\ A=\R\nu$ で $\liminf_i s_i\lambda_{1,i}/\sqrt{V_i}>0$ ならば，
+定理\ref{thm:hessian-peaks}と系\ref{cor:bracket-peaks}の
+各結論が成立する．
+\end{corollary}
+\begin{proof}
+定理\ref{thm:hessian-peaks}の結論が成立しないとすれば，
+同定理の証明により，部分列で定理\ref{thm:local-choices}の条件がそろう．
+このとき $v_i\asymp s_i$ なら二つの実一次独立な周期が得られ，
+移動の後に矛盾する．$v_i=o(s_i)$ なら，前定理の証明のうち
+移動が得られた後の部分だけで \eqref{eq:fifth-spacing}に達し矛盾する．
+他の結論は定理\ref{thm:hessian-peaks}の後と同様である．
+\end{proof}

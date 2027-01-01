@@ -29,7 +29,7 @@
 \widowpenalty=6000
 \title{非崩壊 RCD 空間の双対性と\\Calabi--Yau 三次元多様体の崩壊極限}
 \author{}
-\date{2027年1月1日\quad v3.3}
+\date{2027年1月1日\quad v3.4}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -77,6 +77,8 @@ Hausdorff 次元 $3/2$ を超えることを示す．
 閉区間か，内点の錐点が高々二つの平坦な閉円板に限られる．
 さらに三次元で最初の角方向がその複素構造で定まる一本でないならば，
 整三次類の第一極小値は $o(D^{-1})$ である．
+閉区間以外では，第一極小値に正の下界があれば
+$c=Hc_2(X)$ は発散し，$H^3\ge c_*D^{12}/(\log(2+c))^3$ を得る．
 \end{abstract}
 
 \section{序論}\label{sec:intro}
@@ -392,6 +394,13 @@ Lytchak--Stadler \cite[定理1.1]{LS} の二次元の定理と，
 次数が $O(D^6)$ で第一極小値が $c/D$ 以上なら，
 \cite[定理34.1]{Short} と合わせて閉区間への収束を得る．
 
+第\ref{sec:weak-angular-bound}--\ref{sec:diameter-branches}節で
+密度を掛ける前の指標の弱二乗評価を証明し，
+\cite[補題23.2]{XLi} の横方向の勾配を密度で割って試験する．
+これにより垂直な括弧の像の位置を仮定すれば，小球の条件を使わずに
+第五の長さで二つの周期を得る．像の位置を仮定しない場合にも，
+第五の長さでの周期の間隔を用い，二次元の結果と共通の評価を与える．
+
 \input{sections/cocycle-passage}
 \input{sections/thick-loops}
 \input{sections/maximal-density}
@@ -491,6 +500,11 @@ Lytchak--Stadler \cite[定理1.1]{LS} の二次元の定理と，
 \input{sections/cylinder-characters}
 \input{sections/angular-spacing}
 \input{sections/fourth-minimum}
+\input{sections/weak-angular-bound}
+\input{sections/density-test}
+\input{sections/angular-bracket-image}
+\input{sections/fifth-spacing}
+\input{sections/diameter-branches}
 
 \begin{thebibliography}{99}
 \bibitem{AKP} S. Alexander, V. Kapovitch and A. Petrunin,

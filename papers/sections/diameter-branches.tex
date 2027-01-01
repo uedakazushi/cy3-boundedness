@@ -1,0 +1,89 @@
+% !TeX root = ../limit-duality.tex
+\section{閉区間以外での次数，直径と第三コホモロジー}\label{sec:diameter-branches}
+
+\begin{theorem}\label{thm:diameter-branches}
+系\ref{cor:remaining-dimensions}の変形点で $b_3$ を有界とし，
+$d_i\to\infty$ とする．直径一での極限の距離空間は
+閉区間でないとする．定理\ref{thm:fourth-minimum}，
+定理\ref{thm:fifth-spacing}および
+\cite[定理90.2，91.2，系91.3]{Short} の外部入力を用いる．
+$N_i=\log(2+c_i)$ とおくと，次が成り立つ．
+\begin{equation}\label{eq:diameter-branches}
+         d_i=o(D_i^{12}/N_i^3)
+                \quad\Longrightarrow\quad
+         \lambda_{1,i}=o\left(D_i^{-1}+d_i^{1/6}D_i^{-2}\right).
+\end{equation}
+特に $\liminf_i D_i\lambda_{1,i}>0$ ならば
+\[
+               d_i\ge c_*D_i^{12}\min\{\lambda_{1,i}^6,N_i^{-3}\}
+\]
+であり，$\liminf_i\lambda_{1,i}>0$ ならば
+\[
+                c_i\to\infty,\qquad d_i\ge c_{**}D_i^{12}/N_i^3 .
+\]
+定数 $c_*,c_{**}>0$ は列に依存してよい．
+\end{theorem}
+
+\begin{proof}
+\proofstep{三次元}
+系\ref{cor:line-or-short}の証明の通り，本質次元は二または三である．
+\eqref{eq:diameter-branches}の左辺を仮定して，右辺に反する部分列をとる．
+すると $D_i\lambda_{1,i}$ に正の下界がある．
+三次元ならば系\ref{cor:fourth-minimum}により
+\[
+         r=1,\quad A=\R\nu,\qquad
+             t_i\le C d_i^{1/3}/D_i^4=o(1/N_i)
+\]
+となる．従って $\mathcal B_i\le1+C c_i/t_i$，
+$J_i\le C(1+N_i+\log(1/t_i))$ である．
+$t_iJ_i\to0$ だから定理\ref{thm:fifth-spacing}が使えて，
+\[
+      \lambda_{1,i}=o(\sqrt{t_i v_i/s_i})=o(\sqrt{t_i})
+                    =o(d_i^{1/6}D_i^{-2})
+\]
+となり矛盾する．
+
+\proofstep{二次元}
+ここだけ \cite[第90--91節]{Short} の通り，
+縮む四つの長さを $r_i,u_i,s_i,v_i$ とする．
+同稿の系91.3とその証明，定理90.2の証明により，
+さらに部分列をとって
+\[
+        r_i u_i\le C d_i^{1/3}/D_i^4,\qquad
+        \lambda_{1,i}^2\le C r_i u_i v_i/s_i,\qquad v_i/s_i\le C r_i
+\]
+である．実際，$r_i u_i N_i\to0$ なので，同稿補題91.1で
+$r_i u_i\,\mathfrak l_i(u_i,s_i)\to0$ が成り立つ．
+$r_i\to0$ だからこの場合も同じ矛盾を得る．
+
+\proofstep{下界}
+$\liminf D_i\lambda_{1,i}>0$ とし，
+$d_i/(D_i^{12}\min\{\lambda_{1,i}^6,N_i^{-3}\})\to0$ ならば，
+\eqref{eq:diameter-branches}の左辺が成り立ち，
+右辺の括弧は $O(\lambda_{1,i})$ となって矛盾する．
+最後に $\lambda_{1,i}$ に正の下界があれば，
+その下界と $N_i\ge\log 2$ を用いて次数の評価を得る．
+$c_i$ が有界な部分列があれば，二次元では
+\cite[定理91.2]{Short} に反する．三次元では
+最初の角は $\nu$ であり，$t_i\to0$ だから
+$s_i\lambda_{1,i}/\sqrt{V_i}\to\infty$ で，
+系\ref{cor:peaks-large-minimum}に反する．
+\end{proof}
+
+\begin{corollary}\label{cor:trace-branches}
+前定理の設定で $b_3\ge4$ ならば
+\begin{equation}\label{eq:trace-branches}
+     d_i=o(D_i^{12}/N_i^3)
+     \quad\Longrightarrow\quad
+     R(S_i)\big(D_i^{-2}+d_i^{1/3}D_i^{-4}\big)\longrightarrow\infty .
+\end{equation}
+特に $R(S_i)$ と $c_i$ がともに有界な反例列では，
+全ての直径一の集積極限は長さ一の閉区間である．
+\end{corollary}
+\begin{proof}
+$\lambda_{1,i}\ge cR(S_i)^{-1/2}$ を用いる．
+後半は前定理の最後の主張を背理法で使う．
+\end{proof}
+
+次数の下界と第一極小値の上界を組み合わせた結果であり，
+直径を Betti 数で抑えたものではない．

@@ -1,0 +1,96 @@
+% !TeX root = ../limit-duality.tex
+\section{垂直の括弧の像と二つの角方向}\label{sec:angular-bracket-image}
+
+\begin{lemma}\label{lem:transverse-weight}
+定理\ref{thm:horizontal-zero}の設定で，
+\cite[第22節，補題23.2とその証明]{XLi} の横方向の跡と
+Poisson 方程式の議論を用いる．もし
+\begin{equation}\label{eq:bracket-line}
+                      [\mathcal V,\mathcal V]\subset\R\nu
+                                  \quad m\text{-a.e.}
+\end{equation}
+ならば，\eqref{eq:transverse-weight}を満たす $S$ が存在する．
+\end{lemma}
+\begin{proof}
+第\ref{sec:complex-angular-plane}節で用いた
+$\nabla u=\pm w\xi$ なる Lipschitz 関数をとる．
+\cite[補題23.2]{XLi} までに使われる垂直の括弧の条件は
+\eqref{eq:bracket-line}である．実際，同氏の (23.2)--(23.5) は
+この条件と $\mathcal L$ の存在で成立し，定理22.2の横方向の跡の仮定を与える．
+同氏の (23.8) はこれらの式と反不変な Hessian の上界，
+(23.9) は横方向の跡と密度の連鎖律から得られる．
+この段階では垂直な複素直線全体に対して角座標をとる必要はない．
+
+従って $\bar u$ を $w^2m$ についての平均とし，
+$\Delta v=w^2(u-\bar u)$ を解けば同氏の補題23.2が適用でき，
+$S=|\nabla v|\in W^{1,2}$ は \eqref{eq:transverse-weight}の
+第二，第三の条件を満たす．第一の条件について，
+$|du|=w>0$ だから局所性により $\{u=\bar u\}$ は零集合である．
+一方，$\nabla v=0$ の集合では $\Delta v=0$ がほとんど至る所で成立する．
+実際，枠の上で $\nabla v$ の各成分に Sobolev の局所性を用いれば
+内在的な Hessian が零であり，残りの跡は $h\cdot\nabla v=0$ である．
+成分には $\nabla v$ の長さを切断してよく，
+\eqref{eq:angular-hessian}は熱試験からグラフノルムで近似して使える．
+$\Delta v$ の右辺がほとんど至る所で非零だから $S>0$ を得る．
+\end{proof}
+
+\begin{theorem}\label{thm:angular-bracket-image}
+系\ref{cor:remaining-dimensions}の変形点で本質次元三とし，
+定理\ref{thm:angular-spacing}と補題\ref{lem:transverse-weight}の
+外部入力を用いる．\eqref{eq:bracket-line}が成立するならば
+\begin{equation}\label{eq:line-abelian}
+                 r=1,\quad A=\R\nu,\quad
+                 [\mathcal V,\mathcal V]=0
+                                      \quad m\text{-a.e.}
+\end{equation}
+である．この場合，さらに命題\ref{prop:second-angular-data}と
+定理\ref{thm:fifth-periods}の外部入力を用いれば，
+第五の長さの角座標に対して，ある有限標本で正の確率で
+二つの釣り合いの極限の周期が実一次独立になる．
+どちらの主張にも $F_\epsilon$ の次元の上界を要しない．
+\end{theorem}
+
+\begin{proof}
+\proofstep{最初のトーラス}
+第\ref{sec:complex-character}節の $b_*$ を使い，
+命題\ref{prop:planar-div}の $Z=H(z)\alpha,\ g=H'(z)|\alpha|^2$ をとる．
+$H=\arctan$ であり，符号を替えても変わらない．
+系\ref{cor:weak-band}と補題\ref{lem:transverse-weight}により
+命題\ref{prop:density-test}の条件が満たされるから $g=0$ である．
+従って $\alpha=0$ となる．
+$r=2$ では $j$ が非零であることから，$b_*$ は
+$\mathcal W$ に入る非零の実指標となり矛盾する．
+$r=1$ では $A=\R\nu$ を得る．
+このとき \eqref{eq:angular-bracket}より括弧の像は $\nu$ に直交する．
+\eqref{eq:bracket-line}と合わせて括弧は零である．
+
+\proofstep{第二のトーラス}
+$r'=2$ のときは定理\ref{thm:fifth-periods}が適用できる．
+$r'=1$ のとき，二つの周期が得られないと仮定すると，
+同定理の証明で位相を合わせて $z',\alpha'$ が得られる．
+再び命題\ref{prop:planar-div}が使えるので，
+$Z=H(z')\alpha',\ g=H'(z')|\alpha'|^2$ に
+系\ref{cor:weak-band}と命題\ref{prop:density-test}を用いれば $g=0$ となる．
+$|\alpha'|=w/L'>0$ だから矛盾である．
+\end{proof}
+
+\begin{corollary}\label{cor:bracket-peaks}
+定理\ref{thm:angular-bracket-image}の仮定の下で
+\eqref{eq:bracket-line}が成立すれば，定理\ref{thm:hessian-peaks}，
+系\ref{cor:heat-energy-deficit}，定理\ref{thm:fifth-chern}の各結論が，
+それぞれの外部入力の下で \eqref{eq:fifth-period-condition}を
+追加せずに成立する．特に
+\[
+       \liminf_i t_i J_i>0,\qquad
+       c_i\to\infty,\qquad
+       d_i\ge c_1 D_i^{12}/(\log(2+c_i))^3 .
+\]
+\end{corollary}
+\begin{proof}
+定理\ref{thm:hessian-peaks}の証明で
+\eqref{eq:fifth-period-condition}を使ったのは，二つの実一次独立な
+極限の周期の存在だけである．前定理でこれが得られたので，
+同じ移動と矛盾の議論を使い，同じ和をとればよい．
+交叉数 $n_i$ が一以上だから \eqref{eq:chern-angle-growth}と
+\eqref{eq:chern-angle-degree}から最後の二式を得る．
+\end{proof}

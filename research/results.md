@@ -27,6 +27,12 @@ $d=H^3$、$c=Hc_2(X)$、$D$ は $H/d^{1/3}$ の Ricci 平坦計量の直径と�
 
 ## 二次元極限の密度とテンソルの近似
 
+**閉区間以外での直径と次数。** [極限双対性稿定理105.1](../papers/sections/diameter-branches.tex) は指定した変形点で $N=\log(2+c)$ として、本質次元二・三で
+$$d=o(D^{12}/N^3)\quad\Longrightarrow\quad \lambda_1=o(D^{-1}+d^{1/6}/D^2)$$
+を示す。$\liminf D\lambda_1>0$ なら $d\ge c_*D^{12}\min(\lambda_1^6,N^{-3})$ であり、$\liminf\lambda_1>0$ なら $c\to\infty$ である。三次元の最初の角が指定の一本なら、$tJ\to0$ のとき [定理104.1](../papers/sections/fifth-spacing.tex) で第五の長さ $s$ に対し $\lambda_1=o(\sqrt V/s)$ が必要である。$J=1+\log^+\min(t/s,t\sqrt{1+D^4 c/d^{1/3}})$。二次元では [短い整三次類稿定理90.2](../papers/sections/last-curvature.tex) と [同稿系91.3](../papers/sections/surface-chern.tex) を用いる。
+
+**垂直な括弧の位置。** 本質次元三で [極限双対性稿定理103.2と系103.3](../papers/sections/angular-bracket-image.tex) は垂直な括弧の像が $\mathbb R\nu$ に入るとき、最初の角はその直線であり、括弧が零になることを示す。第五の長さで二つの実一次独立な極限の周期が得られ、$tJ$ に正の下界があり $c\to\infty$ である。小球の質量に追加条件を課さない。[指標の弱二乗評価](../papers/sections/weak-angular-bound.tex) と [密度の切断](../papers/sections/density-test.tex) に [Xingying Li 第22節と補題23.2](https://hexagonmath.org/2612.03531v2) の跡と Poisson 方程式の議論を用いる。
+
 **三次元の第一極小値と閉区間への帰着。** 指定した変形点の三次コホモロジーの Hodge ノルムの第一極小値を $\lambda_1$ とする。[極限双対性稿定理100.1と系100.2](../papers/sections/fourth-minimum.tex) は本質次元三で第四の長さを $t$ とすると、最初のトーラスが水平面の複素直線の直交補方向を $J$ で移した一本の場合を除き、$D^3t\lambda_1\to0$、$D\lambda_1\to0$ を与える。[定理99.1](../papers/sections/angular-spacing.tex) では一つの原始指標から来る周期の閉群が実直線の全体になる。[補題96.1](../papers/sections/regular-heat-paths.tex) で熱試験の勾配による流れを用い、[系97.2](../papers/sections/scalar-path-rule.tex) で各指標の可積分性を示し、[補題98.1](../papers/sections/cylinder-characters.tex) で円筒の二つの関数のヤコビアンを積分する。二次元の [短い整三次類稿定理34.1](../papers/sections/diameter-power.tex) と合わせて、$d=O(D^6)$ かつ $\liminf D\lambda_1>0$ なら長さ一の閉区間だけが残る。密度の下界も曲率の積分の上界も課さない。
 
 **全ての候補で曲率の $3/2$ 乗平均が発散。** $b_3$ が有界で原始次数が発散し、[極限双対性稿系29.2](../papers/sections/one-phase.tex) の変形点を選ぶとする。[テンソルの近似稿定理62.1と系62.2](../papers/sections/curvature-mean-divergence.tex) は、直径一での曲率の $3/2$ 乗平均が無限大に発散することを示す。一次元は [枠の展開稿定理96.1](../papers/sections/interval-contradiction.tex)、三次元は [極限双対性稿定理74.3](../papers/sections/curvature-obstruction.tex) を用いる。以下の二次元での候補の分析は背理法の途中である。[テンソルの近似稿補題56.1](../papers/sections/short-controlled-paths.tex) と [命題58.1](../papers/sections/last-regular-centre.tex) で反射の手前まで積分を抑えて進む。[命題59.1](../papers/sections/sign-between-first-and-second.tex) と [命題60.1](../papers/sections/link-around-reflection.tex) で短い閉路に沿って第二の指標を反転させる。[定理61.1](../papers/sections/reflected-graph-sum.tex) では水平変位の寄与が帰りに加算され、定理55.1に反する。Betti 数だけからこの曲率積分の上界を導く問題は未解決である。

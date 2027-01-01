@@ -2575,4 +2575,17 @@ def check_cylinder_character():
 
 check_cylinder_character()
 
+def density_cutoff_exponents():
+    # With q > 2 and M = delta^(-q/(q-2)), M^(2-q) delta^(-q) = 1.
+    q = symbols("q", positive=True)
+    assert simplify((-q/(q-2))*(2-q)-q) == 0
+    assert R(5,2)/(R(5,2)-2) == 5
+    # Squares of the period scales in units of diameter one.
+    t, s, v = symbols("t s v", positive=True)
+    V = t*s*v
+    assert simplify(V/s**2-t*v/s) == 0
+    assert simplify((V/t**2)**3/V - s**2*v**2/t**4) == 0
+
+density_cutoff_exponents()
+
 print("Auxiliary equalities and finite checks passed.")

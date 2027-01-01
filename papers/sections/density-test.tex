@@ -1,0 +1,83 @@
+% !TeX root = ../limit-duality.tex
+\section{密度と横方向の勾配の比を用いた試験}\label{sec:density-test}
+
+第\ref{sec:planar-test}節で導いた発散の等式を使う．
+$U_3$ を，三つの熱試験の勾配の Gram 行列式の準連続代表が
+正になる集合の，可算族についての和集合とする．
+$a=h_{\mathcal L}$ である．
+
+\begin{proposition}\label{prop:density-test}
+$Z\in L^2(\mathcal L)$，$g\ge0$，$g\in L^1$ とし，
+\eqref{eq:planar-div}が三つの熱試験の正の閾値で切断した
+有界 Sobolev 関数について成り立つとする．
+また
+\begin{equation}\label{eq:density-band}
+        \int_{\{w\ge\delta\}} |Z|^2/w^2\,dm
+                     \le C(1+|\log\delta|)\quad(0<\delta<1)
+\end{equation}
+とする．非負の $S\in W^{1,2}$ が
+\begin{equation}\label{eq:transverse-weight}
+     S>0\quad m\text{-a.e.},\qquad
+     S=0\quad\text{準至る所で }Y\setminus U_3\text{ 上},\qquad
+     (\nabla S)_{\mathcal L}=Sa
+\end{equation}
+を満たすならば $g=0$ がほとんど至る所で成り立つ．
+\end{proposition}
+\begin{proof}
+\proofstep{二つの切断}
+$M>1$ とし，$\chi$ は $[0,M]$ で恒等，$[2M,\infty)$ で零，
+$0\le\chi(u)\le u$ の滑らかな関数とする．
+$0<\delta<1/2$ に対し $\rho_\delta$ を $[0,\delta^2]$ で零，
+$[\delta,\infty)$ で一となる $[0,1]$ 値の滑らかな関数で
+$u|\rho_\delta'(u)|\le C/|\log\delta|$ を満たすものとする．
+\[
+                 \varphi=\rho_\delta(S)\chi(S/w)
+\]
+を用いる．各枠でこれは有界 Sobolev 関数に一致する．実際，
+$S\ge\delta^2,\ S/w\le2M$ なら $w\ge\delta^2/(2M)$ であり，
+枠上で $w$ は有界 Sobolev 関数で $dw=w h^\flat$ である．
+従って $S/w$ の平面方向の微分は零になる．特に
+\[
+            d\varphi(Z)=\rho_\delta'(S)\chi(S/w)dS(Z)
+\]
+がほとんど至る所で成り立つ．
+
+\proofstep{枠を外す}
+$\delta,M$ を固定する．容量が任意に小さい開集合を除き，
+$S$ と Gram 成分は相対的に連続で，$S\ge\delta^2$ の部分は
+$U_3$ に含まれるようにできる．従ってこのコンパクト部分の上で，
+正の閾値を用いた有限個の有界 Sobolev 関数で一の分割を作れる．
+実際，閾値を下げた切断の和がこの部分で一以上となるようにし，
+その和と一の大きい方で割る．各三勾配ではさらに
+$|B(\nabla f_j,\nabla f_k)|$ の正の閾値に分けられる．
+これは $|B|=1$，勾配の一様上界と Gram 行列式の下界による．
+このため，命題\ref{prop:planar-div}のように
+二つの試験の閾値で与えた等式からでも仮定を満たせる．
+
+除いた開集合で一となる $[0,1]$ 値の容量の切断を $\zeta$ とし，
+$(1-\zeta)\varphi$ に各分割を掛けて発散の式に用いる．
+和をとると分割の微分の項は消える．
+$\int |\varphi\,d\zeta(Z)|\,dm\le2M\|d\zeta\|_2\|Z\|_2$ であり，
+$d\varphi(Z)$ は固定した $\delta,M$ で可積分であるから，
+容量を零に近づけると
+\[
+               \int\varphi g\,dm
+                    =-\int\rho_\delta'(S)\chi(S/w)dS(Z)\,dm
+\]
+となる．
+
+\proofstep{対数の利得}
+$\chi(S/w)\le S/w$ だから右辺の絶対値は
+\[
+  \frac{C\|dS\|_2}{|\log\delta|}
+   \left(\int_{\{w\ge\delta^2/(2M)\}}\frac{|Z|^2}{w^2}\,dm\right)^{1/2}
+       \le \frac{C_M\|dS\|_2}{\sqrt{|\log\delta|}}
+\]
+である．従って $\int\chi(S/w)g\,dm=0$ である．
+$M$ を増せば $0<S/w<\infty$ がほとんど至る所で成り立つことから
+$g=0$ を得る．
+\end{proof}
+
+ここでは $|Z|/w\in L^2$ まで必要としない．
+また，$S/w$ を切断しないと $d\rho_\delta$ の台で
+$w$ の正の下界が得られず，\eqref{eq:density-band}を使えない．
