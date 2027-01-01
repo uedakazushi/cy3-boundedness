@@ -1,6 +1,6 @@
 # 原始次数と整構造
 
-2027-01-01　v21.3　本文と同じ仮定・記号を用いる。本文の証明は [曲線稿](../papers/cy3-boundedness.tex) を参照。
+2027-01-01　v21.4　本文と同じ仮定・記号を用いる。本文の証明は [曲線稿](../papers/cy3-boundedness.tex) を参照。
 
 ## 1. 目標の強さと曲線による帰着
 
@@ -813,3 +813,11 @@ $\lambda(B_s)\le C m(B_s)/s$ の境目で正の上密度があれば、補正熱
 [曲面の指標稿第50節](../papers/sections/the-weighted-energy-in-planar-coordinates.tex) で等温座標の勾配の二乗長 $Q$ と密度 $w$ の積に $\delta>0$ を加えて割る。二つの対数の微分の打ち消しにより、右辺に非負の項が残る。この時点では $\log(wQ)$ の負の部分の微分には一様な二乗評価が無い。[第51節](../papers/sections/a-cutoff-with-negative-laplacian-on-a-fixed-set.tex) の切断は、負の Laplacian が正になる場所で積の下界を確保し、この負の部分を扱うためのものである。
 
 [第54節](../papers/sections/logarithmic-truncations-near-a-zero-of-the-chart.tex) で除く集合は等温座標の内部にある。[第58節](../papers/sections/a-boundary-distribution-for-the-four-fields.tex) の境界上の汎関数が零になることは、同じ切断からは従わない。円板の除外には境界に近づけたときの格子と反転の作用を調べる必要がある。
+
+### 角度の制限から行列の曲率の式へ
+
+[曲面の指標稿第63節](../papers/sections/line-projections-and-shortcuts-in-the-chart.tex) で距離の下界に平行な直線の族を使う。長さの係数の強収束だけでは幅の狭い近道を除けないため、対数の一次微分も使ってそのような直線の射影を除く。
+
+[同稿第72節](../papers/sections/a-small-rotation-preserving-a-line-or-a-lattice.tex) では、格子が変わるので、格子を保つ小さい変換 $M$ が単位行列だとはいえない。例えば基底を対角変換で変えると整数の剪断行列が単位行列に近づく。それでも $\operatorname{tr}((M-I)^2)$ が整数なので、回転に近いときの角度を一次の誤差で抑えられる。任意の等高線が囲む質量をこれで評価するのが [定理73.1](../papers/sections/level-curves-and-the-mass-of-the-laplacian.tex) である。
+
+[定理75.1](../papers/sections/the-matrix-equation-on-the-space-of-lattices.tex) は全格子の変化の式を用いる。水平直線だけの場合にその式の全成分を課す根拠はない。直線上の変化と、第二以降の格子のうち実際に運搬できるものとを分ける必要がある。

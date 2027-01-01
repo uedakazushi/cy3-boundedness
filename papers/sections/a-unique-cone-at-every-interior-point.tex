@@ -1,0 +1,61 @@
+% !TeX root = ../surface-characters.tex
+\section{内部の全ての点における一意な円錐}
+\label{sec:a-unique-cone-at-every-interior-point}
+
+\begin{theorem}\label{thm:a-unique-cone-at-every-interior-point}
+内部の各点 $x_0=\Phi(0)$ での接空間は一意で，
+角度 $2\pi(1-a)$ の平坦円錐である．単位球の質量で正規化した
+極限測度は円錐の面積の定数倍であり，
+\begin{equation}\label{eq:area-ratio-in-the-interior-of-the-disc}
+              \lim_{s\downarrow0}\frac{\nu(B_s(x_0))}{\pi s^2}=1-a .
+\end{equation}
+特に $\mathcal R_2$ に属さない内点は高々可算である．
+\end{theorem}
+\begin{proof}
+\proofstep{固定円板から出る費用}
+補題\ref{lem:line-projections-and-shortcuts-in-the-chart}を
+$D_R$ に使う．原点から境界に初めて当たるまでの長さは，
+終点に近づけて同補題を用いれば
+$e^{-\epsilon_r}R^{-a}(R-\epsilon_r)$ 以上である．
+$R$ を固定して $r$ を小さくし，次に $R$ を大きくとると
+この下界はいくらでも大きくなる．従って，拡大した $Y$ の
+任意の固定半径の閉球は，十分大きい固定した $R$ と
+その後の全ての十分小さい $r$ に対して，$\Phi_r(D_R)$ に含まれる．
+ここでは $Y$ が測地空間で，$\Phi_r$ が $\overline{D_R}$ の
+近傍で同相写像であることを使った．
+
+\proofstep{最短線の極限}
+補題\ref{lem:upper-bounds-for-distances-in-a-rescaled-chart}
+の部分列に沿って $x,y$ を固定し，$\Phi_r(x)$ と $\Phi_r(y)$ を
+結ぶ最短線を $[0,1]$ 上の定速でとる．長さは有界なので前段から
+$\Phi_r(D_R)$ に含まれる．その平面表示を $\gamma_r$ とすると
+\[
+    |\gamma_r(t)-\gamma_r(t')|
+       \le \epsilon_r+e^{\epsilon_r}R^a d_r(x,y)|t-t'|
+\]
+であり，部分列で Lipschitz 曲線 $\gamma$ に一様収束する．
+任意の平面の小円板 $B$ に $\gamma$ の閉部分弧が含まれれば，
+$\gamma_r$ の対応する部分弧もやがて含まれる．そこで
+\eqref{eq:line-projections-and-shortcuts-in-the-chart}を再び使い
+\[
+            |\gamma(t)-\gamma(t')|\le M_B^a d_\infty(x,y)|t-t'|
+\]
+を得る．半径を縮めれば，$\gamma$ が原点を避けているところでの
+$d_a$ に関する速さは $d_\infty(x,y)$ 以下である．
+原点に当たるときは最初と最後に当たる時刻の外側で使い，
+原点での連続性を用いる．いずれも $d_a(x,y)\le d_\infty(x,y)$ である．
+従って $d_r\to d_a$ は部分列を要せず局所一様に成り立つ．
+
+\proofstep{測度と尺度}
+固定半径の球が上の固定円板に含まれることと，
+円錐の距離球の境界の面積が零であることから，
+\eqref{eq:limits-of-the-rescaled-measures}によって二つの測度の
+収束も成立する．その極限は \eqref{eq:angle-of-the-conformal-cone}の
+面積で，単位球の面積は $\pi(1-a)$ である．
+$\ell_r$ は正かつ連続で零に近づくから，任意の十分小さい正の尺度が
+この形で表せる．尺度が零に近づけば，$r$ を固定小区間内で選んだとき
+$r$ も零に近づく．これで接空間の一意性と
+\eqref{eq:area-ratio-in-the-interior-of-the-disc}を得た．
+一つの表示内での非正則点は $\mu$ の原子であり，高々可算である．
+表示は可算個で足りる．
+\end{proof}

@@ -1,0 +1,39 @@
+% !TeX root = ../surface-characters.tex
+\section{内点での対数の質量}
+\label{sec:the-mass-of-the-logarithm-at-an-interior-point}
+
+以下も定理\ref{thm:surface-characters}の設定である．
+内部の任意の一点を等温表示 $\Phi$ によって平面の原点とし，
+\[
+              P=\log(Q/w),\qquad W=\log w,\qquad
+              \mu=\Delta_0 P,\qquad a=\frac{\mu(\{0\})}{4\pi}
+\]
+とおく．$P$ は定理\ref{thm:the-subharmonic-logarithm-in-isothermal-coordinates}
+の劣調和関数で，$\mu$ は正の Radon 測度である．
+$\lambda$ を第\ref{sec:the-conformal-factor-and-euclidean-tangents}節の
+長さの係数とすると
+\begin{equation}\label{eq:length-and-volume-in-terms-of-two-logarithms}
+                 \lambda=e^{-(P+W)/2},\qquad
+                     \Phi^*m=e^{-P}\,dz .
+\end{equation}
+
+\begin{lemma}\label{lem:the-mass-of-the-logarithm-at-an-interior-point}
+$0\le a<1$ である．原点を含む小円板上で
+\begin{equation}\label{eq:removing-one-logarithmic-pole}
+       P=2a\log|z|+P_*,\qquad
+       P_*(z)=b(z)+\int\log|z-y|\,d\sigma(y)
+\end{equation}
+と書ける．$b$ は調和，$\sigma$ はコンパクトな台をもつ有限正測度で
+$\sigma(\{0\})=0$ である．
+\end{lemma}
+\begin{proof}
+やや大きい閉円板に制限した $\mu/(2\pi)$ から原点の原子を除いて
+$\sigma$ とする．$\log|z|$ は局所可積分で，その Laplacian は
+$2\pi\delta_0$ である．従って積分は局所可積分であり，
+分布の意味で調和な差は調和関数に一致する．
+$P_*$ は上に有界だから
+$e^{-P}\ge c|z|^{-2a}$ である．$m$ は有限なので $a<1$ となる．
+\end{proof}
+
+この節では $a$ を一つの等温表示で定義した．
+後で接錐の角度または面積比からも復元できることを示す．

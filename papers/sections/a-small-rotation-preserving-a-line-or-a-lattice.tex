@@ -1,0 +1,34 @@
+% !TeX root = ../surface-characters.tex
+\section{直線または格子を保つ小さい変換}
+\label{sec:a-small-rotation-preserving-a-line-or-a-lattice}
+
+\begin{lemma}\label{lem:a-small-rotation-preserving-a-line-or-a-lattice}
+$\mathrm{GL}(j,\R)$ の元 $M$ が $e^{\theta R_j}$ に近く，
+$j=2$ である直線を保つか，$j=2,3$ である全格子を保つとする．
+ある絶対定数 $\delta,C>0$ に対し
+\[
+        |\theta|+\|M-e^{\theta R_j}\|\le\delta
+           \quad\Longrightarrow\quad
+                  |\theta|\le C\|M-e^{\theta R_j}\|
+\]
+である．行列のノルムは成分の二乗和の平方根とする．
+\end{lemma}
+\begin{proof}
+直線の場合はその単位ベクトルに作用させ，直交する方向の成分をとると
+$|\sin\theta|\le\|M-e^{\theta R}\|$ となる．
+
+格子の場合は $N=M-I$ とおく．$\tr(N^2)$ は整数で，
+$\delta$ を十分小さくすると絶対値が一未満なので零である．
+従って $N$ の対称成分と歪対称成分のノルムが等しい．
+$e^{\theta R_j}-I$ の歪対称成分のノルムは $\sqrt2|\sin\theta|$，
+対称成分のノルムは $\sqrt2(1-\cos\theta)$ であるから
+\[
+          \sqrt2|\sin\theta|\le \sqrt2(1-\cos\theta)
+                         +2\|M-e^{\theta R_j}\| .
+\]
+これから結論を得る．
+\end{proof}
+
+格子が変化するため，単位行列の近くで格子を保つ変換が
+単位行列に等しいという推論は使えない．この補題では
+$M-I$ の二乗の跡を使うことで，一次の誤差のまま評価している．

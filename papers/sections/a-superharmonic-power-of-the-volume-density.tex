@@ -1,0 +1,54 @@
+% !TeX root = ../surface-characters.tex
+\section{体積密度の優調和な冪}
+\label{sec:a-superharmonic-power-of-the-volume-density}
+
+\begin{theorem}\label{thm:a-superharmonic-power-of-the-volume-density}
+\eqref{eq:the-condition-for-a-full-lattice}を仮定する．
+内部のどの等温座標でも $\Sigma$ を含めて
+\begin{align}
+    \mu&=4\pi\sum_{x\in\Sigma}a_x\delta_x+
+                   \big(\lambda^2|C|^2-|DW|^2\big)\,dz-\Delta_0 W ,
+                      \label{eq:curvature-measure-in-the-presence-of-a-lattice}\\
+       -\Delta_0 W&\ge3|DW|^2\,dz,\qquad
+                         -\Delta_0(w^3)\ge0
+                      \label{eq:a-superharmonic-power-of-the-volume-density}
+\end{align}
+となる．和は座標内に限り，$a_x$ は
+第\ref{sec:the-mass-of-the-logarithm-at-an-interior-point}節の $a$ である．
+特に $w$ には，内部の各コンパクト部分で正の本質的下界がある．
+\end{theorem}
+\begin{proof}
+\proofstep{正則点での不等式}
+補題\ref{lem:the-normal-plane-and-the-last-complex-line}と
+\eqref{eq:exact-decomposition-of-the-vertical-defect}から
+$\mathcal P_0=|C|^2+|h|^2$ である．従って
+\eqref{eq:the-subharmonic-logarithm-in-isothermal-coordinates}で
+\[
+                  \mu\ge\big(\lambda^2 |C|^2+2|DW|^2\big)\,dz
+\]
+となる．命題\ref{prop:the-skew-part-of-the-matrix-equation}
+を用いれば $\Sigma$ の外で $-\Delta_0 W\ge3|DW|^2\,dz$ を得る．
+
+\proofstep{点を越える極限}
+コンパクトな台をもつ滑らかな試験関数に，台の近傍の有限個の
+$\Sigma$ の点でそれぞれ小さい近傍において零となる切断を掛ける．
+各点を中心に半径 $\epsilon^2,\epsilon$ の間で対数に線型に
+零から一にすると，微分の二乗積分は $2\pi/|\log\epsilon|$ である．
+切断を滑らかに近似してもよい．$DW$ は局所二乗可積分なので，
+$\Delta_0 W$ への試験はもとの値に収束する．
+他の可積分な項も収束し，$\mu$ については原子を除いた積分に
+収束する．これで \eqref{eq:curvature-measure-in-the-presence-of-a-lattice}と
+第一の不等式を得る．
+
+\proofstep{三乗への移行}
+$W$ を内側で非負の核で平滑化すると，Jensen の不等式により
+$-\Delta_0 W_\epsilon\ge3|DW_\epsilon|^2$ である．
+従って $-\Delta_0 e^{3W_\epsilon}\ge0$ である．
+$W$ の上界と局所 $L^1$ 収束から $w^3$ についても従う．
+$w^3$ の非負の優調和な代表は面積平均以上で，平均は正である．
+下半連続性により各コンパクト部分での主張を得る．
+\end{proof}
+
+この結論により，内部での密度の退化は
+\eqref{eq:the-condition-for-a-full-lattice}の下で除かれる．
+優調和性だけからは，円板の境界での値や法線微分までは定まらない．

@@ -1,0 +1,80 @@
+% !TeX root = ../surface-characters.tex
+\section{向きつきの枠から見た直線と格子}
+\label{sec:lines-and-lattices-seen-from-an-oriented-frame}
+
+以後，水平な順序つき正規直交枠を $\mathbf e=(e_1,e_2)$ と書く．
+$R$ はその枠での正の直角回転行列とする．
+$\mathcal L_j$ は $\R^j$ の全格子の空間
+$\mathrm{GL}(j,\R)/\mathrm{GL}(j,\Z)$ とする．
+行列は列ベクトルに左から作用し，$f$ が滑らかなとき
+\[
+              \mathcal A_L f(y)=
+                   \left.\frac{d}{dt}\right|_{t=0}f(\exp(tL)y)
+\]
+と書く．射影直線 $\R\mathrm P^1$ にも同じ記法を使う．
+
+\begin{proposition}\label{prop:lines-and-lattices-seen-from-an-oriented-frame}
+$\mathbf e$ を与えると，ほとんど至る所で次の三種類の空間の
+いずれか一つに値をとる可測な $y(\mathbf e)$ が定まる．
+種類は全域で共通である．
+\[
+\begin{array}{c|c|c|c}
+   \text{値域}& j & R_j & S_X\\ \hline
+    \R\mathrm P^1 &2&R&C_X\\
+    \mathcal L_2 &2&R&C_X\\
+    \mathcal L_3 &3&R\oplus0&C_X\oplus\langle h,X\rangle
+\end{array}
+\]
+$C_X$ は $\mathbf e$ で表示した行列とする．
+ほとんど全ての最短線で，その上の熱勾配から正規直交化した枠で
+$\nabla_X e_1=\omega(X)e_2$，$X=\dot\gamma$ と書くと，
+$f\in C_c^\infty$ に対し
+\begin{equation}\label{eq:motion-of-the-mark}
+      \frac{d}{dt} f(y(\mathbf e))=
+           \mathcal A_{-\omega(X)R_j-S_X} f(y(\mathbf e))
+\end{equation}
+が枠の定義される区間で絶対連続な代表に対して成立する．
+端点で枠が定義されているときは端点の値とも一致する．
+\end{proposition}
+\begin{proof}
+\proofstep{水平直線}
+$\cN\not\subset E$ なら定理\ref{thm:surface-characters}の
+$k$ の像は水平直線である．この直線を $\mathbf e$ で表示したものを
+$y$ とする．$\cN\subset E$，$\dim A=1$，$A\subset\cN$ の場合も
+$-JA$ を用いて同様にする．前者は
+\eqref{eq:surface-characters}，後者は
+\eqref{eq:surface-first-transport}と
+補題\ref{lem:the-normal-plane-and-the-last-complex-line}から，
+直線を張る非零ベクトルが $\nabla_X K=-C_X K$ を満たすように運べる．
+従って枠での成分は $-\omega(X)R-C_X$ の作用で変化する．
+
+\proofstep{水平面の格子}
+$\cN\subset E$，$\dim A=1$ で $A\not\subset\cN$ の場合，
+$\dim A'=2$ であり，補題\ref{lem:surface-vector-formula}の
+$k$ は実係数で同型である．$k(\cB)$ を水平面の格子とする．
+また $A=\cN$ の場合は $-J\Lambda^*$ を水平面の格子とする．
+どちらも格子の各ベクトルが $\nabla_X K=-C_X K$ で運ばれるから，
+成分で書けば主張を得る．
+
+\proofstep{三次元の格子}
+残りは $\cN\subset A$，$\dim A=3$ である．
+共通の実位相で $\Omega$ を調整し，
+$\Omega(e_1,e_2,D)=1$ なる $D\in\cW$ をとる．
+$Je_1,Je_2,D$ によって $\Lambda^*$ を $\R^3$ の格子として表す．
+第一の指標 $JK+dD$ の $\cN$ 成分は
+補題\ref{lem:the-normal-plane-and-the-last-complex-line}から
+$\nabla_X K=-C_X K$ に従う．$wd$ は
+命題\ref{prop:transporting-a-vertical-covector}により一定である．
+よって $\dot d=-\langle h,X\rangle d$ である．
+向きを逆にすると $D$ も反転するが，枠の定まる一つの区間では
+向きも連続に運ばれている．
+
+いずれの区別も，第一の格子，$j|_A$，$j|_E$ の運搬と
+独立な二端点を使えばほとんど至る所で共通である．
+格子の基底の変更は $\mathrm{GL}(j,\Z)$ の右作用なので，
+格子への左作用には影響しない．
+\end{proof}
+
+ここで $j$ を行列の大きさに用いた箇所以外では
+$j|_A,j|_E$ は第\ref{sec:transporting-a-vertical-covector}節の写像を表す．
+格子の最短長や基底の条件数の下限または上限は置いていない．

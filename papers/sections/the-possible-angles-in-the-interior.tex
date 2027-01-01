@@ -1,0 +1,39 @@
+% !TeX root = ../surface-characters.tex
+\section{内部で許される角度}
+\label{sec:the-possible-angles-in-the-interior}
+
+\begin{theorem}\label{thm:the-possible-angles-in-the-interior}
+定理\ref{thm:surface-characters}の設定で，円板の内部の
+二次元 Euclid 正則点でない点は局所有限である．
+各点の一意な接錐の角度は
+\begin{equation}\label{eq:the-possible-angles-in-the-interior}
+                \pi/3,\quad \pi/2,\quad 2\pi/3,\quad
+                   \pi,\quad4\pi/3,\quad3\pi/2,\quad5\pi/3
+\end{equation}
+のいずれかである．さらに
+$\cN\not\subset E$，または $\dim A=1$ かつ $A\subset\cN$ なら，
+このうち $\pi$ だけが可能である．
+\end{theorem}
+\begin{proof}
+命題\ref{prop:limiting-holonomy-at-an-interior-point}で
+直線を保つ場合には，射影直線のコンパクト性により，
+極限の変換にも不変な実直線がある．従って
+$0\le a<1$ のうち $a=0,1/2$ だけである．
+
+格子を保つ場合には，格子は円周によって変えてよい．
+それぞれの基底で $M(2\pi)$ は整数行列なので跡は整数である．
+極限でも
+\[
+                       2\cos(2\pi a)+j-2\in\Z
+\]
+である．二倍した余弦は $-2,-1,0,1,2$ のいずれかである．
+定理\ref{thm:a-unique-cone-at-every-interior-point}から $a=0$ の場合は
+正則であり，$a>0$ では $2\pi(1-a)$ は
+\eqref{eq:the-possible-angles-in-the-interior}のいずれかとなる．
+各非正則点は $\mu$ の少なくとも $4\pi/6$ の質量をもつ原子である．
+$\mu$ の局所有限性により結論を得る．
+\end{proof}
+
+ここでの角度は接錐の角度である．特異点を除いた開集合の計量の
+平坦性や，これらの角度が全て実現されることを主張していない．
+また局所有限性は内部に限ったもので，境界への集積はここでは除いていない．

@@ -1,0 +1,49 @@
+% !TeX root = ../surface-characters.tex
+\section{座標で拡大したときの二つの測度}
+\label{sec:the-metric-and-measure-at-a-planar-scale}
+
+\[
+  \Psi=-\tfrac12(P_*+W),\quad
+  \ell_r=r^{1-a}e^{[\Psi]_r},\quad m_r^0=r^{2-2a}e^{-[P_*]_r}
+                 =\ell_r^2 e^{[W]_r}
+\]
+とする．$\Phi_r(z)=\Phi(rz)$ とし，$Y$ では距離を $\ell_r$ で割る．
+平面での新しい長さの係数は
+\[
+       \lambda_r(z)=\frac r{\ell_r}\lambda(rz)
+           = |z|^{-a}\exp(\psi_r(z)),\qquad
+                          \psi_r(z)=\Psi(rz)-[\Psi]_r
+\]
+である．
+
+\begin{lemma}\label{lem:the-metric-and-measure-at-a-planar-scale}
+固定した $D_R$ 上で
+\begin{align}
+     \lambda_r&\longrightarrow |z|^{-a}\quad\text{in }L^q
+              \qquad(q\ge 1,\ aq<2),\notag\\
+    \ell_r^{-2}\Phi_r^*\nu&\longrightarrow |z|^{-2a}\,dz,\qquad
+    (m_r^0)^{-1}\Phi_r^*m\longrightarrow |z|^{-2a}\,dz
+                       \quad\text{全変動で} .
+                    \label{eq:limits-of-the-rescaled-measures}
+\end{align}
+$\ell_r$ は $r>0$ の連続関数で，$r\downarrow0$ で零に収束する．
+\end{lemma}
+\begin{proof}
+長さには補題\ref{lem:the-oscillation-after-removing-a-logarithmic-pole}
+と Hölder の不等式を使う．指数の係数を大きくとれるから，
+$|z|^{-a}$ を $q$ より少し大きい指数で積分できればよい．
+面積は長さの係数の二乗である．$m$ については
+\eqref{eq:length-and-volume-in-terms-of-two-logarithms}を使うと
+$|z|^{-2a}$ に $\exp(-P_*(rz)+[P_*]_r)$ を掛けたものが
+左辺の密度となる．同様に収束する．
+局所可積分関数の平均の連続性により $\ell_r$ は連続である．
+$\nu(\Phi(D_r))\to0$ と面積の収束から $\ell_r\to0$ である．
+\end{proof}
+
+$a<1$ なので，長さの収束に $q>2$ を一つ選べる．
+一方，微分については
+\begin{equation}\label{eq:logarithmic-derivative-at-the-rescaled-point}
+           D\log\lambda_r=-aD\log|z|+D\psi_r,\qquad
+                    D\psi_r\to0\quad\text{in }L^p(D_R),\quad p<2,\ p\ge1 ,
+\end{equation}
+である．

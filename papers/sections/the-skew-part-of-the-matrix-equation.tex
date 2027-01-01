@@ -1,0 +1,39 @@
+% !TeX root = ../surface-characters.tex
+\section{行列の方程式の歪対称成分}
+\label{sec:the-skew-part-of-the-matrix-equation}
+
+\begin{proposition}\label{prop:the-skew-part-of-the-matrix-equation}
+\eqref{eq:the-condition-for-a-full-lattice}の下で，
+$Y^\circ\setminus\Sigma$ の等温座標では
+\begin{equation}\label{eq:the-skew-part-of-the-matrix-equation}
+        -2\Delta_0\log\lambda=\mu+\Delta_0 W
+                        =\big(\lambda^2|C|^2-|DW|^2\big)\,dz
+\end{equation}
+である．$|C|^2=\sum_i |C_{e_i}|^2$ とする．
+\end{proposition}
+\begin{proof}
+\eqref{eq:the-matrix-equation-on-the-space-of-lattices}で
+最初の二つの行と列をとる．$j=3$ でも残りとの混合成分が零なので
+二次の行列だけでよい．
+歪対称行列と対称行列の交換子は対称だから，歪対称成分では
+\[
+                 -(\partial_1\alpha_2-\partial_2\alpha_1)R
+                               =\lambda^2[C_{e_1},C_{e_2}]
+\]
+となる．$\alpha=*D\log\lambda$ である．
+三次形式の成分を順に $b_0,b_1,b_2,b_3$ と書くと
+\[
+       \left[
+          \begin{pmatrix}b_0&b_1\\b_1&b_2\end{pmatrix},
+          \begin{pmatrix}b_1&b_2\\b_2&b_3\end{pmatrix}\right]
+            =(b_1^2+b_2^2-b_0 b_2-b_1 b_3)R
+            =\tfrac12(|C|^2-|h|^2)R .
+\]
+最後に $\tr C_X=\langle h,X\rangle$ を使った．
+$\lambda^2|h|^2=|DW|^2$ と
+$-2\log\lambda=P+W$ から主張を得る．
+\end{proof}
+
+円錐点で $\mu$ に原子があることと，この式の右辺が
+可積分関数であることを区別しておく．次節では $W$ の式を
+円錐点に延ばす．

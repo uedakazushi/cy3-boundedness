@@ -1,0 +1,51 @@
+% !TeX root = ../surface-characters.tex
+\section{等高線が囲む質量と一次微分}
+\label{sec:level-curves-and-the-mass-of-the-laplacian}
+
+\begin{theorem}\label{thm:level-curves-and-the-mass-of-the-laplacian}
+絶対定数 $\delta_0>0$ があり，等温座標内の相対コンパクトな
+平面円板 $B$ が $\mu(B)\le\delta_0$ を満たせば
+\begin{equation}\label{eq:level-curves-and-the-mass-of-the-laplacian}
+       \int_B|\varphi|\,d\mu\le
+          C\int_B |D\varphi| (|T|+|DW|)\,dz
+                   \qquad(\varphi\in C_c^\infty(B))
+\end{equation}
+となる．
+\end{theorem}
+\begin{proof}
+\proofstep{成分ごとの質量}
+補題\ref{lem:integrals-of-the-connection-around-level-curves}の
+$\Gamma$ ごとに
+\[
+          E_\Gamma=\int_\Gamma(|T|+|DW|)\,d\mathcal H^1,\qquad
+                   \theta=-\int_\Gamma\alpha
+\]
+とおく．$\mathcal H^1$ は平面の弧長である．同補題より
+$|2\theta-\mu(D_\Gamma)|\le E_\Gamma$ である．
+$E_\Gamma\ge\delta_0$ なら直ちに $\mu(D_\Gamma)\le E_\Gamma$ である．
+
+$E_\Gamma<\delta_0$ の場合には $|\theta|\le\delta_0$ である．
+一周の変換を $M$ とする．運搬の微分方程式で各時刻までの
+$-\alpha$ の積分による回転を外すと，残りの係数のノルムの積分は
+$E_\Gamma$ 以下である．直交行列による共役がノルムを保つためである．
+積分方程式から
+\[
+                    \|M-e^{\theta R_j}\|\le C E_\Gamma
+\]
+となる．$\delta_0$ を十分小さくとって
+補題\ref{lem:a-small-rotation-preserving-a-line-or-a-lattice}
+を用いれば $|\theta|\le C' E_\Gamma$ となる．
+いずれも $\mu(D_\Gamma)\le C'' E_\Gamma$ である．
+
+\proofstep{レベルに関する積分}
+$\{\varphi>t\}$ は相対コンパクトであり，その全ての点は
+レベルの少なくとも一つの成分に囲まれる．
+穴がある場合も $\mu$ の正値性によって
+\[
+              \mu(\{\varphi>t\})\le\sum_{\Gamma}\mu(D_\Gamma)
+                                      \le C''\sum_\Gamma E_\Gamma
+\]
+がほとんど全ての $t>0$ で成立する．$t$ で積分して余面積公式を使い，
+$-\varphi$ にも同じ議論を用いれば
+\eqref{eq:level-curves-and-the-mass-of-the-laplacian}を得る．
+\end{proof}

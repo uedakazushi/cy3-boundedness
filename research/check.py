@@ -3610,4 +3610,46 @@ def check_isothermal_cancellation():
     assert simplify(2/sqrt(R(2,3))-sqrt(6))==0
 check_isothermal_cancellation()
 
+# Surface characters §§59–70. Radial coordinate, area, the
+# trace of a lattice automorphism and the projective line test.
+def check_disc_angles():
+    from sympy import pi, cos, sin, Matrix
+    r,a = symbols("r a", positive=True)
+    s = r**(1-a)/(1-a)
+    assert simplify(s.diff(r)-r**(-a))==0
+    assert simplify(((1-a)*s)**2-r**2*r**(-2*a))==0
+    assert simplify((pi*(1-a)*s**2).diff(r)-2*pi*r**(1-2*a))==0
+    possible = {R(1,6),R(1,4),R(1,3),R(1,2),R(2,3),R(3,4),R(5,6)}
+    assert {2*cos(2*pi*q) for q in possible|{0}}==set(range(-2,3))
+    assert {q for q in possible if sin(2*pi*q)==0}=={R(1,2)}
+    assert {1-q for q in possible}==possible and min(possible)==R(1,6)
+    for q in possible:
+        c,k=cos(2*pi*q),sin(2*pi*q)
+        M=Matrix([[c,-k],[k,c]])
+        assert simplify(M.det())==1
+        assert simplify(M.trace()**2-4)==-4*k*k
+check_disc_angles()
+
+
+# Surface characters §§71–77. Skew curvature and density power.
+def check_surface_lattice_curvature():
+    from sympy import Matrix
+    b0,b1,b2,b3 = symbols("b0 b1 b2 b3")
+    C1=Matrix([[b0,b1],[b1,b2]])
+    C2=Matrix([[b1,b2],[b2,b3]])
+    rot=Matrix([[0,-1],[1,0]])
+    h2 = C1.trace()**2+C2.trace()**2
+    c2 = (C1**2+C2**2).trace()
+    A=C1*C2-C2*C1
+    assert (A-(c2-h2)*rot/2).applyfunc(expand)==Matrix.zeros(2,2)
+    assert (A+rot*(C1.det()+C2.det())).applyfunc(expand)==Matrix.zeros(2,2)
+    assert expand((c2+2*h2)-(c2-h2)-3*h2)==0
+    for j in (2,3):
+        N=Matrix(j,j,symbols("n:"+str(j*j)))
+        sym=(N+N.T)/2
+        skew=(N-N.T)/2
+        assert expand((N*N-sym*sym.T+skew*skew.T).trace())==0
+check_surface_lattice_curvature()
+
+
 print("Auxiliary equalities and finite checks passed.")

@@ -32,6 +32,10 @@ $d=H^3$、$c=Hc_2(X)$、$D$ は $H/d^{1/3}$ の Ricci 平坦計量の直径と�
 
 ## 曲率の上界を課さない二次元の極限
 
+**円板の内点の接錐と密度。** [曲面の指標稿定理1.7](../papers/sections/surface-characters-setting.tex) で内部の全ての点の接錐は一意な平坦円錐となる。非正則点は内部で局所有限であり、その角度は $\pi/3,\pi/2,2\pi/3,\pi,4\pi/3,3\pi/2,5\pi/3$ のいずれかである。水平な直線を用いる場合には $\pi$ だけになる。角度は [定理64.1](../papers/sections/a-unique-cone-at-every-interior-point.tex) の面積比と [定理70.1](../papers/sections/the-possible-angles-in-the-interior.tex) の一周の変換で求める。
+
+[定理73.1](../papers/sections/level-curves-and-the-mass-of-the-laplacian.tex) と [系74.1](../papers/sections/the-logarithm-of-the-metric-away-from-cone-points.tex) は一般の等高線での変換を使って円錐点以外で計量の対数の微分を二乗可積分にする。第一の空間が $J\mathcal H$ を含む場合、または第一が $J\mathcal H$ に含まれない直線で第二までで $J\mathcal H$ を含む場合には、[定理75.1](../papers/sections/the-matrix-equation-on-the-space-of-lattices.tex) で全格子の空間の行列の式を得る。[定理77.1](../papers/sections/a-superharmonic-power-of-the-volume-density.tex) により密度の三乗は円錐点を含む内部で優調和となる。境界の正則性は得ていない。
+
 **閉曲面の除外。** [曲面の指標稿定理1.5、系1.6](../papers/sections/surface-characters-setting.tex) により、選んだ変形点で極限は閉区間または閉円板と同相な本質次元二の空間である。Xingying Li、Bruè–Deng などの引用した結果に依存する。曲率の積分上界を仮定しない。閉円板では平坦性や反射の正則性を結論しない。
 
 [同稿第41節](../papers/sections/isothermal-discs-in-the-interior-of-the-surface.tex) から Rajala、Ikonen の結果を使って等温座標をとり、面積についての Poisson 方程式の二つの解でこれを近似する。[定理53.1](../papers/sections/the-subharmonic-logarithm-in-isothermal-coordinates.tex) で座標の勾配の二乗長を密度で割った商の対数が劣調和となる。[定理56.1](../papers/sections/the-positive-flux-in-the-interior.tex) は、座標の勾配が小さいところも含む内部で発散の式を示す。[定理57.1](../papers/sections/excluding-closed-surfaces-as-collapsed-limits.tex) で格子の位置に応じた四つの正の発散を使い、球面と実射影平面を除く。[命題58.1](../papers/sections/a-boundary-distribution-for-the-four-fields.tex) は、境界の近傍に残る流束の極限を与える。

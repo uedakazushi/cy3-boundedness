@@ -1,0 +1,29 @@
+% !TeX root = ../surface-characters.tex
+\section{内点を囲む円周での変換の極限}
+\label{sec:limiting-holonomy-at-an-interior-point}
+
+\begin{proposition}\label{prop:limiting-holonomy-at-an-interior-point}
+任意の内点について，その表示を中心とする半径が零に近づく
+前節の円周の列をとって
+\begin{equation}\label{eq:limiting-holonomy-at-an-interior-point}
+                       M(2\pi)\longrightarrow \exp(2\pi a R_j)
+\end{equation}
+とできる．
+\end{proposition}
+\begin{proof}
+原点を中心として半径 $r,2r$ の間を考える．
+$z$ を $rz$ に移して固定円環で積分する．
+\eqref{eq:logarithmic-derivative-at-the-rescaled-point}から
+$\alpha$ を引き戻したものは $-a\,d\theta$ に $L^1$ で収束する．
+$T$ の引き戻しの二乗積分は元の円環での二乗積分に等しいから
+零に近づく．よって Fubini の定理と
+補題\ref{lem:transport-of-the-mark-around-almost-all-circles}から
+その円環の中の一つの円周を選んで
+\[
+              \int_0^{2\pi}
+                  |L_{\gamma(t)}(\dot\gamma(t))-aR_j|\,dt=o(1)
+\]
+とできる．始点を替えてもこの積分は変わらない．
+$e^{-taR_j}M(t)$ の満たす方程式の係数の積分が零に収束するので，
+積分方程式と Gronwall の不等式から結論を得る．
+\end{proof}

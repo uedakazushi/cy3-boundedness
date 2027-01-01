@@ -1,0 +1,73 @@
+% !TeX root = ../surface-characters.tex
+\section{等温座標の正規直交枠での微分}
+\label{sec:differentiating-the-mark-in-an-isothermal-frame}
+
+$e_i=\nabla z_i/s$，$s=\sqrt Q$ として，前節の $y(\mathbf e)$ を
+平面に移したものを $y$ と書く．
+$*dz_1=dz_2$，$*dz_2=-dz_1$ とおく．
+平面で行列値の一次形式 $T$ と実一次形式 $\alpha$ を
+\begin{equation}\label{eq:two-parts-of-the-connection-in-the-chart}
+            T_i=\lambda S_{e_i},\qquad
+                  \alpha=*D\log\lambda,\qquad
+                  L_i=-\alpha_i R_j-T_i
+\end{equation}
+で定める．$T_i$ は対称であり，
+\eqref{eq:all-horizontal-connection-coefficients-in-area}により
+局所的に $L^2(dz)$ に属する．$\alpha$ は
+\eqref{eq:removing-one-logarithmic-pole}の積分の微分と
+$W$ の二乗評価により局所的に $L^p(dz)$ に属する
+$(1\le p<2)$．
+
+\begin{lemma}\label{lem:differentiating-the-mark-in-an-isothermal-frame}
+$f$ を前節の値域でコンパクトな台をもつ滑らかな関数とする．
+$Q$ の滑らかな有界関数 $\chi(Q)$ で零の近傍で消えるものに対し，
+$\chi(Q)f(y)$ は平面で局所的に $W^{1,2}$ に属し，
+\begin{equation}\label{eq:differentiating-the-mark-in-an-isothermal-frame}
+    \partial_i\big(\chi(Q)f(y)\big)
+       =\partial_i\chi(Q)\,f(y)+\chi(Q)\mathcal A_{L_i} f(y)
+\end{equation}
+である．
+\end{lemma}
+\begin{proof}
+\proofstep{熱試験で作った枠}
+二つの熱試験の勾配を順に正規直交化し，その枠での $y$ に $f$ を施す．
+Gram 行列の跡が大きいところと行列式が小さいところで消える滑らかな
+切断を掛ける．零延長すれば第\ref{sec:scalar-integration-on-a-collapsed-surface}節
+末尾の議論から $W^{1,2}(m)$ に属する．微分は
+\eqref{eq:motion-of-the-mark}と切断の微分である．
+実際，$\mathcal A_L f$ は各行列成分に線型で係数は有界である．
+$\omega$ は二つの Hessian に，切断上で有界な係数を掛けた和である．
+$|C|+|h|$ も枠の閾値上で $L^2(m)$ に属する．
+切断と枠の係数は勾配の滑らかな式で与えられる．
+
+補題\ref{lem:extending-the-local-trace-to-an-isothermal-frame}と同じ
+グラフノルム近似をとる．Gram 行列が $Q I$ のときに
+$\chi(Q)$ に一致する切断を上記の型でとれる．実際，内側で $Q$ は
+上に有界であり，$\chi$ は零の近傍で消える．
+近似する二勾配を部分列でほとんど至る所収束させる．
+極限の行列式はほとんど至る所正で，正規直交枠の変更は
+固定された点の枠に対して直交変換で連続に作用する．
+特に行列式の符号は極限の枠に対してやがて正となる．
+従って値および微分の式にある有界な係数はほとんど至る所収束する．
+切断が消える部分では積の係数を零延長してよい．
+Hessian の強収束と $|C|+|h|$ の内部での局所二乗可積分性により，
+局所的に値と微分が $L^2(m)$ で収束する．
+
+\proofstep{平面への移行}
+極限の微分は $Q$ がある正の数以上である部分に限られる．
+そこで $Q\le Cw$ から $w$ にも正の下界がある．
+従って極限の関数は局所的に $\mathcal D$ に属する．
+$Q$ 自身も $dQ=2s\,ds$，$s^2\le Cw$ と $ds\in L^2_{\mathrm{loc}}(m)$
+から局所的に $\mathcal D$ に属する．
+命題\ref{prop:agreement-of-the-two-dirichlet-integrals}で
+平面の第 $i$ 成分には $\lambda e_i$ を入れればよい．
+$\nabla^2 z_1(e_1,e_k)=ds(e_k)$，$\tr\nabla^2 z_1=0$ から
+\[
+         \omega(e_1)=d\log s(e_2),\qquad
+         \omega(e_2)=-d\log s(e_1)
+\]
+である．$\log s=-\log\lambda$ は平面で局所 $W^{1,p}$，$p<2$ であり，
+$Q$ が正の閾値を超えるところでの微分は切断の連鎖則で一致する．
+従って $\lambda\omega(e_i)=\alpha_i$ となり，
+\eqref{eq:differentiating-the-mark-in-an-isothermal-frame}を得る．
+\end{proof}

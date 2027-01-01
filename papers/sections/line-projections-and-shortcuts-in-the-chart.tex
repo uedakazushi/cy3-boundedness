@@ -1,0 +1,55 @@
+% !TeX root = ../surface-characters.tex
+\section{平行な直線への制限と近道の評価}
+\label{sec:line-projections-and-shortcuts-in-the-chart}
+
+長さの係数の強収束だけでは，細い集合を通る近道を除けない．
+ここでは \eqref{eq:logarithmic-derivative-at-the-rescaled-point}の
+一次微分を用いる．$\ell_r$ で割った距離での曲線の長さを
+$\mathcal L_r$ とする．
+
+\begin{lemma}\label{lem:line-projections-and-shortcuts-in-the-chart}
+$B$ を平面の有界な開円板，$M_B=\sup_{B}|z|$ とする．
+$\Phi_r$ で $B$ を移した開集合の中の任意の曲線 $\gamma$ で
+両端が $\Phi_r(x),\Phi_r(y)$ であるものに対して
+\begin{equation}\label{eq:line-projections-and-shortcuts-in-the-chart}
+          \mathcal L_r(\gamma)\ \ge\
+             e^{-\epsilon_r}M_B^{-a}\big(|x-y|-\epsilon_r\big)
+\end{equation}
+となる $\epsilon_r\downarrow0$ が存在する．
+$\epsilon_r$ は $B$ を含む原点中心の固定円板だけに依存させられる．
+\end{lemma}
+\begin{proof}
+\proofstep{悪い直線を抜いた射影}
+$B\subset D_R$，$R\ge1$ とする．任意の単位ベクトル $e$ と
+その直角回転 $e'$ に対して，$z=se+te'$，$|s|,|t|< R$ とする．
+$D_{2R}$ 上で $\|\psi_r\|_{W^{1,1}}\to0$ である．
+一次元の Sobolev 不等式で
+\[
+       \int_{-R}^R\operatorname*{ess\,sup}_{|t|<R}
+                    |\psi_r(se+te')|\,ds=o(1)
+\]
+が $e$ に一様に従う．従って長さ $\epsilon_r$ 以下の例外集合を除く
+$s$ では，ほとんど全ての $t$ に対し $|\psi_r|\le\epsilon_r$ とできる．
+この良い $s$ の集合を $I_{r,e}$ として
+\[
+                 u(z)=\int_0^{\langle z,e\rangle}1_{I_{r,e}}(s)\,ds
+\]
+とおく．$u$ は連続であり，平面上 $|Du|\le1$，
+$B$ では $|Du|\le e^{\epsilon_r}M_B^a\lambda_r$ が
+ほとんど至る所成立する．
+
+\proofstep{上勾配の上界の利用}
+命題\ref{prop:agreement-of-the-two-dirichlet-integrals}から
+$u\circ\Phi_r^{-1}$ はこの開集合で局所 Sobolev で，
+拡大した距離について微分の長さが $e^{\epsilon_r}M_B^a$ 以下となる．
+この上界は局所 Lipschitz 定数にも使える．
+実際，三倍球が開集合に含まれる小球をとり，その中の独立な
+二点を結ぶ最短線で積分すればよい．局所化には切断を掛け，
+有界圧縮と微分の局所性を用いる．ほとんど全ての二点での結論を，
+連続性と測度の台が全体であることにより全ての二点に延ばせる．
+
+従って $|u(x)-u(y)|\le e^{\epsilon_r}M_B^a\mathcal L_r(\gamma)$
+である．$x-y$ と平行な $e$ をとると左辺は
+$|x-y|-\epsilon_r$ 以上である．この選択を許すのは
+各 $e$ で全ての二点への延長を先に行ったためである．
+\end{proof}

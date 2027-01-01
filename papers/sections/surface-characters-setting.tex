@@ -235,3 +235,49 @@ Ikonen \cite[命題4.2，定理4.16]{Iko} の等温表示を内部でとれる�
 \cite[定理91.1]{Variation} の二つの場合のうち後者に
 定理\ref{thm:surface-limit-must-be-a-disc}を適用する．
 \end{proof}
+
+\subsection{円板の内部の接錐}
+
+\begin{theorem}\label{thm:interior-angles-of-a-disc-limit}
+定理\ref{thm:surface-characters}の設定で内部の全ての点で接錐は一意で，
+平坦円錐である．極限測度を単位球で正規化すると円錐の面積の定数倍になる．
+二次元 Euclid 正則点でない内点は内部で局所有限であり，
+その角度は
+\[
+            \pi/3,\quad \pi/2,\quad 2\pi/3,\quad \pi,\quad
+                      4\pi/3,\quad 3\pi/2,\quad 5\pi/3
+\]
+のいずれかである．$J\cH\not\subset E$ または
+$\dim A=1$ かつ $A\subset J\cH$ のときには $\pi$ に限られる．
+\end{theorem}
+
+定理\ref{thm:a-unique-cone-at-every-interior-point}で，
+$\Delta_0\log(Q/w)$ の一点での質量から角度と面積比を求める．
+対数の主要項を引いた後の一次微分を使い，細い集合を通る曲線にも
+長さの下界を示す．第\ref{sec:lines-and-lattices-seen-from-an-oriented-frame}節
+以降では，水平な枠から見える直線または格子をほとんど全ての円周上で運ぶ．
+定理\ref{thm:the-possible-angles-in-the-interior}で，
+一周による変換の極限から角度を制限する．
+この議論で必要な微分の評価は内部におけるものである．
+
+\subsection{格子による曲率の式}
+\begin{theorem}\label{thm:lattice-and-superharmonic-density}
+定理\ref{thm:surface-characters}の設定で，さらに
+\[
+     J\cH\subset A
+      \quad\text{または}\quad
+     J\cH\subset E,\quad \dim A=1,\quad A\not\subset J\cH
+\]
+を仮定する．体積密度 $w$ の三乗は内部で等温座標に関して優調和である．
+特に内部のコンパクト部分では $w$ に正の本質的下界がある．
+\end{theorem}
+
+定理\ref{thm:level-curves-and-the-mass-of-the-laplacian}では，
+一般の等高線に沿う変換を使い，円錐点を避けて
+$\log Q$ の微分が局所二乗可積分となることを示す．
+ここまでは水平直線だけを得る場合にも成立する．
+上の仮定の下では，さらに
+定理\ref{thm:the-matrix-equation-on-the-space-of-lattices}で
+全格子の空間の右不変な形式を用い，行列の方程式を導く．
+定理\ref{thm:a-superharmonic-power-of-the-volume-density}で
+その歪対称成分と Bochner 不等式を合わせる．

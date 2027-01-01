@@ -1,0 +1,53 @@
+% !TeX root = ../surface-characters.tex
+\section{ほとんど全ての円周に沿う運搬}
+\label{sec:transport-of-the-mark-around-almost-all-circles}
+
+\begin{lemma}\label{lem:transport-of-the-mark-around-almost-all-circles}
+等温座標の中の固定した中心に対して，ほとんど全ての半径の円周
+$\gamma$ で，時刻の始点を適当にとると次が成り立つ．
+円周を正の向きに角度 $t$ で動き，
+\begin{equation}\label{eq:transport-of-the-mark-around-almost-all-circles}
+     M'(t)=L_{\gamma(t)}(\dot\gamma(t))M(t),\qquad M(0)=I
+\end{equation}
+を解く．このとき $M(2\pi)$ はある直線またはある全格子を保つ．
+保つ対象の種類は命題\ref{prop:lines-and-lattices-seen-from-an-oriented-frame}
+に従う．
+\end{lemma}
+\begin{proof}
+$L$ の係数は局所可積分なので，ほとんど全ての半径で
+係数が可積分であり，上の解は可逆で絶対連続である．
+$f$ を，値域の各コンパクト部分で台をやや広げて
+$C^1$ 近似を与える可算個のコンパクトな台をもつ滑らかな関数に制限する．
+これらは点を分離し，任意の点で少なくとも一つが非零となるようにとる．
+\eqref{eq:the-uncut-equation-for-the-lattice}を極座標で用いれば，
+ほとんど全ての円周で，これら全ての $f(y(\gamma(t)))$ は
+絶対連続な周期的代表をもち，微分は
+$\mathcal A_{L(\dot\gamma)} f(y(\gamma(t)))$ である．
+始点を全ての値が一致する点に選ぶ．
+
+念のため，この結論を格子または直線そのものについて使う手続きを記す．
+$\xi(t)=y(\gamma(t))$，$B(t)=L(\dot\gamma(t))$ とする．
+$C^1$ 近似と $\int|B|<\infty$ により，任意の $f\in C_c^\infty$ に対して
+\[
+                     \frac{d}{dt} f(\xi)=\mathcal A_B f(\xi)
+\]
+が絶対連続な代表で成立し，両端の値は $f(\xi(0))$ となる．
+実際，値と微分の差はそれぞれ一様ノルムと
+$C^1$ ノルムの定数倍に対する上界をもつ．
+$t$ に依存する試験 $f_t$ にも，両端でそれぞれの試験を用い，
+右辺に $(\partial_t f_t)(\xi)$ を加えればよい．
+ここでは共通のコンパクトな台をもち $t$ について $C^1$ ノルムで
+絶対連続で，時間微分が同ノルムで可積分な試験を使う．
+分割の上の折れ線補間で時間微分を $L^1$ 近似すれば，
+固定した試験の有限和に対する積の微分則から従う．
+
+特に $f_t(\xi)=f(M(t)^{-1}\xi)$ とする．
+$M$ とその逆は有界であり，台は共通のコンパクト部分に入る．
+このとき二項の和は零である．従って
+$f(M(2\pi)^{-1}\xi(0))=f(\xi(0))$ が全ての $f$ で成立する．
+これで主張を得た．また，同じ証明により途中でも
+$\xi(t)=M(t)\xi(0)$ がほとんど至る所成立する．
+\end{proof}
+
+円周が元の曲面の最短線であることは使っていない．
+また，各小円板で格子の連続な基底を先に選ぶ必要もない．

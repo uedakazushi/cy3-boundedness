@@ -1,0 +1,31 @@
+% !TeX root = ../surface-characters.tex
+\section{格子の関数に対する切断の除去}
+\label{sec:removing-the-cutoff-for-functions-of-a-lattice}
+
+\begin{proposition}\label{prop:removing-the-cutoff-for-functions-of-a-lattice}
+前節の記号で，任意の $f\in C_c^\infty$ に対し平面上で
+\begin{equation}\label{eq:the-uncut-equation-for-the-lattice}
+    f(y)\in W^{1,p}_{\mathrm{loc}}(dz),\qquad
+                     \partial_i f(y)=\mathcal A_{L_i} f(y)
+                                       \qquad(1\le p<2)
+\end{equation}
+が成り立つ．
+\end{proposition}
+\begin{proof}
+補題\ref{lem:logarithmic-truncations-near-a-zero-of-the-chart}の
+$\zeta_N$ は平面で局所的に $W^{1,2}$ に属し，
+$D\zeta_N\to0$ が局所 $L^2(dz)$ で成立する．
+$\chi(Q)$ は $Q\ge e^{-4N}$ で一となるようにとる．
+\eqref{eq:differentiating-the-mark-in-an-isothermal-frame}で
+$\zeta_N$ との積の微分をとると
+\[
+   \partial_i(\zeta_N f(y))
+             =\partial_i\zeta_N\, f(y)+\zeta_N\mathcal A_{L_i} f(y)
+\]
+である．最初の項は局所 $L^2$ で零に収束する．
+第二項は $C_f(|\alpha|+|T|)$ 以下の絶対値をもち，
+これは局所 $L^p$ に属する．優収束により結論を得る．
+\end{proof}
+
+この命題では個々の $f$ ごとに $C_f$ が異なってよい．
+例えば格子を表す行列の成分そのものには有界性を求めていない．

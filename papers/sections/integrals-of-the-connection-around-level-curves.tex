@@ -1,0 +1,46 @@
+% !TeX root = ../surface-characters.tex
+\section{等高線での接続の積分}
+\label{sec:integrals-of-the-connection-around-level-curves}
+
+ここからは $\mu=\Delta_0P$ が小さい円板を扱う．
+前節で得た有限個の角度のほかに，変換の跡の整数性は
+$\mu$ を一次微分で抑えるためにも使える．
+$\alpha,T,L$ は \eqref{eq:two-parts-of-the-connection-in-the-chart}
+の平面での一次形式である．
+
+\begin{lemma}\label{lem:integrals-of-the-connection-around-level-curves}
+等温座標内の平面円板 $B$ にコンパクトな台をもつ滑らかな関数
+$\varphi$ をとる．ほとんど全ての $t>0$ で $\{\varphi=t\}$ の
+各連結成分 $\Gamma$ は滑らかな単純閉曲線で，それが囲む領域を
+$D_\Gamma$ と書いて正の向きで
+\begin{equation}\label{eq:integrals-of-the-connection-around-level-curves}
+        -\int_\Gamma\alpha=
+                 \tfrac12\mu(D_\Gamma)+\tfrac12\int_\Gamma *DW
+\end{equation}
+となる．また $\Gamma$ 上で $\alpha,T,DW$ は弧長について可積分で，
+\eqref{eq:transport-of-the-mark-around-almost-all-circles}と同様に
+一周して得る変換は，適当に始点をとると，
+命題\ref{prop:lines-and-lattices-seen-from-an-oriented-frame}の種類に
+応じてある直線またはある全格子を保つ．
+\end{lemma}
+\begin{proof}
+Sard の定理により正則値だけ考えてよい．各正の正則値のレベルは
+コンパクトであり，成分は有限個である．空ならば主張はない．
+正則値の近くでは，$D\varphi/|D\varphi|^2$ の流れを使い
+小さい開区間と円周の直積の座標をとれる．
+これらの開区間は可算個で足りる．従って
+\eqref{eq:the-uncut-equation-for-the-lattice}の制限と
+補題\ref{lem:transport-of-the-mark-around-almost-all-circles}の証明が
+ほとんど全ての等高線に使える．
+
+$P$ をやや大きい円板で平滑化し，その微分を $L^1$ で近似する．
+余面積公式で部分列をとれば，ほとんど全ての正則値について
+そのレベルへの制限でも微分は弧長について $L^1$ で収束する．
+また $\mu$ が正の質量を与えるレベルは高々可算である．
+平滑化した $\mu$ の $D_\Gamma$ 上の積分は
+$\mu(\Gamma)=0$ のとき $\mu(D_\Gamma)$ に収束する．
+$D_\Gamma$ の閉包は $B$ 内に入る．
+従って Stokes の定理を近似に用いて
+$\int_\Gamma *DP=\mu(D_\Gamma)$ とできる．
+$\alpha=-(*DP+*DW)/2$ なので結論を得る．
+\end{proof}

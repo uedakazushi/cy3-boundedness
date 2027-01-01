@@ -1,0 +1,61 @@
+% !TeX root = ../surface-characters.tex
+\section{対数の主要項を引いた後の振動}
+\label{sec:the-oscillation-after-removing-a-logarithmic-pole}
+
+平面の半径 $R$ の原点中心の開円板を $D_R$ とし，
+$[v]_r$ は $D_r$ での平面平均とする．
+\begin{lemma}\label{lem:the-oscillation-after-removing-a-logarithmic-pole}
+$v=P_*,W$ の各々に対して $v_r(z)=v(rz)-[v]_r$ とおくと，
+$r\downarrow0$ のとき任意の固定した $R\ge1$ に対して
+\begin{align}
+        v_r&\longrightarrow0\quad\text{in } W^{1,p}(D_R)
+                                         \quad(1\le p<2),\notag\\
+            \exp(q|v_r|)&\longrightarrow1\quad\text{in } L^1(D_R)
+                                         \quad(0<q<\infty) .
+                                     \label{eq:the-oscillation-at-a-planar-scale}
+\end{align}
+$W$ では $p=2$ にも成立する．
+\end{lemma}
+\begin{proof}
+\proofstep{測度の項}
+$P_*$ の調和な項は直ちに扱える．積分の微分の核は
+$z/|z|^2$ で，平行移動しても固定円板上の $L^p$ ノルムが
+$p<2$ で一様有界である．$z$ を $rz$ に替えた後の微分の核は
+$(z-y/r)/|z-y/r|^2$ である．$y\ne0$ を固定するとこれは
+$D_R$ 上で一様に零に収束する．積分の三角不等式と
+$\sigma(\{0\})=0$ により微分の収束を得る．平均は $D_1$ で零なので
+Poincaré 不等式が使える．
+
+次に $|y|\le 2Rr$ の部分の質量を $b_r$ とする．
+$b_r\to0$ である．この部分で平均を引いた核は
+$\log|z-y/r|$ からその $D_1$ での平均を引いたもので，
+平均の絶対値は $C_R$ 以下である．$0<b_r$，$2qb_r\le1$ のとき，
+この部分の積分の絶対値の $2q$ 倍を指数にとった関数は，
+Jensen の不等式で
+\[
+           C_R\int_{|y|\le2Rr}
+                     \big(1+|z-y/r|^{-1}\big)\,\frac{d\sigma(y)}{b_r}
+\]
+以下である．その平面積分は一様有界である．$b_r=0$ のときは
+指数関数は一である．残りの $|y|>2Rr$ では，平均を引いた核は
+$C_R r/|y|$ 以下の絶対値をもち，積分は一様に零に収束する．
+従って $\exp(q|v_r|)$ は二乗積分が有界となり，測度収束と合わせて
+主張を得る．
+
+\proofstep{密度の項}
+系\ref{cor:the-logarithm-of-the-density-in-the-interior}から，
+$v=W$ のとき $\|D v_r\|_{L^2(D_R)}\to0$ である．
+ここで $D_1$ で平均零の $u$ には
+\[
+         \|u\|_{L^k(D_R)}\le C_R\sqrt{k}\,\|Du\|_{L^2(D_R)}
+                                          \quad(k\ge2)
+\]
+が使える．実際，滑らかな $u$ で $D_R$ 内の線分に沿って積分し，
+片方の端点を $D_R$ 上で平均すると，
+$|u-[u]_R|$ は $C_R |z|^{-1}1_{D_{2R}}$ と
+$|Du|1_{D_R}$ の畳み込み以下である．核の $L^{2k/(k+2)}$ ノルムは
+$C'_R\sqrt{k}$ 以下なので Young の不等式を使う．
+$D_1$ 上でもう一度平均すれば $[u]_R$ も抑えられる．
+近似で $W^{1,2}$ に移る．指数関数の級数にこの評価を使い，
+$k!\ge(k/e)^k$ を用いると，定数項を除いた積分は零に収束する．
+\end{proof}

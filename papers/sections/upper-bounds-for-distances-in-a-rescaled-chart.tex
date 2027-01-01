@@ -1,0 +1,39 @@
+% !TeX root = ../surface-characters.tex
+\section{座標で拡大したときの距離の上界}
+\label{sec:upper-bounds-for-distances-in-a-rescaled-chart}
+
+平面上で $|z|^{-a}|dz|$ の長さによる距離を $d_a$ とする．
+原点は穴をあけた平面の完備化で加える．
+極座標の動径を $s=|z|^{1-a}/(1-a)$ に変更すれば
+\begin{equation}\label{eq:angle-of-the-conformal-cone}
+               ds^2+(1-a)^2s^2\,d\theta^2
+\end{equation}
+となる．また
+\[
+            d_r(x,y)=\ell_r^{-1}d(\Phi_r(x),\Phi_r(y))
+\]
+とする．$d$ は $Y$ の距離である．
+
+\begin{lemma}\label{lem:upper-bounds-for-distances-in-a-rescaled-chart}
+任意の $r\downarrow0$ の列から $d_r$ が
+$\R^2\times\R^2$ の各コンパクト部分で一様に収束する部分列をとれる．
+極限 $d_\infty$ は $d_\infty\le d_a$ を満たす．
+\end{lemma}
+\begin{proof}
+一方の端点を固定した距離は $Y$ で Lipschitz 関数なので，
+\eqref{eq:agreement-of-the-two-dirichlet-integrals}から
+\[
+                   |D_y d_r(x,y)|\le \lambda_r(y)
+\]
+を得る．右辺は $q>2$ のある $q$ で各固定円板上 $L^q$ 有界である．
+Morrey の不等式により有界部分の距離は各変数について一様に
+Hölder 連続であり，対角上零なので一様有界でもある．
+従って対角選択ができる．
+
+$y$ の微分の弱収束と右辺の強収束により
+$|D_y d_\infty(x,y)|\le |y|^{-a}$ となる．
+原点以外の小円板上で右辺の上限を使うと，
+連続な左の距離関数の Lipschitz 定数はその上限以下である．
+線分ごとに分けて細分し，原点を避ける折れ線による長さの下限をとれば
+$d_a$ が上界となる．原点も連続性により含まれる．
+\end{proof}
