@@ -1,0 +1,142 @@
+% !TeX root = ../limit-duality.tex
+\section{二つの尺度での整数のずれの補正}\label{sec:angle-corrections}
+
+第\ref{sec:fifth-periods}節の二つの実一次独立な数を
+近似列の整三次類の周期として実現できると矛盾する．
+ここでは，頂点で円周値写像が最初の角座標の整数倍だけずれるときに，
+どのような補正で十分かを示す．
+
+\subsection{頂点と辺での条件}
+
+$\mathfrak a$ は $\R^3$ の開単位球内に台をもつ全積分一の滑らかな
+回転不変三形式とする．滑らかな実三座標 $z$ と
+$\R/\Z$ 値の角座標 $\theta$ による
+\[
+                         \sigma=z^*\mathfrak a\wedge d\theta
+\]
+を考える．これらは開集合上でよく，常にその外側の帯で $|z|>1$ として
+零延長する．角座標は同じ $z$ の上で整数結合してよい．
+水平の向きを変える場合は角座標も符号を変える．
+このデータを区間上で動かすとき，
+区間と $X_i$ 上の閉四形式を時間方向に縮約し積分した三形式を
+$\beta$ と書く．途中で有限個に分けてもよい．
+\[
+         d\beta=\sigma_{\mathrm{end}}-\sigma_{\mathrm{start}},\qquad
+         N_i(\theta)=\int_{X_i}\sigma\wedge H_i\in\Z
+\]
+であり，$N_i(\theta)$ は移動で変わらない．
+角座標を定数だけ移す操作も移動に含める．
+
+有限個の頂点を結ぶ連結な有限有向グラフで，
+第五の長さでの向きつきの指標の整数の釣り合いを一つ固定する．
+必要なら指標が零の辺も加える．$I'$ は \eqref{eq:fifth-form}の辺積分の和である．
+各 $X_i$ の頂点に対応する領域で，同じ実三座標を使って
+第一の角座標 $a_{i,x}$ と，第五の長さの指標格子の基底ごとの角座標を選ぶ．
+後者の整数結合を $\theta_{i,x}(b')$ とする．
+頂点で一度だけ基底を選び，全ての入出辺で共有する．
+$m_i$ について正規直交な調和三形式の基底の点ごとの長さの和を $H_i'$ とし，
+\[
+               \mathcal N_i(\beta)=\int_{X_i}|\beta|H_i'\,dm_i
+\]
+とする．以下の三条件を考える．
+\begin{enumerate}
+\item 各辺 $e:x\to y$ で $a_{i,x}$ から $a_{i,y}$ への移動があり，
+その三形式 $\beta^0_{i,e}$ について
+\begin{equation}\label{eq:coarse-correction}
+    \mathcal N_i(\beta^0_{i,e})=O(1/t_i),\qquad
+    t_i\int\langle\Omega_i,\beta^0_{i,e}\rangle\,dm_i=o(1).
+\end{equation}
+その交叉数の共通値 $n_i=N_i(a_{i,x})$ は
+$\delta_i n_i\to c\ne0$ を満たす．ここで $\delta_i$ は
+\eqref{eq:angle-unit}である．
+\item 各頂点の各固定した基底指標で
+\begin{equation}\label{eq:fine-intersection}
+                   (s_i/t_i)\delta_i N_i(\theta_{i,x}(b'))=O(1)
+\end{equation}
+である．
+\item 始点の指標 $b'_x$ と運んだ終点の指標 $b'_y$ について，
+\[
+           \theta_{i,x}(b'_x)
+                  \ \longrightarrow\quad
+           \theta_{i,y}(b'_y)+k_{i,e}a_{i,y},\qquad k_{i,e}\in\Z
+\]
+という移動がある．その三形式を $\beta_{i,e}$ とすると
+\begin{equation}\label{eq:fine-correction}
+      \mathcal N_i(\beta_{i,e})=O(1/s_i),\qquad
+          s_i\sum_e\int\langle\Omega_i,\beta_{i,e}\rangle\,dm_i\to-I' .
+\end{equation}
+\end{enumerate}
+移動では両端で指定した座標に正確に合わせる．
+実座標については向きの符号を含めた固定直交変換を許す．
+
+\begin{proposition}\label{prop:angle-corrections}
+この三条件があれば，ある整三次類 $u_i$ について
+\begin{equation}\label{eq:fifth-integral}
+         \|u_i\|=O(\sqrt{V_i}/s_i),\qquad
+       \frac{s_i Q_i(u_i,\widehat\Omega_i)}{\sqrt{V_i}}
+                                   \longrightarrow-\xi_0 I'/\sqrt8
+\end{equation}
+となる．ここで $\xi_0$ は \eqref{eq:angular-period}の規格化で決まる
+絶対値一の一定の複素数である．特に $n_i$ が非有界でも，それを長さの評価に掛ける必要はない．
+\end{proposition}
+\begin{proof}
+交叉数が保たれることから
+\[
+        k_{i,e}n_i=N_i(\theta_{i,x}(b'_x))-N_i(\theta_{i,y}(b'_y)).
+\]
+よって $|k_{i,e}|\le C t_i/s_i$ である．
+さらに全ての辺の和をとると，頂点ごとの釣り合いと
+$N_i$ の加法性から右辺が零となる．$n_i\ne0$ だから
+$\sum_e k_{i,e}=0$ である．
+
+終点が $y$ である辺について $k_{i,e}$ を加えたものを $K_{i,y}$ とする．
+グラフの全域木の一つの根を選び，葉から順に各部分木の
+$K_{i,y}$ の和を根の方へ送る．
+具体的には木の辺の係数 $l_{i,e}$ を，
+入る係数の和から出る係数の和を引いたものが各頂点で
+$-K_{i,y}$ となるように整数で選べる．
+絶対値は $\sum_e |k_{i,e}|$ 以下であり，向きを逆に使うときは
+負の係数とすればよい．木に属さない辺の係数は零とする．
+
+こうして
+\[
+                \beta_i=\sum_e(\beta_{i,e}+l_{i,e}\beta^0_{i,e})
+\]
+は閉じ，その周期は整数となる．
+後者は \cite[第20.5.1節]{XLi} の相対鎖の議論である．
+各頂点で $a_{i,y}$ も含めた全ての角座標を一つのトーラス値写像にし，
+その不変一形式の整数結合を用いる．
+各移動の積分を整数を法として両端の相対三サイクルの値の差に直すと，
+実座標が同じで角座標の符号つき和が円周値写像として零なので，
+各頂点でそれらの値が相殺する．
+ここでは四形式の実コホモロジー類の釣り合いだけを使うのでは足りない．
+
+\eqref{eq:coarse-correction}より補正の $\mathcal N_i$ は
+$O((t_i/s_i)/t_i)=O(1/s_i)$ で，
+$\Omega_i$ との内積の積分に $s_i$ を掛けた値は $o(1)$ となる．
+従って \eqref{eq:fine-correction}が補正後にも成り立つ．
+命題\ref{prop:angular-phase}の調和射影と同じく
+$u_i=[\beta_i]$ に対し \eqref{eq:fifth-integral}を得る．
+\end{proof}
+
+\begin{corollary}\label{cor:fifth-obstruction}
+定理\ref{thm:fifth-periods}の仮定の下で，同定理から得る二つの釣り合いを
+固定する．上記三条件を同じ部分列で両方に対して満たすことはできない．
+\end{corollary}
+\begin{proof}
+実際，$V_i\asymp t_i s_i v_i$ だから
+$V_i/s_i^2=O(t_i)\to0$ である．
+\eqref{eq:fifth-integral}により二つの整三次類のノルムの積が
+$O(V_i/s_i^2)$，周期の面積が $V_i/s_i^2$ の正の定数倍以上となる．
+これは \cite[系18.2]{Short} に反する．
+$b_3=2$ の場合も命題\ref{prop:angular-phase}と同じ交叉数の議論が使える．
+\end{proof}
+
+第一の尺度だけでの移動には命題\ref{prop:angular-phase}と
+命題\ref{prop:integral-angle}が使える．
+\eqref{eq:first-normal}から，向きつき第一の生成元は
+$j>0$ となるように選べて，その $\eta$ は零である．
+しかし第五の長さでの角座標を使うために実座標の台を狭くする場合は，
+第一の移動との接続も別に確かめる必要がある．
+また \eqref{eq:fine-correction}はここでは仮定であり，
+極限の辺上での指標の運搬だけからはまだ従わない．

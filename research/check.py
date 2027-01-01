@@ -1448,4 +1448,30 @@ def record_scales50():
             assert 0<=env[j]-env[j+1]<=max(0,vals[j]-vals[j+1])*int(bool(vals[j]==env[j]))
 record_scales50()
 
+# Limit duality, Sections 56–58. Two-scale mass, the anti-invariant
+# normal block and integral corrections on rooted trees.
+def second_torus51():
+    t,s,x,y,b = symbols("t51 s51 x51 y51 b51", positive=True)
+    assert simplify(t**-3*(t/s)**4-t/s**4)==0
+    J = Matrix([[0,-1],[1,0]])
+    W = Matrix([[x,y],[y,-x]])
+    assert W+J.T*W*J==Matrix.zeros(2)
+    assert (W.T*W).trace()==2*(x*x+y*y)
+    assert 3+b-R(4,3)*(1-b)==R(5,3)+R(7,3)*b
+    for n in range(2,35):
+        for period in (1,3,19,10**12+1):
+            a = [period*(j*j-7*j)+13 for j in range(n)]
+            shifts = [(a[j]-a[(j+1)%n])//period for j in range(n)]
+            assert sum(shifts)==0
+            residual = [shifts[j-1] for j in range(n)]
+            balance = residual.copy()
+            for j in reversed(range(1,n)):
+                parent = (j-1)//2
+                coefficient = balance[j]
+                assert abs(coefficient)<=sum(map(abs,shifts))
+                balance[j]-=coefficient
+                balance[parent]+=coefficient
+            assert not any(balance)
+second_torus51()
+
 print("Auxiliary equalities and finite checks passed.")

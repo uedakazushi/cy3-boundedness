@@ -1,0 +1,159 @@
+% !TeX root = ../limit-duality.tex
+\section{第五の長さでの角座標のデータ}\label{sec:second-angular-data}
+
+以後，定理\ref{thm:horizontal-zero}の状況で
+\begin{equation}\label{eq:first-normal}
+                       r=1,\qquad A=\R\nu
+                              \quad m\text{-a.e.}
+\end{equation}
+とする．例えば系\ref{cor:slow-volume}の仮定の下で成り立つ．
+$s_i=\ell_{i,5}$，$v_i=\ell_{i,6}$ とし，
+$s_i/t_i\to0$，$v_i\le s_i$ である．
+部分列をとり $v_i\asymp s_i$ なら $r'=2$，
+$v_i=o(s_i)$ なら $r'=1$ とおく．
+
+\begin{lemma}\label{lem:first-normal}
+$Q=w/L$ は正の定数である．
+$\nu$ はその符号を運ぶ限り水平の接続 $\nabla^\perp$ で平行であり，
+$H(X)\nu=\langle h,X\rangle\nu$，$B_z=0$（$z\in\mathcal W$）である．
+特に $\mathcal W$ は水平の $\nabla^{\mathcal E}$ で保たれ，
+$H(X)$ の $\mathcal W$ への制限は跡が零である．
+\end{lemma}
+\begin{proof}
+向きつきの角座標の生成元で $|j|=Q$ だから，$Q$ は
+ほとんど全ての二点で同じ値である．
+$\nu/L$ を運び，\eqref{eq:angular-transport}から
+\[
+      \nabla^\perp_X\nu=-\Pi_{\mathcal W}H(X)\nu
+\]
+を得る．また \eqref{eq:angular-bracket}により
+$\mathfrak B\nu=0$ である．第\ref{sec:complex-character}節の式から
+右辺は $-P_0(E)$，左辺は $P_0(E)$ だから $p=0$ である．
+従って $\nu$ は平行であり，$\nu$ の固有値は
+$X\log L=X\log w$ である．
+\cite[系18.5の証明]{XLi} において $B_z\xi=0$，
+$(B_z|_{\mathcal L})_{\mathcal L}=0$ だから $B_z=0$ である．
+最後は \eqref{eq:angular-connection}による．
+\end{proof}
+
+\begin{proposition}\label{prop:second-angular-data}
+\cite[第9--10，18，20節]{XLi} の平坦な極限，熱核の微分，
+標本の結合と変分を用いる．$s_i$ で距離を，
+$s_i^4/t_i$ で $m_i$ を割った典型的な極限は，
+同じ六次元の枠の中で
+\begin{equation}\label{eq:second-angular-product}
+        (\mathcal H\oplus\R\nu)\times (A'/\Lambda'),
+                          \qquad Q\,dz\,d\mu_{A'/\Lambda'}
+\end{equation}
+である．ここで $\R\nu$ は実直線，$A'\subset\mathcal W$ は
+$r'$ 次元，$\Lambda'$ はその格子，$\mu_{A'/\Lambda'}$ は Haar 確率測度である．
+ほとんど全ての二点を結ぶ最短線に沿ってこの格子と指標を連続に運べる．
+実指標 $\lambda'$ を双対格子の運んだ基底の定係数実一次結合とすると
+\begin{equation}\label{eq:second-angular-transport}
+      \nabla_X^\perp\lambda'=-H(X)\lambda',\qquad
+          [\mathcal V,\mathcal V]\subset
+             K'=\mathcal W\ominus A' .
+\end{equation}
+特に $r'=2$ ならば括弧は零である．
+\end{proposition}
+
+\begin{proof}
+\proofstep{二つの尺度での標本}
+第\ref{sec:angular-data}節の結合に，
+\cite[補題18.2，20.4]{XLi} の標識つきの熱核の微分と
+熱核の対角の対数の切断を，$s_i$ の尺度でも加える．
+指標を載せる部分群の決定には同氏の (18.6) を使う．
+ここでの対角の対数は固定した正の有理数 $a$ ごとに
+\[
+                   -\log\big((s_i^4/t_i)p_{a s_i^2}^i(x,x)\big)
+\]
+を使う．係数は空間で一定なので，(20.6) の微分評価は変わらない．
+\cite[定理9.1--9.2，系9.4]{XLi} により
+典型的な中心およびほとんど全ての辺の全時刻で，
+\begin{equation}\label{eq:second-growth}
+             m_i(B_b)\asymp
+               b^3\min(1,b/t_i)\min(1,b/s_i)\min(1,b/v_i)
+                    \qquad (0<b\le1)
+\end{equation}
+である．定数は標本に依存する．
+従って対角の対数は各固定した $a$ ごとに有界で，
+それらの切断の Sobolev 評価と連続な代表を同氏の補題20.4と同様に得る．
+\eqref{eq:second-growth}はその結合で比較定数を変数に含めた
+標本ごとの主張である．
+
+同氏の (20.10) による全時刻での評価は半径を選ぶ前の上限であり，
+$s_i$ にもそのまま使える．従って同氏の命題10.3と補題18.2により
+極限は標識つきの平坦な平行移動商である．
+\eqref{eq:second-growth}の大半径と小半径の指数はそれぞれ $4,4+r'$ なので，
+実成分は四次元でトーラスは $r'$ 次元である．
+連続性，基底の運搬および角座標の持ち上げは同氏の補題20.4の証明に従う．
+具体的には部分群と質量係数は熱核の微分と対角から一意に復元され，
+各辺では極小値とその逆数が有界である．
+従って中心を動かした部分列でもこれらは連続な値に収束し，
+基底の変更は局所定数である．
+この段階で元の熱流から得る三つの座標勾配は実成分に入る．
+残りの一本に元の大域的な熱流の座標を要求しない．
+
+\proofstep{第四の実座標と質量}
+最初の尺度での空間は
+$\mathcal H\times(\R\nu/\Lambda)$ で，四次元密度は
+$w/L=Q$ である．この空間へ収束する列の中で
+$s_i/t_i$ の尺度を考えると，測度の規格化は
+\[
+               \frac{m_i}{t_i^3}\left(\frac{t_i}{s_i}\right)^4
+                                 =\frac{t_i}{s_i^4}m_i .
+\]
+よって \cite[命題9.12(2)]{XLi} により，最初の尺度の固定した球で
+体積に従ってもう一度中心を選ぶと，次の尺度でのコンパクト因子の
+全質量は極限で $Q$ となる．
+
+この再標本で標識が元の中心と一致することを確認する．
+最初の尺度の一つの中心列を，上述の結合での典型的な頂点にとる．
+次の尺度での熱核の微分と対角の切断は，最初の尺度の固定球で
+各成分の平均二乗偏差が零に近づき，平均と中心の値との差も零に近づく．
+これはそれらの可算個の係数について，元の中心で
+\cite[第20.2.1節]{XLi} の極大関数の有界性と Poincaré 不等式を
+使うためである．枠の Gram 行列にも同じことが成り立つ．
+従って再標本の中心での極限の標識と質量係数には元の値が使える．
+この主張は球上での確率収束で足りる．実際，次の尺度での
+各係数の平均と再標本の中心値との差も，最初の尺度の球での
+極大不等式を使えば確率で零に近づく．同様に再標本の中心で
+次の尺度の枠の共変微分の二乗平均はその尺度の単位で零に近づく．
+よって部分列でほとんど確実に同じ平坦商の同定を使える．
+
+さらに最初の尺度の極限上で円周の入射半径より小さい球を選び，
+$\nu$ 方向の座標をその球で調和近似する．
+\cite[系4.12，定理4.6]{AH} と内点勾配評価により，
+内球で勾配が一様有界で，枠での成分は $\nu$ に平均二乗で近づく．
+ここで成分の同定は \cite[命題10.3]{XLi} による．
+さらに内球で Hessian の二乗積分は零に近づく．
+調和関数の勾配の二乗から一を引き，Laplacian が有界な内点切断で
+Bochner 公式を積分すればよい．従ってその内側で再標本を行えば，
+極大不等式でこれらの平均の近似を $s_i/t_i$ の尺度でも使える．
+その尺度で中心の値を引き距離と同じ倍率で拡大すると，
+極限の実数値関数の勾配は枠で $\nu$ である．
+平行移動商で大域的な実数値関数の平行勾配は実成分に入る．
+これで第四の方向を同定できた．頂点に関するこの結果は
+有界圧縮と連続性により，ほとんど全ての辺の全時刻に及ぶ．
+
+\proofstep{垂直の括弧}
+第二の尺度の平行移動部分群は $G'=K'+\Lambda'$ で，
+その実包は $\mathcal W$ である．
+\cite[命題18.4，(18.8)]{XLi} を各垂直方向に用いると
+$[\mathcal V,G']\subset K'$ となる．$\mathcal V/\mathcal W$ が
+一次元だから，全ての括弧が $K'$ に入る．
+
+\proofstep{水平の微分}
+\cite[補題20.5の証明]{XLi} の水平勾配 $X$ による
+$D=[X,\,\cdot\,]$ は垂直空間で $\Gamma_X-H(X)$ である．
+ここで $\Gamma_X$ は正規直交枠での垂直接続行列である．
+補題\ref{lem:first-normal}により $\nu$ と $\mathcal W$ に適合した枠で
+$D$ は $\mathcal W$ を保つ．
+従って同氏の命題18.4で計量と試験方向を一次まで戻すと，
+部分群は $\mathcal W$ の中で $(I-\delta D)G'$ に変化する．
+同命題の証明末尾の局所逆写像を使えば，
+運んだ指標の成分の微分は $(D|_{\mathcal W})^t\lambda'$ である．
+実際，部分群の元と指標の内積は整数で変化せず，
+$G'$ は $\mathcal W$ を張る．これにより接続項を戻して
+\eqref{eq:second-angular-transport}を得る．
+\end{proof}
