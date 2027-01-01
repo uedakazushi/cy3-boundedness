@@ -1,0 +1,46 @@
+% !TeX root = ../split-peaks.tex
+\section{被覆の内側での曲率の二乗積分による評価}
+\label{sec:small-energy-on-covers}
+
+\begin{proof}[定理\ref{thm:local-cover-energy}の証明]
+$r=1$ とする．$v$ を固定したとき，
+$E(p,1)$ が十分小さければ $B_{3/4}(p)$ 上で
+調和半径に正の下界がある．
+実際，反すれば補題\ref{lem:cones-with-vanishing-energy}と
+補題\ref{lem:flat-singular-strata}により
+$\R^k\times(\R^{6-k}/\Gamma)$ への収束を得る．
+元の正規被覆と計量の定数倍を使っているから，
+$k=0$ は定理\ref{thm:isolated-quotient-limit}で除かれる．
+$k=2$ では命題\ref{prop:axis-energy-cost}により
+単位球の二乗積分が零に近づかない．こちらも矛盾である．
+
+従って $B_{3/4}(p)$ の調和座標内では
+計量とその逆行列の各固定階の微分の上界を使える．
+ここで必要な座標域は小さい固定半径のものだけであり，
+半径と上界は $v$ によって決まる．Ricci 平坦性によって
+\[
+                        \nabla^*\nabla\Rm=\Rm*\Rm
+\]
+である．右辺の記号は，二つの曲率の添字を縮約したものの
+一定の線形結合を表す．これは第二 Bianchi 恒等式を微分し，
+曲率の発散が零であることを使って微分の順を交換すれば従う．
+右辺の一つの曲率を係数とみて線形の方程式とし，
+調和座標の内側で $L^2$ から出発して
+各階の内部 Sobolev 評価と埋め込みを使う．
+$B_{1/2}(p)$ の各点の近くで $|\nabla^j\Rm|$ は
+$C_j(v)\|\Rm\|_{L^2(B_1(p))}$ 以下となる．
+これを元の単位に戻したものが \eqref{eq:local-cover-energy}である．
+\end{proof}
+
+\begin{corollary}\label{cor:local-cover-energy}
+同じ仮定で，$E(p,r)\le\epsilon(v)$ なら
+$y\in B_{r/4}(p)$，$0<b\le r/4$ に対して
+\[
+                           E(y,b)\le C(v)(b/r)^4 E(p,r).
+\]
+\end{corollary}
+\begin{proof}
+$B_b(y)$ は曲率を評価した範囲に入る．その体積の上界
+$\omega_6 b^6$ と定理を使えばよい．
+$\omega_6$ は六次元の Euclid 単位球の体積とする．
+\end{proof}

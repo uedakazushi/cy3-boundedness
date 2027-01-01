@@ -1,0 +1,53 @@
+% !TeX root = ../split-peaks.tex
+\section{三次元の球面商での積分}
+\label{sec:sphere-transgression}
+
+$\mathrm{SU}(2)$ を
+\[
+         g(z)=
+        \begin{pmatrix}z_1&-\overline z_2\\
+                        z_2& \overline z_1\end{pmatrix}
+                      \qquad (z\in S^3\subset\C^2)
+\]
+で単位三次元球面と同一視する．
+$\theta=g^{-1}dg$ に対して
+\begin{equation}\label{eq:sphere-transgression}
+           \left|\frac1{24\pi^2}\int_{S^3}\tr(\theta^3)\right|=1 .
+\end{equation}
+実際，単位元で第一列の長さに関する正規直交基底
+\[
+    I_1=\begin{pmatrix}i&0\\0&-i\end{pmatrix},\qquad
+    I_2=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad I_3=I_1I_2
+\]
+をとる．これらは反可換で $I_1 I_2 I_3=-I$ である．
+従って $\tr(\theta^3)$ のこの枠での値は $-12$ となる．
+左移動は第一列に関する球面の等長変換であり，その体積が
+$2\pi^2$ なので \eqref{eq:sphere-transgression}を得る．
+これで前節の一般の写像についても写像度による整数性が分かる．
+
+$\Gamma\subset\mathrm{SU}(2)$ を非自明な有限群とし，
+$\C\times(\C^2/\Gamma)$ の平坦計量を用いる．
+第一の成分を定数とし，第二の成分の半径を正の定数とする
+球面商 $L=S^3/\Gamma$ 上で，複素接束の枠に
+$\operatorname{diag}(1,g(z))$ を使う．
+$z$ は単位に規格化した第二の成分である．
+$g(\gamma z)=\gamma g(z)$ だからこの枠は商で定義される．
+複素体積形式の位相は定数行列で合わせてよい．
+この枠における平坦接続を $A_0$ とすれば
+\begin{equation}\label{eq:quotient-transgression}
+          \left|\int_L\operatorname{cs}(A_0)\right|
+                             =1/|\Gamma| .
+\end{equation}
+被覆に戻せば，$A_0$ の後ろのブロックが $\theta$ になるからである．
+
+従って，一つの境界成分だけをもつ四次元多様体の列において，
+周囲の接束とその接続が境界で上記の枠のものに一階まで近づけば，
+\eqref{eq:curvature-trace-four}と補題\ref{lem:relative-chern-integral}から
+\begin{equation}\label{eq:sphere-cost}
+               \int_M S^2\,dV_M
+                           \ \ge\ 32\pi^2(1/|\Gamma|-o(1)).
+\end{equation}
+ここで $dV_M$ は部分多様体の誘導体積であり，
+$S$ は周囲の曲率である．
+これは $|\Gamma|\ge2$ のとき
+$\pm1/|\Gamma|$ から整数までの距離が $1/|\Gamma|$ であることによる．

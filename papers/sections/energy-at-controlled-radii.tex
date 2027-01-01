@@ -1,0 +1,57 @@
+% !TeX root = ../split-peaks.tex
+\section{三次元極限での最後の長さと局所被覆}
+\label{sec:energy-at-controlled-radii}
+
+\cite[定理92.1]{Tensor}の $X_i,K_i$ に戻り，直径一の単位で
+$M_i=1+\int S_i^2\,dm_i$ とする．
+$t_i,s_i,l_i$ は第四，第五，第六の長さである．
+
+\begin{corollary}\label{cor:energy-at-controlled-radii}
+各 $v>0$ について正の定数 $c(v),C_j(v)$ があり，十分先で
+$x\in K_i$，$d(x,y)\le r/8$ に対して
+\begin{equation}\label{eq:energy-at-controlled-radii}
+ \begin{gathered}
+       r\le c(v)M_i^{-1/3},\qquad W_i(y,r)\ge v
+       \quad\Longrightarrow\\
+          \sup_{B_{r/4}(y)} r^{2+j}|\nabla^j\Rm_i|
+                       \le C_j(v) (M_i r^3)^{1/2}.
+ \end{gathered}
+\end{equation}
+ここでの定数は \cite[定理92.1]{Tensor}の定数にも依存する．
+さらに，任意の固定した $R>0$，$j\ge0$ で
+\begin{equation}\label{eq:last-radius-curvature-rate}
+    \sup_{x\in K_i}\sup_{B_{R l_i}(x)} l_i^{2+j}|\nabla^j\Rm_i|
+                    \le C_{j,R} D_i^{-5/2} t_i^{-3/4}\longrightarrow0 .
+\end{equation}
+\end{corollary}
+\begin{proof}
+$B_r(y)$ が $B_{r/2}(x)$ を含み $B_{2r}(x)$ に含まれるので，
+\cite[定理92.1(1)]{Tensor}により $2r\le1$ の範囲で
+\[
+             F_i(y,r)\le C M_i r^3 \frac{P_i(2r)}{P_i(r/2)}
+                              \le C' M_i r^3 .
+\]
+$c(v)$ を小さく定めて定理\ref{thm:downstairs-small-energy}を使えば
+\eqref{eq:energy-at-controlled-radii}となる．
+
+最後の長さでは $P_i(l_i)=l_i^6/(t_i s_i l_i)$ であり，
+$t_i s_i l_i\asymp V_i$ だから，
+$\operatorname{vol}B_{l_i}(x)\ge c l_i^6$ である．
+$r=4(R+1)l_i$ とすると，体積の単調性により
+$\operatorname{vol}B_r(x)\ge c_R r^6$ が下でも成立し，
+持ち上げで $W_i(x,r)\ge c_R$ である．
+一方 $M_i\le C D_i^4$，$l_i^2\le s_i l_i\le C D_i^{-6}/t_i$ から
+\[
+                       M_i l_i^3\le C D_i^{-5}t_i^{-3/2}.
+\]
+\cite[定理169.1]{Dual}により
+$t_i^{-1}\le C(1+\log D_i)$ である．
+従って十分先で上の第一の評価を適用でき，
+\eqref{eq:last-radius-curvature-rate}となる．
+\end{proof}
+
+この系の第二の評価には $s_i/l_i$ に対する追加の上界はない．
+しかし $l_i$ より大きい長さで第一の評価を適用するには，
+$W_i(y,r)$ を下から抑える必要がある．直径一の単位で
+$M_i^{-1/3}$ より長い半径での小さい二乗平均も，
+ここでの仮定からは得られない．

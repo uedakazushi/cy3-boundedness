@@ -27,6 +27,10 @@ $d=H^3$、$c=Hc_2(X)$、$D$ は $H/d^{1/3}$ の Ricci 平坦計量の直径と�
 
 ## 二次元極限の密度とテンソルの近似
 
+**局所被覆での小さい曲率の二乗積分。** [曲率の拡大極限稿定理28.1](../papers/sections/local-cover-energy.tex) は Picard 数一で平行な特殊ユニタリ構造をもつ射影三次元多様体の開集合の正規被覆で、$\operatorname{vol} B_r\ge v r^6$、$E=r^{-2}\int_{B_r}|\mathrm{Rm}|^2dV\le\epsilon(v)$ なら内側の半径 $r/2$ の球で $r^{2+j}|\nabla^j\mathrm{Rm}|\le C_j(v)\sqrt E$ を示す。閉 $16r$ 球がコンパクトであることを仮定する。
+
+[境界の接続](../papers/sections/relative-chern-integral.tex) を [三次元球面商](../papers/sections/sphere-transgression.tex) 上で積分し、[切り口](../papers/sections/cutting-a-quotient-axis.tex) を動かすと [命題32.1](../papers/sections/axis-energy-cost.tex) により $\mathbb R^2\times(\mathbb R^4/\Gamma)$ への非崩壊の収束で $\liminf E\ge32\pi^3/|\Gamma|$ となる。[接錐](../papers/sections/cones-with-vanishing-energy.tex) をとって [残る錐の分類](../papers/sections/flat-singular-strata.tex) と孤立商の排除を合わせる。[定理36.1](../papers/sections/downstairs-small-energy.tex) は元の球での二乗平均を用いる。[系37.1](../papers/sections/energy-at-controlled-radii.tex) は三次元極限の集中点で、最後の長さ $l$ の固定倍の球上で $l^{2+j}|\nabla^j\mathrm{Rm}|\le C_j D^{-5/2}t^{-3/4}$ を与える。
+
 **被覆内の強擬凸領域と孤立商。** [曲率の拡大極限稿定理22.1](../papers/sections/small-complex-cores.tex) は Picard 数一の滑らかな射影三次元多様体の開集合の正規被覆を扱う。強擬凸領域の中のコンパクトな正次元解析集合が、直径より境界までの距離が大きい部分に収まれば、領域内に [コンパクトな因子](../papers/sections/pulling-back-a-prime-divisor.tex) はない。[四次コホモロジー](../papers/sections/fourth-homology-of-the-domain.tex) は消え、Kähler 形式が境界で完全なら領域は Stein である。
 
 [系25.1](../papers/sections/contact-links-in-covers.tex) では Zhou の Weinstein 充填の障害を使う。[球面商の環状領域](../papers/sections/round-annuli-in-covers.tex) を除くことにより、[定理27.1](../papers/sections/isolated-quotient-limit.tex) は Ricci 平坦で非崩壊のとき、非自明な孤立平坦商の頂点の球への収束を除外する。これは曲率の積分に上界を課さず、被覆の次数を制限しない。

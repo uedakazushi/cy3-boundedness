@@ -1,0 +1,35 @@
+% !TeX root = ../split-peaks.tex
+\section{二次元の特異点集合に沿う積分の下界}
+\label{sec:axis-energy-cost}
+
+\begin{proposition}\label{prop:axis-energy-cost}
+第\ref{sec:cutting-a-quotient-axis}節の仮定の下で
+\begin{equation}\label{eq:axis-energy-cost}
+                   \liminf_i\int_{B_1(p_i)} S_i^2\,dV_{g_i}
+                                \ge \frac{32\pi^3}{|\Gamma|}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+下極限を実現する部分列をとり，前節の構成を使う．
+Sard の定理によりほとんど全ての $w$ に対して
+$z_i^{-1}(w)$ は滑らかである．その境界をもつ連結成分に
+\eqref{eq:sphere-cost}を適用すればよい．閉成分の有無は問わない．
+余面積公式で
+\[
+ \begin{split}
+     (1+o(1))\int_{B_1(p_i)} S_i^2\,dV_{g_i}
+       &\ge\int_{B_b^2}\int_{z_i^{-1}(w)} S_i^2\,dV_{z_i^{-1}(w)}\,dw\\
+       &\ge\pi b^2\,32\pi^2\big(1/|\Gamma|-o(1)\big).
+ \end{split}
+\]
+固定した $b$ で下極限をとり，その後 $b\uparrow1$ とする．
+\end{proof}
+
+\subsection{下界で検出しているもの}
+
+\eqref{eq:axis-energy-cost}は群の位数だけを用いる下界であり，
+各切り口の位相に応じた最良の係数を主張しない．
+その特徴は，切り口上の曲率方程式もその位相の分類も仮定せずに，
+境界の平坦接続の積分の小数部分だけを使えることである．
+ここで $|\Gamma|$ の因子は商において積分したことに由来する．
+近似多様体の全体積による規格化はしていない．

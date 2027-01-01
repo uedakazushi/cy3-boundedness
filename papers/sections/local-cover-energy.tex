@@ -1,0 +1,42 @@
+% !TeX root = ../split-peaks.tex
+\section{正規被覆での曲率の二乗積分と正則性}
+\label{sec:local-cover-energy}
+
+以下では計量の制御を局所非崩壊の下で示す．
+非崩壊は球そのもののほか，その上の正規被覆で仮定できる．
+
+\begin{theorem}\label{thm:local-cover-energy}
+$X$ は滑らかな連結複素射影三次元多様体で，
+$\rho(X)=1$ とし，平行な $\mathrm{SU}(3)$ 構造をもつ
+Kähler 計量を入れる．
+$\widetilde U$ は連結開集合 $U\subset X$ の連結な正規被覆で，
+以下は引き戻した計量を使う．
+$\overline B_{16r}(p)\subset\widetilde U$ がコンパクトで，
+$\operatorname{vol} B_r(p)\ge v r^6$，$v>0$ とする．
+このとき $\epsilon(v)>0$ と $C_j(v)<\infty$ が存在し，
+\begin{equation}\label{eq:local-cover-energy}
+ \begin{split}
+       E(p,r)&=r^{-2}\int_{B_r(p)}S^2\,dV\le\epsilon(v)\\
+       &\quad\Longrightarrow\quad
+       \sup_{B_{r/2}(p)} r^{2+j}|\nabla^j\Rm|
+                           \le C_j(v) E(p,r)^{1/2}
+                                      \qquad(j\ge0)
+ \end{split}
+\end{equation}
+となる．
+\end{theorem}
+
+$\widetilde U$ は完備と仮定しない．$v$ の下界を失うときには
+定数の一様性を主張しない．
+Chen と Donaldson \cite[定理3，命題1]{CD}の二次ホモロジーの条件は
+各球の境界から内部への写像に関するものであり，
+本稿の仮定に含めていない．
+また，閉多様体全体の体積を直径の六乗で割った値の下界も使わない．
+
+証明は，余次元四の特異点に必要な曲率の積分と，
+前節の孤立した商の排除を組み合わせる．
+余次元四での積分の正の下界は
+Cheeger，Colding，Tian の結果
+\cite[命題2]{CD}や Chen と Donaldson \cite[定理1]{CDI}に現れる．
+ここでは平行な $\mathrm{SU}(3)$ 構造を使い，
+球の内部だけで済む接続の積分による証明を与える．

@@ -1,0 +1,72 @@
+% !TeX root = ../split-peaks.tex
+\section{境界の枠で測る四次元の積分}
+\label{sec:relative-chern-integral}
+
+$M$ を滑らかな向きつきコンパクト四次元多様体とし，
+$E\to M$ を階数三の Hermite ベクトル束とする．
+単位の複素体積形式とそれを保つユニタリ接続を与え，
+その曲率を $\mathcal F$ とする．
+$\partial M$ 上の特殊ユニタリ枠 $e$ における接続行列を $A$ とする．
+行列値形式の積には外積を用い，
+\[
+ \mathcal P(\mathcal F)=\frac{\tr(\mathcal F\wedge\mathcal F)}{8\pi^2},
+ \qquad
+ \operatorname{cs}(A)=\frac{1}{8\pi^2}
+                 \tr\left(A\wedge dA+\frac23 A\wedge A\wedge A\right)
+\]
+とおく．
+
+\begin{lemma}\label{lem:relative-chern-integral}
+\[
+        \int_M\mathcal P(\mathcal F)
+                    -\int_{\partial M}\operatorname{cs}(A)\ \in\ \Z .
+\]
+\end{lemma}
+\begin{proof}
+境界の第一のベクトルを $M$ の上で伸ばし，内部で横断的にとる．
+実階数六は四より大きいので零点はなく，長さを一にできる．
+第二のベクトルをその直交補で伸ばし，同様に横断的にとれば，
+内部に孤立した有限個の零点をもつ．
+零点を除いてこれを単位に規格化し，
+複素体積形式で第三のベクトルをとれば，
+境界で指定した枠に一致する枠が得られる．
+
+この枠での接続行列も $A$ と書く．
+$\mathcal F=dA+A\wedge A$ と跡の巡回性により
+$d\operatorname{cs}(A)=\mathcal P(\mathcal F)$ である．
+実際，$\tr(A^4)=0$ で，
+$d\tr(A^3)=3\tr(dA\wedge A^2)$ である．
+各零点から小球を除いて Stokes の公式を使う．
+
+零点近くでは第一のベクトルを保つ滑らかな枠を別にとり，
+小球面を単位球面でパラメータ付けする．
+この滑らかな枠の接続行列の引き戻しは一階まで零に近づく．
+上の枠への変換は後ろの二成分での
+$\mathrm{SU}(2)$ 値写像であり，球を縮めると
+第二の切断の微分で与えられる実線形同型を単位に規格化した
+写像を第一列とする行列 $g$ に，滑らかに収束する．
+従って小球面での積分は，向きを除いて
+\[
+             -\frac{1}{24\pi^2}\int_{S^3}\tr((g^{-1}dg)^3)
+\]
+に収束する．ここでは $d(g^{-1}dg)=-(g^{-1}dg)^2$ を使った．
+次節の計算の通り，これは整数である．
+全ての小球を縮めると補題を得る．
+\end{proof}
+
+これを実六次元の Kähler 多様体の接束の，実四次元部分多様体への制限に
+使う．接続は周囲の Levi-Civita 接続を引き戻す．
+従って部分多様体の第二基本形式は現れない．
+$S$ の規約は第\ref{sec:split-peak-setting}節のものとする．
+任意の実正規直交四枠で
+\begin{equation}\label{eq:curvature-trace-four}
+    |\mathcal P(\mathcal F)(e_1,e_2,e_3,e_4)|
+                        \le \frac{S^2}{32\pi^2}.
+\end{equation}
+実際，$F_{ab}=\mathcal F(e_a,e_b)$ として，
+跡の分子の絶対値は
+$2|\tr(F_{12}F_{34}-F_{13}F_{24}+F_{14}F_{23})|$ であり，
+$\sum_{1\le a<b\le4}|F_{ab}|_{\C}^2$ 以下である．
+ここで複素 Hilbert--Schmidt ノルムの二乗を二倍すると
+実のそれになる．初めの二添字も両順で数えるため，
+四枠を六枠に補うと $S^2=4\sum_{a<b}|F_{ab}|_{\C}^2$ となる．

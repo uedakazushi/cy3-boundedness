@@ -1,0 +1,60 @@
+% !TeX root = ../split-peaks.tex
+\section{元の球での小さい二乗平均}
+\label{sec:downstairs-small-energy}
+
+$X$ は定理\ref{thm:local-cover-energy}と同じとし，
+$x\in X$ で $B_{16r}(x)$ の普遍被覆を考える．
+$\widetilde x$ をその上の基点とし，
+\[
+ W(x,r)=\frac{\operatorname{vol}B_r(\widetilde x)}{r^6},
+             \qquad
+ F(x,r)=r^4\av_{B_r(x)}S^2\,dV
+\]
+とおく．$W$ は \cite[第86節]{Tensor}の量である．
+$F$ は元の球での二乗平均を半径で規格化したもので，
+崩壊する場合には $E(x,r)$ と異なる．
+
+\begin{theorem}\label{thm:downstairs-small-energy}
+任意の $v>0$ について $\epsilon_1(v)>0$，$C_j'(v)<\infty$ があり，
+\begin{equation}\label{eq:downstairs-small-energy}
+ \begin{gathered}
+          W(x,r)\ge v,\qquad F(x,r)\le \epsilon_1(v)
+          \quad\Longrightarrow\\
+     \sup_{B_{r/4}(x)} r^{2+j}|\nabla^j\Rm|
+                          \le C_j'(v) F(x,r)^{1/2}\qquad(j\ge0).
+ \end{gathered}
+\end{equation}
+従ってこの場合には，$y\in B_{r/8}(x)$，$0<b\le r/8$ で
+\[
+                     F(y,b)\le C(v)(b/r)^4 F(x,r).
+\]
+\end{theorem}
+\begin{proof}
+普遍被覆内の $\widetilde x$ の周りの半径 $16r$ 未満の閉球は
+コンパクトである．実際，その長さの測地線を下で延長し，
+持ち上げることができるので，その範囲で Hopf--Rinow の証明が使える．
+
+$z\in B_{r/2}(x)$ で $B_{r/2}(\widetilde x)$ の中の持ち上げの
+個数を $N(z)$ とする．$z$ から $x$ を経て $w\in B_r(x)$ に
+至る道を持ち上げると，$B_{2r}(\widetilde x)$ 内に
+$N(z)$ 個以上の異なる $w$ の持ち上げがある．
+従って
+\[
+       N(z)\le\frac{\operatorname{vol}B_{2r}(\widetilde x)}
+                       {\operatorname{vol}B_r(x)}
+                  \le \frac{2^6\omega_6 r^6}{\operatorname{vol}B_r(x)} .
+\]
+被覆の上での曲率は引き戻しであるから，
+\begin{equation}\label{eq:downstairs-small-transfer}
+ E(\widetilde x,r/2)
+   =4r^{-2}\int_{B_{r/2}(x)}N(z) S^2\,dV
+                      \le 2^8\omega_6 F(x,r).
+\end{equation}
+体積比較から
+$\operatorname{vol} B_{r/2}(\widetilde x)\ge v(r/2)^6$ である．
+よって $\epsilon_1(v)=\epsilon(v)/(2^8\omega_6)$ とすれば
+定理\ref{thm:local-cover-energy}を半径 $r/2$ に使える．
+$B_{r/4}(x)$ 内の任意の点は上の $r/4$ 球に持ち上がるので
+\eqref{eq:downstairs-small-energy}を得る．
+最後の結論はその内側で上限によって二乗平均を抑えればよい．
+\end{proof}

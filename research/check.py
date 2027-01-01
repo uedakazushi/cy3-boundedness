@@ -3065,4 +3065,28 @@ def collar_and_intersection():
 
 collar_and_intersection()
 
+def transverse_chern_integral():
+    # split-peaks, §§29--37. Flat connection, real norms and rescaling.
+    from sympy import eye, Matrix, I, pi, sqrt, Rational as Q
+    from itertools import permutations
+    U=Matrix([[I,0],[0,-I]])
+    V=Matrix([[0,-1],[1,0]])
+    A=(U,V,U*V)
+    assert all(T.H==-T and T**2==-eye(2) for T in A)
+    def sign(p):
+        return (-1)**sum(p[j]>p[k] for k in range(len(p)) for j in range(k))
+    alt=sum(sign(p)*(A[p[0]]*A[p[1]]*A[p[2]]).trace()
+            for p in permutations(range(3)))
+    assert alt==-12 and abs(alt*2*pi**2/(24*pi**2))==1
+    assert simplify((2*2*8*pi**2)*pi-32*pi**3)==0
+    assert all(min(Q(1,g),1-Q(1,g))==Q(1,g) for g in range(2,51))
+    assert 4*2**6==2**8 and all(6-k-1>0 for k in range(3))
+    D,t,l,r,b,w,F=symbols("D t l r b w F",positive=True)
+    assert simplify(sqrt(D**4*(D**-3/sqrt(t))**3)-
+                    D**(-Q(5,2))*t**(-Q(3,4)))==0
+    assert simplify((r/2)**(-2)*w*(2*r)**6*(F/r**4)-2**8*w*F)==0
+    assert simplify((b/r)**4*F-b**(-2)*b**6*F/r**4)==0
+
+transverse_chern_integral()
+
 print("Auxiliary equalities and finite checks passed.")

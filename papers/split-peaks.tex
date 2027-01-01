@@ -25,7 +25,7 @@
 \widowpenalty=6000
 \title{Calabi--Yau 三次元多様体の曲率の拡大極限\\二方向の分裂と局所被覆}
 \author{}
-\date{2027年1月1日\quad v1.2}
+\date{2027年1月1日\quad v1.3}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -43,6 +43,8 @@
 横方向の極限が平行移動による商になることを示す．
 Picard 数一の射影三次元多様体については，開集合の正規被覆において
 球面商に近い環状領域を調べ，非自明な孤立平坦商への非崩壊の収束を除く．
+さらに，実余次元四の商の境界で接続を積分することで，
+非崩壊の正規被覆上の小さい曲率の二乗積分から内部の正則性を導く．
 \end{abstract}
 
 \input{sections/split-peak-setting}
@@ -72,6 +74,16 @@ Picard 数一の射影三次元多様体については，開集合の正規被�
 \input{sections/contact-links-in-covers}
 \input{sections/round-annuli-in-covers}
 \input{sections/isolated-quotient-limit}
+\input{sections/local-cover-energy}
+\input{sections/relative-chern-integral}
+\input{sections/sphere-transgression}
+\input{sections/cutting-a-quotient-axis}
+\input{sections/axis-energy-cost}
+\input{sections/cones-with-vanishing-energy}
+\input{sections/flat-singular-strata}
+\input{sections/small-energy-on-covers}
+\input{sections/downstairs-small-energy}
+\input{sections/energy-at-controlled-radii}
 
 \begin{thebibliography}{99}
 \bibitem{Benoist} O.~Benoist,
@@ -79,6 +91,9 @@ Picard 数一の射影三次元多様体については，開集合の正規被�
 \bibitem{CD} X.~X.~Chen and S.~K.~Donaldson,
 \emph{Volume estimates for Kähler--Einstein metrics: the three dimensional case},
 \arx{1104.0270v2}.
+\bibitem{CDI} X.~X.~Chen and S.~K.~Donaldson,
+\emph{Integral bounds on curvature and Gromov--Hausdorff limits},
+\arx{1112.1594v1}.
 \bibitem{CN} J.~Cheeger and A.~Naber,
 \emph{Regularity of Einstein manifolds and the codimension 4 conjecture},
 \arx{1406.6534v10}.
@@ -95,6 +110,9 @@ Picard 数一の射影三次元多様体については，開集合の正規被�
 \bibitem{Zhou} Z.~Zhou,
 \emph{On fillings of contact links of quotient singularities},
 \arx{2208.06086v3}.
+\bibitem{Dual} \emph{非崩壊 RCD 空間の双対性と Calabi--Yau 三次元多様体の崩壊極限}，
+\href{https://github.com/uedakazushi/cy3-boundedness/blob/main/papers/limit-duality.tex}
+{\texttt{limit-duality.tex}}，v4.7．
 \bibitem{Tensor} \emph{曲率の積分が有界な崩壊でのテンソルの近似と二次元極限}，
 \href{https://github.com/uedakazushi/cy3-boundedness/blob/main/papers/tensor-limits.tex}
 {\texttt{tensor-limits.tex}}，v2.2．
