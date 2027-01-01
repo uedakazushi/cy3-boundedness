@@ -1,0 +1,63 @@
+% !TeX root = ../split-peaks.tex
+\section{四次元の極限に現れる円錐角}
+\label{sec:flat-cone-angles-on-four-limits}
+
+$0<\theta\le2\pi$ とし，$C_\theta$ を周長 $\theta$ の円周を
+底とする二次元の平坦な距離錐とする．
+
+\begin{theorem}\label{thm:flat-cone-angles-on-four-limits}
+平行な $\mathrm{SU}(3)$ 構造をもつ閉連結六次元多様体の列が
+$\R^2\times C_\theta$ に点付き Gromov--Hausdorff 収束するとき
+\begin{equation}\label{eq:flat-cone-angles-on-four-limits}
+  \frac{\theta}{2\pi}
+       \in\left\{\frac16,\frac14,\frac13,\frac12,\frac23,
+                          \frac34,\frac56,1\right\}.
+\end{equation}
+この制限はこのような列の極限の，さらに点と単位を替えた極限にも成り立つ．
+\end{theorem}
+\begin{proof}
+単位球の体積で割り，部分列で測度つき極限 $m$ をとる．
+頂点を通る平面を除いた開集合 $U$ で
+$m$ が Lebesgue 測度の定数倍であることを確認する．
+そのため $b>0$ を固定し
+\[
+                    F_b(y)=m(B_b(y))^{1/6}
+\]
+を考える．錐の半径を $r$ とし，$r>C_\theta' b$ とすると，
+$F_b$ は平坦な座標で局所凹である．
+ここで $C_\theta'$ は半径 $10 b$ の球が平坦な座標域に入るようにとる．
+実際，極限の $\mathrm{RCD}(0,6)$ 条件から，
+近接する二中心の半径 $b$ の球に Brunn--Minkowski 不等式を使える．
+すなわち，各球の制限測度を確率に直した二つに曲率次元条件を用いると，
+途中の測度の密度の $5/6$ 乗積分は両端の $F_b$ の線形補間以上である．
+途中の台は中間点を中心とする半径 $b$ の閉球に入るから，
+Hölder 不等式で凹性が従う．球面は体積比較により測度零である．
+
+まず $\R^2$ に平行な全直線上で非負の凹関数だから，
+$F_b$ はその成分にはよらない．
+円周方向に回転して平均すると $r$ の関数であり，
+$r>C_\theta' b$ で非負凹だから非減少である．
+他方，接線方向に対称な近い二点の中点が
+両端より小さい半径をもつので，局所凹性から非増加でもある．
+よって回転平均は一定である．
+各方向での中点の凹性の差は非負で連続であり，
+その回転平均が零だから，回転する前にも零である．
+従って $F_b$ は局所アフィンである．
+$\theta<2\pi$ なら一周の後に保たれる横の定数勾配は零で，
+$\theta=2\pi$ でも外側で非負のアフィン関数なので定数である．
+
+これを $b\downarrow0$ として用いると，$U$ 上で
+$m$ は Lebesgue 測度の定数倍である．
+例えば平坦な座標内の連続なコンパクト台の関数を
+半径 $b$ の Euclid 球で平均して $m$ で積分すれば，
+Fubini の定理により元の Lebesgue 積分の
+$F_b^6/(\omega_4 b^4)$ 倍となる．左辺が元の $m$ 積分に収束し，
+正の積分をもつ一つの関数で倍率の極限が決まる．
+
+平面の周りを一周すると横の平行移動の回転角は
+符号を除いて $2\pi-\theta$ である．
+系\ref{cor:flat-four-dimensional-holonomy}で
+\eqref{eq:flat-cone-angles-on-four-limits}を得る．
+最後の主張は，各固定球の中心と距離単位を近似列で選び直して
+対角にとることによる．
+\end{proof}

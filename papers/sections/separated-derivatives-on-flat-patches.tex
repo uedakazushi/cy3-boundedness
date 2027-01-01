@@ -1,0 +1,71 @@
+% !TeX root = ../split-peaks.tex
+\section{平坦な球での熱核の微分の係数}
+\label{sec:separated-derivatives-on-flat-patches}
+
+$\tau>0$ で熱作用素を $P_\tau$，その $m_i$ に関する核を
+$p_\tau$ とする．添字 $i$ はしばしば略す．
+偶数 $k\ge2$ に対し $s=(2k+1)^{-1}$，$\tau=s b^2$ とし，
+$v\in\R^6$ に対して $E_i(v)=\sum v_j E_{i,j}$ を微分作用素とみる．
+\cite[(18.3)]{XLi}に従って各球で
+\begin{equation}\label{eq:separated-derivatives-on-flat-patches}
+ P_{i,B,k}(v,b;y)=
+ \frac{\big[P_\tau(\sqrt{\tau}\,E_i(v)P_{2\tau})^k\big](y,y)}
+      {p_{b^2}(y,y)}
+\end{equation}
+とおく．$P$ に三つの添字を付けたときはこの多項式を表す．
+
+\begin{lemma}\label{lem:separated-derivatives-on-flat-patches}
+任意の $b_i\to0$ について，部分列で全ての $B,k$ に対し，
+多項式 \eqref{eq:separated-derivatives-on-flat-patches}は
+$B$ 上で係数ごとに定数に二乗平均で収束する．極限を $P_{B,k}(v)$
+とする．重なりの各連結成分で
+\begin{equation}\label{eq:flat-patch-compatibility}
+                     P_{B,k}(v)=P_{B',k}(O_{B'B}v)
+\end{equation}
+である．
+\end{lemma}
+\begin{proof}
+\proofstep{球上での定数性}
+\cite[第18.2節，特に (18.4)--(18.5)]{XLi}の交換子の評価を使う．
+$k,v$ を固定すると多項式は有界である．
+また $V$ を $E_{i,j}$ の一つとすれば，
+$3B$ 上で $V P_{i,B,k}$ の二乗積分は零に近づく．
+ここで直径一や確率測度に依存しない局所化を確認する．
+各熱核に対し，二点間の距離を $d$，時間を $t$ として
+\[
+ \frac{C\exp(-d^2/(Ct))}{m_i(B_{\sqrt t}(y))}
+\]
+を使い，勾配には $t^{-1/2}$，Laplacian には $t^{-1}$ を掛ける．
+$y$ は両端どちらでもよい．これらの評価と対角の下界は
+Ricci 非負の場合に距離の同時拡大，測度の定数倍で同じ形を保つ．
+交換子での端の発散は商で相殺する．残りの各項では
+$|\nabla V|$ または $|[V,E_i(v)]|$ が一点に入り，
+$P_{2\tau}$ を二つに分けて部分積分すれば，
+一つの核の両端を同時に微分する必要がない．
+発散の項の係数 $\sqrt\tau\,\operatorname{div}E_i(v)$ も有界である．
+このとき同節の積分作用素の評価は，係数の点と印を付けた点との
+両方で積分が有界であることによる．時間積分の係数は
+$C((u(t-u))^{-1/2}+t^{-1})$ であり，$0<u<t$ で積分できる．
+係数を $4B$ 上に限ればその二乗積分は零に近づき，
+$4B$ の外ならば印を付けた点から一定距離を動くため，
+Gaussian 評価の指数の半分を残して $C\exp(-c/b_i^2)$ を掛けられる．
+全体の二乗積分は有界である．これで局所化した主張を得る．
+
+枠の Gram 行列式が $1/2$ 以上で一，$1/4$ 以下で零の
+滑らかな切断を掛けると，$3B$ 上で勾配の二乗積分は零に近づく．
+実際，切断上で行列を逆にでき，切断の微分にも前節の評価がある．
+従って $B$ 上の Poincaré 不等式により定数に近づく．
+切断は二乗平均で一に近づき，元の多項式が有界なので外せる．
+有限個の $v$ の値による補間と対角選択で最初の主張が従う．
+
+\proofstep{重なりでの比較}
+重なりの内側の一つの小球で両者を比較する．
+多項式の積の中の $k$ 個の場を，$E_{i,B}(v)$ から
+$E_{i,B'}(O_{B'B}v)$ に一つずつ置き換える．
+差が入る一つの点以外では場は有界で，
+上と同じ核の積分による評価で小球上の差の二乗積分は
+少し大きい球上の場の差の二乗積分の定数倍と，
+$C\exp(-c/b_i^2)$ の和以下となる．
+補題\ref{lem:unitary-transitions-of-four-gradients}でこれは零に近づく．
+小球の極限測度が正なので \eqref{eq:flat-patch-compatibility}が従う．
+\end{proof}

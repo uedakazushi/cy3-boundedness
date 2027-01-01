@@ -1,0 +1,35 @@
+% !TeX root = ../split-peaks.tex
+\section{二つの垂直方向での格子の作用}
+\label{sec:vertical-holonomy-in-two-dimensions}
+
+\begin{proof}[定理\ref{thm:flat-four-dimensional-holonomy}の証明]
+命題\ref{prop:a-lattice-from-the-trace}の $b_i$ を使い，
+各球で補題\ref{lem:trace-at-an-intermediate-time}の群を $G_B$ とする．
+\eqref{eq:flat-patch-compatibility}と最大点による記述により
+\[
+                     G_{B'}=O_{B'B}G_B .
+\]
+ここで，球ごとに収束をさらに部分列でとっても
+$P_{B,k}$ は既に一定に決まっている．
+従って $B_0$ では $H=H_{B_0}$，$\Lambda=G_{B_0}$ ととればよい．
+実際，閉路を有限個の球内の弧に分け，
+重なりでの特殊ユニタリ変換を合成すれば $\Lambda$ が保たれる．
+$H$ を点ごとに固定する特殊ユニタリ変換は恒等である．
+$H$ が少なくとも複素二次元を張り，
+残りの複素一次元以下でも行列式一の条件で作用が決まるためである．
+これで一意性も従う．
+\end{proof}
+
+\begin{proof}[系\ref{cor:flat-four-dimensional-holonomy}の証明]
+延長を $A$ とする．$A|_V$ は行列式一の直交変換である．
+$A$ はある実単位ベクトル $e\in H$ を固定するので，
+$\R e\oplus\R Je$ の直交補上で $\mathrm{SU}(2)$ に属する．
+その複素固有値は $e^{\pm i\phi}$ であり，
+実作用の複素化ではこれらが各二重となる．
+従って $A|_V$ の回転角の余弦は $\cos\theta$ と等しい．
+これは $\theta=0,\pi$ を法 $2\pi$ でとるときも同様である．
+$\Lambda$ が階数一なら $V$ 内の一本の直線を保つので
+この回転は恒等または半回転である．
+階数二なら格子の基底での跡が整数である．
+よっていずれも $2\cos\theta$ は整数となる．
+\end{proof}

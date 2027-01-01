@@ -1,0 +1,44 @@
+% !TeX root = ../split-peaks.tex
+\section{跡の中間値による非零の格子の選択}
+\label{sec:a-lattice-from-the-trace}
+
+\begin{proposition}\label{prop:a-lattice-from-the-trace}
+$p$ を含む一つの球 $B_0$ で
+\[
+  T_i(b)=-10\sum_{j=1}^6\av_{B_0}
+                P_{i,B_0,2}(\mathbf e_j,b;y)\,dm_i(y)
+\]
+とする．ある $b_i\to0$ で $T_i(b_i)=11/2$ とできる．
+そのとき補題\ref{lem:trace-at-an-intermediate-time}で
+$B_0$ に対応する $G$ は零でない離散部分群である．
+\end{proposition}
+\begin{proof}
+まず $b_i^+\to0$ を十分ゆっくりとれば，
+$\tfrac12 B_0$ 内の任意の中心に対して $b_i^+$ の単位での
+点付き極限は $\R^4$ となる．
+実際，各固定の小さい半径で，その球が極限の座標域に含まれる範囲で
+一様な収束がある．整数 $j$ に対し，半径 $j b^+$ がこの範囲に
+入るよう $b^+$ を固定してから，単位変更後のこの球での距離の誤差を
+$1/j$ 以下にし，対角にとればよい．
+補題\ref{lem:trace-at-an-intermediate-time}の証明でとった
+中心でもこの極限になる．従って $\dim K=2$，$\Lambda=0$ である．
+実際，$\R^6/G$ の次元は $6-\dim K$ で，非零の格子があれば
+コンパクトなトーラス因子がある．
+よって $T_i(b_i^+)\to4$ を得る．収束は任意の部分列に対し
+この評価を適用して分かる．
+
+逆に $0<b_i^-<b_i^+$ を十分小さくとれば，全ての中心で
+その単位での極限は $\R^6$ になる．
+各 $i$ で閉多様体の滑らかさとコンパクト性を使えばよい．
+よって同じ議論で $T_i(b_i^-)\to6$ となる．
+各 $i$ では正の熱時間での滑らかさから $T_i$ は連続である．
+十分先で中間値 $11/2$ をとる $b_i$ が得られる．
+その極限の \eqref{eq:trace-at-an-intermediate-time}において，
+$\dim K\ge1$ なら右辺は五以下であり，$G=0$ なら六である．
+従って $\dim K=0$，$G\ne0$ である．
+\end{proof}
+
+ここで $\R^6/G$ が得られたのは選んだ中心の列の上である．
+全ての中心での極限が同じであるとする必要はない．
+同じ $b_i$ を固定して，全ての座標域における
+補題\ref{lem:separated-derivatives-on-flat-patches}を使う．

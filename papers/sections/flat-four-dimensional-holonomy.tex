@@ -1,0 +1,44 @@
+% !TeX root = ../split-peaks.tex
+\section{四次元の平坦な領域でのホロノミー}
+\label{sec:flat-four-dimensional-holonomy}
+
+ここからは偏極や Picard 数の仮定を外す．
+$X_i$ を平行な $\mathrm{SU}(3)$ 構造をもつ閉連結六次元多様体，
+$m_i$ を体積の正の定数倍とし，点付き測度つき Gromov--Hausdorff 収束
+\[
+                  (X_i,g_i,m_i,o_i)\longrightarrow (Y,d,m,o)
+\]
+を仮定する．極限測度は零でなく有界集合上で有限とし，
+必要なら単位球の質量を一に直す．
+$U\subset Y$ を空でない連結な開集合で，その各点の近くで
+距離は四次元 Euclid 距離，測度は Lebesgue 測度の定数倍とする．
+従って $U$ には平坦な計量があり，曲線に沿って平行移動できる．
+
+\begin{theorem}\label{thm:flat-four-dimensional-holonomy}
+$p\in U$ とする．$T_p U$ を標準的な $\mathrm{SU}(3)$ 構造をもつ
+$\R^6$ の四次元部分空間 $H$ に等長に埋め込み，
+さらに $V=H^\perp$ に零でない離散加法部分群
+$\Lambda\subset V$ を選んで，次のようにできる．
+$U$ 内で $p$ に基点をもつ任意の閉路の平行移動は，
+$H$ と $\Lambda$ を保つ $\mathrm{SU}(3)$ の元に延長される．
+この延長は一意であり，従ってホロノミー群の準同型を与える．
+\end{theorem}
+
+ここでの $\Lambda$ は二次元格子とは限らない．
+また $H$ の複素構造による不変性も仮定しない．
+離散部分群を検出するために，近似列の小さい半径を一つ選ぶ．
+その選択には熱核を数回合成した作用素の二階の係数を使う．
+高次の係数は同じ半径で群自体を決める．
+この方法は \cite[第18.2--18.3節]{XLi}の
+微分を分けた熱核の積を使うもので，近似列全体で同一の
+崩壊の長さを先に指定する必要がない．
+
+\begin{corollary}\label{cor:flat-four-dimensional-holonomy}
+$U$ 内の閉路の平行移動がある実二平面を点ごとに保ち，
+直交する二平面で角 $\theta$ の回転であるとする．
+このとき
+\[
+                  2\cos\theta\in\{-2,-1,0,1,2\}.
+\]
+\end{corollary}
+証明は第\ref{sec:vertical-holonomy-in-two-dimensions}節で与える．

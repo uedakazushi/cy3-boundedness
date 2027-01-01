@@ -27,6 +27,10 @@ $d=H^3$、$c=Hc_2(X)$、$D$ は $H/d^{1/3}$ の Ricci 平坦計量の直径と�
 
 ## 二次元極限の密度とテンソルの近似
 
+**四次元の平坦な極限でのホロノミー。** [曲率の拡大極限稿定理48.1](../papers/sections/flat-four-dimensional-holonomy.tex) は平行な特殊ユニタリ構造をもつ閉六次元多様体の点付き測度つき極限で、距離と測度が局所的に四次元 Euclid 距離と Lebesgue 測度の定数倍になる連結開集合を考える。そのホロノミーは六次元の特殊ユニタリ作用に延長され、垂直な二平面で共通の非零の離散加法部分群を保つ。Picard 数や体積の下界に条件を置かない。
+
+[熱核の微分の係数](../papers/sections/separated-derivatives-on-flat-patches.tex) には Xingying Li 第18節を用いる。[跡](../papers/sections/trace-at-an-intermediate-time.tex) の [中間値](../papers/sections/a-lattice-from-the-trace.tex) で一つの長さを選び、[垂直な平面の回転](../papers/sections/vertical-holonomy-in-two-dimensions.tex) を制限する。[定理55.1](../papers/sections/flat-cone-angles-on-four-limits.tex) は $\mathbb R^2\times C_\theta$ が点付き極限なら $\theta/(2\pi)\in\{1/6,1/4,1/3,1/2,2/3,3/4,5/6,1\}$ を示す。
+
 **二つの調和座標の分裂が続く半径。** [曲率の拡大極限稿補題38.1](../papers/sections/integral-radius-in-four-dimensions.tex) は四次元 Euclid 球に近い半径 $h$ の球で、局所的な四次類の Poincaré 双対と Kähler 形式のペアリングの絶対値 $A$ を用い、体積に $c A h^4$ の下界を与える。[命題41.1](../papers/sections/projecting-singular-balls.tex) と [定理42.1](../papers/sections/two-levels-and-four-mass.tex) は Cheeger–Naber の特異半径を用い、面積が消える値を除いて二つの座標の分裂が、四次元球から初めて離れる半径の小さい倍数まで続くことを示す。座標の線形変換を許す。
 
 [命題43.1](../papers/sections/concentration-and-outer-class.tex) と [定理44.1](../papers/sections/two-directions-at-first-transition.tex) は三次元極限の集中点にこれを適用する。良い値の上では最初に四次元球から離れる半径 $r$ は $c\sqrt{s l}\le r=o(t)$ を満たし、その単位で二方向が分裂し曲率の二乗積分は消える。[命題45.1](../papers/sections/smallest-transition-radius.tex)、[命題46.1](../papers/sections/tilt-at-first-transition.tex) と [定理47.1](../papers/sections/transition-flat-torus.tex) は非崩壊なら極限が $\mathbb R^4\times T^2$ となることと Kähler 形式の積分の値を示す。崩壊しても二平面が複素直線から離れれば $\mathbb R^4\times S^1$ を得る。

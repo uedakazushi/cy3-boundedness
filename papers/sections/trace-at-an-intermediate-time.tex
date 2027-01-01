@@ -1,0 +1,74 @@
+% !TeX root = ../split-peaks.tex
+\section{二階の係数の跡と平行移動群}
+\label{sec:trace-at-an-intermediate-time}
+
+一つの球 $B$ を固定し，$b_i\to0$ に対して前節の部分列を使う．
+$\mathbf e_1,\ldots,\mathbf e_6$ を $\R^6$ の標準基底とする．
+$G\subset\R^6$ が閉加法部分群のとき，
+商の熱核を一方の点を零として $\R^6$ に引き戻したものを
+$p^G_t$ と書く．測度の定数倍は以下の商に影響しない．
+
+\begin{lemma}\label{lem:trace-at-an-intermediate-time}
+ある閉加法部分群 $G\subset H_B^\perp$ に対し
+\begin{align}
+          P_{B,k}(v)&=s^{k/2}
+                   \frac{\partial_v^k p^G_1(0)}{p^G_1(0)},\qquad
+                                         s=(2k+1)^{-1}, \label{eq:trace-moments}\\
+  -10\sum_{j=1}^6 P_{B,2}(\mathbf e_j)
+            &=6-\dim K-\frac{\sum_{\lambda\in\Lambda}|\lambda|^2
+                                          e^{-|\lambda|^2/4}}
+                            {2\sum_{\lambda\in\Lambda}e^{-|\lambda|^2/4}} .
+                                                \label{eq:trace-at-an-intermediate-time}
+\end{align}
+ここで $K$ は $G$ の恒等成分，$\Lambda=G\cap K^\perp$ である．
+全ての $P_{B,k}$ によって $G$ は一意に決まる．
+\end{lemma}
+\begin{proof}
+\proofstep{より小さい球での極限}
+\cite[補題18.2]{XLi}の群の復元を使う．
+ここでは $B$ の半分の球で，$m_i$ をその球の質量で割って中心を選ぶ．
+各固定した $R>0$ に対し，中心からの半径 $R b_i$ の球上の平均をとる操作は，
+非負関数のこの選択での期待値を，$B$ 上の積分の一定倍以下にする．
+実際，Fubini の定理と倍加性を使えばよい．
+従って補題\ref{lem:unitary-transitions-of-four-gradients}の
+Gram 行列と四つの勾配の成分，前節の多項式の係数は全て，
+その球上の二乗平均で同じ定数に近づき，
+$b_i^2|\nabla E_i|^2$ の平均も零に近づくような中心 $y_i$ がとれる．
+ここで正整数 $R$ と $k$ について対角にとる．
+
+$b_i$ の単位で単位球の質量を一にし，中心 $y_i$ での
+点付き測度つき極限をとる．場は $b_i E_{i,j}$ とし，
+発散は $b_i$ 倍で，四つの関数は中心での値を引いて $b_i$ で割る．
+従って \cite[命題10.3]{XLi}により，枠に対応する $\R^6$ を使った
+平行移動商 $\R^6/G$ と Haar 測度の定数倍を得る．
+四つの関数は $H_B$ の座標を成すので $G\subset H_B^\perp$ である．
+このとき \cite[補題18.2の証明，細かい球での収束]{XLi}により
+熱核の積が \eqref{eq:trace-moments}を与える．
+その適用では積を固定した大きな球で切り，
+熱核の局所一様収束と枠に沿う微分の局所二乗平均収束を用い，
+最後に Gaussian 評価で切断を除く．
+各微分の点は印を付けた点から分けてあり，
+積の他の変数で積分した後に印の点で二乗平均収束を使う．
+距離単位の変更で $\sqrt{\tau}\,E_{i}(v)$ は
+$\sqrt s$ と新しい場による微分の積となり，
+測度の定数倍は対角の分母と合わせて相殺する．
+極限では全ての場が平行移動の生成元で熱作用素と可換である．
+
+\proofstep{跡と最大点}
+$\pi$ を $K^\perp$ への直交射影とする．
+\[
+       \frac{p^G_1(z)}{p^G_1(0)}
+         =\frac{\sum_{\lambda\in\Lambda}
+                         \exp(-|\pi z-\lambda|^2/4)}
+                {\sum_{\lambda\in\Lambda}\exp(-|\lambda|^2/4)} .
+\]
+特に $k=2$ のとき $s=1/5$ であり，
+右辺の原点での Laplacian の $-2$ 倍が
+\eqref{eq:trace-at-an-intermediate-time}の右辺になる．
+この関数は実解析的で偶関数だから，
+全ての \eqref{eq:trace-moments}と原点での値一で決まる．
+最大点の集合はちょうど $G$ である．
+実際，離散部分の張る空間ではトーラスの熱核の Fourier 係数が
+全て正であるから，最大となるのは格子点のみである．
+残る Euclid 成分では Gaussian が原点でのみ最大となる．
+\end{proof}

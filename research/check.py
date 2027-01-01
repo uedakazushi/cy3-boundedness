@@ -3110,4 +3110,24 @@ def check_transition_plane():
 
 check_transition_plane()
 
+# The heat trace, the vertical characteristic polynomials and the angles
+# in split-peaks, Sections 52–55.
+def check_vertical_holonomy():
+    from sympy import Symbol, Rational, Matrix, eye, pi, cos, simplify
+    x = Symbol("x")
+    assert -2/Rational(1,5) == -10
+    assert all(6-k < Rational(11, 2) for k in range(1, 7))
+    traces = {-2:2, -1:3, 0:4, 1:6, 2:1}
+    for tr, n in traces.items():
+        rotation = Matrix([[0,-1],[1,tr]]) if n > 2 else (tr//2)*eye(2)
+        assert rotation.charpoly(x).as_expr() == x**2-tr*x+1
+        assert rotation**n == eye(2)
+        assert all(rotation**k != eye(2) for k in range(1,n))
+    steps = [j for j in range(1,13)
+             if simplify(2*cos(2*pi*Rational(j,12))) in traces]
+    assert steps == [2,3,4,6,8,9,10,12]
+
+
+check_vertical_holonomy()
+
 print("Auxiliary equalities and finite checks passed.")

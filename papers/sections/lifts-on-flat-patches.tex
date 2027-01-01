@@ -1,0 +1,45 @@
+% !TeX root = ../split-peaks.tex
+\section{平坦な開集合での近似勾配}
+\label{sec:lifts-on-flat-patches}
+
+$U$ の中で，閉包を含めてより大きな Euclid 座標域内にある
+小さい球を用いる．各球の十倍球も同じ条件を満たすようにし，
+可算個の球により $U$ を覆う．
+以下，その一つを $B$ とし，同じ文字を近似列の対応する
+中心と半径の球にも使う．球を縮めてもよい．
+$\|\cdot\|_2$ は $m_i$ によるノルムとする．
+
+\begin{lemma}\label{lem:lifts-on-flat-patches}
+四つの Euclid 座標に対し $X_i$ 上の滑らかな関数 $f_i^a$ を，
+$6B$ 上でそれらに一様に収束し，
+\begin{gather}
+ |df_i^a|+|\Delta f_i^a|+|d\Delta f_i^a|\le C,\qquad
+          \|\nabla^2 f_i^a\|_2\le C,                         \label{eq:lifts-on-flat-patches}\\
+ \|\langle df_i^a,df_i^b\rangle-\delta_{ab}\|_{L^2(6B)}
+       +\|\nabla^2 f_i^a\|_{L^2(6B)}
+       +\sup_{6B}|\Delta f_i^a|\to0                         \label{eq:lifts-on-flat-interior}
+\end{gather}
+となるようにとれる．
+二つの球の重なりで座標を等長変換により合わせれば，微分の差は
+その重なりの内部で局所二乗平均で零に近づく．
+\end{lemma}
+\begin{proof}
+$8B$ 上で各座標に一致する滑らかな切断 $f$ を
+$9B$ 内に台をもつようにとり，零で延長する．
+$q=f-\Delta f$ は有界 Lipschitz で台が有界である．
+実際，球上の測度が Lebesgue 測度の定数倍なので，
+分布の Laplacian は Euclid のものである．
+\cite[補題10.2]{XLi}のレゾルベント近似をとると，
+\eqref{eq:lifts-on-flat-patches}と勾配内積の収束，
+$\Delta f_i^a$ の局所一様収束が成立する．
+重なりでの微分の差にも同じ補題を使える．
+
+$6B$ 上で一，$7B$ の外で零である滑らかな切断の近似を，
+同じ補題の証明の通り，勾配と Laplacian が有界で
+$8B$ の内側に台をもつようにとる．
+Bochner 公式をこれで積分する．$|df_i^a|^2$ に掛かる切断の
+Laplacian は積分が零なので，$|df_i^a|^2$ を一に置き換えれば零である．
+$\langle df_i^a,d\Delta f_i^a\rangle$ は部分積分すれば
+$\Delta f_i^a$ の収束で零に近づく．
+これで Hessian の主張が従う．
+\end{proof}
