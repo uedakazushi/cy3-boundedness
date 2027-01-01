@@ -26,6 +26,8 @@ $d=H^3$、$c=Hc_2(X)$、$D$ は $H/d^{1/3}$ の Ricci 平坦計量の直径と�
 
 ## 枠の上での熱流
 
+**錐点のある球面の排除。** 直径一で閉区間に収束し、下記の変形点の条件と $r_i^3\int|\mathrm{Rm}|^{3/2}d\mu_i\to0$ が成り立つとする。[枠の展開稿定理73.1](../papers/sections/slower-interval.tex) で $u_i=o(r_i)$ かつ $s_i=o(u_i)$。最初のコンパクト因子は選んだ中心で円周の反射による閉区間となる。[命題64.1](../papers/sections/third-marked-volume.tex) で第三の長さまで球を比較する。[補題69.1](../papers/sections/prism-on-cap.tex) で錐点を囲む鎖の和の完全性を示し、[定理71.1](../papers/sections/constants-with-caps.tex) で角の微分を貼る。[定理72.1](../papers/sections/wedge-on-cap.tex) により、第三の長さで $Je$ が現れるならば初めの二方向は複素直線を張る。反射の場合も [命題65.1](../papers/sections/third-full-rotation.tex) により第三の格子が反射で保たれる。曲率の追加仮定なしに、$r_i$ と $u_i$ または $u_i$ と $s_i$ が同程度なら [系73.2](../papers/sections/slower-interval.tex) の下界が必要になる。
+
 **反射による閉区間の両端。** 下記の区間への崩壊と変形点の条件で $r_i^3\int|\mathrm{Rm}|^{3/2}d\mu_i\to0$ とする。[枠の展開稿定理63.1](../papers/sections/two-reflected-directions.tex) は、一次元の反射の場合も $s_i=o(u_i)$、初めの二方向は $\langle e,Je\rangle^\perp$ に入ることを示す。[定理53.1](../papers/sections/volume-through-cones.tex) では選んだ高さで、次の長さまで正則点と固定点の球の体積比に下界 $1/|H|$ を得る。[定理55.1](../papers/sections/nearest-axis.tex) は反射が次の格子を保つことを示す。[定理58.1](../papers/sections/exclude-invariant-axis.tex) で不変な指標を排除し、[命題62.1](../papers/sections/second-torus-periods.tex) で二形式を両端に延ばす。従って $s_i\asymp u_i$ なら $\liminf r_iD_i(c_i/d_i^{1/3})^{1/4}>0$ となる。
 
 **有限回転を含む小球の検出。** [枠の展開稿定理45.1](../papers/sections/twist-diagonal.tex) は、曲率の $3/2$ 乗平均が局所的に消え、枠が有限群 $H$ の違いを除いて決まるとき、正則表現と定ベクトルで接続を変え、その熱核の跡から平行移動の群上の確率測度を得る。[補題46.1](../papers/sections/twist-marking.tex) は比較先の群を $H$ が保つとき、跡の比がその群を決めることを示す。[定理49.1・系49.2](../papers/sections/twist-averages.tex) は球の半径を縮めるときの中央値の変動を、枠の微分の三乗と曲率の $3/2$ 乗の積分で評価する。いずれも一般の Ricci 平坦多様体での結果である。

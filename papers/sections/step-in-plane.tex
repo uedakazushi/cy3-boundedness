@@ -1,0 +1,59 @@
+% !TeX root = ../frame-development.tex
+\section{正則な点を結ぶ一歩}\label{sec:step-in-plane}
+
+前節の条件を満たす点 $v,w$ が $d(v,w)<M$ を満たすとする．
+$B_{2M}(v)$ の上で
+\begin{equation}\label{eq:step-alignment}
+              p_v=R_{vw}p_w+t_{vw}+o(1),\qquad
+                  R_{vw}\in SO(2),\qquad |t_{vw}|\le 1.1M
+\end{equation}
+とできる．
+実際，前節の模型間の比較で，まず直交変換での一致が従う．
+反転しないことは \eqref{eq:cut-orient} による．
+詳しくは両方の近似が極限の一つの座標球でアフィンな関数に収束し，
+各微分のノルムの二乗が一乗平均で一に近いので，
+命題\ref{prop:mark-frame}で微分も二乗強収束する．
+両者の二形式が同じことから向きの一致が従う．
+この主張も列を任意にとることで誤差を一様にできる．
+
+二つの写像の線型補間を
+\[
+             p_s=(1-s)p_v+s R_{vw}p_w\qquad(0\le s\le1)
+\]
+とし，$p(s,x)=p_s(x)$ による引き戻しで
+\[
+   K_{vw}=\int_0^1\iota_{\partial_s}p^*\varrho\,ds,\qquad
+                     E_{vw}=-\sigma_i\wedge K_{vw}
+\]
+とする．$\sigma_i$ は補間のパラメータには依存しない．
+$\sigma_i$ を掛けた部分では，
+$p_s$ が $\varrho$ の台に入る点は $v$ から $1.3M$ 以内である．
+これは \eqref{eq:step-alignment} と模型での距離の式による．
+従って $E_{vw}$ は零延長でき，ホモトピー公式より
+\begin{equation}\label{eq:edge-boundary}
+                d E_{vw}=F_w-F_v,\qquad k_v=k_w .
+\end{equation}
+最後は $\Phi_i$ の閉性による．
+辺は一方の向きで定め，逆向きには負号をつける．
+逆向きでも $R_{wv}=R_{vw}^{-1}$ とすれば，
+$\varrho$ の回転不変性から同じ定義となる．
+
+\begin{lemma}\label{lem:step-cost}
+$E_{vw}$ のノルムは一様有界である．
+補題\ref{lem:cap-angles}の角 $\theta_j$ が，この一歩を含む球の
+少し外まで \eqref{eq:cap-slope} を満たすなら
+\begin{equation}\label{eq:step-cost}
+                   \frac1{k_v}\int d\theta_j\wedge E_{vw}\wedge\Phi_i=o(1)
+\end{equation}
+である．ここでは中心の間の距離と使う球の半径は有界とする．
+\end{lemma}
+\begin{proof}
+$K_{vw}$ は $dp_v^k,dp_w^k$ の一様有界係数の線型結合である．
+\eqref{eq:cut-plane} により各成分は $\chi_i>1/2$ の範囲で，
+$A^*$ の像に二乗平均で近い．
+$df_i,d\theta_j$ も \eqref{eq:cone-height}，
+\eqref{eq:cap-slope} で比較でき，$1-\chi_i$ の平均は消える．
+従って補題\ref{lem:cap-wedge}により，被積分形式は
+単位体積形式に対する係数の一乗平均が零に近づく．
+\eqref{eq:cut-flux} と固定半径の球の体積比較で結論を得る．
+\end{proof}

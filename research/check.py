@@ -2308,4 +2308,28 @@ def cones_and_interval85():
     assert simplify(V/(r*S)**4-r*(V/(r*u**4)).subs(u,r*S))==0
 cones_and_interval85()
 
+
+def cut_cocycle86():
+    # M_l(g_ab)-M_j(g_ab)=-I_a;jl+I_b;jl and I_a;jl=I_a;0l-I_a;0j.
+    u=symbols("u86:95")
+    U=lambda a,j:u[3*a+j]
+    m01,m12,n=symbols("s86 s87 n86")
+    mean={(0,1):m01,(1,2):m12,(2,0):n-m01-m12}
+    def cap_constant(a,b,l):
+        m=mean[a,b]-U(a,l)+U(a,0)+U(b,l)-U(b,0)
+        return expand(m+U(a,l)-U(a,a)-U(b,l)+U(b,b))
+    for a,b in mean:
+        assert len({cap_constant(a,b,l) for l in range(3)})==1
+    assert expand(sum(cap_constant(a,b,a) for a,b in mean)-n)==0
+    # e,Je and four real directions in L. Theta has exactly one e or Je slot.
+    for phi in product((0,1),(2,3),(4,5)):
+        for w in range(2,6):
+            assert len(set((0,1,w)+phi))<6
+    # Number of balls in the slab and their cost.
+    B,C=symbols("B86 C86",positive=True)
+    assert simplify((B/C**2)*(C**3/B)-C)==0
+    assert 221+65*R(22,7)<500
+    assert 6*(10**4+2)<10**5
+cut_cocycle86()
+
 print("Auxiliary equalities and finite checks passed.")

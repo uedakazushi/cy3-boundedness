@@ -1,0 +1,79 @@
+% !TeX root = ../frame-development.tex
+\section{三重の重なりでの定数の調整}\label{sec:constants-with-caps}
+
+\begin{theorem}\label{thm:constants-with-caps}
+\eqref{eq:cap-conditions} の下で，$\mathcal W_i(2)$ に
+滑らかな実閉一形式 $\beta_i$ があり，
+\begin{equation}\label{eq:angle-with-caps}
+       |\beta_i|\le C,\qquad
+       \int_{\mathcal W_i(2)}
+             |\beta_i-c_2\chi_i(A_i^0 b)^\flat|^2\,dm_i=o(C_i)
+\end{equation}
+となる．
+\end{theorem}
+\begin{proof}
+\proofstep{積分による定数}
+三つまでの相互に辺をもつ頂点を考える．
+その共通の $k_{v_j}$ を $k$ と略記し，
+\[
+  M_l(g)=k^{-1}\int g F_l\wedge\Phi_i,\qquad
+        I_{a;jl}=k^{-1}\int d\theta_a\wedge E_{jl}\wedge\Phi_i
+\]
+とする．同じ添字の辺には $E_{jj}=0$ を使う．
+各 $M_l$ は $M_l(1)=1$ を満たし，一様ノルムに関して有界である．
+これは台の上界と \eqref{eq:cut-flux} による．
+$I_{a;jl}=o(1)$ である．
+\eqref{eq:cap-triangle} と Stokes の公式により
+\begin{equation}\label{eq:cap-exact-I}
+                      I_{a;jl}=I_{a;jh}+I_{a;hl}
+\end{equation}
+である．ここで全ての添字は最初の三つ以内の頂点からとる．
+また，$dg_{ab}=d\theta_a-d\theta_b$ なので
+\[
+        M_l(g_{ab})-M_j(g_{ab})=-I_{a;jl}+I_{b;jl}.
+\]
+積分は全て局所関数の定義域の内側に台をもつ．
+
+そこで
+\begin{equation}\label{eq:cap-cocycle}
+             c_{ab}=M_l(g_{ab})+I_{a;al}-I_{b;bl}
+\end{equation}
+とする．右辺は $l$ によらない．従って辺 $a,b$ だけで $l=a$ として
+定義でき，$c_{ba}=-c_{ab}$ である．
+三角形の三辺では一つの $l$ を使えば，$I$ の項が消え，
+$M_l(1)=1$ により
+\[
+           c_{ab}+c_{bd}+c_{da}=g_{ab}+g_{bd}+g_{da}\in\Z
+\]
+が正確に成り立つ．右辺には三つの角の実持ち上げの和を用いている．
+一方で $M_a$ の有界性と $g_{ab}$ の振れの評価，
+\eqref{eq:cap-integral} により，
+\[
+                \sup_{B_4(y_a)}|g_{ab}-c_{ab}|=o(1)
+\]
+が全ての辺について一様である．
+ここでは $M_a$ が定数を保つため，$g_{ab}$ 自体の大きさは影響しない．
+
+\proofstep{局所的な原始関数}
+$B_2(y_j)$ の被覆に従属する一の分割を $\rho_j$ とする．
+$\mathcal W_i(2)$ を覆えばよい．
+各中心の半径一の球で一となるよう距離切断を平滑化し，
+重複度の上界を使って微分も一様有界にできる．
+各球上で
+\[
+                  \theta_a'=\theta_a-
+                             \sum_j \rho_j(g_{aj}-c_{aj})\pmod\Z
+\]
+とする．重なりで三角形の式により
+$\theta_a'-\theta_b'=c_{ab}\bmod\Z$ となる．
+よって $d\theta_a'$ は一つの滑らかな閉一形式 $\beta_i$ となる．
+分割の微分を含む項は一様に $o(1)$ であり，
+残りは各微分の凸結合である．
+\eqref{eq:cap-slope} の誤差の二乗積分は各球で
+$o(C_i^3/B_i)$ であり，個数は $O(B_i/C_i^2)$ なので
+\eqref{eq:angle-with-caps} が従う．
+\end{proof}
+
+ここでは全体で一つの円周値関数を主張する必要がない．
+\eqref{eq:cap-cocycle} の定数に残る平坦なずれを許しても，
+一階微分は共通である．

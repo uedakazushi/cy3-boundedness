@@ -1,0 +1,81 @@
+% !TeX root = ../frame-development.tex
+\section{第三の格子の不変な指標}\label{sec:third-local-angle}
+
+ここから次の仮定の下で矛盾を導く．
+\begin{equation}\label{eq:cap-conditions}
+                    b=Je\in E,\qquad \Psi|_A\ne0 .
+\end{equation}
+この場合 $l=2$ を含む．
+$p$ は $A$ の座標，$D=1+\diam T'$ とする．
+$J_0=U_0^\perp=\R b\oplus(L\cap A^\perp)$ を
+垂直な三平面と呼ぶ．
+$U_0$ の向きは $e$ と $A$ の順で，$J_0$ には補空間の向きを入れる．
+$J_0$ 上で零でない $SU(3)$ 不変の三形式 $\Phi_0$ をとり，
+その正規直交体積に対する値を正とする．具体的には
+$U_0$ 上で正となる正則体積形式のある実位相の Hodge 双対を使う．
+これは正則体積形式の実部と虚部の実一次結合である．
+
+\begin{lemma}\label{lem:cap-wedge}
+$F$ を $e^\flat$ と $A^*$ のある元との外積とする．このとき
+\[
+                         b^\flat\wedge F\wedge\Phi_0=0 .
+\]
+\end{lemma}
+\begin{proof}
+残る $\Phi_0$ の三つの方向は全て $L$ に入る．
+$L$ の複素次元が二だからである．
+\end{proof}
+
+\subsection{小さい単位での写像}
+以下，長さの単位を $C_i$，すなわち $h_i$ では $s_i$ に替え，
+計量を $\bar h_i$，$f_i=(x_i-a_i)/C_i$，
+$\mathcal W_i(R)=\{|f_i|<R\}$ とする．測度は引き続き $m_i$ を使う．
+$\Phi_i$ は $\bar h_i$ に対応する平行形式とする．
+補題\ref{lem:second-slab-mass}と同じく
+\begin{equation}\label{eq:third-slab}
+  \int\psi(f_i)\,dm_i\asymp C_i,\qquad m_i(\mathcal W_i(R))\le C_R C_i,
+       \qquad m_i(B_R(z_i))\asymp C_i^3/B_i
+\end{equation}
+である．$R>0$ は固定し，中心は $|f_i(z_i)|$ 有界とする．
+最後の比較は命題\ref{prop:third-marked-volume}による．
+なお $B_i$ は $u_i/r_i$ である．
+
+$\mathcal W_i(3)$ に極大一分離集合をとり，点を $y_j$ とする．
+その個数は $O(B_i/C_i^2)$ である．
+実際，各点の小さい球は $\mathcal W_i(4)$ に入り，
+\eqref{eq:third-slab} を使える．
+固定した半径の球の重複度は一様有界である．
+
+\begin{lemma}\label{lem:cap-angles}
+定数 $c_2>0$ があり，任意の固定した大きい $R$ について，
+各 $B_R(y_j)$ に円周値の滑らかな関数 $\theta_j$ を
+\begin{equation}\label{eq:cap-slope}
+  |d\theta_j|\le C_R,\qquad
+      \av_{B_R(y_j)}|d\theta_j-c_2\chi_i(A_i^0 b)^\flat|^2\,dm_i\to0
+\end{equation}
+と一様にとれる．$d(y_j,y_k)<10$ であれば，差
+$\theta_j-\theta_k$ は $B_{R/4}(y_j)\cup B_{R/4}(y_k)$ 上で
+実数に持ち上がり，その振れは一様に $o(1)$ となる．
+\end{lemma}
+\begin{proof}
+$l=2$ なら \eqref{eq:invariant-angle} を使う．
+$l=1$ なら \eqref{eq:third-split} と格子の保存により，
+$(1+g)\Lambda$ は $\R b$ 内の格子となる．
+よってどちらの場合にも $c b^\flat\in\Lambda^*$ となる
+$c>0$ がある．
+$H'$ の各元での $T'$ のずれにこの指標を適用すると
+円周への群準同型になる．従って $c_2=N c$ を用いれば，
+指標は全ての \eqref{eq:cap-model} の商で定まる．
+定理\ref{thm:exclude-invariant-axis}の証明と同じく
+正弦と余弦の近似と印の一致により \eqref{eq:cap-slope} を得る．
+また差の正弦と余弦について Poincaré 不等式と
+一様 Lipschitz 性を使えば，指定した二球の和集合が
+$B_{R/3}(y_j)$ に入るよう $R$ を大きくとって最後の主張を得る．
+\end{proof}
+
+差の実持ち上げを $g_{jk}=-g_{kj}$ と書く．三つの中心が
+互いに距離十未満なら，共通に使える内側の球で
+$g_{jk}+g_{kl}+g_{lj}$ は一つの整数である．
+次に，この整数を保ったまま各 $g_{jk}$ に近い定数を見つける．
+底の大域的な座標や，角の差の実持ち上げに対する一様な上界は
+必要としない．

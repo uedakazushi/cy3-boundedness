@@ -1,0 +1,43 @@
+% !TeX root = ../frame-development.tex
+\section{三番目の格子に作用する群}\label{sec:third-full-rotation}
+
+\begin{proposition}\label{prop:third-full}
+$H$ は $E$ と $\Lambda$ を保つ．
+従って $b=Je$ の方向について，$l=1$ の場合も
+\begin{equation}\label{eq:third-split}
+                 E=(E\cap\R b)\oplus(E\cap L)
+\end{equation}
+となる．また任意の $|x_i(z_i)-a_i|=O(C_i)$ の中心で，
+$C_i$ を単位とする極限は，部分列で
+\begin{equation}\label{eq:cap-model}
+          \R e\times \big((A\times T')/H'\big),\qquad
+        g:(p,w)\mapsto(g p,\,g w+\alpha_g)
+\end{equation}
+と表せる．$H'\le H$ であり，$A$ 上の原点は必要に応じ移す．
+\end{proposition}
+\begin{proof}
+$l=2$ なら命題\ref{prop:rotation-later}による．
+$l=1$ では定理\ref{thm:nearest-axis}の点をとり，
+$B_i$ の単位での極限を考える．
+定理\ref{thm:two-reflected}より
+$E_2$ は $L$ 内の直線で，$g$ は $P$ と $E_2$ の両方で
+$-I$ である．従って $P\times T_2$ へのアフィン作用は固定点をもつ．
+その一つの像と高さ $(x_i-a_i)/B_i$ の極限が零となる点に注目する．
+十分小さい固定半径の球をこの点でとると，
+正則な比較点との体積比は $1/2$ となる．
+実際，$T_2$ の単射半径より小さい球で，
+\eqref{eq:exact-ball} により逆像の体積を比べればよい．
+
+ここから定理\ref{thm:nearest-axis}と同じく半径を半減する．
+最初の半径は $B_i$ の十分ゆっくり零に近づく倍数であり，
+$C_i$ との比は発散するようにする．
+$C_i\ll t_i\ll B_i$ では命題\ref{prop:third-marked-volume}により
+極限は $\R e\times A$ またはその半回転による商なので，
+補題\ref{lem:near-axis}の証明が使える．
+従って $C_i$ と比較できる最後の半径まで追跡し，
+そのときの体積比により $H'=H$ が得られる．
+平行移動の群が保たれるので $E,\Lambda$ の主張が従う．
+$L$ では $g=-I$ であるから \eqref{eq:third-split} を得る．
+最後の表示は系\ref{cor:second-affine}と同じく有限群の軌道の
+重心を使えばよい．
+\end{proof}

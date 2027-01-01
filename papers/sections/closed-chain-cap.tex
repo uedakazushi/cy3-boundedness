@@ -1,0 +1,49 @@
+% !TeX root = ../frame-development.tex
+\section{錐点を囲む鎖の和}\label{sec:closed-chain-cap}
+
+$\theta_j$ の半径は今後 $R=10^8 M$ とし，
+$d(y_j,y_k)<10$ の全ての組を辺と呼ぶ．
+$v_j$ は第\ref{sec:cuts-in-plane}節の点とし，$F_j=F_{v_j}$ と書く．
+
+\begin{proposition}\label{prop:closed-chain-cap}
+各辺に滑らかな二形式 $E_{jk}=-E_{kj}$ を割り当て，
+$dE_{jk}=F_k-F_j$，$\supp E_{jk}\subset B_{10^4M}(y_j)$
+とできる．さらに次が成立する．
+\begin{enumerate}
+ \item 三辺をもつ $j,k,l$ について
+ \begin{equation}\label{eq:cap-triangle}
+           E_{jk}+E_{kl}+E_{lj}=dL_{jkl},\qquad
+                       \supp L_{jkl}\subset B_{10^6M}(y_j).
+ \end{equation}
+ \item 各辺では $k_{v_j}=k_{v_k}$ であり，
+ $d(y_a,y_j)<10$ なら，$a=j$ も含め
+ \begin{equation}\label{eq:cap-integral}
+              k_{v_j}^{-1}\int d\theta_a\wedge E_{jk}\wedge\Phi_i=o(1)
+ \end{equation}
+ が一様に成り立つ．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+$v_j$ の選択で，模型での錐点までの距離が極限で $80M$ 以上と
+なるようにしてある．
+各辺の両点を，一様有界な歩数で，第\ref{sec:step-in-plane}節の
+一歩により結べる．実際，反例の列で $y_j$ を中心とする極限をとり，
+底 $Q$ で両点は距離 $221 M$ 以内である．
+これらを結ぶ最短線が錐点の $65M$ 近傍を通れば，
+その部分を半径 $65M$ の円周の短い弧で置き換える．
+全長は $500 M$ 以下であり，各点が錐点から $65M$ 以上離れる．
+平面なら線分でよい．
+間隔 $M/2$ 以下で分点をとり，高さ零でトーラス方向を任意に選ぶと，
+直径の上界により全空間でも隣り合う距離は $0.6 M$ 以下である．
+各分点は $f_i=0$ の点で近似できる．
+第\ref{sec:cuts-in-plane}節の模型間の比較により，
+これらの点の模型で錐点があれば，そこから $50M$ 以上離れる．
+従って例えば $2000$ 歩までで実現できる．
+
+各辺で一つの道を固定し，逆向きには逆の道を使う．
+$E_{jk}$ を一歩の形式の和とする．
+\eqref{eq:edge-boundary} と補題\ref{lem:step-cost}より，
+境界と積分の主張が従う．
+三つを結ぶ閉路の各点は $B_{10^4M}(y_j)$ に入り，
+歩数は一様有界なので，補題\ref{lem:cap-prism}を使える．
+\end{proof}

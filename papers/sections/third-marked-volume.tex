@@ -1,0 +1,65 @@
+% !TeX root = ../frame-development.tex
+\section{第三の長さまでの体積比較}\label{sec:third-marked-volume}
+
+定理\ref{thm:first-singular}の両方の場合を合わせる．
+以下の記号を固定する．
+\[
+  U_0=\R e\oplus A,\qquad
+  A=\begin{cases}P &(l=2),\\ P\oplus E_2 &(l=1),\end{cases}
+       \qquad B_i=u_i/r_i,\quad C_i=s_i/r_i,\quad C_i=o(B_i).
+\]
+$C_i$ の長さで現れる組の空間を $E$，トーラスを
+$T'=E/\Lambda$ と書く．$l=2$ なら既に $E=\R Je$ である．
+$H$ は $A$ 上で忠実に回転として作用する．
+$N=|H|$，$A$ はある向きを一つ固定する．
+補題\ref{lem:height-with-cones}と \eqref{eq:second-slab-mass} の
+高さの選択を使い，$V_t$ の半径と高さ $x_i$ は
+第\ref{sec:height-with-cones}節と同じく $r_i$ を単位とする．
+
+\begin{proposition}\label{prop:third-marked-volume}
+$C_i\le b_i=o(B_i)$，$|x_i(z_i)-a_i|\le C_1 b_i$ とする．
+定理\ref{thm:volume-through-cones}の結論は，ここでも
+\[
+         V_{b_i}(y_i)\asymp b_i^3/B_i,\qquad
+              \tau=\lim_i b_i/C_i\in[1,\infty]
+\]
+として成り立つ．すなわち \eqref{eq:cone-volume}，
+\eqref{eq:cone-weak}，\eqref{eq:cone-height} が成り立ち，
+必要な部分列で平行移動を
+\[
+   G_*=\begin{cases}
+       U_0^\perp &(\tau=\infty),\\
+       (U_0\oplus E)^\perp+\tau^{-1}\Lambda &(\tau<\infty)
+       \end{cases}
+\]
+とする表示と \eqref{eq:exact-ball} がある．
+高さは $e$ の座標に収束する．
+\end{proposition}
+\begin{proof}
+$l=2$ では定理\ref{thm:volume-through-cones}そのものである．
+$l=1$ とし，補題\ref{lem:regular-reference}の中心で
+\eqref{eq:lift-size} と命題\ref{prop:lower-blocks} を用いる．
+$C_i\le t\le B_i$ のとき $V_t(y_i)\asymp t^3/B_i$ であり，
+尺度 $b_i$ での平行移動は上の表示となる．
+正則な比較点での印とこの表示の一致は
+補題\ref{lem:regular-reference}の証明と同じである．
+
+仮に $b_i\le t\le\delta$ で
+$V_t(z_i)\ge c_0 V_t(y_i)$ とする．この範囲で $V_t(z_i)\ge c' t^3$
+であるから，\eqref{eq:cone-power} の証明で $q=3$ としてよい．
+従って二つの中央値の比較が成り立つ．
+式 \eqref{eq:two-heat-ratios} で $N=2$ の場合の議論は
+$G_*$ が $H$ 不変と仮定していないから，そのまま適用できる．
+これで仮の下界の下で全ての主張を得る．
+
+下界を外すには，比が $1/(2N)$ に下がる最大の半径をとる．
+その半径が $B_i$ 以上の場合には既に
+定理\ref{thm:volume-through-cones}の証明で排除している．
+$B_i$ との比が正の有限値に収束する場合は，
+$B_i$ の極限 \eqref{eq:second-affine} でその半径の球をとる．
+\eqref{eq:exact-ball} の証明と同じく，この球の逆像も同じ半径の
+一個以上 $|H'|$ 個以下の球の和集合だから，比の極限は
+$1/N$ 以上である．
+従って違反する半径の比は零に近づき，その半径で上の仮の下界を
+用いた議論ができて矛盾する．
+\end{proof}

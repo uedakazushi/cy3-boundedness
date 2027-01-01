@@ -1,0 +1,48 @@
+% !TeX root = ../frame-development.tex
+\section{最初の二段がともに一次元となる条件}\label{sec:slower-interval}
+
+\begin{theorem}\label{thm:slower-interval}
+第\ref{sec:interval-rescaling}節の仮定を課す．特に
+\[
+                r_i^3\int_{X_i}|\Rm(h_i)|^{3/2}\,d\mu_i\to0
+\]
+とし，$b_3>2$ なら \eqref{eq:frame-small-area} を課す．
+このとき
+\begin{equation}\label{eq:separated-first}
+                         u_i=o(r_i),\qquad s_i=o(u_i).
+\end{equation}
+補題\ref{lem:typical-lift}のように選んだ中心で，
+$r_i$ を単位にした極限のコンパクト因子は
+円周を反射で割った閉区間である．
+最初の二方向は $L=\langle e,Je\rangle^\perp$ の実二平面 $A$ を張り，
+第三の組では次の少なくとも一つが成立する．
+\begin{enumerate}
+  \item $A$ は複素直線である．
+  \item $E\subset L\cap A^\perp$ である．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+任意の部分列から定理\ref{thm:first-singular}を適用する．
+定理\ref{thm:wedge-on-cap}により $l=2$ は排除され，
+定理\ref{thm:two-reflected}と合わせて \eqref{eq:separated-first} と
+最初の二方向についての主張を得る．
+$Je\notin E$ なら \eqref{eq:third-split} と直交性を使う．
+$Je\in E$ なら定理\ref{thm:wedge-on-cap}から
+$\Psi|_A=0$ で，これは $A$ が複素直線であることと同値である．
+\end{proof}
+
+\begin{corollary}\label{cor:first-pair-growth}
+系\ref{cor:frame-growth}の設定で，$u_i\asymp r_i$ または
+$s_i\asymp u_i$ の部分列では
+\begin{equation}\label{eq:pair-growth}
+          \liminf_i r_i D_i(c_i/d_i^{1/3})^{1/4}>0 .
+\end{equation}
+とくにそのような部分列では $r_iD_i$ の下極限が正である．
+\end{corollary}
+\begin{proof}
+\eqref{eq:pair-growth} の下極限が零なら，
+Chern--Weil 公式と Hölder の不等式により部分列で
+\eqref{eq:first-scale-small} が成り立つ．
+従って \eqref{eq:separated-first} に反する．
+最後は $c_i/d_i^{1/3}$ の上界による．
+\end{proof}

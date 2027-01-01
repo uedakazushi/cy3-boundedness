@@ -1,0 +1,37 @@
+% !TeX root = ../frame-development.tex
+\section{錐点のある球面の排除}\label{sec:wedge-on-cap}
+
+\begin{theorem}\label{thm:wedge-on-cap}
+定理\ref{thm:first-singular}の設定で，第三の長さの組の
+空間 $E$ が $Je$ を含むならば $\Psi|_A=0$ である．
+従って同定理の第二の場合，すなわち非自明な有限回転による
+二次元トーラスの商は生じない．
+\end{theorem}
+\begin{proof}
+\eqref{eq:cap-conditions}を仮定する．
+定理\ref{thm:constants-with-caps}の一形式を用い，
+\[
+                         \alpha_i=\psi(f_i)\,df_i\wedge\beta_i
+\]
+を $X_i$ に零延長する．
+これは自乗零の閉二形式で，$H^2(X_i,\R)$ は
+$\bar h_i$ の Kähler 形式 $\bar\kappa_i$ の類で生成される．
+従って $[\alpha_i]=0$ であり，$\bar\kappa_i$ が平行なので
+$\int\langle\alpha_i,\bar\kappa_i\rangle_{\bar h_i}\,dm_i=0$ である．
+一方，命題\ref{prop:third-marked-volume}の
+\eqref{eq:cone-height}，\eqref{eq:cone-weak} と
+\eqref{eq:angle-with-caps} から
+\[
+        \frac{\int\langle\alpha_i,\bar\kappa_i\rangle_{\bar h_i}\,dm_i}
+                  {\int\psi(f_i)\,dm_i}
+                    \longrightarrow c_2\kappa_0(e,Je)=c_2>0 .
+\]
+実際，固定半径の被覆での一様な二乗平均の誤差は，
+\eqref{eq:third-slab} と被覆の個数から，二乗積分の和が
+$o(C_i)$ となる．分母は同じく $C_i$ と比較できる．
+これで矛盾する．
+
+$l=2$ なら $E=\R Je$，$A$ は Lagrange 平面で，
+正規直交基底 $v,w$ に対し $|\Psi(v,w)|=1$ である．
+従ってこの場合には必ず上の矛盾が得られる．
+\end{proof}
