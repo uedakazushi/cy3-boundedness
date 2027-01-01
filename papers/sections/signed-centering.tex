@@ -1,0 +1,117 @@
+% !TeX root = ../signed-development.tex
+\section{大きい定数項の取り方}\label{sec:signed-centering}
+
+実関数 $Y_i$ と，有限個の $G_{i,j}^0$ を同じ符号の規約でとる．
+後者の角の長さと微分のベクトルを $a_{i,j},\lambda_j$ とする．
+すなわち $a_{i,j}=r_i$ または $u_i$ であり，
+$G_{i,j}^0$ は \eqref{eq:character-approximation}のものである．
+全ての関数の定義域の内側で同じ長さ $t=t_i\ge b$ を考える．
+ここではまず，全ての長さが $t$ より大きい位数，
+すなわち $t=o(a_{i,j})$ かつ $Y_i$ を作った長さについても
+同様とする．
+\[
+    T_i=(Y_i,(a_{i,j}\operatorname{Im}G_{i,j}^0)_j),
+           \qquad U_{i,j}=a_{i,j}\operatorname{Re}G_{i,j}^0
+\]
+とおく．$T_i$ は一斉に符号を変える．
+$\mathcal L_i=\av_{B_t(z)}|T_i|$ とする．
+
+\begin{lemma}\label{lem:signed-centering}
+距離を $t$ で割って部分列をとる．
+$\operatorname{Re}G_{i,j}^0$ は定数 $c_j$ に局所 $L^P$ 強収束する．
+次の二つの場合に分かれる．
+\begin{enumerate}
+ \item $\mathcal L_i=O(t)$ のとき，
+ $T_i/t$ は $\tZ$ 上の奇の関数に局所 $L^P$ 強収束し，
+ 各軌道で成分ごとの平行な微分は
+ \[
+                         n^\flat,\quad (2\pi c_j\lambda_j^\flat)_j
+ \]
+ である．$c_j=\pm1$ である．
+ $U_{i,j}$ は，定数を引いて $t$ で割れば，
+ 局所 $L^P$ 強収束で零にできる．
+ \item $\mathcal L_i/t\to\infty$ のとき，$\tZ$ は二軌道からなる．
+ いずれかの側を選ぶと，定数ベクトル $T_i^*$ をとり，
+ $T_i$ の符号を $T_i^*$ に近い方に合わせた $\overline T_i$ に対し
+ \[
+             \frac{\overline T_i-T_i^*}{t},\qquad
+                   \frac{U_{i,j}-U_{i,j}^*}{t}
+ \]
+ は底の上で局所 $L^1$ 強収束する．
+ ここで $U_{i,j}^*$ も定数であり，極限は選んだ側と底との同一視で，
+ 上と同じ $T$ の微分および
+ $-2\pi s_j\lambda_j^\flat$ という $U_j$ の微分をもつ．
+ $s_j=\lim_i T_{i,j}^*/a_{i,j}$ とし，$c_j^2+s_j^2=1$ である．
+\end{enumerate}
+第二の場合，$G_{i,j}^0$ の虚部を含む他の奇の成分の読みも，
+同じ側に合わせることができる．
+\end{lemma}
+
+\begin{proof}
+実部の定数への収束は
+$t/a_{i,j}\to0$，定理\ref{thm:odd-gradients}と
+Poincaré 不等式による．
+第一の場合は命題\ref{prop:marked-modulus}により，
+各虚部が零，従って $c_j^2=1$ となる．
+系\ref{cor:normal-affine}の証明は，
+極限が二軌道でも，$T_i/t$ の有界性があれば使える．
+$U_{i,j}$ の微分は一乗平均で消え，$P$ 乗平均で有界なので，
+定数を引いた後の主張も命題\ref{prop:signed-compact}から従う．
+
+第二の場合，$T_i/\mathcal L_i$ は奇の定数ベクトルに
+各軌道上で収束し，その長さは一である．
+実際，各成分に \eqref{eq:modulus-osc}を用いると
+局所 $L^P$ 上界があり，微分は $t$ の単位で零に近づく．
+従って命題\ref{prop:signed-compact}を使える．
+非零の成分があるので二軌道である．
+選んだ軌道での単位ベクトルを $b_*$ とする．
+
+\proofstep{符号を消した行列}
+\[
+          B(T)=TT^t/|T|\quad(T\ne0),\qquad B(0)=0
+\]
+とおく．$B$ は Lipschitz で，
+$\min_{\pm}|T\pm T'|$ と $|B(T)-B(T')|$ は同程度である．
+実際，二乗したときに角を $\theta$ として，
+$1-|\cos\theta|$ と $1-\cos^2\theta$ の違いしかない．
+$B(T_i)$ は底の通常の関数で，微分の $P$ 乗平均が有界である．
+従って $B_t(z)$ の一点での値 $B(T_i^*)$ を
+平均との誤差 $O(t)$ で選び，
+$b_i=T_i^*/|T_i^*|\to b_*$ とできる．
+ここで $|T_i^*|/\mathcal L_i\to1$ である．
+任意の固定 $A$ で，Poincaré 不等式と体積比較により
+\begin{equation}\label{eq:sign-tight}
+       \left(\av_{B_{At}(z)}|\overline T_i-T_i^*|^P\right)^{1/P}
+                            \le C_A t .
+\end{equation}
+$U_{i,j}^*$ には $B_t(z)$ の平均を用いる．
+これで $s_j$ の存在を部分列で仮定でき，
+\eqref{eq:sign-tight}と $|G_{i,j}^0|\to1$ より
+$c_j^2+s_j^2=1$ である．
+
+\proofstep{中心からの微分}
+$\overline T_i$ の代わりに $B(T_i)b_i$ を用いる．
+二つの差を $t$ で割ると局所一乗平均で消える．
+実際，$T\mapsto B(T)b_i$ は $T_i^*$ で微分が恒等であり，
+$|\overline T_i-T_i^*|\le Kt$ の範囲では，
+固定した $K$ に対し Taylor 展開の誤差が $O(K^2 t^2/\mathcal L_i)$
+となる．その外の一乗平均は \eqref{eq:sign-tight}で
+$C_A K^{1-P}t$ 以下である．
+
+$B(T_i)b_i$ の微分に掛かる行列は有界で，
+極限では選んだ軌道で恒等，もう一方でその負となる．
+これは $T_i/\mathcal L_i$ の強収束と，単位ベクトルの近くでの
+$B$ の滑らかさによる．零点では微分を零としてよい．
+この係数の収束は，命題\ref{prop:signed-compact}の証明の
+奇の試験との積によっても読める．
+\eqref{eq:odd-gradients}で各方向微分を計算すると，
+$B(T_i)b_i$ の極限での微分は選んだ側で上記の $T$ の微分になる．
+実際，近似誤差は一乗平均で消え，残る因子は有界である．
+$U_{i,j}$ の微分も，同じ側での虚部の極限 $s_j$ を用いて得られる．
+定数を引いて $t$ で割った関数自体の局所コンパクト性には，
+微分の $P$ 乗上界と \eqref{eq:sign-tight}を用いる．
+これで第二の主張が従う．
+さらに $T_i$ の符号を合わせる因子は，
+$T_i/\mathcal L_i$ の極限と $b_*$ の内積に収束する．
+よって他の有界な奇の成分も同時にその側で読める．
+\end{proof}

@@ -1,0 +1,63 @@
+% !TeX root = ../signed-development.tex
+\section{調和関数を用いない部分の大きさ}\label{sec:late-defects}
+
+経路の $Lr_i$ 近傍での主張には，あらかじめ少し広い近傍を使う．
+従って，その中で必要な分だけ球を広げることができる．
+
+\begin{proposition}\label{prop:late-defects}
+互いに交わらない有限個の球 $B_{d_j}(z_j)$ をとり，
+次の性質を課せる．
+\begin{enumerate}
+ \item $v_i\le d_j=o(u_i)$ で，$\mu_i(B_{C d_j}(z_j))\le C' p_i(d_j)$
+ が任意の固定した $C$ で成り立つ．
+ 五倍球の外で $\chi_i\to1$ が一様に成り立つ．
+ 半径 $t$ で \eqref{eq:late-good}が破れれば，
+ その中心は $d_j\ge t/2$ のある五倍球内にある．
+ \item 次の二つの和が有界である．
+ \begin{equation}\label{eq:late-budgets}
+    \sum_{d_j\ge s_i} d_j^\beta\le C r_i^\beta u_i,\qquad
+    \sum_{d_j<s_i} d_j^{1+\beta}\le C r_i^\beta u_i s_i .
+ \end{equation}
+ \item 六倍球の中で零，十二倍球の外で一となる滑らかな
+ $0\le\zeta_i\le1$ があり，
+ \begin{equation}\label{eq:late-cut}
+ |d\zeta_i|\le C\sum_j d_j^{-1}\one_{B_{12d_j}(z_j)},\qquad
+ |\Delta\zeta_i|\le C\sum_j d_j^{-2}\one_{B_{12d_j}(z_j)}
+ \end{equation}
+ となる．
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+各中心ごとに \eqref{eq:late-good}を破る半径の上限の
+$3/4$ を超える違反の球を一つ残す．
+この族から残る半径の上限の $3/4$ を超えるものを選び，
+交わる球を取り除いて繰り返す．
+補題\ref{lem:late-good}より選んだ半径 $d_j$ は
+一様に $o(u_i)$ である．
+このとき同じ中心で $2d_j$ 以上には違反がなく，
+取り除いた球の元の中心は選んだ球の五倍球内にあり，
+元の違反の半径の $9/16$ より大きい半径が選ばれる．
+体積上界は補題\ref{lem:late-good}と体積比較による．
+五倍球の外では $v_i$ での同補題と滑らかな収束により
+$\chi_i\to1$ である．ここでは
+命題\ref{prop:heat-telescope}の証明と同じく，
+$\nabla x_i,Q'_i$ の内部評価と \eqref{eq:scale-lift}を使う．
+選んだ球上での $W_i^+$ の積分は
+\[
+     c r_i^{-\beta}u_i^{-1}
+     \begin{cases}
+             d_j^\beta & (d_j\ge s_i),\\
+             d_j^{1+\beta}/s_i & (d_j<s_i)
+     \end{cases}
+\]
+以上であるから，\eqref{eq:late-budgets}が従う．
+
+各球に補題\ref{lem:lower-heat}の切断を用い，
+内側で零，外側で一のものの積をとる．
+交差項の評価には，一点を十二倍球に含む球のうち
+半径が $[d,2d]$ にあるものの個数が次元だけで有界なことを使う．
+これは元の球の非交性と体積比較による．
+従って，その点における $d_j^{-1}$ の和は
+最大の逆半径の定数倍以下であり，二乗も \eqref{eq:late-cut}で抑えられる．
+\end{proof}

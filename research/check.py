@@ -1997,4 +1997,24 @@ def torus_shear71():
     assert (R1+Matrix.eye(6))[2,2]==2 and (R2+Matrix.eye(6))[3,3]==2
 torus_shear71()
 
+# Defect potential on an edge. P is conjugate to the fourth power.
+def late_scale72():
+    p,b=R(4,3),R(1,32)
+    assert 1/p+R(1,4)==1
+    a=b/(2-p)
+    c=(1+b)/(3-p)
+    assert (2+b)*a<1<(2+b)*c
+    assert 0<2-(3+b)*c and 0<1-2*a
+    assert (2-p)/b>2 and 1/c>R(3,2)
+    d,r,u,s=symbols("d72 r72 u72 s72", positive=True)
+    for k in [0,1]:
+        volume=d**(4+k)/(r*u*s**k)
+        cost=r*(d/r)**b*volume/d**4
+        assert simplify(cost-d**(b+k)/(r**b*u*s**k))==0
+        weight=(r/d)**p*volume/d**2
+        assert simplify(weight*r*u-r**p*d**(2-p+k)/s**k)==0
+    # For p=2 the same last power of s is negative.
+    assert 2-(3+b)*(1+b)/(3-2)<0
+late_scale72()
+
 print("Auxiliary equalities and finite checks passed.")

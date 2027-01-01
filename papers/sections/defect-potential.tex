@@ -1,0 +1,114 @@
+% !TeX root = ../signed-development.tex
+\section{一座標で除く区間と熱核の誤差}\label{sec:defect-potential}
+
+第\ref{sec:late-defects}節の球に，重み
+\[
+     w_j=(r_i/d_j)^P\,p_i(d_j)/d_j^2,\qquad
+                 \sigma_i^0=\sum_j w_j\delta_{z_j}
+\]
+を付ける．この重みは，長さ $r_i$ 以下の尺度で作る有界な調和関数の
+勾配の $P$ 乗に，切断の Laplacian を掛けることに対応する．
+添字 $i$ を省き，$r,u,s,v$ を四つの長さとする．
+
+\begin{proposition}\label{prop:defect-potential}
+実直線から長さの和が $o(u)$ の有限個の区間を除く．
+残る値を $c$ とし，$s\le b\le u$ とする．
+中心 $z$ を $|x_i(z)-c|\le C_0 b$ となる経路の $Lr$ 近傍の
+任意の点とする．$C_0$ は任意の固定数である．
+また，$b=u$ ならば $x_i$ に関する制限なしに同じ主張をする．
+\begin{enumerate}
+ \item $z$ では \eqref{eq:late-good}が $b$ 以上で成り立つ．
+ \item $b\le t\le r$ で，
+ \begin{equation}\label{eq:potential-cost}
+   \frac{t^2}{p_i(t)}\,\sigma_i^0(B_t(z))
+       \le C\epsilon_i
+          \begin{cases}
+            (t/u)^\beta & (t\le u),\\
+            u/t & (t\ge u).
+          \end{cases}
+ \end{equation}
+ 左辺の球を $B_{C_1t}(z)$ としても，任意の固定された
+ $C_1\ge1$ に対して定数を変えればよい．
+\end{enumerate}
+各 $j$ の点質量を，同じ全質量で $B_{C_2d_j}(z_j)$ に台をもつ
+任意の正測度に替えても，第二項の結論が成り立つ．
+\end{proposition}
+
+\begin{proof}
+$w_j$ に $ru$ を掛けたものは定数倍の範囲で
+\[
+                r^P d_j^{2-P}\quad(d_j\ge s),\qquad
+                r^P d_j^{3-P}/s\quad(d_j<s)
+\]
+である．まず
+\begin{equation}\label{eq:global-cost}
+   ru\sum w_j\le C r^P
+        \big((r^\beta u)^{(2-P)/\beta}
+              +s^{-1}(r^\beta u s)^{(3-P)/(1+\beta)}\big)
+                    =o(\epsilon_i u^2)
+\end{equation}
+を得る．\eqref{eq:late-budgets}で，和の冪が各項の冪の和以上になる
+指数を使った．第二項では $m=(3-P)/(1+\beta)>3/2$ なので，
+$u^m s^{m-1}\le u^{2m-1}=o(u^2)$ である．
+従って $t\ge u$ では $p_i(t)\asymp t^3/r$ から結論を得る．
+
+$s\le t\le u$ で
+\begin{equation}\label{eq:bad-potential}
+                ru\,\sigma_i^0(B_t(z))>
+                             \epsilon_i(t/u)^\beta t^2
+\end{equation}
+を満たす球を考える．
+大きい方の $d_j$ の寄与が右辺の半分を超えるか，
+小さい方が超えるかで分ける．
+各族で半径が残る上限の半分を超える球を選び，
+交わる球を取り除いて繰り返す．選んだ半径を $t_k$ とする．
+\[
+               a=\frac{\beta}{2-P},\qquad
+               a'=\frac{1+\beta}{3-P}
+\]
+はともに一より小さい．従って前者の族では
+\[
+       \sum_k t_k^{(2+\beta)a}
+                  \le C(r^P u^\beta/\epsilon_i)^a r^\beta u .
+\]
+実際，球内での $d_j^{2-P}$ の和の $a$ 乗は，
+その球内の $d_j^\beta$ の和以下である．
+$(2+\beta)a<1$ と $t_k\le u$ を用いると，
+\[
+                     \sum_k t_k
+          \le C r^{\beta+(P-1/8)a} u^{2-2a}=o(u).
+\]
+後者の族では同様に
+\[
+    \sum_k t_k^{(2+\beta)a'}
+           \le C(r^P u^\beta/(s\epsilon_i))^{a'} r^\beta u s .
+\]
+今度は $(2+\beta)a'>1$ と $t_k\ge s$ を使って
+\[
+             \sum_k t_k
+       \le C r^{\beta+(P-1/8)a'} u^{1+\beta a'}
+                          s^{2-(3+\beta)a'}=o(u).
+\]
+ここで $2-(3+\beta)a'>0$ を使った．
+この正の余裕のために，勾配の二乗を使わず，
+\eqref{eq:late-powers}を選んでいる．
+
+両族の選択した球の中心の $x_i$ 値から，
+半径 $t_k$ の十分ゆっくり発散する倍数の区間を除く．
+さらに \eqref{eq:late-budgets}から
+$\sum_{d_j\ge s/2}d_j\le C r^\beta u^{2-\beta}=o(u)$
+なので，それらの球についても同様に除く．
+$x_i$ の Lipschitz 上界から，残る値の $C_0 b$ 以内の点では
+$b$ 以上で \eqref{eq:bad-potential}は起きない．
+実際，半径 $t$ の違反の球の中心は，$t_k\ge t/2$ である
+選んだ球の三倍球内にある．
+\eqref{eq:late-good}の違反も
+命題\ref{prop:late-defects}の第一項で排除される．
+従って \eqref{eq:potential-cost}が成立する．
+固定倍の球への変更は半径を変えるだけでよい．
+また，$B_{C_2d_j}(z_j)$ が $B_t(z)$ に交わるとき，
+$d_j\ge s/2$ なら区間の除外から $d_j\le t$ となり，
+それより小さければ初めから $d_j\le t$ である．
+$b=u$ の場合も $d_j=o(u)$ である．
+従って正測度への変更も許される．
+\end{proof}

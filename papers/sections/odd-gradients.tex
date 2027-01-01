@@ -1,0 +1,81 @@
+% !TeX root = ../signed-development.tex
+\section{法線座標と角座標の微分の一乗平均}\label{sec:odd-gradients}
+
+第\ref{sec:odd-replacement}節で長さ $a=a_i$ の固定倍の球にとった
+調和関数の組を使う．$z$ はこの球の内部に
+$a$ の固定された正の倍の余裕をもってとり，
+命題\ref{prop:defect-potential}の $b,z$ の条件を満たすとする．
+
+\begin{theorem}\label{thm:odd-gradients}
+$b\le t\le a$ とし，半径 $t$ の固定倍の球を
+上記の余裕をもってとる．このとき
+\begin{align}
+  &\av\big(|\nabla Y_i|^P+|a\nabla G_i^0|^P\big)\le C,\notag\\
+  &\av\big(|\nabla Y_i-A_i^\chi n|
+       +|a\nabla G_i^0-2\pi\mathbf i G_i^0 A_i^\chi\lambda|\big)\to0 .
+                                                    \label{eq:odd-gradients}
+\end{align}
+ここでは $D_i^0$ の外で各項を零とする．
+また $b=u_i$ では辺に沿う座標の値に制限はない．
+\end{theorem}
+
+\begin{proof}
+第一の上界は $Y_i,a H_i^0$ の実成分，虚成分に対する
+系\ref{cor:support-mean}から従う．
+$t$ の固定倍が $b$ 未満のときは，半径 $b$ の球から体積比較を使う．
+$t$ と $a$ が比較できるときは初めの積分から直接従う．
+
+第二の主張では，$H=H_i^0$，
+\[
+     B=2\pi\big(|\lambda|\nabla x_i+\mathbf i A_i^\chi\lambda\big),
+      \qquad U_1=|\nabla Y_i-A_i^\chi n|,\qquad
+                       U_2=|a\nabla H-H B|
+\]
+とおく．実指数の因子は上下から正の定数で挟まれるから，
+$U_2$ で \eqref{eq:odd-gradients}の第二の誤差を評価できる．
+$U_1,U_2$ はともに符号の選択によらない．
+$D_i^0$ で $A_i^\chi$ の各列は $(\nabla x_i,Q'_i)$ から，
+符号を局所的に選んで一階，二階の微分が一様有界な関数により得られる．
+従って \eqref{eq:one-axis-data}と同様に
+\[
+        |\nabla A_i^\chi|^2+|L A_i^\chi|+|\nabla B|^2+|L B|
+                                             \le C(W_i^+)^{1/2}.
+\]
+調和関数の勾配は接続の意味で調和である．
+$L(H B)=H L B-2\nabla_{\nabla H} B$ であり，
+複素数の積には双線型の延長を用いている．
+よって Kato の不等式により
+\begin{equation}\label{eq:odd-source}
+        \Delta(U_1+U_2)\ge
+          -C\big((W_i^+)^{1/2}+|\nabla H|(W_i^+)^{1/4}\big).
+\end{equation}
+これは局所での弱い不等式である．
+
+$U=U_1+U_2$ に補題\ref{lem:support-heat}を用いる．
+\eqref{eq:support-cost}は系\ref{cor:support-mean}の証明の
+二乗積分評価により成り立つ．
+右辺の誤差については，
+$l=\sqrt\tau\in[b,\delta a]$ で，補題\ref{lem:late-good}と
+\eqref{eq:cut-gaussian}から
+\[
+    l\big(\sH_\tau(W_i^+)(z)\big)^{1/4}
+               \le C r_i^{1/4}(l/r_i)^{\beta/4}=:E(l).
+\]
+第一の上界と熱核上界により，
+$\sH_\tau(\eta |a\nabla H|^{4/3})(z)\le C$ でもある．
+実際，$l$ から $a$ の小さい固定倍までは同心球での第一の上界を
+二進環で使い，その先は切断の台全体での積分を使えばよい．
+従って Hölder の不等式により \eqref{eq:odd-source}の負の部分の
+上界を $F$ とすれば
+\[
+                    l^2\sH_\tau(\eta F)(z)
+                            \le C\big(E(l)^2+(l/a)E(l)\big).
+\]
+時間積分は $\beta>0$ により零に近づく．
+固定した $\delta$ では
+$\sH_{\delta^2 a^2}(\eta U)(z)\to0$ が
+\eqref{eq:macroscopic-phase}と熱核上界から従う．
+まず $t=o(a)$ のときに $\delta\downarrow0$ として結論を得る．
+$t$ と $a$ が比較できる場合には
+\eqref{eq:macroscopic-phase}を直接使えばよい．
+\end{proof}

@@ -1,0 +1,98 @@
+% !TeX root = ../signed-development.tex
+\section{奇の調和関数による近似}\label{sec:odd-replacement}
+
+\begin{proposition}\label{prop:odd-replacement}
+前節の収束で，底の閉球の逆像の近傍で，$\tZ$ の平坦な軌道上に
+符号 $\delta$ の滑らかな実調和関数 $f$ が与えられたとする．
+その球の近似列と $D_i^0$ の共通部分に，同じ符号の調和関数 $f_i$ を
+一様有界にとれて，球の内部では $D_i^0$ の境界に零境界条件をもち，
+\begin{equation}\label{eq:odd-harmonic}
+       f_i\to f,\qquad D^\circ_{i,j} f_i\to\partial_j f
+                      \quad\text{局所 }L^2\text{ 強収束}
+\end{equation}
+とできる．さらに各内球で
+$\int (1-\chi_i)|df_i|^2\,dm_i\to0$ である．
+\end{proposition}
+\begin{proof}
+$f$ をその定義域で滑らかに切断し，符号を保つ．
+補題\ref{lem:signed-tests}で，元の閉球の逆像の近傍で
+二階までの微分も含め，誤差 $\varepsilon>0$ で
+$w\in\tA$ により近似する．$g_i=w_i^\circ$ とする．
+$h$ を球と $D_i^0$ の共通部分で零境界値の同じ符号の試験とする．
+このとき
+\begin{equation}\label{eq:odd-residual}
+       \left|\int\langle dg_i,dh\rangle\,dm_i\right|
+                   \le(C\varepsilon+o_i(1))\|h\|_{W^{1,2}}
+\end{equation}
+である．実際，$\chi_i^2$ を掛けても，
+$dg_i$ の局所四乗上界により $o_i(1)\|dh\|_2$ の誤差である．
+すると左辺は絶対値の内側で
+\[
+          \sum_j\int(D^\circ_{i,j}g_i)(D^\circ_{i,j}h)\,dm_i
+\]
+となる．第一因子を $(\partial_j w)_i^\circ$ に替えた後で
+部分積分すれば，係数の微分の寄与は $o_i(1)\|h\|_2$ である．
+もう一度補題\ref{lem:signed-tests}を使い，
+$-\sum_j(\partial_j^2 w)_i^\circ$ の $L^2$ ノルムを評価すればよい．
+$\sum_j\partial_j^2$ は平坦な軌道の Laplacian である．
+従ってこのノルムの上極限は $C\varepsilon$ 以下である．
+
+$g_i$ の値は $f$ の上限に二を加えた高さで切ってよい．
+実際，その高さを超える部分の測度は零に近づくので，
+固定した $w$ では，微分の四乗上界により変更の $W^{1,2}$ 誤差が消える．
+ここでは $\varepsilon<1$ とする．
+$|h|$ を零延長すれば，命題\ref{prop:cover-characters}の証明と同じく，
+$\|h\|_2\le C\|dh\|_2$ である．
+従って $g_i$ との変更分を $W^{1,2}_0$ にとった調和置換は，
+\eqref{eq:odd-residual}により
+$W^{1,2}$ の誤差が $C'\varepsilon+o_i(1)$ である．
+調和置換の存在はこの空間における Dirichlet 積分の最小化による．
+境界の滑らかさは要らない．最大値の上界も同じ高さでの切断による．
+$\varepsilon\downarrow0$ と対角列をとると結論が従う．
+\end{proof}
+
+\subsection{実座標と円周の指数}
+以下では $a_i=r_i$ または $a_i=u_i$ を単位とし，
+その単位で半径 $L$ の球をとる．
+底の球の逆像では，符号を変える実座標 $Y$ を法線方向にとる．
+すなわち平行な微分は $n^\flat$ である．
+トーラスの指標の微分を $\lambda^\flat$ とし，
+$\lambda$ はその段の格子の双対の元を
+$\R^6$ に直交補を使って延ばしたものとする．
+このとき $R_e\lambda=-\lambda$ である．
+指標の定数を選び，指数 $G$ が
+$G\circ\iota=\overline G$ を満たすようにする．
+二軌道なら一方で任意に選び他方へ移し，
+一軌道なら実座標とトーラスでの反転の中心を原点にする．
+$Y$ は $C L$ 以下の絶対値でとれる．
+実際，中心の二つの像の距離が $4L$ 以上なら，
+二つの球の定数は別に選べる．
+そうでなければ法線の原点への距離は $2L$ 以下である．
+
+中心を零とする $e$ の座標を $X$ とすると，
+奇の $Y$ と，実部が偶，虚部が奇の
+\begin{equation}\label{eq:character-harmonic}
+                    H=\exp(2\pi|\lambda| X)\,G
+\end{equation}
+は調和関数である．後者については
+$e\perp\lambda$ により実指数と円周の寄与が相殺する．
+命題\ref{prop:odd-replacement}でこれら三つの実関数を近似する．
+元の長さの単位で，
+近似した $Y$ に $a_i$ を掛けた関数を $Y_i$，
+近似した $H$ を $H_i^0$ と書く．
+\begin{equation}\label{eq:character-approximation}
+ X_i^0=(x_i-x_i(z_i^0))/a_i,\qquad
+                G_i^0=\exp(-2\pi|\lambda| X_i^0)\,H_i^0
+\end{equation}
+とする．$z_i^0$ は今の球の中心である．
+補題\ref{lem:real-slope}で $X_i^0\to X$ である．
+$\chi_i A_i\lambda$ を $A_i^\chi\lambda$ と書く．
+$\mathbf i=\sqrt{-1}$ とすると，任意の固定された内球で
+\begin{align}
+    \av|\nabla Y_i-A_i^\chi n|^2&\to0,\notag\\
+    \av\big(|\,|G_i^0|-1|^2+
+       |a_i\nabla G_i^0-2\pi\mathbf i G_i^0 A_i^\chi\lambda|^2\big)&\to0.
+                                               \label{eq:macroscopic-phase}
+\end{align}
+実際，\eqref{eq:odd-harmonic}の六つの方向微分を合わせればよい．
+ここでは実部と虚部を一緒に扱い，符号の変化は複素共役とする．

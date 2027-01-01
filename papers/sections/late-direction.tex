@@ -1,0 +1,75 @@
+% !TeX root = ../signed-development.tex
+\section{辺に沿う複素方向が小さい段にある場合}\label{sec:late-direction}
+
+ここからは \eqref{eq:early-edge}を外す．
+系\ref{cor:interval-rectangle}で長方形が現れたとし，
+定理\ref{thm:rectangle-pair}での $e=e_2$ を接線とする辺を考える．
+$e_1$ の向きを内向き法線 $n$ とする．
+$A=\R n_1\oplus\R w_1$，$n_j=Je_j$，$w_1=w$，
+$w_2=Jw_1$ とおく．従って
+\[
+          r_i\ge u_i,\quad s_i=o(u_i),\quad
+         h_i=s_i\ \text{または}\ v_i,\quad
+         R_e|_{\R n\oplus A}=-1 .
+\]
+反射は $\R Je$ では正，$\R w_2$ では負である．
+$u_i$ 以上の長さでの極限で，対合が現れれば，
+平行移動で原点を変えて固定点をもつように表される．
+$u_i$ の長さで平坦な小球に一様に持ち上げる
+補題\ref{lem:edge-balls}の方法はこの場合には使えない．
+
+以下では符号を反転する局所的な調和関数を用いる．
+$\chi_i>1/4$ の開集合を $D_i^0$ と書く．
+$\nu_i$ の二つの選択に対応する実直線束をとり，
+その切断を奇の関数と呼ぶ．
+計量と平坦接続を局所で通常の実直線のものとする．
+関数はこの開集合に限って用い，その境界では零の条件を課す．
+非常に小さい穴の近くで起こり得る勾配の増大を
+熱核の積分で処理する．
+円周への写像には，実部が偶，虚部が奇の複素数を使う．
+以下，奇の関数やそれを含む量を開集合の外に零延長するときは，
+符号に依存しない長さ，または対応するベクトルなどとして扱う．
+
+\subsection{固定する指数}
+\begin{equation}\label{eq:late-powers}
+          P=4/3,\qquad \beta=1/32,\qquad \epsilon_i=r_i^{1/8}
+\end{equation}
+とする．$a_i$ は $r_i$ または $u_i$ とするが，
+以下の条件の上の長さは常に $r_i$ とする．
+経路の $L r_i$ 近傍で
+\begin{equation}\label{eq:late-good}
+      \int_{B_t(z)}W_i^+\,d\mu_i
+        \le r_i(t/r_i)^\beta\,p_i(t)/t^4
+                           \qquad(b\le t\le r_i)
+\end{equation}
+を長さ $b$ 以上の条件とする．
+$W_i^+$ は第\ref{sec:edge-capacity}節のもので，
+この節以後，経路は系\ref{cor:cover-path}の証明と同様に
+$W_i^+$ の極大関数についても選んでおく．
+
+\begin{lemma}\label{lem:late-good}
+$v_i\le b\le r_i$ で \eqref{eq:late-good}を仮定すれば，
+定理\ref{thm:near-the-path}と \eqref{eq:scale-lift}の結論が使える．
+$K_t$ の四乗平均に $W_i^+$ を用いて
+\[
+                  tK_t(z)\le C r_i^{1/4}(t/r_i)^{\beta/4}
+                                   \qquad (b\le t\le r_i)
+\]
+である．$b\ge c u_i$，$c>0$ 固定なら，全ての中心で
+\eqref{eq:late-good}が成り立つ．
+\end{lemma}
+\begin{proof}
+補題\ref{lem:weighted-scales}の
+\eqref{eq:quarter-volume}の下での計算において，
+指数 $1/8$ は $(t/r_i)^{1/2}$ の四乗根だけに由来する．
+これを $\beta/4$ に替えて，二進環の重みは同じものを使う．
+外側の項では $W_i^+$ の大域積分の上界 $C$ を使っても，
+長さ $r_i$ で $r_i^{-3}p_i(r_i)\asymp r_i^{-1}$ 以下となる．
+命題\ref{prop:moving-medians}で足すべき上界は
+$C r_i^{1/4}(t/r_i)^{\beta/4}$ となり，和はやはり零に近づく．
+従って体積の仮定を外す議論も含め，
+定理\ref{thm:near-the-path}の証明が成立する．
+最後に $t\ge u_i$ で右辺は $c'(t/r_i)^\beta/t$
+以上で，一様に無限大に近づく．
+$u_i$ の固定された正の倍までなら体積比較で同じである．
+\end{proof}

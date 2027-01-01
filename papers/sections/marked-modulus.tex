@@ -1,0 +1,83 @@
+% !TeX root = ../signed-development.tex
+\section{絶対値の振動と二軌道の判定}\label{sec:marked-modulus}
+
+定理\ref{thm:odd-gradients}と同じ設定で考える．
+前節の評価では，固定した大きい球で選んだ奇の座標の定数項を
+小さい球で符号付きで取り直していない．以下で，
+その値が小さい長さに対して大きくなる場合を扱う．
+
+\begin{proposition}\label{prop:marked-modulus}
+$b\le t\le a$ とする．
+\begin{enumerate}
+ \item $|G_i^0|$ は $B_t(z)$ 上で一に $L^P$ 平均で近づく．
+ \item $f_i$ を $Y_i$ または $a\operatorname{Im}G_i^0$ とする．
+ 任意の固定した $A>0$ に対して
+ \begin{equation}\label{eq:modulus-osc}
+          \left(\av_{B_{At}(z)}
+                 \big||f_i|-\av_{B_t(z)}|f_i|\big|^P\right)^{1/P}
+                          \le C_A t
+ \end{equation}
+ である．球は前節の余裕をもつものとする．
+ \item いずれかの $f_i$ について
+ \begin{equation}\label{eq:modulus-large}
+                           t^{-1}\av_{B_t(z)}|f_i|\to\infty
+ \end{equation}
+ なら，$t$ を長さの単位とする全ての部分極限で
+ $\tZ$ は二軌道からなる．
+ 特に，この長さで一軌道が得られる部分列では，
+ 同じ部分列で $\av_{B_t(z)}|f_i|=O(t)$ である．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+絶対値は $D_i^0$ の外で零とし，零境界条件により
+通常の局所 Sobolev 関数である．
+$B_t(z)$ とその半径を二倍した球での $|G_i^0|$ の平均の差は，
+定理\ref{thm:odd-gradients}と Poincaré 不等式から $Ct/a$ 以下で，
+$L^P$ 平均の振動も同じである．
+半径 $\delta a$ の固定された長さでは
+\eqref{eq:macroscopic-phase}によって一に近づく．
+$t=o(a)$ のときは，$\delta a$ までの二進半径での差を足すと
+$C'\delta$ 以下になるので，$\delta\downarrow0$ とすればよい．
+$t$ と $a$ が比較できるときは直接従う．
+同じ Poincaré 不等式で \eqref{eq:modulus-osc}を得る．
+
+最後に $l_i=\av_{B_t(z)} |f_i|$ とし，
+\eqref{eq:modulus-large}が成り立つとする．
+一様な値の上界 $|f_i|\le C a$ から $t=o(a)$ であり，
+$t$ の単位で全ての固定球を使える．
+$f_i/l_i$ の絶対値は一に局所 $L^P$ 強収束し，
+この単位での微分は同じ平均で消える．
+命題\ref{prop:signed-compact}により，
+極限は $\tZ$ 上で，絶対値一，微分零の奇関数である．
+各軌道は連結な平坦な積であるから，その上で定数である．
+よって二軌道を必要とする．
+\end{proof}
+
+\begin{corollary}\label{cor:normal-affine}
+$t=o(a)$ で一軌道が得られたとする．
+$Y_i/t$ は部分列で，その軌道上の法線方向の線型座標に
+局所 $L^P$ 強収束する．原点は対合で法線成分の反転が
+定数項をもたないように選ぶ．
+さらに $G_i^0$ に対し，
+$\operatorname{Re}G_i^0$ は部分列で符号 $\varepsilon=\pm1$ の定数に，
+$(a/t)\operatorname{Im}G_i^0$ は平行な微分
+$2\pi\varepsilon\lambda^\flat$ をもつ奇の実座標に
+局所 $L^P$ 強収束する．
+\end{corollary}
+\begin{proof}
+命題\ref{prop:marked-modulus}によって，
+$Y_i/t$ と $(a/t)\operatorname{Im}G_i^0$ の
+$W^{1,P}$ ノルムは，各固定球で一様有界である．
+$\operatorname{Im}G_i^0$ 自体は零に収束し，
+絶対値の収束と $\operatorname{Re}G_i^0$ の微分の消滅から，
+その実部の極限は定数 $\varepsilon$ である．
+命題\ref{prop:signed-compact}を用い，微分の極限を
+\eqref{eq:odd-gradients}の一乗平均での収束によって計算する．
+実際，各試験は一様有界だから一乗平均で十分である．
+$\chi_i\to1$ であり，$A_i$ の列の内積はその定義域で
+指定したものに等しい．
+よって六方向の微分はそれぞれ $n^\flat$ と
+$2\pi\varepsilon\lambda^\flat$ を与える．
+平行な微分は関数を定数を除いて決め，
+奇の条件でその定数も決まる．
+\end{proof}

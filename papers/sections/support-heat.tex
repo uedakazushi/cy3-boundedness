@@ -1,0 +1,117 @@
+% !TeX root = ../signed-development.tex
+\section{例外球のある領域での熱核評価}\label{sec:support-heat}
+
+命題\ref{prop:defect-potential}の $z,b$ をとる．
+$a=r_i$ または $u_i$ とし，中心 $z$ の半径 $c_0 a$ の球内で
+作った関数を考える．$c_0$ は固定した正の数である．
+以下，全ての熱核は底の閉多様体のものである．
+
+\begin{lemma}\label{lem:support-heat}
+$D_i^0$ と上記の球の共通部分で，
+符号に依存しない $U\ge0$ が $\Delta U\ge-F$，
+$F\ge0$ を満たすとし，$U,F$ は零延長して積分する．
+次の上界を仮定する．
+\begin{equation}\label{eq:support-cost}
+ \int_{B_{c_0a}(z)}U\,d\mu_i\le C p_i(a),\qquad
+ \int_{B_{12d_j}(z_j)}U\,d\mu_i\le C(r_i/d_j)^P p_i(d_j).
+\end{equation}
+後者は半径 $c_0a/2$ の球に交わる十二倍球についてだけでよい．
+内側の $B_{c_0a/4}(z)$ で一，
+$B_{c_0a/2}(z)$ 内に台をもつ切断 $\eta$ があり，
+$0<\delta<\min(1,c_0/10)$，$b\le t\le\delta a$ で
+\begin{equation}\label{eq:support-heat}
+ \av_{B_t(z)} U
+     \le C\sH_{\delta^2 a^2}(\eta U)(z)
+         + C\int_{t^2}^{\delta^2 a^2}\sH_\tau(\eta F)(z)\,d\tau
+          +C\exp(-c/\delta^2)+o(1)
+\end{equation}
+となる．定数は $\delta$ によらない．
+\end{lemma}
+\begin{proof}
+$\eta$ は $a|d\eta|+a^2|\Delta\eta|\le C$ とする．
+$\zeta_i$ は命題\ref{prop:late-defects}の切断とし，
+$h=\eta\zeta_i$ とおく．
+$h$ の台は $D_i^0$ に入るから，全体で
+\[
+           \Delta(hU)\ge-h F+2\operatorname{div}(U\nabla h)-U\Delta h
+\]
+である．この式は弱い不等式でもよい．
+$z$ での熱核を $k_\tau$ とし，$l=\sqrt\tau$ とおくと
+\begin{equation}\label{eq:cut-gaussian}
+     |k_\tau(y)|+l|\nabla k_\tau(y)|
+       \le C p_i(l)^{-1}\exp(-d(z,y)^2/(C l^2))
+                                   \quad (b\le l\le r_i).
+\end{equation}
+実際，補題\ref{lem:late-good}で体積を比較し，
+勾配には $k_\tau=\sH_{\tau/2}k_{\tau/2}$ と
+$l^2|\nabla k_\tau|^2\le\sH_{\tau/2}k_{\tau/2}^2$ を使う．
+右辺は $\sup k_{\tau/2}\cdot k_\tau$ 以下であり，
+第\ref{sec:scalar-kernel}節の上界から従う．
+
+$\eta$ だけを微分する項の誤差は，\eqref{eq:support-cost}の第一式，
+\eqref{eq:cut-gaussian}と $p_i(a)/p_i(l)\le(a/l)^6$ により，
+時間積分後に $C\exp(-c/\delta^2)$ 以下となる．
+$\zeta_i$ を微分する項は，積の交差項も含めて，
+時間 $\tau$ の各点で
+\[
+   \frac{C}{p_i(l)}
+    \sum_j\int_{B_{12d_j}(z_j)}
+       e^{-d(z,y)^2/(C l^2)}
+       (1+d_j/l)\, d_j^{-2} U(y)\,d\mu_i(y)
+\]
+以下である．和は必要な球に限る．
+$d_j\le C(l+d(z,y))$ がこれらの球上で成り立つ．
+実際，$d_j\ge s_i/2$ で $b<u_i$ のとき，
+$|x_i(z)-c|\le C_0 b$ と第\ref{sec:defect-potential}節の
+区間の除外を用いる．残る場合は $d_j\le b$ でよい．
+従って $1+d_j/l$ は指数関数に吸収できる．
+
+$d_j^{-2}U\one_{B_{12d_j}(z_j)}\,d\mu_i$ の質量は
+$C w_j$ 以下である．よって命題\ref{prop:defect-potential}の
+最後の主張と二進環への分割により，この上界は
+\[
+       \frac{C\epsilon_i}{l^2}
+                \min\big\{(l/u_i)^\beta,u_i/l\big\}
+\]
+以下である．実際，半径を $2^k$ 倍すると，
+体積比と冪の変化は $2^{7k}$ 以下の定数倍であり，
+指数関数で足せる．半径が $r_i$ 以上では
+\eqref{eq:global-cost}の総量でも同じ上界が使える．
+時間で積分した誤差は $O(\epsilon_i)$ である．
+以上を $\sH_\tau(hU)(z)$ の微分に用いれば，
+$\sH_{t^2}(hU)(z)$ の上界が得られる．
+
+最後に熱核の下界を用い，$B_t(z)$ で $\zeta_i$ を除く．
+十二倍球がこの球に交わるときは $d_j\le C t$ だから，
+\[
+    \int_{B_t(z)}(1-\zeta_i)U\,d\mu_i
+                       \le C t^2 \sigma_i^0(B_{C't}(z))
+                       \le C''\epsilon_i p_i(t)
+\]
+となる．これで \eqref{eq:support-heat}を得る．
+\end{proof}
+
+\begin{corollary}\label{cor:support-mean}
+$B_{2c_0 a}(z)\cap D_i^0$ で $q$ は偶または奇の調和関数とし，
+$|q|\le C a$，球の内部で $D_i^0$ の境界に零境界条件をもつとする．
+$z$ において任意の $b\le t\le c_0a/2$ に対し
+\[
+                           \av_{B_t(z)}|\nabla q|^P\le C'
+\]
+である．$|\nabla q|$ は零延長してある．
+\end{corollary}
+\begin{proof}
+$|\nabla q|^P$ は劣調和である．
+$|\nabla q|^2$ の Bochner 公式と Kato の不等式を用い，
+零点では $|\nabla q|^2$ に正数を加えて極限をとればよい．
+半径 $d$ の球の二倍球が外側の球内にあれば，
+調和関数に半径 $2d$ の切断の二乗と $q$ を掛けて
+\[
+               \int_{B_d}|\nabla q|^2\,d\mu_i
+                           \le C(a/d)^2\mu_i(B_{2d})
+\]
+を得る．零境界条件により，同じ試験が $D_i^0$ の境界にも使える．
+$d_j=o(u_i)$ だから \eqref{eq:support-cost}が従う．
+固定した $\delta$ で \eqref{eq:support-heat}を使い，
+$\delta a$ 以上では同じ二乗積分評価を使えばよい．
+\end{proof}
