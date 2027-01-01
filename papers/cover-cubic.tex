@@ -31,7 +31,7 @@
 \newcommand{\GL}{\operatorname{GL}}
 \title{Picard 数一の Calabi--Yau 三次元多様体の\\原始偏極と普遍被覆の整三次形式}
 \author{}
-\date{2027年1月1日\quad v1.5}
+\date{2027年1月1日\quad v1.6}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -48,6 +48,10 @@
 第三 Betti 数を仮定せず原始偏極の次数を抑えられる．
 一般の軌道では，その長さは普遍被覆の Picard 数に一致し，
 交点数に二つの型しかないことを示す．
+収縮先の曲線を正規化するときの種数の低下を，
+有限射影のトレース形式と横断微分で評価する．
+特に普遍被覆が相対 Picard 数一の因子収縮を持ち，
+その Picard 数が三と異なる場合の有界性を得る．
 \end{abstract}
 
 \section{主張}
@@ -115,6 +119,25 @@ $p_a(C)-g(C^\nu)$ の上界だけから $d$ の上界が従う．
 ここで $C^\nu$ は被約な中心の正規化である．
 \end{theorem}
 
+\begin{theorem}\label{thm:contracted-intro}
+$V$ は滑らかな連結射影三次元多様体で $K_V\simeq\OO_V$ とする．
+相対 Picard 数一の射影的双有理収縮が素因子 $E$ を
+被約な曲線 $C$ に写すならば
+\[
+                 7p_a(C)-10\le -E^3\le 18+\tfrac72 c_2(V)E .
+\]
+従って定理\ref{thm:orbit-normalization-intro}で
+$E'F$ が一定ならば，$b_3(X)\ne4$ または $\rho(Y)$ が有界という
+条件の下で，$C$ への追加の仮定なしに $d$ は有界である．
+\end{theorem}
+
+\begin{theorem}\label{thm:orbit-symmetric-intro}
+定理\ref{thm:orbit-normalization-intro}で $E'F$ が一定であるような
+$X$ 全体は射影的に有界である．ここでは Betti 数の仮定を置かない．
+従って，普遍被覆に相対 Picard 数一の因子収縮があり，
+$\rho(Y)\ne3$ である場合も有界である．
+\end{theorem}
+
 \proofstep{既知の結果との関係}
 三次形式と第二 Chern 類を固定する Wilson \cite{W} の問題に関し，Mu-Lin Li \cite{Li1,Li2} は単連結で第二 Betti 数が三以上の場合を扱う．
 ここでは $Y$ が階数一の商を持つことを使い，第二 Chern 類を与えずに商の偏極を評価する．
@@ -165,6 +188,24 @@ Xu \cite[補題3.3の証明]{Xu} でも使われた制限の階数二を，
 非対角の交点数が一定になる場合と，長さ三の巡回する場合を区別する．
 前者では三次形式が具体的に決まり，正規化による種数の低下が
 有界な場合に定理\ref{thm:orbit-normalization-intro}を得る．
+
+定理\ref{thm:contracted-intro}では中心の滑らかさを用いる箇所を，
+有限平坦な曲線の射影に対する計算に置き換える．
+Reid \cite[定理2.2]{ReidC} の cDV 判定を用いる．
+Gross \cite[定理1.4]{GrossP} は滑らかな有理曲線の場合に
+中心の余法束を用いた．ここでは被約な中心の余法加群を捩れで割り，
+第\ref{sec:curve-trace}節で三つ以下の生成元を持つ平面上の点の族に
+Hilbert--Burch の分解を使う．
+一般横断型が $A_2$ なら Hessian の行列式自体は零であり，
+核の方向の三階微分を同時に使う．
+第\ref{sec:center-discriminant}節の系\ref{cor:center-uniform}が
+最後の有界性の主張を与える．
+
+第\ref{sec:four-exceptional}節では定理\ref{thm:contracted-intro}を
+例外因子の交点表に用いる．混合三重積を階数によらず抑え，
+四つの例外因子の和で小さい体積の nef 類を作る．
+これにより定理\ref{thm:orbit-symmetric-intro}で
+$Y$ の Picard 数への制限も外れる．
 
 \section{降下指数と被覆次数}
 $G$ を被覆変換群とする．移送写像より $(\Lambda_{\Q})^G=\Q\,p^*H$ であり，
@@ -458,6 +499,11 @@ $C$ は直線を含まないので $\sum_{\sigma\in K}\sigma D_i=b_i A$ にお�
 \input{sections/exceptional-simplex}
 \input{sections/exceptional-cycle}
 \input{sections/center-normalization}
+\input{sections/curve-trace}
+\input{sections/transverse-determinants}
+\input{sections/contracted-center}
+\input{sections/center-discriminant}
+\input{sections/four-exceptional-divisors}
 
 \begin{thebibliography}{99}
 \bibitem{BCL} C.~R.~Brodie, A.~Constantin and A.~Lukas, \emph{Flops, Gromov--Witten invariants and symmetries of line bundle cohomology on Calabi--Yau three-folds}, \arx{2010.06597}.
@@ -471,6 +517,7 @@ J.~Dai and G.~Liu,
 \bibitem{EF} P.~Engel, S.~Filipazzi, F.~Greer, M.~Mauri and R.~Svaldi, \emph{Boundedness of some fibered $K$-trivial varieties}, \arx{2507.00973v1}.
 \bibitem{EH} N.~Epstein and M.~Hochster, \emph{Continuous closure, axes closure, and natural closure}, \arx{1106.3462}.
 \bibitem{GLSW} C.~Gachet, H.~Y.~Lin, I.~Stenger and L.~Wang, \emph{The effective cone conjecture for Calabi--Yau pairs}, \arx{2406.07307}.
+\bibitem{GrossP} M.~Gross, \emph{Primitive Calabi--Yau threefolds}, \arx{alg-geom/9512002v1}.
 \bibitem{JL} J.~Liu, \emph{Note on quasi-polarized canonical Calabi--Yau threefolds}, \arx{1809.00481v1}.
 \bibitem{LOP} V.~Lazi\'c, K.~Oguiso and T.~Peternell, \emph{Nef line bundles on Calabi--Yau threefolds, I}, \arx{1601.01273}.
 \bibitem{Li1} M.-L.~Li, \emph{Boundedness of Calabi--Yau threefolds I: Reducible cup cubic cases}, \arx{2612.42527v1}.
@@ -480,7 +527,9 @@ J.~Dai and G.~Liu,
 \bibitem{MST} D.~Martinelli, S.~Schreieder and L.~Tasin,
 \emph{On the number and boundedness of log minimal models of general type}, \arx{1610.08932v5}.
 \bibitem{OS} K.~Oguiso and J.~Sakurai, \emph{Calabi--Yau threefolds of quotient type}, \arx{math/9909175}.
+\bibitem{Prok} Yu.~G.~Prokhorov, \emph{A remark on Fano threefolds with canonical Gorenstein singularities}, \arx{math/0312012v1}.
 \bibitem{Qian} X.~Qian, \emph{Rigidity and regularity for almost homogeneous spaces with Ricci curvature bounds}, \arx{2412.20353v1}.
+\bibitem{ReidC} M.~Reid, \emph{Canonical 3-folds}, Journ\'ees de G\'eom\'etrie Alg\'ebrique d'Angers, 1979, Sijthoff \& Noordhoff, 1980, 273--310.
 \bibitem{Rossi} M.~Rossi, \emph{Geometric transitions}, \arx{math/0412514}.
 \bibitem{W} P.~M.~H.~Wilson, \emph{Boundedness questions for Calabi--Yau threefolds}, \arx{1706.01268v8}.
 \bibitem{Xu} K.~Xu, \emph{Picard ranks and Hodge numbers of Calabi--Yau varieties}, \arx{2611.30618v3}.

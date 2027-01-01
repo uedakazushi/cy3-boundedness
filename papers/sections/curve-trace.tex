@@ -1,0 +1,169 @@
+% !TeX root = ../cover-cubic.tex
+\section{曲線の有限射影と二つの格子}\label{sec:curve-trace}
+
+中心の曲線が特異な場合に必要な局所計算を行う．
+以下の二節では $R$ は曲線の完備局所環であり，係数体は $\C$ とする．
+$S=\C[[t]],\,B=S[[x,y]]$ とし，
+$R=B/I$ を被約かつ $S$ 上有限平坦とする．
+$K=R\otimes_S\C((t))$ は体の直積である．
+正規化を $\widetilde R$ とし，長さは $\C$ 次元で測る．
+\[
+   \Delta=\operatorname{length}(\widetilde R/R),\qquad
+   \omega=\{b\in K:\operatorname{Tr}_{K/\C((t))}(bR)\subset S\},
+             \qquad d_0=\operatorname{length}(\omega/R)
+\]
+とおく．$d_0$ は $S$ 上の基底で測ったトレース形式の行列式の位数である．
+微分は連続微分とする．
+\[
+ J:I\longrightarrow R^2,\qquad f\longmapsto(f_x,f_y),\qquad
+ M=J(I),\qquad
+ T=\{v\in K^2:\langle M,v\rangle\subset R\}
+\]
+とおく．ここでは $\langle\ ,\ \rangle$ は座標ごとの積の和である．
+$R^2/M=\Omega_{R/S}$ は有限長である．
+実際，生成ファイバーは有限エタールである．
+この節では次を示す．
+
+\begin{theorem}\label{thm:curve-trace}
+$I$ の生成元を三つ以下にとれると仮定する．
+$\tau$ を $I/I^2$ の $S$ 上の捩れ部分の長さとすると
+\begin{equation}\label{eq:curve-lattices}
+        \operatorname{length}(\Omega_{R/S})=d_0+\tau,\qquad
+                    \operatorname{length}(T/R^2)=d_0 .
+\end{equation}
+さらに $\omega$ に各枝で同時に位数が最小になる元 $\alpha$ をとると，
+\[
+        R\subset L=\alpha^{-1}\omega\subset\widetilde R,\qquad
+         \epsilon=\operatorname{length}(L/R)\le\Delta/2 .
+\]
+\end{theorem}
+
+$K^s$ の充満 $S$ 格子 $P$ について，$R^s$ の $S$ 基底を基準として
+$P$ の $S$ 基底の行列式の $t$ 進位数を $\iota(P)$ と書く．
+$P\subset R^s$ なら商の長さに等しい．$b\in K^\times$ に対し
+$v(b)$ は各正規化枝での位数の和であり，ノルムの $t$ 進位数に等しい．
+従って $\iota(bP)=\iota(P)+s v(b)$ である．
+以下 $R:P$ は乗法で $P$ を $R$ に移す $K$ の元の全体である．
+
+\subsection{トレース双対と導手}
+
+$\omega$ の生成元を二つ以下にとれることを先に確認する．
+$R$ は一次元 Cohen--Macaulay であるから，高さ二の完全イデアル $I$ に
+Hilbert--Burch の定理を用いる．
+\begin{equation}\label{eq:hb}
+       0\longrightarrow B^2\xrightarrow{\Phi=(a\ b)}
+       B^3\xrightarrow{(f_1,f_2,f_3)}B\longrightarrow R\longrightarrow0,
+                   \qquad f=a\times b
+\end{equation}
+ととれる．$a,b$ は長さ三の列である．
+二元生成なら $a=(-f_2,f_1,0)^{\mathsf t}$，
+$b=(0,0,1)^{\mathsf t}$ とする．
+$\operatorname{Ext}^2_B(R,B)=\operatorname{coker}\Phi^{\mathsf t}$ は
+$\operatorname{Hom}_S(R,S)=\omega$ と同一視できる．
+実際，有限自由 $B$ 加群 $B\otimes_S R$ 上で
+$x\otimes1-1\otimes\bar x,\ y\otimes1-1\otimes\bar y$
+の Koszul 分解を用いると，双対の最後の余核は
+$\bar x,\bar y$ が転置で作用する $\operatorname{Hom}_S(R,S)$ である．
+ここで $\bar x,\bar y$ は $R$ での像である．
+$B\otimes_S R=R[[x,y]]$ であり，これらを変数の平行移動とみなせるので
+分解は完全である．双対側でも最大イデアル進位相での代入により
+この余核の記述が従う．よって $\omega$ は $R$ 上二元以下で生成される．
+
+$\alpha$ は生成元の一般の $\C$ 線型結合で選べる．
+導手 $\mathfrak c=R:\widetilde R$ をとる．
+$L:L=R$ である．実際，$\omega:\omega=R$ はトレース双対を
+二度とることで従う．従って $L:\widetilde R=\mathfrak c$ である．
+一方の包含には，$u\widetilde R\subset L$ なら
+$u\widetilde R L\subset L$ となることを使う．
+$\alpha\mathfrak c=\omega:\widetilde R$ は $\widetilde R$ のトレース双対なので
+\[
+       \operatorname{length}(L/\mathfrak c)=\Delta,\qquad
+        \operatorname{length}(R/\mathfrak c)=\Delta-\epsilon .
+\]
+$L/\mathfrak c$ は $R/\mathfrak c$ 上二元以下で生成されるから
+$\Delta\le2(\Delta-\epsilon)$ を得る．
+また $L=R+R w$ と書けるので
+$R/(R:L)\simeq L/R$ である．よって
+\begin{equation}\label{eq:curve-dual-index}
+     v(\alpha)=-d_0+\epsilon,\qquad
+         \iota(R:\omega)=-v(\alpha)+\iota(R:L)=d_0 .
+\end{equation}
+
+\subsection{関係式と微分の行列式}
+
+\begin{proof}[定理\ref{thm:curve-trace}の残りの証明]
+$J$ を列が $J(f_i)$ の二行三列の行列としても用いる．
+以下，$a,b,\Phi$ は $R$ での値を表す．
+\eqref{eq:hb} の基底を一般の定数行列で選び，
+\[
+     b_3,\qquad D=\det\bigl(J(f_1),J(f_2)\bigr)
+\]
+が全ての枝の生成点で零でないようにしてよい．
+これは生成点では $\Phi$ の階数が一，$J$ の階数が二で
+$J\Phi=0$ だからである．
+$v_0=(b_3,-a_3)^{\mathsf t}/D$ とおく．
+次の完全列で最後の像が，スカラー倍までではなく，トレースによる
+$\omega\subset K$ そのものであることを確認する．
+\begin{equation}\label{eq:dual-hb}
+     R^3\xrightarrow{\Phi^{\mathsf t}} R^2
+           \xrightarrow{v_0^{\mathsf t}}\omega\longrightarrow0 .
+\end{equation}
+実際，前小節の Ext の同一視を生成ファイバーの各幾何点で計算する．
+上で用いた二変数の Koszul 分解は，分裂後は各点の座標を引いた
+二変数の Koszul 分解の直和となる．
+各点での双対の最後の生成元はその点の値を取り出す線型形式であり，
+分裂したトレースによる座標と一致する．
+一方，$f_1,f_2$ をその点の局所パラメータに用いると
+双対の最後の生成元は $1/D$ 倍になる．これは二つの Koszul 分解を
+結ぶ写像が最終項で Jacobian 行列式を掛けることによる．
+$f_1,f_2$ の Koszul 分解から \eqref{eq:hb} への比較写像は最終項で
+$(b_3,-a_3)^{\mathsf t}$ を用いる．実際，
+$b_3a-a_3 b=(-f_2,f_1,0)^{\mathsf t}$ である（この恒等式は $B$ 上）．
+従ってトレースによる座標は主張の通りである．
+最後の余核は $I$ で消えるから $R$ 上で計算でき，
+$S$ 上捩れがないので生成点での同一視で十分である．
+
+\proofstep{双対側の指数}
+$K$ 上では
+\[
+  0\longrightarrow K^2\xrightarrow{J^{\mathsf t}}K^3
+    \xrightarrow{\Phi^{\mathsf t}}K^2
+      \xrightarrow{v_0^{\mathsf t}}K\longrightarrow0
+\]
+が完全である．$\Phi^{\mathsf t}(R^3)$ を
+$(a_3,b_3)^{\mathsf t}$ に関して書いた格子を $P\subset K$ とする．
+$K^3$ で $J^{\mathsf t}$ の二列と第三標準ベクトルを並べると
+行列式は $D$ である．$K^2$ で
+$(a_3,b_3)^{\mathsf t}$ と $(D/b_3,0)^{\mathsf t}$ を並べると
+行列式は $-D$ である．
+格子の核と像の $S$ 基底を用いて，それぞれ
+\[
+          0=v(D)+\iota(T)+\iota(P),\qquad
+          0=v(D)+\iota(P)+\iota(\omega)
+\]
+を得る．前者では $(J^{\mathsf t})^{-1}(R^3)=T$，
+後者では \eqref{eq:dual-hb} を使った．
+従って $\iota(T)=\iota(\omega)=-d_0$ である．
+
+\proofstep{微分側の指数}
+双対の完全列
+\[
+ 0\longrightarrow K\xrightarrow{v_0}K^2
+       \xrightarrow{\Phi}K^3\xrightarrow{J}K^2\longrightarrow0
+\]
+で $\Phi(R^2)$ と $K b\cap R^3$ を $b$ に関して書いた格子を
+$P_1\subset P_2\subset K$ とする．
+$\operatorname{coker}(\Phi:R^2\to R^3)=I/I^2$ なので
+$\iota(P_1)-\iota(P_2)=\tau$ である．
+$v_0$ と第二標準ベクトルの行列式は $b_3/D$ であり，
+$b$ と，最初の二座標でとった $J$ による標準基底の持ち上げ二つの
+行列式も $b_3/D$ である．従って
+\[
+ \begin{aligned}
+ 0&=v(b_3/D)+\iota(R:\omega)+\iota(P_1),\\
+ 0&=v(b_3/D)+\iota(P_2)+\iota(M).
+ \end{aligned}
+\]
+最初の式では，$v_0$ の二つの成分が $\omega$ を生成することを使った．
+これと \eqref{eq:curve-dual-index} から $\iota(M)=d_0+\tau$ を得る．
+\end{proof}

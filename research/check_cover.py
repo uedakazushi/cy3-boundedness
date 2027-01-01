@@ -132,3 +132,71 @@ if __name__ == "__main__":
     assert cancel(diag+(4*x*y*z**2-1)/(3*z**2*(2*z+1))) == 0
     assert cancel((1+z*p-diag*z**2*(3*z+1)).subs(x, 0)) == 0
     print("Symmetric orbit and asymmetric cycle identities passed.")
+
+    # A reduced singular center (Brown--Wemyss, Proposition 9.14).
+    # R=C[[s^3,s^4,s^5]] over C[[t]], t=s^3. Columns of M in R^2.
+    from itertools import combinations
+    from sympy import hessian
+    s, t, x, y = symbols("s t x y")
+    f = (t*y-x**2, t*t*x-y**2, t**3-x*y)
+    g = t**5-3*t**2*x*y+t*x**3+y**3
+    subs = {t: s**3, x: s**4, y: s**5}
+    assert all(p.subs(subs).expand() == 0
+               for p in (*f, g, *(diff(g, z) for z in (t, x, y))))
+    assert hessian(g, (x, y)).det().subs(subs).expand() == 27*s**12
+    basis = (0, 4, 5)
+
+    def coordinates(p):
+        coords = [0, 0, 0]
+        for (degree,), coefficient in Poly(p, s).terms():
+            if not coefficient:
+                continue
+            j = degree % 3
+            assert degree >= basis[j]
+            coords[j] += coefficient*t**((degree-basis[j])//3)
+        return Matrix(coords)
+
+    def valuation(poly):
+        return min(k for (k,), coeff in Poly(poly, t).terms() if coeff)
+
+    gram = Matrix(3, 3, lambda i, j: 3*coordinates(s**(basis[i]+basis[j]))[0])
+    assert valuation(gram.det()) == 6
+    columns = []
+    for p in f:
+        for b in basis:
+            columns.append(Matrix.vstack(*[coordinates(s**b*diff(p, z).subs(subs))
+                                           for z in (x, y)]))
+    J = Matrix.hstack(*columns)
+    minors = [J[:, choice].det() for choice in combinations(range(9), 6)]
+    assert min(valuation(value) for value in minors if value) == 7
+
+    # The two transverse types on a plane cusp, y=0 and x^2=t^(2k+1).
+    for k in range(1, 7):
+        h = x**2-t**(2*k+1)
+        subs = {t: s**2, x: s**(2*k+1), y: 0}
+        d0 = 2*k+1
+        assert hessian(y*y+h*h, (x, y)).det().subs(subs) == 16*s**(2*d0)
+        assert diff(y*y+h**3, x, 3).subs(subs) == 48*s**(3*d0)
+    # Elimination of p in the estimate for -E^3.
+    p, ch = symbols("p ch")
+    neg_cube = 6*(p-1)+ch/2
+    assert (18+7*ch/2-neg_cube-6*(neg_cube-7*p+10)).expand() == 0
+    print("Trace discriminant, differential length and transverse derivative checks passed.")
+
+    # A rank-independent bound for the common mixed product, Section 22.
+    m, z, e = symbols("m z e", positive=True)
+    de = 1/z
+    p = (m-de**2)/(m+1+2*de)
+    P, X = (m-p)/(m-1), (m+de)/(m-1)
+    b = 2*P*X-X**2
+    u = (p+de)**2-p**2
+    ell = e*z*X
+    assert cancel(u*ell**2-b*e*(2*ell+e)) == 0
+    assert cancel(((m**2-1)*b-u)/m**2-1) == 0
+    assert cancel((m-1)/(1+m*z)-e/ell) == 0
+    for degree in [1, 2]:
+        for length in range(1, 10001):
+            assert gcd(length**2, degree*(2*length+degree)) <= degree**3
+            assert degree*(2*length+degree) <= 8*length**2
+    assert (18+21*10**10)**2 < 2*(2*10**11)**2
+    print("Four-divisor volume and mixed intersection checks passed.")

@@ -1,0 +1,83 @@
+% !TeX root = ../cover-cubic.tex
+\section{四つの例外因子の和}\label{sec:four-exceptional}
+
+対称な交点数の場合には，前節での軌道の長さの制限も外せる．
+$n,\mu,m,A$ は第\ref{sec:exceptional-orbit}節に従う．
+
+\begin{theorem}\label{thm:sym-uniform}
+定理\ref{thm:exceptional-basis}(1) の状況で $m$ と $A^3$ に
+絶対上界がある．
+\end{theorem}
+\begin{proof}
+\proofstep{混合三重積の整数性}
+$u=-E_i^3>0$，$b$ を三つの添字が全て等しくないときの
+$E_i E_j E_k$ とする．$l=E_j F_i$ $(i\ne j)$ は一定の正整数である．
+$\sum E_i=nA$ より
+\begin{equation}\label{eq:orbit-small}
+     a n^3=m((m^2-1)b-u),\qquad
+          0<\mu^3 a=\bigl(1-1/m^2\bigr)b-u/m^2<b .
+\end{equation}
+特に $b$ は正整数である．
+$E_i$ に制限すると，$E_j$ $(j\ne i)$ は一つの数値類 $D$ を与える．
+実際，$E_iE_jE_k$ は $k$ によらず $b$ であり，
+$E_k$ は基底をなすので，補題\ref{lem:exceptional-form}の
+制限像の非退化性が使える．
+以下 $K=E_i|_{E_i}$ と書く．
+$K+(e/l)D$ は $F_i$ と直交するので，
+$B_i|_{E_i}$ と同じ半直線上にある．
+実際，$B_i=A+(h/e)E_i$ の制限の $K$ の係数は正である．
+この類の平方は零なので，
+\begin{equation}\label{eq:orbit-integer-short}
+                   u l^2=b e(2l+e).
+\end{equation}
+$\gcd(l^2,e(2l+e))\le e^3$ より $l^2\le e^3 b$ である．
+従って定理\ref{thm:center-chern}，\ref{thm:equivariant-chern}と
+\eqref{eq:orbit-small} から
+\[
+       \sqrt{2b}\le 2be/l\le u
+          \le18+\tfrac72\mu c_A
+          \le18+ 2.1\cdot10^{11} b^{1/3}.
+\]
+これで $b^{1/6}<2\cdot10^{11}$ となる．
+$\mu$ は小さくてもよいので，この段階では $a$ の上界はまだ出ない．
+
+\proofstep{階数と独立な体積}
+$m\le4$ なら \eqref{eq:orbit-small} で十分である．
+$m>4$ として
+$L=E_1+E_2+E_3+E_4$ をとる．各 $i\le4$ で
+\[
+    L|_{E_i}=K+3D,\qquad
+           n A|_{E_i}=K+(m-1)D .
+\]
+$e/l\le2<3<m-1$ なので，$L|_{E_i}$ は
+$K+(e/l)D$ と $nA|_{E_i}$ の正の係数の凸結合であり，豊富である．
+従って $L$ はその台に含まれる曲線と正に交わり，
+他の曲線とは非負に交わる．さらに
+\[
+           L^3=4(15b-u),\qquad 0<u/b\le8
+\]
+である．よって $L$ は nef かつ big で，$L^3$ は絶対定数以下である．
+
+\proofstep{収縮先の有界性から階数へ}
+補題\ref{lem:small-nef-image}より $W_L$ は有界である．
+ここで Xu \cite[補題4.1]{Xu} の解消からの比較を記す．
+各 $W_L$ に一つずつ滑らかな射影的解消 $T$ を，
+それらが有界な族に入るようにとれる．
+実際，既約なパラメータ空間の生成ファイバーの解消を
+稠密開集合に広げ，残りには Noether 帰納法を使う．
+従って $b_2(T)$ に絶対上界がある．
+
+$T$ と $Y$ の共通解消からの写像を $p,q$ とする．
+$Y$ の零点を持たない体積形式は $T$ 上にも正則形式として延びる．
+共通解消上への引き戻しの零因子を比較すると，
+全ての $p$-例外素因子は $q$-例外的である．
+従って $q_*p^*:H^2(T,\Q)\to H^2(Y,\Q)$ の像は
+$Y$ の全ての素因子の類を含む．実際，その $T$ への狭義変換を用い，
+$p$ による引き戻しに現れる例外項を $q_*$ で消せばよい．
+よって $m=\rho(Y)\le b_2(T)$ である．
+最後に \eqref{eq:orbit-small}から $a<m^3 b$ である．
+\end{proof}
+
+定理\ref{thm:orbit-symmetric-intro}はこの定理と命題\ref{prop:descent}，
+系\ref{cor:bounded}による．この証明は Xu の Betti 数の有界性を用いない．
+残る非対称な場合は $m=3$，$l l'>0$ に限られる．

@@ -1,6 +1,6 @@
 # 普遍被覆の整三次形式と非常に一般の切断数
 
-2027-01-01　v1.3　[研究方針](PLAN.md) ｜ [普遍被覆稿](../papers/cover-cubic.tex) ｜ [整構造ノート第6節](rank-one.md)
+2027-01-01　v1.4　[研究方針](PLAN.md) ｜ [普遍被覆稿](../papers/cover-cubic.tex) ｜ [整構造ノート第6節](rank-one.md)
 
 ## どの結果がどの入力を使うか
 
@@ -39,6 +39,14 @@
 - [第14節](../papers/sections/exceptional-orbit.tex) と [第15節](../papers/sections/exceptional-simplex.tex) の交点行列の論証で、初めに同じ素因子を保つ部分群が収縮曲線の数値的半直線を保つことは仮定していない。最初は各元への移動を一つだけ選べばよい。$c_*>0$ を得るまでは行和と三重積の対称性だけを使い、その後に曲線の方向の一意性と列和の等式を用いる。対称な場合の正定値作用素の議論で $z_i-z_j$ の交点に使うのは $P_{ik}\le m-p$ である。$m$ はこれらの節では軌道の長さで、[第3節](../papers/cover-cubic.tex) の格子への像の位数とは区別する。
 - [第16節](../papers/sections/exceptional-cycle.tex) で一つの交点数が零のときは、同じ曲線が一方の収縮で垂直、他方で水平になる。一般ファイバー全体と特殊ファイバーの一成分の次数を比較する。特殊ファイバーでの次数比較では、中心の正規化上で解消を用いる。表示式と符号は [check_cover.py](check_cover.py) で検算する。
 - [第17節](../papers/sections/center-normalization.tex) では $C$ の正規化へのコホモロジーの全射を使い、例外因子の近傍に類を延長した上で射影公式を適用する。これにより例外因子の非正規性を許す。$b_3(X)\ne4$ での [系17.2](../papers/sections/center-normalization.tex) は系9.1を使い、$b_3(Y)$ を別途仮定しない。正規化による種数の低下は一次コホモロジーへの作用だけでは抑えられない。
+
+## 特異な中心への適用
+
+- [定理18.1](../papers/sections/curve-trace.tex) は曲線の局所環を一変数形式冪級数環上で考える。二つの格子の基準を入れ替えないことが重要である。関係式の列から Ext を計算し、Koszul 分解との比較でトレースによる座標を固定する。トレース双対をスカラー倍までしか決めないと、二つの指数の差が失われる。局所環が Gorenstein という仮定はない。
+- [補題19.1](../papers/sections/transverse-determinants.tex) は四次未満の移動を関係式の行列から作る。生成ファイバーでは二次の値に加速度の項は出ず、三次の計算では Hessian の核の方向だけを使う。命題19.2の判別式評価は分岐を含む。各枝の正則な座標に戻すときに分岐次数を二倍または六倍引く。
+- [第20節](../papers/sections/contracted-center.tex) で一般横断型を二つに限る箇所は [Xu 補題9.1](https://arxiv.org/abs/2611.30618v3) 冒頭、cDV の判定は [Prokhorov 定理2.2](https://arxiv.org/abs/math/0312012v1) に明記された Reid の結果の Gorenstein の場合を確認した。[Reid の書誌](https://mreid.warwick.ac.uk/3folds/) と [Rossi 第4.3.3節](https://arxiv.org/abs/math/0412514v1) の参照を照合した。Reid の原著本文は未入手であり、Rossi の同節の中心の滑らかさは用いない。[Gross 定理1.4](https://arxiv.org/abs/alg-geom/9512002v1) の余法束の計算は滑らかな有理曲線の場合の先行例である。一般には余法加群の捩れを除く。$\det\mathcal Q$ と $\mathcal M$ は互いに逆であり、二つの行列式は $\mathcal M K_{C^\nu}^{-2}$ と $\mathcal M^2 K_{C^\nu}^{-6}$ に値をとる（$\mathcal M$ は引き戻している）。
+- [第21節](../papers/sections/center-discriminant.tex) の特異な中心の例で [check_cover.py](check_cover.py) は六行九列の行列の最大小行列式の最小位数を計算する。$A_1$ と $A_2$ の横断型を持つ平面の尖点の例も調べる。局所環の一般の主張は本文で論証したものであり、この有限計算はその形式検証ではない。
+- [第22節](../papers/sections/four-exceptional-divisors.tex) は軌道の長さの上界を外す。三つの添字が全て等しくない混合三重積 $b$ の上界だけからは $n^3 a<m^3 b$ であり、$m$ が発散するおそれがある。四つの例外因子の和はその台の各成分に豊富に制限される。これで有界次数の収縮先を得て、[Xu 補題4.1](https://arxiv.org/abs/2611.30618v3) の体積形式による比較で階数を抑える。
 
 ## 新規性の範囲
 

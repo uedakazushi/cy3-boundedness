@@ -1,0 +1,133 @@
+% !TeX root = ../cover-cubic.tex
+\section{収縮の余法加群と曲線上の行列式}\label{sec:contracted-center}
+
+$V$ を滑らかな連結射影三次元多様体で $K_V\simeq\OO_V$ となるものとし，
+$f:V\to W$ は相対 Picard 数一の射影的双有理収縮で，
+素因子 $E$ を曲線 $C$ に写すとする．$W$ は正規，$C$ は被約とする．
+この節と次節には群作用の仮定も Picard 数の上界も要らない．
+
+\begin{theorem}\label{thm:center-chern}
+$p=p_a(C)$，$\Delta_C=p-g(C^\nu)$ とする．このとき
+\begin{equation}\label{eq:center-chern}
+       7p-10\ \le\ -E^3=6(p-1)+\tfrac12c_2(V)E
+                              \ \le\ 18+\tfrac72 c_2(V)E .
+\end{equation}
+より詳しく，一般横断型が $A_1$ のときは
+$-E^3\ge8(p-1)-\Delta_C$，$A_2$ のときは
+$-E^3\ge10(p-1)-9\Delta_C/4$ である．
+\end{theorem}
+
+中心が滑らかな場合の一般横断型 $A_1$ の評価は，
+例えば Xu \cite[補題9.1の証明]{Xu} の正規化上の計算からも得られる．
+一般の曲線では，算術種数と正規化の種数の差に係数を付けて評価する必要がある．
+第\ref{sec:curve-trace}節と第\ref{sec:transverse-determinants}節の
+微分は，以下の曲線上の余法加群と横断方向の行列式に用いる．
+
+\subsection{横断型と余法加群}
+
+補題\ref{lem:exceptional-form}により例外集合は $E$ である．
+$W$ は有理特異点を持つ．実際，$K_V$ の相対消滅を使えばよい．
+また $V$ の体積形式により $\omega_W\simeq\OO_W$ であり，
+$f$ はクレパントである．$W$ は Gorenstein 標準特異点を持つ．
+$W$ 上の一点を中心とする素因子の discrepancy は正である．
+これは $V$ 上の素因子は点に収縮されず，$V$ が滑らかだからである．
+従って Reid \cite[定理2.2]{ReidC} の判定
+（\cite[定理2.2]{Prok} の Gorenstein の場合）により，
+$C$ 上の全ての点で $W$ は cDV 特異点を持つ．
+すなわち局所的に超曲面であり，一般超平面切断は Du Val 特異点を持つ．
+この適用に $C$ の滑らかさは不要である．
+
+一般の横断曲面では最小解消が現れる．
+その例外曲線の双対グラフは木で，一般の点でのモノドロミーは
+$E$ の既約性により頂点に推移的に作用する．
+有限な木の中心を考えると，一頂点または一辺である．
+従って一般横断型は $A_1$ または $A_2$ である
+（\cite[補題9.1の証明]{Xu} も参照）．
+$C$ の稠密開集合では，これらの曲面特異点と滑らかな曲線の積が
+解析的局所モデルになる．実際，曲線をパラメータとして
+非退化な二次部分を分離すると，$A_2$ の場合に残る一変数の関数は
+三次の零と可逆な因子の積になる．
+
+\begin{lemma}\label{lem:center-conormal}
+$\mathcal I=\mathcal I_{C/W}$，$\mathcal Q=\Omega_W^1|_C$，
+$\mathcal M=\mathcal Ext^1_W(\Omega_W^1,\OO_W)|_C$ とおく．
+$\mathcal Q$ は階数四のベクトル束，$\mathcal M$ は直線束で，
+$\det\mathcal Q\simeq\mathcal M^{-1}$ である．
+また
+\begin{equation}\label{eq:center-conormal}
+     0\longrightarrow f_*\OO_E(-E)
+       \longrightarrow \mathcal Q\longrightarrow\Omega_C^1\longrightarrow0,
+       \qquad
+         -E^3=\deg\mathcal M+\deg\Omega_C^1+2(p-1) .
+\end{equation}
+ここで $C$ 上の連接層 $\mathcal F$ の次数は
+$\chi(\mathcal F)-\rk(\mathcal F)\chi(\OO_C)$ である．
+\end{lemma}
+\begin{proof}
+局所超曲面表示の余法列で，方程式の微分は被約な $C$ 上で零である．
+従って $\mathcal Q$ は周囲の滑らかな四次元の余接束の制限，
+$\mathcal M$ は超曲面の法束の制限である．
+余法列を二項の局所自由分解とみて $C$ に制限すると，
+二つの項は微分が零なのでそれぞれ $\mathcal M^{-1}$ と
+$\mathcal Q$ に標準的に同一視される．
+行列式または随伴公式と $\omega_W\simeq\OO_W$ により
+$\det\mathcal Q\otimes\mathcal M\simeq\OO_C$ を得る．
+
+$-E$ は $f$-豊富なので，相対消滅により
+\[
+     f_*\OO_E(-E)=\mathcal I/f_*\OO_V(-2E),\qquad
+                         R^i f_*\OO_E(-E)=0\quad(i>0).
+\]
+$f_*\OO_V(-2E)=\mathcal I^{(2)}$，すなわち $C$ の生成点での
+イデアルの二乗を縮約したものである．
+これを確かめるには，一般横断曲面で，極大イデアルに属する関数の
+一次項が全ての例外曲線上で二次以上に消えるかを調べればよい．
+$A_1,A_2$ とも原点のブローアップが最小解消であり，
+例外集合は被約な平面二次曲線または相異なる二直線の和である．
+これらは直線一つには含まれず，全ての成分で先頭項が消えれば
+一次項は零である．逆の包含は明らかである．
+
+$\mathcal I/\mathcal I^2\to\mathcal Q$ の核は捩れ部分である．
+実際，生成点では滑らかな周囲四次元での曲線の余法空間の
+階数三の単射になり，$\mathcal Q$ は局所自由である．
+よって像は $\mathcal I/\mathcal I^{(2)}$ であり，
+\eqref{eq:center-conormal} の完全列が従う．
+最後に補題\ref{lem:two-center}と同じく $\chi(\OO_E)=1-p$，
+さらに Riemann--Roch より
+$\chi(\OO_E(-E))=1-p+E^3$ となる．
+従って初項の次数は $E^3+2(p-1)$ であり，所望の式を得る．
+\end{proof}
+
+\subsection{生成点での二つの行列式}
+
+$C$ の滑らかな稠密開集合で
+$\mathcal N=\mathcal Q^*/T_C$ とする．これは周囲四次元での
+曲線の法束であり，
+$\det\mathcal N=\mathcal M\otimes K_C$ である．
+局所方程式の二階微分は $\mathcal M$ に値をとる
+$\mathcal N$ 上の対称形式を与える．実際，一次微分は $C$ 上で消え，
+曲線に沿ってさらに微分すると接方向が核に入る．
+方程式の取り替えは法束の自明化の変更に対応する．
+
+一般横断型が $A_1$ のとき，二階微分の行列式は
+\begin{equation}\label{eq:global-a1}
+               (\det\mathcal N)^{-2}\otimes\mathcal M^3
+                          =\mathcal M\otimes K_C^{-2}
+\end{equation}
+の生成点で非零な切断となる．
+$A_2$ のとき，二階微分の核を $\mathcal K\subset\mathcal N$ とし，
+$\mathcal N/\mathcal K$ 上の行列式を $d_2$，
+$\mathcal K$ 上の三階微分を $d_3$ とする．
+後者は $\mathcal K^{-3}\otimes\mathcal M$ の切断である．
+実際，核の方向で三度微分すると座標変換の二階微分に掛かる項は消える．
+また接方向を加えても変わらない．これは核の二方向に対する
+二階微分の消滅を曲線に沿って微分すれば分かる．
+いずれの切断も生成点で非零で，
+\begin{equation}\label{eq:global-a2}
+       d_2^3d_3^2\ \in\
+           (\det\mathcal N)^{-6}\otimes\mathcal M^8
+                              =\mathcal M^2\otimes K_C^{-6}
+\end{equation}
+とみなせる．これらは超曲面の埋め込みの選択によらない．
+実際，最小埋め込み間の局所同型は座標の持ち上げと逆写像定理により
+周囲の同型に延びるので，方程式の可逆元倍と座標変換だけを調べればよい．

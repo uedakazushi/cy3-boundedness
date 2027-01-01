@@ -1,0 +1,107 @@
+% !TeX root = ../cover-cubic.tex
+\section{横断方向の二階微分と三階微分}\label{sec:transverse-determinants}
+
+第\ref{sec:curve-trace}節の仮定を保つ．$g\in B$ について
+$g,g_x,g_y\in I$ とし，$x,y$ に関する二階微分と三階微分を
+$R$ に制限したものを $H_2,H_3$ とする．
+多重線型形式として用い，Taylor 展開の階乗は含めない．
+
+\begin{lemma}\label{lem:critical-jets}
+$H_2(T,T)\subset R$ である．さらに
+$T_0=T\cap\ker(H_2:K^2\to(K^2)^*)$ とすると
+$H_3(T_0,T_0,T_0)\subset R$ である．
+\end{lemma}
+\begin{proof}
+\proofstep{点の移動}
+$v\in T$ とし，$J^{\mathsf t}v$ を $B$ 上の行 $\theta$ に持ち上げる．
+ここでは転置の記号を省いて行で書く．
+$\theta\Phi$ の各成分は $I$ に入るから，
+$\theta\Phi+f\Psi=0$ となる $B$ 上の行列 $\Psi$ がある．
+$\Phi+\lambda\Psi$ の符号付き小行列式の組を $f(\lambda)$ とする．
+$f'(0)\Phi+f\Psi=0$ なので $\theta-f'(0)$ は $f$ の倍数である．
+これは \eqref{eq:hb} の双対と $\operatorname{Ext}^1_B(R,B)=0$ から従う．
+特に $f'(0)$ は $R$ で $J^{\mathsf t}v$ に等しい．
+
+$B[\lambda]/(\lambda^4)$ で $f(\lambda)$ が定める商は
+$S[\lambda]/(\lambda^4)$ 上自由で，$\lambda=0$ で $R$ となる．
+実際，\eqref{eq:hb} に移動した行列と小行列式を入れた複体を
+$\lambda$ の冪で濾過すると，各段の随伴次数複体が元の分解である．
+従って商の各随伴次数は $R$ となり，$R$ の $S$ 基底の持ち上げで
+所望の自由基底を得る．
+
+\proofstep{消滅の次数}
+生成ファイバーを分裂させると，相異なる各点の四次未満の移動を得る．
+実際，特殊化が有限個の相異なる点である自由代数では
+冪零イデアルを越えて各冪等元が持ち上がり，各因子は階数一である．
+移動の速度は $J^{\mathsf t}$ の単射性から $-v$ である．
+従って $g$ の移動した商での値は $\lambda^2$ で割れ，
+その係数は $H_2(v,v)/2$ となる．
+$S$ 上の各随伴次数は捩れがないので，低い次数の消滅は $S$ 上でも成り立ち，
+この係数は $R$ に入る．
+$v\in T_0$ なら二次まで零であり，二階微分と加速度による項も零なので
+三次係数は $-H_3(v,v,v)/6$ である．
+再び $R$ に入ることが分かる．偏極により主張が従う．
+\end{proof}
+
+\begin{proposition}\label{prop:local-determinants}
+次の二つの場合を考える．
+\begin{enumerate}
+\item $H_2$ が各枝の生成点で正則行列ならば
+\begin{equation}\label{eq:local-a1}
+                   v(\det H_2)\ge2d_0-2\epsilon .
+\end{equation}
+\item $H_2$ が各枝の生成点で階数一であるとする．
+$K^2$ の行列式一の基底 $k,l$ を $k$ が核を張るようにとる．
+$q_2=H_2(l,l),\,q_3=H_3(k,k,k)$ とし $q_3\in K^\times$ とする．
+このとき $q_2^3 q_3^2$ はこの基底の取り方によらず
+\begin{equation}\label{eq:local-a2}
+                v(q_2^3 q_3^2)\ge6d_0-5\epsilon-2\Delta .
+\end{equation}
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+$K^s$ 上の非退化対称形式 $H$ が格子 $P$ の二つの元に対して
+$R$ に値をとるとする．$S$ 上の双線型形式
+$\operatorname{Tr}(\alpha H)$ は $P$ 上で整だから
+\begin{equation}\label{eq:trace-determinant}
+ 0\le s d_0+s v(\alpha)+v(\det H)+2\iota(P)
+                  = s\epsilon+v(\det H)+2\iota(P).
+\end{equation}
+これは $R^s$ の基底でのトレース形式の行列式に，
+$\alpha H$ の行列式のノルムと基底変換の行列式の二乗を掛けたものである．
+(1) は補題\ref{lem:critical-jets}，$s=2$，$\iota(T)=-d_0$ より従う．
+
+(2) では $k$ の取り方を $u$ 倍すると $l$ は核を法として $u^{-1}$ 倍となる．
+従って積は基底によらない．
+$T_0$ の $k$ に関する格子を $P\subset K$ とし，$T$ の
+$l$ 座標への像を $P'\subset K$ とする．$j=\iota(P)$ とおくと，
+行列式一の条件より $\iota(P')=-d_0-j$ である．
+補題\ref{lem:critical-jets}より $q_2(P')^2\subset R$ だから
+\eqref{eq:trace-determinant} で
+\[
+                         v(q_2)\ge2d_0+2j-\epsilon .
+\]
+$P$ は $R$ 加群なので，各枝で同時に位数が最小の元 $\beta\in P$ を選べば
+$\beta R\subset P\subset\beta\widetilde R$ となる．
+よって $v(\beta)\le j+\Delta$ である．
+三階微分に関する同補題から $\beta q_3 P^2\subset R$ であり，
+\eqref{eq:trace-determinant} をもう一度使って
+\[
+                      v(q_3)\ge -v(\beta)-2j-\epsilon
+                                   \ge -3j-\Delta-\epsilon .
+\]
+前の不等式の三倍と，この不等式の二倍を加えれば $j$ が消える．
+\end{proof}
+
+\begin{proposition}\label{prop:three-generators}
+$g(0,x,y)$ の原点での位数が二または三であれば，
+$I$ の生成元の個数に関する定理\ref{thm:curve-trace}の仮定は自動的に満たされる．
+\end{proposition}
+\begin{proof}
+$R$ の $S$ 上の平坦性より，$I/tI$ は $\C[[x,y]]$ のイデアルとみなせる．
+これは $g(0,x,y)$ の偏微分を含むので位数二以下の非零元 $u$ を含む．
+一般の座標で Weierstrass の準備定理を使うと，
+$\C[[x,y]]/(u)$ は $\C[[x]]$ 上階数二以下の自由加群である．
+従って $I/tI$ のその中での像も二元以下で生成できる．
+$u$ を加え，Nakayama の補題を使えば結論を得る．
+\end{proof}

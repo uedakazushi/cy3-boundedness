@@ -1,8 +1,16 @@
 # Calabi–Yau 三次元多様体の有界性
 
-2027-01-01　研究一式 v9.9　[研究方針](research/PLAN.md) から再開する。正本はこのリポジトリの `main`。
+2027-01-01　研究一式 v10.0　[研究方針](research/PLAN.md) から再開する。正本はこのリポジトリの `main`。
 
 複素数体上の滑らかな連結射影三次元多様体で $K_X\simeq\mathcal O_X$、$H^1(\mathcal O_X)=H^2(\mathcal O_X)=0$ を仮定する。主問題は **Picard 数が一のとき、$b_3$ の上界から原始豊富類 $H$ の次数 $H^3$ の上界を導けるか**。一般の場合は未解決である。単連結性を必要とする主張には個別に明記する。
+
+**普遍被覆の因子収縮。** [普遍被覆稿定理1.8](papers/cover-cubic.tex) は、普遍被覆 $Y$ に相対 Picard 数一の射影的双有理な因子収縮があり $\rho(Y)\ne3$ なら、Betti 数に条件を置かず $d$ を抑える。$\rho(Y)=3$ でも、一般ファイバーの成分と他の二つの例外因子との交点数が等しいか、一方が零なら同じ結論である。残るのは二つの交点数が正で異なる場合である。単連結かつ Picard 数一の主問題は残る。
+
+[同稿定理20.1](papers/sections/contracted-center.tex) は標準束が自明な滑らかな射影三次元多様体 $V$ 上で、素因子 $E$ を曲線 $C$ に写す相対 Picard 数一の射影的双有理収縮に対し
+$$
+        7p_a(C)-10 \le -E^3\le 18+\tfrac72 c_2(V)E
+$$
+を与える。中心曲線が特異な場合も、[第18節](papers/sections/curve-trace.tex) のトレース双対と [第19節](papers/sections/transverse-determinants.tex) の二階・三階微分で [判別式の次数](papers/sections/center-discriminant.tex) を評価する。[第22節](papers/sections/four-exceptional-divisors.tex) は交点数が等しい場合に混合三重積を絶対定数で抑え、四つの例外因子の和から階数の上界を得る。Xu の Betti 数の有界性を用いない。
 
 **収縮される素因子の軌道。** [普遍被覆稿定理1.6](papers/cover-cubic.tex) では、普遍被覆 $Y$ 上に相対 Picard 数一の射影的双有理収縮があり、例外素因子 $E$ の像が曲線 $C$ であるとする。被覆変換による $E$ の相異なる像は $H^2(Y,\mathbb R)$ の基底をなし、互いに交わる。一般ファイバーの一成分 $F$ と $E$ 以外の像の交点数は、[第14節](papers/sections/exceptional-orbit.tex) により全て等しいか、三つの像が巡回する。[第15節](papers/sections/exceptional-simplex.tex) と [第17節](papers/sections/center-normalization.tex) は、全て等しく $b_3(X)\ne4$ なら、正規化による種数の低下 $p_a(C)-g(C^\nu)$ の上界だけから $d$ を抑える。特に中心が滑らかな場合を含む。[第16節](papers/sections/exceptional-cycle.tex) は巡回して二つの交点数が異なり一方が零なら $A^3\le243$ を与える。
 
