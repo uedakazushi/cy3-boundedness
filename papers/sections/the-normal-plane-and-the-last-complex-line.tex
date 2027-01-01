@@ -1,0 +1,90 @@
+% !TeX root = ../surface-characters.tex
+\section{水平二平面の複素構造による像と最後の複素直線}
+\label{sec:the-normal-plane-and-the-last-complex-line}
+
+ここから
+\begin{equation}\label{eq:normal-plane-in-the-first-space}
+                 \cN=J\cH\subset E
+\end{equation}
+を仮定する．$E=\cN$ または $\dim E=3$ の場合である．
+
+\begin{lemma}\label{lem:the-normal-plane-and-the-last-complex-line}
+ほとんど至る所である単位ベクトル $D_0\in\cW$ を用いて
+\begin{equation}\label{eq:the-normal-plane-and-the-last-complex-line}
+     B=0,\qquad H(X)=
+        \begin{pmatrix}
+            JC_XJ^{-1}&0&0\\
+             0&\langle h,X\rangle&0\\
+             0&0&-\langle h,X\rangle
+         \end{pmatrix}
+           \quad\text{on }\ \cN\oplus\R D_0\oplus\R JD_0
+\end{equation}
+となる．従って $\tr C_X=\langle h,X\rangle$ である．
+\end{lemma}
+\begin{proof}
+\proofstep{格子の順序}
+\cite[命題75.1の証明]{Dual} の四つの長さによる旗の部分を使う．
+すなわち，四つの長さの同程度のものをまとめ，大きい順に現れる各
+平行移動部分群を $G_j$，そのベクトル部分を $K_j$ とすれば
+\[
+     K_0=\cV,\qquad \langle G_j\rangle_\R=K_{j-1},\qquad
+               [\cV,K_{j-1}]\subset K_j,\qquad K_{\mathrm{last}}=0 .
+\]
+この部分は命題\ref{prop:moving-the-marked-quotients-at-two-scales}の
+証明末尾の再標本を，直前のトーラスの実次元だけの
+追加の調和座標で繰り返し，\cite[命題18.4]{XLi}を使うものである．
+各段の実成分の次元は二と先行する重複度の和であり，
+その段のトーラスの実次元がその段の重複度である．
+同氏の平坦商と熱核の変分のみを用い，\cite[命題75.1]{Dual}の
+曲率の式を用いない．
+
+\eqref{eq:surface-image-of-the-bracket}から
+$[\cV,\cV]\subset\cW$ である．従って $\cW$ 上で
+$[v,\cdot\,]$ は共通に狭義三角形にできる．
+実際，$K_j\cap\cW$ を用い，重複を除き，必要なら直線を一つ加える．
+この直線の単位ベクトルを $F_0=JD_0$ とすれば
+\[
+                  [\cV,D_0]\subset\R F_0,\qquad [\cV,F_0]=0 .
+\]
+従って $[D_0,F_0]=0$ である．
+Jacobi 恒等式を曲率から導く必要はない．
+
+\proofstep{二平面への混合成分}
+$n_i=Je_i$ とする．$\kappa(e_1,e_2)=0$ の水平微分と
+$B_{n_i}$ の歪対称性により $B_{n_i}=0$ である．
+詳しくは $\langle B_{n_2}X,e_1\rangle=\langle B_{n_1}X,e_2\rangle$
+を二つの $X=e_i$ で使う．さらに
+$S_{n_i}e_j=S_{n_j}e_i$ となる．$\cN$ 成分には $C$ の対称性，
+$z\in\cW$ との内積には
+\[
+         \langle S_{n_i}e_j,z\rangle
+           =\langle S_z e_j,n_i\rangle=\langle S_z e_i,n_j\rangle
+\]
+を用いた．よって $[n_i,n_j]=0$ である．
+
+いま $0=\langle[n_i,z],n_j\rangle$ だから
+\[
+      -\langle z,J S_{n_i} e_j\rangle
+        =\langle S_{n_i}z,n_j\rangle=\langle B_z e_i,e_j\rangle.
+\]
+左辺は $i,j$ に対称，右辺は歪対称で，いずれも零である．
+従って $B=0$ で，$H(X)\cN\subset\cN$ が分かる．
+
+\proofstep{残る二つの対角成分}
+$\ell_i=\langle S_{n_i}D_0,F_0\rangle$ とする．
+$[n_i,D_0]$ の $D_0$ 成分が零なので
+$\langle H(e_i)D_0,F_0\rangle=0$．
+$[n_i,F_0]=0$ の $D_0$ 成分から
+$\langle H(e_i)F_0,F_0\rangle=\ell_i$ であり，
+$[D_0,F_0]=0$ の $n_i$ 成分から
+$\langle H(e_i)D_0,D_0\rangle=-\ell_i$ である．
+最後に $S_{n_i}$ の複素の跡が零なので $\ell_i=-\tr C_{e_i}$ である．
+$\tr H(e_i)=\langle h,e_i\rangle$ と合わせれば結論を得る．
+これは \cite[定理76.1の証明]{Dual} の代数計算の特殊な場合である．
+\end{proof}
+
+特に，$\cN$ は辺上の運搬 \eqref{eq:surface-first-transport}で保たれ，
+$J$ を介して $\nabla_X K=-C_X K$ が対応する．
+$D_0$ は一点での対角化のために選んだものであり，
+第\ref{sec:one-or-two-angular-factors}節の位相で定まる $D$ と
+同じとは仮定していない．

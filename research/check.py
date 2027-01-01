@@ -3513,4 +3513,27 @@ def check_surface_motions():
 
 check_surface_motions()
 
+# Surface characters §§14–20. The shift by the trace in dimension six,
+# the two half-Hessian squares, and the orientation-independent rotation.
+def check_surface_trace_estimates():
+    from sympy import Matrix, sqrt
+    a0, u0, d0, t0, s0, x0, z0, y0 = symbols("a0 u0 d0 t0 s0 x0 z0 y0")
+    assert expand(2*a0**2 + ((u0+1)/4-1-a0)**2 + 3*((u0+1)/4-a0)**2
+                  - (2*a0**2 + R(3,4) + (u0-4*a0)**2/4)) == 0
+    beta = (1+sqrt(6))/4
+    c0 = sqrt(R(3,8))
+    assert simplify((beta-1-c0)**2+3*(beta-c0)**2+2*c0**2-(2*c0)**2)==0
+    assert simplify(2/(2*c0-c0)-sqrt(R(32,3))) == 0
+    assert expand((s0-2*t0)**2/2 + 4*t0**2
+                  - (6*(t0-s0/6)**2+s0**2/3)) == 0
+    assert R(1,4)+sqrt((R(1,2)+R(1,6))*R(2,3))/2 == R(7,12)
+    assert [2/(L-c) for c, L in ((R(-1,6),R(1,3)), (R(-1,12),R(7,12)),
+                                   (R(1,12),R(7,12)))] == [4, 3, 4]
+    rotation = Matrix([[0,-1],[1,0]])
+    form = Matrix([[x0,y0],[y0,z0]])
+    assert rotation*form*rotation.T + form == Matrix.eye(2)*form.trace()
+    assert rotation*(-rotation) == Matrix.eye(2)
+    assert 2-R(3,2) == R(1,2) and 2-R(4,3)==R(2,3)
+check_surface_trace_estimates()
+
 print("Auxiliary equalities and finite checks passed.")

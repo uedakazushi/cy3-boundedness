@@ -32,6 +32,10 @@ $d=H^3$、$c=Hc_2(X)$、$D$ は $H/d^{1/3}$ の Ricci 平坦計量の直径と�
 
 ## 曲率の上界を課さない二次元の極限
 
+**二次元 Euclid 正則点の外側の大きさ。** [曲面の指標稿定理1.2](../papers/sections/surface-characters-setting.tex) は第一のトーラスの方向が水平二平面の $J$ 倍を含むとき、正則点の補集合の Hausdorff 次元が $1/2$ 以上、密度に正の本質的下界があれば $2/3$ 以上となることを示す。[定理18.1](../papers/sections/a-field-with-constant-divergence-in-the-frames.tex) の一価の場は枠上で発散二であり、長さは弱三乗、密度を掛けた長さは弱四乗の評価を満たす。[定理19.1](../papers/sections/loss-of-rank-for-two-heat-gradients.tex) で特異点を囲む球の費用に正の下界を得る。境界のある曲面はこれだけでは除外できない。
+
+[命題13.1](../papers/sections/scalar-integration-on-a-collapsed-surface.tex) によりスカラーの熱勾配の方向の微分を積分する。[補題14.1](../papers/sections/an-estimate-with-a-shifted-trace.tex) では跡を引いて Poisson 方程式を解き、熱半群の上界で端点の誤差も抑える。[命題15.1](../papers/sections/integrability-of-a-transported-length.tex) は符号を除いて運ばれる指標の長さを評価する。最初の二方向を含む $E$ が水平面の $J$ 倍を含む場合、[補題16.1](../papers/sections/the-normal-plane-and-the-last-complex-line.tex) は垂直な最後の複素直線での二固有値を決め、[命題17.1、系17.2](../papers/sections/two-parts-of-the-ambient-hessian.tex) は密度の逆数の弱四乗評価を与える。[定理20.1](../papers/sections/signed-gradients-and-levels-on-a-surface.tex) は符号をもつ一本の勾配のときに成立する評価である。
+
 **二つの角座標から得られる水平な微分。** [曲面の指標稿定理1.1](../papers/sections/surface-characters-setting.tex) で、本質次元二の平坦商の最初の二方向を含む空間 $E$ は、水平二平面の $J$ 倍に等しいか、これと残る複素直線の実一方向との直和の中にある。第二の場合には、一つまたは二つの水平な方向を与えるポテンシャルがある。向きと係数格子は最短線に沿って運ぶ。二つの長さの比は問わない。
 
 [命題3.1](../papers/sections/moving-the-marked-quotients-at-two-scales.tex) と [補題4.1](../papers/sections/an-equation-for-the-two-normal-spaces.tex) は Xingying Li の平行移動商と熱核の変分を使う。[命題5.1](../papers/sections/transporting-a-vertical-covector.tex) は密度を掛けた複素周期の保存、[命題6.1](../papers/sections/a-common-phase-at-the-two-scales.tex) は実位相の存在を示す。[補題8.1](../papers/sections/integral-motion-of-a-torus-two-form.tex) では二つの指標を使う移動の二倍の整数性を示す。[命題10.1](../papers/sections/the-imaginary-part-of-a-horizontal-displacement.tex) は第一の円周を持ち上げる場合の余分な実成分を周期の虚部で消す。[定理11.1](../papers/sections/the-linear-equations-for-horizontal-fields.tex) で三つの閉二形式の台と整三次類の周期面積を使い、辺積分をポテンシャルの差にする。[第12節](../papers/sections/a-symmetric-derivative-and-its-trace.tex) は枠での共変微分の対称性と測度に関する跡の消滅を示す。

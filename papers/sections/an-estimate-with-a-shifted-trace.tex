@@ -1,0 +1,79 @@
+% !TeX root = ../surface-characters.tex
+\section{跡を引く評価と端点}
+\label{sec:an-estimate-with-a-shifted-trace}
+
+$L^{d,\infty}$ は $\sup_{M>0}M^d m\{|y|>M\}<\infty$ で定める．
+\cite[命題20.3]{XLi} と \cite[補題35.2，命題54.1，補題101.1]{Dual}
+の切断を次の形で使う．
+
+\begin{lemma}\label{lem:an-estimate-with-a-shifted-trace}
+$0\le y<\infty$ がほとんど至る所で成り立つとする．
+熱試験 $v$ に線型な $A(v),B(v)$ があり，$\chi,\chi',s\chi'(s)$ が
+有界な任意の $C^1$ 関数に対し
+\begin{equation}\label{eq:surface-two-linear-terms}
+ \int\chi(y)\Delta v\,dm
+       =-\int\chi'(y)\big(y A(v)+B(v)\big)\,dm
+\end{equation}
+とする．ある $L>0$，$c\in\R$ に対し
+\[
+       \|A(v)-c\Delta v\|_2\le L\|\Delta v\|_2,\qquad
+       |B(v)|\le C|dv|,\qquad a_*=(L-c)^{-1}\in[1,\infty)
+\]
+ならば $y\in L^{2a_*,\infty}$ である．
+\end{lemma}
+\begin{proof}
+\proofstep{端点未満}
+$0<a<a_*$ とし，
+\[
+     F=\chi(y),\quad G=y\chi'(y),\quad D=F+cG,\qquad
+                     \chi(s)=(1+s)^a/(1+(1+s)^a/N)
+\]
+とする．$0\le G\le aF$，
+$D\ge\min(1,1+ca)F$，$1+ca>0$ である．
+従って $LG\le \theta D$，$\theta=La/(1+ca)<1$．
+$\overline D$ は平均とし，$\Delta v=D-\overline D$ を解く．
+\eqref{eq:surface-two-linear-terms}をグラフノルムで延長できて
+\begin{equation}\label{eq:surface-shifted-variance}
+    \|D-\overline D\|_2^2
+       \le L\|G\|_2\|D-\overline D\|_2+C\|\chi'(y)\|_2\|dv\|_2 .
+\end{equation}
+$B=0$ なら最後の項は不要である．
+$a>1$ では $\chi'(y)\le a F^{1-1/a}$，
+$a\le1$ では $\chi'$ は有界である．
+Poincaré 不等式から $\|dv\|_2\le C\|D-\overline D\|_2$ なので
+\[
+  \|D-\overline D\|_2\le\theta\|D\|_2+C_a(1+\|D\|_2^{\max(0,1-1/a)}).
+\]
+$\overline D\le C_{a,M}+m\{y>M\}^{1/2}\|D\|_2$ であり，
+十分大きい $M$ を固定すると $\|D\|_2$ は有界となる．
+$N\to\infty$ として $y\in L^l$，$1\le l<2a_*$ を得る．
+
+\proofstep{一定値で切った冪}
+$a=a_*$，$\chi(s)=\min(s,M)^a$ とし，$m\{y=M\}=0$ とする．
+この切断は滑らかな近似で使える．$G=a y^a\boldsymbol 1_{\{y<M\}}$ で，
+\[
+          D^2-L^2G^2=M^{2a}\boldsymbol 1_{\{y>M\}}\quad\text{ほとんど至る所}
+\]
+である．前段から $\|\chi'(y)\|_2$ と $1<p<2$ での
+$\|D\|_p$ は $M$ によらず有界である．
+
+ここで $\|dv\|_2$ は $\|D\|_p$，$3/2<p<2$ で抑えられる．
+実際，平均を除いた $D_0=D-\overline D$ について
+\[
+              \|dv\|_2^2=2\int_0^\infty\|P_t D_0\|_2^2\,dt
+\]
+と熱半群 $P_t$ で書く．$0<t\le1$ で
+$\|P_t\|_{1\to\infty}\le C t^{-3}$ は六次元での球測度の下界と
+\cite[第11節]{XLi} でも用いる熱核の上界による．
+自己共役性，半群則と補間で
+$\|P_t\|_{p\to2}\le C t^{-3(1/p-1/2)}$ となり，二乗の積分が有限である．
+$t\ge1$ はスペクトルギャップを使う．
+
+よって \eqref{eq:surface-shifted-variance}の最後の項は有界であり，
+$2ab\le a^2+b^2$ より
+\[
+   M^{2a} m\{y>M\}=\|D\|_2^2-L^2\|G\|_2^2
+                    \le\overline D^{\,2}+C'\le C'' .
+\]
+除外した $M$ には上から近づければよい．
+\end{proof}

@@ -1,0 +1,78 @@
+% !TeX root = ../surface-characters.tex
+\section{符号をもつ勾配と正の発散}
+\label{sec:signed-gradients-and-levels-on-a-surface}
+
+ここでは \eqref{eq:normal-plane-in-the-first-space}を仮定しない．
+$\cB$ に実係数を許し，非零の $b$ が可測に選ばれ，
+辺で符号を除いて運ばれ，$K=k(b)\ne0$ がほとんど至る所で
+成り立つとする．$g=G(b)$，$\phi=|K|$ とする．
+辺上の $K,g$ は同時に符号が変わる．
+
+\begin{theorem}\label{thm:signed-gradients-and-levels-on-a-surface}
+$j|_E\ne0$ とし，以上の $b$ があると仮定する．
+特に $\dim E=2$ ならばこの仮定は自動的に満たされる．このとき
+\[
+           |g|/\phi\in L^{3,\infty},\qquad
+                    |g|\in W^{1,l}\quad(1<l<2).
+\]
+$w$ に正の本質的下界があれば，
+$d_*=\sqrt{32/3}$ に対し
+\[
+              \dim_{\HH}(Y\setminus\mathcal R_2)
+                         \ge 2-\frac{d_*}{d_*-1}.
+\]
+\end{theorem}
+\begin{proof}
+$J K$ に命題\ref{prop:integrability-of-a-transported-length}を適用する．
+$e=K/\phi$ とすると，$y=|g|/\phi$ は辺上で
+\[
+   Xy=\operatorname{sgn}(g)\langle e,X\rangle+
+                           y\langle H(X)Je,Je\rangle
+\]
+を満たす．零での符号は零とする．
+従って同命題の最後の部分と同じく
+$(c,L)=(1/3,1)$ を用いて $y\in L^{3,\infty}$ を得る．
+また $\phi\in L^{2,\infty}$ であり，$|g|$ の辺上の微分の長さは
+$\phi$ 以下である．\cite[補題20.9]{XLi} の第一の主張の証明では
+$1<l<2$ に対しても極大作用素の $L^l$ 有界性が使える．
+実際，端点の差の $l$ 乗を積分して $|g|\in L^l$ とし，
+$\mathcal M\phi\le N$ の上からの $CN$-Lipschitz 延長をとる．
+微分はこの集合上で $C'\mathcal M\phi$ 以下，補集合の
+$l$ 乗積分は $o(1)$ である．延長は一点の値を使い
+$C''(1+N)$ 以下にとれ，$L^l$ 収束する．
+従って $|g|\in W^{1,l}$ を得る．
+
+次に $V=(\arctan g)K$ とすると符号は消え，枠上での跡は
+\begin{equation}\label{eq:the-positive-scalar-trace}
+            \tr\nabla V+\langle h,V\rangle
+                     =\phi^2/(1+g^2)=:f_0>0
+\end{equation}
+である．$w$ に正の本質的下界があれば
+$\phi\in L^{d_*,\infty}$ である．
+従って $V\in L^2,\ f_0\in L^1$ であり，各枠での弱発散の式が成り立つ．
+具体的には $\psi(\phi/N)V$ を用い，微分は各閾値上で
+$C'(\phi^2+|C|\phi)$ で抑えられるので，定理
+\ref{thm:a-field-with-constant-divergence-in-the-frames}と同じ極限をとる．
+定理\ref{thm:loss-of-rank-for-two-heat-gradients}の証明で
+$l>d_* /(d_*-1)$，$l<2$ とすれば，左辺で
+$\int\zeta f_0\,dm\to\int f_0\,dm>0$ を使い，同じ矛盾が得られる．
+\end{proof}
+
+密度に下界がない場合にも一つの枠の正の閾値に局所化した
+非負の有界な $W^{1,2}$ 試験 $\varphi$ で
+$d\varphi(V)\in L^1$ を満たすものに対しては，
+\begin{equation}\label{eq:one-signed-test}
+          \int\varphi f_0\,dm=-\int d\varphi(V)\,dm<\infty
+\end{equation}
+である．実際，$\psi$ を非増加として $N>2$ で
+$\psi(\log(1+\phi)/\log N)V$ を使う．
+微分から生じる誤差の積分は，閾値上の $C$ の二乗積分を使い
+\[
+     \frac{C_\varphi}{\log N}
+            \left(\int_{\{\phi\le N^2\}}\phi^2\,dm\right)^{1/2}
+                     \le \frac{C'_\varphi}{\sqrt{\log N}}
+\]
+以下である．最後は $\phi\in L^{2,\infty}$ による．
+左辺は単調収束，右辺は $d\varphi(V)\in L^1$ による優収束を使えばよい．
+一般の有界 Sobolev 試験の微分と $V$ との積が可積分とまでは
+この評価から結論できない．

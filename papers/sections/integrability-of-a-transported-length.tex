@@ -1,0 +1,69 @@
+% !TeX root = ../surface-characters.tex
+\section{符号を許す指標の長さと汎関数}
+\label{sec:integrability-of-a-transported-length}
+
+辺で符号を除いて運ばれる $\lambda$ とは，ほとんど至る所非零の
+可測な垂直ベクトルで，ほとんど全ての辺で
+$\nabla_X^\perp\lambda=-H(X)\lambda$ による運搬と
+両端及びほとんど全ての時刻で符号を除いて一致するものをいう．
+例えば $p=1$ のときの $\Lambda^*$ の生成元や，
+$j|_E\ne0$，$\dim E=2$ のときの $\cB$ の生成元 $b$ による $Jk(b)$ がある．
+
+\begin{proposition}\label{prop:integrability-of-a-transported-length}
+このような $\lambda$ について $\phi=|\lambda|$，
+$\beta=(1+\sqrt6)/4$ とおくと
+\begin{equation}\label{eq:length-bounds-on-a-surface}
+  \phi\in L^{2,\infty},\qquad \phi^{-1}\in L^{3,\infty},\qquad
+       w^\beta\phi\in L^{\sqrt{32/3},\infty} .
+\end{equation}
+また第一の格子の実線型汎関数 $F$ の双対ノルムは
+$L^{3,\infty}$ に属する．
+\end{proposition}
+\begin{proof}
+$e=\lambda/\phi$，$P_e=e\otimes e$ とする．
+辺上で $X\log\phi=-\langle H(X)e,e\rangle$ である．
+従って \eqref{eq:length-bounds-on-a-surface}の三つの量 $y$ について
+\[
+          d\chi(y)(\nabla v)=y\chi'(y)P:\mathcal S(v),
+      \quad P=-P_e,\ P_e,\ \beta\Pi_\cV-P_e
+\]
+となる．$\Pi_\cV$ は垂直空間への直交射影である．
+実際，補題\ref{lem:an-estimate-with-a-shifted-trace}の $\chi$ に対して
+微分の長さの上界は各閾値上で $C_\chi |H|$ である．
+第\ref{sec:scalar-integration-on-a-collapsed-surface}節末の
+判定法を使える．右辺は全体で二乗可積分だから，
+命題\ref{prop:scalar-integration-on-a-collapsed-surface}により
+$A(v)=P:\mathcal S(v)$，$B(v)=0$ の
+\eqref{eq:surface-two-linear-terms}を得る．
+
+$\|A(v)-c\Delta v\|_2\le\|\,|P-c I|\,\|_\infty\|\Delta v\|_2$ に
+\[
+     (c,L)=(0,1),\quad(1/3,1),\quad(\sqrt{3/8},2\sqrt{3/8})
+\]
+を順に使う．最後は $u=4\beta-1$ とすると
+\[
+           |P-cI|^2=2c^2+\tfrac34+\tfrac14(u-4c)^2
+\]
+である．補題\ref{lem:an-estimate-with-a-shifted-trace}から三式を得る．
+
+最後に向きを選んで $F(o\otimes\lambda)=\langle U_0,\lambda\rangle$，
+$U_0\in A$ と書く．このとき $y=|U_0|$ は向きによらない．
+$A$ の基底を辺で運べば，$U_0$ は向きを合わせて絶対連続である．
+$y>0$ で $e=U_0/y$ とすると
+\[
+              X y=y\langle H(X)e,e\rangle-w\langle JRX,e\rangle
+\]
+となる．実際，運んだ基底に対して内積を微分して $A$ への射影を求め，
+その時刻で $e$ と内積をとればよい．
+零点での長さの微分はほとんど至る所零で，そこでは
+$A(v)=B(v)=0$ とおく．
+他では $A(v)=P_e:\mathcal S(v)$，$B(v)=-w\langle JR\nabla v,e\rangle$
+とし，上と同様にスカラーの判定法を使う．
+$w$ の上界より $|B(v)|\le C|dv|$ である．
+$(c,L)=(1/3,1)$ の同じ評価が零点を含めて使える．
+\end{proof}
+
+同じ証明で，第一の格子の任意の非零の実部分空間が辺の運搬で保たれれば，
+そこへの $F$ の制限のノルムについても最後の評価が成り立つ．
+なお \eqref{eq:length-bounds-on-a-surface} の各長さの主張は
+向きつきの積分の消滅とは別である．

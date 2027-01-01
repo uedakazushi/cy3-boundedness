@@ -1,0 +1,97 @@
+% !TeX root = ../surface-characters.tex
+\section{二つの熱勾配が独立にならない集合}
+\label{sec:loss-of-rank-for-two-heat-gradients}
+
+二次元 Euclid 正則点の全体を $\mathcal R_2$ と書く．
+$1<l<2$，$S\subset Y$ に対して
+\[
+ \mathcal C_l(S)=\inf\left\{\sum_j\frac{m(B_{r_j}(x_j))}{r_j^l}
+       \ \middle|\ S\subset\bigcup_j B_{r_j}(x_j),\quad 0<r_j\le1\right\}
+\]
+とおく．開球の可算な被覆を用いる．
+
+\begin{theorem}\label{thm:loss-of-rank-for-two-heat-gradients}
+$J\cH\subset A$ ならば
+\begin{equation}\label{eq:singular-surface-size}
+    \mathcal C_l(Y\setminus\mathcal R_2)>0\quad(3/2<l<2),
+         \qquad \dim_{\HH}(Y\setminus\mathcal R_2)\ge 1/2 .
+\end{equation}
+さらに $w$ に正の本質的下界があれば，$4/3<l<2$ で
+同じ正値性を得て，次元の下界は $2/3$ となる．
+\end{theorem}
+\begin{proof}
+\proofstep{相対的に連続な Gram 行列}
+$1<l<2$ とし，$\mathcal C_l(Y\setminus\mathcal R_2)=0$ とする．
+閉集合 $K\subset\mathcal R_2$ で，その補集合が
+$\sum m(B_r)/r^l<\epsilon$ の開球の合併であり，
+$K$ の各点で熱試験のある二勾配が精密値で独立，
+各 Gram 成分の精密値が $K$ に相対的に連続となるものをとる．
+この構成を説明する．
+
+$Y\setminus\mathcal R_2$ を費用が十分小さい開球で初めに覆う．
+各 $W^{1,2}$ スカラー $b$ に対して
+\[
+                \int_{B_{3s}(x)}|db|^2\,dm>A s^{-l}m(B_s(x)),
+                      \qquad 0<s<1/100
+\]
+となる球の三倍球から互いに素なものを選び，
+その五倍球の合併で該当する全ての中心を覆う．
+除く球の費用は倍加性から $C\|db\|_2^2/A$ 以下である．
+残った点で，Poincaré 不等式による平均二乗振動は
+$CA s^{2-l}$ 以下となる．半径を半減して比較すれば，
+精密値は存在し，平均との二乗平均平方根での誤差は
+$C_l\sqrt A\,s^{1-l/2}$ 以下である．重なる球の比較で相対連続性も得る．
+可算個の熱試験の Gram 成分と，局所調和な二つ組の
+内側で切断した Gram 成分にこれを使い，費用が総和可能となるよう
+それぞれ $A$ を選ぶ．
+
+\proofstep{二勾配の回復}
+命題\ref{prop:moving-the-marked-quotients-at-two-scales}の最初の段の
+実 Gram 行列の比較において，$2\epsilon'$ が $1-l/2$ より小さい
+指数 $\epsilon'>0$ を使う．
+残した正則点のそれぞれで，可算な局所調和試験のある二つ組の
+平均 Gram 行列が十分小さい半径で $c s^{2\epsilon'} I$ 以上である．
+従って精密値も正定値である．
+
+熱試験への移行を球での同じ費用で行えることも記す．
+各切断した調和関数について熱試験によるグラフノルムでの近似をとり，
+勾配の差の長さ $b_k$ が $W^{1,2}$ で零に収束するようにする．
+これは \cite[系13.5の証明末尾]{XLi} の稠密性と
+Bochner 不等式による．部分列で $\|b_k\|_{W^{1,2}}$ を任意に小さく
+指定し，前段の除外を $A_k=2^{-2k}$ で行う．
+固定半径での平均は球測度の一様な正の下界によって一様に零に近づき，
+精密値までの誤差は $C_l 2^{-k}$ 以下である．
+従って残した各点で勾配の差の二乗平均の半径零での極限が
+$k\to\infty$ で零に近づく．内積の差には Cauchy--Schwarz 不等式を使う．
+この操作を可算な近似列全てに対して除く費用を配分して行えば，
+主張した $K$ が得られる．
+
+\proofstep{切断の費用}
+相対連続性とコンパクト性により有限個の二つ組の
+Gram 行列式 $D_j$ と $\delta>0$ を選び，$K$ 上で
+$\max_j D_j\ge 2\delta$ とする．$(D_j-\delta)_+$ をその総和と
+$\delta$ の大きい方で割り，有界 Sobolev 関数 $\sigma_j$ を作る．
+これらの和は $K$ で一，和の微分はその上ほとんど至る所零である．
+
+除外した開球の各々で一，二倍球の外で零，Lipschitz 定数 $1/r$ の
+切断をとる．最初の $k$ 個の最大値を一から引いた関数を $\zeta_k$ とする．
+倍加性と最大値の微分則から
+\[
+        \int(1-\zeta_k+|d\zeta_k|^l)\,dm\le C\epsilon .
+\]
+$\zeta_k$ の極限を $\zeta$ とすると $\zeta$ は $K$ の外で零である．
+$\varphi=\sigma_j\zeta_k$ で \eqref{eq:surface-local-flux}を用いて足す．
+$l>3/2$ なら $Z\in L^{l/(l-1)}$ なので $d\zeta_k$ の項は
+$C\|Z\|_{l/(l-1)}\epsilon^{1/l}$ 以下である．
+他の項に $k\to\infty$ を使うと，$d\sigma_j$ の項の和は零に収束する．
+従って
+\[
+       2(1-C\epsilon)\le 2\int\zeta\,dm
+             \le C'\|Z\|_{l/(l-1)}\epsilon^{1/l}.
+\]
+これは $\epsilon\downarrow0$ で矛盾する．
+$w$ に正の本質的下界があれば \eqref{eq:two-bounds-for-the-field}から
+$l>4/3$ で同じ矛盾を得る．
+最後に \cite[定理11.1]{XLi}の $m(B_s(x))\le C s^2$ により
+$\mathcal C_l>0$ なら Hausdorff 次元は $2-l$ 以上である．
+\end{proof}

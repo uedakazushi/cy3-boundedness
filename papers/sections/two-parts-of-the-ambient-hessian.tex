@@ -1,0 +1,79 @@
+% !TeX root = ../surface-characters.tex
+\section{六次元の Hessian の二成分}
+\label{sec:two-parts-of-the-ambient-hessian}
+
+\eqref{eq:normal-plane-in-the-first-space}を仮定する．
+単位水平ベクトル $e$ は可測に選び，熱試験 $v$ に対して
+\[
+        \tau=\Delta v,\qquad t=\langle h,\nabla v\rangle,\qquad
+                   a=C(\nabla v,e,e)
+\]
+と書く．$e$ は符号を除いて与えられればよい．
+
+\begin{proposition}\label{prop:two-parts-of-the-ambient-hessian}
+次の三つの評価が成り立つ．
+\begin{align}
+    \|t-\tau/6\|_2&\le \tfrac13\|\tau\|_2 ,       \label{eq:surface-shift-h}\\
+    \|a-\tau/12\|_2&\le\tfrac7{12}\|\tau\|_2 ,    \label{eq:surface-shift-c}\\
+    \|t-a-\tau/12\|_2&\le\tfrac7{12}\|\tau\|_2 . \label{eq:surface-shift-other}
+\end{align}
+\end{proposition}
+\begin{proof}
+$\mathcal S^\pm=(\mathcal S\pm J^*\mathcal S)/2$，
+$J^*\mathcal S(U,V)=\mathcal S(JU,JV)$ とおく．
+\cite[補題23.2の証明]{XLi} の積分公式より
+\[
+                2\|\mathcal S^\pm(v)\|_2^2\le\|\tau\|_2^2 .
+\]
+実際，近似列で $dd^c v_i$ の Kähler 跡は $\Delta v_i$，
+二形式のノルムの二乗は Hessian の $+$ 成分の二乗の二倍である．
+$(dd^c v_i)^2\wedge\kappa_i$ の積分が零であることから
+$+$ 成分について等号を得る．積分した Bochner 公式から引いて
+$-$ 成分にも等号を得る．$J$ の枠成分の強収束と
+弱下半連続性で，各成分の不等式が残る．
+
+$D=\nabla^2 v$ を水平な Hessian とし，
+$A=D+C_{\nabla v}$，$M=D-C_{\nabla v}$ と書く．
+補題\ref{lem:the-normal-plane-and-the-last-complex-line}から
+\[
+     \tr A=\tau,\quad \tr M=\tau-2t,\qquad
+            \|A\|_2^2\le\|\tau\|_2^2,\quad
+            \|M\|_2^2+4\|t\|_2^2\le\|\tau\|_2^2 .
+\]
+ここで $\cW$ における固有値 $t,-t$ は $-$ 成分に入る．
+$\alpha=A(e,e)-\tau/2$，
+$\delta=(\tau-2t)/2-M(e,e)$ とすると
+\begin{equation}\label{eq:two-square-completions}
+   \|\alpha\|_2\le\tfrac12\|\tau\|_2,\qquad
+      2\|\delta\|_2^2+6\|t-\tau/6\|_2^2\le\tfrac23\|\tau\|_2^2 .
+\end{equation}
+実際，二つの行列の対角成分だけを残し，平方完成すればよい．
+これで第一式を得る．第二式には $2a=\alpha+\delta+t$ を用いる．
+\[
+  \|a-\tau/12\|_2\le
+   \tfrac14\|\tau\|_2+
+   \tfrac12\sqrt{(1/2+1/6)(2/3)}\|\tau\|_2
+     =\tfrac7{12}\|\tau\|_2 .
+\]
+$e$ に直交する単位ベクトルで同じ式を使えば第三式を得る．
+\end{proof}
+
+\begin{corollary}\label{cor:three-lengths-for-the-normal-plane}
+$w^{-1}\in L^{4,\infty}$ である．
+さらに $\lambda\in\cN$ が第\ref{sec:integrability-of-a-transported-length}節の
+意味で符号を除いて運ばれるとき，$\phi=|\lambda|$ として
+\[
+          \phi\in L^{3,\infty},\qquad
+          \phi^{-1},\ w\phi\in L^{4,\infty}.
+\]
+\end{corollary}
+\begin{proof}
+$y=w^{-1}$ では $A(v)=-t$ で
+補題\ref{lem:an-estimate-with-a-shifted-trace}の
+$(c,L)=(-1/6,1/3)$ とできる．
+次に $e=-J\lambda/\phi$ とすると順に
+$A(v)=-a,a,t-a$ であり，
+$(c,L)=(-1/12,7/12),(1/12,7/12),(1/12,7/12)$ とできる．
+いずれも $B(v)=0$ で，切断した式は
+命題\ref{prop:integrability-of-a-transported-length}と同じ方法で成立する．
+\end{proof}

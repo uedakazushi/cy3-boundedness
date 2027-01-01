@@ -1,0 +1,69 @@
+% !TeX root = ../surface-characters.tex
+\section{測度に関する発散が枠で二となる場}
+\label{sec:a-field-with-constant-divergence-in-the-frames}
+
+\begin{theorem}\label{thm:a-field-with-constant-divergence-in-the-frames}
+$J\cH\subset A$ とする．このとき一価の可測な水平ベクトル場 $Z$ で
+\begin{align}
+   \nabla_X Z&=X-C_X Z,\qquad
+                 \tr\nabla Z+\langle h,Z\rangle=2,\label{eq:positive-trace-over-the-surface}\\
+        |Z|&\in L^{3,\infty},\qquad w|Z|\in L^{4,\infty}
+           \label{eq:two-bounds-for-the-field}
+\end{align}
+を満たすものが存在する．最初の式は辺に沿う微分である．
+任意の一つの枠の正の閾値を超えるところに局所化した
+有界な $W^{1,2}$ 関数 $\varphi$ に対し
+\begin{equation}\label{eq:surface-local-flux}
+           2\int\varphi\,dm=-\int d\varphi(Z)\,dm
+\end{equation}
+である．
+\end{theorem}
+\begin{proof}
+\proofstep{回転による向きの消去}
+水平な向き $o$ を選び，定理\ref{thm:surface-characters}の $F$ の
+実係数での制限を $F(o\otimes Ja)=\langle U,a\rangle$ と表す．
+この制限には $A$ の格子点が $\cN$ を張ることを要しない．
+補題\ref{lem:the-normal-plane-and-the-last-complex-line}より
+$Ja$ を運ぶと $\nabla_X a=-C_Xa$ である．従って
+\[
+       \nabla_X U=-w RX+C_XU,\qquad Z=RU/w
+\]
+とおける．第一式は向きを合わせて二つの独立な $Ja$ を運び，
+内積を微分して得られる．向きを替えると $R,U$ の符号がともに変わり，
+$Z$ は不変である．$R C_X R^{-1}=(\tr C_X)I-C_X$ と
+$\tr C_X=\langle h,X\rangle$ から第一の微分の式を得る．
+$C$ の対称性を使って跡をとれば
+\eqref{eq:positive-trace-over-the-surface}となる．
+
+\proofstep{二つの長さ}
+$y=|Z|>0$ で $e=Z/y$ とし，前節の記号で
+\[
+          dy(\nabla v)=-ya+\langle e,\nabla v\rangle,\quad
+          d(wy)(\nabla v)=wy(t-a)+w\langle e,\nabla v\rangle
+\]
+となる．零点では $e$ を任意の単位ベクトルに替え，
+右辺の内積の項を零とする．この約束で辺での長さの微分を切断すれば，
+命題\ref{prop:integrability-of-a-transported-length}と同様に
+\eqref{eq:surface-two-linear-terms}を得る．
+\eqref{eq:surface-shift-c}，\eqref{eq:surface-shift-other}から，
+補題\ref{lem:an-estimate-with-a-shifted-trace}で
+$(c,L)=(-1/12,7/12),(1/12,7/12)$ を順に使える．
+これで \eqref{eq:two-bounds-for-the-field}を得る．
+
+\proofstep{閾値上での弱発散}
+$Z\in L^2$ かつ各閾値上で $C,h\in L^2$ である．
+\cite[(20.18)の証明]{XLi}のように
+$Z_N=\psi(|Z|/N)Z$ を用いる．$\psi$ は一まで一，二以上で零とする．
+辺上で枠勾配との内積を微分し，少し低い閾値で切断すると，
+$N$ ごとに微分の上界が二乗可積分である．
+従って $Z_N$ を枠勾配の有界 Sobolev 係数の和に書ける．
+発散の積の微分則と \eqref{eq:surface-test-hessian}を用いれば
+$\Div_m Z_N=\tr\nabla Z_N+\langle h,Z_N\rangle$ が閾値上で成立する．
+$|\nabla Z_N|\le C'(1+|C||Z|)$ がそこで可積分なので，
+$N\to\infty$ で \eqref{eq:surface-local-flux}を得る．
+\end{proof}
+
+ここでは定数一が \eqref{eq:surface-local-flux}の試験に使えるかが
+問題となる．式\eqref{eq:surface-scalar-integration}はスカラーを
+熱勾配の方向に微分するためのもので，一般のベクトル場の
+発散を全域で積分する公式を直ちに与えるものではない．

@@ -115,3 +115,28 @@ $A$ の方向を指定しない．
 式\eqref{eq:surface-characters}は一般には符号または基底の変換を伴う．
 特に，一価の大域的な調和関数の存在や，
 枠が退化する集合を通じた発散定理までは主張しない．
+
+\subsection{密度と特異集合}
+第\ref{sec:scalar-integration-on-a-collapsed-surface}節以降では，
+\cite[第20，23節]{XLi} の Poisson 方程式と Kähler 計量の
+二乗積分の評価，及び \cite[第96，97節]{Dual} の
+熱試験による曲線を用いる．
+水平二平面の $J$ 倍が $E$ に含まれるときには，
+六次元の Hessian の二成分を分け，跡を引いてから評価することで
+$w^{-1}$ の弱四乗評価を得る．
+
+\begin{theorem}\label{thm:first-plane-needs-a-singular-set}
+定理\ref{thm:surface-characters}の設定で $J\cH\subset A$ とする．
+このとき二次元 Euclid 正則点の補集合の Hausdorff 次元は
+$1/2$ 以上である．密度 $w$ に正の本質的下界があれば
+$2/3$ 以上である．
+\end{theorem}
+
+証明は定理\ref{thm:a-field-with-constant-divergence-in-the-frames}，
+\ref{thm:loss-of-rank-for-two-heat-gradients}で与える．
+向きに依存する $F$ を回転して一価のベクトル場を作り，
+枠での発散が正の定数となることを使う．
+二つの長さが離れて第一が円周の場合は
+$J\cH\subset E$ であってもこの定理の仮定を満たさない．
+符号をもつ一本の勾配が得られる場合は
+定理\ref{thm:signed-gradients-and-levels-on-a-surface}で扱う．
