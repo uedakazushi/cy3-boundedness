@@ -1,0 +1,94 @@
+% !TeX root = ../boundary-periods.tex
+\section{リンクの周期が与える独立な方程式}\label{sec:link-equations}
+
+\begin{theorem}\label{thm:link-equations}
+第\ref{sec:degree-two-classes}節の設定で，
+$K_F/A_\Sigma$ の基底に対し，リンク上での体積形式の周期が
+被約な平滑化の枝 $B$ の接空間上で消える一次式を与える．
+これらは $T^1_Z$ 上の一次式として一次独立である．特に
+\begin{equation}\label{eq:link-equations}
+     0\le\dim T_0B-n
+       \le h^0(Z,\mathcal Q)-\big(b_2(F)-e_\Sigma\big).
+\end{equation}
+従って $h^0(Z,\mathcal Q)=b_2(F)-e_\Sigma$ ならば $B$ は滑らかである．
+局所完全交叉なら，この条件は
+$h^1(Z,\mathcal T^1_Z)=b_2(F)-e_\Sigma$ と同値である．
+\end{theorem}
+
+\begin{proof}
+\proofstep{一次式の構成}
+定理\ref{thm:curved-link}により，$K_F/A_\Sigma$ の基底の
+$K_F$ への持ち上げを，例外集合の近傍の線束の第一 Chern 類の
+線型結合で表せる．このような持ち上げを固定し，それらの線型結合を
+$k$ とする．$\widehat U=\pi^{-1}U$ 上で，対応する線束の
+Hermite 計量の曲率から，閉じた $(1,1)$ 形式 $\eta$ をとる．
+$U\setminus\Sigma$ 上で $\eta$ を一形式の層の一次類とみて，
+被覆 $Z=U\cup Z^\circ$ の Mayer--Vietoris 列で
+\[
+  \delta[\eta]\in H^2(Z,\Omega^1_Z)=(T^1_Z)^\vee
+\]
+をとる．これが一次式である．最後の同一視には，双対化層の生成元
+$\Omega$ を用いる．
+
+\proofstep{周期による表示}
+$v\in T_0B$ をとる．補題\ref{lem:branch-periods}の証明は
+特異集合が曲線を含む場合にもそのまま使える．
+実際，必要なのは正則部分上の持ち上げとコンパクトなリンクの近くでの
+積分だけである．滑らかなファイバーを与える $B$ の稠密開集合上で，
+$L$ への制限像 $I_F$ は平坦移動で一定である．
+従って $Z^\circ$ 上で
+\[
+   d\alpha=0,\quad\alpha=\alpha^{3,0}+\alpha^{2,1},\qquad
+   [\alpha^{2,1}]=\iota_v\Omega,\qquad [\alpha]|_L\in I_F
+\]
+を満たす形式をとれる．
+このとき Serre 双対の対は，規約による共通の非零定数倍を除いて
+\begin{equation}\label{eq:period-pairing}
+       \langle\delta[\eta],v\rangle=\int_L\eta\wedge\alpha
+\end{equation}
+である．実際，$\Sigma$ の近くで一，$U$ の外で零となる
+切断関数 $\chi$ をとれば，連結写像は正則部分にコンパクトな台をもつ
+$\bar\partial\chi\wedge\eta$ で表される．
+従って対は
+\[
+    \int_{Z^\circ}\bar\partial\chi\wedge\eta\wedge\alpha^{2,1}
+      =\int_{Z^\circ}d\chi\wedge\eta\wedge\alpha
+\]
+で計算できる．ここで用いた双対の局所性は，コンパクトな台をもつ
+コホモロジーからの射と制限との双対性による．
+具体的には，Yoneda 積をとる前に正則部分で台を固定でき，
+そこでの $v$ は接束の一次類である．その積を $H^3(Z,\omega_Z)$ に送り
+跡をとることは，正則部分のコンパクト台での積分と一致する．
+跡の一致は，滑らかな小球に台をもつ最高次形式で
+両方の跡を比較してもよい．
+閉性と Stokes の公式から \eqref{eq:period-pairing} を得る．
+右辺は $k\in K_F$，$[\alpha]|_L\in I_F$ なので零である．
+
+\proofstep{一次独立性}
+$\delta[\eta]=0$ と仮定する．被覆の列により
+$\gamma\in H^1(Z^\circ,\Omega^1)$，
+$\beta\in H^1(U,\Omega^1_Z)$ が存在し，
+$U\setminus\Sigma$ 上で
+\[
+                             \gamma=[\eta]+\beta
+\]
+となる．そこで $\widehat Z$ 上の被覆 $Z^\circ,\widehat U$ で，
+$\gamma$ と $[\eta]+\pi^*\beta$ を貼り合わせて
+$\widehat\gamma\in H^1(\widehat Z,\Omega^1)$ を得る．
+$H^2(\widehat Z,\C)$ は第一 Chern 類で張られるので，
+$\widehat\gamma$ をその線型結合で表す．
+$\widehat U$ 上で対応する二次類から $\eta$ の類を引いた差は
+補題\ref{lem:descent-two}(2) により $U$ 上の二次類の引き戻しである．
+従って $L$ への $\widehat\gamma$ の制限は $k$ と $A_\Sigma$ の元の和であり，
+$K_M$ と $K_F$ の両方に属する．
+補題\ref{lem:degree-two-classes}からこの制限は $A_\Sigma$ に属し，
+$k$ も $A_\Sigma$ に属する．よってもとの線型結合の係数は全て零である．
+
+以上で独立な一次式の数は $\dim K_F-\dim A_\Sigma=b_2(F)-e_\Sigma$ である．
+命題\ref{prop:nonisolated-tangent}により \eqref{eq:link-equations} が従う．
+\end{proof}
+
+一般に，$k$ を同じ商の元を表す別の持ち上げに変えたときの
+$T^1_Z$ 上の一次式の一意性は，上の評価には必要ない．
+特異点が孤立する場合は $e_\Sigma=0$ であり，定理\ref{thm:total-space}の
+中央の評価を得る．

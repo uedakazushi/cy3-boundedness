@@ -24,7 +24,7 @@
 \widowpenalty=6000
 \title{Calabi--Yau 三次元多様体の変形空間の境界と\\Weil--Petersson 計量の下界}
 \author{}
-\date{2027年1月1日\quad v1.4}
+\date{2027年1月1日\quad v1.5}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -53,6 +53,12 @@ Kodaira--Spencer 類と体積形式の縮約の Hodge ノルムで上から評�
 各特異曲線の正規化の種数は二以下であり，
 各一次元の連結成分に沿って全ての点で局所的に
 曲線と Du Val 曲面特異点の積となる場合は起こらない．
+さらに特異集合が曲線を含む場合にも，リンク上での周期の微分から
+平滑化部分の第二 Betti 数と特異曲線の既約成分数の差だけの
+独立な一次式を得る．
+これにより局所完全交叉の場合，特異曲線が互いに交わらず，
+各点で方程式が $xy+z^2=0$ または $xy+uz^2=0$ となるときにも
+被約な平滑化の枝の滑らかさが従う．
 \end{abstract}
 
 \section{序論}\label{sec:main}
@@ -137,6 +143,9 @@ $E_j$ の一般点において単射ならば
 特に各 $j$ について $Z$ が滑らかであるか，
 特異点が全て孤立し，各点で局所完全交叉または
 解析的にトーリックであればこの結論が成り立つ．
+また，いずれの $j$ に対しても，$Z$ が局所完全交叉で，
+孤立しない特異点での方程式が $xy+z^2=0$ または
+$xy+uz^2=0$ となる場合を許してよい．
 \end{theorem}
 
 \proofstep{証明の要点と既存の結果}
@@ -220,6 +229,28 @@ $J_E=0$ を得る．
 その結果，種数一だけが残るが，定理\ref{thm:no-elliptic}で
 横断切片の周期の最初の非零項を用いて，これも排除する．
 
+定理\ref{thm:link-equations}は，特異曲線を許して
+平滑化の枝の接空間を評価する．平滑化部分を $F$，
+特異集合の一次元の既約成分数を $e_\Sigma$ とする．
+$Z$ が局所完全交叉なら，枝の接空間の次元と枝の次元の差は
+\[
+            h^1(Z,\mathcal T^1_Z)-\big(b_2(F)-e_\Sigma\big)
+\]
+以下となる．Gross \cite[定理2.2，注意2.17]{Gross} の局所障害空間は，
+この場合 $H^1(Z,\mathcal T^1_Z)$ である
+（曲線への収縮での計算は \cite[定理1.7の証明]{GrossII}）．
+ここでは平滑化が与えられれば，この空間が零でなくても，
+リンク上の二次類を使って余分な接方向を除ける場合がある．
+そのために分解定理を使って，リンクの二次類を解消上の線束で表す．
+
+定理\ref{thm:simple-smooth}では，一般の横断型が $A_1$ で，
+二次形式の行列式が単純零点しかもたない場合にこれを適用する．
+特に有理曲線の上の二点で階数が一つ下がる場合には，
+一つの局所障害の次元に対応して，平滑化側に一つの余分な二次類が
+現れる．Gross \cite[定理1.4，1.7，注意1.8]{GrossII} での
+次数六の例外曲面に関係する場合である．ここでは滑らかな三次元多様体
+からの原始的な収縮を仮定しない．
+
 上記の正規化の条件が一般に成り立つことや，
 $R(S)$ を抑えた場合の $d$ の上界までは得ていない．
 
@@ -291,6 +322,12 @@ $R(S_i)$ は有界であり，指定した点での第一極小値には
 \input{sections/curve-filling}
 \input{sections/du-val-period}
 \input{sections/elliptic-curve-filling}
+\input{sections/degree-two-classes}
+\input{sections/nonisolated-tangent}
+\input{sections/curved-link}
+\input{sections/link-equations}
+\input{sections/simple-drops}
+\input{sections/two-drops}
 
 \begin{thebibliography}{99}
 \bibitem{Alt}
@@ -310,6 +347,12 @@ R.~Friedman and R.~Laza,
 N.~I.~Shepherd-Barron, \emph{Weyl group covers for Brieskorn's resolutions
 in all characteristics and the integral cohomology of $G/P$},
 \arx{1711.10439v5}.
+\bibitem{dCM}
+M.~A.~A.~de Cataldo and L.~Migliorini, \emph{The Hodge theory of algebraic maps},
+\arx{math/0306030v2}.
+\bibitem{GrossII}
+M.~Gross, \emph{Primitive Calabi--Yau threefolds},
+\arx{alg-geom/9512002v1}.
 \bibitem{Fuj}
 O.~Fujino, \emph{Semi-stable minimal model program for varieties with trivial canonical divisor},
 \arx{1010.2577v2}.

@@ -1076,4 +1076,23 @@ for rank33, weights33, degree33, cox33 in (
 chi33 = (1+r33)*(2-2*g33)-r33*h33*(2*g33-2)
 assert expand(2-2*g33-chi33-r33*(h33+1)*(2*g33-2))==0
 
+# Secs. 26-31 of the boundary manuscript.
+n34,h34,e34,k34 = symbols("n34 h34 e34 k34")
+tangent34 = n34 + h34
+assert expand(tangent34 - (1+h34) - (n34-1))==0
+assert expand(tangent34 - (k34-e34) - n34 - (h34-k34+e34))==0
+# Quadratic discriminant and adjunction, written additively.
+K34,L34 = symbols("K34 L34")
+detN34 = K34 + L34
+div34 = 3*L34-2*detN34
+assert expand(L34-(2*K34+div34))==0
+u34,b34,z34,t34,A34 = symbols("u34 b34 z34 t34 A34")
+f34 = u34*z34**2 + t34*b34*z34+t34**2*A34
+c34 = -t34*b34/(2*u34)
+assert simplify(diff(f34,z34).subs(z34,c34))==0
+assert simplify(f34.subs(z34,c34)-t34**2*(A34-b34**2/(4*u34)))==0
+for p34 in range(2,60):
+    assert 2*(-2)+2*p34 >= 0
+    assert max(0,3-p34)==int(p34==2)
+
 print("Auxiliary equalities and finite checks passed.")

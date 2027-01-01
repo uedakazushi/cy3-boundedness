@@ -1,0 +1,80 @@
+% !TeX root = ../boundary-periods.tex
+\section{曲線に台をもつ余核と一次変形}\label{sec:nonisolated-tangent}
+
+一変数の平滑化 $f:\mathcal Z\to\Delta$ とその底の座標 $w$ をとる．
+第\ref{sec:smoothing-one-forms}節と同様に
+\[
+   \mathcal D=(\Omega^1_{\mathcal Z/\Delta})^{**},\qquad
+   \mathcal Q=\operatorname{coker}(\mathcal D|_Z\to\Omega_Z^{[1]})
+\]
+とする．今度は $\mathcal Q$ に一次元の台がありうる．
+$\mathcal T^1_Z=\mathcal E xt^1_Z(\Omega^1_Z,\OO_Z)$ とする．
+
+\begin{proposition}\label{prop:nonisolated-tangent}
+第\ref{sec:degree-two-classes}節の設定で
+\begin{equation}\label{eq:nonisolated-tangent}
+                      \dim T^1_Z=n+h^0(Z,\mathcal Q).
+\end{equation}
+特に $h^0(Z,\mathcal Q)$ は $B$ 上の平滑化の選び方にはよらない．
+$Z$ が局所完全交叉ならば
+\begin{equation}\label{eq:lci-tangent}
+     \mathcal D|_Z=\Omega^1_Z,\qquad
+     h^0(Z,\mathcal Q)=h^1(Z,\mathcal T^1_Z).
+\end{equation}
+\end{proposition}
+\begin{proof}
+\proofstep{平滑化の一形式}
+$\mathcal Z$ は平坦性と中心の Gorenstein 性から Gorenstein で，
+余次元一で滑らかなので正規である．
+第\ref{sec:smoothing-one-forms}節と同じく $\mathcal D$ は
+$\Delta$ 上平坦であり，
+$\mathcal D|_Z\to\Omega_Z^{[1]}$ は単射である．
+実際，中心の正則部分の上で零となる切断を持ち上げて
+$\mathcal Z\setminus\Sigma$ で $w$ で割った商は，
+反射性により全空間に延びる．
+
+$Z$ が局所完全交叉である各点で，
+$\Omega^1_{\mathcal Z/\Delta}$ は長さ一以下の局所自由分解をもち，
+相対特異集合の余次元は全空間で三以上である．
+実際，中心の正則列を持ち上げて相対的な完全交叉表示が得られ，
+余接の表示の左端は一般点で単射だから単射である．
+従って深さの評価でこの相対一形式の層は反射的である．
+よってそこで $\Omega^1_Z\to\mathcal D|_Z$ は同型である．
+Du Val 曲面と曲線との積である一般の点にはこれが適用できるので，
+この射の核と余核は有限個の点に台をもつ．
+従って
+\[
+           H^2(Z,\mathcal D|_Z)=H^2(Z,\Omega^1_Z)=(T^1_Z)^\vee .
+\]
+最後は Serre 双対性を用いた．正規な被約空間では
+余接複体の負一次のコホモロジーは捩れなので，
+ここでの一次変形は $\operatorname{Ext}^1(\Omega^1_Z,\OO_Z)$ でよい．
+
+\proofstep{Euler 標数}
+$H^0(Z,\Omega_Z^{[1]})=0$ であり，
+$H^3(Z,\mathcal D|_Z)=0$ も双対性と $H^0(Z^\circ,T_{Z^\circ})=0$
+から従う（補題\ref{lem:central}）．
+命題\ref{prop:reflexive-one}の一次元の空間は
+$H^1(Z,\mathcal D|_Z)$ からの像に入る．
+実際，超平面類は既に $H^1(Z,\Omega^1_Z)$ から来る．
+従って $h^1(Z,\mathcal D|_Z)=1+h^0(Z,\mathcal Q)$ である．
+平坦性により
+\[
+       \dim T^1_Z-1-h^0(Z,\mathcal Q)
+                 =\chi(\mathcal D|_Z)=\chi(\Omega^1_X)=n-1
+\]
+となるので \eqref{eq:nonisolated-tangent} を得る．
+
+\proofstep{局所完全交叉}
+$\Omega_Z^1$ の長さ一以下の局所自由分解を二回双対化すると
+\[
+          \mathcal Q\simeq\mathcal E xt^2_Z(\mathcal T^1_Z,\OO_Z).
+\]
+実際，一度双対化した二項複体のコホモロジーは $T_Z,\mathcal T^1_Z$
+であり，もう一度双対化して得る完全列で
+$\Omega^1_Z\to (T_Z)^*$ の余核は上記の層となる．
+ここで $\mathcal T^1_Z$ は余次元二以上に台をもつので
+次数二未満の層 $\mathcal E xt$ は零である．従って大域切断は
+$\operatorname{Ext}^2_Z(\mathcal T^1_Z,\OO_Z)$ に等しく，
+Serre 双対性から \eqref{eq:lci-tangent} を得る．
+\end{proof}

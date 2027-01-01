@@ -1,0 +1,92 @@
+% !TeX root = ../boundary-periods.tex
+\section{横断二次形式の階数が一点で一つ下がる場合}\label{sec:simple-drops}
+
+$C$ を $\Sigma$ の一つの連結成分である滑らかな完備曲線とする．
+$Z$ の方程式は $C$ の各点の近くで，曲線の座標を $u$ として
+\begin{equation}\label{eq:two-models}
+   xy+z^2=0\quad\text{または}\quad xy+uz^2=0,\qquad
+                       C=\{x=y=z=0\}
+\end{equation}
+のいずれかとする．後者での $u=0$ の点を集めた被約因子を
+$P$ と書き，$p_C=\deg P$ とする．
+大域的な積や大域的に滑らかな四次元多様体への埋め込みは仮定しない．
+$g_C$ を $C$ の種数とする．
+
+\begin{lemma}\label{lem:simple-T}
+$\mathcal T^1_Z$ の $C$ に台をもつ部分から $C$ への制限の核は
+$P$ の各点で長さ一であり，
+\begin{equation}\label{eq:simple-T}
+                        \mathcal T^1_Z|_C\simeq K_C^2(P).
+\end{equation}
+\end{lemma}
+\begin{proof}
+二つの局所方程式で偏微分による商をとれば，前者は $\OO_C$，
+後者は $\C\{u,z\}/(uz,z^2)$ である．
+$\mathcal L=\mathcal T^1_Z|_C$ とし，$C$ のイデアルを $\mathcal I$，
+$\mathcal N=(\mathcal I/\mathcal I^2)^*$ とする．
+局所方程式の二次の部分は
+$\operatorname{Sym}^2\mathcal N^*\otimes\mathcal L$ の切断である．
+実際，$\operatorname{Sym}^2(\mathcal I/\mathcal I^2)
+\to\mathcal I^2/\mathcal I^3$ の核が，方程式によって生成される
+$\mathcal L^{-1}$ である．また超曲面の随伴公式により
+\[
+             \OO_C\simeq\omega_Z|_C
+                         \simeq K_C\otimes\det\mathcal N^*\otimes\mathcal L .
+\]
+二次形式の行列式は $(\det\mathcal N^*)^2\otimes\mathcal L^3$ の
+切断であり，局所方程式から零因子がちょうど $P$ である．
+これらを合わせると \eqref{eq:simple-T} となる．
+\end{proof}
+
+\begin{proposition}\label{prop:simple-disc}
+一変数の平滑化があれば，$K_C^2(2P)$ は零でない正則切断をもつ．
+従って $g_C=0$ ならば $p_C\ge2$ である．
+\end{proposition}
+\begin{proof}
+\proofstep{二次微分}
+$C\setminus P$ 上で第\ref{sec:curve-discriminant}節の
+$r=1,h=2$ の場合を使う．このとき $P(x)$ は非退化な二次形式であり，
+補題\ref{lem:ade-character}の指標は恒等的に一である．
+実際，二次部分で行列式をとれば $(\det d\psi_0)^2=v(0)^3$ である．
+従って同節で構成した $(b_i^0)^2 d_{f_i}(du_i)^2$ は
+$C\setminus P$ 上の正則二次微分 $\Theta$ を与える．
+$p\in P$ で高々二位の極をもつことを示す．
+
+\proofstep{臨界値の計算}
+$p$ の近くで \eqref{eq:two-models} の座標を全空間に持ち上げる．
+$u,w,z$ をパラメータとする正則 Morse の補題で，方程式を
+\[
+                xy+G(w,u,z)=0,\qquad G(0,u,z)=uz^2
+\]
+と書く．$G_z$ は $w=0$ で $(u,z)$ の関数として
+非退化な臨界点を原点にもつ．その動く臨界値を $B(w)$ とする．
+再びパラメータ付き Morse の補題で，$G_z=B(w)$ は
+二つの滑らかな枝に分かれ，一方は $z=c(w,u)$，
+$c(0,u)=0$ と書ける．
+$z$ をこのグラフだけ平行移動して改めて $z$ とおけば，
+\begin{equation}\label{eq:drop-form}
+ G=A(w,u)+B(w)z+U(w,u,z)z^2,\qquad
+ A(0,u)=B(0)=0,\qquad U(0,u,z)=u .
+\end{equation}
+特に $B$ は $u$ によらない．
+
+$u\ne0$ を固定し，$D(w,u)$ を $z=0$ の近くの $G$ の臨界値とする．
+$B=w^b B_0(w)$，$B_0(0)\ne0$ なら，臨界点は
+$-w^b B_0(0)/(2u)+O(w^{b+1})$ である．従って
+\begin{equation}\label{eq:drop-expansion}
+              D(w,u)=A(w,u)-\frac{w^{2b}B_0(0)^2}{4u}+O(w^{2b+1}).
+\end{equation}
+$B=0$ のときは $D=A$ である．
+$D$ は恒等的には零でない．そうであれば，$w\ne0$ のときにも
+$u$ の開集合にわたって切片が特異となる．
+先頭の $w^m$ の係数は，$A$ の係数が正則なので高々単純極をもち，
+極をもつのは $B\ne0$，$m=2b\le\operatorname{ord}_w A$ のときに限る．
+ここで $A=0$ の位数は無限大とする．
+
+$u\ne0$ で $z$ を $\sqrt u\,z$ に取り替えた座標では
+$D$ が第\ref{sec:curve-discriminant}節の判別式である．
+一方，体積形式の留数表示の係数は，この取り替えで
+曲線上では $1/\sqrt u$ 倍となる．従って $\Theta$ の係数は
+$D$ の先頭係数の $1/u$ 倍に正則な単元を掛けたものである．
+これで $\Theta$ の極の位数は二以下となる．
+\end{proof}
