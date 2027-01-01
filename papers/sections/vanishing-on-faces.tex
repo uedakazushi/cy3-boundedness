@@ -1,0 +1,50 @@
+% !TeX root = ../limit-duality.tex
+\section{枠の外に残る勾配と横方向の原始関数}\label{sec:vanishing-on-faces}
+
+$U_3$ は第\ref{sec:density-test}節と同じく，可算な熱試験の
+三つ組の Gram 行列式のうち一つでも正になる領域とする．
+族は第\ref{sec:zero-rank-setting}節のものを用いる．
+
+\begin{theorem}\label{thm:vanishing-on-faces}
+系\ref{cor:remaining-dimensions}の変形点で本質次元三とする．
+定理\ref{thm:zero-rank}と命題\ref{prop:two-splittings}の外部入力，
+\cite[第17節，系13.5]{XLi} を用いる．
+補題\ref{lem:transverse-caps}によって横方向の原始関数 $u$ を選ぶ．
+$0<p<2$ で有限正測度 $\lambda$ が全ての小さい球で
+\begin{equation}\label{eq:face-measure}
+                 \lambda(B_s(y))\le C s^{-p}m(B_s(y))
+\end{equation}
+を満たすならば，$\lambda$ に関してほとんど全ての
+$x\in Y\setminus U_3$ で，全ての熱試験 $v$ に対して
+\begin{equation}\label{eq:face-vanishing}
+                     u(x)\,|\nabla v|_*(x)=0
+\end{equation}
+である．星は長さの精密値を表す．
+\end{theorem}
+
+\begin{proof}
+この測度は容量零の集合を見ない．例えば Lipschitz 関数 $b$ の二進球平均を
+差し引き，Poincaré 不等式，倍加性と \eqref{eq:face-measure}を使うと，
+隣り合う二平均の差の $L^2(\lambda)$ ノルムは
+$C s^{1-p/2}\|db\|_{L^2(m)}$ 以下となる．和をとると
+$\|b\|_{L^2(\lambda)}\le C'\|b\|_{W^{1,2}(m)}$ である．
+この評価は $W^{1,2}$ の関数の精密代表にも同じ球平均の議論で使え，
+開集合上でほとんど至る所一以上ならばその上の精密値も一以上となる．
+従って容量の主張を得る．精密値と準連続代表の一致を用い，
+可算族の Gram 成分と $B$ の値の精密値を同時にとってよい．
+また系\ref{cor:one-heat-measure}の Fubini の評価により，
+\eqref{eq:one-heat-energy}が可算族の全てで成立する．
+
+$\lambda$ の $E_{\mathcal L}$ への制限には定理\ref{thm:zero-rank}を使う．
+残りでは $B(\nabla v_1,\nabla v_2)$ の精密値が非零となる組がある．
+従って二本の Gram 行列の精密値は正定値であり，
+命題\ref{prop:two-splittings}を適用できる．
+半空間への拡大があれば，命題\ref{prop:half-space-primitive}で $u(x)=0$
+である．なければ全ての拡大は Euclid 三空間であり，
+\cite[系13.5]{XLi} により容量零の例外を除き $x\in U_3$ となる．
+以上より結論を得る．
+\end{proof}
+
+この定理は $u$ だけが全ての枠の外で零となるとは主張しない．
+一つの試験 $v$ を用いて無向の横方向と平面を同時に扱うときに，
+積 \eqref{eq:face-vanishing}を小さい値で切断できることが重要である．
