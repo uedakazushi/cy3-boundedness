@@ -1,0 +1,59 @@
+% !TeX root = ../torus-variation.tex
+\section{周期が小さいときの滑らかな積座標}
+\label{sec:small-period-coordinates}
+
+\cite[定理129.1]{Peaks}の設定に戻る．
+同稿の $B$ はそこで固定した十分大きい定数で，
+$b_i=t_i/B$，$\hat g_i=b_i^{-2}g_i$ とし，
+\[
+     \rho_i=s_i/b_i,\qquad\zeta_i=l_i/b_i,\qquad
+     A_i\asymp\rho_i\zeta_i,\qquad h_i=A_i^{5/12+\epsilon},
+           \qquad 0<\epsilon<1/12 .
+\]
+$g_i$ の直径は一，$t_i,s_i,l_i$ は最後の三つの長さ，
+$A_i$ は共通のトーラスの類の $\hat g_i$ での Kähler 面積である．
+ある固定した $\nu>0$ について
+\begin{equation}\label{eq:small-period-width}
+                              \rho_i\le h_i\rho_i^\nu
+\end{equation}
+とする．$u_i$ は $\hat g_i$ での二つの調和関数，
+$G_i\subset B_{1/2}^{\hat g_i}(o_i)$ は
+\cite[定理129.1]{Peaks}で例外集合を拡げた後の中心の集合である．
+$R_x=R_i(x)$ を同稿定理86.1の半径とする．
+以下，特に断らない限り距離と微分の単位を
+\[
+       \bar g_i=h_i^{-2}\hat g_i,\qquad
+       d_x=R_x/h_i\le\rho_i^{\nu/2},\qquad
+                       A_i'=A_i/h_i^2
+\]
+に替える．最後の不等式には同稿系120.1を用いた．
+$d_x$ は半径を表す実数である．
+
+\begin{theorem}\label{thm:small-period-coordinates}
+各 $x\in G_i$ において，十分先で開集合
+$B_2(x)\subset\mathcal U_x\subset B_{10}(x)$ と微分同相
+\begin{equation}\label{eq:small-period-coordinates}
+   (P_x,\varphi_x)\colon\mathcal U_x
+       \longrightarrow B_4^4(0)\times(\R^2/\Lambda_x)
+\end{equation}
+がある．各成分は $x$ で零であり，
+$P_x$ の初めの二成分は $h_i^{-1}(u_i-u_i(x))$ に
+定数の可逆な実二次行列を掛けたものである．
+$\R^2/\Lambda_x$ の平坦な直径は $d_x$ と比較できる．
+距離の単位は上記の $\bar g_i$ とし，座標表示した計量を $g_x$，
+目標の積の平坦計量を $g_0$ とすると，
+任意の固定した $k\ge0$ について
+\begin{equation}\label{eq:small-period-coordinates-metric}
+       \|g_x-g_0\|_{C^k(g_0)}=o(1),\qquad
+       \|g_x-\langle g_x\rangle\|_{C^k(g_0)}
+                     \le C_{k,N}\rho_i^N\qquad(N=1,2,\ldots)
+\end{equation}
+が全ての中心で一様に成り立つ．
+山括弧は平坦トーラスの平行移動による平均である．
+\end{theorem}
+
+$C^k(g_0)$ には平坦な被覆空間の直交座標で $k$ 階までの上限を用いる．
+この節以降，任意の $k,N$ に対して同様の上界 $C_{k,N}\rho_i^N$ が
+成り立つことを $O_{C^\infty}(\rho_i^\infty)$ と書く．
+必要な各 $k$ に定数をいつでも選べるという意味で，
+解析的な収束半径を要求しない．

@@ -1,0 +1,62 @@
+% !TeX root = ../torus-variation.tex
+\section{固定した値域に与える局所的なノルム}
+\label{sec:local-norms-for-one-fixed-torus}
+
+以下，第\ref{sec:transfer-of-the-scalar-error}節で元の単位に戻すまでは
+$\bar g_i$ の単位を使う．$T_0=\R^2/\Z^2$ とおき，
+\cite[定理132.1]{Peaks}の写像の $F(r_*)$ への制限を
+$\Theta\colon F(r_*)\to T_0$ とする．
+第\ref{sec:putting-the-level-inside-the-product}節末尾の選択を用いている．
+$x\in F(3r_*/4)$ では，$x$ の積表示の等位面部分を
+\[
+            (b,\theta)\in B_4^2(0)\times T_x,\qquad
+                  T_x=\R^2/\Lambda_x
+\]
+と書く．$b$ は $P_x$ の最後の二成分である．
+$\Theta|_{\Sigma_x}$ は微分同相なので，
+各 $b$ で $\Theta$ は周期の同型
+$L_x\colon\Lambda_x\to\Z^2$ を与える．
+同じ文字で実線形拡張を表す．
+$T_0$ に $L_x$ が等長となる平坦計量 $g_{0,x}$ を与える．
+$\xi$ を実行ベクトルとしたときの長さは $|\xi L_x|$ である．
+
+\begin{lemma}\label{lem:local-norms-for-one-fixed-torus}
+$x$ の積表示で $|b|\le2$ とすると，
+値域に $g_{0,x}$ を用いた $\Theta$ の微分は
+\begin{equation}\label{eq:local-norms-for-one-fixed-torus}
+                       |d\Theta|_{g_{0,x}}\le C\rho_i^{-1}
+\end{equation}
+を満たす．実際，右辺は $\rho_i^{-o(1)}$ とできる．
+\end{lemma}
+\begin{proof}
+この範囲の点 $y$ について，そのトーラス $\Sigma_y$ と
+$x$ の積表示で $y$ を通るトーラスを比較する．
+後者を $T$ と書く．$T$ の直径は $o(1)$ なので
+$\mathcal U_y$ の中にあり，$\Sigma_y$ も直径が $o(1)$ なので
+$\mathcal U_x$ に入る．
+$T$ の点を $y$ の積表示で水平に $\Sigma_y$ へ戻すホモトピーは
+$y$ の周りの半径 $o(1)$ の球内でとれる．
+同様に $\Sigma_y$ から $T$ に戻せる．
+従って両者の間のトーラス座標による射影は，
+周期の格子の間に互いに逆な同型を与える．この比較は
+$u_i=a$ を保って行えるから，$\Theta$ が定める同型と可換である．
+二つの平坦計量の間で各射影は $1+o(1)$ の Lipschitz 定数をもつ．
+従って格子の同型の線形拡張も両方向でノルムが
+$1+o(1)$ 以下である．実際，格子ベクトルの長さは対応する自由ホモトピー類での
+長さの下限に等しく，整数倍と連続性により実線形拡張に移れる．
+
+従って $|\xi L_y|=(1+o(1))|\xi L_x|$ である．
+$|\xi L_y|$ は $\Sigma_y$ 上の $\xi\,d\Theta$ の調和代表の
+二乗平均の平方根と $1+o(1)$ 倍で一致する．
+これは制限した座標 $\varphi_y$ が平坦計量との比較を与えることと，
+調和代表の二乗積分の最小性による．
+\cite[定理132.1]{Peaks}の両側を $h_i$ 倍して
+$\bar g_i$ に移すと
+\[
+      |\xi\,d\Theta(y)|_{\bar g_i}
+           \le C\frac{\operatorname{area}_{\bar g_i}\Sigma_y}{A_i'}
+                           |\xi L_x| .
+\]
+面積比は \cite[系120.1，命題131.1]{Peaks}から一様に
+$\rho_i^{o(1)}$ であり，結論を得る．
+\end{proof}

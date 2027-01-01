@@ -1,0 +1,41 @@
+% !TeX root = ../torus-variation.tex
+\section{スカラー曲率の誤差の移行}
+\label{sec:transfer-of-the-scalar-error}
+
+\begin{proof}[定理\ref{thm:one-action-along-the-level}の証明]
+微分同相と集合の包含は命題\ref{prop:a-global-family-of-tori}による．
+$h_i^{-1}\le\rho_i^{-1}$ であり，計量の単位を $\hat g_i$ に戻すときの
+$k$ 階の微分での損失は $h_i^{-k}$ であるから，
+命題\ref{prop:averaging-along-the-whole-level}から
+\eqref{eq:one-action-along-the-level}が従う．
+$\bar g_F$ の単位におけるスカラー曲率と発散については
+系\ref{cor:invariance-on-the-harmonic-level}の証明と同じく，
+$\bar g_F^0$ への変更による差が全ての固定階で
+$O_{C^\infty}(\rho_i^\infty)$ である．
+$Y_a$ は定数倍による長さの単位の変更で，座標ベクトル場としては
+スカラー曲率と同じ倍率で変わる．これは
+$\iota_{Y_a}dV_F=-2\beta\wedge\kappa|_F$ で
+$\beta$ は変わらず，体積と Kähler 形式の倍率の比をとるからである．
+従って $\hat g_i$ の単位に戻すときには差に $h_i^{-2}$ を掛ければよく，
+\eqref{eq:common-invariant-scalar}が従う．
+面積と直径は前節の最後に示した．
+\end{proof}
+
+商の計量を $\hat g_B=h_i^2\bar g_B$ とし，
+$\hat g_F^0$ を用いて第\ref{sec:the-equation-on-the-base-surface}節の
+$\mathcal D$ を定める．$Y=Y_a$，$q=q_a+e_i$ とする．
+
+\begin{corollary}\label{cor:transfer-of-the-scalar-error}
+全ての固定した $N\ge1$ に対して
+\begin{equation}\label{eq:transfer-of-the-scalar-error}
+           \mathcal D(B_i)
+                   \le \frac{C_N}{A_i}\int_{F(r_*)}
+                (|Y_a|^2+|q_a|+\rho_i^N)\,dV_{\hat g_F}
+\end{equation}
+が成り立つ．
+\end{corollary}
+\begin{proof}
+ファイバーの面積の下界と，$\hat g_F^0$ と $\hat g_F$ による
+長さと体積の比較を第\ref{sec:the-equation-on-the-base-surface}節の
+積分に使えばよい．
+\end{proof}

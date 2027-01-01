@@ -1,0 +1,49 @@
+% !TeX root = ../torus-variation.tex
+\section{一つの作用による計量の平均}
+\label{sec:averaging-along-the-whole-level}
+
+$\mathcal W_i=\Phi(B_i\times T_0)$ として第\ref{sec:one-action-along-the-level}節の
+作用を定める．$\bar g_F=h_i^{-2}\hat g_F$ の平均を $\bar g_F^0$ とする．
+
+\begin{proposition}\label{prop:averaging-along-the-whole-level}
+$\bar g_F^0-\bar g_F=O_{C^\infty}(\rho_i^\infty)$ が
+$\bar g_F$ の共変微分とノルムを用いて成り立つ．
+さらに商計量 $\bar g_B$ は切り口の座標 $v=b_x(s)$ において
+$C^\infty$ で平坦な二次元計量に一様に近づく．
+ファイバーの計量は $g_{0,x}$ に対して $1+o(1)$ の誤差で等長である．
+\end{proposition}
+\begin{proof}
+$(v,z)$ の表示で $\Phi$ は
+$\Upsilon_x(v+O_{C^\infty}(\rho_i^\infty),z)$ となる．
+従って $\Phi^*\bar g_F$ は
+$\Upsilon_x^*\bar g_F$ と $O_{C^\infty}(\rho_i^\infty)$ の差しかなく，
+後者は補題\ref{lem:the-zero-section-of-the-common-marking}により
+その平行移動平均と同じ誤差で一致する．
+平均は座標に関する微分と交換するから，
+$\Phi^*(\bar g_F^0-\bar g_F)=O_{C^\infty}(\rho_i^\infty)$ である．
+この表示で計量と逆計量及びその各階の微分には冪による上界があるので，
+$\bar g_F$ の共変微分とノルムに戻しても評価が残る．
+
+底の計量を求めるには，
+$(v,z)$ での不変計量を行列 $\left(\begin{smallmatrix}H&C\\C^t&G\end{smallmatrix}\right)$
+と書き $H-CG^{-1}C^t$ をとればよい．
+誤差が $O_{C^\infty}(\rho_i^\infty)$ の変更は，この計算後も
+同じ評価を満たす．従って $x$ の元の $(b,\theta)$ 座標での
+計量の平行移動平均から，
+\[
+                     b=v,\qquad\theta=L_x^{-1}z-c_x(v)
+\]
+で得る計量を用いてよい．
+この変換は水平ベクトルに垂直ベクトルを加えるが，
+垂直空間を保つので商計量を変えない．
+元の表示での計量は全ての階で平坦な積に一様に近づく．
+よって商計量の主張とファイバーの主張をともに得る．
+\end{proof}
+
+各 $s\in B_i$ のファイバーは $x=s$ の座標で
+$b=O_{C^\infty}(\rho_i^\infty)$ となる．
+その $\Theta^0$ による $T_0$ への写像は次数の絶対値が一なので，
+積部分内で零ファイバーの類を符号を除いて表す．
+向きを選べば $\hat g_i$ の Kähler 面積は $A_i$ である．
+従って $\hat g_F^0=h_i^2\bar g_F^0$ での面積は $(1-o(1))A_i$ 以上である．
+直径は $h_i d_x=R_x=\rho_i^{1+o(1)}$ と比較できる．

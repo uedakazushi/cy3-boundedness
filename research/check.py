@@ -3344,4 +3344,17 @@ def check_scalar_of_two_levels():
 
 check_scalar_of_two_levels()
 
+# The power gap needed when the averaging lemma is iterated.
+def check_small_period_derivatives():
+    from sympy import Rational, ceiling
+    for nu in (Rational(1,100),Rational(1,12),Rational(1,8)):
+        for loss in range(4):
+            for order in range(1,13):
+                j = ceiling(2*(order+loss)/nu)
+                assert j*nu/2-loss >= order
+                assert (j-1)*nu/2-loss < order
+
+
+check_small_period_derivatives()
+
 print("Auxiliary equalities and finite checks passed.")

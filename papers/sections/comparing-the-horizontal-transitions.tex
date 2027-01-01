@@ -1,0 +1,38 @@
+% !TeX root = ../torus-variation.tex
+\section{切り口の座標変換}
+\label{sec:comparing-the-horizontal-transitions}
+
+\begin{lemma}\label{lem:comparing-the-horizontal-transitions}
+$d_{\bar g_i}(x,y)<1/4$ とする．$|b|<1/2$ の範囲で
+\begin{equation}\label{eq:comparing-the-horizontal-transitions}
+        b_y\Upsilon_x(b,z)=D_{yx}(b)+O_{C^\infty}(\rho_i^\infty),
+               \qquad D_{yx}(b)=b_y\Upsilon_x(b,0)
+\end{equation}
+である．$D_{yx}$ の微分は一様に $1+o(1)$ の誤差で等長であり，
+二階以上の微分は全て $o(1)$ である．
+\end{lemma}
+\begin{proof}
+まず $(b,\theta)$ 座標どうしの変換に
+命題\ref{prop:changing-charts-with-small-periods}を適用し，
+両側で $u_i=a$ に制限する．この範囲は $y$ の半径一の積部分に入る．
+底の二座標の変換の主項は $b$ のみの関数で，
+周期変数についての誤差は $O_{C^\infty}(\rho_i^\infty)$ である．
+これに \eqref{eq:the-zero-section-of-the-common-marking}を代入すると
+\eqref{eq:comparing-the-horizontal-transitions}が従う．
+ここでは $\theta$ の変化自体を小さいとはしていない．
+
+元の二つの座標表示では計量が $C^\infty$ で積の平坦計量に近づくので，
+変換の一階微分は等長に近く，二階以上は $o(1)$ である．
+実際，二階微分は両座標の Christoffel 記号と一階微分の積の和であり，
+さらに微分して同様に分かる．
+底の成分の周期方向微分が零に近づくので，
+一階微分の底から底への部分も等長に近い．
+よって平均による底の主項をとっても，
+さらに $O_{C^\infty}(\rho_i^\infty)$ だけ変更しても同じ評価を得る．
+\end{proof}
+
+このとき二つの中心での $T_0$ の平坦計量は
+第\ref{sec:local-norms-for-one-fixed-torus}節の証明により
+$1+o(1)$ の誤差で比較できる．従って同じ $z$ を使った
+\eqref{eq:comparing-the-horizontal-transitions}の誤差を，
+どちらの中心の微分でも評価できる．

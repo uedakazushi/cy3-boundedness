@@ -1,0 +1,36 @@
+% !TeX root = ../torus-variation.tex
+\section{平滑化した角座標での計量}
+\label{sec:affine-coordinates-at-the-larger-radius}
+
+\begin{proposition}\label{prop:affine-coordinates-at-the-larger-radius}
+$\mathcal U_x=B_{10}(x)\cap\{|P_x|<4\}$ とする．
+この集合で \eqref{eq:small-period-coordinates}の微分同相をとり，
+\eqref{eq:small-period-coordinates-metric}の第一の評価を満たすようにできる．
+\end{proposition}
+\begin{proof}
+前節の $\pi_x$ に補題\ref{lem:smoothing-a-torus-valued-map}を
+$r=1/4$ で適用し，中心での値を引いて $\varphi_x$ とする．
+写像は $|P_x|\le 17/4$ の積部分まで定義できる．
+その微分は $d\pi_x$ に $o(1)$ の誤差で一致し，
+各階の微分は有界である．
+各ファイバーへの制限は局所微分同相なので有限被覆であり，
+$\pi_x$ へのホモトピーからその次数の絶対値は一である．
+従って組 $(P_x,\varphi_x)$ は積全体への微分同相となる．
+
+この座標表示での計量は平坦な積計量に一様に近い．
+また，この座標の各微分の内積をとれば逆計量の係数が得られる．
+これを座標の各方向に微分することは，
+逆の微分で得た有界な場に沿って微分することに等しい．
+各階の共変微分の上界は，座標写像の微分の逆を微分しても保たれるから，
+計量と逆計量の全ての階の成分の微分が有界である．
+$|P_x|\le 17/4$ まで同じ上界があるので，
+平坦な被覆空間での内部の補間により $|P_x|\le4$ 上で
+全ての階において平坦計量に近づく．
+ここで被覆空間では固定半径の球で差分商と微分の上界を使えるので，
+最短の格子ベクトルの長さは定数に入らない．
+\end{proof}
+
+同じ座標で $\bar g_i$ に対応する Kähler 形式と，
+長さを標準のものに合わせた平行な複素体積形式の成分は，
+平行性により全ての階の微分が有界である．
+また一階以上の微分は一様に零に近づく．

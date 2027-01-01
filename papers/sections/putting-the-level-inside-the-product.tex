@@ -1,0 +1,62 @@
+% !TeX root = ../torus-variation.tex
+\section{等位面の二つの方程式を含む四座標}
+\label{sec:putting-the-level-inside-the-product}
+
+\begin{lemma}\label{lem:putting-the-level-inside-the-product}
+\cite[定理130.1]{Peaks}の積表示で，$\bar g_i$ の単位での
+四座標 $P_x$ を定理\ref{thm:small-period-coordinates}の初めの二成分の
+条件を満たし，さらに $B_{16}(x)$ において
+\begin{equation}\label{eq:putting-the-level-inside-the-product}
+       |dP_x(dP_x)^t-I_4|=o(1),\qquad
+                   |\nabla^k P_x|=o(1)\quad(k\ge2)
+\end{equation}
+となるように選べる．
+\end{lemma}
+\begin{proof}
+任意の中心の列で部分列をとる．曲率とその微分は全て固定球上で
+一様に零に近づき，点付き極限は $\R^4$ である．
+\cite[定理42.1，86.1，129.1]{Peaks}により
+$R_x/h_i\to0$ で，$B_{80}(x)$ 上において
+$\tilde u=T h_i^{-1}(u_i-u_i(x))$ を誤差が零に近づく
+二成分の分裂写像にとれる．実際，$\hat g_i$ での半径 $80h_i$ は
+同稿定理42.1の半径の範囲に入る．
+$\tilde u$ の全ての階の微分は $B_{40}(x)$ 上で有界である．
+これは関数と勾配の上界，前節の持ち上げの計量での
+調和関数の内部評価による．
+Hessian の二乗平均の収束と倍加性から $B_{32}(x)$ で
+Hessian が一様に零に近づく．さらに，全ての二階以上の微分も
+$B_{24}(x)$ で零に近づく．実際，持ち上げの球で
+各階の上界を用いて部分列で滑らかな極限をとればよい．
+$\tilde u$ の Gram 行列も単位行列に一様に近づく．
+
+一方，\cite[定理130.1の証明]{Peaks}の四座標 $P^0$ は
+$B_{20}(x)$ 上で極限の直交座標に収束する．
+同証明で用いる固定半径を拡げて，半径二十四まで
+\eqref{eq:putting-the-level-inside-the-product}の二階までの評価を
+満たすようにできる．実際，あらかじめ $2h_i$ を単位として
+同じ構成を行い，座標と距離を二倍すればよい．
+$\tilde u$ の極限は Hessian の収束からアフィンである．
+二つの成分の勾配は極限でも直交単位ベクトルである．
+これは単位方向の短い線分を
+$(d\tilde u)^t(d\tilde u(d\tilde u)^t)^{-1}$ で持ち上げて
+像が単位球を含むことと，微分の上界 $1+o(1)$ による．
+従って $P^0$ を直交行列で回転すると，
+最初の二成分と $\tilde u$ の差は $B_{21}(x)$ 上で一様に零に近づく．
+微分の差も内側で一様に零に近づく．これは短い測地線上での
+差分商と両方の Hessian の上界による．
+
+最初の二成分を $\tilde u$ に替え，残りの二成分には
+補題\ref{lem:smoothing-a-torus-valued-map}を $r=1$ で使い，
+中心での値を引く．一階までの変化は一様に $o(1)$ であり，
+各階の上界から持ち上げの球での滑らかな収束を用いると，
+\eqref{eq:putting-the-level-inside-the-product}を得る．
+$B_{10}(x)\cap\{|P_x|<4\}$ での積表示の証明はそのまま使える．
+どの中心の列でもこの選択ができ，各階の上界はもとの微分の上界から
+一様に得られるので，中心について一様にとれる．
+\end{proof}
+
+以後はこの選択で \cite[第130--142節]{Peaks}を用いる．
+特に零ファイバー $\Sigma_x$ は $u_i$ の等位面の中にある．
+同稿の証明では，積の四座標が極限の直交座標を近似することと，
+\eqref{eq:putting-the-level-inside-the-product}の二階までの評価が使われる．
+このため，積表示を用いた同稿の結論は今回の選択でも成立する．

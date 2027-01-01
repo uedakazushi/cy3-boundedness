@@ -1,0 +1,50 @@
+% !TeX root = ../torus-variation.tex
+\section{重なりでの座標変換の周期部分}
+\label{sec:changing-charts-with-small-periods}
+
+\begin{proposition}\label{prop:changing-charts-with-small-periods}
+定理\ref{thm:small-period-coordinates}で，$y\in G_i$，
+$d_{\bar g_i}(x,y)<1/2$ とする．
+$x$ の積表示の $|b|<1$ の部分で，
+$y$ の座標は次のように書ける．
+\begin{align}
+             P_y&=B_{yx}(b)+O_{C^\infty}(\rho_i^\infty),
+                                      \label{eq:changing-charts-horizontal}\\
+             \varphi_y&=c_{yx}(b)+L_{yx}\theta
+                                   +O_{C^\infty}(\rho_i^\infty)
+                                          \pmod{\Lambda_y}.
+                                     \label{eq:changing-charts-vertical}
+\end{align}
+ここで $(b,\theta)=(P_x,\varphi_x)$，
+$L_{yx}\colon\R^2\to\R^2$ は定数の線形同型で，
+$L_{yx}\Lambda_x=\Lambda_y$，
+$\|L_{yx}\|,\|L_{yx}^{-1}\|\le1+o(1)$ である．
+誤差は実数値でとれる．
+$B_{yx},c_{yx}$ の一階以上の微分は各階で有界である．
+\end{proposition}
+\begin{proof}
+$x$ の積の比較と直径の上界からこの部分は $B_{3/2}(x)$ に入り，
+従って $\mathcal U_y$ に含まれる．
+一階以上の座標変換の微分は全ての固定階で有界である．
+これは各座標写像の共変微分の上界と逆の微分の上界を使えばよい．
+$P_y$ に補題\ref{lem:decay-along-the-periods}を使って
+\eqref{eq:changing-charts-horizontal}を得る．
+$\varphi_y$ は $(b,\theta)$ の被覆空間で実数値に持ち上げる．
+$\theta$ を格子ベクトルで変えたときの増分は
+$\Lambda_y$ の元であり連続だから定数である．
+対応する格子の準同型の実線形拡張を $L_{yx}$ とする．
+これは $d_\theta\varphi_y$ の平均に等しい．
+実際，一周期に沿う積分を全ての始点で平均すれば分かる．
+従って $L_{yx}$ は有界で，
+$\varphi_y-L_{yx}\theta$ の実持ち上げは周期的である．
+この持ち上げに補題を用いると \eqref{eq:changing-charts-vertical}になる．
+定数の大きさは不要で，積分する前に一つの値を引ける．
+
+両中心での零ファイバーは，$x$ と $y$ のどちらを中心とする
+半径一の積部分にも入る．$x$ の零ファイバーの閉路を
+$y$ の積表示で零ファイバーに戻すホモトピーは，
+$y$ の半径一の積部分で行えるから $\mathcal U_x$ に含まれる．
+従って逆向きの格子準同型との合成は恒等である．
+さらに各座標での計量と上の二式の周期方向の微分から，
+$L_{yx}$ は $1+o(1)$ の誤差で等長である．
+\end{proof}

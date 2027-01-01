@@ -1,0 +1,47 @@
+% !TeX root = ../torus-variation.tex
+\section{一つの積表示での等位面の不変計量}
+\label{sec:invariance-on-the-harmonic-level}
+
+$\mathcal U_x$ で $u_i=u_i(x)$ の部分を $F$ とする．
+定理\ref{thm:small-period-coordinates}により
+$F=B_4^2(0)\times(\R^2/\Lambda_x)$ の積表示を得る．
+第一因子は四座標の最後の二成分である．
+特にこの部分では $du_i$ は至るところ階数二である．
+
+\begin{corollary}\label{cor:invariance-on-the-harmonic-level}
+$F$ の誘導計量を $g_F$ とし，そのトーラス平行移動平均を $g_F^0$ とする．
+第\ref{sec:scalar-curvature-of-a-kahler-level}節の式による
+$Y_a,q_a$ を用いて
+\begin{align}
+        S_{g_F^0}&=\operatorname{div}_{g_F^0}Y_a+q_a+
+                           O_{C^\infty}(\rho_i^\infty), \label{eq:local-invariant-scalar}\\
+        g_F-g_F^0&=O_{C^\infty}(\rho_i^\infty)
+\end{align}
+となる．この式は $\bar g_i$ の単位である．
+$g_F^0$ での各ファイバーの面積は $(1+o(1))\operatorname{area}_{\bar g_i}\Sigma_x$
+であり，$(1-o(1)) A_i'$ 以上である．
+\end{corollary}
+\begin{proof}
+誘導計量は座標表示で二つの行と列を除いて得られるので
+\eqref{eq:small-period-coordinates-metric}を使える．
+$Y_a,q_a$ の全ての階の微分は，この単位で有界である．
+実際，第一法線は $\nabla u_i^1$ の方向である．
+第\ref{sec:putting-the-level-inside-the-product}節の $T$ を
+\cite[定理42.1]{Peaks}の通りに対角が正の下三角行列とすれば，
+Gram--Schmidt 法で得た両法線は新しい二関数によるものに等しい．
+この二関数は座標であり，逆計量の上界とその各階の微分の上界がある．
+このため，法線，第二基本形式，法束の接続，
+Kähler 形式の全てを用いた同節の式に一様な上界がある．
+スカラー曲率は計量の二階まで，発散は一階までの微分を使うから，
+\eqref{eq:local-invariant-scalar}が従う．
+
+面積の比較は $g_F$ と $g_F^0$ が平坦な積に一様に近いことによる．
+元の各ファイバーの $\bar g_i$ に対応する Kähler 形式の積分は
+$A_i'$ である．これは \cite[定理130.1]{Peaks}と
+積表示でのホモロジー類の一致による．積分は面積以下なので下界が従う．
+\end{proof}
+
+ここでの不変計量は各中心の積表示を用いており，
+そのままでは別の中心の不変計量とは一致しない．
+定理\ref{thm:area-and-the-energy-of-the-lattice}を
+$h_i$ より長い距離に用いるには，この局所表示の間の比較が必要である．

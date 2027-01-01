@@ -1,0 +1,81 @@
+% !TeX root = ../torus-variation.tex
+\section{等位面の内側での距離球の上界}
+\label{sec:uniform-bounds-on-the-base}
+
+以下，底曲面 $B_i$ には商計量 $\hat g_B$ を用い，
+$\mathcal P_i$ もこの計量と $\hat g_F^0$ に対して定める．
+$B_i$ は切り口の部分集合なので，その点の位置には
+$\hat g_i$ の距離も使える．
+
+\begin{theorem}\label{thm:uniform-bounds-on-the-base}
+$z\in B_i\cap F(r_*/16)$，$0<R\le r_*/16$ とする．
+十分先で $z$ を中心とする $B_i$ の内在的な距離球について
+\begin{equation}\label{eq:uniform-bounds-on-the-base}
+          \frac{\operatorname{area} B_R^{B_i}(z)}{R^2}
+             +\int_{B_{R/2}^{B_i}(z)}\mathcal P_i\,dA
+                              \le C(1+\mathcal D(B_i))
+\end{equation}
+が成り立つ．特に，この右辺で
+$\int_{B_{R/2}^{B_i}(z)}\sup_{\xi\ne0}|d\log\ell_\xi|^2\,dA$ も
+抑えられる．ここで $\xi$ は同じ $T_0$ での行ベクトルである．
+\end{theorem}
+\begin{proof}
+$z$ からの底の道を $\hat g_F^0$ で水平に持ち上げれば，
+道の長さを保つ．実際，主束の接続で道を持ち上げ，
+局所的にトーラスを平行移動すればよい．
+終点で $S$ に戻るには一つのファイバーの直径以下の移動で足りる．
+定理\ref{thm:one-action-along-the-level}から，$z'\in B_i$ に対して
+同じ連結成分であれば
+\begin{equation}\label{eq:one-direction-of-distance-comparison}
+     d_{\hat g_i}(z,z')\le(1+o(1))d_{\hat g_B}(z,z')+
+                                        \rho_i^{1+o(1)} .
+\end{equation}
+従って $\overline B_R^{B_i}(z)$ は $F(r_*/6)$ に入り，
+$S$ が $F(r_*/2)$ 内で閉であることからコンパクトである．
+ここで $S$ としての位相と $\hat g_B$ の位相は等しい．
+
+この閉球が $z$ の連結成分全体であると仮定する．
+その上のトーラス束の像 $W$ はコンパクトで，
+$F(r_*/4)$ に入り，等位面で開かつ閉となる．
+\cite[補題92.1]{Peaks}により，$p_i$ からの周囲の距離が
+$r_*/2$ と $3r_*/4$ の間にある同じ等位面の点が存在する．
+\cite[命題94.1]{Peaks}の内側の二頂点に関する結論により，
+$z$ からこの点まで，同じ等位面の点の列で，
+隣接する二点間の距離が $M$ と両端の $R_x$ の小さい方との積以下のものを
+とれる．この列の点が $F(r_*)$ の外に出ることは許す．
+$W$ から初めて出る辺の長さは $o(h_i)$ だから，
+その両端は初めの点の積近傍の等位面内で結べる．
+この道は $F(r_*)$ に入るので，$W$ の開閉性に矛盾する．
+
+従って定理\ref{thm:area-and-the-energy-of-the-lattice}の球の仮定が
+満たされ，\eqref{eq:uniform-bounds-on-the-base}を得る．
+最後は系\ref{cor:variations-of-a-fixed-character}の証明での
+点ごとの不等式による．
+\end{proof}
+
+\begin{corollary}\label{cor:uniform-bounds-on-the-base}
+$i$ ごとに一つの球を \cite[第43--44節]{Peaks}のようにとり，
+\eqref{eq:small-period-width}を仮定する．
+等位面を指定する値の平面で，さらに面積が零に近づく集合を除けば，
+$\mathcal D(B_i)=o(1)$ とできる．
+従って \eqref{eq:uniform-bounds-on-the-base}の右辺は一様有界となる．
+\end{corollary}
+\begin{proof}
+$\hat g_i$ の単位で $\operatorname{vol}B_1(o_i)\asymp A_i$ である
+\cite[命題43.1]{Peaks}．$u_i$ は誤差が零に近づく分裂写像なので，
+\eqref{eq:two-harmonic-functions}が成立し，
+$A_i^{-1}\int_{B_2(o_i)}\sum_j|\nabla^2 u_i^j|^2\,dV_{\hat g_i}\to0$ である．
+定理\ref{thm:scalar-curvature-of-a-harmonic-level}に加え，
+$J_{u_i}\le4$ と余面積公式により，
+\eqref{eq:transfer-of-the-scalar-error}の右辺で
+$F(r_*)$ を $u_i^{-1}(a)\cap B_{3/2}(o_i)$ に拡げた量は
+値 $a$ での積分が零に近づく．
+この大きい量は $p_i$ の選択によらない．
+Markov の不等式で所要の例外集合をとれる．
+\end{proof}
+
+\cite[補題92.1]{Peaks}で平面を得る距離は周囲の距離である．
+\eqref{eq:one-direction-of-distance-comparison}は
+底の内在的な球が周囲のどこに入るかを与える．
+定理\ref{thm:a-logarithmic-test-for-the-lattice}を直接使うには
+底の内在的な球の面積下界が必要であり，この片方向の比較だけでは足りない．

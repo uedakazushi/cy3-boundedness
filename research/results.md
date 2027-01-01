@@ -27,6 +27,10 @@ $d=H^3$、$c=Hc_2(X)$、$D$ は $H/d^{1/3}$ の Ricci 平坦計量の直径と�
 
 ## 二次元極限の密度とテンソルの近似
 
+**等位面上のトーラス作用と固定した一次類。** [トーラスの変化稿定理12.1](../papers/sections/small-period-coordinates.tex) は曲率の拡大極限稿定理129.1の長さの条件で、各積近傍の角座標を平滑化する。周期方向に平均した計量との差は、任意の固定階の微分について第五の長さの任意の正の冪以下となる。[同稿定理20.1](../papers/sections/one-action-along-the-level.tex) は等位面の内側で一つのトーラス作用を構成し、計量を平均したときのスカラー曲率の誤差を抑える。
+
+[定理28.1と系28.2](../papers/sections/uniform-bounds-on-the-base.tex) で、例外を除いた等位面上の商曲面について、内在的な距離球の面積比と格子の変化の二乗積分に一様な上界を得る。従って、同じ一次類を固定したときの長さの対数の勾配も二乗積分で抑えられる。周囲の距離での平面への収束から内在的な距離での面積下界を得ることや、長さ自体の積分評価が残る。
+
 **等位面のスカラー曲率と格子の変化。** [トーラスの変化稿定理1.1](../papers/sections/torus-variation-setting.tex) は Ricci 平坦 Kähler 三次元多様体の二つの調和関数の等位面に対し、スカラー曲率を発散と誤差の和で表す。値について積分したとき、発散をとる場の二乗積分と誤差の一乗積分は元の二関数の Hessian の二乗積分で抑えられる。[系5.1](../papers/sections/two-slices-with-a-common-error.tex) は多数の球に同時に適用できる条件を与える。
 
 [定理9.1](../papers/sections/area-and-the-energy-of-the-lattice.tex) は曲面上の二次元トーラスの主束に不変計量を仮定して、底の球の面積と格子の変化を抑える。[定理10.1](../papers/sections/a-logarithmic-test-for-the-lattice.tex) と [系11.1](../papers/sections/variations-of-a-fixed-character.tex) はさらに底の距離球の面積に Euclid 平面での値からの下界を置き、固定した一次類の長さの対数の変化を二乗積分で評価する。実際の等位面で不変計量への変更とその誤差、面積下界を確かめる課題が残る。

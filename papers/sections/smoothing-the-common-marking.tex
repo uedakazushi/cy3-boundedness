@@ -1,0 +1,43 @@
+% !TeX root = ../torus-variation.tex
+\section{一つのトーラス値写像の平滑化}
+\label{sec:smoothing-the-common-marking}
+
+\begin{proposition}\label{prop:smoothing-the-common-marking}
+$F(2r_*/3)$ に $\Theta$ とホモトピックな一つの写像
+$\Theta^0\colon F(2r_*/3)\to T_0$ があり，
+$x\in F(r_*/2)$ の積表示で $|b|<3/2$ とすると，
+\begin{equation}\label{eq:smoothing-the-common-marking}
+           L_x^{-1}\Theta^0(b,\theta)
+                 =\theta+c_x(b)+O_{C^\infty}(\rho_i^\infty)
+                                                    \pmod{\Lambda_x}
+\end{equation}
+と書ける．$c_x$ は実数値二成分で，任意の $k\ge1$ について
+$|\partial^k c_x|\le C_k\rho_i^{-1}$ とできる．
+\end{proposition}
+\begin{proof}
+$F$ の誘導計量において，
+補題\ref{lem:smoothing-a-torus-valued-map}を $r=1/40$ として
+$\Theta$ に適用する．実際，この球の存在と持ち上げの計量の条件は，
+各点での第\ref{sec:invariance-on-the-harmonic-level}節の表示から従う．
+具体的には，平坦トーラスの被覆空間での計量が固定半径で
+全ての階で Euclid 計量に近づくので，測地線方程式の解と
+その初期値の微分は各階で Euclid 空間のものに収束する．
+この平均は始域の接空間の計量と値域のアフィン構造だけを用いるため，
+$g_{0,x}$ の選択によらず大域的に定まる．
+
+$x$ の表示では \eqref{eq:local-norms-for-one-fixed-torus}を使って，
+$L_x^{-1}\Theta^0$ の一階以上の微分に $C_k\rho_i^{-1}$ の上界を得る．
+ここで $|b|\le3/2$ の中心での平均に必要な小球は $|b|<2$ に入る．
+共変微分から座標の微分への移行は
+\eqref{eq:small-period-coordinates-metric}で行える．
+平滑化のホモトピーから，$\theta$ を引いた差は
+積全体に実持ち上げをもつ．その $\theta$ 平均を $c_x(b)$ とすると，
+補題\ref{lem:decay-along-the-periods}で誤差を得る．
+微分の上界で失う $\rho_i^{-1}$ は一回だけであり，
+任意の固定した $N$ に対し $j\ge 2(N+1)/\nu$ とすればよい．
+\end{proof}
+
+各 $b$ において $\Theta^0$ はファイバーから $T_0$ への微分同相である．
+実際，\eqref{eq:smoothing-the-common-marking}の微分と周期の同型を使えばよい．
+従って $F(2r_*/3)$ の内側の $F(r_*/2)$ では
+$\Theta^0$ は沈め込みである．

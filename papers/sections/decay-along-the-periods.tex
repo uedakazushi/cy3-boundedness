@@ -1,0 +1,37 @@
+% !TeX root = ../torus-variation.tex
+\section{周期方向の振動の減衰}
+\label{sec:decay-along-the-periods}
+
+\begin{lemma}\label{lem:decay-along-the-periods}
+平坦な積の座標 $(b,\theta)\in D\times(\R^2/\Lambda)$ で，
+トーラスの直径を $d$ とする．$D$ は Euclid 空間の開集合とし，
+$f$ は滑らかな実数値関数とする．
+$k\ge0$，$j\ge1$ について
+\begin{equation}\label{eq:decay-along-the-periods}
+      \|f-\langle f\rangle\|_{C^k}\le C_{k,j}\,d^j
+                                      \|f\|_{C^{k+j}}
+\end{equation}
+である．
+\end{lemma}
+\begin{proof}
+各 $\theta$ 切片で平均零の実関数の上限ノルムは，
+その切片の直径と $\theta$ 微分の上限の積以下である．
+平行な座標で微分すると，$\theta$ に関する平均と微分は交換し，
+一度でも $\theta$ で微分した関数は平均零になる．
+従って各成分で上の評価を $j$ 回反復できる．
+\end{proof}
+
+\begin{proof}[定理\ref{thm:small-period-coordinates}の証明]
+命題\ref{prop:affine-coordinates-at-the-larger-radius}の座標で
+計量の係数に補題を使う．平坦な直径は
+$C d_x\le C\rho_i^{\nu/2}$ なので，各 $k,N$ で
+$j\ge 2N/\nu$ とすれば \eqref{eq:small-period-coordinates-metric}の
+第二の評価を得る．
+\end{proof}
+
+特に平行な二形式と三形式も，この積座標での
+トーラスの平行移動平均との差が $O_{C^\infty}(\rho_i^\infty)$ である．
+各階の微分に $\rho_i^{-C_k}$ のような損失がある関数には，
+$C_k$ が $k$ とともに増える場合にこの結論を直接には使えない．
+一方，全ての階で同じ固定した冪の損失なら，
+\eqref{eq:decay-along-the-periods}で $j$ を増やして吸収できる．

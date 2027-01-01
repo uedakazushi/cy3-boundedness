@@ -1,0 +1,81 @@
+% !TeX root = ../torus-variation.tex
+\section{切り口から各角度への写像}
+\label{sec:a-global-family-of-tori}
+
+\begin{proposition}\label{prop:a-global-family-of-tori}
+$B_i\times T_0$ から $F(r_*/2)$ への滑らかな埋め込み $\Phi$ があり，
+\[
+           \Phi(s,0)=s,\qquad \Theta^0(\Phi(s,z))=z,\qquad
+                         \sup_{s,z}d_{\bar g_i}(\Phi(s,z),s)=o(1)
+\]
+となる．像は $F(r_*/4)$ を含む．さらに $s$ が $x$ の
+$|b_x|<1/20$ の切り口の座標内ならば
+\begin{equation}\label{eq:a-global-family-of-tori}
+                 b_x\Phi(s,z)=b_x(s)+O_{C^\infty}(\rho_i^\infty)
+\end{equation}
+である．ここで $(s,z)$ の微分は $(b_x(s),z)$ の表示でとる．
+\end{proposition}
+\begin{proof}
+\proofstep{切り口の被覆}
+境界での余裕のため，$S\cap F(3r_*/8)$ から
+$\bar g_i$ の周囲の距離で $1/200$ 分離した
+極大集合をとる．その中心を $y$ と書く．
+各 $i$ で有限であり，一定半径の球に入る個数は周囲の体積比較で一様有界である．
+各中心の切り口で，$|b_y|\le1/100$ で一，
+$|b_y|\ge1/40$ で零となる非負の滑らかな動径関数をとり，外で零延長する．
+中心から距離 $1/200$ 以内の切り口の点ではこの関数は一である．
+実際，その点は積部分に入り，$|db_y|\le1+o(1)$ を周囲で使える．
+従って和で割って一の分割 $\chi_y$ が得られる．
+$\chi_y(s)$ の台では $d_{\bar g_i}(s,y)<1/30$ であり，
+補題\ref{lem:comparing-the-horizontal-transitions}によって
+近くの切り口の座標では各階の微分は一様有界である．
+
+\proofstep{近くの一点の選択}
+$s\in S\cap F(3r_*/8)$ と $z\in T_0$ に対し，$\Theta^0(w)=z$ を満たす $s$ の近くの
+$w$ において
+\[
+             \frac12\sum_y\chi_y(s)|b_y(w)-b_y(s)|^2
+\]
+の臨界点をとる．台の会う項のみを用いる．
+存在と選択の一意性を確認するため，$s$ を含む切り口の
+座標 $x$ で $v=b_x(s)$，$|v|<1/20$ とし，
+$w=\Upsilon_x(b,z)$ と書く．$x=s$ も使える．
+$|b-v|<1/10$ で，上式は
+\begin{equation}\label{eq:local-minimum-in-the-angle}
+       \frac12\sum_y\chi_y(s)|D_{yx}(b)-D_{yx}(v)|^2
+                                    +O_{C^\infty}(\rho_i^\infty)
+\end{equation}
+である．全ての項に前節の補題を使えるように半径を選んである．
+この式の $b$ に関する Hessian は $I_2+o(1)$ である．
+実際，$dD_{yx}$ は等長に近く，二階微分は零に近づき，
+係数の和は一である．$b=v$ での勾配は $O_{C^\infty}(\rho_i^\infty)$ である．
+従ってこの球内にただ一つの臨界点があり，
+$b-v=O_{C^\infty}(\rho_i^\infty)$ となる．
+微分の主張には $b=v+\sigma$ として臨界点の方程式を
+$v,z$ で逐次微分する．$\sigma=0$ において主項の勾配は
+$v,z$ の関数として恒等的に零であり，
+$\sigma$ 微分は一様な逆をもつので，各階で同じ誤差評価が残る．
+
+この点の $s$ からの距離はトーラスの直径の上界と積の比較で
+$o(1)$ である．従って他のどの許される $x$ を使っても
+その $|b-v|<1/10$ の部分に入り，同じ臨界点となる．
+こうして $\Phi(s,z)$ が定まり，
+\eqref{eq:a-global-family-of-tori}と滑らかさを得る．
+$z=0$ では $w=s$ で全ての差が零だから $\Phi(s,0)=s$ である．
+
+\proofstep{単射性と像}
+$\Theta^0\Phi(s,z)=z$ と \eqref{eq:a-global-family-of-tori}から
+局所微分同相である．像が一致する二点は $z$ が等しく，
+二つの $s$ の距離は $o(1)$ だから，
+同じ切り口の座標に入る．構成は $S\cap F(3r_*/8)$ に延びているので，
+$B_i$ の各点の周囲の半径 $1/20$ の切り口を全部使える．
+同じ座標の凸な小球上で，
+固定した $z$ についての $v$ から $b$ への写像の微分は
+恒等行列に一様に近いので単射である．
+
+$w\in F(r_*/4)$ からは $x=w$ の座標を使う．
+その零の切り口の $|v|<1/20$ は全部 $B_i$ に入る．
+$z=\Theta^0(w)$ と固定し，
+$v\mapsto b_x\Phi(\Upsilon_x(v,0),z)$ は恒等写像に
+一階まで近いから零を像に含む．これは $w$ が像に入ることを示す．
+\end{proof}

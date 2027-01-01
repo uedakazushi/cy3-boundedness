@@ -1,0 +1,47 @@
+% !TeX root = ../torus-variation.tex
+\section{等位面に沿う一つのトーラス作用}
+\label{sec:one-action-along-the-level}
+
+\cite[第91，94，132節]{Peaks}の記号に合わせて
+\[
+       p_i\in G_i\cap B_{1/8}^{\hat g_i}(o_i),\quad a=u_i(p_i),\quad
+       r_*=10^{-7},\qquad
+       F(c)=\{u_i=a\}\cap B_c^{\hat g_i}(p_i)\quad(0<c\le r_*)
+\]
+とする．ここで $F(c)$ の指定だけは $\hat g_i$ の単位である．
+$F(r_*)$ は滑らかな四次元多様体である．実際，その点は全て
+$G_i$ に属し，第\ref{sec:invariance-on-the-harmonic-level}節が使える．
+$F(r_*)$ の $\hat g_i$ による誘導計量を $\hat g_F$ とし，
+第\ref{sec:scalar-curvature-of-a-kahler-level}節で
+この単位から作った場を $Y_a,q_a$ とする．
+
+\begin{theorem}\label{thm:one-action-along-the-level}
+\eqref{eq:small-period-width}の下で，開集合
+\[
+              F(r_*/4)\subset\mathcal W_i\subset F(r_*/2)
+\]
+と曲面 $B_i$，微分同相
+\[
+             \Phi\colon B_i\times(\R^2/\Z^2)\longrightarrow\mathcal W_i
+\]
+が存在する．$\mathcal W_i$ 上で，この表示によるトーラスの作用に
+関して $\hat g_F$ を平均した計量を $\hat g_F^0$ とすると，
+任意の $k,N$ に対して
+\begin{align}
+       \| \hat g_F^0-\hat g_F\|_{C^k(\hat g_F)}
+                              &\le C_{k,N}\rho_i^N ,
+                        \label{eq:one-action-along-the-level}\\
+       S_{\hat g_F^0}&=\operatorname{div}_{\hat g_F^0}Y_a+q_a+e_i,
+                  \qquad |e_i|\le C_N\rho_i^N .
+                        \label{eq:common-invariant-scalar}
+\end{align}
+全てのファイバーは $\hat g_i$ での Kähler 面積が $A_i$ で，
+$\hat g_F^0$ での面積は $(1-o(1))A_i$ 以上，直径は
+$\rho_i^{1+o(1)}$ である．
+$B_i$ の連結性は仮定も主張もしない．
+\end{theorem}
+
+証明は，\cite[定理132.1]{Peaks}で得た一つのトーラス値写像を使う．
+この写像により，極めて小さい誤差をもつ局所的な積を比較するとき，
+線形部分を同一にできる．横の原点を選ぶ操作には
+この写像の一つの等位面を用いる．

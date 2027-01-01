@@ -1,0 +1,48 @@
+% !TeX root = ../torus-variation.tex
+\section{共通の切り口とその局所表示}
+\label{sec:the-zero-section-of-the-common-marking}
+
+$T_0$ の零の逆像を $F(r_*/2)$ に制限した曲面を $S$ とし，
+\[
+                       B_i=S\cap F(r_*/3)
+\]
+とおく．$x\in F(5r_*/12)$ に対し，積の底の座標 $b$ を $b_x$ と書き，
+\[
+       \Upsilon_x(b,z)=(b_x,\Theta^0)^{-1}(b,z),
+               \qquad |b|<1,\quad z\in T_0
+\]
+とする．$T_0$ の微分とノルムにはそのつど $g_{0,x}$ を用いる．
+次の二種類の上界を区別する．各固定した $k$ について
+$C_k\rho_i^{-C_k}$ で抑えられることを冪による上界と呼ぶ．
+この上界のある関数，行列，写像との固定回の積や合成で，
+$O_{C^\infty}(\rho_i^\infty)$ の誤差は同じ形のまま残る．
+合成における差を評価するときは一つ高い階の微分の上界も用いる．
+
+\begin{lemma}\label{lem:the-zero-section-of-the-common-marking}
+$\Upsilon_x$ を元の $(b,\theta)$ 表示で書くと
+\begin{equation}\label{eq:the-zero-section-of-the-common-marking}
+        \theta=L_x^{-1} z-c_x(b)+O_{C^\infty}(\rho_i^\infty)
+                                                  \pmod{\Lambda_x}
+\end{equation}
+である．$S$ の局所座標は $b\mapsto\Upsilon_x(b,0)$ で与えられる．
+各 $\Upsilon_x$ とその逆の正の階の微分には冪による上界がある．
+さらに $F$ の誘導計量を $(b,z)$ で書けば，
+$z$ による平行移動平均との差は $O_{C^\infty}(\rho_i^\infty)$ である．
+\end{lemma}
+\begin{proof}
+\eqref{eq:smoothing-the-common-marking}の右辺の $\theta$ 微分は
+恒等から $O_{C^\infty}(\rho_i^\infty)$ だけ異なる．
+従って陰関数の微分を逐次使い，
+$\theta=\theta(b,z)$ の一階以上の各微分に冪による上界を得る．
+元の式に代入すれば \eqref{eq:the-zero-section-of-the-common-marking}となる．
+計量については
+\eqref{eq:small-period-coordinates-metric}の平均した係数が $b$ のみで決まり，
+\eqref{eq:the-zero-section-of-the-common-marking}の主項の微分も
+$b$ のみで決まることによる．計量とその逆の成分と全ての固定階の微分には
+冪による上界がある．
+\end{proof}
+
+以下，曲面 $S$ の上では常に $b_x$ の座標を用いる．
+この座標は $\Theta^0=0$ で得られたグラフの底への射影である．
+$S$ が $F$ から誘導する計量と，
+後でトーラス作用の商として得る計量は異なる．
