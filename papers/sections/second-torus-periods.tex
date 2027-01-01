@@ -1,0 +1,58 @@
+% !TeX root = ../frame-development.tex
+\section{第二のトーラスの二形式から作る整類}\label{sec:second-torus-periods}
+
+\begin{proposition}\label{prop:second-torus-periods}
+$l=1$ とする．$E_2$ 上の任意の定二形式 $\beta$ に対し，
+$\eta_i=\sqrt{V_i}/u_i^2$ とすると，有限個の整三次類 $z_{i,j}$ と
+固定した実係数 $a_j$ を使って，部分列で
+\begin{equation}\label{eq:second-torus-periods}
+   \|z_{i,j}\|\le C\eta_i,\qquad
+        \lim_i\sum_j a_j Z_i(z_{i,j})/\eta_i
+          =c'\langle e^\flat\wedge\beta^0,\Theta_0\rangle ,
+                    \qquad c'>0
+\end{equation}
+とできる．
+\end{proposition}
+\begin{proof}
+$\beta$ は $-I$ で不変なので，命題\ref{prop:nerve-frame}の
+神経複体の構成を $Z_2$ に使う．
+従って $W_2(c_\beta)-\beta=d\zeta$ とできる．
+ここで等式は $T_2$ に引き戻して読み，$\zeta$ は固定した滑らかな
+一形式である．$c_\beta=\sum_j a_j c_j$ と整コサイクルで表す．
+補題\ref{lem:translate-path}の重心座標を使って
+$W_{i,2}$ を作り，
+\[
+                         \psi(f_i)\,df_i\wedge W_{i,2}(c_j)
+\]
+を零延長する．命題\ref{prop:nerve-frame}の証明と同じく
+整三次類 $z_{i,j}$ を得る．
+微分の上界は $g_i'$ で一様であり，$h_i$ では一階当たり
+$u_i^{-1}$ が掛かる．
+\eqref{eq:second-slab-mass}から台での $\mu_i,\gamma_i$ の質量は
+ともに $O(r_i S_i)=O(u_i)$ である．
+実調和三形式の正規直交基底に対し内積をとれば
+$\|z_{i,j}\|^2\le C u_i^{-6} V_i u_i^2=C\eta_i^2$ となる．
+
+次に両端の中心の $5L_0$ の球で零，$7L_0$ 以遠で一となる
+微分が一様有界な滑らかな切断 $\varphi_i$ をとる．
+$\sum_j a_j z_{i,j}$ の代表に完全形式を加えることで
+$W_{i,2}(c_\beta)$ を
+\[
+                 W_{i,2}(c_\beta)-d(\varphi_i w_i^*\zeta)
+\]
+に替えられる．後者は両端の $7L_0$ の球を除けば $w_i^*\beta$ で，
+全体で一様有界である．両端の球の $m_i$ 質量は $O(S_i^2)$ である．
+
+従って \eqref{eq:torus-integral} と \eqref{eq:cone-height}，
+\eqref{eq:cone-weak} により，$g_i'$ での正則体積形式との積分内積を
+$\psi(f_i)$ を重みとする $m_i$ の平均で読むと
+$\langle e^\flat\wedge\beta^0,\Theta_0\rangle$ に収束する．
+実際，中心の球での二乗平均の誤差の積分は総和が $o(S_i)$ であり，
+分母には \eqref{eq:height-mass} がある．
+\eqref{eq:frame-period} を $\eta_i$ で割ったとき，この平均に掛かる係数は
+\[
+                      \frac1{\sqrt8 u_i}\int\psi(f_i)\,d\mu_i
+\]
+である．$\mu_i(B_1')\asymp r_i$ を用いれば
+正の上下界をもち，部分列で正の $c'$ に収束する．
+\end{proof}

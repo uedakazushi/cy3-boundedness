@@ -1,0 +1,66 @@
+% !TeX root = ../frame-development.tex
+\section{錐点と反射点を含む高さの選択}\label{sec:height-with-cones}
+
+定理\ref{thm:first-singular}の設定に戻る．
+以下，長さの単位は $r_i$，計量は $\widehat h_i$，
+測度は $m_i=\mu_i/\mu_i(B_1')$ とする．
+$U=U_1=\R e\oplus P$，$q=q_1=1+l$，
+$S_i=R_{i,2}$ とおく．$q=2,3$ のいずれかであり，
+$S_i\to0$ である．新たに現れるトーラスを
+$T_2=E_2/\Lambda_2$ とする．
+第\ref{sec:finite-twist}節で用いる枠は
+定理\ref{thm:finite-reduction}で $p=3$ として得たもので，
+$A_i^0$ と記し，正則部分の持ち上げた枠 $A_i$ と区別する．
+
+\begin{lemma}\label{lem:height-with-cones}
+極限の $[-3,3]\times Y$ を含む十分大きい固定球をとり，
+その少し外まで，$e$ の座標に一様収束する一様 Lipschitz の
+調和関数 $x_i$ がとれる．同じ固定球上で
+\begin{equation}\label{eq:height-mark}
+       \int \big(|dx_i-\chi_i(A_i^0 e)^\flat|^2+
+                              |\nabla^2 x_i|^3\big)\,dm_i\to0 .
+\end{equation}
+$Y_i=|d\chi_i|+\chi_i|\nabla A_i^0|$，
+$D_i^0=Y_i^3+|\Rm(\widehat h_i)|^{3/2}$ とおく．
+切断を遠方で調整し，$N_0$ を \eqref{eq:twist-weight} と同じにとると
+\begin{equation}\label{eq:far-energy}
+             \int (1+d(o_i,z))^{-N_0} D_i^0(z)\,dm_i(z)\to0 .
+\end{equation}
+さらに $a_i\in(-1,1)$ と $\epsilon_i\to0$ をとり，
+上記の固定球内で
+\begin{equation}\label{eq:height-strip}
+         \int_{\{|x_i-a_i|<t\}}
+             (D_i^0+|\nabla^2 x_i|^3)\,dm_i\le\epsilon_i^3 t
+                                    \qquad(t>0)
+\end{equation}
+とできる．
+\end{lemma}
+\begin{proof}
+補題\ref{lem:local-linear}の証明を $e$ の座標に使う．
+平坦な球という仮定は，定理\ref{thm:frame-development}の
+商写像による引き戻しがアフィンとなる関数を得るために使われている．
+高さの場合は，固定点を含めてこの性質をもつ．
+したがって補題\ref{lem:smooth-basic}，定理\ref{thm:recover-frame}で
+切断した高さを近似し，指定した固定球を少し広げた領域で
+調和関数に置き換えれば，同じ証明で微分の強収束と Hessian の
+三乗積分の消滅を得る．$e$ は $H$ 不変だから
+定理\ref{thm:finite-reduction}により \eqref{eq:height-mark} が成り立つ．
+
+$\chi_i$ には第\ref{sec:finite-twist}節の取り替えを行い，
+さらに十分ゆっくり発散する半径 $R_i^*$ で一，
+$2R_i^*$ の外で零，微分が一様有界な切断を掛ける．
+これは距離の Lipschitz 近似を熱流で平滑化して作れる．
+$2R_i^*$ まで元の $Y_i^3$ の積分が消えるように選べる．
+新しい切断の微分の寄与は体積比較で
+$O((R_i^*)^{6-N_0})$ である．曲率の項には
+補題\ref{lem:first-scale}の中心での極大関数の上界と
+二進環分解を使えばよい．
+これで \eqref{eq:far-energy} を得る．
+最後に固定球での測度 $(D_i^0+|\nabla^2 x_i|^3)m_i$ を
+$x_i$ で押し出し，実直線の極大不等式を使えば
+\eqref{eq:height-strip} が従う．
+\end{proof}
+
+$|x_i|\le2$ の帯は第\ref{sec:smooth-basic}節末のように，
+固定球の境界から一定距離以上内側にとる．以下この帯を使うとき，
+球外の点は初めから除く．

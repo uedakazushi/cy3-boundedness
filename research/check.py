@@ -2282,4 +2282,30 @@ def twist_heat84():
     assert integrate(t**-R(1,2),(t,0,R(1,2)))**2==2
 twist_heat84()
 
+
+def cones_and_interval85():
+    # The short-scale price in a slab and the mass ratio at the axis.
+    for q in (2,3):
+        assert 1-R(q-1,3)>=R(1,3)
+        assert q+(1-q)==1 and q>1
+    for n in (2,3,4,6):
+        rho=(R(1,n)+R(1,n-1))/2
+        assert R(1,n)<rho<R(1,n-1)
+        for d in range(1,n+1):
+            if n%d==0:
+                assert (R(1,d)<rho)==(d==n)
+    # The annular overlaps lie away from the fixed slice.
+    assert R(99,200)-R(12,100)>R(37,100)
+    assert R(37,100)-R(4,100)>R(25,100)
+    assert R(11,100)<R(15,100)<R(99,200)-R(2,10)
+    # Invariant circle and anti-invariant two-forms.
+    for s in (-1,1):
+        assert s*(1+s)==1+s
+        assert s*s==1
+    r,u,S,V=symbols("r85 u85 S85 V85",positive=True)
+    assert simplify((r*S)**2*V/(r*S)**6-V/(r*S)**4)==0
+    assert simplify((r*S)*V**R(1,2)/(r*S)**3-V**R(1,2)/(r*S)**2)==0
+    assert simplify(V/(r*S)**4-r*(V/(r*u**4)).subs(u,r*S))==0
+cones_and_interval85()
+
 print("Auxiliary equalities and finite checks passed.")

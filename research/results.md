@@ -26,6 +26,8 @@ $d=H^3$、$c=Hc_2(X)$、$D$ は $H/d^{1/3}$ の Ricci 平坦計量の直径と�
 
 ## 枠の上での熱流
 
+**反射による閉区間の両端。** 下記の区間への崩壊と変形点の条件で $r_i^3\int|\mathrm{Rm}|^{3/2}d\mu_i\to0$ とする。[枠の展開稿定理63.1](../papers/sections/two-reflected-directions.tex) は、一次元の反射の場合も $s_i=o(u_i)$、初めの二方向は $\langle e,Je\rangle^\perp$ に入ることを示す。[定理53.1](../papers/sections/volume-through-cones.tex) では選んだ高さで、次の長さまで正則点と固定点の球の体積比に下界 $1/|H|$ を得る。[定理55.1](../papers/sections/nearest-axis.tex) は反射が次の格子を保つことを示す。[定理58.1](../papers/sections/exclude-invariant-axis.tex) で不変な指標を排除し、[命題62.1](../papers/sections/second-torus-periods.tex) で二形式を両端に延ばす。従って $s_i\asymp u_i$ なら $\liminf r_iD_i(c_i/d_i^{1/3})^{1/4}>0$ となる。
+
 **有限回転を含む小球の検出。** [枠の展開稿定理45.1](../papers/sections/twist-diagonal.tex) は、曲率の $3/2$ 乗平均が局所的に消え、枠が有限群 $H$ の違いを除いて決まるとき、正則表現と定ベクトルで接続を変え、その熱核の跡から平行移動の群上の確率測度を得る。[補題46.1](../papers/sections/twist-marking.tex) は比較先の群を $H$ が保つとき、跡の比がその群を決めることを示す。[定理49.1・系49.2](../papers/sections/twist-averages.tex) は球の半径を縮めるときの中央値の変動を、枠の微分の三乗と曲率の $3/2$ 乗の積分で評価する。いずれも一般の Ricci 平坦多様体での結果である。
 
 **区間の次に残る固定点。** 下記の曲率と変形点の仮定で、[枠の展開稿補題24.1](../papers/sections/typical-lift.tex) のように選んだ中心では、[定理41.1](../papers/sections/first-singular.tex) により、最初のコンパクト因子は円周を反射で割った閉区間か、Lagrange 平面上の二次元トーラスを位数 $2,3,4,6$ の回転で割った錐点のある球面である。後者で [短い整三次類稿定理18.1](../papers/sections/all-scales.tex) の $r=1$ の変形点を使い $b_3>2$ なら、$\lambda_1\le C\sqrt V/r_i^2\to0$、$\lambda_2\ge c$ となり、最短元の $(2,1)$ 成分は $O(\lambda_1^{1+1/128})$ である。ここで $r$ は変形点選択のパラメータであり、$r_i$ は距離の尺度である。

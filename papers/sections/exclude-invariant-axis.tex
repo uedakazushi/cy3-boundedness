@@ -1,0 +1,64 @@
+% !TeX root = ../frame-development.tex
+\section{反射で不変な円周の排除}\label{sec:exclude-invariant-axis}
+
+\begin{theorem}\label{thm:exclude-invariant-axis}
+$l=1$ のとき，$E_2\subset L$ である．ここで $L$ は
+$\langle e,Je\rangle^\perp$ の意味である．
+\end{theorem}
+\begin{proof}
+\eqref{eq:reflection-split} により，そうでなければ $Je\in E_2$ である．
+$g$ が $\Lambda_2$ を保つので，$1+g$ の像により
+$\R Je$ への格子の射影は離散である．
+従って $\xi=c(Je)^\flat\in\Lambda_2^*$ となる $c>0$ がある．
+反射によるトーラスの移動を $\alpha_g$ とすると
+$(1+g)\alpha_g=0$ がトーラスで成り立つ．よって $2\xi$ の指標は
+系\ref{cor:second-affine}の全ての商に降りる．
+
+本節で補題\ref{lem:reflected-cover}の大きい定数を $L_0$ と書く．
+各中心の $12L_0$ の球まで，円周値の滑らかな $\theta_j$ で
+$|d\theta_j|\le C$，かつ一様に
+\begin{equation}\label{eq:local-b-slope}
+    \av_{B_{12L_0}(c_{i,j})}
+                  |d\theta_j-2c\chi_i(A_i^0 Je)^\flat|^2\,dm_i\to0
+\end{equation}
+とできる．実際，任意の中心の列で極限をとり，上記の指標の
+正弦と余弦を少し外で切断して補題\ref{lem:smooth-basic}の証明を使う．
+$\R^6$ での滑らかな不変関数であるため，商の固定点でも同じ証明が
+使える．二成分を円周に戻せばよい．
+第\ref{sec:second-slab-mass}節末の印が微分の比較を与える．
+この構成の上界は指標の長さと固定半径で決まり，従って
+上界を先にとり各中心で誤差を最小に近くすれば一様にとれる．
+
+重なりのある二つの中心では $\theta_j-\theta_k$ は
+重なり全体である定数に一様に $o(1)$ まで近い．
+実際，一方の中心で半径 $3L_0$ の球を使えば，
+その二倍球まで両方を比較できる．正弦と余弦の微分の二乗平均が消えるので
+Poincaré 不等式と一様 Lipschitz 性，体積比較から従う．
+差をその定数からのずれ $h_{jk}=-h_{kj}$ として零の近くに
+実数で持ち上げる．
+$\rho_k$ を補題\ref{lem:reflected-cover}の一の分割とする．
+各集合上で
+\[
+                   \theta_j'=\theta_j-\sum_k \rho_k h_{jk}
+\]
+とすると，三重の重なりがないため差は定数である．
+従って $\mathcal V_i(4)$ 上の滑らかな閉一形式 $\beta_i$ が
+$d\theta_j'$ により定まる．
+各微分は一様有界で，
+\[
+    \int_{\mathcal V_i(2)}
+                   |\beta_i-2c\chi_i(A_i^0 Je)^\flat|^2\,dm_i=o(S_i).
+\]
+実際，分割の微分を含む項は一様に $o(1)$，残りは微分の凸結合である．
+中心の個数は $O(S_i^{1-q})$ である．
+各中心で $|f_i|<1$ となる互いに素な固定した小球をとり，
+補題\ref{lem:second-slab-mass}と \eqref{eq:second-slab-mass} を
+使えばよい．従って \eqref{eq:local-b-slope} の積分を足せる．
+
+$\psi(f_i)df_i\wedge\beta_i$ を零延長すると自乗零の閉二形式である．
+一方で対応する Kähler 形式との積分内積を
+$m_i$ を使って計算し $\int\psi(f_i)\,dm_i$ で割ると，
+\eqref{eq:cone-height}，\eqref{eq:cone-weak} と
+\eqref{eq:height-mass} から $2c$ に収束する．
+これは $H^2(X_i,\R)$ が Kähler 類で生成されることに反する．
+\end{proof}

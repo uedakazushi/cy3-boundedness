@@ -1,0 +1,74 @@
+% !TeX root = ../frame-development.tex
+\section{比較に用いる正則部分の球}\label{sec:regular-reference}
+
+$B_t$ は $r_i$ を単位とする球とし，$V_t(y)=m_i(B_t(y))$
+と書く．正則部分の被覆内の中心を下に移した点も $y_i$ と記す．
+$K_{i,t}$ は $m_i,D_i^0$ での \eqref{eq:twist-weight} の量とする．
+
+\begin{lemma}\label{lem:regular-reference}
+命題\ref{prop:lower-blocks}の中心を選ぶときに，さらに次の条件を
+同時に満たせる．任意の $S_i\le b_i\to0$ に対し，部分列で
+$\tau=\lim b_i/S_i\in[1,\infty]$ とおく．
+\begin{enumerate}
+ \item $V_t(y_i)\asymp t^q$ が $S_i\le t\le\delta$ で成り立ち，
+ 第\ref{sec:twist-averages}節で $r_0=\delta$，
+ 末端が $b_i$ の半径の列について
+ \[
+           q_\delta(y_i)+\sum_{t\in\mathcal R}t K_{i,t}(y_i)\to0 .
+ \]
+ \item $b_i$ を単位とし，$B_{b_i}(y_i)$ の質量を一にすると，
+ \eqref{eq:finite-marked} で $H'$ は自明，
+ 平行移動の群は $H$ の元による取り替えを除き
+ \begin{equation}\label{eq:reference-group}
+     G_*=
+       \begin{cases}
+              U^\perp & (\tau=\infty),\\
+              U_2^\perp+\tau^{-1}\Lambda_2 & (\tau<\infty)
+       \end{cases}
+ \end{equation}
+ となる．このとき $W_*=\R^6/G_*$，
+ $c^{-1}=\omega(W_*)$ である．
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+$y_i$ は初めの拡大の極限で一つの正則座標球内に指定できる．
+その上で $A_i$ を使った印 $A_i A_*$ と $\chi_i A_i^0 A_*$
+の差の二乗平均が消える．印 $A_*$ は第\ref{sec:finite-heat-space}節
+でとったテンソルの組である．
+実際，命題\ref{prop:oriented-frame}の証明により，
+$A_i$ に対応する極限の枠と $q$ から決まる枠はこの球で
+$H$ の違いしかなく，印の値が等しい．
+この差の二乗と $D_i^0$，$1-\chi_i$ についても
+\eqref{eq:open-center} と同時に小球上での平均が一様に
+零に近づくように中心をとる．必要な積分は固定球で消えるため，
+極大不等式により第\ref{sec:typical-lift}節の選択が使える．
+定理\ref{thm:third-after-plane}に用いた閉路の選択をするときも，
+この条件を加えた中心から出発すればよい．
+
+第一項は \eqref{eq:lift-size} と，$K_{i,t}(y_i)$ が
+$t\le\delta$ で一様に零に近づくことによる．実際，
+$\delta$ までの各球の平均は中心の条件で，それを越える部分は
+\eqref{eq:far-energy} と固定球の質量の下界で評価できる．
+ここでも二進環分解を用いる．
+
+第二項の単位では各固定球で
+\eqref{eq:small-curvature-frame} と \eqref{eq:finite-weak} が成り立つ．
+さらに $A_i$ 自身も距離切断を掛けて
+補題\ref{lem:compact-tensor-input}の入力に加えられる．
+実際，拡大後の任意の固定球で定義され，微分の二乗平均が消え，
+Gram 行列と平行形式の成分も \eqref{eq:open-center} で分かる．
+従って極限の $SU(3)$ 枠が一つ得られ，その印は先の印に等しい．
+これで $H'$ は自明であり，$H$ による取り替えで，この枠を
+基準の枠にできる．
+平行移動の方向は命題\ref{prop:lower-blocks}のものと一致する．
+詳しくは，二つの極限の間の等長写像を恒等対応からとり，
+枠の極限で滑らかなコンパクト台の関数を
+補題\ref{lem:smooth-basic}の熱流の証明で近似する．
+この証明は平行移動の商でも同じである．
+すると $A_i$ の各方向の微分はその関数の平行微分に強収束し，
+一方で命題\ref{prop:lower-blocks}により同じ添字の微分に弱収束する．
+従って等長写像は平行移動を保つ．
+実際，弱微分の同定を各直線方向の流れに沿って積分でき，
+連続性で各点に移せる．
+これで固定部分群が \eqref{eq:reference-group} となる．
+\end{proof}

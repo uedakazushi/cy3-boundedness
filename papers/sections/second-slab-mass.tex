@@ -1,0 +1,49 @@
+% !TeX root = ../frame-development.tex
+\section{二番目の長さを幅とする帯}\label{sec:second-slab-mass}
+
+補題\ref{lem:height-with-cones}で $a_i$ を選ぶ際，
+\begin{equation}\label{eq:second-slab-mass}
+   m_i\{|x_i-a_i|<t\}+
+      r_i^{-1}\gamma_i\{|x_i-a_i|<t\}\le C t
+                                                    \qquad(t>0)
+\end{equation}
+も課す．これはこの二つの測度が指定した固定球で有界であるから，
+$x_i$ で押し出して極大不等式を同時に使えばよい．
+以下，$S_i=R_{i,2}$ を長さの単位とし，
+\[
+             g_i'=S_i^{-2}\widehat h_i,\qquad
+            f_i=(x_i-a_i)/S_i,\qquad
+            \mathcal V_i(B)=\{|f_i|<B\}
+\]
+と書く．やはり元の固定球の中だけで考える．各固定した正の
+$B$ について，この集合の閉包は十分先でその固定球の内側にある．
+
+\begin{lemma}\label{lem:second-slab-mass}
+$\psi$ を $(-1,1)$ にコンパクト台をもつ非負の滑らかな関数で
+$\int\psi=1$ とする．ある $c_1>0$ があり，
+\begin{equation}\label{eq:height-mass}
+   \liminf_i\frac1{S_i}\int\psi(f_i)\,dm_i\ge c_1 .
+\end{equation}
+さらに $\mathcal V_i(B)$ 上で任意の固定半径の $g_i'$ の球は
+$m_i$ 質量が $S_i^q$ と比較できる．
+\end{lemma}
+\begin{proof}
+$|dx_i|_{\widehat h_i}^2 m_i$ を $x_i$ で押し出すと
+$(-2,2)$ 上で $c_i'\,dx$ となる．実際，この区間の試験関数
+$\rho$ に対し，$\rho(x_i)$ を調和関数の方程式に入れれば
+微分が零と分かる．最初の拡大での強収束と極限測度の表示から
+$c_i'$ は正の定数に収束する．
+$\psi((x-a_i)/S_i)$ で試験し，勾配の上界から
+\eqref{eq:height-mass} を得る．
+球の主張は定理\ref{thm:volume-through-cones}で $b_i=S_i$ として，
+任意の固定比は体積比較を使えばよい．
+\end{proof}
+
+以下，同じ点の近くで異なる極限を比較するときは，
+必ず同じ印 $\chi_i A_i^0 A_*$ と計量を用いる．
+特に $H$ 不変な固定テンソル $T$ の像 $\chi_i A_i^0 T$ は，
+任意の $\mathcal V_i(B)$ の点を中心とする各固定球で，
+定理\ref{thm:volume-through-cones}の表示での $T$ に二乗強収束する．
+これは \eqref{eq:cone-weak} と第\ref{sec:finite-heat-space}節による．
+写像の微分や平行形式を比較するときには，枠と合わせて長さを
+保つように単位を変える．

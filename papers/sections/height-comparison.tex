@@ -1,0 +1,68 @@
+% !TeX root = ../frame-development.tex
+\section{高さの帯での二つの跡の比較}\label{sec:height-comparison}
+
+$S_i\le b_i\to0$，$|x_i(z_i)-a_i|\le C_1 b_i$ とし，
+$V_t,\delta,y_i$ は前節のものとする．
+まずはある固定した $c_0>0$ について
+\begin{equation}\label{eq:cone-trial}
+                     V_t(z_i)\ge c_0 t^q\qquad (b_i\le t\le\delta)
+\end{equation}
+を課す．$\delta>0$ は小さく固定する．
+
+\begin{lemma}\label{lem:cone-median}
+\eqref{eq:cone-trial} の下で，
+$f_i=\log L_{b_i}$ または $N_{b_i,\xi}$ に対し，
+同じ実数 $m_i'$ を用いて，全ての固定 $A\ge1$ で
+\begin{equation}\label{eq:two-medians}
+        \av_{B_{A b_i}(z_i)}|f_i-m_i'|\,dm_i+
+        \av_{B_{A b_i}(y_i)}|f_i-m_i'|\,dm_i\to0 .
+\end{equation}
+核と格子は $r_i$ を単位とし，核には $m_i$ を使う．
+さらに $z_i$ での同じ各球について
+\begin{align}
+  \av_{B_{A b_i}(z_i)}\big(b_i^3D_i^0+1-\chi_i\big)\,dm_i&\to0,
+                                             \label{eq:cone-weak}\\
+  \av_{B_{A b_i}(z_i)}
+       |dx_i-\chi_i(A_i^0 e)^\flat|^2\,dm_i&\to0 .
+                                             \label{eq:cone-height}
+\end{align}
+\end{lemma}
+\begin{proof}
+\eqref{eq:height-strip} より，$b_i\le t\le 2\delta$ なら
+\[
+     \int_{B_t(z_i)}(D_i^0+|\nabla^2x_i|^3)\,dm_i
+                                  \le C\epsilon_i^3 t
+\]
+となる．これは一様 Lipschitz 性と高さの仮定を用いた．
+\eqref{eq:cone-trial} を使うと，$b_i\le t\le\delta$ について
+\begin{equation}\label{eq:cone-power}
+      t\left(K_{i,t}(z_i)+
+              \left(\av_{B_{2t}(z_i)}|\nabla^2x_i|^3\,dm_i\right)^{1/3}\right)
+                         \le \epsilon_i' t^{1-(q-1)/3}
+\end{equation}
+となる．$\epsilon_i'\to0$ である．実際，重み付きの積分の
+$2^j t$ までの部分には，$2^j t\le2\delta$ の間，
+$C2^{-jN_0}\epsilon_i^3 2^j t/V_t(z_i)$ の上界を用いる．
+固定距離以上の部分は \eqref{eq:far-energy} から
+$o(1)t^{N_0}/V_t(z_i)$ 以下である．
+$q=2,3$ なので半径の半減に対して和が消える．
+また $q_\delta(z_i)\to0$ である．
+
+両中心の $\delta$ の球を含む，一つの大きい固定球で
+定理\ref{thm:twist-oscillation}を使える．実際，
+$K_{i,t}$ はこの固定球で \eqref{eq:far-energy} から零に近づき，
+$1-\chi_i$ の平均も消える．$m_i'$ をその中央値とすると，
+両中心の $\delta$ の球は質量が正の下界をもち，
+切り詰めた振動の評価から，どちらの中央値も $m_i'$ と
+$o(1)$ しか違わない．よって両中心で系\ref{cor:twist-chain}を使い，
+\eqref{eq:two-medians} を得る．
+
+また同じ証明で $1-\chi_i$ の $b_i$ の球での平均は消える．
+\eqref{eq:cone-power} と合わせ，固定倍への比較で
+\eqref{eq:cone-weak} が従う．
+最後に $|dx_i-\chi_i(A_i^0 e)^\flat|$ は微分が
+$|\nabla^2 x_i|+C Y_i$ 以下である．
+$\delta$ の球での平均は \eqref{eq:height-mark}で消えるので，
+Poincaré 不等式と \eqref{eq:cone-power} で各段の差を足し，
+一様有界性を用いれば \eqref{eq:cone-height} を得る．
+\end{proof}

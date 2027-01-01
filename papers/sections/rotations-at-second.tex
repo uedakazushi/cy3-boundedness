@@ -1,0 +1,68 @@
+% !TeX root = ../frame-development.tex
+\section{二番目の長さでのアフィン作用}\label{sec:rotations-at-second}
+
+\begin{corollary}\label{cor:second-affine}
+定理\ref{thm:volume-through-cones}の極限をとる．
+$\tau=\infty$ では，極限は
+\[
+                       \R e\times(P/H')
+\]
+である．$\tau<\infty$ のときには $H'$ が $E_2,\Lambda_2$ を保ち，
+極限は
+\begin{equation}\label{eq:second-affine}
+           \R e\times\big((P\times\tau^{-1}T_2)/H'\big)
+\end{equation}
+であり，原点を移せば $H'$ は
+\[
+              g:(p,w)\longmapsto (g p,\,g w+\alpha_g)
+\]
+で作用する．基点の $P$ 成分を原点とする必要はない．
+$l=2$ のときには $E_2=\R Je$ で，
+$\alpha_g$ は位数が $N$ を割る円周の元である．
+この場合，単位ベクトル $Je$ の向きの円周の座標を $w$，
+その周期を $p_2/\tau$ とすると，
+\begin{equation}\label{eq:invariant-angle}
+                    w\longmapsto (N\tau/p_2)w\bmod\Z
+\end{equation}
+は極限の商に降りる．
+\end{corollary}
+\begin{proof}
+$\tau<\infty$ なら，平行移動の正規部分群を $H'$ が保ち，
+その連結成分の直交補は $U_2$ であるから
+$E_2,\Lambda_2$ の主張を得る．どちらの極限でも高さは保たれ，
+$P$ へのアフィン作用は有限群なので軌道の重心が固定される．
+$l=2$ なら定理\ref{thm:first-singular}と
+$H\subset SU(2)$ の作用により $Je$ の向きは変わらない．
+従って残る円周への作用は有限位数の平行移動である．
+\end{proof}
+
+\begin{lemma}\label{lem:near-axis}
+$S_i\ll b_i\to0$ とし，$|x_i(z_i)-a_i|\le b_i$ とする．
+\[
+              \limsup_i V_{b_i}(z_i)/V_{b_i}(y_i)<1/(N-1)
+\]
+ならば，$d(z_i,z_i')\le C b_i$ である点を選んで
+\begin{equation}\label{eq:axis-center}
+   |x_i(z_i')-a_i|=o(b_i),\qquad
+     \frac{V_{b_i/2}(z_i')}{V_{b_i/2}(y_i)}\longrightarrow\frac1N
+\end{equation}
+とできる．定数 $C$ は $N$ だけによってよい．
+\end{lemma}
+\begin{proof}
+定理\ref{thm:volume-through-cones}で極限をとると
+\eqref{eq:exact-ball} により $H'=H$ である．
+$U=\R e\oplus P$ 内の単位球 $N$ 個の和集合の体積が
+$N/(N-1)$ 個分未満なので，少なくとも二球が交わる．
+$P$ での軌道の中心から基点までの距離を $d_0$ とする．
+非自明な元による移動距離は $2 d_0\sin(\pi/N)$ 以上であるから，
+$d_0\le1/\sin(\pi/N)$ である．これは一次元の反射にも成り立つ．
+新しい点を極限でこの軌道の中心，かつ高さ
+$\lim_i(a_i-x_i(z_i))/b_i$ にとり，近似列で収束する点をとる．
+この点を中心とする半径 $1/2$ の球は，正則な比較点の同半径の球の
+$1/N$ の質量になる．詳しくは，両方の単位球で規格化した極限の
+半径 $1/2$ の球の質量の比に \eqref{eq:exact-ball} を掛けると，
+両方の逆像の体積で単位球の因子が消える．
+これで \eqref{eq:axis-center} を得る．任意の部分列から
+この選択ができ，$C=3+1/\sin(\pi/N)$ とできるので，
+誤差を最小化して元の列で選べる．
+\end{proof}

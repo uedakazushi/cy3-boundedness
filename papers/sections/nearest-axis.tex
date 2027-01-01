@@ -1,0 +1,53 @@
+% !TeX root = ../frame-development.tex
+\section{反射が保つ次の格子}\label{sec:nearest-axis}
+
+\begin{theorem}\label{thm:nearest-axis}
+定理\ref{thm:first-singular}の $Y$ で $H$ 全体が固定する点の像を
+一つとる．$a_i\to a$ としてよい．この像と高さ $a$ で定まる点に
+最初の拡大で収束する $z_i$ で，
+$|x_i(z_i)-a_i|=O(S_i)$，かつ $S_i$ を単位とする
+\eqref{eq:second-affine} の極限で $H'=H$ となるものがある．
+従って $l=1$ の反射の場合にも
+\[
+                          H E_2=E_2,\qquad H\Lambda_2=\Lambda_2 .
+\]
+特にこの場合には
+\begin{equation}\label{eq:reflection-split}
+       E_2=(E_2\cap\R Je)\oplus(E_2\cap L).
+\end{equation}
+\end{theorem}
+\begin{proof}
+$1/N<\rho<1/(N-1)$ を固定する．最初の拡大で指定した点に
+収束する点をとり，まず十分小さい固定半径 $b>0$ を使う．
+極限では比較点での球の逆像が $N$ 枚に分かれるのに対し，
+指定した点では一つである．
+従って十分ゆっくり零に近づく $b_i\gg S_i$ に対し，この点を
+中心として
+\begin{equation}\label{eq:axis-test}
+          |x_i(z)-a_i|\le b_i,\qquad V_{b_i}(z)/V_{b_i}(y_i)\le\rho
+\end{equation}
+が成り立つようにできる．
+
+半径を半減していき，次の半径で \eqref{eq:axis-test} を満たす点を，
+今の点から今の半径の $C$ 倍以内で探す．
+$C$ は補題\ref{lem:near-axis}のものとする．
+次の半径が $S_i$ より小さくなるか，そのような点がなければ止める．
+最後の半径を $b_i'$，その点を $z_i$ とする．
+$S_i\le b_i'=O(S_i)$ である．実際，$b_i'/S_i\to\infty$ の部分列が
+あれば，補題\ref{lem:near-axis}でさらに半減できる．
+移動距離の和は $2C b_i$ 以下だから，最初の拡大で指定した点に
+収束する．最後の半径で定理\ref{thm:volume-through-cones}を用いると，
+\eqref{eq:exact-ball} と $\rho$ の選択から $H'=H$ を得る．
+$S_i$ の単位へは有界比の変更である．
+このときにも同じ表示，特に同じアフィン作用を使える．
+実際，枠の極限の構成で使う座標を両方の尺度で含めてよい．
+また，群の存在については，最後の半径で得た表示を定数倍するだけで
+既に主張を得る．
+系\ref{cor:second-affine}と $\Lambda_2$ の長さを戻すことで
+格子の保存が従う．最後は $e^\perp$ での反射の固有空間が
+$\R Je$ と $L$ であることによる．
+\end{proof}
+
+この定理は反射が次の格子に作用することをいう．
+$\alpha_g$ が消えることや，$S_i$ よりも小さい全ての長さで
+同じ回転群が現れることまではいっていない．

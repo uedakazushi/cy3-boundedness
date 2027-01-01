@@ -1,0 +1,98 @@
+% !TeX root = ../frame-development.tex
+\section{固定点を含む小球の体積と群}\label{sec:volume-through-cones}
+
+\begin{theorem}\label{thm:volume-through-cones}
+定理\ref{thm:first-singular}，補題\ref{lem:height-with-cones}の
+設定で $S_i\le b_i\to0$，$|x_i(z_i)-a_i|\le C_1 b_i$ とする．
+\eqref{eq:cone-trial} を仮定せずに，補題\ref{lem:cone-median}の
+全ての結論が成り立ち，さらに
+\begin{equation}\label{eq:cone-volume}
+      \frac1N\le\liminf_i\frac{V_{b_i}(z_i)}{V_{b_i}(y_i)}
+                   \le\limsup_i\frac{V_{b_i}(z_i)}{V_{b_i}(y_i)}\le1 .
+\end{equation}
+$b_i$ を単位にした極限で，第\ref{sec:finite-heat-space}節の印を使うと，
+\eqref{eq:finite-marked} の平行移動の群は，
+$H$ による取り替えを除き \eqref{eq:reference-group} の $G_*$ である．
+この表示で $(x_i-x_i(z_i))/b_i$ は $e$ の座標に局所一様収束し，
+その微分も枠で二乗強収束する．
+\end{theorem}
+\begin{proof}
+\proofstep{仮の下界の下での極限}
+まず \eqref{eq:cone-trial} を仮定する．
+部分列で $\tau=\lim b_i/S_i$ を固定する．
+\eqref{eq:cone-weak} により，$z_i$ を中心とし，長さを $b_i$，
+測度を $V_{b_i}(z_i)$ で割った列に定理\ref{thm:twist-diagonal}
+を適用できる．可算稠密な $\xi$ に対し同時に行う．
+$\log L_{b_i}+\log V_{b_i}(z_i)$ は，$z_i$ の各固定倍の球で
+一様有界である．新しい単位での時刻一の核は元の核に
+$V_{b_i}(z_i)$ を掛けたものである．
+実際，長さの単位を変えると \eqref{eq:twist-connection} の
+一形式は $b_i^{-1}$ を含め元のものと一致する．
+従って \eqref{eq:two-medians} と
+\eqref{eq:mark-trace-zero} により，$\log L_{b_i}$ の共通の中央値
+$m_i'$ について
+\[
+          e^{m_i'} V_{b_i}(z_i)\longrightarrow
+                    \frac{N}{|H'|c} k_{G_0}(0).
+\]
+同様に \eqref{eq:mark-trace} の左辺で積
+$N_{b_i,\xi} L_{b_i}$ を用いる．
+このとき $N_{b_i,\xi}$ に対する共通の中央値は
+$\overline k_{G_0}(\xi)/k_{G_0}(0)$ に収束する．
+これらの計算には正の積分をもつ一つの固定球の切断で十分である．
+$y_i$ の球では，$H'$ 自明，$c^{-1}=\omega(W_*)$，
+$G_0=G_*$ を用いて同じ二つの式を得る．
+
+\proofstep{平行移動の群}
+後者の中央値の比較から
+\begin{equation}\label{eq:two-heat-ratios}
+             \frac{\overline k_{G_0}(\xi)}{k_{G_0}(0)}
+                     =\frac{\overline k_{G_*}(\xi)}{k_{G_*}(0)} .
+\end{equation}
+$l=2$ なら命題\ref{prop:rotation-later}より $H$ が $G_*$ を保ち，
+補題\ref{lem:mark-unique}を使える．
+$l=1$ なら $H=\{1,g\}$ であり，たとえ $G_*$ が $H$ 不変と
+分かっていなくても，
+\[
+                      G_0\cup gG_0=G_*\cup gG_*
+\]
+を確率の台から得る．一つの群は二つの真部分群では覆えない．
+実際，互いに一方だけに属する元の和はどちらにも属さない．
+従って必要なら $G_0$ を $gG_0$ に替えて $G_0\subset G_*$ とでき，
+逆向きにも $G_*\subset G_0$ または $G_*\subset gG_0$ が成り立つ．
+後者なら $g^2=1$ を用いても等号が従う．
+よって $H$ の元で印の代表を替えて $G_0=G_*$ とできる．
+このとき前者の中央値の比較から
+\begin{equation}\label{eq:exact-ball}
+         \lim_i \frac{V_{b_i}(z_i)}{V_{b_i}(y_i)}
+               =\frac{\operatorname{Vol}_{W_*}(\pi_W^{-1} B_1(o))}
+                               {|H'|\,\omega(W_*)}.
+\end{equation}
+一個以上 $|H'|$ 個以下の単位球の和集合を使えば
+\eqref{eq:cone-volume} が従う．
+
+\proofstep{下界を外す}
+$\delta$ を正則な比較点の平坦な座標球より十分小さく，
+また $\R\times T$ の単射半径より小さくとる．
+任意の $b_i\le t_i\le\delta$ で $t_i$ が正の極限をもてば，
+最初の拡大の極限 $\R\times T/H$ における球の逆像の体積から
+$V_{t_i}(z_i)/V_{t_i}(y_i)$ の下極限は $1/N$ 以上となる．
+実際，比較点の球は $N$ 枚に分かれ，他の球の逆像は
+少なくとも一つの同半径の球を含む．
+もし $[b_i,\delta]$ で比が $1/(2N)$ 以下になれば，
+その値をとる最大の半径 $t_i$ を選ぶと $t_i\to0$ である．
+補題\ref{lem:regular-reference}第一項から $t_i$ 以上で
+\eqref{eq:cone-trial} が成り立ち，高さの条件も保たれる．
+従って上の結論を $t_i$ に使えて矛盾する．
+よって初めの $b_i$ に対し仮の下界を使える．
+
+\proofstep{高さ}
+\eqref{eq:cone-height} と印により，微分の成分の極限は
+$e^\flat$ である．一様 Lipschitz 収束の部分列で，
+極限の関数を $\R^6$ に戻したものの分布微分が $e^\flat$ となる．
+実際，\eqref{eq:frame-weak-grad} の部分積分は極限関数の
+滑らかさを使わず，試験関数に微分を移した等式まで使える．
+または補題\ref{lem:compact-tensor-input}と同じく，
+同変な試験一形式を使ってもよい．
+基点での値を零としたので，極限は $e$ の座標である．
+\end{proof}
