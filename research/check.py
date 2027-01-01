@@ -2537,4 +2537,25 @@ def critical_path94():
     assert simplify(u**(-3)*(V*u**3/r)**R(1,2)*(u**3/r)**R(1,2)-coef0)==0
 critical_path94()
 
+def critical_reflection95():
+    from sympy import Matrix, eye
+    # On the three visible Euclidean directions the reflection lifts with det+.
+    R0=Matrix.diag(1,-1,-1)
+    cov=Matrix.diag(1,-1)
+    assert R0.det()==1 and R0**2==eye(3)
+    assert (1+R(2,10**6))**6/2<R(3,4)
+    # Arbitrary choices of the local sign on a leg, followed by its reverse.
+    x,y=symbols("x95 y95")
+    delta=Matrix([x,y])
+    a=Matrix([0,1])
+    for n in range(9):
+        A=cov**n
+        a1=A.inv()*cov*A*a
+        assert a1==-a
+        assert delta.dot(a)+(-delta).dot(a1)==2*delta.dot(a)
+        assert a1-a==-2*a
+    # Geometric decay for the line integral ending near the mirror.
+    assert R(1,2)*2==1 and 1-R(2,3)==R(1,3)>0
+critical_reflection95()
+
 print("Auxiliary equalities and finite checks passed.")

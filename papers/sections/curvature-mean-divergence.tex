@@ -1,0 +1,65 @@
+% !TeX root = ../tensor-limits.tex
+\section{原始次数の発散に必要な曲率の下界}\label{sec:curvature-mean-divergence}
+
+\begin{theorem}\label{thm:curvature-mean-divergence}
+第\ref{sec:limit-tensor-setting}節の代数的仮定の下で，
+第三 Betti 数が有界，原始偏極の三乗が無限大に発散するとする．
+\cite[系29.2]{Dual}の変形点を用いる．
+Ricci 平坦 Kähler 計量 $g_i$ を直径一に，その体積測度 $m_i$ を
+全質量一に規格化すると，
+\begin{equation}\label{eq:curvature-mean-divergence}
+                   \int_{X_i}|\Rm(g_i)|^{3/2}\,dm_i\longrightarrow\infty .
+\end{equation}
+\end{theorem}
+\begin{proof}
+もし積分が有界な部分列があれば，
+測度付き Gromov--Hausdorff 収束する部分列をとる．
+定理\ref{thm:critical-orbifold-disc}により，
+極限は平坦な円板で，その正則な内点に水平な二方向がある．
+定理\ref{thm:first-angular-obstruction}で，
+第一のトーラスは $\cW$ 内の円周で，第二のトーラスの方向は
+$J\cH$ に含まれる．特に補題\ref{lem:second-torus-graph}により
+$\mathcal J\ne0$ の経路の組をとれる．
+定理\ref{thm:reflected-graph-sum}で $C\delta<|\mathcal J|$ として
+近似列に経路をとると，
+\eqref{eq:reflected-graph-sum}と
+定理\ref{thm:second-path-criterion}の \eqref{eq:must-zero-path} は
+両立しない．
+\end{proof}
+
+\begin{corollary}\label{cor:curvature-mean-degree}
+$B,C$ を固定する．
+第\ref{sec:limit-tensor-setting}節の代数的仮定を満たし，
+$b_3\le B$ で，指定した変形点において
+$\int|\Rm|^{3/2}\,dm\le C$ であるものの原始偏極の三乗は有界である．
+また原始次数が発散する列では
+\[
+                     \mathfrak d_i=o(D_i^{12} c_i^3).
+\]
+\end{corollary}
+\begin{proof}
+前半は上の定理の対偶であり，変形で原始次数は変わらない．
+後半は \cite[定理98.1]{Frame}でも得た必要条件である．
+ここでは Hölder 不等式と補題\ref{lem:two-curvature-measures}の
+Chern--Weil 公式から
+\[
+     \int|\Rm(g_i)|^{3/2}\,dm_i
+                \le C_6^{3/4}(D_i^4 c_i/\mathfrak d_i^{1/3})^{3/4}
+\]
+を用いれば従う．
+\end{proof}
+
+\eqref{eq:curvature-mean-divergence}の証明で，
+第\ref{sec:two-curvature-measures}--\ref{sec:orthogonal-critical-edges}節の
+対数を含む長さの条件も，反射が非崩壊の球で固定点をもたない
+という主張も必要ない．
+実際，定理\ref{thm:marked-ball-volumes}は
+$\beta_i$ の有界性を用い，$\gamma_i$ の上界を使わない．
+最初の長さにおける全ての中心の比較は
+第\ref{sec:uniform-first-scale}節で，
+経路上の第二の長さにおける比較は
+第\ref{sec:regular-path-scales}節で行った．
+
+第三 Betti 数から \eqref{eq:curvature-mean-divergence}の左辺の上界を
+得ること，または積分が発散する列自体を排除することは残っている．
+従ってこの結果だけでは原始偏極の三乗の無条件の有界性は従わない．

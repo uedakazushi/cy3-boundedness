@@ -1,0 +1,45 @@
+% !TeX root = ../tensor-limits.tex
+\section{正則部分を通って周回の始点へ行く}\label{sec:last-regular-centre}
+
+\begin{proposition}\label{prop:last-regular-centre}
+辺の内点 $p$ と，その近くの小さい固定した $\delta>0$ をとる．
+平坦な内点に収束する点 $p_i$ は，極限で $p$ からの距離が
+$\delta/2$ 以上 $2\delta$ 以下で，$L_i(p_i)\le C_\delta$ とする．
+このとき $p_i$ からある $y_i$ までの経路で次を満たすものがある．
+\begin{enumerate}
+ \item 長さは $C\delta$ 以下，経路全体で $D_i'\ge3/4$，
+        $\int L_i\,ds\le C_\delta'$ である．
+ \item $y_i$ は辺に収束し，$L_i(y_i)\le C_\delta''/r_i$ である．
+        $y_i$ を中心に長さを $r_i$ で割ると，部分列で
+        \eqref{eq:axis-model}による商が得られ，
+        極限の中心は正則部分にある．
+\end{enumerate}
+長さの上界の $C$ は次元だけでよい．
+\end{proposition}
+\begin{proof}
+$p$ の周りの長さ $\delta/10$ の区間に
+補題\ref{lem:access-to-first-axis}を使う．
+補題\ref{lem:short-controlled-paths}で $a=3\delta$，$b=r_i$ として
+$p_i$ から $B_{r_i}(q_i)$ まで経路をとる．
+\eqref{eq:controlled-link}の和は $\sqrt t$ の二進和の
+$C_\delta$ 倍以下である．従って長さと積分の上界が成り立つ．
+長さの上界の定数に応じて $\delta$ を十分小さくすれば，
+経路全体が固定した半円板の内側を通る．
+
+$p_i$ では $D_i'\to1$ なので，初めて $D_i'=3/4$ となる点で
+止められる．その点は辺に近づく．実際，平坦な内点では
+命題\ref{prop:uniform-first-scale}によって比は一に近づく．
+従って $p_i$ から止めた点までの長さには固定した正の下界がある．
+停止の直前の長さ $r_i$ の区間に，積分の上界から
+$L_i(y_i)\le C_\delta''/r_i$ の点がある．そこまでに縮める．
+停止点で $r_i$ を単位にした極限は
+補題\ref{lem:first-mirror-window}から対合による商である．
+ここで $E_1\subset\cW$ なので \eqref{eq:axis-model}の形である．
+$y_i$ はその単位で距離一以下で，$D_i'\ge3/4$ だから
+正則部分に収束する．
+\end{proof}
+
+この選択では積分の上界は $\delta$ に依存する．
+経路の短い部分が周期の主要項に与える誤差には
+長さの上界だけを使う．後で $\delta$ を固定したまま
+$i$ を十分大きくするため，この依存は許される．

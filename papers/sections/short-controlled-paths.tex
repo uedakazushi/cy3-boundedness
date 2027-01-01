@@ -1,0 +1,42 @@
+% !TeX root = ../tensor-limits.tex
+\section{指定した点どうしの短い経路}\label{sec:short-controlled-paths}
+
+補題\ref{lem:curve-control-measure}の量を使う．
+二進半径の和では下端を一度加える．
+
+\begin{lemma}\label{lem:short-controlled-paths}
+$d_i(p,q)\le a$，$0<b\le a$ とする．$p$ から $B_b(q)$ の
+ある点への長さ $C a$ 以下の経路 $\lambda$ で
+\begin{equation}\label{eq:controlled-link}
+             \int_\lambda L_i\,ds\le C\left\{
+           a L_i(p)+\sum_{b\le t\le a}t L_{i,t}(q)\right\}
+\end{equation}
+を満たすものが存在する．$q$ 自身に達する場合にも
+$C a(L_i(p)+L_i(q))$ を上界として使える．
+定数 $C$ は次元だけによる．
+\end{lemma}
+\begin{proof}
+$p$ を中心として半径 $a$ から半減していく各球と，
+$q$ を中心として $a$ から $b$ まで半減する各球に，
+独立に球上の体積による点をとる．
+両側の半径 $a$ の二点を結び，各側で隣り合う点を結ぶ．
+いずれも最短線を使う．
+長さの和は $C a$ 以下である．
+$p$ の側の無限個の区間は，端に $p$ を加え弧長で表示すれば
+連続な経路となる．
+半径 $t$ の隣り合う二点は，その球上の確率体積に対して密度が
+一様有界な分布をもつ．従って
+\eqref{eq:cost-segment-mean}により，区間上での積分の期待値は
+$p$ の側では $C t L_i(p)$，$q$ の側では $C t L_{i,t}(q)$ 以下である．
+最初の二点には $B_{2a}(q)$ を使えばよい．
+非負の和なので期待値を足し合わせられる．
+期待値の二倍を上界にできる経路を選べば
+\eqref{eq:controlled-link}を得る．
+両側とも無限に続けるときは $L_{i,t}(q)\le L_i(q)$ を使う．
+\end{proof}
+
+なお，固定した $i$ で $L_i$ は有界であるから，
+各無限列は必要に応じ十分小さい所で打ち切り，
+残る点と端を結んでもよい．
+後に使うのは経路の長さと \eqref{eq:controlled-link}の評価であり，
+最短線を用いる個数を一様有界にする必要はない．

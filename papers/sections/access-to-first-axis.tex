@@ -1,0 +1,58 @@
+% !TeX root = ../tensor-limits.tex
+\section{集中を避けて反射の軸へ近づく}\label{sec:access-to-first-axis}
+
+辺の内点に半円板をとる．$M$ は
+第\ref{sec:regular-first-windows}節の定数である．
+\[
+                       D_i'(z)=V_{Mr_i}(z)/p_i(Mr_i)
+\]
+とおく．$\sigma_i$ には後で経路に使う有限個の座標の量を加えておく．
+その条件で，補題\ref{lem:first-mirror-window}の点を選び直す．
+
+\begin{lemma}\label{lem:access-to-first-axis}
+辺の任意の固定した小区間に極限をもつ点列 $q_i$ を，
+部分列で次のようにとれる．
+\begin{equation}\label{eq:edge-controlled-base}
+       \sup_{z\in B_{r_i}(q_i)}D_i'(z)<3/4,\qquad
+                   L_{i,t}(q_i)\le C t^{-1/2}\quad(r_i\le t\le1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+半円板の接線座標を $x$ とする．
+命題\ref{prop:first-slice-at-edge}のように，$\sigma_i$ を
+少し大きい近傍で $x_i$ により押し出し，
+$\alpha_i\to\alpha$ を小区間の内部にとって
+\[
+                  \sigma_i\{|x_i-\alpha_i|\le t\}\le C t
+\]
+とする．十分先で $|x_i(q_i)-\alpha_i|\le C' r_i$ となるように
+$q_i$ を選ぶ．
+
+まず $(\alpha,0)$ に収束する中心をとり，十分ゆっくり小さくした
+半径 $a_i\gg r_i$ で $|x_i-\alpha_i|\le a_i$ とし，
+その球の質量を $p_i(a_i)$ の $3/4$ 以下とする．
+半径を半減する度に，補題\ref{lem:edge-involution-at-scale}のように
+これら二つの条件を維持する．
+すなわち，次の半径が $r_i$ 以上の間，以前の半径の三倍以内で
+次の中心を探す．
+止まった半径が $r_i$ の非有界倍なら，
+部分列でその単位の極限は半平面で $x_i$ が接線座標である．
+境界上で高さを合わせればさらに半減できて矛盾する．
+
+従って $r_i$ を単位とすると，止まった球の質量比により，
+$W=\R^2\times T_1$ の対合による商が得られる．
+$w$ は $\cW$ にあるから，対合は原点を替えて
+\begin{equation}\label{eq:axis-model}
+                (X,Y,[t])\longmapsto (X,-Y,[-t]),\qquad
+                                 [t]\in\R/\ell\Z
+\end{equation}
+である．実際，$X$ は実直線で，残りの成分の平行移動は
+二で割って消せる．
+固定点の像に収束する点をこの拡大で選び $q_i$ とする．
+止まった中心との距離は $O(r_i)$ だから $x_i$ の条件も満たす．
+その単位球の各中心で二つの持ち上げの距離は二以下となるので，
+$D_i'$ の上極限は $(1+2/M)^6/2<3/4$ 以下である．
+また $V_t(q_i)\ge c t^2$ が $r_i\le t\le1$ であることは
+命題\ref{prop:uniform-first-scale}の証明と固定半径の比較による．
+$\sigma_i(B_t(q_i))\le C'' t$ なので第二の主張も従う．
+\end{proof}
