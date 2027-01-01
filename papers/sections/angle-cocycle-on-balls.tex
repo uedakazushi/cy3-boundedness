@@ -1,0 +1,52 @@
+% !TeX root = ../tensor-limits.tex
+\section{小球の角座標の整数のずれを消す}\label{sec:angle-cocycle-on-balls}
+
+\begin{proposition}\label{prop:angle-cocycle-on-balls}
+命題\ref{prop:uniform-fifth-limits}の状況で，
+任意の固定した $C_0>1$ に対し，$B_{b_i}(x_i)$ 上に
+$(\R/\Z)^{r'}$ 値の連続写像 $\theta$ をとり，
+$B_{C_0s_i}(x_i)$ では $x_i$ での同命題の局所写像との差が
+実数値の持ち上げをもつようにできる．
+\end{proposition}
+\begin{proof}
+命題\ref{prop:uniform-fifth-limits}の第一の主張により
+補題\ref{lem:filling-by-subdivision}が使える．$D=2C_0+10$ として $H$ を選ぶ．
+網の各点 $p$ の周りの
+半径 $100Hs_i$ の球に，同命題の第三の主張で角座標 $\theta_p$ をとる．
+以下では各成分で行う．
+
+\proofstep{二次コサイクル}
+$d(p,q)\le Hs_i$ のとき，$p,q$ を中心とする半径 $4Hs_i$ の
+二つの球の和集合上で，$\theta_p-\theta_q$ は一つの定数に
+一様に $o(1)$ 以内である．よってその差の実持ち上げ $g_{pq}$ を
+振幅が $o(1)$ となるようにとれ，$g_{qp}=-g_{pq}$ とする．
+$V_{Hs_i}(P_i)$ の各三角形 $pqr$ で
+\[
+                       k_{pqr}=g_{pq}+g_{qr}+g_{rp}
+\]
+は，その三頂点の半径 $2Hs_i$ の球の和集合上で定数整数となる．
+実際，各項の定義域がこの集合を含み，和の振幅は一未満である．
+四面体の各面の値を同じ一頂点で計算すれば交代和は零となる．
+よってこれは整二次コサイクルである．
+補題\ref{lem:filling-by-subdivision}で $V_{Ds_i}(P_i^0)$ に制限すれば，
+その辺上の $g_{pq}$ から反対称な定数整数を引き，
+全ての三角形で $k_{pqr}=0$ とできる．
+
+\proofstep{一の分割}
+$B_{b_i}(x_i)$ を $p\in P_i^0$ の $B_{2s_i}(p)$ で覆い，
+一の分割 $\psi_p$ を従属させる．
+各球で
+\[
+         h_p=\sum_q\psi_q g_{pq},\qquad \theta=\theta_p-h_p\bmod\Z
+\]
+とおく．$g_{pp}=0$ とする．三角形の和が零となったため
+重なりで $h_p-h_r=g_{pr}$ であり，$\theta$ はよく定まる．
+$B_{C_0s_i}(x_i)$ に当たる球の中心と $x_i$ の距離は $(C_0+2)s_i$ 以下で，
+ここで必要な三角形も $V_{Ds_i}(P_i^0)$ に入る．従ってこの球では
+$\sum_q\psi_q g_{x_i q}$ が同じ計算で $\theta_{x_i}-\theta$ の
+実持ち上げとなる．
+\end{proof}
+
+この方法では補正した整数の大きさは評価していない．
+従って閉路の階数に使うことはできるが，そのまま第\ref{sec:two-period-hitting}節の
+整三次類のノルムの評価に使うことはできない．

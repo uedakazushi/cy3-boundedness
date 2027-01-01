@@ -1,0 +1,56 @@
+% !TeX root = ../tensor-limits.tex
+\section{最短線の近傍での Hessian の四乗積分}\label{sec:local-heat-fourth}
+
+\begin{lemma}\label{lem:local-heat-fourth}
+第\ref{sec:curvature-along-edges}節の各固定した熱試験 $u=u_{i,a}$ の
+$T=|\nabla^2 u|$ について，中心付き極大作用素を $\mathcal M$ とすれば
+任意の固定した $R>0$ に対し
+\begin{equation}\label{eq:local-heat-fourth}
+     t_i\int_{B_{Rb_i}(x_i)}(1+\mathcal M T)^4\,dm_i
+                     \le C_{a,R}(M_i b_i^3+b_i) .
+\end{equation}
+\end{lemma}
+\begin{proof}
+\proofstep{切断のある積分}
+$d u$ と $d\Delta u$ は一様有界である．
+$A=\nabla^2 u$ とし，$0\le\chi\le1$ を滑らかな切断とする．
+Ricci 平坦性と第二 Bianchi 恒等式により，
+$\nabla^*\nabla A$ は $-\nabla d\Delta u$ と
+$\Rm*A$ の和である．後者は次元で決まる縮約の和を表す．
+$\chi^4 A$ を掛け，第一項は一回部分積分して
+\[
+      \int\chi^4|\nabla A|^2\,dm_i
+       \le C_a\int_{\supp\chi}
+           (1+\chi^2|d\chi|^2 T^2+\chi^4 S_iT^2)\,dm_i
+\]
+を得る．切断微分と $\nabla A$ の積は Young の不等式で吸収する．
+また $\chi^4 T^2 A$ を $\nabla du$ に掛け，$du$ の有界性を使い
+一回部分積分すると
+\[
+       \int\chi^4T^4\,dm_i
+        \le C_a\int(\chi^4 T^2|\nabla A|+\chi^3|d\chi| T^3)\,dm_i .
+\]
+二つを合わせ，$\chi^4 T^4$ の項を吸収して
+\begin{equation}\label{eq:heat-fourth-cutoff}
+       \int\chi^4 T^4\,dm_i
+           \le C_a\int_{\supp\chi}(1+S_i^2+|d\chi|^2 T^2)\,dm_i
+\end{equation}
+となる．
+
+\proofstep{球の積分}
+第\ref{sec:curvature-along-edges}節の上限の評価により，
+中心 $x_i$ での半径 $h$ の球の $T^2$ と $S_i^2$ の平均は
+それぞれ $C_a/h$，$CM_i/h$ 以下である．
+$h$ を $b_i$ の固定倍とすると球の質量は $h^4/t_i$ と比較できる．
+$B_{2h}(x_i)$ に台をもち $B_h(x_i)$ で一，
+$|d\chi|\le C/h$ の切断で \eqref{eq:heat-fourth-cutoff}を使い
+\[
+             t_i\int_{B_h(x_i)} T^4\,dm_i\le C_a(M_i h^3+h)
+\]
+を得る．$B_{Rb_i}(x_i)$ の点で半径 $Rb_i$ 以下の極大作用素には，
+この評価を $h=2Rb_i$ で使い，関数をこの球に制限してから
+$L^4$ 極大不等式を適用する．より大きい半径では中心を $x_i$ に替え，
+倍加性と二乗平均の上界から $\mathcal M$ のこの部分は
+$C_{a,R}/\sqrt{b_i}$ 以下である．その四乗積分に $t_i$ を掛けると
+$O_R(b_i^2)$ 以下なので結論が従う．
+\end{proof}

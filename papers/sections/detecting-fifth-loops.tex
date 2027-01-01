@@ -1,0 +1,59 @@
+% !TeX root = ../tensor-limits.tex
+\section{第五の長さの閉路で指標を検出する}\label{sec:detecting-fifth-loops}
+
+\begin{proposition}\label{prop:detecting-fifth-loops}
+\eqref{eq:fifth-window}を満たす任意の列で，部分列をとれば
+ある $C_0>1$ があり，$B_{b_i}(x_i)$ 上の
+$(\R/\Z)^{r'}$ 値写像で，$B_{C_0 s_i}(x_i)$ 内の $r'$ 本の
+基点つき閉路を $\Z^{r'}$ の標準基底に送るものがある．
+\end{proposition}
+\begin{proof}
+命題\ref{prop:uniform-fifth-limits}の第二の極限でトーラスの
+格子の基底を一つ選ぶ．基点を通りその元に対応する閉路を考え，
+全てを余裕をもって含むように $C_0$ をとる．
+双対基底を使って命題\ref{prop:angle-cocycle-on-balls}を適用する．
+$x_i$ における局所写像で閉路の巻き数を調べればよい．
+
+各極限の閉路に沿い十分細かい有限個の分点をとり，近似空間でそれに
+対応する点を最短線で結ぶ．基点では $x_i$ を用いる．
+$s_i$ の単位で局所写像の Lipschitz 定数は有界であり，
+区間ごとの像の振幅を $1/8$ 以下にできる．
+分点での値は単一の定数を引いて極限の値に近づくので，
+この閉路による写像は極限の円周値写像と各成分で距離 $1/2$ 未満である．
+従って巻き数は同じである．
+\end{proof}
+
+\begin{proof}[定理\ref{thm:retained-fifth-characters}の証明]
+$M_i$ は $\mathcal B_i$ と比較でき，
+\cite[定理69.1，169.1]{Dual}から
+$t_i^2 M_i\ge\exp(c_1/t_i)$ が成り立つ．従って
+$a_i^*\le M_i^{-1/3}=o(t_i)$ である．
+固定した標本で，$s_i$ の単位の極限格子は
+\cite[命題56.2]{Dual}により各辺の有限個の区間で連続に基底をとれる．
+従って上記の巻き数を読むための $C_0$ は一様な上界をもつ．
+その上界よりも大きい一つの $C$ を先に固定する．
+この $C$ について結論が成り立たなければ，
+$c=1/j$ として，この二定数で結論の破れる
+$i=i(j)\to\infty$，辺とその上の点 $x_i$ を選べる．
+辺と時刻の極限を固定し，さらに二つの場合に分ける．
+
+$a_i^*/s_i$ が有界な場合，$s_i$ を単位にした $x_i$ での
+極限は \cite[命題56.2]{Dual}により，$\R^4$ と $r'$ 次元トーラスの積である．
+半径 $2C+1$ の球で指標を近似でき，直前の証明で巻き数を検出できる．
+十分先で $2Cs_i+j^{-1}a_i^*<(2C+1)s_i$ となり矛盾する．
+
+$a_i^*/s_i\to\infty$ であれば，$b_i=o(a_i^*)$ かつ
+$s_i=o(b_i)$ ならば \eqref{eq:fifth-window}を満たす．実際，
+$1+\log(b_i/s_i)\le L_i^*$ であり
+\[
+             M_i(a_i^*)^3(L_i^*)^3\le1,\qquad
+                    a_i^*(L_i^*)^3\le1 .
+\]
+従って
+\[
+           b_i=2Cs_i+j^{-1}a_i^*+\sqrt{s_i a_i^*}
+\]
+として命題\ref{prop:detecting-fifth-loops}を適用できる．
+ここで $C_0$ は先に選んだ $C$ より小さくできるので，
+再び結論が破れることに矛盾する．
+\end{proof}

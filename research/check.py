@@ -2948,4 +2948,23 @@ def geodesic_hit_scales():
 
 geodesic_hit_scales()
 
+def fifth_loop_length_and_subdivision():
+    for p in [1,2]:
+        q=R(4,4-p)
+        assert p+(p-4)*(q-1) == 0 and (q-1)/q == R(p,4)
+        assert 1/q == 1-R(p,4)
+    assert max(1-R(m,n) for n in range(1,5) for m in range(1,n+1)) == R(3,4)
+    assert R(3,4) < R(7,8) and 3/(1-R(7,8))==24
+    assert 2+24 < 100 < 200
+    assert R(2**4,2**6)==R(1,4)
+    b,t,M=symbols("b t M",positive=True)
+    assert simplify(t*(b**4/t)*(M/b+b**(-3))-(M*b**3+b))==0
+    assert 3-R(4,3)==R(5,3)
+    assert 1+R(1,2)==R(3,2)
+    L=symbols("L",positive=True)
+    assert simplify(M*(M**(-R(1,3))/L)**3*L**3-1)==0
+    assert R(5,2) < 3 and R(5,4) > 1
+
+fifth_loop_length_and_subdivision()
+
 print("Auxiliary equalities and finite checks passed.")

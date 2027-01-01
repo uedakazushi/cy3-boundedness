@@ -1,0 +1,53 @@
+% !TeX root = ../tensor-limits.tex
+\section{最短線上で第五の指標が残る半径}\label{sec:retained-fifth-characters}
+
+定理\ref{thm:geodesic-concentration}と同じ設定で，もう一度
+第\ref{sec:curvature-along-edges}節の結合をとる．
+以下では，近似する辺の任意の点を中心に，第四の長さより小さい球で
+短い閉路を調べる．第五と第六の長さについて部分列をとり
+\[
+      r'=\begin{cases}
+                 2 & (l_i\asymp s_i),\\
+                 1 & (l_i=o(s_i))
+           \end{cases}
+\]
+とする．これは第五の長さでのトーラスの次元である．
+$M_i=1+\int S_i^2\,dm_i$ とし，次の二つの数を定める．
+\begin{equation}\label{eq:retained-fifth-scale}
+      L_i^*=1+\log^+(M_i^{-1/3}/s_i),\qquad
+      a_i^*=\min\{M_i^{-1/3}/L_i^*,(L_i^*)^{-3}\} .
+\end{equation}
+
+\begin{theorem}\label{thm:retained-fifth-characters}
+ほとんど全ての標本について，ある $C>1,c>0$ があり，
+十分大きい全ての $i$ で，任意の辺の任意の点 $x$ について次が成り立つ．
+ある連続写像
+\begin{equation}\label{eq:fifth-circle-map}
+      \theta:B_{2Cs_i+c a_i^*}(x)\longrightarrow(\R/\Z)^{r'}
+\end{equation}
+が存在し，$B_{Cs_i}(x)$ 内で $x$ を基点とする $r'$ 本の閉路の像が
+$\Z^{r'}$ の標準基底を与える．特に
+\[
+    \operatorname{im}
+    \big[\pi_1(B_{Cs_i}(x),x)\to
+          \pi_1(B_{2Cs_i+c a_i^*}(x),x)\big]
+\]
+から $\Z^{r'}$ への全射がある．定数は標本に依存してよい．
+\end{theorem}
+
+$r'=2$ のときは $s_i=o(a_i^*)$ であり，
+定理\ref{thm:rank-at-fourth-length}の一以下という階数の制限と
+異なる結論を得る．両者の間で短い閉路の一部が失われる必要がある．
+これを第\ref{sec:first-loss-length}節で同じ中心と閉路を使って述べる．
+$r'=1$ では $a_i^*$ が $s_i$ より小さい場合も許す．
+
+\subsection{証明で調べる球}
+最初に，標本を一つ固定し，点 $x_i$ を辺上で任意に選び，
+\begin{equation}\label{eq:fifth-window}
+     s_i=o(b_i),\qquad b_i=o(t_i),\qquad
+     (M_i b_i^3+b_i)(1+\log(b_i/s_i))^3\to0
+\end{equation}
+となる半径 $b_i$ をとる．第\ref{sec:detecting-fifth-loops}節まで，
+必要に応じてさらに部分列をとり，半径 $b_i$ の球上で
+\eqref{eq:fifth-circle-map}と同じ性質を証明する．
+固定した定数倍の大きい球も同時に使う．

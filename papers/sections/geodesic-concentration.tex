@@ -11,6 +11,7 @@
    P_i(b)=b^3\min(1,b/t_i)\min(1,b/s_i)\min(1,b/l_i)
 \end{equation}
 とおく．$l_i\le s_i=o(t_i)$ である．$S_i=|\Rm_i|$，
+$M_i=1+\int S_i^2\,dm_i$，
 $V_i=\operatorname{vol}(X_i)=1/(6D_i^6)$ とする．
 以下，部分列をとり，$X_i$ と $Y$ を共通のコンパクト距離空間で実現する．
 
@@ -24,7 +25,7 @@ $V_i=\operatorname{vol}(X_i)=1/(6D_i^6)$ とする．
     \int_{B_{Rt_i}(x)}S_i^{4/3}\,dm_i&\ge\exp(c/t_i),
                                                         \label{eq:hit-four-thirds}\\
     \int_{B_b(x)} S_i^2\,dV_{g_i}
-               &\le C D_i^{-2}\,P_i(b)/b .              \label{eq:hit-absolute}
+               &\le C V_i M_i\,P_i(b)/b\le C' D_i^{-2}P_i(b)/b .              \label{eq:hit-absolute}
 \end{align}
 \item 独立に $m_i$ から選んだ二点を結ぶ最短線が $K_i$ に当たる確率は
 $c$ 以上である．さらに全ての $y\in X_i$，$0<b\le1$ について

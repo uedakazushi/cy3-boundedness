@@ -1,0 +1,47 @@
+% !TeX root = ../tensor-limits.tex
+\section{同心球にわたる四乗上界の使い方}\label{sec:nested-ball-fourth}
+
+\begin{lemma}\label{lem:nested-ball-fourth}
+測度 $m$，点 $y$，有限個の二進半径の集合 $\mathcal D$ をとる．
+各 $h\in\mathcal D$ で $m(B_h(y))\ge c h^4/t$ とする．
+$F\ge0$，$p=1,2$ に対して
+\begin{equation}\label{eq:nested-ball-fourth}
+ \sum_{h\in\mathcal D} h^p \av_{B_h(y)} F^p\,dm
+       \le C(c)(\#\mathcal D)^{1-p/4}
+                 \left(t\int_{B_{\max\mathcal D}(y)} F^4\,dm\right)^{p/4}.
+\end{equation}
+全半径に共通の倍率を掛けた二進半径も許す．
+\end{lemma}
+\begin{proof}
+$K_h=h^p\one_{B_h(y)}/m(B_h(y))$ とし，
+$q=4/(4-p)$ とする．半径の大きい方から足していくと
+\[
+      \left(\sum_h K_h\right)^q
+            \le q\sum_h K_h\left(\sum_{r\ge h}K_r\right)^{q-1} .
+\]
+内側の和は $C(c)t h^{p-4}$ 以下である．
+$\int K_h\,dm=h^p$ かつ $p+(p-4)(q-1)=0$ なので，
+$q$ 乗積分は $C(c)(\#\mathcal D)t^{q-1}$ 以下となる．
+$F^p$ に対する Hölder の不等式で \eqref{eq:nested-ball-fourth}を得る．
+\end{proof}
+
+第\ref{sec:retained-fifth-characters}節の設定に戻る．
+\cite[補題60.1，66.1]{Dual}で，各固定した枠と有限個の固定した
+閾値について，その微分とスカラー成分の微分の共通上界に
+\[
+               \Psi_i=C\left(1+\sum_{a\in I}\mathcal M T_{i,a}\right)
+\]
+をとる．$I$ は有限集合である．
+$y\in B_{Rb_i}(x_i)$，$c s_i\le h\le C' b_i$ の二進半径のうち，
+$m_i(B_h(y))\ge c' h^4/t_i$ となるものの集合を $\mathcal D$ とすれば
+\begin{equation}\label{eq:ball-fourth-vanish}
+       \sum_{h\in\mathcal D}
+       \left(h\av_{B_h(y)}\Psi_i\,dm_i+
+          h^2\av_{B_h(y)}\Psi_i^2\,dm_i\right)=o(1)
+\end{equation}
+が $y$ に一様に成り立つ．実際，補題\ref{lem:local-heat-fourth}を使うと
+$p=1$ では \eqref{eq:fifth-window}の最後の量の四乗根の
+定数倍以下となる．$p=2$ では半径の個数の冪は $1/2$ で足りる．
+ここでは $R,c,C',c'$ は全て固定した正の定数であり，
+任意の一つの $y$ についての和を評価してから上限をとる．
+各項ごとに別々の中心で上限をとった和にはしていない．

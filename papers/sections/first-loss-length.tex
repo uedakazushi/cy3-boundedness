@@ -1,0 +1,48 @@
+% !TeX root = ../tensor-limits.tex
+\section{二本の閉路の独立性が失われる最初の半径}
+\label{sec:first-loss-length}
+
+\begin{theorem}\label{thm:first-loss-length}
+第五，第六の長さが同程度とする．命題\ref{prop:two-length-rank}で
+$K_i$ と $C$ を選び，$x\in K_i$ とする．
+実係数の特異ホモロジーで
+\[
+ \rho_i(x)=\inf\{r\ge Cs_i:
+       \dim\operatorname{im}
+       [H_1(B_{Cs_i}(x);\R)\to H_1(B_r(x);\R)]\le1\}
+\]
+とおく．このとき正の定数 $c_1,c_2,C_1$ について十分先で一様に
+\begin{equation}\label{eq:first-loss-length}
+    s_i=o(a_i^*),\qquad
+    c_1\frac{D_i^{-4/3}}{1+\log D_i}
+          \le c_2 a_i^*\le \rho_i(x)\le C_1 t_i .
+\end{equation}
+特に $\rho_i(x)/s_i\to\infty$ となる．
+\end{theorem}
+\begin{proof}
+$M_i\le C' D_i^4$，$s_i\asymp D_i^{-3}t_i^{-1/2}$ と
+$t_i^{-1}=O(1+\log D_i)$ を使う．第一は \cite[定理3.1]{Xu}と
+Chern--Weil 公式，第二は $t_i s_i l_i\asymp V_i$，
+第三は \cite[定理169.1]{Dual}による．
+従って $L_i^*\le C'(1+\log D_i)$ であり，
+\eqref{eq:retained-fifth-scale}の最小値を与えるどちらの項も
+定数倍の $D_i^{-4/3}/(1+\log D_i)$ 以上である．
+これを $s_i$ で割ると，定数倍の
+$D_i^{5/3}(1+\log D_i)^{-3/2}$ 以上となる．
+命題\ref{prop:two-length-rank}の二つの指標で，$\rho_i$ の下界を得る．
+
+上界には定理\ref{thm:rank-at-fourth-length}で十分大きい固定した
+$B$ と対応する $\delta$ を使い，
+$\operatorname{rank}\Gamma_{\delta,Bt_i}(x)\le1$ とする．
+$Cs_i<\delta B t_i$ であるから，
+$B_{Cs_i}(x)$ 内の閉路が $B_{2Bt_i}(x)$ で与える群は，この群の部分群である．
+有限指数の有限生成冪零部分群の階数が一以下なら，
+任意の実ベクトル空間への準同型の像の実包も高々一次元である．
+実際，多重巡回列で各有限巡回商は次元を増やさず，
+無限巡回商が増やす次元は一以下である．有限指数の部分群の像と
+全体の像の実包は等しい．Hurewicz 写像を使えば所要の上界となる．
+\end{proof}
+
+この下界は $\rho_i$ に正の一定の下界を与えない．
+また，$l_i=o(s_i)$ の場合には第五の指標は一本なので，
+定理\ref{thm:rank-at-fourth-length}だけでその消滅を結論することもできない．

@@ -1,0 +1,61 @@
+% !TeX root = ../tensor-limits.tex
+\section{小さい球の中の全ての中心での体積比較}\label{sec:profiles-in-small-balls}
+
+\begin{proposition}\label{prop:profiles-in-small-balls}
+\eqref{eq:fifth-window}の下で，固定した $R\ge1$ に対し，
+$y\in B_{Rb_i}(x_i)$ と $s_i\le h\le Rb_i$ について一様に
+\begin{equation}\label{eq:profiles-in-small-balls}
+                  m_i(B_h(y))\asymp h^4/t_i
+\end{equation}
+である．枠の Gram 成分，平行形式の成分，$s_i$ の長さでの標識つき
+熱核の微分の係数について，\cite[補題60.1]{Dual}の
+切断つきの各スカラー $f_i$ は一様に
+\begin{equation}\label{eq:small-ball-mark}
+        \av_{B_h(y)}|f_i-f_i(x_i)|\,dm_i=o(1)
+\end{equation}
+を満たす．同じ主張は $h\ge c s_i$ まで成り立ち，定数は固定した
+$c>0$ に依存してよい．
+\end{proposition}
+\begin{proof}
+部分列で辺，時刻の極限，枠の区間を決める．
+\cite[補題20.4]{XLi}で Gram 行列に正の閾値がとれる．
+\cite[補題60.1]{Dual}のもう一つの試験
+\[
+         Z_{i,h}=-\log(P_i(h)\,p^i_{h^2}(\cdot,\cdot)|_{\mathrm{diag}})
+\]
+を，値を固定範囲で切り，枠の行列式の切断を掛けて使う．
+ここで $p^i$ は確率体積についての熱核であり，
+$h$ の選択に先立って共通の微分の上界 $\Psi_i$ をとれる．
+$x_i$ での全ての半径の質量の比較で $|Z_{i,h}(x_i)|$ は一様有界である．
+従って $x_i$ で両方の切断が変化しないように，余裕をもって選べる．
+
+\proofstep{上端での比較}
+$x_i$ は小区間の左端に制限していない．
+\cite[補題60.1の証明]{Dual}の辺上の上限の評価により
+\[
+             r\av_{B_r(x_i)}\Psi_i^2\,dm_i\le C
+                    \qquad(0<r\le1)
+\]
+である．従って Poincaré 不等式と同心球の平均の差の和により
+$x_i$ の半径 $C_R b_i$ の球では \eqref{eq:small-ball-mark}の
+左辺は $O_R(\sqrt{b_i})$ 以下になる．
+$y$ 中心で $h$ が $b_i$ の固定倍のときにも倍加性により
+この評価が成り立ち，質量は \eqref{eq:hit-profile}から比較できる．
+
+\proofstep{半径を半分にする}
+$h=Rb_i$ から始めて二進半径を順にとる．二倍以上の半径で
+$m_i(B_{2h}(y))\ge c_* (2h)^4/t_i$ と同じ下界があれば，
+倍加性で $m_i(B_h(y))\ge(c_*/4)h^4/t_i$ となる．
+従って \eqref{eq:ball-fourth-vanish}を $c'<c_*/4$ でこの段まで使える．
+Poincaré 不等式で必要な拡大球には，半径を固定倍した上の段をとればよい．
+各段での平均振動と隣り合う平均の差を足し，
+\eqref{eq:small-ball-mark}をこの $h$ についても得る．
+特に Gram 成分と，この $h$ を使う切断つきの $Z_{i,h}$ に
+同時にこれを使う．よって $B_h(y)$ の一点で行列式の切断は一，
+$Z_{i,h}$ の絶対値は固定した定数以下となる．
+熱核の対角と球の質量の比較から，その点の半径 $h$ の球の質量は
+$P_i(h)=h^4/t_i$ と比較できる．倍加性で $y$ に戻す．
+得た比較定数は $c_*$ に依存しない．初めに $c_*$ をこの下界と
+上端での下界より小さく固定すれば帰納法が閉じる．
+中間の半径と $c s_i$ までは倍加性で補えばよい．
+\end{proof}

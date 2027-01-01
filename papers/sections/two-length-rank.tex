@@ -1,0 +1,38 @@
+% !TeX root = ../tensor-limits.tex
+\section{集中点の集合で定数を揃える}\label{sec:two-length-rank}
+
+\begin{proposition}\label{prop:two-length-rank}
+定理\ref{thm:geodesic-concentration}で $K_i$ と $\lambda_i$ は，
+定理\ref{thm:retained-fifth-characters}の結論も $x\in K_i$ について
+一様に満たすようにとれる．このとき命題\ref{prop:regular-rank-barrier}，
+定理\ref{thm:rank-at-fourth-length}，
+命題\ref{prop:energy-at-hit-points}，系\ref{cor:limit-hitting-energy}も保てる．
+\end{proposition}
+\begin{proof}
+整数 $C\ge2$ と正の有理数 $c$ に対して，$U_i(C,c)$ を次の点の集合とする．
+$B_{Cs_i}(x)$ 内に基点つきの $r'$ 本の閉路があり，
+$\overline B_{3Cs_i+2c a_i^*}(x)$ の開近傍に定義された
+トーラス値写像で標準基底に送られる，という条件を課す．
+この集合は開である．実際，少し中心を動かしても写像を制限でき，
+閉路の基点は短い最短線とその逆を両端に加えれば移せる．
+
+定理\ref{thm:retained-fifth-characters}の証明では，任意の十分大きい
+固定した $C$ に対し，写像を定義する半径で $s_i$ の係数を
+$2C$ から $4C$ に替えても，同じ証明で $c>0$ を選べる．
+従ってほとんど全ての標本で，ある $C,c$ に対して十分先の
+全ての辺の像が $U_i(C,c)$ に含まれる．この条件は開集合への
+コンパクトな像の包含であり可測である．
+
+命題\ref{prop:uniform-hitting-centers}で選んだ集合に当たる確率の
+下界を $p_0>0$ とする．上の $C$ を揃えるときは，閉路の半径と写像の
+半径がともに大きくなることに注意する．各十分大きい整数 $C$ ごとに，
+ある $c$ と開始番号をとれる事象の確率は $C\to\infty$ で一に近づく．
+従って $C$ を一つ固定してから $c$ を小さく，開始番号を大きくすれば，
+例外確率を $p_0/2$ 未満にできる．
+もとの集合と $U_i(C,c)$ の交わりの閉包を新しい $K_i$ とする．
+この集合への通過確率は $p_0/2$ 以上である．
+閉包では，各固定した $i$ で中心を十分近くとり，閉路の半径の係数を
+$5C/4$，写像の半径を $(5C/2)s_i+c a_i^*$ にすればよい．
+再び最初の通過点の分布をとり，部分列で極限をとると，
+これまでの他の結論も成立する．
+\end{proof}
