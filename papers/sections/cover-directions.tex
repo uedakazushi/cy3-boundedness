@@ -1,0 +1,85 @@
+% !TeX root = ../signed-development.tex
+\section{二重被覆での方向微分}\label{sec:cover-directions}
+
+以下，依然として \eqref{eq:early-edge}を仮定する．
+二重被覆上で，ベクトル $V,U$ に対して
+\[
+ C(V,U)=\big(V,JV,U,JU,
+       \operatorname{Re}\Omega_i(V,U,\cdot)^\sharp,
+       \operatorname{Im}\Omega_i(V,U,\cdot)^\sharp\big),\qquad
+                 \widehat A_i=C(\nabla x_i,N_i)
+\]
+と書く．$N_i$ は定理\ref{thm:edge-cover}の場である．
+拡大するときは，これらの場の長さを保つ．
+第\ref{sec:cover-graphs}節と同じく
+$u_i\le b_i\le r_i$ を単位とする．
+固定した各球で
+\begin{equation}\label{eq:cover-frame}
+    |\widehat A_i|\le C,\qquad
+       \av\big(|\widehat A_i^t\widehat A_i-1|+
+                       |\nabla\widehat A_i|^2\big)\to0
+\end{equation}
+である．実際，\eqref{eq:edge-cover}，\eqref{eq:scale-lift}および
+$b_i^2\av|\nabla^2x_i|^2\to0$ を使えばよい．
+最後の評価は拡大前の単位で書いたもので，
+補題\ref{lem:edge-balls}と同じく
+$\int|\nabla^2x_i|^4\,d\mu_i\le C$ と
+$p_i(b_i)\ge c b_i^3/r_i$ から出る．
+
+\begin{proposition}\label{prop:cover-directions}
+定理\ref{thm:unfolded-balls}の一つの成分を $W=\R^6/G$ と同一視する．
+被覆の球で一様 Lipschitz な $f_i$ が局所一様に $f$ に収束するとき，
+その球の内部で
+\begin{equation}\label{eq:marked-weak}
+     \langle\widehat A_{i,j},\nabla f_i\rangle
+                      \rightharpoonup\partial_j f
+\end{equation}
+が成り立つ．右辺は $\R^6$ に戻してとる通常の微分である．
+弱収束は共通の空間に延長した連続なコンパクト台の
+試験関数に対するものである．
+特に，$G$ の最大実部分空間に直交する $\lambda\in\R^6$ をとり，
+$f$ が局所的に平行な微分 $\lambda^\flat$ をもち，
+$f_i$ の局所 Lipschitz 定数が $|\lambda|$ 以下なら，
+$\nabla f_i-\widehat A_i\lambda$ は局所二乗平均で消える．
+\end{proposition}
+
+\begin{proof}
+小さい球の外で $f_i$ を切断し，台を一様に有界にしておく．
+$\tA$ の元 $w$ の代表列 $w_i=(a_i,V_i)$ に
+\eqref{eq:read-cover}の操作を行ったものを $\widehat w_i$ と書く．
+補題\ref{lem:cover-graphs}の強収束は有限個の積と和にも及ぶ．
+実際，代表列は有界で，$N_i$ と符号を合わせた $\nu_i$ との差および
+$1-\chi_i$ が局所二乗平均で消えるからである．
+さらに
+\[
+             \widehat A_{i,j}\widehat w_i
+                             -\widehat{D_jw_i}\longrightarrow0
+                   \qquad\text{局所一乗平均}
+\]
+である．左の第一項は方向微分を表す．
+$N_i$ の微分の項は \eqref{eq:edge-cover}で消える．
+残る係数を比較すると，$N_i=\tau_i\nu_i+o_{L^2}(1)$，
+$\tau_i=\pm1$ としたとき，
+$\widehat A_{i,j}=\chi_i\tau_i^{\epsilon(\sigma_j)}
+ A_{i,j}+o_{L^2}(1)$ である．
+$\nu_i$ を使って $\tau_i$ の符号で読めば，$\Pi$ は恒等，
+$T$ は $\tau_i$ 倍に作用する．従って \eqref{eq:signed-operator}と
+$\nabla w_i$ の局所二乗上界で差が消える．
+ここでは $\tau_i$ 自体を微分しない．
+第\ref{sec:limit-derivations}節により，
+第二項は $\partial_j w$ に局所二乗強収束する．
+
+\eqref{eq:cover-frame}で発散も二乗平均で消える．
+従って部分積分して
+\[
+   \lim_i\int \widehat w_i\langle\widehat A_{i,j},\nabla f_i\rangle
+              \,d\widehat m_i
+       =-\int_{\widehat Z} f\,\partial_j w\,d\widehat m
+       =\int_{\widehat Z}w\,\partial_j f\,d\widehat m .
+\]
+ここで $\Phi$ は記号から省いた．
+$\tA$ の一様稠密性と $\widehat w_i$ の局所二乗強収束から
+\eqref{eq:marked-weak}を得る．最後の主張は
+$|\nabla f_i-\widehat A_i\lambda|^2$ を展開し，
+交差項に \eqref{eq:marked-weak}を使えば従う．
+\end{proof}

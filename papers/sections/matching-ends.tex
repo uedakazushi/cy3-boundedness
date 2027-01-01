@@ -1,0 +1,76 @@
+% !TeX root = ../signed-development.tex
+\section{反射する区間と内点の道の接続}\label{sec:matching-ends}
+
+以後は系\ref{cor:interval-rectangle}で長方形が現れたとし，
+その内点では平坦な座標による平行移動を使う．
+$\mathcal H=\langle e_1,e_2\rangle$，$\mathcal N=J\mathcal H$ とし，
+$\mathcal W$ は系\ref{cor:rectangle-mark}のものとする．
+一つの辺で $e$ は辺に沿い，$n$ は内向きの単位法線である．
+順序 $(e,n)$ を正にする．
+反射は $\mathcal H$ 上で $e$ を保って $n$ を反転し，
+$\mathcal N$ ではその $J$ 倍，
+$\mathcal W$ では $-1$ となる．この全体を $R_e$ と書く．
+
+\begin{lemma}\label{lem:matching-ends}
+\eqref{eq:early-edge}を満たす一つの辺で，
+系\ref{cor:cover-path}の持ち上げを使う．
+始点と終点の内球に，それぞれ $(x_i,y_i^0)$ という
+第\ref{sec:signed-interior}節での調和座標をとる．
+$C_i^0=C(\nabla x_i,\nabla y_i^0)$ とする．
+両端の任意の固定倍の $r_i$ 球で被覆から底への射影は
+十分先で等長となり，各球で
+\begin{equation}\label{eq:matching-ends}
+ \widehat A_i-C_i^0\to0\quad\text{始点},\qquad
+          \widehat A_i-C_i^0 R_e\to0\quad\text{終点}
+                         \qquad\text{二乗平均}
+\end{equation}
+が成立する．さらに，両端を固定して，長方形の内点の共通の基点に
+\cite[命題12.1]{Mirror} の比較を備えた道で結べる．
+有限個の辺に同時に使える．
+\end{lemma}
+
+\begin{proof}
+反射する測地線を選ぶとき，始点と同様に終点でも
+\eqref{eq:signed-interior}の被積分関数の極大関数が
+零に近づくことを課す．
+被積分関数の一乗ノルムが消え，終点の分布にも
+定理\ref{thm:edge-collision}の証明が使えるからである．
+このとき命題\ref{prop:signed-interior}の二軌道の証明が両端で使える．
+熱流の入力に必要な列を加え，有限個の選択を同時に行う．
+従って定理\ref{thm:unfolded-balls}により，二つの持ち上げの距離は
+$r_i$ の単位で無限大に近づき，各固定球は底へ等長に写る．
+
+各端点で半径が $u_i$ の固定された小さい倍の球を使う．
+定理\ref{thm:edge-cover}でこの球を含む小球の
+$\tau\nabla f_\alpha$ は $N_i$ に二乗平均で近い．
+$y_i^0$ については，上の極大関数の条件から，
+$\langle\nabla y_i^0,\tau\nabla f_\alpha\rangle$ の絶対値が
+一に二乗平均で近い．その平均振動は両関数の Hessian の上界から消える．
+適切な符号をとった勾配の差は二乗平均で消え，
+劣調和性により中心でも消える．
+中心では系\ref{cor:cover-path}および
+命題\ref{prop:heat-telescope}で，この符号は始点で正，終点で負である．
+$u_i$ の固定された小さい倍から $r_i$ の任意の固定倍まで，
+同心球で $\langle\nabla y_i^0,N_i\rangle$ の絶対値が一に近く，
+平均振動が消えることは，\eqref{eq:edge-cover}と
+上の極大関数の条件による．
+平均の連続性から符号は変わらない．これで \eqref{eq:matching-ends}を得る．
+
+共通の基点は \cite[第12節]{Mirror} の始点の条件で選ぶ．
+各端点で上記の極大関数の条件と，
+隣り合う内球の枠の差に対する同じ条件を課せる．
+従って \cite[命題12.1の証明]{Mirror} の両端を固定した
+区分測地線の構成が使える．平坦な長方形の内点での平行移動に
+曖昧さがないから，どの辺でも同じ水平の向き，四つの長さ，
+各段の方向と格子を使える．
+\end{proof}
+
+この補題で被覆の側から内点の道へ移るとき，
+水平座標と最初のトーラスの指標を，端点の球で
+内点の道の側で選んだものに合わせることができる．
+実際，\eqref{eq:matching-ends}で微分の二乗平均の仮定が成り立つ．
+命題\ref{prop:cover-directions}により関数の極限も，
+定数を合わせれば指定のものになる．
+終点では第二の水平座標の符号と，指標に対する $R_e$ の作用の
+両方を用いる．被覆には底の複素の向きの引き戻しを入れる．
+従って射影による比較自体は六次元の向きを保つ．

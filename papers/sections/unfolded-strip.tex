@@ -1,0 +1,93 @@
+% !TeX root = ../signed-development.tex
+\section{第二の長さで見た三つの実座標}\label{sec:unfolded-strip}
+
+定理\ref{thm:first-rectangle}の後，$E_1$ が一次元として
+$u_i=o(r_i)$ とする．
+$E_1,E_2$ が合わせて $\mathcal N$ を含むとき，
+系\ref{cor:rectangle-mark}と \cite[定理25.1]{Short} により，
+番号を入れ替えて $n_j=Je_j$，$w\in\mathcal W$ を単位として，
+\cite[第17節]{Mirror} の次の三通りに限られる．
+\begin{equation}\label{eq:edge-cases}
+\begin{array}{c|cc|c}
+    & E_1 & E_2 & \\ \hline
+ \mathrm{I} & \R n_1 & \R n_2 & s_i=o(u_i)\\
+ \mathrm{II}& \R n_1 & \R n_2\oplus\R w & s_i=u_i\\
+ \mathrm{III}&\R w & \mathcal N & s_i=u_i .
+\end{array}
+\end{equation}
+実際，初めの二段で $\mathcal W$ に二方向をとることはできない．
+いずれも二つの辺で \eqref{eq:early-edge}が成り立つ．
+
+第一の円周を単位ベクトル $w_1$ で向き付け，
+その長さを $r_i\ell_1$，第二のトーラスを $T_2=E_2/\Gamma_2$ とする．
+内点の道と被覆に持ち上げた道を補題\ref{lem:matching-ends}でつなぐ．
+各点のまわりで，固定した十分大きい $L$ に対し
+半径 $2Lr_i$ の球で
+\[
+    P_i=(F_i,\theta_{1,i}),\qquad
+    \theta_{1,i}\in\R/(r_i\ell_1\Z),\qquad
+                         p_i^1=\theta_{1,i}/(r_i\ell_1)\in\R/\Z
+\]
+をとる．$F_i$ は上記の水平二座標であり，$P_i$ は中心で零とする．
+内点では \cite[第17節]{Mirror} の選択を用い，
+被覆では命題\ref{prop:cover-characters}で第一の指標をとり
+$r_i\ell_1$ を掛ける．
+$P_i$ は $r_i$ を単位とすると極限で平坦な積
+$\R^2\times T_1$ の全ての座標となる．
+$\theta_{1,i}$ を実数値に持ち上げたときの
+指定した微分の方向は $w_1$ である．
+
+\begin{proposition}\label{prop:unfolded-strip}
+道の各点で $Lr_i$ 球内を考える．
+$u_i\le t_i=o(r_i)$ とすると，
+この球内の任意の中心で，$t_i$ を単位として
+$P_i$ から中心の値を引いて拡大したものは，
+極限で $\R^3$ への直交射影になる．
+$t_i=u_i$ では空間は $\R^3\times T_2$ である．
+次の二つの性質がある．
+\begin{enumerate}
+ \item 水平二成分が $|b|\le3r_i$ の範囲にある任意の目標値の
+ $o(u_i)$ 以内に像が達する．
+ またこの範囲の二つの値の距離が $C u_i$ 以下のとき，
+ 任意の逆像同士の距離は $(C+\diam T_2+o(1))u_i$ 以下である．
+ \item 半径の二乗和が $o(u_i^2)$ である有限個の球の外で，
+ $P_i$ の微分は指定した三つの方向に一様に近い．
+ さらに $u_i$ の単位で任意の固定球で，
+ 第二のトーラスの任意の固定した指標の近似をとれる．
+ この単位での \eqref{eq:cover-coordinates}と同じ条件を満たす
+ 任意の近似の微分は，球の端から固定された正の余裕をとれば，
+ 同じ例外の外で指定した方向に一様に近い．
+\end{enumerate}
+ここで方向は内点の枠または $\widehat A_i$ で読む．
+\end{proposition}
+\begin{proof}
+内点での主張は \cite[第17--18節]{Mirror} による．
+被覆では定理\ref{thm:unfolded-balls}により
+この範囲の空間の極限が分かる．
+定理\ref{thm:cover-alignment}の第一，第三の主張から，
+局所実数値の三座標の勾配はそれぞれ指定した方向に
+二乗平均で近い．命題\ref{prop:cover-directions}を使うと
+中心を合わせた関数の極限も決まる．
+これで \cite[系17.2の証明]{Mirror} と同じく第一の主張が従う．
+すなわち，像までの最短距離が $o(u_i)$ でなければ，
+その距離と $u_i$ の大きい方を単位として全射性に反する．
+二点の距離が $u_i$ の有界倍を超えれば，
+それを単位としたときの $\R^3$ での単射性に反する．
+最後に $u_i$ の単位で $T_2$ の直径を使う．
+第二の主張は命題\ref{prop:cover-characters}と
+定理\ref{thm:cover-alignment}による．
+\end{proof}
+
+二中心が $o(r_i)$ 以内なら，そのまわりの共通の球で，
+$F_i$ を両方の水平二座標の凸結合に替えてよい．
+ここでは水平座標の向きと値の原点を合わせる．
+被覆上では，接線方向は同じ $x_i$ を用い，
+法線方向には \eqref{eq:cover-alignment}の仮定が保たれる．
+内点については \cite[命題17.1，定理21.1の証明]{Mirror} による．
+分点で被覆と内点の枠を替える場合，
+まず補題\ref{lem:matching-ends}により
+同じ $P_i$ を使用する．
+内点での $y_i^0$ に必要な符号を付けたものに
+\eqref{eq:cover-alignment}を使えば，
+$u_i$ の単位での全ての固定球でも二つの枠は
+二乗平均で一致する．

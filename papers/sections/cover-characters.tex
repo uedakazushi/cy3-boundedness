@@ -1,0 +1,110 @@
+% !TeX root = ../signed-development.tex
+\section{被覆の球での実座標と指標}\label{sec:cover-characters}
+
+次に，\eqref{eq:marked-weak}で方向を指定して，
+滑らかな関数を選ぶ．被覆は閉多様体とは限らないので，
+底の熱核で使える内部評価を先に記す．
+
+\begin{lemma}\label{lem:cover-mean}
+被覆上で閉包が定義域の内部にある球 $B_{2a}$ 上，
+$U\ge0,\ \Delta U\ge-F$ とし，$F$ は非負の定数とする．
+滑らかな $U$ またはその正部分について
+\[
+             \sup_{B_a}U\le C\big(\av_{B_{2a}}U+a^2F\big)
+\]
+である．ここでは $B_{2a}$ の射影を中心からさらに固定倍に広げた
+底の球も被覆の定義域に入るとする．
+\end{lemma}
+\begin{proof}
+$B_d(z)\subset B_{2a}$ で，この小球での $U$ を零延長し，
+底の二点分の和を $U_0$ とする．
+補題\ref{lem:real-slope}の比較で $\sH_t U_0$ を引き戻し，
+さらに $tF$ を加えたものを使う．
+比較に必要なら半径をわずかに広げてから極限をとる．
+$t=\delta^2 d^2$ とし，中心で評価すると
+\[
+   U(z)\le C_\delta(a/d)^6\av_{B_{2a}}U+
+             2n\delta^2\sup_{B_d(z)}U+a^2 F .
+\]
+熱核の上界と底の体積比較，および被覆の球の体積は
+底の同じ半径の球の体積の二倍以下であることによる．
+半径 $(2-2^{-j})a$ の球の上限に対し，
+$d=2^{-j-1}a$ として順に使う．
+$2^6\cdot 2n\delta^2<1$ ととれば和が収束する．
+\end{proof}
+
+\begin{proposition}\label{prop:cover-characters}
+第\ref{sec:cover-directions}節の拡大で任意の固定球をとる．
+$W$ の実直線因子の単位ベクトル，またはトーラス因子の
+指標の微分に対応するベクトルを $\lambda$ とする．
+それぞれ線型関数または $\R/\Z$ 値の指標で，中心で零のものに
+一様収束する滑らかな $f_i$ があり，拡大後の単位で
+\begin{equation}\label{eq:cover-coordinates}
+    \sup (|df_i|+|\Delta f_i|)\le C,\qquad
+           \av |\nabla f_i-\widehat A_i\lambda|^2\to0
+\end{equation}
+である．実座標は調和とすることができる．
+また，$e$ 座標には $x_i$ を拡大して定数を引いたものを使える．
+\end{proposition}
+\begin{proof}
+一段大きい固定球で構成する．
+実座標のとき，極限の座標の Lipschitz 定数を保って
+共通の距離空間に延長し，その制限を $g_i$ とする．
+命題\ref{prop:cover-directions}から
+$\nabla g_i-\widehat A_i\lambda\to0$ が内部で二乗平均で成立する．
+その内側の球で調和置換する．任意の零境界値の試験関数 $h$ について，
+\[
+   \left|\int\langle\nabla g_i,\nabla h\rangle\,d\widehat m_i\right|
+                     \le o(1)\|h\|_{W^{1,2}}
+\]
+である．実際，$\widehat A_i\lambda$ に替えて部分積分し，
+\eqref{eq:cover-frame}を用いればよい．
+この球で零境界値の Poincaré 不等式の定数は一様である．
+外側の球へ零延長して局所 Poincaré 不等式を使うと，
+外側の環の体積比に正の下界があることから従う．
+環の下界には，平坦な積に少なくとも一つの実直線があることを使う．
+従って置換の誤差は $W^{1,2}$ で零に近づく．
+勾配の二乗長の劣調和性と補題\ref{lem:cover-mean}により，
+内側では勾配が一様有界である．
+これで一様収束も従う．
+$x_i$ については \eqref{eq:cover-frame}と
+\eqref{eq:marked-weak}が直接使え，極限の微分が $e^\flat$ となる．
+
+指標の場合，まず $g=\exp(2\pi\sqrt{-1}\langle\lambda,\cdot\rangle)$
+を近似する．有限個の小球をとり，各々で角を実数に持ち上げて
+上と同じ Lipschitz 延長を行い，指数をとった後で
+Lipschitz な一の分割で平均する．
+小球はさらに二倍にしても持ち上がるようにとる．
+一の分割は，固定した半径で距離による切断を作り，和で割ればよい．
+重なる部分で指数の値は一様に $o(1)$ しか異ならない．
+よって一様 Lipschitz な近似 $g_i$ が得られ，
+\[
+       \nabla g_i-2\pi\sqrt{-1}\,g_i\widehat A_i\lambda
+                             \longrightarrow0
+                              \qquad\text{局所二乗平均}
+\]
+となる．$\Lambda=4\pi^2|\lambda|^2$ とすると，上と同様に
+$(1-\Delta)g_i-(1+\Lambda)g_i$ は内球で
+$W^{1,2}_0$ の双対ノルムで零に近づく．
+実際，勾配の近似を使い，$\widehat A_i\lambda$ の発散，
+および $|\widehat A_i\lambda|^2-|\lambda|^2$ を
+\eqref{eq:cover-frame}で処理する．
+同じ境界値で
+\[
+               (1-\Delta)q_i=(1+\Lambda)g_i
+\]
+を解くと，$q_i-g_i\to0$ が $W^{1,2}$ で成立する．
+必要なら，右辺と境界値に使う $g_i$ を予め滑らかにする．
+各 $i$ で十分細かい有限座標被覆での平滑化により，
+一様ノルムと $W^{1,2}$ の誤差を $o(1)$ とし，
+Lipschitz 定数を元の定数の二倍に一を加えたもの以下に保てる．
+これは計量が定数計量に十分近い座標で畳み込み，
+一の分割の微分による誤差を，値の一様近似で抑えればよい．
+
+最大値原理により $q_i$ は一様有界で，
+Bochner 公式から
+$\Delta|dq_i|^2\ge 2|dq_i|^2-C|dq_i|\ge-C'$ である．
+補題\ref{lem:cover-mean}で内部勾配上界，従って一様収束を得る．
+$|q_i|\to1$ なので，その偏角を $2\pi$ で割ったものが
+所要の $f_i$ である．
+\end{proof}

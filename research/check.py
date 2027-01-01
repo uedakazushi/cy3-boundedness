@@ -1972,4 +1972,29 @@ def edge_capacity70():
             assert H.norm()**2==2*H[1:,:].norm()**2
 edge_capacity70()
 
+# Amending a torus character, and the two rectangle reflections.
+def torus_shear71():
+    from sympy import Matrix, diag, sqrt
+    d,r,u=symbols("d71 r71 u71",positive=True)
+    lower=d**5/(r*u**2)
+    assert simplify(sqrt(r)*lower/d**R(7,2)-d**R(3,2)/(sqrt(r)*u**2))==0
+    # In the m-sheet cover p_*(t^m)=m. Correct t^m by w^k.
+    for m in range(1,6):
+        for k in range(-4,5):
+            shear=Matrix.eye(4)
+            shear[0,3]=k
+            assert shear.det()==1
+            for a in range(-3,4):
+                beta=Matrix([[m,0,0,m*a]])
+                assert beta*shear==beta+k*Matrix([[0,0,0,m]])
+    # Order: e1,e2,Je1,Je2,w,Jw. Both involutions reverse H
+    # and preserve the orientation of H plus one direction in W.
+    R1,R2=diag(1,-1,1,-1,-1,-1),diag(-1,1,-1,1,-1,-1)
+    for T in [R1,R2]:
+        assert T.det()==1 and T[:2,:2].det()==-1
+        assert T[:2,:2].det()*T[4,4]==1
+    assert R1*R2==diag(-1,-1,-1,-1,1,1)
+    assert (R1+Matrix.eye(6))[2,2]==2 and (R2+Matrix.eye(6))[3,3]==2
+torus_shear71()
+
 print("Auxiliary equalities and finite checks passed.")

@@ -1,0 +1,128 @@
+% !TeX root = ../signed-development.tex
+\section{被覆での符号と指標の微分}\label{sec:cover-alignment}
+
+半径が $r_i$ の固定倍の被覆の球で，
+$F_i=(x_i,y_i)$ を考える．$y_i$ は調和関数で，
+$|dy_i|\le C$ かつ $\nabla y_i-N_i\to0$ が二乗平均で成り立つとする．
+命題\ref{prop:cover-characters}でこのようにとれる．
+$x_i$ からは適宜定数を引く．以下の結論には，
+球の端から $r_i$ の固定された正の倍の余裕をとる．
+
+\begin{theorem}\label{thm:cover-alignment}
+次の三つのことが成り立つ．
+\begin{enumerate}
+ \item $u_i\le t_i\le r_i$ とし，球内にある任意の
+ 半径 $t_i$ の固定倍の球で
+ \begin{equation}\label{eq:cover-alignment}
+                \av|\nabla y_i-N_i|^2\to0 .
+ \end{equation}
+ \item 命題\ref{prop:edge-capacity}の十二倍球の逆像の外では，
+ $C_i=C(\nabla x_i,\nabla y_i)$ について
+ $|C_i-\widehat A_i|+|\widehat A_i^t\widehat A_i-1|\to0$
+ が一様に成り立つ．除く球は被覆で半径 $d'_j$ の球により覆え，
+ \begin{equation}\label{eq:cover-two}
+                          \sum_j (d'_j)^2=o(u_i^2).
+ \end{equation}
+ \item $a_i=r_i,u_i$ のいずれかの固定倍の球で
+ 実または円周値の滑らかな関数 $q_i$ に対し
+ \begin{equation}\label{eq:cover-lap}
+          |dq_i|+a_i|\Delta q_i|\le C,\qquad
+                    \av|\nabla q_i-\widehat A_i\lambda|^2\to0
+ \end{equation}
+ とする．この球の端から $a_i$ の固定された正の倍の余裕をとると，
+ 第二項と同じ例外の外で
+ \begin{equation}\label{eq:cover-uniform}
+                          |\nabla q_i-\widehat A_i\lambda|\to0
+ \end{equation}
+ が一様に成り立つ．また $u_i\le t_i\le a_i$ の任意の
+ 半径 $t_i$ の固定倍の球では，例外を除かず二乗平均で成り立つ．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\proofstep{向きによらない制御}
+補題\ref{lem:cover-mean}を $(|dy_i|^2-1)_+$ に使い，
+余裕の半分を使って $|dy_i|^2\le M_i=1+o(1)$ とできる．
+従って \eqref{eq:frame-error}の第二項は非負で，
+元の球の内部で平均が零に近づく．
+補題\ref{lem:positive-errors}により，$u_i\le t_i\le r_i$ で
+任意の中心の半径 $t_i$ の固定倍の球内で
+\begin{equation}\label{eq:unsigned-mean}
+      \av\big(||dy_i|^2-1|+|(1-S_i)\nabla y_i|^2\big)\to0 .
+\end{equation}
+半径が $u_i$ の一より小さい固定倍のときは，
+同じ中心の半径 $u_i$ の球から体積比較で移せる．
+
+このような球で $t_i^2\av|\nabla^2 y_i|^2\to0$ も成り立つ．
+実際，$t_i=o(r_i)$ なら
+$\Delta |dy_i|^2=2|\nabla^2y_i|^2$ に，
+一段大きい球で補題\ref{lem:positive-errors}の証明と同じ
+切断を使う．これは $t_i$ の単位でも
+命題\ref{prop:cover-characters}により作れる．
+部分積分で定数一との差を使えばよい．
+$t_i$ が $r_i$ と比較できるときも同じである．
+
+\proofstep{符号の決定}
+$U_i^0=\langle\nabla y_i,N_i\rangle$ とする．
+\eqref{eq:edge-cover}と \eqref{eq:unsigned-mean}から，
+上記の全ての球で $|U_i^0|$ は一に二乗平均で近づく．
+また，$t_i^2\av|dU_i^0|^2\to0$ なので Poincaré 不等式により，
+各球での平均は $1,-1$ のいずれかに近い．
+これらは中心と長さの任意の列で成り立つので一様である．
+各中心で半径を $r_i$ の十分小さい固定倍から連続的に
+小さくすると，平均の符号は変わらない．
+初めの半径での符号は仮定から正である．
+従って \eqref{eq:cover-alignment}を得る．
+
+\proofstep{例外の外での値}
+定理\ref{thm:edge-cover}の小球を，例えば半径
+$\delta_0 u_i/4$ で取り直して使い，
+その四倍球での比較により各点のまわりに
+半径が $u_i$ の固定された正の倍の余裕をとれるようにする．
+ここでは，最初にその小球族を
+半分の半径でも覆うように選べばよい．
+選んだ側での $\tau\nabla f_\alpha$ は $N_i$ に二乗平均で近い．
+実際，\eqref{eq:capacity-scaled}と
+命題\ref{prop:heat-telescope}，および $N_i$ の定義による．
+よって $\nabla y_i-\tau\nabla f_\alpha$ は
+\eqref{eq:cover-alignment}から二乗平均で消え，
+その二乗長の劣調和性と補題\ref{lem:cover-mean}で
+中心では一様に消える．
+十二倍球の外ならば $\zeta_i=1$ であり，
+命題\ref{prop:heat-telescope}で
+$|\nabla y_i-N_i|\to0$ がその点で従う．
+さらに $|\nabla x_i|\to1$ もこの点で一様である．
+実際，底の長さ $v_i$ で \eqref{eq:scale-lift}と
+定理\ref{thm:near-the-path}および
+定理\ref{thm:free-edge}の証明による滑らかな収束を使う．
+$N_i$ はこの点で $\nabla x_i,J\nabla x_i$ に直交する単位ベクトル
+だから枠についての主張を得る．
+
+\eqref{eq:edge-profile}で
+$p_i(d_j)\ge c d_j^5/(r_i u_i^2)$ である．従って
+\eqref{eq:capacity-cost}から
+\[
+      \sum_j d_j^{3/2}\le C\sqrt{r_i}\,u_i^2,\qquad
+      \sum_j d_j^2\le C\sqrt{r_i u_i}\,u_i^2 .
+\]
+各十二倍球の逆像は同じ半径の二球で覆えるので
+\eqref{eq:cover-two}が従う．
+
+\proofstep{角座標}
+\eqref{eq:cover-alignment}から，\eqref{eq:frame-error}の
+第一項も $a_i$ の固定倍の球で平均が消える．
+補題\ref{lem:positive-errors}を全体に用いると，まず
+$u_i\le t_i\le a_i$ で所要の二乗平均収束を得る．
+さらに例外の外の点では，$b_i=v_i$ とできる．
+この単位で，十分小さい固定半径の球の底への射影は等長であり，
+滑らかな非崩壊の収束がある．
+実際，底で極限は平坦多様体なので，
+小さい尺度一定の球を含む単連結な座標域がとれる．
+$C_i$ を作る勾配は局所滑らかに収束する．
+$q_i$ は必要なら局所的に実数に持ち上げ，中心の値を引き
+$v_i$ で割る．この単位での Laplacian は有界であるから，
+内部 $W^{2,p}$ 評価で勾配は部分列で局所一様収束する．
+従って第一項の平均の消滅から
+$|\nabla q_i-C_i\lambda|\to0$ がその点で成立する．
+第二項の枠の比較を用いれば
+\eqref{eq:cover-uniform}が従う．
+\end{proof}

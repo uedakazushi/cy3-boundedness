@@ -1,0 +1,105 @@
+% !TeX root = ../signed-development.tex
+\section{小さい長さでの座標の誤差}\label{sec:positive-errors}
+
+長さを元の単位に戻す．$a_i=r_i$ または $a_i=u_i$ とする．
+以下では経路からの距離が $O(r_i)$ の中心をとる．
+底の中心 $z_i$ が $b_i$ 以上で
+\eqref{eq:scale-good}を満たすというとき，
+そこでの上の長さは $r_i$，指数は $\alpha=1$，
+積分する量は $W_i^+$ とする．
+任意の中心で $b_i\ge u_i$ ならばこの条件が成り立つ．
+
+\begin{lemma}\label{lem:positive-errors}
+$\widehat z_i$ は $z_i$ の持ち上げとし，
+$B_{c a_i}(\widehat z_i)$ 上の滑らかな関数 $U_i$ が
+\[
+  0\le U_i\le C,\quad \av U_i\to0,\qquad
+  \Delta U_i\ge -C\big((W_i^+)^{1/2}+a_i^{-2}\big)
+                      +\operatorname{div}E_i,\qquad |E_i|\le C/a_i
+\]
+を満たすとする．$c>0$ は固定する．
+$v_i\le b_i\le a_i$ で，底の中心が $b_i$ 以上で
+上記の条件を満たすとする．このとき
+\begin{equation}\label{eq:positive-small}
+                  \av_{B_{b_i}(\widehat z_i)}U_i\to0
+                                      \qquad(b_i=o(a_i)).
+\end{equation}
+$b_i$ が $a_i$ と比較できるときも，
+球を元の球の中に限り，半径を $a_i$ の固定した正の倍にとればよい．
+\end{lemma}
+
+\begin{proof}
+被覆の球に台をもち，内側の半径 $c a_i/3$ の球で一となる
+滑らかな $0\le\eta_i\le1$ を
+\[
+           a_i|d\eta_i|+a_i^2|\Delta\eta_i|\le C_c
+\]
+ととれる．実際，$a_i$ の単位での極限は平坦な積であり，
+実座標とトーラスの指標格子の一組の基底の値で表される．
+この積上で少し余裕をもって滑らかな切断をとり，
+命題\ref{prop:cover-characters}の関数を代入する．
+一様収束により球の外側近くで既に零である．
+
+$\eta_i U_i$ を零延長し，底で二点の和をとったものを $D_i^0$ と書く．
+添字のない $\rho_{i*}$ でこの和の操作を表すと，
+\[
+ \Delta D_i^0\ge -C'\big((W_i^+)^{1/2}+a_i^{-2}\big)
+             +\operatorname{div}\rho_{i*}(\eta_i E_i+2U_i\nabla\eta_i).
+\]
+実際，残る二項は $-\langle E_i,\nabla\eta_i\rangle-U_i\Delta\eta_i$
+である．補題\ref{lem:lower-heat}の積分を
+$b_i^2$ から $\delta^2 a_i^2$ まで用いると，
+\[
+       \sH_{b_i^2}D_i^0(z_i)
+                \le \sH_{\delta^2 a_i^2}D_i^0(z_i)+C''\delta+o(1).
+\]
+ここで \eqref{eq:heat-sum}の証明は，半径が
+$b_i$ 以上で $r_i$ 以下ならそのまま成立する．
+発散の寄与は $C a_i^{-1}\int_0^{\delta^2 a_i^2}t^{-1/2}\,dt$ 以下である．
+右辺の第一項は固定した $\delta$ で平均の仮定と熱核上界から消える．
+$\delta\downarrow0$ として左辺の消滅を得る．
+左辺の和に負の寄与がないので，熱核の下界と，
+被覆の球の体積が底の球の体積以上であることから
+\eqref{eq:positive-small}が従う．
+比較できる半径の場合は体積比較だけでよい．
+\end{proof}
+
+\begin{lemma}\label{lem:frame-error}
+$F_i=(x_i,y_i)$ の両成分を被覆上の実調和関数とし，
+$|dF_i|\le C$，$|dy_i|^2\le M_i$，$M_i\to1$ とする．
+$\lambda\in\R^6$ は固定し，実または円周値の滑らかな関数 $q_i$ は
+\[
+                       |dq_i|+a_i|\Delta q_i|\le C
+\]
+を満たすとする．$C_i=C(\nabla x_i,\nabla y_i)$ とする．このとき
+\begin{equation}\label{eq:frame-error}
+ U_i=|\nabla q_i-C_i\lambda|^2
+             +C_0\big(|(1-S_i)\nabla y_i|^2+
+                                  \epsilon(M_i-|dy_i|^2)\big)
+\end{equation}
+は十分大きい固定した $C_0$ で
+補題\ref{lem:positive-errors}の微分不等式を満たす．
+ここで $\epsilon$ は補題\ref{lem:one-axis}のものとする．
+第二項だけに対しても同じ結論がある．
+\end{lemma}
+\begin{proof}
+$B_i=\nabla q_i-C_i\lambda$ とおく．
+$C_i$ の列の発散は零である．
+最後の二列では，平行な交代形式に対称な Hessian を入れると
+零になることを用いる．
+$L\nabla x_i=L\nabla y_i=0$ と積の微分により
+$|LC_i|\le C|\nabla^2 x_i||\nabla^2 y_i|$ である．従って
+\[
+ \begin{split}
+  \Delta|B_i|^2
+   &=2|\nabla B_i|^2+2\operatorname{div}(B_i\Delta q_i)
+                -2(\Delta q_i)^2+2\langle B_i,(L C_i)\lambda\rangle\\
+   &\ge 2\operatorname{div}(B_i\Delta q_i)
+            -C'\big(a_i^{-2}+(W_i^+)^{1/2}+|\nabla^2y_i|^2\big).
+ \end{split}
+\]
+第二項の Laplacian は，\eqref{eq:one-axis}と
+\eqref{eq:one-axis-data}により
+$C_0(\epsilon|\nabla^2y_i|^2-C''(W_i^+)^{1/2})$ 以上である．
+加えて主張を得る．
+\end{proof}

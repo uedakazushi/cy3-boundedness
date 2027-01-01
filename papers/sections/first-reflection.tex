@@ -1,0 +1,94 @@
+% !TeX root = ../signed-development.tex
+\section{最初のトーラスでの反射と Euler 数}\label{sec:first-reflection}
+
+内点に固定した基点で $T_1=E_1/\Gamma_1$ とする．
+$\xi\in\Gamma_1^*$ が原始的なとき，
+\cite[命題14.2]{Mirror} の水平二座標と $\xi$ の指標による
+三座標の逆像のうち，過半の値に共通の向き付き微分同相型を
+$M_i(\xi)$ と書く．これは空でもよい．
+
+\begin{proposition}\label{prop:first-reflection}
+\eqref{eq:early-edge}を満たす辺に対し，固定した有限個の原始指標で，
+十分先で
+\begin{equation}\label{eq:first-reflection}
+                      M_i(\xi)=-M_i((R_e)_*\xi)
+\end{equation}
+となる．右辺の負号は向きの反転を表す．
+\end{proposition}
+
+\begin{proof}
+補題\ref{lem:matching-ends}で基点から反射する区間の始点へ進み，
+持ち上げに沿って終点に達し，内点の道で基点に戻る．
+内点では \cite[命題14.2の証明]{Mirror} を各区間に適用できる．
+被覆の上では，経路上の各点を中心とし，$r_i$ を単位にして
+半径 $2L$ の球で命題\ref{prop:cover-characters}を用いる．
+$L>100+10\diam T_1$ とし，必要なだけ余裕をとって関数を作る．
+実座標を $(e,n)$ に，角座標を $\xi$ に合わせる．
+中心の列ごとに部分列で構成できるので，
+一様な上界と零に近づく誤差で選べる．
+例えば関数の大きさ，勾配と Laplacian の上界は
+固定した平坦な積および半径と指標で決められる．
+その制約の下で近似と二乗平均の誤差の和を下限に近くとればよい．
+
+定理\ref{thm:cover-alignment}により，
+半径の二乗和がこの単位で $o(1)$ の球の外で，
+三つの微分が同じ枠の中で指定した三つの互いに直交する
+非零のベクトルに一様に近い．
+値の空間を $(-2,2)^2\times(\R/\Z)$ とすると，
+半径 $L$ の球の中で写像はこの上に固有である．
+実際，定理\ref{thm:unfolded-balls}で極限は
+$\R^2\times T_1$ であり，水平二座標の値だけで
+逆像を半径 $L/2$ の球内に収められる．
+従って \cite[補題14.1]{Mirror} で過半の型がある．
+
+距離が $o(r_i)$ の二中心では，値の定数を合わせると，
+二つの写像は半径 $3L/2$ の共通の球で一様に $o(1)$ だけ異なる．
+実際，一つの極限で両方を見ると，
+命題\ref{prop:cover-directions}で微分の極限が一致する．
+角座標では局所的な実数への持ち上げを使えばよい．
+従って短い方の弧での補間を行え，微分の近似は補間中も同じである．
+除く半径 $\delta$ の球が補間全体で通る値の体積は
+$C\delta^2$ 以下である．
+よって \cite[命題14.2の証明]{Mirror} と同じく，大部分の値で
+両端の逆像を向きを保って同一視できる．
+隣り合う中心の距離が $r_i/i$ 以下となるように細分すれば，
+経路に沿った型の一致が従う．
+
+区間の両端では補題\ref{lem:matching-ends}により，
+内点の道の座標をそのまま使える．
+終点での水平二座標の変更の行列式は $-1$ であり，
+円周の値の向きは固定して，指標そのものを $(R_e)_*\xi$ に替える．
+六次元の向きが保たれるから，
+逆像の向きが反転し，\eqref{eq:first-reflection}を得る．
+\end{proof}
+
+\begin{theorem}\label{thm:first-rectangle}
+系\ref{cor:interval-rectangle}で長方形が極限ならば，
+$E_1$ は $\mathcal N$ を含まない．
+従って $\dim E_1\le2$ であり，二次元なら
+$\R Je_j\oplus\R w$，$w\in\mathcal W$，$s_i=o(u_i)$ である．
+\end{theorem}
+\begin{proof}
+$\mathcal N\subset E_1$ と仮定する．
+\cite[定理23.2]{Short} により $E_1$ の $\mathcal W$ への射影は
+階数一以下であるから，\cite[命題15.1]{Mirror} の (a) で
+$r_i=u_i$，または (b) となる．
+同命題を，指標格子の一組の基底と二つの反射によるその像に用いる．
+このとき各 $M_i(\xi)$ は二次元トーラス上の主円周束であり，
+その符号付き Euler 数はある整線型形式 $J_i(\xi)$ に等しい．
+二つの辺でいずれも $h_i=r_i$ であるから，
+\eqref{eq:first-reflection}と \cite[補題11.1]{Mirror} により
+\[
+                   J_i((R_{e_j})_*\xi)=-J_i(\xi)
+                                      \qquad(j=1,2)
+\]
+となる．整線型性によりこれは全ての指標で成立する．
+各 $Je_j$ の双対方向では，対応する反射が恒等なので $J_i$ は零である．
+(a) ではこれが非消滅に反する．
+(b) では $J_i$ は残る $w$ の方向の評価の倍に限られる．
+同命題の $\sigma_i$ で $J_i(\sigma_i)=0$，
+$\sigma_i(w)\ne0$ であるから，やはり $J_i=0$ である．
+これは三次元トーラス上での Euler 類の非消滅に反する．
+以上で仮定を排除した．残りは系\ref{cor:rectangle-mark}と
+上記の階数の上界から従う．
+\end{proof}

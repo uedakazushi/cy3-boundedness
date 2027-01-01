@@ -1,0 +1,85 @@
+% !TeX root = ../signed-development.tex
+\section{長方形で必要となる最初の二方向}\label{sec:rectangle-pair}
+
+\begin{theorem}\label{thm:rectangle-pair}
+系\ref{cor:interval-rectangle}の長方形の場合，
+番号を入れ替えて $n_j=Je_j$ とし，ある単位 $w\in\mathcal W$ により，
+初めの二方向は
+\begin{equation}\label{eq:rectangle-pair}
+               \R n_1\oplus\R w,\qquad s_i=o(u_i)
+\end{equation}
+を与える．
+$r_i=u_i$ なら最初の格子がこの二直線で直交分解する．
+$u_i=o(r_i)$ なら最初の二つのトーラスはいずれも円周で，
+この二直線の順序はどちらも許す．
+\end{theorem}
+\begin{proof}
+定理\ref{thm:first-rectangle}により $E_1$ が二次元なら既に結論を得る．
+一次元とし，\eqref{eq:edge-cases}を排除する．
+
+I では $T_i$ の最初の二方向の指標を $\alpha_i,\xi$ とすると，
+定理\ref{thm:second-reflection}で $J_i(\alpha_i)=J_i(\xi)=0$
+である．実際，$E_2$ での指標 $\xi$ は $e_2$ による反射で保たれる．
+よって最後の Euler 類の二成分 $e_{i,23},e_{i,13}$ はともに零である．
+
+II では $T_i$ 上で $J_i$ は $w$ での評価の倍に限られる．
+実際，$\alpha_i$ と $n_2$ の双対方向では消え，
+系\ref{cor:rectangle-mark}による直交分解がある．
+しかし，最後の円周で Kähler 形式を積分した $\sigma_i$ は
+$w$ での評価が零ではない．
+$u_i T_2$ で $u_i v_i$ により割った類が，
+$w^\flat$ の非零の倍に近づくからである．
+$J_i(\sigma_i)=0$ なので $J_i=0$ である．
+III では，$E_2$ の各 $n_j$ の双対方向が一方の反射で保たれ，
+$\alpha_i$ でも消えるので，やはり $J_i=0$ である．
+従って II，III では Euler 類そのものが零である．
+
+これらは \cite[定理22.1の証明，始点での面積の選択]{Mirror}
+の非消滅に反する．その適用範囲を明記する．
+基点で $|b|<r_i/2$ での水平の値に対し，
+調和三形式の質量と枠の微分の積分の像について，
+同稿第15節の二乗の質量上界を課す．
+この条件を満たす部分に面積の固定した正の割合が残る．
+$b_0$ について積分すれば，$|b_0|\le r_i$ のある値で，
+$|b-b_0|<u_i$ でも固定した正の割合が残る．
+この管で同稿命題19.1の束と
+定理\ref{thm:second-reflection}の読み取りの条件を課せる．
+実際，除外面積は $o(u_i^2)$ で，同値類の比較は $b_0$ に一様である．
+I では \cite[定理36.1，37.1]{Short} で
+$(e_{i,13},e_{i,23})\ne(0,0)$ を得る．
+II，III では Euler 類が零なら，
+最後の円周から閉一形式を得て，$w$ の成分をもつ指標と合わせる．
+\cite[定理22.1の証明]{Mirror} の二つの整三次類の周期面積は
+$c V_i/(a_i v_i)$ 以上，ノルムの積は
+$C V_i/(a_i v_i)$ 以下である．
+ここで $V_i$ は直径一での体積，$a_i$ は順に $u_i,r_i$ であり，
+$V_i/(a_i v_i)\to0$ である．
+従って \cite[系18.2]{Short} に反する．
+この非消滅の部分は全て内点の一つの球であり，
+内点に回転を与える閉路の存在を使わない．
+
+よって \eqref{eq:edge-cases}は全て排除された．
+$E_1\oplus E_2$ の $\mathcal W$ への射影は階数一以下で，
+$\mathcal N$ にも一方向しかないので \eqref{eq:rectangle-pair}を得る．
+\end{proof}
+
+\begin{corollary}\label{cor:rectangle-ratio}
+系\ref{cor:interval-rectangle}の設定で，選択に用いた
+\cite[定理12.1]{Short} の積分比を $R(S_i)$ と書く．
+長方形の極限を与える部分列では
+\[
+        \lambda_1(X_i)\le C D_i^{-3}/u_i=o(D_i^{-1}),
+               \qquad R(S_i)/D_i^2\to\infty .
+\]
+従って $R(S_i)=O(D_i^2)$ ならば，閉区間だけが残る．
+\end{corollary}
+\begin{proof}
+\eqref{eq:rectangle-pair}により初めの二方向に
+$\mathcal W$ 内の直線がある．
+\cite[定理23.2，25.1]{Short} より，対応する非零の周期をもつ
+整三次類のノルムは $C\sqrt{V_i}/u_i$ 以下である．
+$V_i\asymp D_i^{-6}\asymp r_i u_i s_i v_i\le r_i u_i^3$ で
+$r_i\to0$ だから $D_i^2u_i\to\infty$ となる．
+$b_3=4$ での選択による下界
+$\lambda_1(X_i)\ge c R(S_i)^{-1/2}$ と合わせればよい．
+\end{proof}
