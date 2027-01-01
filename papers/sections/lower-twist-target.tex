@@ -1,0 +1,42 @@
+% !TeX root = ../frame-development.tex
+\section{接続を変えた熱核で指数を下げる}\label{sec:lower-twist-target}
+
+第\ref{sec:finite-twist}節の $E,\chi,A,H,\Pi_h,\xi$ を用いる．
+$M$ は実六次元の閉 Ricci 平坦 Kähler 多様体，
+$\mu$ は体積測度の定数倍とする．
+$\vartheta$ は \eqref{eq:twist-weight}と同じとし，
+\[
+     S=|\Rm|,\qquad Y=|d\chi|+\chi|\nabla A|,\qquad
+     d_0=Y^{14/5}+S^{7/5},\qquad
+     K=\left(\int d_0\,\vartheta\,d\mu\right)^{5/14}
+\]
+とおく．この節から第\ref{sec:lower-twist-oscillation}節までは，
+$K$ はこの量を表す．枠の構造群は固定しておく．
+
+\begin{theorem}\label{thm:lower-twist-target}
+$0<b\le r$，$bK\le1$ とする．
+各固定した $A_0\ge1$ に対し，
+\begin{equation}\label{eq:lower-twist-target}
+ \av_{B_{A_0r}(z)}V_b(x)
+             |[D_j^\xi,P_{b^2}^\xi](x,x)|\,d\mu(x)
+                                          \le C K
+\end{equation}
+が成り立つ．従って定理\ref{thm:twist-oscillation}と
+系\ref{cor:twist-chain}においても $K_r(z)$ を上の $K$ に替えられる．
+定数は $A_0,N_0,\xi$，有限群と用いる表現に依存してよい．
+\end{theorem}
+
+証明では距離を $b$ で割り，$b=1$ とする．
+このとき $\mu$ は同じものを使い，$r$ は $r/b$ に，
+$Y,S,K$ はそれぞれ $bY,b^2 S,bK$ に変わる．
+以後 $r\ge1$，$K\le1$ である．
+
+命題\ref{prop:twist-bracket}の証明の
+\eqref{eq:twist-form}では，$Y$ に一階微分二つの積が掛かり，
+$S$ に一階微分が一つ掛かった．そのままでは
+第\ref{sec:tensor-gradient-convergence}節で得た指数でも足りない．
+以下では長い方の熱時間を使う核で，極の変数を Hilbert 空間の
+一つの添字とし，その勾配の長さで切る．
+切断により $\nabla^2 P^\xi$ の二乗平均を使えるようにする．
+さらに切断の微分が現れるところでは二乗平均を小さくする．
+この評価を得るため，熱方程式の時間と空間の二つの微分を合わせる．

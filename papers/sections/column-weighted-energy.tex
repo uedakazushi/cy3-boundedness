@@ -1,0 +1,118 @@
+% !TeX root = ../frame-development.tex
+\section{変更した接続に対する二つの不等式}\label{sec:column-weighted-energy}
+
+$H$ は本節以降の局所計算では $(1+|T|^2)^{1/2}$ を表し，
+有限群との区別が必要なところでは群への言及を避ける．
+$U=T/H$，$A'=\Pi_1 P$，$h=A':U$，
+$q^2=|A'|^2-\tfrac65|h|^2$ とする．
+$\Pi_1$ は第\ref{sec:tensor-complex-projection}節の射影である．
+$\beta=4/5$，$w_0=H^\beta$ とする．
+
+\begin{lemma}\label{lem:column-weighted-energy}
+全ての $3/8\le\tau\le1$ で
+\begin{align}
+   &\int_{4B}\big(H^{14/5}+H^{-6/5}q^2\big)\,dm
+                                    \le C(1+\epsilon_B^{14/5}),\label{eq:column-weighted}\\
+   &\int_{4B\cap\{H\le M\}}|P|^2\,dm
+                                    \le C_M(1+\epsilon_B^{14/5}) \qquad(M\ge1).
+                                                        \label{eq:column-bounded}
+\end{align}
+$4B$ で，実一形式 $J$ と非負関数 $f$ を用いて
+\begin{align}
+  (\partial_\tau-\Delta)w_0
+        &\le -c H^{-6/5}q^2+Cw_0+ f+\operatorname{div}J ,
+                                                   \label{eq:column-heat}\\
+         |J|&\le C Y,\qquad f=C(S+Y^2)H^\beta .
+                                                   \label{eq:column-source}
+\end{align}
+特に $\epsilon_B\le1$ のとき
+$\int_{4B}(f+|J|^2)\,dm\le C\epsilon_B^2$ である．
+\end{lemma}
+
+\begin{proof}
+\proofstep{曲率の微分を移す}
+$\mathcal D$ の曲率を $R^0+R'$ とすると，
+第\ref{sec:twist-kernel}節のように
+\[
+   |R^0|+|\mathcal D^* R^0|\le C S,\qquad |R'|\le C Y .
+\]
+$R^0$ は $(1,1)$ 型かつ複素縮約が零である．
+従って補題\ref{lem:tensor-two-projections}の
+$\Pi_1$ に対する計算で増える誤差は $C Y |F|$ 以下である．
+$6B$ 上で
+\begin{equation}\label{eq:column-P}
+        |P-A'|\le C(1+Y),\quad
+        |P|\le Hq+C(1+Y),\quad
+        |P|\le C(q+|dH|+1+Y)
+\end{equation}
+を得る．ここで $\mathcal H$ の添字には接続は作用しない．
+
+微分を交換して，縮約の形を省略して書くと
+\begin{equation}\label{eq:column-tensor-heat}
+   (\partial_\tau+\mathcal L)T
+          =E+\mathcal D^* W,\qquad
+        |E|\le C(S+Y)H,\qquad |W|\le C Y .
+\end{equation}
+実際，発散を含む項は
+$(\mathcal D^* R^0) F+(\mathcal D^*R')F$ であり，
+後者から $\mathcal D^*(R' F)$ を取り出すと残りは $C Y |T|$ 以下である．
+そのほかは曲率と $T$ の積である．
+
+$w_0$ の熱方程式では，\eqref{eq:column-tensor-heat}を
+$\beta H^{\beta-2}T$ と縮約し，
+$\mathcal D^* W$ の項で $J$ の発散を取り出す．
+$|J|\le C H^{\beta-1}|W|$，残りは $C Y H^{\beta-2}|P|$ 以下である．
+一方，
+\[
+          |P|^2-\tfrac65|dH|^2\ge
+                         \tfrac12 q^2-C H^2(1+Y^2) .
+\]
+\eqref{eq:column-P}により
+$C Y H^{\beta-2}|P|$ は
+任意に小さい定数倍の $H^{\beta-2}q^2$ と
+$C' H^\beta(1+Y^2)$ の和以下である．
+これで \eqref{eq:column-heat}，\eqref{eq:column-source}を得る．
+
+\proofstep{各時刻での積分}
+$\partial_\tau T=-\mathcal D\mathcal L F$ だから，
+\eqref{eq:column-heat}を空間の微分不等式とみたときに加わる
+誤差 $|\partial_\tau w_0|$ の積分は補題\ref{lem:kernel-column-family}により
+$6B$ 上で有界である．
+定理\ref{thm:norm-square-test}の証明と同様に
+$\Delta w_0$ の下界に
+$\eta(1+C_0^2-|F|^2)$ を掛ける．
+$C_0$ は $6B$ での $|F|$ の上界，
+$\eta$ は $4B$ で一，$6B$ 内に台をもつ勾配と Laplacian が有界な
+非負切断である．
+$\operatorname{div}J$ の部分は微分を移すと
+$C\int_{6B} Y(1+|T|)\,dm$ 以下であり，
+$\Delta|F|^2=2|T|^2-2\langle\mathcal L F,F\rangle$ である．
+従って
+\[
+    \int\eta(H^{2+\beta}+H^{\beta-2}q^2)\,dm
+       \le C(1+\epsilon_B^{14/5})+
+                          C\int\eta(S+Y^2)H^\beta\,dm .
+\]
+Young の不等式で最後の積分の $H^{2+\beta}$ の寄与を吸収すれば
+\eqref{eq:column-weighted}となる．
+\eqref{eq:column-source}の積分の結論は
+$\|S+Y^2\|_{7/5}\le C\epsilon_B^2$ と Hölder の不等式による．
+
+\proofstep{有界な範囲}
+同じ計算で $w_0$ を，$w_0$ に関する非負の凸関数
+$\Phi(w_0)$ に替える．
+$\Phi'$ は一以上の有界関数で，
+$\Phi''$ は $[1,M^\beta]$ 上で一，$[M^\beta+1,\infty)$ で零とする．
+このとき左辺に $\int\eta\Phi''(w_0)|dw_0|^2\,dm$ が加わる．
+発散から生じる $\Phi''(w_0) J\cdot dw_0$ はその半分と
+$C\int\eta Y^2\,dm$ で抑えられる．
+$H\le M$ で $|dH|\le C_M|dw_0|$ であるから，
+\eqref{eq:column-P}の最後の評価と合わせて
+\eqref{eq:column-bounded}を得る．
+さらに $\Phi''(v)=v^{-11/8}$，$\Phi'(1)=\Phi(1)=1$ とすれば，
+同じ証明で
+\begin{equation}\label{eq:column-weak-weight}
+       \int_{4B} H^{-3/2}|P|^2\,dm\le C(1+\epsilon_B^{14/5})
+\end{equation}
+も得られる．指数は \eqref{eq:unweighted-tensor-heat}と同じである．
+\end{proof}

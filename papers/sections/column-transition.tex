@@ -1,0 +1,99 @@
+% !TeX root = ../frame-development.tex
+\section{球に依存しない切断}\label{sec:column-transition}
+
+\begin{lemma}\label{lem:diagonal-volume-factor}
+関数の熱核を $d\mu$ についてとり
+$a(w)=p_1(w,w)^{-1/2}$ とおく．
+\[
+        a(w)\asymp\sqrt{V(w)},\qquad
+           |da|+|\Delta a|\le C a
+\]
+である．
+\end{lemma}
+\begin{proof}
+対角での熱核の評価によって最初の主張を得る．
+$G(w)=p_{1/2}(w,\cdot)\in L^2(d\mu)$ と書けば
+$a^{-2}=|G|^2$ で，$|\Delta G|^2\le C/V(w)$ は
+補題\ref{lem:kernel-column-family}と同じスペクトル分解による．
+また $G$ は時間 $1/4$ の熱流を $p_{1/4}(\cdot,y)$ に作用させて得られる．
+Bochner 公式による関数の熱流の評価
+$|d\sH_s u|^2\le(2s)^{-1}\sH_s|u|^2$ を使い，
+$y$ で積分すれば
+\[
+               |dG(w)|^2\le C\sH_{1/4}(p_{1/2}(\cdot,\cdot)|_{\mathrm{diag}})(w)
+                            \le C'/V(w)
+\]
+である．最後に体積比較と Gaussian 上界を使った．
+従って $|G|^2$ の微分と Laplacian の評価から結論を得る．
+\end{proof}
+
+以後，長さ $b=1$ の単位で
+\[
+  F^*_\tau(w)=Q_{\tau-1/4}(w,\cdot),\quad
+  T^*_\tau=\mathcal D F^*_\tau,\quad
+  P^*_\tau=\mathcal D T^*_\tau,\quad
+  H_*=(1+a^2 |T^*_\tau|^2)^{1/2},\quad P_*=a|P^*_\tau|
+\]
+と書く．星はここでは随伴を表さない．
+$B=B_1(y)$ では $H_*\asymp H$，$P_*\asymp |P|$ である．
+前節の $M_0$ とこの比較定数を使い，固定した $M$ を十分大きくとる．
+$\theta_\tau=\theta(H_*)$ とし，
+$\theta$ は $[1,M]$ で一，$[2M,\infty)$ で零の滑らかな
+$[0,1]$ 値関数とする．以下
+\[
+          \mathcal A_\tau=\{H_*\le2M\},\qquad
+          \mathcal E_\tau=\{M\le H_*\le2M\}
+\]
+とおく．$M$ は $\{H_*\ge M\}\cap B\subset\{H\ge2M_0\}$ を
+全ての球で満たすように選べる．
+
+\begin{lemma}\label{lem:column-transition}
+$1/2\le\tau\le1$ について次が成り立つ．
+\begin{align}
+     &\int_{\mathcal A_\tau} P_*^2\,\vartheta\,d\mu\le C,\qquad
+           \int_{\{H_*\ge M\}} H_*\,\vartheta\,d\mu\le C K ,
+                                                     \label{eq:column-global}\\
+     &\int_{1/2}^1\int_{\mathcal E_\tau}(1+P_*^2)
+                           \vartheta\,d\mu\,d\tau\le C K^2 .  \label{eq:column-global-shell}
+\end{align}
+また一形式 $B_\tau$ と関数 $C_\tau$ を用いて
+\begin{align}
+       |d\theta_\tau|&\le C\one_{\mathcal E_\tau}(1+P_*),\nonumber\\
+       (\partial_\tau-\Delta)\theta_\tau
+                      &=\operatorname{div}B_\tau+C_\tau,\nonumber\\
+       |B_\tau|&\le C\one_{\mathcal E_\tau}Y,\qquad
+       |C_\tau|\le C\one_{\mathcal E_\tau}
+                       (1+P_*^2+S+Y^2) .                     \label{eq:column-transition}
+\end{align}
+\end{lemma}
+\begin{proof}
+半径一の球で八倍球の重複度が有界な被覆をとる．
+$\vartheta$ は八倍球上で定数倍以内で一定である．
+$B$ 上での上界を $dm$ で書くと，
+第一の積分には \eqref{eq:column-bounded}により
+$C(1+\epsilon_B^{14/5})$ が使える．
+第二の積分には，$\epsilon_B\le1$ なら
+\eqref{eq:column-high-first}により $C\epsilon_B$，
+それ以外では $H$ の二乗積分の上界から定数が使える．
+\eqref{eq:column-global-shell}の左辺には
+$\epsilon_B\le1$ なら \eqref{eq:column-high-mass}と
+\eqref{eq:column-high-energy}から $C\epsilon_B^2$ が使え，
+それ以外では $C\epsilon_B^{14/5}$ でよい．
+以上に $\vartheta(y)V(y)$ を掛けて和をとる．
+この重みの和は有界で，$\epsilon_B^{14/5}$ の重みつきの和は
+$C K^{14/5}$ 以下である．Hölder の不等式と $K\le1$ から二式が従う．
+
+微分の計算は \eqref{eq:column-tensor-heat}で
+$T=T_\tau^*$，$W=W^*$ とし，$|aW^*|\le CY$，
+$|aE^*|\le C(S+Y)H_*$ を用いればよい．
+具体的には $\theta_\tau$ を $a^2|T^*_\tau|^2$ の滑らかな関数とし，
+その一変数微分を $\theta_1$ と書く．
+一階の微分の上界は補題\ref{lem:diagonal-volume-factor}から従う．
+熱作用素で $\mathcal D^*W^*$ を含むのは
+$2\theta_1 a^2\langle T^*_\tau,\mathcal D^* W^*\rangle$ である．
+発散を取り出すと，残りは
+$C\one_{\mathcal E_\tau}Y(1+P_*)$ 以下である．
+そのほかは $a$ の一階微分と Laplacian，
+$aE^*$ と $P_*^2$ で評価できる．
+これで \eqref{eq:column-transition}を得る．
+\end{proof}

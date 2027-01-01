@@ -1,0 +1,82 @@
+% !TeX root = ../frame-development.tex
+\section{熱方程式による大きい値の切断}\label{sec:column-parabolic-cut}
+
+\begin{lemma}\label{lem:column-parabolic-cut}
+$\epsilon_B\le1$ とする．
+固定した $M_0>2$ を，球によらず十分大きくとることができ，
+$1/2\le\tau\le1$ で一様に
+\begin{equation}\label{eq:column-high-mass}
+       \int_{2B\cap\{H\ge M_0\}} H^\beta\,dm\le C\epsilon_B^2 .
+\end{equation}
+また各固定した $M_1\ge2M_0$ について
+\begin{equation}\label{eq:column-high-energy}
+       \int_{1/2}^1\!\int_{B\cap\{2M_0\le H\le M_1\}}
+                                |P|^2\,dm\,d\tau\le C_{M_1}\epsilon_B^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+\proofstep{熱流で発散を処理する}
+$3B$ で一，$4B$ 内に台をもつ，勾配と Laplacian が有界な
+非負切断 $\zeta$ をとる．\eqref{eq:column-heat}で
+$v=\zeta w_0$ とすると
+\[
+  (\partial_\tau-\Delta-C)v
+            \le\zeta f+\operatorname{div}(\zeta J)+g,\qquad
+  g=|\Delta\zeta|w_0+|d\zeta|\,(2|dw_0|+|J|).
+\]
+$g$ は $3B$ の外で支えられ，各時刻において
+$\int g\,dm\le C$ である．これは
+\eqref{eq:column-weak-weight}と
+$|dw_0|\le C H^{-1/5}|P|$ による．
+熱流で時刻 $3/8$ から $\tau\ge1/2$ まで積分すると，
+$2B$ 上で
+\begin{equation}\label{eq:column-duhamel-bound}
+                 v(\tau)\le C_1+g_1+|g_2|,
+      \qquad \|g_1\|_1\le C\epsilon_B^2,\quad
+                        \|g_2\|_2\le C\epsilon_B
+\end{equation}
+となる．実際，初期値の熱流には $1/8$ 以上の時間があり，
+$g$ の台までの距離は一以上なので，これらにはスカラー熱核の
+上界を使える．ここでは球の測度を $dm$ としている．
+$\zeta f$ からの非負の項 $g_1$ は熱流の一乗縮小性，
+発散からの項 $g_2$ は
+\[
+        \|\sH_s\operatorname{div}(\zeta J)\|_2
+                         \le C s^{-1/2}\|\zeta J\|_2
+\]
+を時間で積分して得る．後者はスペクトル分解と随伴による．
+
+$M_0^\beta\ge 4(C_1+1)$ と選べば，$H\ge M_0$ の部分で
+$w_0\le C(g_1+|g_2|^2)$ である．
+実際，$|g_2|<1$ なら $w_0\le C_1+1+g_1$，
+それ以外では $|g_2|\le |g_2|^2$ を使えばよい．
+従って \eqref{eq:column-high-mass}を得る．
+特に各時刻で
+\begin{equation}\label{eq:column-high-first}
+   \int_{2B\cap\{H\ge M_0\}} H\,dm\le C\epsilon_B
+\end{equation}
+である．ここでは $H^2$ の積分の一様上界を用いた．
+
+\proofstep{切断を動かす範囲}
+滑らかな凸関数 $\Psi$ を $[1,M_0^\beta]$ 上で零，
+$\Psi'$ は非負で有界，$\Psi''$ は有界で，
+$[(2M_0)^\beta,M_1^\beta]$ で $\Psi',\Psi''\ge c_{M_1}>0$
+となるように固定する．\eqref{eq:column-heat}から
+\begin{align*}
+  (\partial_\tau-\Delta)\Psi(w_0)
+    &+ c\Psi'(w_0)H^{-6/5}q^2
+      +\tfrac12\Psi''(w_0)|dw_0|^2\\
+    &\le \Psi'(w_0)(Cw_0+f)+C_{M_1}|J|^2
+                                   +\operatorname{div}(\Psi'(w_0)J).
+\end{align*}
+$B$ で一，$2B$ に台をもつ非負切断を掛け，
+$[1/2,1]$ で積分する．
+時刻の端と切断の Laplacian には \eqref{eq:column-high-mass}を使う．
+$J$ と切断の微分との積も，
+$\|J\|_2\le C\epsilon_B$ と $H>M_0$ の部分の質量が
+$C\epsilon_B^2$ 以下であることから $O(\epsilon_B^2)$ となる．
+従って指定した範囲で $q^2+|dH|^2$ の時空積分は
+$C_{M_1}\epsilon_B^2$ 以下である．
+\eqref{eq:column-P}に戻すと，定数項の積分にも同じ質量の上界を
+使えるので \eqref{eq:column-high-energy}が従う．
+\end{proof}

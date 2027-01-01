@@ -1,0 +1,59 @@
+% !TeX root = ../frame-development.tex
+\section{熱核の全ての列を一つの切断にする}\label{sec:kernel-column-family}
+
+$\mathcal D=\nabla^\xi$，$\mathcal L=\mathcal D^*\mathcal D$，
+$Q_t=P_t^\xi$ と略記する．$Q_t$ は作用素とその核の両方を表す．
+$V(y)=V_1(y)$ とし，単位球 $B=B_1(y)$ を一つ固定する．
+この球を用いる局所計算では $dm=d\mu/V(y)$ とする．
+$\mathcal H=L^2(E,d\mu)$ を固定し，
+\begin{equation}\label{eq:kernel-column-family}
+       F_\tau(w)=\sqrt{V(y)}\,Q_{\tau-1/4}(w,\,\cdot\,)
+                    \in\operatorname{Hom}(\mathcal H,E_w),
+                   \qquad 3/8\le\tau\le1
+\end{equation}
+とおく．$\mathcal H$ からの作用は核との $d\mu$ 積分である．
+行列のノルムは Hilbert--Schmidt ノルムとし，複素内積の
+実部で微分を計算する．
+
+\begin{lemma}\label{lem:kernel-column-family}
+$F=F_\tau$ は $\partial_\tau F=-\mathcal L F$ を満たし，
+$8B$ 上で $|F|+|\mathcal L F|\le C$ である．
+$T=\mathcal D F$，$P=\mathcal D T$ とすると
+\[
+            \int_{6B}\big(|T|^2+|\mathcal D\mathcal L F|^2\big)\,dm
+                                      \le C.
+\]
+さらに $w\in B$，任意の $x\in M$ に対し
+\begin{equation}\label{eq:column-factor}
+ \begin{split}
+   |Q_\tau(w,x)| &\le C/\sqrt{V(w)V(x)},\\
+   |\mathcal D_w Q_\tau(w,x)| &\le C |T(w)|/\sqrt{V(w)V(x)},\\
+   |\mathcal D_w^2 Q_\tau(w,x)| &\le C |P(w)|/\sqrt{V(w)V(x)} .
+ \end{split}
+\end{equation}
+\end{lemma}
+\begin{proof}
+半群性から $|F|^2$ は $V(y)\tr Q_{2\tau-1/2}(w,w)$ である．
+$\mathcal L^j F$ については
+$V(y)\tr(\mathcal L^{2j} Q_{2\tau-1/2})(w,w)$ となる．
+スペクトル分解で正の熱時間を半分残すと，
+いずれも $C_j V(y)/V(w)$ 以下である．
+ここでは関数の熱流による支配と \eqref{eq:twist-decay}の
+零階の上界を用いた．$8B$ では体積の比が有界である．
+$F,\mathcal L F$ のそれぞれに切断を用いた部分積分を行えば
+二乗積分の上界を得る．
+最後は $Q_\tau=Q_{\tau-1/4}Q_{1/4}$ として，
+右の核の $d\mu$ に関する二乗積分の平方根が
+$C/\sqrt{V(x)}$ 以下であることを使えばよい．
+正の時間に限るので，各多様体でスペクトル展開の有限和から
+滑らかに極限をとっても同じ計算となる．
+\end{proof}
+
+以下では
+\[
+             \epsilon_B=\left(\int_{8B}d_0\,dm\right)^{5/14}
+\]
+と書く．この値が大きい球も許す．最終的には
+二つの熱核を掛けた積分の中で各球を足す．
+$\mathcal H$ のノルムに使う測度は初めに固定した $d\mu$ で，
+球ごとの $dm$ ではない．

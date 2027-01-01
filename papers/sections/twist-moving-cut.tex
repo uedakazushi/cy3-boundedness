@@ -1,0 +1,82 @@
+% !TeX root = ../frame-development.tex
+\section{時間とともに切断を変えた交換子}\label{sec:twist-moving-cut}
+
+$D=D_j^\xi=D^a\mathcal D_a$ とする．
+$0\le s\le1/2$，$\tau=1-s$ について
+\[
+        R_s=Q_s D Q_\tau,\qquad
+             R_s^\circ=Q_s\theta_\tau D Q_\tau
+\]
+とおく．$R_s$ の核の変数は $(x,y)$ の順である．
+以下 $x$ を両端に固定し，積の途中の変数を $w$ とする．
+
+\begin{lemma}\label{lem:twist-moving-cut}
+$0<s<1/2$ とし，
+\[
+  G_s(w,x)=|Q_s(w,x)|,\qquad
+                   J_s(w,x)=|\mathcal D_w Q_s(w,x)|
+\]
+とする．このとき
+\begin{align}
+ \left|\tfrac{d}{ds}R_s^\circ(x,x)\right|
+   &\le C\int_M
+       \frac{B_0(\tau,w)G_s(w,x)+Y(w)J_s(w,x)}
+                     {\sqrt{V(w)V(x)}}\,d\mu(w),             \label{eq:cut-twist-derivative}\\
+ B_0(\tau,w)&=Y+Y^2+S+\one_{\mathcal A_\tau}Y P_*
+                            +\one_{\mathcal E_\tau}(1+P_*^2). \nonumber
+\end{align}
+また
+\begin{equation}\label{eq:cut-twist-B0}
+          \int_{1/2}^1\!\int B_0(\tau,w)\vartheta(w)\,d\mu(w)\,d\tau
+                                             \le C K .
+\end{equation}
+\end{lemma}
+\begin{proof}
+$Q_\tau(w,x)$ の列を $f$，$Q_s(w,x)$ の列を $g$ とする．
+$s$ の微分は，符号を除いて
+$(\partial_\tau+\mathcal L)(\theta_\tau D f)$ を
+$g$ と積分することで得られる．
+用いる展開は
+\[
+    \theta_\tau [\mathcal L,D] f
+     -2\,d\theta_\tau\cdot\mathcal D(D f)
+                  +((\partial_\tau-\Delta)\theta_\tau) D f .
+\]
+\eqref{eq:column-factor}により $\mathcal A_\tau$ 上で
+\[
+        |f|+|\mathcal D f|\le C/\sqrt{V(w)V(x)},\qquad
+        |\mathcal D^2 f|\le C P_*/\sqrt{V(w)V(x)} .
+\]
+従って以下，この共通の分母を省略して上界を記す．
+
+\proofstep{交換子そのもの}
+\eqref{eq:twist-form}で試験を $\theta_\tau g$ に替える．
+その式の $Y$ に掛かる微分のうち，
+$\mathcal D(\theta_\tau g)$ を用いる項は
+\[
+ C Y\left(J_s+\one_{\mathcal E_\tau}(1+P_*)G_s\right)
+\]
+以下である．そのほかは
+$C(Y+Y^2+S+\one_{\mathcal A_\tau}Y P_*)G_s$ で抑えられる．
+ここでは $\theta_\tau$ またはその微分が掛かる項だけで
+$|\mathcal D f|$ の上界を使った．
+
+\proofstep{切断を微分した項}
+$|\mathcal D D^a|\le C Y$ だから，
+$\mathcal E_\tau$ 上で $|\mathcal D(D f)|\le C(Y+P_*)$ である．
+従って第二項は $C B_0 G_s$ の積分で抑えられる．
+第三項には \eqref{eq:column-transition}を用いる．
+$C_\tau$ からの寄与は同じ上界であり，
+$\operatorname{div}B_\tau$ の微分を移すと
+\[
+             C\one_{\mathcal E_\tau}Y\big((Y+P_*)G_s+J_s\big)
+\]
+の積分で抑えられる．以上を合わせると
+\eqref{eq:cut-twist-derivative}を得る．
+
+最後に $\|Y\|_{L^2(\vartheta\mu)}\le C K$，
+$\int S\,\vartheta\,d\mu\le C K^2$ である．
+$\mathcal A_\tau$ 上では \eqref{eq:column-global}と
+Cauchy--Schwarz，$\mathcal E_\tau$ 上では
+\eqref{eq:column-global-shell}を使って \eqref{eq:cut-twist-B0}を得る．
+\end{proof}

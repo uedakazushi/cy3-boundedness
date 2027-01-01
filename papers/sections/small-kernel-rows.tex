@@ -1,0 +1,68 @@
+% !TeX root = ../frame-development.tex
+\section{短い熱時間の核を一方の変数で積分する}\label{sec:small-kernel-rows}
+
+\begin{lemma}\label{lem:small-kernel-rows}
+任意の固定した $N>0$ と $0<s\le1$ について，
+\[
+   \mathcal G_s(w)=\int (1+d(x,w))^N G_s(w,x)\,d\mu(x),\qquad
+   \mathcal J_s(w)=\int (1+d(x,w))^N J_s(w,x)\,d\mu(x)
+\]
+とおく．すると
+\begin{equation}\label{eq:small-kernel-rows}
+   \|\mathcal G_s\|_\infty\le C_N,\qquad
+       \int\mathcal J_s^2\,\vartheta\,d\mu\le C_N/s .
+\end{equation}
+\end{lemma}
+\begin{proof}
+$v=\sqrt s$，$h=1+d(w,x)/v$ とおく．
+零階の上界と Laplacian の上界は，
+\eqref{eq:twist-decay}の証明により曲率積分の大きさによらず
+\[
+          |Q_s(w,x)|+s|\mathcal L_w Q_s(w,x)|
+                        \le C_L h^{-L}/V_v(x)
+\]
+を満たす．$L$ は任意に大きくとれる．
+$V_v(w)$ に替えても多項式の冪が変わるだけである．
+これで第一式を得る．
+
+$w$ で積分し $x$ を固定する．
+$Q_s(\cdot,x)$ の列に重み $h^a$ を掛けて
+$\mathcal L$ と組み合わせると，各固定した $a\ge0$ で
+\begin{equation}\label{eq:weighted-small-heat}
+           \int h^a J_s(w,x)^2\,d\mu(w)\le C_a/(s V_v(x)).
+\end{equation}
+実際，重みの微分の項は左辺の半分と
+$C_a s^{-1}\int h^a |Q_s(w,x)|^2\,d\mu(w)$ で抑えられる．
+Lipschitz の重みでよく，残りの積分には最初の上界を使える．
+一方，$x$ の積分に Cauchy--Schwarz を使えば
+\[
+           \mathcal J_s(w)^2
+               \le C V_v(w)\int h^{2N+8}J_s(w,x)^2\,d\mu(x).
+\]
+ここでは $\int h^{-8}\,d\mu(x)\le C V_v(w)$ を使った．
+$\vartheta(w)V_v(w)\le C h^{N_0+6}\vartheta(x)V_v(x)$ だから，
+\eqref{eq:weighted-small-heat}と $\int\vartheta\,d\mu\le C$ により
+第二式を得る．
+\end{proof}
+
+\begin{corollary}\label{cor:cut-twist-integral}
+\[
+           \int V(x)\vartheta(x)\,
+              |R_0^\circ(x,x)-R_{1/2}^\circ(x,x)|\,d\mu(x)
+                    \le C K .
+\]
+\end{corollary}
+\begin{proof}
+\eqref{eq:cut-twist-derivative}に $V(x)\vartheta(x)$ を掛け，
+\[
+       \frac{V(x)\vartheta(x)}{\sqrt{V(w)V(x)}}
+              \le C(1+d(w,x))^{N_0+3}\vartheta(w)
+\]
+を用いる．$x$ で積分すると，$B_0$ の項には
+$\mathcal G_s$ の上界が使える．
+$Y$ の項には \eqref{eq:small-kernel-rows}の第二式を用い，
+$\int Y\mathcal J_s\,\vartheta\,d\mu\le C K s^{-1/2}$ を得る．
+\eqref{eq:cut-twist-B0}と合わせて $s$ で積分すればよい．
+各多様体で $\theta_\tau$ は正の時間の核による滑らかな関数であり，
+$s\downarrow0$ の端では熱流の滑らかな初期値への収束を使える．
+\end{proof}

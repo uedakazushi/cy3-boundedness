@@ -1,0 +1,50 @@
+% !TeX root = ../frame-development.tex
+\section{対角での切断の除去と随伴}\label{sec:lower-twist-diagonal}
+
+\begin{proposition}\label{prop:lower-twist-diagonal}
+第\ref{sec:lower-twist-target}節の単位で
+\[
+       \int V(x)\vartheta(x)\,
+                   |[D,Q_1](x,x)|\,d\mu(x)\le C K .
+\]
+\end{proposition}
+\begin{proof}
+\proofstep{二つの端}
+$s=0$ の対角での差は
+\[
+    |R_0(x,x)-R_0^\circ(x,x)|
+         \le C V(x)^{-1}\one_{\{H_*\ge M\}} H_*
+\]
+である．右辺の $H_*$ は $\tau=1$ でとる．
+これは \eqref{eq:column-factor}と $H,H_*$ の比較による．
+従って $V\vartheta$ を掛けた積分は \eqref{eq:column-global}で
+$C K$ 以下となる．
+$s=1/2$ での差には途中の点 $w$ で
+\[
+           C G_{1/2}(w,x)
+                \frac{\one_{\{H_*\ge M\}}H_*}{\sqrt{V(w)V(x)}}
+\]
+の上界が使える．これは $\tau=1/2$ での $H_*$ を用いた．
+系\ref{cor:cut-twist-integral}の証明と同じ重みの比較，
+$\mathcal G_{1/2}$ の上界と \eqref{eq:column-global}を使えば，
+この端でも $C K$ 以下である．よって
+\[
+          \int V\vartheta\, |R_0(x,x)-R_{1/2}(x,x)|\,d\mu
+                          \le C K .
+\]
+
+\proofstep{随伴で後半を戻す}
+$\mathcal E=\mathcal D_a D^a$ とすると $D^*=-D-\mathcal E$，
+$|\mathcal E|\le C Y$ である．$J'_s=Q_s\mathcal E Q_{1-s}$ とおくと
+$R_{1-s}^*=-R_s-J'_s$ である．従って
+\[
+     [D,Q_1]=(R_0-R_{1/2})+(R_0-R_{1/2})^*
+                                         +(J'_0-J'_{1/2})^* .
+\]
+$J'_0$ の対角には $C Y(x)/V(x)$ の上界がある．
+$J'_{1/2}$ の項でも，核の一つに
+$C/\sqrt{V(w)V(x)}$ の上界を使えば，
+前段の $s=1/2$ で $\one_{\{H_*\ge M\}}H_*$ を $Y$ に替えたものが使える．
+よっていずれも重み付きの積分が $C K$ 以下である．
+対角では随伴の核は行列の随伴になるため主張を得る．
+\end{proof}

@@ -2846,4 +2846,21 @@ def tensor_norm_square_powers():
 
 tensor_norm_square_powers()
 
+def moving_twist_cut():
+    from sympy import Matrix
+    beta, p = R(4,5), R(7,5)
+    assert 2*p/beta == R(7,2) and 2*p == 2+beta
+    assert 2*(beta-1)-R(11,8)*beta == -R(3,2)
+    assert 2*(beta-1)+R(3,2) <= 2
+    assert 2 < 2*p
+    a,b,c,d,x,y,z = symbols("a b c d x y z",real=True)
+    D = Matrix([[a,b],[c,d]])
+    Q = Matrix([[x,y],[y,z]])
+    E = -D-D.T
+    U = D*Q**2-Q*D*Q
+    J = E*Q**2-Q*E*Q
+    assert (U+U.T+J.T-D*Q**2+Q**2*D).expand() == Matrix.zeros(2,2)
+
+moving_twist_cut()
+
 print("Auxiliary equalities and finite checks passed.")

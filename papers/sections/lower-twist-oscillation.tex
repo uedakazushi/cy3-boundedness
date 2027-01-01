@@ -1,0 +1,44 @@
+% !TeX root = ../frame-development.tex
+\section{小さい指数での跡の比と中央値}\label{sec:lower-twist-oscillation}
+
+\begin{proof}[定理\ref{thm:lower-twist-target}の証明]
+$b=1$ の単位で，
+$B_{A_0r}(z)$ において
+$\vartheta(x)\ge c_{A_0}/V_{A_0r}(z)$ である．
+従って命題\ref{prop:lower-twist-diagonal}から，
+長さの単位を元に戻すと \eqref{eq:lower-twist-target}が従う．
+
+$L_b,N_{b,\xi}$ の定義は変更しない．
+定理\ref{thm:twist-oscillation}の証明のうち
+$\chi>1/2$ での微分の式には曲率の積分は現れない．
+その式で \eqref{eq:lower-twist-target}を使えばよい．
+$\av_{B_r}Y\le C K$ は $Y^{14/5}$ に対する上界で従うので，
+切断した関数の平均振動は $CrK$ 以下となる．
+中央値と隣接する半径の比較，及び $1-\chi$ の平均に対する
+系\ref{cor:twist-chain}の議論にも同じ上界が使える．
+従って \eqref{eq:twist-clipped}，\eqref{eq:twist-chain}と同系で
+第\ref{sec:lower-twist-target}節の $K$ を使える．
+\end{proof}
+
+\begin{corollary}\label{cor:lower-twist-path}
+第\ref{sec:finite-twist}節の列で，$b_i\le r_i^0$ とする．
+$z_i$ を中心とし，半径 $r_i^0$ から半減して $b_i$ を加えた各半径 $r$
+に対し，第\ref{sec:lower-twist-target}節の $K$ を
+$K_r^{\mathrm{low}}(z_i)$ と書く．
+\[
+      q_{r_i^0}(z_i)+\sum_r r K_r^{\mathrm{low}}(z_i)\to0
+\]
+ならば，$f_i=\log L_{b_i}$ または $f_i=N_{b_i,\xi}$ のいずれでも
+\[
+       \av_{B_{b_i}(z_i)} |f_i-m_{r_i^0}(f_i,z_i)|\,d\mu_i\to0 .
+\]
+\end{corollary}
+\begin{proof}
+各半径で $b_i K_r^{\mathrm{low}}\le r K_r^{\mathrm{low}}$ だから，
+十分先で定理\ref{thm:lower-twist-target}を使える．
+\end{proof}
+
+第\ref{sec:column-parabolic-cut}節で必要となった微分不等式は，
+接続を変える前の Kähler 接続の曲率が $(1,1)$ 型で，
+複素縮約が零であることを使った．変更後の接続で
+これらの二つの性質を仮定していない．
