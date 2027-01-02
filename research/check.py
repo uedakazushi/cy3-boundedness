@@ -1,4 +1,4 @@
-"""Check auxiliary identities for the main, Hodge locus, short class, boundary, limit duality, mirror lattice, signed development, frame development and tensor limits manuscripts. Python 3.10+ and SymPy."""
+"""Check auxiliary identities for the boundedness manuscripts listed in README.md. Python 3.10+ and SymPy."""
 from fractions import Fraction as F
 from itertools import combinations, product
 from math import ceil, comb, gcd, isqrt
@@ -4328,5 +4328,34 @@ def check_the_matrix_of_the_dual_hessian():
     n=symbols("n",integer=True,positive=True)
     assert simplify(1+n*((n-1)/n-1))==0
 check_the_matrix_of_the_dual_hessian()
+
+
+def check_interval_cylinder():
+    """Local projection, area exponent and the rank-four phase tests."""
+    from sympy import Matrix, eye, zeros, Rational, symbols, simplify
+    r, u, s, t, v, V, m = symbols('r u s t v V m', positive=True)
+    xi2 = V / r**4
+    assert simplify((r**-6 * V * r * r) / xi2) == 1
+    assert simplify((m * V / r**3) / (V * xi2)**Rational(1, 2) - m/r) == 0
+    assert simplify(xi2.subs(V, r*u*s*t*v) / r - (u/r)*(s/r)*(t/r)*(v/r)) == 0
+    assert 2 * (1 + Rational(1, 256)) - 2 == Rational(1, 128)
+    J, K = zeros(4), zeros(4)
+    for form, a, b, sign in [(J, 0, 2, 1), (J, 1, 3, -1),
+                             (K, 0, 3, 1), (K, 1, 2, 1)]:
+        form[a, b], form[b, a] = sign, -sign
+    x, y = symbols('x y', real=True)
+    A = x*J + y*K
+    assert simplify(A.T*A - (x*x + y*y)*eye(4)) == zeros(4)
+    assert simplify(A.det() - (x*x + y*y)**2) == 0
+    w = Matrix(symbols('w0:4', real=True))
+    contraction = w.T*A.T*A*w
+    assert simplify(contraction[0] - (x*x+y*y)*w.dot(w)) == 0
+    # For a unit axial vector the discarded component has squared norm
+    # at most x^2+y^2 out of the squared norm 2(x^2+y^2).
+    assert simplify(sum(A[a,b]**2 for a,b in combinations(range(4), 2))
+                    - 2*(x*x + y*y)) == 0
+
+
+check_interval_cylinder()
 
 print("Auxiliary equalities and finite checks passed.")

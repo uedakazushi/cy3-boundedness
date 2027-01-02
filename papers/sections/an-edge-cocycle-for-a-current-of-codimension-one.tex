@@ -1,0 +1,62 @@
+% !TeX root = ../interval-cylinders.tex
+\section{余次元一のカレントと辺のコサイクル}\label{sec:cylinder-edge}
+
+\begin{lemma}\label{lem:cylinder-edge}
+境界がなく向き付けられたコンパクトな非崩壊 $\RCD(0,n)$ 空間
+$(M,\HH^n)$，$n\ge3$ で，$C$ を $S_C$ が閉じている
+有界な実 $(n-1)$ 形式とする．単位体積形式から定まる星について
+$C=*\lambda$ と書けば，$\lambda$ は一次の実コサイクルの
+Whitney 形式の $L^2$ 弱極限である．これらは一様有界にとれる．
+従って有界な実一形式 $\eta$ で $S_\eta$ が閉じ，$I_\eta=0$ ならば
+\[
+                    \int_M\langle\eta,\lambda\rangle\,d\HH^n=0 .
+\]
+\end{lemma}
+
+\begin{proof}
+\cite[第7節，定理8.2の証明]{Dual} で，頂点に原始関数が定義できない
+場合にも辺の値をそのまま使う．必要な性質を記す．
+単位体積形式のカレントを $T$ とし，
+$r\downarrow0$ に対し極大 $r$ 分離集合 $(p_i)$ と
+$B_{3r}(p_i)$ に従属する Lipschitz 定数 $O(1/r)$ の
+一の分割 $(\phi_i)$ をとる．\cite[第7節]{Dual} の頂点・辺・三角形
+に対応する初等形式 $\xi_i,\gamma_{ij},\beta_{ijk}$ は
+直径 $6r$ 以下の組で定義され，
+\[
+ T(\xi_i)=1,\quad d\gamma_{ij}=\xi_j-\xi_i,\quad
+ d\beta_{ijk}=\gamma_{jk}-\gamma_{ik}+\gamma_{ij}
+\]
+を満たす．台は各頂点から距離 $Ar$ 以内で，
+$|\xi_i|\le Ar^{-n}$，$|\gamma_{ij}|\le Ar^{1-n}$，
+$A$ は $M$ だけで決まる．
+ここで
+\[
+         w_{ij}=-S_C(\gamma_{ij}),\qquad
+         \lambda_r=\sum_{i,j} w_{ij}\phi_i\,d\phi_j
+\]
+とおく．三角形に対する式と閉性で $w$ は神経上のコサイクルである．
+$|w_{ij}|\le A' r\|C\|_\infty$ と重なりの上界から
+$\lambda_r$ は一様有界である．
+
+任意の Lipschitz 関数 $g$ に対し
+$g'_i=T(g\,\xi_i)$，$g_r=\sum g'_i\phi_i$ とおく．
+$g'_i-g(p_i)=O(r\Lip g)$ なので $g_r$ は一様 Lipschitz で
+$g$ に一様収束する．部分積分により
+\[
+  g'_j-g'_i=-T(dg\wedge\gamma_{ij})=-S_{*dg}(\gamma_{ij}),\qquad
+  dg_r=\sum_{i,j}(g'_j-g'_i)\phi_i\,d\phi_j .
+\]
+従ってある定数 $D$ があって
+\[
+    |\lambda_r-dg_r|(y)\le D r^{-n}
+              \int_{B_{Dr}(y)}|\lambda-dg|\,d\HH^n .
+\]
+一つの弱極限 $\lambda'$ をとる．右辺は一様有界で，
+ほとんど全ての点で $\HH^n$ の密度が一だから，
+Lebesgue の微分定理と任意の可測集合上での弱下半連続性より
+$|\lambda'-dg|\le D'|\lambda-dg|$ を得る．
+$d g$ がほとんど全ての点で稠密になる可算族
+（余接加群を生成する関数族の有理線型包）を使えば
+$\lambda'=\lambda$ である．最後の等式は各 $\lambda_r$ での消滅と
+この弱収束による．
+\end{proof}

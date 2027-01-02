@@ -1,0 +1,21 @@
+% !TeX root = ../interval-cylinders.tex
+\section{四つの長さが同じ大きさの場合}\label{sec:cylinder-separation}
+
+\begin{proof}[定理\ref{thm:cylinder-first}の証明]
+$t_i/r_i$ が零に収束しないなら，部分列で $l\ge4$ となる．
+命題\ref{prop:cylinder-six}により $l=4$ である．
+補題\ref{lem:cylinder-centre}の中心で
+命題\ref{prop:cylinder-five}を用いる．対応する整三次類を
+$u_i',v_i'$ とすると，\eqref{eq:cylinder-scaled}により
+\[
+ \lim_i\frac{|\im(Z_i(u_i')\overline{Z_i(v_i')})|}{\xi_i^2}
+                   =\frac{a^2}8|\im(z\overline{z'})|>0,\qquad
+ \|u_i'\|+\|v_i'\|=O(\xi_i).
+\]
+これは命題\ref{prop:cylinder-periods}に矛盾する．
+\end{proof}
+
+特に $V_i=o(r_i^5)$ であり，$D_i^6r_i^5\to\infty$ となる．
+さらに $V_i\le C r_i^3t_i^2$ だから
+$D_i^{-3}\le C' r_i^{3/2}t_i$ である．
+いずれも短い長さとの比較であって，直径自体の上界ではない．

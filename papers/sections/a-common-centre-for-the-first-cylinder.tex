@@ -1,0 +1,43 @@
+% !TeX root = ../interval-cylinders.tex
+\section{調和射影を同時に制御する中心}\label{sec:common-centre}
+
+部分列をとり，\eqref{eq:cylinder-lengths}の隣り合う長さの比の極限を
+全て固定する．$r_i$ と同程度の長さの個数を $l$ とする．
+実調和三形式の $L^2(dV_{h_i})$ 正規直交基底を $(\varphi_{i,j})$ とし，
+\[
+                    \gamma_i=\sum_j|\varphi_{i,j}|^2\,dV_{h_i}
+\]
+とおく．
+
+\begin{lemma}\label{lem:cylinder-centre}
+$(0,1)$ の任意の空でない開区間の中に極限をもつ中心 $o_i$ を，
+さらに部分列で次のように選べる．
+$\widehat h_i=r_i^{-2}h_i$，$B'_R=B_{\widehat h_i}(o_i,R)$，
+$m_i=\mu_i/\mu_i(B'_1)$ とする．
+\begin{enumerate}
+\item $\mu_i(B'_1)/r_i\to a\in(0,\infty)$ かつ
+      各固定 $R>0$ に対し $\gamma_i(B'_R)\le C_R r_i$ となる．
+\item 測度付きの基点付き極限は
+  \begin{equation}\label{eq:first-cylinder}
+    (X_i,\widehat h_i,m_i,o_i)\longrightarrow
+            (\R\times K,dx\,d\nu,(0,q))
+  \end{equation}
+  で，$(K,\nu)$ は本質次元 $l$ のコンパクトな $\RCD(0,5)$ 空間である．
+\end{enumerate}
+$b_3$ の上界を外すときも，$\gamma_i$ の評価以外は成り立つ．
+\end{lemma}
+\begin{proof}
+指定した開区間の中に閉包をもつ空でない開区間の近似像には
+測度が一様に正の部分集合を選べる．$\gamma_i(X_i)=b_3(X_i)$
+なので，体積比較による一様な倍加性と極大不等式により，
+各点を中心とする全ての球で $\gamma_i(B)\le C\mu_i(B)$
+となる部分を残しても，$C$ を十分大きくすれば測度の正の下界が残る．
+$b_3$ の上界を用いない場合はこの選別を省く．
+この集合で \cite[定理9.2]{XLi} を適用する．
+直径での本質次元は一なので第二の尺度が $r_i$，
+増える本質次元が $l$ であり，選んだ中心で
+\cite[式(9.1)]{XLi} により $\mu_i(B'_1)\asymp r_i$ である．
+部分列と体積比較で第一項を得る．
+極限の測度の分解と因子の曲率次元条件には
+Gigli \cite[定理1.4]{Gigli} を用いる．
+\end{proof}

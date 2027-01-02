@@ -1,0 +1,61 @@
+% !TeX root = ../interval-cylinders.tex
+\section{因子のコサイクルを直線方向と掛ける}\label{sec:cylinder-suspension}
+
+$K$ の有限開被覆に従属する Lipschitz な一の分割 $(b_j)$ をとる．
+台はそれぞれ対応する開集合に含める．その神経複体の交代的な
+実 $p$ コサイクル $c$ に対し
+\[
+ W_b c=\sum_{j_0,\ldots,j_p} c_{j_0\cdots j_p}\,
+          b_{j_0}\,db_{j_1}\wedge\cdots\wedge db_{j_p}
+\]
+とし，全順序で和をとる．$p=1,2$ を使う．$S_A$ が閉じていれば
+$S_A(W_b c)$ は実 Čech コホモロジーの類だけによる．
+実際 $dW_b c=W_b\delta c$ であり，二つの分割を一次式で結んで
+区間について積分すれば，細分の前後での差も完全形式の試験になる
+\cite[補題6.1]{Dual}．この値を $I_A([c])$ と書く．
+ここでの代数的な計算には非崩壊性を使わない．
+
+\begin{lemma}\label{lem:cylinder-suspension}
+$\chi$ を $(-1,1)$ に台をもつ積分一の滑らかな関数とする．
+$\chi(x)\,dx\wedge W_b c$ に対応して，ある固定 $B'_R$ に
+台をもち，拡大した単位で一様有界な滑らかな閉形式
+\[
+                       F_i=\chi(x_i)\,dx_i\wedge W_{b_i}c
+\]
+を零延長で作れる．$c$ が整係数なら $F_i$ は整周期をもつ．
+また $\widehat\Phi_i$ を拡大した単位の平行形式
+$\widehat\kappa_i$ または $\widehat\Theta_i$ として次数を合わせると
+\begin{equation}\label{eq:cylinder-Whitney}
+    \lim_i\int\langle F_i,\widehat\Phi_i\rangle_{\widehat h_i}\,dm_i
+                 = S_{(\iota_e\Phi)|_E}(W_b c) .
+\end{equation}
+\end{lemma}
+\begin{proof}
+$R>5+\diam K$ とし，$B'_R$ の少し外まで $x$ と各 $b_j$ を
+第\ref{sec:cylinder-restrictions}節の方法で近似する．
+$B'_R\setminus B'_{R-1}$ では極限で $|x|>3$ だから
+十分先で $|x_i|>2$ となる．各 $b_j$ の近似を成分ごとに
+零の近くで滑らかに切り，和で割る．詳しくは一様誤差より大きい
+$\epsilon_i\downarrow0$ をとり，$\epsilon_i$ 以下で零，
+$2\epsilon_i$ 以上で恒等の非負の関数を導関数が一様有界となるように選ぶ．
+近似の誤差は共通の距離空間内で近い対応点との比較も含めてとる．
+正の成分は一つの対応点で元の成分が全て正になる組に限られる．
+従って神経複体にない単体は生じない．
+勾配の強収束も保たれる．実際，元の成分が零の集合では勾配が零であり，
+各固定 $\delta>0$ で成分が $\delta$ より大きいところには
+十分先で切断の影響がない．強収束を使って残る領域の二乗積分を
+極限の $\{b_j\le 2\delta\}$ 上の積分で抑えてから $\delta$ を零に送る．
+
+これで得た $b_i$ について $W_{b_i}c$ は閉じている．
+$c$ が整係数なら，これは神経複体上の整類の引き戻しを表す．
+各向き付き $p$ 単体上の Whitney 形式の積分は，順列を全て入れる
+規約でその係数に等しい．重心座標写像による引き戻しとの両立は
+\cite[第16節]{Frame} のように，有限の滑らかな特異サイクルを
+開星に従属させて単体近似し，各点で同じ閉単体内を直線で結んで
+Stokes の公式を用いればよい．
+$\chi(x_i)\,dx_i$ は $\int_{-\infty}^{x_i}\chi$ を一を法として読めば
+コンパクト台の整一次類である．球上の通常の類との積をとって
+零延長すれば整性が従う．
+強収束から有限積の積分が収束し，$\int\chi=1$ より
+\eqref{eq:cylinder-Whitney}を得る．
+\end{proof}

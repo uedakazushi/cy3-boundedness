@@ -1,0 +1,54 @@
+% !TeX root = ../interval-cylinders.tex
+\section{全ての試験に共通の位相}\label{sec:cylinder-common-phase}
+
+\begin{proposition}\label{prop:cylinder-common-phase}
+補題\ref{lem:cylinder-centre}の円筒で
+\begin{equation}\label{eq:vanishing-alpha}
+                   I_\alpha=0,\qquad
+                   \int_K du(Y)\,d\nu=0
+                           \quad(u:K\to\R/\Z\text{ は Lipschitz})
+\end{equation}
+である．これには $b_3$ の上界も変形点の条件も要らない．
+両条件の下では，さらに部分列をとり，$\Theta_i$ を共通の位相だけ回して
+\[
+                   I_{B_2}=0
+\]
+とできる．この位相では $S_{B_2}(f^*\omega)=0$ が
+任意の Lipschitz 写像 $f:K\to S^2$ と積分一の滑らかな面積形式
+$\omega$ について成り立つ．さらに，命題\ref{prop:cylinder-periods}の
+全ての $F_i$ に対して
+\begin{equation}\label{eq:cylinder-lost}
+          \lim_i\int\langle F_i,\re\widehat\Theta_i
+                              \rangle_{\widehat h_i}\,dm_i=0
+\end{equation}
+となるよう選べる．
+\end{proposition}
+\begin{proof}
+補題\ref{lem:cylinder-suspension}で $p=1$ とすると，
+$F_i$ は自乗が零である．$H^2(X_i,\R)$ は Lefschetz の
+$(1,1)$ 定理と仮定から Kähler 類で張られ，その自乗は非零である．
+従って $F_i$ は完全で，平行な Kähler 形式との積分内積が消える．
+円周値写像は二つの座標関数を近似して円周に射影し，
+その角微分で同じ議論をすればよい \cite[補題16.2]{XLi}．
+
+三次については，部分列ごとに位相を選び直す必要が生じないよう，
+各 $i$ で全ての整三次類のうち短いものを調べる．固定した自然数 $M$
+に対し，$|Z_i(z)|/\xi_i$ の $\|z\|\le M\xi_i$ における最大値を
+$L_i(M)$ とする．$L_i(M)\le M$ なので全ての $M$ で極限をとれる．
+この抽出は平行形式の極限を固定する際に行ってよい．
+ある $M$ で正の極限があれば，最大を与える類の規格化した周期の
+極限をさらに固定し，純虚数となるよう回す．
+命題\ref{prop:cylinder-periods}の面積の評価はノルムの上界だけを使うから，
+全ての固定 $M'$ に対し
+$\|z\|\le M'\xi_i$ で $|\re Z_i(z)|/\xi_i\to0$ が一様に成り立つ．
+全ての極限が零なら任意の位相で同じである．
+これで \eqref{eq:cylinder-lost} を得る．
+
+$p=2$ の場合，有限複体上の実コサイクルは整数係数の連立方程式の解なので，
+整コサイクルが張る．従って \eqref{eq:cylinder-Whitney} により
+$I_{B_2}=0$ となる．また $f$ を三つの成分で近似し球面に射影した
+$f_i$ により，$W_{b_i}c$ の代わりに $f_i^*\omega$ を使える．
+球面での整性と同じ収束で最後の試験を得る．
+\end{proof}
+
+今後の部分列は，この抽出を行った列の中でとる．

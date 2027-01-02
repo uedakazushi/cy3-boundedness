@@ -1,0 +1,57 @@
+% !TeX root = ../interval-cylinders.tex
+\section{五次元の円筒で二つの周期を検出する}\label{sec:cylinder-five}
+
+\begin{proposition}\label{prop:cylinder-five}
+平行なユニタリ正則体積形式をもつ閉 Ricci 平坦 Kähler 三次元多様体から
+\eqref{eq:first-cylinder}の収束があり $l=4$ とする．
+ここでは Picard 数や変形点の仮定は置かない．
+平行テンソルの極限を固定した部分列で，固定した球に台をもち
+拡大した単位で一様有界な整周期の閉三形式 $F_i,G_i$ を選び，
+\[
+ \begin{split}
+   \int\langle F_i,\widehat\Theta_i\rangle\,dm_i&\longrightarrow z,\\
+   \int\langle G_i,\widehat\Theta_i\rangle\,dm_i&\longrightarrow z',
+                      \qquad \im(z\overline {z'})\ne0
+ \end{split}
+\]
+とできる．内積には拡大後の計量を用いる．
+\end{proposition}
+\begin{proof}
+任意の $\theta\in\R$ に対し
+$\Psi_\theta=\re(e^{\ii\theta}\Theta)|_{\R e\oplus E}$ とおく．
+\cite[第16.3，16.4節]{XLi} の議論をこの実形式で行う．
+特に周期化した空間 $(\R/\Z)\times K$ には同論文の補題16.3により
+定理14.1と第15節の議論が適用できる．
+その開正則部は $(\R/\Z)\times V_0$ と書け，
+$V_0$ は滑らかな四次元多様体であり，測度は Riemann 体積に比例する．
+向き付け被覆は $(\R/\Z)\times V'_0$ と書ける．向き付け可能なら
+一枚をとる．平行な水平形式は全てこの同一の正則部で考える．
+
+被覆上で
+\[
+        \beta_\theta=*\Psi_\theta,\qquad
+        D_\theta=\beta_\theta-dx\wedge\iota_e\beta_\theta
+\]
+とおく．これらは平行で，$\beta_\theta$ の階数は四である．
+実際，五平面の単位法線 $n$ を選ぶと，$\Psi_\theta$ は
+$(Jn)^\flat$ と直交補四平面上の長さ $\sqrt2$ の自己双対二形式の積に
+符号を掛けたものである．このため階数二以下の
+$dx\wedge\iota_e\beta_\theta$ が $\beta_\theta$ に等しいことはなく，
+$\langle D_\theta,\beta_\theta\rangle=|D_\theta|^2>0$ である．
+\cite[命題15.7]{XLi} より $[D_\theta]\ne0$ である．
+$D_\theta$ は因子からの引き戻しだから，切片上の類も非零である．
+従って直線に戻した $\R\times V'_0$ 上で $[\beta_\theta]\ne0$ となる．
+
+\cite[補題15.8とその証明]{XLi} を $\R\times V_0$ に使う．
+被覆上で $\beta_\theta$ の周期が非零の整二サイクルの
+Poincaré 双対をとり，シート上の和をとることで，
+下の空間にコンパクト台の整類を表す閉三形式を得る．
+その $\Psi_\theta$ との積分内積は非零である．
+同補題の証明で用いる近傍への滑らかな写像の引き戻しは，
+$\re\Theta,\im\Theta$ の双方との積分内積を収束させる．
+これは固定した有限個の座標関数の一様近似と勾配の強収束による．
+従って得た複素積分の極限 $z_\theta$ は
+$\re(e^{\ii\theta} z_\theta)\ne0$ を満たす．
+まず $\theta=0$ とし，次に $\re(e^{\ii\theta}z_0)=0$ となる
+$\theta$ をとる．二つの試験を共通の球で行えばよい．
+\end{proof}

@@ -1,0 +1,43 @@
+% !TeX root = ../interval-cylinders.tex
+\section{六次元の円筒の除外}\label{sec:cylinder-six}
+
+\begin{proposition}\label{prop:cylinder-six}
+閉区間への収束の下で $v_i/r_i\to0$ である．
+ここでは変形点の条件と第三 Betti 数の上界を使わない．
+\end{proposition}
+\begin{proof}
+そうでなければ $l=5$ の部分列をとる．
+$\widehat h_i$ での単位球体積は
+\[
+                r_i^{-6}V_i\mu_i(B'_1)\asymp1 .
+\]
+よって De Philippis--Gigli \cite[定理1.2]{NC} により円筒は
+非崩壊 $\RCD(0,6)$ 空間であり，$dx\,d\nu$ は $\HH^6$ の正の定数倍である．
+また Cheeger--Naber \cite[定理1.4]{ChN} により特異集合の
+Hausdorff 次元は高々二である．特異集合は直線と因子の特異集合の積である．
+実際，接錐の積の分裂で直線を除けばよい．
+従って因子の特異集合の次元は高々一であり，正則部では
+直線と滑らかな五次元正則部の積の Riemann 体積である
+（正則部での滑らかさには \cite[定理2.11]{ChN} と Ricci 平坦性，
+直線座標の Hessian が零であることを使う）．
+これで $\nu$ は $\HH^5$ の正の定数倍であり，
+$K$ はこの定数を除いて非崩壊 $\RCD(0,5)$ 空間である．
+境界も空である．実際，半空間の接錐があれば積においても
+半空間の接錐が生じ，その特異集合の次元が五となる．
+非崩壊と Ricci 平坦な近似は接錐にも対角選択で保たれ，
+再び \cite[定理1.4]{ChN} に反する．
+
+この場合 $E=e^\perp$ だから $|\alpha|=1$，
+$P$ は $L$ 上の単位体積形式の引き戻しである．
+$\tau=\alpha\wedge P$ は単位五形式で
+補題\ref{lem:cylinder-divergence}により $S_\tau$ は閉じている．
+よって Brena--Bruè--Pigati \cite[定理2.1]{BBP} により向き付けられ，
+$\tau$ を体積形式に使える．このとき
+\[
+                              P=*\alpha .
+\]
+$S_P$ も閉じているから，補題\ref{lem:cylinder-edge}を
+$C=P$，$\lambda=\eta=\alpha$ で用いると
+\eqref{eq:vanishing-alpha}より $\int_K|\alpha|^2\,d\nu=0$
+となり矛盾する．
+\end{proof}

@@ -1,0 +1,58 @@
+% !TeX root = ../interval-cylinders.tex
+\section{閉区間に収束する列と長さの分離}\label{sec:interval-cylinders-setting}
+
+$X_i$ を滑らかな連結複素射影三次元多様体で
+\[
+ K_{X_i}\simeq\mathcal O_{X_i},\qquad
+ H^1(X_i,\mathcal O)=H^2(X_i,\mathcal O)=0,\qquad \rho(X_i)=1
+\]
+となるものとし，$H_i$ を捩れを除いた Picard 群の正の生成元とする．
+$d_i=H_i^3$ とおく．原始偏極の次数 $d_i$ の有界性を
+第三 Betti 数の有界性から導きたい．本稿ではその一つの障害である，
+Ricci 平坦計量が直径に比べて細長くなる場合を扱う．
+
+$H_i/d_i^{1/3}$ を表す Ricci 平坦 Kähler 計量の直径を $D_i$ とする．
+直径を一にした計量 $h_i$ の体積を $V_i=1/(6D_i^6)$，
+確率体積測度を $\mu_i$ とする．以下，
+\begin{enumerate}
+\item $b_3(X_i)$ は有界で，$b_3(X_i)>2$ のときは
+  \cite[定理18.1，系18.2]{Short} の $r=1$ の点を選ぶ．
+  ここから用いる周期の不等式を第\ref{sec:cylinder-periods}節に記す．
+\item 選んだ点で $(X_i,h_i,\mu_i)$ が測度付き Gromov--Hausdorff の
+  意味で閉区間に収束する．極限の台は $[0,1]$ である．
+\end{enumerate}
+と仮定する．第一の仮定での変形は $d_i$ と Betti 数を保つ．
+与えられた計量の区間極限が変形後にも保たれることは仮定に含めていない．
+
+Xingying Li \cite[定理9.1，9.2]{XLi} の長さを
+\begin{equation}\label{eq:cylinder-lengths}
+       1\ge r_i\ge u_i\ge s_i\ge t_i\ge v_i>0,\qquad
+       r_i u_i s_i t_i v_i\asymp V_i
+\end{equation}
+と書く．直径と同程度の長さは一つだから $r_i\to0$ である．
+記号 $\asymp$ は比が正の二定数の間にあることを表す．
+
+\begin{theorem}\label{thm:cylinder-first}
+上の二つの仮定の下で
+\[
+                              t_i/r_i\longrightarrow0 .
+\]
+すなわち閉区間の内部で最初の短い長さ $r_i$ に拡大するとき，
+\cite[定理9.2]{XLi} の円筒のコンパクト因子の本質次元は高々三である．
+また $v_i/r_i\to0$ には第一の仮定を必要としない．
+\end{theorem}
+
+\subsection{先行結果との関係}
+\cite[第14--17節]{Frame} では $r_i^3\int|\Rm(h_i)|^{3/2}\,d\mu_i\to0$
+のとき，枠上の展開を通してコンパクト因子を調べた．
+ここではこの仮定を外し，円筒に残る平行形式の成分を直接用いる．
+\cite[定理16.1]{XLi} は五次元の円筒から小さい整三次類を一つ作る．
+本稿では同論文の命題15.7，補題15.8を任意の位相で使い，
+調和射影の局所評価と組み合わせて，二つの周期の張る面積を下から抑える．
+このときの調和射影による利得が必要である．
+例えば五つの長さが全て同程度なら，台だけを使った三次類の
+二乗ノルムの上界は定数の大きさにとどまる．
+六次元では \cite[第7，8節]{Dual} の辺のコチェインから，
+一次の実 Čech コホモロジーの試験を作る．
+定理\ref{thm:cylinder-first}は，区間への崩壊自体の排除や
+$d_i$ の上界までは与えない．

@@ -1,0 +1,102 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hmargin=23mm,vmargin=23mm]{geometry}
+\usepackage[unicode,pdfusetitle,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\numberwithin{equation}{section}
+\theoremstyle{definition}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\renewcommand{\proofname}{証明}
+\newcommand{\proofstep}[1]{\par\addvspace{.35\baselineskip}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Rm}{Rm}
+\DeclareMathOperator{\av}{Av}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\ii}{\sqrt{-1}}
+\newcommand{\Div}{\operatorname{div}}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Int}{Int}
+\DeclareMathOperator{\RCD}{RCD}
+\DeclareMathOperator{\Lip}{Lip}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\Q}{\mathbb Q}
+\title{Calabi--Yau 三次元多様体の閉区間への崩壊と\\最初の短い長さで現れる円筒}
+\author{}
+\date{2027年1月2日\quad v1.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+Picard 数一の射影的 Calabi--Yau 三次元多様体で，
+第三 Betti 数の有界な列を考える．別稿の変形点を選び，
+直径一の Ricci 平坦計量が閉区間に収束するとする．
+Xingying Li の球体積が定める六つの長さのうち，
+直径に次ぐ長さと同程度のものは高々三つであることを示す．
+曲率の積分上界は仮定しない．拡大した円筒の有界な部分から得る
+整三次類について，全調和三形式の局所的な質量を用い，
+正則体積形式に対する規格化した周期の極限が実一直線上にあることを示す．
+五次元の円筒では Li のコンパクト台の試験を位相を変えて用いる．
+六次元の円筒ではコンパクト因子上の四次のカレントから
+一次のコサイクルを作り，Kähler 形式で試験する．
+\end{abstract}
+
+\input{sections/interval-cylinders-setting}
+\input{sections/a-common-centre-for-the-first-cylinder}
+\input{sections/the-area-of-two-periods-in-rescaled-units}
+\input{sections/a-straight-direction-and-three-restricted-two-forms}
+\input{sections/suspending-an-elementary-test-on-the-compact-factor}
+\input{sections/the-direction-of-the-periods-in-the-first-cylinder}
+\input{sections/an-edge-cocycle-for-a-current-of-codimension-one}
+\input{sections/the-last-scale-cannot-be-the-first-in-an-interval}
+\input{sections/two-independent-compactly-supported-tests-in-dimension-five}
+\input{sections/separation-of-the-fourth-length-in-an-interval}
+
+\begin{thebibliography}{99}
+\bibitem{BBP} C. Brena, E. Bruè and A. Pigati,
+\emph{Lower Ricci Curvature Bounds and the Orientability of Spaces},
+\arx{2412.19288v1}.
+\bibitem{ChN} J. Cheeger and A. Naber,
+\emph{Regularity of Einstein manifolds and the codimension 4 conjecture},
+\arx{1406.6534v10}.
+\bibitem{NC} G. De Philippis and N. Gigli,
+\emph{Non-collapsed spaces with Ricci curvature bounded from below},
+\arx{1708.02060v3}.
+\bibitem{Gigli} N. Gigli,
+\emph{The splitting theorem in non-smooth context}, \arx{1302.5555v2}.
+\bibitem{XLi} X. Li,
+\emph{The Morrison--Kawamata cone conjecture in dimension three},
+\href{https://hexagonmath.org/2612.03531v2}{Hexagon:2612.03531v2}.
+\bibitem{Short}
+\emph{Calabi--Yau 三次元多様体の変形と短い整三次類をもつ部分の体積}，
+\href{https://github.com/uedakazushi/cy3-boundedness/blob/main/papers/short-classes.tex}
+{短い整三次類稿}．
+\bibitem{Dual}
+\emph{非崩壊 RCD 空間の双対性と Calabi--Yau 三次元多様体の崩壊極限}，
+\href{https://github.com/uedakazushi/cy3-boundedness/blob/main/papers/limit-duality.tex}
+{極限双対性稿}．
+\bibitem{Frame}
+\emph{曲率の積分が小さい Ricci 平坦多様体の枠の上での熱流とユークリッド運動群}，
+\href{https://github.com/uedakazushi/cy3-boundedness/blob/main/papers/frame-development.tex}
+{枠の展開稿}．
+\end{thebibliography}
+\end{document}

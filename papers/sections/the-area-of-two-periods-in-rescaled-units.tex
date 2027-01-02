@@ -1,0 +1,61 @@
+% !TeX root = ../interval-cylinders.tex
+\section{拡大後の単位での二つの周期の面積}\label{sec:cylinder-periods}
+
+$h_i$ の Kähler 形式を $\kappa_i$，平行な正則体積形式を
+$\Theta_i$ と書く．ユニタリ枠で $\Theta_i=dz_1\wedge dz_2\wedge dz_3$
+とし，$|\Theta_i|^2=8$ とする．拡大後は
+$\widehat\kappa_i=r_i^{-2}\kappa_i$，$\widehat\Theta_i=r_i^{-3}\Theta_i$
+を用いる．実三次類 $z$ に対し，内積を複素双線型に延長して
+\[
+         Z_i(z)=(8V_i)^{-1/2}
+               \int_{X_i}\langle z,\Theta_i\rangle_{h_i}\,dV_{h_i}
+\]
+とする．平行性により代表によらず，Hodge 星の公式から
+単位正則体積形式との交叉数に共通の位相を掛けたものである．
+ノルムは調和代表の $L^2(dV_{h_i})$ ノルムとし，
+二つの類の作る外積には $H^3(X_i,\R)$ の第二外冪のノルムを用いる．
+$b_3>2$ のときの変形点の性質は，全ての整三次類 $z,z'$ について
+\begin{equation}\label{eq:area-first-cylinder}
+      |\im(Z_i(z)\overline{Z_i(z')})|\le C\|z\wedge z'\|^{1+1/256}
+\end{equation}
+となることである \cite[系18.2]{Short}．捩れは常に除く．
+
+\begin{proposition}\label{prop:cylinder-periods}
+補題\ref{lem:cylinder-centre}の中心を用い，
+\[
+               \xi_i=\sqrt{V_i}/r_i^2=O(\sqrt{r_i})
+\]
+とする．整三次類 $z_i$ を表す実閉三形式 $F_i$ が
+ある固定 $R$ に対し $\supp F_i\subset B'_R$，
+$\sup|F_i|_{\widehat h_i}\le C$ を満たせば
+\begin{equation}\label{eq:cylinder-scaled}
+ \|z_i\|\le C'\xi_i,\qquad
+ \frac{Z_i(z_i)}{\xi_i}
+    =\frac{\mu_i(B'_1)}{\sqrt8\,r_i}
+          \int_{X_i}\langle F_i,\widehat\Theta_i\rangle_{\widehat h_i}\,dm_i .
+\end{equation}
+同じ部分列上で，このような列に対する右辺の積分の極限は
+全て $\C$ の一つの実直線に含まれる．列ごとに $R,C$ は異なってよい．
+\end{proposition}
+\begin{proof}
+$\xi_i^2\asymp u_i s_i t_i v_i/r_i^3\le r_i$ である．
+正規直交基底の各成分で積分を台に限り，Cauchy--Schwarz により
+\[
+  \|z_i\|^2\le \|F_i\|_{L^2(h_i)}^2\gamma_i(B'_R)
+     \le C_R r_i^{-6}V_i\mu_i(B'_R)\gamma_i(B'_R)
+     \le C'_R V_i/r_i^4 .
+\]
+内積は $\langle F_i,\Theta_i\rangle_{h_i}
+=r_i^{-3}\langle F_i,\widehat\Theta_i\rangle_{\widehat h_i}$ なので
+\eqref{eq:cylinder-scaled}を得る．
+二列に対する周期の面積を $\xi_i^2$ で割ると，
+\eqref{eq:area-first-cylinder}から $O(\xi_i^{1/128})$ を得る．
+$b_3=2$ のときは二つの類の交叉数が絶対値 $O(\xi_i^2)$ の整数なので
+十分先で零であり，二次元の交代形式の非退化性により二つの類は従属である．
+よっていずれの場合も任意の二つの極限の面積が零となる．
+非零の極限があればその張る直線を，なければ任意の実直線をとればよい．
+\end{proof}
+
+以下，実直線は原点を通るものとする．同じ主張は有限個の列の
+固定係数の実線型結合に対しても成り立つ．また，二列の極限が個別には
+存在しなくても，二列を組にした全ての集積値で面積は零である．

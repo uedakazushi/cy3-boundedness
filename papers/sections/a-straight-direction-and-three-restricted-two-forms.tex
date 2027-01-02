@@ -1,0 +1,70 @@
+% !TeX root = ../interval-cylinders.tex
+\section{直線方向と三つの二形式}\label{sec:cylinder-restrictions}
+
+円筒の単位直線方向を $e=\partial_x$ とする．
+\cite[第14.2，16.2，17.2節]{XLi} の平行テンソルの評価を用いる．
+部分列で，ほとんど全ての点で接空間 $\R e\oplus E$，$E=T_qK$
+は標準 $SU(3)$ 空間に等長に入り，平行形式の極限は標準形式の制限である．
+ここで $q$ は因子の点を動く．以下で必要なのは各点の同時の線型代数と，
+一様に Lipschitz な関数の微分に対する評価の収束である．
+極限の Lipschitz 関数を有界な領域上で持ち上げる際には，一様収束と
+勾配の強収束をもつ滑らかな一様 Lipschitz 近似を選ぶ．
+このとき微分の外積と平行形式の内積は局所的に強収束する．
+近似と局所化は \cite[補題10.2，第17.2節]{XLi} による．
+
+直線方向の平行移動でこれらの制限は不変である．
+実際，\cite[第16.2節]{XLi} の証明で，直線座標を近似する
+$x_i$ の Hessian は局所二乗平均で零に収束する．
+因子上の固有関数を持ち上げた $f_i$ に対し
+\[
+ \nabla_{\nabla x_i}\nabla f_i
+   =\nabla\langle\nabla x_i,\nabla f_i\rangle
+          -(\nabla^2 x_i)(\nabla f_i,\cdot)^\sharp .
+\]
+右辺第一項は他の引数と組にして部分積分する．微分前の内積が
+零に強収束し，他の引数の微分に局所 $L^2$ 上界がある．
+直線方向の引数の微分は $\nabla^2 x_i$ で抑えられる．
+従って評価の直線方向の分布微分は零である．
+これは平行形式の次数にも $l$ にもよらない．
+
+標準形式を $\kappa,\Theta$ とし，
+\[
+ L=\langle e,Je\rangle^\perp,\quad
+ Y=\pr_E Je,\quad \alpha=Y^\flat,\quad
+ B_1=\kappa|_E,\qquad B_2+\ii B_3=(\iota_e\Theta)|_E
+\]
+とおく．$\alpha=(\iota_e\kappa)|_E$ である．
+$e^\perp=\R Je\oplus L$ 上の三つの二形式は，
+$L$ 上の標準的な自己双対二形式の直交基底
+\[
+    a\wedge b+c\wedge d,\qquad
+    a\wedge c-b\wedge d,\qquad a\wedge d+b\wedge c
+\]
+を直交射影で引き戻したものである．ここで $(a,b,c,d)$ は
+向きをもつ正規直交余枠を適当に選んだ．
+
+\begin{lemma}\label{lem:cylinder-divergence}
+$K$ の実 $p$ 形式 $A$ に対し
+$S_A(F)=\int_K\langle A,F\rangle\,d\nu$ と書く．
+次の各形式に対し $S_A$ は閉じている．すなわち Lipschitz 関数
+$f_0,\ldots,f_{p-1}$ に対して
+\begin{equation}\label{eq:cylinder-closed}
+               S_A(df_0\wedge\cdots\wedge df_{p-1})=0 .
+\end{equation}
+\[
+ \alpha,\qquad B_j,\qquad A_j=\alpha\wedge B_j\quad(1\le j\le3),
+ \qquad P=B_1^2/2,\qquad \tau=\alpha\wedge P .
+\]
+\end{lemma}
+\begin{proof}
+$\kappa,\Theta,\kappa^2/2,\kappa^3/6$ の制限と，それらを
+$e$ で縮約してから因子に制限したものを考える．
+$\Theta|_E=\ii\alpha\wedge(B_2+\ii B_3)$ に注意する．
+円筒ではコンパクト台の初等形式の外微分との積分内積が零となる．
+実際，関数と切断関数を持ち上げて平行性を使い，極限をとればよい
+\cite[補題16.3の証明(1)]{XLi}．
+縮約をとる場合は初等形式に $\chi(x)\,dx$ を掛け，
+とらない場合は $\chi(x)$ を掛ける．ここで $\chi$ は滑らかな
+コンパクト台の積分一の関数である．後者の余分な項は平行移動不変性と
+$\int\chi'=0$ で消える．
+\end{proof}
