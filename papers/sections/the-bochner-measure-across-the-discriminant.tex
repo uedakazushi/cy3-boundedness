@@ -1,0 +1,43 @@
+% !TeX root = ../interval-cylinders.tex
+\section{有限個の点を越える Bochner 測度}
+\label{sec:cylinder-no-hessian-mass}
+
+\begin{lemma}\label{lem:cylinder-no-hessian-mass}
+前節の近似では局所的に
+\begin{equation}\label{eq:cylinder-no-hessian-mass}
+    |\nabla^2 f_i|^2 m_i\rightharpoonup
+        \left(|\operatorname{Hess}_{\mathcal Z} f|^2+
+                         K_g|\nabla_K f|^2\right)m .
+\end{equation}
+右辺は $\mathcal Z^\circ$ で計算し，その外に零で延長する．
+\end{lemma}
+\begin{proof}
+$u_i=|df_i|^2$ とおく．局所的な Bochner 公式と内部切断で
+$\nabla^2 f_i$ と $du_i$ は局所二乗積分が一様有界である．
+$u_i$ の局所二乗強収束と $du_i$ の弱収束を使う．
+$\Lambda$ を左辺の部分列弱極限とすると，内部の Lipschitz 試験 $\psi$ で
+\begin{equation}\label{eq:cylinder-hessian-weak}
+ \int\psi\,d\Lambda
+   =-\tfrac12\int\langle d\psi,d|df|^2\rangle\,dm+
+       \int\big(\psi(\Delta f)^2+\Delta f\langle d\psi,df\rangle\big)dm
+\end{equation}
+となる．実際，勾配が二乗強収束し値が一様収束する試験に
+持ち上げて部分積分する．この試験には
+\cite[補題10.2]{XLi} の滑らかな近似を行った後，
+熱流と内部切断による一様かつ $W^{1,2}$ 近似を使える．
+局所調和近似では第二積分は零である．
+$\mathcal Z^\circ$ は滑らかな積であり，熱試験はここで滑らかである．
+これは正の熱時間での熱方程式の内部正則性による．
+従って \eqref{eq:cylinder-hessian-weak}に積の Ricci 曲率を用いると，
+この部分で \eqref{eq:cylinder-no-hessian-mass}が従う．
+
+$\Sigma$ は有限である．各点の座標で
+命題\ref{prop:cylinder-one-character-flat}の対数切断の一からの差をとる．
+これは点の近傍で一となり，台の面積と Dirichlet 積分は零に近づく．
+直線方向の切断を掛けると，任意の固定した閉帯の特異部分で一となり，
+少し広い帯に台をもち，$W^{1,2}$ ノルムが零に近づく
+非負の Lipschitz 関数を得る．$d|df|^2$ は局所二乗可積分であり，
+$\Delta f,df$ は局所有界なので \eqref{eq:cylinder-hessian-weak}の
+右辺は零に近づく．$\Lambda$ は非負だから特異部分に質量をもたない．
+局所的な主張にはさらに内部切断を掛ければよい．
+\end{proof}

@@ -1,0 +1,42 @@
+% !TeX root = ../interval-cylinders.tex
+\section{連続する二つの長さの比の制限}
+\label{sec:cylinder-gap-cost}
+
+\begin{proof}[定理\ref{thm:cylinder-gap-cost}の証明]
+\eqref{eq:cylinder-log-threshold}の下で $\tau_i/r_i$ が有界でなければ，
+部分列で $r_i/\tau_i\to0$ とできる．
+補題\ref{lem:cylinder-integer-recovery}までの構成を行う．
+補題\ref{lem:cylinder-fifth-correction}の証明のうち，
+全域木を選ぶところから先を適用する．詳しくは，各頂点に
+そこで終わる辺の $k_{i,e'}$ の和を置く．総和は零であるから，
+全域木の葉での値を親へ送ることにより，整数 $l_{i,e'}$ で
+\[
+      \sum_{e'_+=v}(k_{i,e'}+l_{i,e'})
+                         -\sum_{e'_-=v}l_{i,e'}=0,\qquad
+            \max |l_{i,e'}|\le\sum|k_{i,e'}|=o(1/\tau_i)
+\]
+となるものがある．$e'_-$ は始点である．従って
+\[
+               \beta_i=\sum_{e'}(\beta^1_{i,e'}+
+                                         l_{i,e'}\beta^0_{i,e'})
+\]
+では，各頂点で共通の三座標を使い，端の角座標の符号つき和は
+円周値として零である．ゆえに $d\beta_i=0$ であり，
+\cite[第20.5.1節]{XLi} により整周期をもつ．
+
+\eqref{eq:cylinder-shift-estimate}によれば，加えた部分の
+$b_i\mathcal M_i$ は $O(\tau_i\max |l_{i,e'}|)=o(1)$ である．
+従って $b_i\mathcal N_i(\beta_i)=O(1)$，
+$b_i\mathcal I_i(\beta_i)\to-I'\ne0$ となり，
+系\ref{cor:cylinder-fifth-target}に矛盾する．
+これで $\tau_i=O(r_i)$ を得た．
+
+最後に $a_i\log(1/r_i)=O(1)$ のとき，$\tau_i/r_i$ が
+無限大に近づく部分列では $\tau_i\ge r_i$ により
+\eqref{eq:cylinder-log-threshold}が成り立ち，再び矛盾する．
+\end{proof}
+
+$r_i/\tau_i$ が零に近づかないとき，二形式の変化の和が
+消えるとは限らない．また \eqref{eq:cylinder-log-threshold}を外すと，
+全ての半径での評価に対して熱核の観測量の二乗の裾が
+零に近づく速さの問題が残る．

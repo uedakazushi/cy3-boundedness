@@ -1,0 +1,43 @@
+% !TeX root = ../interval-cylinders.tex
+\section{動く細い管での二つの重みの選択}
+\label{sec:cylinder-window-cost}
+
+$j$ 番目の小区間において $u$ を少し拡げた区間
+$J=[-\delta,1+\delta]$ で動かす．
+前節の記号に小区間の添字を必要なときだけ加える．
+\[
+       \mathcal U_j(u,M)=\{\,|Z_u|<M\tau_i\,\},\qquad
+                  T_i=1+G_i^2+W_i^2
+\]
+とおく．集合は小区間に使う固定倍の球の中でとる．
+$T_i$ は本節と管の評価に限った記号である．
+
+\begin{lemma}\label{lem:cylinder-window-cost}
+必要な固定した $M$ に対し，命題\ref{prop:cylinder-log-threshold}の
+選択と同時に
+\begin{equation}\label{eq:cylinder-window-cost}
+ \sum_j b_i^{-3}
+  \left(\int_J\!\!\int_{\mathcal U_j(u,M)}T_i\,dm_i\,du
+         +\sum_{u=0,1}\int_{\mathcal U_j(u,M)}T_i\,dm_i\right)
+                                                        \le C_M/a_i
+\end{equation}
+とできる．
+\end{lemma}
+\begin{proof}
+補題\ref{lem:cylinder-uniform-tails}と
+\eqref{eq:cylinder-uniform-square}を用い，
+\eqref{eq:cylinder-sum-energy}と同じ小区間の比較で
+$\sum_j a_i^{-3}\int_{B_{i,j}}T_i\,dm_i\le C/a_i$ を得る．
+ここで $B_{i,j}$ は小区間に使う領域を含む十分大きい
+$a_i$ の固定倍の球である．
+\cite[補題59.2]{Dual} により各時刻を固定すると，
+各点が $\mathcal U_j(u,M)$ に入る確率は $C_M\tau_i^3$ 以下である．
+従って左辺の期待値に所要の上界があり，Markov の不等式でよい．
+$M$ が複数必要なときは上界で割って可和な係数を付けて足す．
+\end{proof}
+
+小区間ごとに使う円周座標 $\vartheta$ は $u$ に依存しない．
+以下の有界な範囲に出てくる $M$ はあらかじめ大きくとっておく．
+$J$ の幅の余裕があるから，$0\le u\le1$ の部分を
+時間方向に固定倍の $\tau_i$ だけ拡げても
+\eqref{eq:cylinder-window-cost}が使える．

@@ -4568,4 +4568,33 @@ def check_cylinder_lattice_periods():
 
 check_cylinder_lattice_periods()
 
+def check_cylinder_weighted_grid():
+    """Sections 80-96. Linear algebra, rescaling and the finite graph identity."""
+    from sympy import Matrix, eye, diag, symbols, simplify, zeros
+    X,Y,g,h = symbols("X Y g h")
+    T = Matrix([[g,h],[h,-g]])
+    C = diag(0, X*T+Y*Matrix([[h,-g],[-g,-h]]))
+    J = zeros(3).row_join(-eye(3)).col_join(eye(3).row_join(zeros(3)))
+    S = diag(-C,C)
+    assert (C.T*C).trace().expand() == (2*(X**2+Y**2)*(g**2+h**2)).expand()
+    assert S*J == -J*S and J*S == (J*S).T
+    a, b, r, w, L, V = symbols("a b r w L V",positive=True)
+    tau = b/a
+    assert simplify(V/(a*b**2)*a/b**4 - V/b**6) == 0
+    assert simplify(w/L*L/tau*b**4/a - w*b**3) == 0
+    E = (b*r)**2*a/(b**4*tau)*b**3/a
+    assert simplify(E-r*r*a) == 0
+    assert simplify(E/(a*tau**2)-(r/tau)**2) == 0
+    assert simplify(b/tau-a) == 0
+    # A loop and a branch. Columns are the oriented edges, the last is a loop.
+    D = Matrix([[-1,0,1,0,0],[1,-1,0,-1,0],[0,1,-1,0,0],[0,0,0,1,0]])
+    k = Matrix(symbols("k0:4"))
+    k = k.col_join(Matrix([-sum(k)]))
+    incoming = Matrix([k[2],k[0],k[1],k[3]+k[4]])
+    correction = Matrix([incoming[0],-incoming[2],0,-incoming[3],0])
+    assert (D*correction+incoming).applyfunc(simplify) == zeros(4,1)
+
+
+check_cylinder_weighted_grid()
+
 print("Auxiliary equalities and finite checks passed.")

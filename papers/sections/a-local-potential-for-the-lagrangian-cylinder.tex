@@ -1,0 +1,32 @@
+% !TeX root = ../interval-cylinders.tex
+\section{Lagrange 平面をもつ円筒上の局所ポテンシャル}
+\label{sec:cylinder-local-potential}
+
+\begin{corollary}\label{cor:cylinder-local-potential}
+前節の近似で $\phi_i=\phi(y_i^0,y_i^1,y_i^2)$ とおくと，
+固定した内側で
+\begin{equation}\label{eq:cylinder-local-potential}
+                \int|\widehat\kappa_i-dd^c\phi_i|^2\,dm_i\to0 .
+\end{equation}
+\end{corollary}
+\begin{proof}
+連鎖則で
+\[
+     dd^c\phi_i=\sum_{\alpha,\beta}g_{\alpha\beta}(y_i)
+                      \,dy_i^\alpha\wedge d^c y_i^\beta
+              +\sum_\alpha(\partial_\alpha\phi)(y_i)\,dd^c y_i^\alpha .
+\]
+第二の項は命題\ref{prop:cylinder-conjugate}で二乗積分が零に近づく．
+第一の項の各一形式は一様有界であり，枠での強極限をとる．
+$\sum g_{\alpha\beta}dy^\alpha\otimes dy^\beta$ は $U$ の計量であるから，
+結果は $U$ の正規直交基底 $u_j$ による
+$\sum u_j^\flat\wedge(Ju_j)^\flat$ である．
+$JU=V$ なのでこれは $\kappa$ に等しい．
+\end{proof}
+
+例えば上の固定領域に台をもつ閉四形式 $\xi_i$ で
+$\int|\xi_i|^2dm_i$ が有界なら，
+$\int\xi_i\wedge\widehat\kappa_i/V_i'\to0$ である．
+実際，$dd^c\phi_i$ の項を Stokes の公式で消せる．
+台が小さくなるにつれて二乗積分が大きくなる試験には，
+この結論だけでは足りない．

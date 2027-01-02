@@ -1,0 +1,43 @@
+% !TeX root = ../interval-cylinders.tex
+\section{周期の実部を座標とする三次形式}
+\label{sec:cylinder-real-affine}
+
+$K^\circ$ の小さい単連結な座標近傍をとる．
+$k'=2$ なら命題\ref{prop:cylinder-lattice-periods}の
+$\re(\omega_j dz)$ の局所原始関数を $y^j$，$j=1,2$ とする．
+$k'=1$ なら系\ref{cor:cylinder-four-cones}の平坦実座標をとる．
+これらを直線方向に一定に延長し，$y^0=x$ を加える．
+$Z_j=\nabla y^j$ と書く．
+
+\begin{lemma}\label{lem:cylinder-real-affine}
+$C(D)=R^{-1}H(D)R$ を $U$ 上で軸方向に零で延長する．
+$D,Y,T\in U$ に関し
+\[
+         C(D,Y,T)=\langle C(D)Y,T\rangle
+\]
+は全対称であり，
+\[
+       \nabla_D Z_j=-C(D)Z_j,\qquad
+       \operatorname{Hess}_{\mathcal Z}y^j(D,Y)=-C(D,Y,Z_j)
+\]
+となる．接続 $\nabla-C$ に関し $dy^j$ は平行である．
+特に，$y^0,y^1,y^2$ を実座標とするときの計量行列
+$g_{\alpha\beta}$ に対し，ある局所関数 $\phi$ があって
+\begin{equation}\label{eq:cylinder-real-affine}
+      g_{\alpha\beta}=\frac{\partial^2\phi}
+              {\partial y^\alpha\partial y^\beta},\qquad
+              \det(g_{\alpha\beta})=\text{正の定数}
+\end{equation}
+である．
+\end{lemma}
+\begin{proof}
+補題\ref{lem:cylinder-inversion}の二つの行列から全対称性が分かる．
+移動の式は $k'=2$ で命題\ref{prop:cylinder-special-curvature}の証明，
+$k'=1$ で $H=0$ と平坦性による．$Z_0=e$ の場合も成り立つ．
+従ってこの座標で三次形式は滑らかな代表をもつ．
+$\operatorname{Hess}y^j$ に $dy^j(C(D)Y)$ を加えると零である．
+従って座標ベクトルについて Levi--Civita 接続の係数は $C$ であり，
+$\partial_\gamma g_{\alpha\beta}=2C_{\gamma\alpha\beta}$ である．
+全対称性で二度原始関数をとることができる．
+$\tr C(D)=0$ なので行列式の対数の微分は零である．
+\end{proof}

@@ -224,3 +224,42 @@ K3 曲面の超 Kähler 計量が二次元に崩壊する場合に，
 符号の不定性を二乗で除くか，格子全体の逆冪和を使うと，
 特異点を例外として残さずに正則テンソルが得られる．
 その零点を用いて滑らかな領域を決め，特異点の距離も調べる．
+
+\subsection{六次元の Hessian と二つの長さの比}
+
+\begin{theorem}\label{thm:cylinder-hessian-equality}
+定理\ref{thm:cylinder-fifth-geometry}の状況で，
+第\ref{sec:cylinder-smooth-region}節の熱試験及び局所調和関数の
+近似の Hessian は，六次元の枠で
+\eqref{eq:cylinder-strong-hessian}に局所二乗強収束する．
+特に特異点の上に二乗の質量を失わない．
+$p_1=0$ なら，正則な周期の実部を積分して作る局所座標 $y^j$ と
+その調和近似 $y_i^j$ について，$dd^cy_i^j$ は局所二乗で零に近づく．
+また，これらの座標による局所ポテンシャルで
+\eqref{eq:cylinder-local-potential}が成り立つ．
+\end{theorem}
+\begin{proof}
+補題\ref{lem:cylinder-no-hessian-mass}と
+命題\ref{prop:cylinder-strong-hessian}で第一の主張を得る．
+後半は補題\ref{lem:cylinder-real-affine}，
+命題\ref{prop:cylinder-conjugate}，系\ref{cor:cylinder-local-potential}による．
+\end{proof}
+
+\begin{theorem}\label{thm:cylinder-gap-cost}
+本節の二仮定の下で $u_i\asymp r_i$ とする．
+\[
+           \frac{s_i}{r_i}\log\frac{s_i}{t_i}=O(1)
+             \quad\Longrightarrow\quad
+                              t_i=O(r_i s_i).
+\]
+特に $(s_i/r_i)\log(1/r_i)=O(1)$ ならば $t_i=O(r_i s_i)$ である．
+次数の発散も曲率の積分上界も仮定しない．
+\end{theorem}
+
+\cite[第58--64節]{Dual} では閉二形式に対する交叉数を使って
+二つの角座標を接続した．ここでは区間上の調和関数で
+外微分の小さい二形式を作り，移動の前後での実数の差を評価する．
+時間と最初の円周で作る格子の各正方形で誤差を見積もり，
+最後に全ての辺で足してから整数の条件を回復する．
+この方法では定理\ref{thm:cylinder-noncomplex}，
+\ref{thm:cylinder-lagrangian}の等位面の構成を使わない．

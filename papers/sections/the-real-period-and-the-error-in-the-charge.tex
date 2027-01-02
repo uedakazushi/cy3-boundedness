@@ -1,0 +1,71 @@
+% !TeX root = ../interval-cylinders.tex
+\section{実周期と二形式による量の比較}
+\label{sec:cylinder-local-approximate-period}
+
+第一の円周で $\theta^0=\vartheta/L_1$ とし，$\theta^0$ と $\theta'$ を
+それぞれ $z=Z_u/\tau_i$ と組にして，移動の三形式を
+$\beta^0_j,\beta'_j$ とする．接続の操作はまだ行わない．
+
+\begin{lemma}\label{lem:cylinder-local-approximate-period}
+各小区間の両端で一様に
+\begin{equation}\label{eq:cylinder-local-approximate-count}
+          A(z,\theta^0)=Q_0+o(1),\qquad
+                        \tau_i A(z,\theta')=o(1)
+\end{equation}
+である．また移動の和は
+\begin{equation}\label{eq:cylinder-local-approximate-period}
+       \sum_j\big(a_i\mathcal M_i(\beta^0_j)+b_i\mathcal M_i(\beta'_j)\big)
+              =O(1),\qquad b_i\sum_j\mathcal I_i(\beta'_j)\to-I'
+\end{equation}
+を満たす．
+\end{lemma}
+\begin{proof}
+\proofstep{両端の四形式}
+$\widehat h_i$ での枠で，$b_i\,dz$ は水平三方向，
+$a_i\,d\theta^0$ は $n_0^\flat/L_1$，
+$b_i\,d_x\theta'$ は $(\lambda')^\flat$ に近づく．
+これらの微分の一様上界と，補題\ref{lem:cylinder-window-mass}による
+管の質量の式と成分の平均収束が使える．
+従って $A(z,\theta^0)$ の極限は
+\[
+            \frac{w_0}{L_1}\,
+                   \frac{\vol_U\wedge n_0^\flat\wedge\Phi}{\vol_6}
+                       =Q_0
+\]
+である．ここで $\vol_6$ は極限の六次元枠の体積形式である．
+$\tau_i A(z,\theta')$ では
+$\vol_U\wedge(\lambda')^\flat\wedge\Phi=0$ を使う．
+以上で \eqref{eq:cylinder-local-approximate-count}が従う．
+
+\proofstep{三形式の重みつき積分}
+時間方向の縮約では $|\partial_u z|\le C/\tau_i$ であるから，
+三形式の時間積分の中の長さは，$\theta^0$ で $C b_i^{-3}$，
+$\theta'$ で $C b_i^{-3}/\tau_i$ 以下である．
+従って $1+G_i+W_i\le C T_i$ と
+\eqref{eq:cylinder-window-cost}より上界を得る．
+
+\proofstep{第二の角座標の周期}
+$D_j$ を水平枠での $-\partial_u Z_u$ の定数近似とする．
+すなわち \cite[命題61.1]{Dual} の $b$ に当たる．
+$\tau_i\partial_u\theta'=o(1)$ なので，時間方向の縮約で
+角座標を微分する項は $b_i$ を掛けた積分で $o(a_i)$ である．
+他の三項においては，補題\ref{lem:cylinder-window-mass}と
+命題\ref{prop:cylinder-completed-angle}により
+\[
+   b_i\mathcal I_i(\beta'_j)
+     =-a_i w_0
+       \langle\re\Theta,(\iota_{D_j}\vol_U)\wedge(\lambda')^\flat\rangle
+                                                +o(a_i)
+\]
+となる．実際，時間微分の係数は $1/\tau_i$，
+空間の三つの微分の係数は $b_i^{-3}$ であり，
+$w_0 b_i^3$ が管での重みつき質量の主項である．
+$\lambda'\in W$ なので補題\ref{lem:cylinder-angular-isometry}で
+この内積は $\langle R\pr_E D_j,\lambda'\rangle$ である．
+
+最後に \cite[命題63.2の証明]{Dual} の増分の和を用いる．
+$D_j$ における両端での変位の差の係数は，隣り合う小区間で
+枠を合わせれば差が一様に $o(1)$ なので，その総寄与は $o(1)$ である．
+残る熱座標の増分は，連続係数を区分線型に近似して部分積分すれば，
+辺に沿う積分に収束する．これで周期の主張を得る．
+\end{proof}

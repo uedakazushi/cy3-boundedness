@@ -1,0 +1,72 @@
+% !TeX root = ../interval-cylinders.tex
+\section{全ての途中の整数の一様評価}
+\label{sec:cylinder-shift-estimate}
+
+\begin{proposition}\label{prop:cylinder-shift-estimate}
+各頂点に基準の角座標をとり，命題\ref{prop:cylinder-second-motions}に
+記した二つの移動を，$p_1$ に条件を置かずにとれる．
+各辺での途中の全ての整数 $l$ は $\max\tau_i|l|=o(1)$ を満たし，
+接続後の三形式を $\beta^0_{i,e'},\beta^1_{i,e'}$ と書けば
+\begin{align}
+ \sum_{e'}\left(a_i\mathcal M_i(\beta^0_{i,e'})
+                      +b_i\mathcal M_i(\beta^1_{i,e'})\right)&=O(1),
+                                      \label{eq:cylinder-shift-estimate}\\
+              b_i\sum_{e'}\mathcal I_i(\beta^1_{i,e'})&\longrightarrow-I' .
+                                      \label{eq:cylinder-shift-period}
+\end{align}
+\end{proposition}
+\begin{proof}
+\proofstep{接続}
+\cite[補題64.1]{Dual} により，分点での第一の角座標の差は
+有界な実持ち上げ $h_0$ をもつ．第二の角座標では，同じ指標に対し
+\[
+                \theta'_1-\theta'_2=k\theta_2^0+h\bmod\Z,
+              \qquad |k|+\sup |h|=o(1/\tau_i)
+\]
+となる．この適用での全射性について補足する．
+第一の角座標の円を長さが $\tau_i$ と比較できる弧で被覆し，
+隣同士の弧の共通部分にも同じ下界を置く．
+$|Z_u|<3\tau_i/2$ と各弧の共通逆像は半径 $C b_i$ の球に入る．
+この球の必要な固定倍で二つの角座標を比較できるように
+命題\ref{prop:cylinder-completed-angle}の $M'$ をとる．
+各弧での差には，二つの微分の平均収束によって振動が $o(1)$ の
+実持ち上げがある．隣接する弧の重なりの逆像は
+命題\ref{prop:cylinder-log-threshold}の像の近似で空でない．
+そこで持ち上げを順に合わせ，一周の整数を引けば上の表示となる．
+弧の個数は $O(1/\tau_i)$ である．頂点では一組の基準をとり，
+基底とその有界な整数結合に同じ比較を使う．
+
+第一の角座標の接続には $h_0$ を線型に動かす．第二の移動で
+$\theta'_1+l\theta_1^0$ まで来たときは，
+$h+l h_0$ を引く移動を入れ，$\theta'_2+(l+k)\theta_2^0$ とする．
+従って次の小区間で加える整数は $l+k$ となる．全ての整数は
+この手続きだけで決まり，この段階では大きさに制限はない．
+
+\proofstep{自己に戻る上界}
+全辺の途中と終点を含め $M_i^*=\max\tau_i|l|$ とする．
+接続は $z$ を固定するので，加える実関数の絶対値に
+$C b_i^{-3}$ を掛けた量が三形式の長さの上界である．
+\eqref{eq:cylinder-window-cost}の両端の評価と
+\eqref{eq:cylinder-local-approximate-period}により，第一の移動の
+$a_i\mathcal M_i$ の総和は有界であり，第二の移動の
+$b_i\mathcal M_i$ の総和は $C(1+M_i^*)$ 以下である．
+同じ上界を途中までの部分にも使える．
+
+始点で $l=0$ として補題\ref{lem:cylinder-approximate-count}を
+途中までの第二の移動に使う．任意の分点で
+\[
+         \tau_i |A(z,\theta'+l\theta^0)|
+                      \le o(1)+C r_i(1+M_i^*) .
+\]
+始点の項に \eqref{eq:cylinder-local-approximate-count}を使った．
+同じ式を分点に使うと，左辺は
+$(Q_0-o(1))\tau_i|l|-o(1)$ 以上である．従って
+\[
+             (Q_0-o(1))M_i^*\le o(1)+C r_i(1+M_i^*) .
+\]
+$Q_0>0$ であるから $M_i^*\to0$ となる．
+よって第二の移動の接続項と加えた第一の移動の項は
+$b_i\mathcal M_i$ の和で $o(1)$ となる．
+$\mathcal M_i$ には重み一も含めたので周期の寄与も消え，
+\eqref{eq:cylinder-local-approximate-period}より両方の式を得る．
+\end{proof}

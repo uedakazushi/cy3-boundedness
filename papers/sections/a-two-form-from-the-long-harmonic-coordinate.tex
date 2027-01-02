@@ -1,0 +1,64 @@
+% !TeX root = ../interval-cylinders.tex
+\section{長い区間の調和関数から作る二形式}
+\label{sec:cylinder-small-derivative}
+
+以下 $p_1$ には条件を置かない．$p_2=0$ の位相を保つ．
+第\ref{sec:common-centre}節の中心の選択を行うとき，
+直径単位で区間の内側の調和座標に対する評価を加える．
+
+\begin{lemma}\label{lem:cylinder-small-derivative}
+補題\ref{lem:cylinder-local-lengths}までの条件とともに，
+任意の固定した $B'_M$ 上で適用できる次の条件を課せる．
+$\widehat h_i$ の単位で調和な実関数 $x_i$ があり，
+その勾配は一様有界で，軸方向の単位ベクトル $e$ を近似し，
+\begin{equation}\label{eq:cylinder-small-derivative}
+                \int_{B'_M}|\widehat\nabla^2 x_i|^2\,dm_i
+                                                   \le C_M r_i^2 .
+\end{equation}
+さらに
+\begin{equation}\label{eq:cylinder-new-form}
+        \Phi_i=p_1\widehat\kappa_i+
+                    p_3\iota_{\widehat\nabla x_i}\im\widehat\Theta_i
+\end{equation}
+は一様有界であり，$r_i^{-1}|d\Phi_i|$ の局所二乗積分は一様有界である．
+六次元の枠におけるその極限 $\Phi$ は
+\begin{equation}\label{eq:cylinder-new-limit}
+       \Phi|_W=dA_W,\qquad \Phi(W,U\oplus\R n_0)=0
+\end{equation}
+を満たす．
+\end{lemma}
+\begin{proof}
+\cite[補題55.1，定理79.1の証明]{Short} と同じく，直径単位で
+内側の少し大きい区間上の調和座標 $f_i$ をとる．
+極限の区間の密度を $\varrho$ とすると，正の定数倍を調整し
+$f'=1/\varrho$ としてよい．従って内部の閉区間で勾配に
+極限で正の下界があり，勾配の長さが二乗強収束する．
+調和関数の勾配上界と Bochner 公式より，さらに内側で
+$|\nabla^2_{h_i}f_i|^2$ の $\mu_i$ に関する積分が一様有界である．
+この関数を補題\ref{lem:cylinder-centre}の極大不等式に加え，
+中心での全ての球平均に上界を課す．同時に中心での勾配の長さを
+極限点 $x_*$ での $f'(x_*)$ に収束させる．
+局所的な条件は小さい閉区間を最初に固定し，
+そこでさらに内側に正の測度を残して課せる．
+
+$x_i=(f_i-f_i(o_i))/(r_i f'(x_*))$ とすれば
+\eqref{eq:cylinder-small-derivative}が従う．勾配の長さは
+各固定球で二乗平均で一に近づく．実際，中心での二進半径の平均の差を
+Poincaré 不等式で足すと，長さの中心値からの平均偏差が
+$O_M(r_i)$ である．従って極限関数は円筒で勾配の長さが一，
+Hessian が零の調和関数である．コンパクトな因子をもつ積ではこれは
+符号を除いて直線座標である．例えば極限は高々一次増大だから，
+$K$ の正の固有値 $\lambda$ に対する係数 $v$ は
+$v''=\lambda v$ より恒等的に零となる．この関数で軸の向きを定める．
+
+二形式の微分の評価は二つの平行形式と
+\eqref{eq:cylinder-small-derivative}による．
+$L$ への制限は $p_1 I_1+p_3 I_3=I$ に対応し，
+$E$ と $W$ を保つ．また $\iota_e\Theta$ の成分は
+$e,n_0$ との混合項をもたない．これで
+\eqref{eq:cylinder-new-limit}を得る．
+\end{proof}
+
+この二形式では $\bar\kappa_i$ との対の代わりに $W$ での
+係数一を使えるが，閉性には \eqref{eq:cylinder-small-derivative}に
+由来する誤差を伴う．

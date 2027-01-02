@@ -1,0 +1,43 @@
+% !TeX root = ../interval-cylinders.tex
+\section{実数の誤差の上界から決まる整数}
+\label{sec:cylinder-integer-recovery}
+
+\begin{lemma}\label{lem:cylinder-integer-recovery}
+命題\ref{prop:cylinder-shift-estimate}で各辺の終点で残る整数
+$k_{i,e'}$ は，十分先で
+\begin{equation}\label{eq:cylinder-integer-recovery}
+                               \sum_{e'} k_{i,e'}=0
+\end{equation}
+を満たす．
+\end{lemma}
+\begin{proof}
+頂点 $v$ の基準で $n_{i,v}=A(z_v,a_{*,v})$ とおく．
+$n_{i,v}=Q_0+o(1)$ である．
+第一の移動に補題\ref{lem:cylinder-approximate-count}と
+\eqref{eq:cylinder-shift-estimate}を使うと，連結性から，
+固定した一頂点 $v_0$ に対して
+\[
+                      \max_v|n_{i,v}-n_{i,v_0}|=O(r_i)
+\]
+である．第二の移動に同じ補題を使って全ての辺で加える．
+各頂点の基準では第二の指標の整数結合が釣り合っており，
+$A$ の角微分に関する線型性により，その項の和は厳密に消える．
+$e'_+$ を辺の終点とすれば
+\[
+   \left|\sum_{e'} k_{i,e'}n_{i,e'_+}\right|
+        \le r_i a_i\sum_{e'}\mathcal M_i(\beta^1_{i,e'})
+        =O(r_i/\tau_i).
+\]
+従って
+\[
+      n_{i,v_0}\left|\sum_{e'}k_{i,e'}\right|
+             \le O(r_i/\tau_i)+ C r_i\sum_{e'}|k_{i,e'}|=o(1).
+\]
+最後に辺の個数が固定され，$\max\tau_i|k_{i,e'}|=o(1)$，
+$r_i/\tau_i\to0$ であることを使った．$Q_0>0$ かつ和が整数だから
+\eqref{eq:cylinder-integer-recovery}となる．
+\end{proof}
+
+この議論では各 $n_{i,v}$ は整数でなくてもよい．
+その極限だけで置き換えると，発散しうる整数に掛かる誤差を
+制御できなくなる．第一の移動を使って差の上界を求めたのはこのためである．

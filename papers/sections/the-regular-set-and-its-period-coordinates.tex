@@ -1,0 +1,36 @@
+% !TeX root = ../interval-cylinders.tex
+\section{正則な周期を使う領域}
+\label{sec:cylinder-smooth-region}
+
+第\ref{sec:cylinder-character-sum}節の仮定を保つ．
+$k'=1$ なら $F_2$，$k'=2$ なら $\mathfrak D$ の零点の集合を
+$\Sigma$ と書き，$K^\circ=K\setminus\Sigma$ に記号を統一する．
+円筒を $\mathcal Z=\R\times K$ とし，
+$\mathcal Z^\circ=\R\times K^\circ$ とおく．
+両方の階数で，$K^\circ$ には滑らかな計量 $g$ があり，
+\begin{equation}\label{eq:cylinder-curvature-saturation}
+       K_g=2|P|^2,\qquad
+      \sum_{a,b}|\langle H_{ab},D\rangle|^2=K_g|\pr_E D|^2
+                           \quad(D\in U)
+\end{equation}
+がほとんど至る所成り立つ．これは
+命題\ref{prop:cylinder-one-character-flat}，
+命題\ref{prop:cylinder-special-curvature}と
+系\ref{cor:cylinder-vertical-shape}による．
+特に滑らかな部分で右辺の係数は軸座標によらない．
+
+以下，$\widehat h_i,m_i$ の単位を用いる．
+熱試験 $f$ は時刻一の熱核の有限な実一次結合とし，
+$f_i$ を対応する点での熱核を使う近似とする．
+\cite[第18.2，20.2，21.3節]{XLi} の枠に使う関数である．
+必要に応じて，局所調和関数と，その局所一様かつ勾配が局所二乗強収束する
+調和近似を用いる \cite[系4.12，定理4.4]{AH}．
+熱試験では正の熱時間が固定されており，勾配，Laplacian とその勾配は
+各固定球で有界である．関数と勾配の強収束のほか，Laplacian にも
+局所二乗強収束が使える．実際，Laplacian の一様有界性と
+一様 Lipschitz 性で部分列極限をとれば，試験による部分積分で
+$\Delta f$ と同定できる．
+
+局所的な二乗一様可積分性とは，任意の固定した内側の有界領域において，
+$m_i$ 測度が零に近づく任意の集合列上の二乗積分が零に近づくことをいう．
+測度としての二乗の弱収束だけではこの性質は従わない．

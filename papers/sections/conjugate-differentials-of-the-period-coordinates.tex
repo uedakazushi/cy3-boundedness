@@ -1,0 +1,44 @@
+% !TeX root = ../interval-cylinders.tex
+\section{周期座標の共役微分}
+\label{sec:cylinder-conjugate}
+
+ここから次節の終わりまで $p_1=0$ を仮定する．$p_2=0$ の位相を
+使えば $p_3=\pm1$，$R=-I_2 I|_E$ は符号を除いて $J|_E$ である．
+$J$ は $U$ から $V$ への等長写像となる．
+$\widehat h_i$ での計量双対を使って
+\[
+                  d^c f=(J\nabla f)^\flat=-df\circ J
+\]
+と定める．
+
+\begin{proposition}\label{prop:cylinder-conjugate}
+$y^j$ の調和近似 $y_i^j$ に対し，任意の内側の固定領域で
+\begin{equation}\label{eq:cylinder-conjugate}
+                \int |dd^c y_i^j|^2\,dm_i\longrightarrow0
+                         \qquad(0\le j\le2)
+\end{equation}
+となる．$d^cy_i^j$ は余閉であり，六次元の枠での極限は
+$(JZ_j)^\flat$ である．
+\end{proposition}
+\begin{proof}
+$U$ の正規直交枠の後にその $J$ 倍を置く．
+補題\ref{lem:cylinder-real-affine}と
+命題\ref{prop:cylinder-strong-hessian}によれば，この順序で
+$\nabla^2 y_i^j$ の強極限は
+\[
+                    \begin{pmatrix}
+                      -C(Z_j)&0\\0&C(Z_j)
+                    \end{pmatrix}
+\]
+である．下のブロックは $J^{-1}H(Z_j)J$ であり，
+$H(Z_j)n_0=0$ と $R=\pm J|_E$ を用いた．
+この行列は $J$ と反可換である．
+従って左から $J$ を掛けたものは対称となる．
+$J$ は平行であり，$dd^c y_i^j$ は
+$J(\nabla^2 y_i^j)^\sharp$ の交代化であるから，
+二乗強収束により \eqref{eq:cylinder-conjugate}を得る．
+また任意の対称行列に歪対称行列を掛けると跡が零で，余閉性が従う．
+\end{proof}
+
+\eqref{eq:cylinder-conjugate}は近似列の各項で
+$y_i^j$ の正則な共役関数が存在することを意味しない．

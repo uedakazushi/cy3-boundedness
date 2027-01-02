@@ -1,0 +1,41 @@
+% !TeX root = ../interval-cylinders.tex
+\section{時間を含む管上の第五の指標}
+\label{sec:cylinder-completed-angle}
+
+\begin{proposition}\label{prop:cylinder-completed-angle}
+小区間ごとに $\{0\le u\le1,\ |Z_u|\le M'\tau_i\}$ の近くで
+滑らかな円周値関数 $\theta'(u,\cdot)$ を選び，
+\begin{equation}\label{eq:cylinder-completed-angle}
+              b_i|d_x\theta'|_{\widehat h_i}\le C,\qquad
+                       \tau_i|\partial_u\theta'|=o(1)
+\end{equation}
+とできる．ここで $d_x$ は空間六方向の微分である．
+また各固定時刻の $g_i^b$ の固定球で，管に属する部分において，
+空間微分の枠成分は $(\lambda')^\flat$ に平均二乗で近づく．
+この収束では積分を球全体の測度で割る．
+$M'$ は必要な任意の固定数とし，底の $M$ と近傍の余裕は
+それに応じて先に選ぶ．
+\end{proposition}
+\begin{proof}
+底の格子頂点を中心とする半径三の球で覆い，半径二の球で一となる
+台つき関数の和で割って一の分割をとる．底の境界近くでも使えるように，
+固定幅の拡大を行ってから制限する．
+重なりは有界であり，分割の微分も一様有界である．
+$\theta_a-k_a$ は任意の重なりの全逆像で互いに $o(1)$ 以内である．
+従ってその差の絶対値の小さい実持ち上げの和は
+三重の重なりで零である．底の分割を $\Pi$ で引き戻して，
+これらの差を平均すれば，一つの円周値関数 $\theta'$ が得られる．
+
+$\Pi$ の微分の長さは今の単位で有界であり，
+分割を微分する項は時間方向も含め一様に $o(1)$ である．
+$\theta_a$ 自体は時間に依存しないから
+$|\partial_s\theta'|=o(1)$ となる．
+空間微分には各局所持ち上げの上界と二乗平均収束を用いる．
+固定時刻の固定球で使う個数には一様上界があるので，
+主張する収束を得る．
+\end{proof}
+
+\cite[命題62.1]{Dual} に対応する結論が得られた．
+ここでは閉二形式との対を用いる全射性と外微分との正確な交換を，
+命題\ref{prop:cylinder-log-threshold}の像の近似と
+補題\ref{lem:cylinder-sum-of-defects}の誤差の総和に置き換えた．

@@ -1,0 +1,59 @@
+% !TeX root = ../interval-cylinders.tex
+\section{第一の円周の短い弧に対応する質量}
+\label{sec:cylinder-window-mass}
+
+長さを $b_i$ で割り，時間変数を $s=u/\tau_i$ と書く．
+空間の計量を $g_i^b=b_i^{-2}\widehat h_i$，
+二形式を $\Phi_i^b=b_i^{-2}\Phi_i$ とする．
+\[
+       \pi_s=(z,\vartheta/\tau_i),\quad
+       \Pi=(s,\pi_s),\quad
+       d\mu_i^b=(a_i/b_i^4)dm_i,\qquad
+       v_i^b=V_i'/(a_i b_i^2)
+\]
+とおく．$\vartheta/\tau_i$ は長さ $L_1/\tau_i$ の円周に値をとり，
+$dV_{g_i^b}=v_i^b\,d\mu_i^b$ である．
+この節以降，$\Pi$ の計算では時間方向に $ds^2$ を直和する．
+
+\begin{lemma}\label{lem:cylinder-window-mass}
+小区間と $0\le u\le1$ について一様に
+\begin{equation}\label{eq:cylinder-window-mass}
+       m_i(\mathcal U_j(u,M))\le C_M b_i^3,\qquad
+          b_i^{-3}\int\varphi(z)\,dm_i\longrightarrow w_0 .
+\end{equation}
+さらにこの管では，枠の誤差，$\Phi_i$ の成分の誤差と
+$\pi_s$ の四つの微分の $g_i^b$ での枠成分の誤差の二乗積分が
+$m_i$ に関して $o(b_i^3)$ である．
+\end{lemma}
+\begin{proof}
+各円周の点を中心に長さが有界な弧をとる．$z$ の値も固定有界な
+範囲に限ると，命題\ref{prop:cylinder-log-threshold}の二つの主張から，
+その逆像は $g_i^b$ の一つの固定球に含まれる．
+\eqref{eq:cylinder-fifth-data}より $\mu_i^b$ 測度は有界であり，
+$\pi_s$ の実四成分への射影による極限の測度は $Q_0\,d\mathcal L^4$
+である．実際，指定の中心値から $o(1)$ の点を基点にとれる．
+従ってこの弧と $z$ の有界な範囲に台をもつ一様有界かつ
+一様 Lipschitz な関数での積分は，この測度での積分からの差が
+一様に $o(1)$ となる．誤差の一様性は，反する球の列で
+中心の時刻と座標を部分列で収束させればよい．
+
+円周を長さ一程度の弧 $O(\tau_i^{-1})$ 個で覆い，
+一様 Lipschitz な一の分割をとる．各項の積分の主項を加えれば
+$\varphi(z)$ について $Q_0L_1/\tau_i$ である．
+$\mu_i^b$ から $m_i$ に戻すと $b_i^4/a_i=b_i^3\tau_i$ が掛かる．
+これで二式となり，微分や成分の比較も同じ被覆により従う．
+\end{proof}
+
+同様の比較が時間も含めて使える．
+局所的な $s$ の増分を $t$，実四方向を $(y,\ell)$ とし，
+小区間での $-\partial_u Z_u$ の定数近似の極限を $D$ と書くと，
+$\Pi$ の極限は，トーラスを除く射影に
+\[
+                       (t,y,\ell)\longmapsto(t,y-tD,\ell)
+\]
+を合成したものである．これは \cite[命題61.1の式と第62節]{Dual} と
+同じ計算で，行列式は一である．
+実際，$\partial_s z=\partial_u Z_u$ であり，$\partial_s(\vartheta/\tau_i)=0$
+である．$\Pi$ の固定球の逆像の空間方向の広がりも有界である．
+時刻を固定倍の $\tau_i$ だけ動かしても $Z_u$ は $O(\tau_i)$ しか
+変わらないからである．

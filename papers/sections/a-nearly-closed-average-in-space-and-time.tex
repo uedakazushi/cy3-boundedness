@@ -1,0 +1,76 @@
+% !TeX root = ../interval-cylinders.tex
+\section{時間を含む五次元の底での平均}
+\label{sec:cylinder-almost-average}
+
+今の単位で
+\[
+           \mathcal D_i=[0,\tau_i^{-1}]\times[-M,M]^3
+                      \times(\R/(L_1/\tau_i)\Z)
+\]
+を考える．近傍へは固定幅の余裕をとる．
+$\psi$ を五次元の半径 $1/10$ の球に台をもつ積分一の滑らかな
+非負関数とする．時間も含めた局所微分形式 $\beta$ について
+\[
+    T^0\beta=(Q_0 v_i^b)^{-1}\psi*\Pi_*(\beta\wedge\Phi_i^b),\qquad
+           h=T^0 1,\qquad T\beta=h^{-1}T^0\beta
+\]
+とする．押し出しはカレントで行い，底の試験形式は
+$\beta\wedge\Phi_i^b$ の後に引き戻して掛ける．底の向きは
+時間，水平三方向，第一の円周の順である．
+
+中心 $a$ の半径が固定した球に台の余裕をもって使うため，
+やや大きい固定半径 $C_*$ で
+\[
+       \epsilon_a=
+         \left(\int_{\Pi^{-1}B_{C_*}(a)}
+                     |d\Phi_i^b|^2_{g_i^b}\,ds\,d\mu_i^b\right)^{1/2}
+\]
+とする．
+
+\begin{lemma}\label{lem:cylinder-almost-average}
+$h=1+o(1)$ が一様に成り立つ．$T$ は定数を保ち，
+関数と一形式について，中心 $a$ から固定した距離の範囲で
+\begin{equation}\label{eq:cylinder-almost-average}
+        |T\beta|\le C\sup|\beta|,\qquad
+        |dT\beta-Td\beta|\le C\epsilon_a\sup|\beta|
+\end{equation}
+となる．分母の切断や局所形の延長は，計算する台の外で行う．
+\end{lemma}
+\begin{proof}
+命題\ref{prop:cylinder-log-threshold}と前節の比較から，
+$\Pi$ の固定球の逆像の $ds\,d\mu_i^b$ 測度は有界である．
+微分の成分と $\Phi_i^b$ の成分は有界で，それぞれ極限での
+射影と \eqref{eq:cylinder-new-limit}に二乗平均で近づく．
+従って $h$ の計算で五座標の外積に $\Phi_i^b$ を掛けた係数は
+一に近づく．$\mu_i^b$ の測度の係数 $Q_0$ が分母と消え，
+$h=1+o(1)$ となる．これは座標の全射性を使わない計算である．
+第一の上界も同じ体積の上界で従う．
+微分と畳み込みは交換し，押し出しにも台の境界の項がないから，
+$dT^0\beta-T^0d\beta$ は符号を除き，$\Phi_i^b$ を
+$d\Phi_i^b$ に替えた項である．Cauchy--Schwarz 不等式で
+この項と，$\beta=1$ に対して得る $dh$ を抑えればよい．
+\end{proof}
+
+\begin{lemma}\label{lem:cylinder-sum-of-defects}
+各小区間で底に間隔が一と比較できる直方格子を置く．
+頂点全体について，全小区間にわたって
+\begin{equation}\label{eq:cylinder-sum-of-defects}
+             \sum_{j,a}\epsilon_a^2\le C r_i^2 a_i,\qquad
+             \sum_{j,a}\epsilon_a\le C r_i/\tau_i=o(1)
+\end{equation}
+である．
+\end{lemma}
+\begin{proof}
+一つの底で固定半径の球の重なりは有界である．
+$|d\Phi_i^b|_{g_i^b}=b_i r_i W_i$，
+$ds=du/\tau_i$ と \eqref{eq:cylinder-window-cost}より
+\[
+    \sum_{j,a}\epsilon_a^2
+       \le C(b_i r_i)^2\frac{a_i}{b_i^4\tau_i}
+                          \frac{b_i^3}{a_i}
+       = C r_i^2 a_i .
+\]
+底のうち幅が増えるのは時間と第一の円周だけなので，
+全頂点数は $O(1/(a_i\tau_i^2))$ である．
+Cauchy--Schwarz 不等式で第二の評価を得る．
+\end{proof}

@@ -1,0 +1,47 @@
+% !TeX root = ../interval-cylinders.tex
+\section{閉性に誤差をもつ二形式による角座標の評価}
+\label{sec:cylinder-approximate-count}
+
+命題\ref{prop:cylinder-log-threshold}の選択を使う．以下，
+\[
+                        r_i/\tau_i\longrightarrow0
+\]
+を併せて仮定し，矛盾を導く．
+命題\ref{prop:cylinder-fifth-necessary}で $I'\ne0$ となる
+有限標本を選び，必要ならば零の指標を付けた辺を加えて連結にする．
+各辺は小区間に分けられている．
+
+$z=Z_u/\tau_i$ とおく．$\R^3$ の単位開球に台をもち積分一となる
+滑らかな非負の放射対称関数 $\varphi$ と
+$\alpha=\varphi\,dz^1\wedge dz^2\wedge dz^3$ を使う．
+角座標 $\theta$ に対し
+\[
+       \sigma(z,\theta)=z^*\alpha\wedge d\theta,\qquad
+       A(z,\theta)=\frac{a_i}{V_i'}\int\sigma(z,\theta)\wedge\Phi_i
+\]
+とする．ここで $dV_{\widehat h_i}=V_i'dm_i$ である．
+$A$ は実数であり，整数性を要請しない．
+$\beta$ を \cite[第58節]{Dual} の移動により定める三形式，
+すなわち時間も含めた $\sigma$ の時間方向の縮約を積分したものとする．
+これらの形式は空間方向に零延長する．
+
+\begin{lemma}\label{lem:cylinder-approximate-count}
+$z,\theta$ を同時に動かすとき，両端の差に対して
+\begin{equation}\label{eq:cylinder-approximate-count}
+        \big|A(z_1,\theta_1)-A(z_0,\theta_0)\big|
+                 \le r_i a_i\int|\beta| W_i\,dm_i .
+\end{equation}
+従って，第一の移動で $a_i\int|\beta|W_i\,dm_i=O(1)$ ならば
+右辺は $O(r_i)$ で，第二の移動で
+$b_i\int|\beta|W_i\,dm_i=O(1)$ ならば $O(r_i/\tau_i)$ である．
+\end{lemma}
+\begin{proof}
+$d\beta=\sigma(z_1,\theta_1)-\sigma(z_0,\theta_0)$ である．
+$d(\beta\wedge\Phi_i)$ を積分すれば
+$\int d\beta\wedge\Phi_i=\int\beta\wedge d\Phi_i$ だから，
+$W_i=r_i^{-1}|d\Phi_i|$ により従う．
+\end{proof}
+
+これ以降，$\mathcal N_i$ に加えて
+$\mathcal M_i(\beta)=\int|\beta|(G_i+W_i+1)\,dm_i$ を使う．
+$G_i$ は調和射影のために，$W_i$ は上の実数の変化のために必要である．

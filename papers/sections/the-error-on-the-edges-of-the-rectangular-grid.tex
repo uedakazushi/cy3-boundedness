@@ -1,0 +1,64 @@
+% !TeX root = ../interval-cylinders.tex
+\section{格子の辺で比較する定数と正方形での誤差}
+\label{sec:cylinder-edge-constant}
+
+各辺の始点で固定した第五の指標を移動し，小区間の左端での値を
+$\lambda'$ とする．前節の直方格子の間隔を $1/2$ 以上一以下とし，
+円周にも等間隔で頂点をとる．以下，底の各頂点 $a$ の近くで
+使う角座標を $\theta_a$ とする．これは時間に依存しない．
+各固定した大きい半径の球の逆像を含む空間の球に定義し，
+$g_i^b$ で微分が有界で，その枠成分が $(\lambda')^\flat$ に
+局所二乗平均収束するものをとる．
+実際，命題\ref{prop:cylinder-log-threshold}の標識つきの極限に
+\cite[補題58.1の証明]{Torus} の余弦と正弦の近似を使える．
+この局所近似は同稿の等位面での角座標の構成を要しない．
+半径は以下の各比較に十分大きい定数に固定し，前節の $C_*$ には
+さらに余裕をとる．
+
+\begin{lemma}\label{lem:cylinder-edge-constant}
+隣接する頂点と，距離が固定定数以下の比較に使う頂点の対に対し
+$c_{ab}\in\R/\Z$ を $c_{ab}=-c_{ba}$ として選び，
+次の二つを満たすようにできる．
+\begin{enumerate}
+\item 隣接する近傍の重なり全体の逆像で
+$\theta_a-\theta_b-c_{ab}=o(1)$ が円周内で一様に成り立つ．
+\item 小さい三角形で
+$\operatorname{dist}(c_{ab}+c_{bc}+c_{ca},0)\le
+C(\epsilon_a+\epsilon_b+\epsilon_c)$ である．
+特に各座標長方形の四辺の和は四頂点の $\epsilon$ の和の定数倍以下である．
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+近い中心の角座標の差は，必要な全逆像を含む空間の一つの球で
+一つの定数から $o(1)$ だけ異なる．これは両微分の差の
+二乗平均収束，Poincaré 不等式と勾配の上界による．
+従って絶対値が二以下の実持ち上げ $g_{ab}=-g_{ba}$ を選べる．
+三つの差の和は一定の整数である．
+重なりの逆像の連結性は不要であり，和の振動が一より小さいことと，
+近くの対象を全て含む大きい球での比較を使う．
+
+$A_a=T d\theta_a$ とおく．前節の補題によって
+\[
+            |dA_a|\le C\epsilon_a,\qquad
+          |dTg_{ab}-(A_a-A_b)|\le C\epsilon_a .
+\]
+さらに $A_a=o(1)$ が一様である．
+実際，その極限の係数には
+$(\lambda')^\flat\wedge\Phi$ を $W$ の二方向と
+時間を含む一方向に評価したものが現れる．
+$\lambda'\in W$ と \eqref{eq:cylinder-new-limit}によりこれは零である．
+前節の時間を混ぜた射影でも同じである．
+半径の固定された平坦な座標球で
+\[
+                  h_a(y)=\int_{[a,y]} A_a
+\]
+とおけば $|h_a|=o(1)$，$|dh_a-A_a|\le C\epsilon_a$ である．
+最後は線分の積分を微分して $dA_a$ を用いる公式である．
+従って $Tg_{ab}-h_a+h_b$ は共通部分で振動が
+$C(\epsilon_a+\epsilon_b)$ 以下である．
+比較する各対の中点におけるこの値を法一で $c_{ab}$ とする．
+三つの頂点で共通の点に移し，$T$ が定数を保つことを使えば
+三角形の評価が従う．また，$g_{ab}$ は一つの定数に近く，
+補題\ref{lem:cylinder-almost-average}から $Tg_{ab}$ も同じ定数に
+一様に近い．これで第一の主張となる．
+\end{proof}

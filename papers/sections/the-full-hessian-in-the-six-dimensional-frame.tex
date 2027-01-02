@@ -1,0 +1,53 @@
+% !TeX root = ../interval-cylinders.tex
+\section{六次元の枠における Hessian の強収束}
+\label{sec:cylinder-strong-hessian}
+
+\begin{proposition}\label{prop:cylinder-strong-hessian}
+補題\ref{lem:cylinder-no-hessian-mass}の Hessian は
+局所的に二乗一様可積分である．六次元の枠における二乗強極限は
+$U\oplus V$ に関して
+\begin{equation}\label{eq:cylinder-strong-hessian}
+                \begin{pmatrix}
+                   \operatorname{Hess}_{\mathcal Z} f&0\\
+                   0&H(\nabla f)
+                \end{pmatrix}
+\end{equation}
+である．ここで強収束は，正の余裕のある枠での成分の二乗強収束と，
+それらの枠を増やしてほとんど至る所を尽くすときに，
+残りの二乗積分を任意に小さくできることを意味する．
+\end{proposition}
+\begin{proof}
+補題\ref{lem:cylinder-vertical}と補題\ref{lem:cylinder-bochner}の
+弱収束の計算を使う．水平方向では内在的な Hessian である．
+垂直方向では，$df_i$ を枠に評価したスカラーの垂直微分の弱極限が
+零であるから，$v,w\in V$ に対して
+$-\langle\nabla f,S_v w\rangle=\langle H_{vw},\nabla f\rangle$
+が得られる．この計算には直線変数に依存する $f$ も使える．
+実際，$H_{vw}\in E$ で，直線速度は平行であり，
+垂直微分では直線変数も一定である．混合成分の弱極限は
+水平方向の接続が $U,V$ を保つことから零である．
+
+\eqref{eq:cylinder-curvature-saturation}によりこの弱極限 $B_f$ の
+二乗長は \eqref{eq:cylinder-no-hessian-mass}の右辺の密度に等しい．
+これから強収束と一様可積分性を同時に得る手順を述べる．
+固定した内側のコンパクト部分で一となる非負の連続切断 $\chi$ をとる．
+$\chi m$ の二乗積分の意味で $B_f$ を，各々の枠の一形式の
+テンソル積の有限和 $B^\epsilon$ で，誤差 $\epsilon$ 以内に近似する．
+実際，正の Gram 行列式に閾値を設けた可算個の枠を使い，
+有限個まででほとんど尽くしてから，係数を有界に切り，
+連続関数で二乗近似すればよい．枠を正規直交化するときは
+分母に切断を使う．このテンソル和を近似列で作った $B_i^\epsilon$ は
+$\epsilon$ を固定して一様有界で，二乗長の積分は収束する．
+各項との内積の弱収束と補題\ref{lem:cylinder-no-hessian-mass}から
+\[
+          \lim_i\int\chi_i|\nabla^2 f_i-B_i^\epsilon|^2\,dm_i
+             =\int\chi |B_f-B^\epsilon|^2\,dm\le\epsilon^2 .
+\]
+ここで $\chi_i$ は一様収束する切断である．
+よって $m_i$ 測度が消える部分の $\nabla^2 f_i$ の二乗積分の上極限は
+$2\epsilon^2$ 以下である．$\epsilon$ を零に近づければよい．
+同じ式から成分の強収束も従う．
+\end{proof}
+
+特に，熱試験の有界な勾配と平行形式の多重線型演算で作った場は，
+共変微分について局所的な二乗一様可積分性をもつ．
