@@ -1,0 +1,51 @@
+% !TeX root = ../surface-characters.tex
+\section{正の跡をもつ場の長さの対数}
+\label{sec:a-logarithm-for-the-field-of-positive-trace}
+
+以後 $\cN\subset A$ とし，
+\[
+                 U=\tfrac12\log(1+|Z|^2),\qquad
+                       B_0=Z/(1+|Z|^2)^{1/2}
+\]
+とおく．$U$ はこの節以降のスカラーである．
+定理\ref{thm:a-field-with-constant-divergence-in-the-frames}より
+$U\in L^2(m)$ である．
+
+\begin{lemma}\label{lem:a-logarithm-for-the-field-of-positive-trace}
+$v\in D(\Delta)$ とし，
+\[
+       \mathcal A(v)=-C(\nabla v,B_0,B_0),\qquad
+       \mathcal B(v)=\langle Z,\nabla v\rangle/(1+|Z|^2)
+\]
+と書く．任意の有界 Lipschitz 関数 $\eta$ に対し
+\begin{align}
+       \int U(\eta\Delta v+\langle d\eta,dv\rangle)\,dm
+                    &=-\int\eta\big(\mathcal A(v)+\mathcal B(v)\big)\,dm ,
+                    \label{eq:a-logarithm-for-the-field-of-positive-trace}\\
+         \|\mathcal A(v)\|_2&\le\tfrac23\|\Delta v\|_2,\qquad
+                        |\mathcal B(v)|\le |dv|/2 .\notag
+\end{align}
+また $U$ を導関数が有界な $C^1$ 関数 $\chi(U)$ に替えれば
+右辺の被積分関数には $\chi'(U)$ が掛かる．
+\end{lemma}
+\begin{proof}
+$\nabla_X Z=X-C_X Z$ と三次形式の対称性により，
+枠での $dU(\nabla v)$ は二つの項の和である．
+単位ベクトル $e=Z/|Z|$ を使い，零点では任意の単位ベクトルを
+選ぶ．\eqref{eq:surface-shift-c}から
+$\|C(\nabla v,e,e)\|_2\le(7/12+1/12)\|\Delta v\|_2$ である．
+これに $|B_0|^2\le1$ を掛けて上界を得る．
+$\mathcal B$ には実数の不等式を用いただけである．
+
+有界な $\chi$ と熱試験に対しては，
+命題\ref{prop:scalar-integration-on-a-collapsed-surface}を
+$\eta\chi(U)$ に適用する．各枠の正の閾値では微分の長さが
+$C(1+|C|)$ で抑えられ，辺上の微分を用いる同節末の判定が使える．
+有界性を外すには，導関数を一様に有界に保って
+$\chi$ を切断し，左辺で $L^2$ 収束，右辺で優収束を使う．
+最後に上の二つの上界とグラフノルムの近似で
+$v\in D(\Delta)$ に移れる．
+\end{proof}
+
+$U$ の微分そのものについて $Y$ 全体で二乗可積分性を
+仮定していない．

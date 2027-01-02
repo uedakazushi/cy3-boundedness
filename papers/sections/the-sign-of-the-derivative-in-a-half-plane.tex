@@ -1,0 +1,53 @@
+% !TeX root = ../surface-characters.tex
+\section{半平面における法線方向の微分の符号}
+\label{sec:the-sign-of-the-derivative-in-a-half-plane}
+
+\begin{proposition}\label{prop:the-sign-of-the-derivative-in-a-half-plane}
+$\alpha=\pi$ のとき $\mathcal L_\infty$ は $Y_1$ のみに依存し，
+開半直線で非減少な代表をもつ．
+\end{proposition}
+\begin{proof}
+補題\ref{lem:any-flat-half-plane-tangent-and-its-measure}により
+$\partial_X\log\omega=0$，
+$q=\partial_{Y_1}\log\omega\ge0$ である．
+命題\ref{prop:the-radial-cost-in-the-interior-of-a-sector}の
+$X$ 方向から $\partial_X U_\infty=0$ である．
+さらに \eqref{eq:the-bochner-integral-against-a-linear-coordinate}の
+左辺の極限は $X$ に対して零なので，
+$\int \eta_i|C^i_{X_i}|_i^2\,dm_i'\to0$ である．
+非負試験を内側で一になるように選べば，内部で局所的に
+$|C^i_{X_i}|_i\to0$ が $L^2$ で成立する．
+
+前節の $Y_i'$ について $T_i'=\tr C^i_{Y_i'}$ とすると
+\begin{equation}\label{eq:the-sign-of-the-derivative-in-a-half-plane}
+          C^i(Y_i',B_0^i,B_0^i)
+                     -\langle B_0^i,Y_i'\rangle_i^2 T_i'
+                                  \longrightarrow0
+\end{equation}
+が内部で局所 $L^1(m_i')$ で成り立つ．実際，
+$\mathsf G_i$ が単位行列に十分近い部分で二勾配を
+Gram--Schmidt の方法で正規直交化する．
+厳密な正規直交枠では $C^i_{Y_i'}$ の第一行と第一列は
+三次形式の対称性により $|C^i_{X_i}|_i$ で抑えられる．
+従って上の差の絶対値の上界として
+\[
+     C |C^i_{X_i}|_i+
+       C|\mathsf G_i-I|\big(|C^i_{X_i}|_i+|C^i_{Y_i'}|_i\big)
+\]
+を使える．正規直交化の誤差には二つの勾配が一様に独立であることを
+用いた．この上界の積分は零に近づく．残る部分の測度は零に近づき，
+差の二乗積分は一様有界なので，そこでも主張が従う．
+
+補題\ref{lem:a-directional-derivative-of-the-two-logarithms}と
+補題\ref{lem:compactness-of-the-direction-of-the-affine-field}により，
+\eqref{eq:the-sign-of-the-derivative-in-a-half-plane}の極限は
+$-\partial_{Y_1} U_\infty-b q=0$ となる．従って
+\[
+            \partial_{Y_1} \mathcal L_\infty=(1-b)q\ge0 .
+\]
+任意の相対コンパクトな領域でこの不等式が得られるから，
+主張が従う．
+\end{proof}
+
+$U_\infty$ 自身は法線方向に非増加であり得る．
+密度の対数を足した量に対して必要な符号を得た．

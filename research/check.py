@@ -3879,4 +3879,20 @@ def check_sector_capacity_threshold():
     assert simplify((s*s/(s*r+1)/(s+4)-1/r)+(4*r*s+s+4)/(r*(s*r+1)*(s+4)))==0
 check_sector_capacity_threshold()
 
+# Surface characters §§210–227. The logarithmic mean, the radial
+# differential inequality, and the product of the costs over the tree.
+def check_sector_flux_growth():
+    from sympy import sqrt, diff
+    u,v,r,h,b,t,n,k,e,l=symbols("u v r h b t n k e l")
+    assert simplify(diff((1+t*t)**R(-1,2)*t,t)-(1+t*t)**R(-3,2))==0
+    assert expand(b-2*b*b-(R(1,8)-2*(b-R(1,4))**2))==0
+    assert sqrt(R(1,8))<R(1,2)
+    assert expand(h-b*h-(1-b)*h)==0
+    # The mass quotient in the exterior gradient cancels at the outer cutoff.
+    assert simplify(r*r*(u/v)*v/((l*r)**2*u)-1/l**2)==0
+    s=(1-l)/2-l*e
+    assert expand(-n-1+k+k*e+(n-k)/2-(-1-(n-k)/2+k*e))==0
+    assert expand(-n-1+l*n+l*n*e+(n-l*n)/2-(-1-s*n))==0
+check_sector_flux_growth()
+
 print("Auxiliary equalities and finite checks passed.")

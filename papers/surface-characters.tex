@@ -36,7 +36,7 @@
 \newcommand{\Div}{\operatorname{div}}
 \title{Calabi--Yau 三次元多様体の二次元への崩壊と\\二つの角座標から得られる水平な微分}
 \author{}
-\date{2027年1月2日\quad v2.4}
+\date{2027年1月2日\quad v2.5}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -93,6 +93,8 @@ $7/3$ 以下となる．
 となることを示す．この条件を面積についての容量で表す．
 接空間が Euclid 扇形に限られる境界点では，尺度ごとの面積比から
 容量の主要項を求め，座標が高い次数で小さくなる点の次元を抑える．
+さらに，正の発散をもつ場の長さの対数を使い，この集中には
+扇形以外の接空間が少なくとも同じ次元の点で必要となることを示す．
 \end{abstract}
 \input{sections/surface-characters-setting}
 \input{sections/the-first-two-scales-over-a-surface}
@@ -303,6 +305,24 @@ $7/3$ 以下となる．
 \input{sections/counting-the-branches-of-a-cover-at-each-scale}
 \input{sections/a-dimension-bound-at-points-with-sector-tangents}
 \input{sections/the-angle-required-at-a-concentration-of-the-flux}
+\input{sections/a-mean-zero-source-and-the-gradient-outside-a-large-ball}
+\input{sections/a-logarithm-for-the-field-of-positive-trace}
+\input{sections/bounded-mean-oscillation-of-the-logarithm-of-the-field}
+\input{sections/recovering-a-small-power-from-oscillation}
+\input{sections/a-local-square-estimate-for-the-affine-field}
+\input{sections/the-logarithmic-mean-that-pays-for-the-flux}
+\input{sections/a-changing-centre-with-a-sector-limit}
+\input{sections/a-directional-derivative-of-the-two-logarithms}
+\input{sections/the-radial-cost-in-the-interior-of-a-sector}
+\input{sections/the-growth-of-the-mean-on-a-sector}
+\input{sections/compactness-of-the-direction-of-the-affine-field}
+\input{sections/the-sign-of-the-derivative-in-a-half-plane}
+\input{sections/a-bound-without-logarithmic-loss-on-the-half-plane}
+\input{sections/two-kinds-of-estimates-for-a-fixed-step}
+\input{sections/large-and-small-angles-in-a-single-cover}
+\input{sections/the-cost-of-all-paths-in-the-cover}
+\input{sections/a-zero-flux-cost-for-points-with-only-sector-tangents}
+\input{sections/a-necessary-tangent-other-than-a-sector}
 \begin{thebibliography}{99}
 \bibitem{AH} L. Ambrosio and S. Honda,
 \emph{Local spectral convergence in $\mathrm{RCD}^*(K,N)$ spaces},
@@ -322,6 +342,8 @@ E. Bruè, E. Pasqualetto and D. Semola,
 \bibitem{Han}
 B.-X. Han, \emph{Ricci tensor on $\mathrm{RCD}^*(K,N)$ spaces},
 \arx{1412.0441v4}.
+\bibitem{HoSu} S. Honda and S. Sun,
+\emph{From almost smooth spaces to RCD spaces}, \arx{2502.20998v2}.
 \bibitem{Iko} T. Ikonen,
 \emph{Uniformization of metric surfaces using isothermal coordinates},
 \arx{1909.09113v1}.

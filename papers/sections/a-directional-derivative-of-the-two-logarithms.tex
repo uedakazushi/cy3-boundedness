@@ -1,0 +1,54 @@
+% !TeX root = ../surface-characters.tex
+\section{二つの対数の方向微分}
+\label{sec:a-directional-derivative-of-the-two-logarithms}
+
+$u$ は開扇形の内部にコンパクトな台をもち，開集合 $O$ 上で
+$u(z)=X\cdot z$ となる滑らかな関数とする．
+補題\ref{lem:dual-tests-for-the-area-energy-on-an-open-sector}の
+証明で用いた近似を $u_i$ とする．
+$X_i=\nabla_i u_i$ とし，距離を変更した単位での三次形式を
+$C^i$ とする．もとの正規直交枠を $R_i$ 倍した正規直交枠では
+三次形式の成分はもとの $R_i$ 倍である．
+$B_0$ も，もとの枠での成分を保ってこの新しい枠で表示したものを
+$B_0^i$ とする．
+
+\begin{lemma}\label{lem:a-directional-derivative-of-the-two-logarithms}
+$U_\infty$ は開扇形の内部で局所 $W^{1,2}$ である．
+$O$ の内部で $m_i'$ について局所 $L^2$ の弱収束
+\begin{align}
+      T_i:=\tr C^i_{X_i}&\rightharpoonup q_X,\notag\\
+      D_i:=-C^i(X_i,B_0^i,B_0^i)&\rightharpoonup\partial_X U_\infty
+                    \label{eq:a-directional-derivative-of-the-two-logarithms}
+\end{align}
+が成立する．
+\end{lemma}
+\begin{proof}
+$\|\mathcal S_i(u_i)\|_2\le\|\Delta_i u_i\|_2$ は一様有界であり，
+二つの量とも二乗積分が有界である．
+$\eta$ を $O$ にコンパクトな台をもつ滑らかな試験とする．
+同じ resolvent による近似に共通空間での Lipschitz 切断を掛けて
+$\eta_i$ とする．切断は台の近くで一で，極限の台が $O$ に
+コンパクトに入るようにする．すると
+\[
+      \eta_i\Delta_i u_i+\langle d\eta_i,du_i\rangle_i
+                       \longrightarrow \eta q_X+\partial_X\eta
+\]
+が $m_i'$ について $L^2$ で強く成立する．切断を微分した項には
+関数の局所一様収束を使う．
+
+$T_i$ については \cite[補題11.7]{XLi} での $W$ の積分公式，
+$D_i$ については \eqref{eq:a-logarithm-for-the-field-of-positive-trace}
+を使う．後者で $\mathcal B$ は尺度変更後には
+$R_i |du_i|_i/2$ 以下である．従って $\eta_i$ を掛けて積分すると，
+$T_i,D_i$ の弱極限はそれぞれ $V=W_\infty,U_\infty$ に対して
+\[
+                     -\int V(\eta q_X+\partial_X\eta)\omega\,dz
+\]
+という作用をもつ．$\omega$ は局所 Lipschitz で正だから，
+$\eta=\psi/\omega$ を近似して使うと，$\psi$ に対する
+分布微分 $\partial_X V$ の作用である．従って両方の微分は
+局所二乗可積分で，弱極限は主張した通りとなる．
+\end{proof}
+
+この議論で，$\nabla U$ の全成分の局所上界を尺度変更の前に
+仮定する必要はない．

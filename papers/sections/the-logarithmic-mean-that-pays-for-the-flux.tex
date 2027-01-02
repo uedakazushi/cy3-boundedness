@@ -1,0 +1,41 @@
+% !TeX root = ../surface-characters.tex
+\section{流束を抑える対数の平均}
+\label{sec:the-logarithmic-mean-that-pays-for-the-flux}
+
+$W=\log w$ として，$b\in Y$，$R>0$ で
+\[
+           \mathcal L_b(R)=(U+W)_{B_R(b)},\qquad
+                     U+W=\log\big(w(1+|Z|^2)^{1/2}\big)
+\]
+と書く．
+
+\begin{corollary}\label{cor:the-logarithmic-mean-that-pays-for-the-flux}
+十分小さい $R$ で
+\begin{align}
+     \mathfrak b(\{B_R(b)\})&\le C R\exp(\mathcal L_b(R)),\notag\\
+  |\mathcal L_b(R)-\mathcal L_{b'}(R')|&\le C_k
+     \quad\text{$d(b,b')\le kR,\quad R/k\le R'\le kR,\quad k\ge1$ のとき}.
+                \label{eq:the-logarithmic-mean-that-pays-for-the-flux}
+\end{align}
+\end{corollary}
+\begin{proof}
+$W$ の二乗平均振動も有界である．
+命題\ref{prop:both-powers-of-the-volume-density}により，
+$e^{|W-W_B|}$ の平均が有界だからである．
+従って第二式は $U$ についての
+命題\ref{prop:bounded-mean-oscillation-of-the-logarithm-of-the-field}
+と，二つの球を含む同程度の球での平均との比較による．
+
+$B=B_R(b)$ に対し，$y_0\ge1$ と前節より
+\[
+     \mathfrak b(\{B\})\le \frac{2}{R}\int_{2B}y_0\,dm
+                            \le \frac{C}{R} m(2B)e^{U_{2B}} .
+\]
+Jensen の不等式から
+$m(2B)e^{-W_{2B}}\le\nu(2B)\le C R^2$ である．
+第二式も使えば第一式を得る．
+\end{proof}
+
+この評価の右辺には面積比の逆数は現れない．
+次に $\mathcal L_b$ がどれだけ速く増加できるかを，接空間での二つの
+対数の微分から調べる．

@@ -1,0 +1,37 @@
+% !TeX root = ../surface-characters.tex
+\section{平均振動から小さい冪の積分へ}
+\label{sec:recovering-a-small-power-from-oscillation}
+
+\begin{lemma}\label{lem:recovering-a-small-power-from-oscillation}
+ある $\delta>0$ と $C$ があり，全ての球 $B$ で
+\[
+                \frac1{m(B)}\int_B\exp(\delta|U-U_B|)\,dm\le C .
+\]
+\end{lemma}
+\begin{proof}
+倍加測度に対する John--Nirenberg の議論を記す．
+$B=B_r(b)$ とし，$V=|U-U_B|$ とおく．
+前節の評価と倍加性から $\int_{2B} V\,dm\le C m(B)$ である．
+従って $B$ に中心をもつ半径 $r/10$ 以上 $r$ 以下の球では，
+$V$ の平均は固定した十分大きい $L$ 以下となる．
+$B$ の中で $V>L$ の Lebesgue 点について，その点を中心に
+半径 $2^{-j}r$，$j\ge0$ で平均が $L$ を超える最も大きい球を
+一つずつとる．
+
+これらから互いに素なものを選び，その五倍球 $B_i$ で該当点を覆う．
+選んだもとの球は $2B$ に入り，その八倍球での平均は $L$ 以下である．
+従って
+\[
+        \sum_i m(B_i)\le C m(B)/L,\qquad
+                    |U_{B_i}-U_B|\le C' L .
+\]
+$L$ を大きくして総和を $m(B)/2$ 以下にし，$C'\ge1$ とする．
+各 $B_i$ について同じ手続きを繰り返すと，第 $k$ 段階の球の
+質量の和は $2^{-k}m(B)$ 以下である．
+$B$ 内の $|U-U_B|>k C'L$ の Lebesgue 点はその段階の球で覆われる．
+これは各段階の平均の差を引けば分かる．
+$\exp(\delta C'L)<2$ として裾の和をとればよい．
+\end{proof}
+
+とくに $y_0=e^U=(1+|Z|^2)^{1/2}$ とすれば
+$\|y_0\|_{\delta,B}\le C'e^{U_B}$ である．

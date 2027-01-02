@@ -1,0 +1,45 @@
+% !TeX root = ../surface-characters.tex
+\section{固定倍率での二種類の平均の比較}
+\label{sec:two-kinds-of-estimates-for-a-fixed-step}
+
+$0<a<\pi$，$0<\epsilon<1/2$ を固定する．
+$S(a)$ を \eqref{eq:all-tangents-are-sectors-with-a-positive-lower-angle}
+を満たす境界点の集合とする．
+
+\begin{proposition}\label{prop:two-kinds-of-estimates-for-a-fixed-step}
+十分大きい $T$ を任意に固定する．$b\in S(a)$ の各点で，
+十分小さい全ての $R$ に対し
+\begin{align}
+            \mathcal L_b(e^{-T}R)-\mathcal L_b(R)&\le T/2,\notag\\
+      \mathcal L_b(e^{-T}R)-\mathcal L_b(R)&\le\epsilon T
+           \quad\text{$J_b(-\log R)>\pi-\tau$ のとき}
+               \label{eq:two-kinds-of-estimates-for-a-fixed-step}
+\end{align}
+となる．$\tau>0$ は $b$ によらず，$R$ の上限は $b$ に依存してよい．
+\end{proposition}
+\begin{proof}
+$T$ は
+$\sqrt{T(T/8+6)}+C_a<T/2$ かつ
+\eqref{eq:a-bound-without-logarithmic-loss-on-the-half-plane}の
+$C$ が $\epsilon T$ 未満となるように選ぶ．
+固定点 $b$ で第一式に反する列があれば扇形への収束をとり，
+補題\ref{lem:a-changing-centre-with-a-sector-limit}と
+補題\ref{lem:the-growth-of-the-mean-on-a-sector}を用いて矛盾する．
+
+第二式がこの形で得られないとする．$\tau_i\downarrow0$ とし，
+各 $i$ で $b_i\in S(a)$ を選び，任意に小さい半径で
+$J_{b_i}>\pi-\tau_i$ かつ第二式の不成立を実現できるとする．
+$R_i\downarrow0$ をそのような半径で，$R_i$ を単位としたときの
+閉 $i$ 球がある扇形の頂点中心の閉 $i$ 球に $1/i$ 未満の
+基点つき Gromov--Hausdorff 距離で近く，その開き角と
+$J_{b_i}(-\log R_i)$ の差も $1/i$ 未満になるように選ぶ．
+これは固定した $b_i$ での条件と面積の収束から可能である．
+するとその扇形の開き角は $\pi$ に近づく．
+従って単位球での規格化により部分列で距離の極限が閉半平面である
+測度付き収束を得る．
+補題\ref{lem:a-changing-centre-with-a-sector-limit}と
+系\ref{cor:a-bound-without-logarithmic-loss-on-the-half-plane}によって矛盾する．
+\end{proof}
+
+この選び方では，$\tau$ を決めた後さらに小さくしてもよい．
+$T$ を決める前に $\tau$ を指定してはいない．

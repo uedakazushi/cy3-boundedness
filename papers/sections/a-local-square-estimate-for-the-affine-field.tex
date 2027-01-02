@@ -1,0 +1,43 @@
+% !TeX root = ../surface-characters.tex
+\section{正の跡をもつ場の局所二乗評価}
+\label{sec:a-local-square-estimate-for-the-affine-field}
+
+\begin{proposition}\label{prop:a-local-square-estimate-for-the-affine-field}
+上の $y_0$ に対して，全ての半径 $r\le1/4$ の球で
+\begin{equation}\label{eq:a-local-square-estimate-for-the-affine-field}
+                        \|y_0\|_{2,B}\le C e^{U_B}
+\end{equation}
+である．
+\end{proposition}
+\begin{proof}
+$F=y_0/(1+y_0/N)$，$G=F/(1+y_0/N)$ とすると，
+$G$ は $F$ の $U$ に関する導関数である．
+$1\le l<h\le2$ に対して $\eta$ を $lB$ で一，$hB$ の外で零の
+$[0,1]$ 値 $2/((h-l)r)$-Lipschitz 関数とする．
+\[
+        D=\eta F-(\eta F)_{hB}{\boldsymbol 1}_{hB},\qquad
+                   \Delta v=D,\qquad M=m(hB)
+\]
+とおく．補題\ref{lem:a-logarithm-for-the-field-of-positive-trace}より
+\[
+ \|D\|_2^2
+    \le\tfrac23\|\eta F\|_2\|D\|_2+
+      \left(\tfrac12+\frac{2}{(h-l)r}\right)
+                           \|F\|_{L^2(hB,m)}\|dv\|_2 .
+\]
+補題\ref{lem:a-local-poisson-estimate-for-mean-zero-data}から
+$\|dv\|_2\le Cr\sqrt M\,\|F\|_{3/2,hB}$ である．
+また $\|D\|_2^2=\|\eta F\|_2^2-M(\eta F)_{hB}^2$ だから
+\[
+             \|F\|_{2,lB}^2\le
+                       \frac{C}{h-l}\|F\|_{2,hB}\|F\|_{3/2,hB}.
+\]
+ここで $2/3<1$ と倍加性を使った．
+\eqref{eq:surface-first-local-interpolation}の後の補間と
+同じく，前節の $\delta$ を必要なら小さくして
+$\|F\|_{2,B}\le C_\delta\|F\|_{\delta,2B}$ を得る．
+$N\to\infty$ とし，前節と $|U_{2B}-U_B|\le C$ を使えばよい．
+\end{proof}
+
+この二乗の評価は，$|Z|$ の大域的な弱三乗評価とは別に，
+尺度を変えるときの平均を比較するために使う．

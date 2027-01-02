@@ -1,0 +1,84 @@
+% !TeX root = ../surface-characters.tex
+\section{扇形における半径方向の微分の上界}
+\label{sec:the-radial-cost-in-the-interior-of-a-sector}
+
+\begin{proposition}\label{prop:the-radial-cost-in-the-interior-of-a-sector}
+開扇形内で
+\begin{equation}\label{eq:the-radial-cost-in-the-interior-of-a-sector}
+     -D^2 W_\infty\ \ge\
+            2\,DW_\infty\otimes DW_\infty+
+                            DU_\infty\otimes DU_\infty
+\end{equation}
+である．右辺は面積に関する密度で表し，左辺は行列値測度である．
+\end{proposition}
+\begin{proof}
+前節の $O$ で $X$ を固定し，$\eta=\varphi^2$，
+$\varphi\in C_c^\infty(O)$ とする．
+対応する非負試験 $\eta_i$ には $\varphi$ の近似の二乗と
+前節と同じ切断の積を使う．
+\eqref{eq:weighted-ambient-bochner-inequality}より
+\begin{align}
+  &-\tfrac12\int\langle d\eta_i,d|du_i|_i^2\rangle_i\,dm_i'
+                  +\int\Delta_i u_i\langle d\eta_i,du_i\rangle_i\,dm_i'
+       \notag\\
+  &\qquad\ge
+      \int\eta_i\big(|\nabla_i^2u_i|_i^2+
+                          |C^i_{X_i}|_i^2+T_i^2\big)\,dm_i'.
+               \label{eq:the-bochner-integral-against-a-linear-coordinate}
+\end{align}
+ここでは \eqref{eq:the-normal-plane-and-the-last-complex-line}により
+$\mathcal P_i(X_i)=|C^i_{X_i}|_i^2+T_i^2$ である．
+
+左辺第一項は零に収束する．実際，$|du_i|_i^2-|X|^2$ は
+切断の台の近傍で $L^2$ で零に近づき，微分は局所 $L^2$ 有界である．
+切断を微分した項には $\varphi_i$ の一様収束を用いる．
+残りには部分積分で微分を移せば，
+$\Delta_i(\varphi_i^2)$ と切断の一階微分を含む項は
+局所 $L^2$ 有界だからよい．
+第二項は強収束により $\int\eta_X q_X\omega\,dz$ に収束する．
+ここで $\eta_X=\partial_X\eta$ である．
+従って前節と $|D_i|\le |C^i_{X_i}|_i$ より
+\[
+           \int\eta_X q_X\omega\,dz
+                     \ge\int\eta\big(q_X^2+|\partial_X U_\infty|^2\big)
+                                                          \omega\,dz .
+\]
+非負の滑らかな試験にも，平方根を正則化して台の近くで一の
+切断を掛ければ使える．さらに $\eta$ に非負試験を $\omega$ で割った
+ものを近似して代入する．左辺で $-q_X^2$ が生じるので，
+これを右辺に移して主張の方向ごとの不等式を得る．
+可算稠密な方向を用いれば行列として従う．
+\end{proof}
+
+\begin{corollary}\label{cor:an-integral-on-each-radius-of-a-sector}
+極座標 $(r,\sigma)$ を用いる．ほとんど全ての角 $\sigma$ で，
+$r>0$，$T>0$ に対し
+\[
+ U_\infty(e^{-T}r,\sigma)-U_\infty(r,\sigma)
+                              \le\sqrt{T(T/8+6)}
+\]
+が半径方向に局所絶対連続な代表で成立する．
+\end{corollary}
+\begin{proof}
+$W_\infty$ は半径方向に非減少であり
+$0\le r\partial_r W_\infty\le6$ である．実際，その六分の一の
+指数関数は正の凹関数で，半直線全体で定義される．
+命題の不等式を極座標で半径方向にとれば，ほとんど全ての角で
+\[
+            -\partial_r^2 W_\infty
+                   \ge 2|\partial_r W_\infty|^2+|\partial_r U_\infty|^2
+\]
+となる．詳しくは半径方向の単位ベクトルの二乗に
+非負の半径と角の試験の積を $r$ で割って掛ける．
+左辺は平滑化して計算してもよく，面積要素の $r$ が消えるので，
+Fubini の定理と可算稠密な半径の試験によって結論を得る．
+
+$v=\log r$ とし $b=\partial_v W_\infty$ とおくと
+\[
+              |\partial_v U_\infty|^2\le b-2b^2-\partial_v b
+                                       \le 1/8-\partial_v b .
+\]
+$0\le b\le6$ だから長さ $T$ の区間で左辺の積分は
+$T/8+6$ 以下である．端点の値には内側からの近似を使える．
+Cauchy--Schwarz の不等式から主張が従う．
+\end{proof}

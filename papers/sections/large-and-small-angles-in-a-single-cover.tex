@@ -1,0 +1,48 @@
+% !TeX root = ../surface-characters.tex
+\section{同じ被覆における二つの角度の範囲}
+\label{sec:large-and-small-angles-in-a-single-cover}
+
+$0<a<\pi$，$1<P\le K_a$ を固定する．
+命題\ref{prop:counting-the-branches-of-a-cover-at-each-scale}の
+被覆を用いる．まず
+\begin{equation}\label{eq:large-and-small-angles-in-a-single-cover}
+  \frac{K_a-P}{K_a-1}<\lambda<1,\qquad
+  0<\epsilon<1/2,\qquad
+       \sigma=\frac{1-\lambda}{2}-\lambda\epsilon>0
+\end{equation}
+となるように $\lambda,\epsilon$ を選ぶ．
+$M$ を十分大きい整数で $T=\log M$ が前節の条件を満たし，
+$12M^{-\sigma}<1$ となるようにとる．
+その後 $\tau$ を前節と
+$\lambda_\tau<\lambda$ の両方が成立するようにとる．
+
+\begin{lemma}\label{lem:large-and-small-angles-in-a-single-cover}
+$D(a,P)$ は次の条件を満たす可算個の集合 $D_0$ で覆える．
+各 $D_0$ に対し $j_0$ があり，$R_j=M^{-j}$ とすると，
+$j_0$ 段目から
+命題\ref{prop:counting-the-branches-of-a-cover-at-each-scale}の
+被覆が使える．各 $n+1$ 段目の空でない集合に至る経路が
+$j_0\le j\le n$ で $k$ 回分岐したならば，$k\le\lambda n$ であり，
+その集合の全ての $b$ に対し
+\begin{equation}\label{eq:the-change-of-the-mean-along-a-branch}
+     \mathcal L_b(R_{n+1})\le C_{j_0}+T\big(k\epsilon+(n-k)/2\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+先の命題の二条件で，個数の上限には $\lambda n$ を用いる．
+さらに $j\ge j_0$ で
+\eqref{eq:two-kinds-of-estimates-for-a-fixed-step}の両方が
+$R_j$ に対して使えるようにする．
+各点で十分大きい $j_0$ を選べるから，この可算被覆が可能である．
+
+経路の最後に残った一点 $b$ を固定する．
+分岐があった全ての段階 $j$ では，その段階の部分集合の全点で
+$J_b(t_j)>\pi-\tau$ が必要であった．よって $k\le\lambda n$
+であり，それらの段階で平均の増加は $\epsilon T$ 以下である．
+他の段階でも $T/2$ 以下である．
+$\mathcal L_b(R_{j_0})$ は半径を固定した球の質量の下界と
+$U,W$ の可積分性により一様に上から抑えられる．
+固定した $b$ を中心とする平均の差を全て足して主張を得る．
+\end{proof}
+
+最終段階にある一点で，初めから全ての尺度を比較している．

@@ -1,0 +1,68 @@
+% !TeX root = ../surface-characters.tex
+\section{正規化した場の成分の強収束}
+\label{sec:compactness-of-the-direction-of-the-affine-field}
+
+$X,Y_1$ を半平面 $\{Y_1\ge0\}$ の座標とする．
+開半平面の相対コンパクトな領域 $O$ でこの二つに一致する
+滑らかな試験の近似を $u_i,v_i$ とし，
+$X_i=\nabla_i u_i$，$Y_i'=\nabla_i v_i$ とする．
+$\mathsf G_i$ をこの二勾配の Gram 行列とする．
+
+\begin{lemma}\label{lem:compactness-of-the-direction-of-the-affine-field}
+$O$ の内側で，部分列について
+$\langle B_0^i,Y_i'\rangle_i^2$ は $m_i'$ に関し局所 $L^2$ で
+ある $0\le b\le1$ に強収束する．
+\end{lemma}
+\begin{proof}
+正定値対称行列の空間にコンパクトな台をもち，単位行列の近くで
+一となる $[0,1]$ 値の滑らかな関数 $\chi$ をとる．
+\[
+                    g_i=\chi(\mathsf G_i)\langle B_0^i,Y_i'\rangle_i^2
+\]
+は一様に有界であり，$|dg_i|_i$ は $m_i'$ について局所二乗有界で
+あることを示す．
+
+\proofstep{二勾配が独立な部分}
+まず二つの試験を熱試験とする．$\chi$ の台では長さが抑えられ，
+二つの勾配が一様に独立である．従って
+\[
+       |C^i|_i\le C_\chi\big(|C^i_{X_i}|_i+|C^i_{Y_i'}|_i\big)
+\]
+がそこで成立する．$Z$ の式 \eqref{eq:positive-trace-over-the-surface}と
+$Z\mapsto Z/(1+|Z|^2)^{1/2}$ の微分から，枠で
+\[
+        |\nabla_i B_0^i|_i\le C(R_i+|C^i|_i).
+\]
+従って $\chi(\mathsf G_i)$ と内積を微分して
+\begin{equation}\label{eq:compactness-of-the-direction-of-the-affine-field}
+          |dg_i|_i\le C_\chi
+                   \big(R_i+|\mathcal S_i(u_i)|_i+|\mathcal S_i(v_i)|_i\big)
+\end{equation}
+を得る．この微分の Sobolev 性には
+第\ref{sec:scalar-integration-on-a-collapsed-surface}節末の辺上の
+判定を使う．切断が一様に独立な範囲の内側で零になるため，
+その範囲の外では零に延長できる．
+
+\proofstep{近似とコンパクト性}
+固定した $i$ で熱試験によるグラフノルムでの近似を行う．
+勾配は二乗収束し，切断後のスカラーも一様有界性によって
+二乗収束する．$\mathcal S_i$ はグラフノルムに関して二乗連続で
+あるから，微分の二乗積分の上界も残る．
+近似に戻ると，二つの Laplacian の大域的な二乗積分に
+一様な上界がある．よって \eqref{eq:compactness-of-the-direction-of-the-affine-field}
+から必要な局所上界を得る．
+
+倍加性と Poincaré 不等式により $g_i$ は部分列で
+局所 $L^2$ 強収束する．実際，固定有界球で小さい半径 $\delta$ の
+有限個の球を，拡大球の重複度を一様に抑えてとり，
+各球で平均に替える．この平均の間を距離の切断による一の分割で
+補間すると，二乗誤差は $C\delta^2$ 以下である．
+固定した $\delta$ で補間は一様有界，一様 Lipschitz なので，
+部分列と対角選択でよい．
+$O$ の内側では $\mathsf G_i\to I$ が局所 $L^2$ で強く成立し，
+勾配は一様有界なので，切断を外しても極限は同じである．
+$|B_0^i|_i\le1$ と $|Y_i'|_i\to1$ から極限の範囲も従う．
+\end{proof}
+
+ここで強収束を使う目的は，$T_i$ の弱収束と積をとることである．
+内積と $T_i$ の弱収束を別々に知るだけではその積の符号は定まらない．

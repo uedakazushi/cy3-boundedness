@@ -1,0 +1,34 @@
+% !TeX root = ../surface-characters.tex
+\section{扇形で中心へ向かうときの平均の増加}
+\label{sec:the-growth-of-the-mean-on-a-sector}
+
+\begin{lemma}\label{lem:the-growth-of-the-mean-on-a-sector}
+$0<a\le\alpha\le\pi$ とすると，任意の $T\ge1$ に対し
+\begin{equation}\label{eq:the-growth-of-the-mean-on-a-sector}
+              (\mathcal L_\infty)_{B_{e^{-T}}}-(\mathcal L_\infty)_{B_1}
+                                      \le\sqrt{T(T/8+6)}+C_a
+\end{equation}
+となる．$C_a$ は $T$ と収束列によらない．
+\end{lemma}
+\begin{proof}
+$l>0$ とし
+\[
+        P_l=\{l/3<r<2l/3,\quad\alpha/3<\sigma<2\alpha/3\}
+\]
+とおく．この領域の面積は $c_a l^2$ 以上であり，$p\in P_l$，
+$z\in B_l$ なら，$p+\epsilon_a(p-z)$ は開扇形に入るように
+$\epsilon_a>0$ を選べる．
+$\omega^{1/6}$ の凹性から $\omega(p)\ge c'_a\omega(z)$ である．
+ゆえに $P_l$ の面積での確率測度は $B_l$ の
+$\omega\,dz$ による確率測度の $C'_a$ 倍以下となる．
+\eqref{eq:a-changing-centre-with-a-sector-limit}から，
+$P_l$ の面積での平均と $(\mathcal L_\infty)_{B_l}$ の差は $C''_a$ 以下である．
+
+$P_1$ と $P_{e^{-T}}$ の面積での確率測度は相似で移り合う．
+$W_\infty$ は半径方向に非減少だから，
+系\ref{cor:an-integral-on-each-radius-of-a-sector}の上界を
+$\mathcal L_\infty$ にも使える．二つの平均をこのように比較すればよい．
+\end{proof}
+
+この上界の $T$ の係数は漸近的に $1/\sqrt8$ で，一より小さい．
+開き角が $\pi$ のときには，次のように $T$ に依存しない上界を得る．

@@ -1,0 +1,37 @@
+% !TeX root = ../surface-characters.tex
+\section{被覆の全ての経路の費用}
+\label{sec:the-cost-of-all-paths-in-the-cover}
+
+\begin{proposition}\label{prop:the-cost-of-all-paths-in-the-cover}
+$\cN\subset A$ とすると $0<a<\pi$，$P>1$ に対し
+\[
+                              \mathfrak b(D(a,P))=0
+\]
+である．
+\end{proposition}
+\begin{proof}
+$P>K_a$ の場合は空なので，それ以外の場合に前節を使う．
+固定した $D_0$ を考え，$n+1$ 段目の空でない各集合で
+一点 $b$ を選び，$B_{3R_{n+1}}(b)$ でその集合を覆う．
+系\ref{cor:the-logarithmic-mean-that-pays-for-the-flux}と
+\eqref{eq:the-change-of-the-mean-along-a-branch}より，
+分岐が $k$ 回の経路の最後の球の費用は
+\[
+             C_{j_0}M^{-n-1}M^{k\epsilon+(n-k)/2}
+\]
+以下である．分岐した段階の組を固定すると，そのような球の個数は
+最初の被覆の個数の $(6M)^k$ 倍以下である．この個数と費用を
+掛けたときの $M$ の指数は
+\[
+       -n-1+k+k\epsilon+(n-k)/2
+           =-1-(n-k)/2+k\epsilon\le-1-\sigma n .
+\]
+段階の組の総数は $2^n$ 以下だから，費用の総和は
+$C'_{j_0}(12M^{-\sigma})^n$ 以下となる．
+これは $n\to\infty$ で零に近づく．
+よって $\mathfrak b(D_0)=0$ であり，可算劣加法性から結論を得る．
+\end{proof}
+
+次数の下界は $P>1$ で足りる．
+扇形の開き角に正の下界があれば，それがいかに小さくても
+この費用の消滅が得られる．

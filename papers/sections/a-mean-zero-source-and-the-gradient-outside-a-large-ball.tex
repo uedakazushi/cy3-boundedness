@@ -1,0 +1,43 @@
+% !TeX root = ../surface-characters.tex
+\section{平均零の右辺と大きい球の外の勾配}
+\label{sec:a-mean-zero-source-and-the-gradient-outside-a-large-ball}
+
+ここからは，扇形の角度による被覆の個数と同時に，
+各球での $|Z|$ の積分を評価する．
+そのためにまず球の上で Poisson 方程式を使う．
+
+\begin{lemma}\label{lem:a-mean-zero-source-and-the-gradient-outside-a-large-ball}
+$B=B_r(b)$，$8r<s\le1/4$，$B'=B_s(b)$ とする．
+$D\in L^2(m)$ は $\int D\,dm=0$ で $B$ の外で零とし，
+$\Delta v=D$ とする．すると
+\begin{equation}\label{eq:a-mean-zero-source-and-the-gradient-outside-a-large-ball}
+        \left(\int_{Y\setminus B'}|dv|^2\,dm\right)^{1/2}
+              \le Cr\left(\frac{m(B)}{m(B')}\right)^{1/2}\|D\|_2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+$\gamma={\boldsymbol 1}_{Y\setminus B'}dv$ とする．
+平均零の $W^{1,2}(m)$ で Poincaré 不等式を使い，
+$\int\langle du,d\psi\rangle\,dm=\int\langle\gamma,d\psi\rangle\,dm$
+を全ての $W^{1,2}(m)$ 試験で満たす $u$ をとる．
+$\|du\|_2\le\|\gamma\|_2$ であり，$u$ は $B'$ で弱調和である．
+Honda--Sun \cite[定義2.29，定理2.32]{HoSu} による
+$\mathrm{RCD}(0,6)$ 空間の調和関数の勾配評価を，
+$B_{s/2}(b)$ でその平均を引いた $u$ に用いる．
+Poincaré 不等式と倍加性により
+\[
+          \operatorname*{ess\,sup}_{B_{s/4}(b)}|du|
+            \le C m(B')^{-1/2}\|\gamma\|_2 .
+\]
+$2B\subset B_{s/4}(b)$ である．
+従って
+\[
+  \|\gamma\|_2^2=\int\langle du,dv\rangle\,dm
+         =-\int_B D(u-u_B)\,dm
+         \le Cr\|D\|_2\sqrt{m(B)/m(B')}\,\|\gamma\|_2 .
+\]
+最後に $B$ で Poincaré 不等式を用いた．
+\end{proof}
+
+この評価の質量の比は，次に大きい球での二乗平均を使う際に
+必要となる．

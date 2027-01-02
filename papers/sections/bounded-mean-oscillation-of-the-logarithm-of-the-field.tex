@@ -1,0 +1,45 @@
+% !TeX root = ../surface-characters.tex
+\section{場の長さの対数の平均振動}
+\label{sec:bounded-mean-oscillation-of-the-logarithm-of-the-field}
+
+\begin{proposition}\label{prop:bounded-mean-oscillation-of-the-logarithm-of-the-field}
+全ての球 $B$ で
+\begin{equation}\label{eq:bounded-mean-oscillation-of-the-logarithm-of-the-field}
+                          \|U-U_B\|_{2,B}\le C_Y
+\end{equation}
+となる．
+\end{proposition}
+\begin{proof}
+$L>8$ とし，$r\le1/(4L)$ に対し
+$B=B_r(b)$，$B'=B_{Lr}(b)$ とする．
+$D=(U-U_B){\boldsymbol 1}_B$ として $\Delta v=D$ を解く．
+$\eta$ を $B'$ で一，$2B'$ の外で零の
+$[0,1]$ 値 $1/(Lr)$-Lipschitz 関数とする．
+前節の式で $U$ から $c=U_{2B'}$ を引くことができ，
+$\int\eta(U-c)\Delta v\,dm=\|D\|_2^2$ である．
+従って
+\[
+ \|D\|_2^2\le m(2B')^{1/2}
+              \big(\tfrac23\|D\|_2+\tfrac12\|dv\|_2\big)
+       +\frac{\|U-c\|_{L^2(2B',m)}}{Lr}
+                             \|dv\|_{L^2(Y\setminus B',m)} .
+\]
+第一項では $\|dv\|_2\le C\|D\|_2$ を用いる．
+第二項では
+補題\ref{lem:a-mean-zero-source-and-the-gradient-outside-a-large-ball}
+を用いる．$\|D\|_2 m(B)^{1/2}$ で割り，倍加性を使うと
+\[
+          \|U-U_B\|_{2,B}\le C_L+
+                         \frac{C}{L}\|U-U_{2B'}\|_{2,2B'}
+\]
+となる．$\|D\|_2=0$ ならこの式は自明である．
+ここで $C$ は $L$ によらない．第二項の質量の比には
+$m(2B')/m(B')$ しか残らないからである．
+
+$C/L<1/2$ となるように固定し，半径を $2L$ 倍ずつ増やす．
+半径が $1/(4L)$ 以上なら $m$ の球の質量の一様な下界と
+$U\in L^2(m)$ を使えるので，反復で主張が従う．
+\end{proof}
+
+大きい球の外でも全体での $\|dv\|_2$ の上界だけを使うと，
+上の反復で小さい係数が得られない．

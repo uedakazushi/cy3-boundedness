@@ -1,0 +1,52 @@
+% !TeX root = ../surface-characters.tex
+\section{中心を変えて扇形に収束するときの対数}
+\label{sec:a-changing-centre-with-a-sector-limit}
+
+$b_i\in Y$，$R_i\downarrow0$ として
+\[
+    (Y,d_i=d/R_i,m_i'=m/m(B_{R_i}(b_i)),b_i)
+                    \ \longrightarrow\ (S_\alpha,d_0,\omega\,dz,0)
+\]
+を仮定する．$\nu_i=R_i^{-2}\nu$，
+$\omega_i=dm_i'/d\nu_i$ とし，
+\[
+  U_i=U-U_{B_{R_i}(b_i)},\qquad
+  W_i=W-W_{B_{R_i}(b_i)}
+       =\log\omega_i-(\log\omega_i)_{B_1^i}
+\]
+とおく．$B_l^i$ は新しい単位で $b_i$ を中心とする半径 $l$ の球とする．
+補題\ref{lem:two-measures-on-a-converging-sector}の証明は
+中心を動かしても同じである．
+
+\begin{lemma}\label{lem:a-changing-centre-with-a-sector-limit}
+部分列で各固定有界部分において $m_i'$ に関し
+\[
+    U_i\rightharpoonup U_\infty\quad\text{$L^2$ で弱く},\qquad
+    W_i\to W_\infty=\log\omega-(\log\omega)_{B_1}
+                                       \quad\text{$L^2$ で強く}
+\]
+となる．$\mathcal L_\infty=U_\infty+W_\infty$ とすると各固定した $l>0$ で
+\begin{align}
+  \mathcal L_{b_i}(lR_i)-\mathcal L_{b_i}(R_i)&\longrightarrow (\mathcal L_\infty)_{B_l},\notag\\
+                  \|\mathcal L_\infty-(\mathcal L_\infty)_{B_l}\|_{2,B_l}&\le C,\qquad
+                      (\mathcal L_\infty)_{B_1}=0 .
+                       \label{eq:a-changing-centre-with-a-sector-limit}
+\end{align}
+$B_l$ は扇形の頂点中心の球で，平均には $\omega\,dz$ を使う．
+定数 $C$ は $l$ と収束列によらない．
+\end{lemma}
+\begin{proof}
+二つの対数の二乗平均振動の上界と，
+固定倍率での平均の差の上界から，固定した各球で一様な二乗上界を得る．
+$W_i$ の強収束は
+\eqref{eq:two-measures-on-a-converging-sector}による確率収束と
+正負の冪の上界による．
+$U_i$ については補題\ref{lem:subtracting-a-constant-on-a-fixed-annulus}
+と同様に連続関数での弱収束をとり，整数半径で対角選択する．
+極限の球の境界は測度零なので，球の指示関数も $L^2$ で強収束する．
+従って固定半径で平均が収束し，二乗積分の下半連続性から
+平均振動の上界も従う．
+\end{proof}
+
+以下，開扇形で $q_X=\partial_X\log\omega$ と書く．
+$X$ は固定した Euclid 平面のベクトルである．
