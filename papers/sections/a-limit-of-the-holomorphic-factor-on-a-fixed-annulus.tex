@@ -1,0 +1,50 @@
+% !TeX root = ../surface-characters.tex
+\section{正則な因子を取り出した後の拡大}
+\label{sec:a-limit-of-the-holomorphic-factor-on-a-fixed-annulus}
+
+任意の内点 $b$ を平面原点にとり，前節の表示で非零の正則因子の
+対数を $v$ に加えて
+\[
+      F(z)=z^n e^{v(z)},\qquad n\ge0,\qquad
+          c_r=e^{[v]_r},\quad v_r(z)=v(rz)-[v]_r
+\]
+とする．$[v]_r$ は平面の原点中心半径 $r$ の円板での平均である．
+$\phi=-a\log|z|+\Psi$，$0\le a<1$，
+$\ell_r=r^{1-a}e^{[\Psi]_r}$，$\psi_r=\Psi(rz)-[\Psi]_r$ と書く．
+
+\begin{lemma}\label{lem:a-limit-of-the-holomorphic-factor-on-a-fixed-annulus}
+$u=v,\Psi$ の各々で
+\[
+    [u]_r=o(\log(1/r)),\qquad
+    u(rz)-[u]_r\to0\quad\text{局所 }W^{1,2}(dz)
+\]
+となり，この差の絶対値の指数は任意の有限の $L^p$ で
+局所的に一に収束する．特に
+\begin{equation}\label{eq:a-limit-of-the-holomorphic-factor-on-a-fixed-annulus}
+         \frac{F(rz)}{r^n c_r}=z^n e^{v_r(z)}
+                     \longrightarrow z^n
+              \qquad\text{局所 }L^p(dz),\quad 1\le p<\infty .
+\end{equation}
+固定した $1/2<|z|<2$ の円環では，$G_r(z)=F(rz)/r$ が
+\begin{equation}\label{eq:the-planar-equation-on-a-fixed-annulus}
+           dG_r=dz+aG_r\,\frac{dz}z+L_r G_r,\qquad
+                   \|L_r\|_{L^2(dz)}\to0
+\end{equation}
+を満たす．最後の係数は実線型写像に値をとる一次形式である．
+\end{lemma}
+\begin{proof}
+$v,\Psi$ は原点を含めて局所 $W^{1,2}$ である
+（補題\ref{lem:the-metric-after-removing-the-cone-angles}）．
+半径を二倍にしたときの平均の差は Poincaré 不等式で零に近づき，
+足すと平均の主張を得る．同じ大きさの範囲の二半径にも同様である．
+固定円板上の微分の二乗積分は零に近づくので，
+補題\ref{lem:the-oscillation-after-removing-a-logarithmic-pole}
+の証明末尾の評価により他の収束を得る．最後の式は
+\eqref{eq:the-full-derivative-of-the-planar-affine-field}で
+$-2\partial(-a\log|z|)=a/z$ を残したものに等しい．
+$\Psi$ の微分と $\lambda C_{e_j}$ の二乗積分はもとの小円環で
+零に収束する．
+\end{proof}
+
+ここで $c_r$ は一般に複素数である．その向きを固定する条件を
+先に置く必要はない．

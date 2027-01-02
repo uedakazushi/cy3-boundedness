@@ -1,0 +1,41 @@
+% !TeX root = ../surface-characters.tex
+\section{端点を内側に動かして二球を比較する}
+\label{sec:the-cost-of-moving-an-endpoint-to-an-interior-time}
+
+$\delta=\delta_\epsilon$ とし，$a>0$ に対し
+\[
+      E(b,r;a)=
+           \{x\in B_r(b): |P_0(x)|\ge a r^\delta\}
+\]
+と書く．
+
+\begin{theorem}\label{thm:the-cost-of-moving-an-endpoint-to-an-interior-time}
+\eqref{eq:the-condition-for-a-full-lattice}の下で
+$c_0,c_1>0$ があり，任意の異なる二点 $b_0,b_1\in Y$，
+$D_0'=d(b_0,b_1)$ と $0<r_j\le D_0'/4$ に対して
+\begin{equation}\label{eq:the-cost-of-moving-an-endpoint-to-an-interior-time}
+       \max_{j=0,1}
+          \frac{m(E(b_j,r_j;c_0(D_0')^{1-\delta}))}{m(B_{r_j}(b_j))}
+                                                       \ge c_1 .
+\end{equation}
+中心は両方とも境界にあってもよい．
+\end{theorem}
+\begin{proof}
+$B_{r_j/2}(b_j)$ で $m$ を確率に直して独立に端点を選ぶ．
+ほとんど全ての対で前節を使える．
+$D_0'/2\le L\le2D_0'$ である．
+$\xi=\min\{\tau_0,1/8\}$ を固定し，最短線の時刻を
+\[
+            s=\xi r_0/D_0',\qquad t=1-\xi r_1/D_0'
+\]
+とすれば，それぞれの評価点は $B_{r_j}(b_j)$ に入る．
+他端を固定して測度収縮と倍加性を使うと，二つの評価点の分布は
+それぞれ $C m/m(B_{r_j}(b_j))$ 以下である．
+\eqref{eq:the-displacement-of-a-field-with-unit-source}により，
+$c_0$ を十分小さくとれば少なくとも一つの評価点は対応する
+$E(b_j,r_j;c_0(D_0')^{1-\delta})$ に入る．
+評価測度の上界から $c_1=1/(2C)$ を使える．
+\end{proof}
+
+一方の半径が他方よりどれだけ小さくてもよい．
+各端での質量の増大率を二つの中心で比較する必要はない．

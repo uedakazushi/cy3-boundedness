@@ -1,0 +1,37 @@
+% !TeX root = ../surface-characters.tex
+\section{時刻を変えた双対な枠と部分区間の弦}
+\label{sec:reciprocal-frames-at-an-arbitrary-time}
+
+\begin{corollary}\label{cor:reciprocal-frames-at-an-arbitrary-time}
+前節と同じほとんど全ての最短線において，全ての
+$0\le u<v\le1$ と任意の時刻 $s\in[0,1]$ に対し
+\[
+       d_\epsilon^{\,s}(u,v)= A_\epsilon(s)
+                           \int_u^v A_\epsilon(t)^{-1}T\,dt
+\]
+とおけば
+\begin{equation}\label{eq:reciprocal-frames-at-an-arbitrary-time}
+ c(v-u)^2 L^2\le d_+^{\,s}(u,v)\cdot d_-^{\,s}(u,v)
+                                         \le C(v-u)^2 L^2 .
+\end{equation}
+個々の上界 $|d_\epsilon^{\,s}(u,v)|\le C(v-u)L$ は
+$s$ が $[u,v]$ の中央の半分にあれば成り立つ．
+\end{corollary}
+\begin{proof}
+中点から時刻 $s$ へ移すときは，二つの弦に互いの逆転置の
+行列を掛けるから内積は変わらない．
+\eqref{eq:the-index-form-for-a-full-normal-plane}は
+部分区間での試験を零延長すれば同じ経路の全ての部分区間で
+使える．時間を取り直して中点で規格化すれば前節の証明が
+そのまま従う．最後の上界には
+補題\ref{lem:transport-estimates-between-two-interior-times}も使う．
+\end{proof}
+
+特に固定した一つの時刻で規格化し，
+$x_\epsilon(t)=d_\epsilon^{\,s}(0,t)$ とおくと，両方とも単射で
+\[
+       |(x_++x_-)(v)-(x_++x_-)(u)|\ge2\sqrt c\,L(v-u)
+\]
+である．これは二つのベクトルの和の二乗が内積の四倍以上で
+あることによる．従って和の曲線には時間を復元する
+Lipschitz な逆写像がある．

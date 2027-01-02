@@ -1,0 +1,34 @@
+% !TeX root = ../surface-characters.tex
+\section{一次元の二次形式の係数}
+\label{sec:a-strict-one-dimensional-form-bound}
+
+$d(t)=\|D(t)\|_{\mathrm{op}}$ と書く．跡零の二次の実対称行列なので
+$|D|^2=2d^2$ である．以後 $\int$ は断りがなければ
+$0\le t\le1$ の積分とする．
+
+\begin{lemma}\label{lem:a-strict-one-dimensional-form-bound}
+実数値の $f\in W^{1,2}_0(0,1)$ に対して
+\begin{equation}\label{eq:completing-the-index-square}
+          \int\left(2d^2 f^2+\tfrac52(Hf-\tfrac25 f')^2\right)
+                         \le\tfrac75\int f'^2 .
+\end{equation}
+また $0\le b<\sqrt3/2$，$\kappa_b=1/2+1/(5-4b^2)$ とすると，
+任意の二成分の $F\in W^{1,2}_0$ について
+\begin{equation}\label{eq:a-strict-one-dimensional-form-bound}
+       \int(|D F|^2+b^2 H^2|F|^2)\le\kappa_b\int|F'|^2,\qquad
+                           \kappa_b<1,\quad\kappa_{1/2}=\tfrac34 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+第一は \eqref{eq:the-index-form-for-a-full-normal-plane}の
+平方完成である．同じ式の半分から
+\[
+    \int(d^2+b^2H^2)f^2
+        \le\int\left(\tfrac12 f'^2+Hff'-(\tfrac54-b^2)H^2 f^2\right)
+        \le\kappa_b\int f'^2
+\]
+となる．$D^tD=d^2 I_2$ なので各成分に使って足せばよい．
+\end{proof}
+
+$v'=Dv$ の解と，成分ごとに異なる重みで積分した $v$ の平均とを
+比較する際に，係数が一より小さいことを使う．

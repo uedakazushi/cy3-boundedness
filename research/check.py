@@ -4017,4 +4017,32 @@ def check_surface_index_form():
     assert R(2,3)+R(1,4)<1
 check_surface_index_form()
 
+# Surface characters §§307–324. Joint costs, the two mean rows,
+# the endpoint exponents and the radial term of the primitive.
+def check_the_positive_chords():
+    from sympy import Matrix,sqrt,diff
+    f,h,r=symbols("f h r",positive=True)
+    # h denotes H times the scalar test, f its derivative.
+    assert expand(R(5,2)*(h-R(2,5)*f)**2-R(7,5)*f*f
+                  -(R(5,2)*h*h-2*h*f-f*f))==0
+    assert R(1,2)+1/(5-4*R(1,2)**2)==R(3,4)
+    assert expand(R(3,4)*f*f-(f*f/2+h*f-h*h)-(f/2-h)**2)==0
+    assert R(7,20)*(R(1,2)+R(2,5)*R(3,4))==R(7,25)
+    for eps in [-1,1]:
+        t=-eps*R(1,2)
+        a=sqrt(R(7,20)*(R(1,2)+2*t*t/5))
+        assert simplify(a-t/5-(sqrt(21)+eps)/10)==0
+        assert 0<a-t/5<1
+    a,b,c,d=symbols("a b c d")
+    R0=Matrix([[0,-1],[1,0]])
+    P=Matrix([[a,b],[c,d]])
+    adj=Matrix([[d,-b],[-c,a]])
+    assert R0*adj==P.T*R0
+    x,y=Matrix([a,b]),Matrix([c,d])
+    assert Matrix.hstack(x,R0*y).det()==x.dot(y)
+    assert expand((x-y).dot(x-y)+2*x.dot(y)-x.dot(x)-y.dot(y))==0
+    # Radial derivative in the limit cone, 0 <= a < 1.
+    assert simplify(diff(r**(2-2*a)/(2*(1-a)**2),r)-r**(1-2*a)/(1-a))==0
+check_the_positive_chords()
+
 print("Auxiliary equalities and finite checks passed.")

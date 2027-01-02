@@ -1,0 +1,34 @@
+% !TeX root = ../surface-characters.tex
+\section{双対な展開による二つの弦の正の内積}
+\label{sec:the-positive-pairing-of-the-two-developed-chords}
+
+\begin{theorem}\label{thm:the-positive-pairing-of-the-two-developed-chords}
+$\cN\subset E$ とする．ほとんど全ての二点を結ぶ最短線で，
+中点で規格化した二つの弦について絶対定数 $c,C>0$ により
+\begin{equation}\label{eq:the-positive-pairing-of-the-two-developed-chords}
+      |d_\epsilon|\le C L\quad(\epsilon=\pm1),\qquad
+                        d_+\cdot d_-\ge c L^2 .
+\end{equation}
+従って両方の長さは $L$ の一定割合以上であり，二つのなす角の
+余弦にも正の下界がある．
+\end{theorem}
+\begin{proof}
+前二節で $p_1=1/2$，$p_2=-1/2$ とする．
+$E_1,E_2$ を標準基底とすると
+\[
+  d_-=L\int_0^1\sqrt{\omega}\, M^t E_1\,dt,\qquad
+         R d_+=L\int_0^1 \omega^{-1/2} M^t E_2\,dt .
+\]
+第二式は $\det M=1$ から $R M^{-1}=M^t R$ であることを
+使った．従って
+\[
+                 (d_-,R d_+)=L B^t,\qquad
+                              d_-\cdot d_+=L^2\det B .
+\]
+命題\ref{prop:a-uniform-lower-bound-for-the-two-means}と
+$B$ の上界から従う．
+\end{proof}
+
+等式のうち行列式によるものは，中点の代わりに同じ平行枠を
+任意の時刻で初期化し直しても，二つの弦の内積が不変であることと
+整合する．個々の長さの一様上界では初期化する時刻を使っている．

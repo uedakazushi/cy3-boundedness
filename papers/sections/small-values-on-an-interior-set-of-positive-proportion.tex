@@ -1,0 +1,41 @@
+% !TeX root = ../surface-characters.tex
+\section{内点で正の割合を占める小さい値}
+\label{sec:small-values-on-an-interior-set-of-positive-proportion}
+
+\begin{proposition}\label{prop:small-values-on-an-interior-set-of-positive-proportion}
+\eqref{eq:the-condition-for-a-full-lattice}の下で，
+内点 $b_*$ に対し $r_i\to0$ と $u_i=o(r_i^\delta)$，
+$\sigma_0>0$ があり，
+\begin{equation}\label{eq:small-values-on-an-interior-set-of-positive-proportion}
+      m\{x\in B_{r_i}(b_*): |P_0(x)|\le u_i\}
+                                   \ge \sigma_0 m(B_{r_i}(b_*))
+\end{equation}
+とする．すると，全ての $\theta>0$，$\theta<1$ について
+$r_i^{-\delta}Q_\theta(b_*,r_i)\to0$ である．
+\end{proposition}
+\begin{proof}
+$B_{r_i}(b_*)$ の中の二点を規格化した $m$ から独立に選び，
+$[0,1]$ 上で最短線をとる．その長さは $2r_i$ 以下，
+各評価点は $B_{3r_i}(b_*)$ の中にある．
+各時刻で遠い方の端点を固定すれば，評価測度は
+$C m/m(B_{r_i}(b_*))$ 以下である．従って
+\[
+     \mathbb E\left(\int_0^1 |S|\,dt\right)^2
+       \le \frac{C r_i^2}{m(B_{r_i}(b_*))}
+                            \int_{B_{3r_i}(b_*)}|C_{\mathrm{cub}}|^2\,dm
+       \longrightarrow0 .
+\]
+ここで $|S|\le 2r_i|C_{\mathrm{cub}}|$ と
+\eqref{eq:continuity-of-the-volume-density-in-the-disc}を使った．
+
+最初の点を \eqref{eq:small-values-on-an-interior-set-of-positive-proportion}
+の小さい値の部分に条件づけてもこの収束は保たれる．
+従って確率が一に近づく事象で $\int|S|\le1$ である．
+\eqref{eq:the-affine-fields-on-almost-every-shortest-curve}
+によりこの事象では $|P(1)|\le e(u_i+2r_i)=o(r_i^\delta)$
+である．第二の点の分布は条件づけで変わらないから結論を得る．
+\end{proof}
+
+従って内点では球内の固定した割合での消滅から，
+球全体での確率収束を得られる．ここには内点での密度の正値性を
+使っており，同じ議論を境界には適用していない．

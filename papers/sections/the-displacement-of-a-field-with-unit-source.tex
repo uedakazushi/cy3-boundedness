@@ -1,0 +1,30 @@
+% !TeX root = ../surface-characters.tex
+\section{非斉次項が速度のときの変位}
+\label{sec:the-displacement-of-a-field-with-unit-source}
+
+再び \eqref{eq:the-condition-for-a-full-lattice}の下で，
+$P$ を \eqref{eq:the-affine-fields-on-almost-every-shortest-curve}の
+場とし，符号を $\epsilon$ とする．
+
+\begin{lemma}\label{lem:the-displacement-of-a-field-with-unit-source}
+一様な $0<\tau_0<1/4$ と $c_1>0$ があり，ほとんど全ての
+最短線に対し $0<s\le\tau_0$，$1-\tau_0\le t<1$ ならば
+\begin{equation}\label{eq:the-displacement-of-a-field-with-unit-source}
+                   s^{-\delta_\epsilon}|P(s)|
+                 +(1-t)^{-\delta_\epsilon}|P(t)|\ge c_1 L .
+\end{equation}
+\end{lemma}
+\begin{proof}
+非斉次方程式の形から
+\[
+               A_\epsilon(t)^{-1}P(t)-A_\epsilon(s)^{-1}P(s)
+                                      =d_\epsilon^{\,1/2}(s,t)
+\]
+である．$[s,t]$ の中央の半分には $1/2$ が入るので，
+前節の系の下界と反対の符号の弦の上界により，
+右辺の長さは $c_2(t-s)L\ge c_2 L/2$ 以上である．
+左辺に \eqref{eq:the-two-exponents-at-the-ends}を用いればよい．
+\end{proof}
+
+特に必要なのは，もとの二端点での値そのものの下界ではなく，
+それぞれから正の時間だけ動いた二点での同時の下界である．

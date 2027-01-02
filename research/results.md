@@ -32,6 +32,8 @@ $d=H^3$、$c=Hc_2(X)$、$D$ は $H/d^{1/3}$ の Ricci 平坦計量の直径と�
 
 ## 曲率の上界を課さない二次元の極限
 
+**双対な二つの展開の内積と原始関数の内部極値。** [曲面の指標稿定理1.25、1.26](../papers/sections/surface-characters-setting.tex) のうち [定理312.1](../papers/sections/the-positive-pairing-of-the-two-developed-chords.tex) は $J\mathcal H\subset E$ で、ほとんど全ての最短線を二つの接続で展開した弦の内積を長さの二乗で上下から抑える。全格子を使う二つの場合には [定理315.1](../papers/sections/the-cost-of-moving-an-endpoint-to-an-interior-time.tex) が境界を含む二球で勾配の長さを比較する。[定理324.1](../papers/sections/an-interior-extremum-of-each-affine-primitive.tex) は原始関数の内部の局所極値点を高々一点に限り、そこで距離の二乗の半分を主要項とする極小を与える。内部に円錐点があればそれがこの極小点である。
+
 **最短線の指数形式と内点の円錐点の個数。** [曲面の指標稿定理1.24](../papers/sections/surface-characters-setting.tex) は格子の二つの場合に、円板内部の非正則点を高々一つに限る。[定理297.1](../papers/sections/a-scalar-index-inequality-along-minimizing-segments.tex) の最短線に沿う第二変分の評価は同稿の二次元の全ての場合で成り立つ。[命題299.1](../papers/sections/a-primitive-of-each-of-the-two-affine-fields.tex) は二つの場合に大域的な原始関数を与える。[定理302.1](../papers/sections/an-index-estimate-with-the-norm-of-the-field.tex) は密度の平方根またはその逆数を掛けた勾配を指数形式に入れる。[定理306.1](../papers/sections/at-most-one-cone-point-in-the-interior-of-the-disc.tex) は円錐点での回転と組み合わせる。仮定は $J\mathcal H\subset A$ または $J\mathcal H\subset E$ かつ第一のトーラスが $J\mathcal H$ に入らない円周である。
 
 **流束が集中する点と拡大極限に残る球の直径の上界。** [曲面の指標稿定理1.23](../papers/sections/surface-characters-setting.tex) は $J\mathcal H\subset A$ のとき、流束の集中に必要な集合で、十分小さい全ての球の直径が $2r-r^{1+\beta}$ 以下となることを示す。$\beta=8/15$ が使える。[定理284.1](../papers/sections/iterating-the-cover-between-two-lengths.tex) は距離関数の正則化で被覆を始め、直線が現れる尺度の間で費用を減らす。[定理289.1](../papers/sections/a-measured-tangent-with-many-terminal-points.tex) では接空間内にも同じ指数で最短線の途中に来ない点が正の次元だけ必要になる。これらの点に基点を移した測度付き空間も同じ境界点の測度付き接空間である。

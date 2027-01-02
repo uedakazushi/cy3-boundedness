@@ -1,0 +1,37 @@
+% !TeX root = ../surface-characters.tex
+\section{小さい値が集中する中心の一意性}
+\label{sec:a-single-exceptional-centre-for-each-affine-field}
+
+$0<\theta<c_1$ を固定し，上側の分位点を
+\[
+           Q_\theta(b,r)=
+       \sup\{a\ge0:\ m(B_r(b)\cap\{|P_0|\ge a\})\ge\theta m(B_r(b))\}
+\]
+とする．
+
+\begin{corollary}\label{cor:a-single-exceptional-centre-for-each-affine-field}
+\eqref{eq:the-condition-for-a-full-lattice}の下で
+\[
+       b_i\to b_*,\quad r_i\to0,\qquad
+                         r_i^{-\delta}Q_\theta(b_i,r_i)\to0
+\]
+となる列があるような $b_*\in Y$ は高々一つである．
+そのような $b_*$ があれば，全ての $b\ne b_*$，
+$0<r\le d(b,b_*)/8$ で
+\begin{equation}\label{eq:a-single-exceptional-centre-for-each-affine-field}
+            Q_\theta(b,r)\ge c\,d(b,b_*)^{1-\delta} r^\delta
+\end{equation}
+である．そのような点がなければ，全ての中心について十分小さい
+$r$ で $Q_\theta(b,r)\ge c' r^\delta$ となる一様な $c'>0$ がある．
+\end{corollary}
+\begin{proof}
+列があれば $b_i$ と $b$ で前節を使う．
+$d(b_i,b)\ge d(b,b_*)/2$ となる十分先では，$b_i$ 側で
+\eqref{eq:the-cost-of-moving-an-endpoint-to-an-interior-time}の
+下界を満たせないから $b$ 側で満たす．これで表示した下界を得る．
+異なる極限への第二の列の存在もこの下界に反する．
+列がない場合は $Y$ のコンパクト性から従う．
+\end{proof}
+
+各正の冪の球平均の根にも同じ型の下界が従う．
+この主張では $P_0$ の個々の点での代表を指定していない．

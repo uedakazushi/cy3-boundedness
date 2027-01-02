@@ -1,0 +1,35 @@
+% !TeX root = ../surface-characters.tex
+\section{アフィンな場の零点の次数}
+\label{sec:the-order-of-a-zero-of-the-affine-field}
+
+\begin{proposition}\label{prop:the-order-of-a-zero-of-the-affine-field}
+前節の表示では
+\[
+   n=0,\ a=0\qquad\text{または}\qquad
+                n=1,\quad c_r\to(1-a)^{-1}
+\]
+のいずれかである．特に全ての円錐点は場の零点である．
+\end{proposition}
+\begin{proof}
+$k_r=r^{n-1}c_r$ とする．
+$G_r/k_r\to z^n$ が固定円環の $L^2$ で成り立つ．
+$|k_r|\to\infty$ となる部分列があれば，
+\eqref{eq:the-planar-equation-on-a-fixed-annulus}を
+$k_r$ で割って分布で極限をとり
+\[
+                     n z^{n-1}dz=a z^{n-1}dz
+\]
+を得る．誤差の積には $L_r$ の二乗収束を使った．
+従って $n=a$，すなわち $n=a=0$ である．
+$|c_r|=r^{o(1)}$ なので，特に $n=0$ ならこの場合である．
+
+$n\ge1$ なら $k_r$ は有界であり，任意の部分列極限 $k$ をとると
+同じ式で割り算をせずに
+\[
+                        (n-a)k z^{n-1}=1
+\]
+を得る．従って $n=1$ であり，$c_r=k_r\to1/(1-a)$ となる．
+\end{proof}
+
+円錐点での一周の変換の議論とは別に，この方程式からも
+場の一次の大きさが決まる．

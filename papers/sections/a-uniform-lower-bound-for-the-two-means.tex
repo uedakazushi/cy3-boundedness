@@ -1,0 +1,42 @@
+% !TeX root = ../surface-characters.tex
+\section{二つの平均の一様な下界}
+\label{sec:a-uniform-lower-bound-for-the-two-means}
+
+\begin{proposition}\label{prop:a-uniform-lower-bound-for-the-two-means}
+前節の $B$ について
+\[
+                \|B^{-1}\|_{\mathrm{op}}\le C_b,\qquad
+                              \det B\ge c_b>0
+\]
+である．定数は経路にも $p_1,p_2$ にもよらない．
+\end{proposition}
+\begin{proof}
+区間 $(1/4,3/4)$ に台をもつ積分一の滑らかな関数 $\eta$ を
+固定する．任意の $v_0$ に対し
+\[
+    U(t)=\eta(t) Q(t)^{-1}B v_0,\qquad
+      F(t)=Q(t)^{-1}\int_0^t Q(s)(v(s)-U(s))\,ds
+\]
+とする．$\|U\|_2\le C_b |Bv_0|$ である．
+$F$ は両端で零となり，$v-F'=HK F+U$ が成立する．
+\eqref{eq:the-matrix-of-two-weighted-means}と二つの成分を
+まとめた三角不等式から
+\[
+       \|F'\|_2\le
+         \big(\|D F\|_2^2+\|HK F\|_2^2\big)^{1/2}+\|U\|_2
+                 \le\sqrt{\kappa_b}\|F'\|_2+\|U\|_2 .
+\]
+ゆえに $\|F'\|_2+\|HK F\|_2\le C_b' |Bv_0|$ となり，
+$\|v\|_2\le C_b''|Bv_0|$ を得る．
+中央の $[1/4,3/4]$ において $M^{-1}$ は一様有界なので
+$\|v\|_2\ge c|v_0|$ であり，逆行列の上界が従う．
+
+最後に $0\le\tau\le1$ で $D,H$ を同時に $\tau$ 倍する．
+\eqref{eq:a-strict-one-dimensional-form-bound}は保たれ，
+$Q$ の各対角成分はもとのものの $\tau$ 乗に替わる．
+前節の単射性の証明が使えるから，連続に変わる行列式は零にならない．
+$\tau=0$ で $B=I_2$ なので正である．逆行列の上界と合わせて
+結論を得る．
+\end{proof}
+
+この下界と前節の上界は，最短線の長さが零に近づいても保たれる．

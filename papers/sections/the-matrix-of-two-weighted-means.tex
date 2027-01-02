@@ -1,0 +1,41 @@
+% !TeX root = ../surface-characters.tex
+\section{異なる二つの重みでとる平均の行列}
+\label{sec:the-matrix-of-two-weighted-means}
+
+$|p_1|,|p_2|\le b<\sqrt3/2$ とし，
+\[
+   K=\operatorname{diag}(p_1,p_2),\quad
+   Q(t)=\operatorname{diag}(\omega(t)^{p_1},\omega(t)^{p_2}),\qquad
+                   B=\int_0^1 Q(t)M(t)\,dt
+\]
+とおく．$\zeta_p<1$ は $|p|\le\sqrt3/2$ で成立する．
+実際，$a_p\le\sqrt{7/25}$ である．従って
+補題\ref{lem:transport-estimates-between-two-interior-times}から
+$\|B\|_{\mathrm{op}}\le C_b$ を得る．
+
+\begin{lemma}\label{lem:the-matrix-of-two-weighted-means}
+定ベクトル $v_0$，$v(t)=M(t)v_0$ に対し
+任意の二成分の $F\in W^{1,2}_0$ で
+\begin{equation}\label{eq:the-matrix-of-two-weighted-means}
+               \|F'\|_2^2\le\|D F\|_2^2+\|v-F'\|_2^2
+\end{equation}
+が成立する．特に $B v_0=0$ ならば $v_0=0$ である．
+\end{lemma}
+\begin{proof}
+$v'=D v$ で $D$ は対称なので
+\[
+   \|F'\|_2^2+\|v\|_2^2-\|v-F'\|_2^2
+           =2\int v\cdot F'=-2\int v\cdot D F
+                                    \le\|v\|_2^2+\|D F\|_2^2 .
+\]
+$B v_0=0$ ならば
+$F=Q^{-1}\int_0^t Q v$ は両端で零となり，
+$F'=v-HK F$ である．この一つの経路で $H$ は二乗可積分，
+$\omega$ は連続かつ正なので $F\in W^{1,2}_0$ である．
+従って \eqref{eq:a-strict-one-dimensional-form-bound}から
+$\|F'\|_2^2\le\kappa_b\|F'\|_2^2$ となる．これで $F=0$，
+$v=0$ を得る．
+\end{proof}
+
+二つの指数が異なることを許すのは，後で一方の座標に
+ある接続，他方の座標にその双対を用いるためである．

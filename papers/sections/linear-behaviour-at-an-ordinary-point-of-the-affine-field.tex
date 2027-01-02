@@ -1,0 +1,32 @@
+% !TeX root = ../surface-characters.tex
+\section{零点以外での原始関数の一次の主要項}
+\label{sec:linear-behaviour-at-an-ordinary-point-of-the-affine-field}
+
+\begin{lemma}\label{lem:linear-behaviour-at-an-ordinary-point-of-the-affine-field}
+$n=0$ の内点で，$t_r=r e^{2[\Psi]_r}|c_r|$，
+$\xi_r=c_r/|c_r|$ とする．平面で $\xi_r$ を単位ベクトルとみて
+\[
+       \frac{B(rz)-B(0)}{t_r}-\xi_r\cdot z\longrightarrow0
+                                 \qquad\text{局所一様}
+\]
+となる．従ってこの点は $B$ の極値点ではない．
+また $\Sigma$ と場の零点を除く内部で
+\[
+   |P_0|^{-1}\in L^p_{\mathrm{loc}}(\nu)\quad(1\le p<\infty),\qquad
+                  \log|P_0|\in W^{1,2}_{\mathrm{loc}}(dz)
+\]
+である．
+\end{lemma}
+\begin{proof}
+$a=0$ であるから勾配は正規化後に
+$\xi_r\exp(2\psi_r+v_r)$ となる．従って $\xi_r$ との差は
+任意の有限の $L^p$ で局所的に零に収束する．
+前節と同じく関数の収束が得られ，$z=\pm\xi_r$ を使えば
+いずれの符号の差も起きる．
+最後の主張は $|p|=\exp(\phi+\re v)$ と $d\nu=e^{2\phi}dz$ に
+二次元の指数の評価を使えばよい．
+\end{proof}
+
+ここで単位ベクトル $\xi_r$ が $r\to0$ で収束することを
+仮定していない．このため，平面での通常の微分が全ての点で
+存在するという主張は必要ない．

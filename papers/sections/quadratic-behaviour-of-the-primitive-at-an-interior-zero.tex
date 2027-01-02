@@ -1,0 +1,51 @@
+% !TeX root = ../surface-characters.tex
+\section{零点での原始関数の二次の主要項}
+\label{sec:quadratic-behaviour-of-the-primitive-at-an-interior-zero}
+
+$B$ は命題\ref{prop:a-primitive-of-each-of-the-two-affine-fields}の
+連続な原始関数とし，ここでは平面の表示を同じ文字で書く．
+$|x-b|$ を平面の距離と混同しないように，曲面の距離を
+$d(x,b)$ と記す．
+
+\begin{proposition}\label{prop:quadratic-behaviour-of-the-primitive-at-an-interior-zero}
+場の零点 $b$ において
+\begin{equation}\label{eq:quadratic-behaviour-of-the-primitive-at-an-interior-zero}
+                  B(x)-B(b)=\tfrac12 d(x,b)^2+o(d(x,b)^2)
+                      \qquad(x\to b)
+\end{equation}
+が成立する．さらにこの零点は
+\eqref{eq:small-values-on-an-interior-set-of-positive-proportion}
+を満たす．
+\end{proposition}
+\begin{proof}
+$DB=\lambda p=\lambda^2 F$ である．拡大後の実勾配を複素表示して
+\[
+   D_z\frac{B(rz)-B(0)}{\ell_r^2}
+     =|z|^{-2a} z c_r\exp(2\psi_r+v_r)
+       \longrightarrow \frac{|z|^{-2a}z}{1-a}
+          = D_z\frac{|z|^{2-2a}}{2(1-a)^2}
+\]
+となる．ある $p>2$ で $|z|^{1-2a}$ が局所 $L^p$ に属するから，
+指数関数の収束と Hölder の不等式で，二より大きいある指数の
+局所強収束がある．原点で値が零なので平面の Sobolev 不等式から
+関数は局所一様に収束する．一方，
+定理\ref{thm:a-unique-cone-at-every-interior-point}の証明から
+$d(\Phi(rz),b)/\ell_r\to |z|^{1-a}/(1-a)$ が局所一様に成立する．
+$|z|=1$ として $r\to0$ とすれば表示した式を得る．
+
+同時に
+\[
+             \frac{p(rz)}{\ell_r}
+                  =|z|^{-a}z c_r\exp(\psi_r+v_r)
+                    \longrightarrow \frac{|z|^{-a}z}{1-a}
+\]
+である．$1\le |z|\le2$ 上で長さの上界を固定して，
+十分大きいこの上界以下の部分をとると，平面積の正の下界がある．
+\eqref{eq:limits-of-the-rescaled-measures}の全変動収束，
+$w(b)>0$ と距離の上界により
+\eqref{eq:a-positive-proportion-of-small-values}が成立する．
+よって $\delta<1$ を用いれば最後の主張を得る．
+\end{proof}
+
+とくに，これは一つの測度付き接空間での関数の形だけでなく，
+もとの関数での狭義の極小を与える．

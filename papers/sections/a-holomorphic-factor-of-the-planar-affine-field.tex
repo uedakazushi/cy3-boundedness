@@ -1,0 +1,63 @@
+% !TeX root = ../surface-characters.tex
+\section{平面に移した場の正則な因子}
+\label{sec:a-holomorphic-factor-of-the-planar-affine-field}
+
+\eqref{eq:the-condition-for-a-full-lattice}の下で，
+\eqref{eq:the-planar-equation-for-the-affine-field}の成分 $p$ を
+複素数とみなし，平面座標でのベクトルの成分を
+\[
+                        F=e^{-\phi}p
+\]
+とする．これは格子に作用させた実数値のポテンシャル $F$ とは
+区別する．$\partial=(\partial_x-\ii\partial_y)/2$，
+$\bar\partial=(\partial_x+\ii\partial_y)/2$ とおく．
+
+\begin{lemma}\label{lem:a-holomorphic-factor-of-the-planar-affine-field}
+各内点の近くで
+\begin{equation}\label{eq:a-holomorphic-factor-of-the-planar-affine-field}
+                F=e^v g,\quad v\in W^{1,2}_{\mathrm{loc}}(dz),\qquad
+               g\ \text{は恒等的には零でない正則関数}
+\end{equation}
+と書ける．円錐点を含めてよい．同じ座標での $g$ の零点と
+その次数は選択によらない．
+\end{lemma}
+\begin{proof}
+$e^{-\phi}$ は局所有界で，$D\phi$ は全ての $q<2$ に対して
+局所 $L^q$ である．
+補題\ref{lem:the-two-signs-of-the-affine-equation}と
+$p\in L^{5/2}_{\mathrm{loc}}(dz)$ により，$F$ はある $q>1$ で
+局所 $W^{1,q}$ に属する．$\alpha=*D\phi$ を使うと，
+複素表示で
+\begin{equation}\label{eq:the-full-derivative-of-the-planar-affine-field}
+            dF=dz-2(\partial\phi)F\,dz+
+                         \epsilon\lambda\sum_{j=1}^2 C_{e_j}F\,dz_j .
+\end{equation}
+ここで $dz=dx+\ii dy$，$C_{e_j}$ は実線型に作用する．
+実際，$d\phi+\ii\alpha=2(\partial\phi)dz$ である．
+$\bar\partial$ 成分では非斉次項も $\phi$ の微分も消える．
+従って $\bar\partial F=a_0 F$ であり，$F=0$ のところで
+$a_0=0$ として $|a_0|\le C'\lambda|C|$ が成立する．
+これは局所二乗可積分である．
+
+小円板上で $\bar\partial v=a_0$ を局所 $W^{1,2}$ で解ける．
+実際，$\Delta_0 v_1=4\partial a_0$ を $W_0^{1,2}$ で解けば
+$\bar\partial v_1-a_0$ は $\partial$ で消えるから，分布の
+調和性より滑らかで反正則である．その反正則な原始関数を
+$v_1$ から引けばよい．
+$e^{|v|}$ の任意の有限冪は局所可積分なので，
+$e^{-v}F$ はある $q'>1$ で局所 $W^{1,q'}$ に属し，
+$\bar\partial(e^{-v}F)=0$ である．積の微分は実部を切断して
+Hölder の不等式で極限をとればよい．よって正則な代表 $g$ を得る．
+$F$ が開集合で零なら
+\eqref{eq:the-full-derivative-of-the-planar-affine-field}の
+$dz$ の項に反する．
+
+二つの表示で $g$ の次数が異なれば，$v$ の実部の差は
+零点の近くで非零の整数倍の $\log|z|$ と滑らかな関数の和になる．
+これは局所 $W^{1,2}$ に反する．
+\end{proof}
+
+等温座標の正則な変更では $F$ は零でない正則な微分を掛けて
+変わる．向きを固定すれば，零点の集合と次数は座標にもよらない．
+以下，この意味での零点を場の零点と呼ぶ．
+点での可測な代表の値による定義ではない．

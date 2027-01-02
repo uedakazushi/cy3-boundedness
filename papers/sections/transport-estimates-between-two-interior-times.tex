@@ -1,0 +1,52 @@
+% !TeX root = ../surface-characters.tex
+\section{二つの時刻の間での運搬の増大率}
+\label{sec:transport-estimates-between-two-interior-times}
+
+$\rho(t)=\min\{t,1-t\}$ と書く．
+任意の実数 $p$ に対し
+\[
+              a_p=\sqrt{\frac7{20}\left(\frac12+\frac{2p^2}5\right)},
+                    \qquad \zeta_p=a_p-\frac p5
+\]
+とおく．
+
+\begin{lemma}\label{lem:transport-estimates-between-two-interior-times}
+$0<s\le t\le1/2$ とすると
+\begin{align}
+   \left(\frac{\omega(s)}{\omega(t)}\right)^p
+           \exp\left(\int_s^t d\right)&\le C_p(t/s)^{\zeta_p},\notag\\
+   \left(\frac{\omega(t)}{\omega(s)}\right)^p
+           \exp\left(\int_s^t d\right)&\le C_p(t/s)^{\zeta_{-p}} .
+                \label{eq:transport-estimates-between-two-interior-times}
+\end{align}
+時刻を反転しても成立する．特に
+\begin{equation}\label{eq:the-two-exponents-at-the-ends}
+  \|A_\epsilon(t)^{-1}\|_{\mathrm{op}}\le C\rho(t)^{-\delta_\epsilon},
+        \qquad \delta_\epsilon=\zeta_{-\epsilon/2}
+                             =\frac{\sqrt{21}+\epsilon}{10}<1 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+$[s,t]$ で $\sqrt u$，両側の残りで端の零まで線型にした関数を
+\eqref{eq:completing-the-index-square}に入れる．
+$l=\log(t/s)$ として
+\[
+  \int_s^t u\left(2d^2+\tfrac52(H-1/(5u))^2\right)du
+      \le \frac75\left(\frac l4+1+\frac t{1-t}\right).
+\]
+従って第一の左辺の対数は Cauchy--Schwarz の不等式で
+\[
+    -pl/5+
+    \sqrt{l\left(\tfrac12+\tfrac{2p^2}5\right)
+                    \left(\tfrac7{20}l+\tfrac{14}5\right)}
+                          \le \zeta_p l+C'_p
+\]
+以下である．第二は $p$ を $-p$ に替えたものである．
+反転では $H$ と一次微分の符号が同時に替わる．
+$M$ と $M^{-1}$ の作用素ノルムは中点からの $d$ の積分の
+指数関数で抑えられるので最後の式が従う．
+\end{proof}
+
+従って $\{|t-1/2|\le1/4\}$ 上では全ての行列と逆，$\omega$ と
+逆は一様有界である．係数の大きさの積分を端点まで一様有界に
+することは用いない．

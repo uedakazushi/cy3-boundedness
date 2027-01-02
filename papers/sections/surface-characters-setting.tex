@@ -744,3 +744,54 @@ $a_\beta>0$ は $x$ によらない．基点を移しその単位球の質量を
 その勾配を密度の冪で直して第一項に用い，
 定理\ref{thm:at-most-one-cone-point-in-the-interior-of-the-disc}で
 内点の周りの回転と組み合わせる．
+
+\subsection{双対な二つの展開と二球の比較}
+
+\begin{theorem}\label{thm:the-dual-chords-and-a-single-exceptional-centre}
+$J\cH\subset E$ とする．
+\begin{enumerate}
+ \item ほとんど全ての二点の間の最短線を二つの接続
+ $\nabla\pm C$ により中点で同じ正規直交枠から展開する．
+ 長さ $L$ の最短線に対し二つの弦の長さはともに $L$ と同程度で
+ その内積は $cL^2$ 以上である．$c>0$ は最短線によらない．
+ \item 定理\ref{thm:the-index-form-and-the-number-of-cone-points}の
+ 第二項で，順に $(P_0,\epsilon)=(Z,-1),(U,1)$，
+ $\delta=(\sqrt{21}+\epsilon)/10$ とする．
+ $Y$ の境界も含め，集合 $S_*$ を高々一点にとり，
+ その外の任意のコンパクト部分の全ての中心 $b$ に対し
+ \[
+     m(B_r(b)\cap\{|P_0|\ge c' r^\delta\})\ge c''m(B_r(b))
+ \]
+ が一様な正の定数と十分小さい全ての $r$ で成立する．
+ 内部に円錐点があれば $S_*$ はその一点にとれる．
+\end{enumerate}
+\end{theorem}
+
+第一項には
+補題\ref{lem:a-strict-one-dimensional-form-bound}の
+係数 $3/4$ と命題\ref{prop:a-uniform-lower-bound-for-the-two-means}
+の二つの重みの平均を用いる．定理\ref{thm:the-positive-pairing-of-the-two-developed-chords}
+により二つの弦の内積が正となる．
+定理\ref{thm:the-cost-of-moving-an-endpoint-to-an-interior-time}
+は二球の内部の点を最短線で結び両端から正の時間だけ動いた点で
+場を比較する．系\ref{cor:a-single-exceptional-centre-for-each-affine-field}と
+定理\ref{thm:consequences-for-the-field-in-the-presence-of-a-cone}が
+第二項を与える．
+
+\subsection{実数値の原始関数の内部極値}
+
+\begin{theorem}\label{thm:interior-extrema-and-the-radial-quadratic-term}
+定理\ref{thm:the-index-form-and-the-number-of-cone-points}の第二項で
+$P_0=\nabla B$ となる連続な原始関数をとる．
+$B$ の内部の局所極値点は高々一つであり，存在すればその点 $b$ で
+\[
+                   B(x)=B(b)+\tfrac12 d(x,b)^2+o(d(x,b)^2)
+\]
+となる．内部に円錐点があればそれがこの極小点である．
+\end{theorem}
+
+補題\ref{lem:a-holomorphic-factor-of-the-planar-affine-field}で
+場の平面での複素成分から正則な因子を取り出す．
+命題\ref{prop:the-order-of-a-zero-of-the-affine-field}でその零点の
+次数を決め，定理\ref{thm:an-interior-extremum-of-each-affine-primitive}
+で原始関数の極値と結びつける．
