@@ -4264,4 +4264,26 @@ def check_the_planar_density_equations():
     assert R(2,3)+R(4,15)<1 and R(2,5)+2==R(12,5)
 check_the_planar_density_equations()
 
+# Disk tangents §§89–97. The two energy densities and the
+# exponents for Bochner and for the coverings by small balls.
+def check_small_powers_at_the_boundary():
+    from sympy import diff
+    p,q,x,h,theta=symbols("p q x h theta",positive=True)
+    E,G=p**-2,q**-2
+    assert simplify(E*p**2-1)==0 and simplify(E*q**2-E/G)==0
+    d=2-2*theta
+    H=(x**2+h**2)**(-d/2)
+    t=x**2/(x**2+h**2)
+    assert simplify(x*diff(H,x)+d*H*t)==0
+    assert expand(2-d*t-2*theta-d*(1-t))==0
+    assert simplify(diff((x**2+h**2)**(theta/2),x)**2-H*theta**2*t)==0
+    n=R(12,5)
+    a,b,g=symbols("a b g",positive=True)
+    alpha=R(2,5)+a+b
+    beta=R(2,5)+a
+    k=(2+beta-n)/2
+    assert expand(k-a/2)==0 and expand(alpha+2-n-a-b)==0
+    assert expand(alpha-beta-b)==0 and expand(n*(k*g/(2*n))/g-k/2)==0
+check_small_powers_at_the_boundary()
+
 print("Auxiliary equalities and finite checks passed.")

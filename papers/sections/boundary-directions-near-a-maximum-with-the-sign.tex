@@ -1,0 +1,69 @@
+% !TeX root = ../disk-tangents.tex
+\section{最大点での境界上の二つの振幅}
+\label{sec:boundary-directions-near-a-maximum-with-the-sign}
+
+\begin{theorem}\label{thm:boundary-directions-near-a-maximum-with-the-sign}
+第一の場合に，$B$ の最大点 $b$ の境界近傍で
+\eqref{eq:the-sign-on-the-ball-at-the-chosen-scale}が成立するとする．
+$b$ での任意の本質次元二の測度付き接空間 $(Z,z)$ において，
+第\ref{sec:the-field-normalization-on-growing-balls}節で作る $F$ に対し
+\begin{equation}\label{eq:boundary-directions-near-a-maximum-with-the-sign}
+       \mathcal C_Z^\gamma
+        \big(\mathcal Z(Z)\cap\mathcal B(F)\cap\overline B_{3L/4}(z)\big)
+                                  \ge c_L L^\gamma\qquad(L>0)
+\end{equation}
+である．$c_*>0$ を固定し，$D=B_r(b)$，$I_r=D\cap\partial Y$
+とする．$H_\partial$ は固定した一つの座標弧に持ち上げて考える．
+十分小さい $r$ で $\nu(D)\ge c_*r^2$ なら
+\begin{align}
+       c r N_0(D)&\le\operatorname{osc}_{I_r} B\le C r N_0(D),\notag\\
+       c r N_1(D)&\le\operatorname{osc}_{I_r} H_\partial\le C r N_1(D).
+                             \label{eq:two-boundary-oscillations-at-a-maximum}
+\end{align}
+この条件を満たす $r\downarrow0$ に沿って，
+$\operatorname{osc}_{I_r} H_\partial/\operatorname{osc}_{I_r} B\to0$
+となる．
+\end{theorem}
+\begin{proof}
+系\ref{cor:all-surface-tangents-at-a-maximum-under-the-sign}の
+証明で，半径 $Lr_i$ のときの拡大前の集合を $r_i$ で拡大し，
+前節の定理を用いれば
+\eqref{eq:boundary-directions-near-a-maximum-with-the-sign}を得る．
+
+\proofstep{局所的な加法定数}
+\eqref{eq:two-boundary-oscillations-at-a-maximum}のいずれかの上界か
+下界が成立しなければ，$r_i\to0$ で対応する比が発散するか零に
+近づく列をとる．面積比の下界より
+系\ref{cor:the-oscillation-of-each-coordinate}の証明と同じく
+本質次元二の接空間をとれる．
+系\ref{cor:all-surface-tangents-at-a-maximum-under-the-sign}から
+その境界は連結である．$I_{r_i}$ の任意の点と $b$ を結ぶ
+直径の小さい方の境界弧は，拡大後一様有界な球に入る．
+実際，そのような上界を否定する点の列の極限を部分列でとれば，
+命題\ref{prop:bounded-arcs-above-one-boundary-component}に反する．
+従って第\ref{sec:the-field-normalization-on-growing-balls}節の
+$B_{1,i}$ はこれらの弧上で共通して使える．
+命題\ref{prop:the-second-coordinate-on-an-oriented-boundary-arc}より
+全ての $x\in I_{r_i}$ で
+\[
+            B_{1,i}(x)-B_{1,i}(b)=H_\partial(x)-H_\partial(b)
+\]
+となる．局所一様収束より二つの上界が従う．
+下界に反するなら，定理\ref{thm:boundary-convergence-for-disks}により，
+どちらかの成分が $\partial Z\cap B_1(z)$ で定数となる．
+これは $L=1$ とした最初の結論に反する．
+
+\proofstep{二つの振幅の比}
+条件を満たす半径の列が零に近づけば，本質次元二の接空間が
+少なくとも一つあり，これは極をもたない．
+\cite[命題277.1の証明]{Surface}と同じく
+\cite[定理11.2，命題11.8]{XLi}から，補正したエントロピーは
+$b$ で正の無限大に発散し，$w$ の本質的上限は $b$ に向かって
+零に近づく．第一の場合，$N_1(D)/N_0(D)$ は $w$ の幾何平均で
+あるから，これで最後の結論を得る．
+\end{proof}
+
+例えばこの仮定の下で本質次元二の接空間が一つでもあれば，
+$b$ の近くの境界全体で $B$ を $H_\partial$ の Lipschitz 関数と
+して表すことはできない．この主張では境界全体での比較を用いており，
+初到達点だけの比較から同じ結論を得たわけではない．

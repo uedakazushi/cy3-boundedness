@@ -1,0 +1,53 @@
+% !TeX root = ../disk-tangents.tex
+\section{座標軸に沿う辺での Laplacian}
+\label{sec:the-coordinate-equations-on-axial-boundary-pieces}
+
+$\Delta_Z$ は $\mathfrak m$ に関する作用素とする．
+$O=F^{-1}(Q)$ では $Q$ にも $u,v$ の順を使う．
+
+\begin{theorem}\label{thm:the-coordinate-equations-on-axial-boundary-pieces}
+以下の二つの場合に，それぞれ $O$ で局所的に
+$D(\Delta_Z)$ に属する関数 $W$ を表の通りとれる．
+\[
+\begin{array}{c|c|c}
+                \Omega\cap Q & W & \Delta_Z W \\ \hline
+             A\times J\quad(A\subset I\ \text{開})&
+                     V & ((\partial_v R)/E)\circ F\\
+             I\times B\quad(B\subset J\ \text{開})&
+                     U & 0
+\end{array}
+\]
+Laplacian は局所的に有界で，試験は $O$ の中でも
+$\partial Z$ に達してよい．
+\end{theorem}
+\begin{proof}
+$O$ にコンパクトな台をもつ Lipschitz 試験 $a$ をとる．
+その像での関数を $\widetilde a$ とすると，境界は
+$\mathfrak m$ 零集合であり，
+\eqref{eq:measuring-planar-derivatives-by-rotating-the-two-directions}
+と面積の変換により
+\[
+ \int\langle da,dV\rangle\,d\mathfrak m
+       =\tau\int_{\Omega\cap Q} R\,\partial_v\widetilde a\,du\,dv,\qquad
+ \int\langle da,dU\rangle\,d\mathfrak m
+       =\tau\int_{\Omega\cap Q}\partial_u\widetilde a\,du\,dv .
+\]
+これらは絶対収束する．第一の場合にほとんど全ての
+$u\in A$ を固定すると，$J$ の内部で $R,\widetilde a$ は
+局所絶対連続であり，試験は $J$ の両端の近くで零である．
+従って $v$ で部分積分できる．前節と $E$ の局所面積積分の
+有限性により，得られた項も絶対収束し，
+$F_*\mathfrak m=\tau E\,du\,dv$ から第一の式となる．
+第二の場合はほとんど全ての $v\in B$ で $I$ 上の全微分を積分する．
+
+両方とも $W$ は初めから局所 $W^{1,2}$ で連続である．
+得られた式は Sobolev 近似でコンパクトな台の $W^{1,2}$ 試験にも
+使える．小球内で一となり，$O$ 内にコンパクトな台をもち
+Laplacian が有界な Lipschitz 切断をとれば
+\cite[(2.3)]{AH}，積の公式から切断後の関数は大域的に
+$D(\Delta_Z)$ に属する．
+\end{proof}
+
+境界の辺が制限するのは，試験をどちらの方向に積分するときに
+区間の端の項が消えるかである．平面の一方向に区間を分けて
+曲面の境界に当たる端が生じる場合には，同じ式を主張しない．

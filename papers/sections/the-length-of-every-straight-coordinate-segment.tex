@@ -1,0 +1,44 @@
+% !TeX root = ../disk-tangents.tex
+\section{平面の縦と横の線分の逆像の長さ}
+\label{sec:the-length-of-every-straight-coordinate-segment}
+
+内部での二座標 $u,v$ は引き続き $F_l,F_{1-l}$ に対応させる．
+逆写像の表示には
+$\mathcal I(u,v)=F^{-1}(t_0,t_1)$ を用いる．
+$\Omega$ にコンパクトに含まれる長方形において，
+定理\ref{thm:vertical-slices-with-an-affine-parameter}と同じく
+$G_{u_0}$ を $u=u_0$ 上への跡とする．$v=v_0$ への $E$ の跡も
+同様に定め，$E_{v_0}$ と書く．
+
+\begin{proposition}\label{prop:the-length-of-every-straight-coordinate-segment}
+$\Omega$ に含まれる任意の閉線分 $\{u_0\}\times[a,b]$ に対し
+\[
+      d_Z(\mathcal I(u_0,a),\mathcal I(u_0,b))\le
+         \operatorname{length}_Z(\mathcal I(u_0,\cdot)|_{[a,b]})
+                   \le\int_a^b\sqrt{G_{u_0}}\,dv .
+\]
+水平な線分にも $E_{v_0}$ による同じ式が成立する．
+\end{proposition}
+\begin{proof}
+$Z$ 上の距離関数 $f_x=d_Z(x,\cdot)$ は
+$|df_x|\le1$ を満たす．従って
+\eqref{eq:measuring-planar-derivatives-by-rotating-the-two-directions}
+より平面の内部で
+\[
+                 |\partial_v(f_x\circ\mathcal I)|\le \sqrt{G}.
+\]
+閉線分を内部に含む長方形で，ほとんど全ての縦の切片について
+この式を積分できる．$f_x\circ\mathcal I$ は連続だから，
+その切片の任意の二点で関数の差の上界を得る．
+$u$ の変化について $G_u$ は $L^1$ で連続であり，
+$\sqrt{G_u}$ は $L^2$ で連続となる．従って全ての切片に
+関数の差の上界を移せる．
+$x$ を一端の逆像とし，任意の分割の上で距離の上界を足せばよい．
+水平方向には $\partial_u$ と $\sqrt E$ を使う．
+\end{proof}
+
+特に有界な平面の範囲で，縦の線分の長さ $b-a$ に正の下界が
+あれば，$\int_a^b G_{u_0}\,dv$ にも正の一様な下界がある．
+実際，$F$ の固有性と単射性から二端点の逆像の間の距離に
+正の下界があり，Cauchy--Schwarz の不等式を使えばよい．
+ここで線分と境界の距離には一様な正の下界を要しない．

@@ -1,0 +1,72 @@
+% !TeX root = ../disk-tangents.tex
+\section{拡大の前の Bochner 不等式から残る二つの二乗}
+\label{sec:passing-an-extra-square-in-the-bochner-inequality}
+
+以下，$W$ は $U,V$ のいずれでもよく，開集合 $O\subset Z$ で
+局所的に $D(\Delta_Z)$ に属することだけを仮定する．
+$s=|dW|$，$f=\Delta_Z W$ とする．小さい球ごとに $O$ 内で
+$W$ と一致する $D(\Delta_Z)$ の大域関数を一つ選び $w$ とする．
+
+\begin{lemma}\label{lem:passing-an-extra-square-in-the-bochner-inequality}
+$w$ に局所的に $W^{1,2}$ で強収束し，
+$\Delta_i w_i\to\Delta_Z w$ が $L^2$ で強収束する
+$w_i\in D(\Delta_i)$ を選べる．
+$s\in W^{1,2}_{\mathrm{loc}}(O)$ であり，
+$s_i=|dw_i|$，$k_i=|C_i(\nabla w_i,\cdot,\cdot)|$ とおくと，
+$s_i,k_i,|ds_i|$ の大域二乗積分は一様に有界である．
+$k_i^2m_i$ の局所弱部分列極限を $\lambda$ とすると，
+$w=W$ となる球にコンパクトな台をもつ非負 Lipschitz 関数
+$\eta$ に対し
+\begin{align}
+ \int\big(-s\langle d\eta,ds\rangle
+                         + f\langle d\eta,dW\rangle\big)d\mathfrak m
+       \ge \int\eta\big(|ds|^2-f^2\big)d\mathfrak m+\int\eta\,d\lambda .
+             \label{eq:passing-an-extra-square-in-the-bochner-inequality}
+\end{align}
+\end{lemma}
+\begin{proof}
+\proofstep{近似}
+\cite[補題267.1の証明]{Surface}と同じく，
+$w-\Delta_Z w$ に大域 $L^2$ で強収束する $g_i$ をとって
+$w_i=(1-\Delta_i)^{-1}g_i$ とする．
+\cite[定理4.2，4.4]{AH}により局所の $W^{1,2}$ 強収束を得る．
+大域の二乗収束は
+$\|w_i\|_2^2+\|dw_i\|_2^2=\int w_i g_i\,dm_i$ の右辺が
+$\int w(w-\Delta_Zw)\,d\mathfrak m$ に収束することからも分かる．
+実際，右辺の遠方の部分は $g_i$ の強収束と $w_i$ の有界性で
+抑えられ，左辺の両項とも下半連続である．従って
+$\Delta_i w_i=w_i-g_i$ も強収束する．
+
+\proofstep{縦の成分を残す}
+\cite[(13.1)，補題16.1，(34.5)，(48.2)とその延長]{Surface}を用いる．
+元の六次元での Hessian の二乗長の下界に，水平成分の二乗長と
+$J\cH$ における成分の二乗長を残す．すると
+\[
+  |\mathcal S(w_i)|^2\ge|\nabla_i^2 w_i|^2+k_i^2\ge |ds_i|^2+k_i^2,
+                      \qquad
+          \int|\mathcal S(w_i)|^2\,dm_i\le\|\Delta_i w_i\|_2^2 .
+\]
+単位の変更は両辺で同じである．
+$s_i$ は局所二乗で強収束するから，$s$ の Sobolev 性も得る．
+さらに補題\ref{lem:a-local-twelfth-power-estimate}から
+$s_i$ は各固定球上で十二乗有界である．
+
+\proofstep{試験の極限}
+\cite[補題2.10]{AH}により $\eta$ を一様 Lipschitz な $\eta_i$
+で $W^{1,2}$ 強近似する．非負のものを使える．実際，正の部分を
+とっても値の収束があり，エネルギーが増えず，下半連続性から
+強収束する．一様 Lipschitz 性と全台性により局所一様収束もある．
+上記の Bochner 不等式を $\eta_i$ で積分したとき，左辺の
+$\langle d\eta_i,ds_i\rangle$ は二乗で弱収束する
+\cite[定理4.6]{AH}．従って $s_i$ を掛けた積分は収束する．
+$\langle d\eta_i,dw_i\rangle$ も二乗で弱収束し，
+$\Delta_i w_i$ が二乗で強収束する．
+右辺で $|ds_i|^2$ の測度の極限は $|ds|^2\mathfrak m$ 以上である．
+これは各球での \cite[定理4.2]{AH}を用い，極限測度が球面に
+質量をもたない半径で比較し，微分定理を使えばよい．
+これで \eqref{eq:passing-an-extra-square-in-the-bochner-inequality}
+を得る．
+\end{proof}
+
+次に入力が二つの座標の一方であることを使って，$\lambda$ にも
+同じ下界を与える．

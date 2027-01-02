@@ -1,0 +1,33 @@
+% !TeX root = ../disk-tangents.tex
+\section{縦の辺に至るまでの密度の方向微分}
+\label{sec:a-bound-for-the-source-up-to-a-vertical-side}
+
+$U=F_l,\ V=F_{1-l}$，$R=E/G$ とする．
+以下では座標 $u,v$ の順で平面の開長方形 $Q=I\times J$ をとる．
+$I,J$ は有界開区間とする．
+
+\begin{lemma}\label{lem:a-bound-for-the-source-up-to-a-vertical-side}
+$A\subset I$ を開集合とし，$A\times J\subset\Omega$ とする．
+$J_0\Subset J$ のとき
+\[
+                    |\partial_v R|\le C_{Q,J_0} E
+                          \qquad\text{$A\times J_0$ でほとんど至る所}
+\]
+である．
+\end{lemma}
+\begin{proof}
+$v\in J_0$ の上下に $[v-\delta,v+\delta]\subset J$ を
+固定した $\delta>0$ でとる．
+定理\ref{thm:vertical-slices-with-an-affine-parameter}により，
+$R$ は $G_u\,dv$ を積分した変数 $s$ に関して正の凹関数である．
+その点から上下の端までの $s$ の差は，どちらも前節から
+一様な $c>0$ 以上である．従って左右の傾きはともに
+$-R(u,v)/c$ 以上 $R(u,v)/c$ 以下である．
+ほとんど全ての $u$ で $R(u,\cdot)$ は局所絶対連続で，
+$v$ による微分にはこの評価に $G_u(v)$ を掛ければよい．
+$RG=E$ から結論を得る．
+\end{proof}
+
+この証明は，$R$ が縦の辺に向かって零に近づくことも許す．
+単に $G^{-1}\partial_v R$ に上界を得るだけでは，次の
+Laplacian の式で $R$ を分母に残してしまう．

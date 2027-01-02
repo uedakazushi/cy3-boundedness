@@ -1,0 +1,67 @@
+% !TeX root = ../disk-tangents.tex
+\section{境界条件を満たす座標の勾配の任意に小さい冪}
+\label{sec:all-small-powers-of-the-length-under-the-neumann-condition}
+
+\begin{theorem}\label{thm:all-small-powers-of-the-length-under-the-neumann-condition}
+$W$ が $U,V$ のいずれかで，$O$ 上で局所的に
+$D(\Delta_Z)$ に属し，$f=\Delta_Z W$ が局所有界とする．
+$s=|dW|$ とすれば
+\begin{equation}\label{eq:all-small-powers-of-the-length-under-the-neumann-condition}
+   s^{-1}\in L^2_{\mathrm{loc}}(O,\mathfrak m),\qquad
+       s^\theta\in W^{1,2}_{\mathrm{loc}}(O,\mathfrak m)
+                                            \quad(0<\theta\le1).
+\end{equation}
+ここで $O$ は $Z$ の相対開集合で，境界を含んでよい．
+\end{theorem}
+\begin{proof}
+\proofstep{両端の冪}
+$s^{-1}$ の評価は \eqref{eq:two-tails-of-both-fields}と
+定理\ref{thm:strong-convergence-from-the-area-identity}から従う．
+実際，補正を除いた規格化した長さが確率収束し，その逆数は
+局所二乗有界だからである．$\theta=1$ は
+補題\ref{lem:passing-an-extra-square-in-the-bochner-inequality}による．
+
+また $s$ は局所有界である．これを確認するため，
+$O$ 内で Lipschitz 切断 $\chi$ を Laplacian が有界で
+コンパクトな台をもつようにとり，ある球上で一とする．
+$w=\chi W$ とすれば $\Delta_Z w$ は二乗可積分で，
+この球上では有界である．熱流を $P_t$ と書き
+\[
+                    dw=dP_1w-\int_0^1 dP_t(\Delta_Z w)\,dt
+\]
+を用いる．これは初めに積分の下端を正数に替えてから
+$W^{1,2}$ での熱流の連続性を使う式である．
+半分の球で \cite[(11.9)]{XLi}の勾配評価と倍加性を使うと，
+右辺第一項は有界で，積分の中は球内のデータから
+$C t^{-1/2}$，外側から $C t^{-C'}e^{-c/t}$ 以下である．
+実際，内側は熱核の勾配上界を二倍ずつの環で積分し，
+外側は球の半径の半分以上離れたところで二乗積分を使う．
+従って $dw$ は半分の球で有界である．
+
+\proofstep{係数二と切断}
+$0<\theta<1$，$d=2-2\theta$ とし，
+$H_\delta=(s^2+\delta^2)^{-d/2}$，
+$t_\delta=s^2/(s^2+\delta^2)$ とする．
+$O$ にコンパクトな台をもつ非負 Lipschitz 切断 $\zeta$ に対し，
+前節で $\eta=\zeta^2 H_\delta$ とする．
+$s,f$ は台の近くで有界だから，非負の一様有界な Sobolev 近似で
+この試験を使える．すると
+\begin{align*}
+   \int \zeta^2 H_\delta (2-dt_\delta)|ds|^2\,d\mathfrak m
+     \le \int H_\delta\Big(&\zeta^2 f^2+
+                 d\zeta^2 t_\delta |f|\,|ds|\\
+                         &+2\zeta s (|ds|+|f|)|d\zeta|\Big)d\mathfrak m .
+\end{align*}
+$2-d t_\delta\ge2\theta$ より，積の項を吸収すると
+\[
+       \int\zeta^2 H_\delta|ds|^2\,d\mathfrak m
+       \le C_\theta\int\big(\zeta^2 s^{-d}f^2+
+                            s^{2\theta}|d\zeta|^2\big)d\mathfrak m .
+\]
+これは $\delta$ によらず有限である．
+$(s^2+\delta^2)^{\theta/2}$ の微分の二乗は
+$\theta^2 H_\delta|ds|^2$ 以下であるから，極限で結論を得る．
+\end{proof}
+
+この評価では $f$ を零にする必要はない．
+前節で残した二乗が，任意に小さな正の $\theta$ を選べる理由である．

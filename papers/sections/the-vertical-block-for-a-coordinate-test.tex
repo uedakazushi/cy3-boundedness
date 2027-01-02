@@ -1,0 +1,61 @@
+% !TeX root = ../disk-tangents.tex
+\section{座標の試験に対する垂直成分}
+\label{sec:the-vertical-block-for-a-coordinate-test}
+
+\begin{proposition}\label{prop:the-vertical-block-for-a-coordinate-test}
+前節の小球上で $\lambda\ge |ds|^2\mathfrak m$ である．
+従って $O$ にコンパクトな台をもつ非負 Lipschitz 試験に対し
+\begin{align}
+ \int\big(-s\langle d\eta,ds\rangle+f\langle d\eta,dW\rangle\big)d\mathfrak m
+              \ge\int\eta\big(2|ds|^2-f^2\big)d\mathfrak m .
+              \label{eq:the-vertical-block-for-a-coordinate-test}
+\end{align}
+\end{proposition}
+\begin{proof}
+\proofstep{内部での比較}
+小球のうち $Z^\circ$ にコンパクトに入る部分で証明すればよい．
+実際 $\partial Z$ は $\mathfrak m$ 零集合で，$\lambda$ は非負である．
+$W=U$ なら $T_i=X$，$W=V$ なら $T_i=Y'$ とし，$p_i'=|T_i|$ とする．
+座標の強収束と前節の強収束，
+\cite[系4.3]{AH}及び \eqref{eq:an-error-in-the-orthonormal-frame}より
+内部の固定した小球で
+\[
+              \||dw_i-T_i|\|_{L^2(m_i)}\to0,\qquad
+                                 p_i'\to s\quad\text{強く二乗で}
+\]
+である．第\ref{sec:two-frames-and-the-inhomogeneous-error}節より
+\[
+          |dp_i'|\le k_i+e_i,\qquad
+             e_i= |C_i|\,|dw_i-T_i|+C p_i'f_i .
+\]
+これは長さの微分で $C_i(T_i,\cdot,\cdot)$ の一つの添字を
+単位方向で縮約していることによる．
+\eqref{eq:logarithmic-cutoffs-in-the-interior}と密度の比較により
+$\int e_i\,dm_i\to0$ である．
+
+\proofstep{誤差の一乗収束を使う}
+$M>0$ を固定し $z_i=\min(p_i',M)$ とする．
+$z_i$ は内部で局所 $W^{1,2}$ に属し，
+$|dz_i|\le C M(|C_i|+f_i)$ だから，微分には一様二乗上界がある．
+$z_i\to z=\min(s,M)$ は局所二乗強収束である．
+$k_i$ の局所 $L^2$ 弱極限を $k$ とし，$|dz_i|$ にも
+部分列で同じ弱極限の意味での極限 $j$ をとる．
+非負の連続関数に対して積分すると，一乗で消える誤差により
+$j\le k$ である．
+一方 \cite[定理4.2の証明]{AH}から $|dz|\le j$ である．
+この最後の比較は，任意の一様 Lipschitz な強近似試験 $a_i$ を使い
+$|\langle dz_i,da_i\rangle|\le |dz_i||da_i|$ を極限に移してもよい．
+実際，\cite[補題2.10，定理4.6]{AH}から
+$|\langle dz,da\rangle|\le j|da|$ を得て，$a$ を局所的に $z$ に
+$W^{1,2}$ で近づければよい．
+
+従って $\lambda\ge k^2\mathfrak m\ge |dz|^2\mathfrak m$ である．
+$M\to\infty$ とし，内部の小球で覆って第一の結論を得る．
+前節に用い，一の分割で足せば
+\eqref{eq:the-vertical-block-for-a-coordinate-test}が従う．
+\end{proof}
+
+ここで添字のある $f_i$ は
+\eqref{eq:an-error-in-the-orthonormal-frame}の非斉次項の上界であり，
+$W$ の Laplacian $f$ とは異なる．
+垂直成分の上界のみを用いると，右辺の係数二は得られない．

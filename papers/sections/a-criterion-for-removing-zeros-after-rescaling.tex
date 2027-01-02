@@ -1,0 +1,99 @@
+% !TeX root = ../disk-tangents.tex
+\section{勾配の小さい冪を用いた拡大前の零集合の除去}
+\label{sec:a-criterion-for-removing-zeros-after-rescaling}
+
+\cite[第267節]{Surface}のように，円板上の集合 $D_0$ を
+拡大した空間 $Y_i$ で考え $D_{0,i}$ と書く．
+$\mathcal C_i^\alpha$ は $Y_i$ で測る内容で，球の半径の $\alpha$ 乗を
+用いる．$Y_i$ と $Z$ を共通の距離空間に実現しておく．
+
+\begin{theorem}\label{thm:a-criterion-for-removing-zeros-after-rescaling}
+$O\subset Z$ を開集合とする．各点の近傍で，局所的に
+$D(\Delta_Z)$ に属する関数 $W$ とある $a>0$ があり，
+$s=|dW|$ に対して
+\[
+       s^{-1}\in L^a_{\mathrm{loc}}(\mathfrak m),\qquad
+       s^\theta\in W^{1,2}_{\mathrm{loc}}(\mathfrak m)
+                          \quad\text{任意に小さい正の $\theta$ で}
+\]
+とする．このとき $\alpha>2/5$ と各コンパクト集合 $K\subset O$
+に対して，ある $\delta>0$ で
+\begin{equation}\label{eq:a-criterion-for-removing-zeros-after-rescaling}
+          \mathcal C_i^\alpha
+            \big(D_{0,i}\cap\{x\in Y_i:d(x,K)<\delta\}\big)\longrightarrow0 .
+\end{equation}
+\end{theorem}
+\begin{proof}
+有限個の小球に分け，近傍で一つの大域的な
+$W\in D(\Delta_Z)$ を使えるとする．
+$\delta$ を先に決め，$Z$ で $K$ の閉 $2\delta$ 近傍 $K'$ が
+この近傍に含まれるようにする．$K'$ の近くの半径 $t$ の小球では
+$Y_i$ と $Z$ で，質量は $c t^n$ 以上である．ここで $n=12/5$
+であり，\cite[系231.2]{Surface}と基点からの距離の上界を使った．
+\[
+       2/5<\beta<\alpha,\qquad
+       \kappa=(2+\beta-n)/2,\qquad
+                0<\theta<1,\qquad n\theta/a<\kappa
+\]
+となるように $\beta$ と仮定の $\theta$ をとる．
+
+\proofstep{勾配の平均に正の下界を得る}
+$J=|d(s^\theta)|^2\mathfrak m$ とし，
+$t_0>0$ を小さくとる．$y\in K'$，$0<r<t_0$，
+$J(B_r(y))>r^\beta$ となる球に五倍被覆補題を使う．
+互いに交わらない部分族の五倍球による被覆をとれば，
+この開被覆の費用は
+\[
+             \sum_j(5r_j)^\alpha\le C t_0^{\alpha-\beta}
+\]
+である．これらの開球の外の $K'$ を $K_0$ と書く．
+$y\in K_0$ に中心をもつ $B_r(y)$ と $B_{r/2}(y)$ での
+$s^\theta$ の平均の差は，Poincaré 不等式と倍加性から
+$C r^\kappa$ 以下である．ここで $2r<t_0$ とした．
+従って平均は極限をもち，極限との差も $C' r^\kappa$ 以下である．
+二進半径の間の比較も同じ不等式を用いた．
+一方 Jensen の不等式により
+\[
+         (s^\theta)_{B_r(y)}
+             \ge \big((s^{-a})_{B_r(y)}\big)^{-\theta/a}
+             \ge c' r^{n\theta/a}.
+\]
+一つの半径を十分小さく固定して比較すれば，極限に一様な正の
+下界を得る．従って $M=M(t_0)$ を大きくとると，
+$y\in K_0$，$r$ が十分小さいとき一様に $M s_{B_r(y)}\ge2$ である．
+
+\proofstep{各球に用いる試験の倍率を固定する}
+$K_0$ に極大 $t$ 分離集合をとり，その中心を $y_j$ とする．
+$t$ は $t_0$ の後にとる十分小さい数である．
+これらを半径 $2t$ の開球の中心とし，先の五倍開球と合わせて
+$K'$ を覆い，有限部分被覆をとる．共通空間でこの有限個の球が
+十分先の $Y_i$ における $K$ の $\delta$ 近傍を覆う．
+覆われない点があればその部分列極限が $K'$ に属することによる．
+先の五倍球は半径を二倍すれば $Y_i$ に中心を移せる．
+
+$y_j$ については $y_{j,i}\in Y_i$ を $y_j$ に収束させ，
+$B_{3t}(y_{j,i})$ で覆う．この球ごとに
+\cite[定理265.1]{Surface}を
+$M W$ の近似 $M W_i$ に用いる．ここで
+補題\ref{lem:passing-an-extra-square-in-the-bochner-inequality}の
+初めと同じ近似を用い，$\nabla_i^2 W_i$ は大域で二乗有界である．
+五倍球の重複は一様有界であり，$t$ を固定して $i\to\infty$
+とすると，これらの球の中の $D_{0,i}$ の内容の上極限は
+\[
+   C t^{\alpha-n}
+     \left(\sum_j\int_{B_{20t}(y_j)}(1-Ms)_+^2\,d\mathfrak m
+                                          + C' M^2t^2\right)
+\]
+以下である．第一項の極限には一回り大きい球内の切断を用いた．
+各平均の下界と Poincaré 不等式から，和は
+$C M^2t^2\int |ds|^2\,d\mathfrak m$ 以下である．
+$|ds|$ の二乗可積分性は $W\in D(\Delta_Z)$ による．
+従って $t\downarrow0$ とすれば $\alpha-n+2>0$ より，
+\eqref{eq:a-criterion-for-removing-zeros-after-rescaling}の左辺の
+上極限は $C'' t_0^{\alpha-\beta}$ 以下である．
+$t_0\downarrow0$ で結論を得る．
+\end{proof}
+
+この議論で $s$ の本質的下界を開集合上で得る必要はない．
+二種類の球の半径を別々に零に近づけることで，倍率 $M$ に
+依存する誤差を処理した．

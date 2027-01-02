@@ -1,0 +1,52 @@
+% !TeX root = ../disk-tangents.tex
+\section{零集合の極限と境界の像の向き}
+\label{sec:application-to-straight-pieces-of-the-planar-boundary}
+
+次の閉集合を使う．
+\[
+    \mathcal B(F)=
+      \{x\in\partial Z:
+          \partial Z\text{ における }x\text{ のどの近傍でも }
+                          F_0,F_1\text{ がともに非定数}\}.
+\]
+$\mathcal Z(Z)$ には
+系\ref{cor:all-surface-tangents-at-a-maximum-under-the-sign}の記号を使う．
+
+\begin{theorem}\label{thm:application-to-straight-pieces-of-the-planar-boundary}
+第一，三の場合の \eqref{eq:the-field-normalization-on-growing-balls}で，
+一つの有界球内にある $K_i\subset D_{0,i}$ が
+$\mathcal C_i^\alpha(K_i)\ge c>0$ を満たし，
+$\alpha>2/5$ とする．$\overline{K_i}$ の Hausdorff 極限を
+部分列で $K$ とすると
+\[
+     \mathcal C_Z^\alpha\big(K\cap\mathcal Z(Z)\cap\mathcal B(F)\big)
+                                                      \ge 2^{-\alpha}c .
+\]
+\end{theorem}
+\begin{proof}
+定理\ref{thm:boundary-convergence-for-disks}より $K\subset\partial Z$ である．
+$x\in K\setminus\mathcal B(F)$ とする．ある境界の開弧が
+一本の縦または横の直線に入る．$F$ は固有な埋め込みだから，
+$F(x)$ の十分小さい開長方形 $Q$ で $\partial\Omega$ はちょうど
+この直線と一致する．実際，開弧の像は直線内で開であり，
+その弧を除いた境界の像は平面で閉である．
+$Q$ 内の直線の両側でそれぞれ，$\Omega$ はその側の全体を
+含むか，そこに空の交わりをもつ．従って
+定理\ref{thm:the-coordinate-equations-on-axial-boundary-pieces}と
+定理\ref{thm:all-small-powers-of-the-length-under-the-neumann-condition}を
+用いて，$F^{-1}(Q)$ で前節の仮定が成立する．
+
+$K\cap\mathcal Z(Z)\cap\mathcal B(F)$ の開球による任意の被覆の
+有限部分被覆をとる．残るコンパクト集合は，今の近傍の中に入る
+コンパクト集合と，$\mathcal Z(Z)$ を避けるコンパクト集合で
+有限個を用いて覆える．前者では前節の定理，
+後者では \cite[補題267.1]{Surface}を使うと，これらのある
+開近傍に入る $K_i$ の内容は零に向かう．
+残りは十分先で最初にとった有限個の開球に入り，
+中心を $Y_i$ に移して半径を二倍すればよい．
+\cite[命題268.1]{Surface}の証明と同じく，結論を得る．
+\end{proof}
+
+特に $F(K)$ の近傍で $\partial\Omega$ が局所有限個の縦または横の
+直線からなる場合は起こらない．実際，交点以外は
+$\mathcal B(F)$ に入らず，交点の集合の内容は零である．
