@@ -4286,4 +4286,21 @@ def check_small_powers_at_the_boundary():
     assert expand(alpha-beta-b)==0 and expand(n*(k*g/(2*n))/g-k/2)==0
 check_small_powers_at_the_boundary()
 
+# Disk tangents §§98–106. The frozen fundamental solution,
+# the dual norms, and the two volume forms in the local limit.
+def check_the_frozen_logarithmic_kernel():
+    from sympy import log,sqrt,diff,pi,Matrix,diag
+    c,u,v,ell,r,t,g,Rx,Rz,Gz,tau=symbols("c u v ell r t g Rx Rz Gz tau",positive=True)
+    kernel=log(ell/sqrt(u*u+v*v/c))/(2*pi*sqrt(c))
+    assert simplify(diff(kernel,u,2)+c*diff(kernel,v,2))==0
+    assert simplify(-2*pi*r*sqrt(c)*diff(log(ell/r)/(2*pi*sqrt(c)),r)-1)==0
+    metric=diag(c*g,g)
+    assert metric.inv()==diag(1/(c*g),1/g)
+    assert simplify(metric.det()-c*g*g)==0
+    J=diag(t/sqrt(Rx),t)
+    assert (J.T*diag(Rx,g/g)*J-t*t*diag(1,1))==Matrix.zeros(2)
+    assert simplify(J.det()*sqrt(Rz)*Gz/(t*t*g)-sqrt(Rz/Rx)*Gz/g)==0
+    assert simplify(J.det()*tau*Rz*Gz/(t*t*g)-tau*Rz*Gz/(sqrt(Rx)*g))==0
+check_the_frozen_logarithmic_kernel()
+
 print("Auxiliary equalities and finite checks passed.")

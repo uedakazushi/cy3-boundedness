@@ -1,0 +1,59 @@
+% !TeX root = ../disk-tangents.tex
+\section{比の値を一点で固定した対数核}
+\label{sec:a-logarithmic-kernel-for-a-hoelder-continuous-coefficient}
+
+第一，三の場合の平面像の内部に戻る．以下では座標を $u,v$ の順に
+する．$x,y$ はこの平面の点であり，$\mathcal I(x)$ は逆像を表す．
+$B_r^0(x)$ を平面の Euclid 球とする．
+定理\ref{thm:passing-to-a-positive-defect-in-the-plane}と
+定理\ref{thm:two-logarithms-in-the-interior-of-the-plane}により
+\[
+  -\partial_{uu}G-\partial_{vv}(RG)=\mathcal K\ge0,\qquad
+                  R=E/G\in C^{0,\sigma}_{\mathrm{loc}}(\Omega)
+\]
+である．Hölder 指数は内部の範囲を固定した上で
+$0<\sigma<1$ とする．
+$D\Subset\Omega$ を開円板とし，$0\le\chi\le1$ は
+$\Omega$ にコンパクトな台をもつ滑らかな関数で $\overline D$
+の近くで一とする．$c$ は $R$ のこれらの範囲の値を含む正の
+コンパクト区間を動く．$\ell$ を十分大きくして
+\[
+   a_c(z)=\sqrt{z_1^2+z_2^2/c},\qquad
+   \Gamma_c(z)=\frac{1}{2\pi\sqrt c}\log\frac{\ell}{a_c(z)},\qquad
+              a_c(x-y)<\ell/2
+        \quad(x\in D,\ y\in\operatorname{supp}\chi)
+\]
+とする．$-\big(\partial_{uu}+c\partial_{vv}\big)\Gamma_c=\delta_0$
+である．これは $v$ を $\sqrt c$ で割る変数変換で分かる．
+
+\begin{lemma}\label{lem:a-logarithmic-kernel-for-a-hoelder-continuous-coefficient}
+$0<\beta<\sigma$ とする．$c=R(x)$ とした
+\[
+       J(x)=\int G(y)\chi(y)\big(c-R(y)\big)
+                               (\partial_{vv}\Gamma_c)(x-y)\,dy
+\]
+は $D$ 上で絶対収束し，$C^{0,\beta}$ に属する．核の微分には
+原点以外での通常の微分を使う．
+\end{lemma}
+\begin{proof}
+$p$ を $2/p<\sigma-\beta$ とする．$G$ は台の上で $p$ 乗可積分である．
+$|\partial_{vv}\Gamma_c(z)|$ は $C|z|^{-2}$ 以下で，
+$c$ による微分についても同じである．空間微分をもう一つとると
+$C|z|^{-3}$ 以下となる．従って $B_r^0(x)$ からの寄与は
+Hölder の不等式で $C r^{\sigma-2/p}$ 以下である．
+
+$x,x'\in D$，$t=|x-x'|<1/4$ とし，$|x-y|>2t$ の部分で差を
+評価する．$r<|x-y|\le2r$，$r\ge2t$ という環ごとに，
+$G\chi$ に掛かる因子の差は
+\[
+                 C\big(t^\sigma r^{-2}
+                             +t r^{\sigma-3}\big)
+\]
+以下である．ここでは $r$ の上界も固定している．$G$ の一乗積分は
+$C r^{2-2/p}$ 以下だから，二進の環を足しても
+$C't^{\sigma-2/p}$ 以下となる．近い部分には初めの評価を
+二つの中心で用いればよい．
+\end{proof}
+
+この式では $R$ の微分を必要としない．特に誤差の評価のために
+$\mathcal K$ の密度を仮定しない．

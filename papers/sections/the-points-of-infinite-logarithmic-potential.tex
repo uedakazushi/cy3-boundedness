@@ -1,0 +1,48 @@
+% !TeX root = ../disk-tangents.tex
+\section{対数ポテンシャルが無限大となる点}
+\label{sec:the-points-of-infinite-logarithmic-potential}
+
+\begin{proposition}\label{prop:the-points-of-infinite-logarithmic-potential}
+$G^\sharp$ は局所表示の選択によらず全ての内点で定まる．
+$S=\{G^\sharp=\infty\}$ とすると
+\[
+    \dim_{\mathrm H}S\le0,\qquad \dim_{\mathrm H}\mathcal I(S)\le0 .
+\]
+任意の $x\in\Omega$ で，拡大実数での極限として
+\begin{align}
+    \lim_{z\to x}
+        \frac{d_Z(\mathcal I(z),\mathcal I(x))}{n_{R(x)}(z-x)}
+               &=\sqrt{G^\sharp(x)},\notag\\
+    \lim_{z\to x}
+        \frac{d_Z(\mathcal I(z),\mathcal I(x))^2}
+             {n_{R(x)}(z-x)^2\log(1/|z-x|)}
+               &=\frac{\mathcal K(\{x\})}{2\pi\sqrt{R(x)}} .
+          \label{eq:the-atom-seen-in-the-first-order-metric}
+\end{align}
+特に $\mathcal I(S)$ は $U,V$ の点での上勾配がともに零となる点の
+内部での集合である．ここで点での上勾配には，その点との差商の
+絶対値の上極限を用いる．
+\end{proposition}
+\begin{proof}
+\eqref{eq:two-sided-estimate-with-a-square-root-of-a-logarithm}と
+単調収束から第一の極限を得る．従って局所表示の選択にもよらない．
+$g_t/L_t$ については，切った対数を $L_t$ で割ると一様有界であり，
+$y=x$ で一，$y\ne x$ で零に収束するから，優収束で第二式を得る．
+第一式から $U,V$ の点での上勾配はそれぞれ
+$1/\sqrt{R(x)G^\sharp(x)},1/\sqrt{G^\sharp(x)}$ である．
+
+$D'$ に限り $\alpha>0$ を任意にとる．
+全ての十分小さい $t$ で $\mu(B_t^0(x))\le t^{\alpha/2}$ ならば
+$\int_0^\delta\mu(B_t^0(x))\,dt/t<\infty$ なので，
+\eqref{eq:a-local-formula-for-the-second-metric-coefficient}の値は有限である．
+従って無限大の点は任意に小さい半径で逆の狭義不等式を満たす．
+半径 $\delta$ 未満のこのような球に五倍被覆補題を使うと，
+半径の $\alpha$ 乗の和は $5^\alpha\delta^{\alpha/2}\mu(\Omega)$ 以下に
+できる．$\delta\downarrow0$ とすれば最初の次元評価を得る．
+第二の次元評価は，内部で $\mathcal I$ が局所 Hölder 連続である
+ことによる．可算被覆で主張が従う．
+\end{proof}
+
+$\mathcal K$ に原子がない点でも，第一の極限が無限大と
+なることはここでは排除していない．いずれの場合にも
+前節の距離の接空間は同じ平面である．

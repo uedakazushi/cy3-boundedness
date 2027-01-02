@@ -1,0 +1,56 @@
+% !TeX root = ../disk-tangents.tex
+\section{線分上と円板上での切った値との比較}
+\label{sec:a-comparison-with-the-truncated-potential-on-segments}
+
+$A\ge1$ を固定する．以下の $O_A$ の定数には，前節までに
+固定した内部の範囲や核の選択も含める．
+
+\begin{proposition}\label{prop:a-comparison-with-the-truncated-potential-on-segments}
+$x\in D'$，$|z-x|\le At$ とする．一様に
+\begin{equation}\label{eq:the-lower-estimate-for-the-potential-on-a-disk}
+        G^\sharp(z)\ge(1-C_A/L_t)g_t(x)
+\end{equation}
+となる．また $B_{At}^0(x)$ に含まれる任意の直線の線分に対する
+長さ測度を $t$ で割ったもの，またはこの球の面積測度を
+$t^2$ で割ったものを $\omega_t$ とすると，$1\le p<\infty$ に対して
+\begin{equation}\label{eq:a-comparison-with-the-truncated-potential-on-segments}
+        \left\|G^\sharp/g_t(x)-1\right\|_{L^p(\omega_t)}
+                                      \le C_{A,p}/L_t .
+\end{equation}
+$G^\sharp$ を $E^\sharp=R G^\sharp$，$g_t(x)$ を $R(x)g_t(x)$ に
+替えても両方が成立する．
+\end{proposition}
+\begin{proof}
+まず $b$ の差は $O_A(t^\beta)$ である．核の前の
+$1/(2\pi\sqrt{R(z)})$ と $x$ での値の比は $1+O_A(t^\sigma)$ である．
+従って対数の中の違いを比較すればよい．
+$|y-x|>\sqrt t$ の部分では
+\[
+  \left|\log\frac{\max(t,a_{R(x)}(x-y))}{a_{R(z)}(z-y)}\right|
+                                    \le C_A(t^\sigma+\sqrt t) .
+\]
+実際，$a_c$ は一様に Euclid ノルムと同値であり，$c$ を変えた
+ときの比は一と $c$ の変化の定数倍以下だけ違う．
+
+$|y-x|\le\sqrt t$ のとき，上の絶対値の中の対数は
+$-C_A$ 以上であり，上からは
+\[
+                     C_A+\log_+(t/|z-y|)
+\]
+で抑えられる．ここで $\log_+ s=\max(0,\log s)$ である．
+これらの比較は $|y-x|>2At$ とそれ以外に分けて三角不等式を
+使えばよい．従ってこの部分の積分で，負の側の大きさは
+\eqref{eq:the-average-scale-of-the-logarithmic-potential}により
+$C_A g_t(x)/L_t$ 以下である．一方
+\[
+              \omega_t(B^0_{t e^{-s}}(y))\le C e^{-s}\quad(s>0)
+\]
+なので，表示した上界は $z$ について $L^p(\omega_t)$ で
+$y$ によらず有界である．Minkowski の積分不等式と
+\eqref{eq:the-average-scale-of-the-logarithmic-potential}により
+正の側にも所望の評価を得る．
+$R(z)/R(x)=1+O_A(t^\sigma)$ を用いれば最後の主張も従う．
+\end{proof}
+
+線分の長さに下界は仮定しない．積分の規格化に用いたのは，
+線分の長さによらず $t$ である．

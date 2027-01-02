@@ -1,0 +1,70 @@
+% !TeX root = ../disk-tangents.tex
+\section{直線による上界と逆向きの距離評価}
+\label{sec:upper-and-lower-bounds-for-short-interior-distances}
+
+正の定数 $c$ と平面のベクトル $a$ について
+\[
+     n_c(a)=\sqrt{c a_1^2+a_2^2},\qquad
+        n_c^*(a)=\sqrt{a_1^2/c+a_2^2}
+\]
+とおく．$n_c=\sqrt c\,a_c$ であり，$n_c^*$ はその双対ノルムである．
+
+\begin{lemma}\label{lem:upper-and-lower-bounds-for-short-interior-distances}
+$[z,z']\subset D$ の方向を $a=(z'-z)/|z'-z|$ とすると
+\begin{align}
+   \operatorname{length}_Z(\mathcal I|_{[z,z']})
+       &\le \int_{[z,z']}\sqrt{G^\sharp(y)}\,n_{R(y)}(a)\,d\HH^1_0(y).
+                             \label{eq:upper-bound-on-every-direction-of-line}
+\end{align}
+ここで $\HH^1_0$ は平面の長さである．
+$x\in D'$，$t$ が十分小さいとし，$z,z'\in B^0_{At}(x)$ を結ぶ
+連続曲線 $\gamma$ の逆像が整長で，この曲線が全て
+$B^0_{At}(x)$ に入るとき
+\begin{equation}\label{eq:a-lower-bound-on-the-length-of-a-lift}
+   \operatorname{length}_Z(\mathcal I\circ\gamma)
+             \ge (1-C_A/L_t)\sqrt{g_t(x)}\,n_{R(x)}(z'-z)
+\end{equation}
+である．後者では $\gamma$ 自身の整長性は不要である．
+\end{lemma}
+\begin{proof}
+距離関数を $f$ とすると
+\eqref{eq:measuring-planar-derivatives-by-rotating-the-two-directions}と
+$|df|\le1$ により，平面で
+\[
+    |D(f\circ\mathcal I)\cdot a|\le\sqrt G\, n_R(a)
+\]
+がほとんど至る所で成立する．従って方向を固定してほとんど全ての
+平行な線分で，関数の差に対して上界を得る．
+
+\proofstep{特定した線分への極限}
+$y(s)=z+s a$ を線分の弧長表示とする．平行移動が零に近づくとき，
+$G^\sharp(y(s)+h)$ は $G^\sharp(y(s))$ に $s$ の一乗で収束する．
+実際，対数核を $y(s)+h$ に制限すると，測度を積分する点を
+固定して $s$ のほとんど至る所で収束し，一様に二乗有界である．
+二乗有界性は，半径 $r$ の球の中にある線分の長さが $2r$ 以下
+であることと対数の積分による．従って核は $s$ の一乗で収束し，
+この一乗ノルムが積分する点にもよらない上界をもつ．
+\eqref{eq:a-local-formula-for-the-second-metric-coefficient}で
+$\mu$ が有限だから主張が従う．平方根は二乗で収束する．
+$R$ の連続性から所望の線分にも関数の差の上界を移せる．
+命題\ref{prop:the-length-of-every-straight-coordinate-segment}と同じく，
+距離関数を選び，分割の上で足せば第一式を得る．
+
+\proofstep{双対ノルム}
+$n_{R(x)}^*(\xi)\le1$ ならば，$B^0_{At}(x)$ の逆像で
+\[
+     |d(\xi_1 U+\xi_2 V)|^2
+        =\left(\frac{\xi_1^2/R+\xi_2^2}{G}\right)\circ F
+                        \le \frac{1+C_A/L_t}{g_t(x)}
+\]
+がほとんど至る所成立する．
+\eqref{eq:the-lower-estimate-for-the-potential-on-a-disk}と
+$R$ の Hölder 連続性を用いた．
+$\mathrm{RCD}$ 空間の局所 Sobolev-to-Lipschitz 性により，
+上界の平方根を局所 Lipschitz 定数に使える．
+従って逆像の曲線を分割してこの上界を使い，$\xi$ について
+上限をとれば第二式となる．
+\end{proof}
+
+下界の適用で短い曲線が指定した平面の球を出てしまう場合には，
+初めて出る点までの部分にこの評価を用いる．

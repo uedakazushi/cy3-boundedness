@@ -1,0 +1,53 @@
+% !TeX root = ../disk-tangents.tex
+\section{内部の全ての点での測度付き接空間}
+\label{sec:euclidean-tangents-throughout-the-interior-of-the-image}
+
+\begin{theorem}\label{thm:euclidean-tangents-throughout-the-interior-of-the-image}
+$z_0\in Z^\circ$，$x=F(z_0)$ とする．$r\downarrow0$ のとき
+\begin{align}
+   (Z,r^{-1}d_Z,r^{-2}\mathfrak m,z_0)
+        &\longrightarrow(\R^2,|\cdot|,\tau\sqrt{R(x)}\,\mathcal L^2,0),\notag\\
+   (Z,r^{-1}d_Z,r^{-2}\nu_Z,z_0)
+        &\longrightarrow(\R^2,|\cdot|,\mathcal L^2,0)
+                   \label{eq:euclidean-tangents-throughout-the-interior-of-the-image}
+\end{align}
+が基点付き測度付き Gromov--Hausdorff 収束で成立する．
+内部のコンパクト部分では，固定倍率の球の距離の誤差と
+二つの単位球の質量の誤差を，一様に $C/\log(1/r)$ 以下に
+できる．ここで倍率を固定してから定数をとる．
+\end{theorem}
+\begin{proof}
+$D'$ に $x$ をとり，$r=t\sqrt{g_t(x)}$ となる小さい $t$ を選ぶ．
+\eqref{eq:the-average-scale-of-the-logarithmic-potential}と
+$t$ に関する連続性から，任意の十分小さい $r$ でこのような $t$ が
+存在し，$t\to0$，$\log(1/r)/L_t\to1$ である．
+\[
+          z=x+t(\xi_1/\sqrt{R(x)},\xi_2),\qquad
+                       \Phi_{x,t}(\xi)=\mathcal I(z)
+\]
+とすると，$\xi$ の各固定球上で，拡大した距離は Euclid 距離と
+一様に $O(1/L_t)$ しか違わない．
+また十分大きい固定球の像は指定した倍率の距離球を含む．
+実際，固定球の像の境界上では基点からの拡大後の距離が
+固定球の半径に一様に近いので，外に出るにはこの距離以上の
+長さが必要である．固定した同一の半径の二つの閉球で比較するには，
+$O(1/L_t)$ の幅だけ外へ出た点を，最短線上で内側へ移せばよい．
+
+一方，$\Phi_{x,t}$ で引き戻した $r^{-2}\nu_Z$ と
+$r^{-2}\mathfrak m$ の密度は
+\[
+   \frac{\sqrt{R(z)}}{\sqrt{R(x)}}\frac{G(z)}{g_t(x)},\qquad
+          \tau\frac{R(z)}{\sqrt{R(x)}}\frac{G(z)}{g_t(x)}
+\]
+である．従って
+\eqref{eq:a-comparison-with-the-truncated-potential-on-segments}より，
+各固定球でそれぞれ一と $\tau\sqrt{R(x)}$ に一乗誤差 $O(1/L_t)$
+で収束する．これは同じ写像での二つの測度の収束を与える．
+単位球の逆像と Euclid 単位球との差は幅 $O(1/L_t)$ の環に入るので，
+質量についても主張を得る．有限被覆を使えばコンパクト部分での
+一様性が従う．
+\end{proof}
+
+特にこの $Z^\circ$ の中に非自明な円錐角をもつ点はない．
+$m$ を用いた元の空間の任意の内点の主張と，
+境界で拡大して得た空間の内点の主張とは区別している．

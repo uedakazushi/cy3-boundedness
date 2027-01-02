@@ -32,6 +32,8 @@ $d=H^3$、$c=Hc_2(X)$、$D$ は $H/d^{1/3}$ の Ricci 平坦計量の直径と�
 
 ## 曲率の上界を課さない二次元の極限
 
+**対数ポテンシャルと内点の接空間。** [円板の接空間稿定理1.11](../papers/sections/disk-tangents-setting.tex) により、第一、三の場合に境界で拡大して得る空間の全ての内点の接空間はユークリッド平面である。[第98–101節](../papers/sections/a-logarithmic-kernel-for-a-hoelder-continuous-coefficient.tex) で $G$ を局所的に $\mathcal K=-G_{uu}-E_{vv}$ の対数ポテンシャルと Hölder 連続な剰余で表す。[第102–106節](../papers/sections/upper-and-lower-bounds-for-short-interior-distances.tex) で二点間の距離と二つの測度を評価し、平面内の任意の絶対連続曲線の逆像に長さの等式を与える。係数の無限大となる集合の次元は零以下で、距離の漸近挙動から各原子の質量が決まる。境界での計量の同じ正則性は未証明である。
+
 **境界の辺と等温座標の退化点。** [円板の接空間稿定理1.10](../papers/sections/disk-tangents-setting.tex) により、第一、三の場合の二次元拡大極限で、境界の像が座標軸に平行な辺の近くでは、拡大前の退化点集合の $\alpha$ 次元の内容が $\alpha>2/5$ に対して消える。[第89–91節](../papers/sections/the-length-of-every-straight-coordinate-segment.tex) で一方向の凹性を使い、境界に沿う座標の Laplacian を抑える。[第92–95節](../papers/sections/passing-an-extra-square-in-the-bochner-inequality.tex) で垂直成分も残した Bochner 不等式から勾配の長さの小さい冪を評価し、[第96、97節](../papers/sections/application-to-straight-pieces-of-the-planar-boundary.tex) で境界上の二つの振幅に適用する。最大点での振幅の比較には第一の場合と境界値の符号、面積比の下界を使う。
 
 **密度の内部正則性と縦の切片の凹性。** [円板の接空間稿定理1.9](../papers/sections/disk-tangents-setting.tex) により、第一、三の場合の二次元拡大極限で、規格化した密度は内部で正かつ局所 Hölder 連続であり、有界球で境界からの距離の $2/5$ 乗に比例する下界を持つ。二つの計量係数 $E,G$ の対数は平面の内部で局所 $W^{1,2}$ に属し、密度の二乗 $R=E/G$ は $R_{uu}+(R^2)_{vv}/2\le0$ を満たす。各縦の切片で $G\,dv$ を積分した変数に関し $R$ は凹である。[第80–82節](../papers/sections/the-hessian-measure-of-the-density-and-the-length-of-its-gradient.tex) で密度の勾配を強収束させ、[第86–88節](../papers/sections/vertical-concavity-of-the-density.tex) で双対な接続の一方向の不等式を移す。境界での正の下界や水平な切片での同じ凹性は主張しない。

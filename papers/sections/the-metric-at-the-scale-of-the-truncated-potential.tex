@@ -1,0 +1,48 @@
+% !TeX root = ../disk-tangents.tex
+\section{対数ポテンシャルで規格化した距離}
+\label{sec:the-metric-at-the-scale-of-the-truncated-potential}
+
+\begin{theorem}\label{thm:the-metric-at-the-scale-of-the-truncated-potential}
+$A>0$ を固定する．$x\in D'$，$z,z'\in\overline B^0_{At}(x)$ に
+ついて一様に
+\begin{align}
+  (1-C_A/L_t)n_{R(x)}(z'-z)
+    &\le\frac{d_Z(\mathcal I(z),\mathcal I(z'))}{\sqrt{g_t(x)}}
+                 \le n_{R(x)}(z'-z)+C_A t/L_t .
+       \label{eq:the-metric-at-the-scale-of-the-truncated-potential}
+\end{align}
+特に $|z-x|=t\downarrow0$ なら
+\begin{align}
+      d_Z(\mathcal I(x),\mathcal I(z))
+        &=\big(1+O(1/L_t)\big)
+                 \sqrt{g_t(x)}\,n_{R(x)}(z-x),\notag\\
+   c t\ \le\ d_Z(\mathcal I(x),\mathcal I(z))&\le C t\sqrt{L_t} .
+                    \label{eq:two-sided-estimate-with-a-square-root-of-a-logarithm}
+\end{align}
+\end{theorem}
+\begin{proof}
+$A\ge1$ としてよい．
+\eqref{eq:upper-bound-on-every-direction-of-line}において，
+$n_{R(y)}(a)$ は $n_{R(x)}(a)$ と $O_A(t^\sigma)$ しか違わない．
+$\sqrt{G^\sharp/g_t(x)}$ と一の差の絶対値は
+$|G^\sharp/g_t(x)-1|$ 以下である．従って
+\eqref{eq:a-comparison-with-the-truncated-potential-on-segments}の
+$p=1$ を用いれば上界を得る．
+
+各 $R(x)$ に対して $c'|a|\le n_{R(x)}(a)\le C'|a|$ とする．
+$B>A$ を $c'(B-A)>4C'A$ となるように定める．
+二点の逆像間の最短線の像が $B_{Bt}^0(x)$ を出るとすれば，
+その球面に初めて達するまでに
+\eqref{eq:a-lower-bound-on-the-length-of-a-lift}を $2B$ で用いると，
+全長を $\sqrt{g_t(x)}$ で割ったものは
+$(1-C_{2B}/L_t)c'(B-A)t$ 以上である．
+これは今の上界に反する．よって全体で同じ下界の式を
+使えて第一の結論を得る．
+$z'=x$，$|z-x|=t$ とすれば残りは
+\eqref{eq:the-average-scale-of-the-logarithmic-potential}と
+ノルムの比較によって従う．
+\end{proof}
+
+この評価は内部の任意のコンパクト部分で使える．
+特に内部の逆写像に対して，指数を一より小さく固定した
+Hölder 評価から，長さに対数の平方根を掛けた上界に移れた．

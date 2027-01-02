@@ -1,0 +1,52 @@
+% !TeX root = ../disk-tangents.tex
+\section{第二の計量係数の局所表示}
+\label{sec:a-local-formula-for-the-second-metric-coefficient}
+
+\begin{theorem}\label{thm:a-local-formula-for-the-second-metric-coefficient}
+$\mu=\chi\mathcal K$ とおく．$0<\beta<\sigma$ に対し
+$b\in C^{0,\beta}(D)$ があり，$G$ は $D$ 上で
+\begin{equation}\label{eq:a-local-formula-for-the-second-metric-coefficient}
+          G^\sharp(x)=b(x)+\int\Gamma_{R(x)}(x-y)\,d\mu(y)
+\end{equation}
+とほとんど至る所で一致する．この式の右辺は無限大も許して
+下半連続である．
+\end{theorem}
+\begin{proof}
+対称な非負の平滑化核 $\eta_\delta$ を半径 $\delta$ の中にとる．
+$\Gamma_c^\delta=\eta_\delta*\Gamma_c$ とし，
+$y\mapsto\chi(y)\Gamma_c^\delta(x-y)$ を測度の式に用いる．
+$c=R(x)$ は $y$ に対し定数であり，
+\begin{align*}
+   \int\Gamma_c^\delta(x-y)\,d\mu(y)
+       ={}& (\eta_\delta*G)(x)\\
+          &+\int G\chi(c-R)
+                        (\partial_{vv}\Gamma_c^\delta)(x-y)\,dy
+                 + T_\delta(x)
+\end{align*}
+を得る．$\delta$ は $\chi$ が一となる近傍の幅より小さくとった．
+$T_\delta$ は，$\chi$ に少なくとも一回微分が掛かった項である．
+この項の台は $x$ から一様に離れているから，$\delta\downarrow0$
+で極限 $T(x)$ があり，$x,c$ に関して滑らかな関数に $c=R(x)$ を
+代入したものである．
+
+$|\partial_{vv}\Gamma_c^\delta(z)|\le C(|z|+\delta)^{-2}$ である．
+$|z|>2\delta$ では核を微分すればよい．それ以外では $\delta$ を
+単位にして平滑化核を微分し，定数となる $\log\delta$ の項を消す．
+従って前節の優関数により第二項は $J(x)$ に収束する．
+左辺については，$\mu$ は有限であるから Fubini の定理により
+$\int|\log|x-y||\,d\mu(y)<\infty$ がほとんど全ての $x$ で成立する．
+上と同じ内外での評価で，核の絶対値は
+$C(1+|\log|x-y||)$ 以下である．これで左辺の極限もとれる．
+$G$ の Lebesgue 点で右辺第一項の極限をとれば，$b=-J-T$ で
+所望の式となる．下半連続性は非負の核に Fatou の補題を
+用いれば従う．
+\end{proof}
+
+また $G$ に正の本質的下界が $D$ 上である．実際，
+\eqref{eq:the-interior-equations-for-both-limiting-coordinates}によって
+$U$ は $\mathfrak m$ に関して調和であり，
+定理\ref{thm:all-small-powers-of-the-length-under-the-neumann-condition}の
+証明の熱流の評価を内部で使える．従って $|dU|$ は逆像の近くで
+有界であり，$E$ の正の下界と $R$ の上界を用いればよい．
+ただし，ほとんど至る所での下界を，下半連続性だけから
+全ての点についての下界には移せない．

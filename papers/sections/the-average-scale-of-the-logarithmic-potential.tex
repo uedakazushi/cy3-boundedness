@@ -1,0 +1,53 @@
+% !TeX root = ../disk-tangents.tex
+\section{対数ポテンシャルを切る半径と平均}
+\label{sec:the-average-scale-of-the-logarithmic-potential}
+
+$D'\Subset D$ で一様な評価を行う．
+$0<t<1$，$x\in D'$ に対して
+\[
+     g_t(x)= b(x)+\frac{1}{2\pi\sqrt{R(x)}}
+               \int\log\frac{\ell}{\max(t,a_{R(x)}(x-y))}\,d\mu(y),
+                      \qquad L_t=\log(1/t)
+\]
+とする．$t$ を十分小さくとれば $g_t$ は連続で，
+$t\downarrow0$ で $G^\sharp$ へ単調増大する．
+
+\begin{lemma}\label{lem:the-average-scale-of-the-logarithmic-potential}
+十分小さい $t$ に対し，
+\begin{align}
+    c_0\le g_t(x)&\le C L_t,\qquad
+       \mu(B^0_{\sqrt t}(x))\le C g_t(x)/L_t ,
+               \label{eq:the-average-scale-of-the-logarithmic-potential}\\
+       g_{t'}(x)/g_t(x)&=1+O_A(1/L_t)
+               \qquad (A^{-1}t\le t'\le At,\quad A\ge1\text{ 固定}).
+               \label{eq:two-truncation-radii-for-the-same-centre}
+\end{align}
+ここで $c_0>0$ は $D'$ に依存してよい．
+\end{lemma}
+\begin{proof}
+最初に $G^\sharp(x)$ が有限のとき，$x$ における
+$G$ の球平均が $G^\sharp(x)$ に収束する．
+実際，$B_r^0(x)$ における
+$\Gamma_{R(z)}(z-y)$ の $z$ に関する平均は
+\[
+                 C(1+|\log|x-y||)
+\]
+以下である．$|x-y|>2r$ では距離の比較による．それ以外では
+半径 $3r$ の球で対数を積分し，
+$|\log r|\le|\log|x-y||+\log2$ を用いる．
+右辺は $\mu$ に関して可積分だから優収束が使える．
+従って前節末尾の本質的下界は $G^\sharp$ の全ての値の下界となる．
+連続な $g_t$ の単調性と $\overline{D'}$ のコンパクト性により，
+この正の下界の半分を $c_0$ に使える．
+
+$g_t$ の上界は $\mu$ の有限性による．
+$|x-y|<\sqrt t$ のとき，切った対数は $L_t/2-C'$ 以上なので
+$\mu(B^0_{\sqrt t}(x))\le C(g_t(x)+\|b\|_\infty)/L_t$ である．
+正の下界によって第二の評価を得る．
+二つの半径での差は $B^0_{\sqrt t}(x)$ に含まれる部分で生じ，
+対数の差は $\log A$ 以下の絶対値をもつ．従って最後の式も従う．
+\end{proof}
+
+この議論では $\mu$ に原子があってもよい．そのときにも
+\eqref{eq:two-truncation-radii-for-the-same-centre}は原子の近くで
+一様に成立する．

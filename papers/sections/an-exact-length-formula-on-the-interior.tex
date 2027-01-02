@@ -1,0 +1,58 @@
+% !TeX root = ../disk-tangents.tex
+\section{内部の曲線の長さの等式}
+\label{sec:an-exact-length-formula-on-the-interior}
+
+\begin{theorem}\label{thm:an-exact-length-formula-on-the-interior}
+$\gamma:[a,b]\to\Omega$ は平面で絶対連続とする．このとき
+\begin{equation}\label{eq:an-exact-length-formula-on-the-interior}
+   \operatorname{length}_Z(\mathcal I\circ\gamma)
+        =\int_a^b\sqrt{G^\sharp(\gamma(t))}\,
+                   n_{R(\gamma(t))}(\gamma'(t))\,dt .
+\end{equation}
+右辺は無限大を許し，$\gamma'=0$ のところでは零とする．
+右辺が有限なら逆像の曲線も絶対連続である．
+また，内部の整長曲線を弧長で表示して $F$ で平面に移せば，
+得られる曲線にこの式を使える．
+\end{theorem}
+\begin{proof}
+$\xi=\mathcal I\circ\gamma$，右辺の被積分関数を $v$ とする．
+$\gamma(t)\notin S$ で $\gamma$ が微分可能なら，前節によって
+\[
+             \lim_{h\to0} d_Z(\xi(t+h),\xi(t))/|h|=v(t)
+\]
+である．$\gamma^{-1}(S)$ ではほとんど至る所 $\gamma'=0$ である．
+実際，微分可能で微分が零でない点は，その点との十分近い
+パラメータの差を平面の距離の定数倍以下に抑えられる．
+定数と近さを可算個に分け，小区間に制限すると逆写像が Lipschitz
+になるので，$S$ の長さが零であることから従う．
+$\xi$ が整長なら，始点からの長さの非減少関数の微分は
+ほとんど至る所で $v$ 以上だから，右辺は左辺以下となる．
+
+\proofstep{零集合の像}
+$\mathcal I$ は $S$ の外で点ごとに有限な差商の上界をもち，
+同じく定数と近さを可算個に分けると Lipschitz な制限で覆える．
+従って $\gamma$ が絶対連続であり，
+$\HH^1(\mathcal I(S))=0$ であることから，$\xi$ はパラメータの
+長さ零集合を $\HH^1$ 零集合に移す．
+$\gamma^{-1}(S)$ の像全体も $\HH^1$ 零集合である．
+
+\proofstep{距離の上界}
+$\int_a^b v<\infty$ としてよい．任意の閉部分区間 $I$ に対し，
+除いた点以外を $k\delta\le v<(k+1)\delta$ と分ける．
+ここで $k$ は非負整数，$\delta>0$ とする．さらに上記の差商が
+$0<|h|<1/j$ で $(k+2)\delta$ 以下となる最初の正整数 $j$ で
+分け，長さ $1/j$ 未満の区間で細分する．
+可測な分割がとれ，各部分では $\xi$ の Lipschitz 定数が
+$(k+2)\delta$ 以下である．従って像の長さを足せば
+\[
+                           \HH^1(\xi(I))\le\int_I(v+2\delta)\,dt .
+\]
+連結性から左辺は両端の距離以上である．
+$\delta\downarrow0$ とし，区間の分割について足せば等式と
+絶対連続性を得る．最後は $U,V$ が内部で局所 Lipschitz である
+ことによる．
+\end{proof}
+
+特に，\eqref{eq:upper-bound-on-every-direction-of-line}は等式である．
+全ての曲線に用いる場合は，単にほとんど至る所定義された
+計量係数から始めず，点での代表と例外集合の像を決める必要がある．
