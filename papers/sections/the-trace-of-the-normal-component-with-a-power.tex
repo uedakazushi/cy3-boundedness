@@ -1,0 +1,36 @@
+% !TeX root = ../surface-characters.tex
+\section{重みを掛けた法線成分の境界値}
+\label{sec:the-trace-of-the-normal-component-with-a-power}
+
+$b$ は境界上の座標 $x$ に対応する点とする．
+$\bar F_b(E_1)$ は定理\ref{thm:two-types-of-terms-in-the-boundary-flux}
+第一行の値である．
+
+\begin{theorem}\label{thm:the-trace-of-the-normal-component-with-a-power}
+$U=I\times(0,y_0)$ とする．$\cN\subset A$，
+$\theta_*<\theta\le1$ ならば
+\begin{equation}\label{eq:the-trace-of-the-normal-component-with-a-power}
+      Q_\theta(\cdot,y)\longrightarrow a_b^{\theta-1}\bar F_b(E_1)
+                                            \quad\text{$L^1(I,dx)$ で}
+\end{equation}
+が $y\downarrow0$ で成立する．左辺は $L^1(I)$ に値をとる
+絶対連続な代表を用いる．
+\end{theorem}
+\begin{proof}
+前節から垂線上の積分を用いて
+\[
+    \|Q_\theta(\cdot,y)-Q_\theta(\cdot,y')\|_{L^1(I)}
+                \le \int_{I\times(y',y)}|\partial_yQ_\theta|\,dx\,dt
+                  \qquad (0<y'<y)
+\]
+となる．右辺は $y\downarrow0$ で零に近づく．
+従って $L^1(I)$ で極限が存在し，ほとんど全ての垂線上の
+極限と一致する．この極限は
+命題\ref{prop:the-speed-along-a-normal-segment}と
+定理\ref{thm:two-types-of-terms-in-the-boundary-flux}から
+主張の通りである．
+\end{proof}
+
+$\theta=1$ のときは $\bar F_b(E_1)$ 自身の可積分性を得る．
+$\theta<1$ のときは $a_b$ が小さい部分により大きな重みを
+掛けても可積分である．

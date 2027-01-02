@@ -1,0 +1,60 @@
+% !TeX root = ../surface-characters.tex
+\section{境界に近い部分での質量の下界}
+\label{sec:the-cost-of-the-degeneracy-of-the-coordinate}
+
+前節の第三項の下界を，境界までの座標での高さが小さい部分に
+限ることができる．
+
+\begin{theorem}\label{thm:the-cost-of-the-degeneracy-of-the-coordinate}
+$\bar F_b(E_1)=0$ がこの小弧でほとんど至る所成立し，
+$\mathcal F(\eta)\ne0$ とする．
+\[
+          T_\delta=K\cap\{0<y<\delta,\quad \delta<s<2\delta\}
+\]
+とおく．全ての十分小さい $\delta>0$ で
+\begin{align}
+          \int_{T_\delta}|Z|^2\,dm&\ge c_{\eta,K}\delta^{2\theta_*},
+                                                      \notag\\
+           m(T_\delta)&\ge c'_{\eta,K}\delta^{6\theta_*}
+                        =c'_{\eta,K}\delta^{15-3\sqrt{21}}
+                        \label{eq:the-cost-of-the-degeneracy-of-the-coordinate}
+\end{align}
+である．さらに近傍で $w$ が正の下界をもてば，
+第二式の指数を $4\theta_*$ にできる．
+\end{theorem}
+\begin{proof}
+\proofstep{高さも小さくする}
+$[0,1/2]$ で一，$[1,\infty)$ で零になる滑らかな
+$[0,1]$ 値の切断 $\rho$ により $\eta_\delta=\eta\,\rho(y/\delta)$
+とする．$\eta_\delta$ は有界な $W^{1,2}(m)$ 関数であり，
+$\eta_\delta-\eta$ の台は内部にコンパクトに入る．
+内部に台をもつ Sobolev 関数は台を少し拡げて同様の Lipschitz 関数で
+近似できるので，$\mathcal F(\eta_\delta)=\mathcal F(\eta)$ である．
+
+\eqref{eq:small-speed-remainder}の第一式は固定した $\delta$ で
+$\eta_\delta$ にも使える．実際，平面での微分の上界に
+$C_\eta/\delta$ が加わるだけであり，
+二つの流束の成分も可積分で，境界での値は $\eta$ と同じである．
+従って $\mathcal F(\eta_\delta\chi(s/\delta))=0$ である．
+差をとると
+\begin{align*}
+ \mathcal F(\eta)
+   &=\int_Y(1-\chi(s/\delta))
+                     \big(2\eta_\delta+d\eta_\delta(Z)\big)\,dm\\
+   &\hspace{10mm}-\delta^{-1}
+                  \int_Y\eta_\delta\chi'(s/\delta)\,ds(Z)\,dm .
+\end{align*}
+第一の積分は零に近づく．実際，$s<2\delta$ では
+$|d(\rho(y/\delta))|\le C s/\delta\le2C$ であるから，
+$\delta$ によらない可積分な上界がある．第二の積分の台は
+零測度の部分を除き $T_\delta$ に入る．前節の証明で
+$M_K(\delta)$ をこの部分の二乗積分に替えれば第一の下界となる．
+
+\proofstep{質量への移行}
+$Z\in L^{3,\infty}(m)$ なので，任意の可測集合 $T$ で
+$\int_T |Z|^2\,dm\le C m(T)^{1/3}$ である．
+実際，分布関数の上界 $\min(m(T),C t^{-3})$ を $2t\,dt$ で積分する．
+よって第二式が従う．
+$w$ に正の下界がある近傍では
+$w|Z|\in L^{4,\infty}(m)$ により $m(T)^{1/2}$ を使える．
+\end{proof}

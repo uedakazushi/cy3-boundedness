@@ -1,0 +1,43 @@
+% !TeX root = ../surface-characters.tex
+\section{小さい勾配の部分に残りうる項}
+\label{sec:where-a-remaining-boundary-distribution-can-act}
+
+$\eta$ は前節と同じとし，$\mathcal F$ は第一の場合の汎関数とする．
+$0\le\chi\le1$ は滑らかな非減少関数で $t\le1$ のとき零，
+$t\ge2$ のとき一とする．
+
+\begin{proposition}\label{prop:where-a-remaining-boundary-distribution-can-act}
+任意の $\delta>0$ について
+\begin{align}
+ \mathcal F\big(\eta\chi(s/\delta)\big)
+         &=-\int_I \eta(b)\chi(a_b/\delta)
+                                \frac{\bar F_b(E_1)}{a_b}\,dx ,\notag\\
+ \mathcal F(\eta)
+         &=-\int_I \eta(b)\chi(a_b/\delta)
+                              \frac{\bar F_b(E_1)}{a_b}\,dx
+           -\frac1\delta\int_Y\eta\,\chi'(s/\delta)\,ds(Z)\,dm
+              +o(1) \qquad(\delta\downarrow0).
+                                  \label{eq:small-speed-remainder}
+\end{align}
+二行目では二項の極限がそれぞれ存在することを仮定しない．
+\end{proposition}
+\begin{proof}
+第一式では定理\ref{thm:an-integration-formula-for-the-boundary-values-of-the-potential}
+の証明で，$s^\theta$ に替えて $h(s)=\chi(s/\delta)$ を用いる．
+実際，固定した $\delta$ で
+$|h(s)|+s|h'(s)|\le C_\delta s$ なので，
+\eqref{eq:one-factor-from-the-area-equation}などで $\theta=1$ の
+上界を定数倍して使える．法線成分の境界値は
+$h(a_b)\bar F_b(E_1)/a_b$ である．
+一方
+\[
+  \mathcal F\big(\eta\chi(s/\delta)\big)=
+     \int_Y \chi(s/\delta)\big(2\eta+d\eta(Z)\big)\,dm+
+                   \frac1\delta\int_Y\eta\chi'(s/\delta)\,ds(Z)\,dm .
+\]
+第一項に優収束を使えば残りも従う．
+\end{proof}
+
+以下で $\eta$ の台を含む閉部分を $K$ とし，
+$\delta<s<2\delta$ の部分を $K_\delta$ とする．
+$K$ はこの座標近傍の中にとる．

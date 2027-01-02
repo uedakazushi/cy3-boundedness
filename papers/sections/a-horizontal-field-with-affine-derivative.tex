@@ -1,0 +1,42 @@
+% !TeX root = ../surface-characters.tex
+\section{枠での微分が恒等写像と三次形式の和となる場}
+\label{sec:a-horizontal-field-with-affine-derivative}
+
+以下，さらに $\cN\subset A$ とする．
+第\ref{sec:a-field-with-constant-divergence-in-the-frames}節の
+一価の場 $Z$ を用いる．等温座標 $(x,y)$ の向きを固定し，
+\[
+     \mathbf Z=(Z_1,Z_2)^t,\qquad Z_i=\langle Z,e_i\rangle,\qquad
+     \alpha=*D\phi,\quad C_i'=s^{-1}C_{e_i},\quad
+                         D_0=|D\phi|+\sqrt{\Pi_{xx}}
+\]
+とおく．$E_i$ は標準基底とする．
+
+\begin{lemma}\label{lem:a-horizontal-field-with-affine-derivative}
+内部のほとんど全ての水平線分と垂線上で
+\begin{equation}\label{eq:a-horizontal-field-with-affine-derivative}
+            \partial_i\mathbf Z=s^{-1}E_i-\alpha_i R\mathbf Z-C_i'\mathbf Z
+\end{equation}
+が局所絶対連続な代表に対して成立する．さらに
+\begin{align}
+     |\partial_x\mathbf Z|&\le s^{-1}+C D_0 |Z|,\notag\\
+     |\partial_y Z_2+W_y Z_2|&\le s^{-1}+C D_0 |Z| .
+                                       \label{eq:the-normal-cancellation-for-Z}
+\end{align}
+\end{lemma}
+\begin{proof}
+命題\ref{prop:the-angular-flags-on-coordinate-segments}の垂線の議論は
+水平線分にも使える．$J\cH$ 上で第一の実指標を二つ独立に運び，
+$F$ の値の微分から
+定理\ref{thm:a-field-with-constant-divergence-in-the-frames}の証明の
+$U$ と $Z=RU/w$ を復元すれば，微分の式を得る．
+途中で $J\cH$ に対応する成分の保存は，
+$c'=0$ が $c=0$ において成り立つことと，
+補題\ref{lem:the-normal-plane-and-the-last-complex-line}から分かる．
+
+$|C_1'|\le\sqrt{\Pi_{xx}}$，$|W_x|\le\sqrt{\Pi_{xx}}$ であり，
+三次形式の対称性から $|(C_2')_{21}|\le\sqrt{\Pi_{xx}}$，
+$(C_2')_{22}=W_y-(C_1')_{12}$ である．
+従って法線成分の式の大きくなりうる係数を左辺へ移せば
+\eqref{eq:the-normal-cancellation-for-Z}となる．
+\end{proof}

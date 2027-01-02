@@ -1,0 +1,42 @@
+% !TeX root = ../surface-characters.tex
+\section{ポテンシャルの境界値による積分公式}
+\label{sec:an-integration-formula-for-the-boundary-values-of-the-potential}
+
+\begin{theorem}\label{thm:an-integration-formula-for-the-boundary-values-of-the-potential}
+前節の仮定で，$\eta$ を $Y$ 上の Lipschitz 関数で
+$U$ とその底辺に対応する近傍にコンパクトな台をもつものとする．
+このとき
+\begin{equation}\label{eq:an-integration-formula-for-the-boundary-values-of-the-potential}
+  \int_Y\big(2\eta s^\theta+d(\eta s^\theta)(Z)\big)\,dm
+           =-\int_I\eta(b)a_b^{\theta-1}\bar F_b(E_1)\,dx .
+\end{equation}
+左辺では近傍から零延長している．
+\end{theorem}
+\begin{proof}
+$\eta$ の座標での表示を同じ記号で書く．
+$|D\eta|\le\operatorname{Lip}(\eta)/s$ が平面でほとんど至る所
+成立する．従って
+\[
+  \int_U (|P_\theta|+|Q_\theta|)|D\eta|\,dx\,dy
+               \le C\operatorname{Lip}(\eta)\int_U s^\theta |Z|\,dm
+\]
+は有限である．
+\eqref{eq:the-three-integrable-derivatives-of-the-flux}の三微分のうち
+$\partial_x P_\theta,\partial_y Q_\theta$ を用いれば
+$\partial_x(\eta P_\theta),\partial_y(\eta Q_\theta)$ は可積分である．
+積の微分則にはほとんど全ての対応する線分上の絶対連続性を使える．
+\eqref{eq:the-divergence-of-the-weighted-field}からこれらの和は
+平面で $w s^{-2}(2\eta s^\theta+d(\eta s^\theta)(Z))$ である．
+曲面上でも $s^\theta$ は局所的な Sobolev 関数で，
+零延長した積の微分に同じ表示が使える．
+
+水平線分上の微分の積分は両端で零なので消える．
+垂線上の項は上端で零であり，下端では $\eta$ が連続で，
+前節の $L^1$ 収束がある．従って下端の積分の負号をつけたものが
+残り，主張の式となる．
+\end{proof}
+
+左辺は命題\ref{prop:a-boundary-distribution-for-the-four-fields}の
+第一の場合の $\mathcal F$ を
+$W^{1,2}(m)$ に連続に延ばしたものの $\eta s^\theta$ での値である．
+$Z\in L^2(m)$ なのでこの連続な延長が定まる．

@@ -1,0 +1,35 @@
+% !TeX root = ../surface-characters.tex
+\section{境界を含む接線座標での Bochner 不等式}
+\label{sec:the-tangential-bochner-inequality-up-to-the-boundary}
+
+上の $x$ に対し，$s=|dx|$，$e_1=\nabla x/s$，
+$e_2=R e_1$ とする．$s=0$ は $m$ 零集合である．
+$h_1=\langle h,e_1\rangle$，$P_1=\mathcal P(e_1)$ とおく．
+
+\begin{lemma}\label{lem:the-tangential-bochner-inequality-up-to-the-boundary}
+$P_1\ge\tfrac32 h_1^2$ である．境界を含んでよい上の近傍に
+コンパクトな台をもち，$s|d\eta|\in L^2(m)$ を満たす
+非負有界な $\eta\in W^{1,2}(m)$ に対し
+\begin{equation}\label{eq:the-tangential-bochner-inequality-up-to-the-boundary}
+      \int\langle -s\,ds+s^2 h_1 e_1^\flat,d\eta\rangle\,dm
+                         \ge\int\eta(2|ds|^2+s^2 P_1)\,dm .
+\end{equation}
+\end{lemma}
+\begin{proof}
+補題\ref{lem:the-normal-plane-and-the-last-complex-line}から
+$P_1=|C_{e_1}|^2+h_1^2$ で，
+$h_1=\tr C_{e_1}$ だから下界を得る．
+\eqref{eq:the-local-operator-equation-for-the-coordinate}と
+二次の対称行列の跡が零であることから
+$|\nabla^2x|^2=2|ds|^2$ となる．また $\Delta x=s h_1$ なので
+$|\mathcal S(x)|^2-(\Delta x)^2=2|ds|^2+s^2P_1$ である．
+従って \eqref{eq:weighted-ambient-bochner-inequality}が
+主張の式を与える．この不等式の
+第\ref{sec:local-tests-on-the-isothermal-disc}節での証明では，
+大域的な $D(\Delta)$ の関数に対する部分は
+試験の台を内部に限っていない．ここでは前節の延長によって
+その部分を直接使える．
+\end{proof}
+
+以下，幾何学的な境界までこの不等式を使う．
+等温座標の法線成分 $y$ に同じ方程式を用いる必要はない．

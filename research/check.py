@@ -3810,4 +3810,26 @@ def check_boundary_character_equation():
     assert 0<R(1,9)<R(1,8)<R(1,7)<R(1,3)
 check_boundary_character_equation()
 
+# Surface characters §§168–181. The two speed exponents in Bochner,
+# the three derivatives and the residual concentration.
+def check_neumann_boundary_integral():
+    from sympy import sqrt
+    d=sqrt(21)-3
+    lo=(5-sqrt(21))/2
+    hi=(5+sqrt(21))/2
+    assert 0<lo<1<4<hi
+    assert simplify(6*(2-d)-d*d)==0 and simplify(d-2+2*lo)==0
+    assert simplify((2*hi-2)**2-6*(2*hi))==0
+    a,b,c,h,S,k,u,v,t=symbols("a b c h S k u v t")
+    assert simplify((2-d)*a*a+d*S*h*a+R(3,2)*S*S*h*h-(d/sqrt(6)*a+sqrt(R(3,2))*S*h)**2)==0
+    assert simplify(6*lo-15+3*sqrt(21))==0
+    assert simplify(2-2*d+(2-2*k)-(4*lo-2*k))==0
+    # C has components a,b,c,h. The trace in direction 2 is b+h.
+    fx,fy=symbols("fx fy")
+    dx_z1=S-fy*v-a*u-b*v
+    dy_z2=S-fx*u-c*u-h*v
+    result=dx_z1+dy_z2+((1-t)*fx+(a+c))*u+((1-t)*fy+(b+h))*v
+    assert expand(result-2*S+t*(fx*u+fy*v))==0
+check_neumann_boundary_integral()
+
 print("Auxiliary equalities and finite checks passed.")

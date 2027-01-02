@@ -1,0 +1,44 @@
+% !TeX root = ../surface-characters.tex
+\section{接線方向の積分評価の端点}
+\label{sec:the-critical-power-in-the-weighted-bochner-estimate}
+
+\begin{proposition}\label{prop:the-critical-power-in-the-weighted-bochner-estimate}
+\eqref{eq:the-normal-plane-for-the-boundary-estimate}の下で
+$d_*=\sqrt{21}-3=2-2\theta_*$ とすると，任意の上の $K$ に対し
+\begin{equation}\label{eq:the-critical-power-in-the-weighted-bochner-estimate}
+          \int_{K\cap\{s<\delta\}}\big(|ds|^2+s^2P_1\big)\,dm
+                                         \le C_K\delta^{d_*}.
+\end{equation}
+さらに
+\[
+            \int_K s^{-d_*}\big(|ds(e_2)|^2+
+                s^2|C_{e_1}-\tfrac12 h_1 I|^2\big)\,dm<\infty .
+\]
+\end{proposition}
+\begin{proof}
+$K$ で一となる Lipschitz 切断 $\zeta$ と
+$H_\delta=(\max(s,\delta))^{-d_*}$ をとる．
+定理\ref{thm:a-range-of-powers-of-the-tangential-speed}の証明で
+$\eta=\zeta^2H_\delta$ とすると，左辺の括弧内は $s<\delta$ では
+$2|ds|^2+s^2P_1$ そのものである．$s>\delta$ では
+\[
+ (2-d_*)|ds(e_2)|^2+
+    \left(\sqrt{2-d_*}\,ds(e_1)+\sqrt{3/2}\,s h_1\right)^2+
+                           s^2\left|C_{e_1}-\tfrac12 h_1 I\right|^2
+\]
+である．これは $d_*^2=6(2-d_*)$ により従う．
+$s=\delta$ では $ds$ がほとんど至る所零なので，非負性は変わらない．
+
+今回は右辺を同じ二次式に吸収しない．
+$\theta_*<\theta'<2\theta_*$ とし，$d'=2-2\theta'$ とする．
+$H_\delta\le s^{-d_*}$ を使えば，右辺は
+\[
+ C\left(\int\zeta^2s^{-d'}(|ds|^2+s^2P_1)\,dm\right)^{1/2}
+    \left(\int s^{2-2d_*+d'}|d\zeta|^2\,dm\right)^{1/2}
+\]
+以下である．前の因子は既に有限であり，
+$2-2d_*+d'=4\theta_*-2\theta'\in(0,2)$ だから後の因子も
+$\delta$ によらず有限である．
+これで $s<\delta$ の部分から第一式を得る．
+$s>\delta$ の部分に単調収束を使えば第二の主張も従う．
+\end{proof}

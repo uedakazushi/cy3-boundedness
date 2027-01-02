@@ -1,0 +1,44 @@
+% !TeX root = ../surface-characters.tex
+\section{重みを外したときの三つの可能性}
+\label{sec:the-three-concentrations-needed-for-a-singular-flux}
+
+$\cN\subset A$ とし，次の二つの量を定める．
+\[
+           J_\eta(\delta)=\int_I \eta(b)\chi(a_b/\delta)
+                                      \frac{\bar F_b(E_1)}{a_b}\,dx,\qquad
+               M_K(\delta)=\int_{K_\delta}|Z|^2\,dm .
+\]
+
+\begin{proposition}\label{prop:the-three-concentrations-needed-for-a-singular-flux}
+\begin{equation}\label{eq:the-three-concentrations-needed-for-a-singular-flux}
+   |\mathcal F(\eta)+J_\eta(\delta)|
+             \le C_K\|\eta\|_\infty\delta^{-\theta_*}M_K(\delta)^{1/2}
+                                                              +o(1)
+\end{equation}
+が成立する．特に次の三つの結論を得る．
+\begin{enumerate}
+  \item $M_K(\delta)=o(\delta^{2\theta_*})$ なら，
+       $-J_\eta(\delta)$ が $\mathcal F(\eta)$ に収束する．
+  \item $\liminf_{\delta\downarrow0}\delta^{-2\theta_*}M_K(\delta)=0$
+       なら，同じ収束が $\eta$ によらない部分列で成立する．
+  \item $\bar F_b(E_1)=0$ がこの小弧でほとんど至る所成立し，
+       $\mathcal F(\eta)\ne0$ なら，全ての十分小さい $\delta>0$ で
+       $M_K(\delta)\ge c_{\eta,K}\delta^{2\theta_*}$ である．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\eqref{eq:small-speed-remainder}の第二項は
+\[
+     \frac{C\|\eta\|_\infty}\delta
+            \left(\int_{K_\delta}|ds|^2\,dm\right)^{1/2}
+                                                      M_K(\delta)^{1/2}
+\]
+以下である．前節で $s<2\delta$ の部分を使い，
+$d_*/2-1=-\theta_*$ とすればよい．
+第二項の部分列は $M_K$ だけから選べる．
+第三項では $J_\eta(\delta)=0$ が全ての $\delta$ で成立する．
+\end{proof}
+
+初めの二項では $\bar F_b(E_1)/a_b$ の絶対可積分性までは
+主張していない．前の積分条件で得た絶対可積分性と，
+切断した積分だけの収束を区別している．

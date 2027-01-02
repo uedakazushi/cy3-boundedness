@@ -1,0 +1,39 @@
+% !TeX root = ../surface-characters.tex
+\section{閉円板の境界に残る選択肢}
+\label{sec:a-local-alternative-on-each-boundary-arc}
+
+\begin{corollary}\label{cor:a-local-alternative-on-each-boundary-arc}
+$\cN\subset A$ とする．
+命題\ref{prop:a-tangential-coordinate-obtained-from-a-poisson-equation}
+の座標を用いた小長方形の有限個で境界を覆う．
+このうち少なくとも一つの長方形で，次のいずれかが成立する．
+\begin{enumerate}
+ \item $\bar F_b(E_1)$ が非零の境界点は共形座標で正の測度をもつ．
+ \item ある $c>0$ で，十分小さい全ての $\delta>0$ に対して
+       \[
+            m\{0<y<\delta,\ \delta<s<2\delta\}
+                                             \ge c\,\delta^{6\theta_*}
+       \]
+       である．
+\end{enumerate}
+また各長方形で
+\eqref{eq:a-sufficient-condition-for-the-unweighted-trace}
+が境界近くの局所的な $K$ について成立すれば，
+第一項において $\bar F_b(E_1)<0$ の点が正の測度をもつ
+長方形がある．
+\end{corollary}
+\begin{proof}
+長方形に従う境界近傍の非負の Lipschitz な一の分割 $\eta_j$ を
+とる．$\sum_j\mathcal F(\eta_j)=\mathcal F(1)=2$ だから，
+ある一つで正になる．そこで第一項が成立しなければ
+定理\ref{thm:the-cost-of-the-degeneracy-of-the-coordinate}を使う．
+また追加の条件があるときは必要なら細分して
+\eqref{eq:the-absolute-unweighted-trace}を使えば，
+符号も指定した第一項が従う．
+\end{proof}
+
+この結論は $J\cH\subset A$ の場合についての制限である．
+第一項を調べるには，有界な方向が格子の有理方向になるか，
+また境界でその指標のポテンシャルが消えるかが問題となる．
+第二項には，境界の共形座標でほとんど全ての垂線についての
+結論だけからは矛盾しない．

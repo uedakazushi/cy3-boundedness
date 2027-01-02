@@ -1,0 +1,71 @@
+% !TeX root = ../surface-characters.tex
+\section{接線座標の勾配の長さの冪}
+\label{sec:a-range-of-powers-of-the-tangential-speed}
+
+\begin{theorem}\label{thm:a-range-of-powers-of-the-tangential-speed}
+\eqref{eq:the-normal-plane-for-the-boundary-estimate}を仮定し，
+\[
+                 \theta_*=\frac{5-\sqrt{21}}{2},\qquad
+                                       \theta_*<\theta<\theta^*=\frac{5+\sqrt{21}}2
+\]
+とする．前節の近傍にコンパクトな台をもつ Lipschitz 関数 $\zeta$
+に対して
+\begin{equation}\label{eq:a-range-of-powers-of-the-tangential-speed}
+   \int \zeta^2 s^{2\theta-2}(|ds|^2+s^2 P_1)\,dm
+                          \le C_\theta\int s^{2\theta}|d\zeta|^2\,dm .
+\end{equation}
+特に境界の点を含めて $s^\theta\in W^{1,2}_{\mathrm{loc}}(m)$ である．
+\end{theorem}
+\begin{proof}
+まず $\theta\le1$ とし，$d=2-2\theta$，$H_\epsilon=(s^2+\epsilon^2)^{-d/2}$，
+$t_\epsilon=s^2/(s^2+\epsilon^2)$ とおく．
+$\eta=\zeta^2 H_\epsilon$ は
+補題\ref{lem:the-tangential-bochner-inequality-up-to-the-boundary}
+の試験に使える．実際，固定した $\epsilon>0$ で
+$H_\epsilon$ は有界であり
+$s\,dH_\epsilon=-d\,t_\epsilon H_\epsilon\,ds$ である．
+$\zeta$ を微分した項を右辺に残せば
+\begin{align*}
+ &\int\zeta^2 H_\epsilon\big((2-d t_\epsilon)|ds|^2+
+              s^2P_1+d t_\epsilon s h_1\,ds(e_1)\big)\,dm\\
+ &\hspace{23mm}\le
+     2\int|\zeta| H_\epsilon s (|ds|+s|h_1|)|d\zeta|\,dm .
+\end{align*}
+左辺の括弧の中は，$X=|ds|$，$Y=s\sqrt{P_1}$ とすると
+\[
+            (2-d)X^2+Y^2-d\sqrt{2/3}\,XY
+\]
+以上である．$d^2<6(2-d)$，すなわち $d<\sqrt{21}-3$ だから
+これは $c_\theta(X^2+Y^2)$ 以上である．
+よって右辺の半分を吸収する形の Cauchy--Schwarz の不等式により
+左辺の重みでの $X^2+Y^2$ の積分は
+$C_\theta\int H_\epsilon s^2|d\zeta|^2\,dm$ 以下となる．
+$H_\epsilon s^2\le s^{2\theta}$ なので
+$\epsilon\downarrow0$ として評価を得る．
+
+最後に $(s+\epsilon)^\theta$ は局所的に $W^{1,2}(m)$ に属し，
+今得た上界によって微分も局所 $L^2$ 収束する．
+値の局所 $L^2$ 収束と合わせて最後の主張も従う．
+
+\proofstep{一より大きい冪}
+$1<\theta<\theta^*$ とし，まず $s\in L^{2\theta}_{\mathrm{loc}}(m)$
+を仮定する．$b=2\theta-2>0$ として今度は
+$H=\min(s+\epsilon,N)^b$ を使う．
+$s\,dH=b\,tH\,ds$ と書けば $0\le t\le1$ である．
+上の計算で二次式は
+\[
+             (2+bt)X^2+Y^2-bt\sqrt{2/3}\,XY
+\]
+となる．$b<3+\sqrt{21}$ なので $0\le t\le1$ に一様な正定値性が
+ある．右辺の $H s^2$ は $0<\epsilon\le1$ で
+$C_\theta(1+s^{2\theta})$ 以下であり，$N\to\infty$，$\epsilon\downarrow0$
+で同じ評価を得る．切断した冪を使い $s^\theta$ の Sobolev 性も従う．
+この結論を得るたび，局所切断を掛けて六次元の Sobolev 不等式を
+使えば $s\in L^{3\theta}_{\mathrm{loc}}(m)$ である．
+最初は $\theta=1$ から始めて指数を高々 $3/2$ 倍ずつにすれば，
+任意に指定した $\theta<\theta^*$ に有限回で到達できる．
+\end{proof}
+
+この評価は $\theta=0$ での $\log s$ の二乗エネルギーまでは
+与えない．とくに零に近づく指数に対して一様な定数を
+使ってはならない．

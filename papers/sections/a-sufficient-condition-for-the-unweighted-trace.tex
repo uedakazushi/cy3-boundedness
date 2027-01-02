@@ -1,0 +1,42 @@
+% !TeX root = ../surface-characters.tex
+\section{重みを外すための積分条件}
+\label{sec:a-sufficient-condition-for-the-unweighted-trace}
+
+\begin{theorem}\label{thm:a-sufficient-condition-for-the-unweighted-trace}
+ある $\theta_*<\theta\le1$ について
+\begin{equation}\label{eq:a-sufficient-condition-for-the-unweighted-trace}
+             \int_{K_\delta}|Z|^2\,dm=O(\delta^{2\theta})
+\end{equation}
+が十分小さい全ての $\delta>0$ で成立すれば，
+$\ell_b:=\bar F_b(E_1)/a_b$ は $K$ の内部に対応する境界上で
+局所可積分であり，
+\begin{equation}\label{eq:the-absolute-unweighted-trace}
+    \mathcal F(\eta)=-\int_I\eta(b)\ell_b\,dx
+\end{equation}
+となる．ここでは $\eta$ の台を $K$ の相対内部に含める．
+\end{theorem}
+\begin{proof}
+$\theta_*<\theta'<\theta$ を選ぶ．
+\eqref{eq:a-sufficient-condition-for-the-unweighted-trace}を二進の
+$\delta$ で足すと
+\[
+                        \int_K s^{-2\theta'} |Z|^2\,dm<\infty .
+\]
+端点で値を落とさないよう，半径の異なる二組の二進列を
+用いればよい．
+第\ref{sec:the-three-integrable-derivatives-of-the-flux}節で
+$P_0=w s^{-1} Z_1,\ Q_0=w s^{-1}Z_2$ を用いる．
+ここでの下付き零は流束の重みの指数を表す．
+平面でのこれらの可積分性は $\int s |Z|\,dm<\infty$ による．
+三つの微分のうち $w s^{-2}$ の項は可積分である．
+もう一つの項には
+\[
+       \int_K w s^{-1}D_0 |Z|\,dx\,dy
+        \le\left(\int_K w s^{2\theta'}D_0^2\,dx\,dy\right)^{1/2}
+                \left(\int_K s^{-2\theta'}|Z|^2\,dm\right)^{1/2}
+\]
+を使える．よって小長方形で
+第\ref{sec:the-trace-of-the-normal-component-with-a-power}節の
+$L^1$ 収束と部分積分を行うことができる．
+有限被覆と一の分割によって結論を得る．
+\end{proof}

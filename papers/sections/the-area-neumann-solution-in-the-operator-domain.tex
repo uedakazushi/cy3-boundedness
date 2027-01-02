@@ -1,0 +1,45 @@
+% !TeX root = ../surface-characters.tex
+\section{面積の Neumann 問題と確率測度の作用素の定義域}
+\label{sec:the-area-neumann-solution-in-the-operator-domain}
+
+以下しばらく
+\begin{equation}\label{eq:the-normal-plane-for-the-boundary-estimate}
+                             \cN=J\cH\subset E
+\end{equation}
+を仮定する．$J\cH\subset A$ の場合の境界の流束を積分するため，
+まず面積の方程式を確率測度の作用素で扱う．
+
+\begin{proposition}\label{prop:the-area-neumann-solution-in-the-operator-domain}
+\eqref{eq:the-normal-plane-for-the-boundary-estimate}の下で
+定理\ref{thm:passage-to-the-area-poisson-equation}の解は
+\[
+               u\in D(\Delta),\qquad \Delta u-T(u)=F,\qquad
+                           \|\Delta u\|_2\le 2\|F\|_2
+\]
+を満たす．ここでは $F$ は Lipschitz，$\int F\,d\nu=0$，
+ノルムは $m$ に関するものとする．
+\end{proposition}
+\begin{proof}
+命題\ref{prop:two-parts-of-the-ambient-hessian}をグラフノルムで
+近似して用いると，$\|T(v)\|_2\le\|\Delta v\|_2/2$ となる．
+従って \eqref{eq:a-regularization-of-the-area-laplacian}から，
+$m$ 平均零の部分への直交射影を $P_m$ として
+\[
+      \|\Delta u_\epsilon\|_2\le
+       \|P_m F\|_2+\tfrac12\|\Delta u_\epsilon\|_2 .
+\]
+さらに $P_m T\Delta^{-1}$ の作用素ノルムは $1/2$ 以下なので
+$(1-a_\epsilon P_m T\Delta^{-1})^{-1}$ は $\epsilon\downarrow0$
+で作用素ノルムに関して収束する．
+従って $u_\epsilon$ はグラフノルムで収束し，
+定理\ref{thm:passage-to-the-area-poisson-equation}からその極限が
+$u$ である．$c_\epsilon\to0$ だから方程式も得る．
+\end{proof}
+
+特に命題\ref{prop:a-tangential-coordinate-obtained-from-a-poisson-equation}
+の実座標 $x$ は境界を含む近傍で
+\begin{equation}\label{eq:the-local-operator-equation-for-the-coordinate}
+                     \Delta x=T(x),\qquad \tr\nabla^2 x=0
+\end{equation}
+となる．ここでの $x$ は上の大域的な $u$ の制限を用い，
+右辺 $F$ がこの近傍で零になるようにしている．

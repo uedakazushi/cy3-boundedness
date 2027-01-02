@@ -1,0 +1,60 @@
+% !TeX root = ../surface-characters.tex
+\section{重みを掛けた流束の三つの微分}
+\label{sec:the-three-integrable-derivatives-of-the-flux}
+
+$\theta_*<\theta\le1$ とし，
+\[
+            P_\theta=w s^{\theta-1}Z_1,\qquad
+                      Q_\theta=w s^{\theta-1}Z_2
+\]
+とおく．以下の $W^{1,1}$ は平面に関するものである．
+
+\begin{proposition}\label{prop:the-three-integrable-derivatives-of-the-flux}
+$U$ を境界を底辺とする十分小さい長方形とする．
+$U$ の内部で，境界までの可積分性を含めて
+\begin{equation}\label{eq:the-three-integrable-derivatives-of-the-flux}
+ P_\theta,\ Q_\theta,\ \partial_x P_\theta,\ \partial_x Q_\theta,\
+                                  \partial_y Q_\theta\in L^1(dx\,dy).
+\end{equation}
+さらに
+\begin{equation}\label{eq:the-divergence-of-the-weighted-field}
+       \partial_x P_\theta+\partial_y Q_\theta
+                =w s^{-2}\left(2s^\theta+d(s^\theta)(Z)\right)
+\end{equation}
+である．
+\end{proposition}
+\begin{proof}
+$Z\in L^2(m)$ であり，$s^{1+\theta}$ は局所的に $L^2(m)$ に属する．
+従って
+\[
+      \int_U w s^{\theta-1}|Z|\,dx\,dy
+                         =\int_U s^{1+\theta}|Z|\,dm<\infty .
+\]
+右辺の $U$ は対応する曲面上の部分を表す．
+前節により，三つの微分は絶対値で
+\[
+              C_\theta\left(w s^{\theta-2}
+                                + w s^{\theta-1} D_0 |Z|\right)
+\]
+以下である．実際，$\partial_y Q_\theta$ の計算では $w$ の微分と
+\eqref{eq:the-normal-cancellation-for-Z}の左辺の項を合わせる．
+上界の第一項は $s^\theta\,dm$ にあたり，
+第二項には
+\begin{equation}\label{eq:one-factor-from-the-area-equation}
+ \int_U w s^{\theta-1}D_0|Z|\,dx\,dy
+    \le \left(\int_U w s^{2\theta}D_0^2\,dx\,dy\right)^{1/2}
+                                     \left(\int_U|Z|^2\,dm\right)^{1/2}
+\end{equation}
+を使う．系\ref{cor:the-improved-estimate-in-the-boundary-chart}から
+どちらも有限である．内部のほとんど全ての対応する座標線分での
+局所絶対連続性により，この微分は分布微分でもある．
+
+最後に \eqref{eq:a-horizontal-field-with-affine-derivative}を二成分で
+足し，$\tr C_i'=\partial_i W$ と三次形式の対称性を使う．
+回転の項は $s^{-1}=e^\phi$ の微分と，三次形式の項は $w$ の
+微分と打ち消し合う．残る $s^\theta$ の微分と二つの
+$s^{-1}$ の項で \eqref{eq:the-divergence-of-the-weighted-field}を得る．
+\end{proof}
+
+特に $Q_\theta$ は $W^{1,1}(U)$ に属する．
+$P_\theta$ の法線微分の可積分性を要しない形にしている．
