@@ -1,0 +1,37 @@
+% !TeX root = ../surface-characters.tex
+\section{同じ一次の作用素による線型項の表示}
+\label{sec:representing-the-linear-term-by-the-same-operator}
+
+\[
+       \mu=\tfrac17,\qquad
+             G(s)=\frac1{g(s)}\int_0^s
+                           g(u)\big(\mu/k(u)-k'(u)\big)\,du
+\]
+とする．$r-p>-1$ のため積分は存在し，$G(s)=O(s^{1-p})$ なので
+二乗可積分である．
+
+\begin{lemma}\label{lem:representing-the-linear-term-by-the-same-operator}
+\begin{equation}\label{eq:representing-the-linear-term-by-the-same-operator}
+       \tfrac{11}3\mu J_-\ge
+                   L^2\left(\tfrac56 N-\tfrac{121}{18}
+                                              \int_0^1G^2\,ds\right) .
+\end{equation}
+\end{lemma}
+\begin{proof}
+$G'+lG=\mu/k-k'$ で，$G Y_0$ は両端で零になる．
+よって
+\[
+          \int_0^1 k'T\cdot Y_0\,ds
+                   =\mu J_-+\int_0^1 G T\cdot Z_0\,ds .
+\]
+これと \eqref{eq:factoring-the-quadratic-form-of-the-time-weight}を
+\eqref{eq:a-scalar-weight-for-the-one-sided-integral}に入れ，
+\[
+       \tfrac12|Z_0|^2-\tfrac{11}3 G T\cdot Z_0
+                               \ge-\tfrac{121}{18}L^2G^2
+\]
+を使う．
+\end{proof}
+
+右辺が正となるには $\int G^2/N<15/121$ であればよい．
+次節で有限個の分数の和によって確認する．

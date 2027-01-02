@@ -1,0 +1,45 @@
+% !TeX root = ../surface-characters.tex
+\section{二つの展開が一価な場合の凸関数への延長}
+\label{sec:a-convex-extension-when-both-developments-exist}
+
+最後に片側の評価の，座標が与えられた場合の意味を述べる．
+
+\begin{proposition}\label{prop:a-convex-extension-when-both-developments-exist}
+\eqref{eq:the-condition-for-a-full-lattice}の下で，
+$U\subset Y$ に $Y$ の距離で連続な二つの写像
+$x:U\to\R^2$，$y:U\to\R^2$ があるとする．
+$U\times U$ の稠密な対 $(b,b')$ に対し，
+\eqref{eq:a-supporting-inequality-for-the-primitive}を使える
+最短線で結べて
+\begin{equation}\label{eq:an-extra-assumption-on-single-valued-developments}
+       P(0)\cdot d_{-\epsilon}^{\,0}(0,1)
+                                =x(b)\cdot(y(b')-y(b))
+\end{equation}
+とする．ここでは $\gamma(0)=b,\ \gamma(1)=b'$ である．
+このとき両方の写像が単射で，ある拡張実数値の凸関数 $\Psi$ が
+$\R^2$ 上にあり
+\[
+              \Psi(y(b))=B(b),\qquad x(b)\in\partial\Psi(y(b))
+\]
+となる．さらに $b,b'\in U$ で
+\[
+    (x(b')-x(b))\cdot(y(b')-y(b))\ge d(b,b')^2/40 .
+\]
+\end{proposition}
+\begin{proof}
+仮定と連続性により全ての対で
+\[
+         B(b')\ge B(b)+x(b)\cdot(y(b')-y(b))+d(b,b')^2/80 .
+\]
+$b,b'$ を交換した式と足せば内積の下界と単射性を得る．
+$\Psi(u)=\sup_{b\in U}\{B(b)+x(b)\cdot(u-y(b))\}$ とすれば
+この下界に先立つ式から所要の値と劣勾配の条件が従う．
+ここで空でない $U$ を考えている．
+\end{proof}
+
+たとえば $x$ がアフィンな場を表示する座標，$y$ が双対な座標で，
+共通の二つの基底で $x(b),y(b')-y(b)$ が
+$P(0),d_{-\epsilon}^{\,0}(0,1)$ を互いの逆転置で変換したものなら
+\eqref{eq:an-extra-assumption-on-single-valued-developments}が成り立つ．
+この仮定を必要としない結論は
+定理\ref{thm:one-sided-affine-remainders-and-global-minima}にまとめた．

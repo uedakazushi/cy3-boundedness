@@ -1,0 +1,28 @@
+% !TeX root = ../surface-characters.tex
+\section{内部の極小点を基点とする大域的な二次評価}
+\label{sec:a-global-quadratic-lower-bound-at-an-interior-minimum}
+
+\begin{corollary}\label{cor:a-global-quadratic-lower-bound-at-an-interior-minimum}
+\eqref{eq:the-condition-for-a-full-lattice}の下で，
+原始関数 $B$ が内点 $b$ で局所極小なら，それは閉円板全体での
+唯一の最小点である．しかも
+\[
+        \frac1{80}\le\frac{B(y)-B(b)}{d(b,y)^2}\le C
+                  \qquad (y\in Y,\ y\ne b),\qquad
+               \lim_{y\to b}\frac{B(y)-B(b)}{d(b,y)^2}=\frac12 .
+\]
+特にこの主張は $b$ が内点の円錐点であれば成立する．
+\end{corollary}
+\begin{proof}
+定理\ref{thm:an-interior-extremum-of-each-affine-primitive}と
+命題\ref{prop:quadratic-behaviour-of-the-primitive-at-an-interior-zero}
+により $b$ は場の零点であり，最後の極限と
+\eqref{eq:small-values-on-an-interior-set-of-positive-proportion}
+を得る．命題\ref{prop:small-values-on-an-interior-set-of-positive-proportion}
+によって前節の十分小さい $\theta$ に対しても $b_i=b$ として
+同節の仮定を満たす．よって
+\eqref{eq:from-small-field-values-to-a-global-minimum}が従う．
+\end{proof}
+
+局所の二次の主要項を境界まで比較できるのは，始点からの
+一つの順序つき積分だけに正の下界があったためである．

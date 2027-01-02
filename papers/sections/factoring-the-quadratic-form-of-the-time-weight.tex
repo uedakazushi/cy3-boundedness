@@ -1,0 +1,31 @@
+% !TeX root = ../surface-characters.tex
+\section{時間の重みから生じる二次形式の下界}
+\label{sec:factoring-the-quadratic-form-of-the-time-weight}
+
+\[
+      r=\tfrac34,\qquad a=\tfrac25,\qquad
+      g(s)=s^r e^{-as},\qquad l=g'/g=r/s-a
+\]
+とする．
+
+\begin{lemma}\label{lem:factoring-the-quadratic-form-of-the-time-weight}
+$Z_0=Y_0'-lY_0$ とおく．このとき
+\begin{equation}\label{eq:factoring-the-quadratic-form-of-the-time-weight}
+           \int_0^1(|Y_0'|^2+V|Y_0|^2)\,ds
+                                    \ge \int_0^1|Z_0|^2\,ds .
+\end{equation}
+\end{lemma}
+\begin{proof}
+\[
+  s^2(V-l'-l^2)
+   =\tfrac53p^2-2p-r(r-1)
+         +(2ra-\tfrac{10}3 pc)s+(\tfrac53 c^2-a^2)s^2 .
+\]
+右辺は凹な二次式で，$s=0,1$ でそれぞれ $1/240$，
+$1/240+3/5-11/24+5/192-4/25$ と正である．
+よって $V\ge l'+l^2$ である．$s=0$ では $Y_0=O(s^p)$ であり
+$l|Y_0|^2\to0$ となる．$Y_0(1)=0$ も使って部分積分すればよい．
+\end{proof}
+
+一次の作用素で下から抑えたので，次に線型項に対応する
+一次の方程式だけを解けば足りる．

@@ -1,0 +1,43 @@
+% !TeX root = ../surface-characters.tex
+\section{場の小さな値から大域的最小値を得る}
+\label{sec:from-small-field-values-to-a-global-minimum}
+
+\begin{theorem}\label{thm:from-small-field-values-to-a-global-minimum}
+$0<\theta_0<c_1$ を十分小さく一様にとれる．
+$0<\theta\le\theta_0$ とし，
+系\ref{cor:a-single-exceptional-centre-for-each-affine-field}のように
+\[
+        b_i\to b,\quad r_i\to0,\qquad
+           Q_\theta(b_i,r_i)=o(r_i^{\delta_\epsilon})
+\]
+ならば $b$ は $B$ の唯一の大域的最小点であり，
+全ての $y\in Y$ に対し
+\begin{equation}\label{eq:from-small-field-values-to-a-global-minimum}
+            \frac{d(b,y)^2}{80}\le B(y)-B(b)\le C d(b,y)^2
+\end{equation}
+である．特に $b$ は境界上でもよい．
+\end{theorem}
+\begin{proof}
+$y\ne b$ とし，始点を $B_{r_i/2}(b_i)$，終点を $B_{r_i}(y)$ の
+$m$ を規格化した確率から独立に選ぶ．時刻 $u_i=r_i/4$ での
+評価点は $B_{r_i}(b_i)$ の中にあり，その評価測度は
+$C_0 m/m(B_{r_i}(b_i))$ 以下である．これは直径一と，
+終点を固定して使う測度収縮と倍加性による．
+$\theta_0 C_0<1$ として
+\[
+                 |P(u_i)|\le Q_\theta(b_i,r_i)+r_i
+\]
+を満たし，前節の不等式を使える最短線を選べる．
+実際，右辺より大きい部分が元の球に占める割合は
+$\theta$ 以下である．
+
+$\delta_\epsilon<1$ であり
+\eqref{eq:an-endpoint-estimate-for-the-supporting-term}により
+一次の項は零に近づく．一方，長さは $d(b,y)$ に近づく．
+$B$ は閉円板上で連続なので，
+\eqref{eq:a-supporting-inequality-for-the-primitive}に
+$u=u_i,\ v=1$ として極限をとると結論を得る．
+\end{proof}
+
+評価点を端点から少し内側にとることにより，端点での平行枠の
+変換の一様上界を必要としない．

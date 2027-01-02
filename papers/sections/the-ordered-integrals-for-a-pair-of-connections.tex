@@ -1,0 +1,34 @@
+% !TeX root = ../surface-characters.tex
+\section{双対な接続に対する順序つき積分}
+\label{sec:the-ordered-integrals-for-a-pair-of-connections}
+
+再び $\cN\subset E$ として
+第\ref{sec:the-two-developments-of-a-minimizing-segment}節の
+記号を用いる．弦の内積を二つに分ける．
+\[
+  J_\epsilon=\int_{0<s<t<1}
+              T\cdot A_\epsilon(t) A_\epsilon(s)^{-1}T\,ds\,dt .
+\]
+$A_\epsilon(t) A_\epsilon(s)^{-1}$ は一つの時刻の枠の選択に
+よらない．この節以降の $J_\epsilon$ は実数である．
+
+\begin{lemma}\label{lem:the-ordered-integrals-for-a-pair-of-connections}
+\[
+                       J_++J_-=d_+\cdot d_- .
+\]
+時間を反転した最短線の $J_-$ は，もとの最短線の $J_+$ に一致する．
+\end{lemma}
+\begin{proof}
+二重積分で $A_\epsilon^{-t}=A_{-\epsilon}$ を使う．
+$t$ での $A_{-\epsilon}^{-1}T$ と
+$s$ での $A_\epsilon^{-1}T$ の内積は $J_\epsilon$ の被積分関数である．
+正方形を二つの三角形に分ければ最初の等式を得る．
+時刻を逆にすると，同じ平行枠を使って速度と $S$ の符号は
+ともに替わり，$A_-(1-t)$ が逆向きの方程式を満たす．
+従って順序と転置を同時に入れ替えれば第二の主張となる．
+\end{proof}
+
+和の下界は
+定理\ref{thm:the-positive-pairing-of-the-two-developed-chords}
+で得た．以下では $J_-,J_+$ のそれぞれについて下界を示す．
+原始関数の二点の値を比較するには，この区別が必要になる．

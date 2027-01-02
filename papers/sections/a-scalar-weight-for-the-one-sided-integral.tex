@@ -1,0 +1,39 @@
+% !TeX root = ../surface-characters.tex
+\section{片側の積分のための時間の重み}
+\label{sec:a-scalar-weight-for-the-one-sided-integral}
+
+$s=1-t$ とし，
+\[
+    p=\tfrac{11}{10},\qquad c=\tfrac18,\qquad
+    k(s)=s^p e^{-cs},\quad h(t)=k(1-t),\qquad Y_0(s)=h(t)U(t)
+\]
+とおく．$k',Y_0'$ は $s$ に関する微分である．
+
+\begin{lemma}\label{lem:a-scalar-weight-for-the-one-sided-integral}
+\begin{align}
+    0\ge &\ \tfrac12\int_0^1(|Y_0'|^2+V |Y_0|^2)\,ds
+                -\tfrac{11}3\int_0^1 k' T\cdot Y_0\,ds
+                       +\tfrac56 L^2 N,\notag\\
+        & V=2 k''/k-\tfrac13(k'/k)^2,\qquad
+                  N=\int_0^1 k^2\,ds,\qquad
+                    J_-=\int_0^1 T\cdot Y_0/k\,ds .
+                  \label{eq:a-scalar-weight-for-the-one-sided-integral}
+\end{align}
+\end{lemma}
+\begin{proof}
+もとの時刻 $t$ で
+\[
+  \int_0^1 h^2|U'|^2\,dt
+        =\int_0^1 (|Y'|^2+h h'' |U|^2)\,dt,\qquad
+      -2\int_0^1 h^2 U'\cdot T\,dt=4\int_0^1 h'Y\cdot T\,dt
+\]
+である．最初の部分積分の境界項は $h h' |U|^2$ で両端で
+消える．$U$ は有界，$h h''$ は可積分である．
+前節の最後の平方から，$h'Y\cdot T$ の係数に $-1/3$，
+$h^2L^2$ の係数に $-1/6$ が加わる．これで
+$4-1/3=11/3$ と $1-1/6=5/6$ を得る．
+$s$ に移せば $h'$ の符号が替わるので表示した式となる．
+\end{proof}
+
+線型項では $k'$ を $1/k$ の定数倍と誤差に分ける．その誤差を
+二次形式と対にして抑える．

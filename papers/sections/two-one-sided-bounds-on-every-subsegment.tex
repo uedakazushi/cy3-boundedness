@@ -1,0 +1,32 @@
+% !TeX root = ../surface-characters.tex
+\section{全ての部分区間での片側の評価}
+\label{sec:two-one-sided-bounds-on-every-subsegment}
+
+第\ref{sec:reciprocal-frames-at-an-arbitrary-time}節の
+$x_\epsilon$ を用いる．以下の式では各 $x_\epsilon$ の初期値に
+任意の定ベクトルを加えてもよい．
+\begin{corollary}\label{cor:two-one-sided-bounds-on-every-subsegment}
+ほとんど全ての最短線に対し，任意の $0\le u,v\le1$ について
+\begin{equation}\label{eq:two-one-sided-bounds-on-every-subsegment}
+    \frac{L^2}{80}(v-u)^2
+       \le\int_u^v (x_\epsilon(t)-x_\epsilon(u))\cdot x_{-\epsilon}'(t)\,dt
+       \le C L^2(v-u)^2 .
+\end{equation}
+特に，積分の向きと引く値の位置をともに入れ替えたときにも
+正の下界を得る．
+\end{corollary}
+\begin{proof}
+$u<v$ とする．
+$x_\epsilon'=A_\epsilon(s) A_\epsilon(t)^{-1}T$ に対し，
+$A_\epsilon(s)$ と $A_{-\epsilon}(s)$ は互いの逆転置なので，
+積分は $u<r<t<v$ に限った $J_\epsilon$ である．
+\eqref{eq:the-index-form-for-a-full-normal-plane}を
+部分区間に制限して前節を使えばよい．$u>v$ では時間の反転で
+同じ議論が使える．
+\end{proof}
+
+従って，一つの曲線 $x_{-\epsilon}$ に沿い
+$x_\epsilon\cdot dx_{-\epsilon}$ を積分した関数には，
+$x_\epsilon(u)$ を係数とする一次関数からの差に
+両方の向きで二次の下界がある．直線区間上での微分には
+置き換えていない．

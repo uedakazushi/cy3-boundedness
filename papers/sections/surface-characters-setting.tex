@@ -795,3 +795,37 @@ $B$ の内部の局所極値点は高々一つであり，存在すればその�
 命題\ref{prop:the-order-of-a-zero-of-the-affine-field}でその零点の
 次数を決め，定理\ref{thm:an-interior-extremum-of-each-affine-primitive}
 で原始関数の極値と結びつける．
+
+\subsection{二点間の片側の評価と大域的最小点}
+
+\begin{theorem}\label{thm:one-sided-affine-remainders-and-global-minima}
+\begin{enumerate}
+ \item $J\cH\subset E$ とする．
+ 定理\ref{thm:the-dual-chords-and-a-single-exceptional-centre}の
+ 最短線の展開を $x_\pm$ とする．任意の $0\le u,v\le1$ に対し
+ \[
+     \tfrac1{80}L^2(v-u)^2
+       \le\int_u^v (x_\pm(t)-x_\pm(u))\cdot x_\mp'(t)\,dt
+              \le C L^2(v-u)^2 .
+ \]
+ \item 定理\ref{thm:interior-extrema-and-the-radial-quadratic-term}の
+ 内部極小点 $b$ があれば，閉円板全体での唯一の最小点となり，
+ \[
+             d(y,b)^2/80\le B(y)-B(b)\le C d(y,b)^2
+                                                 \qquad (y\in Y)
+ \]
+ である．
+\end{enumerate}
+\end{theorem}
+
+和の評価から各項の符号は決まらない．
+補題\ref{lem:a-field-starting-at-zero}で一方の端点で零となる
+場に指数形式を用い，残り時間の冪と指数関数の積を掛ける．
+補題\ref{lem:a-rational-certificate-for-the-integral-of-the-weight}
+で必要な係数の比較を分数の和に帰着し，
+定理\ref{thm:a-uniform-lower-bound-for-each-ordered-integral}で
+二つの項を別々に評価する．
+定理\ref{thm:a-supporting-inequality-for-the-primitive}を
+場の小さいところから使い，
+系\ref{cor:a-global-quadratic-lower-bound-at-an-interior-minimum}
+で大域的な二次評価を得る．

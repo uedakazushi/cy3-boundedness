@@ -1,0 +1,58 @@
+% !TeX root = ../surface-characters.tex
+\section{時間の重みの積分の有理数による確認}
+\label{sec:a-rational-certificate-for-the-integral-of-the-weight}
+
+\begin{lemma}\label{lem:a-rational-certificate-for-the-integral-of-the-weight}
+\begin{equation}\label{eq:a-rational-certificate-for-the-integral-of-the-weight}
+                  N>\frac{129}{500},\qquad
+                 \int_0^1 G^2\,ds<\frac{31}{1000}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+$E(x)=1+x+x^2/2+x^3/6$ とする．$e^{-s/4}\ge E(-s/4)$ なので
+\[
+                  N\ge\int_0^1s^{2p}E(-s/4)\,ds
+                                      =\frac{93365}{361088}>\frac{129}{500}.
+\]
+$G$ の積分の中で $u=sv$ として，二つの指数関数を三次までに
+すると $G_3=s^{1-p}P-s^p Q$ となる．ただし
+\begin{align*}
+        P(s)&=\mu\int_0^1 v^{r-p}E\big(s(a(1-v)+cv)\big)\,dv,\\
+        Q(s)&=\int_0^1 v^{r+p-1}(p-csv)E\big(s(a(1-v)-cv)\big)\,dv .
+\end{align*}
+$P_i,Q_i$ を $s^i$ の係数として，次数を超える係数に零を入れると
+\begin{align*}
+   \int_0^1 G_3^2\,ds
+     &=\sum_{i,j=0}^4
+        \left(\frac{P_iP_j}{3-2p+i+j}
+                -\frac{2P_iQ_j}{2+i+j}
+                      +\frac{Q_i Q_j}{1+2p+i+j}\right)\\
+     &<\frac{304}{10000}.
+\end{align*}
+この分数の比較には，$P,Q$ の代わりにそれぞれ次の係数列を
+使えばよい．
+\[
+ \begin{split}
+   P:\ &\left(\tfrac{20}{91},\tfrac5{78},\tfrac{4675}{463008},
+                            \tfrac{43235}{38628096},0\right),\\
+   Q:\ &\left(\tfrac{22}{37},-\tfrac{73}{8436},\tfrac{8005}{1484736},
+                    \tfrac{65089}{384051712},-\tfrac{46745}{4857735168}\right).
+ \end{split}
+\]
+
+両方の指数の絶対値は $2/5$ 以下であり，$e^{2/5}\le5/3$ なので
+三次までの剰余は
+$(5/3)(2/5)^4/24=2/1125$ 以下である．よって
+\[
+        \|G-G_3\|_2\le\frac{2}{1125}
+                 \left(\frac{20}{91}\frac98+
+                                \frac{22}{37}\frac9{16}\right)
+                           <\frac{11}{10000}.
+\]
+ここで $\|s^{1-p}\|_2\le9/8$，$\|s^p\|_2\le9/16$ である．
+$\|G_3\|_2<1744/10000$ と足すと $\|G\|_2<176/1000$ で，
+その二乗は $31/1000$ 未満である．
+\end{proof}
+
+指数関数の近似を使ったのは，この一次元の二乗積分の
+上界を確かめる部分だけである．

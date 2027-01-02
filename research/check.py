@@ -4045,4 +4045,37 @@ def check_the_positive_chords():
     assert simplify(diff(r**(2-2*a)/(2*(1-a)**2),r)-r**(1-2*a)/(1-a))==0
 check_the_positive_chords()
 
+# Surface characters §§325–337. A certificate for one triangle of
+# the time square. Compute all bounds with rational arithmetic.
+def check_the_ordered_integrals():
+    from math import factorial
+    from sympy import Poly
+    p,c,r,a,mu=R(11,10),R(1,8),R(3,4),R(2,5),R(1,7)
+    s,v=symbols('s v')
+    rem=R(5,3)*p*p-2*p-r*(r-1)+(2*r*a-R(10,3)*p*c)*s+(R(5,3)*c*c-a*a)*s*s
+    assert rem.coeff(s,2)<0 and rem.subs(s,0)>0 and rem.subs(s,1)>0
+    assert expand(s*s*(2*((p/s-c)**2-p/s**2)-(p/s-c)**2/3-(r/s-a)**2+r/s**2)-rem)==0
+    def E(x):
+        return sum(x**k/factorial(k) for k in range(4))
+    def moment(f,u,alpha):
+        return expand(sum(b/(j+alpha+1) for (j,),b in Poly(f,u).terms()))
+    N=moment(E(-2*c*s),s,2*p)
+    assert N==R(93365,361088)>R(129,500)
+    P=moment(mu*E(s*(a*(1-v)+c*v)),v,r-p)
+    Q=moment((p-c*s*v)*E(s*(a*(1-v)-c*v)),v,r+p-1)
+    assert [P.coeff(s,i) for i in range(5)]==[
+        R(20,91),R(5,78),R(4675,463008),R(43235,38628096),0]
+    assert [Q.coeff(s,i) for i in range(5)]==[
+        R(22,37),-R(73,8436),R(8005,1484736),R(65089,384051712),-R(46745,4857735168)]
+    G2=moment(P**2,s,2-2*p)-2*moment(P*Q,s,1)+moment(Q**2,s,2*p)
+    assert G2<R(304,10000)<R(1744,10000)**2
+    assert 1/(3-2*p)<R(9,8)**2 and 1/(1+2*p)<R(9,16)**2
+    tail=a**4/(24*(1-a))
+    assert tail==R(2,1125)
+    err=tail*(R(9,8)*mu/(1+r-p)+R(9,16)*p/(p+r))
+    assert err<R(11,10000) and R(1755,10000)**2<R(31,1000)
+    assert R(3,11)/mu*(R(5,6)*R(129,500)-R(121,18)*R(31,1000))>R(1,80)
+    assert 4-R(1,3)==R(11,3) and 1-R(1,6)==R(5,6)
+check_the_ordered_integrals()
+
 print("Auxiliary equalities and finite checks passed.")

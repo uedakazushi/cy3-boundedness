@@ -1,0 +1,42 @@
+% !TeX root = ../surface-characters.tex
+\section{始点で零となる場}
+\label{sec:a-field-starting-at-zero}
+
+$T$ の長さを $L$ とし，$J_-$ について調べる．
+\[
+              U(t)= A_-(t)\int_0^t A_-(u)^{-1}T\,du ,
+     \qquad U'=T-S U,\quad U(0)=0,\quad J_-=\int_0^1 T\cdot U\,dt
+\]
+とおく．この節からの $U$ は一本の最短線上で上の初期値を
+指定して定めたものである．$D=S-HI_2/2$ であり，
+$U\in W^{1,2}$ である．
+
+\begin{lemma}\label{lem:a-field-starting-at-zero}
+実数値の $h$ を $C^1[0,1]$，$h(1)=0$ とし，$Y=hU$ とおくと
+\begin{equation}\label{eq:a-field-starting-at-zero}
+      0\ge \int_0^1\left(
+                  h^2|U'-T|^2-\tfrac12|Y'|^2
+                                  -\tfrac16|hT+h'U|^2\right)dt .
+\end{equation}
+\end{lemma}
+\begin{proof}
+$Y$ は両端で零である．
+\eqref{eq:the-index-form-for-a-full-normal-plane}を $|Y|$ に使う．
+$|D Y|^2=|D|^2 |Y|^2/2$ と
+$|( |Y|)'|\le |Y'|$ により
+\[
+       0\ge\int_0^1\big(
+               |D Y|^2+\tfrac54 H^2 |Y|^2
+                             -\tfrac12|Y'|^2-H Y\cdot Y'\big)\,dt .
+\]
+$-D Y=h(U'-T)+H Y/2$ を代入する．
+$H$ を含む項は
+\[
+       \tfrac32|H Y|^2-H Y\cdot(hT+h'U)
+                                       \ge -\tfrac16 |hT+h'U|^2
+\]
+である．以上から従う．
+\end{proof}
+
+$h$ を終点までの時間の一次式にとると，次の二次形式の
+負の項の係数が大きい．冪と指数関数を掛けた重みを用いる．

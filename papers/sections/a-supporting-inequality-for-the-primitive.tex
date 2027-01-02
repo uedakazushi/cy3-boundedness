@@ -1,0 +1,46 @@
+% !TeX root = ../surface-characters.tex
+\section{原始関数を支える一次式}
+\label{sec:a-supporting-inequality-for-the-primitive}
+
+ここから再び \eqref{eq:the-condition-for-a-full-lattice}を仮定し，
+$P_0=\nabla B$ を取り，対応する符号を $\epsilon$ とする．
+
+\begin{theorem}\label{thm:a-supporting-inequality-for-the-primitive}
+ほとんど全ての最短線と全ての $u,v\in[0,1]$ で
+\begin{equation}\label{eq:a-supporting-inequality-for-the-primitive}
+   \frac{L^2}{80}(v-u)^2
+       \le B(\gamma(v))-B(\gamma(u))
+                      -P(u)\cdot d_{-\epsilon}^{\,u}(u,v)
+       \le C L^2(v-u)^2 .
+\end{equation}
+$P(u)$ は時刻 $u$ の場を平行枠で表したものである．
+弦は向きつきの積分で定める．また $0<u\le1/4$ で
+\begin{equation}\label{eq:an-endpoint-estimate-for-the-supporting-term}
+                |P(u)\cdot d_{-\epsilon}^{\,u}(u,1)|
+                        \le C' L u^{-\delta_\epsilon}|P(u)| .
+\end{equation}
+\end{theorem}
+\begin{proof}
+$u$ で規格化した枠を使う．
+\eqref{eq:the-affine-fields-on-almost-every-shortest-curve}から
+\[
+   A_\epsilon(u)A_\epsilon(t)^{-1}P(t)
+                           =P(u)+x_\epsilon(t)-x_\epsilon(u).
+\]
+この内積の相手として
+$x_{-\epsilon}'(t)=A_{-\epsilon}(u)A_{-\epsilon}(t)^{-1}T$
+をとると，左辺との内積は $P(t)\cdot T=(B(\gamma))'(t)$ である．従って
+\[
+        (B(\gamma))'
+            =(P(u)+x_\epsilon(t)-x_\epsilon(u))\cdot x_{-\epsilon}'(t).
+\]
+前節を積分に使えば第一式を得る．第二式は
+$A_{-\epsilon}(u)=A_\epsilon(u)^{-t}$ の上界
+\eqref{eq:the-two-exponents-at-the-ends}と，
+\eqref{eq:reciprocal-frames-at-an-arbitrary-time}の直後の
+中央での各弦の上界による．
+\end{proof}
+
+左辺の一次式が使うのは，場の方程式を与えた接続の双対に
+よる変位である．この区別により，右辺に輸送した二ベクトルの
+内積がもとの内積に戻る．
