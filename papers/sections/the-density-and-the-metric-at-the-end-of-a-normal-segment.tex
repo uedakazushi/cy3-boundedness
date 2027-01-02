@@ -1,0 +1,40 @@
+% !TeX root = ../surface-characters.tex
+\section{垂線の端での密度と距離}
+\label{sec:the-density-and-the-metric-at-the-end-of-a-normal-segment}
+
+\begin{theorem}\label{thm:the-density-and-the-metric-at-the-end-of-a-normal-segment}
+定理\ref{thm:surface-characters}の二次元極限で，
+命題\ref{prop:a-tangential-coordinate-obtained-from-a-poisson-equation}
+の等温座標をとる．その逆写像を $\Phi$ とする．
+ほとんど全ての $x_0$ に対し $b=\Phi(x_0,0)$ とおけば，
+垂線 $\gamma(y)=\Phi(x_0,y)$ は小さい $y\ge0$ の範囲で
+絶対連続であり，
+\begin{align}
+   \frac{d(b,\gamma(y))}{y}\ ,\quad
+   \frac{\operatorname{length}(\gamma|_{[0,y]})}{y}
+                     &\longrightarrow 1/a_b\in(0,\infty),\notag\\
+   w(x_0,y)&\longrightarrow w_\partial(x_0)
+                      =\lim_{R\downarrow0}\frac{2m(B_R(b))}{\pi R^2}.
+                                   \label{eq:the-two-limits-on-a-normal-segment}
+\end{align}
+さらに，任意の測度付き接空間に沿って，その密度は
+\eqref{eq:the-strong-limit-of-the-density}の二つの収束で得られる．
+\end{theorem}
+\begin{proof}
+距離は系\ref{cor:boundary-chords-in-the-neumann-chart}を使う．
+$Y$ の可算稠密な点への距離関数を平面に引き戻すと，
+その微分の長さは $e^\phi$ 以下である．
+従ってほとんど全ての垂線で任意の二つの正の高さの間での
+距離は $e^\phi$ の積分以下となる．実際，各距離関数の制限の
+絶対連続性を使ってから，稠密な点について上限をとればよい．
+命題\ref{prop:the-speed-along-a-normal-segment}と境界での連続性により
+高さ零を含めてもこの評価が使え，垂線の像の絶対連続性と
+長さの極限を得る．
+密度と質量の式は命題\ref{prop:a-limit-of-the-density-along-a-normal-segment}
+とその直後の議論，最後は
+命題\ref{prop:strong-convergence-of-the-density-in-the-boxes}による．
+\end{proof}
+
+零となる境界密度と，正となる境界密度の両方を許している．
+前者でも密度を球の質量で正規化すれば，
+実軸から正の距離にある垂線の部分では強い収束が使える．

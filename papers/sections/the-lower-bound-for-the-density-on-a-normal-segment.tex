@@ -1,0 +1,44 @@
+% !TeX root = ../surface-characters.tex
+\section{垂線上で体積密度を下から抑える}
+\label{sec:the-lower-bound-for-the-density-on-a-normal-segment}
+
+\begin{theorem}\label{thm:the-lower-bound-for-the-density-on-a-normal-segment}
+前節の点で任意の固定した $k\ge2$ に対し，十分小さい全ての
+$r>0$ で
+\begin{equation}\label{eq:comparing-the-density-with-the-ball}
+     c_{b,k}d_r\le w(x_0,rY_1)\le C_{b,k}d_r
+                                       \qquad (1/k\le Y_1\le k)
+\end{equation}
+となる．とくに各 $\epsilon>0$ について
+$w(x_0,y)\ge c_{b,\epsilon}y^{1/3+\epsilon}$ である．
+\end{theorem}
+\begin{proof}
+二進の $r$ で $I_{2k}$ を使い，$X$ 方向の平均 $\alpha$ を固定する．
+ここで $H_r=\int\alpha\,\theta_r^2\sqrt w\,dX$ とする．
+\begin{equation}\label{eq:two-bounds-for-the-mean-of-the-root}
+          c\sqrt{d_r}\le\int_{I_{2k}}H_r(t)\,dt\le C\sqrt{d_r}
+\end{equation}
+である．実際，上界は Cauchy--Schwarz の不等式と
+\eqref{eq:volume-density-against-lebesgue-measure}で従う．
+下界には $\alpha$ がある正数以上の小長方形で前節を使う．
+そこで $f_r$ の積分には正の下界があり，
+$\sigma\notin[1/2,2]$ の部分は $dz$ で零に近づくため，
+一様可積分性により $f_r$ の積分への寄与は零に近づく．
+さらに大きい固定 $M$ で $f_r>M$ を除いても積分に正の下界が残る．
+この部分で $\theta_r=1$，$\sqrt{f_r}\ge f_r/\sqrt M$
+となるので下界を得る．
+
+補題\ref{lem:a-one-dimensional-inequality-for-a-horizontal-mean}により，
+$H_r$ の一様距離 $O(r^{1/2-2\tau})$ 以内に非負の凹関数をとれる．
+\eqref{eq:the-lower-bound-for-the-mean-density}を $\epsilon=\tau$
+として使えば誤差は $o(\sqrt{d_r})$ である．
+有界区間の非負凹関数は，上限が平均の二倍以下であり，
+内側の固定閉区間での下限は平均の正の定数倍以上である．
+これは一つの点と両端を結ぶ二線分と比較すればよい．
+従って $[1/k,k]$ 上で $H_r$ は $\sqrt{d_r}$ と同程度である．
+補題\ref{lem:the-fourth-root-on-a-normal-segment}を用いると，
+$3/25>(1/3+\tau)/4$ により，誤差は $o(d_r^{1/4})$ となり，
+\eqref{eq:comparing-the-density-with-the-ball}を得る．
+任意の $r$ には直上の二進の半径と $2k$ を用い，
+$d_r$ を倍加性で比較すればよい．
+\end{proof}

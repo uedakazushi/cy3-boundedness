@@ -1,0 +1,57 @@
+% !TeX root = ../surface-characters.tex
+\section{垂線上の四乗根と水平な平均}
+\label{sec:the-fourth-root-on-a-normal-segment}
+
+$k\ge2$ とし，$\alpha$ を $(-k,k)$ にコンパクトな台をもつ
+非負で積分一の滑らかな関数とする．拡大した座標で
+\[
+       g=\theta_r w^{1/4},\qquad
+       H_r(Y_1)=\int\alpha(X)g(X,Y_1)^2\,dX
+\]
+とする．この $H_r$ は水平な平均であり，垂直な自己共役作用素
+$H$ とは異なる．
+
+\begin{lemma}\label{lem:the-fourth-root-on-a-normal-segment}
+前節の $x_0$ に対して
+\begin{equation}\label{eq:the-fourth-root-on-a-normal-segment}
+             \sup_{Y_1\in I_k}
+         \left| w(0,Y_1)^{1/4}-\sqrt{H_r(Y_1)}\right|
+                                      \le C_{x_0,k,\alpha} r^{3/25}
+\end{equation}
+となる．ここで $H_r$ は連続な代表をとる．
+\end{lemma}
+\begin{proof}
+前節の式から
+\[
+       N_k(|\partial_X g|^2)\le C r^{1/2-4\tau},\qquad
+       N_k(|\partial_{Y_1}g|^2)\le C r^{-\tau}
+\]
+である．$g$ の Sobolev 性は，各円錐点の近傍で切断が零となることと
+内部での微分則による．$Y_1$ 方向に $L^2(\alpha\,dX)$ の
+ノルムをとっているので
+\[
+    \left|\frac d{dY_1}\sqrt{H_r}\right|
+            \le \left(\int\alpha\,|\partial_{Y_1}g|^2\,dX\right)^{1/2}
+\]
+となる．$g(0,Y_1)$ は $w(0,Y_1)^{1/4}$ に等しい．
+水平な線分上の一次元の評価により
+\[
+  \left|g(0,Y_1)-\sqrt{H_r(Y_1)}\right|^2
+        \le\int\alpha |g(0,Y_1)-g(X,Y_1)|^2\,dX
+        \le 2k\int_{-k}^k|\partial_Xg|^2\,dX .
+\]
+ここで垂線の中心は，水平な制限の絶対連続な代表と
+垂線上の値がほとんど全ての高さで一致するように選んでいる．
+もとの座標で Fubini の定理を使い，可算個の $r$ を扱えばよい．
+
+従って差 $d_r=g(0,\cdot)-\sqrt{H_r}$ は
+$\|d_r\|_2\le C r^{1/4-2\tau}$，
+$\|d_r'\|_2\le C r^{-\tau/2}$ を満たす．
+$d_r^2$ の平均と微分の積分から
+\[
+             \|d_r\|_\infty^2
+                \le C_k\|d_r\|_2^2+2\|d_r\|_2\|d_r'\|_2
+                \le C' r^{1/4-5\tau/2}
+\]
+を得る．$1/8-5\tau/4>3/25$ である．
+\end{proof}

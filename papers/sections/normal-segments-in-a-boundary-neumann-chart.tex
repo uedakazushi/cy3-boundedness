@@ -1,0 +1,46 @@
+% !TeX root = ../surface-characters.tex
+\section{境界に垂直な座標線分}
+\label{sec:normal-segments-in-a-boundary-neumann-chart}
+
+以下では命題\ref{prop:a-tangential-coordinate-obtained-from-a-poisson-equation}
+で選んだ座標を $(x,y)$，$y\ge0$ とする．
+境界上の小弧を固定し，その上の長方形で考える．$s=e^{-\phi}$，
+$W=\log w$ とし，第\ref{sec:the-directional-inequality-in-planar-coordinates}節の
+行列を $\Pi$ と書く．この座標で $x=x_0$ の線分を垂線と呼ぶ．
+もとの距離の測地線であることは仮定しない．
+
+\begin{lemma}\label{lem:normal-segments-in-a-boundary-neumann-chart}
+境界を含む，少し小さい長方形で
+\begin{align}
+  &\int w\big(|Ds|^2+s^2\Pi_{xx}\big)\,dx\,dy<\infty ,
+                                    \label{eq:the-two-tangential-energies}\\
+  &\int_{\{r/k<y<kr\}} |DW|^2\,dx\,dy
+                                \le C_k (1+|\log r|)/r
+                                          \qquad(k\ge2)
+                                    \label{eq:the-energy-in-a-strip}
+\end{align}
+が成立する．下の式では各固定した $k$ に対し $r$ を十分小さくとる．
+ほとんど全ての $x_0$ に対して，垂線上で
+$\phi(x_0,y)=o(|\log y|)$ である．
+\end{lemma}
+\begin{proof}
+第一式は \eqref{eq:tangential-estimate-for-the-planar-factor}の
+平面表示である．第二式には円筒での
+補題\ref{lem:linear-growth-of-the-energy-on-the-collar}を使う．
+円筒に移すと $y$ にあたる座標は正の滑らかな倍率を除き同じであり，
+$W$ の Dirichlet 積分は共形不変である．
+従って円筒での $y|DW|^2$ の積分の上界を使える．
+
+最後は命題\ref{prop:sublinear-growth-of-the-planar-factor}の
+証明をこの長方形で繰り返す．詳しくは $t=-\log y$ とし，
+第二式の導出に用いた積分上界から
+$\int_{t_0}^T\int |W_t|^2\,dx\,dt\le C(1+T)$ である．
+従って $U=\log C_0-W$ の $t_0\le t\le T$ での上限の
+$L^2(dx)$ ノルムは $C'(1+T)$ 以下となる．
+一方，\eqref{eq:the-restricted-vertical-variation}には
+命題\ref{prop:a-boundary-estimate-for-the-planar-factor}があればよい．
+同じ二進の $T$ による議論で主張を得る．
+\end{proof}
+
+特に，ここでは円筒の垂線の像と，この等温座標での垂線との間で
+点ごとの極限の主張を移し替える必要はない．

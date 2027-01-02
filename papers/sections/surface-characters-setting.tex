@@ -388,3 +388,31 @@ Bruè--Deng \cite[第1.1節直前，第1.3節]{BD} で述べられているよ�
 定理\ref{thm:a-unique-metric-half-plane-and-the-mass-ratios}，
 系\ref{cor:dimension-at-almost-every-conformal-boundary-point}，
 系\ref{cor:boundary-chords-in-the-neumann-chart}で結論を得る．
+
+\subsection{境界に向かう垂線上の極限}
+
+\begin{theorem}\label{thm:normal-segments-at-the-boundary}
+前定理の設定で，
+命題\ref{prop:a-tangential-coordinate-obtained-from-a-poisson-equation}の
+等温座標 $(x,y)$ を使う．ほとんど全ての境界点 $(x_0,0)$ で，
+$y\downarrow0$ に対し
+\[
+  e^{\phi(x_0,y)}\to 1/a_b\in(0,\infty),\qquad
+        w(x_0,y)\longrightarrow w_\partial(x_0)
+               =\lim_{R\downarrow0}\frac{2m(B_R(b))}{\pi R^2}
+\]
+となる．任意の $\epsilon>0$ で
+$w(x_0,y)\ge c_{b,\epsilon}y^{1/3+\epsilon}$ であり，
+$w_\partial(x_0)>0$ なら測度付きの接空間も一意である．
+また $W=\log w$ とすると
+$\int_0^y|W_x(x_0,t)|\,dt\le C_b y^{1/7}$ が成立する．
+\end{theorem}
+
+水平な帯で密度の平方根を使って方向ごとの不等式を試験し，
+命題\ref{prop:approximation-by-a-concave-function-on-each-scale}で
+各尺度において密度の四乗根を凹関数で近似する．
+定理\ref{thm:the-lower-bound-for-the-density-on-a-normal-segment}で
+球の質量との比較を行い，
+命題\ref{prop:integrable-errors-along-a-normal-segment}と
+定理\ref{thm:the-density-and-the-metric-at-the-end-of-a-normal-segment}
+で垂線上の評価を得る．

@@ -1,0 +1,47 @@
+% !TeX root = ../surface-characters.tex
+\section{境界に向かう密度の極限}
+\label{sec:a-limit-of-the-density-along-a-normal-segment}
+
+\begin{proposition}\label{prop:a-limit-of-the-density-along-a-normal-segment}
+同じ垂線で $w_\partial(x_0)=\lim_{y\downarrow0}w(x_0,y)$ が存在する．
+その値は零でもよい．さらにある定数 $C_b$ で
+\begin{equation}\label{eq:almost-monotonicity-of-the-root-on-the-normal-segment}
+    A(z)\le A(y)+C_b y^{3/25}\qquad (0<z\le y,\quad y\text{ は十分小さい})
+\end{equation}
+が成立する．$w_\partial(x_0)>0$ なら全ての測度付き極限は
+密度が定数 $2/\pi$ の閉半平面となる．
+\end{proposition}
+\begin{proof}
+$\delta=3/25$ とし $D(y)=(A(y)-A(2y))_+$ とおく．
+命題\ref{prop:approximation-by-a-concave-function-on-each-scale}の
+凹性を $y,2y,4y$ に使えば
+\[
+                   D(y)\le\tfrac12 D(2y)+C_b y^\delta .
+\]
+従って $D(y)\le C'_b y^\delta$ である．実際，固定した小半径まで
+倍にしながら繰り返し，$2^{\delta-1}<1$ と $A$ の有界性を用いる．
+同じ凹性を $z,y,2y$ に，$y/2\le z<y$ として用いれば
+\[
+       A(z)-A(y)\le(1-z/y)\big(A(y)-A(2y)\big)+C_b'' y^\delta
+\]
+が従う．半減しながら足して
+\eqref{eq:almost-monotonicity-of-the-root-on-the-normal-segment}
+を得る．この式で $z\downarrow0$ の上極限をとり，
+$y\downarrow0$ の下極限と比較すれば極限の存在が従う．
+
+極限が正なら，任意の正の $Y_1$ に対し
+$w(x_0,rY_1)/w(x_0,r)\to1$ である．
+命題\ref{prop:strong-convergence-of-the-density-in-the-boxes}から
+どの $\omega$ も定数となる．単位半円板での正規化で値も決まる．
+\end{proof}
+
+特に \eqref{eq:the-lower-bound-for-the-mean-density}，
+\eqref{eq:comparing-the-density-with-the-ball}により
+\begin{equation}\label{eq:one-sided-comparison-on-the-normal-segment}
+         w(x_0,z)\le(1+C_b y^{1/40})w(x_0,y)\qquad(0<z\le y)
+\end{equation}
+が十分小さい $y$ で成立する．実際
+$3/25-(1/3+\tau)/4>1/40$ である．
+また $d_r\to(\pi/2)w_\partial(x_0)$ が成立する．
+零の場合は \eqref{eq:comparing-the-density-with-the-ball}から，
+正の場合は \eqref{eq:the-strong-limit-of-the-density}から従う．

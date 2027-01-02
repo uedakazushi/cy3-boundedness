@@ -1,0 +1,52 @@
+% !TeX root = ../surface-characters.tex
+\section{垂線に沿って積分できる誤差}
+\label{sec:integrable-errors-along-a-normal-segment}
+
+もとの等温座標で $e_x,e_y$ を対応する正規直交枠とする．
+$e^\phi=1/s$ であり，$\Pi_{xx}=e^{2\phi}\mathcal P(e_x)$ である．
+
+\begin{proposition}\label{prop:integrable-errors-along-a-normal-segment}
+ほとんど全ての $x_0$ に対して次の評価が垂線上で成立する．
+被積分関数の引数は $(x_0,t)$ とする．
+\begin{align}
+   \int_0^y (|D\phi|+\sqrt{\Pi_{xx}})\,dt
+          &\le C_{b,\epsilon} y^{1/3-\epsilon} &&(0<\epsilon<1/3),
+                              \label{eq:the-integral-of-the-connection-error}\\
+   \int_0^y |W_x|\,dt &\le C_b y^{1/7},  \label{eq:the-integral-of-the-tangential-derivative}\\
+   \int_0^y t^\epsilon |DW|\,dt&<\infty &&(\epsilon>0).
+                              \label{eq:a-weighted-integral-of-the-full-derivative}
+\end{align}
+\end{proposition}
+\begin{proof}
+前節から垂線上では $s$ が正の下界をもつ．
+よって \eqref{eq:the-two-tangential-energies}から
+$\int w(|D\phi|^2+\Pi_{xx})\,dt<\infty$ となる．
+前節の第一段と同じ Cauchy--Schwarz の不等式で第一式を得る．
+
+\eqref{eq:boxes-with-the-horizontal-energy}で $k=3$ とし，
+もとの座標に戻せば，垂線では $\theta_r=1$ なので
+\[
+            \int_r^{2r}\sqrt w\, |W_x|^2\,dt\le C_b r^{-1/2-4\tau}
+\]
+である．$\int_r^{2r}w^{-1/2}\,dt\le C_b r^{1-(1/3+\tau)/2}$
+を用いると
+\[
+            \int_r^{2r}|W_x|\,dt\le C_b r^{1/6-9\tau/4}.
+\]
+これは二進の $r$ で成立し，$1/6-9\tau/4>1/7$ だから
+第二式が従う．
+
+最後に，\eqref{eq:the-energy-in-a-strip}を二進半径で使い，
+$\int y^{1+\epsilon}|DW|^2\,dx\,dy<\infty$ である．
+従ってほとんど全ての垂線上で
+$t^{(1+\epsilon)/2}|DW|$ と $t^{(\epsilon-1)/2}$ の
+Cauchy--Schwarz の不等式を使えばよい．
+$\epsilon$ は零に下がる可算列で十分である．
+\end{proof}
+
+とくに $\mathcal P$ の定義により，
+$e^\phi |H(e_x)|$ と $e^\phi|B|$ は垂線に沿って可積分である．
+実際，$e^\phi\langle h,e_x\rangle=W_x$ であり，
+二次元の歪対称作用素の長さは一つの単位ベクトルにおける
+値の長さの $\sqrt2$ 倍である．
+$e^\phi|H(e_y)|$ 全体の可積分性はここでは主張しない．

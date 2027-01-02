@@ -1,0 +1,50 @@
+% !TeX root = ../surface-characters.tex
+\section{拡大した箱での密度の強収束}
+\label{sec:strong-convergence-of-the-density-in-the-boxes}
+
+\begin{proposition}\label{prop:strong-convergence-of-the-density-in-the-boxes}
+$r\to0$ の部分列で $Z_r$ が測度付きで収束し，
+閉半平面での極限測度を $\omega(Y_1)\,dz$ とする．
+このとき任意の固定した $k$ について
+\begin{align}
+      &w(x_0,rY_1)/d_r\longrightarrow\omega(Y_1)
+                         \quad\text{$[1/k,k]$ で一様に},\notag\\
+      &f_r(X,Y_1)\longrightarrow\omega(Y_1)
+                            \quad\text{$K_k$ で }L^1(dz)\text{ において}
+                                \label{eq:the-strong-limit-of-the-density}
+\end{align}
+となる．さらに二行目は閉半平面の各有界部分で成立する．
+\end{proposition}
+\begin{proof}
+\proofstep{垂線上のコンパクト性}
+\eqref{eq:approximation-by-a-concave-function-on-each-scale}の
+$B_r$ を $d_r^{1/4}$ で割る．前節から各固定区間で有界であり，
+誤差も同じ数で割って零に近づく．従って内側での凹関数の
+コンパクト性により，一行目の左辺には局所一様な部分列極限がある．
+その一つを $h(Y_1)$ とする．
+
+\proofstep{平面での同定}
+二進の $r$ のときは
+\eqref{eq:boxes-with-the-horizontal-energy}と水平線分での比較から
+\[
+ \int_{K_k}|g(X,Y_1)-g(0,Y_1)|^2\,dz\le C r^{1/2-4\tau}.
+\]
+$\sqrt{d_r}$ で割っても零に近づく．任意の $r$ では
+$r\le r'<2r$ の二進の半径でこの式を使い，箱を少し大きくとって
+倍率を変えればよい．このとき切断は $\theta_{r'}$ を用いる．
+いずれも中心では切断は一で，他でも
+\eqref{eq:the-two-strong-convergences-in-the-boxes}により
+一でない部分の面積は零に近づく．よって
+$f_r^{1/4}$ は $h^{1/4}$ に測度収束する．
+前々節の一様可積分性により $f_r\to h$ が局所 $L^1$ で成立する．
+
+$m_r'$ の平面表示は $\omega\,dz$ に弱収束するから，
+\eqref{eq:volume-density-against-lebesgue-measure}より $h=\omega$
+である．両者の連続性で全ての正の高さで等しい．
+従ってさらに部分列をとる必要はない．
+実軸の近傍は面積が小さく，一様可積分性からそこを含む
+有界部分でも二行目の収束を得る．
+\end{proof}
+
+極限測度は単位半円板の質量を一としている．
+従って $\omega$ に追加の倍率はつかない．

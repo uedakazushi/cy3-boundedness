@@ -1,0 +1,46 @@
+% !TeX root = ../surface-characters.tex
+\section{垂線上での長さの係数}
+\label{sec:the-speed-along-a-normal-segment}
+
+\begin{proposition}\label{prop:the-speed-along-a-normal-segment}
+ほとんど全ての $x_0$ において $y\downarrow0$ で
+\begin{equation}\label{eq:the-speed-along-a-normal-segment}
+              s(x_0,y)=a_b+O_{b,\epsilon}(y^{1/3-\epsilon})
+                                              \quad(0<\epsilon<1/3)
+\end{equation}
+となる．従って長さの係数 $e^{\phi(x_0,y)}$ は $1/a_b$ に収束する．
+\end{proposition}
+\begin{proof}
+\proofstep{極限の存在}
+\eqref{eq:the-two-tangential-energies}と Fubini の定理により，
+もとの座標で $\int w|Ds|^2(x_0,y)\,dy<\infty$ としてよい．
+定理\ref{thm:the-lower-bound-for-the-density-on-a-normal-segment}から
+\[
+  \int_0^y|Ds|(x_0,t)\,dt
+       \le \left(\int_0^y w|Ds|^2(x_0,t)\,dt\right)^{1/2}
+                \left(\int_0^y\frac{dt}{w(x_0,t)}\right)^{1/2}
+       \le C_{b,\epsilon} y^{1/3-\epsilon} .
+\]
+従って $s$ はこの誤差で有限な極限をもつ．
+
+\proofstep{球平均との一致}
+二進半径で拡大した座標の $(-1,1)\times(1,2)$ を用いる．
+\eqref{eq:boxes-with-the-horizontal-energy}から
+\[
+     \int_1^2 \sup_{|X|<1}|g(X,Y_1)-g(0,Y_1)|^2\,dY_1
+                               \le C r^{1/2-4\tau}.
+\]
+ここでは水平線分上の絶対連続な代表を使う．
+中心で $g\ge c d_r^{1/4}$ であり，右辺は $o(\sqrt{d_r})$ だから，
+測度が一に近づく高さの部分 $J_r\subset(1,2)$ で
+$w(X,Y_1)\ge c' d_r$ が $|X|<1$ のほとんど至る所で成立する．
+よって \eqref{eq:boxes-with-the-neumann-energy}により
+\[
+          \int_{J_r}\!\int_{-1}^1 |\partial_Xs|^2\,dX\,dY_1
+                              \le C r^{1-\tau}/d_r\longrightarrow0 .
+\]
+従ってこの長方形で $s(X,Y_1)-s(0,Y_1)$ は測度収束で零に近づく．
+一方，\eqref{eq:the-two-strong-convergences-in-the-boxes}により
+$s(X,Y_1)$ は $a_b$ に測度収束する．
+第一段の極限が $a_b$ であることを得る．
+\end{proof}

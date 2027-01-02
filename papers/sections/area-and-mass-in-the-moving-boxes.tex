@@ -1,0 +1,57 @@
+% !TeX root = ../surface-characters.tex
+\section{動く箱に入る二つの測度}
+\label{sec:area-and-mass-in-the-moving-boxes}
+
+$x_0$ はさらに定理\ref{thm:a-unique-metric-half-plane-and-the-mass-ratios}
+と命題\ref{prop:all-dyadic-radii-at-an-almost-everywhere-boundary-point}の
+結論を満たすとする．その点を $b$ とし，前と同じ拡大した座標で
+\[
+       R=r/a_b,\qquad
+       d_r=\frac{m(B_R(b))}{R^2},\qquad
+          \sigma=s/a_b,\quad f_r=w/d_r
+\]
+とおく．この $d_r$ は球の質量を表す実数である．
+$Z_r=(Y,d/R,m/m(B_R(b)),b)$ の面積と質量の表示は
+\[
+               d\nu_r=\sigma^{-2}dz,\qquad
+                     dm_r'= f_r \sigma^{-2}dz
+\]
+である．
+
+\begin{lemma}\label{lem:area-and-mass-in-the-moving-boxes}
+$0<\epsilon<1$ とすると，十分小さい全ての $r$ について
+\begin{equation}\label{eq:the-lower-bound-for-the-mean-density}
+            c_{b,\epsilon}r^{1/3+\epsilon}\le d_r\le C
+\end{equation}
+となる．また閉半平面の各有界部分 $K$ で
+\begin{align}
+       &\int_K|\sigma-1|^2\,dm_r'\le C_{b,K}r^{2\kappa_0},
+         \qquad \int_K|\sigma^{-1}-1|^2\,dz\longrightarrow0 ,
+                                    \label{eq:the-two-strong-convergences-in-the-boxes}\\
+       &\int_K f_r\,dz\le C_{b,K},\qquad
+               \int_K |f_r\,dz-dm_r'|\longrightarrow0 .
+                                       \label{eq:volume-density-against-lebesgue-measure}
+\end{align}
+最後の積分は全変動である．$K$ が内部に開集合を含むなら
+$\int_K f_r\,dz$ は正の下界ももつ．さらに $r\to0$ で
+$f_r$ は $K$ 上で $dz$ に関し一様可積分である．
+\end{lemma}
+\begin{proof}
+下界は系\ref{cor:dimension-at-almost-every-conformal-boundary-point}で
+大きい方の半径を固定すればよい．上界は $m(B_R)\le C R^2$ である．
+$K$ を $Z_r$ の有界部分に戻せるので，
+第一の積分には \eqref{eq:the-limit-of-the-speed-at-the-boundary}と
+倍加性を，第二には
+\eqref{eq:using-the-neumann-coordinate-to-compare-the-measures}を使う．
+
+$f_r\,dz=\sigma^2dm_r'$ なので，Cauchy--Schwarz の不等式で
+\eqref{eq:volume-density-against-lebesgue-measure}を得る．
+開集合には，その内点を中心とする $Z_r$ の固定半径の球が入る．
+従って倍加性から質量の下界がある．
+また $A_r\subset K$ が平面面積零に近づけば，
+\eqref{eq:the-two-strong-convergences-in-the-boxes}から
+$\nu_r(A_r)\to0$ となる．これを含む固定半径の球で
+第\ref{sec:convergence-of-the-centres-and-the-measures}節の
+質量と面積の割合の比較を使えば $m_r'(A_r)\to0$ となり，
+$\int_{A_r} f_r\,dz\to0$ である．
+\end{proof}

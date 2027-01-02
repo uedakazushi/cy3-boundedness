@@ -1,0 +1,40 @@
+% !TeX root = ../surface-characters.tex
+\section{水平な平均に対する一次元の不等式}
+\label{sec:a-one-dimensional-inequality-for-a-horizontal-mean}
+
+\begin{lemma}\label{lem:a-one-dimensional-inequality-for-a-horizontal-mean}
+$I_k$ 上に $L^1$ 関数 $E_r,F_r$ があり，分布の意味で
+\begin{equation}\label{eq:a-one-dimensional-inequality-for-a-horizontal-mean}
+        H_r''\le E_r'+F_r,\qquad
+            \|E_r\|_1+\|F_r\|_1\le C r^{1/2-2\tau}
+\end{equation}
+が成立する．
+\end{lemma}
+\begin{proof}
+補題\ref{lem:weighted-tests-for-one-direction-near-the-boundary}に
+$i=Y_1$，$\chi=\theta_r^2$，$\zeta=\alpha(X)\psi(Y_1)$ を
+用いる．$\psi$ は $I_k$ 内に台をもつ非負の平滑な試験関数とする．
+左辺を落として右辺を $p$ 倍する．
+$p\chi v W_{Y_1}=\partial_{Y_1}(\chi v)-\chi'v\phi_{Y_1}$ なので
+\[
+     0\le\int_{I_k}\big(H_r'-E_r\big)\psi'\,dY_1
+                                       +\int_{I_k} F_r\psi\,dY_1 ,
+\]
+ただし
+\[
+ E_r=\int\alpha v(\chi'-p\chi)\phi_{Y_1}\,dX,\qquad
+ F_r=p\int\big(\alpha'\chi v\phi_X+\alpha L_{Y_1}\big)\,dX
+\]
+である．$\chi$ または $\chi'$ が非零の部分で $s\ge e^{-1}r^\tau$
+であるから，\eqref{eq:boxes-with-the-neumann-energy}より
+\[
+        \|\boldsymbol 1_{\{\phi\le l_r+1\}}\,v D\phi\|_{L^2(K_k)}
+                              \le C r^{(1-3\tau)/2}.
+\]
+$\chi'$ は一様有界なので，これと \eqref{eq:boxes-with-the-full-energy}
+で両関数の $L^1$ ノルムの和は
+$C r^{(1-3\tau)/2}(1+r^{-\tau/2})$ 以下となる．
+\end{proof}
+
+微分を含む誤差 $E_r'$ の全変動を抑える必要はない．
+二度積分すれば，$E_r$ も $F_r$ も $L^1$ ノルムで評価できる．

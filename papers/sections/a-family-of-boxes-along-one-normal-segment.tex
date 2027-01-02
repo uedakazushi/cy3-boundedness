@@ -1,0 +1,52 @@
+% !TeX root = ../surface-characters.tex
+\section{一つの垂線に沿う箱の列}
+\label{sec:a-family-of-boxes-along-one-normal-segment}
+
+$r=2^{-j}$，$j\to\infty$ とし，$x_0$ を中心に
+\[
+     x=x_0+rX,\qquad y=rY_1,\qquad
+     K_k=(-k,k)\times(1/k,k),\quad I_k=(1/k,k)\quad(k\ge2)
+\]
+とする．引き戻した関数は同じ記号で書き，$D$ はこの拡大後の
+二変数の微分とする．$D f(0,Y_1)$ は両成分をとってから
+垂線に制限したものを表す．以下 $dz=dX\,dY_1$ とし，
+非負関数 $B$ に対し
+\[
+    N_k(B)=\int_{K_k} B\,dz+\int_{I_k} B(0,Y_1)\,dY_1
+\]
+とおく．
+
+\begin{lemma}\label{lem:a-family-of-boxes-along-one-normal-segment}
+ほとんど全ての $x_0$ において，各固定した $k$ と十分大きい
+$j$ に対し次の三式が成立する．
+\begin{align}
+   N_k(w(|Ds|^2+s^2\Pi_{XX})) &\le C_{x_0,k} r^{1-\tau},
+                                       \label{eq:boxes-with-the-neumann-energy}\\
+   N_k(|DW|^2) &\le C_{x_0,k} r^{-\tau},
+                                       \label{eq:boxes-with-the-full-energy}\\
+   N_k\left(v(\theta_r^2 W_X^2+|\theta_r'|^2 |D\phi|^2)\right)
+                     &\le C_{x_0,k} r^{1/2-4\tau}.
+                                       \label{eq:boxes-with-the-horizontal-energy}
+\end{align}
+\end{lemma}
+\begin{proof}
+いずれも二乗の微分または二次形式の係数であるため，
+$N_k$ を $x_0$ で積分すると，もとの帯での積分の
+$C_k r$ 倍以下となる．箱の部分では変数変換後に
+一つの点を含む中心の幅を用い，垂線の部分では $r^2$ のうち
+$Y_1$ の変数変換で一つだけ $r$ が消える．
+補題\ref{lem:normal-segments-in-a-boundary-neumann-chart}と
+補題\ref{lem:the-horizontal-energy-in-one-strip}により，
+この三つの積分の上界はそれぞれ
+\[
+      C_k r,\qquad C_k(1+j),\qquad C_k r^{1/2-\tau}\sqrt{1+j}
+\]
+である．それぞれを主張の右辺の冪で割れば総和可能である．
+整数 $k$ について共通の全測度集合をとればよい．
+\end{proof}
+
+以下ではこの全測度集合をとり，さらに垂線への Sobolev 関数の
+制限と局所絶対連続性が成り立つようにする．とくに垂線上の
+$W,\phi$ は内部で局所絶対連続であり，$\theta_r=1$ が垂線上の
+各固定 $I_k$ で十分大きい $j$ に対して成立する．
+最後は補題\ref{lem:normal-segments-in-a-boundary-neumann-chart}による．

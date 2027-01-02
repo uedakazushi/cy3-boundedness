@@ -1,0 +1,39 @@
+% !TeX root = ../surface-characters.tex
+\section{各尺度での凹関数による近似}
+\label{sec:approximation-by-a-concave-function-on-each-scale}
+
+もとの座標に戻し，垂線上で
+\[
+                              A(y)=w(x_0,y)^{1/4}
+\]
+とする．
+
+\begin{proposition}\label{prop:approximation-by-a-concave-function-on-each-scale}
+各固定した $k$ と全ての十分小さい $r>0$ に対し，
+$I_k$ 上に非負の凹関数 $B_r$ が存在して
+\begin{equation}\label{eq:approximation-by-a-concave-function-on-each-scale}
+               \sup_{Y_1\in I_k}|A(rY_1)-B_r(Y_1)|\le C_{x_0,k}r^{3/25}
+\end{equation}
+が成立する．
+\end{proposition}
+\begin{proof}
+まず $r$ を二進の半径とし，$\alpha$ は一つ固定する．
+$I_k$ の左端を $a$ とすると，
+\[
+ C_r(Y_1)=H_r(Y_1)-\int_a^{Y_1} E_r(t)\,dt
+                           -\int_a^{Y_1}(Y_1-t)F_r(t)\,dt
+\]
+は前節により凹である．$C_r$ に $C r^{1/2-2\tau}$ を加え，
+$H_r$ 以上にできる．その平方根を $B_r$ とすると，
+平方根は非負半直線上で増加する凹関数だから $B_r$ も凹である．
+$\sqrt{H_r}$ との差は $C' r^{1/4-\tau}$ 以下となるので，
+補題\ref{lem:the-fourth-root-on-a-normal-segment}を使えばよい．
+
+任意の $r$ には $r\le r'<2r$ の二進の半径をとる．
+$I_{2k}$ での $B_{r'}$ を引数 $rY_1/r'$ で用いれば，
+$I_k$ での主張となる．
+\end{proof}
+
+この段階で誤差は絶対値での評価である．以下では
+球の質量の比較を使って，この誤差が $A(r)$ に比べても
+小さいことを示す．

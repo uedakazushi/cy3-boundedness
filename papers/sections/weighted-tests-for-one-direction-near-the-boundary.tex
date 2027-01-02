@@ -1,0 +1,42 @@
+% !TeX root = ../surface-characters.tex
+\section{一方向の式を密度の平方根で試験すること}
+\label{sec:weighted-tests-for-one-direction-near-the-boundary}
+
+次の補題では $z=(x,y)$，$i=x,y$ とする．
+$0\le\chi\le1$ は非増加で，ある値より先で零となる
+滑らかな一変数関数である．式の中の $\chi,\chi'$ は $\phi$ における
+値とする．$p=1/2$，$v=w^p$ とおく．
+
+\begin{lemma}\label{lem:weighted-tests-for-one-direction-near-the-boundary}
+内部にコンパクトな台をもつ滑らかな非負の $\zeta$ に対し
+\begin{align}
+ &\int\zeta v\left\{\chi\big((1-p)W_i^2+\Pi_{ii}\big)
+                            +|\chi'|\,|D\phi|^2\right\}\,dz \notag\\
+ &\quad\le\int \chi v\big(D\phi\cdot D\zeta+W_i\partial_i\zeta\big)\,dz
+                                   +\int\zeta L_i\,dz ,
+                         \label{eq:weighted-tests-for-one-direction-near-the-boundary}\\
+ & L_i=v\left\{\chi\big((p-1)D\phi\cdot DW+2\phi_i W_i\big)
+                              +\chi'\phi_i W_i\right\} .\notag
+\end{align}
+ここで $W_i=\partial_i W$，$\phi_i=\partial_i\phi$ である．
+\end{lemma}
+\begin{proof}
+定理\ref{thm:the-directional-inequality-in-planar-coordinates}により
+\[
+    -\Delta_0\phi-W_{ii}
+          \ \ge\ D\phi\cdot DW-2\phi_iW_i+W_i^2+\Pi_{ii}
+\]
+が円錐点の外で成立する．$\zeta v\chi$ は各円錐点の近傍で
+ほとんど至る所零である．実際，その点で $P$ は正の原子による
+対数項と局所的に上に有界な項の和で，$W$ は内部で連続である．
+従って $\phi=-(P+W)/2$ はその点に向かって大きくなる．
+円錐点は局所有限なので，$\zeta v\chi$ は円錐点を避ける
+有界で非負の $W^{1,2}$ 試験となり，平滑化による近似で上の式に
+使用できる．右辺は局所可積分，左辺では一階ずつ微分を移す．
+$Dv=pv DW$，$D(\chi(\phi))=\chi'D\phi$ を用いて移項すればよい．
+\end{proof}
+
+以後は \eqref{eq:weighted-tests-for-one-direction-near-the-boundary}
+を拡大した座標でも用いる．$W,\phi$ はもとの値を使い，
+$\Pi$ は二次形式として引き戻す．二次元なのでこの式の各項は
+拡大の倍率による定数を要しない．

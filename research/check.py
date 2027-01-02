@@ -3742,4 +3742,24 @@ def check_half_plane_all_scales():
     assert 1-R(1,4)-R(1,4)>0
 check_half_plane_all_scales()
 
+# Surface characters §§126–139. Weighted directional tests, interpolation
+# of the fourth root, dyadic comparison, integrability on a segment.
+def check_segment_bounds():
+    px,py,wx,wy,a,b,c,d,u,t=symbols("px py wx wy a b c d u t")
+    p=R(1,2)
+    # a=chi, b=chi', c=zeta, d=zeta_x, u=zeta_y
+    left=(px+wx)*(d*a+c*(b*px+p*a*wx))+py*(u*a+c*(b*py+p*a*wy))
+    right=c*a*(px*wx+py*wy-2*px*wx+wx**2+t)
+    rem=a*(px*d+py*u+wx*d)+c*(a*((p-1)*(px*wx+py*wy)+2*px*wx)+b*px*wx)
+    rem-=c*(a*((1-p)*wx**2+t)-b*(px**2+py**2))
+    assert expand(left-right-rem)==0
+    tau=R(1,1000)
+    alpha=R(3,25)
+    assert R(1,8)-5*tau/4>alpha
+    assert alpha-(R(1,3)+tau)/4>R(1,40)
+    assert R(1,4)-tau>alpha and R(1,2)-2*tau>(R(1,3)+tau)/2
+    assert (-R(1,2)-4*tau+1-(R(1,3)+tau)/2)/2==R(1,6)-9*tau/4>R(1,7)
+    assert 2==R(2,3)*1+R(1,3)*4 and alpha<1
+check_segment_bounds()
+
 print("Auxiliary equalities and finite checks passed.")

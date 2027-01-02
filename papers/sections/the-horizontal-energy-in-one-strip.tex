@@ -1,0 +1,49 @@
+% !TeX root = ../surface-characters.tex
+\section{境界に沿う帯での接線方向の積分}
+\label{sec:the-horizontal-energy-in-one-strip}
+
+$\tau=1/1000$ とする．滑らかな非増加関数 $\theta$ を
+$(-\infty,0]$ で一，$[1,\infty)$ で零とし，
+\[
+              l_r=\tau|\log r|,\qquad \theta_r(t)=\theta(t-l_r)
+\]
+とおく．$\theta_r,\theta_r'$ も引数を省略すれば $\phi$ での値である．
+
+\begin{lemma}\label{lem:the-horizontal-energy-in-one-strip}
+前の長方形をさらに少し縮め，各固定した $k\ge2$ に対し
+\begin{equation}\label{eq:the-horizontal-energy-in-one-strip}
+  \int_{\{r/k<y<kr\}} v\big(\theta_r^2 W_x^2+
+                              |\theta_r'|^2 |D\phi|^2\big)\,dx\,dy
+              \le C_k r^{-1/2-\tau}\sqrt{1+|\log r|}
+\end{equation}
+が成立する．
+\end{lemma}
+\begin{proof}
+滑らかな非増加の切断 $\chi(t)=\chi_*(t-l_r)$ で，
+$\chi_*$ が $-1$ 以下で一，$2$ 以上で零，$[0,1]$ では
+$\chi_*$ と $-\chi_*'$ がともに正となるものを選ぶ．
+これで $\theta_r^2\le C\chi$，$|\theta_r'|^2\le C|\chi'|$ となる．
+$\phi\le l_r+2$ の部分で，\eqref{eq:the-two-tangential-energies}から
+\[
+                 \int w|D\phi|^2\,dz\le C r^{-2\tau}
+\]
+である．ここでは $s\ge e^{-2}r^\tau$ を用いた．
+
+補題\ref{lem:weighted-tests-for-one-direction-near-the-boundary}で
+$i=x$ とし，$\zeta$ には $x$ の固定した切断と $y/r$ の切断の積を使う．
+所定の帯で一，少し広い帯で零に落ちるようにとる．
+$\|D\zeta\|_2\le C_k r^{-1/2}$ だが
+$\|\partial_x\zeta\|_2\le C_k r^{1/2}$ である．従って右辺の三項は
+順に
+\[
+ C_k r^{-\tau-1/2},\qquad C_k\sqrt{1+|\log r|},\qquad
+                       C_k r^{-\tau-1/2}\sqrt{1+|\log r|}
+\]
+以下となる．最後には $v=\sqrt w$ と
+\eqref{eq:the-energy-in-a-strip}を用いた．
+左辺で $1-p>0$ と $\Pi_{xx}\ge0$ を用いれば結論を得る．
+\end{proof}
+
+ここで積分は帯の全体にわたる．従って $x$ 方向の幅も $r$ 程度に
+した箱では，ほとんど全ての中心で右辺にさらに $r$ に近い冪が
+掛かる．
