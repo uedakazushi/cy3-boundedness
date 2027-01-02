@@ -4939,4 +4939,38 @@ def check_area_at_different_heights():
 
 check_area_at_different_heights()
 
+def check_horizontal_and_angular_averages():
+    """Interval cylinders 226-237. Wedge signs, the translated kernel, cutoff identities."""
+    from sympy import symbols, diff, simplify, expand, Function
+    w = exterior_product
+    x = [{(i,):1} for i in range(6)]
+    vol = {tuple(range(6)):-1}
+    n = x[3]
+    Ah,Av = w(x[1],x[2]),w(x[5],x[4])
+    omega,B = w(x[0],Ah),w(x[0],Av)
+    assert w(omega,n,Av)==vol
+    assert w(Ah,n,B)=={tuple(range(6)):1}
+    a,b = symbols("a b")
+    test = exterior_sum({k:a for k in Ah},{k:b*v for k,v in Av.items()})
+    assert w(omega,n,test)[tuple(range(6))]==-b
+    assert w(Ah,n,w(x[0],test))[tuple(range(6))]==b
+    r,s,L,W = symbols("r s L W",positive=True)
+    K = r**2/(W*s**3)
+    assert simplify(K*s**2*s-r**2/W)==0
+    assert simplify(K*s**3*s-r**2*s/W)==0
+    m = symbols("m",real=True)
+    rho = Function("rho")(m)
+    ell = Function("ell")(m)
+    T = rho*ell
+    Z = Function("Z")(m)
+    Y = Z/rho
+    assert simplify(T*diff(Y/ell,m) - (diff(Z,m)-diff(T,m)*Z/T))==0
+    H = Function("H")(m)
+    f = Function("f")(m)
+    integrand = 3*diff(H,m)*f+diff(H,m)*diff(f,m)*Z+diff(H,m,2)*f*Z
+    assert expand(integrand-diff(diff(H,m)*f*Z,m)-diff(H,m)*(3-diff(Z,m))*f)==0
+
+
+check_horizontal_and_angular_averages()
+
 print("Auxiliary equalities and finite checks passed.")

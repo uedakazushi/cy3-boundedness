@@ -1,0 +1,52 @@
+% !TeX root = ../interval-cylinders.tex
+\section{区間の Dirichlet 試験関数の二乗強近似}
+\label{sec:cylinder-realization}
+
+$G\in C_c^\infty(0,1)$ として，命題\ref{prop:cylinder-two-averages}で
+\[
+                       p_i(G)=P_{\mathrm{cc}}(-2C_i(G))
+\]
+とおく．$p_i(G)$ は滑らかである．射影は Hodge Laplacian の
+固有空間を保つからである．
+
+\begin{proposition}\label{prop:cylinder-realization}
+次の各式が成り立つ．
+\begin{align}
+       p_i(G)&=(G/\varrho)_i^\circ(A_i^{\mathrm v}-A_i^{\mathrm h})+o_2(1),
+                                    \label{eq:cylinder-realization}\\
+        \|p_i(G)\|_2^2&\to 2\int G^2\varrho^{-2}\,dm,\qquad
+        \|dp_i(G)\|_2^2\to 2\int(G')^2\,dm .
+                                    \label{eq:cylinder-realization-energy}
+\end{align}
+さらに滑らかな実 $(1,1)$ 形式 $\beta_i$ が $\|d\beta_i\|_2\le C$ なら
+\begin{equation}\label{eq:cylinder-realization-product}
+     (dp_i(G),d\beta_i)_2
+           =-2\int(G')_i^\circ\langle\omega_i,d\beta_i\rangle\,d\mu_i+o(1).
+\end{equation}
+ここで $(\ ,\ )_2$ は確率体積による内積である．
+\end{proposition}
+\begin{proof}
+第一式は前節と \eqref{eq:cylinder-average-real}から従い，
+二形式のノルムの式は補題\ref{lem:cylinder-two-real-areas}による．
+$X=-2dC_i(G)$ に補題\ref{lem:cylinder-exact-decomposition}を使うと，
+同補題の $p$ は $p_i(G)$ となる．
+実際，正の固有空間ごとに $D^*X/\sqrt\lambda$ は
+$-2C_i(G)$ の余閉成分であり，このうち $K^2$ の
+原始 $(1,1)$ 成分が $P_{\mathrm{cc}}$ への射影になる．
+$(1,1)$ 型で $d^*$ が零なら $d^{c*}$ も零であることを使った．
+従って命題\ref{prop:cylinder-coclosed-choice}のエネルギーの計算を
+$c=0$ として使える．必要なのは
+$X=-2(G')_i^\circ\omega_i+o_2(1)$ だけである．
+これで外微分のノルムの式を得た．
+
+最後に分解の誤差 $E$ は二乗で消える．反不変成分 $a$ は余閉なので
+\[
+            (da,d\beta_i)_2=(\Delta_H a,\beta_i)_2=0
+\]
+である．ここでは $\Delta_H$ が型を保つことだけを用いた．
+従って $(dp_i(G),d\beta_i)_2=(X,d\beta_i)_2+o(1)$ から
+\eqref{eq:cylinder-realization-product}が従う．
+\end{proof}
+
+この積の式では，$\beta_i$ を余閉にする必要がない．
+従って高さに依存する切断を掛けた形式にも使える．

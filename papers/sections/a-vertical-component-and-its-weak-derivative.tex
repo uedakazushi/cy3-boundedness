@@ -1,0 +1,40 @@
+% !TeX root = ../interval-cylinders.tex
+\section{最後の二方向での値の弱微分}
+\label{sec:cylinder-vertical-derivative}
+
+\begin{proposition}\label{prop:cylinder-vertical-derivative}
+滑らかな二形式 $\psi_i$ が $\|\psi_i\|_2+\|d\psi_i\|_2\le C$ を満たすとする．
+高さについての弱極限を質量座標で
+\[
+       \langle\psi_i,A_i^{\mathrm v}\rangle\rightharpoonup Y,\qquad
+         \langle d\psi_i,e_i^\flat\wedge A_i^{\mathrm v}\rangle
+                                                  \rightharpoonup \xi
+\]
+とする．このとき
+\begin{equation}\label{eq:cylinder-vertical-derivative}
+        Y\in W^{1,2}_{\mathrm{loc}}(0,1),\qquad
+             (Y/L)'=\xi/T,\qquad
+                 (\varrho Y)'=\xi+(\log T)'\varrho Y .
+\end{equation}
+\end{proposition}
+\begin{proof}
+任意の $G\in C^\infty_c(0,1)$ に対し
+\[
+                \int dD_i(G)\wedge\psi_i
+                                  =\int D_i(G)\wedge d\psi_i .
+\]
+\eqref{eq:cylinder-average-angle}を使い $V_i$ で割る．
+補題\ref{lem:cylinder-two-real-areas}の枠で
+$*(\omega\wedge n^\flat)=A^{\mathrm v}$，
+$*(A^{\mathrm h}\wedge n^\flat)=-e^\flat\wedge A^{\mathrm v}$
+であり，近似列での差は二乗で消える．したがって
+\[
+                   \int \frac{G'}{L}Y\,dm
+                           =-\int\frac{G}{T}\xi\,dm .
+\]
+$T,L$ が内側で正の局所 Lipschitz 関数だから二つの結論を得る．
+\end{proof}
+
+この公式には，$\psi_i$ の調和性も余閉性も要しない．
+係数 $(\log T)'$ は局所有界で，$T^{3/2}$ の凹性から
+任意の閉区間 $[\eta,1-\eta]$ 上でその絶対値は $2/(3\eta)$ 以下である．

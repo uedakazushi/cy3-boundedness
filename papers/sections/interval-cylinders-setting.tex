@@ -602,3 +602,33 @@ $J_0$ を正とするとき，$J_0$ は $\varrho/(LL_2^2)$ に比例する．
 周期の保存から面積と密度の比例式が従う．
 最後の二つの長さが分離するとき，系\ref{cor:cylinder-denominator-end}
 では $J_0$ が端で零に近づく場合にも冪による評価を与える．
+
+
+\subsection{平均した二形式と三形式の外微分}
+
+\begin{theorem}\label{thm:cylinder-minimax-without-log}
+定理\ref{thm:cylinder-density-without-degree}の仮定の下で，
+定理\ref{thm:cylinder-spectral-separation}の二つの固有値の間に
+絶対定数 $\epsilon>0$ による差
+\[
+              \limsup_i\nu_{1,i}/\lambda_{0,i}\le1-\epsilon
+\]
+がある．また，固定した部分列極限の密度から定める
+\eqref{eq:cylinder-dirichlet-sequence}の $\lambda_{D,j}$ に対し
+全ての $j\ge1$ で
+\[
+       \limsup_i\nu_{j,i}\le\lambda_{D,j},\qquad
+       \limsup_i\nu_{j+1,i}\le\lambda_{D,j}
+                             \quad\text{もし }v_i\asymp t_i
+\]
+となる．ここで $\nu_{j,i}$ は余閉な原始実 $(1,1)$ 形式で
+重複度を込めて数える．
+\end{theorem}
+
+このとき定理\ref{thm:cylinder-lagrangian}の外部入力があれば，
+対数条件は要らない．長い方向に沿って，実三座標の移動と第一の
+円周を含む移動の両方を平均する．前者から，区間の試験関数を
+余閉な原始形式に移して二乗で強く近似できる．
+後者は，水平体積形式の平均に対応する試験二形式の一成分に
+一次の微分方程式を与える．等号を仮定すると，高さによる切断を
+使って同じ成分に対してもう一つの式が得られ，両者が矛盾する．

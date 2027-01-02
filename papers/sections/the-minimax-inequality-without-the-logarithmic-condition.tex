@@ -1,0 +1,39 @@
+% !TeX root = ../interval-cylinders.tex
+\section{対数条件によらない固有値の比較}
+\label{sec:cylinder-minimax-without-log}
+
+$j\ge1$ に対し，実部分空間の次元を用いて
+\begin{equation}\label{eq:cylinder-dirichlet-sequence}
+    \lambda_{D,j}=\inf_{\substack{V\subset H^1_0(0,1)\\ \dim V=j}}
+            \ \sup_{0\ne G\in V}
+           \frac{\int_0^1(G')^2\,dm}{\int_0^1 G^2\varrho^{-2}\,dm}
+\end{equation}
+とおく．$\lambda_{D,1}=\lambda_D$ である．
+
+\begin{proof}[定理\ref{thm:cylinder-minimax-without-log}の証明]
+固定した有限次元の滑らかなコンパクト台の関数の空間に対し，
+命題\ref{prop:cylinder-realization}を線型に用いる．内積と
+エネルギーの行列はそれぞれ \eqref{eq:cylinder-dirichlet-sequence}
+の分母と分子の二倍に近づく．分母は正定値だから，十分先で
+次元を保ち固有値の上界を得る．
+任意の固定した $V$ の基底をこのような関数で $H^1_0$ 近似すれば，
+分母の連続性により $\limsup\nu_{j,i}\le\lambda_{D,j}$ が従う．
+
+$k'=2$ では命題\ref{prop:cylinder-approximate-axis}の
+$p_i$ をもう一つ加える．その二乗ノルムの極限は $2/3$，
+エネルギーは零に近づき，$p_i(G)$ との内積は零に近づく．
+実際，\eqref{eq:cylinder-realization}での二つの面積形式は，
+軸の複素直線の面積形式と直交し，跡も極限で零である．
+従って同じ上界を $j+1$ 番目に使える．
+
+最後に $\nu_{1,i}$ の集積値は非負有限で，正のものには
+命題\ref{prop:cylinder-strict-without-log}を用いる．
+よって $\limsup\nu_{1,i}\le(1-\epsilon)\lambda_D$ となり，
+補題\ref{lem:cylinder-scalar-comparison}で
+$\liminf\lambda_{0,i}\ge\lambda_D>0$ を用いれば結論を得る．
+\end{proof}
+
+命題\ref{prop:cylinder-spectrum-minimax}で，水平体積形式の
+平均を変える実変数を加えた上界には対数条件を用いた．
+ここでその変数に対応する形式を使ったのは，第一固有値の
+狭義の比較であり，その際も $Z$ の微分だけを決めた．

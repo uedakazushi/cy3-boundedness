@@ -1,0 +1,38 @@
+% !TeX root = ../interval-cylinders.tex
+\section{長い方向の移動から得る二つの近似}
+\label{sec:cylinder-two-averages}
+
+定理\ref{thm:cylinder-density-without-degree}の仮定に戻る．
+$k'=1,2$ のいずれも許し，対数条件は課さない．
+第\ref{sec:cylinder-two-real-areas}節の
+$\omega_i,A_i^{\mathrm h},A_i^{\mathrm v}$ と
+第\ref{sec:cylinder-real-average}節の $K_i$ を使う．
+補題\ref{lem:cylinder-unadorned-period}の証明と同様に，
+補題\ref{lem:cylinder-two-real-areas}と
+\ref{lem:cylinder-real-average}はこの仮定で使える．
+命題\ref{prop:cylinder-area-ratio}により $w$ は正の定数である．
+質量変数 $m$ で $T=\varrho L$ とおき，微分は特に断らなければ
+$m$ による．区間の関数 $g$ に対し $g_i^\circ=g(m(\pi_i))$ とし，
+形式の誤差 $o_2(1)$ は $h_i,\mu_i$ による二乗積分ノルムで測る．
+
+\begin{proposition}\label{prop:cylinder-two-averages}
+実関数 $G\in C^\infty_c(0,1)$ に対し，滑らかな二形式 $C_i(G)$ と
+三形式 $D_i(G)$ を次のようにとれる．
+\begin{align}
+    C_i(G)&=(G/\varrho)_i^\circ A_i^{\mathrm h}+o_2(1),&
+               dC_i(G)&=(G')_i^\circ\omega_i+o_2(1),
+                                    \label{eq:cylinder-average-real}\\
+    D_i(G)&=(G/T)_i^\circ A_i^{\mathrm h}\wedge n_i^\flat+o_2(1),&
+               dD_i(G)&=(G'/L)_i^\circ\omega_i\wedge n_i^\flat+o_2(1).
+                                    \label{eq:cylinder-average-angle}
+\end{align}
+固定した有限次元の空間で線型に選べる．
+\end{proposition}
+
+ここで $n_i=Je_i$ は単位ベクトルである．区間内のコンパクトな台を
+少し大きくした帯の上だけで式を使い，台の外には零延長できる．
+第\ref{sec:cylinder-closed-horizontal}節では
+\eqref{eq:cylinder-average-real}の外微分に相当する項を扱った．
+ここでは原始形式と外微分を同時に近似する．
+証明には四節を用いる．移動の中間の点で体積に関して平均し，
+中心と空間変数の両方で核の積分を抑える．

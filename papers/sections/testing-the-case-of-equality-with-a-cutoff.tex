@@ -1,0 +1,87 @@
+% !TeX root = ../interval-cylinders.tex
+\section{等号を調べるための切断}
+\label{sec:cylinder-equality-cutoff}
+
+前節と同じ部分列を用いる．$G\in H^1_0(0,1)$ に対し
+\[
+       Q_\nu(G)=\int_0^1(G')^2\,dm
+                         -\nu\int_0^1G^2\varrho^{-2}\,dm
+\]
+とおく．命題\ref{prop:cylinder-realization}と近似から
+$Q_\nu\ge0$，すなわち $\nu\le\lambda_D$ である．
+
+\begin{proposition}\label{prop:cylinder-equality-cutoff}
+$\chi$ は実数値の滑らかな関数で，$[0,1]$ の両端の近くで
+それぞれ定数とする．次の評価が成り立つ．
+\begin{equation}\label{eq:cylinder-equality-cutoff}
+  \left|\int_0^1 \left(3G'\chi+G'\chi' Z
+                       -\frac{\nu}{\varrho^2}G\chi Z\right)dm\right|^2
+   \le 6\big(\|\chi\|_\infty+
+                 6\nu^{-1/2}\|\chi'\|_\infty\big)^2\,Q_\nu(G).
+\end{equation}
+\end{proposition}
+\begin{proof}
+\proofstep{一様な切断}
+$\pi_i$ は第\ref{sec:cylinder-two-real-areas}節の距離による
+一 Lipschitz の近似を使う．内部で
+$d\pi_i-e_i^\flat$ は二乗で消える．実際，$t_i^0$ は $\pi_i$ に
+一様に近く，$dt_i^0=df_i/q(t_i^0)$ は $e_i^\flat$ に二乗で近い．
+内部の試験関数 $\alpha$ に対し
+\[
+          \int\alpha(t_i^0)\langle d(\pi_i-t_i^0),df_i\rangle\,d\mu_i\to0
+\]
+が部分積分から従う．$f_i$ が調和で $q$ が内部で正だからである．
+$\alpha$ を連続にまで拡張して $q$ で割れば，
+$d\pi_i$ の $e_i$ 方向への射影が弱く一に近づく．
+$|d\pi_i|\le1$ から二乗の主張が従う．したがって
+$\zeta_i=\chi(m(\pi_i))$ とすれば
+\[
+      d\zeta_i=(\chi'\varrho)_i^\circ e_i^\flat+o_2(1),
+                \qquad |d\zeta_i|\le 6\|\chi'\|_\infty .
+\]
+密度の上界には補題\ref{lem:cylinder-scalar-comparison}を使った．
+各 $i$ で Lipschitz 関数を $W^{1,2}$ で平滑近似できる．
+以下の積をとる相手は各 $i$ で滑らかなので，
+そのまま弱微分を用いてよい．
+
+\proofstep{二次形式の Cauchy--Schwarz 不等式}
+まず $G\in C^\infty_c(0,1)$ とする．$\beta_i=\zeta_i p_i^0$ に対し
+\[
+     \limsup\|d\beta_i\|_2
+        \le\sqrt{12}\,\big(\|\chi\|_\infty+
+                              6\nu^{-1/2}\|\chi'\|_\infty\big).
+\]
+$P_{\mathrm{cc}}$ は $\Delta_H$ の固有空間を保ち
+$d^* p=0$ なる形式に射影する．従って
+$\|dP_{\mathrm{cc}}\beta_i\|_2\le\|d\beta_i\|_2$ である．
+実際，$d^*dP_{\mathrm{cc}}\beta_i$ は像に入り，
+$dP_{\mathrm{cc}}\beta_i$ と $d(1-P_{\mathrm{cc}})\beta_i$ が
+直交する．同じ理由で $dp_i(G)$ との対でも射影を外せる．
+$\mathcal P_{\mathrm{cc}}$ で非負な
+$\|dp\|_2^2-\nu_{1,i}\|p\|_2^2$ を二つの元に用いると
+\begin{align*}
+ &\big|(dp_i(G),d\beta_i)_2-\nu_{1,i}(p_i(G),\beta_i)_2\big|^2\\
+ &\hspace{15mm}\le
+  \left(\|dp_i(G)\|_2^2-\nu_{1,i}\|p_i(G)\|_2^2\right)
+                                                 \|d\beta_i\|_2^2 .
+\end{align*}
+
+\proofstep{主項}
+\eqref{eq:cylinder-mean-test}より
+$\langle\omega_i,dp_i^0\rangle$ は二乗で $-3$ に近づく．
+さらに $d\zeta_i\wedge p_i^0$ には
+\eqref{eq:cylinder-mean-test-horizontal}を用いる．
+$\omega_i$ が一様有界なので，切断の微分の二乗誤差は
+$p_i^0$ との積で一乗の誤差となる．よって
+\eqref{eq:cylinder-realization-product}と
+\eqref{eq:cylinder-realization}より
+\begin{align*}
+         (dp_i(G),d\beta_i)_2
+                      &\to 2\int (3G'\chi+G'\chi' Z)\,dm,\\
+         (p_i(G),\beta_i)_2&\to 2\int G\chi Z\varrho^{-2}\,dm .
+\end{align*}
+右辺の最初の括弧は \eqref{eq:cylinder-realization-energy}により
+$2Q_\nu(G)$ に近づく．従って主張の評価を得た．
+$H^1_0$ への拡張には $Z/\varrho\in L^2$ と
+補題\ref{lem:cylinder-scalar-comparison}での重みつき積分の連続性を使う．
+\end{proof}

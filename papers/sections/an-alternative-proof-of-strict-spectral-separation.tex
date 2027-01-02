@@ -1,0 +1,78 @@
+% !TeX root = ../interval-cylinders.tex
+\section{二つの微分方程式から得る固有値の差}
+\label{sec:cylinder-strict-without-log}
+
+\begin{proposition}\label{prop:cylinder-strict-without-log}
+前二節の極限について，絶対定数 $\epsilon>0$ により
+\[
+                      \nu\le(1-\epsilon)\lambda_D
+\]
+となる．
+\end{proposition}
+\begin{proof}
+\proofstep{極限の一次元の問題}
+反対を仮定し，前二節の結論を満たして
+$\nu/\lambda_D\to1$ となるデータの列をとる．ここではその列に
+添字 $j$ をつけ，多様体の列の極限は既にとってある．
+$\lambda_{D,j}$ の正の下界と有限な上界は
+補題\ref{lem:cylinder-scalar-comparison}による．
+$\lambda_{D,j},\nu_j\to\lambda>0$ とできる．
+$\varrho_j^{6/5}$ は凹であり，$\delta_0=\min(m,1-m)$ として
+$\delta_0^{5/6}\le\varrho_j\le6$ である．
+$T_j$ は $T_j(1/2)$ で割ってよい．その $3/2$ 乗は凹である．
+したがって部分列で $\varrho_j,T_j$ は内部で局所一様に
+正の関数 $\varrho,T$ に収束し，対数の微分は局所一様有界である．
+
+\eqref{eq:cylinder-mean-test-ode}より，$Z_j$ は局所 $W^{1,2}$ で
+一様有界である．内部で局所一様収束させて $Z$ とおく．
+$(Z_j/T_j)'=1/T_j$ だから
+\begin{equation}\label{eq:cylinder-ode-one}
+              Z'=1+(\log T)' Z,\qquad Z/\varrho\in L^2(0,1).
+\end{equation}
+積分の主張は弱下半連続性による．
+$H_j$ を補題\ref{lem:cylinder-scalar-comparison}の
+$\int(H_j')^2\,dm=1$ とした非負の最小化関数とする．
+$H_j$ は部分列で $[0,1]$ 上一様に $H$ に近づく．
+内部で $C^1$ 収束にもでき，
+\[
+              H>0\quad(0<m<1),\qquad
+                        -H''=\lambda H/\varrho^2 .
+\]
+実際，中央での一様な正の下界と凹性を使い，内部の二階微分の
+式で極限をとればよい．特に $H'$ は狭義減少で，
+零になる点はただ一つである．
+
+\proofstep{切断された等式}
+$Q_{\nu_j}(H_j)=1-\nu_j/\lambda_{D,j}\to0$ だから，
+\eqref{eq:cylinder-equality-cutoff}を内部にコンパクトな台をもつ
+$\chi$ に使って
+\[
+                \int (3H'\chi+H'\chi' Z+H''\chi Z)\,dm=0
+\]
+を得る．よって $H'(3-Z')=0$ が分布の意味で成り立つ．
+\eqref{eq:cylinder-ode-one}により $Z$ は局所絶対連続なので，
+$H'$ の零点で跳ぶことはない．従って
+\begin{equation}\label{eq:cylinder-ode-three}
+                   Z'=3,\qquad (\log T)' Z=2
+                         \quad\text{ほとんど至る所}
+\end{equation}
+となる．
+
+\proofstep{定数による等式}
+同じ評価に $\chi=1$ を用いれば
+$\int H_j Z_j\varrho_j^{-2}\,dm\to0$ である．
+$\int (Z_j/\varrho_j)^2\,dm$ は一様有界，
+$H_j^2/\varrho_j^2\le\delta_0^{-2/3}$ だから
+Cauchy--Schwarz 不等式で両端の積分は一様に小さくできる．
+従って
+\[
+                        \int_0^1 H Z\varrho^{-2}\,dm=0 .
+\]
+内部で $H$ は正なので，傾き三の一次関数 $Z$ は内部に零をもつ．
+$(\log T)'$ が局所有界だから，これは
+\eqref{eq:cylinder-ode-three}の第二式に反する．
+\end{proof}
+
+この証明では第一の方程式を，軸と第一の円周を一緒に動かす
+四形式の移動から得た．第二の方程式の三は，水平三方向の
+体積形式の平均を除く計算での $4-1$ に由来する．

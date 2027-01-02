@@ -1,0 +1,72 @@
+% !TeX root = ../interval-cylinders.tex
+\section{二つの補間を同じ核で測る}
+\label{sec:cylinder-step-pair}
+
+第\ref{sec:cylinder-area-ratio}節で作った $C_j$ と
+補題\ref{lem:cylinder-match-product}の $\beta_j$ のために，
+それぞれを与える補間での時間方向の縮約を $c_{j,v},b_{j,v}$ と書く．
+すなわち $v$ による積分が $C_j,\beta_j$ である．
+\[
+            R_i=\frac{r_i^2}{w s_i^3},\qquad
+       \mathcal K_{j,v}(x)=K_i(y_{j,v},x),\qquad L_j=L(t(m_j)).
+\]
+この節では形式の長さに $h_i$ を用いる．
+
+\begin{lemma}\label{lem:cylinder-step-pair}
+次の二つの誤差を $\mathcal E_{i,j,v}$ と総称する．
+\begin{equation}\label{eq:cylinder-step-pair}
+ \begin{split}
+       -R_i s_i^2 c_{j,v}&= q_j\mathcal K_{j,v} A_i^{\mathrm h}
+                                                     +\mathcal E_{i,j,v},\\
+       -R_i s_i^3 b_{j,v}&=(q_j/L_j)\mathcal K_{j,v}
+                       A_i^{\mathrm h}\wedge n_i^\flat+\mathcal E_{i,j,v}.
+ \end{split}
+\end{equation}
+いずれも $|\mathcal E_{i,j,v}|\le C R_i$，台は
+$B_{M s_i}(y_j)$ に入り，$M$ を固定できる．さらに
+\[
+          \int_{E_i}\frac1{N_i}\sum_j\int_0^1\int
+             |\mathcal E_{i,j,v}(x)|\,d\mu_i(x)\,dv\,d\mu_i(y)\to0 .
+\]
+\end{lemma}
+\begin{proof}
+空間微分を $s_i$ 倍したものと補間の時間微分は一様有界である．
+中心の移動は $O(s_i)$ だから台も主張の通りである．
+補間中の実三座標は $F_j-vD_j^0+o(1)$，
+その $v$ 微分は $-D_j^0+o(1)$，角座標の $v$ 微分は $o(1)$
+であり，いずれも一様である．
+補題\ref{lem:cylinder-match-product}の証明により，空間微分は
+左端の微分を用いてよく，$s_i$ を掛けた後の誤差の球での
+二乗平均は消える．よって $R_i$ を除いた二つの左辺は，
+この意味で，それぞれ次の二形式と，これに $s_i d\theta_j$ を
+右から外積したものに近づく．
+\[
+         \varphi(F_j-vD_j^0)\,s_i^2 F_j^*(\iota_{D_j^0}\vol_{\R^3}).
+\]
+$\varphi$ は放射対称であるから，
+\eqref{eq:cylinder-step-symmetric}で関数の部分を
+$\mathcal K_{j,v}/R_i$ に取り替えられる．
+\eqref{eq:cylinder-step-along-axis}と\eqref{eq:cylinder-step-two}
+で微分形式の部分を置き換える．こうして
+$|\mathcal E_{i,j,v}|/R_i$ の球平均が $(y,j,v)$ について
+測度収束で零に近づく．球の測度は
+\eqref{eq:cylinder-trajectory-ball-bound}により $C/R_i$ 以下であり，
+各誤差の $x$ に関する一乗積分は一様有界なので主張を得る．
+\end{proof}
+
+$k_i^\circ(y)$ を掛けて $y$ により積分した誤差は
+$j,v,x$ について二乗でも消える．実際，各 $j,v,x$ で
+\[
+        \int_{E_i} R_i\mathbf1_{B_{M s_i}(y_j)}(x)\,d\mu_i(y)\le C_M'
+\]
+である．台が空でなければ中心の一つからの $2M s_i$ 球に他の中心が
+全て入り，圧縮の上界と \eqref{eq:cylinder-trajectory-ball-bound}を
+使える．一乗収束とこの一様上界で十分である．
+同じ議論は両端の点で
+\begin{equation}\label{eq:cylinder-step-endpoint}
+    \frac{r_i^2}{w}Z(P_j),\qquad
+                        \frac{r_i^2 s_i}{w}\sigma(P_j)
+\end{equation}
+をそれぞれ $K_i(y_j,\cdot)\omega_i$ と
+$K_i(y_j,\cdot)\omega_i\wedge n_i^\flat/L_j$ に置き換える際にも使える．
+これには補題\ref{lem:cylinder-two-real-areas}と両端での向きを使う．

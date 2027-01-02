@@ -1,0 +1,70 @@
+% !TeX root = ../interval-cylinders.tex
+\section{軌跡上の球と両端の座標}
+\label{sec:cylinder-motion-balls}
+
+質量座標の内側の開区間にコンパクトな台をもつ滑らかな関数 $k$ を
+固定する．この台の近くから補題\ref{lem:cylinder-axis-flow}の流れで
+時間 $\delta>0$ だけ動かしても，極限で切断のない帯の内側にあるとする．
+流れを $y(u)$，初期点を $y=y(0)$ と書く．
+初期点にはこの近くの帯に制限した $\mu_i$ を用いる．
+以下で除く初期点の測度は零に近づくようにする．
+同補題の $T_0=\delta$ とし，時間を
+$N_i=\lceil\delta/s_i\rceil$ 等分する．$u_j=j\delta/N_i$，
+$y_j=y(u_j)$ とする．
+
+\begin{lemma}\label{lem:cylinder-motion-balls}
+初期点の可測な集合 $E_i$ を選び，その補集合の測度が零に近づく
+ようにできる．$y\in E_i$ で軌跡は切断のない帯にあり，
+\begin{equation}\label{eq:cylinder-mass-motion}
+      \sup_{0\le u\le\delta}|m(\pi_i(y(u)))-m(\pi_i(y))-u|=o(1)
+\end{equation}
+となる．各固定した十分大きい $M$ について，一様な定数で
+\begin{equation}\label{eq:cylinder-trajectory-ball-bound}
+            \mu_i(B_{M s_i}(y(u)))\le C_M s_i^3/r_i^2
+                          \qquad(0\le u\le\delta)
+\end{equation}
+とできる．全分点で補題\ref{lem:cylinder-match-product}の
+積座標をとれ，始点と終点には補題\ref{lem:cylinder-real-average}の
+$Y_i$ の座標を使える．このとき両端で
+$Z(P),\sigma(P)$ の二つとも，それぞれ
+$\mathfrak j_i,\mathfrak a_i$ が正の向きでつなげる．
+\end{lemma}
+\begin{proof}
+補題\ref{lem:cylinder-axis-flow}と\ref{lem:cylinder-axis-all-times}の
+結合を使う．各分点での積への近似誤差は一様に消える．
+両端で $Y_i$ の座標を使う条件には，各時刻の圧縮の上界を用いる．
+両端での向きは，$Z$ については
+命題\ref{prop:cylinder-area-ratio}の証明による．
+$\sigma$ については補題\ref{lem:cylinder-orient-product}を使う．
+そこで用いた \eqref{eq:cylinder-long-error}は
+$\Psi_i^f$ と Stokes の公式によるものであり，対数条件を要しない．
+実三方向の反転と角の反転は独立に施せるから，
+始点で両方を正にしてよい．
+途中でも補題\ref{lem:cylinder-orient-product}と前の周期の保存により
+どちらも正である．
+
+\proofstep{標本に依存しない質量上界}
+補題\ref{lem:cylinder-axis-all-times}の
+\eqref{eq:cylinder-axis-all-times}における定数のとり方を確認する．
+ほとんど全ての標本について，任意の時刻からその近くの固定有理時刻へ，
+半径 $M s_i$ の球の少なくとも半分を半径 $3M s_i$ の球に送れる．
+実際，\eqref{eq:cylinder-flow-maximal}の上界に合わせて
+時間幅を十分小さくすればよく，この幅は標本に依存してよい．
+その幅の有限な有理時刻の網をとる．全ての有理時刻での積への
+測度収束が同じ標本で成り立ち，極限の $3M$ 球の質量は高さに
+よらず有界である．圧縮の一様上界により，十分先で
+\eqref{eq:cylinder-trajectory-ball-bound}が標本によらない定数で
+成り立つ．網の個数は上界に掛からない．
+
+任意の部分列からさらにこのように結合できるので，
+各固定した精度で条件に失敗する確率は零に近づく．
+近似精度を上げ，球の半径を増やす対角選択を行う．
+座標の選択は第\ref{sec:cylinder-mean-zero-increment}節末と
+同様に，近似の条件に余裕をとり，可算族で行える．
+直交変換と位相も稠密な可算族で近似すればよい．
+始点と終点において元の座標に施す直交変換と位相の変更は
+正の向きを保つので，二つの形式の値に影響しない．
+\end{proof}
+
+$E_i$ の補集合というときは，初期点をとった帯の中での補集合を指す．
+以下，この帯と少し大きい帯は $k,\delta$ を固定した後に選ぶ．

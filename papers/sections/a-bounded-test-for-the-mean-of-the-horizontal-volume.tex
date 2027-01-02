@@ -1,0 +1,50 @@
+% !TeX root = ../interval-cylinders.tex
+\section{水平体積形式の平均に対応する試験}
+\label{sec:cylinder-mean-test}
+
+第\ref{sec:cylinder-strict-comparison}節の $\lambda_D$ を用いる．
+$\nu_{1,i}$ の正の極限 $\nu$ をもつ部分列を考える．
+
+\begin{lemma}\label{lem:cylinder-mean-test}
+さらに部分列をとれば，滑らかな $p_i^0\in\mathcal P_{\mathrm{cc}}$
+と質量座標の関数 $Y$ があり，次が成り立つ．
+\begin{align}
+         dp_i^0&=\im\Theta_i-4\omega_i+o_2(1),&
+                   \limsup\|p_i^0\|_2^2&\le12/\nu ,
+                                      \label{eq:cylinder-mean-test}\\
+        \langle p_i^0,A_i^{\mathrm v}\rangle&\rightharpoonup Y,&
+        \langle p_i^0,A_i^{\mathrm h}\rangle&\rightharpoonup -Y .
+                                      \label{eq:cylinder-mean-test-horizontal}
+\end{align}
+$Z=\varrho Y$ とおくと
+\begin{equation}\label{eq:cylinder-mean-test-ode}
+      Z'=1+(\log T)' Z,\qquad
+                  \int_0^1 Z^2\varrho^{-2}\,dm\le 6/\nu .
+\end{equation}
+$Z$ は内部で局所絶対連続な代表をとる．
+\end{lemma}
+\begin{proof}
+命題\ref{prop:cylinder-closed-horizontal}の証明で $g=4$ とする．
+ここも対数条件を要しない．実際，実三座標と核については
+第\ref{sec:cylinder-two-averages}節で述べた通りであり，
+第二極小値の下界には命題\ref{prop:cylinder-angle-minimum}を，
+短い直線の向きには補題\ref{lem:cylinder-real-kernel}の証明で
+$p_1=0$ を使えばよい．
+この完全三形式に対し命題\ref{prop:cylinder-coclosed-choice}で
+$c=1,G=0$ として得る $p_i$ を $p_i^0$ とする．
+反不変成分の微分は，\eqref{eq:cylinder-scalar-parts}と
+補題\ref{lem:cylinder-two-potentials}により二乗で消える．
+$\|dp_i^0\|_2^2\to12$ と固有値の下界により
+\eqref{eq:cylinder-mean-test}となる．
+
+弱極限をとり，$p_i^0$ が $J^*$ 不変で
+$J^* A_i^{\mathrm h}=-A_i^{\mathrm v}+o_2(1)$ であることから
+\eqref{eq:cylinder-mean-test-horizontal}を得る．
+二つの漸近的に正規直交な成分の下半連続性により
+$2\int Y^2\,dm\le12/\nu$ である．
+命題\ref{prop:cylinder-vertical-derivative}の $\xi$ は
+\eqref{eq:cylinder-mean-test}から一であり，式が従う．
+\end{proof}
+
+従って対数条件なしでも $Z/T$ の微分は $1/T$ と定まる．
+この段階では $Z$ は内部に零をもってよい．

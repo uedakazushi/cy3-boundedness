@@ -1,0 +1,60 @@
+% !TeX root = ../interval-cylinders.tex
+\section{移動の中心による積分}
+\label{sec:cylinder-integrating-centres}
+
+\begin{proof}[命題\ref{prop:cylinder-two-averages}の証明]
+\proofstep{各時刻での密度}
+$k$ を零延長する．$0\le u\le\delta$ の各時刻で，
+$k_i^\circ\mathbf1_{E_i}\mu_i$ を $y\mapsto y(u)$ で押し出した密度は，
+\begin{equation}\label{eq:cylinder-translate-density}
+                          k(m(\pi_i(\cdot))-u)+o_2(1)
+\end{equation}
+である．誤差は $u$ について一様である．
+実際，この軌跡上で発散が零なので，$E_i$ の像での値は
+初期の関数値であり，\eqref{eq:cylinder-mass-motion}を使える．
+像の外での誤差の二乗積分は，$k^2$ の押し出しの全積分と
+$\int k(m(\pi_i(x))-u)^2d\mu_i(x)$ の比較で消える．
+両方の極限は $\int k^2\,dm$ であり，後者での一様性には
+平行移動した関数族のコンパクト性を使う．
+
+補題\ref{lem:cylinder-real-average}の核は，両変数を入れ替えた
+作用素も含めて二乗積分で一様有界である．
+したがって \eqref{eq:cylinder-translate-density}と
+\eqref{eq:cylinder-column}から
+\[
+       \int_{E_i}k_i^\circ(y) K_i(y(u),x)\,d\mu_i(y)
+                          =k(m(\pi_i(x))-u)+o_2(1)
+\]
+となる．ここで高さの連続関数は，台の近さにより核の内外で
+入れ替えられる．特に $u=u_j+v\Delta_i$ のとき，
+$q_j,1/L_j$ を掛けても，それぞれ $(1/\varrho)_i^\circ(x)$，
+$(1/L)_i^\circ(x)$ として右辺で使える．
+
+\proofstep{移動と両端の積分}
+$G_\delta(m)=\int_0^\delta k(m-u)\,du$ とし，
+\[
+     -\frac{r_i^2}{w}\int_{E_i} k_i^\circ(y)\sum_j C_j\,d\mu_i(y),
+     \qquad
+     -\frac{r_i^2s_i}{w}\int_{E_i} k_i^\circ(y)\sum_j\beta_j\,d\mu_i(y)
+\]
+をとる．\eqref{eq:cylinder-step-pair}を使うと，
+一歩の係数はどちらも $s_i$ である．$s_i/\Delta_i\to1$ と
+前段により，両式は \eqref{eq:cylinder-average-real}と
+\eqref{eq:cylinder-average-angle}の左側の近似を
+$G_\delta$ に対して満たす．
+微分すると途中の分点の項は全て消える．
+\eqref{eq:cylinder-step-endpoint}の始点の平均から終点の平均を
+引いたものであり，$G_\delta'=k-k(\,\cdot-\delta)$ だから
+右側の近似も得た．
+各 $i$ での積分は形式とその外微分の対を二乗積分空間で
+同時に積分するものである．有限線型結合で両方を $1/i$ 以内で
+近似でき，滑らかさを保てる．
+
+最後に $k=G/\delta$ とし，まず $\delta$ を固定して上の議論を行う．
+$\delta\downarrow0$ で $G_\delta\to G$ は共通のコンパクトな台で
+$C^1$ 収束である．内側では全ての係数が有界だから対角選択で
+結論を得る．有限次元では基底で行えばよい．
+\end{proof}
+
+この二つの構成では，第四の長さから第五の長さまでを
+全ての半径でつなぐ必要がない．

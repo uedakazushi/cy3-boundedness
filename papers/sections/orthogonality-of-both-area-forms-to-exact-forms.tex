@@ -1,0 +1,53 @@
+% !TeX root = ../interval-cylinders.tex
+\section{完全二形式に対する二つの面積形式の直交性}
+\label{sec:cylinder-two-orthogonal-areas}
+
+$P_d$ を実完全二形式の閉包への直交射影，
+$P_{\mathrm{cc}}$ を第\ref{sec:cylinder-exact-decomposition}節の
+$\mathcal P_{\mathrm{cc}}$ の閉包への直交射影とする．
+
+\begin{lemma}\label{lem:cylinder-two-orthogonal-areas}
+質量変数の連続関数 $h$ が内部にコンパクトな台をもつとき
+\begin{align}
+     \|P_d(h_i^\circ A_i^{\mathrm v})\|_2+
+              \|P_d(h_i^\circ A_i^{\mathrm h})\|_2&\to0 ,
+                                      \label{eq:cylinder-two-orthogonal-areas}\\
+     P_{\mathrm{cc}}(h_i^\circ A_i^{\mathrm h})
+           &=\tfrac12 h_i^\circ(A_i^{\mathrm h}-A_i^{\mathrm v})+o_2(1).
+                                      \label{eq:cylinder-primitive-area}
+\end{align}
+\end{lemma}
+\begin{proof}
+第一の項は閉四形式 $\sigma(P)$ の平均で得る．
+補題\ref{lem:cylinder-real-average}の $Y_i$ の上で，
+\[
+       \frac{r_i^2s_i}{w}\int_{Y_i}
+                  (h L)_i^\circ(y)\,\sigma(P_y)\,d\mu_i(y)
+\]
+は $*(h_i^\circ A_i^{\mathrm v})+o_2(1)$ である．
+実際，\eqref{eq:cylinder-step-endpoint}での置き換えと
+\eqref{eq:cylinder-column}を用いる．
+全ての $\sigma(P_y)$ は閉形式だから，この平均の星は完全形式に
+直交する．ここでは $hL$ が平均零である必要はない．
+
+他方，$h_i^\circ(A_i^{\mathrm h}+A_i^{\mathrm v})$ は
+$\iota_{\nabla v_i^{h}}\im\Theta_i$ で二乗近似できる．
+$v_i^{h}$ は $f_i$ の関数とし，その $f_i$ による微分を
+$(h\varrho)(m(t_i^0))$ として両側に定数延長し，必要なら平滑化する．
+$|df_i|\to q$ によりよい．右辺は余閉である．実際，
+平行三形式と対称な Hessian の縮約が零になる．
+従って \eqref{eq:cylinder-two-orthogonal-areas}が従う．
+
+$h_i^\circ A_i^{\mathrm h}$ の $(1,1)$ 成分は
+\eqref{eq:cylinder-primitive-area}の右辺であり，
+その複素跡は二乗で消える．この成分への $P_d$ の作用は
+前段により二乗で消え，$J^*$ 不変性により $P_{d^c}$ も同様である．
+したがって命題\ref{prop:cylinder-approximate-axis}の
+二つの可換な射影と $L_0\Lambda/2$ による補正が使える．
+調和成分も跡の評価により二乗で消える．
+$(1,1)$ 成分が既に $P_{\mathrm{cc}}$ の像まで二乗で消える距離に
+あるので，直交射影によって \eqref{eq:cylinder-primitive-area}を得た．
+\end{proof}
+
+軸の面積形式への射影の議論とは異なり，ここでは $k'=1$ でも
+両方の面積形式の直交性が成り立つ．

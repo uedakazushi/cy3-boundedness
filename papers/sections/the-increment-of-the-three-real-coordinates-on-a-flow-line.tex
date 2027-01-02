@@ -1,0 +1,65 @@
+% !TeX root = ../interval-cylinders.tex
+\section{実三座標での一歩の変位}
+\label{sec:cylinder-step-along-axis}
+
+前節の $y\in E_i$ を用いる．小区間の番号 $j$ を
+$0,\ldots,N_i-1$ から一様にとり，$v$ を $[0,1]$ から一様にとる．
+積測度 $d\mu_i(y)\,N_i^{-1}\sum_j\,dv$ についての測度収束を使う．
+\[
+       \Delta_i=\delta/N_i,\qquad y_{j,v}=y(u_j+v\Delta_i),
+              \qquad m_j=m(\pi_i(y_j)),\qquad q_j=q(t(m_j))
+\]
+と書く．ここで $\Delta_i/s_i\to1$ である．
+
+\begin{lemma}\label{lem:cylinder-step-along-axis}
+始点での \eqref{eq:cylinder-typical-direction}の単位ベクトルを
+$d_j$ と書く．測度収束で次の誤差は零に近づく．
+\begin{align}
+       &\sup_{0\le v\le1}|F_j(y_{j,v})-v q_j d_j|=o(1),
+                                     \label{eq:cylinder-step-along-axis}\\
+       &\sup_{x\in B_{M s_i}(y_j)}
+        \left|\ |F_j(x)-vD_j^0|-|F_{y_{j,v}}(x)|\ \right|=o(1).
+                                      \label{eq:cylinder-step-symmetric}
+\end{align}
+第二式の $F_{y_{j,v}}$ は $Y_i$ での実三座標である．
+これがとれない組の測度も零に近づく．
+\end{lemma}
+\begin{proof}
+各分点で初期点の測度の押し出しが $\mu_i$ の一定倍以下だから，
+命題\ref{prop:cylinder-typical-product}の諸条件を
+この積測度で使える．また
+\[
+          \frac1{s_i}\int_{u_j}^{u_{j+1}}
+                   \big||df_i|(y(u))-q_j\big|\,du\longrightarrow0
+\]
+が一乗積分で成り立つ．実際，各時刻での圧縮，$|df_i|$ の二乗収束，
+高さの一様な近さと $q$ の連続性を使って和を先にとればよい．
+速さは $|df_i|$，$f_i$ の変化率は $|df_i|^2$ であり，
+両方とも有界である．従って $v$ について一様に
+\[
+      |F_j(y_{j,v})|\le v q_j+o(1),\qquad
+        d_j\cdot F_j(y_{j,v})=v q_j+o(1)
+\]
+となる．第一の評価には曲線の長さを，第二の評価には
+\eqref{eq:cylinder-typical-direction}を用いた．これで
+\eqref{eq:cylinder-step-along-axis}を得た．
+
+中間時刻の点 $y_{j,v}$ についても有界圧縮から $Y_i$ を使える．
+二つの積座標は，極限で実直交変換と実三方向の並進を除いて
+実成分が一致する．$F_{y_{j,v}}(y_{j,v})=0$ と
+$F_j(y_{j,v})=vD_j^0+o(1)$ から第二式が従う．
+\end{proof}
+
+ $d_j$ はここでは $F_j$ の座標での軸の成分を表す．
+補題\ref{lem:cylinder-two-real-areas}での三形式の近似を
+$d_j$ で縮約すると
+\begin{equation}\label{eq:cylinder-step-two}
+        s_i^2 F_j^*(\iota_{d_j}\vol_{\R^3})
+                 = A_i^{\mathrm h}+o_{L^2}(1),\qquad
+        s_i d\theta_j=L(t(m_j))^{-1}n_i^\flat+o_{L^2}(1)
+\end{equation}
+となる．これは固定倍の $s_i$ 球での二乗平均の誤差が
+$(y,j)$ に関し測度収束で零に近づくという意味である．
+実際，命題\ref{prop:cylinder-typical-product}の証明では，
+軸は $d_j$ に，$n_i$ は円周の単位方向に近づく．
+前節の $\mathfrak j_i,\mathfrak a_i$ の符号で両方の向きが決まる．
