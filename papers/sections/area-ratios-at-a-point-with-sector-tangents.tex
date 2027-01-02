@@ -1,0 +1,46 @@
+% !TeX root = ../surface-characters.tex
+\section{全ての接空間が扇形である点での面積比}
+\label{sec:area-ratios-at-a-point-with-sector-tangents}
+
+ここからしばらくは $\cN\subset A$ を仮定しない．
+$\alpha\in(0,\pi]$ に対し，$S_\alpha$ を角 $\alpha$ の
+閉 Euclid 扇形，基点をその頂点とする．
+$\alpha=\pi$ では実軸上の原点を基点とする閉半平面である．
+$0<a\le\pi$ を固定し，次の条件を使う．
+\begin{equation}\label{eq:all-tangents-are-sectors-with-a-positive-lower-angle}
+ \begin{gathered}
+    b\in\partial Y\ \text{における全ての接空間の基点付き距離空間が}\\
+         S_\alpha\ \text{のいずれかに等長であり，}\quad a\le\alpha\le\pi .
+ \end{gathered}
+\end{equation}
+測度に相似性を仮定せず，$\alpha$ の一意性も仮定しない．
+$t=-\log R$ として
+\[
+                   J_b(t)=2e^{2t}\nu(B_{e^{-t}}(b))
+\]
+と定める．
+
+\begin{lemma}\label{lem:area-ratios-at-a-point-with-sector-tangents}
+\eqref{eq:all-tangents-are-sectors-with-a-positive-lower-angle}の下で
+$t\to\infty$ のとき
+\begin{equation}\label{eq:slow-variation-of-the-area-ratio}
+   a-o(1)\le J_b(t)\le\pi+o(1),\qquad
+   \sup_{|v|\le T}|J_b(t+v)-J_b(t)|\to0
+\end{equation}
+となる．ここで $T$ は任意の固定した正数である．
+\end{lemma}
+\begin{proof}
+任意の列 $t_i\to\infty$ から，
+$R_i=e^{-t_i}$ を単位とし $m$ を単位球で規格化した収束列をとる．
+極限の距離空間を $S_\alpha$ とする．
+定理\ref{thm:convergence-of-area-under-changing-the-scale}により，
+$R_i^{-2}\nu$ は扇形の面積に収束する．頂点中心の各球の境界は
+面積零であり，半径 $r$ の球の面積は $\alpha r^2/2$ である．
+従って $J_b(t_i)\to\alpha$ であり，
+$v_i\to v$ に対しても半径を内外から挟んで
+$J_b(t_i+v_i)\to\alpha$ を得る．有界な $v_i$ は部分列で収束させられる．
+\end{proof}
+
+以下の目標は，$\operatorname{Cap}_b(e^{-t},R_0)$ の逆数の主要項を
+$1/J_b$ の積分で表すことである．下界と上界に用いる測度はともに
+面積 $\nu$ である．

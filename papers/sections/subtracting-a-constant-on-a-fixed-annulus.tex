@@ -1,0 +1,45 @@
+% !TeX root = ../surface-characters.tex
+\section{固定した円環で定数を除くこと}
+\label{sec:subtracting-a-constant-on-a-fixed-annulus}
+
+頂点までの距離を $r$ とし，$Z_i$ と $S_\alpha$ で共通に
+$A(l,h)=\{l<r<h\}$ と書く．$0<l<l'<h'<h$ を固定する．
+
+\begin{lemma}\label{lem:subtracting-a-constant-on-a-fixed-annulus}
+$f_i\in\mathcal D$ が
+\[
+                       \int_{A(l,h)}|df_i|_i^2\,d\nu_i\le1
+\]
+を満たすとする．定数 $c_i$ があり，$A(l',h')$ で
+$f_i-c_i$ は $m_i'$ に関して $L^{21/10}$ で有界となる．
+さらに部分列で $f\in L^{21/10}(A(l',h'),\omega\,dz)$ があり，
+$g_i$ が同じ円環で $g$ に $m_i'$ について $L^{21/11}$ で
+強収束するなら
+\begin{equation}\label{eq:subtracting-a-constant-on-a-fixed-annulus}
+  \int_{A(l',h')}(f_i-c_i)g_i\,dm_i'
+            \longrightarrow \int_{A(l',h')} f g\,\omega\,dz
+\end{equation}
+が成立する．
+\end{lemma}
+\begin{proof}
+極限で $\{l'\le r\le h'\}$ はコンパクトかつ連結である．
+十分小さな一定半径 $\delta$ の球でこれを有限被覆し，
+中心を $Z_i$ に近似する．半径を $3\delta$ にすれば十分大きい
+$i$ で $A(l',h')$ を覆い，六倍球は $A(l,h)$ に入るように
+選べる．さらに，最初の被覆で交わる二球は拡大後に半径
+$\delta/2$ の球を共通に含む．従ってその部分の質量の下界と
+補題\ref{lem:a-local-inequality-for-functions-of-finite-area-energy}
+により，これらの平均の差は一様有界である．
+中心は全てもとの閉円環にとるので，交わりによるグラフは連結であり，
+一つの平均 $c_i$ を引けばよい．
+
+測度の境界への集中がないことにより，円環上の測度も収束する．
+共通空間の連続関数の可算稠密な族について積分を収束させ，
+Hölder の不等式を使う．極限での $L^{21/11}$ の双対性から
+$f$ が得られる．強収束する $g_i$ は，共通空間の一つの連続関数で
+任意の誤差まで十分大きい $i$ で近似できるから，主張が従う．
+\end{proof}
+
+とくに $g_i$ が固定の連続関数の制限に $\omega_i^{-1}$ を掛けた
+ものなら，補題\ref{lem:two-measures-on-a-converging-sector}により
+面積についての弱収束となる．

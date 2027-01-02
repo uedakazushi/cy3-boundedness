@@ -3860,4 +3860,23 @@ def check_boundary_concentration_exponents():
     assert R(16,5)<(5+sqrt(21))/2 and R(5,2)*R(16,5)==8
 check_boundary_concentration_exponents()
 
+# Surface characters §§194–209. The two exponents used in the
+# change of measure and the lower angle at the dimension threshold.
+def check_sector_capacity_threshold():
+    from sympy import sqrt
+    p=R(5,3)
+    t=R(21,10)
+    assert 6*(1/p-1/t)<1 and p/(2-p)==5
+    assert t/(t-1)==R(21,11)<2
+    D=(7-sqrt(3))/8
+    P=(13+sqrt(21))/8
+    a=(1+sqrt(3))/(6+sqrt(21)+sqrt(3))
+    assert simplify((1-D)/(P-D)-a)==0
+    assert 0<a<R(2,9)
+    assert simplify((1/a-P)/(1/a-1)-D)==0
+    # The logarithmic mean on one interval has coefficient T/alpha.
+    s,r=symbols("s r", positive=True)
+    assert simplify((s*s/(s*r+1)/(s+4)-1/r)+(4*r*s+s+4)/(r*(s*r+1)*(s+4)))==0
+check_sector_capacity_threshold()
+
 print("Auxiliary equalities and finite checks passed.")

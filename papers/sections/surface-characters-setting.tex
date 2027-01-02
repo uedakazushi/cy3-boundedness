@@ -530,3 +530,42 @@ $Y$ の距離で $(7-\sqrt3)/8$ 以上である．
 系\ref{cor:the-global-choice-of-a-boundary-arc}で結論を得る．
 定理\ref{thm:a-capacity-test-for-the-normal-component}は
 第二項の指数を境界の一点を中心とする容量によって測る．
+
+\subsection{扇形の接空間と容量}
+
+$0<\alpha\le\pi$ に対して $S_\alpha$ を頂点を基点とする
+角 $\alpha$ の閉 Euclid 扇形とする．
+以下で接空間の条件は基点付き距離空間についてである．
+
+\begin{theorem}\label{thm:the-sector-angle-and-the-boundary-alternative}
+全ての接空間が $S_\alpha$，$a\le\alpha\le\pi$ のいずれかである
+境界点 $b$ を考える．$0<a<\pi$ とする．
+\begin{enumerate}
+ \item $J_b(t)=2e^{2t}\nu(B_{e^{-t}}(b))$ として，十分大きい固定した
+         $t_0$ に対し
+ \[
+       -\log\operatorname{diam}\xi(B_{e^{-L}}(b))
+                     =\pi\int_{t_0}^L\frac{dt}{J_b(t)}+o(L).
+ \]
+ \item 前定理第二項の左辺が $P$ 以上であるこのような点の集合は，
+   $1<P\le\pi/a$ のとき Hausdorff 次元が
+   $(\pi/a-P)/(\pi/a-1)$ 以下である．
+ \item $J\cH\subset A$ とし，前定理第一項がどの座標でも成立しないとする．
+   このとき少なくとも $(7-\sqrt3)/8$ 次元の境界点で，
+   扇形 $S_\alpha$ 以外の接空間があるか，あるいは
+   $S_\pi$ と
+   \[
+        0<\alpha\le\pi\frac{1+\sqrt3}{6+\sqrt{21}+\sqrt3}<\frac{2\pi}9
+   \]
+   の $S_\alpha$ が両方とも接空間になる．
+\end{enumerate}
+\end{theorem}
+
+命題\ref{prop:a-lower-bound-for-energy-on-a-sector}で扇形への収束での
+面積のエネルギーの下半連続性を得る．
+定理\ref{thm:the-logarithmic-average-of-the-reciprocal-angle}で
+対数半径について積分して容量を計算する．
+定理\ref{thm:a-dimension-bound-at-points-with-sector-tangents}では
+扇形の頂点が現れる尺度で必要な被覆の個数を抑える．
+定理\ref{thm:the-angle-required-at-a-concentration-of-the-flux}で
+これを流束の集中に使う．

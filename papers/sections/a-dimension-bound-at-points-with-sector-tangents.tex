@@ -1,0 +1,41 @@
+% !TeX root = ../surface-characters.tex
+\section{扇形を接空間にもつ点の次元の上界}
+\label{sec:a-dimension-bound-at-points-with-sector-tangents}
+
+\begin{theorem}\label{thm:a-dimension-bound-at-points-with-sector-tangents}
+$0<a<\pi$，$1<P\le\pi/a$ とすると
+\begin{equation}\label{eq:a-dimension-bound-at-points-with-sector-tangents}
+                     \dim_{\HH}D(a,P)
+                          \le \frac{\pi/a-P}{\pi/a-1} .
+\end{equation}
+$P>\pi/a$ の場合は $D(a,P)$ は空である．
+\end{theorem}
+\begin{proof}
+前節の上界を任意の整数 $M\ge2$ で得たから，
+まず $M\to\infty$ とし，次に $\tau\downarrow0$ とすればよい．
+最後の主張は
+定理\ref{thm:the-logarithmic-average-of-the-reciprocal-angle}による．
+\end{proof}
+
+\begin{corollary}\label{cor:countably-many-points-with-no-flat-sector-tangent}
+境界上の点で，全ての距離の接空間が頂点を基点とする
+$S_\alpha$，$0<\alpha<\pi$ であるものは高々可算である．
+\end{corollary}
+\begin{proof}
+各点ごとに角度は零及び $\pi$ から離れる．
+実際，接空間の列が基点付き Gromov--Hausdorff 収束するとき，
+対角選択により極限も距離の接空間である．測度を含めるには
+単位球で規格化してさらに部分列をとる．角が零に近づけば
+極限は半直線，$\pi$ に近づけば閉半平面となる．
+従って可算個の $a>0,\tau>0$ の選択に分けて
+$a\le\alpha\le\pi-2\tau$ としてよい．
+この選択と $M=2$ に対し
+補題\ref{lem:two-possible-centres-in-the-same-sector}の $\delta$ をとる．
+さらに，\eqref{eq:the-centre-test-at-a-fixed-radius}と
+$J_b(-\log R)\le\pi-\tau$ が全ての $0<R<1/k$ で成立する
+集合に分ける．各集合に距離 $0<R<1/k$ の二点があれば
+同補題第一項に反する．従って各集合は有限である．
+\end{proof}
+
+次元の上界が必要になるのは，開き角が小さい接空間と
+閉半平面の両方を同じ点がもつことを許すときである．

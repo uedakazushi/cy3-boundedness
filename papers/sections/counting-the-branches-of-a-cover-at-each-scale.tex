@@ -1,0 +1,53 @@
+% !TeX root = ../surface-characters.tex
+\section{各尺度で被覆に必要な分岐を数える}
+\label{sec:counting-the-branches-of-a-cover-at-each-scale}
+
+前二節の記号を使い
+\[
+             \lambda_\tau=\frac{K_a-P}{K_a-\pi/(\pi-\tau)}
+\]
+とする．$\tau$ は十分小さく $\lambda_\tau<1$ とする．
+
+\begin{proposition}\label{prop:counting-the-branches-of-a-cover-at-each-scale}
+\[
+           \dim_{\HH}D(a,P)
+                  \le\frac{\log 2+\lambda_\tau\log(6M)}{\log M}
+\]
+である．
+\end{proposition}
+\begin{proof}
+$\epsilon>0$ を固定し，前節の $\delta$ を用いる．
+$D(a,P)$ は，可算個の次の形の集合 $D_0$ で覆える．
+一つの $j_0$ があり，全ての点で
+\begin{enumerate}
+\item $j\ge j_0$ に対し $R_j=M^{-j}$ で
+    \eqref{eq:the-centre-test-at-a-fixed-radius}が成立する．
+\item $n\ge j_0$ に対し $1\le j\le n$ のうち
+    $J_b(t_j)>\pi-\tau$ を満たす個数は
+    $(\lambda_\tau+\epsilon)n$ 以下である．
+\end{enumerate}
+実際，前節の冒頭と
+補題\ref{lem:how-many-scales-can-have-a-large-angle}により各点で
+$j_0$ を選べる．
+
+$D_0$ を半径 $R_{j_0}$ の有限個の球で覆う．
+各球との交わりを出発点とし，段階 $j$ の各空でない部分集合は
+直径 $2R_j$ 以下としておく．その集合内で極大な
+$R_{j+1}$ 分離点列をとり，その点を中心とする半径 $R_{j+1}$
+の閉球との交わりで覆う．次の段階の集合の数は一つの集合あたり
+前節から高々 $6M$ である．さらに二個以上を必要とするときには，
+その集合の全ての点で $J_b(t_j)>\pi-\tau$ である．
+
+$n$ 段階を経て得られた各集合に至る一つの経路上で，
+分岐のある段階の数は $(\lambda_\tau+\epsilon)n$ 以下である．
+実際，最後に得られた集合の一点をとれば，その点は経路上の全ての
+集合に入っている．分岐する段階を選ぶ方法は高々 $2^n$ 通りで，
+各分岐での選択は高々 $6M$ 通りである．従って
+$C_{j_0}2^n(6M)^{(\lambda_\tau+\epsilon)n}$ 個以下の
+直径 $2R_{n+1}$ 以下の集合で被覆できる．
+$n\to\infty$ の後，可算和に移って $\epsilon\downarrow0$ とすればよい．
+\end{proof}
+
+どの集合を細分したかは経路ごとに違ってよい．
+分岐した段階における条件がその部分集合の全点で成立するため，
+各点ごとの個数の評価が使える．

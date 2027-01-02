@@ -1,0 +1,52 @@
+% !TeX root = ../surface-characters.tex
+\section{円環の重複を対数半径で平均する}
+\label{sec:summing-the-annular-comparisons-without-a-fixed-overlap}
+
+$t_0$ は $t\ge t_0$ で $J_b(t)\ge a/2$ となるほど大きくとる．
+$L>t_0$ に対し
+\[
+           I_b(L)=\int_{t_0}^L\frac{dt}{J_b(t)},\qquad
+           C_b(L)=\operatorname{Cap}_b(e^{-L},R_0)
+\]
+とおく．$I_b(L)\asymp L$ である．
+
+\begin{proposition}\label{prop:summing-the-annular-comparisons-without-a-fixed-overlap}
+\eqref{eq:all-tangents-are-sectors-with-a-positive-lower-angle}の下で
+\[
+                        \liminf_{L\to\infty} C_b(L)I_b(L)\ge1
+\]
+である．
+\end{proposition}
+\begin{proof}
+$T>1$ を固定し，前節の $\epsilon=1$ の評価が $t\ge t_1>t_0$
+で成立するようにする．$R_0$ は十分小さく，
+$Y\setminus B_{R_0}(b)$ は正の質量をもつとする．
+容量の試験関数 $f=f_L$ で
+$E=\int|df|^2\,d\nu\le C_b(L)+L^{-2}$ のものをとる．
+補題\ref{lem:a-condenser-at-a-boundary-point}から $E\to0$ である．
+$m\le C\nu$ と Poincaré 不等式，及び $f$ が固定した正の質量の
+部分で零であることから $\|f\|_{L^2(m)}\to0$ である．
+$0\le f\le1$，$\nu\ll m$ で $\nu$ は有限なので
+$\int f\,d\nu\to0$ となる．
+
+$H_t^b(f)$ は $t_1\le t\le t_1+T$ で一様に零に近づく．
+実際，分母には正の下界があり，分子の係数はこの固定区間で有界である．
+また $t\ge L+1$ ではこの平均は一である．従って
+\begin{align*}
+   \int_{t_1}^{L+1}\big(H_{t+T}^b(f)-H_t^b(f)\big)\,dt
+         &=T-\int_{t_1}^{t_1+T}H_t^b(f)\,dt=T-o(1).
+\end{align*}
+左辺の二乗を前節と Cauchy--Schwarz の不等式で抑えると
+\[
+    (T-o(1))^2
+       \le \left(\int_{t_1}^{L+1}(T/J_b(t)+1)\,dt\right)
+                         \int_{t_1}^{L+1}\mathcal E_t^T(f)\,dt
+       \le \big(T I_b(L)+L+O_T(1)\big)(T+4)E .
+\]
+最後に各点が含まれる $t$ の区間の長さが $T+4$ 以下であることを
+使った．$L/I_b(L)$ は有界だから，先に $L\to\infty$ とし，
+次に $T\to\infty$ とすればよい．
+\end{proof}
+
+円環を離散的に足して各点の重複度の最大値を掛けると，
+この評価で必要な主要項の定数を失うことがある．

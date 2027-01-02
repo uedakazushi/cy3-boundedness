@@ -1,0 +1,43 @@
+% !TeX root = ../surface-characters.tex
+\section{面積比に合わせて傾きを変える半径方向の試験}
+\label{sec:a-radial-test-with-variable-angle}
+
+\begin{proposition}\label{prop:a-radial-test-with-variable-angle}
+同じ仮定で
+\[
+                        \limsup_{L\to\infty} C_b(L)I_b(L)\le1
+\]
+である．
+\end{proposition}
+\begin{proof}
+$t_0$ を大きくして $e^{-t_0}<R_0$ としてよい．
+$u=-\log r$ で $j\le u<j+1$ の部分を $A_j$ とする．
+整数 $j\to\infty$ で
+\begin{equation}\label{eq:a-radial-test-with-variable-angle}
+        \int_{A_j}r^{-2}\,d\nu=J_b(j)+o(1)
+\end{equation}
+となる．実際，$e^{-j}$ を単位にして扇形に収束する部分列をとると，
+左辺は両端の円弧の面積が零なので
+$\int_{e^{-1}}^1\alpha\,dr/r=\alpha$ に収束する．
+右辺でも $J_b(j)\to\alpha$ である．任意の部分列から
+同じ比較を得られる．
+
+$k$ を $t_0$ より大きい固定整数，$n=\lfloor L\rfloor$ とし，
+$B_n=\sum_{j=k}^{n-1}1/J_b(j)$ とおく．
+\eqref{eq:slow-variation-of-the-area-ratio}から
+$B_n=I_b(L)+o(L)$ となる．
+$u\le k$ で零，$u\ge n$ で一であり，
+$j<u<j+1$ では $u$ に対する傾きが $1/(B_n J_b(j))$ の
+連続関数を使う．これは固定した $L$ で $Y$ 上 Lipschitz であり，
+容量の試験条件を満たす．$|dr|\le1$ と連鎖律から積分は
+\[
+       B_n^{-2}\sum_{j=k}^{n-1}
+                        \frac{J_b(j)+o_j(1)}{J_b(j)^2}
+                                =(1+o(1))/I_b(L)
+\]
+以下である．折れ目では距離が一定となる集合上での微分の局所性を
+使えばよい．これで上界を得る．
+\end{proof}
+
+試験の傾きは各区間で一定にしたので，$J_b$ の微分や
+$d(b,\cdot)$ の水準集合の長さについての仮定は要らない．

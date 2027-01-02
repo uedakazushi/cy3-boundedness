@@ -1,0 +1,48 @@
+% !TeX root = ../surface-characters.tex
+\section{固定した対数半径の差での一様な比較}
+\label{sec:uniform-comparison-across-a-fixed-logarithmic-interval}
+
+$b$ は \eqref{eq:all-tangents-are-sectors-with-a-positive-lower-angle}
+を満たすとする．$Y$ で $r=d(b,\cdot)$，$u=-\log r$ とし，
+\[
+ \begin{split}
+    H_t^b(f)&=
+      \frac{\int f\,\psi(u-t)r^{-2}\,d\nu}{\int\psi(u-t)r^{-2}\,d\nu},\\
+    \mathcal E_t^T(f)&=\int_{\{t-2<u<t+T+2\}}|df|^2\,d\nu
+ \end{split}
+\]
+とおく．この平均は十分大きい $t$ で定義される．
+
+\begin{proposition}\label{prop:uniform-comparison-across-a-fixed-logarithmic-interval}
+固定した $T>1$，$\epsilon>0$ に対し，十分大きい全ての $t$ と
+全ての $f\in\mathcal D$ について
+\begin{equation}\label{eq:uniform-comparison-across-a-fixed-logarithmic-interval}
+   |H_{t+T}^b(f)-H_t^b(f)|^2
+                \le (T/J_b(t)+\epsilon)\mathcal E_t^T(f)
+\end{equation}
+が成り立つ．
+\end{proposition}
+\begin{proof}
+$t_i\to\infty$ をとり，$R_i=e^{-t_i}$ を単位とする扇形
+$S_\alpha$ への収束を部分列でとる．
+$J_b(t_i)\to\alpha$ である．
+二つの平均の分母は，尺度変更した $r^{-2}d\nu$ が
+新しい半径と面積でも同じ式で書けるので，いずれも $\alpha$ に
+収束する．特に元の全ての十分大きい $t$ でも分母は正である．
+
+反例列があれば，エネルギーが正のときは一に規格化し，
+零のときは左辺を必要なだけ大きくしておく．
+これでエネルギーは一以下，平均の差の二乗は
+$T/J_b(t_i)+\epsilon$ より大きくできる．
+補題\ref{lem:subtracting-a-constant-on-a-fixed-annulus}を前節の
+$l,l',h',h$ で使う．平均の差は定数を引いても不変である．
+二つの分子には固定した円環での連続な係数と $\omega_i^{-1}$ の積が
+現れるので，同補題の弱収束が使える．
+極限で平均の差の二乗は $|H_T(f)-H_0(f)|^2$ となり，
+命題\ref{prop:a-lower-bound-for-energy-on-a-sector}と
+補題\ref{lem:two-radial-averages-in-a-sector}により $T/\alpha$ 以下である．
+これは矛盾である．
+\end{proof}
+
+ここで半径を固定した比で変えていることが重要である．
+$\epsilon$ について小さい尺度を選ぶときに，$T$ は既に固定している．

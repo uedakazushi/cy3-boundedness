@@ -1,0 +1,63 @@
+% !TeX root = ../surface-characters.tex
+\section{同じ扇形に入る二つの中心}
+\label{sec:two-possible-centres-in-the-same-sector}
+
+$R>0$ について条件
+\begin{equation}\label{eq:the-centre-test-at-a-fixed-radius}
+ \begin{gathered}
+  \text{距離を $R$ で割った $b$ 中心の閉八球が，ある }a\le\alpha\le\pi
+       \text{ に対し}\\
+  \text{$S_\alpha$ の頂点中心の閉八球に，基点付き Gromov--Hausdorff
+     距離で $\delta$ 未満であり，}\\
+                        |2\nu(B_R(b))/R^2-\alpha|<\delta
+ \end{gathered}
+\end{equation}
+を考える．距離はそれぞれ全体での距離の制限である．
+\eqref{eq:all-tangents-are-sectors-with-a-positive-lower-angle}を
+満たす各点では，任意の固定した $\delta>0$ に対し全ての十分小さい
+$R$ でこの条件が成立する．実際，閉球の収束には最短線に沿って
+内側から近づけることを使い，面積には
+補題\ref{lem:area-ratios-at-a-point-with-sector-tangents}を使う．
+
+\begin{lemma}\label{lem:two-possible-centres-in-the-same-sector}
+$a,\tau,M$ を前節のように固定する．ある $\delta>0$ があり，
+直径 $2R$ 以下の空でない集合 $F$ について，その全ての点が
+\eqref{eq:the-centre-test-at-a-fixed-radius}を満たすなら次が成立する．
+\begin{enumerate}
+ \item ある $b\in F$ で $J_b(-\log R)\le\pi-\tau$ ならば
+                       $\operatorname{diam}F<R/M$ である．
+ \item $F$ 内の距離が互いに $R/M$ 以上の点の数は $6M$ 以下である．
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+$\delta\to0$ の反例を仮定する．$R$ を単位とし，
+第一項なら指定した $b$，第二項なら分離した点の一つを中心にとる．
+部分列で基点つきの閉八球はある $S_\alpha$ の閉八球に収束する．
+ここでは $\alpha$ がコンパクトな区間にあることと，Euclid 平面の
+部分集合としての扇形の連続性を使う．
+他の有限個の指定点の像もこの扇形内で収束させられる．
+その極限の一つを $z$ とすると $|z|\le2$ である．
+$z$ 中心の閉四球は，ある $S_{\alpha'}$ の頂点中心の閉四球と
+基点つきで等長である．実際，もとの閉八球の中に当該点の閉四球は
+余裕をもって入り，中心を移した閉四球も最短線による近似で
+収束する．この点自身にも \eqref{eq:the-centre-test-at-a-fixed-radius}が
+使える．
+
+$z$ は扇形の内点ではない．十分小さい球の面積を半径の二乗で
+割った値が，内点なら $\pi$，頂点なら $\alpha'/2\le\pi/2$ となる．
+$\alpha<\pi$ のとき，$z$ が頂点以外の辺の上ならば，この比較で
+$\alpha'=\pi$ となる．しかし閉四球の相対内部にはもとの頂点があり，
+その点での面積比は $\alpha/2<\pi/2$ である．
+これは閉半平面の閉四球の中心から距離四未満のどの点の面積比とも
+異なる．従って $\alpha<\pi$ なら $z=0$ である．
+
+第一項への反例では $\alpha\le\pi-\tau$ であり，
+指定した中心から距離 $1/(3M)$ 以上の点をとれるので矛盾する．
+第二項への反例では $6M+1$ 個の点を指定する．$\alpha=\pi$ でも
+極限のこれらの点は実軸上の長さ四の区間にあり，
+$1/M$ 以上離れた点は高々 $4M+1$ 個である．これも矛盾である．
+\end{proof}
+
+この比較は，中心を移しても同じ尺度で扇形の近似が使える集合内で
+行う．一つの点における接空間の情報から他の全ての中心での
+一様性を仮定する必要はない．

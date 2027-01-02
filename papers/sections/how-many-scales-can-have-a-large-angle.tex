@@ -1,0 +1,35 @@
+% !TeX root = ../surface-characters.tex
+\section{開き角が大きい尺度の割合}
+\label{sec:how-many-scales-can-have-a-large-angle}
+
+$0<a<\pi$，$P>1$ とし，$D(a,P)$ を
+\eqref{eq:all-tangents-are-sectors-with-a-positive-lower-angle}と
+$o_\xi(b)\ge P$ の両方を満たす境界点の集合とする．
+$K_a=\pi/a$ とおく．$P>K_a$ ではこの集合は空だから，
+$1<P\le K_a$ とする．
+
+\begin{lemma}\label{lem:how-many-scales-can-have-a-large-angle}
+整数 $M\ge2$ を固定し $t_j=j\log M$ とする．
+$b\in D(a,P)$，$0<\tau<\pi-a$ に対して
+\begin{equation}\label{eq:how-many-scales-can-have-a-large-angle}
+  \limsup_{n\to\infty}\frac1n
+         \#\{1\le j\le n:J_b(t_j)>\pi-\tau\}
+           \le \frac{K_a-P}{K_a-\pi/(\pi-\tau)} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+$\log M$ は固定しているので
+\eqref{eq:slow-variation-of-the-area-ratio}と
+定理\ref{thm:the-logarithmic-average-of-the-reciprocal-angle}から
+\[
+                        \liminf_{n\to\infty}
+                            \frac1n\sum_{j=1}^n\frac\pi{J_b(t_j)}
+                                      =o_\xi(b)\ge P .
+\]
+各項は $K_a+o_j(1)$ 以下であり，数えている項は
+$\pi/(\pi-\tau)$ 以下である．従ってその個数の割合に
+主張の上界を得る．
+\end{proof}
+
+$\tau$ を小さくしたときにこの上界は $(K_a-P)/(K_a-1)$ に近づく．
+次の二節では，この割合を集合の次元に結びつける．

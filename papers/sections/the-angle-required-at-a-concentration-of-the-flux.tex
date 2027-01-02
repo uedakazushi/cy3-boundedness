@@ -1,0 +1,53 @@
+% !TeX root = ../surface-characters.tex
+\section{流束の集中に必要となる接空間}
+\label{sec:the-angle-required-at-a-concentration-of-the-flux}
+
+\[
+      P_*=\frac{13+\sqrt{21}}8,\qquad
+      d_{\mathrm a}=\frac{7-\sqrt3}8,\qquad
+      a_*=\pi\,\frac{1-d_{\mathrm a}}{P_*-d_{\mathrm a}}
+        =\pi\,\frac{1+\sqrt3}{6+\sqrt{21}+\sqrt3}
+                     <\frac{2\pi}{9}
+\]
+とする．$D_{\mathrm{exc}}$ は次のどちらかを満たす境界点の集合とする．
+\begin{enumerate}
+ \item 距離の接空間の一つが，頂点を基点とする
+           $S_\alpha$，$0<\alpha\le\pi$ のいずれにも等長でない．
+ \item 距離の接空間の一つが $S_\alpha$ で $0<\alpha\le a_*$ である．
+\end{enumerate}
+
+\begin{theorem}\label{thm:the-angle-required-at-a-concentration-of-the-flux}
+$\cN\subset A$ かつ \eqref{eq:the-sign-conditions-for-a-local-charge}
+とする．このとき定理\ref{thm:the-dimension-of-the-set-of-higher-order-points}
+の $D'$ に対し
+\[
+      \mathfrak b(D'\cap D_{\mathrm{exc}})>0,\qquad
+            \dim_{\HH}(D'\cap D_{\mathrm{exc}})\ge d_{\mathrm a}.
+\]
+さらにこの交わりで，扇形しか現れない点については，
+高々可算個を除き閉半平面も接空間である．
+\end{theorem}
+\begin{proof}
+$D'\setminus D_{\mathrm{exc}}$ では全ての距離の接空間が
+$a_*<\alpha\le\pi$ の扇形である．前節と同じ対角選択により
+各点で開き角に $a_*$ より大きい下界がある．
+従って可算個の $a_*<a<\pi$ による $D(a,P_*)$ の和集合で覆える．
+\eqref{eq:a-dimension-bound-at-points-with-sector-tangents}の右辺は
+$a>a_*$ で $d_{\mathrm a}$ より小さい．
+従って各集合に
+補題\ref{lem:the-cost-of-cutting-the-flux-at-a-ball}と
+\eqref{eq:the-area-choice-of-the-cost}を用いれば $\mathfrak b$ が零となる．
+厳密な次元の不等式を可算和の前に用いた．
+
+$\mathfrak b(D')>0$ から第一の結論を得る．
+再び面積を使った費用により次元の下界も従う．
+最後の主張は系\ref{cor:countably-many-points-with-no-flat-sector-tangent}
+による．
+\end{proof}
+
+特に，境界上の全ての点で距離の接空間が一意で，
+いずれも正の角の Euclid 扇形であると仮定すれば，
+$\cN\subset A$ のとき，ある境界座標で $\bar F_b(E_1)<0$ が
+正の測度で成立する．実際，この仮定では $D_{\mathrm{exc}}$ が高々可算と
+なり，非負の一の分割によって上の定理が使えるからである．
+ここで扇形の仮定を境界全体について証明したわけではない．

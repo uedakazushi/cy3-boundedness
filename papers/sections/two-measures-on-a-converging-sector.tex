@@ -1,0 +1,54 @@
+% !TeX root = ../surface-characters.tex
+\section{扇形への収束における二つの測度}
+\label{sec:two-measures-on-a-converging-sector}
+
+前節のように $Z_i=(Y,d/R_i,m_i',b)$ が基点付き測度付き収束をし，
+極限の距離空間が $S_\alpha$ であるとする．
+$m_i'=m/m(B_{R_i}(b))$，$\nu_i=R_i^{-2}\nu$，
+$\omega_i=dm_i'/d\nu_i$ とする．
+$|df|_i=R_i|df|$ と書くと
+$\int |df|_i^2\,d\nu_i=\int |df|^2\,d\nu$ である．
+
+\begin{lemma}\label{lem:two-measures-on-a-converging-sector}
+極限測度は扇形の面積 $dz$ に対して $\omega\,dz$ と表せる．
+$\omega$ には開扇形で局所 Lipschitz かつ正の代表がある．
+固定した有界球では，球の中の位置を $m_i'$ と極限測度で
+結合したとき，
+\begin{equation}\label{eq:two-measures-on-a-converging-sector}
+          \omega_i^{-1}\to\omega^{-1}\quad (L^p,\ 1\le p<2),\qquad
+          \omega_i\to\omega\quad (L^p,\ 1\le p<6)
+\end{equation}
+となる．球はたとえば頂点中心にとり，収束は対応する球の測度を
+それぞれ規格化して考える．
+\end{lemma}
+\begin{proof}
+固定した頂点中心の球と $Z_i$ の対応する球 $B$ について，
+$\nu_i(B)$ と $m_i'(B)$ は上下から正の定数で抑えられる．
+面積には前節，質量には倍加性を使う．
+命題\ref{prop:both-powers-of-the-volume-density}の評価は密度を
+正の定数倍しても成立する．Jensen の不等式も用いると
+\[
+     \exp\big(-(\log\omega_i)_B\big)
+                      \asymp \nu_i(B)/m_i'(B)\asymp 1
+\]
+となる．従って主張の各指数で冪平均は一様有界である．
+このうち $\omega_i$ の一乗の上界と Cauchy--Schwarz の不等式から，
+極限測度は面積に絶対連続であり，特に辺に質量をもたない．
+実際，非負連続関数 $\psi$ に対し
+$\int\psi\,dm_i'\le(\int\psi^2\,d\nu_i)^{1/2}
+(\int_B\omega_i\,dm_i')^{1/2}$ を台を含む球で使えばよい．
+
+扇形は凸なので，
+補題\ref{lem:any-flat-half-plane-tangent-and-its-measure}の
+球の補間と平滑化の議論を開扇形で使える．
+$\omega^{1/6}$ は凹であり，全台であることから内部で正である．
+特に密度は内部で局所 Lipschitz となる．
+定理\ref{thm:convergence-of-area-under-changing-the-scale}の証明と
+同じく \cite[命題9.12(1)]{XLi} により，近い点を結合して
+$\omega_i^{-1}$ の確率収束がある．極限が正で有限なので
+逆数にも確率収束がある．上の冪平均に少し大きい指数を使えば
+\eqref{eq:two-measures-on-a-converging-sector}を得る．
+\end{proof}
+
+以下で使う球の境界は極限で測度零である．結合については
+距離が確率で零に近づくものを用いる．

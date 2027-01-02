@@ -1,0 +1,49 @@
+% !TeX root = ../surface-characters.tex
+\section{開扇形での面積の積分に対する双対な試験}
+\label{sec:dual-tests-for-the-area-energy-on-an-open-sector}
+
+前節の $A(l',h')$ のうち二つの辺を除いた開集合を $U$ とする．
+$\nabla_i,\Delta_i,\Div_i$ は $Z_i$ での勾配と，$m_i'$ に関する
+Laplacian と発散を表す．平面では通常の微分 $D$ と
+面積に関する発散 $\operatorname{div}_0$ を用いる．
+
+\begin{lemma}\label{lem:dual-tests-for-the-area-energy-on-an-open-sector}
+$V$ を $U$ にコンパクトな台をもつ滑らかな平面ベクトル場とする．
+$Z_i$ の $A(l',h')$ にコンパクトな台をもつ一様有界な場 $V_i$ で
+\begin{align*}
+        |V_i|_i^2&\longrightarrow |V|^2,\\
+        \Div_i V_i&\longrightarrow\operatorname{div}_0 V+
+                                             V\cdot D\log\omega
+\end{align*}
+が局所 $L^2(m_i')$ で強く成立するものがある．
+右辺は $U$ の外では零とする．また
+\begin{equation}\label{eq:dual-tests-for-the-area-energy-on-an-open-sector}
+         \int |V_i|_i^2\omega_i\,dm_i'
+                                  \longrightarrow\int_U |V|^2\omega^2\,dz .
+\end{equation}
+\end{lemma}
+\begin{proof}
+$f$ が $U$ にコンパクトな台をもつ滑らかな関数ならば，
+補題\ref{lem:coordinate-tests-on-a-changing-half-plane}の証明で
+$\Delta f=\Delta_0 f+D\log\omega\cdot Df$ を使える．
+実際，台は扇形の内部にあり，密度はその近傍で局所 Lipschitz
+かつ正である．従って $f-\Delta f$ は有界であり，
+同じ resolvent と \cite[定理4.2，4.4]{AH} で，
+$f_i,\Delta_i f_i$ とも一様有界で $f_i$ が一様 Lipschitz な
+近似を得る．関数は局所一様収束し，Laplacian と勾配の内積は
+局所 $L^2$ で強収束する．
+
+$V$ を $g\,Df$ の有限和に書く．$g$ は各成分，$f$ は
+その台の近くで座標に等しく，いずれも $U$ の内部で切る．
+上の近似によって $g_i\nabla_i f_i$ の和を作る．
+$\Div_i(g_i\nabla_i f_i)=g_i\Delta_i f_i+
+\langle dg_i,df_i\rangle_i$ である．さらに共通空間の
+$[0,1]$ 値 Lipschitz 切断を掛け，$g$ 全ての台の近傍で一，
+$Z_i$ では十分大きい $i$ で $A(l',h')$ の中に台をもつようにする．
+切断を微分した項は，$g_i$ がその場所で一様に零に近づくから
+$L^2$ で零に近づく．これで二つの強収束を得る．
+最後の式には $\omega_i$ の二乗での強収束を使う．
+\end{proof}
+
+発散の極限には密度の項が入っている．次に極限だけで
+ベクトル場を密度で割り，平面での発散を回復する．

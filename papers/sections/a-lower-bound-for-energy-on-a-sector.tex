@@ -1,0 +1,44 @@
+% !TeX root = ../surface-characters.tex
+\section{扇形での面積のエネルギーの下半連続性}
+\label{sec:a-lower-bound-for-energy-on-a-sector}
+
+\begin{proposition}\label{prop:a-lower-bound-for-energy-on-a-sector}
+補題\ref{lem:subtracting-a-constant-on-a-fixed-annulus}の極限 $f$ は
+$U$ で面積について $W^{1,2}$ に属し，
+\begin{equation}\label{eq:a-lower-bound-for-energy-on-a-sector}
+          \int_U|Df|^2\,dz\le
+                  \liminf_i\int_{A(l',h')}|df_i|_i^2\,d\nu_i .
+\end{equation}
+\end{proposition}
+\begin{proof}
+右辺を $E$ とし，それを実現する部分列をとる．
+補題\ref{lem:dual-tests-for-the-area-energy-on-an-open-sector}の
+$V_i$ に対し
+\[
+   \left|\int(f_i-c_i)\Div_i V_i\,dm_i'\right|^2
+       \le \int_{A(l',h')}|df_i|_i^2\,d\nu_i
+                                     \int|V_i|_i^2\omega_i\,dm_i' .
+\]
+左辺の関数については \eqref{eq:subtracting-a-constant-on-a-fixed-annulus}
+が使える．よって
+\[
+              \left|\int_U f\operatorname{div}_0(\omega V)\,dz\right|^2
+                           \le E\int_U |\omega V|^2\,dz .
+\]
+$T$ を $U$ にコンパクトな台をもつ任意の滑らかなベクトル場とする．
+$T/\omega$ は局所 Lipschitz で台が内部にあるから，その平滑化を
+$V$ に使い，極限をとれる．実際，台の近傍で密度とその逆数は
+有界，微分も有界であり，$f$ はそこで面積に関して二乗可積分である．
+従って $|\int f\operatorname{div}_0 T\,dz|^2\le E\int|T|^2\,dz$ を
+得る．これで分布微分の二乗積分の評価が従う．
+
+最後に $f$ は $U$ で面積に関して可積分である．
+これは $f\in L^{21/10}(\omega\,dz)$ と
+$\omega^{-1}\in L^{21/11}(\omega\,dz)$ による．
+$U$ は平面の扇形内の円環であり，有界連結な Lipschitz 領域である．
+$f$ を上下で切断し，Poincaré 不等式と切断の平均の一様な上界を
+用いると，$f$ 自身も $U$ で二乗可積分である．
+\end{proof}
+
+極限の二つの辺は面積が零である．この下界には辺上での
+$f_i$ の値や，辺上でのトレースの収束を要しない．

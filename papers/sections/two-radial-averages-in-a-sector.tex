@@ -1,0 +1,35 @@
+% !TeX root = ../surface-characters.tex
+\section{扇形で対数半径をずらした二つの平均}
+\label{sec:two-radial-averages-in-a-sector}
+
+$\psi$ を $(-1/2,1/2)$ にコンパクトな台をもつ非負の滑らかな
+一変数関数で $\int\psi=1$ とする．以下 $T>1$ とし，
+$l=e^{-T-2}, l'=e^{-T-1}, h'=e, h=e^2$ とする．
+平面の扇形で $r=|z|$ とし，$0\le v\le T$ に対して
+\[
+             H_v(f)=\frac1\alpha\int_U f(z)
+                       \psi(-\log r-v)\,\frac{dz}{r^2}
+\]
+と書く．
+
+\begin{lemma}\label{lem:two-radial-averages-in-a-sector}
+$f\in W^{1,2}(U,dz)$ なら
+\begin{equation}\label{eq:two-radial-averages-in-a-sector}
+          |H_T(f)-H_0(f)|^2\le \frac T\alpha\int_U |Df|^2\,dz .
+\end{equation}
+\end{lemma}
+\begin{proof}
+$u=-\log r$ と角 $\sigma$ を用い，$F(u)$ を $f$ の角に関する
+平均とする．長方形での Sobolev 性によりこの平均は
+絶対連続な代表をもち
+\[
+               \alpha\int_{-1}^{T+1}|F'(u)|^2\,du
+                                         \le \int_U |Df|^2\,dz
+\]
+となる．$H_v(f)=\int\psi(s)F(v+s)\,ds$ であり，
+$F(s+T)-F(s)$ は $F'$ の長さ $T$ の積分である．従って
+Cauchy--Schwarz の不等式と $\int\psi=1$ から従う．
+\end{proof}
+
+この形では一つの半径で関数の値をとる必要がなく，
+前節の円環上の収束にそのまま使える．

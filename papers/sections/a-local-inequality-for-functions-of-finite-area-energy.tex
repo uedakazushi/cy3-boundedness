@@ -1,0 +1,46 @@
+% !TeX root = ../surface-characters.tex
+\section{面積のエネルギーによる質量平均の評価}
+\label{sec:a-local-inequality-for-functions-of-finite-area-energy}
+
+前節の収束を仮定する．$Z_i$ での球 $B$ の半径を固定し，
+中心は基点から有界距離にとる．
+
+\begin{lemma}\label{lem:a-local-inequality-for-functions-of-finite-area-energy}
+$f\in\mathcal D$ とし，$m_i'$ による平均を使うと
+\begin{equation}\label{eq:a-local-inequality-for-functions-of-finite-area-energy}
+    \|f-f_B\|_{21/10,B}
+               \le C_B\left(\int_{6B}|df|_i^2\,d\nu_i\right)^{1/2}
+\end{equation}
+である．定数は中心の距離の上界と半径を固定して一様にとれる．
+\end{lemma}
+\begin{proof}
+まず一般の $B=B_r$ で $p=5/3$ として
+\[
+                  \|f-f_B\|_{21/10,B}\le Cr\||df|_i\|_{p,6B}
+\]
+となることを確認する．
+補題\ref{lem:two-local-inequalities-with-normalized-means}で
+隣り合う球平均の比較に一次の Poincaré 不等式を用い，
+右辺で $p$ 乗平均に上げる．この一次の評価は
+補題\ref{lem:two-capacity-estimates-for-the-rescaled-disc}の
+証明後半と同じく用いることができる．
+$A_j$ を $|df|_i$ の対応する $p$ 乗平均の $1/p$ 乗とすると
+\[
+       \|A_j\|_{p,B}\le C\||df|_i\|_{p,6B},\qquad
+       \sup_B A_j\le C2^{6j/p}\||df|_i\|_{p,6B}
+\]
+である．$21/10$ 乗への補間における $2^j$ の指数は
+$6(1/p-10/21)<1$ なので，前と同じ和が収束する．
+
+$6B$ の質量には正の下界がある．また
+\[
+  \int_{6B}|df|_i^p\,dm_i'
+          \le\left(\int_{6B}|df|_i^2\,d\nu_i\right)^{p/2}
+               \left(\int_{6B}\omega_i^{p/(2-p)}\,dm_i'\right)^{1-p/2}.
+\]
+$p/(2-p)=5<6$ であるから前節で最後の因子は一様有界である．
+これで結論を得る．
+\end{proof}
+
+後で $m_i'$ に関するこの指数の共役指数 $21/11<2$ を，
+面積への移行で $\omega_i^{-1}$ に使う．
