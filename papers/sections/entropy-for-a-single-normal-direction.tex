@@ -1,0 +1,53 @@
+% !TeX root = ../disk-tangents.tex
+\section{一つの方向を指定した熱平均}
+\label{sec:entropy-for-a-single-normal-direction}
+
+\begin{proposition}\label{prop:entropy-for-a-single-normal-direction}
+前節の両方の場合で，$D_r=B_r(z)$，$0<u<v\le1$，$0\le\rho\le1$ とする．
+\begin{equation}\label{eq:entropy-for-a-single-normal-direction}
+    \frac{Y(D_u)W^*(D_u)^\rho}{Y(D_v)W^*(D_v)^\rho}
+        \le C (v/u)^{y_\rho}
+                  \left(\frac{A(D_u)}{A(D_v)}\right)^{1/b_\rho'}
+\end{equation}
+となる．ここで第二の場合には
+$y_\rho=x_\rho$，$b_\rho'=\kappa_\rho$ とし，
+第四の場合には
+\[
+          y_\rho=\frac{\sqrt{\rho^2+2/3}-\rho}{2},\qquad
+                         b_\rho'=\frac1{\sqrt{\rho^2+2/3}}
+\]
+とする．
+\end{proposition}
+\begin{proof}
+第\ref{sec:relative-entropy-with-a-variable-regularization}節と同じく
+$t=e^{-2s}$，$f=-\log p_t(z,\cdot)$，$H=2t T(f)$ とし，
+$a=2t C(\nabla f,e,e)$ とおく．ここで $T(f)=\langle h,\nabla f\rangle$
+である．前節の微分の式により
+\[
+          (\mathbb E_t U)^{\boldsymbol\cdot}=\mathbb E_t a .
+\]
+この熱平均は $U_{D_{\sqrt t}}+O(1)$ である．
+前節の平均振動の評価に \cite[補題228.1]{Surface} のガウス上界の
+議論を使った．第二の場合は同稿補題234.1を単位方向 $e$ で用いて
+\[
+         H^2+4t^2\mathcal P(\nabla f)
+                    \ge H+b_\rho'(a-\rho H-y_\rho)
+\]
+を得る．第四の場合は同稿定理34.1の分解により
+$4t^2\mathcal P(\nabla f)\ge3a^2/2$ である．これは二つの対角成分を
+$a,d$ とすれば $a^2+d^2+(a+d)^2\ge3a^2/2$ による．
+今度は
+\[
+ H^2+\tfrac32a^2-H-b_\rho'(a-\rho H-y_\rho)
+       =\left(H-\tfrac{1-\rho b_\rho'}2\right)^2
+                           +\tfrac32\left(a-\tfrac{b_\rho'}3\right)^2
+\]
+なので同じ不等式が成立する．
+これを同稿命題229.1に入れ，
+第\ref{sec:relative-entropy-with-a-variable-regularization}節と同様に
+$-\log v$ から $-\log u$ まで積分すればよい．非斉次項の誤差や
+正則化の微分はここには現れない．
+\end{proof}
+
+第四の場合の $y_0=1/\sqrt6$ は $1/2$ より小さい．
+この差により，次の発散の補正を有界な場で行える．

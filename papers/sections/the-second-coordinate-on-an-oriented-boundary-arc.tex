@@ -1,0 +1,35 @@
+% !TeX root = ../disk-tangents.tex
+\section{第二座標と境界上の加法定数}
+\label{sec:the-second-coordinate-on-an-oriented-boundary-arc}
+
+第一，三の場合に戻る．
+$B_1$ を命題\ref{prop:a-primitive-of-the-corrected-rotation}で作り，
+その定義域と境界の交わりの中で一つの弧をとる．
+
+\begin{proposition}\label{prop:the-second-coordinate-on-an-oriented-boundary-arc}
+この弧の持ち上げで $B_1\circ\varpi-H_\partial$ は定数である．
+特に定理\ref{thm:two-coordinates-up-to-a-vanishing-error}の設定で
+$\varpi(t_1),\varpi(t_2)$ が $\overline D_*$ 内にあり，この二点を結ぶ
+指定した境界弧全体が $50D_*$ に入っていれば
+\[
+           B_1(\varpi(t_2))-B_1(\varpi(t_1))
+                    =H_\partial(t_2)-H_\partial(t_1)
+\]
+である．ここで $t_1,t_2$ はその弧に沿う持ち上げを用いる．
+\end{proposition}
+\begin{proof}
+この二つの場合に $f w=2\omega$，$wV=\omega P_0$ である．
+\eqref{eq:removing-the-divergence-on-a-prescribed-ball}は
+境界に達する $\mathcal D$ 試験も許すので，十分小さい半円板内で
+\[
+             \mathcal F(\eta)=
+                   \int d\eta(\omega P_0-\nabla q)\,d\nu .
+\]
+従って命題\ref{prop:a-continuous-primitive-of-the-boundary-flux}
+の最後の部分と同じく，境界での $B_1$ の分布微分が流束となる．
+連続性から差は局所定数であり，弧の連結性から結論を得る．
+\end{proof}
+
+複数の弧に分かれる場合，この証明で得る定数は各成分ごとのものである．
+特に帯の極限で別々の境界に向かう二点について，この式を弧の条件
+なしで使うことはできない．

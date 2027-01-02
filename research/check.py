@@ -4147,4 +4147,28 @@ def check_the_local_flux():
         assert 1-x>R(2,5)
 check_the_local_flux()
 
+# Disk tangents §§43–51. Trace shifts for one direction, spherical
+# bounds for the two potentials, growth powers and arc orientation.
+def check_the_boundary_primitive():
+    from sympy import sqrt,Matrix
+    P,N,tp,tn,tau,rho=symbols("P N tp tn tau rho",real=True)
+    t,ell=(tp+tn)/2,(tn-tp)/2
+    a=(P-N+ell)/2
+    assert expand(-a+rho*(t-tau/3)-(-P/2+(2*rho+1)*(tp-tau/3)/4+N/2+(2*rho-1)*(tn-tau/3)/4))==0
+    for T in (tp,tn):
+        assert expand((tau-T)**2/2+T**2-tau**2-R(3,2)*(T-tau/3)**2+2*tau**2/3)==0
+    x=R(5,7)
+    assert (sqrt(3+(1+2*x)**2)+sqrt(3+(1-2*x)**2))/6-x/3<R(4,7)
+    D=sqrt(rho**2+R(2,3))
+    b,y=1/D,(D-rho)/2
+    A,H=symbols("A H")
+    assert simplify(H**2+3*A**2/2-H-b*(A-rho*H-y)-(H-(1-rho*b)/2)**2-3*(A-b/3)**2/2)==0
+    assert R(3,5)>(sqrt(R(6,5))-1)*sqrt(R(3,2))
+    assert (1+sqrt(6))/10<R(1,2) and 2/sqrt(6)<1
+    assert R(1,2)<(3-sqrt(R(5,3)))/2<1
+    Q=Matrix([[0,-1],[1,0]])
+    v=Matrix([P,N])
+    assert Matrix([A,H]).dot(v)==A*(Q*v)[1]-H*(Q*v)[0]
+check_the_boundary_primitive()
+
 print("Auxiliary equalities and finite checks passed.")

@@ -1,0 +1,49 @@
+% !TeX root = ../disk-tangents.tex
+\section{境界流束が零の有界な補正場}
+\label{sec:a-bounded-correction-with-zero-boundary-flux}
+
+\begin{lemma}\label{lem:a-bounded-correction-with-zero-boundary-flux}
+$F\in L^1(m)$ が平均零で，全ての $D=B_r(z)$，$0<r\le1$ に対し
+$(|F|)_D\le C r^{-\lambda}$，$\lambda<1$ とする．
+ある本質的に有界な水平ベクトル場 $Q$ があって
+\begin{equation}\label{eq:a-bounded-correction-with-zero-boundary-flux}
+      \int \eta F\,dm=-\int d\eta(Q)\,dm
+                                \qquad(\eta\in W^{1,2}(m))
+\end{equation}
+となる．$Q$ の本質的上限は $C$ の定数倍以下である．
+\end{lemma}
+\begin{proof}
+$u\in W^{1,2}(m)$ に対し，Lebesgue 点での値を用いる．
+$r_j=2^{-j}$，$D_j(x)=B_{r_j}(x)$ とすれば，
+倍加性と一次の Poincaré 不等式，平均の差の和により
+\[
+     |u(x)-u_Y|\le C_1\sum_{j\ge0} r_j (|du|)_{2D_j(x)}
+\]
+となる．各 $j$ に対し $y\in 2D_j(x)$ なら $m(2D_j(x))$ は
+$m(2D_j(y))$ と比較できるから，Fubini の定理で
+\[
+   \int |F(x)| (|du|)_{2D_j(x)}\,dm(x)
+             \le C_2\int |du|(y) (|F|)_{2D_j(y)}\,dm(y)
+             \le C_3 C r_j^{-\lambda}\int|du|\,dm .
+\]
+従って $\int |F|\,|u-u_Y|\,dm\le C_4 C\int |du|\,dm$ である．
+$du\mapsto-\int Fu\,dm$ は $L^1(m)$ 一形式の部分空間で
+有界な線型汎関数となる．Hahn--Banach の定理で延長し，
+可測な正規直交枠で $L^1$ の双対を用いて $Q$ を得る．
+\end{proof}
+
+$M=\int f\,dm>0$ とし，内部にコンパクトな台をもつ非負有界関数
+$\zeta$ を $\int\zeta\,dm=M$ となるように選ぶ．
+$F=f-\zeta$ に前の補題を使い，
+\[
+                      J=w(V-Q)
+\]
+とおく．この節以後の $J$ は水平ベクトル場である．
+$\mathcal D$ に属する連続な試験で $\operatorname{supp}\zeta$ を避ければ
+\begin{equation}\label{eq:a-zero-divergence-on-the-collar}
+       \mathcal F(\eta)=\int (\eta f+d\eta(V))\,dm
+                          =\int d\eta(J)\,d\nu .
+\end{equation}
+実際 $wV\in L^2(\nu)$ は \cite[定理57.1の証明]{Surface} により，
+$wQ$ は有界である．また $(|J|)_D\le C r^{\gamma-1}$ である．
+$Q$ が勾配であることや，その境界における点ごとの値は用いない．

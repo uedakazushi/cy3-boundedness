@@ -1,0 +1,61 @@
+% !TeX root = ../disk-tangents.tex
+\section{境界流束の局所的な原始関数}
+\label{sec:a-continuous-primitive-of-the-boundary-flux}
+
+$\partial Y$ には内部が左にくる向きをとる．
+\cite[命題85.1，86.1]{Surface} の半円板座標で，
+$y>0$ を内側，$x$ の増す向きを正とする．座標近傍を
+$\operatorname{supp}\zeta$ と交わらないようにとる．
+
+\begin{proposition}\label{prop:a-continuous-primitive-of-the-boundary-flux}
+各小半円板上に局所的に $\mathcal D$ に属する連続関数 $H$ があり
+\begin{align}
+                \nabla H&=\mathcal R J,\notag\\
+       |H(a)-H(b)|&\le C d(a,b)^\gamma
+                         \label{eq:a-continuous-primitive-of-the-boundary-flux}
+\end{align}
+となる．第二式は境界を含むコンパクト部分ごとに成立する．
+座標近傍にコンパクトな台をもつ平面で滑らかな試験 $\eta$ に対し
+\begin{equation}\label{eq:the-derivative-of-the-boundary-primitive}
+              \mathcal F(\eta)=-\int H(x,0)\,\partial_x\eta(x,0)\,dx .
+\end{equation}
+\end{proposition}
+\begin{proof}
+\proofstep{閉形式}
+\eqref{eq:a-zero-divergence-on-the-collar}の右辺は内側に
+コンパクトな台をもつ試験では零である．実際，
+\cite[定理56.1]{Surface} の Lipschitz 試験から
+同稿命題36.1による $\mathcal D$ 近似と，
+補題\ref{lem:a-bounded-correction-with-zero-boundary-flux}の証明での
+積分評価によって移れる．近似には台の近くで一となる
+Lipschitz 切断を掛ける．従って $\mathcal R J$ の双対一次形式は
+平面の開半円板で弱く閉じている．二乗積分は
+$\int |J|^2\,d\nu$ で抑えられ，共形因子は現れない．
+開半円板の単連結性により，局所平滑化と積分で
+内部に原始関数を得る．命題\ref{prop:a-primitive-of-the-corrected-rotation}
+の証明と同じく，$\pm k$ で切断した $H_k$ は境界を含め
+局所 $\mathcal D$ に属する．
+
+\proofstep{振動の上界}
+コンパクト部分の十分小さな全ての球 $D=B_r(z)$ で
+$(|dH_k|)_D\le (|J|)_D\le Cr^{\gamma-1}$ である．
+一次の Poincaré 不等式で，球平均と半径を半分にした球平均との差は
+$C' r^\gamma$ 以下となる．従って稠密な Lebesgue 点の二点をとり，
+距離の二倍の半径まで平均を比較してから，共通の大きい球を介して
+比較すると，第二式を $k$ に一様に得る．
+$H_k$ が収束する全測度の点集合上で極限をとり，連続に延長する．
+微分は $\nu$ に関する二乗積分で優収束するので第一式を得る．
+
+\proofstep{符号}
+平面で $\int d\eta(J)\,d\nu$ は
+$\int(\partial_x\eta\,\partial_y H-\partial_y\eta\,\partial_x H)\,dx\,dy$
+である．小半円板で $H$ を偶に反射して平滑化すれば，
+局所的に一様かつ平面の $W^{1,2}$ で収束する．
+滑らかな関数で $H$ の側の微分を移すと実軸上の項だけが残る．
+極限をとれば \eqref{eq:the-derivative-of-the-boundary-primitive}となる．
+\end{proof}
+
+特に原始関数の境界値は，補正の選択や座標を変えても，
+重なる境界弧の各連結成分で加法定数しか変わらない．
+実際，式の右辺には境界の試験の微分だけが現れ，
+向きを保つ滑らかな座標変換で不変である．

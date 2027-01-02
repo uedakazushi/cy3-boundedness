@@ -1,0 +1,57 @@
+% !TeX root = ../disk-tangents.tex
+\section{符号まで定まる方向の長さの幾何平均}
+\label{sec:geometric-means-for-a-signed-direction}
+
+ここで \cite[定理57.1]{Surface} の第二，第四の場合を扱う．
+それぞれ同稿第28節の $a$，第30節の $K$ を $L$ と書く．
+\[
+   \varphi=|L|,\qquad e=L/\varphi,\qquad
+   U=\log\varphi,\qquad Y(D)=e^{U_D},\qquad W^*(D)=\exp((\log w)_D)
+\]
+とする．$L$ の符号を変えてもこの節で用いる式は変わらない．
+
+\begin{lemma}\label{lem:geometric-means-for-a-signed-direction}
+全ての球 $D$ で
+\[
+     \|U-U_D\|_{2,D}\le C,\qquad
+                 \|\varphi\|_{2,D}\le C Y(D),\qquad
+                 \|\varphi^{-1}\|_{2,D}\le C/Y(D).
+\]
+\end{lemma}
+\begin{proof}
+前節と \cite[系17.2]{Surface} により $U\in L^2(m)$ である．
+$X=\nabla v$ として
+\[
+        \int U(\eta\Delta v+\langle d\eta,dv\rangle)\,dm
+                         =\int\eta\, C(X,e,e)\,dm
+\]
+が $v\in D(\Delta)$ と Lipschitz な $\eta$ に対し成立する．
+実際 $\nabla_X L=-C_XL$ は辺上で符号を揃えて使える．
+従って $U$ の切断で \cite[補題211.1の証明]{Surface} と同じく
+スカラーの積分の式が使え，前節の $2/3$ の上界で切断を外し，
+グラフノルム近似ができる．$U$ を導関数有界な $C^1$ 関数
+$\chi(U)$ に替えるときは右辺に $\chi'(U)$ が掛かる．
+
+\cite[補題210.1，命題212.1]{Surface} の証明で
+$\Delta v=(U-U_D)\boldsymbol1_D$ を使う．
+非斉次項は零で，十分大きな固定倍率 $M$ に対し
+\[
+        \|U-U_D\|_{2,D}\le C_M+(C/M)\|U-U_{2MD}\|_{2,2MD}
+\]
+を得る．$C/M<1/2$ にして反復すれば第一式が従う．
+同稿補題213.1の被覆によって $e^{\pm U}$ の小さい正の冪の
+平均をそれぞれ $e^{\pm U_D}$ の同じ冪で抑えられる．
+同稿命題214.1で $F=e^{\pm U}/(1+e^{\pm U}/N)$ としてよい．
+実際，$|\partial_U F|\le F$，$2/3<1$ から
+\[
+   \|F\|_{2,lD}^2\le\frac{C}{h-l}\|F\|_{2,hD}\|F\|_{3/2,hD}
+                                          \quad(1\le l<h\le2)
+\]
+となる．同じ補間を反復してから $N\to\infty$ とすれば
+残る二式を得る．固定した正の下界以上の半径には，大域的な
+二乗積分と $U$ の可積分性を使えばよい．
+\end{proof}
+
+とくに $Y(D)$ の代わりに $1+\varphi$ の幾何平均をとる必要は
+ない．$w$ の二乗平均には \cite[命題35.1]{Surface} があり，
+$\|w\varphi\|_{1,D}\le C W^*(D)Y(D)$ となる．

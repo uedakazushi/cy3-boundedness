@@ -151,3 +151,33 @@ $c' r^\gamma$ 以上である．
 幾何平均を比較する．これを用いた
 定理\ref{thm:a-uniform-content-lower-bound-near-a-maximum}と
 系\ref{cor:all-surface-tangents-at-a-maximum-under-the-sign}から後半を得る．
+
+\subsection{四つの流束と境界の原始関数}
+
+\cite[定理57.1，命題58.1]{Surface} の四つの場合を全て扱う．
+$\varpi:\R\to\partial Y$ は境界の等温座標の正の向きの角パラメータ，
+$M=\mathcal F(1)$ とする．$\Gamma_+$ は任意の近傍で非負 Lipschitz
+試験による正の流束を検出できる点の集合である．
+
+\begin{theorem}\label{thm:the-boundary-primitive-for-all-four-cases}
+定数を除いて一意な連続関数 $H_\partial:\R\to\R$ があり，
+$H_\partial(t+2\pi)=H_\partial(t)+M$ で，局所的に境界上の分布として
+$\mathcal F=dH_\partial$ となる．
+\eqref{eq:the-four-local-bounds-for-the-flux}の各行の $\gamma>1/2$
+について，十分短い角区間で
+\[
+         |H_\partial(t)-H_\partial(s)|\le C d(\varpi(t),\varpi(s))^\gamma .
+\]
+$\Gamma_+$ は $H_\partial$ がどの近傍でも非増加でない点の集合で，
+$\HH^\gamma(\Gamma_+)>0$ である．
+\end{theorem}
+
+命題\ref{prop:the-four-local-bounds-for-the-flux}で流束の場と発散の
+球平均を別々に評価する．これから
+補題\ref{lem:a-bounded-correction-with-zero-boundary-flux}により
+発散を有界な場で補正し，境界上に連続な原始関数をとれる．
+定理\ref{thm:the-period-and-the-arc-formula}と
+定理\ref{thm:positive-variation-and-a-record-set}で結論を得る．
+全格子の二つの場合には
+命題\ref{prop:the-second-coordinate-on-an-oriented-boundary-arc}により
+この関数と平面への埋め込みの第二座標の境界上での関係が定まる．

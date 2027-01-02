@@ -1,0 +1,57 @@
+% !TeX root = ../disk-tangents.tex
+\section{初めて各値に達する点と正の流束}
+\label{sec:positive-variation-and-a-record-set}
+
+$\Gamma_+$ を \cite[第352節]{Surface} と同じく，任意の近傍に
+正の流束を与える非負 Lipschitz 試験を台ごととれる点の集合とする．
+全ての場合に定義でき，境界内の閉集合である．
+
+\begin{theorem}\label{thm:positive-variation-and-a-record-set}
+各開境界弧について次の二条件は同値である．
+\begin{enumerate}
+ \item この弧は $\Gamma_+$ と交わらない．
+ \item この弧で正の向きに $H_\partial$ が非増加である．
+\end{enumerate}
+さらに $\Gamma_+$ 上に全質量 $M$ の正の測度 $\sigma$ があって
+\begin{equation}\label{eq:positive-variation-and-a-record-set}
+                    \sigma(B_r(x))\le C r^\gamma
+                     \qquad(x\in Y,\quad 0<r\le1)
+\end{equation}
+となる．従って $\HH^\gamma(\Gamma_+)>0$ である．
+\end{theorem}
+\begin{proof}
+\proofstep{局所的な符号}
+$\Gamma_+$ の外の点では，ある近傍に台をもつ全ての非負 Lipschitz
+試験で $\mathcal F\le0$ となる．近傍内の半円板で滑らかで
+非負の試験にも同じことがいえる．実際，
+\cite[命題36.1]{Surface} で $\mathcal D$ の Lipschitz 近似をとり，
+近傍内に台をもつ非負切断を掛け，正の部分をとる．
+近似はなお $\mathcal D$ で収束する．正の部分の微分は正の集合での
+微分であり，極限の零集合でその微分が消えることと部分列収束を使う．
+$f$ の項の収束には補題\ref{lem:a-bounded-correction-with-zero-boundary-flux}
+の証明での絶対値を含む積分の上界が使える．
+前節により $H_\partial$ の分布微分は局所で非正である．
+区間で平滑化すれば非増加性を得る．逆に $H_\partial$ が非増加なら
+半円板で非負の滑らかな試験の流束は非正である．
+非負の Lipschitz 試験も，台を少し広げて平面での偶延長と
+平滑化で近似できる．一様かつ平面でのエネルギーでの収束があるので
+同じ符号となる．
+
+\proofstep{一周分の値を分配する}
+$t(s)=\min\{t:H_\partial(t)\ge s\}$ とする．前節の周期の式と
+連続性によりこれは全ての $s\in\R$ で存在し，
+$H_\partial(t(s))=s$，$t(s+M)=t(s)+2\pi$ で，狭義単調増加である．
+$t(s)$ より前では値が $s$ より小さいから，前半により
+$\varpi(t(s))\in\Gamma_+$ である．$0\le s<M$ 上の Lebesgue 測度を
+この写像で押し出して $\sigma$ を得る．
+
+$t(0)$ から $t(0)+2\pi$ までを有限個の十分短い角区間で覆う．
+各区間で $\varpi(t(s))\in B_r(x)$ を満たす $s$ の集合の直径は
+前節の Hölder 評価で $C(2r)^\gamma$ 以下である．
+従って \eqref{eq:positive-variation-and-a-record-set}が成立し，
+球で覆って足せば最後の主張を得る．
+\end{proof}
+
+$\sigma$ を $\mathcal F$ の表現測度として使ったのではない．
+一つの弧で増分が正なら，その弧の始点の後で初めて各中間値に
+達する点を用いて，増分を全質量とする同じ評価も得られる．

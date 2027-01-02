@@ -1,0 +1,71 @@
+% !TeX root = ../disk-tangents.tex
+\section{四つの流束に対する局所評価}
+\label{sec:the-four-local-bounds-for-the-flux}
+
+\cite[定理57.1，命題58.1]{Surface} の表を用いる．$g$ はその場合の
+符号つきのポテンシャルとする．$\mathcal R$ は正の直角回転である．
+$\varepsilon>0$ は定理\ref{thm:a-bound-for-covering-costs-relative-to-a-large-ball}
+のものを用いる．以下の表で $\lambda$ は $f$ の平均を，
+$\gamma$ は境界流束の原始関数の振動を評価する指数である．
+\begin{equation}\label{eq:the-four-local-bounds-for-the-flux}
+ \begin{array}{c|c|c|c|c}
+ & w V&f&\lambda&\gamma\\ \hline
+ 1&wP_0&2&0&1-x_1+\varepsilon\\
+ 2&(\arctan g)\mathcal R L&|L|^2/(1+g^2)&2x_0&1-x_0\\
+ 3&P_0/w&2/w^2&4/5&1-x_0+\varepsilon\\
+ 4&(\arctan g)wL&|L|^2/(1+g^2)&2/\sqrt6&(3-\sqrt{5/3})/2
+ \end{array}
+\end{equation}
+第一，三の場合に $P_0$ は第\ref{sec:the-two-fields-on-a-collapsed-disk}節
+の順であり，第二，四の場合の $L$ は
+第\ref{sec:geometric-means-for-a-signed-direction}節のものである．
+
+\begin{proposition}\label{prop:the-four-local-bounds-for-the-flux}
+どの場合も $0\le\lambda<1$，$1/2<\gamma<1$ である．
+全ての球 $D=B_r(z)$，$0<r\le1$ で
+\begin{equation}\label{eq:two-local-bounds-for-the-flux-and-its-divergence}
+             (f)_D\le C r^{-\lambda},\qquad
+                      (w|V|)_D\le C r^{\gamma-1}.
+\end{equation}
+平均の測度は $m$ である．
+\end{proposition}
+\begin{proof}
+\proofstep{第二，四の場合}
+前節で $v=1$ とし，面積比の絶対上界を使えば，
+$\rho=0,1$ について
+\[
+        Y(D) W^*(D)^\rho\le C r^{-y_\rho}.
+\]
+補題\ref{lem:geometric-means-for-a-signed-direction}から
+$(|L|^2)_D\le C r^{-2y_0}$ である．$w|V|$ の平均には
+それぞれ $\rho=0,1$ と同補題の直後の評価を使う．
+
+\proofstep{第一，三の場合}
+第三の場合に \cite[補題260.1，系232.1]{Surface} より
+$\|w^{-1}\|_{2,D}\le C\nu(D)/m(D)\le C r^{-2/5}$ である．
+第一の場合に $f$ は定数なので，残るのは
+$w|V|=p_1$ の評価である．
+例外点がなければ
+定理\ref{thm:a-bound-for-covering-costs-relative-to-a-large-ball}で
+$v=\alpha$，$\rho=1-l$ を用いる．$A(D_v)$ に正の下界があり，
+$N_1(D_v)$ は有界なので，
+補題\ref{lem:comparing-geometric-means-on-nested-balls}も使って
+$(p_1)_D\le C N_1(D)\le C r^{\gamma-1}$ を得る．
+$r\ge\alpha$ では大域的な可積分性を使う．
+
+例外点があれば，まず $r\ge\alpha R(z)$ とする．
+$D$ は例外点中心で半径 $(1+1/\alpha)r$ の球に含まれる．
+\cite[定理349.1]{Surface} の最後の式と倍加性により
+$\|p_0\|_{2,D}\le Cr$ となる．大きい半径は定数を変えればよい．
+$w$ は有界で，どちらでも $\|\omega\|_{2,D}\le C r^{-2/5}$
+なので $(p_1)_D\le Cr^{3/5}$ である．
+最後に $r<v=\alpha R(z)$ とする．上の評価と
+$A(D_v)\ge c v^{\sqrt{6/5}-1}$ により
+\[
+ N_1(D)\le C(v/r)^{1-\gamma}v^{3/5}
+                      v^{-(\sqrt{6/5}-1)\sqrt{3/2}}
+              \le C r^{\gamma-1}.
+\]
+ここで面積の下界は \cite[系232.1]{Surface} による．
+再び幾何平均を一乗平均に戻して主張を得る．
+\end{proof}

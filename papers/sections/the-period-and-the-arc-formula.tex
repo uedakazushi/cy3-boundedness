@@ -1,0 +1,49 @@
+% !TeX root = ../disk-tangents.tex
+\section{一周の増分と弧上の公式}
+\label{sec:the-period-and-the-arc-formula}
+
+\cite[命題85.1]{Surface} の大域的な表示で
+$\varpi:\R\to\partial Y$ を正の向きの角パラメータ，周期 $2\pi$ とする．
+前節の境界値の加法定数を区間ごとに合わせれば，連続関数
+$H_\partial:\R\to\R$ を得る．
+
+\begin{theorem}\label{thm:the-period-and-the-arc-formula}
+$H_\partial$ は定数を除いて一意である．任意の $t$ で
+\begin{equation}\label{eq:the-period-and-the-arc-formula}
+                     H_\partial(t+2\pi)-H_\partial(t)=M
+\end{equation}
+となる．十分短い角区間では
+\[
+       |H_\partial(t)-H_\partial(s)|
+                         \le C d(\varpi(t),\varpi(s))^\gamma .
+\]
+$\eta\in\mathcal D$ は連続で，境界値 $u=\eta\circ\varpi$ が
+滑らかであるとする．任意の $s$ で
+\[
+       \mathcal F(\eta)=M u(s)-\int_s^{s+2\pi}H_\partial(t)\,u'(t)\,dt .
+\]
+特に，長さが $2\pi$ 未満の弧の指示関数を両端の近くで単調に
+平滑化した境界値では，流束の極限は正の向きにとった終点と始点の
+$H_\partial$ の差である．
+\end{theorem}
+\begin{proof}
+$\mathcal F$ は連続な $\mathcal D$ 関数上でも境界値にだけ依存する．
+実際，境界で零なら絶対値が $\delta$ 以下のところで零となるように
+正負両側で高さ $\delta$ を引いた切断をとる．内部にコンパクトな
+台をもつので流束は零で，切断は一様かつ $\mathcal D$ で収束する．
+微分の局所性，$f\in L^1(m)$ と $wV\in L^2(\nu)$ を使った．
+従って境界値が滑らかなら，各弧上の一の分割で和をとるとき，
+その延長は半円板で滑らかなものにとれる．
+
+局所式で分布微分が決まるので，二通りの原始関数の差は定数であり，
+特に $H_\partial(t+2\pi)-H_\partial(t)=M'$ は一定である．
+$H_\partial(t)-M't/(2\pi)$ は周期的で，その分布微分の一周の和は
+零である．よって $\eta=1$ で前節の式を足すと $M=M'$ となる．
+一般の $u$ に対し，同じ周期的な部分と一次関数の微分を足せば
+表示した式が従う．弧については始点の近くでの $u'$ の積分は一，
+終点の近くの積分は負の一であるから，連続性で結論を得る．
+Hölder 評価には有限個の小半円板を用いればよい．
+\end{proof}
+
+この式は $H_\partial$ が有界変動であるという仮定を必要としない．
+全増分が正であることと全ての弧の増分が非負であることは区別する．

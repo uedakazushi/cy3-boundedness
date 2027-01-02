@@ -1,0 +1,65 @@
+% !TeX root = ../disk-tangents.tex
+\section{法線方向が一つの場合の二つの平方}
+\label{sec:an-estimate-for-a-single-normal-ray}
+
+ここからは \cite[定理57.1]{Surface} の全ての場合を考える．
+まず $\cN\not\subset E$ を許して，水平な可測単位方向 $e$ を
+符号を除いて与える．$v$ は熱試験とし，
+\[
+    \tau=\Delta v,\quad X=\nabla v,\quad D=\nabla^2 v,\quad
+    t=\langle h,X\rangle,\quad \ell=\tr C_X,\quad a=C(X,e,e)
+\]
+と書く．ここで $h$ は密度 $w$ の対数の枠上の勾配である．
+
+\begin{lemma}\label{lem:an-estimate-for-a-single-normal-ray}
+任意の $\rho\in\R$ に対し
+\begin{align}
+ \|-a+\rho t-\rho\tau/3\|_2
+      &\le L_\rho\|\tau\|_2,\notag\\
+ L_\rho&=\frac{\sqrt{3+(1+2\rho)^2}+\sqrt{3+(1-2\rho)^2}}6 .
+                       \label{eq:an-estimate-for-a-single-normal-ray}
+\end{align}
+特に $\|a\|_2\le(2/3)\|\tau\|_2$ となる．
+\end{lemma}
+\begin{proof}
+\cite[命題17.1の証明]{Surface} 冒頭の Kähler 二乗評価
+$2\|\mathcal S^\pm(v)\|_2^2\le\|\tau\|_2^2$ は
+$\cN\subset E$ を使わない．水平ブロックとその $J$ 倍を残すと
+$\|D\pm C_X\|_2^2$ を得る．さらに最後の複素直線のブロックを
+残す．その跡は $t-\ell$，二乗長は $t^2+\ell^2$ である
+\cite[定理34.1の証明]{Surface}．従ってプラス成分は
+$(t-\ell)^2$，マイナス成分は $(t+\ell)^2$ を与え，
+\[
+            \|D\pm C_X\|_2^2+\|t\mp\ell\|_2^2\le\|\tau\|_2^2 .
+\]
+$T_\pm=t\mp\ell$，$A_\pm=(D\pm C_X)(e,e)-(\tau-T_\pm)/2$
+とする．$\tr(D\pm C_X)=\tau-T_\pm$ なので
+\[
+      2\|A_\pm\|_2^2+\tfrac32\|T_\pm-\tau/3\|_2^2
+                                    \le\tfrac23\|\tau\|_2^2 .
+\]
+$2a=A_+-A_-+\ell$ である．従って $-a+\rho t-\rho\tau/3$ は
+\[
+      -\tfrac12 A_++\tfrac{2\rho+1}4(T_+-\tau/3),\qquad
+       \tfrac12 A_-+\tfrac{2\rho-1}4(T_--\tau/3)
+\]
+の和である．それぞれに Cauchy--Schwarz の不等式を使えばよい．
+\end{proof}
+
+\begin{corollary}\label{cor:the-length-of-a-signed-normal-direction}
+$\cN\not\subset E$ の場合の符号つきの $K=k(b_0)$ に対し
+\[
+       |K|\in L^{3,\infty}(m),\qquad
+       |K|^{-1}\in L^{3,\infty}(m),\qquad
+                            w|K|\in L^{7/2}(\nu)
+\]
+となる．
+\end{corollary}
+\begin{proof}
+$e=K/|K|$ とする．$w^\rho |K|$ の対数の $X$ 方向の微分は
+$-a+\rho t$ で，切断した積分の式は
+\cite[命題15.1，30.1の証明]{Surface} による．
+$\rho=0$ では逆数も含め同稿補題14.1に $(c,L)=(0,2/3)$ を使う．
+$\rho=5/7$ では $L_\rho-\rho/3<4/7$ なので同稿補題27.1により
+$w^{5/7}|K|\in L^{7/2}(m)$ である．これが最後の主張である．
+\end{proof}
