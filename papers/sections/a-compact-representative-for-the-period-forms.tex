@@ -1,0 +1,36 @@
+% !TeX root = ../interval-cylinders.tex
+\section{周期を表すコンパクト台の一形式}
+\label{sec:cylinder-compact-periods}
+
+\begin{lemma}\label{lem:cylinder-compact-periods}
+$K^\circ$ の各端で $dF_p=\Omega$ となる $L\otimes\C$ に値をとる
+切断 $F_p$ があり，前節と同じ表示で
+\[
+                |F_p|\le C r^{1-m_p/12}(1+|\log r|),
+                                   \qquad r=|z|
+\]
+である．従って $\Omega$ の実部と虚部は，
+コンパクト台の一次コホモロジーの像に入る．
+\end{lemma}
+\begin{proof}
+局所系の外微分を $d$ と書く．
+穴あき円板の普遍被覆上で各成分を中心から動径に沿って積分する．
+$m_p<12$ だから \eqref{eq:cylinder-local-monodromy}より収束し，
+表示の上界が従う．偏角を有界に動かした半径 $r$ の弧上の積分も
+同じ上界で零に近づくから，得られる関数は原始関数である．
+一周の後の積分は同じ動径の積分をモノドロミーで移したものなので，
+定数項は残らない．従って局所系の切断となる．
+各端で一に等しく，その座標の中に台をもつ切断関数 $\chi_p$ を用い，
+\[
+                        \Omega_c=\Omega-d\sum_p\chi_p F_p
+\]
+とすればコンパクト台の代表を得る．
+\end{proof}
+
+以下
+\[
+                      A=\re\Omega,\qquad B=\im\Omega
+\]
+とし，対応するコンパクト台の代表に添字 $c$ を付ける．
+この節以降の $A,B$ は曲面上の一形式である．
+\eqref{eq:cylinder-two-periods}にはこれらの周期にさらに $w_0$ が掛かる．

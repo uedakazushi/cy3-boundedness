@@ -1,0 +1,65 @@
+% !TeX root = ../interval-cylinders.tex
+\section{円周方向の二階微分の弱極限}
+\label{sec:cylinder-second-circle}
+
+内側で
+\[
+          h=(\log\varrho)',\qquad l=(\log L)',\qquad
+                         g=(\log\mathcal A)'
+\]
+とおく．ここからの $l$ は周長の対数の微分であり，
+円筒の因子の次元は二に固定されている．
+$B_i^f=\nabla^2_{h_i} f_i$ を対称作用素とみなす．
+スカラー量 $b_i^f$ の弱極限を，この節以降では直径単位で
+\[
+      \int \chi(t_i^0)b_i^f\,d\mu_i
+              \longrightarrow \int_I\chi(t)b^f(t)\varrho(t)\,dt
+\]
+が全ての内側の連続なコンパクト台の試験で成り立つ意味で用いる．
+$B_i^f$ が局所二乗有界であり，$(t_i^0)_*\mu_i$ は弱収束するから，
+その有界係数での成分の部分列弱極限をこの意味でとれる．
+
+\begin{proposition}\label{prop:cylinder-second-circle}
+内側の各閉区間で，前節の $E_i$ を共通の二時刻で選ぶとき，
+その時刻を適切にとれば
+\begin{equation}\label{eq:cylinder-second-circle}
+ \begin{split}
+ B_i^f(e_i,e_i)&\rightharpoonup -q h,\qquad
+       B_i^f(n_i,n_i)\rightharpoonup q l,\\
+ \tr(P_{E,i} B_i^f)&\rightharpoonup q g,\qquad
+ \tr(P_{W,i} B_i^f)\rightharpoonup q(h-l-g).
+ \end{split}
+\end{equation}
+ここで $P_{W,i}=1-P_{e,i}-P_{n,i}-P_{E,i}$ である．
+\end{proposition}
+\begin{proof}
+まず $\Div(\psi(f_i)|df_i|^2\nabla f_i)$ を積分すれば
+\[
+     \int \psi(f_i)|df_i|^2 B_i^f(e_i,e_i)\,d\mu_i
+                 =-\tfrac12\int\psi'(f_i)|df_i|^4\,d\mu_i .
+\]
+$|df_i|$ は一様有界で $q(t_i^0)$ との差は二乗積分で消える．
+右辺の極限は
+$-\tfrac12\int_I (\psi\circ f)' q^2\,dt
+=\int_I(\psi\circ f)q q'\,dt$ である．
+よって第一の弱極限は $q'=-qh$ である．
+
+\eqref{eq:cylinder-area-at-height}は連続性により今は全ての
+$t\in I$ で $\mathcal A(t),L(t)$ を使って成り立つ．
+その微分は
+\[
+            (m_S\circ f)'=g-h+\gamma(S,L)l
+\]
+である．従って補題\ref{lem:cylinder-averaged-tensor}による
+$\langle B_i^f,\mathcal T_{i,S}\rangle$ の弱極限は
+$q(g-h+\gamma(S,L)l)$ となる．
+$L$ が正の上下界をもつ内側では，$S\downarrow0$ のとき
+$\gamma(S,L)\to1$，$S\to\infty$ では $\gamma(S,L)\to0$
+が一様である．前者はガウスの二次モーメントの Riemann 和である．
+従って二つの固定した有理時刻でその差を $1/2$ 以上にできる．
+\eqref{eq:cylinder-tensor-circle}をこの二時刻で引き算し，
+$B_i^f$ を掛けた誤差が一乗積分で消えることを使えば，
+第二の弱極限が従う．係数の差で割るときには
+連続な高さの試験が使える．
+同じ式に戻して第三の弱極限を得て，最後は $\tr B_i^f=0$ による．
+\end{proof}

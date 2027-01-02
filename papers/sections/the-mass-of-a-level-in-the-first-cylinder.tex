@@ -1,0 +1,49 @@
+% !TeX root = ../interval-cylinders.tex
+\section{最初の円筒での高さの逆像の質量}
+\label{sec:cylinder-mass-per-level}
+
+$u_i\asymp r_i$ を保つ．この節には $k'=2$ は不要である．
+直径単位の区間の長さ座標を $t$，確率測度を
+$\varrho(t)\,dt$ と書く．コンパクトに含まれる任意の開区間 $I$ をとる．
+補題\ref{lem:cylinder-small-derivative}で用いた調和座標
+$f_i\to f$ を，$I$ の少し外までとる．$f'=1/\varrho$ である．
+$f_i$ の逆像は常にこの領域の中で考え，$f(I)$ のさらに少し外まで
+両側の境界から余裕をとる．
+同補題の中心 $o_i$ は $t_*\in I$ に収束するものとする．
+中心を選ぶときは \cite[定理9.2(2)]{XLi} により，
+$r_i\ll h\ll1$ の全ての中間の長さにおいて実直線が得られることも課す．
+
+\begin{lemma}\label{lem:cylinder-mass-per-level}
+各固定 $M$ に対し，固定 $C_M<\infty$ があって
+\begin{equation}\label{eq:cylinder-mass-per-level}
+       \{|f_i-f_i(o_i)|<M r_i\}\subset B'_{C_M},\qquad
+                            a w_0\mathcal A=\varrho(t_*) .
+\end{equation}
+ここで $a=\lim_i\mu_i(B'_1)/r_i$ とする．
+\end{lemma}
+\begin{proof}
+逆像の主張に反する点を選び，中心からの直径単位での距離を
+$h_i^*$ とする．$f$ が狭義単調で局所一様収束があるから
+$h_i^*\to0$，かつ $h_i^*/r_i\to\infty$ とできる．
+この長さでの極限は直線である．
+補題\ref{lem:cylinder-small-derivative}の証明と同じく，
+中心での Hessian の極大上界から
+$(f_i-f_i(o_i))/h_i^*$ の極限は長さ座標の
+$\pm f'(t_*)$ 倍である．中心から距離一で零の値をとれない．
+
+次に，$\mu_i$ に対し，$f(I)$ の少し外まで
+\begin{equation}\label{eq:cylinder-level-flux}
+                  (f_i)_*(|df_i|^2\mu_i)=\ell_i\,d\zeta,
+                    \qquad \ell_i\longrightarrow1
+\end{equation}
+である．この節以降の $df_i$ は直径単位で測る．
+実際，$\psi(f_i)\nabla f_i$ の発散を積分すれば，左辺の分布微分は零である．
+勾配の二乗強収束と $f'\varrho=1$ から定数の極限を得る．
+$\zeta$ は $f_i$ の値を表す．
+\eqref{eq:cylinder-mass-per-level}の逆像の主張と
+$x_i=(f_i-f_i(o_i))/(r_i f'(t_*))\to x$ を使う．
+$\{|x_i|<1\}$ 上で $|df_i|^2$ の $\mu_i/r_i$ による積分は
+\eqref{eq:cylinder-level-flux}から $2f'(t_*)$ に近づく．
+また円筒での測度と微分の収束から $2a w_0\mathcal A f'(t_*)^2$
+に近づく．両者を比較して第二の主張を得る．
+\end{proof}

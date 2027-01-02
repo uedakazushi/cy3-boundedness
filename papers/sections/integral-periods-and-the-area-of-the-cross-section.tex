@@ -1,0 +1,64 @@
+% !TeX root = ../interval-cylinders.tex
+\section{整数周期と曲面の面積}
+\label{sec:cylinder-period-integer}
+
+\begin{lemma}\label{lem:cylinder-period-integer}
+$H^1_{\mathrm{par}}$ の二つの元 $\alpha,\beta$ がいずれも
+$H_1(K^\circ;\Gamma)$ 上で整数の周期をもてば
+\[
+                               e_0 E(\alpha,\beta)\in\Z .
+\]
+\end{lemma}
+\begin{proof}
+小さい円板を除いたコンパクト曲面 $S$ に境界を含む三角形分割をとる．
+境界はコンパクト台の代表の台を避けるようにする．
+局所系 $\Gamma$ 係数の一次鎖は有限階数自由 Abel 群であり，
+一次サイクルを法とする商は零次鎖の部分群だから自由である．
+従ってサイクル上の整数周期を全一次鎖上の整数値準同型に延長できる．
+二次鎖の境界では零だからこの延長は $L$ 係数の整コサイクルである．
+元の実積分コサイクルと延長との差は，零次鎖の部分空間を通るので
+実係数の余境界である．この議論を $\alpha_c$ と $\beta$ に適用する．
+
+$\alpha_c$ で得た整コサイクルを境界の各成分に制限すると，
+実係数での類は零だから
+$H^1(S^1;L)=L/(M_p-1)L$ の捩れに入る．
+この表示は一頂点，一辺の分割での計算である．
+補題\ref{lem:cylinder-local-monodromy}より $e_0$ 倍すれば
+境界上で整余境界になり，その零次コチェインを内部へ延長して
+引けば相対整コサイクルとなる．$\Sigma$ が空ならこの手順は不要である．
+
+積分との比較を述べる．各頂点で必要な実零次コチェインの値を
+滑らかな切断の値として実現し，完全形式を加減すれば，
+$e_0\alpha_c,\beta$ を各辺での積分が上記二つの整コサイクルとなる
+閉一形式 $\widetilde\alpha,\widetilde\beta$ に替えられる．
+第一成分の調整に使う切断は，境界上で指定した値が平行なので，
+襟全体で平行になるようにとる．
+この調整は積分を変えない．実際，$\beta$ にはまず境界の近くで
+零の代表を使い，第一成分を調整してから第二成分を替えればよい．
+
+各三角形で $\widetilde\alpha=dU$ と書き，一つの頂点で $U=0$ とする．
+他の二頂点でも $U$ は格子に属する．
+Stokes の公式で積分を各辺上の $U$ と $\widetilde\beta$ の
+行列式の積分にすると，内部の共有辺で二つの $U$ の差は
+格子に属する定数となる．境界辺では $U$ 自身が格子に属する定数である．
+各辺の $\widetilde\beta$ の積分は格子に属するから，和は整数である．
+\end{proof}
+
+\begin{corollary}\label{cor:cylinder-two-integer-lengths}
+\eqref{eq:cylinder-two-periods}の各成分の像が離散で，
+正の生成元を実部で $p$，虚部で $q$ とする．
+このとき
+\[
+     \frac{2e_0 w_0^2 c_\Gamma\mathcal A}{p^2}\in\Z_{>0},\qquad
+     \frac{2e_0 w_0^2 c_\Gamma\mathcal A}{q^2}\in\Z_{>0},\qquad
+                              q^2/p^2\in\Q .
+\]
+最初の二式は対応する成分の離散性だけで成り立つ．
+\end{corollary}
+\begin{proof}
+$w_0 A/p$ と $w_0 B/q$ に対し前補題と
+命題\ref{prop:cylinder-parabolic-pairing}を使う．
+\end{proof}
+
+従って両成分が離散なら，正の実数倍で周期群をある虚二次体に
+含められる．これは第五の格子が二次元となる場合の主張である．

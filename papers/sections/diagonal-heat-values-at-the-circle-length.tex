@@ -1,0 +1,53 @@
+% !TeX root = ../interval-cylinders.tex
+\section{円周の長さに対応する熱核の対角値}
+\label{sec:cylinder-diagonal-at-circle}
+
+再び $u_i\asymp r_i$ だけを長さに関する仮定とする．
+第\ref{sec:cylinder-mass-per-level}節の $I,f_i$ を用い，
+直径単位の確率測度に対する熱核を $p^i$ とする．
+$S>0$ を固定して
+\[
+                 M_{i,S}(y)=
+       \log\left(\frac{s_i^3}{r_i^2}\,p^i_{S s_i^2}(y,y)\right)
+\]
+とおく．
+
+\begin{lemma}\label{lem:cylinder-diagonal-at-circle}
+\begin{equation}\label{eq:cylinder-diagonal-at-circle}
+  \limsup_i\|M_{i,S}\|_{L^2(\mu_i)}\le C_S,\qquad
+  \limsup_i\|\langle df_i,d M_{i,S}\rangle\|_{L^2(f_i^{-1}(f(I)),\mu_i)}
+                                                    \le C_I .
+\end{equation}
+第二の上界は $S$ によらない．
+\end{lemma}
+\begin{proof}
+\cite[定理9.1]{XLi} を誤差 $\epsilon$ で用いると，
+半径 $\sqrt S s_i$ の球の $\mu_i$ 測度は
+$s_i^3/r_i^2$ の定数倍の範囲に入る．
+実際，長さ $1,r_i,u_i$ がこの半径より真に大きく，
+$t_i,v_i$ は真に小さい．
+比較の定数とその逆数は $C_S\epsilon^{-C}$ 以下にとれる．
+例外集合の測度は $\epsilon$ 以下だから，対角のガウス評価から
+$|M_{i,S}|$ に指数型の裾の上界を得る．
+
+第二の上界には \cite[式(20.6)]{XLi} を用いる．
+$D=\nabla f_i$ に高さ方向の滑らかな切断 $\chi(f_i)$ を掛けて
+大域的な場とし，$\chi$ は $f(I)$ の少し外まで一にとる．
+この場の長さは有界，共変微分は二乗積分で有界である．
+$b=\Div D$ は $\chi'(f_i)|df_i|^2$ であり，
+$db$ は二乗積分で有界である．
+$t=S s_i^2$ として，同氏の式の第一項は
+$C\mathcal M(|\nabla D|)$ で抑えられる．ここで $\mathcal M$
+は中心つきの極大作用素である．第二項では $db$ の上限を必要としない．
+実際，対角値で割った
+$p^i_{t-u}(y,z)|d_z p^i_u(y,z)|$ のガウス上界は，
+$h=\min(u,t-u)$ として
+\[
+           \frac{C}{\sqrt u\,\mu_i(B_{\sqrt h}(y))}
+                            \exp\big(-\dist_{h_i}(y,z)^2/(C h)\big)
+\]
+以下である．時刻の大きい方の核の体積因子は対角値で消える．
+二進環で足し，次いで $u$ で積分すれば，
+第二項は $C\sqrt t\,\mathcal M(|db|)$ 以下である．
+極大作用素の二乗積分の有界性と $t\to0$ から主張を得る．
+\end{proof}

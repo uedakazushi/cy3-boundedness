@@ -1,0 +1,52 @@
+% !TeX root = ../interval-cylinders.tex
+\section{周長当たりの密度に現れる整数}
+\label{sec:cylinder-integer-density}
+
+$k'=2$ とし，$B_i^*$ が有界であるとする．
+このとき命題\ref{prop:cylinder-two-degree-bounds}から $p_1=0$ である．
+同命題の下界及び $v_i\asymp t_i$ により，部分列で
+\begin{equation}\label{eq:cylinder-degree-density-ratio}
+             \frac{d_i^{2/3}}{D_i^2 s_i}\longrightarrow \Lambda\in(0,\infty)
+\end{equation}
+とできる．実際，左辺の三乗は
+$(B_i^*)^2(t_i/v_i)^3$ と比較できる．
+
+\begin{proposition}\label{prop:cylinder-integer-density}
+前節の各中心において
+\begin{equation}\label{eq:cylinder-integer-density}
+                    \frac{e_0\Lambda}{3}\,
+                         \frac{\varrho(t_*)}{L_1}\in\Z_{>0}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+$r_i t_i D_i^2 d_i^{1/3}$ は正の上下界をもつから，
+さらに部分列で極限を $h>0$ とする．
+\eqref{eq:cylinder-last-normalization}と
+\eqref{eq:cylinder-four-real-degree}によれば，
+$B=\im\Omega$ に対して
+\[
+       \widetilde N_i(c)\longrightarrow
+                 -\frac{p_3 h}{c_\Gamma}\int_c B .
+\]
+補題\ref{lem:cylinder-pair-of-periods}で全ての生成元を使い，
+左辺は整数だから $(h/c_\Gamma)B$ は整数の周期をもつ．
+補題\ref{lem:cylinder-period-integer}と
+命題\ref{prop:cylinder-parabolic-pairing}により
+\[
+                             2 e_0 h^2\mathcal A/c_\Gamma\in\Z_{>0}.
+\]
+一方，\eqref{eq:cylinder-last-volume}，
+\eqref{eq:cylinder-mass-per-level}と $Q_0=w_0/L_1$ から
+\begin{align*}
+ \frac{2h^2\mathcal A}{c_\Gamma}
+   &=\lim_i 2 r_i^2 t_i^2 D_i^4 d_i^{2/3}
+                   \mathcal A Q_0\frac{V_i\mu_i(B'_1)}{r_i^3s_i t_i^2}\\
+   &=\frac{\varrho(t_*)}{3L_1}\lim_i\frac{d_i^{2/3}}{D_i^2s_i}.
+\end{align*}
+ここで $V_i=1/(6D_i^6)$ を用いた．よって
+\eqref{eq:cylinder-integer-density}を得る．
+\end{proof}
+
+$\Lambda$ は区間内での位置によらない．これに対して，
+今の段階では $L_1$ は選んだ円筒のデータである．
+次にこの周長の連続性を調べる．

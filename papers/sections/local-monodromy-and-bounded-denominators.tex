@@ -1,0 +1,63 @@
+% !TeX root = ../interval-cylinders.tex
+\section{極限の格子の局所モノドロミー}
+\label{sec:cylinder-local-monodromy}
+
+しばらく $k'=2$，すなわち $v_i\asymp t_i$ とする．
+ここで使うのは定理\ref{thm:cylinder-fifth-geometry}の曲面の記述であり，
+\eqref{eq:cylinder-log-threshold}を仮定しない．
+$K^\circ$ 上で第\ref{sec:cylinder-pair-of-periods}節の
+$\Omega$ を，$L=\operatorname{Hom}(\Gamma,\Z)$ を係数格子とする
+複素一形式とみなす．
+局所基底でその二成分は $\omega_1\,dz,\omega_2\,dz$ である．
+順序は $\im(\overline{\omega_1}\omega_2)>0$ とする．
+$M_p$ を $\Sigma$ の点 $p$ のまわりの正の一周による
+$L$ のモノドロミーとする．
+
+\begin{lemma}\label{lem:cylinder-local-monodromy}
+正整数 $e_0=\operatorname{lcm}(1,\ldots,24)$ によって，
+全ての $p$ で $L/(M_p-1)L$ の捩れ部分は消える．
+座標 $z$ の原点を $p$ とし，偏角を有界な範囲に限って
+平行な表示を使うとき，
+\begin{equation}\label{eq:cylinder-local-monodromy}
+     |\omega_j(z)|\le C |z|^{-m_p/12}(1+|\log|z||)
+                        \qquad(j=1,2)
+\end{equation}
+となる．
+\end{lemma}
+\begin{proof}
+\proofstep{有限位数の場合}
+$d_p=m_p$ ならば，補題\ref{lem:cylinder-lattice-size}の証明で
+$z=w^{12}$ として $z^{m_p/12}$ 倍した格子には，
+原点を越えて正則な基底がとれる．よって表示の上界を得る．
+また $M_p^{12}=1$ である．非自明な有限位数の
+$\mathrm{SL}(2,\Z)$ の元では，固有値の一つが一なら両方が一になり，
+対角化可能性から恒等となる．従って非自明な場合
+$1\le\det(M_p-1)=2-\tr M_p\le4$ である．
+恒等なら商の捩れ部分はない．
+
+\proofstep{対数がある場合}
+$d_p>m_p$ なら $m_p=0$ または六である．
+$\mathfrak D/g_2^3$ は原点に位数 $n=d_p-m_p$ の零点をもち，
+補題\ref{lem:cylinder-lattice-size}の二つの展開から，
+規格化した格子の $q=\exp(2\pi\ii\tau)$ を使うと
+$1728q+O(q^2)$ である．この式は $q$ で正則だから
+原点の近くで逆関数を使え，$q=z^n U(z)$，$U(0)\ne0$ となる．
+従って扇形で
+\[
+              \tau=\frac{n}{2\pi\ii}\log z+u(z)
+\]
+で，$u$ は原点で正則である．
+$z^{m_p/12}$ 倍した格子の第一の元 $\omega$ の四乗は
+$g_2(\Z+\Z\tau)/(g_2/z^{m_p/3})$ であり，原点で正則かつ非零である．
+その四乗根は一価にとれ，初めの一点で所要の元を選べば，
+解析接続によって $\omega,\omega\tau$ が拡大した格子の基底となる．
+これで \eqref{eq:cylinder-local-monodromy}が従う．
+
+元の格子の基底は $z^{-m_p/12}$ 倍により，
+一周で符号 $(-1)^{m_p/6}$ と $\tau\mapsto\tau+n$ を受ける．
+双対や逆行列をとっても，$M_p-1$ の整数基本変形による
+対角因子は変わらない．正の符号なら商は
+$\Z\oplus\Z/n\Z$ であり，負なら行列式は四である．
+球面で $\sum_p d_p=24$，トーラスでは $\Sigma$ は空だから，
+いずれの場合も $e_0$ による主張を得る．
+\end{proof}

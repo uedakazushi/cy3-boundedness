@@ -1,0 +1,54 @@
+% !TeX root = ../interval-cylinders.tex
+\section{穴を除いた曲面の行列式による交叉形式}
+\label{sec:cylinder-parabolic-pairing}
+
+$L$ に値をとる実一形式 $\alpha,\beta$ の対を
+\[
+       [\alpha,\beta]_{\det}
+               =\alpha_2\wedge\beta_1-\alpha_1\wedge\beta_2
+\]
+と定める．基底変換は行列式一であるから大域的な二形式である．
+$H^1_c(K^\circ;L_\R)$ の $H^1(K^\circ;L_\R)$ における像を
+$H^1_{\mathrm{par}}$ と書く．$L_\R=L\otimes\R$ である．
+この像には対称な積
+\[
+                E(\alpha,\beta)=\int_{K^\circ}[\alpha_c,\beta]_{\det}
+\]
+がある．ここではコホモロジー類にも同じ記号を使った．
+実際，$\beta$ に完全形式を加えても積分は不変であり，第二成分にも
+コンパクト台の代表を使える．そのとき第一成分を普通の完全形式だけ
+変えても積分は不変である．
+
+\begin{proposition}\label{prop:cylinder-parabolic-pairing}
+$\mathcal A=\HH^2(K)$ とおく．前節の二つの類は
+\begin{equation}\label{eq:cylinder-parabolic-pairing}
+                  E(A,A)=E(B,B)=2c_\Gamma\mathcal A,\qquad E(A,B)=0
+\end{equation}
+を満たす．
+\end{proposition}
+\begin{proof}
+補題\ref{lem:cylinder-compact-periods}により，
+$E$ を計算するとき $A_c,B_c$ を元の $A,B$ に戻せる．
+実際，半径 $r$ の円での境界項は
+\[
+               O\big(r^{2-m_p/6}(1+|\log r|)^2\big)
+\]
+であり零に近づく．これは行列式を用いるため，扇形の二つの端が
+貼り合う所での新たな項をもたない．
+同じ冪の評価から内部の積分も絶対収束する．
+$z=x+\ii y$，$\omega_j=a_j+\ii b_j$ と書くと
+\[
+                A_j=a_j\,dx-b_j\,dy,\qquad
+                B_j=b_j\,dx+a_j\,dy .
+\]
+従って
+\[
+     A_1\wedge A_2=B_1\wedge B_2
+          =-\im(\overline{\omega_1}\omega_2)\,dx\wedge dy,
+          \qquad A_1\wedge B_2-A_2\wedge B_1=0.
+\]
+ここで交叉形式の符号を明記する．正の面積に対応させるには，
+$L$ の行列式を周期の二成分の順と逆向きにとる．
+\eqref{eq:cylinder-lattice-periods}から，この符号で
+対角項の密度は $2c_\Gamma\,dA$ であり主張を得る．
+\end{proof}

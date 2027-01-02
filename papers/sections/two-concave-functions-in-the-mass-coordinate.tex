@@ -1,0 +1,48 @@
+% !TeX root = ../interval-cylinders.tex
+\section{質量を変数とした二つの凹関数}
+\label{sec:cylinder-two-concavities}
+
+\begin{proposition}\label{prop:cylinder-two-concavities}
+$m(t)=\int_0^t\varrho(u)\,du$ とし，この節では $m$ を
+区間内部の変数として用いる．
+\[
+                U=\left(\frac{\varrho}{L}\right)^{3/2},
+                     \qquad T=\varrho L
+\]
+はともに $m$ に関して凹である．
+さらに補題\ref{lem:cylinder-tensor-circle}の $p_1=0$ の条件の下で
+\begin{equation}\label{eq:cylinder-mass-concavity}
+   -D_m^2 T\ \ge\
+         \frac{T}{2}\left(
+         \frac{d}{dm}\log\frac{\mathcal A^2 L}{\varrho}
+                   \right)^2\,dm
+\end{equation}
+となる．
+\end{proposition}
+\begin{proof}
+$m$ への変数変換では $d/dm=q\,d/dt$ である．
+$u=\log(\varrho/L)$，$v=\log(\varrho L)$ とおく．
+命題\ref{prop:cylinder-axis-measures}での
+$2\lambda^+,2\lambda^-$ の $m$ による押し出しは，
+それぞれ $-D_m^2 u,-D_m^2 v$ である．
+実際，$du/dm=q(h-l)$，$dv/dm=q(h+l)$ であり，
+一階微分が局所有界変動だから分布微分は試験を変数変換すればよい．
+\eqref{eq:cylinder-axis-separated}により
+\[
+        -D_m^2 u\ge \tfrac32 (du/dm)^2\,dm,\qquad
+        -D_m^2 v\ge (dv/dm)^2\,dm .
+\]
+従って $U=\exp(3u/2)$ と $T=\exp v$ の二階微分は非正である．
+指数関数の連鎖則では，関数自身は連続で局所 Lipschitz だから
+一階微分の測度に掛ける係数に曖昧さはない．
+\eqref{eq:cylinder-axis-lagrangian}を使えるときには
+第二の不等式の右辺にさらに
+$\tfrac12 q^2(2g+l-h)^2\,dm$ を加えられ，
+\eqref{eq:cylinder-mass-concavity}を得る．
+\end{proof}
+
+二つの凹性の一つの帰結として，
+$\varrho^{6/5}=U^{2/5}T^{3/5}$ が質量に関して凹である．
+これは二変数の重みつき幾何平均の凹性と単調性による．
+元の長さに関する $\varrho^{1/5}$ の凹性と同値であり，
+二つの不等式を合わせれば合成曲率次元条件からの冪が回復される．

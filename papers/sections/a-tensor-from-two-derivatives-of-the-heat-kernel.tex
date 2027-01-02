@@ -1,0 +1,57 @@
+% !TeX root = ../interval-cylinders.tex
+\section{熱核の二つの微分によるテンソル}
+\label{sec:cylinder-averaged-tensor}
+
+以下，定理\ref{thm:cylinder-proportional-density}の前半までの
+仮定を使う．$I$ の内側で考え，$q=1/\varrho=f'$ とする．
+時刻 $h=S s_i^2$ とし，直径単位で
+\[
+ \mathcal T_{i,S}(z)=
+   2\int_0^h\int
+     \frac{d_z p^i_u(y,z)\odot d_z p^i_{h-u}(y,z)}
+          {p^i_h(y,y)}\,d\mu_i(y)\,du
+\]
+とおく．$\odot$ は二つの順序の平均であり，
+テンソルを自己共役作用素とも同一視する．
+
+\begin{lemma}\label{lem:cylinder-averaged-tensor}
+$\mathcal T_{i,S}$ は $0<h\le1$ で一様有界である．
+$\psi$ を $f(I)$ 内の滑らかなコンパクト台の関数とすると
+\begin{equation}\label{eq:cylinder-averaged-tensor}
+  \lim_i\int\psi(f_i)\langle\nabla^2 f_i,\mathcal T_{i,S}\rangle\,d\mu_i
+         =\int_I\psi(f(t))\,\frac{d}{dt}m_S(f(t))\,dt .
+\end{equation}
+$S$ は正の有理数とする．
+\end{lemma}
+\begin{proof}
+補題\ref{lem:cylinder-diagonal-at-circle}と同じく，
+$h_*=\min(u,h-u)$ とすれば，テンソルの被積分関数の長さは
+\[
+      \frac{C}{\sqrt{u(h-u)}\,\mu_i(B_{\sqrt{h_*}}(z))}
+                     \exp(-\dist_{h_i}(y,z)^2/(C h_*))
+\]
+以下である．空間で積分してから
+$\int_0^h (u(h-u))^{-1/2}du=\pi$ を使えばよい．
+同じ評価で $u/h$ が両端から $\delta$ 以下の部分は
+$O(\sqrt\delta)$，$\dist_{h_i}(y,z)>R\sqrt h$ の部分は
+$O(\exp(-R^2/C))$ である．
+
+\eqref{eq:cylinder-level-average-derivative}の右辺に
+\cite[式(20.6)]{XLi} を使う．場は
+補題\ref{lem:cylinder-diagonal-at-circle}のものであり，
+$\psi(f_i)$ の台の近傍では発散が零である．
+$db$ の項の寄与は同補題の証明から $O(\sqrt h)$ である．
+二つの微分の項では，$\psi(f_i(y))$ を $\psi(f_i(z))$ に替えてよい．
+実際，その差は $C\dist_{h_i}(y,z)$ 以下であり，ガウス上界で
+$O(\sqrt h)$ を得た後，共変微分の一乗積分の上界を使う．
+このとき試験は必要な領域の外に零延長している．
+積分順序を交換すれば左辺のテンソルが得られる．
+一方 $\ell_i\to1$ であり，
+$\ell_i D m_{i,S}$ と $\psi$ の対は極限で
+$\int\psi(\zeta)m_S'(\zeta)d\zeta$ となる．
+変数 $\zeta=f(t)$ によって所要の式を得る．
+\end{proof}
+
+このテンソルは測度の定数倍に不変である．
+空間の長さを $s_i$ で割るときは，時刻を $s_i^2$ で割って
+自己共役作用素として同じ式で計算できる．

@@ -1,0 +1,42 @@
+% !TeX root = ../interval-cylinders.tex
+\section{周長が密度に比例するときの長さ座標での凹性}
+\label{sec:cylinder-axis-density-concavity}
+
+\begin{proof}[定理\ref{thm:cylinder-axis-density-concavity}の証明]
+前半は命題\ref{prop:cylinder-two-concavities}による．
+定理\ref{thm:cylinder-proportional-density}の比例式があれば
+$l=h$ である．従って命題\ref{prop:cylinder-axis-measures}で
+$\lambda^+=0$ であり，各内側の閉区間 $I_0$ に対し
+\[
+            \int_{\{t_i^0\in I_0\}}|dd^c f_i|^2\,d\mu_i\to0
+\]
+となる．
+さらに \eqref{eq:cylinder-axis-traces}の右辺は
+$q(2h^2+g^2)\,dt$ となる．
+左辺が $D_t q'=q h^2\,dt-q D_t h$ であるから
+\[
+                   -D_t h\ge(h^2+g^2)\,dt .
+\]
+$D_t^2\varrho=\varrho D_t h+\varrho h^2\,dt$ を用いれば
+\begin{equation}\label{eq:cylinder-density-area}
+                 -D_t^2\varrho\ge
+                      \varrho\,|(\log\mathcal A)'|^2\,dt
+\end{equation}
+が従う．$\varrho$ がある開区間で一次関数なら，
+$\mathcal A$ はそこで一定である．
+\end{proof}
+
+この最後の等号の場合には
+$B_i^f(e_i,e_i),B_i^f(n_i,n_i)$ の二つの二乗だけで
+全二乗の測度が回復される．従ってその開区間の内側では
+\[
+    \nabla^2 f_i-
+       (q h)(t_i^0)\big(P_{n,i}-P_{e,i}\big)
+                    \longrightarrow0\quad\text{局所二乗で}
+\]
+となる．実際，一次関数の場合は $q h$ が連続である．
+差の二乗を展開し，命題\ref{prop:cylinder-second-circle}で
+混合項，命題\ref{prop:cylinder-axis-measures}で全二乗を
+計算すればよい．
+一方，$dd^c f_i$ の二乗積分の消滅だけから，各 $X_i$ での
+円周値の共役関数や，帯の全体での閉一形式の存在はまだ従わない．

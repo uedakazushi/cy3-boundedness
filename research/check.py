@@ -4640,4 +4640,46 @@ def check_period_grid_and_primitive_degree():
 
 check_period_grid_and_primitive_degree()
 
+def check_period_pairing_and_mass_coordinate():
+    """Sections 115-133. Determinant pairing, rescalings and trace constants."""
+    from math import lcm
+    from sympy import Matrix, symbols, simplify, factor
+    a,b,c,e = symbols('a b c e',real=True)
+    A,B = Matrix([[a,-b],[c,-e]]), Matrix([[b,a],[e,c]])
+    def form_pair(U,V):
+        return U[1,:].col_join(V[0,:]).det()-U[0,:].col_join(V[1,:]).det()
+    assert form_pair(A,A)==form_pair(B,B)==2*(a*e-b*c)
+    assert form_pair(A,B)==0
+    e0 = lcm(*range(1,25))
+    for n in range(1,25):
+        for sign in (1,-1):
+            M = sign*Matrix([[1,0],[n,1]])
+            C = M-Matrix.eye(2)
+            if sign==1:
+                assert e0 % n == 0
+            else:
+                assert C.det()==4 and all(z.is_integer for z in e0*C.inv())
+    r,s,t,v,d,D,rho,L,w,mu = symbols('r s t v d D rho L w mu',positive=True)
+    V = 1/(6*D**6)
+    area = rho*r/(w*mu)
+    reciprocal_covol = (w/L)*V*mu/(r**3*s*t**2)
+    assert simplify(2*r**2*t**2*D**4*area*reciprocal_covol-rho/(3*L*D**2*s))==0
+    assert simplify(d**2*r**2*s*t*v/s**3-(d*r*v**2/(s*t))**2*(t/v)**3)==0
+    h,l,g = symbols('h l g',real=True)
+    total = h**2+l**2+(g**2+(h-l-g)**2)/2
+    plus = 3*(l-h)**2/4
+    minus = (h+l)**2/2+(2*g+l-h)**2/4
+    assert factor(total-plus-minus)==0
+    assert factor(total.subs(l,h)-2*h**2-g**2)==0
+    # Sum of the two derivative measures and their limit at l=h.
+    q,dq,dh,dl = symbols('q dq dh dl')
+    Pa = (dq*(l-h)+q*(dl-dh))/2
+    Ma = -(dq*(l+h)+q*(dl+dh))/2
+    assert simplify(Pa+Ma+dq*h+q*dh)==0
+    assert simplify((Pa+Ma).subs(dq,-q*h)-q*(h**2-dh))==0
+    assert Pa.subs({l:h,dl:dh})==0
+
+
+check_period_pairing_and_mass_coordinate()
+
 print("Auxiliary equalities and finite checks passed.")

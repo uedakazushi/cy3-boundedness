@@ -1,0 +1,51 @@
+% !TeX root = ../interval-cylinders.tex
+\section{長い区間の調和座標での平均}
+\label{sec:cylinder-level-average}
+
+\eqref{eq:cylinder-level-flux}によって $m_{i,S}$ を
+\begin{equation}\label{eq:cylinder-level-average}
+       (f_i)_*(M_{i,S}|df_i|^2\mu_i)=\ell_i m_{i,S}(\zeta)\,d\zeta
+\end{equation}
+と定める．
+
+\begin{lemma}\label{lem:cylinder-level-average}
+部分列上で全ての正の有理数 $S$ について，
+$m_{i,S}$ は内側で連続な $m_S$ に局所一様収束する．
+測度の密度の代表は，ここでは本質的な上限の意味で用いる．
+さらに
+\begin{equation}\label{eq:cylinder-level-energy}
+          \int_{f(I)} |m_S'|^2\,d\zeta\le C_I
+\end{equation}
+であり，右辺は $S$ によらない．
+\end{lemma}
+\begin{proof}
+\eqref{eq:cylinder-level-flux}による条件つきの平均と
+\eqref{eq:cylinder-diagonal-at-circle}より，
+$m_{i,S}$ は $f(I)$ の内側で二乗積分が有界である．
+また $\Div(\psi(f_i)M_{i,S}\nabla f_i)$ の積分から，分布微分として
+\begin{equation}\label{eq:cylinder-level-average-derivative}
+        \ell_i D m_{i,S}=
+         (f_i)_*\big(\langle df_i,dM_{i,S}\rangle\,\mu_i\big)
+\end{equation}
+となる．従って閉区間 $J\subset f(I)$ での全変動は，
+十分先で $C_I\mu_i(f_i^{-1}J)^{1/2}$ 以下である．
+$(f_i)_*\mu_i$ は内側で $\varrho(f^{-1}(\zeta))^2d\zeta$ に
+弱収束する．この極限に原子はないから，
+長さが零に近づく任意の閉区間の測度は一様に零に近づく．
+有界変動の片側極限を使えば，任意の固定した内側で
+漸近的な一様連続性が従う．有限網と対角選択により
+主張する収束を得る．
+
+最後に \eqref{eq:cylinder-level-average-derivative}を
+滑らかなコンパクト台の $\psi$ で試験すると，極限で
+\[
+      \left|\int\psi\,D m_S\right|
+        \le C_I\left(\int|\psi|^2
+                   \varrho(f^{-1}(\zeta))^2d\zeta\right)^{1/2}.
+\]
+$\varrho$ の上界から \eqref{eq:cylinder-level-energy}となる．
+\end{proof}
+
+この証明では各 $i$ で高さに関する条件つき測度の密度に上界を
+仮定していない．発散の積分には調和関数の勾配の二乗を用い，
+微分の評価には元の確率測度の収束を用いた．

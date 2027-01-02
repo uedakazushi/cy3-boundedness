@@ -1,0 +1,68 @@
+% !TeX root = ../interval-cylinders.tex
+\section{同じ高さでの円筒の面積と周長の同定}
+\label{sec:cylinder-area-at-height}
+
+$S$ を正の有理数とし，中心を選ぶ際，全ての $S$ に対して
+\begin{equation}\label{eq:cylinder-level-maximal}
+          \sup_{h>0}\av_{B_h(o_i)} |M_{i,S}|^2\,d\mu_i\le C_S'
+\end{equation}
+を課す．補題\ref{lem:cylinder-diagonal-at-circle}と
+極大不等式により，任意の正の測度を残した領域で選ぶことができる．
+実際，各 $S$ で例外測度の上界を正の可和な数列にとり，
+その総和が最初の測度の下界より小さくなるようにする．
+固定した $S$ ごとの上極限の評価は初めの有限項の上界も入れて使う．
+
+\begin{proposition}\label{prop:cylinder-area-at-height}
+$t_*$ を第\ref{sec:cylinder-mass-per-level}節と
+\eqref{eq:cylinder-level-maximal}の選択で得た点とする．
+その円筒の $\mathcal A,L_1$ と前節の収束の間には
+\begin{equation}\label{eq:cylinder-area-at-height}
+ m_S(f(t_*))=
+      \log\frac{\mathcal A}{\varrho(t_*)}
+      -\frac32\log(4\pi S)+
+              \log\sum_{k\in\Z}\exp(-4\pi^2 S k^2/L_1^2)
+\end{equation}
+が成り立つ．
+\end{proposition}
+\begin{proof}
+\proofstep{円周の単位での熱核}
+補題\ref{lem:cylinder-mass-per-level}によって，
+$|x_i|\le1$ の部分は $B'_R$ に入る．
+任意の固定したこのような球で，$M_{i,S}$ は $m_i$ に関して
+測度収束で一つの定数に近づく．
+実際，命題\ref{prop:cylinder-first-characters}と
+定理\ref{thm:cylinder-fourth}により，$s_i$ を単位とし
+$m_i/a_i^3$ を用いた極限は典型点で
+\[
+                \R^3\times(\R/L_1\Z),\qquad
+                        w_0\,d\mathcal L^3\,d\mu_{\mathrm{Haar}}
+\]
+である．測度が正の下界をもつ反例集合があれば，
+そこに制限した確率で中心を選べ，密度が一様有界なので
+同じ極限を用いられる．
+熱核の収束 \cite[第20.2節]{XLi} と円周での Fourier 展開から，
+この測度での時刻 $S$ の対角値の極限は
+\[
+        w_0^{-1}(4\pi S)^{-3/2}
+                      \sum_{k\in\Z}\exp(-4\pi^2 S k^2/L_1^2)
+\]
+となる．熱核の正規化には
+\[
+       \frac{s_i^3/r_i^2}{\mu_i(B'_1) a_i^3}
+                         =\frac{r_i}{\mu_i(B'_1)}\longrightarrow 1/a
+\]
+を掛けてから対数をとる．
+$a w_0=\varrho(t_*)/\mathcal A$ だから，得た定数は
+\eqref{eq:cylinder-area-at-height}の右辺である．
+\eqref{eq:cylinder-level-maximal}により $M_{i,S}$ はこの固定球で
+$m_i$ に関して二乗積分が一様有界で，一乗でもこの定数に収束する．
+
+\proofstep{同一の平均}
+$|x_i|<1$ の部分で $|df_i|^2\mu_i$ による $M_{i,S}$ の平均をとる．
+分母は \eqref{eq:cylinder-level-flux}より $r_i$ と比較でき，
+$|df_i|$ は有界だから，上の一乗収束によって右辺に近づく．
+一方，\eqref{eq:cylinder-level-average}でこの平均は
+$m_{i,S}$ の $f_i(o_i)$ を中心とする長さ $2r_i f'(t_*)$ の
+区間での平均である．従って補題\ref{lem:cylinder-level-average}から
+左辺にも近づく．
+\end{proof}

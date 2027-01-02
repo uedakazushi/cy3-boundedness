@@ -1,0 +1,47 @@
+% !TeX root = ../interval-cylinders.tex
+\section{残る四方向での二つの跡}
+\label{sec:cylinder-axis-traces}
+
+$J$ と可換な成分と反可換な成分を
+\[
+             B_i^\pm=\tfrac12(B_i^f\pm J^t B_i^f J)
+\]
+とおく．それぞれの二乗の測度を $t_i^0$ によって押し出したものを
+$\lambda_i^\pm$ と書く．局所的な部分列弱極限を $\lambda^\pm$ とする．
+
+\begin{lemma}\label{lem:cylinder-axis-traces}
+次の測度の不等式が成り立つ．
+\begin{align}
+ \lambda^++\lambda^-&\ge q\left(h^2+l^2+
+                    \tfrac12 g^2+\tfrac12(h-l-g)^2\right)\,dt,
+                                      \label{eq:cylinder-axis-traces}\\
+ \lambda^+&\ge\tfrac34 q(l-h)^2\,dt,\qquad
+ \lambda^-\ge\tfrac12 q(h+l)^2\,dt . \label{eq:cylinder-axis-separated}
+\end{align}
+さらに補題\ref{lem:cylinder-tensor-circle}の $p_1=0$ の条件の下で
+\begin{equation}\label{eq:cylinder-axis-lagrangian}
+       \lambda^-\ge q\left(\tfrac12(h+l)^2+
+                                   \tfrac14(2g+l-h)^2\right)\,dt .
+\end{equation}
+\end{lemma}
+\begin{proof}
+\eqref{eq:cylinder-second-circle}での四つの部分の次元は
+$1,1,2,2$ である．従って各跡の二乗を次元で割って加えると
+$|B_i^f|^2$ 以下になる．
+弱極限の二乗の下半連続性は，高さだけの連続関数 $v$ で
+$b^2\ge 2bv-v^2$ を積分してから上限をとればよい．
+$\varrho q^2=q$ と直交分解から \eqref{eq:cylinder-axis-traces}を得る．
+
+$B_i^+$ では $e_i,n_i$ の二つの対角成分が等しく，
+その和の弱極限は $q(l-h)$ である．
+直交補での跡はその和の負だから，二乗には係数
+$1/2+1/4=3/4$ を使える．
+$B_i^-$ の二つの対角成分は互いに反対で，
+差の弱極限が $-q(h+l)$ となる．これで
+\eqref{eq:cylinder-axis-separated}となる．
+追加条件の下では $J P_{E,i}J^t-P_{W,i}$ が二乗積分で零に近づく．
+これは四次元の直交補で二平面が直交に近づくことによる．
+従って $P_{E,i}$ による $B_i^-$ の跡は弱極限で
+$q(2g+l-h)/2$ であり，$P_{W,i}$ による跡はその逆符号である．
+この二つの寄与から \eqref{eq:cylinder-axis-lagrangian}を得る．
+\end{proof}

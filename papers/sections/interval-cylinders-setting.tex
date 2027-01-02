@@ -308,3 +308,52 @@ Lagrange 平面である．さらに $d_i r_i^2(v_i/t_i)^2$ が有界なら，
 管が小球に当たる確率の評価で半径の冪が二から三に上がり，
 対数の損失がなくなる．
 この議論には原始偏極との交叉数の整数性を用いる．
+
+\subsection{区間上の密度と円周の周長}
+
+\begin{theorem}\label{thm:cylinder-proportional-density}
+本節の二仮定の下で $u_i\asymp r_i$ とする．
+極限の区間の長さ座標を $t$，確率測度を $\varrho(t)\,dt$ とする．
+部分列で，面積 $\mathcal A(t)$ と周長 $L(t)$ を
+命題\ref{prop:cylinder-continuous-circle}の意味で区間内部の
+正の連続関数としてとれる．両者の対数は $W^{1,2}_{\mathrm{loc}}$ に属する．
+さらに
+\[
+                   v_i\asymp t_i,\qquad
+                       \frac{d_i r_i v_i^2}{s_i t_i}=O(1)
+\]
+ならば，$\Lambda=\lim_i d_i^{2/3}/(D_i^2s_i)$ が正の有限値となる
+部分列をとれ，$e_0=\operatorname{lcm}(1,\ldots,24)$ として
+ある正整数 $N$ により
+\[
+                  L(t)=\frac{e_0\Lambda}{3N}\,\varrho(t)
+                                    \qquad (0<t<1)
+\]
+である．この比例式にも対数条件を課さない．
+\end{theorem}
+
+曲面の滑らかな部分では，二つの実周期の交叉形式を曲面の面積で
+表すことができる．局所モノドロミーの余核に現れる捩れを一様に
+抑えて，この式に偏極との交点数を用いる．
+他方，Xingying Li \cite[式(20.6)]{XLi} によって熱核の
+対角値の対数の微分を抑え，異なる位置で選んだ円筒を比較する．
+
+\begin{theorem}\label{thm:cylinder-axis-density-concavity}
+定理\ref{thm:cylinder-proportional-density}の前半の仮定で，
+$m(t)=\int_0^t\varrho(u)\,du$ を変数とすれば
+\[
+                      (\varrho/L)^{3/2},\qquad \varrho L
+\]
+はともに凹である．同定理の後半の仮定を加えると，
+長さ $t$ について $\varrho$ は凹で，さらに
+\[
+                   -D_t^2\varrho\ge\varrho\,|(\log\mathcal A)'|^2\,dt
+\]
+が成り立つ．区間の調和座標の近似 $f_i$ は直径単位で
+$dd^c f_i\to0$ を局所二乗で満たす．
+\end{theorem}
+
+熱核の対角値の二つの時刻を比べることで，直径単位の Hessian から
+円周方向の成分を取り出せる．
+Bochner 公式と共役微分の部分積分で，複素構造と可換な成分と
+反可換な成分の二乗を別々の測度として計算する．

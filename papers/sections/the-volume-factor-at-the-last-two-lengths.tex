@@ -1,0 +1,32 @@
+% !TeX root = ../interval-cylinders.tex
+\section{最後の二つの長さが同程度のときの体積係数}
+\label{sec:cylinder-last-volume}
+
+\begin{lemma}\label{lem:cylinder-last-volume}
+$k'=2$ のとき
+\begin{equation}\label{eq:cylinder-last-volume}
+           \frac{V_i'}{a_i b_i^2}\longrightarrow
+                    \frac{1}{Q_0 c_\Gamma}=\frac{L_1}{w_0 c_\Gamma}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+命題\ref{prop:cylinder-fifth-data}の一つの典型的な中心で，
+$g_i^b$ での体積測度は
+$(V_i'/(a_i b_i^2))\mu_i^b$ である．
+$V_i'\asymp a_i b_i c_i$ かつ $c_i\asymp b_i$ なので，
+この係数は正の上下界をもつ．極限の平坦トーラスの面積は
+双対格子の余体積の逆数 $1/c_\Gamma$ である．
+従って \eqref{eq:cylinder-fifth-data}の測度は六次元の
+Riemann 体積の $Q_0 c_\Gamma$ 倍となる．
+De Philippis--Gigli \cite[定理1.2]{NC} により，
+体積測度そのものの極限はこの Riemann 体積である．
+両者の係数を比較すればよい．
+\end{proof}
+
+この補題により \eqref{eq:cylinder-four-real-degree}の規格化は
+\begin{equation}\label{eq:cylinder-last-normalization}
+                   (\delta_i'')^{-1}
+             =(1+o(1))\frac{L_1}{w_0 c_\Gamma}\,
+                          r_i t_i D_i^2 d_i^{1/3}
+\end{equation}
+と書ける．

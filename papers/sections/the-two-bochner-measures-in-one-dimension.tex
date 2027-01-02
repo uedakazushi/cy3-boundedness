@@ -1,0 +1,58 @@
+% !TeX root = ../interval-cylinders.tex
+\section{区間上の二つの二乗測度}
+\label{sec:cylinder-axis-measures}
+
+\begin{proposition}\label{prop:cylinder-axis-measures}
+$\lambda_i^\pm$ は局所的に測度として収束し，その極限は
+\begin{equation}\label{eq:cylinder-axis-measures}
+        2\lambda^+=D_t\big(q(l-h)\big),\qquad
+        2\lambda^-=-D_t\big(q(h+l)\big)
+\end{equation}
+である．$D_t$ は長さ座標に関する分布微分である．
+\end{proposition}
+\begin{proof}
+\proofstep{全二乗の極限}
+調和関数の Bochner 公式に $\psi(f_i)$ を掛ける．
+$\psi$ は $f(I)$ にコンパクトな台をもつ滑らかな関数とする．
+Ricci 平坦性から
+\[
+         \int\psi(f_i)|B_i^f|^2\,d\mu_i
+            =-\int\psi'(f_i)|df_i|^2 B_i^f(e_i,e_i)\,d\mu_i .
+\]
+極限は $-\int_I(\psi\circ f)'q'\,dt$ である．
+従って $\lambda^++\lambda^-=D_t q'=-D_t(qh)$ となる．
+
+\proofstep{共役微分}
+$F_i=dd^c f_i$ は実 $(1,1)$ 形式であり，
+$\langle F_i,\kappa_i\rangle=\Delta f_i=0$ である．
+作用素としては $2J B_i^+$ だから
+\[
+      |F_i|^2=2|B_i^+|^2,\qquad
+      F_i(e_i,n_i)=B_i^f(e_i,e_i)+B_i^f(n_i,n_i).
+\]
+原始 $(1,1)$ 形式の Hodge 星は $-F_i\wedge\kappa_i$ であり，
+Stokes の公式から
+\begin{align*}
+   \int\psi(f_i)|F_i|^2\,d\mu_i
+     &=\frac1{V_i}\int\psi'(f_i)\,df_i\wedge d^c f_i
+                                      \wedge F_i\wedge\kappa_i\\
+     &=-\int\psi'(f_i)|df_i|^2 F_i(e_i,n_i)\,d\mu_i .
+\end{align*}
+最後の等式では $e_i,n_i$ の直交補での複素跡が
+$-F_i(e_i,n_i)$ であることを使った．
+命題\ref{prop:cylinder-second-circle}により，右辺の極限は
+\[
+                      -\int_I(\psi\circ f)'q(l-h)\,dt
+\]
+となる．これで $2\lambda^+$ の式を得る．全二乗から引けば
+$2\lambda^-$ の式も従う．
+
+これらの計算は任意の部分列極限で行え，
+試験 $\psi\circ f$ を用いることで測度は一意に決まる．
+$f$ は内側で $C^{1,1}$ 級で微分が正だから，
+任意の内側の滑らかな試験にも $C^1$ 近似で同じ式が成り立つ．
+\end{proof}
+
+特に $q(l-h)$ と $q(h+l)$ はともに局所有界変動の代表をもつ．
+従って周長の対数は局所 Lipschitz であり，その一階微分は
+局所有界変動である．
