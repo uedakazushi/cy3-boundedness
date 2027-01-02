@@ -1,0 +1,41 @@
+% !TeX root = ../surface-characters.tex
+\section{一周の変換による場の大きさの上界}
+\label{sec:a-small-field-at-a-point-with-monodromy}
+
+\begin{proposition}\label{prop:a-small-field-at-a-point-with-monodromy}
+\eqref{eq:the-condition-for-a-full-lattice}の下で
+$b\in\Sigma$ は \eqref{eq:a-positive-proportion-of-small-values}
+を満たす．
+\end{proposition}
+\begin{proof}
+前節の各円周で $p$ の方程式は
+\[
+               p'=M(z_{r,u}')p+\lambda(z_{r,u}) z_{r,u}'
+\]
+である．斉次部分の解行列を $F(0)=I$ でとる．
+\eqref{eq:many-good-circles-at-a-nontrivial-cone}により $F,F^{-1}$
+は一様有界，$F(2\pi)=\exp(2\pi aR)+o(1)$ である．
+$0<a<1$ であるから $I-F(2\pi)$ の逆も一様有界となる．
+周期性と定数変化により
+\[
+            (I-F(2\pi))p(0)
+                = F(2\pi)\int_0^{2\pi} F(t)^{-1}
+                                       \lambda(z_{r,u})z_{r,u}'\,dt
+\]
+である．右辺は $C\ell_r$ 以下の長さをもつので
+$|p(0)|\le C'\ell_r$ となり，一周の全てで $|p|\le C''\ell_r$ となる．
+
+これらの円周の和は
+補題\ref{lem:upper-bounds-for-distances-in-a-rescaled-chart}により
+$B_{C_1\ell_r}(b)$ に入る．
+\eqref{eq:limits-of-the-rescaled-measures}の全変動収束を
+固定円環内で $|z|\in J_r$ の部分に用いると，
+その像の質量は $c_1 m_r^0$ 以上である．実際，極限の密度は
+この円環で正の定数以上で，$J_r$ の長さは $1/2$ 以上である．
+$W$ の連続性により $m_r^0\asymp\ell_r^2$ であるから，
+$\rho_i=\ell_{r_i}\downarrow0$ となる列をとれば前々節の条件を得る．
+\end{proof}
+
+回転の向きによる符号の違いは固定ベクトルがないことに影響しない．
+また，ここでは全ての小さい円周で一周の変換が同一であることを
+使っていない．

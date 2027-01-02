@@ -1,0 +1,42 @@
+% !TeX root = ../surface-characters.tex
+\section{変分の円板にわたる長さの平均}
+\label{sec:averaging-the-length-in-a-disc-of-variations}
+
+前々節の $z_h$ に戻り，$v=\phi(z_h)-\phi(z)$ とする．
+式の中で $D\phi$ は平面ベクトルまたは対応する複素数とし，
+引数を省いた量は $z(t)$ での値とする．
+
+\begin{lemma}\label{lem:averaging-the-length-in-a-disc-of-variations}
+各固定した $a\in C_c^\infty((0,1),\C)$ に対して
+\begin{equation}\label{eq:averaging-the-length-in-a-disc-of-variations}
+  0\le\int_0^1\left(
+          \left|\lambda a'+L\Theta\overline{D\phi}\,a\right|^2+
+                    \frac{8L^2}{h^2}\mathbb E_\xi v\right)dt+o(1)
+\end{equation}
+が成り立つ．$o(1)$ は $L^1(d\boldsymbol\pi)$ で零に収束する．
+\end{lemma}
+\begin{proof}
+\eqref{eq:comparison-with-the-planar-variations}を
+$\xi$ で平均して，両辺の差を $8L/h^2$ 倍する．
+$\lambda|z'|=L$ なので，被積分関数は次の積の平均から
+定数項を引いたものの $8L^2/h^2$ 倍になる．
+\[
+ e^v\left(1+h\frac{\lambda}L\Theta\cdot(a'\xi)
+   +\frac{h^2\lambda^2}{2L^2}
+           \big(|a'\xi|^2-|\Theta\cdot(a'\xi)|^2\big)+O(|h|^3)\right).
+\]
+括弧内の剰余は一様である．
+前節の評価により指数は二次まで展開でき，
+$v/h$ は二次の項で $D\phi\cdot(a\xi)$ に替えられる．
+$\mathbb E_\xi(\xi\otimes\xi)=I_2/4$ と $\mathbb E_\xi\xi=0$
+により，$\mathbb E_\xi v$ の項以外に残るのは
+\[
+   L^2 |D\phi|^2 |a|^2+
+          2L\lambda \Theta\cdot(a'\overline a\,D\phi)
+                       +\lambda^2|a'|^2
+\]
+である．これは表示した平方に等しい．
+\end{proof}
+
+一次の $\mathbb E_\xi v$ はそのままでは $h^2$ で割って
+収束するとは限らない．次にこれを平面の行列の不等式で上から抑える．

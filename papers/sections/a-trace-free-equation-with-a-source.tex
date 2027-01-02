@@ -1,0 +1,36 @@
+% !TeX root = ../surface-characters.tex
+\section{跡を除いた方程式と長さの平方}
+\label{sec:a-trace-free-equation-with-a-source}
+
+最短線上で
+\[
+             q=w^{-\epsilon/2},\quad V=qP,\quad
+                         D=S-\tfrac12 H I_2
+\]
+とおく．$q$ は正で $q'=-\epsilon Hq/2$ である．
+\begin{lemma}\label{lem:a-trace-free-equation-with-a-source}
+次の二式が成り立つ．
+\begin{equation}\label{eq:a-trace-free-equation-with-a-source}
+        V'=qT+\epsilon D V,\qquad
+                 |D|^2 |V|^2=2|V'-qT|^2 .
+\end{equation}
+実数値の $\chi\in W_0^{1,2}(0,1)$ に対して
+\begin{equation}\label{eq:integrating-the-constant-velocity}
+ \begin{split}
+  \int_0^1 2\chi^2|V'-qT|^2\,dt
+        =\int_0^1\big[&2\chi^2(|V'|^2+q^2 L^2)\\
+          &+(8\chi\chi'-2\epsilon H\chi^2)q\langle V,T\rangle\big]\,dt .
+ \end{split}
+\end{equation}
+\end{lemma}
+\begin{proof}
+前節の微分の式に $q$ を掛けると跡の部分が消える．
+跡零の二次の実対称行列では $D^t D=|D|^2 I_2/2$ であるから
+長さの式を得る．積分の等式は交差項
+$-4\chi^2q\langle V',T\rangle$ の微分を部分積分で
+$\chi^2 q$ に移したものである．
+\end{proof}
+
+$D$ のノルムは
+\eqref{eq:the-index-form-for-a-full-normal-plane}の $D$ のノルムと
+一致する．$P=Z$ と $P=U$ で跡を消すための重みは逆数になる．

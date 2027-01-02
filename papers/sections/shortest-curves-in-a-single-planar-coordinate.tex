@@ -1,0 +1,53 @@
+% !TeX root = ../surface-characters.tex
+\section{一つの平面座標で見た最短線}
+\label{sec:shortest-curves-in-a-single-planar-coordinate}
+
+ここから，流束の符号によらず使える内点間の評価を示す．
+まず定理\ref{thm:surface-characters}の全ての場合を扱う．
+命題\ref{prop:an-isothermal-chart-for-the-double-of-the-disc}の
+大域的な円板の表示を用い，円錐点を除いた開円板を $O$ とする．
+$O$ 上では $\phi=\log\lambda,W=\log w$ は局所 $W^{1,2}(dz)$，
+$W$ は連続，$\lambda^{-1}$ は局所有界である．
+$m$ から独立に選んだ二点間の最短線を $[0,1]$ 上で一定の速さ
+$L$ で動き，平面での表示を $z(t)$ とする．
+
+\begin{lemma}\label{lem:shortest-curves-in-a-single-planar-coordinate}
+ほとんど全ての二点に対し経路は $O$ 内にあり，
+$z$ は Lipschitz，$\lambda(z)|z'|=L>0$ がほとんど至る所で成立する．
+さらに $u=\phi,W$ は経路上で $W^{1,2}$ の代表をもち，
+$(u(z))'=Du(z)\cdot z'$ である．
+経路の族は零集合を除いて可算個の部分族に分けることができ，
+各部分族で
+\begin{equation}\label{eq:shortest-curves-in-a-single-planar-coordinate}
+  z([0,1])\subset K\Subset O,\quad
+  L\ge c>0,\quad c\le\lambda(z(t))\le C,\quad
+        (\operatorname{ev}_t)_\#\boldsymbol\pi\le C\,dz
+                         \quad\text{ほとんど全ての }t
+\end{equation}
+となる．$\boldsymbol\pi$ は部分族への制限であり
+$\operatorname{ev}_t$ は時刻 $t$ での平面の点を返す．
+\end{lemma}
+\begin{proof}
+命題\ref{prop:a-boundary-distribution-for-the-four-fields}
+と同じく \cite[系11.5]{XLi}，\cite[系6.17，第12.5節]{BD}
+を用い，両端も含めて正則な内点に限れる．まず像を
+$K\Subset O$ に限る．有界圧縮は $C m$ に対して成り立ち，
+$m=w\lambda^2 dz$ である．座標の有界な弱上勾配から
+$|z'|\le L/\lambda(z)$ を得る．計量速度の逆向きの評価には，
+補題\ref{lem:the-conformal-factor-and-euclidean-tangents}で
+使った平面の可算個のコンパクト部分での計量微分を用いる．
+経路上のほとんど全ての時刻でいずれかの部分の逆像の密度点であり，
+その逆像内からの差商で $L=\lambda(z)|z'|$ となる．
+
+$u$ の滑らかな近似によって経路上で一次微分が二乗収束する．
+実際，誤差の二乗を全ての経路で積分すると，$|z'|^2$ の上界と
+圧縮の $\lambda^2$ が相殺する．値の収束には，平面上で
+$\lambda$ の全ての有限冪の局所可積分性を使う
+（補題\ref{lem:the-oscillation-after-removing-a-logarithmic-pole}
+の証明末尾の二次元 Sobolev 不等式による）．
+部分列で経路上の主張が従う．$\phi(z)$ の連続な代表の一様ノルムと
+$L^{-1}$ を整数で切って分ければ最後の項も得る．
+\end{proof}
+
+平面の面積に対する最後の上界は，座標の中で経路を平行移動して
+一階と二階の変分を調べるために使う．

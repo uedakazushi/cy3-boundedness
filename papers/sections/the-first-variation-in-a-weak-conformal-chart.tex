@@ -1,0 +1,49 @@
+% !TeX root = ../surface-characters.tex
+\section{弱い共形計量での長さの第一変分}
+\label{sec:the-first-variation-in-a-weak-conformal-chart}
+
+以後 $\R^2$ と $\C$ を同一視し，内積を点で表す．
+$\Theta=\lambda(z)z'/L$ とする．
+$a\in C_c^\infty((0,1),\C)$，$|\xi|\le1$ に対し
+$z_h=z+h a(t)\xi$ とする．積は複素数の積である．
+
+\begin{lemma}\label{lem:the-first-variation-in-a-weak-conformal-chart}
+前節の各部分族と十分小さい固定した $h$ について，
+ほとんど全ての経路で
+\begin{equation}\label{eq:comparison-with-the-planar-variations}
+           L\le\int_0^1\lambda(z_h)|z'_h|\,dt
+\end{equation}
+となる．ほとんど全ての経路で $z\in W^{2,2}$ であり，
+\begin{equation}\label{eq:the-first-variation-in-a-weak-conformal-chart}
+  (\lambda(z)\Theta)'=L D\phi(z),\qquad
+              z''=|z'|^2D\phi(z)-2(D\phi(z)\cdot z')z'
+\end{equation}
+が成立する．
+\end{lemma}
+\begin{proof}
+各時刻の評価測度に平行移動を施しても平面上の上界は保たれる．
+速度は一様有界であるから，二次のモジュラスが零の例外曲線族に
+入る経路は零集合である．実際，許容関数の曲線積分の平均を
+Cauchy--Schwarz の不等式によって二乗ノルムで抑えられる．
+よって $\Phi$ の弱上勾配 $\lambda$ により
+\eqref{eq:comparison-with-the-planar-variations}を得る．
+
+$\lambda=e^\phi$ は局所 $W^{1,p}(dz)$，$1<p<2$ で
+$D\lambda=\lambda D\phi$ である．指数の切断と前節の冪の評価でよい．
+$\xi=1$ として第一変分をとる．
+$(\lambda(z_h)-\lambda(z))/h$ は $D\lambda(z)\cdot a$ に
+$L^1(d\boldsymbol\pi\,dt)$ で収束する．滑らかな関数の近似の誤差は
+線分に沿って積分し，平行移動した有界圧縮を使って微分の
+局所 $L^p$ ノルムで抑えられる．
+$|z'|$ は正の二定数で挟まれるから，速度の長さの微分には
+一様な剰余評価がある．正負両方の $h\to0$ で部分列をとり，
+\[
+         0=\int_0^1 (L D\phi(z)\cdot a+\lambda(z)\Theta\cdot a')\,dt
+\]
+をほとんど全ての経路で得る．可算稠密族から全ての試験に移せる．
+これが第一式で，前節と $z'=L\lambda^{-2}(\lambda\Theta)$
+により第二式も従う．
+\end{proof}
+
+ここでは $\lambda$ が平面の $K$ 全体で有界であることを
+使っていない．経路の上で成り立つ二つの上界を区別して用いる．

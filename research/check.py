@@ -3984,4 +3984,37 @@ def check_the_diameter_deficit():
     assert R(20,8)<3 and R(3,20)<R(1,4) and R(6,10)<1
 check_the_diameter_deficit()
 
+# Surface characters §§291–306. Average over a disk, cancellation
+# of the two Christoffel terms, and the weighted index estimate.
+def check_surface_index_form():
+    from sympy import Matrix, eye, trace, integrate, log, factor
+    r=symbols("r",positive=True)
+    assert integrate(8*r*(-log(r)-R(1,2)+r*r/2),(r,0,1))==1
+    assert integrate(2*r*r*r,(r,0,1))/2==R(1,4)
+    a,b,c,d,x,y,u,v,l,L=symbols("a b c d x y u v l L")
+    A=Matrix([[a,-b],[b,a]])
+    Ap=Matrix([[c,-d],[d,c]])
+    T=Matrix([x,y])
+    g=Matrix([u,v])
+    z=Matrix([c,d])*l+L*A*Matrix([x*u+y*v,y*u-x*v])
+    assert expand(z.dot(z)-l*l*(c*c+d*d)
+                  -2*l*L*T.dot(Ap*A.T*g)
+                  -L*L*g.dot(g)*T.dot(T)*(a*a+b*b))==0
+    p=Matrix([a,b])
+    conn=-g*p.T-p*g.T+g.dot(p)*eye(2)
+    assert expand(p.dot(T.dot(T)*g-2*T.dot(g)*T)-T.dot(conn*T))==0
+    D=Matrix([[a,b],[b,-a]])
+    assert D.T*D==trace(D.T*D)/2*eye(2)
+    for eps in [-1,1]:
+        q,H,z,dz,U,dU,t,dt=symbols("q H z dz U dU t dt")
+        # U is <V,T>, and t is the scalar cutoff.
+        dq=-eps*H*q/2
+        deriv=2*t*dt*q*U+t*t*dq*U+t*t*q*dU
+        assert expand(-4*t*t*q*dU+4*deriv-(8*t*dt-2*eps*t*t*H)*q*U)==0
+    assert expand(a*a+2*b*b+R(5,2)*c*c-2*c*(a+b)
+                  -(a-c)**2-2*(b-c/2)**2-c*c)==0
+    assert R(1,5)==1-R(12,5)/3
+    assert R(2,3)+R(1,4)<1
+check_surface_index_form()
+
 print("Auxiliary equalities and finite checks passed.")

@@ -1,0 +1,43 @@
+% !TeX root = ../surface-characters.tex
+\section{場の長さを指数形式に入れる}
+\label{sec:an-index-estimate-with-the-norm-of-the-field}
+
+\begin{theorem}\label{thm:an-index-estimate-with-the-norm-of-the-field}
+絶対定数 $C$ によって，ほとんど全ての最短線に沿い
+\begin{equation}\label{eq:an-index-estimate-with-the-norm-of-the-field}
+       \int_0^1\chi^2\big(|V'|^2+L^2q^2+H^2|V|^2\big)\,dt
+                           \le C\int_0^1 \chi'^2 |V|^2\,dt
+\end{equation}
+が全ての実数値の $\chi\in W_0^{1,2}(0,1)$ に対して成立する．
+\end{theorem}
+\begin{proof}
+$u=|V|$ とする．
+\eqref{eq:the-index-form-for-a-full-normal-plane}で $f=\chi u$ とし，
+左辺から右辺を引く．
+\eqref{eq:a-trace-free-equation-with-a-source}と
+\eqref{eq:integrating-the-constant-velocity}により
+\[
+  0\ge \int_0^1\big(\chi^2 F+\chi\chi' G-\chi'^2u^2\big)\,dt
+\]
+となる．ここで
+\begin{align*}
+ F&=2|V'|^2-u'^2+2q^2L^2+\tfrac52 H^2u^2
+                           -2H\big(uu'+\epsilon q\langle V,T\rangle\big),\\
+ G&=8q\langle V,T\rangle-2uu'-2Hu^2 .
+\end{align*}
+$a=|V'|$，$b=qL$，$c=|H|u$ と書くと
+\[
+           F\ge a^2+2b^2+\tfrac52c^2-2c(a+b)
+                     =(a-c)^2+2(b-c/2)^2+c^2 .
+\]
+この正定値二次形式は $c_0(a^2+b^2+c^2)$ 以上である．
+$|G|\le C_0 u(a+b+c)$ なので Young の不等式で
+$\chi^2F$ の半分までに吸収すれば結論となる．
+\end{proof}
+
+特に両端で $V$ が零となる解はない．そのとき両端の長さ
+$\delta$ の区間で直線的に立ち上がり中央で一の $\chi$ をとると，
+右辺は両端での $|V'|^2$ の積分の定数倍以下となり，零に収束する．
+一方，左辺には $L^2 q^2$ の正の積分が残る．
+円錐点は二端点の分布で零集合なので，この議論をそのまま
+二つの円錐点に使うことはできない．

@@ -1,0 +1,44 @@
+% !TeX root = ../surface-characters.tex
+\section{二階微分の跡を取り出す正の核}
+\label{sec:a-positive-kernel-for-the-trace-of-the-hessian}
+
+平面上で
+\[
+  J(x)=\frac4\pi\left(\log\frac1{|x|}-\frac12+\frac{|x|^2}2\right)
+                  \boldsymbol 1_{\{|x|<1\}},\qquad J_r(x)=r^{-2}J(x/r)
+\]
+とする．$J\ge0$，$\int J\,dz=1$ で $J\in W^{1,1}(\R^2)$，
+\[
+     \Delta_0 J=\frac8\pi\boldsymbol 1_{\{|x|<1\}}\,dz-8\delta_0
+\]
+である．実際，単位円で関数も動径微分も零となる．
+$r(t)=|ha(t)|$ として $r(t)>0$ で
+\begin{equation}\label{eq:a-positive-kernel-for-the-trace-of-the-hessian}
+    \frac8{h^2}\mathbb E_\xi v
+                     = |a|^2(\Delta_0\phi*J_{r(t)})(z(t))
+\end{equation}
+が成り立つ．右辺は $D\phi$ と $DJ_r$ の畳み込みで定義できる．
+$r=0$ では両辺を零とする．
+
+\begin{lemma}\label{lem:convolution-at-a-radius-dependent-on-time}
+$g\in L^p_{\mathrm{loc}}(O)$，$p=1,2$ に対して
+$g*J_{r(t)}$ は $g$ に $L^p(d\boldsymbol\pi\,dt)$ で収束する．
+ここでは経路上で評価し，$r=0$ での畳み込みを恒等とする．
+さらに，$r$ の変化からくる微分について
+\begin{equation}\label{eq:convolution-at-a-radius-dependent-on-time}
+   |a|^2 r'(t)
+      \left(g*\partial_r J_{r}\right)(z(t))\to0
+                                    \quad\text{in }L^p(d\boldsymbol\pi\,dt)
+\end{equation}
+である．$r=0$ でこの項は零とおく．
+\end{lemma}
+\begin{proof}
+前半は圧縮の上界と平行移動の強連続性による．
+後半で $r\partial_r J_r$ は，積分が零の可積分関数
+$-2J-x\cdot DJ$ を同じように拡大したものである．
+$|a|^2|r'|/r\le|a||a'|$ であるから，$g(z(t))$ を畳み込みの
+中で引き，同じ強連続性を使えばよい．
+\end{proof}
+
+この微分の項は，次節で二階微分の一方を時間に沿って
+部分積分するときに現れる．

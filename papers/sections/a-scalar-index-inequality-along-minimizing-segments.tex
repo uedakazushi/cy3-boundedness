@@ -1,0 +1,52 @@
+% !TeX root = ../surface-characters.tex
+\section{最短線に沿う指数形式の不等式}
+\label{sec:a-scalar-index-inequality-along-minimizing-segments}
+
+\begin{theorem}\label{thm:a-scalar-index-inequality-along-minimizing-segments}
+定理\ref{thm:surface-characters}の設定で，ほとんど全ての二点の間の
+最短線 $\gamma$ に沿い，$X=\dot\gamma$，
+$H=(\log w(\gamma))'$ とする．全ての実数値の
+$f\in W_0^{1,2}(0,1)$ に対して
+\begin{equation}\label{eq:a-scalar-index-inequality-along-minimizing-segments}
+        \int_0^1 (H^2+\mathcal P(X)) f^2\,dt
+             \le \int_0^1 (f'^2+2ff'H)\,dt
+\end{equation}
+が成立する．$\cN\subset E$ の場合には特に
+\begin{equation}\label{eq:the-index-form-for-a-full-normal-plane}
+      \int_0^1 \left(\tfrac52 H^2+|D|^2\right) f^2\,dt
+               \le \int_0^1(f'^2+2ff'H)\,dt,\qquad
+                  D=C_X-\tfrac12 H I_2 .
+\end{equation}
+いずれも任意の区間へのアフィンな時間変更で成り立つ．
+\end{theorem}
+\begin{proof}
+\eqref{eq:averaging-the-length-in-a-disc-of-variations}に
+前節の上界を用い，誤差がほとんど全ての経路で零に収束する
+部分列をとる．$a$ は可算稠密族から選び，経路を固定してから
+全ての複素数値の $a\in W^{1,2}_0(0,1)$ に延長する．実際，
+$\lambda(z)\in W^{1,2}$，$D\phi(z),H\in L^2$，
+$\mathcal P(X)\in L^1$ であり，$a$ の近似は一様収束もする．
+これで
+\[
+   \int_0^1 \lambda^2|a|^2(H^2+\mathcal P(X))\,dt
+     \le\int_0^1 \left(
+        |\lambda a'+L\Theta\overline{D\phi}\,a|^2
+                         +(\lambda^2 |a|^2)'H\right)dt
+\]
+となる．
+
+$B_1=L\Theta\overline{D\phi}/\lambda$ とおく．
+$\re B_1=(\phi(z))'$ であるから，実数値の $f$ に対し
+\[
+             a(t)=\frac{f(t)}{\lambda(z(t))}
+                        \exp\left(-\ii\int_0^t\im B_1(s)\,ds\right)
+\]
+ととると $\lambda^2|a|^2=f^2$ であり，右辺の平方は $f'^2$
+に等しい．これで第一の式を得る．
+$\cN\subset E$ ならば
+\eqref{eq:the-normal-plane-and-the-last-complex-line}により
+$\tr C_X=H$，$\mathcal P(X)=|C_X|^2+H^2$ なので第二の式も従う．
+\end{proof}
+
+これは曲率や $\log w$ の二階微分を最短線上の関数として
+仮定しない指数形式の評価である．

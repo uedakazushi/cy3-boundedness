@@ -1,0 +1,41 @@
+% !TeX root = ../surface-characters.tex
+\section{円錐点を囲む円周の一群}
+\label{sec:many-good-circles-at-a-nontrivial-cone}
+
+$b\in\Sigma$ をとり，平面の原点を $b$ に対応させる．
+接錐の角度は $2\pi(1-a)$ で $0<a<1$ である．
+$\ell_r$ と $\lambda_r$ は
+第\ref{sec:the-metric-and-measure-at-a-planar-scale}節のものとする．
+$u\in[1,2]$ で $z_{r,u}(t)=ru\exp(\ii t)$ とし，
+\eqref{eq:the-planar-equation-for-the-affine-field}の行列値の
+一次形式を
+\[
+          M=-\alpha R+\epsilon\lambda\sum_j C_{e_j}dz_j
+\]
+と書く．
+
+\begin{lemma}\label{lem:many-good-circles-at-a-nontrivial-cone}
+十分小さい各 $r$ で Lebesgue 測度が $1/2$ 以上の
+$J_r\subset[1,2]$ をとり，$u\in J_r$ について一様に
+\begin{align}
+      \int_0^{2\pi} |M(z_{r,u}')-aR|\,dt&=o(1),\notag\\
+      \int_0^{2\pi} \lambda(z_{r,u}) |z_{r,u}'|\,dt&\le C\ell_r
+                   \label{eq:many-good-circles-at-a-nontrivial-cone}
+\end{align}
+とできる．さらにこの各円周で $p$ は絶対連続かつ周期的で
+\eqref{eq:the-planar-equation-for-the-affine-field}に従う代表をもつ．
+\end{lemma}
+\begin{proof}
+命題\ref{prop:limiting-holonomy-at-an-interior-point}の
+証明通り，最初の積分の $u$ に関する積分が零に近づく．
+従って長さ $1/4$ 以下の例外を除き一様に零に近づく．
+第二の積分を $\ell_r$ で割ると
+$\int_0^{2\pi}u\lambda_r(u\exp(\ii t))\,dt$ である．
+\eqref{eq:limits-of-the-rescaled-measures}より $u$ に関する積分は
+一様有界であり，やはり長さ $1/4$ 以下の例外を除いて
+一様有界となる．$p$ の主張には前記の平面での Sobolev 性と
+極座標での Fubini の定理を使う．
+\end{proof}
+
+円周の集合をこの大きさでとることにより，次節で
+場が小さい部分に質量の下界も得られる．

@@ -1,0 +1,40 @@
+% !TeX root = ../surface-characters.tex
+\section{最短線の平行枠でのアフィンな場}
+\label{sec:the-affine-fields-on-almost-every-shortest-curve}
+
+最短線の上で $\Theta$ を第一列，$R\Theta$ を第二列とする
+直交行列を $O_t$ と書く．平面で同じ $O$ を開集合にも使ったが，
+ここでは添字 $t$ を付けて区別する．
+
+\begin{lemma}\label{lem:the-affine-fields-on-almost-every-shortest-curve}
+ほとんど全ての最短線で，$P=O_t^{-1}p(z(t))$ は端点での値を含めて
+絶対連続な代表をもち，
+\begin{equation}\label{eq:the-affine-fields-on-almost-every-shortest-curve}
+        P'=T+\epsilon S P,\qquad
+          T=(L,0)^t,\quad S=O_t^{-1} C_X O_t,\quad
+          \tr S=H
+\end{equation}
+となる．$C_X$ は等温正規直交枠での行列である．
+係数 $S$ は二乗可積分である．また
+$(B(\gamma))'=\langle P,T\rangle$ が成立する．
+\end{lemma}
+\begin{proof}
+\eqref{eq:the-first-variation-in-a-weak-conformal-chart}
+から，$\Theta'=(L/\lambda)
+  (D\phi-(D\phi\cdot\Theta)\Theta)=-\alpha(z')R\Theta$ である．
+従って $O_t'=-\alpha(z') R O_t$ である．
+\eqref{eq:shortest-curves-in-a-single-planar-coordinate}により，
+局所 $W^{1,q}$ の $p$ の滑らかな近似は経路上で部分列について
+$W^{1,q}$ 収束し，微分は $Dp(z)z'$ になる．端点での一致には，
+平面でほとんど至る所収束する近似を選び，二端点の分布も
+平面の面積に絶対連続であることを用いる．
+\eqref{eq:the-planar-equation-for-the-affine-field}を使って
+$O_t^{-1}p$ を微分すると歪対称な項が消え，主張の方程式を得る．
+$\tr S=H$ は \eqref{eq:the-normal-plane-and-the-last-complex-line}
+による．$|C|^2$ は内部で局所的に $\nu$ に関して可積分なので，
+有界圧縮から係数の二乗可積分性を得る．
+原始関数 $B$ にも同じ近似を使えば最後の式を得る．
+\end{proof}
+
+この式の利点は速度 $T$ が定ベクトルであることにある．
+最短線を一つ固定して，その全体で同じ二次元の空間を使える．

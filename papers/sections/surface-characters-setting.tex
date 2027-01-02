@@ -709,3 +709,38 @@ $a_\beta>0$ は $x$ によらない．基点を移しその単位球の質量を
 定理\ref{thm:a-measured-tangent-with-many-terminal-points}と
 系\ref{cor:necessary-diameter-deficits-at-a-flux-concentration}で
 もとの点と接空間の両方に評価を残す．
+
+\subsection{最短線に沿う指数形式と円錐点の個数}
+
+\begin{theorem}\label{thm:the-index-form-and-the-number-of-cone-points}
+定理\ref{thm:surface-characters}の設定で次が成立する．
+\begin{enumerate}
+ \item ほとんど全ての二点を結ぶ定速最短線 $\gamma$ に沿い，
+ $X=\dot\gamma$，$H=(\log w(\gamma))'$ として
+ \[
+        \int_0^1 (H^2+\mathcal P(X)) f^2\,dt
+                 \le\int_0^1(f'^2+2ff'H)\,dt
+                           \qquad(f\in W^{1,2}_0(0,1)).
+ \]
+ $\mathcal P$ は \eqref{eq:the-defect-of-the-vertical-trace}の
+ 非負二次形式である．
+ \item $J\cH\subset A$ または
+ $J\cH\subset E,\ \dim A=1,\ A\not\subset J\cH$ とする．
+ 円板の内部の二次元 Euclid 正則点でない点は高々一つである．
+\end{enumerate}
+\end{theorem}
+
+第一項は，滑らかな曲面での第二変分と
+\eqref{eq:the-directional-inequality-in-planar-coordinates}の
+組合せに当たる．ここでは計量の二階微分に連続性を置けない．
+補題\ref{lem:averaging-the-length-in-a-disc-of-variations}で
+長さを円板の変位について平均し，命題\ref{prop:the-measure-inequality-on-a-moving-disc}
+で平面上の測度の不等式を用いる．
+定理\ref{thm:a-scalar-index-inequality-along-minimizing-segments}
+で第一項が従う．第二項の二つの場合には
+命題\ref{prop:a-primitive-of-each-of-the-two-affine-fields}で
+円板全体の原始関数を得る．
+定理\ref{thm:an-index-estimate-with-the-norm-of-the-field}で
+その勾配を密度の冪で直して第一項に用い，
+定理\ref{thm:at-most-one-cone-point-in-the-interior-of-the-disc}で
+内点の周りの回転と組み合わせる．

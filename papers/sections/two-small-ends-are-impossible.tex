@@ -1,0 +1,54 @@
+% !TeX root = ../surface-characters.tex
+\section{二つの内点の近くで同時に場を小さくできないこと}
+\label{sec:two-small-ends-are-impossible}
+
+内点 $b$ が，ある $\rho_i\downarrow0$，$c>0$，$C<\infty$
+について
+\begin{equation}\label{eq:a-positive-proportion-of-small-values}
+      m\{x\in B_{C\rho_i}(b):\ |P_0(x)|\le C\rho_i\}\ge c\rho_i^2
+\end{equation}
+を満たすときの個数を考える．列と定数は点に応じて変わってよい．
+
+\begin{proposition}\label{prop:two-small-ends-are-impossible}
+\eqref{eq:the-condition-for-a-full-lattice}の下で
+\eqref{eq:a-positive-proportion-of-small-values}を満たす内点は
+高々一つである．
+\end{proposition}
+\begin{proof}
+異なる二点 $b_0,b_1$ が満たすと仮定する．
+各点の列から尺度 $\rho_0,\rho_1$ を一つずつとり，それぞれ
+\eqref{eq:a-positive-proportion-of-small-values}の左辺の集合で
+$m$ を確率に直し，両端を独立にとる．
+$C$ は両点で共通の上界にする．最短線の速さ $L$ は
+$d(b_0,b_1)/2$ 以上，一以下である．
+
+\proofstep{両端での圧縮}
+$0\le t\le\rho_0<1/2$ では他端を固定して測度収縮を使うと
+評価測度は $C'\rho_0^{-2}m$ 以下である．また像は
+$B_{(C+1)\rho_0}(b_0)$ にある．従って
+\[
+   \mathbb E\left(\int_0^{\rho_0}|S|\,dt\right)^2
+          \le C'\int_{B_{(C+1)\rho_0}(b_0)} |C_{\mathrm{cub}}|^2\,dm=o(1).
+\]
+$C_{\mathrm{cub}}$ は定数と区別した対称三次形式 $C$ である．
+局所可積分性には
+\eqref{eq:all-horizontal-connection-coefficients-in-area}と
+$m\le C'\nu$ を用いた．他端の区間 $[1-\rho_1,1]$ でも同様である．
+従って両端の $|S|$ の積分がともに一以下で，前節の評価が使える
+最短線を選べる．
+
+\proofstep{二つの異なる幅の切断}
+\eqref{eq:the-affine-fields-on-almost-every-shortest-curve}と
+Gronwall の不等式より，両端の各区間で
+$|P|\le C''\rho_j$ である．$w$ は二点の固定した小近傍で正の
+二定数で挟まれるから $|V|\le C_0\rho_j$ も成立する．
+この両端の区間で零から一または一から零まで線型に変わり，
+間で一となる $\chi$ を前節に使う．右辺は
+$C_1(\rho_0+\rho_1)$ 以下である．これに対し，固定した
+十分小さい $d>0$ に対し $[d,2d]$ では $b_0$ の固定近傍の中に
+とどまり，$\chi=1$ で $L,q$ の正の下界が使える．
+従って左辺には正の下界があり矛盾する．
+\end{proof}
+
+ここでは二点の周りの平面座標の半径を合わせる必要も，
+両点を結ぶ最短線が一意であることも必要としない．

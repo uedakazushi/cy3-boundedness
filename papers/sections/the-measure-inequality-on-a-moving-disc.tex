@@ -1,0 +1,66 @@
+% !TeX root = ../surface-characters.tex
+\section{動く円板上での測度の不等式}
+\label{sec:the-measure-inequality-on-a-moving-disc}
+
+$\gamma$ をもとの曲面上の経路，$X=\dot\gamma$ とする．
+その等温正規直交枠での成分は $\lambda z'=L\Theta$ である．
+$H=(W(z))'=DW(z)\cdot z'=\langle h,X\rangle$ と書く．
+
+\begin{proposition}\label{prop:the-measure-inequality-on-a-moving-disc}
+$f^2=\lambda^2 |a|^2$ とおくと
+\begin{equation}\label{eq:the-measure-inequality-on-a-moving-disc}
+   \int_0^1 \frac{8L^2}{h^2}\mathbb E_\xi v\,dt
+          \le\int_0^1 \big((f^2)'H
+                      -f^2(H^2+\mathcal P(X))\big)\,dt+o(1)
+\end{equation}
+である．誤差は $L^1(d\boldsymbol\pi)$ で零に近づく．
+ここで分母の $h$ は変分の実数の幅である．
+\end{proposition}
+\begin{proof}
+平面の対称行列を
+\[
+     B=-D\phi\otimes DW-DW\otimes D\phi+(D\phi\cdot DW)I
+                                  +DW\otimes DW+\Pi
+\]
+とする．成分は局所可積分である．
+\eqref{eq:the-directional-inequality-in-planar-coordinates}から
+$(\Delta_0\phi)I+D^2 W+B\le0$ である．これを $J_r$ と
+畳み込み，$f^2 z'\otimes z'$ で縮約する．
+$|z'|^2=L^2/\lambda^2$ と
+\eqref{eq:a-positive-kernel-for-the-trace-of-the-hessian}により
+左辺の積分は
+\[
+      -\int_0^1 f^2\big((D^2W*J_r)(z',z')+(B*J_r)(z',z')\big)\,dt
+\]
+以下となる．引数を省いた畳み込みは $z(t)$ で評価する．
+
+\proofstep{時間に沿う部分積分}
+$A_h=DW*J_r$ とおく．上の $D^2W$ の項は
+\[
+      \int_0^1\big((f^2)' A_h\cdot z'+ f^2 A_h\cdot z''
+                         +f^2 r'(DW*\partial_r J_r)\cdot z'\big)\,dt
+\]
+に等しい．これらの操作はまず平面の行列の不等式全体を
+非負の滑らかな核で平滑化してから行える．このときも
+$f^2,z'$ は元の経路のものを使う．$r(t)>0$ の区間で部分積分し，
+端では $a=0$ なので境界項はない．
+平滑化を外すには $h$ を固定する．
+$|a|^2\|DJ_r\|_1\le C|a|/|h|$ と
+$|a|^2|r'|\|\partial_r J_r\|_1\le C|a||a'|$ である．
+従って $D\phi,DW$ の局所二乗収束，$B$ の局所一乗収束，
+圧縮の上界と $(f^2)',z''\in L^2(d\boldsymbol\pi\,dt)$ から
+全ての項が $L^1(d\boldsymbol\pi\,dt)$ で収束する．
+二階微分には $J_r$ に一階を移した表示を使っている．
+
+\proofstep{一次の項の相殺}
+前節の補題を用いて $h\to0$ とすれば，右辺は
+\[
+           \int_0^1\big((f^2)'H+f^2(DW\cdot z''-B(z',z'))\big)\,dt
+\]
+に収束する．\eqref{eq:the-first-variation-in-a-weak-conformal-chart}
+により $DW\cdot z''$ は $B$ の初めの三項の縮約と一致する．
+残りは $H^2+\mathcal P(X)$ なので結論となる．
+\end{proof}
+
+非負な測度の経路への制限を定義する必要はない．
+符号を使ってから残った可積分な項だけを経路に戻した．

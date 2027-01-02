@@ -1,0 +1,50 @@
+% !TeX root = ../surface-characters.tex
+\section{動く円板での指数関数の剰余}
+\label{sec:an-exponential-remainder-in-a-moving-disc}
+
+$\mathbb E_\xi$ は複素平面の単位円板の一様分布による平均とする．
+$K\Subset O$，$z_0\in K$ で，$a$ はひとまず定数とし
+\[
+                    v=\phi(z_0+h a\xi)-\phi(z_0)
+\]
+と書く．
+
+\begin{lemma}\label{lem:an-exponential-remainder-in-a-moving-disc}
+$|a|\le C_0$ で一様に
+\begin{equation}\label{eq:an-exponential-remainder-in-a-moving-disc}
+        \int_K\mathbb E_\xi|e^v-1-v-v^2/2|\,dz_0=o(h^2)
+\end{equation}
+が成立する．また $v/h$ は $D\phi(z_0)\cdot(a\xi)$ に
+$L^2(dz_0\,d\mathbb P_\xi)$ で一様に近づく．
+\end{lemma}
+\begin{proof}
+最後の主張は平行移動の強連続性から従う．
+$r=|ha|>0$ とし，$B=B_r(z_0)$ の平面平均を
+$[\phi]_B$ と書く．
+\[
+             v=v_1+v_2,\quad
+  v_1=\phi(z_0+h a\xi)-[\phi]_B,\quad v_2=[\phi]_B-\phi(z_0)
+\]
+とする．$-2\phi-W$ の劣調和性と $W$ の連続性により
+$v_2\le o(1)$ がほとんど全ての中心で一様に成り立つ．
+$A_B=\|D\phi\|_{L^2(B,dz)}$ とすると二次元の Sobolev 不等式から
+\[
+     (\mathbb E_\xi |v_1|^k)^{1/k}\le C\sqrt{k} A_B\qquad (k\ge2).
+\]
+$A_B$ は一様に零に近づくから指数の級数と Cauchy--Schwarz
+の不等式により
+$\mathbb E_\xi(|v_1|^3 e^{|v_1|})\le C A_B^3$ である．
+
+$J(u)=e^u-1-u-u^2/2$ とする．$|v_1|\ge |v_2|$ の部分では
+$|J(v)|\le C|v_1|^3e^{|v_1|}$ である．ここでは $v_2$ の
+正の部分の一様上界を使った．残りでは
+$|J(v)|\le C v_2^2\min\{|v_2|,1\}$ となる．
+$\int_K A_B^2\,dz_0\le\pi r^2\int_{K'}|D\phi|^2\,dz$ であり，
+$K'\Subset O$ は少し広げたコンパクト部分である．一方，
+$v_2/h$ は最後の主張を $\xi$ で平均すると $L^2$ で零に収束する．
+以上を足せば \eqref{eq:an-exponential-remainder-in-a-moving-disc}
+を得る．$a=0$ では剰余は零である．
+\end{proof}
+
+特に $z_0=z(t)$，$a=a(t)$ としても，平面の面積に関する
+圧縮の上界により同じ収束を $d\boldsymbol\pi\,dt$ の積分で使える．

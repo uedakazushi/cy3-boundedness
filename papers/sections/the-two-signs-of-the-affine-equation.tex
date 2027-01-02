@@ -1,0 +1,57 @@
+% !TeX root = ../surface-characters.tex
+\section{アフィンな場の二つの符号}
+\label{sec:the-two-signs-of-the-affine-equation}
+
+以下 \eqref{eq:the-condition-for-a-full-lattice} を仮定する．
+\[
+   (P_0,\epsilon)=
+     \begin{cases}
+       (Z,-1) &(\cN\subset A),\\
+       (U,+1)&(\cN\subset E,\ \dim A=1,\ A\not\subset\cN)
+     \end{cases}
+\]
+と書く．第一行は定理\ref{thm:a-field-with-constant-divergence-in-the-frames}，
+第二行は命題\ref{prop:two-components-on-the-second-torus}の
+証明の場である．いずれも
+\begin{equation}\label{eq:the-two-signs-of-the-affine-equation}
+          \nabla_X P_0=X+\epsilon C_X P_0,\qquad
+                             |P_0|\in L^{3,\infty}(m)
+\end{equation}
+を満たす．第一の式はまず辺に沿う熱勾配の枠での微分である．
+
+\begin{lemma}\label{lem:the-two-signs-of-the-affine-equation}
+内点の等温座標の正規直交枠で $P_0$ の二成分を列 $p$ とする．
+円錐点を含めて平面である $q>1$ について
+\begin{equation}\label{eq:the-planar-equation-for-the-affine-field}
+   p\in W^{1,q}_{\mathrm{loc}},\qquad
+    \partial_j p=\lambda E_j+(-\alpha_j R+\epsilon\lambda C_{e_j})p .
+\end{equation}
+$E_j$ は標準基底，$\alpha=*D\phi$ とする．特に
+$u=\log(1+|p|^2)/2$ は平面の局所 $W^{1,2}$ に属する．
+\end{lemma}
+\begin{proof}
+$f\in C_c^\infty(\R^2)$ に対して
+補題\ref{lem:differentiating-the-mark-in-an-isothermal-frame}と
+命題\ref{prop:removing-the-cutoff-for-functions-of-a-lattice}の
+手続きを用いる．枠を変えるときの直交行列は成分 $p$ に作用し，
+$f$ の微分の中で $p$ は有界な範囲に限られる．追加される
+非斉次項は，曲面の単位方向で $df(p)$ のその方向での値なので
+一様有界である．従って熱勾配の枠での切断と等温座標の枠への
+近似の二乗上界は同じであり，平面での追加項は
+$\lambda df(p)E_j$ で局所二乗可積分である．よって
+$f(p)$ は局所 $W^{1,q}$，$q<2$ で，右辺に $df(p)$ を
+施したものを微分にもつ．
+
+$\lambda^{-1}$ は局所有界で，$w$ は内側で正の下界をもつから，
+$p$ は平面上で局所 $L^{5/2}$ に属する．
+$\lambda C_{e_j}\in L^2_{\mathrm{loc}}$，
+$\alpha\in L^s_{\mathrm{loc}}$，$s<2$ なので，$s$ を二に近く
+とれば右辺の全体は局所 $L^q$，$q>1$ に属する．
+$f$ に $p$ の各成分を半径 $N$ で切り，微分を一様有界にした関数を
+使って $N\to\infty$ とすれば式を得る．
+$u$ の微分では歪対称な項が消え，
+$|Du|\le C\lambda(1+|C|)$ となるので最後の主張も従う．
+\end{proof}
+
+$\lambda E_j$ は平面の定ベクトルを曲面上の正規直交枠で
+表示した項である．この項は後に正の積分を与える．

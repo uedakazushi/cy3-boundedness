@@ -1,0 +1,57 @@
+% !TeX root = ../surface-characters.tex
+\section{二つの場に対する大域的な原始関数}
+\label{sec:a-primitive-of-each-of-the-two-affine-fields}
+
+\begin{proposition}\label{prop:a-primitive-of-each-of-the-two-affine-fields}
+$P_0$ は $Y$ 上の実数値関数 $B$ の勾配であり，
+$B\in\mathcal D$ である．定数の差を除き一意で，
+$0<\alpha<1/5$ に対して $\alpha$-Hölder 連続な代表をもつ．
+$P_0=Z$ の場合，内部で $\Delta_m B=2$ であり，境界の汎関数は
+\[
+              \mathcal F(\eta)=2\int\eta\,dm+\int\langle dB,d\eta\rangle\,dm
+\]
+で与えられる．
+\end{proposition}
+\begin{proof}
+開円板の座標で一次形式 $\lambda p\cdot dz$ を考える．
+円錐点の外では局所的に $\lambda$ の全ての有限冪が可積分で，
+$D\lambda=\lambda D\phi$ である．前節との積の微分をとれる．
+\eqref{eq:the-planar-equation-for-the-affine-field}で
+$\partial_1(\lambda p_2)-\partial_2(\lambda p_1)$ を計算すると，
+$\alpha_1=-\phi_2,\ \alpha_2=\phi_1$ の項と $D\lambda$ の項が
+相殺し，残りも $C$ の対称性で零となる．
+一方，系\ref{cor:three-lengths-for-the-normal-plane}により
+$w^{-1}\in L^{4,\infty}(m)$ である．従って
+\[
+                  \int|\lambda p|^2\,dz
+                  =\int |P_0|^2w^{-1}\,dm<\infty
+\]
+である．円錐点は局所有限で一点の平面での二次容量は零なので，
+対数的に切断して円板内部全体で閉じていることを得る．
+
+円板上に $DB=\lambda p$ を満たす $W^{1,2}(dz)$ の関数がある．
+実際，同心の小円板で平滑化して原始関数をとり，固定した内側の
+円板での平均を零にして Poincaré 不等式を使えば，単位円板まで
+一様に二乗ノルムを抑えて極限がとれる．この関数を上下で切って
+有界にすると，実軸または円周の近くで反射し平滑化して，
+一様有界な滑らかな関数で $W^{1,2}(dz)$ 近似できる．
+ほとんど至る所収束する部分列で $\nu$ に関する二乗収束もある．
+命題\ref{prop:the-area-form-in-a-half-disc}と
+命題\ref{prop:the-dirichlet-space-for-area}から切断した関数は
+$\mathcal D$ に入り，勾配は対応する部分で $P_0$ である．
+切断を外すと勾配は $L^2(\nu)$ で強収束する．
+\eqref{eq:the-area-poincare-inequality}とほとんど至る所での
+収束により定数部分も収束し，$\mathcal D$ の主張を得る．
+
+最後に $m(B_r)\ge c r^{12/5}$ で，$|dB|\in L^p(m)$，$p<3$ である．
+$m$ の二乗の Poincaré 不等式と Hölder の不等式から
+$12/5<p<3$ に対し各球で $B$ の平均振動は $C_p r^{1-12/(5p)}$
+以下である．半径を半分ずつにして平均の差を足し，
+二点間では距離と同程度の半径の平均を比較すれば連続性を得る．
+一意性も Poincaré 不等式による．$Z$ の場合の式は
+定理\ref{thm:the-positive-flux-in-the-interior}と
+命題\ref{prop:a-boundary-distribution-for-the-four-fields}による．
+\end{proof}
+
+この原始関数は実数値であり，指標に作用するポテンシャルとは
+別に，円板全体で一価にとれる．
