@@ -1,0 +1,44 @@
+% !TeX root = ../interval-cylinders.tex
+\section{誤差が消える部分での中心の選択}
+\label{sec:cylinder-zero-set-centres}
+
+次の選択には，区間上での弱収束だけを用いる．
+
+\begin{lemma}\label{lem:cylinder-zero-set-centres}
+第\ref{sec:cylinder-mass-per-level}節の $I$ で，非負な関数 $F_i$ が
+局所的に $\mu_i$ について一乗積分で有界であり，
+$(t_i^0)_*(F_i\mu_i)$ が内側で測度 $\lambda$ に弱収束するとする．
+コンパクト集合 $C\subset I$ が正の長さをもち，$\lambda(C)=0$
+ならば，$t_*\in C$ に収束する中心を，
+補題\ref{lem:cylinder-small-derivative}，
+\ref{lem:cylinder-mass-per-level}と
+\eqref{eq:cylinder-level-maximal}の条件を保って
+\[
+                       \int_{B'_R} F_i\,dm_i\longrightarrow0
+                                   \quad(R>0\text{ 固定})
+\]
+と選べる．
+\end{lemma}
+\begin{proof}
+$C$ の開 $\delta$ 近傍を $C_\delta$ とする．
+$\delta\downarrow0$ で $\lambda(\overline{C_{2\delta}})\to0$ であり，
+一方 $(t_i^0)_*\mu_i$ の $C_\delta$ における質量の下極限は
+$\int_C\varrho\,dt>0$ 以上である．
+従って $\delta_i\downarrow0$ を十分ゆっくり選べば
+\[
+  r_i/\delta_i\to0,\quad
+   \int_{\{t_i^0\in C_{2\delta_i}\}} F_i\,d\mu_i\to0,\quad
+     \liminf_i\mu_i\{t_i^0\in C_{\delta_i}\}>0
+\]
+である．中央の積分に用いた関数を領域の外で零とし，
+中心つき極大作用素を施す．積分の平方根を超える集合の測度は
+弱型評価により零に近づく．積分が零なら最大値の条件は
+ほとんど至る所で自動的である．
+残った正の測度の集合から既に課した諸条件を満たす中心を選ぶ．
+$t_i^0$ は一様 Lipschitz であるから，$B'_R$ では十分先で
+$t_i^0\in C_{2\delta_i}$ となり，上の極大上界と倍加性が使える．
+\end{proof}
+
+従って，ある測度について長さに関する密度が零の集合が正の長さを
+もてば，特異部分の台を測度論的に除いてこの選択を使える．
+特異部分の位相的な台が稠密である可能性を許している．

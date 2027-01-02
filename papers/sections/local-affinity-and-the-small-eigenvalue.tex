@@ -1,0 +1,78 @@
+% !TeX root = ../interval-cylinders.tex
+\section{局所的な一次性と最小固有値}
+\label{sec:cylinder-local-primitive-spectrum}
+
+$\lambda_{{\mathrm{pr}},i}$ は直径単位での前節の最小固有値とする．
+第\ref{sec:interval-cylinders-setting}節の二仮定と
+$u_i\asymp r_i$ を課す．$b_2(X_i)=1$ は指数型完全列から従う．
+
+\begin{proposition}\label{prop:cylinder-local-primitive-spectrum}
+$\limsup_i\lambda_{{\mathrm{pr}},i}>0$ ならば，
+$\lambda^+$ の長さに関する絶対連続部分の密度 $g_+$ は
+\begin{equation}\label{eq:cylinder-inverse-plus}
+                         1/g_+\in L^1_{\mathrm{loc}}(0,1)
+\end{equation}
+を満たす．零での逆数は $+\infty$ とする．
+\end{proposition}
+\begin{proof}
+正の下界をもつ部分列に移る．
+内側の開区間 $I_0\Subset I$ を固定し，
+$f(I_0)$ にコンパクトな台をもつ非負の滑らかな関数 $\psi$ で
+$\int\psi\,d\zeta=1$ となるものをとる．
+第\ref{sec:cylinder-mass-per-level}節の帯で
+\[
+        \alpha_i=\psi(f_i)\,df_i\wedge d^c f_i,\qquad
+        \langle\alpha_i,\kappa_i\rangle=\psi(f_i)|df_i|^2,\qquad
+        d\alpha_i=-\psi(f_i)\,df_i\wedge dd^c f_i
+\]
+とし，帯の外で零とする．これは二乗が零の実 $(1,1)$ 形式である．
+\eqref{eq:cylinder-level-flux}から前節の $c=c(\alpha_i)$ は
+$\ell_i/3\to1/3$ である．
+
+\proofstep{切断関数によらない原始関数の上界}
+補題\ref{lem:cylinder-primitive-spectrum}の証明で
+$\|d v(\alpha_i)\|_2$ の上界を $\psi$ によらずにとれる．
+実際，同じ条件を満たす $\psi_0$ を一つ固定し，
+$\Psi'=\psi-\psi_0$ でコンパクトな台をもつものをとると
+$|\Psi|\le1$ である．トレースの差は
+\[
+           \Div\big(\Psi(f_i)\nabla f_i\big)
+                    =(\psi-\psi_0)(f_i)|df_i|^2
+\]
+である．右辺は平均零で，左辺の発散に入る場の長さは一様有界である．
+したがって $\psi$ と $\psi_0$ に対応する二つの解の差を掛けて積分すれば，
+勾配の差の二乗積分ノルムは有界である．$\psi_0$ の解は前節の
+評価で抑えられる．
+
+\proofstep{逆数の評価}
+\eqref{eq:cylinder-primitive-norm}と Rayleigh 商の評価から，
+$\liminf_i\|d\alpha_i\|_2$ は $\psi$ によらない正の下界をもつ．
+$|df_i|$ の局所一様上界と $|dd^c f_i|^2=2|B_i^+|^2$ より
+\[
+              1\le C\int(\psi\circ f)^2\,d\lambda^+ .
+\]
+正規化を除き，$f'$ の正の下界を使う．
+非負の連続関数を近似すれば $I_0$ にコンパクトな台をもつ
+任意の連続関数 $\chi$ について
+\[
+             \int|\chi|\,dt\le C'\left(\int|\chi|^2\,d\lambda^+\right)^{1/2}
+\]
+を得る．従って長さ測度は $\lambda^+$ に関して二乗可積分な密度をもつ．
+この密度は特異部分では零，絶対連続部分では $1/g_+$ であり，
+$g_+>0$ が長さに関してほとんど至る所で成り立つ．
+密度の二乗積分は $\int_{I_0}1/g_+\,dt$ である．
+\end{proof}
+
+\begin{proof}[定理\ref{thm:cylinder-primitive-spectrum}の証明]
+命題\ref{prop:cylinder-local-primitive-spectrum}の対偶を使う．
+質量に関する $\log(L/\varrho)$ の一次性は，
+命題\ref{prop:cylinder-axis-measures}によって
+該当する開区間での $\lambda^+=0$ と同値である．
+さらに命題\ref{prop:cylinder-two-concavities}の証明での
+$-D_m^2 u\ge(3/2)(du/dm)^2\,dm$ により，このとき一次関数は
+定数となる．定理\ref{thm:cylinder-proportional-density}の
+比例式が成り立つ場合にも適用できる．
+\end{proof}
+
+この結論は原始 $(1,1)$ 形式のスペクトルについての必要条件である．
+その最小固有値の一様な正の下界はこの議論には含まれない．

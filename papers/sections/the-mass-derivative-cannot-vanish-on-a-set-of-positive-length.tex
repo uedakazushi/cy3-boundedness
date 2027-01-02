@@ -1,0 +1,35 @@
+% !TeX root = ../interval-cylinders.tex
+\section{質量に関する微分の非消滅}
+\label{sec:cylinder-no-flat-mass}
+
+\begin{proposition}\label{prop:cylinder-no-flat-mass}
+\eqref{eq:cylinder-log-threshold}を仮定し，
+$A_i^*=r_i s_i/t_i$ が上に有界であるとする．
+このとき $\lambda^-$ の長さに関する絶対連続部分の密度は
+ほとんど至る所で正である．
+従って $T=\varrho L$ は定数である区間をもたず，
+$dT/dm$ はほとんど至る所で零でない．
+\end{proposition}
+\begin{proof}
+密度が零の集合に正の長さがあれば，
+特異部分を除いたその部分から $\lambda^-(C)=0$ なる
+正の長さのコンパクト集合をとれる．
+補題\ref{lem:cylinder-zero-set-centres}を $|B_i^-|^2$ に使い，
+\eqref{eq:cylinder-antilinear-derivative}によって
+$r_i^{-1}d\Phi_i$ が局所二乗で零に近づく中心を得る．
+命題\ref{prop:cylinder-shift-and-slope}と $A_i^*$ の上界から，
+$\mathcal P(c)\ne0$ である一つの固定した整数係数の釣合いで
+$K_i(c)\to0$ である．
+これは命題\ref{prop:cylinder-first-zero}の証明で得た
+十分先での非零性と整数性に反する．
+
+$T$ が開区間で定数ならば
+$-D_m^2\log T=2m_*\lambda^-$ よりその区間で $\lambda^-=0$
+となるから不可能である．$T$ は凹だから，
+微分が存在して零となる点が二つあればその間で一定となる．
+従って最後の主張も得られる．
+\end{proof}
+
+長さ $A_i^*$ の条件は下界とは別である．
+定理\ref{thm:cylinder-gap-cost}だけからは，上に有界であることは
+従わない．

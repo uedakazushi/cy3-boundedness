@@ -1,0 +1,53 @@
+% !TeX root = ../interval-cylinders.tex
+\section{反可換成分の二乗の余り}
+\label{sec:cylinder-hessian-remainder}
+
+$m(t)=\int_0^t\varrho$ と $T=\varrho L$ を保ち，
+\[
+      b(t)=\tfrac12 q(t)(h(t)+l(t)),\qquad
+      \mathcal E_i=
+       \left|B_i^--b(t_i^0)(P_{n,i}-P_{e,i})\right|^2
+\]
+とする．$b$ は命題\ref{prop:cylinder-axis-measures}による
+局所有界変動の右連続代表を使う．
+
+\begin{lemma}\label{lem:cylinder-hessian-remainder}
+内側で
+\begin{equation}\label{eq:cylinder-hessian-remainder}
+      (t_i^0)_*(\mathcal E_i\mu_i)\rightharpoonup
+              \lambda^{\mathrm{rem}}
+                  =\lambda^--\tfrac12 q(h+l)^2\,dt,\qquad
+             m_*\lambda^{\mathrm{rem}}=-\frac{D_m^2T}{2T}
+\end{equation}
+である．ここで $m_*$ は質量座標への押し出しである．
+\end{lemma}
+\begin{proof}
+二乗を展開する．
+$B_i^-$ と $P_{n,i}-P_{e,i}$ の内積は
+$B_i^f(n_i,n_i)-B_i^f(e_i,e_i)$ であり，
+命題\ref{prop:cylinder-second-circle}よりその弱極限は $2b$ である．
+$|P_{n,i}-P_{e,i}|^2=2$ を用いれば，
+差し引く測度は $2b^2\varrho\,dt$ となる．
+係数 $b(t_i^0)$ の使用は，$b$ が内側で有界かつ
+不連続点が高々可算だからよい．
+実際，連続近似との二乗誤差の積分は極限測度での積分に収束し，
+内積の項には Cauchy--Schwarz 不等式を使える．
+これで第一式となる．第二式は
+命題\ref{prop:cylinder-two-concavities}の計算で
+$-D_m^2\log T$ から $(d\log T/dm)^2dm$ を引けば得られる．
+\end{proof}
+
+$\lambda^{\mathrm{rem}}(C)=0$ で $b$ が各点で連続な
+正の長さのコンパクト集合 $C$ をとれるならば，
+補題\ref{lem:cylinder-zero-set-centres}を $\mathcal E_i$ に用いる．
+こうして得る中心では，$\widehat h_i$ の単位の各固定球で
+\begin{equation}\label{eq:cylinder-hessian-remainder-local}
+ \frac1{r_i}d\Phi_i
+       =\frac{p_3 b(t_*)}{q(t_*)}\Xi_i+o_{L^2(m_i)}(1),\qquad
+      \Xi_i=(P_{n,i}-P_{e,i})\cdot\im\widehat\Theta_i .
+\end{equation}
+実際，$t_i^0$ はこの球で一様に $t_*$ に近づき，
+\eqref{eq:cylinder-antilinear-derivative}が使える．
+さらに，もし $\lambda^-(C)=0$ なら，
+$\mathcal E_i$ の代わりに $|B_i^-|^2$ を用い，
+$b(t_*)$ を指定せずに左辺を局所二乗で零に近づけられる．

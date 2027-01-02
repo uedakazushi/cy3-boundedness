@@ -4682,4 +4682,45 @@ def check_period_pairing_and_mass_coordinate():
 
 check_period_pairing_and_mass_coordinate()
 
+def check_axis_wedge_and_integer_slope():
+    """Sections 134-143. Orientation, Hessian trace, slope and primitive norms."""
+    from sympy import Matrix, symbols, I, eye, simplify, expand
+    x = eye(6)
+    def theta(a,b,c):
+        M = Matrix.hstack(a,b,c)
+        return I*(M[:3,:]+I*M[3:,:]).det()
+    def function_on_triple(A,j,k,l):
+        args = [x[:,j],x[:,k],x[:,l]]
+        ans = 0
+        for m in range(3):
+            aa = args[:]
+            aa[m] = A*args[m]
+            ans += theta(*aa)
+        return expand(ans).as_real_imag()[1]
+    # Anti-commuting symmetric Hessian in the U,JU frame.
+    sym = symbols('h:12', real=True)
+    def symmetric_part(h):
+        u,v,w,a,b,c = h
+        return Matrix([[u,v,w],[v,a,b],[w,b,c]])
+    P,Q = symmetric_part(sym[:6]),symmetric_part(sym[6:])
+    B = P.row_join(Q).col_join(Q.row_join(-P))
+    def coeff(A,d,k):
+        first = [j for j in range(3) if j!=d]+[k+3]
+        rest = [j for j in range(6) if j not in first]
+        return (-1)**(d+1)*x[:,first+rest].det()*function_on_triple(A,*rest)
+    axis = Matrix.diag(-1,0,0,1,0,0)
+    for d in range(3):
+        for k in (1,2):
+            assert coeff(axis,d,k) == -int(d==k)
+    assert simplify(-sum(coeff(B,d,d) for d in (1,2))-B[3,3]+B[0,0])==0
+    r,s,t,V,rho,L,w,mu,A,beta,c = symbols('r s t V rho L w mu A beta c', positive=True)
+    area = rho*r/(w*mu)
+    covol = L*r**3*s*t**2/(w*V*mu)
+    C0 = r**2*s*t**2/V
+    assert simplify(2*(A*beta/2)**2*covol*area-C0/2*A**2*beta**2*area**2*L/rho)==0
+    assert simplify(-(6*c**2-2*c*6*c)-6*c**2)==0
+
+
+check_axis_wedge_and_integer_slope()
+
 print("Auxiliary equalities and finite checks passed.")

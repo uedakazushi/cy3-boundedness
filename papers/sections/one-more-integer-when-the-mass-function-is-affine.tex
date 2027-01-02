@@ -1,0 +1,63 @@
+% !TeX root = ../interval-cylinders.tex
+\section{質量に関して一次となる区間でのもう一つの整数}
+\label{sec:cylinder-integer-affine}
+
+\begin{proposition}\label{prop:cylinder-integer-affine}
+\eqref{eq:cylinder-log-threshold}の下で $A_i^*\to A_*\in(0,\infty)$
+とする．もし $T$ が $m$ の開区間 $J$ 上で一次関数であり，
+$\beta=dT/dm$ がそこでの傾きならば，$\beta\ne0$ である．
+この区間の稠密な高さで円筒を選び，
+\begin{equation}\label{eq:cylinder-real-integral-slope}
+                   \frac{A_*\beta}{2}\,\re\Omega
+             \quad\text{の全ての周期が整数}
+\end{equation}
+とできる．さらに $v_i\asymp t_i$ ならば，
+$C_0=\lim_i r_i^2s_it_i^2/V_i\in(0,\infty)$ となる部分列をとり，
+\begin{equation}\label{eq:cylinder-integral-slope}
+              \frac{e_0 C_0}{2}\, A_*^2\beta^2
+                           \frac{\mathcal A^2L}{\varrho}
+                       \in\Z_{>0}
+\end{equation}
+が $J$ 上で一定である．
+\end{proposition}
+\begin{proof}
+傾きの非消滅は命題\ref{prop:cylinder-no-flat-mass}による．
+任意の小開区間で $b=\beta/(2T)$ が連続であり，
+\eqref{eq:cylinder-hessian-remainder}の余りが消える．
+そこで補題\ref{lem:cylinder-zero-set-centres}と
+命題\ref{prop:cylinder-shift-and-slope}の中心をとる．
+$L(h+l)=dT/dm$ だから，補題\ref{lem:cylinder-pair-of-periods}で
+全ての生成元を含めると，各生成元で
+\[
+                         K_i(c)\longrightarrow
+                    -\frac{p_3 A_*\beta}{2}\int_c\re\Omega
+\]
+となる．$p_3=\pm1$ と左辺の整数性により
+\eqref{eq:cylinder-real-integral-slope}を得る．
+
+$v_i\asymp t_i$ なら $k'=2$ であり，
+$V_i\asymp r_i^2s_it_i^2$ だから $C_0$ を選べる．
+補題\ref{lem:cylinder-period-integer}と
+命題\ref{prop:cylinder-parabolic-pairing}により
+\[
+                     \frac{e_0}{2}A_*^2\beta^2 c_\Gamma\mathcal A
+                             \in\Z_{>0}
+\]
+である．一方，\eqref{eq:cylinder-last-volume}の左辺は
+$a/C_0$ に近づくから，\eqref{eq:cylinder-mass-per-level}より
+\[
+                      c_\Gamma=C_0\frac{L\mathcal A}{\varrho}
+\]
+である．よって \eqref{eq:cylinder-integral-slope}を稠密な高さで得る．
+面積と周長の連続性により主張が従う．
+\end{proof}
+
+面積の組合せ $\mathcal A^2L/\varrho$ が一定であること自体は，
+\eqref{eq:cylinder-mass-concavity}からも分かる．
+ここで新たに制限されるのは，その値と傾きとの積である．
+
+\begin{proof}[定理\ref{thm:cylinder-integer-affine}の証明]
+$A_i^*$ の正の下界は定理\ref{thm:cylinder-gap-cost}による．
+命題\ref{prop:cylinder-no-flat-mass}と
+命題\ref{prop:cylinder-integer-affine}を合わせればよい．
+\end{proof}

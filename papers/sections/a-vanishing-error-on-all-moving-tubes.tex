@@ -1,0 +1,36 @@
+% !TeX root = ../interval-cylinders.tex
+\section{全ての移動の管で消える誤差}
+\label{sec:cylinder-small-error-on-tubes}
+
+ここから第\ref{sec:cylinder-integer-affine}節まで
+\eqref{eq:cylinder-log-threshold}を課す．
+命題\ref{prop:cylinder-first-zero}により $p_1=0$ である．
+
+\begin{lemma}\label{lem:cylinder-small-error-on-tubes}
+$F_i$ が各固定球で二乗積分が零に近づく非負関数ならば，
+命題\ref{prop:cylinder-shift-map}の構成を同じ結論を保ち
+\[
+                 b_i\int |B_i(c)| F_i\,dm_i=o(1)\|c\|
+\]
+として行える．
+ここで $B_i(c)$ は三形式であり，Hessian の $B_i^f$ とは区別する．
+\end{lemma}
+\begin{proof}
+各固定 $R$ で $\int_{B'_R}F_i^2\,dm_i\to0$ だから，
+正数列 $M_i\to\infty$ を十分ゆっくり選び，
+$M_iF_i$ を全ての固定球で二乗積分有界とできる．
+補題\ref{lem:cylinder-uniform-variables}の
+\eqref{eq:cylinder-uniform-square}と
+補題\ref{lem:cylinder-window-cost}の $T_i$ に
+$M_i^2 F_i^2$ を足す．実際，必要なのは有界圧縮での積分の上界であり，
+この関数を微分することはない．
+従って \eqref{eq:cylinder-local-approximate-period}から
+\eqref{eq:cylinder-shift-map-size}までの上界は，
+$\mathcal M_i$ の重みに $M_iF_i$ を加えても成り立つ．
+$M_i$ で割ればよい．
+\end{proof}
+
+特にこの選択は，細い管での測度が小さいために
+補題\ref{lem:cylinder-hessian-remainder}の二乗収束だけでは直接
+試験できない項を扱える．固定個数のグラフの全ての辺について
+同時に用いられる．

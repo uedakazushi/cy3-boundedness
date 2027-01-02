@@ -1,0 +1,52 @@
+% !TeX root = ../interval-cylinders.tex
+\section{二形式の外微分に寄与する反線型成分}
+\label{sec:cylinder-antilinear-derivative}
+
+第\ref{sec:cylinder-second-circle}節の記号を使い，
+第\ref{sec:interval-cylinders-setting}節の二仮定と $u_i\asymp r_i$
+の下で考える．
+自己共役作用素 $B$ と三形式 $\Xi$ について
+\[
+       (B\cdot\Xi)(v_1,v_2,v_3)
+            =\sum_{j=1}^3 \Xi(v_1,\ldots,Bv_j,\ldots,v_3)
+\]
+とおく．$P_{e,i},P_{n,i}$ は長さで割っても同じ射影である．
+
+\begin{lemma}\label{lem:cylinder-antilinear-derivative}
+補題\ref{lem:cylinder-small-derivative}の中心で
+\begin{equation}\label{eq:cylinder-antilinear-derivative}
+       \frac1{r_i}d\Phi_i
+         =\frac{p_3}{q(t_*)}\, B_i^-\cdot\im\widehat\Theta_i
+\end{equation}
+が厳密に成り立つ．また $p_1=0$ の円筒の極限枠で，
+$P_e,P_n$ を $e,n_0$ への直交射影，
+$\Xi=(P_n-P_e)\cdot\im\Theta$ とするとき
+\begin{equation}\label{eq:cylinder-axis-exterior}
+       \frac{(\iota_D\vol_U)\wedge\lambda^\flat\wedge\Xi}{\vol_6}
+               =\langle R\pr_E D,\lambda\rangle
+                 \qquad(D\in U,\ \lambda\in W)
+\end{equation}
+である．
+\end{lemma}
+\begin{proof}
+$d\iota_{\widehat\nabla x_i}\im\widehat\Theta_i$ は Lie 微分である．
+体積形式は平行で，作用素で書く $x_i$ の Hessian は
+$(r_i/q(t_*)) B_i^f$ に等しい．
+$B_i^+$ は $J$ と可換な自己共役作用素であり，
+複素跡は $\tr B_i^f/2=0$ だから，複素最高次形式に零で作用する．
+これで \eqref{eq:cylinder-antilinear-derivative}を得る．
+
+次に $u_0=e$，$u_1,u_2=Iu_1$ を $U$ の向きつき正規直交枠とし，
+$v_j=Ju_j$ とする．双対を $x_j,y_j$ とすれば
+\[
+       \Theta=\ii p_3(x_0+\ii y_0)\wedge
+                      (x_1+\ii y_1)\wedge(x_2+\ii y_2),\qquad
+       \vol_6=-x_0\wedge x_1\wedge x_2\wedge y_0\wedge y_1\wedge y_2 .
+\]
+外積の残る三方向の一つは $v_0$ であり，$D=e$ なら
+$u_0,v_0$ がともに残るので零である．
+$D\in E$ なら，残る方向には $u_0$ が入らず $v_0$ が一つ入るので
+$\Xi$ を $\im\Theta$ に替えられる．
+$D=u_j,\lambda=v_k$，$j,k=1,2$ での係数は
+$-p_3\delta_{jk}$ で，$R=-p_3 J|_E$ より主張を得る．
+\end{proof}

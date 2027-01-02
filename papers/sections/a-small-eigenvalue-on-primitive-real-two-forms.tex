@@ -1,0 +1,55 @@
+% !TeX root = ../interval-cylinders.tex
+\section{原始的な実二形式の小さい固有値}
+\label{sec:cylinder-primitive-spectrum}
+
+コンパクトな Kähler 三次元多様体で $b_2=1$ とする．
+Kähler 形式を $\kappa$，確率体積測度を $\mu$ とし，二乗積分の
+ノルムには $\mu$ を使う．
+実原始 $(1,1)$ 形式の空間での Hodge Laplacian の最小固有値を
+$\lambda_{\mathrm{pr}}$ と書く．この空間は Kähler 恒等式により
+Hodge Laplacian で保たれる．調和二形式は $\kappa$ の定数倍なので
+$\lambda_{\mathrm{pr}}>0$ である．
+
+\begin{lemma}\label{lem:cylinder-primitive-spectrum}
+Ricci 曲率は非負，直径は一とする．
+滑らかな実 $(1,1)$ 形式 $\alpha$ が $\alpha\wedge\alpha=0$ を満たすとき，
+$c=\frac13\int\langle\alpha,\kappa\rangle\,d\mu$ とおけば
+\begin{equation}\label{eq:cylinder-primitive-spectrum}
+         6c^2\le C\left(\frac{\|d\alpha\|_2^2}{\lambda_{\mathrm{pr}}}
+                              +\|\alpha\|_2\|d\alpha\|_2\right)
+\end{equation}
+である．$C$ は次元だけによる．
+\end{lemma}
+\begin{proof}
+$\Delta$ を関数の Hessian の跡とし，
+$\Delta v=\langle\alpha,\kappa\rangle-3c$ を平均零で解く．
+$\eta=\alpha-c\kappa-dd^c v$ は実原始 $(1,1)$ 形式である．
+$*\eta=-\eta\wedge\kappa$ から
+\[
+            d\eta=d\alpha,\qquad \|d^*\eta\|_2\le C_1\|d\alpha\|_2,
+             \qquad
+          \lambda_{\mathrm{pr}}\|\eta\|_2^2\le(1+C_1^2)\|d\alpha\|_2^2 .
+\]
+一方，体積を $V$ とし，
+$-V^{-1}\int\eta\wedge\eta\wedge\kappa$ を展開すると
+\begin{equation}\label{eq:cylinder-primitive-norm}
+             \|\eta\|_2^2=6c^2+
+                      \frac2V\int\alpha\wedge dd^c v\wedge\kappa
+\end{equation}
+となる．実際，$\int\alpha\wedge\kappa^2=6cV$ であり，
+完全形式と閉形式の積の積分は零である．
+最後の項の絶対値は部分積分で $C\|d\alpha\|_2\|dv\|_2$ 以下である．
+
+ここで一様な Poincaré 不等式により
+$\|dv\|_2^2=-\int v\Delta v\,d\mu\le C\|dv\|_2\|\alpha\|_2$ である．
+定数の一様性は，二点 $x,y$ を $\mu$ で独立にとり，結ぶ最短線に
+沿って $|dv|^2$ を積分すれば分かる．実際，$x$ を固定したとき，
+時刻 $1/2\le s\le1$ の点の分布は，極座標での体積比較から
+$s^{-6}\mu$ 以下である．前半では $y$ を固定する．
+$|v(x)-v(y)|^2$ を最短線での積分で抑えて平均すればよい．
+これで \eqref{eq:cylinder-primitive-spectrum}を得る．
+\end{proof}
+
+この評価の第二項には $\alpha$ の二乗積分の上界を使う．
+積分が一定で，台が一つの高さに集中する列を一様有界な形式のように
+扱うことはできない．

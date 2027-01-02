@@ -1,0 +1,53 @@
+% !TeX root = ../interval-cylinders.tex
+\section{角のずれを長さの比で割った値}
+\label{sec:cylinder-shift-and-slope}
+
+\begin{proposition}\label{prop:cylinder-shift-and-slope}
+\eqref{eq:cylinder-hessian-remainder-local}の選択を行う．
+$\mathcal P\ne0$ となる有限グラフの実現で，
+命題\ref{prop:cylinder-shift-map}の整数値をとる写像を
+\begin{equation}\label{eq:cylinder-shift-and-slope}
+    \frac{K_i(c)}{A_i^*}\longrightarrow
+         -\frac{p_3 L(t_*)}{2w_0}
+                        (h(t_*)+l(t_*))\mathcal P(c)
+\end{equation}
+として構成できる．
+$h+l$ の点での値には $2b/q$ を用いる．
+もし $r_i^{-1}d\Phi_i$ 自身が局所二乗で零に近づけば，
+左辺の極限は零となる．
+\end{proposition}
+\begin{proof}
+\eqref{eq:cylinder-shift-map}の両辺に $\Phi_i$ を掛け，
+\eqref{eq:cylinder-approximate-count}の証明の等式を使うと
+\begin{equation}\label{eq:cylinder-shift-exact-slope}
+  \frac{K_i(c)}{A_i^*} A(z_{v_0},a_{*,v_0})
+       =\frac{b_i}{V_i'}\int B_i(c)\wedge\frac{d\Phi_i}{r_i}.
+\end{equation}
+$A_i^*=r_i a_i/b_i$ である．
+\eqref{eq:cylinder-hessian-remainder-local}の誤差の長さに
+補題\ref{lem:cylinder-small-error-on-tubes}を用いれば，
+右辺の計算からその誤差を除ける．
+最後の主張でも $r_i^{-1}|d\Phi_i|$ に同じ補題を使う．
+
+残る積分は
+\[
+            \frac{b_i}{V_i'}\int B_i(c)\wedge\Xi_i
+                                             \longrightarrow -\mathcal P(c)
+\]
+を満たす．実際，補題\ref{lem:cylinder-local-approximate-period}の
+三形式の計算で，$\re\widehat\Theta_i$ との内積を
+$\Xi_i$ との外積の体積係数に替える．
+$\Xi_i$ は一様有界で，補題\ref{lem:cylinder-window-mass}の
+管では $\Xi$ の成分へ二乗平均収束する．
+$e_i$ を作るときに勾配の長さで割るが，
+$\widehat\nabla x_i$ の長さが一から $1/2$ 以上離れる部分は
+相対測度が消えるので影響しない．
+\eqref{eq:cylinder-axis-exterior}から主項は変わらず，
+接続と補正の各項は重み一での上界により消える．
+$A(z_{v_0},a_{*,v_0})\to Q_0=w_0/L(t_*)$ を用いれば
+\eqref{eq:cylinder-shift-and-slope}となる．
+\end{proof}
+
+この計算は系\ref{cor:cylinder-shift-direction}の比だけでなく，
+余りが零の所での倍率を与える．余りが正の場合に
+\eqref{eq:cylinder-shift-and-slope}の右辺だけを用いることはできない．

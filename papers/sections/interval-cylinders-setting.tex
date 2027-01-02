@@ -357,3 +357,49 @@ $dd^c f_i\to0$ を局所二乗で満たす．
 円周方向の成分を取り出せる．
 Bochner 公式と共役微分の部分積分で，複素構造と可換な成分と
 反可換な成分の二乗を別々の測度として計算する．
+
+
+\subsection{角のずれ，密度の微分と原始二形式}
+
+\begin{theorem}\label{thm:cylinder-integer-affine}
+本節の二仮定の下で $u_i\asymp r_i$ とし，
+\[
+            \frac{s_i}{r_i}\log\frac{s_i}{t_i}=O(1),\qquad
+                          A_i^*=\frac{r_i s_i}{t_i}=O(1)
+\]
+を仮定する．$T=\varrho L$ は質量座標 $m$ に関して
+ほとんど至る所で微分が零でない．
+$A_i^*\to A_*\in(0,\infty)$ の部分列をとる．
+$T$ がある開区間で傾き $\beta$ の一次関数ならば，
+その区間の稠密な高さで円筒を選び，
+$(A_*\beta/2)\re\Omega$ が整数の周期をもつようにできる．
+さらに $v_i\asymp t_i$ ならば，
+$C_0=\lim_i r_i^2s_it_i^2/V_i$ となる正の部分列極限を用いて
+\[
+             \frac{e_0 C_0}{2}\, A_*^2\beta^2
+                         \frac{\mathcal A^2L}{\varrho}
+\]
+はその開区間上で一定の正整数である．
+\end{theorem}
+
+ここで用いる実周期は第\ref{sec:cylinder-pair-of-periods}節のものである．
+質量についての二階微分によって反可換成分の二乗の余りを測り，
+余りが消える所で，角のずれの絶対的な大きさを計算する．
+第\ref{sec:cylinder-concave-endpoints}節では二つの凹性だけから得られる
+端での評価も述べる．
+
+\begin{theorem}\label{thm:cylinder-primitive-spectrum}
+本節の二仮定の下で $u_i\asymp r_i$ とする．
+$D_t(q(l-h))/2$ の絶対連続部分の密度の逆数が
+局所可積分でなければ，直径一の計量での
+実原始 $(1,1)$ 形式の Hodge Laplacian の最小固有値は零に収束する．
+ここで $q=1/\varrho$，$h=(\log\varrho)'$，$l=(\log L)'$ とする．
+特に $L$ と $\varrho$ が一つでも開区間で比例する場合に
+この結論が成り立つ．これは $\log(L/\varrho)$ がその区間で
+質量の一次関数であることと同値な条件である．
+従って $v_i\asymp t_i$ かつ $d_i r_i v_i^2/(s_i t_i)=O(1)$
+でも同じ固有値の消滅が従う．
+\end{theorem}
+
+この定理に対数の条件は要らない．調和座標の微分とその共役の外積を
+高さで切り，Poisson 方程式で原始成分を取り出して証明する．
