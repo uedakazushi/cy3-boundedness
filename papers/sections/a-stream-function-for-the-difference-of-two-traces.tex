@@ -1,0 +1,43 @@
+% !TeX root = ../disk-tangents.tex
+\section{二つの境界汎関数の差を回転して積分する}
+\label{sec:a-stream-function-for-the-difference-of-two-traces}
+
+\begin{proposition}\label{prop:a-stream-function-for-the-difference-of-two-traces}
+$I$ の内部の各点に十分小さい半円板近傍があり，$L^2(m)$ に属する場 $S$ と，境界まで平面の $W^{1,2}$ に属する関数
+$D$ を次のようにとれる．
+\begin{align}
+   \int u^*\,d\mu-\iota\mathcal F(u)&=\int du(S)\,dm ,
+                         \label{eq:the-dual-pairing-for-two-traces}\\
+   \nabla D&=w\mathcal R S,\qquad D|_{y=0}=G-h .
+                         \label{eq:a-stream-function-for-the-difference-of-two-traces}
+\end{align}
+第一式はこの近傍にコンパクトな台をもつ全ての
+$u\in W^{1,2}(m)$ に対する式である．第二式の境界値は
+平面での値であり，勾配は内側でのものである．
+\end{proposition}
+\begin{proof}
+左辺の汎関数を $Y$ 上で考える．
+補題\ref{lem:a-trace-for-measures-with-a-growth-bound}から
+$W^{1,2}(m)$ 上連続である．定数に作用した値を打ち消すように
+内部にコンパクトな台をもつ有界関数による積分を加える．
+Poincaré 不等式により，この汎関数は平均零の部分空間で
+微分の二乗ノルムについて有界である．Riesz 表現により
+$\int du(S)\,dm$ と書ける．小さい半円板を内部の補正の台と
+交わらないように選ぶと第一式を得る．
+
+内側の試験には第一式の左辺が零である．従って $wS$ は内部で
+面積について発散が零であり，$\int |wS|^2\,d\nu<\infty$ である．
+平面で回転した閉形式を積分して $D$ を得る．
+小さい開半円板での $D$ の平面の二乗可積分性は，切断した関数に
+平面の Poincaré 不等式を適用すれば分かる．平均の定数は
+固定した内側の小円板上でとれば有界である．
+境界を含む平面で滑らかな試験について
+命題\ref{prop:a-continuous-primitive-of-the-boundary-flux}の最後の
+部分積分が使える．ここでは $W^{1,2}$ の平滑化に伴う平面の
+境界値の $L^1$ 収束で足りる．よって底辺で $D$ の分布微分は
+$dG-dh$ であり，加法定数を選べば第二式となる．
+\end{proof}
+
+この構成で $D$ 自身の連続性は用いない．有界で導関数有界な
+$C^1$ 関数 $\Phi$ については前節の第二項により
+$\Phi(D)^*=\Phi(G-h)$ が $\mu$ ほとんど至る所で成立する．

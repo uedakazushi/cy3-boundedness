@@ -1,0 +1,54 @@
+% !TeX root = ../disk-tangents.tex
+\section{面積比を用いた費用による初到達点の評価}
+\label{sec:a-bound-by-the-cost-divided-by-the-area-ratio}
+
+$\Lambda(D)=\int_D(1+|Z|^2)^{1/2}\,dm$，
+$h_0=\sqrt{3/2}$ とする．
+\cite[第278節]{Surface} の
+\[
+             L(D)=\frac{\Lambda(D)}{r A(D)^{h_0}}
+                   \qquad (D=B_r(z))
+\]
+を用いる．同稿定理258.1の定数を $\varepsilon_*>0$ とし，
+\[
+        \ell_*=1+x_0-\varepsilon_*,\qquad
+                    \gamma_*=1-x_1+\varepsilon_*
+\]
+とおく．
+
+\begin{proposition}\label{prop:a-bound-by-the-cost-divided-by-the-area-ratio}
+$\mu$ について
+\begin{equation}\label{eq:a-bound-by-the-cost-divided-by-the-area-ratio}
+ \mu(D)\le C L(D)\le C'\min\{m(D) r^{-\ell_*},\ r^{\gamma_*}\}
+                       \qquad(0<r\le1/10).
+\end{equation}
+従って $\mu$ は \cite[第285節]{Surface} の被覆費用
+$\mathcal L$ が零である集合に質量を与えない．
+\end{proposition}
+\begin{proof}
+$H$ は命題\ref{prop:a-continuous-primitive-of-the-boundary-flux}
+の局所的な関数とする．$Q$ が有界なので
+$|dH|\le Cw(1+|Z|^2)^{1/2}$ である．従って
+\cite[命題35.1，214.1]{Surface} と Cauchy--Schwarz の不等式から
+\[
+         r (|dH|)_D\le C\,\frac{\Lambda(D)}{r A(D)}
+                          \le C' L(D) .
+\]
+実際，$w$ の二乗平均の平方根には $C m(D)/\nu(D)$ を，
+$(1+|Z|^2)^{1/2}$ のそれには $C\Lambda(D)/m(D)$ を使った．
+最後は $h_0>1$，$A(D)\le C$ による．
+
+同稿補題278.1より $L$ は倍加性をもち，同心の小球で
+$L(B_s(y))\le C (s/r)^\beta L(B_r(y))$ である．ここで
+$\beta=1-x_1-1/\sqrt6>0$ である．従って $y\in D$ のとき
+$L(B_{2r}(y))\le C L(D)$ も使って，半径を半減しつつ
+$H$ の平均の差を足すと
+$\operatorname{osc}_D H\le C L(D)$ となる．
+これらの評価は，少し大きい球も同じ座標近傍に入るときに使った．
+
+$I$ 内で初めて各値をとる点に戻ると，$D$ 内でその値の全体の
+直径がこの振動以下である．従って第一の不等式を得る．
+十分小さい一様な半径で上の議論を行い，大きい半径は費用の
+正の下界で処理すればよい．第二の不等式は同稿補題278.1で
+大きい方の半径を一にとれば従う．
+\end{proof}

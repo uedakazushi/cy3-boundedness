@@ -1,0 +1,50 @@
+% !TeX root = ../disk-tangents.tex
+\section{特異部分のほとんど全ての初到達点での条件}
+\label{sec:the-precise-carrier-of-the-singular-records}
+
+\begin{theorem}\label{thm:the-precise-carrier-of-the-singular-records}
+$\mu_{\mathrm{s}}$ は $D_3$ に集中する．
+より詳しくは，$\mu_{\mathrm{s}}$ ほとんど全ての点 $z$ で
+\begin{align}
+  o_\xi(z)&\ge 1+\frac{1-x_0+\varepsilon_*}{2\theta_*},
+     \qquad \theta_*=(5-\sqrt{21})/2,\notag\\
+  \lim_{r\downarrow0}\operatorname*{ess\,sup}_{B_r(z)} w&=0,\qquad
+       2r-\diam\overline B_r(z)\ge r^{1+\beta}
+         \quad\left(\beta>\frac{\ell_*-1}{2-\ell_*},\
+                                    0<r<r_0(z,\beta)\right)
+                   \label{eq:the-precise-carrier-of-the-singular-records}
+\end{align}
+となる．また \cite[定理289.1]{Surface} の四条件を満たす
+測度付き接空間があり，これは閉半平面と同相である．
+\end{theorem}
+\begin{proof}
+\eqref{eq:the-two-parts-of-the-record-measure}により $D_0$ に限る．
+座標の次数
+$o_\xi(z)=\liminf_{r\downarrow0}
+   \log(\operatorname{diam}\xi(B_r(z)))/\log r$ の評価について，
+\cite[補題187.1の証明]{Surface} を前節の第二の不等式で使う．
+すなわち $\theta_*<\theta\le1$ に対して $u=s^\theta$ とし，
+$|du|^2m$ は同稿定理170.1により局所有限である．
+\[
+        \int_{B_r}|du|^2\,dm>A m(B_r) r^{-\ell_*}
+\]
+となる十分小さな球の中心は，互いに素なそのような球の五倍球で
+覆える．前節より被覆の $\mu$ 測度は固定近傍での積分の
+$C/A$ 倍以下である．$A\to\infty$ とすると，$\mu$ 零集合を除き
+各中心に依存する定数で逆向きの上界が成立する．
+$D_0$ では $u$ の精密値が零なので，Poincaré 不等式と半減の和から
+$\|u\|_{2,B_r}\le C_z r^{(2-\ell_*)/2}$ となる．同稿命題183.1と
+可算列 $\theta\downarrow\theta_*$ により第一式を得る．
+
+前節の $r^{\gamma_*}$ の上界から，同稿定理274.1を
+$\alpha=\gamma_*$ で使える．同稿命題277.1により密度の結論も得る．
+最後に同稿命題285.1，定理289.1で除くのは $\mathcal L$ が零の
+集合なので前節が適用できる．ここで各結果について除かれた部分は
+$\mu$ の外測度も零である．
+直線のない二次元の接空間の位相は
+定理\ref{thm:two-dimensional-rcd-limits-at-the-boundary-of-disks}による．
+\end{proof}
+
+この主張は，ある近傍で通常の境界値の符号が揃うことを要しない．
+また，$\mu_{\mathrm{s}}(I)>0$ ならば，これらの条件を同時に満たす
+初到達点の集合は $\gamma_*$ 次元の Hausdorff 測度が正である．

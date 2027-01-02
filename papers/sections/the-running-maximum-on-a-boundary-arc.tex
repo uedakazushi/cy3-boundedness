@@ -1,0 +1,43 @@
+% !TeX root = ../disk-tangents.tex
+\section{境界弧でそれまでにとった最大値}
+\label{sec:the-running-maximum-on-a-boundary-arc}
+
+ここからは第一の場合，すなわち $\cN\subset A$ とする．
+$V=P_0=Z$，$f=2$ であり，
+$\mathcal F$ は $W^{1,2}(m)$ 上連続である．
+一つの半円板の実軸上にコンパクトに入る区間 $I=[a,b]$ をとり，
+この区間に制限した境界の原始関数を $H_\partial(x)$ と書く．
+$\iota=1,-1$ のどちらでもよいとして
+\begin{equation}\label{eq:the-running-maximum-on-a-boundary-arc}
+   h(x)=\iota H_\partial(x),\qquad
+   G(x)=\max_{a\le u\le x} h(u),\qquad
+   C_I=\{x\in I:G(x)=h(x)\},\qquad \mu=dG
+\end{equation}
+とおく．$G$ は連続かつ非減少で，
+$\mu$ は両端にも原子をもたない正の測度である．
+これを円板上の測度としても使う．
+
+\begin{lemma}\label{lem:the-running-maximum-on-a-boundary-arc}
+$\mu$ は $C_I$ に集中し，$G(b)>h(a)$ のとき
+$(h(a),G(b))$ の Lebesgue 測度を
+\[
+                        t\longmapsto x(t)=\min\{x\in I:h(x)=t\}
+\]
+で押し出したものである．特に $h_*\mu$ はこの値の区間の
+Lebesgue 測度である．第一の場合の
+$\gamma=1-x_1+\varepsilon$ により
+\begin{equation}\label{eq:the-record-measure-grows-at-most-as-a-power}
+                       \mu(B_r(z))\le C r^\gamma
+\end{equation}
+となる．
+\end{lemma}
+\begin{proof}
+$x(t)\le x$ と $t\le G(x)$ は同値なので，押し出した測度が
+$[a,x]$ に与える質量は $G(x)-h(a)$ となる．$x(t)$ は
+$C_I$ に入り，$h(x(t))=t$ である．
+\eqref{eq:positive-variation-and-a-record-set}の証明で，
+$H_\partial$ の代わりにこの $h$ を用いればよい．
+\end{proof}
+
+以下の議論は $G-h$ が零となる部分で，$\mu$ と
+$\iota\mathcal F$ を比較する．後者が測度であるとは仮定しない．

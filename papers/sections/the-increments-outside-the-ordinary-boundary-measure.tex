@@ -1,0 +1,65 @@
+% !TeX root = ../disk-tangents.tex
+\section{通常の境界値で説明されない弧の増分}
+\label{sec:the-increments-outside-the-ordinary-boundary-measure}
+
+$\mathcal L^{1,*}$ は直線の Lebesgue 外測度とする．
+
+\begin{corollary}\label{cor:the-increments-outside-the-ordinary-boundary-measure}
+\eqref{eq:the-running-maximum-on-a-boundary-arc}の両符号について
+\begin{align}
+ \max_I h-h(a)&=-\iota\int_{C_I}\frac{\bar F_z(E_1)}{a_z}\,dx
+                   +\mu_{\mathrm{s}}(I),\notag\\
+       \mu_{\mathrm{s}}(I)&\le
+                   \mathcal L^{1,*}(h(C_I\cap D_3)).
+                  \label{eq:the-increments-outside-the-ordinary-boundary-measure}
+\end{align}
+特に $\bar F_z(E_1)\ge0$ が $I$ で $dx$ ほとんど至る所成立し，
+$H_\partial(b)>H_\partial(a)$ なら，この二つの値の間のほとんど全ての
+値に対し，$I$ で初めてその値をとる点は $D_3$ に属する．
+\end{corollary}
+\begin{proof}
+第一式は定理\ref{thm:the-two-parts-of-the-record-measure}で
+全質量を計算したものである．
+補題\ref{lem:the-running-maximum-on-a-boundary-arc}での押し出しと
+前節から，$x(t)\in D_0$ となる値のうち $x(t)\notin D_3$ となるものの
+外測度は零である．従って第二式が従う．
+最後は $\iota=1$ で絶対連続部分が零となることによる．
+\end{proof}
+
+\begin{corollary}\label{cor:a-removability-criterion-using-the-image-of-the-residual-set}
+ある開境界弧上で
+\[
+   \mathcal L^{1,*}(H_\partial(D_3))=0,\qquad
+                   \bar F_z(E_1)/a_z\in L^1_{\mathrm{loc}}(dx)
+\]
+とする．最初の像ではその弧に属する点だけを用いる．
+このとき $H_\partial$ はその弧上局所絶対連続であり，
+\[
+                   dH_\partial=-\frac{\bar F_z(E_1)}{a_z}\,dx .
+\]
+\end{corollary}
+\begin{proof}
+任意のコンパクト部分区間で前の系を両符号に適用すると，
+その区間 $[a,b]$ の増分が
+\[
+     -\int_a^b(\bar F_z(E_1)/a_z)_+\,dx
+       \ \le\ H_\partial(b)-H_\partial(a)\
+       \le \int_a^b(-\bar F_z(E_1)/a_z)_+\,dx
+\]
+を満たす．従って局所絶対連続性を得る．
+$\mathcal F$ はこの弧上では $H_\partial'\,dx$ であるから，
+\cite[命題176.1]{Surface} の試験
+$\eta\chi(s/\delta)$ に作用させると
+\[
+      \int \eta\chi(a_z/\delta)H_\partial'\,dx
+          =-\int\eta\chi(a_z/\delta)\frac{\bar F_z(E_1)}{a_z}\,dx .
+\]
+実際，$\eta$ はこの近傍内に台をもつ Lipschitz 試験であり，
+$\chi(s/\delta)$ を有界性を保って $W^{1,2}(m)$ で Lipschitz
+近似すればよい．各近似では半円板での偶延長と平滑化で
+連続な Lipschitz 試験にも境界密度の式を使える．
+近似の境界値は補題\ref{lem:two-comparisons-with-planar-traces}
+により部分列で $dx$ ほとんど至る所 $\chi(a_z/\delta)$ に
+収束する．よって優収束が使える．$\delta\downarrow0$ とすれば
+所望の同定を得る．
+\end{proof}

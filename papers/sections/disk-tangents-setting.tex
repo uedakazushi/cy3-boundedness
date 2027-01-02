@@ -181,3 +181,31 @@ $\HH^\gamma(\Gamma_+)>0$ である．
 全格子の二つの場合には
 命題\ref{prop:the-second-coordinate-on-an-oriented-boundary-arc}により
 この関数と平面への埋め込みの第二座標の境界上での関係が定まる．
+
+\subsection{境界値の符号を仮定しない初到達点の測度の分解}
+
+第一の場合とし，半円板座標の正の向きにとった境界弧
+$I=[a,b]$ で $h=\iota H_\partial$，$\iota=\pm1$ とする．
+$a_z$ は座標の勾配の長さの垂線上の極限である．
+\begin{theorem}\label{thm:the-contact-formula-for-first-arrivals}
+$G(x)=\max_{a\le u\le x}h(u)$，$C_I=\{G=h\}$ とおく．
+初到達点に置いた測度 $\mu=dG$ は $dx$ に関し
+\[
+          \mu=-\iota\,\boldsymbol1_{C_I}
+                   \frac{\bar F_z(E_1)}{a_z}\,dx+\mu_{\mathrm{s}}
+\]
+と分解する．右辺第一項は有限な正の測度であり，特異部分
+$\mu_{\mathrm{s}}$ は第\ref{sec:a-uniform-content-lower-bound-near-a-maximum}節の
+$D_3$ に集中する．特に $\bar F_z(E_1)\ge0$ が $dx$ ほとんど至る所成立し
+$H_\partial(b)>H_\partial(a)$ なら，その間のほとんど全ての値に
+初めて達する点は $D_3$ に属する．
+\end{theorem}
+
+\cite[命題176.1]{Surface} は座標の勾配に下限を設ける切断を使った．
+ここでは $\mu-\iota\mathcal F$ に対して回転した場の原始関数をとり，
+その境界値 $G-h$ が消えるところにさらに制限する．
+補題\ref{lem:restricting-a-distribution-to-the-record-set}の直交性を使って
+定理\ref{thm:the-two-parts-of-the-record-measure}で分解を得る．
+定理\ref{thm:the-precise-carrier-of-the-singular-records}と
+系\ref{cor:the-increments-outside-the-ordinary-boundary-measure}が
+残りの主張を与える．

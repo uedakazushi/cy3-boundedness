@@ -4171,4 +4171,21 @@ def check_the_boundary_primitive():
     assert Matrix([A,H]).dot(v)==A*(Q*v)[1]-H*(Q*v)[0]
 check_the_boundary_primitive()
 
+# Disk tangents §§52–60. The two trace exponents, an orthogonal
+# test for the contact measure, and the growth of the covering cost.
+def check_the_restriction_to_record_values():
+    from sympy import Matrix,sqrt
+    n=R(12,5)
+    assert 1-n/12==R(4,5) and n-R(4,5)==R(8,5)<2
+    assert 2*R(1,12)+R(1,3)==R(1,2)
+    x0,x1=(1+sqrt(6))/10,(sqrt(6)-1)/10
+    assert n-(1-x1)<2 and 1-x1-1/sqrt(6)>R(2,5)
+    assert sqrt(R(3,2))>1 and 1+x0<2
+    a,b,c,w=symbols('a b c w')
+    S=Matrix([a,b])
+    Q=Matrix([[0,-1],[1,0]])
+    assert w*S.dot(Q*S)==0
+    assert expand((S+c*Q*S).dot(S)-S.dot(S))==0
+check_the_restriction_to_record_values()
+
 print("Auxiliary equalities and finite checks passed.")

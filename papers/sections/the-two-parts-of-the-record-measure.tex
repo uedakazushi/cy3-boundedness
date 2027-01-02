@@ -1,0 +1,71 @@
+% !TeX root = ../disk-tangents.tex
+\section{初到達点に置いた測度の絶対連続部分と特異部分}
+\label{sec:the-two-parts-of-the-record-measure}
+
+\begin{theorem}\label{thm:the-two-parts-of-the-record-measure}
+第一の場合に，境界値の符号を仮定せず，
+\eqref{eq:the-running-maximum-on-a-boundary-arc}の $\mu$ の
+$dx$ に関する Lebesgue 分解は
+\begin{align}
+       \mu_{\mathrm{ac}}&=-\iota\,\boldsymbol1_{C_I}
+                       \frac{\bar F_z(E_1)}{a_z}\,dx,\notag\\
+       \mu_{\mathrm{s}}&=\mu|_{D_0},\qquad
+         D_0=\{z\in I:\|s\|_{2,B_r(z)}\to0\}.
+                        \label{eq:the-two-parts-of-the-record-measure}
+\end{align}
+特に $-\iota\bar F_z(E_1)/a_z$ は $C_I$ 上で非負かつ可積分
+となる．非負性は $dx$ ほとんど至る所の意味である．
+\end{theorem}
+\begin{proof}
+\proofstep{座標の勾配が下から離れたところ}
+滑らかな非減少関数 $\chi$ を，$t\le1$ で零，$t\ge2$ で一となるように
+とる．$\eta$ を上の小半円板にコンパクトな台をもつ Lipschitz
+関数とする．$\delta>0$ に対し $u=\eta\chi(s/\delta)$ は前節の
+試験に使える．各 $k$ について
+\begin{equation}\label{eq:a-cutoff-on-the-speed-and-the-record-height}
+ \mathcal F\big(\eta\chi(s/\delta)\Phi(kD)\big)
+     =-\int_I \eta(z)\chi(a_z/\delta)
+                \Phi(k(G-h))\,\frac{\bar F_z(E_1)}{a_z}\,dx .
+\end{equation}
+ここで $\Phi$ は前節のものである．
+
+この式は \cite[命題176.1]{Surface} の境界公式に
+$\Phi(kD)$ を入れたものである．この追加を正当化する．
+同稿第173–176節の証明での平面の二成分を
+\[
+       P=w s^{-1}\chi(s/\delta) Z_1,\qquad
+       Q=w s^{-1}\chi(s/\delta) Z_2
+\]
+とする．$P,Q\in L^2(dx\,dy)$ は $\int w |Z|^2\,dm<\infty$ から従う．
+また $\partial_x P,\partial_y Q$ は可積分で，
+$Q(\cdot,y)\to\chi(a_z/\delta)\bar F_z(E_1)/a_z$ が $L^1(dx)$ で
+成立する．ここには同稿命題176.1の証明の固定した $\delta$ での
+評価を使った．
+$\eta\Phi(kD)$ は平面でも有界な $W^{1,2}$ 関数である．従って
+この関数を二成分に掛けた後の各微分は同じく可積分で，
+座標線に沿って積分できる．底辺での積の $L^1$ 収束は $Q$ の
+収束と，もう一つの因子の有界性及び垂線上でのほとんど至る所の
+収束による．微分の積分の和は同稿第175節の積の公式の通り
+左辺であり，\eqref{eq:a-cutoff-on-the-speed-and-the-record-height}
+を得る．
+
+\proofstep{二つの極限の順序}
+先に $k\to\infty$ とする．前節と，固定した $\delta$ での
+$|\bar F_z(E_1)|/\delta$ による優収束から
+\[
+   \chi(s^*/\delta)\,\mu
+       =-\iota\,\boldsymbol1_{C_I}\chi(a_z/\delta)
+                         \frac{\bar F_z(E_1)}{a_z}\,dx .
+\]
+Lipschitz 試験は各小半円板内で測度を決め，両端は原子でないから
+$I$ 上での式である．左辺は正の測度なので，
+$\delta\downarrow0$ の可算列を用い，$a_z>0$ が $dx$ ほとんど至る所で
+成立することから，$C_I$ 上で所望の符号を得る．
+今度は単調収束で $\mu|_{\{s^*>0\}}$ が第一式の右辺となる．
+$\mu$ ほとんど至る所 $s^*$ は存在し，その零の集合が $D_0$ である．
+補題\ref{lem:two-comparisons-with-planar-traces}より $dx(D_0)=0$
+なので Lebesgue 分解が得られた．
+\end{proof}
+
+$\bar F_z(E_1)/a_z$ が $I$ 全体で可積分であることを使わず，
+最大値に一致する部分での可積分性を結論した．

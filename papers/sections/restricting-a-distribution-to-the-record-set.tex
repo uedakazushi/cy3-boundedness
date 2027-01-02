@@ -1,0 +1,33 @@
+% !TeX root = ../disk-tangents.tex
+\section{最大値と一致する部分への制限}
+\label{sec:restricting-a-distribution-to-the-record-set}
+
+\begin{lemma}\label{lem:restricting-a-distribution-to-the-record-set}
+$u$ は前節の半円板近傍にコンパクトな台をもつ有界な
+$W^{1,2}(m)$ 関数とする．$\Phi$ は滑らかでコンパクトな台をもち，
+$0\le\Phi\le1$，$\Phi(0)=1$ とする．このとき
+\begin{equation}\label{eq:restricting-a-distribution-to-the-record-set}
+               \int u^*\,d\mu
+                  =\lim_{k\to\infty}\iota\mathcal F(u\Phi(kD)).
+\end{equation}
+\end{lemma}
+\begin{proof}
+$u\Phi(kD)$ は各 $k$ で有界な $W^{1,2}(m)$ 関数である．
+前節の最後の境界値の照合と $\mu$ が $C_I$ に集中することから
+$\Phi(kD)^*=1$ が $\mu$ ほとんど至る所で成立する．
+従って \eqref{eq:the-dual-pairing-for-two-traces}で
+\begin{align*}
+         \int u^*\,d\mu-\iota\mathcal F(u\Phi(kD))
+            &=\int \Phi(kD)\,du(S)\,dm
+                     +k\int u\Phi'(kD)\,dD(S)\,dm .
+\end{align*}
+第二項は全ての $k$ で零である．実際 $dD(S)=0$ は
+\eqref{eq:a-stream-function-for-the-difference-of-two-traces}による．
+第一項では $du(S)$ が可積分であり，$\Phi(kD)$ は
+$\boldsymbol1_{\{D=0\}}$ に収束する．平面の微分の局所性から
+$\{D=0\}$ でほとんど至る所 $S=0$ となるため，優収束で主張を得る．
+\end{proof}
+
+この式では $k$ とともに大きくなる微分の寄与が，回転による
+直交性で正確に消える．このため，$\Phi(kD)$ を平面の境界上で
+微分する必要がない．
