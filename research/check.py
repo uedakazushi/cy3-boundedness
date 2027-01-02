@@ -4483,4 +4483,26 @@ def check_angular_projection_on_a_strip():
 
 check_angular_projection_on_a_strip()
 
+def check_strip_normalizations():
+    """The energy loss, projection and intersection coefficients in Sections 47-54."""
+    from sympy import symbols, simplify
+    r,s,t,v,B,D,h,A,w,L,mu = symbols('r s t v B D h A w L mu',positive=True)
+    a,b,c = s/r,t/r,v/r
+    q,rho,zeta = a/B,b*B/a,c*B/a
+    assert simplify((r**2*s*t*v)/r**3 - (s**3/r)*rho*zeta/B**2) == 0
+    assert simplify(r*a**2/(q*r)**2 - B**2/r) == 0
+    V = 1/(6*D**6)
+    Vp = V*mu/r**6
+    Q = w/L
+    area = Q*Vp/(a*q**2)
+    assert simplify(b*q**3*area*B*L/(rho*Vp)-w*q) == 0
+    assert simplify(a*q**3*area/Vp-Q*q) == 0
+    delta = a/(Vp*r**2*D**2*h)
+    assert simplify(delta*area*(q*r)**2*D**2*h-Q) == 0
+    assert simplify((a**(-3))*(a/b)**4-a/b**4) == 0
+    assert simplify(V/(r**2*t**2) - V/(r**4*b**2)) == 0
+
+
+check_strip_normalizations()
+
 print("Auxiliary equalities and finite checks passed.")

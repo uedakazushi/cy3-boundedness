@@ -1,0 +1,37 @@
+% !TeX root = ../interval-cylinders.tex
+\section{帯の単位での整数の補正}
+\label{sec:cylinder-fifth-correction}
+
+\begin{lemma}\label{lem:cylinder-fifth-correction}
+命題\ref{prop:cylinder-second-motions}の二つの移動，
+\eqref{eq:cylinder-fifth-integer}，\eqref{eq:cylinder-second-norm}，
+及び \eqref{eq:cylinder-second-period}のうち第一の右辺を
+$O(1)$ としたものを仮定する．
+さらに $n_i=N_i(a_*)$ が各頂点で共通かつ零でないとする．
+このとき $I'=0$ である．
+\end{lemma}
+\begin{proof}
+\cite[命題58.1の証明]{Dual} の補正を行う．
+移動で交叉数は保存される．各辺の両端の第二の指標の基準での
+交叉数の差は $k_{i,e'}n_i$ である．全ての辺で加えると，
+頂点の釣合いにより零になる．$n_i\ne0$ から
+$\sum_{e'} k_{i,e'}=0$ である．
+従って全域木の葉から，そこでのずれの整数を根の方へ送り，
+第一の移動に掛ける整数 $l_{i,e'}$ を
+\[
+                    \max|l_{i,e'}|\le\sum|k_{i,e'}|=o(\rho_i^{-1})
+\]
+として，各頂点でずれを相殺できる．
+共通の実三座標と基底の角座標を用いたので
+\[
+               \beta_i=\sum_{e'}(\beta^1_{i,e'}+
+                                         l_{i,e'}\beta^0_{i,e'})
+\]
+は閉じ，\cite[第20.5.1節]{XLi} の相対鎖の計算により整周期をもつ．
+この計算は近傍の外に台の余白があり，端の角座標の符号つき和が
+円周値として零になることを使う．
+$b_i/a_i=\rho_i/B$ より
+$b_i\mathcal N_i$ と $b_i\mathcal I_i$ への補正の寄与は
+どちらも $o(1)$ である．従って $I'\ne0$ ならば
+系\ref{cor:cylinder-fifth-target}に反する．
+\end{proof}

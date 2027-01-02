@@ -1,0 +1,116 @@
+% !TeX root = ../interval-cylinders.tex
+\section{辺の分割と二つの角座標の移動}
+\label{sec:cylinder-second-motions}
+
+命題\ref{prop:cylinder-fifth-necessary}で $I'\ne0$ となる標本を，
+補題\ref{lem:cylinder-level-input}の結合の確率一の部分から選ぶ．
+使う辺が連結となるよう必要に応じて零の指標を付けた辺を足す．
+以下，一本の辺を $e'$ と書く．
+
+\begin{proposition}\label{prop:cylinder-second-motions}
+$|p_1|=1$ のとき，各頂点で同じ実三座標の上に
+第一の角座標 $a_*$ と第二の格子の基底の角座標をとる．
+後者の整数結合を $\vartheta_*(\lambda')$ とする．
+これらを全ての入出辺に共通に選び，各辺で次の二つの移動をとれる．
+\begin{enumerate}
+\item 第一の角座標を始点から終点の基準に移す．
+\item 始点の $\vartheta_*(\lambda')$ を，終点で移した指標の
+      $\vartheta_*$ に $k_{i,e'}a_*$ を加えたものに移す．
+      $k_{i,e'}$ は整数である．
+\end{enumerate}
+実座標の向きと角座標の符号は組にする．
+\cite[第58節]{Dual} のように三つの実座標に積分一の放射対称な
+体積形式を引き戻し，角微分を掛けた四形式の移動を時間で積分する．
+得られる三形式を $\beta^0_{i,e'},\beta^1_{i,e'}$ とすると
+\begin{align}
+       \max_{e'}\rho_i|k_{i,e'}|&=o(1),\label{eq:cylinder-fifth-integer}\\
+       \sum_{e'}\left(a_i\mathcal N_i(\beta^0_{i,e'})
+                 +b_i\mathcal N_i(\beta^1_{i,e'})\right)&=O(1),
+                         \label{eq:cylinder-second-norm}\\
+       a_i\sum_{e'}|\mathcal I_i(\beta^0_{i,e'})|&=o(1),\qquad
+       b_i\sum_{e'}\mathcal I_i(\beta^1_{i,e'})\longrightarrow-I' .
+                         \label{eq:cylinder-second-period}
+\end{align}
+\end{proposition}
+\begin{proof}
+\proofstep{交叉数}
+実三座標を中心値で引いたものを $Z$，積分一の三形式を $\alpha_\epsilon$
+とし，台の半径 $\epsilon$ は十分小さくする．
+$\sigma_\epsilon=Z^*\alpha_\epsilon\wedge d\vartheta$ に対して
+\[
+      N_i(\vartheta)=\int\sigma_\epsilon\wedge H_i,\qquad
+      \delta_i'=\frac{a_i}{V_i' r_i^2 D_i^2 d_i^{1/3}}
+\]
+とおく．$H_i$ は原始偏極の類である．
+\cite[命題83.1]{Torus} の計算で
+\begin{equation}\label{eq:cylinder-second-intersection}
+ \delta_i' N_i(\vartheta)
+      =\frac{a_i q_i^2}{V_i'}\int\sigma_\epsilon\wedge\bar\kappa_i,
+ \quad
+ \delta_i' N_i(a_*)=Q_0+o(1),\qquad
+ \rho_i\delta_i' N_i(\vartheta_*(\lambda'))=o(1)
+\end{equation}
+となる．第一の等式は $[\bar\kappa_i]=H_i/(q_i^2 r_i^2 D_i^2 d_i^{1/3})$
+による．第二は補題\ref{lem:cylinder-calibrated-ball}で
+向きを正にとったものである．第三は三つの座標を固定した管での
+成分の収束と $\vol_U\wedge(\lambda')^\flat\wedge\kappa=0$ による．
+実際，残る二方向は $n_0$ と $W$ 内の方向である．
+従って同稿補題88.1により全ての途中の整数を含め
+\eqref{eq:cylinder-fifth-integer}を得る．分点ごとの誤差を
+分点の個数だけ加える必要はない．
+
+\proofstep{等位面で使う重み}
+辺の枠区間をパラメータ幅が $\delta q_i$ と $2\delta q_i$ の間となるように
+等分する．速さの上界は帯の大きさに依存するが，
+$\delta$ を小さく固定すれば \cite[第93--96節]{Torus} の
+座標を動かす幅の中に入る．
+各小区間の始点を中心とする $\bar h_i$ での大きい固定球を
+$\mathcal U_{i,j}$ として
+\[
+        \mathcal J_{i,j}^2
+                  =1+\frac1{A_i}\int_{\mathcal U_{i,j}}G_i^2\,dV_{\bar h_i}
+\]
+とする．球の体積は $A_i$ と比較できるので
+\eqref{eq:cylinder-uniform-square}と倍加性により
+$\sum_j q_i\mathcal J_{i,j}^2=O(1)$ である．
+同稿第82節の重み $H_i'$ には $G_i$ を入れる．
+この重みについて使うのは非負性と，ここでの局所二乗平均の和である．
+両端の切り口の条件は余面積公式と Markov の不等式で得られ，
+水平三方向での $\Theta$ の消滅から同稿補題82.1の最後の条件も従う．
+
+\proofstep{有限個の座標の共有}
+補題\ref{lem:cylinder-level-input}の条件で，
+\cite[第94--97節]{Torus} によって各小区間で三つの座標を
+一つずつ動かす．分点で共有するパラメータに対し，
+許されない値の測度は二乗平均による条件の閾値を大きくしてから
+$i$ を大きくすれば小さくできる．各条件と変数を共有する条件の個数は，
+標本の頂点の次数と固定した一歩の中の個数だけで抑えられる．
+従って同稿命題96.1の選択が使え，頂点では同稿補題97.1によって
+指標の基底とその整数結合を全ての入出辺で同時に使える．
+三形式の台の半径 $\epsilon$ は各 $i$ で最後に一つ選ぶ．
+
+\proofstep{積分の係数}
+\cite[定理81.1，命題86.1]{Torus} で用いる積分を
+\eqref{eq:cylinder-sweep-functionals}とする．
+$\bar h_i,dV_{\bar h_i}$ での計算に掛ける係数は，
+$dV_{\widehat h_i}=V_i' dm_i$ により $q_i^3/V_i'$ である．
+第五の指標の項，第一の指標の項で，それぞれ
+\[
+       \frac{b_i q_i^3 A_i}{\rho_i V_i'}
+             =(Q_0+o(1))\frac{q_i}{B},\qquad
+       \frac{a_i q_i^3 A_i}{V_i'}=(Q_0+o(1))q_i .
+\]
+前者では $\bar h_i$ での円周の長さ $B L_1$ が掛かり，
+$Q_0 L_1=w_0$ が現れる．後者の周期の主項は
+$\Theta|_{U\oplus\R n_0}=0$ で消える．
+各小区間でのノルムの寄与は $Cq_i\mathcal J_{i,j}$ 以下なので
+\eqref{eq:cylinder-second-norm}を得る．
+
+周期については同稿命題98.1，99.1の和の極限を実部でとる．
+一歩の誤差は一様に $o(q_i)$，分点での変位は両隣で共有され，
+係数が連続だから，その差による総和は $o(1)$ である．
+残る項は辺の熱座標の増分に対する連続係数の和であり，
+\eqref{eq:cylinder-second-period}となる．
+ここで一様性は，反する小区間を選べば枠内で時刻の収束列をとれて
+上の局所的な構成と積分の各評価が適用されることによる．
+\end{proof}

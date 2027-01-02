@@ -1,0 +1,64 @@
+% !TeX root = ../interval-cylinders.tex
+\section{第二の格子で検出する一つの実周期}
+\label{sec:cylinder-fifth-necessary}
+
+命題\ref{prop:cylinder-moving-angle}の釣合いを
+$(\Lambda')^*$ の移動についても用いる．
+各有向辺の指標を移したものを $\lambda'_e(t)$ とし，
+辺を表す添字 $e$ と，軸の単位方向 $e$ は文脈で区別する．
+\[
+       I'=\sum_{\text{辺 }e}\int_0^1 w_0
+        \left\langle\re\Theta,(\iota_{\dot\gamma_e}\vol_U)
+                           \wedge(\lambda'_e)^\flat\right\rangle\,dt .
+\]
+測度の係数は $w_0$ であり，第一の円周の弧長に対する密度
+$Q_0$ を一周にわたって積分したものである．
+
+\begin{proposition}\label{prop:cylinder-fifth-necessary}
+ある有限個の独立な頂点の標本で，正の確率で
+$I'\ne0$ となる整数の釣合いがある．
+位相は補題\ref{lem:cylinder-angular-phase}のものとする．
+\end{proposition}
+\begin{proof}
+全ての有限標本でほとんど確実にどの釣合いでも $I'=0$ と仮定する．
+命題\ref{prop:cylinder-real-primitive}と同じ整数の連立方程式で
+$A'$ 上の実線型汎関数 $F'$ が得られ，辺上では
+\[
+            (F'(\lambda'))'=w_0\langle R\pr_E\dot\gamma,\lambda'\rangle
+\]
+である．$A'\subset W$ だから $j(\lambda')=0$ であり，軸の補正は要らない．
+$k'=1$ ならば \eqref{eq:cylinder-fifth-transport}を用いて
+命題\ref{prop:cylinder-signed-character}の証明を
+$(\Lambda')^*$ の生成元に適用すると，
+その $W$ 成分が零となり矛盾する．
+$k'=2$ ならば $A'=W$ そのものなので
+命題\ref{prop:cylinder-real-plane}の証明で発散が $2w_0$ となり矛盾する．
+\end{proof}
+
+実際の整三次類への移行に必要な精度を述べる．
+$m_i,\widehat h_i$ に対し
+\begin{equation}\label{eq:cylinder-sweep-functionals}
+      \mathcal N_i(\beta)=\int|\beta|G_i\,dm_i,\qquad
+      \mathcal I_i(\beta)=\int\langle\re\widehat\Theta_i,\beta\rangle\,dm_i
+\end{equation}
+とおく．$G_i$ は第\ref{sec:cylinder-moving-angle}節のものである．
+
+\begin{corollary}\label{cor:cylinder-fifth-target}
+命題\ref{prop:cylinder-fifth-necessary}の $I'\ne0$ を固定する．
+整周期の実閉三形式 $\beta_i$ で
+\[
+        b_i\mathcal N_i(\beta_i)=O(1),\qquad
+                     b_i\mathcal I_i(\beta_i)\longrightarrow-I'
+\]
+となるものは存在しない．
+\end{corollary}
+\begin{proof}
+\eqref{eq:cylinder-moving-cost}と同じ基底への射影で
+$\|[\beta_i]\|\le T_i\sqrt{r_i}\mathcal N_i(\beta_i)=O(\theta_i)$ である．
+ここで $\theta_i=\xi_i/b_i$ だから，\eqref{eq:cylinder-scaled}より
+\[
+         \frac{\re Z_i([\beta_i])}{\theta_i}
+                \longrightarrow-\frac{a}{\sqrt8} I'\ne0 .
+\]
+補題\ref{lem:cylinder-angular-phase}に反する．
+\end{proof}

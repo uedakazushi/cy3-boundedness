@@ -1,6 +1,6 @@
 # 原始次数と整構造
 
-2027-01-02　v24.8　本文と同じ仮定・記号を用いる。本文の証明は [曲線稿](../papers/cy3-boundedness.tex) を参照。
+2027-01-02　v24.9　本文と同じ仮定・記号を用いる。本文の証明は [曲線稿](../papers/cy3-boundedness.tex) を参照。
 
 ## 1. 目標の強さと曲線による帰着
 
@@ -1031,3 +1031,9 @@ $G=\mathrm{const}\cdot E$ の特別な場合には、線形な尺度変更後に
 [区間の円筒稿補題40.2](../papers/sections/a-phase-for-angular-and-surface-periods.tex) で $I$ は因子の接平面を保つが、元の $J$ は保つとは限らない。実部の水平な三形式が消えても、一つを $Je$ に替えると $-p_3$ が残る。指標の $Je$ 成分が移動に対して不変なので [命題43.1](../papers/sections/a-real-differential-for-the-angular-characters.tex) の一次関数でこの項を除ける。一本の指標を符号を除いて選べるときは、その原始関数の奇関数と曲面上のベクトル場の積をとれば符号が消え、発散が非負になる。双対格子の実包が二次元で $Je$ 成分があるときは、二本の生成元から同じ性質の実線型結合を作れる。これは格子の有理性を必要としない。
 
 [命題42.1](../papers/sections/the-harmonic-projection-for-moving-angles.tex) の見積りは、長さ $t_i$ の指標についても、適切に三次類を作れれば $\sqrt{V_i}/(r_i t_i)\to0$ を期待させる。ただしこの長さでの実方向は四つになり、三座標だけで作る形式は新しい実方向に沿って台を閉じていない。第一の円周を一周させる座標の貼り合わせと、その間の誤差の総和が次の問題である。
+
+### 第一の円周の次の格子と、直径単位からの換算
+
+[区間の円筒稿補題50.1](../papers/sections/local-curvature-at-the-fourth-length-of-an-interval.tex) では曲率の二乗積分に、最初の円筒の中心を選ぶときの極大不等式と、辺の全時刻についての通過確率の評価を順に使う。第一の円周の長さで拡大した後も $O(D_i^{-2}/r_i)$ である。この上界が [曲率の拡大極限稿定理129.1](../papers/sections/wide-neighborhoods-of-levels.tex) に必要な面積の三乗根の上界を満たすため、最後の二つの長さに条件を置かずに済む。
+
+[補題51.1](../papers/sections/the-calibrated-four-ball-inside-the-cylinder.tex) の $A_i/A_i^0$ の極限は $|p_1|$ である。$0<|p_1|<1$ なら局所向きの類と Kähler 形式の交叉数は消えないが、面積の較正には不足がある。$p_1=0$ なら交叉数そのものが零になり得る。[補題54.1](../papers/sections/the-integer-correction-in-strip-units.tex) で第一の移動の積分は有界でよい一方、木による補正の前には第二の角座標の整数のずれの総和が零となることを要する。

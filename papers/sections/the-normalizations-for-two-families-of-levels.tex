@@ -1,0 +1,80 @@
+% !TeX root = ../interval-cylinders.tex
+\section{等位面による構成を帯で使う条件}
+\label{sec:cylinder-level-input}
+
+ここから第\ref{sec:cylinder-noncomplex}節までは $|p_1|=1$ と仮定し，
+$\sigma$ の向きを選んで $p_1=1$ とする．
+この場合 $E,W$ は $J$ について複素直線である．
+$U$ の向きは $(E_1,JE_1,e)$ であり，
+$U\oplus\R n_0$ 上で $\Theta$ は零である．
+第一の円周の向きは $n_0$ とする．
+
+\begin{lemma}\label{lem:cylinder-level-input}
+補題\ref{lem:cylinder-fourth-curvature}の結合で，
+\cite[第51--81節]{Torus} の等位面上の角座標の構成を使える．
+具体的には次の対応で，その第52節の球に課す条件，
+同稿が用いる \cite[第39--121，129--142節]{Peaks} の
+局所的な仮定，及び同稿の第30節の測度の収束が成立する．
+\[
+\begin{array}{c|cccccc}
+  \text{トーラスの変化稿}&g_i& V_i & t_i & s_i & l_i &b_i\\ \hline
+  \text{本稿}&\widehat h_i&V_i'&a_i&b_i&c_i&q_i
+\end{array}
+\]
+両稿の球での計量 $\hat g_i$ には $\bar h_i$ を用いる．
+\end{lemma}
+\begin{proof}
+\proofstep{球の条件}
+\cite[第52節]{Torus} の第一の条件は
+命題\ref{prop:cylinder-first-characters}と
+命題\ref{prop:cylinder-fifth-data}による．
+次に，元の熱流による六つの場を，辺上での極限の Gram 行列で
+正規直交化して $\bar h_i$ の単位に移す．長さと発散は一様有界である．
+補題\ref{lem:cylinder-uniform-variables}により，第二の条件での
+微分の上界には固定した各枠で $q_i\Psi_i$ の定数倍を使える．
+実際，各固定球でその二乗平均は $O(a_i)$ であり，
+スカラーの値の中心からの偏差の一乗平均は $O(\sqrt{a_i})$ である．
+$z_i$ が辺から $O(a_i)$ 離れる場合も大きい球を使えば同じである．
+全半径での熱核対角値の対数を切る前の中心での有界性は
+\eqref{eq:cylinder-local-lengths}の辺上での比較と対角評価による．
+
+同節第三の曲率条件で $C D_i^{-2}$ と書かれた上界は，
+ここでは \eqref{eq:cylinder-fourth-curvature}に替える．
+単に零に近づくことを使う \cite[第44--47節]{Peaks} のほか，
+同稿定理129.1の証明では上界が $O(A_i^{1/3})$ であることを使う．
+補題\ref{lem:cylinder-calibrated-ball}と
+\eqref{eq:cylinder-fourth-curvature}はこの強い方を与える．
+特に同定理で平面の面積 $O(A_i^\epsilon)$ の部分を除くとき，
+正規化した局所の曲率積分の上界 $C A_i^{1/3-\epsilon}$ が保たれる．
+
+\proofstep{面積と等位面}
+\eqref{eq:cylinder-ball-mass}より $A_i\asymp\rho_i\zeta_i$，
+$A_i^{-1}dV_{\bar h_i}$ は四次元体積に収束する．
+これは \cite[命題43.1]{Peaks} の局所向きの類での評価と
+\cite[補題30.1]{Torus} に対応する．同じ中心で半径を変えるときの
+類の一致には \cite[命題39.1の証明]{Peaks} の局所一定性が使える．
+離れた中心について大域的に同じ整数類を指定する必要はない．
+これで同稿定理42.1の二座標での切り口，及び
+\cite[命題31.1]{Torus} の等位面の面積の余りに対する評価も使える．
+
+\proofstep{二つの長さの比}
+水平の調和三座標と円周の局所弧長座標については
+\cite[補題53.1]{Torus} を使う．熱試験の Laplacian は
+$\widehat h_i$ の単位で有界だから，調和置換前の増分を $q_i$ で割ると
+$\bar h_i$ の単位で Laplacian は $O(q_i)$ である．
+同稿定理51.1により三つの値を固定した線で枠の成分が回復する．
+部分列である固定 $\alpha>0$ に対し
+$\zeta_i/\rho_i\le\rho_i^\alpha$ なら
+\cite[定理121.1]{Peaks} を，$\zeta_i=\rho_i^{1+o(1)}$ なら
+同稿定理132.1及び \cite[定理40.1]{Torus} を使う．
+後者では $A_i\asymp\rho_i\zeta_i$ より，固定した
+$0<\epsilon<1/12$ に対し
+\[
+            A_i^{5/12+\epsilon}
+                   =\rho_i^{5/6+2\epsilon+o(1)}
+\]
+となるので上記の定理129.1で必要な幅をとれる．
+これらは \cite[定理61.1]{Torus} の二つの場合であり，
+同稿第70--80節で第一の円周を一周する近傍に移せる．
+この構成とその局所的な入力には引用した二稿の証明を用いている．
+\end{proof}

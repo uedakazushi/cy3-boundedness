@@ -1,0 +1,87 @@
+% !TeX root = ../interval-cylinders.tex
+\section{円筒上で第五の長さに現れる格子}
+\label{sec:cylinder-fifth-data}
+
+第\ref{sec:interval-cylinders-setting}節の二仮定と $l=2$ を保つ．
+$a_i,b_i,c_i$ は補題\ref{lem:cylinder-local-lengths}のものとし，
+定理\ref{thm:cylinder-fourth}により $b_i/a_i\to0$ である．
+長さ $a_i$ での第一の円周の周長を $L_1$ とし
+\[
+                  Q_0=w_0/L_1
+\]
+とおく．いずれも正の定数である．
+これは第\ref{sec:cylinder-log-gram}節の等温座標の関数 $Q$ とは異なる．
+$c_i\asymp b_i$ なら $k'=2$，$c_i=o(b_i)$ なら $k'=1$ とする．
+
+\begin{proposition}\label{prop:cylinder-fifth-data}
+命題\ref{prop:cylinder-first-characters}の結合に，長さ $b_i$ における
+極限を加えられる．測度を $(a_i/b_i^4)m_i$ とすると，
+典型的な極限は
+\begin{equation}\label{eq:cylinder-fifth-data}
+   (U_y\oplus\R n_0)\times(A'_y/\Lambda'_y),\qquad
+      Q_0\,d\mathcal L^4\,d\mu'_y,\qquad
+          A'_y\subset W_y,\quad\dim A'_y=k'
+\end{equation}
+である．$\mu'_y$ は Haar 確率測度である．
+この格子もほとんど全ての辺で連続に運べ，
+$(\Lambda')^*$ の移動する基底の定係数の実線型結合について
+\begin{equation}\label{eq:cylinder-fifth-transport}
+                    \nabla^\perp_{\dot\gamma}\lambda'=-H(\dot\gamma)\lambda'
+\end{equation}
+が成り立つ．
+\end{proposition}
+\begin{proof}
+\cite[命題56.2]{Dual} の証明を帯で用いる．その証明のうち
+第一の円周の方向が定まった後の部分で必要なのは，
+同氏の水平と垂直の分解，垂直の中での第一の直線の平行性，
+直交補での $H$ の不変性，第一の円周の上での測度密度である．
+本稿では $U,V,\R n_0,W,H,Q_0$ がこの役割を果たす．
+特に $W$ がもとの $J$ で複素直線であることはここでは用いない．
+
+\proofstep{二つの尺度での同時の観測}
+\cite[第18.2，20.2.1，21.3節]{XLi} の熱核の微分と対角の対数の
+打ち切りに $b_i$ でのものも含める．後者には正の有理数 $t$ ごとに
+$-\log((b_i^4/a_i)p^i_{t b_i^2}(y,y))$ を使う．
+ここで $p^i$ は $\widehat h_i,m_i$ の熱核である．
+空間で一定の係数は対数の微分に影響しない．
+補題\ref{lem:cylinder-local-lengths}と同氏の系9.4から，
+辺上で比較の定数を標本に依存させて，全時刻かつ全半径で
+\eqref{eq:cylinder-local-lengths}が使える．
+第一の尺度と同様に平坦な並進商が得られ，体積の冪が大きい側で四，
+小さい側で $4+k'$ である．元の三つの熱座標の方向は実因子に残る．
+
+\proofstep{第四の実方向}
+第一の円周を伴う極限の固定球の内側で，体積で中心を取り直す．
+その球の中では第二の尺度の有界な観測量の平均二乗偏差と，
+中心値から平均の差が零に収束する．これは枠の成分にも同じで，
+\cite[式(20.10)，補題20.4の証明]{XLi} の二進半径の和で従う．
+従って取り直した中心で確率収束を用い，同じ第二の格子と質量係数を
+同定すればよい．実際，取り直した中心でさらに小さい球の平均を使う際は
+第一の球の少し外までの微分の二乗平均に極大不等式を使えばよい．
+その二乗平均に $a_i^2$ を掛けた量は零に収束している．
+熱核での同定には \cite[補題18.2]{XLi} を用いる．
+
+第一の尺度での測度は四次元の体積の $Q_0$ 倍で，
+$m_i/a_i^3$ を $(b_i/a_i)^4$ で割ると
+$(a_i/b_i^4)m_i$ となる．従って \cite[命題9.12(2)]{XLi} により
+第二の質量係数が $Q_0$ である．
+円周の入射半径より小さい球で弧長座標を調和近似し，
+その勾配の $n_0$ への平均二乗収束と Bochner 公式による
+Hessian の二乗平均の消滅を使う．前者の成分の同定には
+同氏の命題10.3，近似には \cite[系4.12]{AH} を使う．
+取り直した中心で，極大不等式によりこの勾配近似を第二の尺度でも使える．
+第二の極限上の大域的な実数値の平行勾配になるから
+$n_0$ は実因子に入り，第四の方向が決まる．
+辺上での連続性と有界圧縮で全時刻に移る．
+
+\proofstep{指標の微分}
+系\ref{cor:cylinder-vertical-shape}から
+$\R n_0,W$ に適合する枠で $\Gamma_D-H(D)$ は $W$ を保つ．
+ここで $\Gamma_D$ は正規直交垂直枠での接続行列である．
+第二の並進部分群 $(W\ominus A')+\Lambda'$ は $W$ を張る．
+\cite[命題18.4，補題20.5]{XLi} の第一変分の計算で，
+計量と試験を一次まで戻す写像を $W$ に制限する．
+指標の微分は格子との対が一定になる条件で決まり，
+$\Gamma_D-H(D)$ の転置を作用させたものとなる．
+接続項を戻すと \eqref{eq:cylinder-fifth-transport}を得る．
+\end{proof}

@@ -1,0 +1,57 @@
+% !TeX root = ../interval-cylinders.tex
+\section{円筒の内部の四次元球と局所向きの類}
+\label{sec:cylinder-calibrated-ball}
+
+円筒の測度を基準にした体積定数を
+\[
+              V_i'=V_i\mu_i(B'_1)r_i^{-6},\qquad
+                 dV_{\widehat h_i}=V_i' dm_i
+\]
+とおく．$l=2$ だから $V_i'\asymp a_i b_i c_i$ である．
+$V_i'$ は $\widehat h_i$ での全体積とは異なる．
+以下，$B$ は $L_1>100/B$ となるように大きく固定し，
+$\bar\kappa_i=q_i^{-2}\widehat\kappa_i$ とする．
+
+\begin{lemma}\label{lem:cylinder-calibrated-ball}
+補題\ref{lem:cylinder-fourth-curvature}の $z_i$ における
+$\bar h_i$ の半径二十の閉球は四次元の Euclid 球に収束する．
+この球の局所向きの類に双対な二次元ホモロジー類を
+$\alpha_i$ と書く \cite[第38，39節]{Peaks}．
+\[
+         A_i^0=Q_0\frac{V_i'}{a_i q_i^2}
+                       \asymp\rho_i\zeta_i,\qquad
+         A_i=|\langle[\bar\kappa_i],\alpha_i\rangle|
+\]
+とすると，
+\begin{equation}\label{eq:cylinder-ball-mass}
+       (A_i^0)^{-1}dV_{\bar h_i}\longrightarrow d\mathcal L^4,
+       \qquad A_i/A_i^0\longrightarrow |p_1|
+\end{equation}
+である．
+\end{lemma}
+\begin{proof}
+命題\ref{prop:cylinder-first-characters}と
+定理\ref{thm:cylinder-fourth}より，$a_i$ の単位で
+$\R^3\times(\R/L_1\Z)$，測度 $m_i/a_i^3$ の極限は
+積の四次元体積の $Q_0$ 倍である．$z_i$ はその有界な部分に入り，
+$q_i$ の単位に直すと
+\[
+          dV_{\bar h_i}=V_i'q_i^{-6}dm_i,\qquad
+          m_i\sim Q_0(q_i^4/a_i)\,d\mathcal L^4
+\]
+となる．第二式は $a_i/q_i^4$ を掛けた測度の弱収束を表す．
+四つの座標を水平三座標と円周の局所弧長座標で近似する．
+枠成分での微分の平均二乗収束は
+命題\ref{prop:cylinder-first-characters}における座標の収束であり，
+\cite[補題53.1]{Torus} のように三つを調和関数に替えてもよい．
+四座標の原点近くに置いた積分一の滑らかな体積形式を引き戻し，
+$\bar\kappa_i$ を掛けて積分すると，絶対値が $A_i$ になる．
+極限で残る二平面は $W$ である．
+$L$ での $\kappa|_L$ の自己双対性から，$W$ の
+$I$ に関する正の単位二枠での値は $E$ と同じ $p_1$ である．
+これと測度の式から結論が従う．
+\end{proof}
+
+\eqref{eq:cylinder-ball-mass}で $|p_1|=1$ なら $A_i$ で割った測度が
+四次元体積に収束する．$0<|p_1|<1$ なら体積との比較だけが得られ，
+$p_1=0$ ではこの計算から $A_i>0$ さえ従わない．

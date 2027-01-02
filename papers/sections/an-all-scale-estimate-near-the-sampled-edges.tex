@@ -1,0 +1,69 @@
+% !TeX root = ../interval-cylinders.tex
+\section{辺に沿って全ての長さで用いる微分の上界}
+\label{sec:cylinder-uniform-variables}
+
+\begin{lemma}\label{lem:cylinder-uniform-variables}
+有限標本に対し命題\ref{prop:cylinder-fifth-data}の結合を拡張し，
+\cite[補題60.1]{Dual} の上界を $\widehat h_i,m_i$ の単位でとれる．
+同稿での第四，第五，第六の長さは順に $a_i,b_i,c_i$ と置き換える．
+具体的には，枠の共変微分，Gram 成分，平行形式の評価，
+第二の格子を定める熱核の観測量の微分に加えて，
+\[
+     -\log\left(d^3
+         \prod_{\ell\in\{a_i,b_i,c_i\}}\min(1,d/\ell)
+                     \ p^i_{d^2}(y,y)\right),\qquad 0<d\le1
+\]
+の値と Gram 行列式で切断したものの微分に，
+$d$ を選ぶ前の共通の上界 $\Psi_i$ を使える．
+各固定した観測量と切断に定数倍を許す．
+$\Psi_i$ の二乗積分は各固定球で一様に有界であり，ほとんど確実に
+全ての近似辺 $\gamma_i$ について
+\begin{align}
+   \sup_{u,\ 0<d\le1}d\,\av_{B_d(\gamma_i(u))}\Psi_i^2\,dm_i
+                       &\le C,\label{eq:cylinder-uniform-variables}\\
+    \int_0^1\av_{B_{M a_i}(\gamma_i(u))}(\Psi_i^2+G_i^2)\,dm_i\,du
+                       &\le C_M \qquad(M\in\Z_{>0})
+                       \label{eq:cylinder-uniform-square}
+\end{align}
+となる．定数は標本に依存する．
+\end{lemma}
+\begin{proof}
+\cite[補題60.1]{Dual} の証明における共通上界には，
+\cite[式(20.6)]{XLi} の熱核の対角の微分の評価を使う．
+正規化前の枠の場を $E_i$ とすると，必要な項は
+$C(1+\mathcal M|\nabla E_i|)$ で抑えられる．
+帯でこれを使う際，極を固定した有界領域にとった正時刻の熱核は
+全域で $L^2$ ノルム，勾配と Laplacian の $L^2$ ノルムが有界である．
+実際，半時刻での二乗積分は極での対角値であり，固定球の下界と
+ガウス評価，残りの時刻でのスペクトル計算を用いればよい．
+勾配，Laplacian とその勾配の一様上界には
+\cite[第21.3節]{XLi} の平滑化を使う．
+従って積分した Bochner 公式，及び有界な勾配と平行形式での
+多重線型演算によって $\nabla E_i$ は全域で二乗積分が有界となる．
+極大作用素の $L^2$ 有界性を使うと，右辺は固定球上で
+二乗積分が有界である．第二の格子の熱核の微分には
+同氏の第18.2，21.3節の局所化した評価を使う．
+可算個の上界は二乗ノルムを正規化して正の可和な係数で足し，
+必要な帯より大きい球で議論する．
+
+\eqref{eq:cylinder-uniform-variables}には同氏の式(20.10)を使う．
+辺の速さは一様有界，時刻ごとの分布は有界な球で $m_i$ の定数倍以下
+なので，球を取り出し，辺がその五倍球に当たるなら六倍球で一定倍の
+半径以上の時間を過ごすという同じ証明が使える．
+\eqref{eq:cylinder-uniform-square}には
+\eqref{eq:cylinder-G}と球平均の $L^1$ 上界を使う．
+これらの量を同時分布に加えて部分列をとる．
+\end{proof}
+
+各辺を枠の余裕を保って，時間幅が $a_i$ と同程度の小区間に分け，
+左端の点を $y_{i,j}$ とする．
+\eqref{eq:cylinder-uniform-variables}と Poincaré 不等式により
+各観測量の $B_{M a_i}(y_{i,j})$ での中心の値からの平均偏差は
+一様に $O_M(\sqrt{a_i})$ である．また
+\begin{equation}\label{eq:cylinder-sum-energy}
+      \sum_j\int_{B_{M a_i}(y_{i,j})}
+                   (a_i\Psi_i)^2\,\frac{dm_i}{a_i^3}\le C_M a_i .
+\end{equation}
+実際，各球の質量は $O_M(a_i^3)$ であり，
+球平均をその小区間中の各時刻での大きい球の平均で抑え，
+\eqref{eq:cylinder-uniform-square}を使えばよい．

@@ -1,0 +1,61 @@
+% !TeX root = ../interval-cylinders.tex
+\section{第四の長さの球での曲率の二乗積分}
+\label{sec:cylinder-fourth-curvature}
+
+$H_i c_2(X_i)/d_i^{1/3}$ が一様有界であることを用いる．
+特に $d_i\to\infty$ なら Xu \cite[定理3.1，式(3.5)]{Xu} の
+階数一の場合によって成り立つ．実際，同氏の $u_0=d_i$ であり，
+$x=H_i/d_i^{1/3}$ に対する素因子の $x^2$ 次数は全て
+$d_i^{1/3}$ 以上だからである．
+
+\begin{lemma}\label{lem:cylinder-fourth-curvature}
+補題\ref{lem:cylinder-local-lengths}の中心をさらに選び，
+補題\ref{lem:cylinder-uniform-variables}の結合を拡張できる．
+このとき各辺上の任意の時刻の点から
+$\widehat h_i$ で $O(a_i)$ 以内の中心 $z_i$ について，
+固定した $B>1$ と
+\[
+       q_i=a_i/B,\qquad \bar h_i=q_i^{-2}\widehat h_i,\qquad
+       \rho_i=b_i/q_i,\qquad \zeta_i=c_i/q_i
+\]
+に対し，各固定 $M$ で
+\begin{equation}\label{eq:cylinder-fourth-curvature}
+       \int_{B_M^{\bar h_i}(z_i)}
+            |\Rm(\bar h_i)|^2\,dV_{\bar h_i}
+           \le C_M\frac{D_i^{-2}}{r_i}
+           \le C'_M\frac{s_i}{r_i^{1/3}}(\rho_i\zeta_i)^{1/3}
+           =o((\rho_i\zeta_i)^{1/3})
+\end{equation}
+となる．
+\end{lemma}
+\begin{proof}
+$\mathcal R_i=|\Rm(h_i)|^2dV_{h_i}$ とする．
+Chern--Weil 公式により
+$\mathcal R_i(X_i)\le C D_i^{-2}$
+である \cite[補題88.1]{Short}．
+補題\ref{lem:cylinder-centre}で $\gamma_i$ に用いた極大不等式を
+$D_i^2\mathcal R_i$ にも適用する．
+その結果，固定球 $B'_R$ で
+$\mathcal R_i(B'_R)\le C_R D_i^{-2}r_i$ である．
+中心の選択は最初の円筒に収束させる前に行う．
+この固定球上で
+\[
+                   \frac{D_i^2}{r_i}\frac{d\mathcal R_i}{dm_i}
+\]
+を補題\ref{lem:cylinder-uniform-variables}で
+$\Psi_i^2$ に加えて \eqref{eq:cylinder-uniform-variables}を課せる．
+従って辺の各点で半径が固定倍の $a_i$ の球について，
+$m_i$ 測度の $O(a_i^3)$ の上界から
+$\mathcal R_i$ の質量は $O(D_i^{-2}r_i a_i^2)$ である．
+これに六次元での拡大の係数 $(q_i r_i)^{-2}$ を掛ければ
+第一の不等式が従う．最後に
+\[
+     D_i^{-2}=(6V_i)^{1/3}\asymp(r_i^2 s_i t_i v_i)^{1/3},
+      \qquad \rho_i\zeta_i=B^2t_i v_i/s_i^2
+\]
+であり，$s_i\le r_i\to0$ だからよい．
+\end{proof}
+
+ここで一つの辺の全ての点に対する費用は $a_i^{-1}$ である．
+この損失を含めても \cite[定理129.1]{Peaks} で使う
+面積の三乗根に対する上界が残る．
