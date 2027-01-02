@@ -1,0 +1,71 @@
+% !TeX root = ../interval-cylinders.tex
+\section{縦横の線で測るトーラスの面積}
+\label{sec:cylinder-tilted-orbits}
+
+この節と次節では $\zeta_i=\rho_i^{1+o(1)}$ とする．
+\cite[定理61.1]{Torus} の範囲，特に等位面上の中心 $p_i$ で
+$|v(p_i)|<1/20$ を満たす場合を扱う．
+同稿第12--28節で構成する商曲面を $B_i$，射影を $\pi$，
+不変計量での軌道面積を $f_i$ とする．これらの節では
+$\bar\kappa_i$ の積分である $A_i$ を使う．
+曲率と発散の評価で使う周囲の単位球の体積は $A_i$ と比較できる．
+従ってそこでの不変計量と誘導計量の $1+o(1)$ 倍の比較，
+$f_i\ge(1-o(1))A_i$，及び同稿系28.2の結論が使える．
+$V_i^{\mathrm{av}}$ を $v-v(p_i)$ の軌道平均，
+$O_i\subset B_i$ を同稿第32節の $D'$ の逆像とする．
+
+\begin{proposition}\label{prop:cylinder-tilted-orbits}
+面積が零に近づく例外の値を除き，上の中心について一様に
+\begin{equation}\label{eq:cylinder-tilted-orbits}
+       \int_{O_i}\left|\frac{f_i}{A_i^0}-1\right|\,dA\to0,\qquad
+       \operatorname{area}O_i\longrightarrow |D'|
+\end{equation}
+であり，\cite[命題32.1]{Torus} の他の結論も成り立つ．
+\end{proposition}
+\begin{proof}
+\proofstep{軌道の比較}
+$\pi^{-1}(O_i)$ は $v$ の値が $[-1/10,1/10]^2$ に入る部分に含まれる．
+実際，$v$ の軌道内の振動は $o(1)$ であり，
+$|v(p_i)|<1/20$ で，$D'$ は半径 $r_*/100$ の円板である．
+縦横の線の逆像を $\mathcal G$ と書くと，
+$y\in\mathcal G\cap\pi^{-1}(O_i)$ では一様に
+\[
+             f_i(\pi(y))=(1+o(1))\operatorname{area}\Sigma_y
+                          =(1+o(1))U_i(y)=(1+o(1))A_i^0 .
+\]
+ここで $\Sigma_y$ は \cite[定理130.1]{Peaks} のトーラスである．
+第一の等式は \cite[命題26.1，第47節の証明]{Torus} の積表示における
+軌道計量との比較である．軌道の直径は同稿第12節の積表示の
+幅に比べて小さく，同じ軌道を通る $y$ の積表示を使える．
+第二の等式は \cite[命題131.1]{Peaks}，最後は
+\eqref{eq:cylinder-tilted-scales}による．
+この三つの比較に指標の長さの積分評価は要らない．
+
+\proofstep{体積から曲面の面積へ}
+$f_i\ge(p/2)A_i^0$ である．不変計量の体積は，
+軌道の Haar 確率測度を $dz$ として $f_i\,dA\,dz$ である．
+従って \eqref{eq:cylinder-tilted-orbits}の第一の積分は
+\[
+       \int_{\pi^{-1}(O_i)}
+           \left|1-\frac{A_i^0}{f_i\circ\pi}\right|
+                                 \frac{dV_{\mathrm{inv}}}{A_i^0}
+\]
+に等しい．被積分関数は一様有界で，$\mathcal G$ では一様に零に近づく．
+命題\ref{prop:cylinder-tilted-slices}により規格化した全体積は有界で，
+$\mathcal G$ の補集合の規格化体積は零に近づく．これで第一式を得る．
+また $V_i^{\mathrm{av}}\circ\pi$ と $v-v(p_i)$ の一様な近さにより
+$\int_{O_i}(f_i/A_i^0)\,dA\le|D'|+o(1)$ である．
+
+\proofstep{次数}
+固有性と成分ごとの微分の上界 $1+o(1)$ は
+\cite[命題32.1の証明]{Torus} と同じである．同証明で
+台を保つ直線補間をすると，$D'$ にコンパクトな台をもつ二形式 $\psi$ に
+\[
+            A_i\int_{O_i}(V_i^{\mathrm{av}})^*\psi
+                       =A_i\int_{D'}\psi
+\]
+を得る．左は軌道上の閉二形式の積分，右は前節で用いた局所類との対による．
+ここは両辺とも $A_i$ を使うので次数は一である．
+従って面積は $|D'|-o(1)$ 以上であり，逆向きの評価は上の二つの積分評価で
+得られる．行列式と Gram 行列の収束は同稿の証明の最後の議論で従う．
+\end{proof}

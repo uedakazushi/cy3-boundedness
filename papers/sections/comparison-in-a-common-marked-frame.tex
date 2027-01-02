@@ -1,0 +1,57 @@
+% !TeX root = ../interval-cylinders.tex
+\section{異なる積表示での微分の比較}
+\label{sec:cylinder-tilted-frame}
+
+縦横いずれかの線の逆像の点 $x$ で局所の極限をとる．
+$\rho_i$ を単位にし，$\mathcal H$ の座標として
+$(P_i-P_i(x))/\rho_i$ を使う．
+\cite[補題58.1]{Torus} の円周値関数を $\theta_{x,j}$ と書く．
+微分の枠成分は $W$ 内の指定の格子指標 $\lambda_j$ に近づく．
+$W$ 上に延長するときには現れるトーラスの方向 $A'$ の直交補で
+零とする．
+\[
+         w_j=-I\lambda_j^\sharp/p,\qquad
+          B_j'=(\iota_{w_j}\kappa)|_{\mathcal H}
+\]
+とおく．$\kappa|_W=p\,dA_W$ だから
+\begin{equation}\label{eq:cylinder-tilted-frame}
+       \iota_{w_j}\kappa=\lambda_j+B_j',\qquad
+         B_j'(e)=B_j'(n_0)=0,\qquad
+        |B_j'|^2=(p^{-2}-1)|\lambda_j|^2 .
+\end{equation}
+実際，$J$ は $\R e\oplus\R n_0$ とその直交補をそれぞれ保ち，
+$\iota_{w_j}\kappa$ は $Jw_j$ の双対である．
+$j$ の付いた $B_j'$ はここでは一次式である．
+
+\begin{lemma}\label{lem:cylinder-tilted-frame}
+上の単位で固定した各球を考える．
+実数値または円周値の関数 $f_i$ の比較対象 $g_i$ は
+四座標の一定の有界な一次結合，または $\theta_{x,j}$ とする．
+$f_i-g_i$ が定数を引いて局所一様に零に近づき，
+微分の長さは有界で，$|df_i|^2$ と $|dg_i|^2$ の差が
+局所一乗平均で零に近づくなら，$df_i-dg_i$ は局所二乗平均で零に近づく．
+\end{lemma}
+\begin{proof}
+$g_i$ の Laplacian はこの単位で有界にとれる．四座標については
+\cite[補題53.1]{Torus} による．角座標については
+同稿補題58.1で使う余弦と正弦の近似に対し，
+\cite[補題102.1の証明]{Peaks} と同じく二成分の
+Laplacian と勾配は有界で，二乗和に正の下界があるからよい．
+$F_i$ を $f_i-g_i$ から定数を引いた小さい実持ち上げとする．
+内側の球で一となる非負切断 $\chi$ を使い，
+\[
+      \int\chi|dF_i|^2
+       =\int\chi(|df_i|^2-|dg_i|^2)
+                    +2\int F_i\big(\chi\Delta g_i+\langle d\chi,dg_i\rangle\big)
+\]
+と書く．切断の勾配は有界にとれる．倍加性を使い，球の体積で
+割れば主張が従う．
+\end{proof}
+
+実四座標と指標をもつ他の積表示で，極限の積が
+$\R^4\times T'$ となるとする．二つの表示の極限は，実四次元の
+直交変換と平行移動，及び $T'$ の等長写像によって移り合う．
+全直線を用いると実因子の葉が定まり，二つの葉の最短距離を与える
+点の対応が等長写像で保たれるからである．従って上の補題は，
+実座標では直交変換を行い，指標では極限の周期を合わせて用いられる．
+この方法では商に現れなかった方向での微分の成分も比較に含まれる．

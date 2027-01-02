@@ -1,0 +1,53 @@
+% !TeX root = ../interval-cylinders.tex
+\section{面積の比を含む指標の長さの評価}
+\label{sec:cylinder-tilted-distortion}
+
+$\vartheta$ を \cite[定理132.1]{Peaks} で得る二次元のトーラス値関数とする．
+以下，複素体積形式 $\Theta$ と区別するため，角座標に $\vartheta$ を使う．
+$s\in B_i$ での不変計量による行 $\xi$ の長さを $\ell_\xi(s)$ とする．
+
+\begin{lemma}\label{lem:cylinder-tilted-distortion}
+\cite[第46節]{Torus} の $E_i$ 上に基準点 $s_i^*$ を選び，
+\[
+       L_i(y)=\sup_{\xi\ne0}\left|\log
+          \frac{p_i^0\,|\xi\,d\vartheta(y)|_{\bar h_i}}{\ell_\xi(s_i^*)}
+                                                    \right|
+\]
+とおくと，固定した任意の $m>0$ で
+\begin{equation}\label{eq:cylinder-tilted-distortion}
+       \frac1{A_i^0}\int_{\pi^{-1}E_i}\big(e^{mL_i}-1\big)dV_{F_a}\to0
+\end{equation}
+となる．微分の長さは周囲で測っている．
+\end{lemma}
+\begin{proof}
+$f_i/A_i^0\ge p/2$ より $|\log(f_i/A_i^0)|^2\le C_p|f_i/A_i^0-1|$
+である．従って命題\ref{prop:cylinder-tilted-orbits}より
+$\log(f_i/A_i^0)$ の二乗積分は零に近づく．
+微分は $\log(f_i/A_i)$ の微分に等しい．
+この置換で \cite[第33--46節]{Torus} の証明を用いる．
+すなわち距離の比較，商曲面の面積と $V_i^{\mathrm{av}}$ の微分の収束，
+同稿系28.2の評価から，内在的な円板での格子のエネルギーの消滅と
+対数の指数可積分性を得る．その結果 $f_i(s_i^*)/A_i^0\to1$ となり，
+\[
+       d_i^*(s)=\sup_{\xi\ne0}
+               |\log(\ell_\xi(s)/\ell_\xi(s_i^*))|
+\]
+に対し $\int_{E_i}(e^{m d_i^*}-1)dA\to0$ である．
+
+同稿命題47.1の微分の式には $\bar\kappa_i$ との対 $A_i$ を残す．
+実際，$s=\pi(y)$ とすれば \cite[定理132.1]{Peaks} は
+\[
+       |\xi\,d\vartheta(y)|_{\bar h_i}
+          =(1+o(1))\frac{f_i(s)}{A_i}\ell_\xi(s)
+\]
+を与える．$p_i^0$ を掛けることで面積の分母が $A_i^0$ に替わる．
+二つの余接計量の軸の長さの比を $x_1,x_2$ とすれば，
+面積の比は $(x_1x_2)^{-1}$ であるから，積をとった長さの比の
+両極値は $1/x_2,1/x_1$ である．従って $L_i=d_i^*\circ\pi+o(1)$，
+$f_i/A_i^0\le(1+o(1))e^{2d_i^*}$ となる．不変計量への置換と
+指数 $m+2$ での評価により \eqref{eq:cylinder-tilted-distortion}を得る．
+\end{proof}
+
+この結論の利用には $p_i^0$ の正の下界が必要である．
+また，補題\ref{lem:cylinder-tilted-scales}で線に沿って取り出した
+指標は一つだけであってもよい．

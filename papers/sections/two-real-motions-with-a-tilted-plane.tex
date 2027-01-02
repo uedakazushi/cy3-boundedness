@@ -1,0 +1,65 @@
+% !TeX root = ../interval-cylinders.tex
+\section{傾きのある場合の二つの実周期}
+\label{sec:cylinder-tilted-motions}
+
+\begin{proposition}\label{prop:cylinder-tilted-motions}
+$p>0$ のとき，命題\ref{prop:cylinder-second-motions}の二つの移動を
+\eqref{eq:cylinder-fifth-integer}，\eqref{eq:cylinder-second-norm}と
+\begin{equation}\label{eq:cylinder-tilted-motions}
+      a_i\sum_{e'}|\mathcal I_i(\beta^0_{i,e'})|=O(1),\qquad
+      b_i\sum_{e'}\mathcal I_i(\beta^1_{i,e'})\longrightarrow-I'
+\end{equation}
+を満たすように選べる．
+\end{proposition}
+\begin{proof}
+\proofstep{分点での整数}
+命題\ref{prop:cylinder-tilted-global}の構成と
+\cite[第76--79節]{Torus} の管での基準を用いる．
+\eqref{eq:cylinder-second-intersection}の $\delta_i'$ について，
+\[
+      \delta_i' N_i(a_*)=Q_0 p_i^0,\qquad
+        \rho_i\delta_i' N_i(\vartheta_*(\lambda'))=o(1)
+\]
+である．第一式では第一の角座標の向きを $n_0$ とし，
+$\mathcal H$ に対応する局所類で積分すれば
+$a_i q_i^2 A_i/V_i'=Q_0 p_i^0$ である．第二式では
+$\vol_U\wedge(\lambda')^\flat\wedge\kappa=0$ が今も成り立つ．
+実際，$\kappa(n_0,W)=0$ である．従って同稿命題83.1の
+$\epsilon=\rho_i$ における管での積分でよい．
+$p_i^0\to p>0$ であるから同稿補題88.1と同じ保存則で
+\eqref{eq:cylinder-fifth-integer}となる．
+
+\proofstep{実部の制限}
+$\Theta$ の位相の選び方と補題\ref{lem:cylinder-angular-isometry}により
+\begin{align*}
+      (\re\Theta)|_U&=0,\\
+ \langle\re\Theta,(\iota_D\vol_U)\wedge(\lambda')^\flat\rangle
+       &=\langle R\pr_E D,\lambda'\rangle,\\
+ \langle\re\Theta,(\iota_D\vol_U)\wedge n_0^\flat\rangle
+       &=-p_3\langle D,e\rangle .
+\end{align*}
+第一式は $p_2=0$ を使う．第二式では $\lambda'\in W$ である．
+第一式により \cite[補題82.1，第87節]{Torus} の両端での
+推定には実部を使える．第三式の値は一般に零でないので，
+同稿第85節の第一の角座標の項には有界性を用いる．
+従って同稿定理81.1で第一の移動の周期の右辺は，
+今の記号で $o(q_i)$ から $O(q_i)$ に替わる．
+移動中の整数倍の項は，どの分点でも $\rho_i|l|=o(1)$ だから，
+第五の指標の単位での一歩の周期には $o(q_i)$ しか寄与しない．
+
+\proofstep{和}
+等位面での全ての体積の分母に $A_i^0$ を用いる．
+例えば命題\ref{prop:cylinder-second-motions}の
+$\mathcal J_{i,j}^2$ の積分もこの分母に替え，
+$\sum q_i\mathcal J_{i,j}^2=O(1)$ である．
+第五の指標と第一の角座標に対する係数は
+\[
+           \frac{b_i q_i^3 A_i^0}{\rho_i V_i'}=Q_0 q_i/B,\qquad
+                \frac{a_i q_i^3 A_i^0}{V_i'}=Q_0 q_i .
+\]
+特に第五の指標について円周の長さ $B L_1$ を掛けた値は
+$w_0q_i$ であり，$p$ の因子は掛からない．
+以上の変更で命題\ref{prop:cylinder-second-motions}の
+共通の分点の選択，移動の上界と変位の総和の議論が使える．
+第二の実部の式から符号つきの和の極限は $-I'$ である．
+\end{proof}

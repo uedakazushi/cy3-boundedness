@@ -1,0 +1,74 @@
+% !TeX root = ../interval-cylinders.tex
+\section{傾いた平面での二つの面積}
+\label{sec:cylinder-tilted-scales}
+
+以下，定理\ref{thm:cylinder-noncomplex}の仮定の下で，
+さらに $|p_1|>0$ と仮定する．
+$\sigma$ の向きを選び，$p=p_1>0$ とする．
+命題\ref{prop:cylinder-fifth-necessary}の位相を使うので $p_2=0$ である．
+補題\ref{lem:cylinder-calibrated-ball}の球で，
+\[
+              \mathcal H=U\oplus\R n_0,\qquad
+         p_i^0=A_i/A_i^0\longrightarrow p,\qquad
+                 A_i\asymp A_i^0\asymp\rho_i\zeta_i
+\]
+となる．$\mathcal H$ の向きは $U$ の後に $n_0$ を置いて定める．
+$W$ の向きは $I$ で定める．$E$ と $W$ における $\kappa$ の係数は
+いずれも $p$ である．
+
+\begin{lemma}\label{lem:cylinder-tilted-scales}
+補題\ref{lem:cylinder-level-input}の表に従い，次の局所的な構成を使える．
+\begin{enumerate}
+\item \cite[定理42.1，86.1，命題87.1]{Peaks} の二座標での
+切り口，トーラスの現れる半径 $R_x$ と体積から定めた面積 $U_i(x)$．
+また $\zeta_i/\rho_i\le\rho_i^\alpha$ が固定した $\alpha>0$ で
+成り立てば同稿定理121.1，$\zeta_i=\rho_i^{1+o(1)}$ なら
+同稿定理132.1で得る角座標．
+\item \cite[定理51.1，第53--59節]{Torus} の線上での標識つきの収束と
+局所の指標の近似．このとき測度の分母は $A_i^0$ とする．
+特に許された三つの値から写像の値が $O(\rho_i)$ 以内にある範囲で，
+上の半径と面積の定義域にある点について
+\begin{equation}\label{eq:cylinder-tilted-scales}
+            R_x\asymp\rho_i,\qquad U_i(x)/A_i^0\to1,\qquad
+                      p_x=A_i/U_i(x)\to p
+\end{equation}
+が一様に成り立つ．
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+補題\ref{lem:cylinder-level-input}の熱核，枠と曲率に関する評価は
+$A_i\asymp A_i^0$ で成り立つ．
+\cite[第39--42節]{Peaks} の局所類の非消滅と質量の下界には
+$\bar\kappa_i$ との対の絶対値 $A_i$ を使う．
+同稿第43節の外側の類との対はここでは
+$(p+o(1))Q_0V_i'/(a_i q_i^2)$ である．従って第45節の
+非崩壊の下界は定数を変えればよく，第47節の積トーラスでの
+積分の極限の最後の表示では $Q_0$ に $p$ が掛かる．
+同稿第48--89節での平坦性，質量の比較では，分裂する二平面の
+Kähler 角に制限はなく，$A_i\le(1+o(1))U_i(x)$ までを用いる．
+同稿第90--121節と第129--142節では，角座標の貼り合わせに使う
+閉二形式の積分は常に $A_i$ である．
+そこでの $A_i\asymp\rho_i\zeta_i$，曲率の二乗積分の
+$O(A_i^{1/3})$ の上界と，対角値の規格化定数の有界性は全て保たれる．
+これで第一の主張を得る．
+
+一方，\cite[第53--58節]{Torus} で使う
+四座標 $P_i=(P_i^1,\ldots,P_i^4)$ の収束と熱核の比較には
+\[
+       \frac{dV_{\bar h_i}}{A_i^0\rho_i^4}
+                            =\frac{a_i}{Q_0 b_i^4}\,dm_i
+\]
+を使う．これと命題\ref{prop:cylinder-fifth-data}から，
+$\rho_i$ で長さを割るときの測度の極限は実四次元の体積と
+トーラス $T'$ の Haar 確率測度の積である．その上で同稿第59節の
+ように，$R_x$ の単位の極限を \cite[定理86.1]{Peaks} と比較し，
+$R_x\asymp\rho_i$ を得る．同稿命題87.1での規格化は
+$U_i(x)R_x^4$ だから，両極限の比較で
+\eqref{eq:cylinder-tilted-scales}となる．
+ここでの線の選択に商曲面の面積や指標の長さの積分評価は使わない．
+\end{proof}
+
+以後 $P_i$ など，球で使う関数と集合には \cite{Torus} の記号を局所的に用いる．
+$P_i$ の水平三成分は $\mathcal H$ のうち $U$ の任意の正規直交系，
+第四成分は $n_0$ に対応する．
+$\bar h_i$ の単位での Kähler 形式は $\bar\kappa_i$ のまま書く．

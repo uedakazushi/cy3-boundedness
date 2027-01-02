@@ -1,0 +1,57 @@
+% !TeX root = ../interval-cylinders.tex
+\section{等位面全体で一つの一次式を引く}
+\label{sec:cylinder-tilted-global}
+
+\begin{proposition}\label{prop:cylinder-tilted-global}
+$p>0$ では \cite[定理61.1，71.1]{Torus} の角座標を，
+測度の分母を $A_i^0$ として構成できる．
+その微分の枠成分の極限は $\lambda_j$ である．
+\end{proposition}
+\begin{proof}
+\proofstep{行の一致}
+補題\ref{lem:cylinder-tilted-one}または補題\ref{lem:cylinder-tilted-two}
+を用いる．\cite[補題62.1]{Torus} の歩幅にある二点 $x,y$ では，
+$B_{R_x}(x)\subset B_{7R_y/4}(y)$ である．
+両方の比較で引く一次式は厳密に同じ $L_{i,j}^H$ であり，
+$\theta_{x,j}$ と $\theta_{y,j}$ は定数を除いて一様に近いので，
+この球で $(\sigma_{x,j}-\sigma_{y,j})\vartheta$ の振動は $o(1)$ である．
+同稿命題65.1の閉路による比較から，行は共通の $\sigma_j$ となる．
+従って
+\[
+                    \theta_j^0=\sigma_j\vartheta-L_{i,j}^H
+\]
+は一つの滑らかな円周値関数であり，同稿第65節末尾の二つの評価を満たす．
+
+\proofstep{縦横の線の補集合}
+同稿第66節の $F_d$ における縦横の線の逆像を $\mathcal G_i(d)$ とする．
+命題\ref{prop:cylinder-tilted-slices}により
+$F_d\setminus\mathcal G_i(d)$ の規格化体積は零に近づく．
+$\rho_i|dL_{i,j}^H|$ は有界だから
+$\rho_i|\sigma_j d\vartheta|$ だけを評価すればよい．
+一つの指標を使う場合は \cite[定理121.1]{Peaks} の上界の四乗を
+二座標の余面積公式で積分し，\cite[命題66.1の証明]{Torus} の通り
+規格化体積の減少に応じて例外集合を選べる．
+
+二つの指標を使う場合は補題\ref{lem:cylinder-tilted-distortion}を使う．
+$\mathcal G_i(d)$ の規格化体積に正の下界があるので，この集合で
+$L_i(y)=o(1)$ の点をとれる．そこで
+$\rho_i|\sigma_j d\vartheta|\le C_p$ より
+$\rho_i\ell_{\sigma_j}(s_i^*)\le C'_p$ である．
+従って $F_d$ 全体で
+$\rho_i|\sigma_j d\vartheta|\le C''_p e^{L_i}$ である．
+\eqref{eq:cylinder-tilted-distortion}による規格化四乗積分の上界と
+Cauchy--Schwarz 不等式で，同稿命題66.1の結論が得られる．
+
+\proofstep{局所持ち上げへの置換}
+これで同稿第67--69節において，線の近くでの値の比較と微分の上界，
+及び補集合での微分の二乗積分の評価が揃った．
+すなわち $\theta_j^0$ を線の近くで $\theta_{x,j}$ と定数を除いて
+合わせ，一の分割による補正を行うと，線の逆像での微分の枠成分が
+$\lambda_j$ に収束する．このとき一の分割の微分は
+$O(\rho_i^{-1})$，掛ける関数の上界は $o(1)$ である．
+同稿補題58.1の局所持ち上げとの比較を保つので，
+同稿第70--80節における隣の弧との比較と継ぎ目の積分も適用できる．
+各弧で水平座標を取り替えても，補正後に比較する相手は
+$\theta_{x,j}$ である．特に一次式の値そのものを継ぎ目ごとに
+小さく仮定することはない．
+\end{proof}

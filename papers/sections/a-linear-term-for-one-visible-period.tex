@@ -1,0 +1,61 @@
+% !TeX root = ../interval-cylinders.tex
+\section{一つの指標の補正に現れる一次式}
+\label{sec:cylinder-tilted-one}
+
+水平三座標を $P_i^H$ と書く．表示に使った正規直交系で $B_j'$ の
+$U$ 成分を表し，
+\[
+                L_{i,j}^H=\rho_i^{-1}B_j'(P_i^H)
+\]
+とおく．ここで係数は球を置いた時刻の格子と枠で計算し，
+一つの球では定数とする．$P_i$ の第四成分の枝によらず，
+$\rho_i|dL_{i,j}^H|\le C_p$ である．
+
+\begin{lemma}\label{lem:cylinder-tilted-one}
+$\zeta_i/\rho_i\le\rho_i^\alpha$ とし，
+$\vartheta$ を \cite[定理121.1]{Peaks} の円周値関数とする．
+縦横の線の逆像の点 $x$ で，符号 $\sigma_{x,1}$ を選び
+\begin{align}
+        \operatorname{osc}_{B_{7R_x/4}(x)}
+          (\sigma_{x,1}\vartheta-L_{i,1}^H-\theta_{x,1})&=o(1),
+                                      \label{eq:cylinder-tilted-local}\\
+        \sup_{B_{2R_x}(x)}\rho_i|\sigma_{x,1}d\vartheta|&\le C_p
+                                      \label{eq:cylinder-tilted-local-bound}
+\end{align}
+とできる．ここで振動は円周内の像の直径である．
+\end{lemma}
+\begin{proof}
+\eqref{eq:cylinder-tilted-scales}と \cite[定理101.1]{Peaks} により
+微分の上界を得る．同稿第102，107，109節の記号を使う．
+$\rho_i$ の単位で極限をとり，$R_x/\rho_i$ も正の有限値に
+収束させる．この場合の $T'$ は円周である．
+$\Theta_x$ の極限は符号を選べば $\theta_{x,1}$ の極限と
+定数を除いて一致する．両者とも原始指標であるからである．
+この符号と同稿第109節の $Q_x$ を合わせて $\sigma_{x,1}$ を定める．
+
+$R_x F_x/\rho_i$ の四座標と
+$(P_i-P_i(x))/\rho_i$ は，直交変換を除いて同じ射影に近づく．
+同稿補題102.1の Gram 行列の収束を使い，
+補題\ref{lem:cylinder-tilted-frame}により，
+実四座標と符号を合わせた指標の微分はともに対応するものに
+局所二乗平均で近い．従って同稿補題107.1の線形代数において，
+四方向は $\mathcal H$，補空間は $W$，$\rho_i$ の単位での
+指標の微分は $\lambda_1$ となる．
+実際，同稿では $R_x$ の単位で計算しているので，その余ベクトルに
+$\rho_i/R_x$ を掛ける．枠の成分と $\bar\kappa_i$ の収束により，
+同補題の式の係数にはこの同定を使える．
+
+よって $\Psi_x=\Theta_x-p_x^{-1}C_x F_x$ の微分に
+上の符号を入れた極限は
+\[
+             p^{-1}\iota_{-I\lambda_1^\sharp}\kappa
+                           =\lambda_1+B_1'
+\]
+である．すなわち符号を合わせた $-p_x^{-1}C_xF_x$ は
+$L_{i,1}^H-L_{i,1}^H(x)$ に一様に近い．これは係数の収束と
+実座標の一様収束による．貼り合わせに使う $h'_x$ は
+同稿第108，109節より $p_x\sup|h'_x|\to0$ であり，$p_x\to p>0$
+だから，\eqref{eq:cylinder-tilted-local}となる．
+任意の中心の列からこのように部分列を選べるため，二つの符号のうち
+振動の小さいものをとれば一様な主張を得る．
+\end{proof}

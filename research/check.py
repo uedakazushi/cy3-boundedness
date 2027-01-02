@@ -4505,4 +4505,33 @@ def check_strip_normalizations():
 
 check_strip_normalizations()
 
+def check_tilted_fiber_correction():
+    """Sections 56-64. The horizontal component and the two normalizations."""
+    from sympy import Matrix, eye, symbols, factor, simplify
+    # Rational parametrization of p^2 + q^2 = 1. The direction e is separate.
+    t, a, b = symbols("t a b", real=True)
+    p, q = (1-t*t)/(1+t*t), 2*t/(1+t*t)
+    J = Matrix([[0,-1,0,0],[1,0,0,0],[0,0,0,-1],[0,0,1,0]])
+    K = Matrix([[0,0,-1,0],[0,0,0,1],[1,0,0,0],[0,-1,0,0]])
+    I = p*J + q*J*K
+    u = eye(4)[:,0]
+    v = -K*I*u
+    E, W = Matrix.hstack(u,I*u), Matrix.hstack(v,I*v)
+    assert (E.T*W).applyfunc(simplify) == Matrix.zeros(2)
+    assert factor((J*v).dot(I*v)-p) == 0
+    lam = W * Matrix([a,b])
+    w = -I*lam/p
+    B = J*w-lam
+    assert (W.T*B).applyfunc(simplify) == Matrix.zeros(2,1)
+    assert factor(B.dot(B)-(1/p**2-1)*(a*a+b*b)) == 0
+    C = Matrix([-a*(J*x).dot(I*v)+b*(J*x).dot(v) for x in (u,I*u)])
+    assert (C+p*E.T*B).applyfunc(simplify) == Matrix.zeros(2,1)
+    f,A,Q,x,y = symbols("f A Q x y", positive=True)
+    assert simplify(p*f/(p*A)-f/A) == 0
+    assert simplify(p*(A/(x*y))/(p*A)*x-1/y) == 0
+    assert simplify(p*A*Q/A-p*Q) == 0
+
+
+check_tilted_fiber_correction()
+
 print("Auxiliary equalities and finite checks passed.")

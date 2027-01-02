@@ -1,0 +1,75 @@
+% !TeX root = ../interval-cylinders.tex
+\section{小さい平坦トーラスの調和一形式から得る一次式}
+\label{sec:cylinder-tilted-two}
+
+\begin{lemma}\label{lem:cylinder-tilted-two}
+$\zeta_i=\rho_i^{1+o(1)}$ とし，
+$\vartheta$ を補題\ref{lem:cylinder-tilted-distortion}の写像とする．
+極限の $T'$ の各基底指標 $\lambda_j$ について，
+ある整数行 $\sigma_{x,j}\in\Z^2$ が
+\eqref{eq:cylinder-tilted-local}と\eqref{eq:cylinder-tilted-local-bound}を
+添字 $1$ から $j$ に替えたものを満たす．
+\end{lemma}
+\begin{proof}
+\proofstep{零ファイバーの周期}
+$\Sigma_x$ 上で $\sigma_{x,j}\vartheta$ の周期が
+$\theta_{x,j}$ の周期と等しくなるように行を選ぶ．
+\cite[定理132.1]{Peaks} により一意にとれる．この類の
+調和一形式を $\alpha_{\Sigma}$ とすると，最小性から長さの
+二乗平均の平方根は $C/\rho_i$ 以下である．
+\eqref{eq:cylinder-tilted-scales}と同稿命題131.1から
+$m_x=A_i/\operatorname{area}\Sigma_x\to p>0$ だから，
+同稿定理132.1で \eqref{eq:cylinder-tilted-local-bound}を得る．
+
+同稿第134節の積表示で，実四座標を $P_x$，
+$\Sigma_x$ への射影を $\pi_x$ とし，
+$\alpha_x=\pi_x^*\alpha_\Sigma$ とおく．
+$\alpha_\Sigma$ を積分した円周値関数と $\pi_x$ の合成を $f_x$ とする．
+$\rho_i$ の単位で $f_x$ は定数を除き $\theta_{x,j}$ と
+同じ極限をもち，$\rho_i|\alpha_x|\to|\lambda_j|$ であることを示す．
+
+まず同稿補題133.1で $\Sigma_x$ の計量を $1+o(1)$ 倍で比較できる
+平坦な共形計量に替える．調和一形式は不変で，平坦計量では平行となる．
+長さを $\rho_i$ で割ると，積表示の比較と
+\cite[定理51.1]{Torus} よりトーラスの極限は $T'$ である．
+その上の指標を比較するため，各トーラスの簡約基底をとる．
+両長さが残るとき，各周期は長さの上界から有界な整数であり，
+部分列で一定となる．短い長さが消えるとき，その方向の周期は
+十分先で零である．残る長い基底の射影は極限円周の生成元となる．
+いずれも残る基底閉路で，$\theta_{x,j}$ の周期はその一様収束から
+極限の指標の周期に一致する．従って平行な一形式を積分した指標は
+同じ指標に収束し，長さも収束する．特に短い長さが消えるときにも，
+その方向に直交する余ベクトルを使っている．
+実方向への延長は，積の同定が二因子を保つことと
+\cite[第134節]{Peaks} の $\alpha_x$ の評価を使えばよい．
+
+\proofstep{周囲での比較}
+補題\ref{lem:cylinder-tilted-frame}を $f_x$ と $\theta_{x,j}$ に
+適用し，$\rho_i\alpha_x$ の枠での極限は $\lambda_j$ と分かる．
+実座標 $P_x/\rho_i$ にも同じ補題を適用できる．実際，積表示で
+各成分の微分の長さは $1+o(1)$ となり，直交変換後の
+$(P_i-P_i(x))/\rho_i$ と極限の射影が一致する．
+従って $V_x=\ker dP_x$ の直交射影は枠で $W$ の直交射影に
+局所二乗平均で近づく．向きについても
+$\bar\kappa_i|_{V_x}=c_x dA_{V_x}$，$c_x=m_x+o(1)\to p>0$
+より $I$ の向きに一致する．
+
+$\iota_{w_x}dA_{V_x}=\alpha_x|_{V_x}$ とすると，
+$\rho_i w_x$ は枠で $-I\lambda_j^\sharp$ に近づく．
+\cite[第137，140節]{Peaks} より
+\[
+       \rho_i\,\sigma_{x,j}d\vartheta
+        =m_x^{-1}\iota_{\rho_i w_x}\bar\kappa_i+o(1)
+\]
+である．従って枠での極限は $\lambda_j+B_j'$ である．
+これらの成分の比較は，Gram 行列が単位行列に近い部分で計算し，
+残りは一様な長さの上界と体積比の収束を使う．
+$\rho_i$ を単位にしたとき
+$\sigma_{x,j}\vartheta-L_{i,j}^H-\theta_{x,j}$ の微分は
+$B_{2R_x}(x)$ 上の二乗平均で零に近づく．
+この円周値関数の余弦と正弦に，内部の球で Poincaré 不等式を使う．
+$R_x\asymp\rho_i$，倍加性と勾配の上界から
+$B_{7R_x/4}(x)$ で振動が零に近づく．実際，中心から最短線に沿って
+半径 $R_x/100$ の球を有界個重ねれば，二倍球を
+$B_{2R_x}(x)$ に保ったまま比較できる．
+\end{proof}

@@ -1,0 +1,54 @@
+% !TeX root = ../interval-cylinders.tex
+\section{二つの値を固定したときの符号つき係数}
+\label{sec:cylinder-tilted-slices}
+
+$u=(P_i^1,P_i^2)$，$v=(P_i^3,P_i^4)$，
+$D=B^2_{1/4}(0)$ とする．逆像を半径 $1/2$ の球でとる．
+$u$ の正則値 $a\in D$ に対し $F_a=\{u=a,\ v\in D\}$ に
+誘導体積 $dV_{F_a}$ を用いる．
+
+\begin{proposition}\label{prop:cylinder-tilted-slices}
+$\mu_{i,a}=(A_i^0)^{-1} v_*dV_{F_a}$ とおくと，
+\begin{equation}\label{eq:cylinder-tilted-slices}
+       \int_D\|\mu_{i,a}-\mathcal L^2|_D\|_{\mathrm{TV}}\,da\to0 .
+\end{equation}
+従って \cite[系60.1]{Torus} の縦横の線の全ての結論を，
+面積の規格化を $A_i^0$ とし，面積の比較に
+\eqref{eq:cylinder-tilted-scales}を使って得る．
+\end{proposition}
+\begin{proof}
+四つの座標の向きを $\mathcal H$ に合わせる．
+$du$ が全階数のところで，$F_a$ の向きは法の後に接平面を置く規約とし，
+\[
+       K_i\,dV_{F_a}
+          =\bar\kappa_i|_{F_a}\wedge dv^1|_{F_a}\wedge dv^2|_{F_a}
+\]
+と定める．例外では $K_i=0$ とする．$K_i$ は一様有界である．
+枠での $dP_i$ と $\bar\kappa_i$ の成分の収束より
+\[
+      (A_i^0)^{-1}\int_{\{P_i\in D\times D\}}
+                         |K_i-p|\,J_u\,dV_{\bar h_i}\longrightarrow0 .
+\]
+実際，$J_u K_i$ は $du^1\wedge du^2\wedge dv^1\wedge dv^2
+\wedge\bar\kappa_i$ の体積に対する係数であり，$J_u\to1$ である．
+この符号に対し \cite[命題31.1の証明]{Torus} の局所類の計算から
+\[
+         v_*(K_i\,dV_{F_a})=A_i\mathcal L^2|_D
+\]
+となる．符号は全ての正則値で同じであり，$a$ について積分すると
+上の収束と $p>0$ によって正と分かる．
+従って全変動について
+\[
+  p\,\|\mu_{i,a}-\mathcal L^2|_D\|_{\mathrm{TV}}
+   \le \frac1{A_i^0}\int_{F_a}|K_i-p|\,dV_{F_a}
+                         +|p_i^0-p|\,|D| .
+\]
+余面積公式を用いれば \eqref{eq:cylinder-tilted-slices}を得る．
+線の逆像では補題\ref{lem:cylinder-tilted-scales}が使える．
+同稿系60.1の第三の主張には，上式から Markov の不等式で
+全変動の小さい値を選べばよい．
+\end{proof}
+
+$p<1$ では Kähler 形式の余質量一という評価だけから
+すべての正則値で $\mu_{i,a}\ge(1-o(1))\mathcal L^2|_D$
+を得ることはできない．上の議論では二つの値の平均を用いた．
