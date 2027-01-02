@@ -1,0 +1,46 @@
+% !TeX root = ../interval-cylinders.tex
+\section{因子上で対数微分をもつ量の可積分性}
+\label{sec:cylinder-power-integrable}
+
+帯とは $S=(-L_0,L_0)\times K$ で $0<L_0<\infty$ のものをいう．
+二つの独立な点を $m|_S/m(S)$ からとり，その間の等速最短線を辺と呼ぶ．
+ほとんど確実に一意であり，帯に含まれる．
+
+\begin{lemma}\label{lem:cylinder-power-integrable}
+帯で $y$ をほとんど至る所有限の非負可測関数とする．
+$u=\log(1+y)$ がほとんど全ての辺で，両端を含めて値の合う
+絶対連続な代表をもち，その微分が一形式 $\zeta$ の速度への評価になるとする．
+$\zeta\in L^2(S)$，$\zeta(e)=0$ と仮定する．
+このとき $y$ は曲面の点だけに依存し，任意の有限な $p\ge1$ に対し
+$y\in L^p(S)$ である．
+\end{lemma}
+\begin{proof}
+\cite[補題20.9，第21.3節]{XLi} により $u\in W^{1,2}_{\mathrm{loc}}(S)$，
+$du=\zeta$ である．直線に沿う微分が零であることから
+$u$ は曲面の $W^{1,2}$ 関数である．例えば小さい閉帯の内側で
+積の試験による部分積分と切り口を用いればよい．
+
+$K$ では全ての小球の面積が半径の二乗と一様に比較できる．
+$f=|du|^2$ として，$\mathcal M f$ を曲面上の中心付き極大関数とする．
+任意の $\delta>0$ に対し $r_0>0$ を十分小さくとると，
+$r\le r_0$ の全ての球 $B=B_r(q)$ について
+$\int_{3B} f\,dA\le\delta^2$ である．
+二乗の Poincaré 不等式と面積の比較により
+\[
+        |u_B-u_{B/2}|
+               \le C\min\{\delta,r\sqrt{\mathcal M f(q)}\} .
+\]
+ここで下付きの球はそこでの平均を，$B/2$ は半径を半分にした球を表す．
+Lebesgue 点 $q$ で $r_0$ からの二進の半径で和をとる．
+初めの $\lceil\log_2(2+\sqrt{\mathcal M f(q)})\rceil$ 項は
+第一の上界を使い，残りは第二の上界で足し合わせると
+\[
+          |u(q)|\le C_{r_0,u}+C'\delta\log(2+\mathcal M f(q))
+\]
+を得る．$C'$ は $\delta$ によらない．極大関数は弱 $L^1$ に属すから，
+$pC'\delta<1$ ととれば $\exp(p|u|)$ が可積分となる．
+\end{proof}
+
+とくに $|dy|\le C(y|P|+1)$ という辺上の微分評価と
+直線微分の消滅があれば，命題\ref{prop:cylinder-log-gram}によって
+上の補題を使える．係数 $C$ の小ささは必要ない．

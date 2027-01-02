@@ -1,0 +1,103 @@
+% !TeX root = ../interval-cylinders.tex
+\section{角座標を動かしたときの調和射影}
+\label{sec:cylinder-moving-angle}
+
+$y$ から $z$ への辺で双対格子の移動を $\tau_{yz}$ と書く．
+有限個の頂点の有向辺に反復を許して指標 $\lambda_{yz}\in\Lambda_y^*$
+を付ける．各頂点で入ってくる指標を移した和と出ていく指標の和が
+一致するとき，これを釣り合った割当てと呼ぶ．
+
+\begin{proposition}\label{prop:cylinder-moving-angle}
+第\ref{sec:interval-cylinders-setting}節の二仮定の下で，
+ほとんど全ての有限標本の任意の釣り合った割当てに対し
+\begin{equation}\label{eq:cylinder-real-balance}
+ \sum_{yz}\int_0^1 w_0
+    \langle\re\Theta,(\iota_{\dot\gamma_{yz}}\vol_U)
+                    \wedge(\tau_{y,\gamma_{yz}}\lambda_{yz})^\flat\rangle
+       \,dt=0
+\end{equation}
+が成り立つ．位相は補題\ref{lem:cylinder-angular-phase}のものである．
+\end{proposition}
+\begin{proof}
+\proofstep{局所的な質量の扱い}
+第\ref{sec:common-centre}節の基底について
+\[
+    T_i=\frac{\sqrt{V_i\mu_i(B'_1)}}{r_i^3},\qquad
+    G_i=\frac{T_i}{\sqrt{r_i}}\sum_j|\varphi_{i,j}|_{\widehat h_i}
+\]
+とする．調和三形式の $L^2$ ノルムは計量の定数倍で不変なので，
+任意の固定球について
+\begin{equation}\label{eq:cylinder-G}
+    \int_{B'_R} G_i^2\,dm_i
+      \le \frac{b_3(X_i)}{r_i}\gamma_i(B'_R)\le C_R .
+\end{equation}
+命題\ref{prop:cylinder-first-characters}で辺の同時分布をとるとき，
+全ての正整数 $M$ について
+\[
+               \int_0^1 \av_{B_{Ma_i}(\gamma_i(t))}
+                              G_i\,dm_i\,dt
+\]
+も同時に有界となるようにできる．ここで $\av$ は平均，
+球と近似辺 $\gamma_i$ は $\widehat h_i$ に関するものである．
+実際，少し大きい球に制限した $G_i$ に対し，
+倍加性と Fubini による球平均の $L^1$ 上界，
+\eqref{eq:cylinder-G} と有界圧縮から，各期待値は有界である．
+\cite[式(20.11)の前後]{XLi} と同じくこれらを同時分布に加え，
+部分列で収束を実現する．定数は標本と $M$ に依存してよい．
+
+\proofstep{移動で得る閉形式}
+\cite[第20.5.1，20.5.2節]{XLi} による整三次類の構成を使う．
+使うのは同氏の命題20.6の証明のうち，整性と各歩の評価と極限計算である．
+長さ $a_i$ を単位とし，三つの実座標の積分一の放射対称な体積形式に，
+指標の円周値持ち上げの微分を掛ける．これを各辺で
+時間幅が $a_i$ と同程度の歩に分け，実座標の平行移動と座標の誤差の
+補間で動かす．近傍の外に零延長できる余白をとる．
+隣接する角座標は定数で調整し，最後に頂点の位相に戻す移動も含める．
+時間微分で縮約して時間積分した三形式を全て足し，$\beta_i$ と書く．
+各頂点では共通の実座標と指標基底の持ち上げを用いる．
+釣合いによって端の四形式が相殺し，さらに共通のトーラスへの写像と
+整数係数の指標の合成を用いて同氏の相対鎖の計算が使えるので，
+$\beta_i$ は整周期の閉形式である．
+
+一つの小移動による項 $\beta_{i,j}$ は
+$|\beta_{i,j}|_{\widehat h_i}\le Ca_i^{-3}$ で，
+その歩の各時刻の点を中心とする半径 $Ma_i$ の球に台をもつ．
+$M$ は標本と割当てに応じて十分大きく固定できる．
+同氏の補題20.4より球の $m_i$ 測度は $Ca_i^3$ 以下である．
+一歩の中の移動数は有界で，枠の変更と位相を戻す有限個の移動は
+隣接する歩に含められる．従って
+\[
+ \sum_j\int|\beta_{i,j}|_{\widehat h_i}G_i\,dm_i
+   \le \frac{C}{a_i}\sum_{\text{辺}}\int_0^1
+                   \av_{B_{Ma_i}(\gamma_i(t))}G_i\,dm_i\,dt
+   \le \frac{C'}{a_i}.
+\]
+この評価を元の調和基底への射影で使うと
+\begin{align}
+       \|[\beta_i]\|
+          &\le T_i^2\sum_j\int |\beta_i|_{\widehat h_i}
+                               |\varphi_{i,j}|_{\widehat h_i}\,dm_i
+             \le C\frac{T_i\sqrt{r_i}}{a_i}
+             \le C'\eta_i .\label{eq:cylinder-moving-cost}
+\end{align}
+全空間で正規直交な基底のノルムをそのまま使うと，
+分子の $\sqrt{r_i}$ が失われる．
+
+\proofstep{実部だけの関係}
+\eqref{eq:cylinder-scaled}の等式は台や上界によらないので
+\[
+    \frac{Z_i([\beta_i])}{\eta_i}
+       =\frac{\mu_i(B'_1)}{\sqrt8\,r_i}
+           a_i\int\langle\widehat\Theta_i,\beta_i\rangle_{\widehat h_i}\,dm_i .
+\]
+左辺の実部は \eqref{eq:cylinder-angular-phase}によって零に収束する．
+一方，$a_i$ を掛けた積分の極限の実部は
+\eqref{eq:cylinder-real-balance}の左辺に負号を付けたものとなる．
+これは \cite[式(20.16)とその後]{XLi} の計算である．
+実際，平行移動の項は長さ $a_i$ 単位の変位で水平体積形式を縮約したものに
+$-a_i w_0$ を掛けて得られる．枠内での誤差は一歩当たり一様に $o(a_i)$，
+有限個の枠の変更と最後の位相の補正はそれぞれ $O(a_i)$ である．
+係数が辺上で連続だから，熱座標の増分の和は辺の積分に移る．
+$\mu_i(B'_1)/r_i\to a>0$ から結論が従う．
+割当ては可算であり，位相は標本を選ぶ前に固定されている．
+\end{proof}

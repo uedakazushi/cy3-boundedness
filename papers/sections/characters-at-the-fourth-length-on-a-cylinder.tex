@@ -1,0 +1,77 @@
+% !TeX root = ../interval-cylinders.tex
+\section{第四の長さの角座標とその移動}
+\label{sec:cylinder-first-characters}
+
+$a_i$ と同程度のものの個数を $a_i,b_i,c_i$ の中で $k$ とする．
+$1\le k\le3$ である．帯 $S$ で次の形の
+\cite[第20.2，20.4，21.3節]{XLi} の結果を使う．
+
+\begin{proposition}\label{prop:cylinder-first-characters}
+ほとんど全ての $y\in S$ において，長さ $a_i$ での典型的な極限は
+\begin{equation}\label{eq:cylinder-first-torus}
+        \R^3\times(A_y/\Lambda_y),\qquad
+        w_0\,d\mathcal L^3\,d\mu_y,\qquad
+        A_y\subset V_y,\quad \dim A_y=k
+\end{equation}
+である．測度は $m_i/a_i^3$，$\mu_y$ はトーラスの Haar 確率測度，
+$\Lambda_y$ は周期格子である．
+ここで典型的とは $m_i$ に対し一様有界な密度の中心による
+同時分布での主張であり，枠の中で部分列を固定する．
+$\Lambda_y^*$ を計量で $A_y$ 内に同定した双対格子とする．
+
+独立な有限個の点の全ての対を結ぶ辺で，
+\cite[補題20.4]{XLi} の連続な格子と座標の移動を使える．
+とくに辺 $\gamma$ 上で移した指標 $\lambda$ およびその定係数の実線型結合は
+絶対連続な成分をもち，
+\begin{equation}\label{eq:cylinder-first-character-transport}
+    \nabla^\perp_{\dot\gamma}\lambda=-H(\dot\gamma)\lambda,\qquad
+             j(\lambda)=\langle\lambda,n_0\rangle=\text{一定}
+\end{equation}
+を満たす．ここで共変微分は垂直空間の計量接続でとる．
+\end{proposition}
+\begin{proof}
+\proofstep{局所的な仮定}
+\cite[定理21.1]{XLi} の仮定には整三次類の第一極小値の条件が入るので，
+同定理の結論自体を使うことはできない．
+ここで使う段階と仮定を明記する．
+同氏の式(21.3)は補題\ref{lem:cylinder-local-lengths}で成り立つ．
+枠は補題\ref{lem:cylinder-heat-frames}でとる．
+Gram 行列での切断を用いて，三つの勾配を
+補題\ref{lem:cylinder-vertical}のように六つのベクトル場に完成する．
+ここで用いるのは複素独立な対が存在することである．
+必要な周囲のテンソルは元の $J,\kappa,\Theta$ と軸の勾配であり，
+勾配の Gram 成分とこれらの評価の強収束，導関数の局所二乗積分の上界をもつ．
+$U$ の向きは $e$ と $\sum p_j B_j=\sigma$ で決まり，
+枠におけるこれらの連続な代表が辺上でも向きを定める．
+
+\proofstep{測度と格子}
+\cite[命題10.3，補題18.2，第20.2.1節]{XLi} の平坦な並進商と
+熱核の観測量による同定を用いる．局所化は同氏の第21.3節に従う．
+すなわち固定した時刻の極を有界な領域にとり，少し大きい帯で
+勾配と Laplacian とその勾配の上界を使う．
+$a_i^2$ の定数倍の時刻の熱核に対し，帯の外から来る項は
+ガウス評価での $\exp(-c/a_i^2)$ と倍加性による環状部分の
+多項式増大で抑えられる．対角の対数は有界な平滑打ち切りだけを使う．
+この同定は立てた枠と極限の体積の比較から行われる．
+半径の大きい側での成長の冪が三，小さい側での冪が $3+k$ であり，
+三つの熱座標の極限が実方向を張るので
+\eqref{eq:cylinder-first-torus}の次元と直交性が従う．
+測度係数は，同氏の命題9.12を $a_i$ に使って
+円筒の三次元密度 $w_0$ に等しい．
+
+\proofstep{辺}
+\cite[補題20.4，第21.3節]{XLi} のように，頂点の分布を帯に制限した測度に
+近似し，有界圧縮を用いて有限個の辺を同時に扱う．
+補題\ref{lem:cylinder-heat-frames}の容量零の集合をほとんど全ての辺が避ける．
+各辺は正の行列式の下限をもつ有限個の枠区間で覆われる．
+同氏の補題20.4の結論により，辺上の時刻の任意の収束列で
+\eqref{eq:cylinder-first-torus}の形の極限をとれ，
+枠の中で格子と測度係数が連続である．時刻のほとんど至る所と
+両端で可測なデータと合うので測度係数は全時刻で $w_0$ である．
+指標は近くの基底を追跡して移せ，近似空間の座標の変換は
+この移動に定数位相と一様に小さい誤差を加えたものとなる．
+この段階では多角形の周期について何も用いない．
+同氏の命題18.4の局所的な第一変分と補題20.5，21.3の証明より
+\eqref{eq:cylinder-first-character-transport}の微分の式が従う．
+$n_0$ の平行性と $H(D)n_0=0$ から最後の等式を得る．
+\end{proof}

@@ -1,0 +1,61 @@
+% !TeX root = ../interval-cylinders.tex
+\section{符号を除いて決まる指標の組合せ}
+\label{sec:cylinder-signed-character}
+
+\begin{proposition}\label{prop:cylinder-signed-character}
+$k=1$ ならほとんど至る所で $A=\R n_0$ である．
+$k=2$ ならほとんど至る所で $A=W$ である．
+\end{proposition}
+\begin{proof}
+$k=1$ のとき双対格子の生成元を $\lambda$ とする．
+$k=2$ のときは双対格子の任意の基底 $(\lambda_1,\lambda_2)$ で
+\[
+             \lambda=j(\lambda_1)\lambda_2-j(\lambda_2)\lambda_1
+\]
+とする．後者は $W$ に属する実ベクトルであり，整数指標である必要はない．
+基底変換で掛かるのは行列式だけだから，いずれの場合も
+$\lambda$ は符号を除いて決まり，
+\eqref{eq:cylinder-first-character-transport}より辺上では
+一つの符号を選んで移せる．
+
+$Z=R^{-1}\pr_W\lambda$，$b=F(\lambda)$ とすると，
+同時の符号を除いて値が決まる．辺上で $D=\dot\gamma$ と書けば
+\begin{equation}\label{eq:cylinder-signed-transport}
+         \nabla_D Z=-R^{-1}H(D)RZ,\qquad
+                         b'=w_0\langle D,Z\rangle .
+\end{equation}
+従って $y=|Z|$ は辺上で絶対連続であり，$\log(1+y)$ の微分は
+$|P|$ で抑えられ軸成分が零の一形式で与えられる．
+実際 $Z\ne0$ では $\nabla_D Z$ と $Z/|Z|$ の内積を $1+y$ で割ればよく，
+零集合では微分を零とすればよい．
+命題\ref{prop:cylinder-log-gram}と補題\ref{lem:cylinder-power-integrable}により
+$Z$ の長さは四乗可積分である．
+
+$h(b)=\arctan b$ とし，符号によらないベクトル場 $Y_*=h(b)Z$ をとる．
+式\eqref{eq:cylinder-signed-transport}と
+\eqref{eq:cylinder-trace-zero}から
+\begin{equation}\label{eq:cylinder-signed-divergence}
+       \Div_m Y_*=w_0 h'(b)|Z|^2,\qquad
+       |\nabla Y_*|\le C|P|\,|Y_*|+w_0|Z|^2
+\end{equation}
+を得る．発散の式が弱い意味で使えることを説明する．
+枠に正の余裕がある部分では，
+\cite[式(20.18)とその証明]{XLi} の条件を満たす．
+実際，辺上の成分は絶対連続で，$Y_*$ は二乗可積分であり，
+右の微分上界の係数と加法項はともに二乗可積分である．
+測度の対数微分は零である．従ってその部分で跡が弱発散になる．
+補題\ref{lem:cylinder-heat-frames}により，内側の閉帯では
+任意に小さい二容量の開集合を除いて，有限個の枠と分割を使える．
+具体的には可算個の Gram 成分を同時に連続にする閉集合をとり，
+そこを正の余裕をもつ有限個の領域で覆い，行列式の平滑切断の
+和で割って分割する．和の分母は閉集合上の正の下界で打ち切れる．
+容量の切断を掛けて足し，分割の微分を相殺する．
+容量の切断を除く費用は $Y_*$ の二乗可積分性から零に近づき，
+発散の右辺は可積分である．これで帯の内側での式を得る．
+
+直線変数だけの非負の滑らかなコンパクト台の関数で試験する．
+$Y_*$ が曲面に接するので発散の積分は零であり，$h'>0$ から
+$Z=0$ がほとんど至る所で従う．
+$k=1$ では生成元が $\R n_0$ に入る．$k=2$ では
+$\lambda_1,\lambda_2$ の独立性から $j|_A=0$ である．
+\end{proof}

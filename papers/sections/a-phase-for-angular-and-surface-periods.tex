@@ -1,0 +1,69 @@
+% !TeX root = ../interval-cylinders.tex
+\section{曲面の周期と角座標の周期に共通な位相}
+\label{sec:cylinder-angular-phase}
+
+\begin{lemma}\label{lem:cylinder-angular-phase}
+$\mathcal L$ を，正数列で零に収束するものの有限または可算の族とする．
+$\xi=(\xi_i)$ もこれに含める．部分列と一つの位相を選び，
+任意の $\ell=(\ell_i)\in\mathcal L$ と任意の固定した $M$ に対して
+\begin{equation}\label{eq:cylinder-angular-phase}
+       \sup_{\substack{z\ \mathrm{integral}\\ \|z\|\le M\ell_i}}
+                        |\re Z_i(z)|/\ell_i\longrightarrow0
+\end{equation}
+とできる．この位相に関して命題\ref{prop:cylinder-surface-geometry}で
+$p_2=0$ となる．
+\end{lemma}
+\begin{proof}
+命題\ref{prop:cylinder-common-phase}と同じ最大値を各列と各正整数について
+とり，その極限を同時に固定する．異なる二つの列 $\ell,\ell'$ についても
+面積を $\ell_i\ell'_i$ で割ったものは，$b_3>2$ なら
+\eqref{eq:area-first-cylinder}より $O_{M,M'}((\ell_i\ell'_i)^{1/256})$
+であり，$b_3=2$ なら十分先で零である．
+従って一つでも非零の極限があれば，それを与える規格化した周期の
+部分列の極限が純虚数になるように選べばよい．
+全て零なら任意の位相をとれる．このとき
+命題\ref{prop:cylinder-common-phase}により $S_{B_2}(f^*\omega)=0$ であり，
+$S_\sigma(f^*\omega)\ne0$ となる $f$ があるから $p_2=0$ である．
+\end{proof}
+
+$l=2$ では特に
+\begin{equation}\label{eq:cylinder-three-units}
+     \xi_i=\frac{\sqrt{V_i}}{r_i^2},\qquad
+     \eta_i=\frac{\xi_i}{a_i}=\frac{\sqrt{V_i}}{r_i s_i},\qquad
+     \theta_i=\frac{\xi_i}{b_i}=\frac{\sqrt{V_i}}{r_i t_i}
+\end{equation}
+の三列を用いる．実際 $\xi_i\le\eta_i\le\theta_i$ であり
+\[
+                 \theta_i^2\asymp s_i v_i/t_i\le s_i\longrightarrow0 .
+\]
+ここからはこの三列に対し上の位相をとる．
+$I_1,I_2,I_3$ を $\kappa|_L,\re\iota_e\Theta|_L,\im\iota_e\Theta|_L$
+の定める複素構造とすれば，$I=p_1I_1+p_3I_3$ である．
+$U=\R e\oplus E$ の向きを $e$ と $\sigma$ の積で定める．
+
+\begin{lemma}\label{lem:cylinder-angular-isometry}
+$R:E\to W$ を
+\[
+          \langle R D,\lambda\rangle
+                         =\re\Theta(I D,e,\lambda)\quad(\lambda\in W)
+\]
+で定めると，$R$ は平行な等長写像で $RI=-IR$ である．
+$D\in U$，$\lambda\in V$ について
+\begin{equation}\label{eq:cylinder-angular-isometry}
+  \langle\re\Theta,(\iota_D\vol_U)\wedge\lambda^\flat\rangle
+                       =\langle R\pr_E D,\lambda\rangle
+                       -p_3\langle D,e\rangle\langle\lambda,n_0\rangle
+\end{equation}
+である．
+\end{lemma}
+\begin{proof}
+$I_2$ は $I$ と反可換で，$E$ をその直交補空間 $W$ に等長に送る．
+$R=-I_2 I|_E$ であり，平行性には系\ref{cor:cylinder-vertical-shape}を使う．
+$\Theta=(e^\flat+\ii n_0^\flat)\wedge(\iota_e\Theta)$ で，
+$(\iota_e\Theta)|_E$ の実部は消える．
+$E_1$ を $E$ の単位ベクトルとして，向きをもつ基底 $(E_1,IE_1,e)$
+で縮約すれば，$D\in E$ については右辺の第一項を得る．
+$D=e$ のときは $W$ 成分への評価は零で，
+$\re\Theta(E_1,IE_1,n_0)=-p_3$ である．
+従って軸の項を含めた式となる．
+\end{proof}

@@ -1,0 +1,49 @@
+% !TeX root = ../interval-cylinders.tex
+\section{指標に対する実原始関数}
+\label{sec:cylinder-real-primitive}
+
+\begin{proposition}\label{prop:cylinder-real-primitive}
+帯上に可測な実線型汎関数 $F_y:A_y\to\R$ があり，
+ほとんど全ての辺上で，移動する指標の全ての定係数の実線型結合
+$\lambda$ に対して
+\begin{equation}\label{eq:cylinder-real-primitive}
+          \frac{d}{dt}F_{\gamma(t)}(\lambda(t))
+               = w_0\langle R\pr_E\dot\gamma,\lambda\rangle
+\end{equation}
+となる．左辺の微分前の量は，両端での値も合う絶対連続な代表をもつ．
+\end{proposition}
+\begin{proof}
+\cite[補題20.7，20.8]{XLi} の連立方程式の議論を実数で用いる．
+有限標本で各頂点に未知の線型汎関数 $F^0$ を置く．
+各辺の各基底指標について移動後の終点の値と始点の値の差を
+\eqref{eq:cylinder-real-balance}の一辺の積分に等しくする．
+行列の成分は整数なので実関係は整数関係で張られ，
+整数関係はちょうど釣り合った割当てである．
+従って命題\ref{prop:cylinder-moving-angle}から有限標本で解ける．
+一つの点からの辺を使うと未知数は $k$ 個になり，追加の独立な対の
+拡大係数行がほとんど確実に入る最小の線型部分空間は，
+正の確率で $k+1$ 対からの行で張られる．その標本の解を使えば
+可測な $F^0$ が得られる．辺の内点と端点の組にも各固定した内点時刻で
+絶対連続な分布があることから，辺上の絶対連続性と微分が従う．
+
+補題\ref{lem:cylinder-angular-isometry}による軸の成分を除くために
+\[
+               F_y(\lambda)=F^0_y(\lambda)+w_0p_3 x(y) j(\lambda)
+\]
+とする．ここで $x(y)$ は点 $y$ の直線座標である．
+\eqref{eq:cylinder-first-character-transport}により
+$j(\lambda)$ は辺上で一定なので \eqref{eq:cylinder-real-primitive} を得る．
+\end{proof}
+
+$E$ に値をとるベクトル場の発散を計算する際に使う跡の式を記す．
+$E_1$ を単位ベクトル，$E_2=IE_1$ とし
+$B=R E_1$，$C=I B=-R E_2$ とする．
+系\ref{cor:cylinder-vertical-shape}の行列から
+\[
+              H(E_1)B-H(E_2)C=0 .
+\]
+従って任意の $Z\in E$ に対し，$U$ 上で
+\begin{equation}\label{eq:cylinder-trace-zero}
+       \tr\big[D\longmapsto R^{-1}H(D)R Z\big]=0 .
+\end{equation}
+この式は $R$ が $I$ と反可換であることを使っている．

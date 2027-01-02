@@ -1,0 +1,36 @@
+% !TeX root = ../interval-cylinders.tex
+\section{帯の中での長さと球体積の比較}
+\label{sec:cylinder-local-lengths}
+
+\begin{lemma}\label{lem:cylinder-local-lengths}
+補題\ref{lem:cylinder-centre}ではさらに，固定した $R>0,\epsilon>0$ に対し
+$B'_R$ の $m_i$ 測度 $\epsilon$ 以下の部分を除き，
+全ての $0<d\le1$ について同時に
+\begin{equation}\label{eq:cylinder-local-lengths}
+     m_i(B_d^{\widehat h_i}(z))\asymp_{R,\epsilon}
+        d\prod_{\ell\in\{u_i,s_i,t_i,v_i\}}\min(1,d\,r_i/\ell)
+\end{equation}
+となるようにできる．積には重複度を込める．
+特に $l=2$ のとき
+\[
+       a_i=s_i/r_i,\qquad b_i=t_i/r_i,\qquad c_i=v_i/r_i
+\]
+とすれば右辺は定数倍を除き
+$d^3\min(1,d/a_i)\min(1,d/b_i)\min(1,d/c_i)$ となる．
+\end{lemma}
+\begin{proof}
+直径単位で \cite[定理9.1]{XLi} の球体積の比較が成り立たない例外集合を，
+各自然数 $k$ に対し $E_{i,k}$ とし，
+$\mu_i(E_{i,k})\le \delta\,2^{-2k}$ と選ぶ．比較の定数は $k,\delta$ に依存する．
+各指示関数の中心付き極大関数が $2^{-k}$ を超える集合を
+全ての $k$ について除いても，除く質量の和は $C\delta$ 以下である．
+$\delta$ を小さくして補題\ref{lem:cylinder-centre}の中心の選択に
+この条件を足せる．こうすれば $m_i(B'_R\cap E_{i,k})\le2^{-k}m_i(B'_R)$
+であり，固定 $R$ に対し体積比較で右辺は一様に小さくできる．
+あとは直径単位で半径 $dr_i$ の体積を全体積と $\mu_i(B'_1)\asymp r_i$
+で割ればよい．
+\end{proof}
+
+以後の中心はこの補題の通りに選ぶ．
+この選び方は，直径単位で一様に正の測度をもつ集合を指定して，
+その中で補題\ref{lem:cylinder-centre}の選別を行うときにも使える．

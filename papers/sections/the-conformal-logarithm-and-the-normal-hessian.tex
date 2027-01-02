@@ -1,0 +1,71 @@
+% !TeX root = ../interval-cylinders.tex
+\section{等温座標の対数と垂直成分の二乗積分}
+\label{sec:cylinder-log-gram}
+
+以下，第\ref{sec:cylinder-one-two}節までの結論で $l=2$ とする．
+$K$ の面積を $dA$ と書く．$d\nu=w_0\,dA$ である．
+記号 $I,H,P$ は命題\ref{prop:cylinder-surface-geometry}と
+系\ref{cor:cylinder-vertical-shape}のものとする．
+円筒上では $dm=dx\,d\nu$ と書く．
+
+\begin{proposition}\label{prop:cylinder-log-gram}
+$K$ の各点の近くに局所 Lipschitz な調和座標
+$z=(z_1,z_2)$ があり，平面での面積を $dz$ と書くと
+\[
+    \langle dz_j,dz_k\rangle=Q\delta_{jk},\qquad
+    dA=Q^{-1}dz,\qquad 0<Q<\infty\quad\text{ほとんど至る所}
+\]
+である．$Q$ は局所的に $W^{1,2}\cap L^\infty$ に属する．
+任意の非負の滑らかなコンパクト台の関数 $\chi$ で
+$\int_\R \chi(x)\,dx=1$ のものに対し，平面での分布として
+\begin{equation}\label{eq:cylinder-log-gram}
+       \Delta_0\log Q\ \ge\
+            4\left(\int_\R\chi(x)|P(x,z)|^2\,dx\right)\frac{dz}{Q} .
+\end{equation}
+特に任意の有界な帯で $P$ の長さは二乗可積分である．
+\end{proposition}
+\begin{proof}
+\proofstep{座標}
+\cite[命題41.1，補題42.1，命題43.1]{Surface} の座標の構成を使う．
+そこでの面積に対する密度はここでは定数である．
+必要な条件は位相曲面の内部であること，面積と測度が同値で密度に上界があり，
+小球の面積が半径の二乗の定数倍以下であること，
+二次元 Euclid 接空間がほとんど至る所にあり，
+最短線の有界圧縮が使えることである．
+これらは閉曲面 $K$ の全ての点を扱うのに十分である．
+具体的には Rajala \cite[定理1.4，1.6]{Raj} と
+Ikonen \cite[命題4.2，定理4.16]{Iko} による等温表示で，
+二次の Dirichlet 積分は平面のものに等しい．
+従って座標は調和で，局所 Lipschitz となる
+\cite[第5.4節]{LS}．その勾配の Gram 行列は上記の通りであり，
+Hessian の局所二乗可積分性から $Q$ の局所 Sobolev 性を得る．
+
+\proofstep{二つの項を残す}
+$f=z_1$ として補題\ref{lem:cylinder-bochner}を使う．
+$K$ 上の $\operatorname{Hess} f$ は跡零の対称な二次行列である．
+$\nabla f$ に作用させると $(dQ)^\sharp/2$ になるので
+$|\operatorname{Hess} f|^2=|dQ|^2/(2Q)$ となる．
+系\ref{cor:cylinder-vertical-shape}によって垂直成分の二乗和は
+$2Q|P|^2$ である．$p_\chi=\int\chi|P|^2\,dx$ とおくと，
+定数 $w_0$ を両辺から除き，面積を基準とする測度で
+\[
+              \Delta_K Q\ge
+                 \left(\frac{|dQ|^2}{Q}+4Qp_\chi\right)dA
+\]
+を得る．コンパクト台をもつ平面の滑らかな非負関数 $\varphi$ に対し
+$\varphi/(Q+\epsilon)$ を用いて試験する．この試験は
+命題\ref{prop:cylinder-end-speed}の証明と同じ近似で使える．
+$|dQ|^2$ の残りは非負であるから，Dirichlet 積分の一致により
+\[
+       \int \log(Q+\epsilon)\,\Delta_0\varphi\,dz
+          \ \ge\ 4\int \varphi\,\frac{Q}{Q+\epsilon}\,p_\chi\,dA .
+\]
+$Q^{-1}$ は平面で局所可積分なので，左辺の対数は
+$L^1_{\mathrm{loc}}(dz)$ で収束する．右辺で単調収束を用いれば
+\eqref{eq:cylinder-log-gram}を得る．
+帯の閉包の直線座標上で正の $\chi$ をとり，有限個の座標で覆えばよい．
+\end{proof}
+
+平坦トーラスのときは平坦座標で $Q=1$ とできるから $P=0$ である．
+上の不等式では一般の曲面で $\log Q$ の Laplacian が
+面積に関して特異な成分をもつことを許している．

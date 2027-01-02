@@ -4451,4 +4451,36 @@ def check_cylinder_rotation():
 
 check_cylinder_rotation()
 
+def check_angular_projection_on_a_strip():
+    """Sections 36, 40 and 43, with a nonzero axial correction allowed."""
+    from sympy import Matrix, symbols, eye, expand, factor
+    x,y,p,q,d0,d1,d2,j,h1,h2 = symbols("x y p q d0 d1 d2 j h1 h2")
+    # A trace-free symmetric Hessian applied to a unit vector.
+    H = Matrix([[x,y],[y,-x]])
+    assert H**2 == (x*x+y*y)*eye(2)
+    assert 2*(H.T*H).trace() == 4*(H[:,0].dot(H[:,0]))
+    # Basis e, Je, a, Ja, Ka, JKa. The real contraction is J-free on L.
+    J = Matrix([[0,-1,0,0],[1,0,0,0],[0,0,0,-1],[0,0,1,0]])
+    K = Matrix([[0,0,-1,0],[0,0,0,1],[1,0,0,0],[0,-1,0,0]])
+    L = J*K
+    I = p*J+q*L
+    R = -K*I
+    assert R*I+I*R == Matrix.zeros(4)
+    assert (R.T*R).applyfunc(expand) == (p*p+q*q)*eye(4)
+    a = eye(4)[:,0]
+    b = I*a
+    # Work modulo p^2+q^2=1, leaving the angle unfixed.
+    l = h1*R*a-h2*K*a
+    assert a.dot(l) == b.dot(l) == 0
+    axial = -j*(L*a).dot(b)
+    slope = -d1*(K*b).dot(l)+d2*(K*a).dot(l)+d0*axial
+    target = (R*(d1*a+d2*b)).dot(l)-q*d0*j
+    assert factor(slope-target) == d2*h2*(p**2+q**2-1)
+    Ha,Hb = Matrix([[x,-y],[-y,-x]]), Matrix([[y,x],[x,-y]])
+    assert Ha[:,0] == Hb[:,1]
+    assert (Ha.T*Ha).trace() == 2*(x*x+y*y)
+
+
+check_angular_projection_on_a_strip()
+
 print("Auxiliary equalities and finite checks passed.")

@@ -43,7 +43,7 @@
 \newcommand{\Q}{\mathbb Q}
 \title{Calabi--Yau 三次元多様体の閉区間への崩壊と\\最初の短い長さで現れる円筒}
 \author{}
-\date{2027年1月2日\quad v1.3}
+\date{2027年1月2日\quad v1.4}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -67,6 +67,8 @@ Hessian の二乗の測度と直線方向の平行移動を使い，
 符号を伴う原始関数による部分積分を行う．
 残る二次元の因子は曲率非負の閉向き付け可能な Alexandrov 曲面であり，
 一次元の因子では長さに関する密度の三乗根が凹である．
+二次元の因子の場合，その次の長さで現れるトーラスは
+直線方向の $J$ 倍に沿う一定の長さの円周である．
 \end{abstract}
 
 \input{sections/interval-cylinders-setting}
@@ -104,6 +106,17 @@ Hessian の二乗の測度と直線方向の平行移動を使い，
 \input{sections/angle-and-minimum-of-the-third-integral-lattice}
 \input{sections/the-density-on-a-one-dimensional-cross-section}
 \input{sections/the-two-remaining-first-cylinders}
+\input{sections/the-conformal-logarithm-and-the-normal-hessian}
+\input{sections/heat-frames-on-the-strip-without-a-complex-plane}
+\input{sections/exponential-integrability-on-the-cross-section}
+\input{sections/comparing-the-short-lengths-inside-a-strip}
+\input{sections/a-phase-for-angular-and-surface-periods}
+\input{sections/characters-at-the-fourth-length-on-a-cylinder}
+\input{sections/the-harmonic-projection-for-moving-angles}
+\input{sections/a-real-differential-for-the-angular-characters}
+\input{sections/a-character-defined-up-to-simultaneous-sign}
+\input{sections/the-trace-for-a-real-plane-of-characters}
+\input{sections/the-fourth-length-for-a-surface-cross-section}
 
 \begin{thebibliography}{99}
 \bibitem{AH} L. Ambrosio and S. Honda,
@@ -150,6 +163,15 @@ Hessian の二乗の測度と直線方向の平行移動を使い，
 \bibitem{XLi} X. Li,
 \emph{The Morrison--Kawamata cone conjecture in dimension three},
 \href{https://hexagonmath.org/2612.03531v2}{Hexagon:2612.03531v2}.
+\bibitem{Iko} T. Ikonen,
+\emph{Uniformization of metric surfaces using isothermal coordinates},
+\arx{1909.09113v1}.
+\bibitem{Raj} K. Rajala,
+\emph{Uniformization of two-dimensional metric surfaces}, \arx{1412.3348v2}.
+\bibitem{Surface}
+\emph{Calabi--Yau 三次元多様体の二次元への崩壊と二つの角座標から得られる水平な微分}，
+\href{https://github.com/uedakazushi/cy3-boundedness/blob/main/papers/surface-characters.tex}
+{曲面の指標稿}．
 \bibitem{Short}
 \emph{Calabi--Yau 三次元多様体の変形と短い整三次類をもつ部分の体積}，
 \href{https://github.com/uedakazushi/cy3-boundedness/blob/main/papers/short-classes.tex}

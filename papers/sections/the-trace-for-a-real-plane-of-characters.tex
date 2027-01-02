@@ -1,0 +1,35 @@
+% !TeX root = ../interval-cylinders.tex
+\section{指標の実平面が残るときの発散}
+\label{sec:cylinder-real-plane}
+
+\begin{proposition}\label{prop:cylinder-real-plane}
+$W\subset A$ がほとんど至る所で成り立つことはない．
+\end{proposition}
+\begin{proof}
+包含を仮定する．$W$ は $A$ における $j$ の核であるから，
+\eqref{eq:cylinder-first-character-transport}により
+辺上で移される実平面である．$k=3$ のとき，
+この平面が指標格子に関して有理的であることを仮定しない．
+\cite[定理21.1の証明末尾]{XLi} と同様に，$E$ に値をとる
+ベクトル場 $Z$ を
+\[
+               \langle RZ,\lambda\rangle=F(\lambda)\qquad(\lambda\in W)
+\]
+で定める．ほとんど全ての辺上での移動する基底にこの式を適用する．
+平面上の二本は移動する指標の定係数の実線型結合でよい．
+$R$ の平行性，\eqref{eq:cylinder-real-primitive}と
+\eqref{eq:cylinder-first-character-transport}により
+\[
+                 \nabla_D Z= R^{-1}H(D)RZ+w_0\pr_E D .
+\]
+この場合も $y=|Z|$ に対し $\log(1+y)$ の微分は
+$|P|+w_0$ で抑えられ，軸方向の成分をもたない．
+補題\ref{lem:cylinder-power-integrable}により $Z$ は二乗可積分である．
+従って命題\ref{prop:cylinder-signed-character}の証明の
+弱発散の計算を使え，\eqref{eq:cylinder-trace-zero}から
+\[
+                              \Div_m Z=2w_0
+\]
+となる．非零非負の直線変数だけの滑らかなコンパクト台の関数で
+試験すると，左辺は零となり，右辺の積分は正である．
+\end{proof}
