@@ -1,0 +1,42 @@
+% !TeX root = ../disk-tangents.tex
+\section{包含される二球での幾何平均の比較}
+\label{sec:comparing-geometric-means-on-nested-balls}
+
+\[
+    n=12/5,\qquad q_j^\pm=24/(7\mp\epsilon_j),\qquad
+            a_j=n/q_j^+,\qquad b_j=n/q_j^-
+\]
+とする．$n$ は相対的な質量の指数で，$Y$ の本質次元は二である．
+
+\begin{lemma}\label{lem:comparing-geometric-means-on-nested-balls}
+ある $\alpha_0>0$ がある．$D=B_r(x)$，$0<r\le\alpha_0 R(x)$ ならば
+\begin{align}
+       N_0(D)&\ge c R(x)^{1-\delta} r^\delta,\notag\\
+       \frac{m(D\cap\{p_j>T N_j(D)\})}{m(D)}&\le C T^{-q_j^+},\qquad
+       \frac{m(D\cap\{p_j<N_j(D)/T\})}{m(D)}\le C T^{-q_j^-}
+                  \quad(T>0). \label{eq:two-tails-of-both-fields}
+\end{align}
+さらに $D'=B_s(y)\subset D$，$0<s\le r$ ならば
+\begin{equation}\label{eq:comparing-geometric-means-on-nested-balls}
+        c (s/r)^{b_j}\le \frac{N_j(D')}{N_j(D)}
+                                \le C (r/s)^{a_j}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+最初の二行は \cite[補題343.1，定理346.1]{Surface} による．
+$p_j$ の逆数も含めて幾何平均で規格化した長さを $u$ とする．
+第二行から $m(D\cap\{u>T\})/m(D)\le C T^{-q}$ であり，
+$\theta=m(D')/m(D)$ とすると
+\[
+    (\log u)_{D'}\le
+    \int_0^\infty\min(1,C\theta^{-1}e^{-q t})\,dt
+                          \le C'+q^{-1}\log(1/\theta).
+\]
+\cite[系232.1]{Surface} により，$D\subset B_{2r}(y)$ を使うと
+$\theta\ge c (s/r)^n$ である．両方の符号で使えば結論を得る．
+\end{proof}
+
+従って半径が固定倍率だけ違い，中心間の距離も大きい方の半径の
+固定倍以下の場合は，両球を含む大きい球が仮定を満たせば
+$N_j$ は比較できる．$a_j,b_j$ は $3/5,4/5$ のいずれかであり，
+正負の指数をともに一未満で使える．

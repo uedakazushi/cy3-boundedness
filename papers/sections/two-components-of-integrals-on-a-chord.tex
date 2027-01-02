@@ -1,0 +1,45 @@
+% !TeX root = ../disk-tangents.tex
+\section{弦に沿う二つの積分成分}
+\label{sec:two-components-of-integrals-on-a-chord}
+
+\begin{lemma}\label{lem:two-components-of-integrals-on-a-chord}
+$p_{j,m}=|P_{j,m}|$ とし $p_{0,m}>0$ とする．ある一様な $c,C>0$ により
+\begin{equation}\label{eq:two-components-of-integrals-on-a-chord}
+             \frac{|I_0|}{p_{0,m}}+\frac{|I_1|}{p_{1,m}}
+                                 \ge cL-C L^2/p_{0,m}
+\end{equation}
+となる．最短線が $B_1$ を定めた球の中にあれば，ほとんど全ての
+そのような対で，$\Delta_\gamma B_j=B_j(\gamma(1))-B_j(\gamma(0))$
+として
+\begin{equation}\label{eq:the-error-in-the-rotated-integral}
+  \Delta_\gamma B_0=I_0,\qquad
+        |\Delta_\gamma B_1-I_1|\le L\int_0^1 |dq|(\gamma(t))\,dt .
+\end{equation}
+\end{lemma}
+\begin{proof}
+$e=P_{0,m}/p_{0,m}$ とする．中点での単位方向は $e,\mathcal R e$ である．
+従って \eqref{eq:two-chords-and-the-cost-of-transport}により
+\[
+  c L^2\le d_{-\epsilon}\cdot d_\epsilon
+       \le C L\left(|e\cdot d_{-\epsilon}|
+                              +|\mathcal R e\cdot d_\epsilon|\right).
+\]
+$p_{1,m}=\omega_m p_{0,m}$ なので
+\eqref{eq:linear-part-of-the-integrated-rotation}を使うと
+第一式が従う．
+
+第二式は \eqref{eq:a-primitive-of-the-corrected-rotation}による．
+詳しくは \cite[第291，292，300節]{Surface} のように
+ほとんど全ての最短線は端点を含め等温座標の内部で円錐点を避ける．
+局所的な面積のエネルギーが有限な関数を平面で滑らかに近似し，
+最短線上に制限する．時刻ごとの評価測度は $m$ に関し有界な
+密度をもち，平面の相対コンパクトな正則部分では密度が
+ある $1$ より大きい冪で可積分である．
+微分による誤差の経路上の積分は，曲面の微分の長さの
+$L^2(\nu)$ 収束と $m\le C\nu$ で零に近づく．
+端点でも部分列で一致し，絶対連続な代表の微分は速度との
+内積になる．近傍を可算に選び，閉部分区間に分ければ主張を得る．
+\end{proof}
+
+この下界で二つの分母を同時に無視することはできない．
+以下では，最短線を選ぶことによって各分母を制御する．

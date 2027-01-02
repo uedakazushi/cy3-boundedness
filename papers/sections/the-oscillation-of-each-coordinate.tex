@@ -1,0 +1,39 @@
+% !TeX root = ../disk-tangents.tex
+\section{各座標の振幅の下界}
+\label{sec:the-oscillation-of-each-coordinate}
+
+\begin{corollary}\label{cor:the-oscillation-of-each-coordinate}
+$c_*>0$ をとる．
+定理\ref{thm:two-coordinates-up-to-a-vanishing-error}で，
+$c_0$ を必要なら小さくすれば，$j=0,1$ に対し
+\begin{equation}\label{eq:the-oscillation-of-each-coordinate}
+                c r N_j(D_*)\le\operatorname{osc}_{D_*}B_j
+                                           \le C r N_j(D_*)
+\end{equation}
+となる．特に $B_0$ の振幅は $c R(b)^{1-\delta}r^{1+\delta}$
+以上である．
+\end{corollary}
+\begin{proof}
+上界は \eqref{eq:the-two-oscillations-with-a-correction}と
+$\mu_*\le C\lambda_*$ から従う．下界を否定すると，
+$b_i\in\partial Y$，$r_i/R(b_i)\to0$ で面積条件を満たし，
+少なくとも一方の成分で，規格化した単位球上の振幅が零に向かう
+列をとれる．部分列で拡大極限をとれば，
+定理\ref{thm:a-uniform-filling-radius-from-a-lower-area-ratio}
+の証明と同じく本質次元二である．
+
+このとき補正の選択を変えずに，固定した球に限って
+第\ref{sec:the-field-normalization-on-growing-balls}節の規格化を
+行う．$\lambda_*,\mu_*$ は零に近づく．
+\eqref{eq:the-upper-bound-on-a-fixed-ball}によって
+極限の開単位球上の連続関数の対に部分列収束し，
+\eqref{eq:the-lower-bound-on-a-fixed-ball}によって
+極限で単射となる．極限の開単位球は位相的な開円板を含むから，
+この単射の像には領域不変性によって空でない開集合がある．
+ところが一方の成分が定数であり矛盾する．
+最後の主張は補題\ref{lem:comparing-geometric-means-on-nested-balls}による．
+\end{proof}
+
+第二成分の下界では，局所的な補正が大きな球で選んだものと
+一致する必要はない．一方，第一成分の下界は補正を含まない
+もとの $B$ だけについての主張である．

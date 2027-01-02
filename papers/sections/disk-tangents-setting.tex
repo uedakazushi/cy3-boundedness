@@ -75,3 +75,43 @@ Euclid 距離とも，境界のパラメータが弧長とも主張しない．
 一つの半径で足り，二点を結ぶ境界弧の直径を評価するには
 二つの半径での下界を用いる．ここには Xingying Li の結果に
 依存する面積の収束 \cite[定理32.1]{Surface}を適用する．
+
+\subsection{原始関数の拡大を一座標とする固有な埋め込み}
+
+\cite[第298節]{Surface} の二つの場合を考える．
+第\ref{sec:the-two-fields-on-a-collapsed-disk}節の $P_0=\nabla B$，
+$\epsilon=\pm1$ を使い，$R(x)$ は同稿の例外点への距離，
+例外点がなければ一とする．
+$N_0(D)=\exp((\log |P_0|)_D)$ は極限測度 $m$ による幾何平均である．
+
+\begin{theorem}\label{thm:an-embedding-with-a-prescribed-first-coordinate}
+$b_i\in\partial Y$，$D_i=B_{r_i}(b_i)$，
+$R(b_i)>0$，$r_i/R(b_i)\to0$ とする．
+距離を $r_i^{-1}$ 倍，測度を $m(D_i)^{-1}$ 倍して本質次元二の
+極限 $(Z,d_Z,\mathfrak m,b)$ をとる．
+すると $Z$ から平面への固有な位相的埋め込み $F=(F_0,F_1)$ があり，
+$F_0$ は部分列で
+\[
+                        \frac{B-B(b_i)}{r_i N_0(D_i)}
+\]
+の局所一様極限である．各有界球の上で
+\[
+        c\,d_Z(x,y)^{9/5}\le |F(x)-F(y)|\le C d_Z(x,y)^{1/5}
+\]
+が成り立つ．さらに $b_i$ が $B$ の最大点なら，
+$F_0$ は $Z^\circ$ で狭義に負である．
+\end{theorem}
+
+定理\ref{thm:two-dimensional-rcd-limits-at-the-boundary-of-disks}
+は位相を指定するが，指定した関数を一つの座標にとれることは
+そこからは出ない．第二の座標には，直角回転した場に重みを掛け，
+補題\ref{lem:removing-the-divergence-on-a-prescribed-ball}の補正を使って
+局所的に原始関数をとる．
+定理\ref{thm:a-local-separation-estimate-for-a-pair-of-primitives}
+では \cite[定理312.1，346.1]{Surface} の二つの弦の内積と
+逆数の評価を同時に使う．
+定理\ref{thm:an-embedding-of-each-rescaled-limit-into-the-plane}から
+結論を得る．最後の主張には非正値性と内点の像が開であることを使う．
+系\ref{cor:the-oscillation-of-each-coordinate}，
+\ref{cor:a-quantitative-drop-at-a-boundary-maximum}は
+拡大前の振幅と最大値からの差を面積比に応じて評価する．

@@ -1,0 +1,37 @@
+% !TeX root = ../disk-tangents.tex
+\section{勾配の冪平均による振幅評価}
+\label{sec:oscillation-by-normalized-gradient-moments}
+
+\begin{lemma}\label{lem:oscillation-by-normalized-gradient-moments}
+$D=B_r(x)$，$0<r\le1/20$ とする．$8D$ 上で局所的に
+$W^{1,2}(m)$ に属し微分の長さが $L^{5/2}(m)$ に属する関数 $v$ は
+$D$ に連続な代表があり，
+\begin{align}
+   |v(y)-v(z)|&\le C r\left(\frac{d(y,z)}r\right)^{1/25}
+                       \||dv|\|_{5/2,6D}\qquad (y,z\in D).
+    \label{eq:oscillation-by-normalized-gradient-moments}
+\end{align}
+特に $B_j$ が前節のように定義されている場合，
+$6r\le\alpha_0 R(x)$ ならば
+\begin{equation}\label{eq:the-two-oscillations-with-a-correction}
+ \operatorname{osc}_D B_j
+     \le C r\big(N_j(D)+j\||dq|\|_{5/2,6D}\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+$y$ を $D$ の Lebesgue 点とする．
+$0<s\le r$ で $B_s(y)$ と $B_{s/2}(y)$ での平均の差は
+Poincaré 不等式と \cite[系232.1]{Surface} から
+\[
+              C s(r/s)^{2n/5}\||dv|\|_{5/2,6D}
+\]
+以下である．$1-2n/5=1/25$ なので，二点間の距離が $r/2$ 以下なら
+その距離から半減させた和と，その距離の二倍の共通の球を通した
+平均の比較で主張の上界を得る．それ以上なら $s=r$ から始め，
+$2D$ による平均の比較を使う．稠密な Lebesgue 点から延長できる．
+最後の式には \eqref{eq:two-tails-of-both-fields}で
+$5/2<q_j^+$ を使い，$6D$ と $D$ の幾何平均を比較すればよい．
+\end{proof}
+
+最初の振幅評価には前節の結論を使っていない．
+次に二つの関数を合わせたときの変位の下界を証明する．

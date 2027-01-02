@@ -1,0 +1,43 @@
+% !TeX root = ../disk-tangents.tex
+\section{点を区別するために残す距離}
+\label{sec:the-smallest-distance-required-for-separation}
+
+$D_*=B_r(b)$，$0<60r\le\alpha_0 R(b)$ とする．$b$ は境界上でも
+よい．$B_{50r}(b)$ に $B_1$ があり，
+\eqref{eq:a-primitive-of-the-corrected-rotation}を満たすとする．
+
+\[
+       \lambda_*=\frac r{N_0(D_*)},\qquad
+       \mu_*=\frac{\||dq|\|_{12,50D_*}}{N_1(D_*)},\qquad
+                   \rho=\frac{s}{r},\qquad s=d(x,y)
+\]
+とおく．$x,y\in\overline D_*$，$s>0$ とする．
+
+\begin{lemma}\label{lem:the-smallest-distance-required-for-separation}
+$D=B_{20s}(x)$ に対し
+\begin{align}
+         c\rho^{b_j}&\le N_j(D)/N_j(D_*)\le C\rho^{-a_j},\notag\\
+      \frac{s}{N_0(D)}&\le C\lambda_* \rho^{1-b_0},\qquad
+       \frac{\||dq|\|_{5/2,D}}{N_1(D)}
+              \le C\mu_* \rho^{-b_1-1/5}.
+             \label{eq:the-smallest-distance-required-for-separation}
+\end{align}
+特にある $\eta_0>0$ があり，
+$\lambda_*\le\eta_0$，$\mu_*\le\eta_0\rho$ なら
+\eqref{eq:a-local-separation-estimate-for-a-pair-of-primitives}が
+成立する．
+\end{lemma}
+\begin{proof}
+$D\subset 50D_*$ であり $20s\le\alpha_0 R(x)$ である．
+\eqref{eq:comparing-geometric-means-on-nested-balls}で
+$50D_*$ を介して比較すれば第一行を得る．
+また $m(50D_*)/m(D)\le C\rho^{-n}$ より
+$\||dq|\|_{5/2,D}\le C\rho^{-n/12}\||dq|\|_{12,50D_*}$ である．
+第一行と $n/12=1/5$ から第二行が従う．
+$0<\rho\le2$，$b_0<1$，$b_1+1/5\le1$ だから仮定から
+\eqref{eq:small-errors-for-local-separation}を得る．
+\end{proof}
+
+以下で直接使う尺度は $s$ が $r$ の一定倍の場合である．
+上の冪を保っておくと，補正の一つの選択でさらに小さい尺度にも
+適用できる．

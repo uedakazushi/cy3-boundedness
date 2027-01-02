@@ -1,0 +1,66 @@
+% !TeX root = ../disk-tangents.tex
+\section{拡大極限全体から平面への埋め込み}
+\label{sec:an-embedding-of-each-rescaled-limit-into-the-plane}
+
+\begin{theorem}\label{thm:an-embedding-of-each-rescaled-limit-into-the-plane}
+\eqref{eq:the-field-normalization-on-growing-balls}の下で，
+前節の $F=(F_0,F_1)$ は $Z$ から $\R^2$ への固有な位相的
+埋め込みである．$\R^2$ に和のノルムをとる．
+各 $K\ge1$ に対し $x,y\in\overline B_K(b)$ なら
+\begin{equation}\label{eq:a-local-estimate-for-the-planar-embedding}
+       c_K d_Z(x,y)^{9/5}\le|F(x)-F(y)|\le C_K d_Z(x,y)^{1/5}.
+\end{equation}
+また $t=d_Z(x,b)\ge1$ では $K$ によらない定数で
+\begin{equation}\label{eq:properness-of-the-planar-embedding}
+                       c t^{1/5}\le |F(x)|\le C t^{9/5}.
+\end{equation}
+特に $F(Z)$ は閉集合で，$F(Z^\circ)$ は平面の開集合であり，
+$F(\partial Z)=\partial_{\R^2} F(Z)$ である．
+\end{theorem}
+\begin{proof}
+異なる二点 $x,y$ に収束する $x_i,y_i$ をとり，
+$s_i=d(x_i,y_i)$，
+$D_i'=B_{20s_i}(x_i)$ とする．$s_i/r_i$ は正の有限な
+$d_Z(x,y)$ に収束する．$D_i'$ は $D_i$ の固定倍率の球に入り，
+$N_j(D_i')\asymp_{x,y}N_j(D_i)$ である．
+よって前節の補正に対し
+\[
+       \frac{s_i}{N_0(D_i')}\longrightarrow0,\qquad
+          \frac{\||dq_i|\|_{5/2,D_i'}}{N_1(D_i')}\longrightarrow0 .
+\]
+従って十分先で
+定理\ref{thm:a-local-separation-estimate-for-a-pair-of-primitives}
+を使え，
+\begin{equation}\label{eq:the-local-comparison-with-varying-scales}
+    c\,s_i/r_i\le
+       \sum_{j=0}^1 |F_{j,i}(x_i)-F_{j,i}(y_i)|
+                             \frac{N_j(D_i)}{N_j(D_i')}
+                               \le C\,s_i/r_i
+\end{equation}
+である．この式の $c,C$ は二点によらない．
+
+$x,y\in\overline B_K(b)$ ならば $100K D_i$ を介して
+\eqref{eq:comparing-geometric-means-on-nested-balls}を使うと，
+\[
+  c_K(s_i/r_i)^{b_j}\le N_j(D_i')/N_j(D_i)
+                              \le C_K (s_i/r_i)^{-a_j}.
+\]
+これで第一式が従う．$x=b$ として $x_i=b_i$ と選び，
+他端までの極限の距離が $t\ge1$ のときには
+$D_i\subset D_i'$ でその半径の比は $20s_i/r_i\to20t$ である．
+このときは同じ補題により
+\[
+     c t^{-a_j}\le N_j(D_i')/N_j(D_i)\le C t^{b_j}
+\]
+である．これにより \eqref{eq:properness-of-the-planar-embedding}
+を得る．
+
+下界は単射性と固有性を与える．固有距離空間からの固有な連続単射
+だから，閉像への同相写像である．領域不変性より内点の像は開であり，
+境界点の像は内点にならない．後者は，境界点の半円板近傍を
+平面にとり，その点が開円板の近傍をもつと仮定してもう一度
+領域不変性を用いれば分かる．
+\end{proof}
+
+この埋め込みの第一成分は大域的な原始関数の拡大である．
+第二成分の構成には平行移動の経路独立性を用いていない．

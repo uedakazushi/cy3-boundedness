@@ -1,0 +1,34 @@
+% !TeX root = ../disk-tangents.tex
+\section{局所的な十二乗評価}
+\label{sec:a-local-twelfth-power-estimate}
+
+\begin{lemma}\label{lem:a-local-twelfth-power-estimate}
+$u\in W^{1,2}(m)$，$D=B_r(x)$，$r\le1/20$ に対して
+\[
+                 \|u-u_D\|_{12,D}\le Cr\||du|\|_{2,10D}.
+\]
+\end{lemma}
+\begin{proof}
+\cite[補題21.1の証明]{Surface} の極大関数による議論で
+相対質量の指数を $n=12/5$ とする．詳しくは，
+$E=\||du|\|_{2,10D}$，$M$ を
+$|du|\boldsymbol1_{10D}$ の中心つき極大関数とする．
+$z\in D$ の Lebesgue 点で中心 $z$ の半径 $t=2^{-k}r$ の球と
+その半径を半分にした球での $u$ の平均の差は
+\[
+               C t\min\{M(z),(r/t)^{n/2}E\}
+\]
+以下である．一次の Poincaré 不等式と
+$m(B_{2t}(z))\ge c(t/r)^n m(10D)$ を使った．
+$M(z)>E>0$ なら $t/r=(E/M(z))^{2/n}$ を境に幾何級数で
+足し，$M(z)\le E$ なら最初の上界を足す．
+$E=0$ の場合は Poincaré 不等式から直接従う．
+半径 $r$ の平均と $u_D$ の差には $CrE$ を使えて
+\[
+                 |u(z)-u_D|\le Cr(E+E^{2/n}M(z)^{1-2/n}).
+\]
+$1-2/n=1/6$ と倍加測度の極大関数の二乗評価から結論を得る．
+\end{proof}
+
+十二乗の平均を小さい球で使うとき，球の半径の比から生じる
+損失は $n/12=1/5$ 乗である．

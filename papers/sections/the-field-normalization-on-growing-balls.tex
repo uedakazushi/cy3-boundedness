@@ -1,0 +1,54 @@
+% !TeX root = ../disk-tangents.tex
+\section{拡大する球ごとに選ぶ補正と規格化}
+\label{sec:the-field-normalization-on-growing-balls}
+
+次の列を考える．
+\begin{equation}\label{eq:the-field-normalization-on-growing-balls}
+ \begin{gathered}
+       b_i\in\partial Y,\qquad R(b_i)>0,\qquad
+       r_i/R(b_i)\to0,\qquad D_i=B_{r_i}(b_i),\\
+       (Y,r_i^{-1}d,m/m(D_i),b_i)
+                         \longrightarrow (Z,d_Z,\mathfrak m,b),\qquad
+                         \dim_{\mathrm{ess}} Z=2 .
+ \end{gathered}
+\end{equation}
+収束は基点付き測度付き Gromov--Hausdorff 収束である．
+$r_i\to0$ は仮定から従う．
+\cite[定理32.1]{Surface} により $\liminf_i \nu(D_i)/r_i^2>0$
+である．実際，極限の単位球の中で面積積分が正となる連続関数を
+使える．
+
+\begin{lemma}\label{lem:the-field-normalization-on-growing-balls}
+$k_i\to\infty$，$k_i r_i/R(b_i)\to0$ として，
+$50k_i D_i$ 上の補正 $q_i$ と原始関数 $B_{1,i}$ をとれて，
+任意の固定した $K\ge1$ に対し
+\begin{equation}\label{eq:small-correction-on-every-fixed-ball}
+          \frac{\||dq_i|\|_{12,KD_i}}{N_1(D_i)}\longrightarrow0
+\end{equation}
+である．$B_{0,i}=B$ とし，
+\[
+      F_{j,i}(x)=\frac{B_{j,i}(x)-B_{j,i}(b_i)}{r_i N_j(D_i)}
+\]
+とおけば，一つの部分列で $F_{j,i}$ は $Z$ 上の連続関数 $F_j$ に
+局所一様に収束する．
+\end{lemma}
+\begin{proof}
+固定した整数 $k\ge1$ で，$kD_i$ の面積を $(kr_i)^2$ で割った
+ものにも正の下界がある．前節をこの球に使い，
+$\lambda_*\to0$ と固定倍率での比較を用いれば，
+$\||dq_i|\|_{12,kD_i}/N_1(D_i)\to0$ となる選択がある．
+従って整数 $k_i$ を十分ゆっくり発散させれば
+\eqref{eq:small-correction-on-every-fixed-ball}を得る．
+例えば $k$ を使う段階で $k r_i/R(b_i)<1/k$ とし，
+左辺を全ての整数 $1\le K\le k$ で $1/k$ 以下とする．
+
+各固定した $K D_i$ で
+\eqref{eq:oscillation-by-normalized-gradient-moments}を使う．
+$N_j(KD_i)\asymp_K N_j(D_i)$ であり，場の $5/2$ 乗平均と
+補正は必要な上界を満たすので，規格化した関数は拡大した距離に
+関して局所一様に有界かつ同程度連続である．
+有限網上で部分列をとり，対角選択をすれば主張を得る．
+\end{proof}
+
+このとき補正をとる球の倍率と，各評価で固定する倍率は異なる．
+後者での誤差の消滅だけを以下で使う．

@@ -4100,4 +4100,26 @@ def check_local_inverse_powers():
                 assert m*r/2*L/2<1+m*r/2*c/2
 check_local_inverse_powers()
 
+# Disk tangents §§18–33. Two different frames on one geodesic.
+def check_the_rotated_primitive():
+    from sympy import Matrix
+    a,b,c,d=symbols('a b c d')
+    Q=Matrix([[0,-1],[1,0]])
+    A=Matrix([[a,b],[c,d]])
+    assert Q*A==Matrix([[d,-c],[-b,a]])*Q
+    S=Matrix([[a,b],[b,c]])
+    assert Q*S+S*Q==S.trace()*Q
+    n=R(12,5)
+    assert 1-2/n==R(1,6) and n/12==R(1,5)
+    assert 1-2*n/5==R(1,25)
+    for eps in [-1,1]:
+        for j in [0,1]:
+            sign=eps*(-1)**j
+            qp,qm=R(24,7-sign),R(24,7+sign)
+            x,y=n/qp,n/qm
+            assert min(qp,qm)>R(5,2)
+            assert y+n/12<=1 and 1-x>=R(1,5) and 1+y<=R(9,5)
+            assert x in [R(3,5),R(4,5)] and y in [R(3,5),R(4,5)]
+check_the_rotated_primitive()
+
 print("Auxiliary equalities and finite checks passed.")

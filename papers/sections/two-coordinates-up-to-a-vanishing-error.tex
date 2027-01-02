@@ -1,0 +1,62 @@
+% !TeX root = ../disk-tangents.tex
+\section{消える誤差を除いて距離を区別する二つの座標}
+\label{sec:two-coordinates-up-to-a-vanishing-error}
+
+\begin{theorem}\label{thm:two-coordinates-up-to-a-vanishing-error}
+$c_*>0$ とする．$b\in\partial Y$，$D_*=B_r(b)$，
+$0<r\le c_0 R(b)$，$\nu(D_*)\ge c_* r^2$ とする．
+$c_0$ を十分小さくすれば，$50D_*$ 上に前節の $B_1$ をとれて
+\[
+                 \mu_*\le C\lambda_*,
+           \qquad \lambda_*\le C (r/R(b))^{1-\delta}
+\]
+となる．この一つの選択で $x,y\in\overline D_*$，
+$\rho=d(x,y)/r$ に対し
+\begin{align}
+ \sum_{j=0}^1\frac{|B_j(x)-B_j(y)|}{rN_j(D_*)}
+          &\le C\rho^{1/5},\label{eq:the-upper-bound-on-a-fixed-ball}\\
+ \rho\ge C_0\lambda_*
+       \quad&\Longrightarrow\quad
+  c\rho^{9/5}\le
+       \sum_{j=0}^1\frac{|B_j(x)-B_j(y)|}{rN_j(D_*)}.
+          \label{eq:the-lower-bound-on-a-fixed-ball}
+\end{align}
+全ての定数は $c_*$ に依存してよい．
+\end{theorem}
+\begin{proof}
+定理\ref{thm:a-uniform-filling-radius-from-a-lower-area-ratio}
+を $A=50$ で使い，対応する半径の倍率を $L$ とする．
+$R(b)\le1$ であり，境界の直径は固定されている．
+$c_0$ を小さくとって，$Lr$ を同定理と
+補題\ref{lem:removing-the-divergence-on-a-prescribed-ball}で
+使える範囲にし，$Lr\le\alpha_0 R(b)/2$，
+$60r\le\alpha_0 R(b)$ とする．
+$B_{Lr}(b)$ 上で補正して
+命題\ref{prop:a-primitive-of-the-corrected-rotation}を適用すると，
+$50D_*$ 上に $B_1$ が得られる．
+$\||dq|\|_{12,50D_*}\le C_L r W(D_*)$ は
+\eqref{eq:removing-the-divergence-on-a-prescribed-ball}，
+倍加性と幾何平均の比較による．これで $\mu_*$ の評価が分かり，
+$\lambda_*$ の評価は
+補題\ref{lem:comparing-geometric-means-on-nested-balls}による．
+
+$\lambda_*\le\eta_0$ となるように $c_0$ をさらに小さくする．
+$\rho\ge C_0\lambda_*$ のときは $C_0$ を十分大きく固定して
+前節を使える．局所下界の分母を同節の第一行で替え，
+$1+b_j\le9/5$ から第二式を得る．
+
+上界は $s=\rho r$ がどれだけ小さくても得られる．
+$s>0$ なら $B_{2s}(x)$ で
+\eqref{eq:the-two-oscillations-with-a-correction}を使う．
+\eqref{eq:the-smallest-distance-required-for-separation}
+の第一行とその証明により
+\[
+       \frac{|B_j(x)-B_j(y)|}{r N_j(D_*)}
+               \le C\big(\rho^{1-a_j}+j\mu_*\rho^{4/5}\big).
+\]
+$1-a_j\ge1/5$ であり，これで第一式が従う．
+\end{proof}
+
+特に，両方の値が同じなら，点の距離は
+$C_0 r^2/N_0(D_*)$ 以下である．これは元の球での単射性までは
+主張しない．

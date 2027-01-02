@@ -1,0 +1,49 @@
+% !TeX root = ../disk-tangents.tex
+\section{崩壊した円板上の二つの場}
+\label{sec:the-two-fields-on-a-collapsed-disk}
+
+ここからは第\ref{sec:topology-of-the-tangents-needed-for-positive-flux}節の
+固定した $Y$ に戻り，\cite[第298節]{Surface} の条件を課す．
+同稿の水平二平面を $\cH$，第一のトーラスの方向を $A$ とし，
+$A$ が一次元のとき第二のトーラスの方向を加えたものを $E$，
+それ以外では $E=A$ とする．次の表のいずれかの行を用いる．
+\[
+ \begin{array}{c|c|c|c}
+  \text{条件}&P_0&\epsilon&\text{場の構成}\\ \hline
+  J\cH\subset A& Z&-1&\cite[定理18.1]{Surface}\\
+  J\cH\subset E,\quad\dim A=1,\quad A\not\subset J\cH
+                          &U&1&\cite[命題29.1の証明]{Surface}
+ \end{array}
+\]
+表の $Z$ は引用先の場の名前で，前節までの極限空間とは別である．
+$Y$ の向きを一つ選び，接平面での正の直角回転を $\mathcal R$ とする．
+以下では
+\[
+     \omega=w^{-\epsilon},\quad w=dm/d\nu,\quad
+     P_1=\omega\mathcal R P_0,\quad
+     p_j=|P_j|,\quad \epsilon_j=(-1)^j\epsilon\quad (j=0,1)
+\]
+を用いる．$m$ は確率測度である．
+\cite[命題299.1，定理56.1，57.1]{Surface} より
+$P_0=\nabla B$ となる連続関数 $B$ が $Y$ 上にあり，
+$Y^\circ$ で面積に関する弱発散の式
+\begin{equation}\label{eq:the-two-fields-on-a-collapsed-disk}
+                   \Div_\nu(\omega P_0)=2\omega
+\end{equation}
+が成り立つ．実際，同稿の記号で $V=w^{-1-\epsilon}P_0$，
+$f=2w^{-1-\epsilon}$ だからである．
+
+球 $D$ について，平均は断らない限り $m$ によるものとし，
+\[
+     f_D=\frac1{m(D)}\int_D f\,dm,\qquad
+     \|f\|_{q,D}=\big((|f|^q)_D\big)^{1/q},
+\]
+\[
+     N_j(D)=\exp((\log p_j)_D),\quad
+                        W(D)=\exp((\log\omega)_D)
+\]
+とおく．特に $N_1(D)=N_0(D)W(D)$ である．
+\cite[第338節，系350.1]{Surface} の例外点があれば
+$R(x)$ はそこまでの距離，なければ一とする．
+$\delta=(\sqrt{21}+\epsilon)/10$ である．
+以下，定数には固定した $Y$ と場への依存を許す．

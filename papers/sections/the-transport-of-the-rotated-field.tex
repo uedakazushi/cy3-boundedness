@@ -1,0 +1,52 @@
+% !TeX root = ../disk-tangents.tex
+\section{回転した場の最短線に沿う運搬}
+\label{sec:the-transport-of-the-rotated-field}
+
+$Y$ の $m$ に関し独立な二点を結ぶほとんど全ての最短線
+$\gamma:[0,1]\to Y$ を使う．長さを $L$ とし，平行正規直交枠で
+速度を $T=(L,0)^t$，回転を $\mathcal R$ と書く．
+\cite[補題300.1，第307節]{Surface} により，
+対称行列 $S$ と中点で規格化した行列 $A_\pm$ があり
+\[
+       P_0'=T+\epsilon S P_0,\quad
+       \tr S=(\log w(\gamma))',\quad
+       A_\pm'=\pm S A_\pm,\qquad A_\pm(1/2)=I_2 .
+\]
+ここでは経路上での場の成分を同じ文字で表す．
+$S$ は二乗可積分で，式は絶対連続な代表を用いる．
+\[
+         d_\pm=\int_0^1 A_\pm(t)^{-1}T\,dt,\qquad
+            \delta_\pm=(\sqrt{21}\pm1)/10
+\]
+とすると，同稿の補題309.1，定理312.1から
+\begin{equation}\label{eq:two-chords-and-the-cost-of-transport}
+  \|A_\pm(t)^{-1}\|\le C\min(t,1-t)^{-\delta_\pm},
+       \qquad |d_\pm|\le C L,\qquad d_+\cdot d_-\ge c L^2 .
+\end{equation}
+$A_- = A_+^{-t}$ である．
+
+\begin{lemma}\label{lem:the-transport-of-the-rotated-field}
+$P_{j,m}=P_j(1/2)$，$\omega_m=\omega(\gamma(1/2))$ とする．
+\begin{align}
+    P_j(t)&=A_{\epsilon_j}(t)\left(P_{j,m}+
+        \omega_m^j\mathcal R^j\int_{1/2}^t A_\epsilon(s)^{-1}T\,ds\right),
+          \label{eq:the-transport-of-the-rotated-field}\\
+    p_j(t)&\le C\min(t,1-t)^{-\delta_{-\epsilon_j}}
+                           (|P_{j,m}|+\omega_m^j L).\notag
+\end{align}
+また $I_j=\int_0^1 P_j(t)\cdot T\,dt$ に対し
+\begin{equation}\label{eq:linear-part-of-the-integrated-rotation}
+        |I_j-P_{j,m}\cdot d_{-\epsilon_j}|\le C\omega_m^j L^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+$j=0$ の表示は変数変換 $A_\epsilon^{-1}P_0$ による．
+$\det A_\epsilon(t)=\omega_m/\omega(\gamma(t))$ であり，
+$\mathcal R A_\epsilon=(\det A_\epsilon) A_{-\epsilon}\mathcal R$
+だから，$P_1=\omega\mathcal R P_0$ にも表示を得る．
+積分の長さは $\delta_\epsilon<1$ から $CL$ 以下である．
+また $\|A_{\epsilon_j}\|=\|A_{-\epsilon_j}^{-1}\|$ を使えば
+第二式と最後の積分の誤差が従う．
+\end{proof}
+
+運搬の指数は，元の場と回転した場で符号が逆になる．

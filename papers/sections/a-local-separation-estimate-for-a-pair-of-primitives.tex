@@ -1,0 +1,50 @@
+% !TeX root = ../disk-tangents.tex
+\section{二つの原始関数の変位の局所下界}
+\label{sec:a-local-separation-estimate-for-a-pair-of-primitives}
+
+\begin{theorem}\label{thm:a-local-separation-estimate-for-a-pair-of-primitives}
+前節の記号で，十分小さい一定の $\eta>0$ に対し
+\begin{equation}\label{eq:small-errors-for-local-separation}
+               s/N_0\le\eta,\qquad E/N_1\le\eta
+\end{equation}
+ならば
+\begin{equation}\label{eq:a-local-separation-estimate-for-a-pair-of-primitives}
+             c s\le \sum_{j=0}^1\frac{|B_j(x)-B_j(y)|}{N_j}\le C s
+\end{equation}
+である．$c,C,\eta$ は二点と補正の選択によらない．
+\end{theorem}
+\begin{proof}
+上界は $B_{2s}(x)$ に
+\eqref{eq:the-two-oscillations-with-a-correction}を使う．
+下界のため，前節の最短線をとる．まず $\tau$ によらない定数で
+\[
+       N_j(D_x)+N_j(D_y)
+           \le C\tau^{-\delta_{-\epsilon_j}}p_{j,m}
+                                          (1+L/p_{0,m})
+\]
+となる．\eqref{eq:four-early-estimates}の二時刻で
+\eqref{eq:the-transport-of-the-rotated-field}の後の上界を使った．
+従って $D_x,D_y$ の振幅評価により
+\[
+ \frac{|B_j(x)-B_j(\gamma(0))|+|B_j(y)-B_j(\gamma(1))|}{p_{j,m}}
+   \le C s\tau^{1-\delta_{-\epsilon_j}}(1+L/p_{0,m})
+                              +C'_\tau s E/N_1 .
+\]
+最後の項では $j=1$ のときだけ誤差を使い，$6D_x,6D_y$ は
+$D$ に入り，これらの球の質量比は $\tau$ に応じて制御できる．
+
+\eqref{eq:two-components-of-integrals-on-a-chord}，
+\eqref{eq:the-error-in-the-rotated-integral}と前節の第二行によって
+\[
+  \sum_{j=0}^1\frac{|B_j(x)-B_j(y)|}{p_{j,m}}
+     \ge c_1s-C_1 s\tau^{1-\delta_+}
+                           -C''_\tau s(s/N_0+E/N_1) .
+\]
+$c_1,C_1$ は $\tau$ によらない．$\delta_+<1$ なので
+第二項を $c_1s/4$ 以下にする $\tau$ を先に固定し，
+次に第三項が $c_1s/4$ 以下になるように $\eta$ を選ぶ．
+最後に $p_{j,m}\ge C_\tau^{-1}N_j$ で分母を替えればよい．
+\end{proof}
+
+この証明では $x,y$ 自身が最短線上の微分の式を満たす点であることを
+仮定しない．特に二つとも境界点にとれる．

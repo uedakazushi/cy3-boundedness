@@ -1,0 +1,36 @@
+% !TeX root = ../disk-tangents.tex
+\section{境界の最大点からの定量的な減少}
+\label{sec:a-quantitative-drop-at-a-boundary-maximum}
+
+\begin{corollary}\label{cor:a-quantitative-drop-at-a-boundary-maximum}
+$c_*>0$ とする．$b$ が $B$ の最大点であり，
+$\nu(B_r(b))\ge c_* r^2$ なら，十分小さい $r$ について
+ある $z\in Y$ と定数 $c,\tau>0$ で
+\begin{align}
+     B_{\tau r}(z)&\subset B_r(b)\cap Y^\circ,\notag\\
+     \sup_{B_{\tau r}(z)} B
+           &\le B(b)-c r N_0(B_r(b))
+                         \le B(b)-c' r^{1+\delta}
+               \label{eq:a-quantitative-drop-at-a-boundary-maximum}
+\end{align}
+となる．定数と半径の閾値は最大点について一様にとれる．
+\end{corollary}
+\begin{proof}
+最大点は境界にあり，例外点があればそれは唯一の最小点なので，
+最大値集合上で $R$ は正の下界をもつ \cite[定理1.26，334.1]{Surface}．
+最初の包含と第一の不等式を満たす球がどれだけ小さい一様な $c,\tau$ を
+とっても得られないならば，$r_i\downarrow0$，$c_i,\tau_i\downarrow0$
+に対する反例列で，前節の証明の単射をとる．
+極限の第一成分は非正で，内点の像は平面の開集合である．
+従って開単位球のある内点で第一成分が負であり，その近くで
+負の定数以下となっている．
+定理\ref{thm:boundary-convergence-for-disks}により，十分先では
+その内点に収束する点の周りで，拡大後の一定半径の球が境界を
+避けて単位球内にある．一様収束により第一の不等式に反する列は
+存在しない．最後は $R$ の下界と
+\eqref{eq:two-tails-of-both-fields}の前の式による．
+\end{proof}
+
+面積条件を課すのは，拡大極限の開集合が位相的に二次元である
+ことを保証するためである．一次元に崩壊する尺度をこの結論に
+含めてはいない．

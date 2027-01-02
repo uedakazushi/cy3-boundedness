@@ -1,0 +1,47 @@
+% !TeX root = ../disk-tangents.tex
+\section{指定した球の上で発散を消す}
+\label{sec:removing-the-divergence-on-a-prescribed-ball}
+
+$\Delta$ は $m$ に関する Laplacian，$\Delta_\nu$ は面積について
+勾配の内積を積分して定義する作用素とする．いずれも非正の規約を
+使う．面積による弱方程式には \cite[第36節]{Surface} の定義域
+$\mathcal D$ を用いる．
+
+\begin{lemma}\label{lem:removing-the-divergence-on-a-prescribed-ball}
+$D=B_r(x)$，$r>0$ が十分小さいとする．$q\in D(\Delta)\cap\mathcal D$
+で次を満たすものがある．
+\begin{equation}\label{eq:removing-the-divergence-on-a-prescribed-ball}
+             \Delta_\nu q=2\omega\quad\text{$D$ 上},\qquad
+             \||dq|\|_{12,D}\le C r W(D).
+\end{equation}
+第一式は $\mathcal D$ の試験で $D$ にコンパクトな台をもつものを
+用いる弱い式である．
+\end{lemma}
+\begin{proof}
+$D'=B_{r/2}(y)$，$d(x,y)=3r$ とする．直径は一なので
+この点を選べる．
+\[
+       F=2\boldsymbol1_D\omega
+                 -\boldsymbol1_{D'}\frac2{\nu(D')}\int_D\omega\,d\nu
+\]
+とすれば面積平均は零で，$\|F\|_{2,4D}\le C W(D)$ である．
+実際，\cite[命題35.1，補題260.1]{Surface} より
+$\|w^{-1}\|_{2,D}\le C\nu(D)/m(D)$，
+$\|\omega\|_{2,D}\le C W(D)$ である．$\omega=w^{-1}$ では
+$\nu(D)/m(D)\asymp\exp(-(\log w)_D)$ も使う．
+従って $\int_D\omega\,d\nu\le C W(D)\nu(D)$ であり，
+$\nu(D')\asymp\nu(D)$ は面積の倍加性 \cite[系23.2]{Surface} による．
+
+\cite[補題261.1，262.1]{Surface} により，$\Delta_\nu q=F$ を
+全体で解けて
+\[
+    \|\Delta q\|_{L^2(m)}\le2\|F\|_{L^2(m)},\qquad
+                         \||dq|\|_{2,24D}\le Cr W(D).
+\]
+また $|dq|\in W^{1,2}(m)$ で
+$\|d|dq|\|_{L^2(m)}\le\|\Delta q\|_{L^2(m)}$ である．
+前節を $|dq|$ に用いればよい．
+\end{proof}
+
+この補正では平均の打ち消しを同じ尺度で行った．$q$ 自体の
+大きさは後の評価に使わない．
