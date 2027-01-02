@@ -1,6 +1,6 @@
 # 原始次数と整構造
 
-2027-01-02　v26.4　本文と同じ仮定・記号を用いる。本文の証明は [曲線稿](../papers/cy3-boundedness.tex) を参照。
+2027-01-02　v26.5　本文と同じ仮定・記号を用いる。本文の証明は [曲線稿](../papers/cy3-boundedness.tex) を参照。
 
 ## 1. 目標の強さと曲線による帰着
 
@@ -1118,4 +1118,8 @@ $S$ が $T$ の定数倍になるため、$T^{3/2}$ が凹になる。最後の�
 
 ### 三次元トーラスの格子に残る二つの方向
 
-[区間の円筒稿定理1.26](../papers/sections/interval-cylinders-setting.tex) の状況で $u_i/r_i\to0$ で $u_i\asymp t_i$ なら $c\sqrt{r_i/d_i}\le v_i\le C u_i^2/r_i$ であり、$d_i r_i\ge c(r_i/u_i)^4\to\infty$ が必要である。 最後の長さの上界には [第251節](../papers/sections/a-random-pair-of-values-over-the-three-torus.tex) の五次元での球平均、[第254節](../papers/sections/averaging-the-angle-differences-with-a-vertical-form.tex) の押し出しと畳み込みを使う。$P$ の各逆像の連結性や滑らかな束構造は置かない。$r_i v_i/u_i^2$ が零から離れるとき、[系258.2](../papers/sections/the-kernel-of-the-curvature-on-the-three-torus.tex) の整数で最後の角の曲率を測れる。$Je$ 方向の格子ベクトルがあり、垂直二方向への射影格子の余面積は $\rho^2$ に比例する。一方、$d_i v_i^2/r_i$ が有界なら [第249節](../papers/sections/a-four-class-over-the-three-torus.tex) の実周期が離散になる。これは $I_3 a$ 方向の双対格子ベクトルを与える。二つの条件を区別する必要がある。整数が中心や実二座標の値によらないことはまだ示していない。
+[区間の円筒稿定理1.26](../papers/sections/interval-cylinders-setting.tex) の状況で $u_i/r_i\to0$ で $u_i\asymp t_i$ なら $c\sqrt{r_i/d_i}\le v_i\le C u_i^2/r_i$ であり、$d_i r_i\ge c(r_i/u_i)^4\to\infty$ が必要である。 最後の長さの上界には [第251節](../papers/sections/a-random-pair-of-values-over-the-three-torus.tex) の五次元での球平均、[第254節](../papers/sections/averaging-the-angle-differences-with-a-vertical-form.tex) の押し出しと畳み込みを使う。$P$ の各逆像の連結性や滑らかな束構造は置かない。$r_i v_i/u_i^2$ が零から離れるとき、[系258.2](../papers/sections/the-kernel-of-the-curvature-on-the-three-torus.tex) の整数で最後の角の曲率を測れる。$Je$ 方向の格子ベクトルがあり、垂直二方向への射影格子の余面積は $\rho^2$ に比例する。一方、$d_i v_i^2/r_i$ が有界なら [第249節](../papers/sections/a-four-class-over-the-three-torus.tex) の実周期が離散になる。これは $I_3 a$ 方向の双対格子ベクトルを与える。二つの条件を区別する必要がある。異なる中心での整数の比較に使える範囲は次項に記す。
+
+### 密度の三乗の傾きと曲率の整数
+
+[区間の円筒稿定理1.27、1.28](../papers/sections/interval-cylinders-setting.tex) では $u_i/r_i\to0$ とする。[第260–262節](../papers/sections/the-square-of-the-transverse-gradient-and-the-third-power.tex) の勾配の分布により、二乗の集中が残るところでも、横方向の調和座標の Hessian は二乗未満で強収束する。さらに $u_i\asymp t_i$ とする。最後の長さが $u_i^2/r_i$ と同程度なら、[第264節](../papers/sections/pairing-the-last-curvature-with-the-central-form.tex) で三次元トーラス上の曲率の整数が密度の三乗の傾きを与える。前項で残った異なる二地点での比較には、[第269節](../papers/sections/moving-two-real-values-and-one-angle-in-a-five-dimensional-base.tex) の実二座標と一つの角の同時移動を使う。Xu の第二 Chern 数の上界を用い、曲率測度に対する中心の選択を加える。$u_i^3/(r_i v_i)\to0$ なら [第273節](../papers/sections/an-affine-cube-from-the-curvature-integral.tex) で傾きが全域で一定となる。最後の長さが $u_i^2/r_i$ と同程度なら傾きは非零である。三乗が一次関数でない場合は [第274節](../papers/sections/the-slope-and-the-remaining-order-of-the-degree.tex) により $d_i r_i^3\ge c(r_i/u_i)^6$ となる。曲率の非消滅と、曲率に小さい数を掛けた極限の非消滅は別の問題である。最大値側の端では格子基底と円周が退化しないが、その端での反転をまだ制御していない。

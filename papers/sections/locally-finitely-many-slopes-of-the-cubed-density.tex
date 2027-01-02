@@ -1,0 +1,42 @@
+% !TeX root = ../interval-cylinders.tex
+\section{密度の三乗がもつ局所有限個の傾き}
+\label{sec:cylinder-triple-slopes}
+
+\begin{corollary}\label{cor:cylinder-triple-slopes}
+第\ref{sec:cylinder-triple-differential}節の仮定の下で
+\begin{equation}\label{eq:cylinder-triple-slopes}
+             \ell=\frac{3\chi}{2}\frac{\rho^3 L_z}{D_A}
+\end{equation}
+は内側で正の定数である．$R=\rho^3$ の左右の微分は
+全ての内点で $\ell(\Z\setminus\{0\})$ に属する．
+従って $R$ は内側で局所有限個の区間ごとに一次関数で，
+最大値をとる点は一つだけである．端には片側極限で延長する．
+\end{corollary}
+\begin{proof}
+系\ref{cor:cylinder-triple-period-unit}より $\ell$ は一定である．
+前節の標本の分布には，任意の内部の小長方形に制限した測度の
+正規化を使える．従って $R'=3\rho^3 h$ の値は
+ほとんど至る所で $\ell$ の非零整数倍である．
+実際 $\delta/b$ は長さのみで決まり，$L_z,D_A$ には小長方形を
+越えて同じ平行移動部分群の代表を使った．
+$R$ の凹性により左右の微分はそれぞれこの全測度集合での
+微分の左と右からの極限である．
+微分は局所有界かつ非増加で，変わるたびに少なくとも $\ell$ だけ
+下がるから，内側の各閉区間で有限回しか変わらない．
+端での有限な極限は正値性と凹性による．
+最大点が二つあればその間で微分が零になり，矛盾する．
+\end{proof}
+
+\begin{corollary}\label{cor:cylinder-triple-masses}
+$R$ の折れ点を $y_j$，
+$R'_-(y_j)-R'_+(y_j)=\ell k_j$ と書くと，$k_j$ は正整数であり，
+帯の内部で
+\[
+              \varsigma=dx\,\sum_j
+                      \frac{\ell k_j}{3\rho(y_j)^4}\,\delta_{y_j}
+\]
+である．
+\end{corollary}
+\begin{proof}
+\eqref{eq:cylinder-strip-defect}に局所的な二階微分を代入する．
+\end{proof}

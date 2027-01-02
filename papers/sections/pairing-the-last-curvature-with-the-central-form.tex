@@ -1,0 +1,46 @@
+% !TeX root = ../interval-cylinders.tex
+\section{最後の角の曲率と中心方向の一形式}
+\label{sec:cylinder-triple-integer}
+
+\begin{proposition}\label{prop:cylinder-triple-integer}
+前節の標本で系\ref{cor:cylinder-triple-period-unit}の整数は
+\begin{equation}\label{eq:cylinder-triple-integer}
+                  \frac{\delta}{b}\frac{j_i}{D_*}
+                           =\frac{2h_*}{L}+o(1)
+\end{equation}
+を満たす．特に十分先で一定の非零整数となる．
+\end{proposition}
+\begin{proof}
+命題\ref{prop:cylinder-triple-axis}の証明の $\sigma$ と，
+トーラス上の定数一形式 $n_0^\flat$ の引き戻し $\tau$ を用いる．
+$\sigma\wedge\tau$ は閉じている．
+$\delta\eta\wedge\alpha$ の外微分に掛け，$c_i/b$ 倍して
+Stokes の公式を使うと，
+\[
+     0=c_i\int\sigma\wedge\tau\wedge
+          \left(\frac\delta b P^* C_i\wedge\alpha
+                     +\delta\eta\wedge b^{-1}d\alpha\right).
+\]
+ここで $c_i$ は $\nu=c_i dV_g$ の係数である．
+第二項の $\delta\eta$ を $\alpha$ に替える誤差は
+\eqref{eq:cylinder-triple-eta}と前節の二乗上界で零に近づく．
+残る因子は $b^{-1}d\alpha$ 以外は $\sigma$ の重みを除いて
+一様有界であり，補題\ref{lem:cylinder-triple-test}と
+前節の一乗強収束により極限の枠で計算できる．
+$\sigma$ は二つの実方向を含むから
+\eqref{eq:cylinder-triple-differential}の第一項は消える．
+第二項では $z^\flat$ を二形式の右に移しても符号は変わらない．
+従って全体は
+\[
+        \pm\,\frac{c_*\vol(\mathbb T)}{L}
+                 \left(\frac\delta b\frac{j_i}{D_*}
+                             -\frac{2h_*}{L}\right)+o(1)
+\]
+である．共通の符号は向きによる．
+前の係数は非零であり，$\delta/b$ は正の有限値に収束する．
+従って $j_i$ は整数として収束し，零は
+命題\ref{prop:cylinder-triple-nonzero}で除かれている．
+\end{proof}
+
+一乗強収束を先に使ったので，複数の管の上の符号の異なる
+整数を平均することなく，一つの整数を回復できる．

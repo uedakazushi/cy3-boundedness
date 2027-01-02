@@ -5056,4 +5056,38 @@ def check_triple_torus_curvature():
 
 check_triple_torus_curvature()
 
+def check_distribution_and_slopes_on_a_strip():
+    # Sections 260--274, in the basis a, I1*a, I2*a, I3*a.
+    from sympy import Matrix, eye, zeros, trace
+    x,y,z = symbols("x y z")
+    B = Matrix([[x,y,0,z],[y,-x,z,0],[0,z,x,-y],[z,0,-y,-x]])
+    I1 = Matrix([[0,-1,0,0],[1,0,0,0],[0,0,0,-1],[0,0,1,0]])
+    I2 = Matrix([[0,0,-1,0],[0,0,0,1],[1,0,0,0],[0,-1,0,0]])
+    I3 = I1*I2
+    assert B.T==B and trace(B)==0
+    assert B*I2==I2*B
+    assert B*I1+I1*B==B*I3+I3*B==zeros(4)
+    assert B**2==trace(B**2)*eye(4)/4
+    q,h = symbols("q h",positive=True)
+    B0 = B.subs({x:-q*h,y:0,z:0})
+    E = B0*I2+I2*B0
+    assert E[2,0]==E[3,1]==-2*q*h
+    U,s = symbols("U s",positive=True)
+    for k in range(12):
+        G = U**(k+1)
+        assert simplify(2*diff(G,U)+U*diff(G,U,2)-(k+1)*(k+2)*U**k)==0
+        assert integrate(2*s*s**k,(s,0,1))==R(2,k+2)
+    r,u,v,d,B4 = symbols("r u v d B4",positive=True)
+    V = r*u**3*v
+    b,delta = u/r,v/u
+    assert simplify(r*b**2/delta-u**3/(r*v))==0
+    assert simplify((b**4*r**4*V**(-R(2,3)))**3-(u**3/(r*v))**2)==0
+    h0 = (b*B4)**(-R(1,3))
+    assert simplify((b/h0)**2-h0*b**3*B4)==0
+    assert simplify((b/h0)**3-b**4*B4)==0
+    assert simplify((d*v**2/r)*(u**3/(r*v))**2-d*r**3*b**6)==0
+
+
+check_distribution_and_slopes_on_a_strip()
+
 print("Auxiliary equalities and finite checks passed.")

@@ -1,0 +1,45 @@
+% !TeX root = ../interval-cylinders.tex
+\section{典型的な細い管上の密度の微分}
+\label{sec:cylinder-triple-differential}
+
+第\ref{sec:cylinder-triple-base}節の仮定と記号に戻る．
+部分列をとって
+\[
+               \frac{\delta}{b}=\frac{r_i v_i}{u_i^2}
+                      \longrightarrow \chi\in(0,\infty)
+\]
+とする．上界には命題\ref{prop:cylinder-triple-nonzero}を用いた．
+前節で二乗未満の強収束を得たので，異なる小球での値の
+平均だけでなく，一つの小球の上で微分の典型的な値も測れる．
+
+\begin{lemma}\label{lem:cylinder-triple-differential}
+補題\ref{lem:cylinder-triple-data}のほとんど全ての標本で
+$h_*$ をその点での $h$ の値とする．
+$g$ の単位で $b^{-1}d\alpha$ は固定球上の枠で，
+次の二形式に一乗強収束する．
+\begin{equation}\label{eq:cylinder-triple-differential}
+          -\frac{2h_*}{L}
+                    \big(a^\flat\wedge z^\flat+
+                               w_1^\flat\wedge w_3^\flat\big).
+\end{equation}
+また，補題\ref{lem:cylinder-triple-hit}と
+\eqref{eq:cylinder-triple-energy}を満たす $p$ を選び，
+$P^{-1}N_2$ で測度 $\delta^{-2}\nu$ を使ったときにも
+同じ一乗強収束と二乗上界を課せる．
+\end{lemma}
+\begin{proof}
+命題\ref{prop:cylinder-strip-strong-p}による一乗誤差の
+中心付き極大関数は測度で零に近づく．従って
+$\widehat h_i$ で半径が $b$ の固定倍の球の全てに，
+標本上での一乗平均の収束を課せる．$h$ の連続点では
+$q h$ の持ち上げもこの球上で一様に $q_*h_*$ に近づく．
+連続点は全測度をもつ．
+$b^{-1}d\alpha$ は，元の $F_{i,z}/(q_* L)$ を $g$ に
+移したものだから，補題\ref{lem:cylinder-strip-quaternion}の証明での
+$B^0\cdot\Omega_z$ を計算すればよい．
+$B^0$ は $(a,w_1,z,w_3)$ で $q h\,\operatorname{diag}(-1,1,-1,1)$，
+$\Omega_z=a^\flat\wedge z^\flat-w_1^\flat\wedge w_3^\flat$ である．
+これで表示を得る．
+最後の管での一乗誤差の期待値は固定球での一乗誤差の定数倍以下であり，
+二乗上界は \eqref{eq:cylinder-triple-energy}から従う．
+\end{proof}

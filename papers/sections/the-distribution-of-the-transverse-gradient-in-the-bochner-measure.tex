@@ -1,0 +1,50 @@
+% !TeX root = ../interval-cylinders.tex
+\section{Bochner 測度における横方向の勾配の分布}
+\label{sec:cylinder-strip-distribution}
+
+\begin{proposition}\label{prop:cylinder-strip-distribution}
+$U_i$ の値域を含む固定閉区間上の任意の連続関数 $\psi$ に対し
+\begin{equation}\label{eq:cylinder-strip-distribution}
+      \psi(U_i)|B_i|^2m_i\rightharpoonup
+           4q^2 h^2\psi(U)\,m+
+                    \left(\int_0^1 2s\,\psi(sU)\,ds\right)\varsigma .
+\end{equation}
+特に
+\begin{equation}\label{eq:cylinder-strip-gradient-loss}
+       |dU_i|^2m_i\rightharpoonup |dU|^2m+\tfrac23 U\varsigma .
+\end{equation}
+\end{proposition}
+\begin{proof}
+$k\ge0$ を整数とする．前節によって
+\begin{equation}\label{eq:cylinder-strip-moment}
+         \widehat\Delta U_i^{k+1}
+          =(k+1)(k+2)U_i^k|B_i|^2+o_{L^1_{\mathrm{loc}}}(1).
+\end{equation}
+$k=0$ は Bochner 公式そのものである．
+左辺を $\phi(x_i)\chi(f_i)$ に対して試験し，Laplacian を
+試験関数側に移す．調和近似の勾配の強収束と $U_i\to U$ より
+この極限は測度 $m$ についての $U^{k+1}$ の分布的 Laplacian である．
+積の試験だけで十分なことは命題\ref{prop:cylinder-central-defect}と同じである．
+極限では
+\[
+  \Delta_m U=2(4q^2 h^2m+\varsigma),\qquad
+                      |dU|^2=4U q^2 h^2 .
+\]
+ここでは $\Delta_m$ を測度値で書いた．
+第一の式は $k=0$ または直接の微分から従う．
+$U$ は局所 Lipschitz，$\rho U'$ は局所有界変動なので
+一次元の積の微分を用いて
+\[
+        \Delta_m U^{k+1}
+          =(k+1)(k+2)U^k\,4q^2h^2 m+2(k+1)U^k\varsigma
+\]
+となる．これを \eqref{eq:cylinder-strip-moment}と比較すると，
+$\varsigma$ の係数には $2/(k+2)$ が掛かる．
+これは $\int_0^1 2s\,s^k\,ds$ に等しい．
+局所的な質量の上界により多項式から連続関数に移れる．
+最後の式には $k=1$ と \eqref{eq:cylinder-strip-scalar}を使う．
+\end{proof}
+
+\eqref{eq:cylinder-strip-distribution}は，勾配の長さが小さい点も
+含めた式である．$\varsigma$ に伴う項は $U_i/U$ の値が一点に
+集まったものではなく，区間全体に分布する．

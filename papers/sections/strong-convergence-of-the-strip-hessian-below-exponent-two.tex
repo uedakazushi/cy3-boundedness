@@ -1,0 +1,60 @@
+% !TeX root = ../interval-cylinders.tex
+\section{二乗未満での帯の Hessian の強収束}
+\label{sec:cylinder-strip-strong-p}
+
+枠でのテンソルの極限を次で表す．$P_v$ は単位ベクトル $v$ の
+張る直線への直交射影とする．
+\[
+               B^0=q h\,(-P_a+P_{W_3}-2P_z).
+\]
+近似空間での $B^0_i$ は $y$ に $f^{-1}(f_i)$ を用い，
+第\ref{sec:cylinder-four-on-a-strip}節の枠に移したものとする．
+内側の領域を使って $f^{-1}$ の定義域に余裕をとる．
+枠は $X_i^0,\widehat\nabla f_i$ から正規直交にして用い，
+独立性と長さの下限の失われる部分は零延長してよい．
+具体的には $X_i^0$ の長さと $\widehat\nabla f_i$ の $L_i$ 成分の
+長さに，極限での正の下界の半分を閾値として用いる．
+$h$ は片側連続な代表をとる．
+
+\begin{proposition}\label{prop:cylinder-strip-strong-p}
+$1\le p<2$ に対し
+\begin{equation}\label{eq:cylinder-strip-strong-p}
+              B_i-B^0_i\longrightarrow0
+                      \qquad\text{局所 }L^p(m_i)
+\end{equation}
+である．また $|B_i-B_i^0|^2m_i\rightharpoonup\varsigma$ である．
+従って内部の開区間での局所二乗強収束は，そこで
+$\rho^3$ が一次関数であることと同値である．
+\end{proposition}
+\begin{proof}
+$B_i$ の枠における弱極限は $B^0$ である．
+実際，垂直と水平のブロックは
+命題\ref{prop:cylinder-central-defect}の証明での表示により，
+混合項は $C_v=0$ と補題\ref{lem:cylinder-transverse-harmonic}で消える．
+また $B^0_i$ は二乗強収束する．
+$h$ の不連続点が高々可算だから，$f_i$ の像測度の収束により，
+その係数は連続関数で任意の精度で二乗近似できる．
+枠に対しては勾配の強収束を使う．
+$|B^0|^2=4q^2h^2$ より二乗差の弱極限についての主張を得る．
+
+$U_i^0=U(f^{-1}(f_i))$ とし，$\chi_\epsilon$ を零の近傍で一，
+$[-\epsilon,\epsilon]$ の外で零となる $[0,1]$ 値の連続関数とする．
+前節の式は $U_i$ だけでなく $U_i^0$ も引数に含む連続関数に使える．
+実際，$U_i^0$ は極限の連続関数に局所一様収束し，
+積の形の関数で近似できる．従って
+\[
+ \chi_\epsilon(U_i-U_i^0)|B_i-B_i^0|^2m_i
+          \ \rightharpoonup\
+       \left(\int_0^1 2s\,\chi_\epsilon((s-1)U)\,ds\right)\varsigma .
+\]
+交叉項と $|B_i^0|^2$ の項では切断が一に測度収束し，
+$B^0_i$ は一様有界なので切断を除ける．
+右辺の係数は内部の固定した閉長方形で $O(\epsilon)$ である．
+一方，切断が一でない集合の測度は $\epsilon$ を固定すると零に近づき，
+そこでの $p$ 乗積分は二乗上界と Hölder の不等式で消える．
+切断を入れた部分には直前の式を使ってから $\epsilon$ を零に送ればよい．
+最後に $\varsigma$ の表示により同値性を得る．
+\end{proof}
+
+この証明では二乗の一様可積分性を置かずに，二乗未満の強さで
+垂直方向の微分も回復できる．

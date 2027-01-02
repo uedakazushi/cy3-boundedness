@@ -1,0 +1,62 @@
+% !TeX root = ../interval-cylinders.tex
+\section{二つの端のトーラス上の曲率の比較}
+\label{sec:cylinder-triple-two-ends}
+
+ここでいう端とは，帯の内部にとった短い辺の両端である．
+そのそれぞれで第\ref{sec:cylinder-triple-base}節のように
+実二座標の中心値を引き，第二成分を $q_*$ で割る．
+この変更による定数は極限点で決まり，内側で一様に有界で
+逆の変換も同様である．$p_j$ の小円板はこの変更の後で
+単位円板に入るようにとる．
+
+\begin{lemma}\label{lem:cylinder-triple-two-ends}
+辺の両端においてそれぞれ $\mathbb T$ 上に
+$C_i\in\bigwedge^2\Lambda^*$ をとり，
+\begin{equation}\label{eq:cylinder-triple-two-ends}
+             \frac{\delta}{b} C_i\longrightarrow
+                    \frac{2h_*}{L}\, w_1^\flat\wedge w_3^\flat
+\end{equation}
+とできる．さらに，選んだ二つの基底ベクトルでの $C_i$ の値は
+両端で等しい．
+\end{lemma}
+\begin{proof}
+\proofstep{管上での構成}
+両端は典型的な点である．よって固定球で
+補題\ref{lem:cylinder-triple-data}の上界と
+補題\ref{lem:cylinder-triple-differential}の一乗収束を使える．
+後者で $\delta/b$ の下界は固定球での計算に不要である．
+二端の $p_j$ の分布には有界な密度があるから，
+端での管に \eqref{eq:cylinder-triple-energy}の上界と
+補題\ref{lem:cylinder-triple-differential}の管上の収束を課せる．
+第一の上界の定数を大きくすれば除外する確率を四分の一未満にでき，
+他の条件は確率が一に近づくから同時に選べる．
+命題\ref{prop:cylinder-triple-moving}の最後の主張で管全体に
+命題\ref{prop:cylinder-triple-preimage}の結論がある．
+従って第\ref{sec:cylinder-triple-atlas}節から
+命題\ref{prop:cylinder-triple-constant}までの構成を行える．
+実際，そこで $\delta/b$ の下界は使っていない．
+とくに $\delta|C_i|\le C b$ であり，
+\eqref{eq:cylinder-triple-eta}が成り立つ．
+
+\proofstep{極限の二形式全体}
+命題\ref{prop:cylinder-triple-integer}の証明で
+$\tau$ をトーラス上の任意の定数一形式 $\lambda$ の引き戻しに替える．
+$\delta C_i/b$ は有界だから
+補題\ref{lem:cylinder-triple-test}による極限計算ができる．
+その結果は
+\[
+       \lambda\wedge\left(\frac\delta b C_i
+              -\frac{2h_*}{L}\, w_1^\flat\wedge w_3^\flat\right)\to0
+\]
+であり，全ての $\lambda$ に対してこれを使う．
+こうして $C_i$ 自身が有界であることを用いずに
+\eqref{eq:cylinder-triple-two-ends}を得る．
+
+\proofstep{整数の一致}
+二つの端で同じ二つの格子座標のトーラスをとり，
+補題\ref{lem:cylinder-triple-index}で整数を計算する．
+二つの座標の順と角の正の向きは保たれている．
+角の平行移動や $s_j$ の値によっても定数の二形式の積分は変わらない．
+命題\ref{prop:cylinder-triple-index-constant}がその二つの
+積分の一致を与える．
+\end{proof}

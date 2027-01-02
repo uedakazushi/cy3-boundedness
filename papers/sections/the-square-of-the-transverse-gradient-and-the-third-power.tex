@@ -1,0 +1,61 @@
+% !TeX root = ../interval-cylinders.tex
+\section{横方向の勾配の二乗と密度の三乗}
+\label{sec:cylinder-strip-scalar}
+
+ここから三節は $u_i/r_i\to0$ だけを加えた
+第\ref{sec:cylinder-four-on-a-strip}節の設定に戻る．
+第\ref{sec:cylinder-transverse-harmonic}節の小長方形と記号を使う．
+$\widehat h_i$ の単位で
+\[
+       U_i=|df_i|^2,\qquad U=q^2,\qquad
+       d\varsigma=dx\,\big(-D_y(q h)-4q h^2dy\big)
+\]
+と書く．$U_i$ はここでは勾配の二乗を表す．
+$dm=dx\,\rho\,dy$ とする．
+$\rho,h$ はそれぞれ正の局所 Lipschitz 関数と局所有界変動関数だから
+\begin{equation}\label{eq:cylinder-strip-defect}
+    d\varsigma= -\frac{dx\, D_y^2(\rho^3)}{3\rho^4}\ge0,\qquad
+    |B_i|^2m_i\rightharpoonup 4q^2h^2 m+\varsigma .
+\end{equation}
+非負性と極限には命題\ref{prop:cylinder-three-on-a-strip}と
+命題\ref{prop:cylinder-central-defect}を使った．
+
+\begin{lemma}\label{lem:cylinder-strip-scalar}
+小長方形の内部で
+\begin{equation}\label{eq:cylinder-strip-scalar}
+                  |d U_i|^2-U_i|B_i|^2\longrightarrow0
+                                       \qquad\text{局所一乗}
+\end{equation}
+となる．
+\end{lemma}
+\begin{proof}
+第\ref{sec:cylinder-strip-quaternion}節の四次元空間 $L_i$ を使い，
+$z$ を命題\ref{prop:cylinder-central-defect}で固定した方向とする．
+これに直交する二つの正規直交方向 $v,w$ を固定する．
+同命題と補題\ref{lem:cylinder-transverse-harmonic}により，
+$B_i$ は，$L_i$ 上で跡零対称かつ $I_{i,v},I_{i,w}$ と反可換で，
+$L_i^\perp$ で零となる作用素 $B'_i$ に局所二乗で近づく．
+実際，$L_i$ での二つの反交換子の共通の核への直交射影の誤差は，
+有限次元の固定した線型写像に関する評価である．
+
+$B'_i$ は $I_{i,z}$ と可換だから複素二次元で跡零の Hermite 作用素である．
+二つの実固有値は互いに逆符号で絶対値が等しい．従って
+\[
+                (B'_i)^2=\tfrac14 |B'_i|^2 P_{L_i}.
+\]
+ゆえに $|dU_i|^2=4|B_i\widehat\nabla f_i|^2$ は局所一乗で
+$|B_i|^2|P_{L_i}\widehat\nabla f_i|^2$ に近づく．
+
+残る射影の誤差には集中の可能性がある．
+$Z_i=X_i^0,JX_i^0$ とし $a_i=\langle Z_i,\widehat\nabla f_i\rangle$
+とおくと，補題\ref{lem:cylinder-transverse-harmonic}の証明により
+$a_i,da_i$ は局所二乗で消え，$a_i$ は一様有界である．
+$\widehat\Delta U_i=2|B_i|^2$ に内部切断と $a_i^2$ を掛けて
+部分積分すると，$dU_i$ の二乗上界から
+$a_i^2 |B_i|^2$ の局所積分が消える．
+$|X_i^0|\ge1/2$ ではこれでよく，残りは同補題の
+$(1-|X_i^0|^2)B_i$ の評価による．
+\end{proof}
+
+固有値の二重性から得る係数 $1/4$ と，勾配の二乗の微分から生じる
+係数四が相殺する．

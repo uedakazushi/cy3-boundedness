@@ -1,0 +1,88 @@
+% !TeX root = ../interval-cylinders.tex
+\section{三つの長さが同程度のときの帯での四乗積分}
+\label{sec:cylinder-triple-fourth}
+
+第\ref{sec:cylinder-triple-degree}節の仮定の下で
+\begin{equation}\label{eq:cylinder-triple-range}
+         \frac{u_i^3}{r_i v_i}=\frac{r_i b^2}{\delta}\longrightarrow0
+\end{equation}
+とする．ここでは $\delta/b$ が零に近づいてもよい．
+命題\ref{prop:cylinder-triple-degree}により $d_i\to\infty$ である．
+従って第\ref{sec:cylinder-fourth-curvature}節と同じく
+Xu \cite[定理3.1，式(3.5)]{Xu} の $H_i c_2(X_i)/d_i^{1/3}$ の
+上界を使える．
+以後の主張には，最初の円筒の中心で同節の曲率測度の
+極大上界を加えておく．
+
+\begin{lemma}\label{lem:cylinder-triple-fourth}
+帯の内部の小長方形で，$\widehat h_i,m_i$ を使う．
+第\ref{sec:cylinder-triple-base}節の枠の微分と熱核の観測量の
+微分を，固定定数倍を許して非負関数 $T_i$ で抑え，
+\begin{equation}\label{eq:cylinder-triple-fourth}
+     \int T_i^2\,dm_i\le C,\qquad
+     \int T_i^4\,dm_i\le C\mathcal B_i,\qquad
+     \mathcal B_i=1+r_i^4 V_i^{-2/3},\qquad b^4\mathcal B_i=o(1)
+\end{equation}
+とできる．ここでは調和三形式の重み $G_i$ は $T_i$ に含めない．
+\end{lemma}
+\begin{proof}
+\proofstep{局所の曲率積分}
+補題\ref{lem:cylinder-fourth-curvature}と同じ中心の選択により，
+固定球では
+\[
+       \int_{B'_R}|\Rm(h_i)|^2dV_{h_i}\le C_R r_i D_i^{-2}
+\]
+となる．
+この部分は $l=2$ によらない．
+$\mu_i(B'_1)\asymp r_i$ より
+\[
+       \int_{B'_R}|\Rm(\widehat h_i)|^2dm_i
+                    \le C_R r_i^4 V_i^{-2/3}.
+\]
+$V_i\asymp r_i u_i^3 v_i$ であるから
+$b^4 r_i^4 V_i^{-2/3}\asymp(u_i^3/(r_i v_i))^{2/3}$ である．
+
+\proofstep{二つの調和関数}
+$B$ を $x_i,f_i$ のいずれかの Hessian とし，
+少し大きい領域内に台をもつ切断を $\zeta$ とする．
+$0\le\zeta\le1$，$|d\zeta|\le C$ とする．
+\cite[補題66.1]{Dual}の計算を局所化する．
+$\nabla^*\nabla B$ は Ricci 平坦性と調和性によって
+曲率と $B$ の縮約の和である．$\zeta^4 B$ で試験すると
+\[
+          \int\zeta^4|\nabla B|^2
+                  \le C+C\int\zeta^4|\Rm|\,|B|^2 .
+\]
+一方，$B$ を有界な勾配の共変微分と書き，$\zeta^4 |B|^2B$
+との内積で部分積分すれば
+\[
+          \int\zeta^4|B|^4\le C+C\int\zeta^4|\nabla B|^2 .
+\]
+実際，切断の微分には $\int\zeta^3 |B|^3$ の定数倍，
+他には $\int\zeta^4|B|^2|\nabla B|$ の定数倍を使って
+四乗の項を吸収できる．以上を合わせて両左辺を
+$C\mathcal B_i$ で抑えられる．
+
+\proofstep{観測量の微分}
+枠には両勾配，その $J$ 倍と平行体積形式の二重縮約を使う．
+\cite[補題66.1の後半]{Dual}の通り，切断を固定すれば
+観測量の微分は一と二つの Hessian の長さの極大関数の和の
+定数倍で抑えられる．これは熱核の微分の係数では
+\cite[式(18.4)--(18.5)]{XLi}の核の二進環への分割を，
+対角値の対数では同氏の式(20.6)を使う上界である．
+局所化には枠の場に $x_i,f_i$ の滑らかな関数である切断を掛ける．
+長方形を少しずつ大きくしておき，逆像が大きい長方形の近似領域で
+内側に収まるようにして零延長する．
+元の発散は零であるから，切断後の発散は有界，その微分は
+一と二つの Hessian の長さの和の定数倍で抑えられる．
+発散の微分には一様上界を用いない．
+実際，同氏の式(20.6)の熱時間 $t$ で，発散の微分を含む項は
+その長さの極大関数の $C\sqrt t$ 倍以下である．
+時間 $s$ と $t-s$ の核の積を対角値で割り，
+短い時間の Gaussian 上界を二進環に分けて使い，
+$s^{-1/2}$ を積分すればよい．
+従って枠のすべての微分の上界として，内側の領域で一と
+二つの Hessian の長さを大きい長方形に制限した関数の極大関数の和を
+使える．極大関数の二乗と四乗の上界により
+\eqref{eq:cylinder-triple-fourth}を得る．
+\end{proof}

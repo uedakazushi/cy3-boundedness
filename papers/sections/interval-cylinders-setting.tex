@@ -696,3 +696,55 @@ $(I_3 a)^\flat$ の $\Lambda_1$ 上の値は非零離散群をなす．
 離れた帯の短い三次類と両立しない閉三形式ができる．
 原始次数については反例列が満たすべき下界であり，
 最初に求めた有界性にはなお距離がある．
+
+
+\subsection{一次元の因子での二乗の集中と密度の傾き}
+
+\begin{theorem}\label{thm:cylinder-strip-moments}
+定理\ref{thm:cylinder-strip-conclusions}の仮定の下で，
+第\ref{sec:cylinder-transverse-harmonic}節の局所調和関数の
+Hessian は $1\le p<2$ の全ての $p$ について，
+\eqref{eq:cylinder-strip-strong-p}の意味で局所 $L^p$ 強収束する．
+二乗の集中は $\varsigma=-dx\,D_y^2(\rho^3)/(3\rho^4)$ であり，
+勾配の長さの二乗をその極限値で割った変数 $s$ の分布は，
+この集中の部分で $[0,1]$ 上の $2s\,ds$ となる
+\eqref{eq:cylinder-strip-distribution}．
+
+さらに $u_i\asymp t_i$，$r_i v_i/u_i^2\to\chi\in(0,\infty)$
+とする．密度の三乗は内側で局所有限個の区間ごとに一次関数で，
+各傾きは \eqref{eq:cylinder-triple-slopes}の定数の非零整数倍である．
+最大点は端を含めてただ一つである．
+\end{theorem}
+
+勾配の長さの偶数冪に対する部分積分に，
+四次元の Hermite 作用素の固有値の重複を使う．
+角の曲率は細い管ごとの整数として得られたが，
+二乗未満での強収束によって平均を挟まずに傾きと比較できる．
+
+
+\subsection{三次元トーラス上で二つの角を残す比較}
+
+\begin{theorem}\label{thm:cylinder-triple-affine}
+定理\ref{thm:cylinder-triple}の仮定を置く．
+補題\ref{lem:cylinder-local-lengths}の中心には
+第\ref{sec:cylinder-triple-fourth}節の曲率測度の選択も課す．
+\begin{enumerate}
+\item $u_i^3/(r_i v_i)\to0$ なら，$\rho^3$ は一次関数で，
+定理\ref{thm:cylinder-strip-moments}の Hessian は
+局所二乗強収束する．さらに $\limsup r_i v_i/u_i^2>0$ なら
+この一次関数の傾きは零ではない．
+\item $\rho^3$ が一次関数でないなら
+\[
+          v_i\le C u_i^3/r_i,\qquad
+             d_i r_i^3\ge c(r_i/u_i)^6\longrightarrow\infty
+\]
+が必要である．
+\end{enumerate}
+\end{theorem}
+
+ここでは Xu \cite[定理3.1]{Xu} による第二 Chern 数の評価を使う．
+\cite[第66節]{Dual}の球平均の四乗評価を局所化し，
+実二座標と一つの角を同時に動かす．残りの二つの角が張る
+トーラス上で最後の円周の曲率の整数を比較できる．
+この整数が有界とは限らないときにも，同じ倍率で小さくして
+異なる二点で密度の微分を比較する．

@@ -1,0 +1,49 @@
+% !TeX root = ../interval-cylinders.tex
+\section{曲率積分を用いた密度の三乗の一次性}
+\label{sec:cylinder-triple-affine}
+
+\begin{proposition}\label{prop:cylinder-triple-affine}
+第\ref{sec:cylinder-triple-fourth}節の設定で
+$\rho^3$ は $K$ 全体で一次関数となる．端では片側極限をとる．
+\end{proposition}
+\begin{proof}
+基準点 $y_0$ から三次元格子の基底を移す．
+$w_1^\flat\wedge w_3^\flat$ が基準点で非零の値をとる
+二つの基底ベクトルを選び，この順に $v_1,v_2$ とする．
+これは方向をあらかじめ有理としなくてもできる．その値を $E_0$，
+$L_z(y_0)=L_0$ とする．
+命題\ref{prop:cylinder-fixed-central}によって $s=\rho(y)/\rho(y_0)$
+とすると，移した二つのベクトルでの二形式の値は $s^2 E_0$，
+最後の周長は $L_0/s$ である．
+この二つの座標を第\ref{sec:cylinder-triple-moving}節で残す．
+補題\ref{lem:cylinder-triple-two-ends}の極限の右辺は，
+移したベクトルに対して
+\[
+                 \frac{2 E_0}{L_0}\, h(y)s^3
+                    =\frac{2 E_0}{3L_0\rho(y_0)^3}
+                                  (\rho^3)'(y)
+\]
+となる．左辺の整数と倍率は二端で同じである．
+よって十分近い二点を独立に選べば，ほとんど確実に
+$(\rho^3)'$ の値は一致する．
+
+内側の任意の小長方形において，さらに小さい同一の長方形の中で
+二点を独立に正規化測度から選ぶことができる．
+両端の極限の同時分布もその積測度であるから，微分はそこで
+ほとんど至る所一定である．可算個の重なる長方形を用い，
+局所絶対連続性と端での有限極限により主張を得る．
+\end{proof}
+
+\begin{corollary}\label{cor:cylinder-triple-affine}
+上の状況で命題\ref{prop:cylinder-strip-strong-p}の収束は
+局所二乗で成り立つ．さらに $\limsup r_i v_i/u_i^2>0$ なら，
+密度は狭義単調である．このとき最大点の側では
+三次元格子の基底と最後の円周の周長は退化しない．
+\end{corollary}
+\begin{proof}
+$\varsigma=0$ である．比が零から離れた部分列をとれば
+系\ref{cor:cylinder-triple-slopes}により傾きは非零である．
+端での最大値は正で有限だから
+命題\ref{prop:cylinder-fixed-central}での倍率と逆数は
+この側で有限な正の極限をもつ．
+\end{proof}
