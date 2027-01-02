@@ -1,0 +1,41 @@
+% !TeX root = ../disk-tangents.tex
+\section{一点を避ける埋め方の持ち上げ}
+\label{sec:lifting-a-filling-away-from-a-puncture}
+
+$x_i\to x$ とし，第\ref{sec:approximating-a-map-to-a-surface-chart}節の
+$h,h_i,a$ を用いる．$x\in\partial Z$ とし，像は半円板とする．
+$0<c<a$ を固定する．
+
+\begin{lemma}\label{lem:lifting-a-filling-away-from-a-puncture}
+十分大きな $i$ では
+$\overline B_a(x_i)\setminus B_c(x_i)$ 内の任意の閉曲線
+$\gamma_i$ が，$X_i\setminus\{x_i\}$ 内で埋められる．
+\end{lemma}
+\begin{proof}
+$h_i(\gamma_i)$ は固定された
+$K=\{r\le |u|\le R,\ u_2\ge0\}$，$0<r<R<1$ に入る．
+これは座標の近似と環状領域のコンパクト性による．
+$K$ は角度 $0\le\theta\le\pi$ と半径による長方形なので，
+$h_i(\gamma_i)$ は $K$ の中で埋められる．$h^{-1}$ を合成し，
+$Z$ 内の固定コンパクト集合 $K'=h^{-1}(K)$ に像をもつ
+閉円板上の写像 $f_i$ を得る．円周上で $f_i$ と $\gamma_i$ の
+共通空間での距離は一様に零に向かう．これは任意の点列で
+部分列をとって座標の近似を使えば分かる．
+
+\proofstep{二次元の各面を戻す}
+$\tau=\dist(x,K')>0$ とする．$K'$ の近傍を含む固定した有界球で
+命題\ref{prop:uniform-local-fillings-into-larger-balls}を用い，
+半径 $d<\tau/10$ の球の閉曲線を半径 $\tau/4$ の球内で埋められる
+ようにする．各 $i$ で閉円板に有限三角形分割をとる．各面の
+$f_i$ による像の直径と，円周の各辺の $\gamma_i$ による像の直径を
+ともに $d/20$ 未満とできる．
+頂点では $f_i$ の値に $d/20$ 以内の $X_i$ の点を選び，
+円周上では $\gamma_i$ そのものをとる．
+中の辺は最短線に写す．すると各面の境界は一頂点の像を中心とする
+半径 $d$ の球に入る．各頂点の像は $x_i$ から $\tau/2$ 以上離れて
+いるので，面ごとに $x_i$ を避けて埋められる．
+辺の写像は共通だからこれが所要の延長を与える．
+\end{proof}
+
+三角形分割の細かさは $i$ ごとに変わってよい．
+埋める対象となる閉曲線の長さの一様上界は必要ない．

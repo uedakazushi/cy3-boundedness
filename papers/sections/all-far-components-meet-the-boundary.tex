@@ -1,0 +1,43 @@
+% !TeX root = ../disk-tangents.tex
+\section{十分遠い点を境界に結ぶ}
+\label{sec:all-far-components-meet-the-boundary}
+
+\begin{theorem}\label{thm:all-far-components-meet-the-boundary}
+任意の $A>0$ に対して $L>A$ があり，十分大きな $i$ で
+\[
+                            H_i(A)\subset B_L(b_i)
+\]
+である．従って $B_A(b_i)$ の各閉曲線は $B_L(b_i)$ 内で埋められ，
+内点だけを通るものは内点だけで埋められる．
+\end{theorem}
+\begin{proof}
+否定して部分列で前節の $x_i,y_i$ と最短線を選び，
+極限の直線を $\gamma$ とする．
+Gigli \cite[定理1.4]{Gigli} の分裂定理により，
+\[
+                   Z=\R\times Z',\qquad
+                          \gamma(t)=(t,z_0)
+\]
+と書ける．$N$ を必要なら三以上に増やせる．分裂後の因子は
+本質次元一である \cite[定理2.18，2.19の証明]{BD}．
+従って Kitabeppu--Lakzian \cite[定理1.1]{KL} により
+$Z'$ は直線，半直線，円周，正の長さの閉区間のいずれかである．
+命題\ref{prop:interior-points-cannot-be-limits-of-boundary-points}
+から $b\in\partial Z$ なので，半直線と閉区間だけが残る．
+特にその一つの端を $z_1$ にとれる．
+
+$T>2A+2$ とする．$d(b,\gamma(0))\le A$ であるから，
+$\{-T\}\times Z'$ 内で $\gamma(-T)$ を $(-T,z_1)$ に
+結ぶ道は $\overline B_{A+1}(b)$ を避ける．
+命題\ref{prop:a-boundary-point-must-be-approached-by-the-boundaries}
+により $(-T,z_1)$ に近づく境界点を選べる．
+従ってこの道の近似により，元の最短線の時刻 $-T$ の点を
+$\overline B_A(b_i)$ を避けて境界点に結べる．一方 $x_i$ から
+その点までは，時刻零の点からの距離が $T$ 以上なので，
+もとの最短線がこの球を避ける．従って $x_i\in H_i(A)$ に反する．
+これで包含が分かり，閉曲線の主張は
+補題\ref{lem:small-loops-in-geodesic-disks}による．
+\end{proof}
+
+局所的には一点を避ける道があれば十分だったが，この定理では
+分裂後に直線と直交する方向へ進んで境界に達することを使った．

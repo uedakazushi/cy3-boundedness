@@ -1,0 +1,77 @@
+% !TeX root = ../disk-tangents.tex
+\section{Introduction}\label{sec:disk-tangents-setting}
+
+コンパクトな測地距離空間 $X_i$ が位相的閉円板であるとする．
+$\partial X_i$ は位相多様体としての境界とし，
+$X_i^\circ=X_i\setminus\partial X_i$ とする．
+\begin{equation}\label{eq:pointed-limits-of-geodesic-disks}
+  b_i\in\partial X_i,\qquad
+  \diam_{X_i}(\partial X_i)\longrightarrow\infty,\qquad
+        (X_i,b_i)\longrightarrow (Z,b)
+\end{equation}
+を仮定する．収束は固有距離空間の基点付き Gromov--Hausdorff 収束で，
+境界の直径は空間の距離で測る．$Z$ は非有界な測地距離空間である．
+
+\begin{theorem}\label{thm:boundary-convergence-for-disks}
+$Z$ が境界を許す位相曲面ならば
+$\partial X_i\to\partial Z$ が局所的に成立する．すなわち，
+境界点の列の任意の部分列極限は境界点であり，
+任意の境界点に収束する境界点の列がある．
+また $x_i,y_i\in\partial X_i$ が同じ点に収束すれば，
+$x_i,y_i$ を結ぶ二つの境界弧の少なくとも一方の直径は
+零に近づく．
+\end{theorem}
+
+最後の主張は二つの直径の小さい方についての主張である．
+$x_i=y_i$ なら一点を許す．証明では極限の位相曲面において
+一点を避けられることを使い，列の小閉曲線が囲む領域を抑える．
+境界が内点に収束することを
+命題\ref{prop:interior-points-cannot-be-limits-of-boundary-points}で，
+内点だけから境界が現れることを
+命題\ref{prop:a-boundary-point-must-be-approached-by-the-boundaries}で除く．
+弧の主張は命題\ref{prop:small-crosscuts-and-short-boundary-arcs}による．
+
+\begin{theorem}\label{thm:two-dimensional-rcd-limits-at-the-boundary-of-disks}
+$Z$ がある台全体の測度とともに本質次元二の
+$\mathrm{RCD}(0,N)$ 空間であるとする．$N<\infty$ とする．
+\begin{enumerate}
+ \item $Z$ は閉半平面と同相であるか，
+       $\R\times[0,l]$，$0<l<\infty$ と等長である．
+       $b\in\partial Z$ であり，直線を含む場合は
+       Euclid 閉半平面またはこの帯に等長である．
+ \item 各 $A>0$ に対し，ある $L>A$ があり，十分大きい全ての $i$ で
+      $B_A(b_i)\cap X_i^\circ$ の閉曲線を
+      $B_L(b_i)\cap X_i^\circ$ 内で埋められる．
+      境界を含めても同様である．
+ \item 境界点の二列の極限が $\partial Z$ の同一の連結成分に属する
+      とき，それらを結ぶ境界弧を有界な範囲で選べる．
+\end{enumerate}
+\end{theorem}
+
+Bruè--Deng \cite[定理1.3，1.5(iii)]{BD} は本質次元二の空間が
+位相曲面であることを示し，非負の下界の下で普遍被覆を分類した．
+ここではその結果を極限に使う．非有界な位相曲面の局所的な情報に
+加え，極限の基本群を決めるためには，閉曲線を埋めるのに必要な範囲を
+列にわたり抑える必要がある．
+定理\ref{thm:all-far-components-meet-the-boundary}で
+Gigli \cite[定理1.4]{Gigli} の分裂定理を使い，
+第二項を得る．これから単連結性と第一項が従う．
+第三項は同じ境界成分の上で局所的な弧の評価をつなぐ．
+$X_i$ 自身については測度も曲率の下界も仮定しない．
+
+一つの応用は \cite{Surface} の閉円板の境界における拡大である．
+同稿では境界に正の流束を与える関数を用い，ある条件の下で
+直線も極もない二次元の接空間が必要なことを示した．
+このときの接空間は閉半平面と同相であり，その境界はもとの
+境界を拡大した極限である．これはその接空間の距離が
+Euclid 距離とも，境界のパラメータが弧長とも主張しない．
+
+\subsection{面積比と境界弧の直径}
+
+定理\ref{thm:a-uniform-filling-radius-from-a-lower-area-ratio}と
+定理\ref{thm:two-area-ratios-and-a-boundary-arc}では，
+本質次元二のコンパクトな $\mathrm{RCD}(0,6)$ 円板で，
+面積比の下界を使って一様な定数を得る．閉曲線を埋めるには
+一つの半径で足り，二点を結ぶ境界弧の直径を評価するには
+二つの半径での下界を用いる．ここには Xingying Li の結果に
+依存する面積の収束 \cite[定理32.1]{Surface}を適用する．

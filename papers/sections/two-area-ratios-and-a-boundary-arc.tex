@@ -1,0 +1,31 @@
+% !TeX root = ../disk-tangents.tex
+\section{二つの半径での面積比と境界の弧}
+\label{sec:two-area-ratios-and-a-boundary-arc}
+
+\begin{theorem}\label{thm:two-area-ratios-and-a-boundary-arc}
+$c>0$ と $K>\max(1,2/c)$ を固定する．ある $L>K$ があり，
+$x,y\in\partial Y$，$r=d(x,y)$ に対し
+\begin{equation}\label{eq:two-area-ratios-and-a-boundary-arc}
+    0<r<D/L,\qquad
+    \nu(B_r(x))\ge c r^2,\qquad \nu(B_{Kr}(x))\ge c (Kr)^2
+\end{equation}
+ならば，$x,y$ を結ぶ境界弧の一つは直径 $Lr$ 以下である．
+\end{theorem}
+\begin{proof}
+否定して前節のように拡大極限をとる．第一の面積条件で
+本質次元二が分かる．二つの点の極限の距離は一であり，
+両方の境界弧の拡大後の直径は無限大に向かう．従って
+命題\ref{prop:bounded-arcs-above-one-boundary-component}より
+極限の二点は異なる境界成分にある．
+系\ref{cor:half-planes-and-strips-at-the-boundary}から極限は
+幅 $l\le1$ の帯であり，閉半径 $K$ 球の面積は $2Kl\le2K$ 以下である．
+一方，\cite[定理32.1]{Surface} によって拡大後の面積測度は
+極限の面積測度に収束する．閉球に対する上極限の評価により，
+極限の閉半径 $K$ 球の面積は $cK^2$ 以上でなければならない．
+これは $cK>2$ に反する．
+\end{proof}
+
+特にある点の全ての十分小さい球で面積比に正の下界があれば，
+その点を一端とする小さい弧の直径は両端の距離の定数倍以下である．
+二つ目の面積条件を置いた理由は，帯の両側にある二点の間には
+帯の境界を通る弧がないためである．

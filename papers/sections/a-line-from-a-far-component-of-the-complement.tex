@@ -1,0 +1,28 @@
+% !TeX root = ../disk-tangents.tex
+\section{球の補集合の遠くまで延びる成分と直線}
+\label{sec:a-line-from-a-far-component-of-the-complement}
+
+ここから $Z$ は本質次元二の $\mathrm{RCD}(0,N)$ 空間とする．
+\cite[定理1.3]{BD} により，前節までの仮定が成り立つ．
+$A>0$ を固定し，
+\[
+   H_i(A)=\{x\in X_i\setminus\overline B_A(b_i):
+         \ \text{$X_i\setminus\overline B_A(b_i)$ 内で
+                  $\partial X_i$ に道で結べない}\}
+\]
+とする．
+
+\begin{lemma}\label{lem:a-line-from-a-far-component-of-the-complement}
+$x_i\in H_i(A)$，$d(x_i,b_i)\to\infty$ ならば
+$Z$ は $\overline B_A(b)$ を通る直線を含む．
+\end{lemma}
+\begin{proof}
+$y_i\in\partial X_i$ で $d(y_i,b_i)\to\infty$ とする．
+$x_i$ と $y_i$ を結ぶ最短線は $\overline B_A(b_i)$ と交わる．
+この交点の一つを時刻零とし，$x_i$ の側を負の時刻とする
+弧長表示をとると，両端までの長さがともに無限大に向かう．
+各有界時間での部分列収束により $Z$ に直線を得る．
+\end{proof}
+
+この結論は $\mathrm{RCD}$ の仮定がなくてもよい．次に直線が
+存在したときの空間の構造を使う．

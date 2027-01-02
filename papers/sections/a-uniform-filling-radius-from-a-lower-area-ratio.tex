@@ -1,0 +1,40 @@
+% !TeX root = ../disk-tangents.tex
+\section{面積比の下界による一様な半径}
+\label{sec:a-uniform-filling-radius-from-a-lower-area-ratio}
+
+$Y$ を直径一，全質量一，本質次元二のコンパクトな
+$\mathrm{RCD}(0,6)$ 空間で閉円板と同相なものとする．
+ここでは $Y$ も動かしてよい．距離を $d$，
+$\nu=\HH^2$，$D=\diam_Y(\partial Y)$ とおく．
+$\HH^2$ は平面で通常の面積と一致する規格化を使う．
+以下では \cite[定理32.1]{Surface} が用いる
+Xingying Li \cite[命題9.12(1)]{XLi} を仮定する．
+
+\begin{theorem}\label{thm:a-uniform-filling-radius-from-a-lower-area-ratio}
+任意の $c>0$，$A>0$ に対し $L>1+A$ があり，
+$x\in\partial Y$，$0<r<D/L$，
+$\nu(B_r(x))\ge c r^2$ なら次が成立する．
+\begin{enumerate}
+ \item $B_A'=B_{Ar}(x)$ の各閉曲線を $B_{Lr}(x)$ で埋められる．
+        内部だけを通るものは内部だけで埋められる．
+ \item $B_r(x)$ に，半径 $r/L$ の球で境界に交わらないものがある．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+$L_i\to\infty$ に対して反例があるとし，距離を $r_i^{-1}$ 倍して
+閉円板の列とし，測度をもとの $r_i$ 球の質量で割る．
+$\mathrm{RCD}$ のコンパクト性から部分列極限をとれる．
+境界の直径が発散し，本質次元は一か二である
+\cite[定理32.1とその証明]{Surface}．
+一ならば同定理から拡大後の閉単位球の面積は零に近づくので
+仮定に反する．従って定理\ref{thm:two-dimensional-rcd-limits-at-the-boundary-of-disks}
+で第一の主張に反する列は存在しない．さらに極限の開単位球に
+内点がある．この内点の十分小さな閉近傍をとれば
+定理\ref{thm:boundary-convergence-for-disks}により，十分先で
+これに近い点の周りに一様な半径の内点だけの球がある．
+これで第二の主張に反する列も除かれる．
+\end{proof}
+
+ここで $\nu$ の収束を用いるのは，極限の本質次元の判定である．
+この定理の二つの主張については，同稿での本質次元一の場合の
+被覆による面積評価で足りる．

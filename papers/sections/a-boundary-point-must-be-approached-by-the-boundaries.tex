@@ -1,0 +1,25 @@
+% !TeX root = ../disk-tangents.tex
+\section{極限の境界点への境界点の収束}
+\label{sec:a-boundary-point-must-be-approached-by-the-boundaries}
+
+\begin{proposition}\label{prop:a-boundary-point-must-be-approached-by-the-boundaries}
+$x\in\partial Z$，$x_i\to x$ ならば $d(x_i,\partial X_i)\to0$ である．
+\end{proposition}
+\begin{proof}
+否定すると部分列で，第\ref{sec:approximating-a-map-to-a-surface-chart}節の
+$a$ を小さく選んで $\overline B_a(x_i)\subset X_i^\circ$ とできる．
+$c=a/3$ とする．各 $i$ の $X_i$ を正方形に移し，十分細かい
+有限三角形分割をとって，各面の元の距離での直径を $c/4$ 未満とし，
+$x_i$ が辺にないようにする．$\overline B_c(x_i)$ と交わる閉面を
+全てとり，同じ向きで足す．この二次鎖の境界は
+$B_a(x_i)\setminus B_c(x_i)$ に入る．実際，残った辺の反対側の面は
+$\overline B_c(x_i)$ と交わらない．
+
+この境界を有限個の閉路に分ける．$x_i$ の周りの巻数の和は一である．
+なぜなら内側の辺は消え，$x_i$ を含む面は一つだけだからである．
+しかし前節によればこれらの閉路はどれも $x_i$ を避けて埋められ，
+巻数は零である．これは矛盾である．
+\end{proof}
+
+$x_i$ を任意の近似点にとり，最短距離を与える境界点を選べば，
+指定した極限境界点に収束する境界点の列を得る．

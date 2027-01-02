@@ -1,0 +1,34 @@
+% !TeX root = ../disk-tangents.tex
+\section{同じ境界成分の二点を結ぶ弧の収束}
+\label{sec:bounded-arcs-above-one-boundary-component}
+
+\begin{proposition}\label{prop:bounded-arcs-above-one-boundary-component}
+$x_i,y_i\in\partial X_i$，$x_i\to x,\ y_i\to y$ とする．
+$x,y$ が $\partial Z$ の同一の連結成分にあるなら，
+$x_i,y_i$ を結ぶ直径の小さい方の境界弧は，
+$x,y$ を結ぶ $\partial Z$ 内のコンパクトな弧に Hausdorff 収束する．
+$x=y$ なら一点に収束する．異なる成分にあるなら，
+二つの境界弧の直径はどちらも無限大に向かう．
+\end{proposition}
+\begin{proof}
+各境界成分は $\R$ と同相である．同じ成分の二点を結ぶ
+コンパクトな弧を $I$ とする．$\eta>0$ を固定し，
+命題\ref{prop:small-crosscuts-and-short-boundary-arcs}
+の直後の一様性を $I$ の近傍で用いる．$I$ を十分細かく分割し，
+両端以外の分点に対し，それぞれに収束する境界点を
+命題\ref{prop:a-boundary-point-must-be-approached-by-the-boundaries}により
+選ぶ．両端では与えられた列を使う．
+十分先では隣り合う点を直径 $\eta$ 未満の境界弧で結べる．
+これらの和集合は $I$ の $2\eta$ 近傍にあり，$x_i,y_i$ 間の
+少なくとも一方の弧を含む．他方も有界な直径なら境界の直径の
+発散に反する．従って小さい方の弧は十分先でこの和集合に入る．
+$\eta$ は任意なので，任意の部分列極限は $I$ に含まれ，
+両端を含む連結集合である．よって $I$ である．
+
+異なる成分にある二点については，仮に有界な直径の弧を
+部分列で選べれば，その極限は定理\ref{thm:boundary-convergence-for-disks}
+から $\partial Z$ の連結集合で，両点を含むことになり矛盾する．
+\end{proof}
+
+これで定理\ref{thm:two-dimensional-rcd-limits-at-the-boundary-of-disks}
+が従う．弧上の測度の収束は使っていない．

@@ -1,0 +1,26 @@
+% !TeX root = ../disk-tangents.tex
+\section{小閉曲線を埋める範囲の局所一様性}
+\label{sec:uniform-local-fillings-into-larger-balls}
+
+\begin{proposition}\label{prop:uniform-local-fillings-into-larger-balls}
+$A,a>0$ に対し $d>0$ があり，十分大きな全ての $i$ で，
+$x_i\in\overline B_A(b_i)$ を任意にとるとき，$B_d(x_i)$ の
+全ての閉曲線を $B_a(x_i)$ 内で埋められる．
+閉曲線が内点だけを通れば，内点だけで埋められる．
+さらに $B_d(x_i)\cap X_i^\circ$ の各 Jordan 曲線の囲む閉円板は
+$B_a(x_i)\cap X_i^\circ$ に含まれる．
+\end{proposition}
+\begin{proof}
+矛盾を考えるときは部分列で $x_i\to x\in Z$ とできる．
+$\diam(\partial X_i)\to\infty$ なので $B_a(x_i)$ の外に
+境界点をとれる．補題\ref{lem:a-path-avoiding-a-smaller-ball}により，
+$B_a(x_i)$ の外の任意の点からこの境界点へ，固定した
+$B_d(x_i)$ を避けて進める．従って
+補題\ref{lem:small-loops-in-geodesic-disks}とその証明により
+各主張を得る．これは $d_i\downarrow0$ と各中心で選んだ反例が
+あることに矛盾する．
+\end{proof}
+
+この段階では $a$ を先に指定し，$d$ をそれに応じて小さく選ぶ．
+後で必要になるのは，逆に閉曲線を含む球の大きさを先に指定する
+主張である．

@@ -1,0 +1,93 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hmargin=23mm,vmargin=23mm]{geometry}
+\usepackage[unicode,pdfusetitle,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\numberwithin{equation}{section}
+\theoremstyle{definition}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\renewcommand{\proofname}{証明}
+\newcommand{\proofstep}[1]{\par\addvspace{.35\baselineskip}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Rm}{Rm}
+\DeclareMathOperator{\av}{Av}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\ii}{\sqrt{-1}}
+\newcommand{\Div}{\operatorname{div}}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Int}{Int}
+\title{距離円板の境界における二次元の拡大極限}
+\author{}
+\date{2027年1月2日\quad v1.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+最短線をもつ位相的閉円板の境界に基点をとり，境界の直径が
+無限大に発散する列を考える．基点付き Gromov--Hausdorff 極限が
+境界を許す位相曲面なら，境界の集合も局所的に収束することを示す．
+極限が本質次元二の $\mathrm{RCD}(0,N)$ 空間なら，さらに
+極限は閉半平面と同相であるか平坦な帯に等長である．
+有界球の内部の閉曲線を列によらない有界球内で埋められる．
+証明には，点を避ける道の近似，平面での巻数，分裂定理を用いる．
+これを Ricci 平坦な Calabi--Yau 三次元多様体の二次元への崩壊で
+流束を担う境界点の接空間に適用する．
+\end{abstract}
+
+\input{sections/disk-tangents-setting}
+\input{sections/small-loops-in-geodesic-disks}
+\input{sections/a-path-avoiding-a-smaller-ball}
+\input{sections/uniform-local-fillings-into-larger-balls}
+\input{sections/approximating-a-map-to-a-surface-chart}
+\input{sections/interior-points-cannot-be-limits-of-boundary-points}
+\input{sections/lifting-a-filling-away-from-a-puncture}
+\input{sections/a-boundary-point-must-be-approached-by-the-boundaries}
+\input{sections/small-crosscuts-and-short-boundary-arcs}
+\input{sections/a-line-from-a-far-component-of-the-complement}
+\input{sections/all-far-components-meet-the-boundary}
+\input{sections/simply-connected-limits-of-expanding-disks}
+\input{sections/half-planes-and-strips-at-the-boundary}
+\input{sections/bounded-arcs-above-one-boundary-component}
+\input{sections/topology-of-the-tangents-needed-for-positive-flux}
+
+\input{sections/a-uniform-filling-radius-from-a-lower-area-ratio}
+\input{sections/two-area-ratios-and-a-boundary-arc}
+
+\begin{thebibliography}{99}
+\bibitem{BD}
+E. Bruè and Q. Deng,
+\emph{Topology of two-dimensional collapsed spaces with lower Ricci bounds},
+\arx{2606.19189v1}.
+\bibitem{Gigli} N.~Gigli,
+\emph{The splitting theorem in non-smooth context}, \arx{1302.5555v2}.
+\bibitem{KL} Y. Kitabeppu and S. Lakzian,
+\emph{Characterization of low dimensional $\mathrm{RCD}^*(K,N)$ spaces},
+\arx{1505.00420v3}.
+\bibitem{Surface}
+\emph{Calabi--Yau 三次元多様体の二次元への崩壊と二つの角座標から得られる水平な微分}，
+\href{https://github.com/uedakazushi/cy3-boundedness/blob/main/papers/surface-characters.tex}
+{曲面の指標稿}．
+\bibitem{XLi} X.~Li, \emph{The Morrison--Kawamata cone conjecture in dimension three},
+\href{https://hexagonmath.org/2612.03531v2}{Hexagon:2612.03531v2}.
+\end{thebibliography}
+\end{document}

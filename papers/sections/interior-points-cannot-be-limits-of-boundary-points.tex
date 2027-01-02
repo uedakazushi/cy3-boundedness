@@ -1,0 +1,35 @@
+% !TeX root = ../disk-tangents.tex
+\section{境界点の列は極限の内点に収束しない}
+\label{sec:interior-points-cannot-be-limits-of-boundary-points}
+
+\begin{proposition}\label{prop:interior-points-cannot-be-limits-of-boundary-points}
+$x_i\in\partial X_i$，$x_i\to x\in Z$ ならば $x\in\partial Z$ である．
+\end{proposition}
+\begin{proof}
+$x$ が内点として前節の座標をとる．
+命題\ref{prop:uniform-local-fillings-into-larger-balls}で
+$a$ に対し $0<d<a$ を選ぶ．$h^{-1}$ による像が $B_{d/2}(x)$ 内に
+ある原点中心の小円を正の向きに一周する．その逆像の道を，
+第\ref{sec:a-path-avoiding-a-smaller-ball}節の方法で $B_d(x_i)$ 内の閉曲線 $\gamma_i$ に近似する．
+一様に収束する近似をとれる．実際，分割の幅を零に向け，
+分点の近似の誤差も一様に零にすれば，その間の最短線の直径も
+一様に零に向かう．$h_i\circ\gamma_i$ は固定した円の一周に
+一様に近づくから，十分先では原点に関する巻数は一である．
+
+特に $d(x_i,\gamma_i)$ は正の下界をもつ．
+巻数を使うため，埋める範囲を指定する．まず $\gamma_i$ を
+$B_d(x_i)\cap X_i^\circ$ の一般の位置の折れ線に，像を一様に
+近づけて替える．各 $i$ での連続性により巻数は変わらず，
+$x_i$ との距離にも固定した正の下界があるようにできる．
+各単純閉折れ線の囲む閉円板は $B_a(x_i)\cap X_i^\circ$ に入る．
+その和で折れ線を埋めると，巻数から埋めた像上のある点 $y_i$ で
+$h_i(y_i)=0$ でなければならない．
+実際，零を避けて延長できれば巻数は零である．
+
+部分列をとると $h$ の単射性から $y_i\to x$ であり，
+$d(x_i,y_i)\to0$ である．しかし $y_i$ は少なくとも一つの
+単純閉折れ線の内側にあり，境界にある $x_i$ へ向かう最短線は
+この折れ線に触れる．先の正の下界に反する．
+\end{proof}
+
+従って極限の基点も境界上にある．

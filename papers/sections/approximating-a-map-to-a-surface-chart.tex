@@ -1,0 +1,26 @@
+% !TeX root = ../disk-tangents.tex
+\section{曲面の座標への連続な近似}
+\label{sec:approximating-a-map-to-a-surface-chart}
+
+ある $a>0$ に対して $\overline B_{2a}(x)$ が $Z$ の一つの
+座標近傍に入り，$h$ はその座標で $h(x)=0$ とする．
+像を $\{|u|<1\}$ または $\{|u|<1,\ u_2\ge0\}$ としてよい．
+$x_i\to x$ とする．
+
+\begin{lemma}\label{lem:approximating-a-map-to-a-surface-chart}
+十分大きな $i$ で $\overline B_a(x_i)$ 上に連続写像 $h_i$ を
+とれて，同じ座標の像に値をもち，任意の $z_i\to z$ について
+$h_i(z_i)\to h(z)$ とできる．部分列でも同じである．
+\end{lemma}
+\begin{proof}
+共通の空間で，$\overline B_a(x_i)$ 上の各点に距離 $\delta_i$
+以内の $\overline B_{2a}(x)$ の点を対応させる．
+$\delta_i\downarrow0$ とできる．$\overline B_a(x_i)$ の
+半径 $\delta_i$ の有限被覆をとり，一の分割を用いて各中心の
+対応先の $h$ の値を補間する．像は凸だから同じ座標の像に入る．
+$z_i\to z$ で用いる全ての対応先は一様に $z$ に近づく．
+$h$ の一様連続性から結論を得る．
+\end{proof}
+
+この近似には単射性も向きの保存も課していない．
+閉曲線の像では，原点からの距離が正なら巻数を利用できる．

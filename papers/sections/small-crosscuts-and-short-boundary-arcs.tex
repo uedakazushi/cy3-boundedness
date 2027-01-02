@@ -1,0 +1,28 @@
+% !TeX root = ../disk-tangents.tex
+\section{小さい横断弧と境界の二点を結ぶ弧}
+\label{sec:small-crosscuts-and-short-boundary-arcs}
+
+\begin{proposition}\label{prop:small-crosscuts-and-short-boundary-arcs}
+$x_i,y_i\in\partial X_i$ が同じ $x\in Z$ に収束するとする．
+二点を結ぶ境界弧の直径の最小値は零に近づく．
+\end{proposition}
+\begin{proof}
+$x_i\ne y_i$ の場合を考える．これらの点は端点以外が内部にある
+単純弧 $\sigma_i$ で結べて，その直径は零に近づく．実際，
+最短線をとり，正方形の中で端を固定して少し内側に動かし，
+折れ線近似して余分な閉路を取り除けばよい．
+最短線の像の $1/i$ 近傍に入るようにできる．
+
+もし境界の二つの弧の直径がどちらも部分列で $3a>0$ 以上なら，
+各弧に $x_i$ から距離 $a$ 以上の点を選べる．二点は
+補題\ref{lem:a-path-avoiding-a-smaller-ball}により，
+十分先で $\sigma_i$ を避ける道で結ばれる．
+一方，正方形の二つの境界弧のそれぞれに $\sigma_i$ を加えると
+二つの Jordan 曲線ができ，$\sigma_i$ は正方形を二つに分ける．
+二点は異なる側にあるからこれは不可能である．
+\end{proof}
+
+以上で定理\ref{thm:boundary-convergence-for-disks}が従う．
+コンパクト性から，基点から有界距離にある二つの境界点の
+距離を十分小さくすれば，それらを結ぶ境界弧の直径も一様に
+小さくできる．列の全体で境界弧の長さを評価したわけではない．
