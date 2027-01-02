@@ -4358,4 +4358,33 @@ def check_interval_cylinder():
 
 check_interval_cylinder()
 
+
+def check_transverse_circle():
+    """Restrictions of the three self-dual forms and a character calculation."""
+    from sympy import Matrix, eye, zeros, symbols, expand
+    a, b, c, d = symbols('a b c d', real=True)
+    forms = [zeros(4) for _ in range(3)]
+    for B, i, j, sign in [(0, 0, 1, 1), (0, 2, 3, 1), (1, 0, 2, 1),
+                          (1, 1, 3, -1), (2, 0, 3, 1), (2, 1, 2, 1)]:
+        forms[B][i, j], forms[B][j, i] = sign, -sign
+    v = Matrix([a,b,c,d])
+    F = Matrix.hstack(v, *(A*v for A in forms))
+    assert (F.T*F - v.dot(v)*eye(4)).applyfunc(expand) == zeros(4)
+    q = Matrix(symbols('q0:4', real=True))
+    # Projection of a fixed vector against the three symplectic planes.
+    B = sum(((v.T*A*q)[0]*A for A in forms), zeros(4))
+    assert (B*v - (q.dot(v)*v-v.dot(v)*q)).applyfunc(expand) == zeros(4, 1)
+    assert (B*q - (q.dot(q)*v-q.dot(v)*q)).applyfunc(expand) == zeros(4, 1)
+    # A primitive integral direction in a two-dimensional torus.
+    for i,j in product(range(-4,5), repeat=2):
+        if gcd(i,j) != 1:
+            continue
+        n = (-j,i)
+        for s,t in product(range(-3,4), repeat=2):
+            if s*j != t*i:
+                assert s*n[0]+t*n[1] != 0
+
+
+check_transverse_circle()
+
 print("Auxiliary equalities and finite checks passed.")

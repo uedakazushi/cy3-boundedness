@@ -1,0 +1,60 @@
+% !TeX root = ../interval-cylinders.tex
+\section{商曲面の非零の周期と直線束の曲率}\label{sec:cylinder-line-curvature}
+
+$P$ で引き戻した直線束に対し，局所単位切断 $v$ の一形式
+\[
+             \lambda(v)=(2\pi\ii)^{-1}\langle v,dv\rangle_\C
+\]
+を使う．Hermite 内積は第二成分について線型とする．
+その外微分 $R(P)$ は $Q$ 上の二形式であり，
+$S_{\bar B}$ による評価が定まる．次の議論は
+\cite[第19.6節]{XLi} の球面による検出を商に適用するものである．
+
+\begin{lemma}\label{lem:cylinder-line-curvature}
+補題\ref{lem:cylinder-orbit-surface}と補題\ref{lem:cylinder-line-bundle}
+の結論は同時には成立しない．
+\end{lemma}
+\begin{proof}
+局所 Lipschitz 単位切断は，標準座標ベクトルを直線に射影して
+零にならない所で正規化すれば得られる．
+$\lambda(e^{2\pi\ii u}v)=\lambda(v)+du$ なので外微分は選択によらない．
+ここで微分の式は滑らかな射影空間と球面での式を Lipschitz 写像で
+引き戻したものであり，実座標の積と連鎖律で解釈する．
+特に $\lambda(v)$ は有限個の成分と微分の和であり，外微分も
+成分の微分の外積の和である．局所式の比較には有限個の近傍に
+従属する Lipschitz な一の分割を使える．
+$F$ が大域的な持ち上げを与えるので
+\begin{equation}\label{eq:cylinder-curvature-vanish}
+             S_{\bar B}(R(P))=S_B(d\lambda(F))=0 .
+\end{equation}
+
+他方，補題\ref{lem:cylinder-top}を $Q$ 上の $\bar B$ に適用すると，
+Lipschitz 写像 $P':Q\to S^2=\C P^1$ で
+\begin{equation}\label{eq:cylinder-curvature-nonzero}
+                         S_{\bar B}(R(P'))\ne0
+\end{equation}
+となるものがある．実際，$\C P^1$ 上でこの曲率は向きの符号を除いて
+積分一の標準球面の面積形式である．余緯度と経度を $\theta,\varphi$
+として $(\cos(\theta/2),e^{\ii\varphi}\sin(\theta/2))$ を使うと
+$\lambda=(1-\cos\theta)d\varphi/(4\pi)$ である．
+
+コンパクト連結曲面 $Q$ は有限 CW 複体の型をもち，
+$H^2(Q,\Z)$ の階数は一以下である．
+Hatcher \cite[命題3.10]{VB} により直線束のテンソル積の群は
+この二次コホモロジーと同型である．
+$L_Q$ の類が無限位数なら，$P'$ の束 $L'_Q$ に対して
+\[
+                 (L'_Q)^{\otimes a}\otimes L_Q^{\otimes b}
+                         \simeq\mathbf1,\quad a>0,\quad b\in\Z
+\]
+となる整数がある．有理係数での関係をとり，さらに捩れを消した．
+負の冪は双対束で解釈する．この自明な束の大域的な単位切断 $s$ を
+前節と同様に周囲のテンソル空間で Lipschitz にとる．
+局所的なテンソル積の切断では $\lambda$ は和となり，双対で符号を変えるから
+\[
+                        d\lambda(s)=aR(P')+bR(P) .
+\]
+左辺の $S_{\bar B}$ による評価は閉性から零であり，
+\eqref{eq:cylinder-curvature-vanish}と
+\eqref{eq:cylinder-curvature-nonzero}に矛盾する．
+\end{proof}

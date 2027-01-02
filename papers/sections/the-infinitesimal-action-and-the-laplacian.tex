@@ -1,0 +1,45 @@
+% !TeX root = ../interval-cylinders.tex
+\section{等長変換の生成作用素と Laplacian}\label{sec:cylinder-isometric-flow}
+
+\begin{lemma}\label{lem:cylinder-isometric-flow}
+任意の $l$ に対し，$Y$ は $K$ の測度を保つ等長変換の連続一径数群
+$\phi_t$ を生成する．各軌道の速度は一以下である．
+$U_t f=f\circ\phi_t$ の $L^2$ での生成作用素を $D$ と書くと
+\[
+    Df=df(Y)\quad(f\in W^{1,2}),\qquad
+        \|D^2 f\|_2\le\|\Delta f\|_2 \quad(f\in\mathcal D(\Delta)).
+\]
+\end{lemma}
+\begin{proof}
+初めの主張は \cite[補題19.2の証明]{XLi} による．同論文の
+二次元という因子の条件に依存しないことを記す．
+補題\ref{lem:cylinder-divergence}より $Y$ は発散が零である．
+$K$ の固有関数 $f,g$ に対して
+\begin{equation}\label{eq:cylinder-skew}
+          \int_K\big((Y f)\Delta g+(Y g)\Delta f\big)\,d\nu=0 .
+\end{equation}
+実際，直線座標の近似に対し $J_i\nabla x_i$ は発散が零で，
+その共変微分は局所二乗平均で零に収束する．
+$f,g$ を同じ滑らかな直線方向の切断と掛け，
+\cite[補題10.2]{XLi} により勾配と Laplacian の強収束，
+勾配の一様上界をもつ近似を使う．近似列での部分積分の後に残るのは
+ベクトル場の対称微分と二つの勾配の積分であり零に収束する．
+切断の二階微分の項は $\int_K Y(fg)\,d\nu=0$ により消える．
+
+従って $Y$ は各固有空間で歪対称行列として作用する．
+\eqref{eq:cylinder-skew}と発散零から異なる固有値の間の成分が零だからである．
+その指数を全固有関数の値による埋め込みに作用させる．
+有限個の固有空間の座標の滑らかな関数を行列の流れに沿って積分すると，
+時刻微分が発散零により消える．従って同時分布が保たれ，
+台への連続作用が得られる．固有関数は熱流での一様近似により点を分離する．
+積と熱流が保たれ，従って勾配の二乗長と距離も保たれる．
+一 Lipschitz 関数を熱流の後に有限和で一様近似でき，
+その Lipschitz 定数は $1+o(1)$ にできる．有限和では
+$|Y f|\le\Lip f$ が連続な代表で至る所成り立つので，軌道の上界を得る．
+以上は \cite[補題19.2]{XLi} と同じである．
+
+生成作用素の閉性と有限和の稠密性で $D$ は $W^{1,2}$ 上で
+$df(Y)$ に一致する．固有値 $\lambda$ の $-\Delta$ の固有空間で
+$\|Df\|_2\le\|df\|_2=\sqrt\lambda\|f\|_2$ なので，
+同じ空間で二度作用させ，直交和をとれば最後の主張を得る．
+\end{proof}

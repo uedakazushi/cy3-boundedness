@@ -1,0 +1,74 @@
+% !TeX root = ../interval-cylinders.tex
+\section{二形式の試験を残す円周の選択}\label{sec:cylinder-circle-choice}
+
+\begin{proposition}\label{prop:cylinder-circle-choice}
+\eqref{eq:cylinder-transverse}の下で，原始ベクトル $n\in\Z^k$ を
+選び，$H=\{[t n]:t\in\R\}$ について次の二条件を同時に満たせる．
+\begin{enumerate}
+\item $H$ の全ての安定化群は有限である．
+\item $H$ 不変な実 Lipschitz 関数 $h,x,y$ で
+\begin{equation}\label{eq:cylinder-quotient-nonzero}
+                         S_B(h\,dx\wedge dy)\ne0
+\end{equation}
+となるものがある．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\proofstep{不変性}
+$Y$ は流れが $G$ と可換なので $G$ 不変である．
+$\sigma/w$ は $A_j$ の一つの定数倍であり，そのカレントは閉じている．
+$g\in G$ による引き戻しと元の形式を組にして
+補題\ref{lem:cylinder-top}を使うと，両者の比は定数である．
+密度 $w$ は不変だから，比は符号である．各 $g$ は $G$ の元の二乗なので
+符号は正である．従って $B=\iota_{Y/|Y|}\sigma$ も $G$ 不変である．
+これらは各 $g$ について測度零の集合を除いた主張で十分である．
+
+\proofstep{微分を生成する関数}
+補題\ref{lem:cylinder-local-character}で有限個の不変開近傍をとり，
+その指標を $m_1,\ldots,m_J$ とする．
+$n$ が
+\begin{equation}\label{eq:cylinder-avoid}
+                        m_j\cdot n\ne0\quad(1\le j\le J)
+\end{equation}
+を満たせば第一項が成立する．
+一つの $G$ 軌道への距離 $x$ は非定数であり，$dx$ は正測度の集合で
+非零である．この集合と正測度で交わる自由軌道の不変開近傍 $U$
+で基本指標の座標 $\theta_1,\ldots,\theta_k$ が使えるものをとる．
+ここでは自由軌道の部分が可算個のそのような近傍で覆えることを使った．
+
+$U$ 上で，$G$ 不変な Lipschitz 関数の微分と
+$d\theta_1,\ldots,d\theta_k$ は余接空間をほとんど至る所生成する．
+実際，複素化した各有限次元固有空間で $G$ の作用を同時対角化する．
+指標 $a$ の固有関数 $f$ は
+$f\exp(-2\pi\ii a\cdot\theta)$ が不変であり，その実部と虚部，
+および $d\theta_j$ により $df$ が表される．
+固有関数の微分は余接加群を生成する．この議論で必要な関数は可算個で済む．
+
+\proofstep{整数方向の選択}
+$dx(Y)=0$ であり，$B$ は $Y^\perp$ の単位面積形式である．
+従って $dx\ne0$ の所で $\zeta\mapsto\langle B,dx\wedge\zeta\rangle$
+は非零である．ある不変関数 $y$ の微分でこの値が正測度の部分で
+非零なら，\eqref{eq:cylinder-avoid}を満たす任意の $n$ をとれる．
+$k=1$ の場合は必ずこの状況である．実際，$d\theta_1(Y)=b_1\ne0$
+であり，不変関数の微分が $Y$ の零化空間を生成するからである．
+
+残る場合は $k\ge2$ で，ある $d\theta_j$ が正測度の部分で非零の
+評価を与える．$\zeta=\sum a_j d\theta_j$ に対する評価がほとんど至る所
+零となる $a\in\R^k$ は真の部分空間をなす．ここから外れ，
+さらにどの $m_j$ とも平行でない $a\in\Z^k$ を選ぶ．
+有限個の真部分空間を避ける有理点をとって整数倍すればよい．
+$a^\perp$ は有理超平面であり，各 $m_j^\perp$ との交わりは真の
+部分空間なので，$a^\perp$ の中に \eqref{eq:cylinder-avoid}を満たす
+原始 $n$ を選べる．これで $\theta'=a\cdot\theta$ は $H$ 不変となる．
+
+\proofstep{積分での検出}
+得られた非零の評価は $G$ 不変である．$d\theta'$ を使ったときも，
+角度の変化は定数を足すだけである．従って $U$ の内側に台をもつ
+不変な Lipschitz 関数 $h$ を掛けて非零の積分が得られる．
+まず連続関数で検出し，Lipschitz 近似と $G$ 平均をとればよい．
+角微分は $\cos(2\pi\theta')\,d\sin(2\pi\theta')
+-\sin(2\pi\theta')\,d\cos(2\pi\theta')$ の $1/(2\pi)$ 倍なので，
+その一項で積分は非零である．係数を $h$ に含めればよい．
+最後に $h$ の台の近くで一となる不変な切断を使い，
+$U$ での関数を大域的な $H$ 不変関数にする．
+\end{proof}

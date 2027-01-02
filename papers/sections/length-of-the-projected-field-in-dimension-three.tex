@@ -1,0 +1,32 @@
+% !TeX root = ../interval-cylinders.tex
+\section{三次元の因子上での射影の長さ}\label{sec:cylinder-three-length}
+
+\begin{lemma}\label{lem:cylinder-three-length}
+$l=3$ のとき，$Y=0$ がほとんど至る所成り立つか，
+ある $c>0$，ある可測な単位三形式 $\sigma$ と
+三つの $B_j$ の定係数の線型結合 $B$ について
+\begin{equation}\label{eq:cylinder-transverse}
+       w |Y|=c,\qquad B=\iota_{Y/|Y|}\sigma,\qquad S_B\text{ は閉じている}
+\end{equation}
+となる．後者では $|Y|$ はほとんど至る所正の定数以上，
+$K$ は \eqref{eq:cylinder-ahlfors} を満たす．
+ここで $w$ は $\nu$ の三次元密度である．
+\end{lemma}
+\begin{proof}
+$Y\ne0$ の点で $E$ の正規直交基底を $(Y/|Y|,v,z)$ とする．
+$v,z$ は $L$ に属し，三つの自己双対二形式の公式より
+\[
+            \sum_j B_j(v,z)^2=1,\qquad
+            \sum_j |A_j|^2=|Y|^2 .
+\]
+後者は $Y=0$ の点でも成立する．
+補題\ref{lem:cylinder-divergence}と補題\ref{lem:cylinder-top}を
+$(A_1,A_2,A_3)$ に使い，共通の係数ベクトルを $(c_1,c_2,c_3)$ とする．
+非零の場合に $c=(\sum c_j^2)^{1/2}$ とすると $w|Y|=c$ である．
+$w$ の上界により $|Y|$ は正の下界をもつ．
+基底の向きを $\sigma$ に合わせれば $B_j(v,z)=c_j/c$ である．
+従って $B=\sum(c_j/c)B_j$ は，$L$ 上で
+$v^\flat\wedge z^\flat+*_L(v^\flat\wedge z^\flat)$ を与える
+組合せの制限である．$Y$ の $L$ への射影は $v,z$ に直交するので
+$B(Y,v)=B(Y,z)=0$ となる．これと $B(v,z)=1$ が所要の式である．
+\end{proof}

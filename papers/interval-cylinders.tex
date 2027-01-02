@@ -43,7 +43,7 @@
 \newcommand{\Q}{\mathbb Q}
 \title{Calabi--Yau 三次元多様体の閉区間への崩壊と\\最初の短い長さで現れる円筒}
 \author{}
-\date{2027年1月2日\quad v1.0}
+\date{2027年1月2日\quad v1.1}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -58,6 +58,10 @@ Xingying Li の球体積が定める六つの長さのうち，
 五次元の円筒では Li のコンパクト台の試験を位相を変えて用いる．
 六次元の円筒ではコンパクト因子上の四次のカレントから
 一次のコサイクルを作り，Kähler 形式で試験する．
+さらに三次元のコンパクト因子では，直線の単位ベクトルの
+複素構造による像は円筒に垂直であることを示す．
+固定点での拡大と商曲面上の直線束の曲率を用い，この部分には
+第三 Betti 数の上界を必要としない．
 \end{abstract}
 
 \input{sections/interval-cylinders-setting}
@@ -70,8 +74,34 @@ Xingying Li の球体積が定める六つの長さのうち，
 \input{sections/the-last-scale-cannot-be-the-first-in-an-interval}
 \input{sections/two-independent-compactly-supported-tests-in-dimension-five}
 \input{sections/separation-of-the-fourth-length-in-an-interval}
+\input{sections/top-degree-tests-on-the-compact-factor}
+\input{sections/length-of-the-projected-field-in-dimension-three}
+\input{sections/the-infinitesimal-action-and-the-laplacian}
+\input{sections/excluding-a-fixed-point-by-rescaling-a-bounded-flow}
+\input{sections/characters-of-the-closure-of-a-flow}
+\input{sections/a-circle-preserving-a-nonzero-test-in-the-quotient}
+\input{sections/the-surface-quotient-and-a-line-bundle}
+\input{sections/a-nonzero-period-on-the-surface-quotient}
+\input{sections/vanishing-of-the-three-top-components-of-the-cylinder}
 
 \begin{thebibliography}{99}
+\bibitem{AH} L. Ambrosio and S. Honda,
+\emph{Local spectral convergence in $\mathrm{RCD}^*(K,N)$ spaces},
+\arx{1703.04939v1}.
+\bibitem{BD} E. Bruè and Q. Deng,
+\emph{Topology of two-dimensional collapsed spaces with lower Ricci bounds},
+\arx{2606.19189v1}.
+\bibitem{BPS} E. Bruè, E. Pasqualetto and D. Semola,
+\emph{Rectifiability of RCD$(K,N)$ spaces via $\delta$-splitting maps},
+\arx{2001.07911v1}.
+\bibitem{GKMS} F. Galaz-García, M. Kell, A. Mondino and G. Sosa,
+\emph{On quotients of spaces with Ricci curvature bounded below},
+\arx{1704.05428v1}.
+\bibitem{VB} A. Hatcher,
+\emph{Vector Bundles and K-Theory}, version 2.2,
+\href{https://pi.math.cornell.edu/~hatcher/VBKT/VB.pdf}{November 2017}.
+\bibitem{Sosa} G. Sosa, \emph{The isometry group of an RCD$^*$-space is Lie},
+\arx{1609.02098v2}.
 \bibitem{BBP} C. Brena, E. Bruè and A. Pigati,
 \emph{Lower Ricci Curvature Bounds and the Orientability of Spaces},
 \arx{2412.19288v1}.

@@ -1,0 +1,57 @@
+% !TeX root = ../interval-cylinders.tex
+\section{流れの閉包の指標}\label{sec:cylinder-character}
+
+補題\ref{lem:cylinder-three-length}で \eqref{eq:cylinder-transverse} が
+成立する場合を考える．補題\ref{lem:cylinder-isometric-flow}の
+流れの閉包 $G$ は正の次元のトーラスである．実際，
+コンパクト性と Sosa \cite[系1.2]{Sosa} により
+測度を保つ等長変換群はコンパクト Lie 群であり，
+$G$ は連結可換である．
+\[
+           G=\R^k/\Z^k,\qquad \phi_t=[t b]\quad(b\in\R^k)
+\]
+とする．稠密性から $0\ne m\in\Z^k$ に対し $m\cdot b\ne0$ である．
+命題\ref{prop:cylinder-fixed-point}により $G$ の固定点はない．
+
+\begin{lemma}\label{lem:cylinder-no-character}
+任意の Lipschitz 写像 $u:K\to\R/\Z$ は任意の点 $p$ で
+$g\mapsto u(gp)$ として $G$ の各基本円周上の次数が零である．
+\end{lemma}
+\begin{proof}
+次数ベクトル $m$ は $K$ の道連結性から $p$ によらない．
+$u(\phi_t p)$ の実数への持ち上げの時刻零から $T$ までの増分を
+$L(T,p)$ とする．$u(gp)-m\cdot g$ は $G$ 上で実数値の連続な
+持ち上げをもつので，各 $p$ で $L(T,p)/T\to m\cdot b$ である．
+商の絶対値は $\Lip u$ 以下である．
+一方，ほとんど全ての軌道で
+\[
+                       L(T,p)=\int_0^T du(Y)(\phi_t p)\,dt .
+\]
+これは二つの円周成分に生成作用素の積分公式を用い，
+Fubini の定理と局所的な角度の微分を使えば従う．
+測度不変性と \eqref{eq:vanishing-alpha} により
+$\int_K L(T,p)\,d\nu(p)=0$ である．極限で $m\cdot b=0$ となり
+$m=0$ を得る．
+\end{proof}
+
+\begin{lemma}\label{lem:cylinder-local-character}
+$G$ の各軌道の近傍には非零の指標 $m$ で変換する Lipschitz な
+円周値関数がある．すなわち不変開近傍で
+$\theta(gp)=\theta(p)+m\cdot g$ となる．
+自由軌道の近くでは全ての基本指標を同時に使える．
+従って $G$ は推移的には作用しない．またほとんど全ての軌道は自由である．
+\end{lemma}
+\begin{proof}
+\cite[第19.3節]{XLi} の方法を用いる．安定化群は真の閉部分群なので，
+その上で消える非零の指標をとれる．軌道上でそれが定める連続関数を
+複素数値の Lipschitz 関数で一様近似し，$K$ に延長する．
+$g$ で移して逆の指標を掛け，Haar 平均すればその指標で変換する
+Lipschitz 関数で，元の軌道上で消えないものが得られる．
+小さい不変近傍で長さを一にすればよい．自由軌道なら基本指標を
+全て用いて共通の不変近傍をとる．
+推移的なら補題\ref{lem:cylinder-no-character}に反する．
+最後に Galaz-García ら \cite[定理4.2，4.7]{GKMS} を用いる．
+任意の一つの軌道を固定すると，ほとんど全ての点の安定化群は
+その軌道の安定化群に含まれる．ここで可換性を使った．
+可算稠密な点の族について共通部分をとり，作用の有効性を使えばよい．
+\end{proof}

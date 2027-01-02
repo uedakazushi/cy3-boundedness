@@ -1,0 +1,77 @@
+% !TeX root = ../interval-cylinders.tex
+\section{商曲面と円周の指標から作る直線束}\label{sec:cylinder-orbit-surface}
+
+命題\ref{prop:cylinder-circle-choice}の $H$ について
+\[
+                   \pi:K\to Q=K/H,\qquad m_Q=\pi_*\nu
+\]
+とおき，商距離を用いる．
+$H$ 不変な Lipschitz 関数は商の Lipschitz 関数に降りる．
+
+\begin{lemma}\label{lem:cylinder-orbit-surface}
+$Q$ は境界を許すコンパクトな連結位相曲面である．
+$Q$ 上にある非零の有界な二形式 $\bar B$ があり，
+任意の初等二形式 $\eta$ に対し
+\[
+                         S_{\bar B}(\eta)=S_B(\pi^*\eta)
+\]
+となる．左辺には $m_Q$ を使う．特に $S_{\bar B}$ は閉じている．
+\end{lemma}
+\begin{proof}
+\cite[定理1.1]{GKMS} により $(Q,m_Q)$ は $\RCD(0,5)$ である．
+各点の $H$ 軌道上で，前節の有限被覆のうち一つの角座標が
+非零次数の指標として変化する．従って，この座標の一様な Lipschitz
+上界により，任意の軌道上で小さい $r>0$ に対して相互の距離 $2r$ 以上の点が
+少なくとも $c_0/r$ 個とれる．像の円周で等間隔に選べばよい．
+これらの点における $K$ の半径 $r$ の開球は互いに交わらず，
+同じ商の球の逆像に入る．\eqref{eq:cylinder-ahlfors}により
+\[
+                         m_Q(B_r(z))\ge c_1 r^2
+\]
+となる．従って本質次元は高々二である．
+
+商の初等形式の引き戻しについて
+$|d(f\circ\pi)|\le |df|\circ\pi$ が成り立つ．
+実際，試験計画は $\pi$ によって有界圧縮を保ち，曲線の速さは増えないので，
+弱上勾配を引き戻せる．有限個の関数の全ての有理線型結合に適用すると，
+ほとんど至る所でその微分の張る空間の上にノルム一以下の
+線型な引き戻しが定まる．外冪をとると
+$|\pi^*\eta|\le|\eta|\circ\pi$ である．従って
+\[
+             |S_B(\pi^*\eta)|\le\|B\|_\infty
+                                     \int_Q|\eta|\,dm_Q .
+\]
+初等形式の $L^2$ 稠密性と Riesz の表現により所要の有界な $\bar B$ を得る．
+閉性は引き戻しで保たれ，\eqref{eq:cylinder-quotient-nonzero}により
+$\bar B\ne0$ である．二形式が非零なので本質次元は二であり，
+Bruè--Deng \cite[定理1.3]{BD} により結論を得る．
+\end{proof}
+
+\begin{lemma}\label{lem:cylinder-line-bundle}
+ある正の整数 $N_0$ と Lipschitz 写像
+$F:K\to S^{2J-1}\subset\C^J$ があり，
+\begin{equation}\label{eq:cylinder-character}
+                   F([t n]p)=e^{2\pi\ii N_0 t}F(p)
+\end{equation}
+となる．従って $[F]$ は $P:Q\to\C P^{J-1}$ に降りる．
+$P$ による標準直線束の引き戻しを $L_Q$ とする．
+$L_Q$ の正のテンソル冪はどれも自明にならない．
+\end{lemma}
+\begin{proof}
+$\theta_j$ を有限被覆上の角座標，$m_j$ をその指標とする．
+$|m_j\cdot n|$ の共通倍数 $N_0>0$ をとる．
+$\exp(2\pi\ii (N_0/(m_j\cdot n))\theta_j)$ を各開集合に従属する
+不変な一の分割の成分と掛けて零延長し，それらを並べて
+長さを一に直せば $F$ が得られる．
+もし $L_Q^{\otimes a}$ が $a>0$ で自明なら，
+連続な単位切断を Lipschitz なもの $v$ に替えられる．
+実際，周囲の有限次元テンソル空間で一様近似し，
+$P$ から定まる直交射影で射影して正規化すればよい．
+すると
+\[
+                F(p)^{\otimes a}=\exp(2\pi\ii u(p))\,v(\pi p)
+\]
+で定まる Lipschitz な $u:K\to\R/\Z$ は，
+$t\mapsto[t n]p$ に沿って次数 $aN_0$ をもつ．
+これは補題\ref{lem:cylinder-no-character}に反する．
+\end{proof}

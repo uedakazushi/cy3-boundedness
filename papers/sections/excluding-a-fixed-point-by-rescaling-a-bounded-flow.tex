@@ -1,0 +1,74 @@
+% !TeX root = ../interval-cylinders.tex
+\section{固定点での拡大と流れの変位}\label{sec:cylinder-fixed-point}
+
+\begin{proposition}\label{prop:cylinder-fixed-point}
+コンパクトな $\RCD(0,N)$ 空間 $(M,m)$，$N<\infty$ の
+本質次元を $n\ge2$ とし，\eqref{eq:cylinder-ahlfors}を仮定する．
+測度を保つ等長変換の連続一径数群 $\phi_t$ の軌道の速度が一以下であり，
+生成作用素が $W^{1,2}$ 上で $Df=df(Y)$，$|Y|\le1$ と書けるとする．
+ほとんど至る所 $|Y|\ge\delta>0$ ならば，共通固定点はない．
+\end{proposition}
+\begin{proof}
+\proofstep{極限の錐での作用}
+\eqref{eq:cylinder-ahlfors}より $w$ はほとんど至る所正の二定数の間にある．
+\cite[式(11.4)，(11.6)，定理11.2の証明]{XLi} において
+$N(t,p)$，$G(t,p)$ と $tI(t,p)$ は $0<t\le1$ で有界であり，
+補正熱エントロピーの零時刻での極限は全ての点で有限である．
+同論文の命題11.8により，任意の点での測度付き接空間は
+その点を頂点とする計量錐である．
+
+固定点 $p$ があるとし，$\epsilon_j\downarrow0$ に対し
+距離と測度を $\epsilon_j^{-1}$，$\epsilon_j^{-n}$ 倍した
+$(M_j,m_j,p)$ が測度付き接空間 $(Z,m_Z,o)$ に収束するとする．
+任意の固定 $t$ に対し $\phi_{\epsilon_j t}$ はこの単位で
+全ての点を距離 $|t|$ 以下しか動かさず，$p$ を保つ．
+従って部分列で各有界球上，頂点を保つ等長変換に収束する．
+全射性は逆変換も同時にとれば従う．頂点を保つ錐の等長変換は
+動径拡大と可換である．動径方向の線分が一意であることによる．
+よって変位が空間全体で有界ならば恒等変換である．
+このことはどの部分列でも成り立つので，任意の固定 $R,t$ について
+\[
+               \sup_{x\in B_R^{M_j}(p)}
+                  d_j(\phi_{\epsilon_j t}x,x)\longrightarrow0 .
+\]
+
+\proofstep{生成作用素が消えること}
+$M_j$ で $U_{j,t}f=f\circ\phi_{\epsilon_j t}$ とし，
+$D_j=\epsilon_jD$，$\Delta_j=\epsilon_j^2\Delta$ と書く．
+等長変換の引き戻しは Laplacian と可換だから，
+補題\ref{lem:cylinder-isometric-flow}の最後の固有空間での議論で
+$\|D_j^2f\|_2\le\|\Delta_j f\|_2$ となる．
+任意の $f_j\in\mathcal D(\Delta_j)$ が $L^2$ で強収束し，
+$\|\Delta_j f_j\|_2\le C$ とする．各 $t>0$ で
+\[
+     \|D_j f_j\|_2\le t^{-1}\|U_{j,t}f_j-f_j\|_2 + Ct/2 .
+\]
+これは二階までの積分公式である．第一項は $j\to\infty$ で零になる．
+実際，共通の実現空間で有界台の Lipschitz 関数で近似し，
+有界球上の変位と測度の上界，$U_{j,t}$ のユニタリ性を使えばよい．
+その後 $t\downarrow0$ とすれば $\|D_j f_j\|_2\to0$ となる．
+
+\proofstep{階数との矛盾}
+\eqref{eq:cylinder-ahlfors}は極限で全ての有限半径について成立する．
+従って $Z$ の本質次元も $n$ である．
+$Z$ で $n$ 個の $f^a\in\mathcal D(\Delta_Z)$ を選び，
+その勾配の Gram 行列が，ある有界集合の正測度の部分で
+$2\eta I$ 以上となるようにする．ここで $\eta>0$ はある定数である．
+これは定義域の $W^{1,2}$ 稠密性と余接加群の次元から従う．
+$g^a=(1-\Delta_Z)f^a$ の強収束近似 $g_j^a$ をとり，
+$f_j^a=(1-\Delta_j)^{-1}g_j^a$ とする．
+Ambrosio--Honda \cite[定理2.5，2.8]{AH} により
+$f_j^a$ は $W^{1,2}$ で強収束し，Gram 行列も $L^1$ で強収束する．
+実際，前者は Mosco 収束で
+$\int(|df|^2+|f-g_j^a|^2)\,dm_j$ の最小値と最小化関数を移したものである．
+特に $\|\Delta_j f_j^a\|_2$ は有界である．
+行列の最小固有値の $\eta$ と $2\eta$ の間で立ち上がる連続な
+区分線型関数を使うと，$M_j$ 上で Gram 行列が $\eta I$ 以上の
+部分の測度は正の下界をもつ．
+この部分で，拡大後の計量に関する $\epsilon_jY$ の長さは
+$\delta$ 以上であり，接空間の次元は $n$ だから
+\[
+                   \sum_{a=1}^n|D_j f_j^a|^2\ge\eta\delta^2
+\]
+がほとんど至る所成立する．前段に矛盾する．
+\end{proof}
