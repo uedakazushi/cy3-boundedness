@@ -1,0 +1,35 @@
+% !TeX root = ../surface-characters.tex
+\section{座標によらない容量の条件}
+\label{sec:a-capacity-test-for-the-normal-component}
+
+\begin{theorem}\label{thm:a-capacity-test-for-the-normal-component}
+各境界点で，$1/0=+\infty$，$1/(+\infty)=0$ の約束により
+\begin{equation}\label{eq:a-capacity-test-for-the-normal-component}
+       \limsup_{R\downarrow0}\log(1/R)\,\operatorname{Cap}_b(R,R_0)
+                                    =\frac{\pi}{o_\xi(b)}
+\end{equation}
+となる．左辺は十分小さい $R_0$ の選択によらない．
+従って $\cN\subset A$ で
+\begin{equation}\label{eq:the-small-capacity-locus}
+  \dim_{\HH}\left\{b\in\partial Y:
+       \limsup_{R\downarrow0}\log(1/R)\,\operatorname{Cap}_b(R,R_0)
+                             \le\frac{8\pi}{13+\sqrt{21}}\right\}
+                                      <\frac{7-\sqrt3}8
+\end{equation}
+なら，ある境界座標で $\bar F_b(E_1)<0$ となる点は
+共形座標で正の測度をもつ．
+\end{theorem}
+\begin{proof}
+前節の主要項を $\log(1/h(R))/\log(1/R)$ で割り，
+$h(R)$ と $A(R)$ が二倍以内であることを使えば最初の等式を得る．
+境界点の固定した有限被覆を用いれば，$R_0$ は一様に小さく選べる．
+最後の主張は
+系\ref{cor:the-global-choice-of-a-boundary-arc}と
+\eqref{eq:the-basic-order-of-vanishing}の指数による．
+\end{proof}
+
+特に，右辺の次元未満の集合を別にして，
+容量と $\log(1/R)$ の積の上極限が $\pi/2$ 以上であれば十分である．
+これは閉半平面そのものの境界点での値 $\pi$ よりも
+小さい閾値を調べればよいことを示唆する．ここまででは，
+共形座標の例外集合での容量の下界を仮定なしに得たわけではない．

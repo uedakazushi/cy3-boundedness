@@ -1,0 +1,40 @@
+% !TeX root = ../surface-characters.tex
+\section{勾配の長さの小さい冪から座標の振幅へ}
+\label{sec:from-a-small-power-of-the-speed-to-coordinate-oscillation}
+
+境界の座標を $\xi=(x,y)$，$s=|dx|=|dy|$ とし，
+$\cN\subset E$ とする．$x$ は面積に関して境界を含めて弱調和である．
+以下の球の中心は境界上でもよい．
+
+\begin{proposition}\label{prop:from-a-small-power-of-the-speed-to-coordinate-oscillation}
+$\theta_*<\theta\le1$ とする．十分大きい定数 $L_\theta$ を用い，
+$L_\theta B$ が座標近傍にコンパクトに入る十分小さい球 $B=B_R(b)$ で
+\begin{equation}\label{eq:from-a-small-power-of-the-speed-to-coordinate-oscillation}
+       \operatorname{diam}\xi(B)
+                  \le C_\theta R\|s\|_{2\theta,L_\theta B}
+\end{equation}
+となる．左辺の直径は平面の距離で測る．$2\theta<1$ の場合にも
+右辺の記号は冪平均を表す．
+\end{proposition}
+\begin{proof}
+$\theta_*<t\le16/5<\theta^*$ に対し，
+定理\ref{thm:a-range-of-powers-of-the-tangential-speed}で
+$6B$ で一，$7B$ の外で零の $1/R$-Lipschitz 切断を使う．
+倍加性と連鎖律から
+\[
+          R\||d(s^t)|\|_{2,6B}\le C_t\|s^t\|_{2,8B}.
+\]
+前節の第一式から平均の項も合わせ
+\[
+                            \|s\|_{(5/2)t,B}\le C'_t\|s\|_{2t,8B}
+\]
+を得る．$t=\theta$ から，$16/5$ に達するまで毎回
+$\min(5t/4,16/5)$ に替える．中間で指数を下げるときは
+確率測度についての冪平均の単調性を使う．
+有限回の球の拡大で $\|s\|_{8,6B}$ が
+$C_\theta\|s\|_{2\theta,L_\theta B}$ 以下となる．
+連続な $x,y$ に前節の第二式を使えばよい．
+\end{proof}
+
+以下では $s^\theta$ の精密値が零ならば，この冪平均に
+$R$ の冪による上界をつける．

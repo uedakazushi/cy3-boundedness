@@ -1,0 +1,71 @@
+% !TeX root = ../surface-characters.tex
+\section{距離の冪で測った境界座標の変化}
+\label{sec:the-order-of-the-boundary-coordinate}
+
+境界点 $b$ で二つの指数を
+\[
+ \begin{split}
+   o_\xi(b)&=\liminf_{R\downarrow0}
+                    \frac{\log\operatorname{diam}\xi(B_R(b))}{\log R},\\
+   \beta(b)&=\limsup_{R\downarrow0}
+                    \frac{\log(m(B_R(b))/R^2)}{\log R}
+ \end{split}
+\]
+と定める．球の質量の上下界から $0\le\beta\le4$ である．
+同じ点において境界座標を替えても $o_\xi$ は変わらない．
+実際，座標変換は境界を越えて滑らかな共形同型である．
+
+\begin{lemma}\label{lem:the-order-of-the-boundary-coordinate}
+\eqref{eq:allowed-mixed-costs}の下で，前節の $D$ のうち
+$\mathfrak b$ が零の集合を除いて
+\begin{equation}\label{eq:the-order-of-the-boundary-coordinate}
+        o_\xi(b)\ge 1+\frac{2-q-\rho q\beta(b)}{2\theta_*}
+                   \qquad\text{$2-q-\rho q\beta(b)>0$ のとき}
+\end{equation}
+が成立する．
+\end{lemma}
+\begin{proof}
+$\theta_*<\theta\le1$ として $u=s^\theta$ をとる．
+$K$ の近傍で $G=|du|^2m$ は有限である．
+費用 $c_{\rho,q}$ は球の半径を五倍にしても定数倍以下である．
+従って五倍球による被覆補題から
+\[
+      \mathcal C_{\rho,q}
+      \left\{b\in D:\ \sup_{0<R<R_0}
+                      G(B_R(b))/c_{\rho,q}(B_R(b))>A\right\}
+                         \le C G(K)/A
+\]
+となる．$R_0$ は五倍球が $K$ に入り半径が $1/20$ 未満となる
+十分小さい数である．$A\to\infty$ とし，
+補題\ref{lem:the-cost-of-cutting-the-flux-at-a-ball}を使う．
+除外した集合の外で，各中心に依存する定数により
+$G(B_R)\le C_b c_{\rho,q}(B_R)$ となる．
+
+$\gamma>\beta(b)$ をとると，十分小さい $R$ で
+$m(B_R)\ge R^{2+\gamma}$ である．従って Poincaré 不等式から
+\[
+     \|u-u_{B_R}\|_{2,B_R}^2
+           \le C_b R^{2-q}\left(\frac{R^2}{m(B_R)}\right)^{\rho q}
+           \le C_b R^{2-q-\rho q\gamma}.
+\]
+最後の指数が正になるように選ぶ．$b\in D$ により
+$u_{B_R}\to0$ なので，半径を半減する和から
+$\|u\|_{2,B_R}\le C_{b,\gamma} R^{(2-q-\rho q\gamma)/2}$
+となる．
+命題\ref{prop:from-a-small-power-of-the-speed-to-coordinate-oscillation}
+により
+\[
+       \operatorname{diam}\xi(B_R(b))
+            \le C_{b,\theta,\gamma}R^{1+(2-q-\rho q\gamma)/(2\theta)} .
+\]
+$\gamma\downarrow\beta(b)$ とし，可算個の $\theta\downarrow\theta_*$
+で除外した集合を合併すればよい．
+\end{proof}
+
+$\rho=0$ とし $p$ を三に近づけると，
+$\mathfrak b$ が零の集合を除き $D$ 上で
+\begin{equation}\label{eq:the-basic-order-of-vanishing}
+            o_\xi(b)\ge P_*:=1+\frac1{4\theta_*}
+                            =\frac{13+\sqrt{21}}8>2
+\end{equation}
+を得る．ここでも可算個の $p$ だけを使えばよい．

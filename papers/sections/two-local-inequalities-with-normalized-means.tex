@@ -1,0 +1,40 @@
+% !TeX root = ../surface-characters.tex
+\section{球平均による二つの局所評価}
+\label{sec:two-local-inequalities-with-normalized-means}
+
+小さい $s$ への集中を，境界の一点を固定したときの座標の変化に
+移す．$\|v\|_{q,B}$ は $m$ を球 $B$ で確率測度に直した
+$q$ 乗平均の $1/q$ 乗を表す．$v_B$ は同じ測度での平均である．
+
+\begin{lemma}\label{lem:two-local-inequalities-with-normalized-means}
+$B=B_R(b)$，$0<R<1/20$ とする．$8B$ で局所的に
+$W^{1,2}(m)$ に属する関数に対し
+\begin{equation}\label{eq:two-local-inequalities-with-normalized-means}
+    \|v-v_B\|_{5/2,B}\le CR\||dv|\|_{2,6B},\qquad
+    \operatorname{osc}_B v\le CR\||dv|\|_{8,6B}
+\end{equation}
+となる．第二式では $v$ は連続であるとする．
+\end{lemma}
+\begin{proof}
+$z\in B$ で $B_j=B_{r_j}(z)$，$r_j=2^{-j}R$ とする．
+$g=|dv|$ と書く．$m$ に関する倍加性と Poincaré 不等式により
+\[
+        |v_{B_{j+1}}-v_{B_j}|\le C r_j\|g\|_{2,2B_j},\qquad
+            |v_{B_0}-v_B|\le CR\|g\|_{2,6B}.
+\]
+後の式では両方と $v_{2B}$ との差を使う．
+六次元の球比較によって $m(2B_j)\ge c2^{-6j}m(6B)$ だから，
+$\|g\|_{2,2B_j}\le C2^{6j/8}\|g\|_{8,6B}$ である．
+和をとって第二式が従う．
+
+第一式のため，$A_j(z)=\|g\|_{2,2B_j}$ とおけば，
+$\sup_B A_j\le C2^{3j}\|g\|_{2,6B}$ である．一方，
+$\|A_j\|_{2,B}\le C\|g\|_{2,6B}$ が Fubini の定理で従う．
+実際，$d(z,z')<2r_j$ なら両中心での $2r_j$ 球の質量は同程度である．
+従って $\|A_j\|_{5/2,B}\le C2^{3j/5}\|g\|_{2,6B}$ であり，
+$r_j$ を掛けた和が収束する．ほとんど全ての $z$ で
+$v_{B_j}\to v(z)$ だから第一式が従う．
+\end{proof}
+
+ここでは局所 Sobolev 不等式の最大の指数は不要である．
+一方，最後に振幅を抑えるには六より大きい指数を用いる．

@@ -1,0 +1,46 @@
+% !TeX root = ../surface-characters.tex
+\section{座標の像の面積と振幅}
+\label{sec:the-response-of-the-coordinate-to-large-area-ratios}
+
+再び $\cN\subset E$ だけを仮定する．$B=B_R(b)$ とし，
+$A(R)=\operatorname{diam}\xi(B_R(b))$ とする．
+$|\cdot|_0$ は平面の面積である．
+
+\begin{proposition}\label{prop:the-response-of-the-coordinate-to-large-area-ratios}
+ある一定の $L>1$ に対し，十分小さい球で
+\begin{equation}\label{eq:the-response-of-the-coordinate-to-large-area-ratios}
+   c\frac{A(R/L)^2}{R^2}
+      \le \frac{|\xi(B)|_0}{\nu(B)}
+       =\frac1{\nu(B)}\int_B s^2\,d\nu
+                              \le C\frac{A(2R)^2}{R^2}.
+\end{equation}
+特に
+\[
+ o_\xi(b)=1+\tfrac12\liminf_{R\downarrow0}
+          \frac{\log\big(|\xi(B_R(b))|_0/\nu(B_R(b))\big)}{\log R} .
+\]
+\end{proposition}
+\begin{proof}
+等式は境界に面積がないことと
+\eqref{eq:the-area-element-in-a-moving-chart}による．
+命題\ref{prop:from-a-small-power-of-the-speed-to-coordinate-oscillation}
+で $\theta=1/2$ とし，$L=L_{1/2}$ とすれば
+$A(R/L)\le CR\|s\|_{1,B}$ である．
+系\ref{cor:maximal-control-in-area}の証明にある球内の評価で
+$\|s\|_{1,B}^2\le C\int_B s^2\,d\nu/\nu(B)$ となる．
+
+他方，$B$ で一，$2B$ の外で零の $1/R$-Lipschitz 切断 $\zeta$
+をとり，面積に関する $x$ の弱調和性を
+$\zeta^2(x-x(b))$ で試験する．
+\[
+     \int\zeta^2s^2\,d\nu\le4\int|x-x(b)|^2|d\zeta|^2\,d\nu
+                        \le4 A(2R)^2 R^{-2}\nu(2B).
+\]
+$\nu$ は倍加測度なので最後の不等式を得る．
+$\log R$ による比の下極限では半径の定数倍は影響しない．
+\end{proof}
+
+例えば $A(2LR)\le C_0 A(R)$ が成立する尺度で，
+$\nu(B_{LR})/(LR)^2$ に正の下界があれば，
+$\xi(B_{LR})$ の面積は $A(R)^2$ 以上の定数倍となる．
+次はこのような条件を課さずに振幅を面積の Dirichlet 積分で測る．

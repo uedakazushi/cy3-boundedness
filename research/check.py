@@ -3832,4 +3832,32 @@ def check_neumann_boundary_integral():
     assert expand(result-2*S+t*(fx*u+fy*v))==0
 check_neumann_boundary_integral()
 
+# Surface characters §§182–193. The mixed cost of a ball and
+# the order of vanishing compatible with a nonzero boundary flux.
+def check_boundary_concentration_exponents():
+    from sympy import sqrt, diff
+    lo=(5-sqrt(21))/2
+    Pstar=(13+sqrt(21))/8
+    pa=4*sqrt(3)-3
+    rhoa=1-1/pa
+    dim=(7-sqrt(3))/8
+    assert simplify(1+1/(4*lo)-Pstar)==0 and Pstar>2
+    assert simplify(2-pa/(pa-1)-dim)==0
+    assert simplify(1/rhoa-pa/(pa-1))==0
+    assert R(1,2)<rhoa<1 and 3<pa<4
+    t,e,z=symbols("t e z")
+    w=t-R(1,2)
+    L=R(1,4)+sqrt(R(1,12)+w*w/9)-w/6
+    Q=2/(2-L)
+    # Compare the squares at the right endpoint, with known positive signs.
+    a=2*(1-rhoa)-R(1,4)+(rhoa-R(1,2))/6
+    assert a>0 and simplify(a*a-R(1,12)-(rhoa-R(1,2))**2/9)==0
+    assert simplify(L.subs(t,0)-R(2,3))==0
+    assert simplify(diff(L,t).subs(t,0)+R(1,3))==0
+    assert simplify(diff(2-Q*(1+t*e),t).subs(t,0)-R(3,8)+R(3,2)*e)==0
+    assert expand(2-z+(2+e)*(-t*z)+2*t*z-(2-z-t*z*e))==0
+    # The last local power in the iteration gives exponent eight.
+    assert R(16,5)<(5+sqrt(21))/2 and R(5,2)*R(16,5)==8
+check_boundary_concentration_exponents()
+
 print("Auxiliary equalities and finite checks passed.")

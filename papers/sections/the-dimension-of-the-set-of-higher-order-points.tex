@@ -1,0 +1,55 @@
+% !TeX root = ../surface-characters.tex
+\section{高い次数で座標が小さくなる点の次元}
+\label{sec:the-dimension-of-the-set-of-higher-order-points}
+
+\begin{theorem}\label{thm:the-dimension-of-the-set-of-higher-order-points}
+$\cN\subset A$ とし，\eqref{eq:the-sign-conditions-for-a-local-charge}
+を仮定する．$\partial Y\cap\operatorname{supp}\eta$ のうち
+\eqref{eq:density-dependent-improvement-of-the-order}を満たす点の
+集合 $D'$ について
+\[
+         \mathfrak b(D')>0,\qquad
+                \dim_{\HH}D'\ge d_{\mathrm{a}}:=\frac{7-\sqrt3}8 .
+\]
+特に全ての $b\in D'$ と $0<P<P_*$ に対して
+\begin{equation}\label{eq:the-dimension-of-the-set-of-higher-order-points}
+                  \operatorname{diam}\xi(B_R(b))=o(R^P)
+                          \qquad(R\downarrow0)
+\end{equation}
+が成立する．この集合は共形座標で長さ零である．
+\end{theorem}
+\begin{proof}
+命題\ref{prop:where-the-flux-can-act-when-the-normal-component-vanishes}と
+命題\ref{prop:density-dependent-improvement-of-the-order}より
+$\mathfrak b(D')>0$ である．
+補題\ref{lem:the-cost-of-cutting-the-flux-at-a-ball}で
+\eqref{eq:the-area-choice-of-the-cost}を用いる．
+$p\uparrow p_{\mathrm{a}}$ で $2-q\uparrow d_{\mathrm{a}}$ なので
+$\HH^\alpha(D')>0$ が $0<\alpha<d_{\mathrm{a}}$ で成立する．
+\eqref{eq:the-basic-order-of-vanishing}の指数を使い，
+$P$ より大きく $P_*$ より小さい指数をとれば
+\eqref{eq:the-dimension-of-the-set-of-higher-order-points}が従う．
+また境界の共形座標に関してほとんど全ての点では，
+系\ref{cor:boundary-chords-in-the-neumann-chart}を
+$b$ とその近くの点に使えば $o_\xi=1$ である．
+\end{proof}
+
+\begin{corollary}\label{cor:the-global-choice-of-a-boundary-arc}
+$\cN\subset A$ とする．境界を有限個の上の座標近傍で覆う．
+少なくとも一つで次のいずれかが成立する．
+\begin{enumerate}
+ \item $\bar F_b(E_1)<0$ となる点は共形座標で正の測度をもつ．
+ \item \eqref{eq:density-dependent-improvement-of-the-order}を満たす
+       境界点の集合は $Y$ の距離で Hausdorff 次元が
+       少なくとも $d_{\mathrm{a}}$ である．
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+系\ref{cor:a-local-alternative-on-each-boundary-arc}の証明と同じく，
+境界近傍の非負の一の分割で $\mathcal F(\eta)>0$ となる一つを選ぶ．
+第一項が成立しなければ定理の符号の仮定が成り立つ．
+\end{proof}
+
+この結論には平面での例外集合の測度と $Y$ の距離での
+Hausdorff 次元の両方が現れる．座標が小さくなる速さは，
+$Y$ の全ての十分小さい球に対してのものである．

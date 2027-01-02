@@ -1,0 +1,72 @@
+% !TeX root = ../surface-characters.tex
+\section{境界値に符号を課したときに残る集合}
+\label{sec:where-the-flux-can-act-when-the-normal-component-vanishes}
+
+引き続き $\cN\subset A$ とする．
+$\eta\ge0$ は境界座標の近傍にコンパクトな台をもつ Lipschitz 関数とし，
+\begin{equation}\label{eq:the-sign-conditions-for-a-local-charge}
+       \mathcal F(\eta)>0,\qquad
+           \bar F_b(E_1)\ge0\quad
+                      \text{$\eta(b)>0$ の部分で $dx$ ほとんど至る所}
+\end{equation}
+と仮定する．$y>0$ が内側であるため，正の流束には
+$\bar F_b(E_1)$ の負の値が寄与することに注意する．
+
+\begin{proposition}\label{prop:where-the-flux-can-act-when-the-normal-component-vanishes}
+\[
+          D=\{b\in\partial Y\cap\operatorname{supp}\eta:
+                                   \ \|s\|_{2,B_R(b)}\to0\}
+\]
+に対し，$\mathfrak b(D)>0$ である．
+\end{proposition}
+\begin{proof}
+$\mathfrak b(D)=0$ と仮定する．$K$ を $\operatorname{supp}\eta$ を
+相対内部に含む座標近傍内のコンパクト集合とする．
+$D$ の被覆と補題\ref{lem:simultaneous-precise-values-at-the-boundary}の
+$s$ に対する被覆を合わせた開球族 $\{B_i\}$ で
+$\mathfrak b(\{B_i\})<\epsilon$ とできる．
+$K'=K\setminus\bigcup_i B_i$ において $s^*$ は相対連続であり，
+$\partial Y\cap\operatorname{supp}\eta\cap K'$ 上で正である．
+従ってある $\delta>0$ と $r>0$ があり，
+\begin{equation}\label{eq:the-positive-relative-trace}
+     s^*\ge 2\delta
+       \quad\text{$K'\cap\operatorname{supp}\eta\cap
+                       \{d(\cdot,\partial Y)<r\}$ 上}
+\end{equation}
+となる．交わりが空になる場合も許す．
+
+各 $B_i$ で一，$2B_i$ の外で零の $[0,1]$ 値 $1/r_i$-Lipschitz
+関数について，最初の $k$ 個の最大値を一から引いて $\psi_k$ とする．
+すると $\int |d\psi_k|\,|Z|\,dm<\epsilon$ であり，
+$\{\psi_k\ne1\}$ の質量も
+$\epsilon$ 以下である．従って
+\[
+       \mathcal F(\eta)\le\mathcal F(\eta\psi_k)
+                                         + C_\eta(\epsilon+\sqrt\epsilon).
+\]
+ここには $Z\in L^2(m)$ を使った．
+命題\ref{prop:where-a-remaining-boundary-distribution-can-act}と
+\eqref{eq:the-sign-conditions-for-a-local-charge}により
+$\mathcal F(\eta\psi_k\chi(s/\delta))\le0$ である．
+ゆえに $\mathcal F(\eta\psi_k)$ は
+$\mathcal F(\eta\psi_k(1-\chi(s/\delta)))$ 以下である．
+
+$\zeta$ を境界付近で一，$d(\cdot,\partial Y)\ge r$ で零の
+$[0,1]$ 値 Lipschitz 関数とする．最後の式の引数に
+$\zeta$ を掛けても値は変わらない．差は内部にコンパクトな台をもつ
+$W^{1,2}(m)$ 関数だからである．
+$u=\zeta\eta(1-\chi(s/\delta))$ とすると
+\[
+          \mathcal F(u\psi_k)
+             =\int\psi_k(2u+du(Z))\,dm+\int u\,d\psi_k(Z)\,dm .
+\]
+右辺第二項の絶対値は $\|\eta\|_\infty\epsilon$ 以下である．
+第一項は $k\to\infty$ で零となる．実際，除いた開球の和集合では
+$\psi_k$ は零に近づき，外側では \eqref{eq:the-positive-relative-trace}から
+$u=0$，従って $du=0$ がほとんど至る所成立する．
+$\delta,r$ はここでは固定しており，優収束を使える．
+以上を合わせて $\epsilon\downarrow0$ とすれば矛盾を得る．
+\end{proof}
+
+この議論は $\mathcal F$ が境界の正の測度により表されることを
+仮定しない．また $\bar F_b(E_1)$ が零である場合も含む．

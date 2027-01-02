@@ -1,0 +1,45 @@
+% !TeX root = ../surface-characters.tex
+\section{密度を使った球の費用}
+\label{sec:the-cost-of-cutting-the-flux-at-a-ball}
+
+$\rho\ge0$，$p>2$，$q=p/(p-1)$ が
+\begin{equation}\label{eq:allowed-mixed-costs}
+         w^\rho |Z|\in L^p(m),\qquad \rho q\le1
+\end{equation}
+を満たすとする．球の費用を
+\[
+       c_{\rho,q}(B_r)
+            = r^{-q}m(B_r)^{1-\rho q}\,(r^2)^{\rho q}
+\]
+と定め，集合の被覆の費用の下限を $\mathcal C_{\rho,q}$ とする．
+半径は前節と同じとする．
+
+\begin{lemma}\label{lem:the-cost-of-cutting-the-flux-at-a-ball}
+$\sum_j c_{\rho,q}(B_j)\le\delta$ なら
+\[
+        \mathfrak b(\{B_j\})\le C_{\rho,p}(\delta+\delta^{1/q}).
+\]
+特に $\mathcal C_{\rho,q}(D)=0$ なら $\mathfrak b(D)=0$ である．
+\end{lemma}
+\begin{proof}
+$m(B_r)\le Cr^2$ から第一項の上界を得る．また
+\[
+      \int_{2B_r} w^{-\rho q}\,dm
+         \le m(2B_r)^{1-\rho q}\nu(2B_r)^{\rho q}
+         \le C m(B_r)^{1-\rho q}r^{2\rho q}
+\]
+である．最後に倍加性と面積の上界を使った．従って
+$w^\rho |Z|$ と $w^{-\rho}\sup_j {\boldsymbol 1}_{2B_j}/r_j$ に
+Hölder の不等式を使い，前節と同じく上限の冪を和で抑えればよい．
+\end{proof}
+
+$\rho=0$ なら $2<p<3$ を使える．
+また $\rho=1-1/p$ とすれば
+補題\ref{lem:shifting-the-weight-of-a-normal-direction}と
+系\ref{cor:area-flux-for-the-full-first-plane}の証明から
+\begin{equation}\label{eq:the-area-choice-of-the-cost}
+            2<p<p_{\mathrm{a}}:=4\sqrt3-3
+\end{equation}
+を使える．このとき $c_{\rho,q}(B_r)=r^{2-q}$ である．
+同じ $\mathfrak b$ を経由することで，異なる $\rho$ に関して除いた
+集合の和集合も扱える．

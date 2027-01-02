@@ -1,0 +1,40 @@
+% !TeX root = ../surface-characters.tex
+\section{境界の一点を中心とする容量}
+\label{sec:a-condenser-at-a-boundary-point}
+
+面積に関する Dirichlet 積分を使う．境界点 $b$ について
+$B_{R_0}(b)$ の閉包を境界座標 $\xi$ の近傍にとる．
+平行移動して $\xi(b)=0$ とする．$0<R<R_0$ に対し
+\begin{equation}\label{eq:a-condenser-at-a-boundary-point}
+   \operatorname{Cap}_b(R,R_0)=
+      \inf\left\{\int |df|^2\,d\nu :
+       \begin{array}{l}
+          f\in\mathcal D\cap C(Y),\quad 0\le f\le1,\\
+          f|_{B_R(b)}=1,\quad \operatorname{supp}f\subset B_{R_0}(b)
+       \end{array}\right\}
+\end{equation}
+と定める．ここで $\mathcal D$ は
+命題\ref{prop:the-dirichlet-space-for-area}の空間である．
+境界上に別の条件は課していない．
+\[
+                  h(R)=\sup_{z\in B_R(b)}|\xi(z)|
+\]
+とおく．$h(R)\le A(R)\le 2h(R)$ であり，$h(R)\to0$ となる．
+
+\begin{lemma}\label{lem:a-condenser-at-a-boundary-point}
+$h(R)<a$ で，半径 $a$ の閉半円板が $\xi(B_{R_0}(b))$ に入るとき
+\[
+                    \operatorname{Cap}_b(R,R_0)\le\frac{\pi}{\log(a/h(R))}.
+\]
+\end{lemma}
+\begin{proof}
+平面で $|z|\le h(R)$ において一，$|z|\ge a$ で零，
+間では $\log|z|$ に線型である関数を引き戻す．
+座標の二成分は局所的に $\mathcal D$ に属し，
+この関数は固定した $R$ で Lipschitz だから，零延長で上の試験となる．
+面積での Dirichlet 積分は平面での値に等しく，
+半円環の積分が上の右辺を与える．
+\end{proof}
+
+次の下界にも，座標の像が半径 $h(R)$ と同程度の半円板を
+含むことを必要としない．

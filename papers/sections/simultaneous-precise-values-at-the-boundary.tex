@@ -1,0 +1,49 @@
+% !TeX root = ../surface-characters.tex
+\section{境界で同時に使う精密値}
+\label{sec:simultaneous-precise-values-at-the-boundary}
+
+$\cN\subset A$ とし，$Z$ は
+定理\ref{thm:a-field-with-constant-divergence-in-the-frames}の場である．
+$0<r_j<1/20$ の可算個の開球 $B_j=B_{r_j}(b_j)$ に対し
+\begin{equation}\label{eq:the-price-in-the-metric-of-the-flux}
+  \mathfrak b(\{B_j\})
+       =m\Big(\bigcup_j 2B_j\Big)
+              +\int |Z|\sup_j\frac{{\boldsymbol 1}_{2B_j}}{r_j}\,dm
+\end{equation}
+と定める．集合 $D\subset Y$ を覆うこのような球族での下限を
+$\mathfrak b(D)$ と書く．可算劣加法性があり，球を小さくする条件を
+強める必要があるときには，明示した半径以下で被覆を選ぶ．
+次節ではこの量を抑える他の費用も用いる．
+
+\begin{lemma}\label{lem:simultaneous-precise-values-at-the-boundary}
+$K$ が座標近傍内のコンパクト集合で，$u_j$ がこの近傍で
+局所的に $W^{1,2}(m)$ に属する可算個の関数であるとする．
+任意の $\epsilon>0$ に対し，$\mathfrak b(\{B_i\})<\epsilon$ の
+開球族であって $K'=K\setminus\bigcup_i B_i$ 上で全ての
+$u_j$ の精密値が存在して相対的に連続となるものをとれる．
+ここで精密値 $u_j^*(b)$ は
+$\|u_j-u_j^*(b)\|_{2,B_R(b)}\to0$ を満たす値をいう．
+\end{lemma}
+\begin{proof}
+$3/2<l<2$ なら $Z\in L^{l/(l-1)}(m)$ なので，
+$\sum m(B_i)r_i^{-l}<\delta$ のとき
+$\mathfrak b(\{B_i\})\le C_l(\delta+\delta^{1/l})$ である．
+実際，倍加性を使い，上限の $l$ 乗を $l$ 乗の和で抑える．
+
+$u=u_j$ を固定し，$K$ に中心があり
+\[
+            \int_{B_r}|du|^2\,dm>A\,m(B_r)r^{-l}
+\]
+となる十分小さい半径の球を考える．
+五倍球による被覆補題で互いに素な球を選び，その五倍球を除く．
+除く球についての $m(B_i)r_i^{-l}$ の和は，$K$ の固定近傍での
+二乗積分の $C/A$ 倍以下である．近傍と半径の上限は，
+十倍球が座標近傍にコンパクトに入るように選ぶ．
+残った中心では Poincaré 不等式により
+$\|u-u_{B_r}\|_{2,B_r}\le C\sqrt A\,r^{1-l/2}$ が一様に成立する．
+半径を半減する和と近い中心の球平均の比較で精密値と
+その相対連続性を得る．可算個に対し費用を配分すればよい．
+\end{proof}
+
+特に，精密値が存在しない点の集合は $\mathfrak b$ が零である．
+相対連続性には，境界上の集合だけでなく，内側も含む $K'$ を使う．

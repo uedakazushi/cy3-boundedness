@@ -1,0 +1,48 @@
+% !TeX root = ../surface-characters.tex
+\section{平面に移した容量の主要項}
+\label{sec:the-leading-constant-for-a-planar-condenser}
+
+\begin{proposition}\label{prop:the-leading-constant-for-a-planar-condenser}
+前節の容量について
+\begin{equation}\label{eq:the-leading-constant-for-a-planar-condenser}
+       \lim_{R\downarrow0}\operatorname{Cap}_b(R,R_0)\log(1/h(R))=\pi
+\end{equation}
+である．
+\end{proposition}
+\begin{proof}
+上界は前節による．下界では $h=h(R)$ とし，
+許された $f$ を平面に移し，閉半平面上に零延長したものを $g$ とする．
+境界での面積の積分の一致から，$g$ は連続な Sobolev 関数で
+\[
+             E:=\int_{\mathbb H}|Dg|^2\,dz=\int |df|^2\,d\nu
+\]
+である．特に境界上に中心のある半円のほとんど全ての半径で，
+半円に沿う制限は両端を含めて絶対連続である．
+これは中心を除く半円環での極座標と Fubini の定理による．
+
+$B_R(b)$ は $b$ から各点への最短線を含むから連結である．
+従って $h/2<t<h$ の各半円上に $g=1$ の点がある．
+一方，
+\[
+  \int_{h/2}^h\frac{dt}{t}
+          \int_0^\pi |\partial_\alpha g(t e^{\ii\alpha})|^2\,d\alpha
+                         \le E .
+\]
+よってある $t\in(h/2,h)$ で半円上の平均 $G(t)$ は
+$1-C\sqrt E$ 以上となる．$B_{R_0}(b)$ の像を半径 $a'$ の
+開半円板に含める．ここで開とは閉半平面に相対的な意味である．
+$G(a')=0$ なので，半径方向の Cauchy--Schwarz の不等式により
+\[
+            1\le C\sqrt E+\sqrt{E\log(2a'/h)/\pi}.
+\]
+実際，$\pi\int_t^{a'}s|G'(s)|^2\,ds\le E$ を使った．
+従って
+\[
+       \operatorname{Cap}_b(R,R_0)
+              \ge\big(C+\sqrt{\log(2a'/h)/\pi}\big)^{-2}
+\]
+であり，主張が従う．
+\end{proof}
+
+この主要項の係数は半円の角が $\pi$ であることによる．
+$Y$ の距離での半径を，平面の半径と同一視していない．
