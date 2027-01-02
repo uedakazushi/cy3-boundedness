@@ -1,0 +1,65 @@
+% !TeX root = ../interval-cylinders.tex
+\section{時間平均による定数性}
+\label{sec:cylinder-time-constant}
+
+\begin{proposition}\label{prop:cylinder-time-constant}
+部分列で $\pi[a:b]$ なる一つの点があり，
+$Z_i^0\to\pi[a:b]$ が帯の内側で局所二乗強収束として成り立つ．
+さらに $a+bP(m)$ が零でない高さの範囲で
+\begin{equation}\label{eq:cylinder-time-constant}
+               b_i^0(y)-F(m(t_i^0(y)))\longrightarrow0
+                \quad\text{局所的に測度収束で},\qquad
+               F(m)=\frac b{a+bP(m)}
+\end{equation}
+となる．
+\end{proposition}
+\begin{proof}
+$z_i$ の原始関数 $Z_i^1$ をとり，同じ内点で零とする．
+$|z_i|\le1$ なので部分列で局所一様に Lipschitz 関数 $Z^1$ に
+収束する．まず固定した小さい $T_0>0$ と，その時間幅での
+流れが内側にある初期点の範囲をとる．
+
+\proofstep{同じ軌跡上の積分}
+補題\ref{lem:cylinder-projective-flow}を各固定時間
+$0<u\le T_0$ までに使い，時間積分する．さらに
+補題\ref{lem:cylinder-level-approximation}と有界圧縮を使うと
+\[
+      \mathbf E\int_0^{T_0}
+         |z_i(f_i(y_i(u)))-Z_i^0(y_i(0))|\,du\longrightarrow0 .
+\]
+$|df_i|^2$ を掛けてもよい．
+切断のない部分で $d f_i(y_i(u))/du=|df_i|^2$ だから
+\begin{align*}
+     & Z_i^1(f_i(y_i(T_0)))-Z_i^1(f_i(y_i(0)))\\
+     &\hspace{12mm}=
+       Z_i^0(y_i(0))\big(f_i(y_i(T_0))-f_i(y_i(0))\big)+o_{L^1}(1).
+\end{align*}
+ここで軌跡が切断の領域に入る事象の確率は消える．
+積分の変数変換には単調な滑らかな関数と Lipschitz な原始関数の
+合成を用いた．
+
+\proofstep{初期高さの関数}
+初期の質量座標を $m$ とし，$\zeta(m)=f(t(m))$ と書く．
+高さの差の極限は $\zeta(m+T_0)-\zeta(m)$ であり，
+固定した内側で正の下界をもつ．よって初期点での $Z_i^0$ は
+その質量座標での連続関数
+\[
+      \frac{Z^1(\zeta(m+T_0))-Z^1(\zeta(m))}
+                                   {\zeta(m+T_0)-\zeta(m)}
+\]
+に一乗平均で近づく．
+任意の内側の小開区間で制限した体積確率を使えるので，
+異なる $T_0$ で得る連続関数は重なりで等しい．
+同じ結論を流れの終点に用いるには，初期点で得た
+局所一乗収束と有界圧縮を使う．
+従って補題\ref{lem:cylinder-projective-flow}によって，
+得られた関数は質量座標の十分小さな任意の正の移動で不変である．
+ゆえに一定となり，長さは一である．
+有界性から局所二乗収束も従う．
+
+最後に同次座標の式を解けば，分母に正の絶対値の下界がある
+コンパクト部分で \eqref{eq:cylinder-time-constant}となる．
+\end{proof}
+
+射影直線を用いたので，$b=0$ に対応する恒等的に零の関数と，
+$b\ne0$ で分母が一点で消える場合をまだ許している．

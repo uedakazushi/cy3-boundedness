@@ -1,0 +1,50 @@
+% !TeX root = ../interval-cylinders.tex
+\section{可換成分に加わる平方}
+\label{sec:cylinder-extra-plus}
+
+質量座標の関数として
+\[
+             u=\log(\varrho/L),\qquad
+             N=\frac{\varrho^2}{\mathcal A L L_2^2 |J_0|}
+\]
+とおく．$J_0$ の規格化で $N$ は正の定数倍だけ変わる．
+
+\begin{proposition}\label{prop:cylinder-extra-plus}
+次の不等式が成り立つ．
+\begin{equation}\label{eq:cylinder-extra-plus}
+           -D_m^2 u\ \ge\
+             \left\{\frac32(u')^2+
+                    2\left(\frac{u'}2-(\log N)'\right)^2\right\}dm .
+\end{equation}
+\end{proposition}
+\begin{proof}
+補題\ref{lem:cylinder-axis-traces}で用いた
+$B_i^+$ の軸とその複素直交補での二乗の下界を強める．
+$W_i^0$ の各実直線とその $J$ 倍では対角値が等しいから，
+その値を $x_1,x_2$ とすると，直交補における二乗は少なくとも
+\[
+                 2x_1^2+2x_2^2=(x_1+x_2)^2+(x_1-x_2)^2
+\]
+である．従って同補題の下界に
+$(\tr((P_{1,i}-P_{2,i})B_i^+))^2$ の下極限を加えられる．
+
+$B_i^+=B_i^f-B_i^-$ だから，命題\ref{prop:cylinder-second-line}より
+この跡の差の弱極限は
+\[
+                        q(2l_2-h+l+g)+d_0 .
+\]
+$u,v,w$ と $z$ を用い，以下の微分を質量に関して書くと
+\[
+  \begin{aligned}
+     d_0&=z-v'/2,\qquad (\log\mathcal A)'=(u'+w')/2,\\
+     (\log N)'&=u'+v'/2-w'/2-2(\log L_2)'-z,\\
+     q(2l_2-h+l+g)+d_0&=u'/2-(\log N)' .
+  \end{aligned}
+\]
+弱下半連続性を使い，$2m_*\lambda^+=-D_m^2 u$ に代入すれば
+\eqref{eq:cylinder-extra-plus}となる．
+\end{proof}
+
+係数 $\alpha$ を二方向の跡で決められなかったことに対応して，
+二つの平方が \eqref{eq:cylinder-two-defect-squares}と
+\eqref{eq:cylinder-extra-plus}で別々に現れる．

@@ -1,0 +1,41 @@
+% !TeX root = ../interval-cylinders.tex
+\section{凹性の余りに含まれる二つの平方}
+\label{sec:cylinder-two-defect-squares}
+
+質量座標で
+\[
+            v=\log T,\qquad w=\log S,\qquad
+                       z=\frac{F}{\sqrt{S T}}
+\]
+とする．以下の微分はこの座標でのものである．
+
+\begin{proposition}\label{prop:cylinder-two-defect-squares}
+第五の格子が階数一のとき
+\begin{equation}\label{eq:cylinder-two-defect-squares}
+          -\frac{D_m^2 T}{T}\ \ge\
+                       \frac12\left((w')^2+(2z-v')^2\right)dm .
+\end{equation}
+\end{proposition}
+\begin{proof}
+第\ref{sec:cylinder-visible-energy}節で $D_i^0$ を作るときに
+引いた三項は，補題\ref{lem:cylinder-axis-traces}の
+\eqref{eq:cylinder-axis-lagrangian}の下界を与えた項である．
+すなわちそれらの和の極限測度は
+\[
+                 q\left(\tfrac12(h+l)^2+
+                                   \tfrac14(2g+l-h)^2\right)dt
+\]
+以上である．ここで $h,l,g$ の定義には長さに関する微分を用いている．
+残った項は補題\ref{lem:cylinder-visible-energy}と
+命題\ref{prop:cylinder-no-interior-pole}により
+$(z-v'/2)^2\,dm$ 以上となる．
+従って $2m_*\lambda^-=-D_m^2 v$ に対する下界は
+\[
+             \big((v')^2+\tfrac12(w')^2+2(z-v'/2)^2\big)\,dm .
+\]
+$D_m^2 v=D_m^2 T/T-(v')^2\,dm$ を使えばよい．
+\end{proof}
+
+$T$ の一次性の成り立つ開区間では両方の平方が消える．
+そのとき，第二の平方の消滅が，二方向の平均から
+角のずれを決定できる場合に相当する．

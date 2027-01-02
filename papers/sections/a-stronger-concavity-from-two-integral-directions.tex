@@ -1,0 +1,28 @@
+% !TeX root = ../interval-cylinders.tex
+\section{二つの整数方向から得る強い凹性}
+\label{sec:cylinder-stronger-ratio}
+
+\begin{proof}[定理\ref{thm:cylinder-stronger-ratio}の証明]
+$A_i^*, B_i^*$ が有界なので，ともに正の有限な極限をもつ
+部分列をとる．命題\ref{prop:cylinder-global-fifth-law}より
+$b\ne0$ である．
+\eqref{eq:cylinder-translation-determinant}の左辺は
+$(2A_*H_2/C_2)|b|N$ であり，稠密な高さで正整数となる．
+補題\ref{lem:cylinder-fifth-length-continuous}で連続性があるので
+一定である．従って命題\ref{prop:cylinder-extra-plus}から
+\[
+                            -D_m^2u\ge 2(u')^2\,dm
+\]
+を得る．これは $\exp(2u)=(\varrho/L)^2$ の凹性である．
+$T$ の凹性と二変数の重みつき幾何平均を用いれば
+\[
+                  \varrho^{4/3}=(\exp(2u))^{1/3}T^{2/3}
+\]
+も質量座標で凹である．
+$d(\varrho^{4/3})/dm=4\,d(\varrho^{1/3})/dt$ と，変数変換が
+増加であることから，長さについての $\varrho^{1/3}$ の凹性を得る．
+\end{proof}
+
+ここでの二つの整数は，平坦トーラスの二つの実方向に対する
+異なる測り方である．周長が一つ直前の長さと同程度である場合に
+用いた曲面の交叉形式の分母の評価を必要としない．

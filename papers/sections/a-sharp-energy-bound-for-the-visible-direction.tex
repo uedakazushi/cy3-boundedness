@@ -1,0 +1,91 @@
+% !TeX root = ../interval-cylinders.tex
+\section{一方向の二乗の下界}
+\label{sec:cylinder-visible-energy}
+
+補題\ref{lem:cylinder-tensor-circle}の $E_i$ と
+第\ref{sec:cylinder-second-circle}節の $P_{W,i}$ を用い，
+\begin{align*}
+     D_i^0={}&|B_i^-|^2-\tfrac12(H_i^0)^2\\
+         &-\tfrac12\big((\tr(P_{E,i}B_i^-))^2
+                             +(\tr(P_{W,i}B_i^-))^2\big)
+\end{align*}
+とおく．ここで $H_i^0=B_i^f(n_i,n_i)-B_i^f(e_i,e_i)$ である．
+二つの平面に制限した跡のない部分の二乗と，
+異なるブロックを結ぶ成分の二乗が残るので $D_i^0\ge0$ である．
+$F$ は \eqref{eq:cylinder-time-constant}とし，分母の零点を
+除いて
+\[
+         d_0(m)=\frac{F(m)}{\sqrt{S(m)T(m)}}
+                            -\frac12\frac{d\log T}{dm}
+\]
+とする．
+
+\begin{lemma}\label{lem:cylinder-visible-energy}
+分母の零点を除いた帯で，$(t_i^0)_*(D_i^0\mu_i)$ の任意の
+部分列弱極限は
+\begin{equation}\label{eq:cylinder-visible-energy}
+                              d_0(m(t))^2\varrho(t)\,dt
+\end{equation}
+以上である．
+\end{lemma}
+\begin{proof}
+\proofstep{円筒上の二乗}
+第\ref{sec:cylinder-one-local-limit}節の選択に，
+\eqref{eq:cylinder-time-constant}の誤差の絶対値を一で切ったものと，
+\eqref{eq:cylinder-tensor-circle}の二時刻の誤差の二乗を加える．
+中心の高さは $\lambda^-$ の原子を避ける．
+命題\ref{prop:cylinder-one-local-limit}により
+\[
+               F(m(t_*))=\mathcal A(t_*)L(t_*)\,\alpha/\varrho(t_*)
+\]
+である．
+$P_{E,i}$ はこの円筒の固定球で $E$ の射影に二乗強収束する．
+実際，補題\ref{lem:cylinder-tensor-circle}の証明の
+第四の長さでのテンソルの計算と球平均の移行により，
+$\mathcal T_{i,S}$ は円筒の枠で $P_e+P_E+\gamma(S,L_1)P_n$
+に二乗で近づく．$e_i,n_i$ の成分も強収束し，
+今加えた誤差を使えばよい．従って $P_{W,i}$ にも同じことが言える．
+
+水平の $u_1,u_2$ とその $J$ 倍の枠を用いると，
+$D_i^0$ の弱下半連続性による下界には
+$(P_{11}-P_{22})^2$ を使える．
+実際，水平の跡なし対角部分は差の二乗の半分を与え，
+垂直の二方向では反可換性から符号が逆で同じ二乗を与える．
+これは二つのブロックから跡を引く直交射影の係数が強収束し，
+$B_i^-$ の成分が弱収束することによる．
+まず滑らかな部分のコンパクト集合内で行い，非負性を用いて
+尽くせばよい．
+補題\ref{lem:cylinder-flat-single-direction}から
+ほとんど全ての切片で
+\[
+          \frac1{\mathcal A}\int_K(P_{11}-P_{22})\,dA
+                         =q_*(\alpha-H_*/2)=d_0(m(t_*))
+\]
+となる．
+
+\proofstep{高さの窓の平均}
+\[
+              d_i^*(\zeta)=\frac1{2r_i}
+                           \int_{|f_i-\zeta|<r_i}D_i^0\,d\mu_i
+\]
+とおく．上で選んだ中心 $o_i$ において
+\[
+               \liminf_i d_i^*(f_i(o_i))
+                            \ \ge\ d_0(m(t_*))^2/q_*^2 .
+\]
+実際，窓は極限で $|x|<1/q_*$ である．二乗平均の下界を
+その内側で使い，$\mu_i(B'_1)/r_i\to a$ と
+$a w_0\mathcal A=1/q_*$ を用いればよい．
+
+この不等式を極限の測度の下界に移す．
+$d_0(m(t))^2/q(t)^2$ は分母の零点を避けた内側で有界であり，
+$\lambda^-$ の原子以外で連続である．
+固定した正数以上の不足が残る $\zeta$ の集合の長さは零に近づく．
+そうでなければ \eqref{eq:cylinder-level-flux}と $|df_i|$ の上界から
+その逆像の $\mu_i$ 測度は一様に正である．
+その中から上の条件を課した中心を選べて矛盾する．
+従って $d_i^*\,d\zeta$ の極限はこの有界関数に $d\zeta$ を
+掛けたもの以上である．
+連続試験については窓平均を除いても極限は変わらないから，
+$d\zeta=q\,dt$ として \eqref{eq:cylinder-visible-energy}を得る．
+\end{proof}

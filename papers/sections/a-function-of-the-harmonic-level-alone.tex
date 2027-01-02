@@ -1,0 +1,39 @@
+% !TeX root = ../interval-cylinders.tex
+\section{調和関数の値だけによる近似}
+\label{sec:cylinder-level-approximation}
+
+$f_i$ の値の区間の内側で
+\begin{equation}\label{eq:cylinder-level-approximation}
+         z_i(\zeta)=\frac1{2 r_i\ell_i}
+                   \int_{|f_i-\zeta|<r_i} Z_i^0|df_i|^2\,d\mu_i
+\end{equation}
+とおく．$\ell_i$ は \eqref{eq:cylinder-level-flux}の定数である．
+従って $|z_i|\le1$ である．
+
+\begin{lemma}\label{lem:cylinder-level-approximation}
+任意の内側の閉区間を使い，
+\[
+                     Z_i^0-z_i(f_i)\longrightarrow0
+                        \quad\text{二乗積分で}
+\]
+となる．
+\end{lemma}
+\begin{proof}
+そうでなければ一定の差が残る正の測度の集合をとれる．
+その割合が下から抑えられた $r_i$ 球の中心で
+命題\ref{prop:cylinder-one-local-limit}を使う．
+$Z_i^0$ はこの球の任意の固定倍で
+$\pi[1-P(m(t_*))F_\circ:F_\circ]$ という同じ定数に
+$m_i$ について一乗収束する．
+一方，$y\in B'_1$ に対する
+$\{|f_i-f_i(y)|<r_i\}$ は，
+$|df_i|$ の上界と補題\ref{lem:cylinder-mass-per-level}により
+一つの固定倍の球に含まれる．
+$\mu_i(B'_1)/r_i$ が有界だから
+\eqref{eq:cylinder-level-approximation}より，
+$z_i(f_i(y))$ は $B'_1$ で同じ定数に一様に近づく．
+これは選択した集合の割合に反する．
+\end{proof}
+
+この証明で用いるのは，ほとんど全ての中心付近での一乗収束である．
+各点そのものにおける極限の一意性は必要ない．

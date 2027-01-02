@@ -4779,4 +4779,32 @@ def check_long_circle_normalization():
 
 check_long_circle_normalization()
 
+def check_one_circle_and_two_defects():
+    """Sections 175-190. Projection, determinant and both square completions."""
+    from sympy import symbols, Rational as R, factor, Matrix
+    p,q,P,Q = symbols('p q P Q')
+    x,y = Matrix([1-P*p,p]),Matrix([1-Q*q,q])
+    assert factor(x.row_join(y).det()-(q-p+p*q*(Q-P)))==0
+    u,v,w,z,l = symbols("u v w z l")
+    def difference(a,b):
+        return (a*(v**2+(w*w+(2*z-v)**2)/2)
+                -b*(z**2+(w+v)*z/2)-(a*v-b*z)**2)
+    assert factor(difference(R(3,2),R(6,5))-R(3,4)*(w-2*z/5)**2-6*z*z/25)==0
+    assert factor(difference(1,R(8,9))-(v-2*z/3)**2/2-(w-4*z/9)**2/2)==0
+    h,j,g = (u+v)/2,(v-u)/2,(u+w)/2
+    logN = 2*h-g-j-2*l-z
+    assert factor(2*l-h+j+g+z-v/2-u/2+logN)==0
+    r,s,t,e,V,d,mu,L,H,area,A,F,L2 = symbols("r s t e V d mu L H area A F L2")
+    C = r**2*s*t*e/V
+    B = d*r*e**2/(s*t)
+    a,W = mu/r,symbols('w0')
+    assert factor(r**3*e**3*d/(6*V)-B*C/6)==0
+    assert factor(V*mu/r**6/(s/r*t/r*e/r)-a/C)==0
+    rho = W*a*area
+    assert factor((A*W*a*F/L2)*(H*W*a/(C*L*L2))*area-
+                  A*H*rho**2*F/(C*area*L*L2**2))==0
+
+
+check_one_circle_and_two_defects()
+
 print("Auxiliary equalities and finite checks passed.")

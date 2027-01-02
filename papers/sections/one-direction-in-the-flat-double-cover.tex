@@ -1,0 +1,46 @@
+% !TeX root = ../interval-cylinders.tex
+\section{平坦な被覆で見える一つの方向}
+\label{sec:cylinder-flat-single-direction}
+
+第\ref{sec:cylinder-long-normalization}節の仮定と記号を用い，
+ここから $k'=1$，すなわち $v_i/t_i\to0$ とする．
+対数の条件 \eqref{eq:cylinder-log-threshold}は保つ．
+命題\ref{prop:cylinder-one-character-flat}と
+系\ref{cor:cylinder-four-cones}により，
+$K$ は平坦トーラスまたはその反転商である．
+平坦トーラス自身，または反転商を与えるトーラスを
+$\overline K$ とする．格子 $\Gamma$ は $\overline K$ の上で
+一定の長さ $\ell$ の平行な元 $\ell u_1$ で生成される．
+$u_2=Iu_1$ とする．両者の符号が同時に変わっても対角値は変わらない．
+
+\begin{lemma}\label{lem:cylinder-flat-single-direction}
+命題\ref{prop:cylinder-common-factor}の定数 $\alpha$ は
+ほとんど全ての軸座標 $x$ について
+\begin{equation}\label{eq:cylinder-flat-single-direction}
+      \alpha=\frac1{\mathcal A}\int_K \mathcal R(u_1,u_1)\,dA
+        =\frac{H_*}{2}
+           +\frac1{q_*\mathcal A}\int_K (P_{11}-P_{22})\,dA
+\end{equation}
+となる．ここで $t_*$ は $\lambda^-$ の原子でないものとし，
+$P_{jk}$ は補題\ref{lem:cylinder-horizontal-weak}の証明の
+$B_i^-$ の水平成分の弱極限である．
+\end{lemma}
+\begin{proof}
+命題\ref{prop:cylinder-recovery-class}の式を
+$\overline K$ の分岐点を除いた部分に引き戻し，
+ほとんど全ての軸の切片で $Z=u_1$ に適用する．
+$\eta=\mathcal R(\,\cdot\,,u_1)-\alpha u_1^\flat$ は二乗可積分で，
+有限集合を除き局所 $W^{1,2}$ の関数の大域的な弱微分である．
+平行方向に沿うほとんど全ての閉じた直線の上で積分が零になることを，
+トーラスの周期格子の基底をなす二方向で使う．
+実際，有限集合を避ける平行な円周の帯では Fubini の定理により
+弱微分のその方向成分が円周上の関数の微分となる．
+有限集合を通る平行線は零測度である．
+従って $\eta$ の平坦座標での平均が零となり，第一式を得る．
+第二式は補題\ref{lem:cylinder-horizontal-weak}の二つの対角値の
+一つ目と \eqref{eq:cylinder-shrinking-trace}による．
+\end{proof}
+
+二つの対角値の和だけでこの係数を決めることはできない．
+以下ではこの係数に相当する量を区間の上で先に決定し，
+残る差の二乗を凹性の不等式に含める．

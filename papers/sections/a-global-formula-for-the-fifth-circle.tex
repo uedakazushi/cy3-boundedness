@@ -1,0 +1,48 @@
+% !TeX root = ../interval-cylinders.tex
+\section{第五の円周の区間全体での式}
+\label{sec:cylinder-global-fifth-law}
+
+\begin{proposition}\label{prop:cylinder-global-fifth-law}
+部分列をとって，内部 $(0,1)$ 全体で
+\eqref{eq:cylinder-no-interior-pole}の形の一つの $F$ をとれる．
+第\ref{sec:cylinder-visible-energy}節の選択をした各円筒で
+\begin{equation}\label{eq:cylinder-global-fifth-law}
+                 \alpha=\frac{\varrho(t_*)}{\mathcal A(t_*)L(t_*)}\,
+                                                    F(m(t_*))
+\end{equation}
+が成り立つ．特に $A_i^*$ が有界ならば $F$ は恒等的に零ではない．
+\end{proposition}
+\begin{proof}
+内側の区間を増やし，部分列を対角にとる．
+$P$ の積分定数は初めから共通にした．
+二つの帯の重なりで，第四の長さの積座標は共通に使える．
+実際，長さ $L$ と測度の係数 $w$ は同じである．
+また二つの調和座標での $\nabla f_i$ は直径単位で
+局所二乗の差が消える．これは重なりで極限の微分が一致し，
+勾配が二乗強収束するからである．
+二つの $\mathfrak a_i$ の差の絶対値は積座標の微分の上界により
+\[
+        C\frac{r_i^2}{s_i^3}\int_{B_{M s_i}(y)}
+                         |\nabla f_i^{(1)}-\nabla f_i^{(2)}|\,d\mu_i
+\]
+以下である．この球の規格化した体積が確率的に有界であり，
+球平均は測度収束で零に近づくから，符号は測度の消える集合の外で
+一致する．従って可算な族の選択を同じにし，符号だけを
+各帯で調整すればよい．
+
+二つの係数の比較には
+\eqref{eq:cylinder-unique-coefficient}を用いる．
+この式では補題\ref{lem:cylinder-long-kernel}の証明により，
+右辺の $\mathfrak n_i$ の重みを $1+G_i^{\mathrm{long}}$ に
+替えてもよい．
+従って二つの異なる調和関数に対する重みの上界があれば十分であり，
+$\mathfrak i_i$ は共通である．
+\eqref{eq:cylinder-tight-minimum}と係数の測度収束により，
+二つの $F$ は重なりで一致する．
+局所的に定数か \eqref{eq:cylinder-no-interior-pole}の分数で
+表されるから，連結性により全域で同じ表示をもつ．
+各円筒での等式は補題\ref{lem:cylinder-visible-energy}の証明で
+得たものである．
+$A_i^*$ の上界があれば，正の有限値に収束する部分列をとり
+命題\ref{prop:cylinder-common-factor}で $\alpha\ne0$ となる．
+\end{proof}

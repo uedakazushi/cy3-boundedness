@@ -1,0 +1,80 @@
+% !TeX root = ../interval-cylinders.tex
+\section{垂直二平面の中の一つの直線}
+\label{sec:cylinder-second-line}
+
+\begin{proposition}\label{prop:cylinder-second-line}
+$P_{W,i}$ の像を $W_i^0$ と書く．
+$E_i,W_i^0$ は $J E_i=W_i^0$ となるように選べる．
+さらに $W_i^0$ を可測に二つの直交する実直線に分け，
+その射影を $P_{1,i},P_{2,i}$ として，長さ座標で
+$l_2=(\log L_2)'$ と書けば
+\begin{align}
+          \tr(P_{1,i}B_i^f)&\rightharpoonup q l_2,\qquad
+          \tr(P_{2,i}B_i^f)\rightharpoonup q(h-l-g-l_2),
+                                           \label{eq:cylinder-second-line}\\
+          \tr((P_{2,i}-P_{1,i})B_i^-)&\rightharpoonup d_0(m(t)).
+                                           \label{eq:cylinder-minus-line}
+\end{align}
+弱収束は第\ref{sec:cylinder-second-circle}節の意味である．
+\end{proposition}
+\begin{proof}
+\proofstep{熱核から決まる直線}
+補題\ref{lem:cylinder-tensor-circle}で
+$|P_{E,i}JP_{E,i}|$ は二乗積分で零に近づく．
+固定次元の二平面の空間のコンパクト性により，
+$e_i,n_i$ の直交補内で Lagrange 平面に取り直す変更を
+二乗積分で零に近づけられる．可算稠密な枠で極小値を近似して
+可測に選べばよい．この変更は弱極限に影響しない．
+
+第\ref{sec:cylinder-averaged-tensor}節の時刻を $S_0 t_i^2$ に
+替えたテンソル $\mathcal T^2_{i,S_0}$ に対し
+\begin{equation}\label{eq:cylinder-second-line-tensor}
+     \mathcal T^2_{i,S_0}
+          =P_{e,i}+P_{n,i}+P_{E,i}
+                   +\gamma(S_0,L_2(t_i^0)) P_{1,i}+o_{L^2(\mu_i)}(1)
+\end{equation}
+となる直線を選べる．
+これは補題\ref{lem:cylinder-tensor-circle}の球平均の証明を
+第五の長さで行ったものである．
+詳しくは，命題\ref{prop:cylinder-fifth-data}による
+実四方向は $U\oplus\R n_0$，円周方向は $\R R u_1$ である．
+前者の平面の近似は，第四の長さの熱核で選んだものに一致する．
+実際，第四の長さのテンソルの近似は
+$r_i$ 単位の固定球で二乗平均で誤差が消え，
+その誤差の $t_i$ 球での平均も有界な密度の中心では確率収束で消える．
+枠の成分は命題\ref{prop:cylinder-fifth-data}で二つの単位に
+共通である．射影の差の二乗を最小化し，
+補題\ref{lem:cylinder-tensor-circle}の二種類の球平均を使えば，
+\eqref{eq:cylinder-second-line-tensor}を得る．
+$S_0$ を正の有理数に固定すれば $\gamma(S_0,L_2)$ は
+内側で正の下界をもつから，この直線は誤差を除いて一意であり，
+選択した円筒での極限も $\R R u_1$ となる．
+ここで中心の選択に同式の誤差の二乗も加える．
+
+\eqref{eq:cylinder-averaged-tensor}の時刻を同様に替え，
+\eqref{eq:cylinder-fifth-length-continuous}の高さの微分
+$g+l-h+\gamma(S_0,L_2)l_2$ と比較する．
+\eqref{eq:cylinder-second-circle}で最初の三つの射影の寄与を
+引き，$\gamma$ で割れば第一の直線の式を得る．
+他方は二平面の跡から引けばよい．
+
+\proofstep{反可換成分の差}
+$R=-J|_E$ だから，選んだ円筒での
+$\tr((P_{2,i}-P_{1,i})B_i^-)$ の弱極限は $P_{11}-P_{22}$ となる．
+補題\ref{lem:cylinder-visible-energy}の最後の窓の計算を，
+$D_i^0$ の代わりにこの差で行う．
+今度は切片での平均の等式により窓の極限が
+$d_0(m(t_*))/q_*^2$ に等しい．
+実際，窓の境界と特異点は零測度だから，二乗有界性により
+連続試験に制限する誤差を任意に小さくできる．
+また窓の平均は $\zeta$ に関して局所一様可積分である．
+幅 $2r_i$ の確率核で，この差の二乗と一をそれぞれ
+$\mu_i$ に掛けて押し出した測度を平均する．
+前者の積分は有界，後者は一乗で局所一様可積分である．
+後者については $\mu_i$ を
+$|df_i|^2\mu_i/q(t_i^0)^2$ に替える全変動の誤差が消え，
+\eqref{eq:cylinder-level-flux}が使えるからである．
+両者の幾何平均が窓での絶対値を抑える．
+前と同じ中心の選択で測度収束するから，一乗収束が得られ，
+\eqref{eq:cylinder-minus-line}となる．
+\end{proof}

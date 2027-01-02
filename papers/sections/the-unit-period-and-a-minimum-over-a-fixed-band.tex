@@ -1,0 +1,43 @@
+% !TeX root = ../interval-cylinders.tex
+\section{周期一の原始形式の選択}
+\label{sec:cylinder-unit-minimum}
+
+区間の内側の帯をとり，その少し外までを含む内側の帯を $I^+$ と書く．
+第四の長さでの積座標を系\ref{cor:cylinder-calibration-in-measure}と
+同じく可算な族で選び，各点 $y$ で $\sigma_y=\sigma(P_i)$ と書く．
+符号は $\mathfrak a_i(\sigma_y)>0$ とする．
+命題\ref{prop:cylinder-typical-product}の近似と符号を得られない
+例外集合の測度は零に近づく．
+\[
+  M_i(y)=\inf\left\{\mathfrak n_i(C):
+       \supp C\subset I^+,\quad \mathfrak i_i(C)=1,\quad
+                    dC=b\,\sigma_y\ \text{となる } b\in\R\ \text{がある}\right\}
+\]
+とおく．$C$ は滑らかな実三形式である．
+空集合の下限及び例外集合の値は $+\infty$ とする．
+有限の場合は下限に一を足した値以下の一組 $C_i(y),b_i^0(y)$ を
+固定する．四形式は可算個であり可測に選べる．
+無限の場合は $b_i^0(y)=0$ とする．
+
+\begin{lemma}\label{lem:cylinder-unique-coefficient}
+$\mathfrak i_i(C)=\mathfrak i_i(C')=1$，
+$dC=b\sigma_y,\ dC'=b'\sigma_y$ とし，両者は $I^+$ に台をもつとする．
+このとき
+\begin{equation}\label{eq:cylinder-unique-coefficient}
+    |b-b'|\le \epsilon_i\big(|b'|\mathfrak n_i(C)+|b|\mathfrak n_i(C')\big),
+                   \qquad \epsilon_i\to0 .
+\end{equation}
+$\mathfrak a_i(\sigma_y)$ が正の下界をもち，
+両者の大きさ $\mathfrak n_i$ が有界なら，係数は有界で差は消える．
+\end{lemma}
+\begin{proof}
+$b'C-b C'$ に補題\ref{lem:cylinder-long-kernel}を使う．
+また $|b|\,\mathfrak a_i(\sigma_y)\le C_1\mathfrak n_i(C)$ は
+\eqref{eq:cylinder-long-error}による．
+\end{proof}
+
+以後，帯の内側の閉区間をいくらでも小さくしてよい．
+台を許す $I^+$ を変更しても，二つの帯を含む内側の帯に
+補題\ref{lem:cylinder-long-kernel}を使える．調和関数は共通の
+ものを使ってもよいし，異なるときには積座標の向きと重みの比較が
+必要になる．この点は第\ref{sec:cylinder-global-fifth-law}節で扱う．

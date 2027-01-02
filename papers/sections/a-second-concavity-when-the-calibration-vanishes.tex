@@ -1,0 +1,55 @@
+% !TeX root = ../interval-cylinders.tex
+\section{累積積分を用いた凹関数}
+\label{sec:cylinder-second-weighted-concavity}
+
+$J_0(m)=a+bP(m)$ とおく．
+$a,b$ は共通の非零定数倍を許す．
+この関数は内部で消えず，$z=(\log|J_0|)'$ を満たす．
+
+\begin{proposition}\label{prop:cylinder-second-weighted-concavity}
+\[
+              G=T^{3/2}|J_0|^{-6/5},\qquad
+                         G_1=T|J_0|^{-8/9}
+\]
+はともに凹である．さらに
+\begin{equation}\label{eq:cylinder-strict-weighted}
+        -\frac{D_m^2 G}{G}\ge
+               \left(\frac34(w'-2z/5)^2+\frac6{25}z^2\right)dm .
+\end{equation}
+特に $b\ne0$ ならば $G$ は狭義凹であり，
+$|F|\le C T^{-9/8}$ である．
+\end{proposition}
+\begin{proof}
+$w$ は局所 $W^{1,2}$ であり，
+$J_0'=b/\sqrt{S T}$ から
+\[
+                 z'=-z^2-\tfrac12(w'+v')z
+\]
+が弱微分として成り立つ．
+$G_{p,d}=T^p |J_0|^{-d}$，$p>0$ とする．
+前節の不等式を用いると
+\begin{align*}
+   -\frac{D_m^2G_{p,d}}{G_{p,d}}
+   &=-pD_m^2v+\{d z'-(p v'-d z)^2\}\,dm \\
+   &\ge\Big\{
+       (3p/2-p^2)(v')^2+\tfrac p2(w')^2
+       +(2p-d-d^2)z^2\\
+   &\hspace{28mm}+(2pd-2p-d/2)v'z-\tfrac d2 w'z
+                                            \Big\}\,dm .
+\end{align*}
+$(p,d)=(3/2,6/5)$ とすると $(v')^2$ と $v'z$ の係数が
+同時に消え，平方を完成すれば \eqref{eq:cylinder-strict-weighted}を得る．
+$(p,d)=(1,8/9)$ では中括弧は
+\[
+               \tfrac12(v'-2z/3)^2+\tfrac12(w'-4z/9)^2
+\]
+となる．最後の評価は正の凹関数 $G_1$ の全域での有界性と
+$F=b/J_0$ による．
+\end{proof}
+
+\begin{proof}[定理\ref{thm:cylinder-single-fifth-law}の証明]
+命題\ref{prop:cylinder-global-fifth-law}，
+\ref{prop:cylinder-two-defect-squares}と
+\ref{prop:cylinder-second-weighted-concavity}を合わせればよい．
+$b=0$ なら $G$ は $T^{3/2}$ の定数倍となる．
+\end{proof}

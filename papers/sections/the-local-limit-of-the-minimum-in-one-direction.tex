@@ -1,0 +1,57 @@
+% !TeX root = ../interval-cylinders.tex
+\section{一方向の係数の局所極限}
+\label{sec:cylinder-one-local-limit}
+
+この節以降，中心を選ぶとき，積座標の精度を上げる際の
+例外集合が各固定 $B'_R$ で $m_i$ 測度零に近づくことを課す．
+すなわち，十分ゆっくり精度を上げたときの例外集合の指示関数に
+極大不等式を用いる．この条件は正の測度の集合からの中心の選択を
+妨げない．同様に，一様有界で直径単位の帯で一乗積分が消える
+可算個の誤差についてこの条件を課せる．以下この選択を
+第\ref{sec:cylinder-shrinking-trace}節の中心に加える．
+
+\begin{proposition}\label{prop:cylinder-one-local-limit}
+この中心で命題\ref{prop:cylinder-common-factor}の部分列をとると，
+各固定球 $B'_R$ で $m_i$ に関する測度収束として
+\begin{equation}\label{eq:cylinder-one-local-limit}
+           b_i^0\ \longrightarrow\
+               F_\circ=\frac{\mathcal A(t_*)L(t_*)}{\varrho(t_*)}\,\alpha
+\end{equation}
+である．また $M_i$ はこの球で確率的に有界である．
+直径単位の各内側の閉区間でも
+\begin{equation}\label{eq:cylinder-tight-minimum}
+       \lim_{C\to\infty}\limsup_i\mu_i\{M_i+|b_i^0|>C\}=0
+\end{equation}
+となる．
+\end{proposition}
+\begin{proof}
+$B'_R$ で条件に反する正の割合の集合があれば，
+そこから有界な密度で根を選ぶ．
+補題\ref{lem:cylinder-local-calibration}の証明で，
+\eqref{eq:cylinder-shift-at-continuity}の代わりに
+\eqref{eq:cylinder-common-factor}と
+\eqref{eq:cylinder-measurable-slope}の二つを用いる．
+この証明には $R=1$ は必要なく，任意の固定球で行える．すると
+\[
+       -\frac{K_i(c)}{a A_i^*\mathcal P(c)}
+                   \longrightarrow\frac{\alpha}{a Q_0}=F_\circ .
+\]
+補題\ref{lem:cylinder-widen-support}も格子の階数によらず使える．
+従ってさらに部分列での結合で，ほとんど確実に，根の
+$\sigma_y$ に対し \eqref{eq:cylinder-local-calibration}の
+最後の値を $F_\circ$ とした結論を得る．
+$\mathfrak i_i$ の値で割って周期を一にする．
+これにより根での $M_i$ に有界な上界が存在し，
+選択した $C_i(y)$ と比較しても
+補題\ref{lem:cylinder-unique-coefficient}より同じ係数の極限を得る．
+これは $M_i$ が発散する集合の選択にも，係数の差が固定値以上
+残る集合の選択にも反する．
+
+最後に \eqref{eq:cylinder-tight-minimum}に反すれば，
+大きさが発散する集合の割合が下から抑えられた $r_i$ 球の中心を
+系\ref{cor:cylinder-calibration-in-measure}の証明のように選ぶ．
+そこで前半に反する．
+\end{proof}
+
+$\alpha$ が円筒によらず高さの関数となることはこの段階では
+分からない．次に係数を射影直線で比較する．

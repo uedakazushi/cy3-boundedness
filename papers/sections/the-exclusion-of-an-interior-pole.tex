@@ -1,0 +1,26 @@
+% !TeX root = ../interval-cylinders.tex
+\section{内部での極の除外}
+\label{sec:cylinder-no-interior-pole}
+
+\begin{proposition}\label{prop:cylinder-no-interior-pole}
+命題\ref{prop:cylinder-time-constant}の $a+bP(m)$ は
+帯の内部で零にならない．従って
+\begin{equation}\label{eq:cylinder-no-interior-pole}
+           F\equiv0\qquad\text{または}\qquad
+           F(m)=\frac1{c_0+P(m)}
+\end{equation}
+であり，後者では符号が一定である．
+\end{proposition}
+\begin{proof}
+$b\ne0$ で $a+bP(m_0)=0$ なら，
+$P'$ は正で連続だから，$|F(m)|$ はその近くで
+$|m-m_0|^{-1}$ と比較できる．
+$\sqrt{S T}$ には内側で上下界があり，$(\log T)'$ は局所有界
+だから，$d_0^2$ の $m_0$ の近くでの積分は無限大である．
+他方，$D_i^0$ は内側で一乗有界なので，
+補題\ref{lem:cylinder-visible-energy}を
+$m_0$ を除いた近傍を尽くす閉集合で使えば有界であり矛盾する．
+\end{proof}
+
+射影直線での収束だけからは，分母の零と符号の変化を除けない．
+ここでは二つの水平な対角成分の差を使って初めてこれを除いた．

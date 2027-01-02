@@ -1,0 +1,56 @@
+% !TeX root = ../interval-cylinders.tex
+\section{第五の円周の周長の連続性}
+\label{sec:cylinder-fifth-length-continuous}
+
+\begin{lemma}\label{lem:cylinder-fifth-length-continuous}
+部分列で第五の円周の周長を内部の正の連続関数 $L_2(t)$ として
+とれる．すなわち，中心の選択に下の熱核の最大値の条件を加えると
+$1/\ell=L_2(t_*)$ である．
+$\log L_2$ は局所 $W^{1,2}$ に属する．
+\end{lemma}
+\begin{proof}
+時刻の係数を $S_0>0$ とし，直径単位で
+\[
+          M^2_{i,S_0}(y)=
+                   \log\left(\frac{t_i^4}{r_i^2s_i}
+                                        p^i_{S_0 t_i^2}(y,y)\right)
+\]
+とおく．上添字 $2$ は第二の円周を示し二乗ではない．
+補題\ref{lem:cylinder-diagonal-at-circle}の証明で，
+今度は長さ $1,r_i,u_i,s_i$ が $t_i$ より真に大きいから，
+球の質量の典型的な大きさは $t_i^4/(r_i^2s_i)$ となる．
+同じ対角の微分評価 \cite[式(20.6)]{XLi}により
+$\langle df_i,dM^2_{i,S_0}\rangle$ の二乗積分の上極限も
+$S_0$ によらず有界である．
+従って \eqref{eq:cylinder-level-average}で $M^2_{i,S_0}$ を使った
+条件つき平均は部分列で連続な関数 $m^2_{S_0}$ に局所一様収束し，
+\eqref{eq:cylinder-level-energy}を満たす．
+
+中心で全ての正の有理数 $S_0$ について
+\eqref{eq:cylinder-level-maximal}と同じ条件をこの量にも課す．
+第五の長さの単位での測度は
+\[
+       \frac{r_i^2s_i}{t_i^4}\,\mu_i
+                        =a_i^0\frac{a_i}{b_i^4}m_i .
+\]
+命題\ref{prop:cylinder-fifth-data}より，典型的な極限測度は
+実四方向の Lebesgue 測度と円周の Haar 確率測度の積の
+$aQ_0=w(t_*)/L(t_*)$ 倍であり，円周の周長は
+命題\ref{prop:cylinder-one-character-flat}によりその円筒で一定である．
+従って命題\ref{prop:cylinder-area-at-height}の窓での平均の計算が使え，
+\begin{equation}\label{eq:cylinder-fifth-length-continuous}
+          m^2_{S_0}(f(t_*))=\log\frac{\mathcal A(t_*)L(t_*)}{\varrho(t_*)}
+                 -2\log(4\pi S_0)+\log\theta(S_0,1/\ell)
+\end{equation}
+である．
+実際，典型的な中心での対角値の収束から $r_i$ の固定倍の球で
+測度収束が従い，最大値の条件により一乗収束を得る．
+高さの窓は \eqref{eq:cylinder-mass-per-level}で抑えられる．
+$S_0\downarrow0$ のとき，最後の項と $\tfrac12\log(4\pi S_0)$ の
+和は $\log(1/\ell)$ に近づく．
+命題\ref{prop:cylinder-continuous-circle}と同じく微分の二乗上界と
+稠密な高さでの同定を使えばよい．
+\end{proof}
+
+これにより，\eqref{eq:cylinder-translation-determinant}の値は
+その仮定の下で区間内部全体で一定の正整数である．

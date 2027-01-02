@@ -1,0 +1,46 @@
+% !TeX root = ../interval-cylinders.tex
+\section{係数を射影直線で見る}
+\label{sec:cylinder-projective-coefficient}
+
+$0<m_b<1$ を一つ固定して，
+\[
+                P(m)=\int_{m_b}^{m}\frac{du}{\sqrt{S(u)T(u)}}
+\]
+とおく．$P$ は内部で $C^1$ 級，$P'>0$ である．
+$\R\mathbb P^1$ の同次座標 $[a:b]$ に，単位円の点
+\[
+              \pi[a:b]=\frac{(a^2-b^2,2ab)}{a^2+b^2}
+\]
+を対応させる．この同相を使い，帯上の関数
+\begin{equation}\label{eq:cylinder-projective-coefficient}
+        Z_i^0(y)=\pi[1-P(m(t_i^0(y)))b_i^0(y):b_i^0(y)]
+\end{equation}
+をとる．$b_i^0$ が零のときにもこの定義を使える．
+
+\begin{lemma}\label{lem:cylinder-projective-flow}
+補題\ref{lem:cylinder-axis-flow}の流れで
+\[
+                  Z_i^0(y_i(T_0))-Z_i^0(y_i(0))\longrightarrow0
+\]
+が確率及び一乗平均で成り立つ．
+\end{lemma}
+\begin{proof}
+各端点で $M_i,b_i^0$ は時刻ごとの有界圧縮と
+\eqref{eq:cylinder-tight-minimum}により確率的に有界である．
+これらを補題\ref{lem:cylinder-axis-flow}の結合に加え，部分列で
+両端の $b_i^0$ が $b_1,b_2$ に収束し，
+$M_i$ が有界な標本で考える．
+命題\ref{prop:cylinder-two-heights}の閉形式の証明は
+$d C_{i,j}=b_{i,j}^0\sigma_j$，$\mathfrak i_i(C_{i,j})=1$
+でそのまま使える．従って $m_1=m(t(0)), m_2=m(t(T_0))$ として
+\[
+                 b_1-b_2=b_1b_2(P(m_2)-P(m_1)).
+\]
+これは二つの組 $(1-P(m_j)b_j,b_j)$ の行列式が零であることに
+等しい．いずれの組も零でないので二つの射影直線の点は一致する．
+任意の部分列でこの議論ができ，関数は有界だから主張を得る．
+\end{proof}
+
+この流れは勾配の流れであり，一つの軌跡が同じ高さにある点を
+全て通るわけではない．次に，その高さの幅 $r_i$ の範囲の
+比較を用いる．
