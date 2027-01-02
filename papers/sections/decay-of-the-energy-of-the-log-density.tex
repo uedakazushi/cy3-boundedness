@@ -1,0 +1,58 @@
+% !TeX root = ../disk-tangents.tex
+\section{密度の対数のエネルギーの冪による減衰}
+\label{sec:decay-of-the-energy-of-the-log-density}
+
+\begin{theorem}\label{thm:decay-of-the-energy-of-the-log-density}
+内部で一様に $s_1>0$，$0<\sigma<1$，$C>0$ を選べて
+\begin{equation}\label{eq:decay-of-the-energy-of-the-log-density}
+    \int_{B_s^i(z)} |dH_i|^2\,d\nu_i
+                   \le C s^{2\sigma},\qquad
+     \operatorname{osc}_{B_s^i(z)} H_i\le C s^\sigma
+                                \qquad(0<s\le s_1)
+\end{equation}
+である．従って $\rho$ は $Z^\circ$ で正かつ局所 Hölder 連続な
+代表をもち，$\rho_i$ はそこに局所一様収束する．
+\end{theorem}
+\begin{proof}
+\proofstep{環にあるエネルギー}
+$J_z(s)=\int_{B_s^i(z)}g_i^2\,d\nu_i$ とする．前節で
+$\chi$ を $B_s^i(z)$ 上で一，$B_{2s}^i(z)$ の外で零，
+$1/s$-Lipschitz として用いる．
+\eqref{eq:uniform-interior-area-estimates}より，$|d\chi|$ の項は
+$C_1(J_z(2s)-J_z(s))^{1/2}$ 以下である．残る項は
+\[
+ C\left(\int_{B_{2s}^i(z)} (|C_i|+g_i)^2\,d\nu_i\right)^{1/2}
+                                           J_z(2s)^{1/2}
+\]
+以下である．\eqref{eq:logarithmic-cutoffs-in-the-interior}により
+$s$ が十分小さいときこの係数は $1/4$ 以下にできる．従って
+\[
+       J_z(s)\le2C_1^2\big(J_z(2s)-J_z(s)\big)+J_z(2s)/8 .
+\]
+移項すると $J_z(s)\le\lambda J_z(2s)$，$\lambda<1$ となる．
+固定した小半径での一様上界から半減を繰り返し，第一式を得る．
+
+\proofstep{振幅}
+$m_i$ について Poincaré 不等式を使うと，前記の上界と
+\eqref{eq:uniform-interior-area-estimates}から半径 $s$ の球と
+その半分の球での平均の差は $C s^\sigma$ 以下となる．
+$H_i$ は内部で連続なので和をとれば，中心での値と球平均との
+差も同じ形で抑えられる．近くの二点では共通の球を介して比較し，
+半径の上限を少し減らして第二式を得る．
+
+\proofstep{代表}
+$Z^\circ$ のコンパクト集合に向かう部分は
+定理\ref{thm:boundary-convergence-for-disks}により境界から離れている．
+従って \eqref{eq:density-at-a-given-distance-from-the-boundary}と
+振幅の評価から，任意の部分列でさらに部分列をとって
+$H_i$ を局所一様収束させられる．
+\cite[命題9.12(1)]{XLi}の確率収束により，極限は
+$\mathfrak m$ ほとんど至る所で $\log\rho$ に等しい．
+全台の測度によりこの連続な代表は一意であり，列全体で結論を得る．
+\end{proof}
+
+特に $d_Z(z,b)\le K$，$z\in Z^\circ$ に対して
+\[
+          c_K\min(1,d_Z(z,\partial Z))^{2/5}\le\rho(z)\le C_K
+\]
+となる．境界への距離の収束にも境界の収束を使った．

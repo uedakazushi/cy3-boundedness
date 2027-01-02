@@ -1,0 +1,56 @@
+% !TeX root = ../disk-tangents.tex
+\section{全ての縦の切片における凹性}
+\label{sec:vertical-slices-with-an-affine-parameter}
+
+\begin{theorem}\label{thm:vertical-slices-with-an-affine-parameter}
+$u_0$ を固定し，
+$\{v:(u_0,v)\in\Omega\}$ の一つの連結成分 $I$ を考える．
+$G$ はこの切片に局所一乗の跡 $G_{u_0}$ をもち，ほとんど至る所
+$0<G_{u_0}<\infty$ である．$v_*\in I$ をとると，
+\begin{equation}\label{eq:vertical-slices-with-an-affine-parameter}
+       s(v)=\int_{v_*}^v G_{u_0}(r)\,dr
+\end{equation}
+は狭義増加であり，$R(u_0,v)$ は $s(v)$ の正の凹関数である．
+特に $a<v<b$，$[a,b]\subset I$ なら
+\[
+        R(u_0,v)\ge\min\{R(u_0,a),R(u_0,b)\}.
+\]
+さらに $G^{-1}\partial_vR\in L^\infty_{\mathrm{loc}}(\Omega)$ である．
+\end{theorem}
+\begin{proof}
+\proofstep{各切片の跡}
+$\Omega$ にコンパクトに入る長方形上で，
+$G,G^{-1}$ は前々節により $W^{1,1}$ に属する．
+従って $u$ の関数として $v$ の $L^1$ に値をとる連続な代表をもつ．
+実際，ほとんど全ての二つの切片の $L^1$ 距離は間の長方形での
+$|\partial_u G|$ あるいは $|\partial_u(G^{-1})|$ の積分以下である．
+これらの代表は小さい長方形への制限と両立する．任意の切片を
+ほとんど全ての切片で近似して，両方ともほとんど至る所で収束する
+部分列をとれば，その跡も互いに逆数である．
+
+\proofstep{凹性}
+ほとんど全ての切片で，$R$ は局所絶対連続で，
+$G^{-1}\partial_v R$ は非増加な代表をもつ．
+実際，前節の式を長方形内で二つの一変数の非負試験の積に使い，
+$v$ の試験で可算稠密な族をとればよい．
+従って $a<v<b$ のとき
+\begin{equation}\label{eq:the-three-point-inequality-on-a-vertical-slice}
+  \frac{R(u_0,v)-R(u_0,a)}{\int_a^v G_{u_0}(r)\,dr}
+      \ge \frac{R(u_0,b)-R(u_0,v)}{\int_v^b G_{u_0}(r)\,dr}.
+\end{equation}
+両辺はそれぞれ非増加な関数の，左と右の区間での重みつき平均である．
+$R$ の連続性と前段でこの式を全ての切片に移せる．
+これで凹性と下界を得る．
+
+\proofstep{内部での傾き}
+少し大きい長方形の内部で考えると，$R$ は有界であり，
+各切片で上下に固定した長さの区間をとれる．その上での
+$G_{u_0}$ の積分は正の一様な下界をもつ．実際，逆数の積分に
+一様な上界があるので Cauchy--Schwarz の不等式を使えばよい．
+従って凹関数の傾きは小さい長方形で一様有界である．
+ほとんど全ての切片でこれが $G^{-1}\partial_v R$ の上界を与える．
+\end{proof}
+
+この方向は，第一の場合には境界流束の原始関数を拡大した第二座標の
+方向であり，第三の場合には大域的な原始関数を拡大した第一座標の
+方向である．水平な切片に同じ結論を仮定していない．

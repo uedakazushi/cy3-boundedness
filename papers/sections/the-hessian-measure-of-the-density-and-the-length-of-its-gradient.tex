@@ -1,0 +1,98 @@
+% !TeX root = ../disk-tangents.tex
+\section{密度の対数の Hessian と微分の長さ}
+\label{sec:the-hessian-measure-of-the-density-and-the-length-of-its-gradient}
+
+内部の等温座標で $d\nu_i=e^{2\phi}\,dz$ と書く．
+$dz$ はここでは平面の面積要素である．
+$\mathcal H_\phi$ はこの座標での Levi-Civita 接続による Hessian，
+すなわち
+\[
+    \mathcal H_\phi(h)=D^2 h-
+         (D\phi\otimes Dh+Dh\otimes D\phi-(D\phi\cdot Dh) I)\,dz
+\]
+とする．二階の微分が測度の場合は行列値測度として考える．
+
+\begin{lemma}\label{lem:the-hessian-measure-of-the-density-and-the-length-of-its-gradient}
+前々節の $s_0$ に対し，$s\le s_0$，$B_s^i(z)$ にコンパクトな
+台をもつ非負 Lipschitz 関数 $\chi$ をとる．$g_i=|dH_i|$ とすれば
+\begin{equation}\label{eq:the-hessian-measure-of-the-density-and-the-length-of-its-gradient}
+ \|\chi g_i\|_{L^2(\nu_i)}
+     \le C\int \big(|d\chi|g_i+
+                       \chi(|C_i|+g_i)g_i\big)\,d\nu_i .
+\end{equation}
+\end{lemma}
+\begin{proof}
+\proofstep{行列値測度の評価}
+$\phi$ は定数による尺度変更を含めている．
+\cite[定理84.1]{Surface}より等温座標で
+\[
+       \mathcal H_\phi(H_i)
+             =-\mathcal M-
+                 \big(c(DH_i)+2 DH_i\otimes DH_i\big)\,dz .
+\]
+$c$ は $C_i$ の単位枠成分に $e^\phi$ を掛けたものであり，
+$\mathcal M$ は非負の行列値測度である．跡をとると
+\[
+          \tr\mathcal M=-\Delta_0 H_i-3|DH_i|^2\,dz .
+\]
+実際，$c$ の跡は $DH_i$ である．これらは座標変更のもとで
+通常の二次形式の変換に従う．特に $\mathcal H_\phi(H_i)$ の
+平面での行列ノルムによる全変動測度と $\tr\mathcal M$ は，
+重なりで一致する．滑らかな等温座標の変更で二つの共形因子が
+面積の変換と相殺するためであり，分布の変換は平面内での
+平滑化によっても確かめられる．従って
+\begin{align}
+  \int\chi\,d|\mathcal H_\phi(H_i)|
+      &\le\int\chi\,d\tr\mathcal M
+                +\int \chi(|C_i|+2g_i)g_i\,d\nu_i\notag\\
+      &\le\int\big(|d\chi|g_i+
+                       \chi(|C_i|+2g_i)g_i\big)\,d\nu_i .
+                      \label{eq:trace-control-of-the-hessian-of-the-log-density}
+\end{align}
+最後は $-\Delta_0H_i$ に対する部分積分である．
+$\chi$ は平面で連続な $W^{1,2}$ 関数であり，一様かつ
+$W^{1,2}$ で近似できる．
+
+\proofstep{Hessian の近似}
+固定した $i$ で，台の近傍を有限個の等温座標で覆う．
+各座標で平滑化した $H_i$ を滑らかな非負の一の分割で足し，
+近傍で滑らかな $h_j$ をとる．各小座標で $h_j\to H_i$ が
+局所 $W^{1,2}$ で成立し，
+\begin{equation}\label{eq:smooth-approximation-of-the-measure-hessian}
+  \limsup_j\int\chi\,d|\mathcal H_\phi(h_j)|
+                       \le\int\chi\,d|\mathcal H_\phi(H_i)|
+\end{equation}
+となる．実際，各座標で $\mathcal H_\phi(H_i)$ を非負核で
+畳み込むと，平滑化した関数の Hessian との差は $L^1$ で零に近づく．
+接続係数が $L^2$ に属し，一次微分が $L^2$ で収束するためである．
+平滑化した測度の全変動には，元の全変動の平滑化を上界に使える．
+これに $\chi$ と一の分割の積を掛けて積分する．分割に微分が当たる
+項は，その微分の和が零なので，各近似から $H_i$ を引いて評価でき，
+やはり $L^1$ で消える．従って \eqref{eq:smooth-approximation-of-the-measure-hessian}
+を得る．
+
+\proofstep{長さへの移行}
+$g_{i,j}=e^{-\phi}|Dh_j|$ は局所的に $W^{1,2}(m_i)$ に属する．
+実際，$e^{-\phi}$ は等温座標の微分の長さであり，
+\cite[第53節，系74.1]{Surface}の局所有界性と
+$\phi$ の Sobolev 性から平面で局所的に $W^{1,2}$ に属する．
+これを曲面に戻すときは第\ref{sec:logarithmic-cutoffs-in-the-interior}節の
+$L_i$ と同じ近似を使える．
+また
+\[
+          |d g_{i,j}|\,d\nu_i\le d|\mathcal H_\phi(h_j)|
+\]
+である．これは $Dh_j$ の単位方向で Hessian の一つの添字を
+縮約したときの長さの上界である．共形因子の微分は
+$D(e^{-\phi})=-e^{-\phi}D\phi$ を使え，$Dh_j=0$ の上では
+長さの微分もほとんど至る所零となる．
+$\chi g_{i,j}$ に補題\ref{lem:a-two-dimensional-sobolev-inequality-on-small-balls}
+を使い，$g_{i,j}\to g_i$ の台上での $L^2(\nu_i)$ 収束と
+\eqref{eq:smooth-approximation-of-the-measure-hessian}で極限に移す．
+\eqref{eq:trace-control-of-the-hessian-of-the-log-density}と合わせて
+結論を得る．
+\end{proof}
+
+近似に必要な座標の個数や，個々の共形因子の上界は
+\eqref{eq:the-hessian-measure-of-the-density-and-the-length-of-its-gradient}
+の定数に入らない．

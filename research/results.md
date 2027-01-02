@@ -32,6 +32,8 @@ $d=H^3$、$c=Hc_2(X)$、$D$ は $H/d^{1/3}$ の Ricci 平坦計量の直径と�
 
 ## 曲率の上界を課さない二次元の極限
 
+**密度の内部正則性と縦の切片の凹性。** [円板の接空間稿定理1.9](../papers/sections/disk-tangents-setting.tex) により、第一、三の場合の二次元拡大極限で、規格化した密度は内部で正かつ局所 Hölder 連続であり、有界球で境界からの距離の $2/5$ 乗に比例する下界を持つ。二つの計量係数 $E,G$ の対数は平面の内部で局所 $W^{1,2}$ に属し、密度の二乗 $R=E/G$ は $R_{uu}+(R^2)_{vv}/2\le0$ を満たす。各縦の切片で $G\,dv$ を積分した変数に関し $R$ は凹である。[第80–82節](../papers/sections/the-hessian-measure-of-the-density-and-the-length-of-its-gradient.tex) で密度の勾配を強収束させ、[第86–88節](../papers/sections/vertical-concavity-of-the-density.tex) で双対な接続の一方向の不等式を移す。境界での正の下界や水平な切片での同じ凹性は主張しない。
+
 **二座標の計量と正の測度。** [円板の接空間稿定理1.8](../papers/sections/disk-tangents-setting.tex) で、第一、三の場合に、拡大極限の平面像の内部で $-\partial_{uu}G-\partial_{vv}E$ が非負測度になることを示す。$E,G$ は座標の勾配の長さの逆二乗である。[系76.1](../papers/sections/the-only-source-of-defect-and-its-size.tex) はこの測度を、二つの長さの積が任意に小さい範囲で対数の微分の重み付き二乗積分と比較する。極限前の接続の平坦性から極限でこの測度が消えるとは未証明である。
 
 **拡大した二座標の面積公式。** [円板の接空間稿定理1.7](../papers/sections/disk-tangents-setting.tex) は第一、三の場合に、一方の勾配の長さの二乗をかけた極限測度の押し出しが、像の平面の面積の定数倍であることを示す。定数は極限の密度の単位球での幾何平均である。小円の巻数と閉曲線の埋め方から次数の絶対値を一に決め、ヤコビアンの極限により正の符号を得る。境界の像の面積も零であり、二つの座標の勾配は強収束し直交する。[定理69.1](../papers/sections/the-weak-limit-of-the-flux-in-planar-coordinates.tex) により、滑らかな平面の試験を二座標に合成したとき、流束の極限は像の指示関数の分布微分で定まる。全ての接空間の平坦性や、像の周長の有限性は未証明である。

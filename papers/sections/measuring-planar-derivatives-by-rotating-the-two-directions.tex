@@ -1,0 +1,79 @@
+% !TeX root = ../disk-tangents.tex
+\section{二つの方向を回転して平面の微分を測る}
+\label{sec:measuring-planar-derivatives-by-rotating-the-two-directions}
+
+極限で $U=F_l$，$V=F_{1-l}$ とする．ここでの $V$ は
+第\ref{sec:interior-strong-convergence-of-the-log-density}節の証明に
+用いた逆数とは異なる．
+$\widetilde h=h\circ F^{-1}$ と書く．
+
+\begin{proposition}\label{prop:measuring-planar-derivatives-by-rotating-the-two-directions}
+$Z^\circ$ 内で任意のコンパクトな台をもつ $W^{1,2}$ 試験 $a$ に対して
+\begin{equation}\label{eq:the-interior-equations-for-both-limiting-coordinates}
+      \int\langle da,dU\rangle\,d\mathfrak m=0,\qquad
+          \int\langle da,dV\rangle\rho^{-2}\,d\mathfrak m=0 .
+\end{equation}
+$h\in W^{1,2}_{\mathrm{loc}}(Z^\circ,\mathfrak m)$ ならば
+$\widetilde h\in W^{1,2}_{\mathrm{loc}}(\Omega,du\,dv)$ であり
+\begin{equation}\label{eq:measuring-planar-derivatives-by-rotating-the-two-directions}
+         (\partial_u\widetilde h)\circ F
+               =\frac{\langle dh,dU\rangle}{\bar p^2},\qquad
+         (\partial_v\widetilde h)\circ F
+               =\frac{\langle dh,dV\rangle}{\bar q^2}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+\proofstep{回転した微分の発散}
+内部の球で Lipschitz 試験 $a$ をとり，
+\cite[補題2.10]{AH}で，対応する球内にコンパクトな台をもつ
+一様 Lipschitz 試験 $a_i$ による強近似をとる．
+$*$ は第\ref{sec:a-scalar-consequence-of-the-matrix-equation}節の回転
+である．等温座標の平面での外積と部分積分により
+\[
+        \int\langle da_i,*dv_i\rangle\,d\nu_i=0,\qquad
+        \int\langle da_i,*du_i\rangle\,d\nu_i=0 .
+\]
+実際，これは局所的に完全な一次形式を回転したときの
+発散の式で，$W^{1,2}$ で平滑化できる．
+$*Y'=-\rho_i X$，$*X=\rho_i^{-1}Y'$ であるから，
+\eqref{eq:an-error-in-the-orthonormal-frame}と密度の比較によって
+二つの積分はそれぞれ
+\[
+      -\tau_i^{-1}\int\langle da_i,du_i\rangle\,dm_i,\qquad
+       \tau_i^{-1}\int\langle da_i,dv_i\rangle\rho_i^{-2}\,dm_i
+\]
+と $o(1)$ しか違わない．
+定理\ref{thm:strong-convergence-from-the-area-identity}，
+\cite[定理4.6]{AH}と密度の局所一様収束により
+\eqref{eq:the-interior-equations-for-both-limiting-coordinates}を得る．
+一の分割と Lipschitz 近似により主張の試験が使える．
+
+\proofstep{平面の弱微分}
+まず $h$ を局所有界とする．$\phi\in C_c^\infty(\Omega)$ に対し
+$a=h(\phi\circ F)$ を使うと，直交性と面積の公式から
+\[
+   \int_\Omega\widetilde h\,\partial_u\phi\,du\,dv
+         =-\frac1\tau\int_Z(\phi\circ F)\langle dh,dU\rangle\,d\mathfrak m .
+\]
+$v$ については右辺の $U$ を $V$ に，$\mathfrak m$ を
+$\rho^{-2}\mathfrak m$ に替えればよい．従って主張の形が得られる．
+これらの微分の二乗和の平面での積分は，内部のコンパクト集合で，
+その逆像における $\int |dh|^2\,d\mathfrak m$ の定数倍以下である．
+実際，第一成分の微分の二乗の積分では，
+$du\,dv$ を $\tau^{-1}\bar p^2\,d\mathfrak m$ に替えられる．
+第二成分には $\bar q/\bar p=\rho$ の上下界を使えばよい．
+
+一般の $h$ では上下に切断して微分を二乗で収束させる．
+関数自身は平面で局所一乗可積分である．
+実際，$h$ の二乗と前節の $\bar p$ の四乗が局所可積分である．
+従って切断したものに平面の Poincaré 不等式を用いると
+関数も局所二乗で収束し，主張を得る．
+\end{proof}
+
+最後に，直交する二つの微分は本質次元二の余接空間の基底である．
+従って任意の上記 $h$ の微分はほとんど至る所
+\[
+           dh=((\partial_u\widetilde h)\circ F)dU+
+                              ((\partial_v\widetilde h)\circ F)dV
+\]
+と表示できる．

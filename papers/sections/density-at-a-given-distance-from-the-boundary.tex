@@ -1,0 +1,87 @@
+% !TeX root = ../disk-tangents.tex
+\section{境界からの距離を指定した密度の下界}
+\label{sec:density-at-a-given-distance-from-the-boundary}
+
+$\rho_i=\vartheta_i/\tau_i$，$H_i=\log\rho_i$ とする．
+前節までの $H$ に添字を付けた．記号 $B_s^i(z)$ は距離 $d_i$ による
+球を表す．$\delta_i(z)=\min(1,d_i(z,\partial Y))$ とおく．
+
+\begin{proposition}\label{prop:density-at-a-given-distance-from-the-boundary}
+各 $K\ge1$ で，十分先の $i$ について
+\begin{equation}\label{eq:density-at-a-given-distance-from-the-boundary}
+        c_K\delta_i(z)^{2/5}\le\rho_i(z)\le C_K
+               \qquad(z\in K D_i\cap Y^\circ)
+\end{equation}
+が成り立つ．さらに $d_i(z,\partial Y)\ge d_0>0$ ならば，
+$0<s<\min(1,d_0)/4$ で
+\begin{equation}\label{eq:uniform-interior-area-estimates}
+                 m_i(B_s^i(z))\asymp_{K,d_0}\nu_i(B_s^i(z))
+                                       \asymp_{K,d_0} s^2 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+\proofstep{上界}
+$M_s=m_i(B_s^i(z))/s^2$，$A_s=\nu_i(B_s^i(z))/s^2$ とする．
+$S=2K+2$ とすれば $A_S\ge c_K>0$ で $M_S$ は有界である．
+\cite[系231.2]{Surface}より
+\begin{equation}\label{eq:using-the-comparison-at-a-larger-radius}
+              M_s/A_s^2\le C M_S/A_S^2\le C_K\qquad(0<s\le S).
+\end{equation}
+内点の面積比と密度に関する \cite[定理64.1，83.1]{Surface}で
+$s\downarrow0$ とすると $\vartheta_i(z)\le C_K$ となる．
+$\tau_i\to\tau>0$ であり上界が従う．
+
+\proofstep{逆数の劣調和性}
+$V=e^{-H_i}$ とする．$\Delta_i$ を $m_i$ に関する Laplacian とすると，
+内部で
+\[
+              \Delta_i V\ge3 V|dH_i|^2\ge0 .
+\]
+実際，$dm_i=\tau_i e^{H_i}\,d\nu_i$ より，非負の試験に対し
+\[
+        -\int \langle dV,d\eta\rangle\,dm_i
+             =\tau_i\int\langle dH_i,d\eta\rangle\,d\nu_i
+                       \ge3\tau_i\int\eta |dH_i|^2\,d\nu_i
+\]
+である．\eqref{eq:a-scalar-consequence-of-the-matrix-equation}を
+使った．$H_i,V$ は各 $i$ で内部で連続かつ局所的に
+$W^{1,2}(m_i)$ に属する．これには
+\cite[命題43.1，定理83.1]{Surface}を使える．
+
+\proofstep{小球での反復}
+$s=\delta_i(z)/4$ とする．$0<a<b\le s$，
+$B_a^i(z)$ で一，$B_b^i(z)$ の外で零となる
+$1/(b-a)$-Lipschitz 切断を $\chi$ とする．
+$k\ge1$ とし，$\chi^2 V^{2k-1}$ で試験すると
+\[
+        \int |d(\chi V^k)|^2\,dm_i
+                       \le C (b-a)^{-2}\int_{B_b^i(z)}V^{2k}\,dm_i .
+\]
+これは $k/(2k-1)\le1$ と Cauchy--Schwarz の不等式による．
+補題\ref{lem:a-local-twelfth-power-estimate}を
+$B_s^i(z)$ でこの関数に適用する．平均の項も残し，積分を
+$m_i(B_s^i(z))$ で割って
+\[
+    \|V\boldsymbol1_{B_a^i(z)}\|_{12k,B_s^i(z)}
+      \le\left(\frac{C s}{b-a}\right)^{1/k}
+                   \|V\boldsymbol1_{B_b^i(z)}\|_{2k,B_s^i(z)} .
+\]
+$k=6^j$ として半径を $s(1+2^{-j})/2$ から次に縮める．
+$\sum_{j\ge0}(1+j)6^{-j}<\infty$ だから連続性も使って
+\[
+        V(z)\le C\|V\|_{2,B_s^i(z)}
+                  \le C_K A_s/M_s\le C'_K s^{-2/5}.
+\]
+二つ目は \cite[補題260.1]{Surface}の密度の逆数の評価である．
+最後は $A_s\le C$ と $M_s\ge c_K s^{2/5}$ による．後者は
+\cite[系232.1]{Surface}で半径 $S$ と比較すればよい．
+
+これで下界を得た．境界から指定しただけ離れた球では，
+上下界より $M_s\asymp_{K,d_0} A_s$ である．
+\eqref{eq:using-the-comparison-at-a-larger-radius}と合わせれば
+$A_s$ に正の下界を得る．
+\end{proof}
+
+以後，内部で一様というときは，$K D_i$ で境界からの距離が
+$d_0$ 以上の範囲を指す．定数は $K,d_0$ に依存してよく，近傍を
+扱うときは $K$ を増やし $d_0$ を減らす．

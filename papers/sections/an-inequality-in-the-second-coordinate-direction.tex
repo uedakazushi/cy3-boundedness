@@ -1,0 +1,85 @@
+% !TeX root = ../disk-tangents.tex
+\section{第二の方向での分布不等式}
+\label{sec:an-inequality-in-the-second-coordinate-direction}
+
+\begin{theorem}\label{thm:an-inequality-in-the-second-coordinate-direction}
+$\Omega$ の内部において
+\begin{equation}\label{eq:an-inequality-in-the-second-coordinate-direction}
+                        \partial_v(G^{-1}\partial_v R)\le0
+\end{equation}
+が分布で成立する．
+\end{theorem}
+\begin{proof}
+\proofstep{接続に関する平行な方向}
+$\nabla^-=\nabla-C_i$ とし，
+$\mathcal H^-(R_i)$ をこの接続による Hessian とする．
+\cite[定理84.1]{Surface}により $\mathcal H^-(R_i)\le0$ である．
+第\ref{sec:two-frames-and-the-inhomogeneous-error}節の場 $Y'=q e_2$ は
+\[
+        |\nabla^-Y'|\le C q f_i,\qquad
+                |\Div_{\rho_i^{-1}\nu_i}Y'|\le C q f_i
+\]
+を満たす．二つ目は
+\eqref{eq:the-two-area-divergences-in-the-frame}による．
+$0\le\phi\in C_c^\infty(\Omega)$ の引き戻しを $\phi_i$ とする．
+
+\proofstep{長さの切断と部分積分}
+滑らかな $[0,1]$ 値関数 $\chi$ を $[-1,1]$ で一，$[-2,2]$ の外で零
+とし，$T\ge1$ に対し $Y_T=\chi((\log q)/T)Y'$ とする．
+$\phi_i Y_T\otimes Y_T$ による Hessian の非正性から
+\begin{align}
+  \int dR_i(Y_T)d\phi_i(Y_T)\rho_i^{-1}\,d\nu_i
+   \ \ge -\int\phi_i\big(&dR_i(\nabla^-_{Y_T}Y_T)\notag\\
+               &+dR_i(Y_T)\Div_{\rho_i^{-1}\nu_i}Y_T\big)
+                                         \rho_i^{-1}\,d\nu_i .
+                 \label{eq:testing-with-the-truncated-parallel-direction}
+\end{align}
+この計算を正当化する．等温座標で $\phi_i$ と $Y_T$ の単位枠成分は
+有界な局所 $W^{1,2}$ 関数である．$R_i,\rho_i^{-1}$ も同様である．
+試験を平面で行うと，二つのベクトル成分の共形因子の逆数は
+$d\nu_i$ の係数と相殺する．非負の一の分割を用いて，
+$\rho_i^{-1}\phi_i$ とベクトルの単位枠成分を有界性を保ち局所
+$W^{1,2}$ で平滑化すれば，半正定値の行列の試験による近似を得る．
+二階微分の項は分布として一回部分積分すれば極限に移り，
+接続の項には局所 $L^2$ の係数と $DR_i$ の積を使える．
+積の微分則で整理したものが
+\eqref{eq:testing-with-the-truncated-parallel-direction}である．
+特に非連続な枠成分を特異測度に対し直接評価しない．
+
+右辺の絶対値は，固定した内部の範囲で
+\[
+         C_\phi\int q^2 |dR_i|\big(f_i+T^{-1}|d\log q|\big)\,d\nu_i
+                        \le C'_\phi\big(\|f_i\|_{L^2(\nu_i)}+1/T\big)
+\]
+以下である．右辺のノルムはその範囲でとる．
+前節と対数の微分の二乗上界を使った．左辺には $T\to\infty$ で
+優収束が使える．実際，$d\phi_i$ は面積に関して二乗可積分で
+$q^2 |dR_i|$ も同様である．
+
+\proofstep{空間の極限}
+これで
+\[
+     \int dR_i(Y')d\phi_i(Y')\rho_i^{-1}\,d\nu_i\ge-o(1)
+\]
+となる．$Y'$ を $dv_i$ に替えられる．実際，内部で差は十二乗で
+零に近づき，$|du_i|,|dv_i|,|Y'|$ は十二乗で有界である．
+$|dR_i|$ は二乗有界だから誤差は消える．
+命題\ref{prop:interior-strong-convergence-of-the-log-density}，
+定理\ref{thm:strong-convergence-from-the-area-identity}と
+\cite[定理4.6]{AH}により，極限で
+\[
+       \frac1\tau\int_Z\langle d(\rho^2),dV\rangle
+                 \langle d(\phi\circ F),dV\rangle\,\rho^{-2}\,d\mathfrak m
+                                                          \ge0 .
+\]
+詳しくは，二番目の内積は一乗で強収束し，六乗で有界だから
+三乗でも強収束する．一番目は $12/7$ 乗で有界で，
+$3/2$ 乗での弱収束が使える．これらは内部の有限個の球で使い，
+連続な一の分割を掛けて足せる．最後に
+\eqref{eq:measuring-planar-derivatives-by-rotating-the-two-directions}
+と測度の式から，左辺は
+$\int_\Omega G^{-1}\partial_v R\,\partial_v\phi\,du\,dv$ となる．
+\end{proof}
+
+密度自身の勾配を二乗で抑えるだけでは，切断の微分の項に
+長さの二乗が残る．ここで前節の評価を使った．

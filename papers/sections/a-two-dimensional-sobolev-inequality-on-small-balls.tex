@@ -1,0 +1,49 @@
+% !TeX root = ../disk-tangents.tex
+\section{内部の小球における一次の Sobolev 不等式}
+\label{sec:a-two-dimensional-sobolev-inequality-on-small-balls}
+
+\begin{lemma}\label{lem:a-two-dimensional-sobolev-inequality-on-small-balls}
+内部で一様に $s_0>0$ を選べて，$0<s\le s_0$，
+$B_s^i(z)$ にコンパクトな台をもつ $g\in W^{1,2}(m_i)$ に対し
+\begin{equation}\label{eq:a-two-dimensional-sobolev-inequality-on-small-balls}
+          \|g\|_{L^2(\nu_i)}\le C\int |dg|\,d\nu_i
+\end{equation}
+が成立する．
+\end{lemma}
+\begin{proof}
+前節で $m_i$ と $\nu_i$ は比較できるので $m_i$ で示す．
+$B=B_{A s}^i(z)$ を $m_i(B_s^i(z))\le m_i(B)/2$ となるような
+固定倍率 $A$ でとる．これは
+\eqref{eq:uniform-interior-area-estimates}による．
+$10B$ とそれに必要な球が内部に入るよう $s_0$ を選ぶ．
+$J_0=\int|dg|\,dm_i$ とする．$g$ は $B$ の半分で零なので，
+一次の Poincaré 不等式で $|g_B|\le C J_0/(As)$ となる．
+
+$B$ 内の Lebesgue 点 $x$ で，中心 $x$ の半径
+$t=2^{-j}As$ の球とその半径を半分にした球上の平均の差は
+\[
+                C\min\{t M(x),J_0/t\}
+\]
+以下である．$M$ は $|dg|$ の $m_i$ による極大関数とする．
+半径 $As$ の平均と $g_B$ との比較には $C J_0/(As)$ を使える．
+$t=(J_0/M(x))^{1/2}$ で二つの上界を使い分けて足すと
+\[
+       |g(x)|\le C\big(J_0/(As)+(J_0 M(x))^{1/2}\big) .
+\]
+$J_0=0$ なら初めから結論は明らかである．倍加測度の極大関数の
+弱一乗評価と $m_i(B)\le C(As)^2$ より
+$\lambda^2 m_i\{|g|>\lambda\}\le C J_0^2$ を得る．
+
+この式を $\min((|g|-2^j)_+,2^j)$ に使い，高さ $2^{j-1}$ での
+評価を $j\in\Z$ について足す．微分が残る部分は
+$2^j<|g|<2^{j+1}$ で互いに素であるから，
+\[
+   \int |g|^2\,dm_i\le C\sum_j 2^{2j}m_i\{|g|\ge 2^{j+1}\}
+       \le C'\sum_j\left(\int_{\{2^j<|g|<2^{j+1}\}}|dg|\,dm_i\right)^2
+       \le C'J_0^2
+\]
+となる．
+\end{proof}
+
+ここでの積分は確率測度に直していない．
+$L^2$ の左辺と微分の一乗の右辺の尺度は同じである．

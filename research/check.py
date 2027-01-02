@@ -4244,4 +4244,24 @@ def check_the_planar_second_order_inequality():
     assert simplify(q**2/(p*q)**2-1/p**2)==0
 check_the_planar_second_order_inequality()
 
+# Disk tangents §§77–88. Moser iteration, annular decay,
+# the trace exponent and transformations of the density equation.
+def check_the_planar_density_equations():
+    from sympy import exp,diff
+    s,k=symbols("s k",positive=True)
+    assert simplify(1-(2*k+R(1,8))/(2*k+1)-7/(16*k+8))==0
+    assert 3*R(1,12)+R(1,2)<1 and R(7,12)+R(1,3)<1
+    sigma=symbols("sigma",positive=True)
+    assert simplify(1-(2-2*sigma)/(2-sigma)-sigma/(2-sigma))==0
+    p,q,x=symbols("p q x",positive=True)
+    a,b,c,d,h,z=symbols("a b c d h z",real=True)
+    rho=q/p
+    assert simplify((p*q)**-1*rho*q**-2-1/(p*q)**2)==0
+    assert simplify(q**4/(p*q)/rho-q**2)==0
+    assert simplify(exp(-h)*diff(exp(3*h),h)-R(3,2)*diff(exp(2*h),h))==0
+    assert simplify(exp(h)*diff(exp(3*h),h)-R(3,4)*diff(exp(4*h),h))==0
+    assert expand((a+c)*x+(b+d)*z+2*(x*x+z*z)-3*(x*x+z*z)).subs({a:x-c,b:z-d}).expand()==0
+    assert R(2,3)+R(4,15)<1 and R(2,5)+2==R(12,5)
+check_the_planar_density_equations()
+
 print("Auxiliary equalities and finite checks passed.")

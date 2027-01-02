@@ -1,0 +1,62 @@
+% !TeX root = ../disk-tangents.tex
+\section{内部での密度の対数の強収束}
+\label{sec:interior-strong-convergence-of-the-log-density}
+
+\begin{proposition}\label{prop:interior-strong-convergence-of-the-log-density}
+$H_i\to \log\rho$ は内部で局所的に $W^{1,2}$ の強収束である．
+特に $R_i=\rho_i^2$ も $\rho^2$ に同じ意味で強収束する．
+\end{proposition}
+\begin{proof}
+\proofstep{正の分布による評価}
+$V_i=\rho_i^{-1}$，$V=\rho^{-1}$ とする．
+$Z^\circ$ にコンパクトに含まれる球と，そこに向かう球で考える．
+少し大きな球も内部にとる．第\ref{sec:density-at-a-given-distance-from-the-boundary}節
+の劣調和性と，固定倍率での局所二乗上界より，有界な連続
+$W^{1,2}$ 関数 $f$ で小さい方の球にコンパクトな台をもつものには
+\[
+              \left|\int \langle df,dV_i\rangle\,dm_i\right|
+                                           \le C\|f\|_\infty
+\]
+が成り立つ．実際，小さい球上で一となる非負 Lipschitz 切断
+$\chi$ を大きい球にとり，$\chi\|f\|_\infty\pm f$ を使う．
+定数は球によるが $i$ によらない．局所一様収束と
+\cite[定理4.2]{AH}から $V$ も局所 $W^{1,2}$ に属する．
+
+\proofstep{極限関数の近似}
+小さい球内で非負の Lipschitz 切断 $\eta_i$ をとる．
+少し小さい同心球上で一とし，Lipschitz 定数は一様とする．
+極限の球で，台に対応する部分の近くで $V$ と一致し，
+内部にコンパクトな台のある連続 $W^{1,2}$ 関数をとる．
+これは大きい球にコンパクトな台をもつ Lipschitz 関数 $w^j$ で
+一様かつ $W^{1,2}$ で近似できる．例えば切断した関数に正時刻の
+熱流を施し，同じ固定した近傍で一となる切断をもう一度掛ける．
+熱流のスペクトル表示とガウス上界により，それぞれ $W^{1,2}$ と
+一様収束を得る \cite[第11.2節，定理11.2の証明]{XLi}．
+\cite[補題2.10]{AH}で $w^j$ に $W^{1,2}$ で強収束する $w_i^j$ を
+とる．各 $j$ で Lipschitz 定数は $i$ によらないので，内部の
+固定した部分で局所一様収束もある．
+
+\proofstep{エネルギーの差}
+最初の式に $\eta_i^2(V_i-w_i^j)$ を入れる．
+$D_{ij}=\sup_{\operatorname{supp}\eta_i}|V_i-w_i^j|$ とすると
+\begin{align*}
+ \int\eta_i^2 |d(V_i-w_i^j)|^2\,dm_i
+    \le C D_{ij}
+           -\int\eta_i^2\langle dw_i^j,d(V_i-w_i^j)\rangle\,dm_i .
+\end{align*}
+ここで切断の微分と $dV_i$ の積には一様な一乗上界がある．
+$\lim_j\limsup_i D_{ij}=0$ である．
+$\eta_i$ は距離の固定関数で作り一様収束させてよい．
+各 $j$ で最後の積分には
+\cite[定理4.6]{AH}の強収束する勾配と弱収束する勾配の式を使える．
+実際 $|dw_i^j|$ は一様有界だから積は二乗有界である．
+極限は $\int \eta^2\langle dw^j,d(V-w^j)\rangle\,d\mathfrak m$ で，
+$j\to\infty$ で零となる．よって切断が一の球上で $V_i$ の勾配と
+$w_i^j$ の勾配の差はこの順の極限で二乗で零に近づく．
+$w_i^j$ の強収束は小さい球上でも成立するから，$V_i$ 自身も
+そこで強収束する．前節の局所一様収束と上下界により，
+$-\log V_i,V_i^{-2}$ にも連鎖律で同じ結論を得る．
+\end{proof}
+
+ここでは $V_i$ の Laplacian の二乗上界は必要ない．
+微分を強収束させるために使ったのは，符号と関数の局所一様収束である．

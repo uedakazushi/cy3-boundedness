@@ -274,3 +274,38 @@ $\mathfrak m$ は $\tau E\,du\,dv$ に移る．
 系\ref{cor:the-only-source-of-defect-and-its-size}により，
 差が零でなければその大きさを，積が任意に小さい部分での
 重みつきエネルギーで上下から評価できる．
+
+\subsection{密度の内部での収束と一方向の凹性}
+
+$u,v$ は前項と同じ順であり，$\rho=\vartheta/\tau$，
+$R=E/G$ とする．$R\circ F=\rho^2$ が成立する．
+
+\begin{theorem}\label{thm:interior-regularity-and-concavity-on-all-slices}
+第一，三の場合に $\rho$ は $Z^\circ$ で正の局所 Hölder 連続な代表を
+もち，$z\in Z^\circ\cap B_K(b)$ で
+\[
+            c_K\min(1,d_Z(z,\partial Z))^{2/5}\le\rho(z)\le C_K
+\]
+である．$\Omega$ の内部で
+\[
+   \log E,\log G\in W^{1,2}_{\mathrm{loc}},\qquad
+    \partial_{uu}R+\tfrac12\partial_{vv}(R^2)\le0,\qquad
+    \partial_v(G^{-1}\partial_v R)\le0 .
+\]
+各直線 $u=\mathrm{const}$ と $\Omega$ の交わりの各連結成分において，
+$R$ は $G\,dv$ を積分した変数の凹関数である．
+\end{theorem}
+
+密度の逆数が劣調和となることと
+\cite[系231.2]{Surface}の面積と質量の比較により，内部で
+面積，質量をともに半径の二乗と一様に比較する．
+補題\ref{lem:the-hessian-measure-of-the-density-and-the-length-of-its-gradient}
+では二次元での Sobolev 不等式に
+\cite[定理84.1]{Surface}の行列値の不等式を組み合わせる．
+これから密度の対数の一様な振幅の評価と勾配の強収束を得る．
+定理\ref{thm:two-logarithms-in-the-interior-of-the-plane}で平面の
+微分を測り，定理\ref{thm:an-inequality-in-the-second-coordinate-direction}
+では双対な接続の一方に関して平行になる方向を用いる．
+定理\ref{thm:vertical-slices-with-an-affine-parameter}で全ての
+縦の切片に移す．この凹性は元の距離の最短線に沿う凹性を
+意味しない．

@@ -1,0 +1,44 @@
+% !TeX root = ../disk-tangents.tex
+\section{内部での二つの長さの全ての冪}
+\label{sec:all-powers-of-the-two-lengths-in-the-interior}
+
+\begin{lemma}\label{lem:all-powers-of-the-two-lengths-in-the-interior}
+$P>0$ を固定すると，内部で一様に
+\[
+ \int_{\{z\in K D_i:\ d_i(z,\partial Y)\ge d_0\}}
+              (p^P+q^P+p^{-P}+q^{-P})\,d\nu_i\le C_{K,d_0,P}
+\]
+である．極限の $\bar p,\bar q$ にも内部のコンパクト集合で
+全ての正負の有限冪の可積分性がある．
+\end{lemma}
+\begin{proof}
+\proofstep{指数を二倍にする}
+$0<a\le P+1$ とする．
+$g=\chi\exp(a\min(|L_i|,T))$ とし，$\chi$ は内部で半径 $s$ の
+球の半分において一，球にコンパクトな台をもつ非負切断で，
+$|d\chi|\le4/s$ とする．
+\eqref{eq:a-two-dimensional-sobolev-inequality-on-small-balls}から
+\[
+  \|g\|_{L^2(\nu_i)}
+    \le C a \|dL_i\|_{L^2(B_s^i(z),\nu_i)}\|g\|_{L^2(\nu_i)}
+                       +\frac{4C}{s}\int_{B_s^i(z)}e^{a|L_i|}\,d\nu_i .
+\]
+$P$ を固定してから
+\eqref{eq:logarithmic-cutoffs-in-the-interior}により $s$ の上限を
+小さくすれば，第一項を左辺の半分で吸収できる．$T\to\infty$ と
+すると，右辺の積分の上界から，半分の球において指数 $2a$ の
+一様積分上界を得る．
+
+\proofstep{反復}
+$a=1$ では $e^{|L_i|}\le pq+(pq)^{-1}$ だから
+\eqref{eq:two-tails-of-both-fields}と密度の比較で上界がある．
+半径を半分にしながら必要な回数だけ前段を反復し，
+最終半径の球で指定した内部を覆う．この個数は倍加性で一様に
+抑えられる．$H_i$ はそこで一様有界であり，
+$2\log p=-L_i-H_i$，$2\log q=-L_i+H_i$ なので主張を得る．
+極限では第\ref{sec:passing-to-a-positive-defect-in-the-plane}節の
+確率収束と密度の比較を使えばよい．
+\end{proof}
+
+指数と積分上界は，境界に近づくときの同じ尺度の上界を
+与えるものではない．

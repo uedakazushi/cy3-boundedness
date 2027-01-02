@@ -1,0 +1,47 @@
+% !TeX root = ../disk-tangents.tex
+\section{密度の勾配に掛ける長さの冪}
+\label{sec:vertical-concavity-of-the-density}
+
+$R_i=\rho_i^2$ とする．ここで必要になる積の可積分性を示す．
+
+\begin{lemma}\label{lem:vertical-concavity-of-the-density}
+内部の指定した範囲 $D'_i$ で，任意の $a>0$ に対して一様に
+\begin{equation}\label{eq:vertical-concavity-of-the-density}
+    \int_{D'_i}(p^a+p^{-a}+q^a+q^{-a})|dR_i|^2\,d\nu_i\le C_a
+\end{equation}
+となる．
+\end{lemma}
+\begin{proof}
+\proofstep{二つの測度による積分}
+$\lambda_i=|dR_i|^2\nu_i$ とする．
+\eqref{eq:decay-of-the-energy-of-the-log-density}と上下界から
+$\lambda_i(B_s^i(z))\le C s^{2\sigma}$ を得る．
+$s_0$ を十分小さく固定し，$B=B_{s_0}^i(z)$ とする．
+$1<r<2$，$r>2-2\sigma$ とすると，局所 $W^{1,2}$ 関数 $f$ に
+\begin{equation}\label{eq:the-two-measure-estimate-for-the-log-density}
+     \|f\|_{L^r(B,\lambda_i)}
+              \le C_r\big(\|f\|_{L^r(6B,m_i)}+
+                                 \|df\|_{L^r(6B,m_i)}\big)
+\end{equation}
+が成り立つ．実際，$x\in B$ で半径 $s=2^{-j}s_0$ とその半分の
+球での平均の差を，Poincaré 不等式で
+\[
+          C s\left(s^{-2}\int_{B_{2s}^i(x)}|df|^r\,dm_i\right)^{1/r}
+\]
+で抑える．この $L^r(B,\lambda_i)$ ノルムは，積分順序を替えると
+$C s^{1-(2-2\sigma)/r}\|df\|_{L^r(6B,m_i)}$ 以下である．
+初めの平均を $f$ 自身のノルムで抑え，幾何級数を足せばよい．
+$\lambda_i\ll m_i$ なので通常の Lebesgue 点での値で足りる．
+
+\proofstep{長さへの適用}
+$f=\exp(\min(a|\log p|,T))$ とする．微分は
+$a e^{a|\log p|}|d\log p|$ 以下である．
+\eqref{eq:logarithmic-cutoffs-in-the-interior}で対数の微分の二乗上界が
+あり，補題\ref{lem:all-powers-of-the-two-lengths-in-the-interior}で
+指数関数に必要な全ての有限冪を使えるので，右辺は $T$ によらず
+抑えられる．$T\to\infty$ とし，$q$ についても同じ証明を使い，
+固定半径の球で覆って主張を得る．
+\end{proof}
+
+正負のどちらの冪に対しても，密度の勾配を含む項で長さを切断した
+ときの誤差を，さらに大きい冪を用いて一様に小さくできる．

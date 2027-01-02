@@ -1,0 +1,60 @@
+% !TeX root = ../disk-tangents.tex
+\section{内部での対数の切断と一様に小さい積分}
+\label{sec:logarithmic-cutoffs-in-the-interior}
+
+第\ref{sec:two-frames-and-the-inhomogeneous-error}節の $L$ を
+$L_i$ と書く．$C$ はその節の三次形式とし，
+定数との混同を避けるためこの節以降では $C_i$ とする．
+
+\begin{lemma}\label{lem:logarithmic-cutoffs-in-the-interior}
+内部で一様に
+\begin{equation}\label{eq:logarithmic-cutoffs-in-the-interior}
+      \lim_{s\downarrow0}\sup_{i,z}
+        \int_{B_s^i(z)}\left(|dL_i|^2+|dH_i|^2+|C_i|^2\right)d\nu_i=0 .
+\end{equation}
+上限では $i$ を十分大きいものに限る．また
+$L_i$ は内部で局所的に $W^{1,2}(m_i)$ に属する．
+\end{lemma}
+\begin{proof}
+\proofstep{一つの切断での上界}
+内部にコンパクトな台をもつ Lipschitz 関数 $\chi$ をとる．
+\eqref{eq:a-scalar-consequence-of-the-matrix-equation}で
+$\chi^2$ を用いると
+\[
+       3\int\chi^2 |dH_i|^2\,d\nu_i\le
+                          2\int|\chi||d\chi||dH_i|\,d\nu_i .
+\]
+同じ命題の $J$ の式も $\chi^2$ で積分し，
+$J=dL_i-S\,dH_i+O(f_i)$ を使う．すると
+\[
+     \int\chi^2 |dL_i|^2\,d\nu_i
+         \le C\int \big(|d\chi|^2+
+                         \chi^2(|dH_i|^2+f_i^2)\big)d\nu_i
+\]
+である．実際，$|dL_i|$ に一次の項は左辺の半分を使って抑えられる．
+$A,D$ は $dH_i,dL_i+2\alpha$ から決まり，三次形式の対称性により
+$C_i$ の全成分が $A,D$ に入っている．従って三つの二乗の和は
+$\chi^2$ を掛けて積分すると
+$C\int (|d\chi|^2+\chi^2 f_i^2)\,d\nu_i$ 以下である．
+$L_i$ 自身の Sobolev 性には，等温座標での局所 $W^{1,2}$ と
+\cite[命題43.1]{Surface}を用いる．すなわち，まず上下に切断し，
+切断を保ったまま平面で滑らかに近似する．面積に関する微分の
+二乗積分は平面の積分に等しく，値には優収束が使える．
+最後に切断を外すときは，固定した球での $p,q$ と逆数の冪の
+評価から $L_i$ の二乗可積分性がある．
+
+\proofstep{対数の切断}
+$s$ を十分小さくし，中心からの距離 $r$ が $s$ 以下なら一，
+$\sqrt{s}$ 以上なら零，その間では $\log r$ に関し一次の
+$\chi$ を使う．面積の上界で二倍ずつの環に分けると
+\[
+          \int |d\chi|^2\,d\nu_i\le C/|\log s| .
+\]
+また $f_i$ は内部で一様に $L^{14/5}(\nu_i)$ で抑えられる．
+これは \eqref{eq:two-tails-of-both-fields}の負の冪と
+\eqref{eq:density-at-a-given-distance-from-the-boundary}から従う．
+従って $f_i^2$ の積分もこの台上で一様に零に近づく．
+\end{proof}
+
+この段階での小ささは対数によるものである．
+密度については二階の方向ごとの不等式で冪による減衰を得る．
