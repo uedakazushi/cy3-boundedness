@@ -1,0 +1,49 @@
+% !TeX root = ../surface-characters.tex
+\section{二つの指標から決まる水平な方向}
+\label{sec:the-normal-covector-of-a-transported-plane}
+
+$j|_E\ne0$ とし，$\bar b=(\wedge^2 P_0)b_0$ とする．
+$\bar B$ 上の写像 $\bar k$ を，$\bar\lambda=(p_\lambda,n_\lambda,j_\lambda)$，
+$\bar\mu=(p_\mu,n_\mu,j_\mu)$ として
+\[
+         \bar k(\bar\lambda\wedge\bar\mu)
+             = (j_\lambda p_\mu-j_\mu p_\lambda,\,
+                              j_\lambda n_\mu-j_\mu n_\lambda)^t
+\]
+の制限で定める．また
+\[
+        S_2(y)=\begin{pmatrix}1&-\sigma_1w\\0&w\end{pmatrix}
+\]
+とおく．
+
+\begin{lemma}\label{lem:the-normal-covector-of-a-transported-plane}
+$k$ は \eqref{eq:surface-vector-formula}の水平ベクトルとする．
+垂線上で
+\begin{equation}\label{eq:the-normal-covector-of-a-transported-plane}
+          S_2(y) k\big((\wedge^2M(y))b_0\big)
+                          =\bar k(\bar b)+O(y^{1/8})\|b_0\|
+\end{equation}
+となる．$\bar k$ の階数は $k$ の階数と等しい．
+$\cN\subset E$，$\dim A=1$，$A\not\subset\cN$ の場合は
+$\bar k:\bar B\to\R^2$ は同型である．
+\end{lemma}
+\begin{proof}
+三次の列の組 $v_1,v_2$ で，第二の列に第一の列の第三成分を掛け，
+逆順の積を引く操作を $\mathfrak k(v_1\wedge v_2)$ とする．
+結果は第三成分が零であるから上二成分だけをとる．
+高さ $y$ での $k$ はこの操作に $w$ を掛けたものである．
+$S(y)$ の第三行は $(0,0,w)$ なので
+\[
+           \mathfrak k((\wedge^2 S(y))b)=S_2(y)w\mathfrak k(b).
+\]
+従って \eqref{eq:the-integrable-matrix-after-changing-the-variables}から
+誤差の評価を得る．
+
+また第三成分を読む汎関数を $e^3$ とすれば，
+$e^3 P_0=w(y_0)e^3$ である．
+従って $\ker e^3$ 上で $P_0$ は可逆な変換を与え，
+$\mathfrak k((\wedge^2P_0)b_0)$ は
+$w(y_0)\mathfrak k(b_0)$ にこの可逆な変換を施したものである．
+よって階数は保たれる．最後の主張には
+命題\ref{prop:two-components-on-the-second-torus}の証明の同型を使う．
+\end{proof}

@@ -1,0 +1,44 @@
+% !TeX root = ../surface-characters.tex
+\section{境界値からの変化の主項}
+\label{sec:the-leading-terms-of-the-angular-potentials}
+
+\[
+  I_+(y)=\int_0^y w(x_0,t)\,dt,\qquad
+                       I_-(y)=\int_0^y\frac{dt}{w(x_0,t)}
+\]
+とする．\eqref{eq:the-two-point-ratio-on-a-normal-segment}より
+$I_+(y)\asymp y w(y)$，$I_-(y)\asymp y/w(y)$ である．
+
+\begin{theorem}\label{thm:the-leading-terms-of-the-angular-potentials}
+前節の記号で，出発点の各単位球上で一様に
+\begin{align}
+ \frac{F_y(\lambda_0)-F_\partial(\lambda_0)}{I_+(y)}
+       &=a_b^{-1}\big(p_\lambda+
+                  \sigma_1(y)n_\lambda+\sigma_2(y)j_\lambda\big)+o(1),
+                                                     \notag\\
+ \frac{G_y(b_0)-G_\partial(b_0)}{I_-(y)}
+       &=a_b^{-1}n_2(b_0)+O(y^{1/8})
+                         \label{eq:the-leading-terms-of-the-angular-potentials}
+\end{align}
+である．
+\end{theorem}
+\begin{proof}
+$e^\phi=a_b^{-1}+O(y^{1/4})$ であるから，
+第二式は前節を積分して従う．
+第一式では \eqref{eq:the-expansion-of-one-character}により，
+$e^\phi u_\lambda$ は
+$a_b^{-1}(p_\lambda+\sigma_1 n_\lambda+\sigma_2 j_\lambda)$ との差が
+零に近づく．$\sigma$ の増大は
+\eqref{eq:the-change-of-the-row-with-scale}で抑えている．
+従って最後に $\sigma$ の重みつき平均を $y$ での値で置き換えればよい．
+実際，同じ補題を用いると
+\[
+ \frac{1}{I_+(y)}\int_0^y w(t)|\sigma(t)-\sigma(y)|\,dt
+       \le C_b\epsilon_b(y)\int_0^1\sqrt{\log(1/z)}\,dz\longrightarrow0 .
+\]
+これで第一式を得る．
+\end{proof}
+
+とくに $n_\lambda=j_\lambda=0$ の非零の指標には，第一の式の
+右辺の極限は非零である．一方，第二の式の主項は $n,j$ の
+二つの成分だけから決まる．

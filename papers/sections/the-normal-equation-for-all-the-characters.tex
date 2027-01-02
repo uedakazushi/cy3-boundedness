@@ -1,0 +1,48 @@
+% !TeX root = ../surface-characters.tex
+\section{全ての指標に共通の法線方向の方程式}
+\label{sec:the-normal-equation-for-all-the-characters}
+
+以下，第\ref{sec:the-borderline-integral-of-the-tangential-energy}節までの
+評価と前節の運搬が成立する垂線を一つ固定する．
+$0<y\le y_0$ とし，$'=d/dy$ とする．
+$D_0=|D\phi|+\sqrt{\Pi_{xx}}$ は系\ref{cor:the-borderline-integral-of-the-tangential-energy}
+のものである．
+
+\begin{lemma}\label{lem:the-normal-equation-for-all-the-characters}
+出発点での $E$ の任意の元を前節の $M$ で運んだものを
+$(u,v,c)^t$ とする．垂線による実係数 $a_0,b_0,c_0,d_0,f_0$ で
+\begin{align}
+ u'&=a_0u+b_0v+c_0c ,\notag\\
+ v'&=d_0u-(a_0+W_y)v+f_0c ,\notag\\
+ c'&=-W_y c ,
+                              \label{eq:the-normal-equation-for-all-the-characters}\\
+ |a_0|+|b_0|+|c_0|+|f_0|&\le C D_0,\qquad |d_0|\le C D_0+|W_x|
+                                 \label{eq:normal-coefficients-in-terms-of-the-errors}
+\end{align}
+となるものがある．
+\end{lemma}
+\begin{proof}
+$\mathfrak c_{ijk}=e^\phi C(e_i,e_j,e_k)$ とおく．
+$X=e^\phi e_2$ として $\alpha(X)=\phi_x$ である．
+\eqref{eq:the-action-on-the-flags-in-a-heat-frame}の第一成分では
+$T_{21}=T_{12}$ を，第二成分では
+補題\ref{lem:a-symmetric-matrix-for-every-transported-covector}の
+跡の置換を使う．すると
+\begin{align*}
+  a_0&=-\mathfrak c_{112},\qquad b_0=\phi_x-\mathfrak c_{122},
+            &d_0&=\mathfrak c_{111}-\phi_x-W_x ,\\
+  c_0&=-e^\phi\big(\langle H(e_1)D,Je_2\rangle+
+                             \langle D,J\beta(e_2,e_1)\rangle\big),
+            &f_0&=e^\phi\langle H(e_1)D,Je_1\rangle
+\end{align*}
+となる．第二行で $v$ に掛かる係数は
+$\mathfrak c_{112}-W_y$ である．
+\eqref{eq:exact-decomposition-of-the-vertical-defect}より
+表示した全ての $\mathfrak c_{ijk}$ と $c_0,f_0$ は
+$C\sqrt{\Pi_{xx}}$ で抑えられる．
+ここで $\beta(e_2,e_1)$ に対しても $B_\ell$ の歪対称性を使える．
+\end{proof}
+
+以後は \eqref{eq:the-normal-equation-for-all-the-characters}を
+$\R^3$ の全体で解く．$\mathsf L_X$ と異なる延長であっても，
+実際の $E$ の上では解の一意性によって同じ運搬となる．

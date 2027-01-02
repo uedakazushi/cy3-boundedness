@@ -1,0 +1,65 @@
+% !TeX root = ../surface-characters.tex
+\section{境界の流束に現れる二種類の項}
+\label{sec:two-types-of-terms-in-the-boundary-flux}
+
+定理\ref{thm:excluding-closed-surfaces-as-collapsed-limits}の四つの場 $V$ で，
+垂線上の内向きの成分
+\[
+                           l(y)=w\langle V,e_2\rangle
+\]
+を調べる．$E_1,E_2$ は成分表示での標準基底とし，三次の表示では
+第三成分を零とする．第二の場合には第一の指標格子の生成元を
+$\lambda_0$ とする．第三の場合には
+$\Gamma_\partial=\bar G\circ\bar k^{-1}$ と書く．
+第四の場合の $b_0$ は第\ref{sec:lower-bounds-for-every-surface-limit}節の
+生成元を出発点でとったものである．
+
+\begin{theorem}\label{thm:two-types-of-terms-in-the-boundary-flux}
+ほとんど全ての垂線上で，各場合について次の式が成立する．
+\begin{equation}\label{eq:two-types-of-terms-in-the-boundary-flux}
+ l(y)=
+ \begin{cases}
+     \bar F(E_1)+o(1)
+            &(\cN\subset A),\\
+     (\arctan F_\partial(\lambda_0))
+                 (p_\lambda+\sigma_1(y)n_\lambda)+o(1)
+            &(\cN\subset E,\ \dim A=1,\ A\subset\cN),\\
+     \Gamma_\partial(E_2)-\sigma_1(y)\Gamma_\partial(E_1)+o(1)
+            &(\cN\subset E,\ \dim A=1,\ A\not\subset\cN),\\
+     (\arctan G_\partial(b_0))\, n_2(b_0)+o(1)
+            &(\cN\not\subset E).
+ \end{cases}
+\end{equation}
+従って第一，第四の場合には必ず有限な極限をもつ．
+他の二つの場合でも $w_\partial(x_0)>0$ なら同じである．
+\end{theorem}
+\begin{proof}
+第一の場合，$wZ=RU$ であるから成分は
+$\langle U,e_1\rangle=F(Je_1)$ である．$S(y)$ は $E_1$ を固定し，
+$A$ が $J\cH$ を含むので，変換後の汎関数の収束を使える．
+第二の場合，式は $(\arctan F_y(\lambda_0))u_\lambda$ である．
+$j_\lambda=0$ と \eqref{eq:the-expansion-of-one-character}により
+主張が従う．実際，$F_y-F_\partial=O(y)$ が前段の有界な微分から従い，
+$u_\lambda$ を掛けても誤差は零に近づく．
+
+第三の場合，その高さで $G(b)=\langle U,k(b)\rangle$ であり，
+$l(y)=\langle U,e_2\rangle/w$ である．
+$S_2 k((\wedge^2 M)\cdot)$ は $B_0$ から $\R^2$ への同型で，
+前節から逆も $O(y^{1/8})$ の誤差で極限に近づく．
+$G_y$ も $O(y^{2/3})$ の誤差で収束するから
+\[
+       G_y\circ\big(S_2 k((\wedge^2 M)\cdot)\big)^{-1}
+                          =\Gamma_\partial+O(y^{1/8}) .
+\]
+これを $S_2(E_2/w)=E_2-\sigma_1 E_1$ で評価し，
+\eqref{eq:the-change-of-the-row-with-scale}を使えばよい．
+第四の場合，$w\langle k,e_2\rangle$ は前節から $n_2(b_0)$ に
+収束し，$G_y$ も収束する．
+\end{proof}
+
+これらは各垂線上での漸近式である．たとえば平面の水平線分を
+横切る内向きの流束には $e^\phi l(y)\,dx$ が現れる．
+\eqref{eq:the-collar-flux}では距離による近傍を使っており，
+今の式をそのまま境界上の積分に代入することはできない．
+一様可積分性，境界での指標の反転やポテンシャルの値には，
+さらに情報を要する．

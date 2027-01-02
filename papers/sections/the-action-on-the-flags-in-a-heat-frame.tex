@@ -1,0 +1,52 @@
+% !TeX root = ../surface-characters.tex
+\section{熱勾配の枠での作用}
+\label{sec:the-action-on-the-flags-in-a-heat-frame}
+
+$\alpha(X)=\langle\nabla_Xe_1,e_2\rangle$ とし，
+$X$ を水平な方向とする．前二節の記号で三次の行列
+$\mathsf L_X$ を
+\begin{align}
+   (\mathsf L_X[\lambda])_i
+       &=-\big(\alpha(X)R[a]\big)_i
+              -\langle H(X)\lambda,Je_i\rangle
+                      -c\langle D,J\beta(X,e_i)\rangle\quad(i=1,2),
+                        \notag\\
+   (\mathsf L_X[\lambda])_3&=-\langle h,X\rangle c
+                        \label{eq:the-action-on-the-flags-in-a-heat-frame}
+\end{align}
+で定める．$[a]=(u,v)^t$ である．三次元の表示の全体に
+この式を使う．さらに
+\begin{align}
+    f_X(\lambda)&=-w\langle RX,a\rangle ,\notag\\
+    g_X(\lambda\wedge\mu)&=
+               w\langle c_\lambda a_\mu-c_\mu a_\lambda,X\rangle
+                            \label{eq:two-functionals-in-a-moving-frame}
+\end{align}
+とおく．ここでは $a_\lambda,c_\lambda$ などで指標を区別した．
+
+\begin{proposition}\label{prop:the-action-on-the-flags-in-a-heat-frame}
+辺に沿って熱試験の二勾配から作った枠が定まる区間で，
+$\rho\in C_c^\infty(\mathfrak D)$ に対して
+\[
+          \frac{d}{dt}\rho(\mathsf Y)=
+             \mathcal A_{\mathsf L_X,f_X,g_X}\rho(\mathsf Y),
+                                      \qquad X=\dot\gamma
+\]
+が絶対連続な代表に関して成立する．
+\end{proposition}
+\begin{proof}
+\eqref{eq:the-equation-for-the-three-components}により $E$ は
+$\dot M=\mathsf L_X M$ で移る．これは各初期値について
+第\ref{sec:an-equation-for-the-two-normal-spaces}節の最後の補正を
+使えばよい．第一の格子も同じ作用で移る．
+第二の指標の補正は $A$ の成分だけなので商格子も同様である．
+特に第一の生成元と外積をとる際には補正は消える．
+定理\ref{thm:surface-characters}と
+\eqref{eq:surface-vector-formula}により，運ばれた元での
+$F,G$ の微分は \eqref{eq:two-functionals-in-a-moving-frame}
+である．よって \eqref{eq:the-action-on-the-flag-and-the-potentials}
+の作用の微分が求める式を与える．
+\end{proof}
+
+ここで $E$ の外の初期値に対する行列方程式は作用を記すために
+延長したものである．その解が実際の指標を与えるとは限らない．

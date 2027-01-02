@@ -1,0 +1,41 @@
+% !TeX root = ../surface-characters.tex
+\section{二つの極限成分が零となる指標}
+\label{sec:the-kernel-of-the-two-normal-components}
+
+\begin{proposition}\label{prop:the-kernel-of-the-two-normal-components}
+出発点での実線型写像
+\[
+       E_0\longrightarrow\R^2,\qquad \lambda_0\longmapsto(n,j)
+\]
+の核の次元は高々一である．核の非零元を運ぶと
+\begin{equation}\label{eq:the-kernel-of-the-two-normal-components}
+        u=p+o(y^{1/3}),\qquad v=O(y^{1/7}),\qquad
+                          c=0,\quad p\ne0
+\end{equation}
+となる．従って核の指標はもとの表示のままで接線の $J$ 倍に
+平行な有限の非零ベクトルに収束する．
+\end{proposition}
+\begin{proof}
+$P_0$ は単射なので核の次元と $p\ne0$ を得る．
+$j=0$ から $c=0$，\eqref{eq:the-expansion-of-one-character}から
+$u$ は有界である．第二成分の式
+\[
+                  (wv)'=wd_0 u-a_0(wv),\qquad (wv)(0)=0
+\]
+で積分因子を使う．$\int|a_0|\,dy$ は有限なので
+\[
+           |wv(y)|\le C\int_0^y w(t)|d_0(t)|\,dt
+                                      \le C' w(y)y^{1/7}
+\]
+となる．最後に \eqref{eq:the-two-point-ratio-on-a-normal-segment}と
+\eqref{eq:the-integral-of-the-tangential-derivative}を用いた．
+これで $v$ も有界なので，$|u'|\le CD_0$ と
+系\ref{cor:the-borderline-integral-of-the-tangential-energy}により
+$u$ の極限への誤差を得る．
+\end{proof}
+
+$E_0$ が三次元なら，$(n,j)$ の像は二次元で核は一次元である．
+$E_0$ が $J\cH$ に一致するときは $j=0$ で，$n$ が非零の
+線型写像となり，この場合も核は一次元である．
+この核が格子の有理部分空間であることは，
+実線型方程式だけからは結論していない．

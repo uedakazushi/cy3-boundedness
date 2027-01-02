@@ -1,0 +1,51 @@
+% !TeX root = ../surface-characters.tex
+\section{変数を変えた後の可積分な係数行列}
+\label{sec:the-integrable-matrix-after-changing-the-variables}
+
+\begin{theorem}\label{thm:the-integrable-matrix-after-changing-the-variables}
+\eqref{eq:the-normal-equation-for-all-the-characters}の基本行列を
+$M(y_0)=I$ として $M(y)$ とする．
+行列 $S(y)M(y)$ は $y\downarrow0$ で可逆行列 $P_0$ に収束する．
+具体的に
+\begin{equation}\label{eq:the-integrable-matrix-after-changing-the-variables}
+    \det(S(y)M(y))=w(y_0)^2,\qquad
+             \|S(y)M(y)-P_0\|\le C_b y^{1/8}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+$N=(wv,wc)^t$，$p_1=u-\sigma N$ とする．
+列ベクトル $A$ と二次行列 $B$ を
+\[
+              A=\binom{w d_0}{0},\qquad
+              B=\begin{pmatrix}-a_0&f_0\\0&0\end{pmatrix}
+\]
+とすれば，$N'=Au+BN$ である．$w'=wW_y$ であるから
+$W_y$ はこの式から消える．さらに
+$u'=a_0u+\sigma' N$ なので
+\begin{equation}\label{eq:the-ordinary-equation-in-sheared-variables}
+    \binom{p_1}{N}'=
+      \begin{pmatrix}
+        a_0-\sigma A &(a_0-\sigma A)\sigma-\sigma B\\
+             A       & A\sigma+B
+      \end{pmatrix}\binom{p_1}{N}.
+\end{equation}
+右辺の係数行列の跡は零で，ノルムは
+$C(1+|\sigma|)^2(D_0+|W_x|)$ 以下である．
+この上界の $(0,y)$ での積分は $C_b y^{1/8}$ 以下である．
+実際，\eqref{eq:the-integral-of-the-tangential-derivative}と
+\eqref{eq:the-borderline-integral-of-the-tangential-energy}により，
+$(2^{-j-1}y,2^{-j}y)$ の寄与は
+\[
+            C_b(1+j+|\log y|)(2^{-j}y)^{1/7}
+\]
+以下だから，総和をとればよい．
+
+これで $S(y)M(y)$ は可積分な係数行列の解である．
+Gronwall の不等式から解は有界であり，方程式を積分すれば
+極限と誤差の評価を得る．行列式は一定で，
+$S(y_0)$ の行列式が $w(y_0)^2$ であるから極限でも零にならない．
+\end{proof}
+
+$\sigma$ の定義の積分の下端を変えると，$S$ と $P_0$ の左に
+同じ一定の上三角行列が掛かる．この自由度は第二，第三成分の
+極限に影響を与えない．

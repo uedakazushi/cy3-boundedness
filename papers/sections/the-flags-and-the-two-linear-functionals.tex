@@ -1,0 +1,50 @@
+% !TeX root = ../surface-characters.tex
+\section{部分空間の列と二つの線型写像}
+\label{sec:the-flags-and-the-two-linear-functionals}
+
+以下では $[\,\cdot\,]$ による $\R^3$ での表示を用い，
+部分空間とその像を同じ記号で書く．
+各点で次のデータをまとめて $\mathsf Y$ とする．
+\begin{enumerate}
+ \item $A\subset E\subset\R^3$ と $A$ の全格子 $\Lambda^*$．
+       $\dim A\ge2$ なら $A=E$ である．
+ \item $\dim A=1$ なら $E/A$ の全格子．これは
+        $(\Lambda')^*$ を商に移したものとする．
+ \item $A$ 上の線型写像 $F$ と，$j|_E\ne0$ のときは
+        次の $B$ 上の線型写像 $G$．
+\end{enumerate}
+ここで
+\[
+     B=\begin{cases}
+           \bigwedge^2 E&(\dim A\ge2),\\
+                      A\wedge E&(\dim A=1).
+        \end{cases}
+\]
+実係数を使っている．$F,G$ の定義には
+第\ref{sec:one-or-two-angular-factors}節での水平な向きを固定する．
+$\dim A=1$ の場合，$B$ は $\lambda_0\wedge\mu$ の形の元からなる．
+$\lambda_0=e/L$ は $\Lambda^*$ の符号を選んだ生成元であり，
+$\mu$ は第二の実指標の持ち上げである．外積は持ち上げによらない．
+$\lambda_0$ の符号の変更には $\cH\oplus A$ の向きの変更が
+対応する．従って \eqref{eq:the-two-types-of-coefficients}の
+$\cB\otimes\R$ はどちらも $B$ に同定できる．
+
+これらのデータの空間を $\mathfrak D$ とする．
+部分空間の次元と $G$ を含めるかどうかだけを固定し，
+$j$ による拘束は空間の定義には入れない．
+実旗多様体の局所枠を使えば，格子の成分は $\mathcal L_j$ 型の
+空間であり，線型写像の成分は実ベクトル空間である．
+従って $\mathfrak D$ は有限次元の滑らかな多様体として使える．
+
+$M\in\mathrm{GL}(3,\R)$ と
+$f\in(\R^3)^*$，$g\in(\bigwedge^2\R^3)^*$ をとる．
+$\mathsf Y$ に $M$ で部分空間，格子と商の格子を移すとともに
+\begin{equation}\label{eq:the-action-on-the-flag-and-the-potentials}
+    \widehat F(M\lambda)=F(\lambda)+f(\lambda),\qquad
+    \widehat G((\wedge^2 M)b)=G(b)+g(b)
+\end{equation}
+で線型写像を移す作用を定める．$G$ がないときは第二式を省く．
+これは滑らかな群作用である．実際，続けて
+$(M',f',g')$ を使うと，全体では
+$(M'M, f+f'M, g+g'(\wedge^2 M))$ である．
+その無限小作用を $(L,f,g)$ について $\mathcal A_{L,f,g}$ と書く．

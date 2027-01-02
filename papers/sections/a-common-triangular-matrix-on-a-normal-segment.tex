@@ -1,0 +1,45 @@
+% !TeX root = ../surface-characters.tex
+\section{垂線に沿う共通の上三角行列}
+\label{sec:a-common-triangular-matrix-on-a-normal-segment}
+
+行ベクトル $\sigma=(\sigma_1,\sigma_2)$ と行列 $S$ を
+\begin{equation}\label{eq:a-common-triangular-matrix-on-a-normal-segment}
+        \sigma(y)=\int_{y_0}^y\frac{(b_0,c_0)}{w}\,dt,\qquad
+         S(y)=
+             \begin{pmatrix}
+               1&-\sigma_1 w&-\sigma_2 w\\
+               0&w&0\\
+               0&0&w
+             \end{pmatrix}
+\end{equation}
+で定める．$w=w(x_0,y)$ と書く．左上の一の位置は接線の
+$J$ 倍，第二の位置は法線の $J$ 倍，第三の位置は $D$ に対応する．
+
+\begin{lemma}\label{lem:a-common-triangular-matrix-on-a-normal-segment}
+$\sigma$ は次の評価を満たす．
+\begin{align}
+  |\sigma(y)|&=o\big(\sqrt{\log(y_0/y)}\big),\notag\\
+  |\sigma(z)-\sigma(y)|&\le\epsilon_b(y)\sqrt{\log(y/z)}
+                   \qquad (0<z\le y\le y_0),
+                         \label{eq:the-change-of-the-row-with-scale}
+\end{align}
+ただし $\epsilon_b(y)\to0$ である．
+$w_\partial(x_0)>0$ なら $\sigma(0)$ が有限に存在する．
+$w_\partial(x_0)=0$ なら $w(y)\sigma(y)\to0$ である．
+\end{lemma}
+\begin{proof}
+最初の二式は \eqref{eq:normal-coefficients-in-terms-of-the-errors}と
+系\ref{cor:the-borderline-integral-of-the-tangential-energy}による．
+具体的には $\epsilon_b(y)=C_b(\int_0^y wD_0^2\,dt)^{1/2}$
+が使える．正の境界値の場合は $1/w$ が有界である．
+零のときには
+\[
+       |w(y)\sigma(y)|\le C\int_0^{y_0}
+                       1_{\{t\ge y\}}\frac{w(y)}{w(t)}D_0(t)\,dt .
+\]
+\eqref{eq:the-two-point-ratio-on-a-normal-segment}により比が一様有界で，
+固定 $t>0$ に対し被積分関数は零に近づくから，優収束を使える．
+\end{proof}
+
+特に変換 $S(y)$ は有界であるが，境界密度が零なら逆変換の
+作用素ノルムには発散がある．

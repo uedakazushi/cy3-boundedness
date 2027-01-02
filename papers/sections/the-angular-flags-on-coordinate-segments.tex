@@ -1,0 +1,62 @@
+% !TeX root = ../surface-characters.tex
+\section{座標線分での指標とポテンシャルの運搬}
+\label{sec:the-angular-flags-on-coordinate-segments}
+
+\begin{proposition}\label{prop:the-angular-flags-on-coordinate-segments}
+等温座標で $e_1=e_x,e_2=e_y$ とし，前節の作用で
+$X=e^\phi e_i$，$\alpha(X)=(*D\phi)_i$ とした係数を使う．
+$\rho\in C_c^\infty(\mathfrak D)$ に対し内部で
+\begin{equation}\label{eq:the-angular-flags-on-coordinate-segments}
+     \rho(\mathsf Y)\in W^{1,l}_{\mathrm{loc}}(dz),\qquad
+     \partial_i \rho(\mathsf Y)=
+                  \mathcal A_{\mathsf L_X,f_X,g_X}\rho(\mathsf Y)
+                                               \quad (1\le l<2).
+\end{equation}
+特にほとんど全ての垂線の内部で，ある出発点からのこの作用の
+常微分方程式で，部分空間，両格子と二つのポテンシャルを
+同時に運べる．
+\end{proposition}
+\begin{proof}
+\proofstep{微分の式}
+補題\ref{lem:differentiating-the-mark-in-an-isothermal-frame}と
+命題\ref{prop:removing-the-cutoff-for-functions-of-a-lattice}の
+切断の議論で必要な評価を確かめる．
+$\mathcal A_{L,f,g}\rho$ は $L,f,g$ の成分に線型で，
+その係数はコンパクトな台により有界な滑らかな関数である．
+前節から熱試験の枠の閾値の上では
+$\alpha,H,B,h$ は二乗可積分で，$w$ は有界である．
+従って切断を掛けた $\rho(\mathsf Y)$ について
+命題\ref{prop:scalar-integration-on-a-collapsed-surface}の
+微分の判定法が使える．
+二つの等温座標の勾配を熱試験で近似すると，枠の変換は
+$\mathfrak D$ に連続に作用する．枠の向きが変わるときは
+$D$ と $F,G$ の定義に含まれる水平な向きも同時に変更する．
+近似の枠はほとんど至る所でやがて同じ向きとなる．
+従って $\chi(Q)$ を掛けた微分の式は
+補題\ref{lem:differentiating-the-mark-in-an-isothermal-frame}と同じ
+$L^2(m)$ の近似で従う．
+
+平面では右辺の上界に
+\[
+           C_\rho\big(|D\phi|+e^\phi(|H|+|B|+|h|+w)\big)
+\]
+が使える．これは内部で局所 $L^l(dz)$，$1\le l<2$ に属する．
+実際，$D\phi$ 以外の項は面積の表示と
+\eqref{eq:all-horizontal-connection-coefficients-in-area}から局所
+二乗可積分である．従って
+命題\ref{prop:removing-the-cutoff-for-functions-of-a-lattice}の
+$\zeta_N$ を掛けて極限をとればよい．
+
+\proofstep{垂線への制限}
+可算稠密な試験をとり，補題\ref{lem:transport-of-the-mark-around-almost-all-circles}
+の証明と同様に，ほとんど全ての垂線でコンパクトな部分線分上の
+作用を積分する．具体的には $\dot M=\mathsf L_X M$ で
+$M$ を単位行列から運び，二つの加える汎関数にはそれぞれ
+$f_X M$，$g_X(\wedge^2 M)$ の積分を使う．
+この作用の逆を試験に合成すれば時間微分は零となる．
+部分線分上では作用は群のコンパクト部分を動くので，この時間依存の
+試験には共通のコンパクトな台を使える．
+線分を拡げ，それらに共通の精密値をとる出発点を選べば，
+垂線の内部で同じデータをほとんど至る所に与える局所絶対連続な
+代表を得る．
+\end{proof}

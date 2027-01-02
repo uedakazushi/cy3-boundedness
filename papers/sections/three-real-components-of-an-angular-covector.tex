@@ -1,0 +1,49 @@
+% !TeX root = ../surface-characters.tex
+\section{角座標の指標を表す三つの実数}
+\label{sec:three-real-components-of-an-angular-covector}
+
+ここから定理\ref{thm:surface-characters}の格子とポテンシャルに戻る．
+目的は前節までの評価を使って，境界に向かって格子を運んだときの
+成分を区別することである．
+
+水平な向きつき正規直交枠 $(e_1,e_2)$ をとる．
+$j|_E$ が非零なら第\ref{sec:a-common-phase-at-the-two-scales}節の
+位相を用い，零なら位相は任意に固定して
+$\Omega(e_1,e_2,D)=1$ なる単位元 $D\in\cW$ を使う．
+$E$ は $Je_1,Je_2,D$ が張る空間の部分空間である．
+$\lambda\in E$ を
+\begin{equation}\label{eq:three-real-components-of-an-angular-covector}
+   \lambda=Ja+cD,\qquad a=u e_1+v e_2,\qquad
+       [\lambda]=(u,v,c)^t\in\R^3
+\end{equation}
+と表す．$j(\lambda)=wc$ である．
+ここでの $u,v$ は指標の成分である．
+等温座標の長さの係数には $e^\phi$ と書き，指標の文字と区別する．
+
+\begin{lemma}\label{lem:three-real-components-of-an-angular-covector}
+辺で $X=\dot\gamma$ とし，$\lambda$ は
+\eqref{eq:surface-first-transport}で運ぶ．
+$Y$ を水平ベクトル，$\ell$ を垂直正規直交基底を走る添字として
+\[
+              \beta(X,Y)=\sum_\ell\langle B_\ell X,Y\rangle\ell
+\]
+とおく．このとき $\beta$ は交代的で $\cW$ に値をとり，
+\begin{align}
+  \langle\nabla_X a,Y\rangle
+       &=-\langle H(X)\lambda,JY\rangle
+                             -c\langle D,J\beta(X,Y)\rangle,\notag\\
+                   Xc&=-\langle h,X\rangle c .
+                             \label{eq:the-equation-for-the-three-components}
+\end{align}
+\end{lemma}
+\begin{proof}
+$B_\ell$ は歪対称であり，$\ell\in J\cH$ なら零である．
+後者は補題\ref{lem:the-brackets-on-four-collapsing-directions}の
+証明で用いた．\eqref{eq:surface-horizontal-connection}から
+$\nabla_X^\cE Y=\nabla_X Y-\beta(X,Y)$ であり，
+$J$ は平行である．従って
+$\nabla_X^\perp(JY)=J\nabla_X Y-J\beta(X,Y)$ である．
+$\langle a,Y\rangle=\langle\lambda,JY\rangle$ を微分すると
+第一式を得る．第二式には
+命題\ref{prop:transporting-a-vertical-covector}の $wc$ の保存を使う．
+\end{proof}

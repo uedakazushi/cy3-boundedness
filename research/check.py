@@ -3785,4 +3785,29 @@ def check_critical_rate_on_a_segment():
     assert 2+R(1,3)==R(7,3)
 check_critical_rate_on_a_segment()
 
+# Surface characters §§152–167. Triangular transformation of the
+# character equation, quotient determinants and the induced plane.
+def check_boundary_character_equation():
+    from sympy import Matrix, zeros
+    a,b,c,d,e,f,w,x,y=symbols("a b c d e f w x y",nonzero=True)
+    L=Matrix([[a,b,c],[d,-a-e,f],[0,0,-e]])
+    S=Matrix([[1,-x*w,-y*w],[0,w,0],[0,0,w]])
+    dS=S.diff(w)*w*e+S.diff(x)*b/w+S.diff(y)*c/w
+    A=Matrix([w*d,0])
+    B=Matrix([[-a,f],[0,0]])
+    sig=Matrix([[x,y]])
+    p=Matrix([[a]])-sig*A
+    reduced=p.row_join(p*sig-sig*B).col_join(A.row_join(A*sig+B))
+    assert S.det()==w**2 and expand(reduced.trace())==0
+    assert ((dS+S*L)*S.inv()-reduced).applyfunc(simplify)==zeros(3)
+    u=Matrix(symbols("u:3"))
+    v=Matrix(symbols("v:3"))
+    def plane(i,j):
+        return (i[2]*j-j[2]*i)[:2,:]
+    T=S[:2,:2]
+    assert (plane(S*u,S*v)-T*w*plane(u,v)).applyfunc(expand)==zeros(2,1)
+    assert T*Matrix([0,1/w])==Matrix([-x,1])
+    assert 0<R(1,9)<R(1,8)<R(1,7)<R(1,3)
+check_boundary_character_equation()
+
 print("Auxiliary equalities and finite checks passed.")

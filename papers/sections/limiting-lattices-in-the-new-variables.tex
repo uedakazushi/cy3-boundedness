@@ -1,0 +1,36 @@
+% !TeX root = ../surface-characters.tex
+\section{変換後の部分空間と格子の極限}
+\label{sec:limiting-lattices-in-the-new-variables}
+
+\begin{corollary}\label{cor:limiting-lattices-in-the-new-variables}
+ほとんど全ての垂線に沿って，$A,E,\Lambda^*$ に $S(y)$ を施し，
+$\dim A=1$ の場合には $E/A$ の格子にその誘導写像を施す．
+すると部分空間の次元を保って極限をとることができ，
+極限の各格子は対応する空間の全格子である．
+\end{corollary}
+\begin{proof}
+出発点での $A,E$ を $A_0,E_0$ とする．
+命題\ref{prop:the-angular-flags-on-coordinate-segments}により，
+前節の行列 $M(y)$ は部分空間と第一の格子を運び，
+商の上では第二の格子を運ぶ．
+従って変換後の極限は出発点での各データに $P_0$ を施したものである．
+商の格子は，出発点でその基底の任意の持ち上げをとり，
+$S(y)M(y)$ で移してから商をとればよい．実際，この持ち上げと
+第一の生成元は合わせて実基底となり，極限でも実基底のままである．
+\end{proof}
+
+以下 $\bar E=P_0 E_0$，$\bar A=P_0 A_0$ とし，
+出発点での任意の $\lambda_0\in E_0$ に対し
+\[
+                        P_0[\lambda_0]=(p,n,j)^t
+\]
+と書く．第三成分は $j(\lambda_0)$ そのものであり，
+$n$ は $w v$ の極限，$p$ は $u-\sigma_1wv-\sigma_2 wc$ の極限である．
+特に
+\begin{align}
+    wv&=n+O_{\lambda_0}(y^{1/8}),\quad wc=j ,\notag\\
+    u&=p+\sigma_1 n+\sigma_2 j+O_{\lambda_0}(y^{1/9})
+                             \label{eq:the-expansion-of-one-character}
+\end{align}
+である．最後に \eqref{eq:the-change-of-the-row-with-scale}を使った．
+出発点と垂線の選び方への定数の依存は省略した．

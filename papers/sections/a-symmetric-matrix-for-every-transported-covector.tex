@@ -1,0 +1,40 @@
+% !TeX root = ../surface-characters.tex
+\section{指標から得られる対称行列の跡}
+\label{sec:a-symmetric-matrix-for-every-transported-covector}
+
+\begin{lemma}\label{lem:a-symmetric-matrix-for-every-transported-covector}
+任意の $\lambda\in E$ に対して二次の行列
+\[
+          T_{ij}(\lambda)=\langle H(e_i)\lambda,Je_j\rangle
+\]
+は対称であり，
+\begin{align}
+    T_{11}(\lambda)+T_{22}(\lambda)&=\langle h,a\rangle,\notag\\
+       |T_{11}(\lambda)|+|T_{12}(\lambda)|
+                              &\le C\sqrt{\mathcal P(e_1)}\,|\lambda|
+                     \label{eq:a-symmetric-matrix-for-every-transported-covector}
+\end{align}
+が成立する．
+\end{lemma}
+\begin{proof}
+$H(e_i)$ の対称性と $S_{Je_j}e_i=S_{Je_i}e_j$ により
+$H(e_i)Je_j=H(e_j)Je_i$ である．
+跡には第\ref{sec:transporting-a-vertical-covector}節で用いた
+一点での微分の指定を使う．第一式
+\eqref{eq:the-equation-for-the-three-components}の計算はこの指定でも
+成立し，$\beta$ は交代的である．従って
+\eqref{eq:surface-weighted-trace}から跡の式を得る．
+最後は \eqref{eq:exact-decomposition-of-the-vertical-defect}から
+$H(e_1)$ の $\cN$ に射影した成分の二乗長が
+$\mathcal P(e_1)$ 以下であることによる．
+\end{proof}
+
+$v$ の係数が大きくなりうる第二行の第二成分に対しては
+\[
+          T_{22}(\lambda)=\langle h,e_2\rangle v
+                  +\langle h,e_1\rangle u-T_{11}(\lambda)
+\]
+とする．このとき $v$ を掛ける最初の係数には密度の法線微分が
+現れ，それ以外の係数は接線方向の評価で扱える．
+この跡の置換を使うのは $\lambda\in E$ に対してであり，
+三次元の表示の全空間での恒等式は仮定していない．

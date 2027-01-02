@@ -1,0 +1,46 @@
+% !TeX root = ../surface-characters.tex
+\section{垂線に沿う二つのポテンシャルの極限}
+\label{sec:the-limit-of-the-two-potentials-on-the-normal-segment}
+
+$B_0=\bigwedge^2 E_0$ または $A_0\wedge E_0$ は
+第\ref{sec:the-flags-and-the-two-linear-functionals}節での
+出発点の空間とする．$G$ の主張は $j|_E\ne0$ のときに限る．
+出発点からの係数を固定して
+\[
+          F_y(\lambda_0)=F(M(y)\lambda_0),\qquad
+           G_y(b_0)=G((\wedge^2 M(y))b_0)
+\]
+と書く．これらはそれぞれ $A_0,B_0$ 上の汎関数である．
+出発点の二元 $\lambda_0,\mu_0$ に対して，$n,j,p$ の値を
+添字 $\lambda,\mu$ で区別し，交代形式
+\[
+               n_2(\lambda_0\wedge\mu_0)=
+                               j_\lambda n_\mu-j_\mu n_\lambda
+\]
+を定める．
+
+\begin{proposition}\label{prop:the-limit-of-the-two-potentials-on-the-normal-segment}
+$F_y,G_y$ は $y\downarrow0$ で有限な線型写像
+$F_\partial,G_\partial$ に収束する．さらに
+\begin{align}
+  F_y'(\lambda_0)&=e^\phi w u_\lambda,\notag\\
+  G_y'(b_0)&=e^\phi\big(n_2(b_0)+O(y^{1/8})\|b_0\|\big)/w .
+                     \label{eq:the-limit-of-the-two-potentials-on-the-normal-segment}
+\end{align}
+\end{proposition}
+\begin{proof}
+$Re_2=-e_1$ なので，\eqref{eq:two-functionals-in-a-moving-frame}の
+第一式から第一の微分を得る．第二の式では
+$e^\phi(j_\lambda v_\mu-j_\mu v_\lambda)$ が微分となる．
+\eqref{eq:the-expansion-of-one-character}により主張の評価を得る．
+有限次元の固定された基底で使えば，外積の和にも同じ評価を得る．
+$e^\phi$ は垂線に沿って有界で，$w u_\lambda$ も有界である．
+また $\int_0^y w^{-1}\,dt\le C_b y^{2/3}$ だから，微分は
+両方とも可積分である．
+\end{proof}
+
+以後，$P_0$ で $\bar A$ と
+$\bar B=(\wedge^2 P_0)B_0$ に移した $F_\partial,G_\partial$ を
+$\bar F,\bar G$ とする．$S(y)$ で移したその高さの汎関数は
+格子とともに $\bar F,\bar G$ に収束する．実際，
+$S(y)M(y)$ で出発点の基底を移し，その基底上で値を比べればよい．

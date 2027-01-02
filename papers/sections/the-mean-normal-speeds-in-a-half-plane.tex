@@ -1,0 +1,29 @@
+% !TeX root = ../surface-characters.tex
+\section{半平面の極限測度による主項の正規化}
+\label{sec:the-mean-normal-speeds-in-a-half-plane}
+
+\begin{corollary}\label{cor:the-mean-normal-speeds-in-a-half-plane}
+垂線を中心とし $R=r/a_b$ で測度付きの収束をとれば，
+任意の固定した $L>0$ に対し $0\le t\le L$ で一様に
+\begin{align}
+         \frac{I_+(rt)}{r d_r}&\longrightarrow\int_0^t\omega(s)\,ds,\notag\\
+         \frac{d_r I_-(rt)}{r}&\longrightarrow\int_0^t\frac{ds}{\omega(s)}
+                             \label{eq:the-mean-normal-speeds-in-a-half-plane}
+\end{align}
+となる．特に $L_b<\infty$ の場合の右辺は順に
+$3t^{4/3}/(4\mathfrak b)$，$3\mathfrak b\,t^{2/3}/2$ である．
+\end{corollary}
+\begin{proof}
+積分の変数を $r$ で割れば，被積分関数は
+$w(x_0,rs)/d_r$ とその逆数である．正の高さでの収束は
+\eqref{eq:the-strong-limit-of-the-density}であり，
+\eqref{eq:the-two-point-ratio-on-a-normal-segment}と
+\eqref{eq:comparing-the-density-with-the-ball}から
+$C_L(1+s^{-1/3})$ が共通の可積分な上界となる．
+よって積分前の $L^1$ 収束が成立する．最後は
+\eqref{eq:the-density-at-a-finite-critical-limit}を用いる．
+\end{proof}
+
+これらは個々の垂線での値の比較である．
+境界上の異なる点に対応する出発点の格子を大域的に同定する
+操作は含んでいない．
