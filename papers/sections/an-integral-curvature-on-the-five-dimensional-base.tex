@@ -1,0 +1,68 @@
+% !TeX root = ../interval-cylinders.tex
+\section{五次元の底空間での整周期の曲率}
+\label{sec:cylinder-triple-curvature}
+
+\begin{lemma}\label{lem:cylinder-triple-curvature}
+$N_8$ 上に整周期の滑らかな閉二形式 $\Omega$，
+その全逆像上に滑らかな一形式 $\eta_0$ をとって
+\begin{align}
+       &d\eta_0=-P^*\Omega,\qquad
+             \delta^{-2}\int_{P^{-1}N_8}
+                      |\delta\eta_0-\alpha|^2\,d\nu=o(1),
+                                    \label{eq:cylinder-triple-eta0}\\
+       &\delta^{-2}\int_{N_7}
+             \sup_{y'\in B_{\delta/2}(y)}|\Omega(y')|^2\,dy
+                                      \le C b^2/\delta^2
+                                    \label{eq:cylinder-triple-omega}
+\end{align}
+とできる．$dy$ は平坦な積の体積である．
+\end{lemma}
+\begin{proof}
+底の $U_{j,3}$ 内で
+\[
+              \widetilde A_j=\sum_k\chi_k(A_k+db_{jk})
+\]
+とおく．添字が同じとき $b_{jj}=0$ とする．
+三つの和の式により
+$\widetilde A_j-\widetilde A_l=db_{jl}$ であるから，
+$\Omega=d\widetilde A_j$ は大域的に定まる．
+周期は整数である．実際，任意の二つの格子ベクトルで張る
+二次元トーラスを細分し，各小三角形の上で一つの
+$\widetilde A_j$ を使って Stokes の公式を適用する．
+辺では $b_{jl}$ の端点差だけが残り，頂点では
+巡回和が三つの和の総和となり整数である．
+これらのトーラスが $N_8$ の整二次ホモロジーを生成する．
+
+各 $U_{j,2}$ で
+\[
+             |\widetilde A_j-A_j|\le C M_j,\qquad
+             |\Omega|\le (C/\delta)
+                        \sum_{d(y_k,y_j)\le 5\delta} M_k .
+\]
+第二の式では $d\chi_k$ の掛かる和から $A_j$ を引き，
+$dd b_{jk}=0$ を用いる．重複数の上界と
+\eqref{eq:cylinder-triple-M}から \eqref{eq:cylinder-triple-omega}を得る．
+
+次に $P^{-1}U_{j,3}$ 内で
+\[
+       \widetilde\zeta_j=
+          \zeta_j-\sum_k P^*\chi_k\,(\beta_{jk}-P^*b_{jk})
+                                        \quad \bmod\Z
+\]
+とおく．三つの和が上下で一致するので，
+$\widetilde\zeta_j-\widetilde\zeta_l=P^*b_{jl}\bmod\Z$ である．
+従って $\eta_0=d\widetilde\zeta_j-P^*\widetilde A_j$ は
+大域的に定まり，所要の外微分をもつ．
+その表示を
+\[
+      \eta_0=\sum_k P^*\chi_k(d\zeta_k-P^*A_k)
+        -\sum_k(\beta_{jk}-P^*b_{jk})P^*d\chi_k
+\]
+と書けば，第二項は一様に $o(1/\delta)$ である．
+第一項には \eqref{eq:cylinder-triple-atlas}と
+\eqref{eq:cylinder-triple-A}を用い，
+$O(\delta^{-3})$ 個の球で足せば \eqref{eq:cylinder-triple-eta0}を得る．
+\end{proof}
+
+この曲率は実二座標と三つの角で作った底空間の上にある．
+近似多様体上には，その引き戻しを外微分にもつ一形式が直接得られた．

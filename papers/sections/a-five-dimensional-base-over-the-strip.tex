@@ -1,0 +1,82 @@
+% !TeX root = ../interval-cylinders.tex
+\section{帯の上での五次元の底空間}
+\label{sec:cylinder-triple-base}
+
+$u_i$ の単位から $v_i$ の単位までの変化を調べる．
+第\ref{sec:cylinder-triple-degree}節に加えてしばらく
+\begin{equation}\label{eq:cylinder-triple-threshold}
+                         \delta\ge c b,\qquad c>0
+\end{equation}
+を仮定する．
+帯の内部の小長方形で第\ref{sec:cylinder-transverse-harmonic}節の
+$x_i,f_i$，$q=1/\rho$ を使う．前節の典型的な点の近似を $o_i'$ とし，
+その点での $\rho,q,\Lambda_1,L_z$ を $\rho_*,q_*,\Lambda,L$ と書く．
+\[
+  g=b^{-2}\widehat h_i,\quad \nu=b^{-2}m_i,\quad
+  F=\left(\frac{x_i-x_i(o_i')}{b},
+          \frac{f_i-f_i(o_i')}{b q_*}\right),\qquad
+  \alpha=\frac{\alpha_{i,z}}{b q_* L}
+\]
+とおく．$g$ の単位で $F$ の二つの微分，$\alpha$ は一様有界で，
+極限は枠に関し $e^\flat,a^\flat,z^\flat/L$ である．
+$\mathbb T=A/\Lambda$ とし，大きい固定球で $\vartheta$ を
+$\mathbb T$ への近似座標として
+\[
+                 P=(F,\vartheta):\ \longrightarrow\R^2\times\mathbb T
+\]
+と書く．$\vartheta$ は指標基底の余弦と正弦に
+\cite[補題10.2]{XLi}を適用し，
+\cite[命題61.1の証明]{Dual}と同じく偏角をとる．
+滑らかで勾配と Laplacian が有界で，枠に関し微分が所定の
+三方向に二乗平均収束する．
+固定球を十分大きくとり，$|F|\le4$ の逆像はその境界から
+距離二以上を保つものとする．極限のトーラスがコンパクトだからよい．
+以下の逆像は全てこの球内でとる．
+
+\begin{lemma}\label{lem:cylinder-triple-data}
+上記の点と枠には次の条件を課せる．
+\begin{enumerate}
+\item $g$ での固定倍大きい球上に $\Psi\ge0$ をとり，
+$\int\Psi^2\,d\nu=O(b^2)$ とできる．
+$\Psi$ は $g$ での枠の共変微分と Gram 成分の微分，
+平行形式や $dF,\alpha$ の枠での成分の微分，$|\nabla\alpha|$，
+$bG_i$ を抑える．また $\Psi$ の固定定数倍で
+\cite[補題60.1]{Dual}の二種類の熱核による観測量の微分を抑えられる．
+ここで多項式は $\delta$ の尺度，対角値には $g,\nu$ で
+\[
+               U(t)=t^5\min(1,t/\delta)\qquad(0<t\le1)
+\]
+を使う．各観測量の固定球での平均偏差は中心の値から $o(1)$ である．
+対角値の切断では $t$ に関しても一様である．
+\item 中心で $\nu(B_t^g(o_i'))\asymp U(t)$ であり，
+$\delta$ 倍の長さでの部分群は極限で $L\Z z$，
+実部分は $U\oplus A$ である．ここで実部分の $U$ は水平二平面を表す．
+\item $X=b X_i^0$ とし，$g$ の単位で
+$\Phi=\iota_X\im(b^{-3}\widehat\Theta_i)$ とするとき，
+$\int |d\Phi|^2\,d\nu=o(b^2)$ である．
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+第\ref{sec:cylinder-four-on-a-strip}節の二勾配と平行形式で
+作る枠は，$\widehat h_i$ で微分が局所二乗有界である．
+同じ単位で熱核による観測量に共通の上界を
+\cite[補題60.1の証明前半]{Dual}の通りに作る．
+熱核の多項式には \cite[第18.2節]{XLi}，対角の対数には
+同氏の式(20.6)を使い，後者の規格化定数には微分が掛からない．
+領域の内側での使用については
+命題\ref{prop:cylinder-first-characters}と同じである．
+さらに $G_i$ を加え，枠は $q_*$ などの固定定数で正規化する．
+ほとんど全ての標本でこれらの上界の二乗の球平均が有界となるように
+極大不等式と部分列の選択を使う．$g$ の単位の微分では $b$ 倍となる．
+中心での値と平均との比較には Poincaré 不等式で
+二進半径の平均の差を足せばよい．
+体積については補題\ref{lem:cylinder-local-lengths}，
+部分群には補題\ref{lem:cylinder-strip-flag}を使う．
+最後に $\widehat\nabla X_i^0$ の局所二乗積分は零に近づくので
+その二乗の極大関数も測度収束で零に近づく．
+これを同時に課せば最後の主張も得る．
+\end{proof}
+
+ここで典型的な点については，測度 $m_i$ に関して密度が一様有界な
+任意の標本の列から部分列をとり，極限との結合で
+ほとんど確実に上の条件を使えるという意味である．

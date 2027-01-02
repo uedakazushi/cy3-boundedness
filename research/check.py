@@ -5026,4 +5026,34 @@ def check_strip_quaternionic_blocks():
 
 check_strip_quaternionic_blocks()
 
+def check_triple_torus_curvature():
+    # Sections 249--259.  The basis is e,n,a,w1,z,w3.
+    r,u,v,d = symbols("r u v d",positive=True)
+    V = r*u**3*v
+    assert simplify((d/V)*(u*v)**3-d*v**2/r)==0
+    b,delta = u/r,v/u
+    assert simplify(d*r*(b*delta)**2-d*v**2/r)==0
+    assert simplify((b/delta)**2*d*v**2/r-d*r*b**4)==0
+    assert simplify(V/(r*u)**2-u*v/r)==0
+    C01,C03,C13 = symbols("C01 C03 C13")
+    Cform = {(1,3):C01,(1,5):C03,(3,5):C13}
+    K = {(0,1):1,(2,3):1,(4,5):1}
+    phi = {(2,5):1,(3,4):1}
+    x = {(0,2):1}
+    volume = tuple(range(6))
+    assert exterior_product(x,Cform,K)=={volume:-C01}
+    assert exterior_product(x,Cform,phi)=={volume:-C03}
+    assert exterior_product(x,{(1,):1},{(3,5):1},{(4,):1})=={volume:1}
+    k,j,l = symbols("k j l")
+    b01,b12 = symbols("b01 b12")
+    B01,B12 = symbols("B01 B12")
+    b20,B20 = k-b01-b12,k-B01-B12
+    assert expand((b01-B01)+(b12-B12)+(b20-B20))==0
+    # Difference of two local connection forms on the threefold overlap.
+    assert expand((j+(b01+b12))-(j+b12)-b01)==0
+    assert expand((l-b20)-(l+b12)-b01+k)==0
+
+
+check_triple_torus_curvature()
+
 print("Auxiliary equalities and finite checks passed.")

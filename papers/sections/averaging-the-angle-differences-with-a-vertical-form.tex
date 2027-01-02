@@ -1,0 +1,68 @@
+% !TeX root = ../interval-cylinders.tex
+\section{垂直な一形式を用いた角の差の平均}
+\label{sec:cylinder-triple-average}
+
+底空間の平行な枠で，積分一の非負の滑らかな核を
+半径 $\delta/4$ に縮めたものを $\psi_\delta$ とする．
+近似多様体の形式 $\gamma$ に対し
+\begin{equation}\label{eq:cylinder-triple-T}
+        T\gamma=\psi_\delta * c_i P_*(\gamma\wedge\alpha),
+            \qquad f_0=T1
+\end{equation}
+とおく．押し出しはテスト形式を左から掛けたときの積分で定義する．
+従って $dP_*=P_*d$ であり，次数は一つ下がる．
+局所の形式には核の台を入れるだけの余裕を設ける．
+
+\begin{lemma}\label{lem:cylinder-triple-average}
+$N_9$ 上で $f_0$ は一定の正数に一様に近づく．
+$U_{j,3}$ 上で $A_j=T(d\zeta_j)/f_0$，
+重なりで $b_{jk}=T(\beta_{jk})/f_0$ とおく．
+必要なときだけ $N_9$ の外にも同じ式を使う．
+\[
+          M_j=\delta^{-5}\int_{P^{-1}U_{j,6}}|d\alpha|\,d\nu
+\]
+とすれば，固定定数 $C$ により
+\begin{align}
+   &\delta|A_j|=o(1),\qquad |dA_j|\le C M_j/\delta,
+                                            \label{eq:cylinder-triple-A}\\
+   &|A_j-A_k-db_{jk}|\le C M_j,\qquad
+                 b_{jk}+b_{kl}+b_{lj}=n_{jkl},\label{eq:cylinder-triple-B}\\
+   &\delta^3\sum_j M_j^2=O(b^2).\label{eq:cylinder-triple-M}
+\end{align}
+また $|\beta_{jk}-P^*b_{jk}|=o(1)$ が重なりの逆像で一様に成り立つ．
+\end{lemma}
+\begin{proof}
+$P$ は一様 Lipschitz だから，
+$\psi_\delta*c_iP_*\gamma$ の各成分は，中心から半径
+$\delta/4$ の球の全逆像での $|\gamma|$ の積分の
+$C\delta^{-5}$ 倍以下である．ここで積分には $\nu$ を用いる．
+この逆像は一つの半径 $O(\delta)$ の球に入り，その $\nu$ 質量は
+$O(\delta^5)$ である．
+$f_0$ の計算では，中心を像から $o(\delta)$ の距離で選び，
+\eqref{eq:cylinder-triple-product}の単位で積分する．
+核の変数の収束と，底の五つの微分，$\alpha$ の枠での二乗平均収束を
+使えば，極限は $c_*/L$ である．
+同じ計算は $N_s$ の必要な固定 $s$ に使える．
+
+$\delta d\zeta_j\wedge\alpha$ の二乗平均は零に近づくので
+$\delta |A_j|=o(1)$ である．定数の平均は自身となり，
+$\beta_{jk}$ の一様な偏差の評価も使える．これで
+$b_{jk}$ の和の式と最後の主張が従う．
+一方，$r$ 次形式 $\gamma$ について
+\[
+           dT\gamma-T(d\gamma)=
+                (-1)^r\psi_\delta*c_iP_*(\gamma\wedge d\alpha).
+\]
+従って $|df_0|\le C M_j$ であり，
+$\gamma=d\zeta_j$ なら右辺は $C M_j/\delta$ 以下，
+$\gamma=\beta_{jk}$ なら $C M_j$ 以下である．
+$f_0$ で割って残る微分も含めると
+\eqref{eq:cylinder-triple-A}，\eqref{eq:cylinder-triple-B}を得る．
+\eqref{eq:cylinder-triple-M}は
+$M_j^2\le C\delta^{-5}\int_{P^{-1}U_{j,6}}|d\alpha|^2d\nu$ と
+重複数の上界，\eqref{eq:cylinder-triple-energy}による．
+\end{proof}
+
+この平均では，$\zeta_j$ の微分そのものに対する誤差に
+$\delta^{-1}$ が現れる．外微分の評価では
+$\alpha$ だけが微分されるため，その誤差をさらに微分せずに済む．

@@ -1,6 +1,6 @@
 # 原始次数と整構造
 
-2027-01-02　v26.3　本文と同じ仮定・記号を用いる。本文の証明は [曲線稿](../papers/cy3-boundedness.tex) を参照。
+2027-01-02　v26.4　本文と同じ仮定・記号を用いる。本文の証明は [曲線稿](../papers/cy3-boundedness.tex) を参照。
 
 ## 1. 目標の強さと曲線による帰着
 
@@ -1115,3 +1115,7 @@ $S$ が $T$ の定数倍になるため、$T^{3/2}$ が凹になる。最後の�
 [区間の円筒稿第238–248節](../papers/sections/the-four-remaining-lengths-on-a-flat-strip.tex)。直線の $J$ 倍は垂直な括弧の中心にあるため、中心が非零という条件だけでは制限が出ない。四つの長さによる旗を用いると、残る三方向の行列は密度の対数微分 $h$ を使って固有値 $h,h,-h$ をもつ。次元が二以下になる最初の部分空間を見ると、$-h$ に対応する直線は $h$ の零区間を通じても固定される。二つの垂直方向について反可換性の誤差が強く消えるが、残る二乗測度が絶対連続とはまだ分からない。
 
 一次元の因子が円周なら、最初の二つの角座標の周期を測るのに必要な最も大きいノルムの単位は $\sqrt{V_i}/(u_i s_i)$ であり、零に近づく。最初の短い長さでの体積の損失を調和射影の局所評価で補う。閉区間の因子には一周の構成は使えない。円周での $s_i$ の方向は軸の $J$ 倍であるが、$u_i$ の方向の傾きにはまだ選択が残る。
+
+### 三次元トーラスの格子に残る二つの方向
+
+[区間の円筒稿定理1.26](../papers/sections/interval-cylinders-setting.tex) の状況で $u_i/r_i\to0$ で $u_i\asymp t_i$ なら $c\sqrt{r_i/d_i}\le v_i\le C u_i^2/r_i$ であり、$d_i r_i\ge c(r_i/u_i)^4\to\infty$ が必要である。 最後の長さの上界には [第251節](../papers/sections/a-random-pair-of-values-over-the-three-torus.tex) の五次元での球平均、[第254節](../papers/sections/averaging-the-angle-differences-with-a-vertical-form.tex) の押し出しと畳み込みを使う。$P$ の各逆像の連結性や滑らかな束構造は置かない。$r_i v_i/u_i^2$ が零から離れるとき、[系258.2](../papers/sections/the-kernel-of-the-curvature-on-the-three-torus.tex) の整数で最後の角の曲率を測れる。$Je$ 方向の格子ベクトルがあり、垂直二方向への射影格子の余面積は $\rho^2$ に比例する。一方、$d_i v_i^2/r_i$ が有界なら [第249節](../papers/sections/a-four-class-over-the-three-torus.tex) の実周期が離散になる。これは $I_3 a$ 方向の双対格子ベクトルを与える。二つの条件を区別する必要がある。整数が中心や実二座標の値によらないことはまだ示していない。

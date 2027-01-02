@@ -1,0 +1,54 @@
+% !TeX root = ../interval-cylinders.tex
+\section{細い管の上での最後の角}
+\label{sec:cylinder-triple-atlas}
+
+$N_s=B_{s\delta}(p)\times\mathbb T$ とおく．以下，$N_s$ 上というとき，
+近似多様体ではその $P$ による逆像全体を使う．
+\eqref{eq:cylinder-triple-energy}は必要な大きさの固定した $R$ で課す．
+$N_{10}$ の $\delta$ 分離の極大網をとり，その点を $y_j$ とする．
+$y_j$ を中心とする半径 $s\delta$ の球を $U_{j,s}$ と書く．
+どの固定 $s$ でも重複数は有界である．
+$U_{j,2}$ に従属する一の分割 $\chi_j$ で $|d\chi_j|\le C/\delta$
+となるものをとる．
+
+\begin{lemma}\label{lem:cylinder-triple-atlas}
+$P^{-1}U_{j,8}$ 上に滑らかな角 $\zeta_j$ を $\R/\Z$ 値でとり，
+一様に
+\begin{equation}\label{eq:cylinder-triple-atlas}
+         \delta|d\zeta_j|\le C,\qquad
+         \delta^{-5}\int_{P^{-1}U_{j,8}}
+                   |\delta\,d\zeta_j-\alpha|^2\,d\nu=o(1)
+\end{equation}
+とできる．$U_{j,3}\cap U_{k,3}\ne\varnothing$ なら
+$P^{-1}(U_{j,4}\cap U_{k,4})$ 上で $\zeta_j-\zeta_k$ を
+一つの定数から一様に $o(1)$ だけ離れた有界な実関数
+$\beta_{jk}=-\beta_{kj}$ に持ち上げられる．
+従って $U_{j,3}\cap U_{k,3}\cap U_{l,3}\ne\varnothing$ なら
+三つの半径 $4\delta$ の球の共通部分の全逆像で
+\[
+                    \beta_{jk}+\beta_{kl}+\beta_{lj}=n_{jkl}\in\Z
+\]
+は一つの定数となる．
+\end{lemma}
+\begin{proof}
+前節により，$y_j$ と像で $o(\delta)$ だけ離れた中心をとれる．
+固定倍だけ大きい $g$ の球で，長さ $\delta$ の単位に移して
+\eqref{eq:cylinder-triple-product}を使い，最後の円周の
+正の向きの指標を持ち上げる．球は指定の逆像を全て含むように選べる．
+実際の構成には $\vartheta$ と同じく二つの実関数を用いる．
+枠による微分の強収束と $\alpha$ の成分の収束により
+\eqref{eq:cylinder-triple-atlas}を得る．
+さらに互いに近い二つの中心では，両方の逆像を含む一つの球で
+両方の角を作っておける．すなわち各中心で初めから
+半径を一様に大きくして，隣接する二つの逆像を含む共通の内球で
+比較する．差の極限は連結な積の球で微分が零となるから定数である．
+従って指定した領域で差は一つの短い弧に入り，実持ち上げを得る．
+三つの和は整数値で振動が一より小さく，共通部分の逆像が空でないことは
+前節の像との距離の評価による．
+どの収束も，反する添字を選び直して同じ極限を使えばよい．
+\end{proof}
+
+$\nu$ は $g$ の体積測度の定数倍である．その定数を $c_i$ と書く．
+次節で使う積分について，底空間の向きは
+$dV_{\R^2\times\mathbb T}$ の引き戻しに右から $\alpha$ を掛けた
+極限の符号が正となるように選び直す．

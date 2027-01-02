@@ -1,0 +1,54 @@
+% !TeX root = ../interval-cylinders.tex
+\section{曲率が定める三次元格子の直線}
+\label{sec:cylinder-triple-axis}
+
+\begin{proposition}\label{prop:cylinder-triple-axis}
+\eqref{eq:cylinder-triple-threshold}の下で，
+$C_i$ は十分先で $w_1^\flat\wedge w_3^\flat$ の非零実数倍である．
+特に $\Lambda_1$ は $n_0$ 方向の非零ベクトルを含む．
+\end{proposition}
+\begin{proof}
+前節により $C_i\ne0$ で，長さは有界である．
+従って部分列で一定値 $C'$ としてよい．
+前節と同じ $\phi$ を使い，今度は閉二形式
+\[
+             \sigma=\delta^{-2}\phi((F-p)/\delta)\,dF_1\wedge dF_2
+\]
+をとる．$g$ の単位での Kähler 形式と
+第\ref{sec:cylinder-triple-base}節の $\Phi$ の各々を $B$ とする．
+$d\eta=-P^* C'$ と Stokes の公式により
+\[
+     \left|c_i\int\sigma\wedge P^*C'\wedge B\right|
+            =\left|c_i\int\sigma\wedge\eta\wedge dB\right|
+            \le \frac{C}{\delta}
+              \left(\delta^{-2}\int_{P^{-1}N_2}|dB|^2\,d\nu\right)^{1/2}.
+\]
+Kähler 形式では零であり，$\Phi$ では
+\eqref{eq:cylinder-triple-energy}により $o(b/\delta)=o(1)$ である．
+補題\ref{lem:cylinder-triple-test}で左辺を極限に移す．
+$B(z,\cdot\,)|_A$ はそれぞれ $w_3^\flat,-w_1^\flat$ だから
+\[
+                      C'\wedge w_3^\flat=C'\wedge w_1^\flat=0 .
+\]
+従って $C'$ は表示の方向だけをもつ．
+$C'$ は格子上整数値の階数二の交代形式だから，核は格子の
+非零ベクトルで張られる．これが $\R n_0$ である．
+命題\ref{prop:cylinder-fixed-central}により，
+内側の全ての点で $\Lambda_1$ のこの方向は保たれる．
+\end{proof}
+
+$\Lambda_1$ の $n_0^\perp\cap A$ への射影は平面格子になる．
+その余面積を $D_A$ と書く．
+\begin{corollary}\label{cor:cylinder-triple-period-unit}
+上の状況で，固定した点での $D_A$ を $D_*$ とすれば，
+\begin{equation}\label{eq:cylinder-triple-period-unit}
+                 C_i=\frac{j_i}{D_*}\,w_1^\flat\wedge w_3^\flat,
+                        \qquad j_i\in\Z\setminus\{0\}
+\end{equation}
+と書ける．さらに $D_A/\rho^2$ と $L_z\rho$ は一定である．
+\end{corollary}
+\begin{proof}
+射影格子の基底を持ち上げた二元に対する値が整数である．
+格子の射影では二方向とも $\rho$ に比例する倍率を使い，
+最後の円周にはその逆を使うから，残りの主張が従う．
+\end{proof}

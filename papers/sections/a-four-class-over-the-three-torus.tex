@@ -1,0 +1,75 @@
+% !TeX root = ../interval-cylinders.tex
+\section{三次元トーラスの上の整四次類}
+\label{sec:cylinder-triple-degree}
+
+ここからは第\ref{sec:cylinder-four-on-a-strip}節の仮定に
+$u_i\asymp s_i\asymp t_i$ を加える．
+前節の結果より $v_i/u_i\to0$ であり，$K$ は閉区間である．
+命題\ref{prop:cylinder-strip-two-phases}の位相で
+\[
+    w_j=I_j a,\qquad z=w_2,\qquad
+    A=\langle n_0,w_1,w_3\rangle,\qquad
+    b=u_i/r_i,\qquad \delta=v_i/u_i
+\]
+と書く．第一のトーラスは $A/\Lambda_1$，次は $\R z/\Lambda_2$ である．
+後者の周長を $L_z$ とする．命題\ref{prop:cylinder-fixed-central}では
+密度が一定のときもこの $z$ を使える．$b,\delta$ で添字 $i$ を省く．
+
+\begin{proposition}\label{prop:cylinder-triple-degree}
+このとき
+\begin{equation}\label{eq:cylinder-triple-degree}
+                   \liminf_i d_i v_i^2/r_i>0
+\end{equation}
+である．またこの比が有界なら，
+$w_3^\flat$ の $\Lambda_1$ 上の値は非零離散群をなす．
+\end{proposition}
+\begin{proof}
+帯の内部で典型的な一点をとり，その極限での格子を固定する．
+命題\ref{prop:cylinder-strip-two-phases}の証明で用いた
+$\R^2\times(A/\Lambda_1)$ への収束で，
+実座標 $F$ とトーラス座標 $\vartheta$ を滑らかに近似する．
+長さの単位は $u_i$，測度は $m_i/b^2$ で，積測度の実部分の係数は
+$\rho$ である．ここで $\rho$ は固定した点での値とする．
+大きい固定球で，逆像が内側に収まるように，実平面上で
+積分一の小さい台をもつ二形式 $\beta$ をとる．
+指標 $\lambda,\mu\in\Lambda_1^*$ による
+\[
+           \sigma=F^*\beta\wedge\vartheta^*(\lambda\wedge\mu)
+\]
+の零延長は整周期の閉四形式である．実二座標にはコンパクト台の
+向きの類，角にはトーラスの整一次類を用いた．
+
+$V'_i=V_i\mu_i(B'_1)/r_i^6$ とおく．$A$ の向きを適当にとれば
+\begin{equation}\label{eq:cylinder-triple-intersection}
+     \frac{b^2}{V'_i r_i^2 D_i^2 d_i^{1/3}}\int \sigma\wedge H_i
+         \longrightarrow \rho\,\frac{\lambda\wedge\mu\wedge w_3^\flat}
+                                              {\vol_A}.
+\end{equation}
+実際，$u_i$ の単位では体積測度が $V'_i b^{-4}$ 倍の
+$m_i/b^2$ となり，偏極の係数は $u_i^2D_i^2d_i^{1/3}$ である．
+微分は枠で強収束し，最後の方向に対して
+$\kappa(z,\cdot\,)|_A=w_3^\flat$ である．
+指標を基底から二つずつとれば少なくとも一組で右辺は非零である．
+左辺の積分は整数で，その前の係数の逆数は
+$D_i^2d_i^{1/3}u_i v_i$ と比較できる．
+三乗すると $d_i v_i^2/r_i$ と比較できるから下界を得る．
+
+比に上界もある場合は係数を正の有限値に収束させる．
+右辺の三つの値は $\Lambda_1$ の基底での $w_3^\flat$ の値に
+順序と符号を除いて共通の係数を掛けたものである．従って離散性を得る．
+$\Lambda_1$ は命題\ref{prop:cylinder-fixed-central}の変化をし，
+$w_3^\flat$ の値は一斉に同じ正数倍となるから，
+この主張は内側の全ての点で成り立つ．
+\end{proof}
+
+\begin{corollary}\label{cor:cylinder-triple-hodge}
+第\ref{sec:cylinder-angle-minimum}節の記号で
+$\lambda_{1,i}\le C\sqrt{V_i}/(r_i u_i)$，
+$\liminf_i\lambda_{2,i}>0$ である．
+\end{corollary}
+\begin{proof}
+$\lambda(w_3)\ne0$ なる指標を一つ使うと
+命題\ref{prop:cylinder-strip-two-phases}の証明で虚部が消えない．
+$\xi_i/b\to0$ に対し命題\ref{prop:cylinder-angle-minimum}の
+証明の後半を適用する．
+\end{proof}

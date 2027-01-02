@@ -1,0 +1,70 @@
+% !TeX root = ../interval-cylinders.tex
+\section{三つの角を残して実二座標の値を選ぶ}
+\label{sec:cylinder-triple-hit}
+
+実平面の単位円板から有界な密度で点 $p$ を一つ選び，
+$D=|F-p|$ とおく．次の評価ではこの選択以外は固定してよい．
+
+\begin{lemma}\label{lem:cylinder-triple-hit}
+確率が一に近づく集合上で，任意の固定した $C_0,c_0>0$ に対し
+$D(x)\le C_0 t$，$c_0\delta\le t\le1$ の全ての中心と半径で一様に
+\begin{align}
+     &\nu(B_t^g(x))\asymp t^5,\qquad
+       \av_{B_t^g(x)}|Y-Y(o_i')|\,d\nu=o(1),\label{eq:cylinder-triple-osc}\\
+     &\sum_{t\le h\le1}\left(
+          h\av_{B_h^g(x)}\Psi\,d\nu+
+          h^2\av_{B_h^g(x)}\Psi^2\,d\nu\right)=o(1)
+                                            \label{eq:cylinder-triple-hit}
+\end{align}
+である．$Y$ は前節の各スカラーの観測量で，和は二進半径を動く．
+球の余裕が必要なときは最初の固定球を大きくしておく．
+\end{lemma}
+\begin{proof}
+\cite[補題59.1，命題60.2]{Dual}で，球の質量の冪が五となる変更を
+記す．$\Pr\{D(x)<h\}\le C h^2$ で，$D$ は一様 Lipschitz である．
+半径 $h$ で $D(x)<C_1 h$ かつ $\nu(B_h^g(x))>\epsilon h^5$ とし，
+このような中心について
+\[
+                      h^2\av_{B_h^g(x)}\Psi^2\,d\nu
+\]
+の上限を $U_h$ とする．空なら零とする．
+可算稠密集合で上限の半分以上を与える中心を可測に選ぶ．
+各点が選んだ球に入る確率は $O(h^2)$ であるから
+\[
+         \mathbf E U_h\le C h^{-1}\int\Psi^2\,d\nu\le C b^2/h .
+\]
+よって $h\ge c_0\delta/4$ で
+$\mathbf E\sum U_h=O(b^2/\delta)$，
+$\mathbf E\sum \sqrt{U_h}=O(b/\sqrt\delta)$ である．
+\eqref{eq:cylinder-triple-threshold}からともに零に近づく．
+第一項は $\sqrt{U_h}$ で抑えられる．この段階では
+$\delta/b^2\to\infty$ で足りる．
+
+質量の仮の下界を外す．半径一では前節と倍加性で上下界がある．
+半径 $2h$ まで共通の下界があれば半径 $h$ でも倍加性で
+その固定定数倍の下界がある．そこまでの上限の評価を使って
+二進半径での平均の差を足すと，半径 $h$ で
+観測量の平均偏差は中心 $o_i'$ の値から $o(1)$ である．
+半径一以上の固定倍は前節の固定球の上界を使う．
+枠の行列式と $-\log(U(h)p^g_{h^2}(x,x))$ の切断を同時に使うと，
+$B_h^g(x)$ 内の一点で行列式に下界があり，対角値の対数が
+絶対値で有界である．熱核は $\nu$ に関するものとした．
+従ってその点での対角評価と倍加性から
+$\nu(B_h^g(x))\asymp U(h)\asymp_{c_0}h^5$ が従う．
+この新しい下界は $\epsilon$ と仮の下界に依存しない．
+そこでこれを含む共通の下界を先に固定し，その倍加性による
+一段の損失を許すように $\epsilon$ を小さくとる．
+これで帰納法が閉じる．$C_1$ を $C_0$ に応じて大きくとり，
+中間の半径に倍加性を使えばよい．
+可算個の観測量と定数は有限個ずつ十分ゆっくり増やせる．
+\end{proof}
+
+以後，固定した $R$ について $|F-p|<R\delta$ の管を使う．この管で
+\begin{equation}\label{eq:cylinder-triple-energy}
+   \delta^{-2}\int_{|F-p|<R\delta}
+          \left(b^{-2}\Psi^2+G_i^2\right)d\nu=O(1),\qquad
+   \delta^{-2}\int_{|F-p|<R\delta}|d\Phi|^2\,d\nu=o(b^2)
+\end{equation}
+も課せる．左辺の期待値はそれぞれ $O(1),o(b^2)$ である．
+従って一つの選択ができるほか，第一の上界の定数を十分大きくすると，
+除外する確率の上極限を任意に小さくできる．

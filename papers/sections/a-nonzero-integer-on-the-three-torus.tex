@@ -1,0 +1,79 @@
+% !TeX root = ../interval-cylinders.tex
+\section{三次元トーラスで零にならない整数}
+\label{sec:cylinder-triple-nonzero}
+
+\begin{lemma}\label{lem:cylinder-triple-test}
+実平面の単位円板に台をもつ滑らかな関数 $\phi$ に対して
+\begin{equation}\label{eq:cylinder-triple-test}
+       \delta^{-2}\int \phi((F-p)/\delta)\,d\nu
+             \longrightarrow c_*\,\vol(\mathbb T)\int_{\R^2}\phi .
+\end{equation}
+この積分で，枠での $dP$ の成分と平行形式の成分，
+$dF,\alpha$ の成分を同時にそれぞれの定数の極限に
+二乗平均で移せる．同じことが $\delta\eta$ についても成り立つ．
+\end{lemma}
+\begin{proof}
+トーラスを半径 $\delta$ の球で重複数有界に覆い，
+定数 $C/\delta$ の Lipschitz の一の分割を使う．
+各項の積分は $\delta^5$ で割るとき
+\eqref{eq:cylinder-triple-product}での対応する積分と一様に
+$o(1)$ しか違わない．実際，全逆像の直径上界と像からの距離の評価があり，
+反する添字では拡大後の分割関数をさらに一様収束させられる．
+$O(\delta^{-3})$ 項を足して式を得る．
+枠での成分にも同じ議論を適用し，$\delta\eta$ には
+\eqref{eq:cylinder-triple-eta}を使う．
+\end{proof}
+
+\begin{proposition}\label{prop:cylinder-triple-nonzero}
+\eqref{eq:cylinder-triple-threshold}の下で，上に得た $C_i$ は
+十分先で零でない．特にこの仮定を外しても
+\begin{equation}\label{eq:cylinder-triple-ratio}
+                        v_i\le C u_i^2/r_i
+\end{equation}
+が成り立つ．
+\end{proposition}
+\begin{proof}
+$C_i=0$ の部分列をとる．$\phi\ge0$ を前補題で積分一にとり，
+閉三形式
+\[
+     \beta_i=\delta^{-2}\phi((F-p)/\delta)\,
+                          dF_1\wedge dF_2\wedge\delta\eta
+\]
+を零延長する．$F_1,F_2$ はここでは $F$ の二つの成分とする．
+$g$ の単位で $\delta\eta$ と $G_i$ は管での二乗平均が有界だから
+\[
+    \int |\beta_i|_{\widehat h_i}G_i\,dm_i
+            =b^{-1}\int|\beta_i|_g G_i\,d\nu=O(1/b).
+\]
+一方，$\widehat\Theta_i$ を $g$ の単位に直すときの倍率は
+$b^{-3}$ である．よって前補題により
+\begin{equation}\label{eq:cylinder-triple-real-nonzero}
+    b\int\langle\re\widehat\Theta_i,\beta_i\rangle_{\widehat h_i}\,dm_i
+                   \longrightarrow c_*\,\vol(\mathbb T)/L>0 .
+\end{equation}
+ここで $\re\Theta(e,a,z)=1$ を使った．
+
+しかし第\ref{sec:cylinder-real-kernel}節の実係数の議論が使える．
+実際，離れた帯で系\ref{cor:cylinder-triple-hodge}の証明の
+短い整三次類を作る．規格化した虚部の周期に非零の極限があり，
+この類を調和ノルムで割ったものは，符号を除き
+$\im\Theta_i/(2\sqrt{V_i})$ に二乗で近づく．
+ここで $\Theta_i$ は直径一の単位で，
+$b_3>2$ では \cite[定理18.1]{Short} の第二の場合を使う．
+台が離れるように直線方向の別の小長方形をとれる．
+従って二つの類の交叉数は零で，
+\[
+           |\re Z_i([\beta_i])|\le o(1)\|[\beta_i]\|
+                                  \le o(1)\xi_i/b .
+\]
+最後に調和射影の評価を用いた．
+\eqref{eq:cylinder-scaled}の等式により
+\eqref{eq:cylinder-triple-real-nonzero}に矛盾する．
+
+$\delta/b\to\infty$ なら \eqref{eq:cylinder-triple-threshold}が成り立ち，
+\eqref{eq:cylinder-triple-constant}から固定格子の元 $C_i$ は
+十分先で零となる．この矛盾で \eqref{eq:cylinder-triple-ratio}を得る．
+\end{proof}
+
+ここでは最後の円周の角を大域的な円周値関数にする必要がなかった．
+曲率の類が消えるときに実閉形式を作れることで足りる．

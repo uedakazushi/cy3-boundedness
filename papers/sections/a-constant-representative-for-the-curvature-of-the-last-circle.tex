@@ -1,0 +1,53 @@
+% !TeX root = ../interval-cylinders.tex
+\section{最後の円周の曲率を定数にする}
+\label{sec:cylinder-triple-constant}
+
+\begin{proposition}\label{prop:cylinder-triple-constant}
+$N_2$ の全逆像上に一形式 $\eta$ をとり，
+定数係数の $C_i\in\bigwedge^2\Lambda^*$ により
+\begin{align}
+       &d\eta=-P^*C_i,\qquad |C_i|\le C b/\delta,
+                                      \label{eq:cylinder-triple-constant}\\
+       &\delta^{-2}\int_{P^{-1}N_2}
+                    |\delta\eta-\alpha|^2\,d\nu=o(1)
+                                      \label{eq:cylinder-triple-eta}
+\end{align}
+とできる．$C_i$ は $\mathbb T$ 上の形式を底空間に引き戻して用いる．
+\end{proposition}
+\begin{proof}
+$\Omega$ のトーラス方向の平行移動の平均を $\overline\Omega$ とする．
+閉性からその角だけの成分 $C_i$ は実二変数にもよらない．
+周期を変えないので $C_i$ は表示の格子に入る．
+\eqref{eq:cylinder-triple-omega}から長さの上界が従う．
+
+$\Omega-C_i=dB$ となる一形式を次のように作る．
+まずトーラスの基本平行六面体 $D$ の $v$ について
+$\tau_{tv}$ を角方向への平行移動とし，
+\[
+             B_1=-\av_D\int_0^1 \tau_{tv}^*(\iota_v\Omega)\,dt\,dv .
+\]
+すると $dB_1=\Omega-\overline\Omega$ である．
+平行移動は球を保つので Minkowski 不等式により $B_1$ にも
+\eqref{eq:cylinder-triple-omega}と同じ上界がある．
+次に実二座標を $p$ からの倍率 $t$ で縮めるホモトピー
+$H_t$ を使って $B_2=\int_0^1\iota_{\partial_t}H^*\overline\Omega\,dt$
+とすれば $dB_2=\overline\Omega-C_i$ である．
+$N_5$ 上の $\overline\Omega$ の上限は $C b/\delta$ 以下である．
+実際，トーラス平均にも \eqref{eq:cylinder-triple-omega}が使え，
+実平面で一点の値が半径 $\delta/2$ の範囲の上限に入るからである．
+従って $|B_2|\le C b$ である．
+
+$B=B_1+B_2$ に対し
+\[
+          \delta^{-2}\int_{P^{-1}N_2}|P^*B|^2\,d\nu
+                                         \le C b^2/\delta^2 .
+\]
+これは半径 $\delta/8$ の球で覆い，その全逆像の質量上界
+$C\delta^5$ と底空間の同じ球での上限を使って足せばよい．
+球は重複数が有界なものを使い，上限の二乗は各球上の
+半径 $\delta/2$ での上限の二乗平均以下である．
+$\eta=\eta_0+P^*B$ とすればよい．
+\end{proof}
+
+$\Omega$ の積分だけでなく小球での上限の積分を使うことで，
+$P$ による押し出し測度の密度の仮定を避けた．

@@ -1,0 +1,74 @@
+% !TeX root = ../interval-cylinders.tex
+\section{底空間の小球の全逆像}
+\label{sec:cylinder-triple-preimage}
+
+以下 $p$ は補題\ref{lem:cylinder-triple-hit}の選択とする．
+長さ $\delta$ のところで最後の円周を調べる．
+
+\begin{proposition}\label{prop:cylinder-triple-preimage}
+任意に固定した $R>0$ について以下が一様に成り立つ．
+\begin{enumerate}
+\item $D(x)\le R\delta$ なら，$x$ で中心をとり，
+距離を $\delta$，測度 $\nu$ を $\delta^5$ で割った極限は
+\begin{equation}\label{eq:cylinder-triple-product}
+  \R^5\times(\R z/L\Z z),\qquad
+                    c_*\,d\mathcal L^5\,d\mu_L
+\end{equation}
+となる．$\mu_L$ は Haar 確率測度，$c_*>0$ は一定である．
+$P$ は中心の値を引いて同じ長さの単位に移せば，
+実五座標に局所一様に収束する．微分も枠で局所二乗平均収束する．
+\item $B_{R\delta}(p)\times\mathbb T$ 内のどの点も
+$P$ の像との距離は $o(\delta)$ で，その点を中心とする
+半径 $R\delta$ の球の全逆像の直径は $O_R(\delta)$ である．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\proofstep{全ての中間尺度}
+$h=o(1)$，$h\ge c_0\delta$，$D(x)\le C_0 h$ とする．
+\eqref{eq:cylinder-triple-osc}，\eqref{eq:cylinder-triple-hit}により，
+長さ $h$ での固定球の枠の共変微分は二乗平均で消え，
+Gram 行列は単位行列に近づく．固定倍小さい球でも倍加性でよい．
+\cite[命題10.3]{XLi}から極限は平行移動商で，
+$h/\delta\to\infty$ なら全ての半径で球の質量が半径の五乗と
+共通の定数倍で比較できるから $\R^5$ である．
+$h=\delta$ では \cite[補題18.2]{XLi}により，切断した
+熱核の多項式の収束から前節の中心での部分群と同じものを得る．
+これは平坦な作用の枠に関して，固定内球で値を平均して極限をとり，
+熱核とその勾配の収束を使う議論である
+\cite[命題61.1の証明]{Dual}．
+対角値の対数の切断の収束もあるので測度係数も全ての中心で同じである．
+一般の有限な正の比は再拡大でよい．
+
+\proofstep{積座標}
+$dF$ については枠での成分が観測量に入っている．
+角については各指標の微分 $\beta$ に
+\cite[補題83.2]{Short}を使い，
+\cite[命題61.1の証明]{Dual}の一つの角についての減衰を
+三つの角に適用する．詳しくは，枠での成分の定数からの
+最小平均偏差を $a(h)$ とすれば，固定した $0<\tau<1/8$ で
+\[
+    a(\tau h)\le a(h)/2+C\left(
+       h\av_{B_h}\Psi+h^2\av_{B_h}\Psi^2+h\right).
+\]
+全ての中間尺度の平坦な商への収束，$\beta$ の閉性と発散の上界，
+枠の共変微分の上界があるからである．
+上端を十分ゆっくり零に近づけると，固定球での収束と倍加性から
+その半径での平均偏差と所定の定数との差を零にできる．
+\eqref{eq:cylinder-triple-hit}により誤差の総和が消えるので，
+隣り合う半径での定数の差を足して，どの中間尺度でも
+微分の収束を得る．一様有界性で二乗に移れ，
+中心値を引いた実持ち上げの収束も従う．
+
+\proofstep{像との距離と全ての成分}
+第二の主張で指定した点と像との距離を $h$ とする．
+固定球での収束から $h=o(1)$ で，外側の余裕により最近点がある．
+$h\ge c_0\delta$ なら最近点の逆像の一点で $D\le h+R\delta$ である．
+そこで $h$ の単位に移すと底への射影は五次元の全空間を覆い，
+最近距離一に矛盾する．また全逆像の二点間の距離 $h$ が
+$h/\delta\to\infty$ を満たすと仮定する．
+再び $h=o(1)$ で，この単位で距離一の二点が $\R^5$ の
+同一座標の点となる．これも矛盾である．
+\end{proof}
+
+ここでは $P$ が沈め込みであることも，各点の逆像が連結であることも
+必要としない．

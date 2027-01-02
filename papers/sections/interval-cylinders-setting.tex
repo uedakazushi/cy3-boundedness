@@ -665,3 +665,34 @@ $J_0$ を正とするとき，$J_0$ は $\varrho/(LL_2^2)$ に比例する．
 円筒上で使う．直径から最初の短い長さへの拡大に伴う
 調和射影の評価を入れることで，実二座標の上で一つの角を
 動かす場合と二つの角を使う場合の両方を扱う．
+
+
+\subsection{三次元トーラスと最後の円周}
+
+\begin{theorem}\label{thm:cylinder-triple}
+本節の二仮定に $u_i/r_i\to0$，$u_i\asymp s_i\asymp t_i$ を加える．
+このときある正定数 $c,C$ により
+\begin{equation}\label{eq:cylinder-triple}
+        c\sqrt{r_i/d_i}\le v_i\le C u_i^2/r_i,\qquad
+        d_i r_i\ge c(r_i/u_i)^4\longrightarrow\infty
+\end{equation}
+が成り立つ．さらに，最初の円筒の内側で $u_i$ の単位に移して
+現れる三次元トーラスの格子 $\Lambda_1$ に対し次が成り立つ．
+\begin{enumerate}
+\item $r_i v_i/u_i^2$ に正の下界があれば，
+$\Lambda_1$ は $Je$ 方向の非零ベクトルを含む．
+\item $d_i v_i^2/r_i$ が有界なら，
+第\ref{sec:cylinder-triple-degree}節の位相で
+$(I_3 a)^\flat$ の $\Lambda_1$ 上の値は非零離散群をなす．
+\end{enumerate}
+\end{theorem}
+
+下界には実二座標と二つの指標を使った四次類と
+偏極との交点数を用いる．上界のためには，実二座標の値を選び，
+最後の円周の尺度でそのまわりの管を見る．
+\cite[第59--61節]{Dual}の方法を五次元の底空間に移して，
+局所の角の差を平均し，底空間の上に整周期の曲率を作る．
+この類が消えるときには上下の測度の比較と角の移動により，
+離れた帯の短い三次類と両立しない閉三形式ができる．
+原始次数については反例列が満たすべき下界であり，
+最初に求めた有界性にはなお距離がある．
