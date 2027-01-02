@@ -1,0 +1,137 @@
+% !TeX root = ../interval-cylinders.tex
+\section{因子の勾配の階数を測る二つの試験}\label{sec:cylinder-rank}
+
+勾配内積について，点 $p$ での精密値は半径を零に近づけるとき
+その値との差の二乗平均が零となる値をいう．前節の可算族の
+勾配内積の精密値が全てあり，その Gram 行列の階数が三未満の点を
+$E_0$ とする．$\lambda$ は $K$ 上の有限な正測度である．
+
+\begin{proposition}\label{prop:cylinder-rank}
+次の二つが成立する．
+\begin{enumerate}
+\item $\lambda$ に関してほとんど全ての $p$ で
+\begin{equation}\label{eq:cylinder-small-ratio}
+              \lim_{s\downarrow0}s\lambda(B_s(p))/\nu(B_s(p))=0
+\end{equation}
+ならば $\lambda(E_0)=0$ である．
+\item $\lambda$ が $E_0$ に台をもち，全ての小さい球で
+$\lambda(B_s)\le C\nu(B_s)/s$ とする．ある $p$ と
+$\rho_j\downarrow0$ で
+$\lambda(B_{\rho_j}(p))\ge c\nu(B_{\rho_j}(p))/\rho_j$，$c>0$
+とする．この点で距離を $\rho_j$ で割り，単位球の質量を一にした
+測度付き極限はユークリッド三空間にならない．
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\cite[定理19.1，命題22.1]{Dual} の証明における近似多様体の
+使用箇所を，補題\ref{lem:cylinder-hessian}で扱う．
+$0<s<1/100$ として
+\[
+                      E_a(p,s)=\frac{s^2\lambda_a(B_{10s}(p))}
+                                                 {\nu(B_s(p))}
+\]
+と書く．円筒の $(0,p)$ に近づく中心で半径 $8s$ の球を使うと，
+\eqref{eq:cylinder-hessian-measure}から，
+$|\nabla^2 a_i|^2$ の平均に $s^2$ を掛けたものの上極限は
+$C E_a(p,s)$ 以下である．実際，分子では長さ $18s$ の区間と
+$B_{9s}(p)$ の積を，分母では長さ $s$ の区間と $B_s(p)$ の積を使える．
+
+\proofstep{中点の誤差}
+$p$ からの長さ $s$ の最短線を $\{0\}\times K$ に置く．
+$s\le Lr$ ならば，この単位で近似関数の勾配と Laplacian には
+\eqref{eq:cylinder-heat}，\eqref{eq:cylinder-gradient} による
+$L$ だけで決まる上界がある．
+\cite[補題20.1]{Dual} の半径 $8s$ 以内の証明をこの近似で使うと，
+両端を $p,q$，中点を $z$ として
+\[
+          |a(p)+a(q)-2a(z)|\le C_L s E_a(p,s)^{1/50}
+\]
+となる．指数は近似多様体の次元六に対して $1/(8\cdot6+2)$ である．
+この証明は近似した中点が正確な中点であることを要しない．
+また球上での Poincaré 不等式を近似列の勾配内積に適用すれば，
+$K$ の $B_s(p)$ での平均二乗振動は
+$C(E_a(p,s)+E_{a'}(p,s))$ 以下である．
+この場合も内側の円筒の球に長さ $s$ の区間と
+$B_s(p)$ の積を含め，外側の球を半径 $8s$ 以内にとれる．
+
+\proofstep{第一項への適用}
+上の二評価と $K$ 自身での \eqref{eq:cylinder-heat} により，
+\cite[補題20.2]{Dual} の証明が適用できる．
+具体的には，全ての $a$ で $E_a(p,s)=O_{p,a}(s)$ ならば
+精密値が存在し，任意の単位速最短線 $\gamma$ の始点での微分は
+その Gram 行列に関してノルム一以下の線型形式となる．
+差商との誤差は $C_L\sum_{j\ge0}E_a(p,2^{-j}s)^{1/50}$ 以下である．
+差商の二進半径での比較には中点の誤差を使い，ノルムの上界には
+精密値の点での拡大極限に \cite[定理4.4]{AH} を使う．
+
+\eqref{eq:cylinder-small-ratio}の下で，
+\cite[第21節]{Dual} と同様に $\lambda$ を可算個の部分に制限して
+全ての中心で $\lambda(B_s)\le\epsilon(s)\nu(B_s)/s$，
+$\epsilon(s)\to0$ とできる．球の被覆により上記の $O_{p,a}(s)$ は
+$\lambda$ に関してほとんど至る所で成り立ち，さらに
+\[
+              \int E_a(p,s)\,d\lambda(p)
+                      \le C_\delta\epsilon(10s)s/r .
+\]
+最後の式は積分順序の交換と \eqref{eq:cylinder-heat-cost}による．
+従って各固定 $L$ に対し $s=Lr$ からの誤差の和は
+$L^1(\lambda)$ で零に近づく．距離関数との差は $C r$ 以下なので，
+可算族で部分列を選び，その後 $L$ を無限大にすれば，
+稠密な終点に至る最短線の始点微分のノルムは一である．
+以後は \cite[第21節の後半]{Dual} の因子上の計算である．
+階数 $k$ の正規直交な有限一次結合の組を $F$ とすれば
+$|F(y)-F(p)|=d(y,p)+O_p(d(y,p)^{1+1/50})$ となり，
+$|F-F(p)|^2/2$ の Laplacian を拡大して試験すると
+$\nu(B_{s/2}(p))/\nu(B_s(p))\to2^{-k}$ となる．
+$\nu(B_s)\le C_Ks^3$ \cite[定理11.1]{XLi} と $k\le3$ から
+$k=3$ を得る．
+
+\proofstep{ユークリッド接空間での評価}
+第二項の仮定の下でユークリッド三空間への収束があるとする．
+$\rho=\rho_j$ とし，\cite[命題22.1の証明]{Dual} の通り
+三つの負の座標軸上の遠い点への距離を熱流で近似した
+$a_1,a_2,a_3$ を，$2\delta<\rho$，$\rho\le r<2\rho$ で選ぶ．
+遠い点はまず $\rho$ 単位で距離 $R$ に選び，その後 $R$ を
+十分遅く無限大にする．距離と関数を $\rho$ で割り値の定数を除くと，
+熱流は有界な時間区間で線型座標に局所一様収束する．
+実際，初期値との差は $C\sqrt t$ 以下で，時刻微分は $C/\sqrt t$ 以下，
+正時刻の局所エネルギー収束で極限は熱方程式を満たす．
+ユークリッド空間で初期値との差が有界な解の一意性を使えばよい．
+従って Gram 行列 $G$ は各固定球上で平均で $I$ に収束し，
+\eqref{eq:cylinder-heat}から $\rho\Delta a_l$ も二乗平均で零に収束する．
+
+ここで $\lambda_{a_l}$ の局所評価を確認する．
+拡大した円筒で半径 $40$ の球をとり，近似列の中心で
+$B_{32}$ 上で一，$B_{40}$ の外で零の切断関数 $\eta$ をとる．
+$|d\eta|\le C,\ \Delta\eta\ge-C$ とできる．
+距離の滑らかな非増加関数に Laplacian 比較を使う．
+$b=a_{l,i}/\rho$ に対して，この単位での Bochner 公式は
+\[
+ \int\eta|\nabla^2 b|^2
+       =\tfrac12\int (|db|^2-c_i)\,\Delta\eta+
+                 \int\eta(\Delta b)^2+\int\Delta b\,\langle d\eta,db\rangle
+\]
+を与える．測度は近似列のこの単位での単位球の質量で割り，
+$c_i$ は $B_{40}$ 上の $|db|^2$ の上界で
+$i\to\infty$ で一に収束するものを選ぶ．
+$\Delta\eta$ は測度でよく，第一項は
+$C\int_{B_{40}}(c_i-|db|^2)$ 以下である．
+各 $\rho$ 固定で $i\to\infty$，次いで $\rho\downarrow0$ とすれば
+右辺の上極限は零以下である．
+\eqref{eq:cylinder-hessian-measure}と円筒の球の積による比較で
+\[
+             \frac{\rho^2\lambda_{a_l}(B_{30\rho}(p))}
+                             {\nu(B_\rho(p))}\longrightarrow0 .
+\]
+ここで $i$ に関する極限を先にとることにより，$C_{a_l}$ の
+$j$ に関する一様性は不要である．
+
+$\lambda$ を $B_\rho(p)$ 上で確率化したものを $\lambda_j$ とする．
+$s=2^{-k}\rho$ について Fubini と第二項の仮定により
+$\int E_{a_l}(y,s)\,d\lambda_j(y)\le 2^{-k}o(1)$ である．
+平方根を足し，上記の平均振動の評価を使うと，
+$G$ の半径 $\rho$ での平均から精密値までの差は
+$L^1(\lambda_j)$ で零に近づく．各 $y\in B_\rho(p)$ でその平均は
+一様に $I$ に近づくから，$\lambda$ の台と矛盾した．
+\end{proof}

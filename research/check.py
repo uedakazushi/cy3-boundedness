@@ -4387,4 +4387,32 @@ def check_transverse_circle():
 
 check_transverse_circle()
 
+
+def check_three_plane_test():
+    """Three signed duals on a 3-plane and the exponent of the heat estimate."""
+    from sympy import Matrix, symbols, expand
+    A = Matrix(4,3, symbols('p:12'))
+    area_vectors = []
+    for a,b in ((1,2), (2,0), (0,1)):
+        def minor(h,k):
+            return A[h,a]*A[k,b]-A[h,b]*A[k,a]
+        area_vectors.append([minor(0,1)+minor(2,3),
+                             minor(0,2)-minor(1,3),
+                             minor(0,3)+minor(1,2)])
+    D = Matrix(area_vectors)
+    gram = A.T*A
+    # For orthonormal columns the signed Hodge duals form a positive frame.
+    assert (D*D.T-gram.adjugate()).applyfunc(expand) == Matrix.zeros(3)
+    assert expand(D.det() - gram.det()) == 0
+    # Dominant midpoint errors z and z^(-4N)*sqrt(E) with z=E^beta.
+    N = 6
+    beta = F(1,8*N+2)
+    assert beta == F(1,50) == F(1,2)-4*N*beta
+    # A sweep at radius r differentiates two spatial coordinates.
+    assert 3-2 == 1
+    assert 2*N * F(1,F(1,2)**2) == 48
+
+
+check_three_plane_test()
+
 print("Auxiliary equalities and finite checks passed.")

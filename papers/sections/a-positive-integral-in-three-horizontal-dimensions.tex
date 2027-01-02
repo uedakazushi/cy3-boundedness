@@ -1,0 +1,59 @@
+% !TeX root = ../interval-cylinders.tex
+\section{三つの二形式の積分の符号}\label{sec:cylinder-positive}
+
+\begin{proposition}\label{prop:cylinder-two-components}
+$l=3$，$E\subset L$ とする．
+このとき第\ref{sec:cylinder-relations}節の関係式の周期
+$\sum n_F J_F$ は複素平面を実線型に張る．
+\end{proposition}
+\begin{proof}
+そうでなければ補題\ref{lem:cylinder-relations}の位相を選び
+\eqref{eq:cylinder-U}が成り立つとする．
+命題\ref{prop:cylinder-signed}により，
+\[
+         \eta=h(u_a)\gamma_a,\qquad
+         \beta=h'(u_a) w^2 *_a B_2\wedge *_a B_3
+\]
+は枠の選択によらず，ほとんど至る所定義される．
+実際，向きの変化で $u_a$ と星が同時に符号を変え，
+$h$ は奇関数で $h'$ は偶関数である．
+$|\eta|\le\pi w/2$，$|\beta|\le w^2$ である．
+
+$D_a$ の正の閾値以下で消える有界 Sobolev 関数 $\theta$ に対し
+\begin{equation}\label{eq:cylinder-by-parts}
+                 S_{B_1}(d\theta\wedge\eta-\theta\beta)=0 .
+\end{equation}
+実際，$\theta\eta=\sum p_j\,da_j$ の係数を補題\ref{lem:cylinder-weighted}と
+命題\ref{prop:cylinder-signed}で大域的な有界 Sobolev 関数にとれる．
+各 $p_j$ を $W^{1,2}$ で Lipschitz 近似すれば
+$S_{B_1}(dp_j\wedge da_j)=0$ である．
+和で $db_j$ の項は消え，$dh(u_a)$ の項は
+\eqref{eq:cylinder-signed-gradient}より $-\theta\beta$ となる．
+
+命題\ref{prop:cylinder-cutoff}の $\theta=\sigma_a\zeta_j$ で
+\eqref{eq:cylinder-by-parts}を足すと
+\[
+      \left|S_{B_1}\big(\zeta_j(d\sigma\wedge\eta-\sigma\beta)\big)\right|
+          \le \tfrac\pi2\int_K w |d\zeta_j|\,d\nu
+          \le \tfrac\pi2\epsilon .
+\]
+$\zeta>0$ では $\sigma=1$ かつ $d\sigma=0$ がほとんど至る所成立する．
+$j\to\infty$ とし，$\int w(1-\zeta)\,d\nu\le\epsilon$ と
+$w$ の上界を使い，$\epsilon\downarrow0$ により $S_{B_1}(\beta)=0$ を得る．
+
+一方，任意の三平面 $E\subset L$ 上で
+\[
+                \langle B_1,*_a B_2\wedge *_a B_3\rangle=1 .
+\]
+実際，第\ref{sec:cylinder-restrictions}節の余枠の最後のベクトルを
+平面の単位法線にとる．左辺の符号は三つの自己双対二形式の
+向きを保つ基底変換と三平面の向きの反転で変わらない．
+初めの三つの余枠を $a',b',c'$ と書けば三つの二形式の制限は順に
+$a'\wedge b',a'\wedge c',b'\wedge c'$ で，
+$(-b')\wedge a'=a'\wedge b'$ となる．よって
+\[
+                        S_{B_1}(\beta)=\int_K h'(u_a)w^2\,d\nu>0
+\]
+である．ここで被積分関数には各点で使える枠を使った．
+$w>0$ かつ $u_a$ は有限であるから，矛盾を得た．
+\end{proof}

@@ -1,0 +1,24 @@
+% !TeX root = ../interval-cylinders.tex
+\section{最初の短い長さと同程度のものは二つ以下}\label{sec:cylinder-length-gap}
+
+\begin{proof}[定理\ref{thm:cylinder-three}の証明]
+定理\ref{thm:cylinder-projection}により $E\subset L$ である．
+命題\ref{prop:cylinder-two-components}で二つの関係式を選び，
+補題\ref{lem:cylinder-relations}によってそれぞれに整周期の代表を作る．
+右辺は実一次独立だから第一の主張を得る．
+
+ここで第三 Betti 数の上界と変形点の条件を戻す．
+$s_i/r_i$ が零に収束しなければ，定理\ref{thm:cylinder-first}により
+部分列で $l=3$ とできる．補題\ref{lem:cylinder-centre}の中心で
+第一の主張を用いると，命題\ref{prop:cylinder-periods}の
+共通の実直線に含まれるという結論に反する．
+\end{proof}
+
+これで閉区間の内部で残るコンパクト因子の本質次元は一，二に限られる．
+第一の短い長さの後に少なくとももう一段階必要であり，
+\eqref{eq:cylinder-lengths}より
+\[
+                  D_i^{-3}\asymp\sqrt{r_i u_i s_i t_i v_i}
+                             \le r_i s_i^{3/2}.
+\]
+ここでは $s_i$ より小さい尺度については積の公式だけを使った．

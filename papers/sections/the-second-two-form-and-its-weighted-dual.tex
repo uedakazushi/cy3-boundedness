@@ -1,0 +1,63 @@
+% !TeX root = ../interval-cylinders.tex
+\section{もう一つの二形式と密度を掛けた双対}\label{sec:cylinder-weighted}
+
+$D_a>0$ で $\gamma_a=w *_a B_3$ とおく．
+この一形式を微分するには $\log w$ の大域的な Sobolev 正則性を
+使う必要はない．
+
+\begin{lemma}\label{lem:cylinder-weighted}
+組 $a$ の正の閾値の上で
+\[
+                \gamma_a=\sum_{j=1}^3 b_j\,da_j,\qquad
+                          \sum_j db_j\wedge da_j=0
+\]
+となり，係数は有界な Sobolev 関数である．
+\end{lemma}
+\begin{proof}
+\cite[補題28.1]{Dual} の計算を三次元で行う．
+以下の計算では行列式の閾値より少し小さい正の閾値から切断し，
+一となる範囲で等式を読む．
+$G=G_a,\ (G^{ij})=G^{-1},\ J_a=\sqrt{\det G}$，
+$Y_i=\sum_j G^{ij}\nabla a_j$ とおく．
+一形式 $\ell$ を
+\[
+              \ell(\nabla a_i)=\Delta a_i-\tr\operatorname{Hess}a_i
+\]
+で定めると，同じ式が任意の試験関数の勾配にも成り立つ．
+実際，$\nabla v=\sum_j (Y_j v)\nabla a_j$ に切断を掛け，
+発散から共変微分の跡を引くと係数の微分は消える．
+$\ell$ は閾値上で $L^2$ である．
+\cite[補題11.7とその後の乗数の議論]{XLi} により，
+$w$ は閾値上で有界 Sobolev であり $dw=w\ell$ である．
+乗数には行列式の切断，$\log w$ に合成する関数には
+上界より上で滑らかに有界にした指数関数をとる．
+勾配に関する上の等式はグラフノルムで稠密な固有関数の
+有限線型結合にも適用できる．
+また逆行列と行列式の微分により
+\begin{equation}\label{eq:cylinder-cofactor}
+                    \Div_\nu(J_a Y_i)=J_a\ell(Y_i) .
+\end{equation}
+実際，$dJ_a=(J_a/2)\tr(G^{-1}dG)$ と
+$dG^{-1}=-G^{-1}(dG)G^{-1}$ を用いると，
+$\sum_j G^{ij}\Delta a_j$ 以外の項は $J_a$ を除いて
+$-\sum_jG^{ij}\tr\operatorname{Hess}a_j$ となる．
+
+$*_a B_3=\sum c_j da_j$ と書くと，$(i,j,k)$ が $(1,2,3)$ の巡回置換ならば
+\[
+                      B_3(\nabla a_j,\nabla a_k)=J_a c_i .
+\]
+左辺は有界 Sobolev 関数である．実際，円筒の内側の帯で
+$x,a_j,a_k$ の持ち上げの三勾配に平行な虚部を評価すれば，
+勾配の上界と Hessian の二乗積分の上界からこの評価に
+局所 $W^{1,2}$ 上界があり，極限は因子だけの関数である．
+局所下半連続性 \cite[定理4.2]{AH} と積の構造を使えばよい．
+従って $c_i$ は閾値上で有界 Sobolev である．
+$S_{B_3}(dv\wedge da_k)=0$ における $dv$ の係数は閾値上で
+$J_a(c_iY_j-c_jY_i)$ となる．大域的な係数の発散は零なので，
+両者に同じ切断を掛けて発散を比較し，
+\eqref{eq:cylinder-cofactor}から
+\[
+             Y_j c_i+c_i\ell(Y_j)=Y_i c_j+c_j\ell(Y_i)
+\]
+を得る．$b_i=w c_i$ とすれば $Y_j b_i=Y_i b_j$ となる．
+\end{proof}

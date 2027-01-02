@@ -1,0 +1,92 @@
+% !TeX root = ../interval-cylinders.tex
+\section{因子上の熱流と Hessian の二乗の測度}\label{sec:cylinder-hessian}
+
+引き続き $l=3$ とする．\cite[第19--24節]{Dual} では
+直径を固定した閉多様体の極限上で勾配の枠を選んだ．
+$K$ 自身はその形の極限とは限らない．本節では円筒の近似列から
+$K$ のみを使う評価を導く．
+
+可算稠密な点 $p\in K$，有理数 $0<\delta<1/8$，
+$r=2^{-j}$，$j\ge1$ に対し
+\[
+            u=\psi_\delta(d(p,\cdot)),\qquad a=P_{r^2}^K u
+\]
+とする．$\psi_\delta$ は滑らかで $[0,\delta]$ 上で零，
+$[2\delta,\infty)$ 上で導関数一，$0\le\psi_\delta'\le1$ である．
+$P_t^K$ は $\nu$ に対する熱流である．$\Delta$ は非正の符号をとる．
+
+\begin{lemma}\label{lem:cylinder-hessian}
+この可算族について
+\begin{align}
+     &|da|\le1,\qquad |a-u|\le C r,\qquad
+        |da|^2+\tfrac25 r^2(\Delta a)^2\le1,\label{eq:cylinder-heat}\\
+     &\int_K(\Delta a)^2\,d\nu\le C_\delta/r .\label{eq:cylinder-heat-cost}
+\end{align}
+各 $a$ に有限な正測度 $\lambda_a$ があり，円筒の帯 $|x|<2$ で
+$a$ を近似多様体上に滑らかに持ち上げるとき，局所的に
+\begin{align}
+          &a_i\to a,\quad \widehat\Delta_i a_i\to\Delta a
+            \quad\text{一様},\qquad
+            \limsup_i\sup|\widehat\nabla_i a_i|\le1,\label{eq:cylinder-gradient}\\
+          &|\widehat\nabla_i^2 a_i|^2 m_i\rightharpoonup dx\,d\lambda_a,\qquad
+            \lambda_a(K)=\int_K(\Delta a)^2\,d\nu\label{eq:cylinder-hessian-measure}
+\end{align}
+とできる．勾配と勾配内積の局所強収束もある．
+上の極限では各 $a$ を固定する．
+\end{lemma}
+\begin{proof}
+\proofstep{因子上の評価}
+$K$ は $\RCD(0,5)$ である．Gigli \cite[系5.15]{Lap} の
+距離の Laplacian 比較で $\Delta u\le C_\delta\nu$ である．
+全質量零より $\|\Delta a\|_1\le2C_\delta\nu(K)$ を得る．
+また距離の二乗の比較により，時刻 $r^2$ での始点からの
+平均二乗距離は $10r^2$ 以下で，$|a-u|\le\sqrt{10}r$ である．
+曲率次元条件の Bochner 不等式 \cite[定義2.11，2.12]{HS} を熱流に沿って
+積分すると
+\[
+       P_t^K|du|^2-|dP_t^K u|^2
+        \ \ge\ \tfrac25\int_0^t P_{t-s}^K(\Delta P_s^K u)^2\,ds
+        \ \ge\ \tfrac25 t(\Delta P_t^K u)^2 .
+\]
+初期値は熱流で近似してよい．これで \eqref{eq:cylinder-heat} と
+$\|\Delta a\|_\infty\le C/r$ を得て，$L^1$ 上界と掛ける．
+
+\proofstep{帯上の持ち上げ}
+$a,\Delta a$ は正時刻の熱流なので Lipschitz である．
+例えば半分の時刻に分け，後半で $L^2$ から有界 Lipschitz 関数への
+熱流の作用を使える．直線上で $[-3,3]$ を含む近傍で一の
+滑らかな切断関数と掛け，\cite[補題10.2]{XLi} の
+レゾルベントによる持ち上げを使う．関数，勾配，Laplacian と
+その勾配は各 $a$ ごとに一様有界で，所要の収束がある．
+以下，持ち上げの計量には $\widehat h_i$ を使い帽子を略す．
+
+勾配の上界を一まで改善する．$b_i=|\nabla a_i|^2$ とすると
+Bochner 公式から $\Delta_i b_i\ge-C_a$ である．
+従って $b_i\le P_t^i b_i+C_a t$．$|x|\le2$ に極限をもつ点列で，
+半径 $1/2$ の球における $(b_i-1)_+$ の積分は零に収束する．
+球の内側では $t>0$ 固定で熱核が一様有界であり，
+外側では熱核の積分が距離の二乗の比較により $48t$ 以下である．
+前者には体積比較と \cite[定理2.26]{HS} を使った．
+従って $i\to\infty$ の後 $t\downarrow0$ とすれば
+\eqref{eq:cylinder-gradient}を得る．
+
+\proofstep{二乗の積分の分解}
+局所弱極限を $\Lambda$ とする．$\chi\in C_c^\infty((-2,2))$ と
+$K$ の固有関数 $g$ の積で試験する．この試験も同じ
+レゾルベントで持ち上げて，滑らかな Bochner 公式の
+$\langle da_i,d\Delta_i a_i\rangle$ の項で部分積分する．
+関数と Laplacian の局所一様収束，勾配の強収束により
+\[
+ \int\chi g\,d\Lambda
+   =\left(\int_\R\chi\,dx\right)
+      \int_K\left(\tfrac12|da|^2\Delta g+
+             g(\Delta a)^2+\Delta a\,\langle dg,da\rangle\right)d\nu .
+\]
+直線方向での余分な項は $\int\chi''=0$ および
+$\langle dx,da\rangle=0$ で消える．持ち上げの台は
+\cite[補題10.2の証明末尾]{XLi} の切断を掛けて帯の内部に置ける．
+非負で積分一の $\chi$ を固定し $\chi\Lambda$ を $K$ に射影したものを
+$\lambda_a$ とすれば，固有関数の有限和の一様稠密性から
+$\Lambda=dx\,d\lambda_a$ である．$g=1$ で全質量を得る．
+この同定には可算個の持ち上げを同時に使える．
+\end{proof}

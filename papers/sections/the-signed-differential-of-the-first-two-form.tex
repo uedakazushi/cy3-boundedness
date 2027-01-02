@@ -1,0 +1,101 @@
+% !TeX root = ../interval-cylinders.tex
+\section{向きを伴う実成分の微分}\label{sec:cylinder-signed}
+
+\eqref{eq:cylinder-U}を仮定する．$D_a>0$ において
+$\tau_a=da_1\wedge da_2\wedge da_3/\sqrt{D_a}$，
+$*_a$ をこの向きでの星とする．
+$D_a$ の正の閾値の上で Sobolev であるとは，
+零の近くで消える $D_a$ の滑らかな切断関数を掛ければ
+$K$ 上の $W^{1,2}$ 関数となることをいう．
+微分は切断が一の範囲で読む．
+
+\begin{proposition}\label{prop:cylinder-signed}
+$h(t)=\arctan t$ とする．$D_a>0$ でほとんど至る所
+\begin{equation}\label{eq:cylinder-signed}
+ u_a(p)=\lim_{r\downarrow0} U(f_{p,r}),\qquad
+ f_{p,r}=G_a(p)^{-1/2}\,(a-a(p))/r
+\end{equation}
+が有限に存在する．$h(u_a)$ は正の閾値の上で有界 Sobolev であり
+\begin{equation}\label{eq:cylinder-signed-gradient}
+                 d h(u_a)=-h'(u_a)\,w *_a B_2 .
+\end{equation}
+また $\tau_b=\varepsilon\tau_a$ の所で $u_b=\varepsilon u_a$ となる．
+\end{proposition}
+
+\begin{proof}
+\proofstep{球上の座標}
+\cite[補題26.1，命題27.1，定理30.1の証明]{Dual} の
+次元による変更を記す．$G=G_a$，$A_p=G(p)^{-1/2}$ とする．
+$D_a>\delta>0$ の部分で，$|dG|$ の極大関数に一を加えた
+$M\in L^2(\nu)$ を用いる．Poincaré 不等式と二進半径の比較で
+\[
+       \frac{1}{\nu(B_s(p))}\int_{B_s(p)} |G-G(p)|\,d\nu\le Cs M(p),\qquad
+       |G(p)-G(q)|\le C d(p,q)(M(p)+M(q))
+\]
+を得る．$rM(p)$ が十分小さければ，$f_{p,r}$ は半径 $10r$ 上で
+距離を $r$ で割ったものに対し，小さい加法誤差で
+ユークリッド座標となる．実際，$rM(p)\to0$ の極限では，
+\cite[定理4.4，4.6]{AH} により，三関数は調和で勾配は正規直交する．
+単位勾配の調和関数からの直線の分裂
+\cite[補題9.6の証明]{XLi}，\cite[定理1.4]{Gigli} を反復でき，
+\cite[定理2.6]{BPS} により本質次元は三以下なので
+残る因子は一点である．
+
+従って $r\le c_\delta/M(p)$ で頂点になり，同心で半径の比が
+二以下の頂点は $O=I$ で結べる．$8d(p,q)\le r$ かつ同じ半径で
+両端の条件を満たせば，
+$f_{q,r}=A_q A_p^{-1}(f_{p,r}-f_{p,r}(q))$ により
+やはり $O=I$ を使える．これらの矢について
+$|S_{B_2}(\beta_F)|\le C_\delta r$ である．
+実際，空間微分二個はそれぞれ $O(1/r)$，時間微分は $O(1)$ で，
+$\nu(B_{6r})\le C_K(6r)^3$ である．
+
+\proofstep{極限値とその向き}
+同心の矢の二進和から \eqref{eq:cylinder-signed} が従う．
+別の枠とは両者の正規化した微分を点 $p$ で移し合う
+直交行列で比較する．混合 Gram 内積の Lebesgue 点で拡大すると
+この変換後の二つの座標の差は一様に零に近づく．
+従って矢があり，上記の $O_p(r)$ の誤差を零に送れば，
+その行列式 $\varepsilon$ が $u_a$ の変換の符号になる．
+
+十分近い二点で $r=16d(p,q)$ とし，両端の尺度の条件を満たすなら
+$|u_a(p)-u_a(q)|\le C_\delta d(p,q)$ である．
+特に $M$ の有界部分に分けて可測性が従う．
+条件が破れるときは $h$ の有界性を使えば，
+$\theta$ が $\{D_a\le\delta\}$ で消える行列式の滑らかな切断として
+$v=\theta h(u_a)$ の零延長は
+\[
+                    |v(p)-v(q)|\le C_{\delta,\theta}
+                              d(p,q)(M(p)+M(q))
+\]
+を満たす．$M\le j$ から Lipschitz 延長し，値を同じ範囲に切る．
+延長の微分はこの集合で局所性と二進閾値の比較から $CM$ 以下，
+補集合で $Cj$ 以下なので，極限で $v\in W^{1,2}$ を得る．
+
+\proofstep{微分と次元による符号}
+$M$ が有界で $G$ が相対的に連続な可測部分の密度点 $p$ で，
+微分の全評価の Lebesgue 点をとる．同じ部分の $q$ について
+$r=16d(p,q)$，$b=A_p(a(q)-a(p))/r$ とする．
+$p$ から $q$ への矢の時間微分は $-b+o(1)$，
+座標は $z\mapsto z-t b$ に一様に近づく．
+$r^{-3}\nu$ はこの座標で $w(p)$ 倍の Lebesgue 測度に収束する．
+二つの空間微分の $r^{-2}$ を出し，残りの評価を中心の値に替え，
+$\psi(|z-t b|)$ の積分を使えば
+\[
+ \frac1r S_{B_2}(\beta_F)
+       =-w(p)\langle *_a B_2, Z^\flat\rangle_p+o(1),
+           \qquad Z=(A_p da)_p^{-1} b .
+\]
+ここで三次元では
+$\langle B_2,\iota_Z\tau_a\rangle=\langle *_a B_2,Z^\flat\rangle$
+である．同心の矢では時間微分が中心に関して奇関数となるので
+両端での $U$ を極限値に取り替える誤差は $o(r)$ である．
+実際，各固定二進段階では $q$ 側でも $B_{Cr}(p)$ 上の
+Lebesgue 点の評価を使え，$r$ で割った上界が $C_\delta 2^{-j}$
+であるため和に移れる．以上は $b$ が収束する各部分列で成り立つ．
+この増分を部分からの Lipschitz 延長で読むと，
+$u_a$ の微分は $-w *_a B_2$ となる．倍加性により密度点では
+任意の $y\to p$ に対して
+$d(y,q)=o(d(y,p))$ となる部分の点 $q$ が存在するためである．可算個の部分と微分の局所性，
+鎖律から \eqref{eq:cylinder-signed-gradient} を得る．
+\end{proof}

@@ -43,7 +43,7 @@
 \newcommand{\Q}{\mathbb Q}
 \title{Calabi--Yau 三次元多様体の閉区間への崩壊と\\最初の短い長さで現れる円筒}
 \author{}
-\date{2027年1月2日\quad v1.1}
+\date{2027年1月2日\quad v1.2}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -51,7 +51,7 @@ Picard 数一の射影的 Calabi--Yau 三次元多様体で，
 第三 Betti 数の有界な列を考える．別稿の変形点を選び，
 直径一の Ricci 平坦計量が閉区間に収束するとする．
 Xingying Li の球体積が定める六つの長さのうち，
-直径に次ぐ長さと同程度のものは高々三つであることを示す．
+直径に次ぐ長さと同程度のものは高々二つであることを示す．
 曲率の積分上界は仮定しない．拡大した円筒の有界な部分から得る
 整三次類について，全調和三形式の局所的な質量を用い，
 正則体積形式に対する規格化した周期の極限が実一直線上にあることを示す．
@@ -62,6 +62,9 @@ Xingying Li の球体積が定める六つの長さのうち，
 複素構造による像は円筒に垂直であることを示す．
 固定点での拡大と商曲面上の直線束の曲率を用い，この部分には
 第三 Betti 数の上界を必要としない．
+三次元の因子で二つの周期を検出するため，因子上の熱流の
+Hessian の二乗の測度と直線方向の平行移動を使い，
+符号を伴う原始関数による部分積分を行う．
 \end{abstract}
 
 \input{sections/interval-cylinders-setting}
@@ -83,6 +86,14 @@ Xingying Li の球体積が定める六つの長さのうち，
 \input{sections/the-surface-quotient-and-a-line-bundle}
 \input{sections/a-nonzero-period-on-the-surface-quotient}
 \input{sections/vanishing-of-the-three-top-components-of-the-cylinder}
+\input{sections/a-hessian-measure-on-the-cross-section}
+\input{sections/the-rank-test-with-functions-on-the-cross-section}
+\input{sections/two-poles-and-the-product-of-a-tangent-with-a-line}
+\input{sections/integral-relations-on-a-strip-of-the-cylinder}
+\input{sections/the-signed-differential-of-the-first-two-form}
+\input{sections/the-second-two-form-and-its-weighted-dual}
+\input{sections/a-positive-integral-in-three-horizontal-dimensions}
+\input{sections/at-most-two-comparable-lengths-in-the-interval}
 
 \begin{thebibliography}{99}
 \bibitem{AH} L. Ambrosio and S. Honda,
@@ -113,6 +124,11 @@ Xingying Li の球体積が定める六つの長さのうち，
 \arx{1708.02060v3}.
 \bibitem{Gigli} N. Gigli,
 \emph{The splitting theorem in non-smooth context}, \arx{1302.5555v2}.
+\bibitem{Lap} N. Gigli,
+\emph{On the differential structure of metric measure spaces and applications},
+\arx{1205.6622v2}.
+\bibitem{HS} S. Honda and S. Sun,
+\emph{From almost smooth spaces to RCD spaces}, \arx{2502.20998v2}.
 \bibitem{XLi} X. Li,
 \emph{The Morrison--Kawamata cone conjecture in dimension three},
 \href{https://hexagonmath.org/2612.03531v2}{Hexagon:2612.03531v2}.

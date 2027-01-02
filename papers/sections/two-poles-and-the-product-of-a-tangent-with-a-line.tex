@@ -1,0 +1,90 @@
+% !TeX root = ../interval-cylinders.tex
+\section{二つの直線と円筒上の接空間}\label{sec:cylinder-poles}
+
+三つの熱流の関数の組を $a=(a_1,a_2,a_3)$ とし，
+$G_a=(\langle da_j,da_k\rangle)$，$D_a=\det G_a$ とする．
+$w$ は引き続き $\nu$ の三次元密度である．
+
+\begin{proposition}\label{prop:cylinder-cutoff}
+各 $\epsilon>0$ に対し有限個の組 $a$，正数 $\delta_a$，
+非負の有界な $W^{1,2}$ 関数 $\sigma_a$ と Lipschitz 関数の列
+$1\ge\zeta_j\downarrow\zeta\ge0$ があり，
+\begin{gather}
+   \sigma_a=0\ \text{on }\{D_a\le\delta_a\},\quad
+   \sigma=\sum_a\sigma_a\le1,\quad \zeta(1-\sigma)=0
+                                             \quad\nu\text{-a.e.},\\
+   \sup_j\int_K w(1-\zeta_j+|d\zeta_j|)\,d\nu<\epsilon .
+\end{gather}
+\end{proposition}
+\begin{proof}
+\proofstep{階数の小さい点に台をもつ測度}
+$E_0$ 内のコンパクト集合に台をもち，
+\begin{equation}\label{eq:cylinder-content}
+             \lambda(B_s(p))\le \frac{C}{s}\int_{B_{2s}(p)}w\,d\nu
+\end{equation}
+を全ての小さい球で満たす有限な正測度が非零と仮定する．
+\cite[定理11.1，11.2]{XLi} により $w$ には有界な上半連続代表
+$w_*=\exp(-\mathcal W(0+,\cdot))$ がある．
+$w_*=0$ の点で \eqref{eq:cylinder-small-ratio} が成り立つので，
+命題\ref{prop:cylinder-rank}の第一項をこの部分への制限で使えば
+$\lambda$ に関してほとんど至る所 $\mathcal W(0+,\cdot)$ は有限である．
+Egorov の定理と単調性により，正測度のコンパクト部分に制限して
+$\mathcal W(t,\cdot)$ の収束を台上で一様としてよい．
+この制限を再び $\lambda$ と書く．
+同じ第一項により，台のある点 $p$ と $\rho_j\downarrow0$ で
+$\lambda(B_{\rho_j}(p))\ge c\nu(B_{\rho_j}(p))/\rho_j$ となる．
+
+距離を $\rho_j$ で割り，各測度をそれぞれこの球での質量で割る．
+基点付きで極限 $Z$ と二測度 $\nu_\infty,\lambda_\infty$ をとれる．
+実際，後者にも \eqref{eq:cylinder-content} と体積比較から
+各有界球での質量の上界がある．閉単位球の $\lambda_\infty$ 質量は
+一以上である．その台の任意の点は，元の台の点列で近似できる．
+これらの点でのエントロピーの一様収束と \cite[命題11.8]{XLi} より，
+その点は $Z$ の錐の頂点であり，
+$\nu_\infty(B_s(z))=s^3\nu_\infty(B_1(z))$ である．従って
+\[
+     \lambda_\infty(B_s(z))\le C'\nu_\infty(B_{2s}(z))/s
+         \le C''s^2\qquad
+    (z\in\supp\lambda_\infty\cap\overline B_1,\quad 0<s\le1) .
+\]
+第一の不等式には半径をわずかに増してから極限をとり，
+頂点を中心とする球面が $\nu_\infty$ 零集合となることを使った．
+よって頂点集合の Hausdorff 次元は二以上である．
+
+\proofstep{円筒に戻す}
+\cite[補題23.1]{Dual} より錐の全ての頂点の集合は
+Hilbert 空間のアフィン部分空間に等長である．
+従って $Z$ は $\R^2$ を等長に含む．
+$\R\times Z$ は $\R^3$ を等長に含む距離錐であり，
+\eqref{eq:first-cylinder}から拡大後の対角列で閉 Kähler
+三次元多様体の極限となる．各 $\rho_j$ を先に固定し，
+近似列からこの尺度で誤差を任意に小さくとればよい．
+平行なユニタリ正則三形式があるため
+\cite[定理39.1]{Short} より $\R\times Z$ はユークリッド空間で，
+測度はその体積に比例する．直線を除き，球の質量の冪を使うと
+$Z$ はユークリッド三空間である．これは
+命題\ref{prop:cylinder-rank}の第二項に反する．
+
+\proofstep{被覆と切断}
+ここからは \cite[定理24.1の証明]{Dual} を用いる．
+実際，勾配内積は有界な $W^{1,2}$ 関数であり，その精密値が
+相対的に連続なコンパクト集合を，補集合が開球の可算族で覆われ
+$\sum_l \nu(B_{2r_l})/r_l$ がいくらでも小さくなるように選べる．
+各内積 $g$ について
+$s\int_{B_{3s}(x)}|dg|^2\,d\nu>A\nu(B_s(x))$
+となる球を五倍被覆で除き，残った中心で平均振動の二進和をとるからである．
+残ったコンパクト部分と $E_0$ の交わりはコンパクトである．
+これを覆う有限個の開球の指示関数の非負係数 $b_l$ の和で
+この集合上で一以上のものについて
+\[
+                      \inf\sum_l \frac{b_l}{s_l}
+                                 \int_{B_{2s_l}}w\,d\nu=0
+\]
+である．さもなければ Hahn--Banach の定理と正汎関数の表現により
+\eqref{eq:cylinder-content}を満たす非零測度が得られる．
+この有限被覆と最初の可算被覆の初めの $j$ 個について，各球で一，
+二倍球の外で零の距離切断関数の同じ重みでの和を一から引き，
+正部分を $\zeta_j$ とする．残るコンパクト集合では有限個の正の
+行列式の条件で覆えるから，それらの切断を和が一以下となるよう
+正規化して $\sigma_a$ とすればよい．
+\end{proof}
