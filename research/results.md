@@ -32,6 +32,8 @@ $d=H^3$、$c=Hc_2(X)$、$D$ は $H/d^{1/3}$ の Ricci 平坦計量の直径と�
 
 ## 曲率の上界を課さない二次元の極限
 
+**二座標の計量と正の測度。** [円板の接空間稿定理1.8](../papers/sections/disk-tangents-setting.tex) で、第一、三の場合に、拡大極限の平面像の内部で $-\partial_{uu}G-\partial_{vv}E$ が非負測度になることを示す。$E,G$ は座標の勾配の長さの逆二乗である。[系76.1](../papers/sections/the-only-source-of-defect-and-its-size.tex) はこの測度を、二つの長さの積が任意に小さい範囲で対数の微分の重み付き二乗積分と比較する。極限前の接続の平坦性から極限でこの測度が消えるとは未証明である。
+
 **拡大した二座標の面積公式。** [円板の接空間稿定理1.7](../papers/sections/disk-tangents-setting.tex) は第一、三の場合に、一方の勾配の長さの二乗をかけた極限測度の押し出しが、像の平面の面積の定数倍であることを示す。定数は極限の密度の単位球での幾何平均である。小円の巻数と閉曲線の埋め方から次数の絶対値を一に決め、ヤコビアンの極限により正の符号を得る。境界の像の面積も零であり、二つの座標の勾配は強収束し直交する。[定理69.1](../papers/sections/the-weak-limit-of-the-flux-in-planar-coordinates.tex) により、滑らかな平面の試験を二座標に合成したとき、流束の極限は像の指示関数の分布微分で定まる。全ての接空間の平坦性や、像の周長の有限性は未証明である。
 
 **初到達点の測度の分解。** [円板の接空間稿定理1.6](../papers/sections/disk-tangents-setting.tex) は第一のトーラスが水平面の $J$ 倍を含む場合に、各境界弧で $h=\pm H_\partial$ のそれまでの最大値 $G$ をとり、その増分を表す測度を分解する。[補題56.1](../papers/sections/restricting-a-distribution-to-the-record-set.tex) は境界分布の差を回転した原始関数を用いて $G=h$ の部分に制限する。[定理57.1](../papers/sections/the-two-parts-of-the-record-measure.tex) の絶対連続部分はこの部分での通常の境界値で決まり、[定理59.1](../papers/sections/the-precise-carrier-of-the-singular-records.tex) の特異部分は $D_3$ に集中する。境界値の符号は仮定しない。[系60.1、60.2](../papers/sections/the-increments-outside-the-ordinary-boundary-measure.tex) は正の増分に必要な初到達点と、原始関数の局所絶対連続性の十分条件を与える。

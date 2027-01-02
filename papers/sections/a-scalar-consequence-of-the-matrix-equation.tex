@@ -1,0 +1,74 @@
+% !TeX root = ../disk-tangents.tex
+\section{行列の平坦性から出るスカラー方程式}
+\label{sec:a-scalar-consequence-of-the-matrix-equation}
+
+$S$ は $e_1$ を固定し $e_2$ を反転する直交変換とし，
+$*$ は $\theta_1$ を $\theta_2$ に，$\theta_2$ を $-\theta_1$ に
+送る作用素とする．$\theta_1\wedge\theta_2$ を正の面積要素と
+した計算である．$\Div_{\nu_i}$，$\Delta_{\nu_i}$ は面積について
+積分する発散と Laplacian である．
+
+\begin{proposition}\label{prop:a-scalar-consequence-of-the-matrix-equation}
+内部で局所二乗可積分な一次形式 $J$ をとれて
+\begin{align}
+       |J-(dL-S\,dH)|&\le C f_i,\notag\\
+         \Div_{\nu_i} J &=-\langle dL+2\alpha,J\rangle,\qquad
+                        -\Delta_{\nu_i} H\ge 3|dH|^2
+               \label{eq:a-scalar-consequence-of-the-matrix-equation}
+\end{align}
+が弱い意味で成り立つ．さらに内部で
+\begin{align}
+       \Div_{\nu_i} X &=-dH(X)+O(p f_i),\qquad
+        \Div_{\nu_i} Y'=dH(Y')+O(q f_i) .
+                        \label{eq:the-two-area-divergences-in-the-frame}
+\end{align}
+\end{proposition}
+\begin{proof}
+\proofstep{枠の変更}
+$\beta=\langle\nabla e_1,e_2\rangle$ として行列値の一次形式
+\[
+              \Gamma=
+             \begin{pmatrix} A&B'-\beta\\ B'+\beta&D\end{pmatrix}
+\]
+を使う．これは接続 $\nabla+C$ のこの枠での表示で，
+$d\Gamma+\Gamma\wedge\Gamma=0$ である．実際，
+\cite[定理75.1，第84節末尾]{Surface}によれば等温座標の枠での
+この式が分布で成立する．三次行列のときも最初の二行二列と
+それ以外に混合項がない．
+向きの変更には定直交行列を使える．残る枠の回転の角度は
+前節の証明から局所 $W^{1,2}$ にとれる．角度を滑らかに近似し，
+直交行列をほとんど至る所かつ $W^{1,2}$ で収束させると，
+変換した接続行列は $L^2$ で収束する．滑らかな枠変更には積の
+微分則を使え，外積は $L^1$ 収束するから主張の式を得る．
+
+\proofstep{一つの非対角成分}
+$T=B'-\beta=2B'-\eta$，$J=*T$ とする．上の式は
+\[
+                  dT+(A-D)\wedge T=0
+\]
+を含む．$T=-*J$，$A-D=dL+2\alpha$ なので発散の式を得る．
+$C$ の成分を順に $a,b',c,d'$ とすれば
+\[
+   *(2 B')=-2c\,\theta_1+2 b'\,\theta_2
+                =A-D-S(A+D).
+\]
+従って $J=dL-S\,dH+2\alpha-*\eta$ である．
+$H$ は $\log w$ に定数を加えたものなので，第二の不等式は
+\cite[定理77.1]{Surface}のものである．
+この二式に内部でコンパクトな台の有界 $W^{1,2}$ 試験を使える．
+等温座標で平滑化し，必要に応じて非負性を保つ．微分の項には
+二乗収束，右辺の局所可積分な項には有界な近似の部分列での
+優収束を使う．
+
+\proofstep{二つの発散}
+$X$ の微分の主項は $-C X$，$Y'$ では $C Y'$ であり，
+跡をとると \eqref{eq:the-two-area-divergences-in-the-frame}を得る．
+面積の発散と跡の一致は，等温座標で面積要素の係数を微分すれば
+分かる．この計算では共形因子，その逆数，$p,q$ は平面で
+任意の有限冪が局所可積分である．実際，それぞれの対数は
+局所 $W^{1,2}$ に属する．従って一次微分との積は局所可積分で，
+対数を切断した後の積の法則で正当化できる．
+\end{proof}
+
+$J$ の発散は，$L$ の微分と $J$ の内積を同じ係数で含む．
+次の重みではこの係数一を使う．

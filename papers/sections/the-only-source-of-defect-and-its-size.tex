@@ -1,0 +1,51 @@
+% !TeX root = ../disk-tangents.tex
+\section{小さい積におけるエネルギーと測度の大きさ}
+\label{sec:the-only-source-of-defect-and-its-size}
+
+$\zeta\in C_c^\infty(\Omega)$ を固定する．$A_0\in\R$ は任意とし，
+\begin{equation}\label{eq:the-tail-energy-at-small-products}
+   D_{i,t,T}(A_0)=
+      (1-t)\int_{\{L>A_0\}}\!
+           e^{t\min(L,T)}\zeta_i^2 |dL|^2\,d\nu_i
+\end{equation}
+とおく．$\overline D(A_0)$ は順に
+$i\to\infty,\,T\to\infty,\,t\uparrow1$ の上極限をとった値とし，
+$\underline D(A_0)$ は同じ順の下極限による値とする．
+
+\begin{corollary}\label{cor:the-only-source-of-defect-and-its-size}
+全ての $A_0$ に対して
+\begin{equation}\label{eq:the-only-source-of-defect-and-its-size}
+        \tfrac23\,\overline D(A_0)
+              \le \int_\Omega\zeta^2\,d\mathcal K
+                       \le\tfrac43\,\underline D(A_0)<\infty .
+\end{equation}
+特にこの試験で $\mathcal K$ が正なら，任意に小さい $pq$ の部分に
+\eqref{eq:the-tail-energy-at-small-products}の寄与が必要である．
+\end{corollary}
+\begin{proof}
+\eqref{eq:a-second-integration-in-the-two-directions}と前節の極限により，
+$M_i^2$ の同じ順での上極限は $4\int\zeta^2\,d\mathcal K$ 以下である．
+従って $M_i Z_i$ はこの順の上極限で零となる．
+第\ref{sec:a-coercive-inequality-for-the-truncated-weight}節で
+$t=0$ とした場合も使うと，$\int\zeta_i^2|dL|^2\,d\nu_i$ は
+一様に有界だから，$\{L\le A_0\}$ の部分は $M_i^2$ の極限に
+寄与しない．
+
+一方，第\ref{sec:a-second-integration-in-the-two-directions}節の
+証明で，二階微分の積分の符号を替えたものと $I_i$ の差は
+$2M_i Z_i+o_{t,T}(1)$ 以下の絶対値をもつ．
+第\ref{sec:a-coercive-inequality-for-the-truncated-weight}節の
+$J$ の式から
+\[
+      |I_i-M_i^2|\le M_i N_i+o_{t,T}(1)
+              \le M_i^2/3+2M_iZ_i/3+o_{t,T}(1)
+\]
+である．二階微分の項には三回の極限があり，それぞれの不等式で
+上極限と下極限を使えば表示した比較を得る．
+\end{proof}
+
+例えば，各内部コンパクト集合に対応する台で，
+$\int e^L\zeta_i^2 |dL|^2\,d\nu_i$ が一様に有界なら
+$\mathcal K=0$ が従う．これは追加の仮定である．極限の二つの
+勾配がほとんど至る所で零でないというだけでは，
+列に沿ったこの積分の制御にはならない．

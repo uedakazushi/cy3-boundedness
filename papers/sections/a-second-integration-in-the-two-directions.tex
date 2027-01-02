@@ -1,0 +1,55 @@
+% !TeX root = ../disk-tangents.tex
+\section{二方向でもう一度積分する}
+\label{sec:a-second-integration-in-the-two-directions}
+
+\begin{proposition}\label{prop:a-second-integration-in-the-two-directions}
+\begin{equation}\label{eq:a-second-integration-in-the-two-directions}
+ \int a\left(p^2(\partial_{uu}\psi)_i+q^2(\partial_{vv}\psi)_i\right)d\nu_i
+                         +\tfrac14 M_i^2
+        \le C Z_i^2+o_{t,T}(1)
+\end{equation}
+となる．$C$ は $t,T$ によらない．
+\end{proposition}
+\begin{proof}
+\proofstep{重みつきの方向の発散}
+\eqref{eq:the-two-area-divergences-in-the-frame}に $a$ を掛けて
+積の微分をとると
+\begin{align*}
+  \Div_{\nu_i}(aX)&=a\,J(X)-b\,dL(X)+O(a p f_i),\\
+  \Div_{\nu_i}(aY')&=a\,J(Y')-b\,dL(Y')+O(a q f_i).
+\end{align*}
+実際，$S X=X$，$S Y'=-Y'$ であり，$a'=a-b$ である．
+弱い式には $a(\partial_u\psi)_i$ または $a(\partial_v\psi)_i$
+を使う．各 $i$ で右辺の発散は局所可積分であり，
+有界な $W^{1,2}$ 試験への拡張は
+命題\ref{prop:a-scalar-consequence-of-the-matrix-equation}と同様である．
+
+\proofstep{二階の微分}
+上の二式にそれぞれ $(\partial_u\psi)_i,(\partial_v\psi)_i$ を
+掛けて積分し，足す．左辺は部分積分で
+\[
+      -\int a\left(p^2(\partial_{uu}\psi)_i
+                         +q^2(\partial_{vv}\psi)_i\right)d\nu_i
+                         +o_{t,T}(1)
+\]
+となる．これは $X\perp Y'$ による．$du_i,dv_i$ を
+$X,Y'$ に替えるときの誤差は
+\eqref{eq:an-error-in-the-orthonormal-frame}と
+$p,q$ の面積に関する二乗上界で消える．
+右辺の誤差も同様で，残りは
+\[
+               I_i-\int b\langle dL,d\psi_i\rangle\,d\nu_i
+                                 +o_{t,T}(1)
+\]
+である．ここで微分を置き換える誤差には
+$|(\partial_u\psi)_i|+|(\partial_v\psi)_i|\le C_\zeta|\zeta_i|$
+を使う．実際，$\sqrt b\,\zeta_i J$ と $\sqrt b\,\zeta_i dL$ は
+前節で二乗有界である．
+
+最後に $\left|\int b\langle dL,d\psi_i\rangle\,d\nu_i\right|
+\le2 M_i Z_i\le M_i^2/4+4 Z_i^2$ と
+\eqref{eq:a-coercive-inequality-for-the-truncated-weight}から従う．
+\end{proof}
+
+二階の微分は全て固定した平面の試験にかかっている．
+$X,Y'$ の微分の二乗収束を用いる必要はない．

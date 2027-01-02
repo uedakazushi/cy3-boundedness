@@ -1,0 +1,55 @@
+% !TeX root = ../disk-tangents.tex
+\section{切断した重みでの二つの勾配の評価}
+\label{sec:a-coercive-inequality-for-the-truncated-weight}
+
+引き続き $\nu_i$ に関して積分し，以下の三つを考える．
+\[
+    M_i^2=\int b\psi_i|dL|^2\,d\nu_i,\quad
+    N_i^2=\int b\psi_i|dH|^2\,d\nu_i,\quad
+    I_i=\int a\langle J,d\psi_i\rangle\,d\nu_i .
+\]
+$M_i,N_i$ は非負とする．
+
+\begin{lemma}\label{lem:a-coercive-inequality-for-the-truncated-weight}
+$t,T,\zeta$ を固定すると $M_i,N_i$ は有界である．さらに
+\begin{equation}\label{eq:a-coercive-inequality-for-the-truncated-weight}
+       3N_i\le tM_i+2 Z_i,\qquad
+          I_i\ge\tfrac12 M_i^2-C Z_i^2-o_{t,T}(1)
+\end{equation}
+である．$C$ は $t,T$ によらない．
+\end{lemma}
+\begin{proof}
+\proofstep{密度の項}
+\eqref{eq:a-scalar-consequence-of-the-matrix-equation}の最後の
+不等式に $b\psi_i$ を用いる．$0\le b'\le tb$ と
+$d\psi_i=2\zeta_i\,d\zeta_i$ により
+$3N_i^2\le t M_i N_i+2Z_i N_i$ となる．従って第一式を得る．
+
+\proofstep{発散の項}
+同じ命題で $J$ の式に $a\psi_i$ を用いる．$a-a'=b$ より
+\[
+ I_i=\int b\psi_i\langle dL,J\rangle\,d\nu_i
+             +2\int a\psi_i\langle \alpha,J\rangle\,d\nu_i .
+\]
+$J=dL-S\,dH+O(f_i)$ と $a\le b/(1-t)$ によって
+\[
+       I_i\ge M_i^2-M_iN_i-o_{t,T}(1)(1+M_i+N_i).
+\]
+実際，$\|\sqrt b\,\zeta_i f_i\|_{L^2(\nu_i)}\to0$ であり，
+$S$ は長さを保つ．他方，$I_i$ の定義と同じ比較で
+\[
+              |I_i|\le\frac{2Z_i}{1-t}
+                            \big(M_i+N_i+o_{t,T}(1)\big)
+\]
+である．$N_i\le(M_i+2Z_i)/3$ と $Z_i$ の有界性を用いれば
+$M_i$ も有界となり，先の下界の誤差は零に近づく．最後に
+\[
+          M_i^2-M_iN_i\ge\tfrac23M_i^2-\tfrac23 M_i Z_i
+                              \ge\tfrac12 M_i^2-\tfrac23 Z_i^2
+\]
+から第二式を得る．
+\end{proof}
+
+発散を測る重み $a$ そのものを密度の項に使うと，
+$1-t$ が小さくなるときの評価が失われる．ここでは $b$ の
+対数の微分が一以下にとどまることを使った．

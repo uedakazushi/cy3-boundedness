@@ -1,0 +1,58 @@
+% !TeX root = ../disk-tangents.tex
+\section{平面の内部に残る正の測度}
+\label{sec:passing-to-a-positive-defect-in-the-plane}
+
+\begin{theorem}\label{thm:passing-to-a-positive-defect-in-the-plane}
+$\Omega$ 上で分布
+\begin{equation}\label{eq:passing-to-a-positive-defect-in-the-plane}
+                         \mathcal K=-\partial_{uu}G-\partial_{vv}E
+\end{equation}
+は非負の Radon 測度である．
+\end{theorem}
+\begin{proof}
+\proofstep{固定した重み}
+前節の左辺の積分で，先に $i\to\infty$ とする．
+定理\ref{thm:strong-convergence-from-the-area-identity}及び
+\eqref{eq:an-error-in-the-orthonormal-frame}の補正の消滅により
+$p,q$ は $\mathfrak m$ との位置の結合で
+$\bar p=|dF_l|,\bar q=|dF_{1-l}|$ にそれぞれ確率収束する．
+実際，この補正は $m_i$ では十二乗で消える．
+従って $L$ も $\bar L=-\log(\bar p\bar q)$ に確率収束する．
+$p^2\vartheta_i^{-1},q^2\vartheta_i^{-1}$ は $m_i$ について
+$1$ より大きい固定冪で有界である．$\vartheta_i^{-1}$ 自身の
+確率収束もあるから，一様可積分性と
+\eqref{eq:a-uniform-weighted-bound-on-the-test}から
+\[
+    \int_Z a(\bar L)
+        \left(\bar p^2(\partial_{uu}\psi)\circ F+
+                \bar q^2(\partial_{vv}\psi)\circ F\right)d\nu_Z
+                                  \le C_\zeta(1-t).
+\]
+ここで $(\partial_{uu}\psi)\circ F$ などは，
+$t_l,t_{1-l}$ の順で微分して引き戻したものとする．
+
+\proofstep{二つの極限}
+$T\to\infty$，次いで $t\uparrow1$ とする．優関数には定数倍を除き
+$(1+e^{\bar L})(\bar p^2+\bar q^2)$ を使える．実際，この関数は
+$\nu_Z$ で局所可積分であり，
+\[
+       e^{\bar L}\bar p^2\,d\nu_Z
+             =\tau^{-1}\rho^{-2}\,d\mathfrak m,\qquad
+       e^{\bar L}\bar q^2\,d\nu_Z
+             =\tau^{-1}\,d\mathfrak m .
+\]
+従って \eqref{eq:the-two-energy-forms-on-the-planar-image}より
+\[
+           \int_\Omega\left(G\partial_{uu}\psi+
+                                     E\partial_{vv}\psi\right)du\,dv
+                                                             \le0 .
+\]
+任意の $0\le\varphi\in C_c^\infty(\Omega)$ に対し，その台の近くで
+一となる $\chi\in C_c^\infty(\Omega)$ をとる．
+$\zeta=\chi\sqrt{\varphi+\delta}$ を使い，
+得られた不等式で $\delta\downarrow0$ とすれば
+$\psi=\varphi$ にも従う．正の分布は Radon 測度である．
+\end{proof}
+
+滑らかな平坦接続での計算で現れる等式を，極限でも等式としては
+用いなかった．次に，どの積分がこの差を測るかを示す．

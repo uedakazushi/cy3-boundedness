@@ -4214,4 +4214,34 @@ def check_planar_area_on_the_tangent():
     assert (Q*x).dot(y)==Matrix.hstack(x,y).det()
 check_planar_area_on_the_tangent()
 
+# Disk tangents §§70–76. Moving frame and divergence identities,
+# the two truncation weights, absorption, and the adjoint coefficients.
+def check_the_planar_second_order_inequality():
+    from sympy import Matrix,diag,diff,exp
+    a,b,c,d,x,y,e,f=symbols("a b c d x y e f")
+    A,B,D=Matrix([a,b]),Matrix([b,c]),Matrix([c,d])
+    S,Q=diag(1,-1),Matrix([[0,-1],[1,0]])
+    alpha,eta=Matrix([x,y]),Matrix([e,f])
+    H=A+D
+    L=A-D-2*alpha
+    J=Q*(2*B-eta)
+    assert (J-L+S*H-2*alpha+Q*eta).applyfunc(expand)==Matrix([0,0])
+    def wedge(u,v):
+        return Matrix.hstack(u,v).det()
+    assert expand(wedge(A-D,2*B-eta)+(L+2*alpha).dot(J))==0
+    for sign in [-1,1]:
+        R0=sign*Q
+        C0=Matrix([[a,b],[b,c]])
+        assert R0*C0+C0*R0==C0.trace()*R0
+    s,t,T,P,N,Z=symbols("s t T P N Z",real=True)
+    low=exp(t*s)-t*exp(s+(t-1)*T)
+    assert simplify(low-diff(low,s)-(1-t)*exp(t*s))==0
+    assert simplify(low.subs(s,T)-(1-t)*exp(t*T))==0
+    assert expand(P**2-P*(P+2*Z)/3-P**2/2+2*Z**2/3-(P-2*Z)**2/6)==0
+    assert expand(P**2/4+4*Z**2-2*P*Z-(P/2-2*Z)**2)==0
+    p,q=symbols('p q',positive=True)
+    assert simplify(p**2/(p*q)**2-1/q**2)==0
+    assert simplify(q**2/(p*q)**2-1/p**2)==0
+check_the_planar_second_order_inequality()
+
 print("Auxiliary equalities and finite checks passed.")

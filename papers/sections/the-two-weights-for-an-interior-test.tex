@@ -1,0 +1,60 @@
+% !TeX root = ../disk-tangents.tex
+\section{内部の試験のための二つの重み}
+\label{sec:the-two-weights-for-an-interior-test}
+
+$0\le t<1$，$T>0$ とし，次の二関数を用いる．
+\begin{equation}\label{eq:the-two-weights-for-an-interior-test}
+    b(s)=(1-t)\exp(t\min(s,T)),\qquad
+            a(s)=\int_0^\infty e^{-r} b(s+r)\,dr .
+\end{equation}
+節内の $a,b$ は基点や発散の係数とは別である．
+両方とも有界な正の Lipschitz 関数で，
+\[
+       0\le b'\le tb,\qquad a-a'=b,\qquad
+             b\le a\le b/(1-t),\qquad a(s)\le e^{ts} .
+\]
+実際，$b(s+r)\le e^{tr}b(s)$ であり，微分の式は積分の下端を
+$s$ に変えれば分かる．$T\to\infty$ で $a(s)\uparrow e^{ts}$ である．
+以下 $a=a(L),\,b=b(L)$ と略記する．
+
+$\zeta\in C_c^\infty(\Omega)$，$\psi=\zeta^2$ とする．
+$K$ を十分大きく固定し，関数の引き戻しには
+第\ref{sec:the-weak-limit-of-the-flux-in-planar-coordinates}節と同じく
+$K D_i$ 内で $(u_i,v_i)$ との合成を使い，外で零とする．
+この引き戻しを $\zeta_i,\psi_i$ と書き，
+$(\partial_u\psi)_i$ なども同様とする．座標の順序には
+第\ref{sec:two-frames-and-the-inhomogeneous-error}節のものを使う．
+十分先でこれらの台は $K D_i$ の内部にコンパクトに含まれ，
+境界からも離れている．これは $F^{-1}$ で戻した台の位置と
+定理\ref{thm:boundary-convergence-for-disks}による．
+
+\begin{lemma}\label{lem:the-two-weights-for-an-interior-test}
+全ての積分を $\nu_i$ について行い，
+\[
+             Z_i^2=\int b |d\zeta_i|^2\,d\nu_i
+\]
+とおく．$t,T$ によらない $C_\zeta$ について
+\begin{equation}\label{eq:a-uniform-weighted-bound-on-the-test}
+                        \limsup_i Z_i^2\le C_\zeta(1-t)
+\end{equation}
+である．また $\int_{K D_i} (p^2+q^2)\,d\nu_i\le C_K$ となる．
+\end{lemma}
+\begin{proof}
+最後の式は第\ref{sec:the-signed-area-of-the-two-primitives}節での
+冪の上界と $5/7+4/15<1$ から従う．
+$t,T$ を固定すれば $b$ は有界であり，
+\eqref{eq:an-error-in-the-orthonormal-frame}から
+\[
+   Z_i^2\le C_\zeta(1-t)
+          \int_{K D_i}(1+e^L)(p^2+q^2)\,d\nu_i+o_{t,T}(1).
+\]
+ここで $e^{tL}\le1+e^L$ を使った．さらに
+\[
+       e^L(p^2+q^2)\,d\nu_i
+                 =\tau_i^{-1}\big((\vartheta_i/\tau_i)^{-2}+1\big)\,dm_i .
+\]
+右辺の密度は局所的に $15/8$ 乗で一様に抑えられ，主張を得る．
+\end{proof}
+
+切断の高さ $T$ は $i$ の極限の後で動かす．
+とくに補正の微分に $e^L$ を直接掛けた評価は使わない．

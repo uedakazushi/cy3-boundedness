@@ -1,0 +1,78 @@
+% !TeX root = ../disk-tangents.tex
+\section{二つの単位方向と非斉次項}
+\label{sec:two-frames-and-the-inhomogeneous-error}
+
+第\ref{sec:the-signed-area-of-the-two-primitives}節の列を用いる．
+ここからは $\Omega$ の内部を調べる．二つの座標を並べ直して
+\[
+       u=t_l,\qquad v=t_{1-l},\qquad
+        u_i=F_{l,i},\qquad v_i=F_{1-l,i}
+\]
+とする．$l=1$ では平面の向きが替わる．順序を替えても
+$E=|dF_l|^{-2}\circ F^{-1}$，$G=|dF_{1-l}|^{-2}\circ F^{-1}$ とする．
+列の空間では距離 $d_i$ の単位を用い，微分，勾配，発散に
+$i$ は付けない．内積によるベクトルと一次形式の同一視を行う．
+以下，$i$ に依存する次の量を使う．
+\[
+      p=u_{l,i},\qquad q=u_{1-l,i},\qquad
+      H=\log(\vartheta_i/\tau_i)=\log(q/p),\qquad L=-\log(pq).
+\]
+右辺の $u_{j,i}$ は第\ref{sec:the-signed-area-of-the-two-primitives}節の
+長さであり，座標 $u_i$ と異なる．
+
+\begin{lemma}\label{lem:two-frames-and-the-inhomogeneous-error}
+$K\ge1$ を固定し $K D_i$ の内部で考える．十分先の各 $i$ で
+正規直交枠 $e_1,e_2$ がほとんど至る所で定まり，
+$X=p e_1$，$Y'=q e_2$ とすれば
+\begin{align}
+       \big\||du_i-X|+|dv_i-Y'|\big\|_{L^2(K D_i,\nu_i)}
+                                    &\longrightarrow0,\notag\\
+        \|f_i\|_{L^2(K D_i,\nu_i)}
+       \longrightarrow0,\qquad f_i&=\frac{r_i}{N_{0,i}u_{0,i}} .
+       \label{eq:an-error-in-the-orthonormal-frame}
+\end{align}
+双対枠を $\theta_1,\theta_2$ とし，$C$ を拡大した単位での
+対称三次形式とする．すなわち単位枠での成分は元の
+\cite[第298節]{Surface}の成分の $r_i$ 倍とする．
+\[
+             A=C(\cdot,e_1,e_1),\quad B'=C(\cdot,e_1,e_2),
+                          \quad D=C(\cdot,e_2,e_2)
+\]
+とおく．内部の等温座標で $L,H$ と枠の直交行列の成分は局所
+$W^{1,2}$ に属し，
+\begin{equation}\label{eq:two-frames-and-the-inhomogeneous-error}
+ \begin{gathered}
+        dH=A+D,\qquad d\log p=-A+\alpha,\quad d\log q=D+\alpha,\\
+     \langle\nabla e_1,e_2\rangle=-B'+\eta,\qquad
+                    |\alpha|+|\eta|\le2 f_i .
+ \end{gathered}
+\end{equation}
+\end{lemma}
+\begin{proof}
+$e_1,e_2$ は順に $P_l,P_{1-l}$ の単位方向である．
+\eqref{eq:a-primitive-of-the-corrected-rotation}の補正の長さは
+$|dq_i|/N_{1,i}$ である．ここで $|dq_i|$ だけは元の単位とした．
+\eqref{eq:small-correction-on-every-fixed-ball}と
+$\vartheta_i^{-1}$ の $15/4$ 乗上界で第一式が従う．
+第二には $r_i/N_{0,i}\to0$ と \eqref{eq:two-tails-of-both-fields}を
+使う．実際，$2/(14/5)+4/15<1$ である．
+
+記号 $Y^\circ$ で表した内部では，十分先でこの球は
+円錐点と場の零点を含まない．これらは高々一つの固定した内点である
+\cite[定理1.26，1.27，第321節]{Surface}．
+等温座標の正規直交枠からの直交行列と長さの対数について，
+\cite[系74.1，補題319.1]{Surface}を用いる．
+正則な因子は零をもたないので，局所的に対数をとり，
+その実部と虚部に $W^{1,2}$ の関数を足せば，平面での長さの
+対数と偏角が得られる．共形因子の対数も同じ空間に属する．
+
+\cite[補題298.1]{Surface}によると，
+$\nabla P_0$ の斉次項は $\epsilon C P_0$ である．
+$P_1$ では
+$\mathcal R C_T=(\tr C_T)\mathcal R-C_T\mathcal R$ と
+$d\log\omega=-\epsilon\,dH$ により $-\epsilon C P_1$ に替わる．
+非斉次項は各々の長さで割ればどちらも作用素ノルムが $f_i$ である．
+従って $\nabla X=-C X$ の式にノルム $p f_i$ 以下の項を加えればよい．
+$e_1,e_2$ 方向に成分をとり，$dH=\tr C$ を用いれば
+\eqref{eq:two-frames-and-the-inhomogeneous-error}を得る．
+\end{proof}
