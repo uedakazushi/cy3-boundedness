@@ -1,0 +1,71 @@
+% !TeX root = ../interval-cylinders.tex
+\section{第四の円周で平均零となる増分}
+\label{sec:cylinder-mean-zero-increment}
+
+補題\ref{lem:cylinder-flow-angular-data}の二種類の辺で
+第\ref{sec:cylinder-measurable-motion}節の分点と記号を使う．
+同補題の証明のうち，全時刻での体積比較，観測量の収束と
+格子の移動には対数条件を使っていない．これらを得た後に
+第\ref{sec:cylinder-four-real-values}--\ref{sec:cylinder-four-real-integer}節を
+適用する．
+
+各分点で第一の円周の長さ座標 $\vartheta_j$ を
+第\ref{sec:cylinder-four-real-values}節と同じように選ぶ．
+隣接する二つの座標に対し
+\[
+         \vartheta_{j+1}-\vartheta_j=h_j+e_j(y)
+                                      \pmod {L_1\Z}
+\]
+と書く．$h_j$ は定数で，$e_j$ は使用する球上の実関数とし，
+$\max_j\|e_j\|_\infty=o(1)$ とする．
+水平変位 $p_j$ とは独立に，分点ごとに $q_j$ を周長 $L_1$ の
+円周から独立な一様分布で選ぶ．頂点では一つを共有する．
+隣接する二つの分点は異なるものとする．
+$w_j$ を $q_{j+1}-q_j-h_j$ の $[-L_1/2,L_1/2)$ にある代表とし，
+\begin{equation}\label{eq:cylinder-mean-zero-increment}
+     T_{j,u}(y)=\vartheta_j(y)-q_j+u(e_j(y)-w_j)\pmod{L_1\Z},
+                  \qquad P_{j,u}^{\,4}=(Z_{j,u},T_{j,u})
+\end{equation}
+とする．$u=0,1$ では元の端の値に一致する．
+
+\begin{lemma}\label{lem:cylinder-mean-zero-increment}
+変位をとる前の辺と座標を固定し，さらに水平変位を固定する．
+各 $j$ で $w_j$ は上の半開区間の一様分布をもち，
+固定した $u,y$ について $T_{j,u}(y)$ と独立である．
+従って円周上の任意の可積分関数 $\xi$ について
+\begin{align}
+         \mathbf E\,\xi(T_{j,u})&= L_1^{-1}\int_0^{L_1}\xi ,\nonumber\\
+    \mathbf E\,(-\partial_u T_{j,u})\xi(T_{j,u})
+                                  &=-e_j(y)L_1^{-1}\int_0^{L_1}\xi .
+                                      \label{eq:cylinder-increment-test}
+\end{align}
+また命題\ref{prop:cylinder-four-real-tube}，
+補題\ref{lem:cylinder-one-path-lift}と
+命題\ref{prop:cylinder-four-real-integer}の閉四形式の構成が使える．
+\end{lemma}
+\begin{proof}
+$q_j$ と $w_j$ は独立な一様分布をもつ．$w_j$ を固定しても
+$T_{j,u}(y)$ は $q_j$ の符号を変えた平行移動である．
+従って二式を得る．
+各固定時刻で $|P_{j,u}^{\,4}(y)|<h$ となる確率は
+水平三成分から $O(h^3)$，第四の成分から $O(h)$ で
+全体では $O(h^4)$ である．また時間の速さは一様有界だから
+補題\ref{lem:cylinder-four-real-values}の時間網で $O(h^3)$ が得られる．
+空間微分は変更前と同一である．従って全半径の評価，
+角の持ち上げと分点での接続の証明が使える．
+異なる小区間の増分同士の独立性は必要ない．
+\end{proof}
+
+円周座標は，軌跡を含めた結合を行ってから条件つきで使える．
+以下では可測な選択を用いる場合の約束を記す．
+各 $i$ で必要なコンパクト部分を少し拡げた領域上の
+滑らかな写像の可算 $C^2$ 稠密族に限り，近似条件には余裕をとる．
+領域も可算基の有限和でよい．積への距離の近似，
+向きと重なりでの定数からのずれ，勾配，Laplacian の上界は
+この方法で可測に扱える．向きは $n_0$ の近似との球上の
+積分内積で選べる．$h_j$ は一点での差の値とし，
+$e_j$ は零に近い枝でとる．近似精度は，許される
+誤差が零に近づくように対角に選ぶ．
+この選択ができない事象では以下の積分を零とする．
+その確率は零に近づき，事象は変位の選択より先に決まる．
+第五の角の持ち上げは積分の定義には用いない．

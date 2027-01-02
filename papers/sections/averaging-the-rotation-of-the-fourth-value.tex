@@ -1,0 +1,50 @@
+% !TeX root = ../interval-cylinders.tex
+\section{第四の値の回転を平均する操作}
+\label{sec:cylinder-four-expectation}
+
+\begin{proposition}\label{prop:cylinder-four-expectation}
+補題\ref{lem:cylinder-heat-flow-edges}の流れの辺について，
+\begin{equation}\label{eq:cylinder-four-expectation}
+     \lim_i\mathbf E Y_i^4
+        =Q_0\int_0^{T_0}\int_{\mathcal Z^\circ}
+                     \rho^s\,\mathcal B(V(s),Z)\,dm\,ds .
+\end{equation}
+ここで $V(s)\in U$ とし，第四の成分は零としている．
+\end{proposition}
+\begin{proof}
+円周の変位を先に平均する．
+\eqref{eq:cylinder-increment-test}と \eqref{eq:cylinder-conditional-four}
+により，$Y_i^4$ の条件つき期待値は
+\[
+   \frac1{L_1}\sum_{j=1}^{n-2}a_i\epsilon_j
+     \int_0^1\int_{B_j} b_i^{-3}\bar\varphi(Z_{j,u}/\tau_i)
+        \mathcal B_i(y)[(D_j^*(y),-e_j(y))]\,dm_i(y)\,du
+\]
+である．$e_j$ の項の期待値は零に近づく．実際，さらに
+$p_j,p_{j+1}$ を平均した核は $C_i(y_j,y)$ の定数倍以下であり，
+前節と同じ二乗評価において $\max_j\|e_j\|_\infty$ が掛かる．
+この量は有界で確率収束で消える．
+座標の選択ができなかった事象についても，
+水平変位を平均した核の総質量の一様上界と
+$\Upsilon_i$ の二乗の期待値の上界を使うと，
+その事象を除く条件を残る三成分で外せる．
+
+あとは命題\ref{prop:cylinder-flow-expectation}の
+\eqref{eq:cylinder-flow-increments}以降の計算で
+$\mathcal R_i[D]$ を $\mathcal B_i[(D,0)]$ に，
+$\varphi$ を $\bar\varphi$ に替えたものである．
+具体的には水平変位を平均して得る二つの核の中と外で
+$D_j$ を $v(s_j,F_i(y_j))$ に替える．誤差は
+\eqref{eq:cylinder-flow-increments}と
+$C_i$ の二変数の積分上界により，
+$\Upsilon_i$ の二乗積分ノルムの $o(1)$ 倍である．
+補題\ref{lem:cylinder-ball-kernel}で中心を積分すると，
+変位の差に対応する核の積分は零であり，残る係数は
+$w_0\rho^s v$ に二乗強収束する．
+同補題は $a_i$ の単位での極限だけを用い，対数条件を必要としない．
+$\mathcal B_i$ の弱収束を使い，$w_0/L_1=Q_0$ により主張を得る．
+\end{proof}
+
+円周の移動で一つの実持ち上げを選ぶだけでは，
+この計算に $e_j$ の代わりに大きさが消えない定数が残りうる．
+円周での独立性は両端の各組についてだけ用いた．

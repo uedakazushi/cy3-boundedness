@@ -4872,4 +4872,41 @@ def check_coclosed_primitive_space():
 
 check_coclosed_primitive_space()
 
+def check_exact_four_sweep():
+    """Interval cylinders, Sections 203-217. Angular increment, pairing, projection."""
+    from sympy import symbols, expand, simplify, Rational
+    from itertools import combinations
+    # Check the independent uniform displacement in finite cyclic groups of odd order.
+    for half in range(1,10):
+        n = 2*half+1
+        for h in range(n):
+            pairs = {(q, (r-q-h+half)%n-half) for q in range(n) for r in range(n)}
+            assert len(pairs)==n*n
+            for j in range(n):
+                shifted = {((q+j*w)%n,w) for q,w in pairs}
+                assert all(sum(w for u,w in shifted if u==k)==0 for k in range(n))
+    # Real frame e, u1, u2, n, Ju1, Ju2. The W-orientation is negative.
+    w,inner = exterior_product,contraction
+    V4 = {(0,1,2,3):1}
+    F = {p:s for p,s in zip(combinations(range(6),2),symbols('b:15'))}
+    def component(j,k):
+        return F.get((j,k),0)-F.get((k,j),0)
+    def pairing(j,k):
+        # R uk = -J uk. Divide by minus the ordered 6-volume.
+        val = w(inner(j,V4),{(k+3,):-1},F)
+        return -val.get(tuple(range(6)),0)
+    for j in range(4):
+        assert pairing(j,1)==component(j,5)
+        assert pairing(j,2)==-component(j,4)
+    tr = sum(component(j,j+3) for j in range(3))
+    assert expand(pairing(2,1)-pairing(1,2)+component(0,3)-tr)==0
+    a,b,L,Q,tau = symbols('a b L Q tau',positive=True)
+    assert simplify((a/b**4*tau/L).subs(tau,b/a)-1/(L*b**3))==0
+    assert simplify((a*b/tau/b**4).subs(tau,b/a)-a*a/b**4)==0
+    assert Rational(2,3)**2+2*Rational(1,3)**2==Rational(2,3)
+    assert 2*(Rational(1,2)**2*4)==2
+
+
+check_exact_four_sweep()
+
 print("Auxiliary equalities and finite checks passed.")

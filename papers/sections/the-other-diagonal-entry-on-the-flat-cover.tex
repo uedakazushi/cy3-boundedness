@@ -1,0 +1,35 @@
+% !TeX root = ../interval-cylinders.tex
+\section{平坦な被覆におけるもう一つの対角成分}
+\label{sec:cylinder-other-diagonal}
+
+ここでは $k'=1$ とし，$p_1=0$，
+$p_3=1$ となる向きで \eqref{eq:cylinder-exact-ddc}を使う．
+第\ref{sec:cylinder-flat-single-direction}節の平坦トーラス
+$\overline K$ と二つの平行な単位ベクトル $u_1,u_2=Iu_1$
+を用いる．この枠の存在には対数条件を必要としない．
+
+\begin{lemma}\label{lem:cylinder-other-diagonal}
+ほとんど全ての軸の切片で
+\begin{equation}\label{eq:cylinder-other-diagonal}
+                 \int_K P^+(u_2,u_2)\,dA
+                   =\int_K P^+(u_1,u_2)\,dA=0
+\end{equation}
+である．
+\end{lemma}
+\begin{proof}
+$\Gamma$ は被覆で $\ell u_1$ により生成される．
+命題\ref{prop:cylinder-exact-mixed}を被覆に引き戻し，
+$Z=u_1$ として切片上の二乗可積分な完全一形式
+\[
+                        D\longmapsto 2P^+(D,u_2)
+\]
+を得る．有限個の点を除くトーラス上で局所 $W^{1,2}$ 関数の
+弱微分である．補題\ref{lem:cylinder-flat-single-direction}の証明の
+閉じた平行線の積分により，その二つの定数方向での平均は零となる．
+両成分は枠の同時反転で不変だから $K$ での主張が従う．
+\end{proof}
+
+$P^+$ が $J$ と可換な部分の制限であることから，
+第一の等式は $J u_2$ の方向の平均についても同じである．
+第五の指標は $R u_1=-Ju_1$ に沿うのに対し，ここでは
+$IRu_1=Ju_2$ の方向を測っている．

@@ -1,0 +1,55 @@
+% !TeX root = ../interval-cylinders.tex
+\section{完全二形式による四つの値の移動の試験}
+\label{sec:cylinder-exact-four}
+
+ここからは第\ref{sec:interval-cylinders-setting}節の二仮定と
+$u_i\asymp r_i$ だけに戻り，
+\eqref{eq:cylinder-log-threshold}を外す．
+定理\ref{thm:cylinder-length-times-degree}で $d_i\to\infty$ である．
+接平面で $p_1=0$ を用いる段階を明記する．そこでは
+定理\ref{thm:cylinder-lagrangian}の外部入力を使ってよい．
+対数条件があるときは定理\ref{thm:cylinder-degree-necessary}で足りる．
+
+補題\ref{lem:cylinder-small-derivative}と
+\ref{lem:cylinder-mass-per-level}までの選択をした円筒を考える．
+$\widehat h_i$ の各固定球で滑らかな実二形式 $\Upsilon_i$ が
+与えられたとする．これらは増大する球で定義され，そこで完全であり，
+各固定球で $m_i$ に関して二乗有界とする．
+補題\ref{lem:cylinder-horizontal-weak}と同じ方法で，
+$\mathcal Z^\circ=\R\times K^\circ$ の枠での成分の弱極限を
+$\Upsilon$ とする．各有界な帯で二乗可積分である．
+水平の枠と $JU$ が合わせて枠をなすことをここでは要しない．
+$\R e\oplus E\oplus\R n_0\oplus W$ の六方向を，
+水平枠と第\ref{sec:cylinder-restrictions}節の平行形式で
+作った直交枠で表す．例えば $I_2:E\to W$ は等長である．
+実際，$p_2=0$ より $I_2$ は $E$ をその直交補に送る．
+
+$\Gamma$ の局所平行な切断 $Z$ に対し $\lambda'=RZ\in W$ とし，
+$\widetilde U=U\oplus\R n_0$，
+$\vol_{\widetilde U}=\vol_U\wedge n_0^\flat$ とする．
+次の一次式を用いる．
+\begin{equation}\label{eq:cylinder-exact-four}
+   \mathcal B(D,Z)=
+   \frac{(\iota_D\vol_{\widetilde U})\wedge
+                    (RZ)^\flat\wedge\Upsilon}{\vol_6}
+          =\Upsilon(D,IRZ),\qquad D\in\widetilde U .
+\end{equation}
+第二式は $\vol_6=\vol_{\widetilde U}\wedge dA_W$ と
+$dA_W(\lambda',I\lambda')=|\lambda'|^2$ から従う．
+特に第四の成分 $D=n_0$ でも同じ符号となる．
+第\ref{sec:cylinder-measurable-motion}節と同じく
+$N(F_i)dF_i$ の枠で近似したものを
+$\mathcal B_i(y)[D]$ と書く．$D$ は実四成分のベクトルとし，
+$Z$ の選択は記号から省く．
+\[
+       |\mathcal B_i|\le C|\Upsilon_i|,\qquad
+       \mathcal B_i\rightharpoonup \mathcal B(\,\cdot\,,Z)
+\]
+である．右辺の $\mathcal B$ を $D\in U$ に限ったものが
+双対局所系に値をとる完全一形式になることを示す．
+
+命題\ref{prop:cylinder-four-real-integer}の構成では，
+四つの実数値のうち第四を時間で微分する項は
+$\widehat\kappa_i$ に対して零に近づいた．
+今度は $\Upsilon_i$ に対しその項が残りうる．この成分を，
+第一の円周に沿う変位のとり方を変えて平均で消す．

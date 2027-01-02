@@ -1,0 +1,55 @@
+% !TeX root = ../interval-cylinders.tex
+\section{混合成分と虚周期との交叉}
+\label{sec:cylinder-pair-imaginary}
+
+まず $k'=2$ とする．
+$B=\im\Omega$ は $B(D,Z)=\langle D,IZ\rangle$ である．
+
+\begin{lemma}\label{lem:cylinder-pair-imaginary}
+前節の状況で，ほとんど全ての軸の切片について
+\[
+         \int_K\{\mathcal B(u_2,u_1)-\mathcal B(u_1,u_2)\}\,dA=0
+\]
+となる．$u_1,u_2=Iu_1$ は局所正規直交枠である．
+\end{lemma}
+\begin{proof}
+Fubini の定理により，ほとんど全ての切片で
+$\eta=\mathcal B|_E$ は曲面上の二乗可積分な一形式で，
+$\mathcal U$ の制限の弱微分である．
+第\ref{sec:cylinder-weak-pairing}節で行った $A$ の切断を
+$B$ にも使える．実際，補題\ref{lem:cylinder-compact-periods}の
+原始関数の虚部を使えば，
+$B_c\to B$ の誤差の二乗評価は同一である．
+従ってコンパクト台の閉形式に対する部分積分から
+\[
+                  \int_{K^\circ}[\eta,B]_{\det}=0
+\]
+となる．点ごとに $u_1,-u_2$ の順で係数の基底をとると，
+$B$ の二成分は $u_2^\flat,u_1^\flat$ である．
+従って平行な正の格子基底では
+\[
+       [\eta,B]_{\det}
+        =c_\Gamma\{\eta(u_2,u_1)-\eta(u_1,u_2)\}\,dA .
+\]
+ここで $c_\Gamma$ は正の定数であるから主張が従う．
+\end{proof}
+
+\begin{corollary}\label{cor:cylinder-commuting-mean}
+$p_1=0$ とし，$p_3=1$ となる向きをとる．
+第\ref{sec:cylinder-small-derivative}節の $f_i$ から
+\begin{equation}\label{eq:cylinder-exact-ddc}
+                        \Upsilon_i=r_i^{-2}dd^c f_i
+\end{equation}
+をとる．$B_i^+$ の水平成分の円筒の枠での弱極限を $P^+$ とすると，
+ほとんど全ての切片で
+\begin{equation}\label{eq:cylinder-commuting-mean}
+                         \int_K\tr_E P^+\,dA=0 .
+\end{equation}
+\end{corollary}
+\begin{proof}
+$\widehat h_i$ における \eqref{eq:cylinder-exact-ddc}の
+自己準同型は $2JB_i^+$ であり，円筒の固定球で局所二乗有界である．
+$R=-J|_E$，$IR=-RI$ より $IRZ=JIZ$ である．
+従って $D\in E$ に対し $\mathcal B(D,Z)=2P^+(D,IZ)$ であり，
+前補題の中括弧は $2\tr_E P^+$ となる．
+\end{proof}

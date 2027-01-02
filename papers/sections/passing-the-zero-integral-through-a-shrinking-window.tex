@@ -1,0 +1,50 @@
+% !TeX root = ../interval-cylinders.tex
+\section{平均の消滅を縮む窓で移す}
+\label{sec:cylinder-zero-window}
+
+直径単位の内側の帯で，局所二乗有界な実関数 $H_i$ を考える．
+ここでも $f_i$ は長さ座標で $f'=q=1/\varrho$ である調和関数の
+近似である．
+
+\begin{lemma}\label{lem:cylinder-zero-window}
+正の測度が残る任意の中心集合に対し，その中から
+補題\ref{lem:cylinder-mass-per-level}までの条件を満たす中心を選び，
+$H_i$ が $r_i$ 単位の各固定球で局所二乗有界となり，
+その部分列弱極限 $H_\infty$ が
+\begin{equation}\label{eq:cylinder-window-zero-hyp}
+                \int_K H_\infty(x,y)\,dA(y)=0
+                            \quad\text{ほとんど全ての }x
+\end{equation}
+となるとする．この選択はどの部分列からでもできるものとする．
+このとき直径単位の高さに関して $H_i\rightharpoonup0$ である．
+\end{lemma}
+\begin{proof}
+内側の閉区間をとり，その $f$ による像で
+\[
+      N_i(\zeta)=\frac1{2r_i}\int_{|f_i-\zeta|<r_i}H_i\,d\mu_i
+\]
+とする．$N_i$ が零に測度収束しなければ，
+$|N_i|>\epsilon$ となる集合が正の長さを保つ部分列がある．
+\eqref{eq:cylinder-level-flux}と勾配の上界からその逆像の
+$\mu_i$ 測度は下から抑えられる．ここで仮定の中心を選ぶ．
+窓は補題\ref{lem:cylinder-mass-per-level}により固定球内に入り，
+極限は $|x|<1/q_*$ である．境界は零測度なので，二乗上界と
+$\mu_i(B'_1)/r_i\to a$ を用いると
+\[
+       N_i(f_i(o_i))\to
+             \frac{a w_0}{2}\int_{|x|<1/q_*}\int_K H_\infty(x,y)\,dA\,dx=0 .
+\]
+これが反するので測度収束を得る．
+
+絶対値を同じ窓で $H_i^2$ と一を用いた二量の幾何平均で抑える．
+前者は一乗有界，後者は一乗一様可積分である．実際，
+$d\mu_i$ を $|df_i|^2 d\mu_i/q(t_i^0)^2$ で置き換えた差は，
+帯で全変動が零に近づくから窓の一乗積分への寄与も消える．
+置き換え後の \eqref{eq:cylinder-level-flux} による密度は有界である．
+従って $N_i\to0$ は一乗でも成り立つ．内側の連続な試験で
+窓の平均を外せば主張を得る．
+\end{proof}
+
+応用において局所二乗上界は，直径での $H_i^2$ の極大不等式を
+中心の選択に加えて得る．二乗の質量が縮む窓の外側で集中する場合にも
+この補題が使える．

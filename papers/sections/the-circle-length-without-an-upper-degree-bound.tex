@@ -1,0 +1,55 @@
+% !TeX root = ../interval-cylinders.tex
+\section{次数の上界を使わない周長と密度の比例}
+\label{sec:cylinder-proportional-without-bound}
+
+以下，各内側の帯で，正の測度が残る任意の集合から
+$p_1=0$ の円筒を選べるとする．中心にはここまで用いた
+極大上界，および球平均で消える誤差についての条件を課す．
+これは定理\ref{thm:cylinder-lagrangian}の外部入力の下で，
+または \eqref{eq:cylinder-log-threshold}の下で成り立つ．
+実際，前者では補題\ref{lem:cylinder-fourth-curvature}の選択を
+加え，後者では補題\ref{lem:cylinder-small-derivative}を使う．
+
+\begin{proposition}\label{prop:cylinder-proportional-without-bound}
+$k'=2$ ならある定数 $c_0>0$ について
+\[
+                        L(t)=c_0\varrho(t)\qquad(0<t<1)
+\]
+である．従って長さに関して
+$-D_t^2\varrho\ge\varrho|(\log\mathcal A)'|^2\,dt$ であり，
+各内側の帯で $dd^c f_i\to0$ が局所二乗で成り立つ．
+\end{proposition}
+\begin{proof}
+補題\ref{lem:cylinder-tensor-circle}の二時刻での誤差の二乗平均が
+消える条件を中心で課す．補題\ref{lem:cylinder-visible-energy}の
+最初の段の射影の議論によって，$P_{E,i}$ は円筒の各固定球で
+$E$ への射影に枠で二乗強収束する．この部分は
+\eqref{eq:cylinder-tensor-circle}とその証明だけを用いる．
+従って $H_i=\tr(P_{E,i}B_i^+)$ の弱極限は
+$\tr_E P^+$ であり，系\ref{cor:cylinder-commuting-mean}により
+\eqref{eq:cylinder-window-zero-hyp}が成り立つ．
+補題\ref{lem:cylinder-zero-window}から直径単位で
+\[
+                         \tr(P_{E,i}B_i^+)\rightharpoonup0 .
+\]
+
+他方，$P_{W,i}$ を第\ref{sec:cylinder-second-circle}節のように
+とると，$JP_{E,i}J^t$ と $P_{W,i}$ の差は局所二乗で消える．
+実際，補題\ref{lem:cylinder-tensor-circle}の追加の条件を
+使える．従って定義と \eqref{eq:cylinder-second-circle}から
+\[
+     \tr(P_{E,i}B_i^+)
+       =\tfrac12\tr((P_{E,i}+P_{W,i})B_i^f)+o_{L^1}(1)
+                   \rightharpoonup \tfrac12 q(h-l).
+\]
+よって $h=l$ がほとんど至る所で成り立つ．
+$\log L,\log\varrho$ は局所絶対連続だから比例式を得る．
+残りは命題\ref{prop:cylinder-axis-measures}と
+第\ref{sec:cylinder-axis-density-concavity}節の計算による．
+\end{proof}
+
+ここで $\lim d_i^{2/3}/(D_i^2s_i)$ の有限性は用いない．
+その極限が有限なら，定理\ref{thm:cylinder-proportional-density}が
+与える比例定数の整数による表示も使える．
+また，定理\ref{thm:cylinder-primitive-spectrum}により
+原始実 $(1,1)$ 形式の最小固有値は零に収束する．

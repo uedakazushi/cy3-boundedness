@@ -535,3 +535,38 @@ Kähler 恒等式を使い，余閉な原始二形式を作る．
 最後の二方向での値は角の移動で，二つの成分の和は両端までの
 部分積分で決まる．命題\ref{prop:cylinder-spectrum-minimax}では
 高い固有値も含めて一次元の変分問題による上界を与える．
+
+
+\subsection{完全二形式で測る周長と密度}
+
+\begin{theorem}\label{thm:cylinder-density-without-degree}
+本節の二仮定と $u_i\asymp r_i$ を置く．
+定理\ref{thm:cylinder-lagrangian}で用いた外部入力を仮定するか，
+$(s_i/r_i)\log(s_i/t_i)=O(1)$ とする．
+定理\ref{thm:cylinder-proportional-density}の部分列で次が成り立つ．
+\begin{enumerate}
+\item $v_i\asymp t_i$ ならば $L$ は $\varrho$ に比例し，
+長さ座標で $-D_t^2\varrho\ge\varrho|(\log\mathcal A)'|^2\,dt$
+となる．直径一で $dd^c f_i\to0$ が局所二乗で成り立ち，
+余閉な原始実 $(1,1)$ 形式の最小固有値は零に近づく．
+さらに系\ref{cor:cylinder-low-axis}の意味で，
+軸とその $J$ 倍が張る平面の面積形式の原始成分が
+小さい固有値の空間に残る．
+\item $v_i/t_i\to0$ ならば，質量座標で $(\varrho/L)^2$ が凹となり，
+長さ座標で $\varrho^{1/3}$ が凹となる．
+\end{enumerate}
+対数条件がある場合，第一の場合に長さ座標の
+$\mathcal A\varrho'$ は一定で $\varrho^2$ は凸，
+第二の場合に系\ref{cor:cylinder-constant-no-integer}の $N$ は一定となる．
+\end{theorem}
+
+前二つの場合の密度の結論は，それぞれ
+定理\ref{thm:cylinder-proportional-density}の後半と
+定理\ref{thm:cylinder-stronger-ratio}から，次数を含む上界を外す．
+定理\ref{thm:cylinder-length-times-degree}より次数は必ず発散するので，
+外部入力の下では定理\ref{thm:cylinder-lagrangian}が使える．
+対数条件の下では定理\ref{thm:cylinder-degree-necessary}を用いる．
+いずれも接三平面の条件を得るためである．
+四つの値の移動のうち円周の増分を平均零にとることで，
+完全二形式の混合成分を曲面上の局所系の完全一形式として読める．
+そこに $dd^c f_i$ や任意の完全二形式の二乗弱極限を用いる．

@@ -1,0 +1,39 @@
+% !TeX root = ../interval-cylinders.tex
+\section{円筒上の混合成分の完全性}
+\label{sec:cylinder-exact-mixed}
+
+\begin{proposition}\label{prop:cylinder-exact-mixed}
+$\mathcal Z^\circ$ において，任意の
+第\ref{sec:cylinder-exact-four}節の $\Upsilon_i$ に対し，
+$\Gamma_\R$ の双対局所系の局所 $W^{1,2}$ 切断 $\mathcal U$ があり，
+\begin{equation}\label{eq:cylinder-exact-mixed}
+                      d\mathcal U(D,Z)=\Upsilon(D,IRZ)
+                                         \qquad (D\in U)
+\end{equation}
+となる．
+\end{proposition}
+\begin{proof}
+第\ref{sec:cylinder-short-bridges}節の滑らかなサイクルの族を用いる．
+各辺には局所平行な指標をつけ，頂点で釣り合わせる．
+時間幅 $\delta$ の二つの補助辺でつなぎ，
+\eqref{eq:cylinder-pairing-four}の期待値に
+命題\ref{prop:cylinder-four-expectation}を使う．補助辺の寄与は
+補題\ref{lem:cylinder-pairing-four}の最後の評価で $O(\delta)$
+である．この評価の定数は両端の組の密度の上界によらない．
+$\delta\downarrow0$ とすると流れの密度は
+補題\ref{lem:cylinder-short-bridges}の意味で強収束する．
+$Q_0>0$ を除けば，\eqref{eq:cylinder-cycle-average}で
+$\mathcal T$ を $\mathcal B|_U$ とした等式が得られる．
+
+命題\ref{prop:cylinder-recovery-class}の証明はこの等式と
+局所二乗可積分性だけを使う．すなわち，平行移動する長方形で
+局所的に平滑化すると閉形式となり，平均零の原始関数が
+局所 $W^{1,2}$ で得られる．重なりでの平行な差を一の分割で
+調整すると，残る滑らかな閉形式は全ての釣合いで積分が零である．
+従って大域的にも完全であり，主張を得る．
+\end{proof}
+
+以下の応用では $D$ が軸に直交する成分だけを使う．
+$\Upsilon_i$ の外微分は零であるが，極限の任意の混合成分が
+通常の一形式として閉じているという主張は用いない．
+指標の移動とともに測ることが必要である．

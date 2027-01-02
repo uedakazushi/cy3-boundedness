@@ -1,0 +1,78 @@
+% !TeX root = ../interval-cylinders.tex
+\section{四次の閉形式の積分での二形式の置き換え}
+\label{sec:cylinder-pairing-four}
+
+各辺に局所平行な $Z\in\Gamma$ を定め，
+$D_j^{\,4}=(D_j^*,w_j-e_j)$ として実確率変数
+\[
+       Y_i^4=M_i^4\big[\mathcal B_i(y)[D_j^{\,4}(y)]\big]
+\]
+を用いる．前節と同じく最初と最後の小区間を除いている．
+
+\begin{lemma}\label{lem:cylinder-pairing-four}
+頂点で指標が釣り合えば，有限グラフで
+\begin{equation}\label{eq:cylinder-pairing-four}
+                        \sum_{\text{辺}}Y_i^4\longrightarrow0
+\end{equation}
+が一乗平均で成り立つ．各辺の
+$\limsup_i\mathbf E|Y_i^4|$ は，補題\ref{lem:cylinder-four-weight}と
+同種の定数と，指標の長さの上界を用いて $C T_0$ 以下である．
+\end{lemma}
+\begin{proof}
+\proofstep{閉四形式との対}
+第\ref{sec:cylinder-mean-zero-increment}節の選択で
+命題\ref{prop:cylinder-four-real-integer}の閉四形式
+$\widetilde L_i$ を作る．所定の確率的な上界と誤差だけを含めて
+任意の部分列からさらに部分列で結合を行い，ほとんど確実に
+構成できるものとする．極限の滑らかな座標領域で指標を
+局所基底で表示しているから，頂点での比較も同命題と同じである．
+$\Upsilon_i$ はグラフを含む固定球で完全だから
+\[
+               \frac{a_i b_i}{V_i'}\int
+                        \widetilde L_i\wedge\Upsilon_i=0 .
+\]
+
+この積分は $-\sum Y_i^4+o(1)$ となる．
+実際，$z=P_{j,u}^{\,4}/\tau_i$ とし，$\partial_u z$ を使う
+四項では，時間微分の係数は $-D_j^{\,4}/\tau_i$ である．
+空間の三つの座標微分と第五の指標の微分をそれぞれ $b_i$ 倍し，
+\eqref{eq:cylinder-exact-four}の枠の成分に置き換える．
+得られる係数は
+\[
+         \frac{a_i b_i}{\tau_i b_i^4}
+                             =a_i\frac{a_i}{b_i^4}.
+\]
+微分の置き換えの誤差は一様有界で，管の上では
+命題\ref{prop:cylinder-four-real-tube}，
+補題\ref{lem:cylinder-one-path-lift}により
+$b_i^4/a_i$ を単位とした二乗積分で一様に消える．
+$\mathcal B_i$ の定義での枠の近似は熱座標の同じ微分と
+平行形式で作り，滑らかな係数の変動は $O(a_i)$ である．
+従って重み $a_i k_{i,j,u}^{\,4}$ で和をとった
+Cauchy--Schwarz 不等式と補題\ref{lem:cylinder-four-weight}で，
+$\Upsilon_i$ を掛けた総誤差も消える．
+$\partial_u\theta'$ の項は $\tau_i|\partial_u\theta'|=o(1)$
+により同じ評価で消える．
+
+\proofstep{端と接続}
+分点での角をつなぐ実持ち上げは有界である．
+四成分を固定するこの移動には時間微分の $1/\tau_i$ がないため，
+同じ評価の $O(\tau_i)$ 倍が上界となる．
+ここでは補題\ref{lem:cylinder-four-weight}の後の
+$u=0,1$ に対する評価を使う．
+最初と最後の小区間では，頂点ごとに固定した一つの水平座標と
+円周の座標を用い，水平の向きを合わせて共有する．
+隣り合う座標の増分の上界と極限の線型部分の一致があれば
+管の評価は保たれる．その有限個の寄与も前節末の二乗評価で消える．
+これで和の確率収束を得る．
+
+\proofstep{一乗平均}
+$D_j^{\,4}$ の有界性から，任意の事象 $E'$ について
+\[
+        \mathbf E(\mathbf1_{E'}|Y_i^4|)
+         \le C\big(\mathbf E(\mathbf1_{E'}M_i^4[1])\big)^{1/2}
+                     \big(\mathbf E M_i^4[|\Upsilon_i|^2]\big)^{1/2}.
+\]
+前節の一乗平均収束により一様可積分であり，
+$E'$ を全事象とすると最後の上界も得る．
+\end{proof}

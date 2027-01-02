@@ -43,7 +43,7 @@
 \newcommand{\Q}{\mathbb Q}
 \title{Calabi--Yau 三次元多様体の閉区間への崩壊と\\最初の短い長さで現れる円筒}
 \author{}
-\date{2027年1月2日\quad v2.5}
+\date{2027年1月2日\quad v2.6}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -104,6 +104,12 @@ Hessian の二乗の測度と直線方向の平行移動を使い，
 同じ対数条件の下で，余閉な原始実 $(1,1)$ 形式の最小固有値を
 関数の最小正固有値よりも一様な比だけ小さく評価する．
 角のずれの規格化した極限が零のとき，前者は零に近づく．
+さらに四座標の移動を完全二形式で試験する．
+円筒の接三平面が Lagrange 平面となる場合，最後の二つの長さが
+同程度なら，次数を含む上界を課さず周長と密度の比例を得る．
+軸の複素直線の面積形式の原始成分は余閉な原始二形式の
+零に近づく固有値の空間で近似できる．
+最後の二つの長さが分離すれば，長さに関して密度の三乗根は凹である．
 \end{abstract}
 
 \input{sections/interval-cylinders-setting}
@@ -308,6 +314,21 @@ Hessian の二乗の測度と直線方向の平行移動を使い，
 \input{sections/the-one-dimensional-quadratic-form-for-the-spectrum}
 \input{sections/the-minimax-comparison-for-coclosed-primitive-forms}
 \input{sections/strict-comparison-with-the-first-eigenvalue-of-functions}
+\input{sections/testing-a-path-of-four-values-with-an-exact-form}
+\input{sections/an-increment-of-zero-mean-on-the-fourth-circle}
+\input{sections/the-normalized-mass-of-the-moving-four-values}
+\input{sections/replacing-the-two-form-in-the-four-dimensional-sweep}
+\input{sections/averaging-the-rotation-of-the-fourth-value}
+\input{sections/exactness-of-the-mixed-component-on-the-cylinder}
+\input{sections/pairing-the-mixed-component-with-the-imaginary-period}
+\input{sections/the-other-diagonal-entry-on-the-flat-cover}
+\input{sections/passing-the-zero-integral-through-a-shrinking-window}
+\input{sections/the-circle-length-without-an-upper-degree-bound}
+\input{sections/the-unobserved-line-when-the-last-lengths-split}
+\input{sections/a-constant-that-no-longer-needs-integral-periods}
+\input{sections/the-axis-component-of-any-exact-two-form}
+\input{sections/a-coclosed-approximation-to-the-complex-axis}
+\input{sections/a-small-eigenvalue-with-a-prescribed-direction}
 
 \begin{proof}[定理\ref{thm:cylinder-spectral-separation}の証明]
 比の上極限を実現する部分列から，さらに $k'$ と対応する極限を固定する．
@@ -315,6 +336,12 @@ Hessian の二乗の測度と直線方向の平行移動を使い，
 二つの追加条件では，それぞれ
 \eqref{eq:cylinder-z-for-spectrum}で $z=0$ となるので
 命題\ref{prop:cylinder-spectrum-minimax}を使えばよい．
+\end{proof}
+
+\begin{proof}[定理\ref{thm:cylinder-density-without-degree}の証明]
+命題\ref{prop:cylinder-proportional-without-bound}，
+\ref{prop:cylinder-unseen-line}，系\ref{cor:cylinder-constant-no-integer}と
+\ref{cor:cylinder-low-axis}を合わせればよい．
 \end{proof}
 
 \begin{thebibliography}{99}

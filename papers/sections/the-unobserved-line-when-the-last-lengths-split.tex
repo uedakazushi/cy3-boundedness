@@ -1,0 +1,49 @@
+% !TeX root = ../interval-cylinders.tex
+\section{最後の二つの長さが分離するときの直交方向}
+\label{sec:cylinder-unseen-line}
+
+次に $k'=1$ とし，前節と同じく $p_1=0$ の条件を用いる．
+
+\begin{proposition}\label{prop:cylinder-unseen-line}
+直径単位の内側で，命題\ref{prop:cylinder-second-line}の
+$P_{1,i},P_{2,i}$ をとることができ，
+\begin{equation}\label{eq:cylinder-plus-line}
+         \tr(P_{2,i}B_i^+)\rightharpoonup0,\qquad
+         \tr(P_{1,i}B_i^+)\rightharpoonup q(h-l)/2 .
+\end{equation}
+従って質量について $(\varrho/L)^2$ が凹となり，
+長さについて $\varrho^{1/3}$ が凹となる．
+\end{proposition}
+\begin{proof}
+補題\ref{lem:cylinder-fifth-length-continuous}と
+命題\ref{prop:cylinder-second-line}の証明のうち
+\eqref{eq:cylinder-second-line-tensor}までの部分を使う．
+この部分は第五の長さの熱核の対角値とその二微分の積分，
+および命題\ref{prop:cylinder-fifth-data}による
+典型的な拡大での格子の同定による．対数条件と
+$\alpha$ の決定は不要である．
+$P_{W,i}$ の像を $JE_i$ として，
+\eqref{eq:cylinder-second-line-tensor}と
+\eqref{eq:cylinder-tensor-circle}の誤差の二乗平均が消える中心では，
+$P_{2,i}$ は枠で $\R Ju_2$ の射影に二乗強収束する．
+よって $B_i^+$ が $J$ と可換なことから
+$H_i=\tr(P_{2,i}B_i^+)$ の円筒での弱極限は
+$P^+(u_2,u_2)$ である．補題\ref{lem:cylinder-other-diagonal}と
+\ref{lem:cylinder-zero-window}から第一式が従う．
+二つの跡の和は $P_{W,i}$ での跡で，前節と同じ計算により
+$q(h-l)/2$ に弱収束する．
+
+$u=\log(\varrho/L)$ として質量で $u'=q(h-l)$ である．
+$e_i,n_i$ の各対角値は弱極限で $-u'/2$，
+$P_{1,i}$ の方向とその $J$ 倍の各対角値は弱極限で $u'/2$ となる．
+各二乗に下半連続性を使えば
+\[
+             -D_m^2 u=2m_*\lambda^+\ge 2(u')^2\,dm .
+\]
+従って $\exp(2u)$ が凹であり，
+第\ref{sec:cylinder-stronger-ratio}節の最後の変数変換を使えばよい．
+\end{proof}
+
+$k'=2$ では直交する二方向の和，$k'=1$ では第五の指標に
+直交する一方向の平均が決まる．いずれも
+$A_i^*,B_i^*$ の上界を必要としない．

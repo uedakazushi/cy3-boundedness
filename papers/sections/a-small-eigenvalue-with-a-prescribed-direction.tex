@@ -1,0 +1,25 @@
+% !TeX root = ../interval-cylinders.tex
+\section{小さい固有値の空間に残る方向}
+\label{sec:cylinder-low-axis}
+
+$\mathcal P_{\mathrm{cc}}$ 上での $0<\Delta_H\le\delta$ への
+直交射影を $P_i(\delta)$ とする．
+
+\begin{corollary}\label{cor:cylinder-low-axis}
+前節の仮定で，$\delta_i\downarrow0$ を十分ゆっくり選べば
+\[
+              \big\|P_i(\delta_i)p_i^{\mathrm{ax}}
+                                       -p_i^{\mathrm{ax}}\big\|_2\to0 .
+\]
+特に $\nu_{1,i}\to0$ である．
+\end{corollary}
+\begin{proof}
+前節の $p_i$ については
+$\|(1-P_i(\delta_i))p_i\|_2^2\le\|dp_i\|_2^2/\delta_i$ である．
+右辺を零に近づけ，\eqref{eq:cylinder-approximate-axis}と
+$\|p_i^{\mathrm{ax}}\|_2^2=2/3$ を使う．
+\end{proof}
+
+この成分の存在は固有空間の次元の一意性までは与えない．
+また $p_i^{\mathrm{ax}}$ は原始二形式の点ごとの条件を満たすが，
+各多様体で閉形式を与えるわけではない．

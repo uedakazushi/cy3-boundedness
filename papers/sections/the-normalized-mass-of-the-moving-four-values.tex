@@ -1,0 +1,60 @@
+% !TeX root = ../interval-cylinders.tex
+\section{四つの値の移動に対する質量の規格化}
+\label{sec:cylinder-four-weight}
+
+第\ref{sec:cylinder-measurable-motion}節の $B_j,\epsilon_j$ と，
+命題\ref{prop:cylinder-four-real-tube}の $\varphi_4$ を使う．
+\[
+      k_{i,j,u}^{\,4}(y)=\frac{a_i}{b_i^4}
+                 \varphi_4(P_{j,u}^{\,4}(y)/\tau_i),\qquad
+       M_i^4[H]=\sum_{j=1}^{n-2}a_i\epsilon_j
+         \int_0^1\int_{B_j} k_{i,j,u}^{\,4}\,H\,dm_i\,du .
+\]
+円周では零の近くの枝を使い，$\varphi_4$ の台の外で零とする．
+小区間ごとに $H$ は $u,y$ に依存してよい．
+
+\begin{lemma}\label{lem:cylinder-four-weight}
+固定した時間幅 $T_0$ の各辺で
+\[
+          M_i^4[1]\to T_0 Q_0
+   \quad\text{確率収束かつ一乗平均収束},\qquad
+          \mathbf E M_i^4[|\Upsilon_i|^2]\le C T_0
+\]
+となる．後者は十分先で，辺に用いる領域，枠，
+速さと時刻ごとの圧縮の上界，局所二乗上界だけによる定数でよい．
+\end{lemma}
+\begin{proof}
+確率収束は命題\ref{prop:cylinder-four-real-tube}と，
+$\epsilon_j$ が全て一となる確率が一に近づくことによる．
+条件つきで第一の円周の変位を平均すると，
+$\bar\varphi(z)=\int_\R\varphi_4(z,v)\,dv$ として
+\begin{equation}\label{eq:cylinder-conditional-four}
+            \mathbf E_q\, k_{i,j,u}^{\,4}
+              = \frac1{L_1 b_i^3}\bar\varphi(Z_{j,u}/\tau_i)
+\end{equation}
+となる．実際 $a_i\tau_i/b_i^4=1/b_i^3$ である．
+$\bar\varphi$ は積分一で非負，放射対称である．
+ここからさらに $p_j,p_{j+1}$ を平均すれば
+$a_i^{-3}k_{\tau_i,u}(P_{j,u})/L_1$ となる．ここで
+$P_{j,u}$ は第\ref{sec:cylinder-measurable-motion}節の変位を
+引く前の三成分であり，核は $\bar\varphi$ に対するものとする．
+従って各項のこの平均の空間積分は $\epsilon_j$ の条件により
+有界であり，辺に沿う全時刻の $a_i$ 単位の積の極限で
+$w_0/L_1=Q_0$ に近づく．これは
+補題\ref{lem:cylinder-displacement-mass}の後半の証明であり，
+三成分で細い管の全時刻の近似を仮定していない．
+座標の選択の失敗は確率が消えるので，期待値の極限も従う．
+非負性から一乗平均収束を得る．
+
+二乗の重みでは，二つの変位の平均後に
+$\epsilon_j\mathbf1_{B_j} k_{i,j,u}^{\,4}$ を
+第\ref{sec:cylinder-ball-kernel}節の $C_i(y_j,y)$ の定数倍で抑えられる．
+時刻ごとの圧縮とこの核の中心変数での積分上界を用い，
+$a_i(n-2)\le T_0$ を使えばよい．
+\end{proof}
+
+同じ期待値の上界は，$\varphi_4$ を固定半径の球の指示関数に替え，
+両端の小区間も含め，さらに時間積分の代わりに $u=0,1$ を
+用いる場合にも成り立つ．端での水平変位は，両側に共通の
+座標で選ぶので両端の組は依然有界な密度をもつ．
+有限個の端の小区間だけなら右辺の $T_0$ を $O(a_i)$ にできる．

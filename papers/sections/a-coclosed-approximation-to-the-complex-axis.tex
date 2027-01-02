@@ -1,0 +1,80 @@
+% !TeX root = ../interval-cylinders.tex
+\section{複素軸の面積形式を余閉な形式で近似する}
+\label{sec:cylinder-approximate-axis}
+
+直径単位の内側で
+\[
+              \sigma_i^{\mathrm{ax}}=e_i^\flat\wedge n_i^\flat,\qquad
+              p_i^{\mathrm{ax}}=\sigma_i^{\mathrm{ax}}-\kappa_i/3
+\]
+とおく．内側の閉区間を増やして
+第\ref{sec:cylinder-two-real-areas}節と同じ対角選択を用いる．
+残りには任意の可測な単位ベクトルとその $J$ 倍を用いる．
+$|p_i^{\mathrm{ax}}|^2=2/3$ であり，異なるこのような選択の差は
+全域の二乗で消える．
+
+\begin{proposition}\label{prop:cylinder-approximate-axis}
+滑らかな余閉な原始実 $(1,1)$ 形式 $p_i$ を
+\begin{equation}\label{eq:cylinder-approximate-axis}
+              \|p_i-p_i^{\mathrm{ax}}\|_2\to0,\qquad
+                                \|dp_i\|_2\to0
+\end{equation}
+としてとれる．
+\end{proposition}
+\begin{proof}
+\proofstep{小さい外微分}
+より内側の閉区間で
+$\chi(f(t))=\varrho(t)^2$ に近い滑らかな関数を使い，
+外側の帯の中で切って
+\[
+                  \alpha_i=\chi(f_i)\,df_i\wedge d^c f_i
+\]
+とおく．固定した切断で $|df_i|$ は有界で，
+$|df_i|\to q$ は局所二乗収束の意味で成り立つ．
+従って $\|\alpha_i-\sigma_i^{\mathrm{ax}}\|_2^2$ の極限は
+$\int_0^1|\chi(f(t))q(t)^2-1|^2\varrho(t)\,dt$ である．
+まず $\chi(f(t))$ として $\varrho^2$ に零と一の間の内部の切断を
+掛けたものを使い，次に台の余裕を保って滑らかに近似すれば，
+この値を零に近づけられる．
+また $d\alpha_i=-\chi(f_i)df_i\wedge dd^c f_i$ は固定した切断で
+命題\ref{prop:cylinder-proportional-without-bound}により
+二乗で零に近づく．従って対角選択で
+$\|\alpha_i-\sigma_i^{\mathrm{ax}}\|_2+\|d\alpha_i\|_2\to0$ とできる．
+
+$3c_i=\int\Lambda\alpha_i\,d\mu_i$，
+$\Delta v_i=\Lambda\alpha_i-3c_i$ とし，
+$\eta_i=\alpha_i-c_i\kappa_i-dd^c v_i$ とする．
+$3c_i\to1$ であり，$\|dd^c v_i\|_2=\|\Delta v_i\|_2\to0$ となる．
+この等式は $(dd^c v_i)^2\wedge\kappa_i$ の積分が零であることによる．
+従って $\eta_i-p_i^{\mathrm{ax}}$ は二乗で消える．
+また原始性と $*\eta_i=-\eta_i\wedge\kappa_i$ から
+$\|d\eta_i\|_2+\|d^*\eta_i\|_2\to0$ である．
+
+\proofstep{完全成分を除く}
+完全二形式への直交射影を $P_d$ とする．
+$\|P_d p_i^{\mathrm{ax}}\|_2\to0$ である．
+実際，任意の滑らかな実完全二形式 $\beta_i$ で
+$\|\beta_i\|_2\le1$ のとき，補題\ref{lem:cylinder-arbitrary-exact-axis}と
+$\int\Lambda\beta_i\,d\mu_i=0$ から
+$\int\langle p_i^{\mathrm{ax}},\beta_i\rangle\,d\mu_i\to0$ である．
+ここでは端の測度が小さいことと二乗上界により内部の切断を外せる．
+単位球で上限に近いものを選べるから射影の主張となる．
+よって $\|P_d\eta_i\|_2\to0$ である．
+$J^*$ は完全形式の空間を $d^c$ の像に移すから，
+$\|P_{d^c}\eta_i\|_2\to0$ も成り立つ．
+
+\proofstep{型と原始性}
+二つの射影は可換である．実際，正の固有空間では
+補題\ref{lem:cylinder-exact-decomposition}の $DD^*,D_c D_c^*$
+に等しく，反交換式を使える．
+従って $(1-P_d)(1-P_{d^c})\eta_i$ は二乗で $\eta_i$ に近く，
+二つの随伴の核に入る．$J^*$ は二つの射影を交換するので
+$(1,1)$ 型も保つ．調和成分は初めから零である．
+最後に各正固有空間の $K^2$ で
+$L_0\Lambda/2$ による射影を引く．
+引く成分は $\Lambda\eta_i=0$ と補題\ref{lem:cylinder-exact-decomposition}の
+ノルムの式から二乗で消える．これで $p_i$ を得る．
+全て固有空間ごとの直交射影だから滑らかさを保ち，
+$\Delta_H$ の二次形式は増えない．よって
+\eqref{eq:cylinder-approximate-axis}が成り立つ．
+\end{proof}

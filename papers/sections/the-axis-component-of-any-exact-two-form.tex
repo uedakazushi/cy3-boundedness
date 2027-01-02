@@ -1,0 +1,37 @@
+% !TeX root = ../interval-cylinders.tex
+\section{任意の完全二形式の軸方向の成分}
+\label{sec:cylinder-arbitrary-exact-axis}
+
+再び対数条件を外し，
+第\ref{sec:cylinder-proportional-without-bound}節の
+$p_1=0$ の選択を仮定する．$k'=2$ とする．
+$e_i$ と $n_i=Je_i$ は第\ref{sec:cylinder-second-circle}節の
+ものとし，内側の各閉区間において用いる．
+
+\begin{lemma}\label{lem:cylinder-arbitrary-exact-axis}
+直径単位で実完全二形式 $\beta_i$ が $\|\beta_i\|_2\le1$ を満たすとする．
+高さに関する弱収束で
+\begin{equation}\label{eq:cylinder-arbitrary-exact-axis}
+                     \beta_i(e_i,n_i)-\Lambda\beta_i
+                                              \rightharpoonup0
+\end{equation}
+である．
+\end{lemma}
+\begin{proof}
+$\Upsilon_i=r_i^{-2}\beta_i$ として
+第\ref{sec:cylinder-exact-four}節の二形式とする．
+中心の選択では $|\beta_i|^2$ の極大上界も課せる．
+補題\ref{lem:cylinder-pair-imaginary}の中括弧は，この場合
+\[
+                 \Upsilon(u_2,Ju_2)+\Upsilon(u_1,Ju_1)
+\]
+である．$u_1,u_2$ とその $J$ 倍が $e,n_0$ の直交補の
+正規直交枠となるから，これは $\Lambda\Upsilon-\Upsilon(e,n_0)$
+に等しい．$e_i,n_i$ の成分の強収束により，
+円筒での弱極限はこの二つの演算と交換する．
+従って補題\ref{lem:cylinder-zero-window}が使えて結論を得る．
+\end{proof}
+
+\eqref{eq:cylinder-arbitrary-exact-axis}では $\beta_i$ の原始形式に
+一切の大きさの条件を課さない．このため，直交射影の像の
+単位ベクトル全てに同時に使える．

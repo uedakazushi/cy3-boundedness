@@ -1,0 +1,36 @@
+% !TeX root = ../interval-cylinders.tex
+\section{周期の離散性によらず一定となる量}
+\label{sec:cylinder-constant-no-integer}
+
+この節では \eqref{eq:cylinder-log-threshold}を仮定する．
+前二節を使うには定理\ref{thm:cylinder-degree-necessary}でよい．
+
+\begin{corollary}\label{cor:cylinder-constant-no-integer}
+$A_i^*,B_i^*$ に上界を課さなくても次が成り立つ．
+\begin{enumerate}
+\item $k'=2$ なら系\ref{cor:cylinder-constant-density-area-slope}の
+$\mathcal A\varrho'$ の一定性，$\varrho$ の内部での $C^{1,1}$ 正則性と
+凹性，$\varrho^2$ の凸性が成り立つ．
+\item $k'=1$ なら第\ref{sec:cylinder-extra-plus}節の
+\[
+                     N=\frac{\varrho^2}{\mathcal A L L_2^2|J_0|}
+\]
+が区間全体で一定である．
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+第一は命題\ref{prop:cylinder-proportional-without-bound}の
+$L=c_0\varrho$ を系\ref{cor:cylinder-constant-density-area-slope}の
+証明で使えばよい．第二では
+命題\ref{prop:cylinder-unseen-line}により，質量で
+$u=\log(\varrho/L)$ として
+$\tr((P_{1,i}-P_{2,i})B_i^+)$ の弱極限は $u'/2$ である．
+命題\ref{prop:cylinder-extra-plus}の証明で得た同じ弱極限は
+$u'/2-(\log N)'$ である．従って $(\log N)'=0$ であり，
+局所絶対連続性により結論が従う．
+\end{proof}
+
+第二の結論には $J_0$ が定数のときも含まれる．
+$A_i^*,B_i^*$ がともに有界のときは，さらに
+第\ref{sec:cylinder-stronger-ratio}節の行列式によって
+規格化した値が整数になる．
