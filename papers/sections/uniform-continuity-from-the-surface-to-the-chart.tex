@@ -1,0 +1,30 @@
+% !TeX root = ../surface-characters.tex
+\section{曲面から平面への一様連続性}
+\label{sec:uniform-continuity-from-the-surface-to-the-chart}
+
+\begin{lemma}\label{lem:uniform-continuity-from-the-surface-to-the-chart}
+前節の三条件の下で，任意の部分列からさらに指点付きの
+測度付き極限 $Z$ と，連続写像 $I:Z\to\overline{\mathbb H}$ への
+有界部分での $I_i$ の収束をとれる．
+すなわち $p_i\to p$ なら $I_i(p_i)\to I(p)$ である．
+\end{lemma}
+\begin{proof}
+空間の収束は倍加性による．固定した有界部分での二点列の距離が
+零に近づくとする．両点を含む $Z_i$ での半径 $\epsilon_i$ の球と
+同じ中心の半径 $\sqrt{\epsilon_i}$ の球を
+$\epsilon_i\downarrow0$ でとる．
+補題\ref{lem:the-chart-at-the-finite-boundary-of-the-half-plane}
+の証明と同じ対数の切断は Dirichlet 積分が零に近づく．
+その台の $I_i$ での像は \eqref{eq:bounded-sets-in-both-directions}により
+固定した半円板に入る．従ってこの切断を半平面に移して
+その外で零延長すると，固定した大きな半円板で二乗積分も零に近づく．
+実際，面積による Dirichlet 積分は変わらず，半円環で零のため
+Poincaré 不等式を使える．
+補題\ref{lem:two-capacity-estimates-for-the-rescaled-disc}の
+第一項をこの有界部分に用いると，二つの像の距離も零に近づく．
+これと像の有界性により，稠密な点での対角選択を用いればよい．
+\end{proof}
+
+このとき $I$ は全射である．実際，固定した半平面の点 $z$ に対し
+$J_i(z)$ は基点から有界な距離にあり，その任意の部分列極限は
+$I$ で $z$ に移る．

@@ -1,0 +1,59 @@
+% !TeX root = ../surface-characters.tex
+\section{境界の一点で最初の比較ができる尺度}
+\label{sec:starting-the-estimates-at-one-boundary-point}
+
+$\gamma=1/2$，$\beta=9/10$ とし，定理\ref{thm:existence-of-a-half-plane-at-the-boundary}
+の証明で用いた全測度集合で考える．第\ref{sec:two-systems-of-bounded-sets-in-the-boundary-chart}節
+の $\xi,s$ を使う．半径はもとの距離の単位に戻し，
+\[
+       B_R=B_R(b),\qquad
+       a(R)=\frac1{m(B_R)}\int_{B_R}s\,dm,\qquad
+       G(E)=\int_E |ds|^2\,dm
+\]
+とおく．$a(R)>0$ である．ほとんど全ての $b$ で，
+全ての十分小さい $\delta>0$ に対し
+\begin{equation}\label{eq:decay-of-the-energy-at-a-boundary-point}
+                   G(\xi^{-1}(D_\delta^+))\le C_b\delta^\beta
+\end{equation}
+としてよい．実際，平行移動を除いて同じ座標が使える小弧に分け，
+この左辺を境界の座標で積分すれば $O(\delta)$ である．
+二進の $\delta$ で Markov の不等式と可算和を使えばよい．
+
+\begin{lemma}\label{lem:starting-the-estimates-at-one-boundary-point}
+このような $b$ で，第\ref{sec:convergence-of-the-centres-and-the-measures}節の
+部分列の $\ell_n=r_n/S_n$ をとる．円筒の座標から $\xi$ への
+変換の微分の倍率を $b$ で $c_b>0$ とする．各固定した $l>0$ で
+$R=l\ell_n$ とおくと
+\begin{align}
+           m(B_R)&\asymp_l w_n\ell_n^2,\qquad
+             \nu(B_R)/R^2\longrightarrow\pi/2, \notag\\
+     a(R)/(c_b S_n)&\longrightarrow1 .       \label{eq:initial-values-of-the-averages}
+\end{align}
+さらに $\xi/(R a(R))$ は $d/R$ の単位で，有界部分で
+誤差が零に近づく閉半平面への距離の近似を与える．
+逆写像も各有界部分を一様に有界な部分に移す．
+\end{lemma}
+\begin{proof}
+命題\ref{prop:convergence-of-the-centres-and-the-measures}から一行目を得る．
+両方の境界座標の間の変換は実軸を越えて滑らかな共形写像である．
+従って平面の固定有界部分では，前の近似に用いた点を
+$\xi/(c_b r_n)$ に移す写像は，水平軸の向きを合わせて恒等写像に
+一様収束する．逆も同様である．よって $B_{2R}$ は
+$\xi^{-1}(D_{C_l r_n}^+)$ に入る．倍加性と Poincaré 不等式で
+\[
+     \frac{\int_{B_R}|s-a(R)|^2\,dm}{m(B_R)}
+        \le C\frac{R^2 G(B_{2R})}{m(B_R)}
+        \le C_{b,l}r_n^{\beta-\gamma} .
+\]
+ここで \eqref{eq:subcritical-mean-density}を使った．
+右辺を $S_n^2=e^{o(n)}$ で割っても零に近づく．
+
+一方，半径 $l$ の開半円板の内部の小閉円板上では，
+命題\ref{prop:vanishing-variation-of-the-rescaled-length}から
+$s/(c_b S_n)$ は一に測度収束する．この表示での
+$m/(w_n\ell_n^2)$ の密度は
+命題\ref{prop:exponential-moments-on-the-open-half-plane}により
+局所 $L^1$ 収束し，極限は正である．従って $B_R$ の質量の
+正の割合を占めるこの部分との比較で二行目を得る．
+$R a(R)\sim lc_b r_n$ なので，距離の主張も従う．
+\end{proof}

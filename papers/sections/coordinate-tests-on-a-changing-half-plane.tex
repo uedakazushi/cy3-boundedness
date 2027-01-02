@@ -1,0 +1,65 @@
+% !TeX root = ../surface-characters.tex
+\section{変化する空間での二つの座標の近似}
+\label{sec:coordinate-tests-on-a-changing-half-plane}
+
+前節の半平面への収束を仮定する．
+$\Delta_i$ は $m_i'$ の Laplacian とする．
+以下の議論は重みの滑らかさを仮定せずに半平面の密度の指数を改善する．
+
+\begin{lemma}\label{lem:coordinate-tests-on-a-changing-half-plane}
+$f$ を開半平面のコンパクトな台をもつ滑らかな関数とする．
+$Z_i$ 上に一様有界かつ一様 Lipschitz な
+$f_i\in D(\Delta_i)$ で
+\begin{align*}
+        f_i&\longrightarrow f\quad\text{局所一様に},\\
+        \Delta_i f_i&\longrightarrow
+                     \partial_X^2 f+\partial_{Y_1}^2 f+q\,\partial_{Y_1}f
+                                 \quad\text{局所 } L^2\text{ で強く}
+\end{align*}
+となり，勾配の二乗長が局所 $L^2$ で強収束するものをとれる．
+$\Delta_i f_i$ は一様有界であり，複数のこのような近似について
+勾配の内積も局所 $L^2$ で強収束する．
+\end{lemma}
+\begin{proof}
+\cite[補題10.2]{XLi}の resolvent による近似を，
+ここでは近似側が $\mathrm{RCD}(0,6)$ の場合に用いる．
+右辺の近似と収束を詳しく記す．
+極限で $h_1=f-\Delta f$ は有界でコンパクトな台をもつ．
+実際，前節で密度が局所 Lipschitz かつ正なので，
+測度による部分積分から表示した Laplacian が得られる．
+$h_{1,i}$ を固定有界部分に台をもち $h_1$ に強く $L^2$ 収束する
+一様有界な関数とし，
+$f_i=(1-\Delta_i)^{-1}h_{1,i}$ とする．
+このデータは，極限での連続関数による近似と共通の距離空間での
+延長及び切断によって用意できる．
+
+最大値評価と方程式から $f_i,\Delta_i f_i$ は一様有界である．
+熱流を $P_t^i$ として
+\[
+         f_i=\int_0^\infty e^{-t}P_t^i h_{1,i}\,dt,\qquad
+          2t|dP_t^i h_{1,i}|^2\le P_t^i(h_{1,i}^2)
+\]
+により Lipschitz 定数も一様に抑えられる．
+後者の不等式は $P_s^i((P_{t-s}^i h_{1,i})^2)$ を
+$s$ で微分して積分し，非負 Ricci 下界による勾配評価を使えば従う．
+また方程式を $f_i$ で試験して大域的な $W^{1,2}$ ノルムが有界である．
+
+局所一様な部分列極限を $\tilde f$ とする．
+Ambrosio--Honda \cite[定理4.2，4.4]{AH} を各固定球で使う．
+実際，関数の局所 $L^2$ 強収束，関数と微分と Laplacian の
+局所 $L^2$ 上界がある．同氏の定理から
+$\tilde f\in W^{1,2}$，$\Delta\tilde f=\tilde f-h_1$
+を得る．大域の積分上界は球を拡げて得られ，
+方程式は各球の内部で成立するから，コンパクトな台をもつ試験で成立する．
+距離の切断と近似により大域でも成立する．
+よって $\tilde f=f$ であり，方程式から Laplacian も強収束する．
+同氏の定理4.4で勾配の二乗長は内側で $L^1$ 強収束する．
+一様有界性と偏極で残りの主張を得る．
+\end{proof}
+
+第\ref{sec:scalar-integration-on-a-collapsed-surface}節の
+$\mathcal S$ を距離と測度を変更した空間で $\mathcal S_i$ と書く．
+\eqref{eq:surface-test-hessian}と
+\eqref{eq:weighted-ambient-bochner-inequality}は定数倍の変更で
+同じ形を保つ．特に $\|\mathcal S_i(f_i)\|_2\le\|\Delta_i f_i\|_2$
+であり，右辺は大域でも有界である．

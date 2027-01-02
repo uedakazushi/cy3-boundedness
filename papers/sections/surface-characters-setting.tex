@@ -362,3 +362,29 @@ Bruè--Deng \cite[第1.1節直前，第1.3節]{BD} で述べられているよ�
 定理\ref{thm:exclusion-of-shortcuts-on-the-limiting-boundary}で
 境界を通る近道を除き，定理\ref{thm:existence-of-a-half-plane-at-the-boundary}
 で結論を得る．
+
+\subsection{全ての小さい尺度での結論}
+
+\begin{theorem}\label{thm:all-scales-at-a-boundary-point}
+前定理と同じく境界の共形座標に関しほとんど全ての $b$ において，
+任意の尺度で距離の接空間は Euclid 閉半平面となり，
+そのどの測度付き極限にも前定理の密度の結論が成立する．
+特に
+\[
+     \frac{\nu(B_R(b))}{\pi R^2}\longrightarrow\frac12,\qquad
+     2\le\liminf_{R\downarrow0}\frac{\log m(B_R(b))}{\log R}
+       \le\limsup_{R\downarrow0}\frac{\log m(B_R(b))}{\log R}
+       \le\frac73 .
+\]
+また，境界座標の逆写像はこの点で正かつ有限な距離微分をもつ．
+\end{theorem}
+
+まず Ambrosio--Honda \cite[定理4.2，4.4]{AH} を用い，
+定理\ref{thm:a-third-power-at-every-half-plane-tangent}で
+任意の半平面の極限に対し密度の結論を得る．
+定理\ref{thm:a-distance-criterion-on-changing-scales}では
+境界に沿う座標の勾配の長さから距離を比較する．
+これらを一点で半径を半分ずつにした列に適用し，
+定理\ref{thm:a-unique-metric-half-plane-and-the-mass-ratios}，
+系\ref{cor:dimension-at-almost-every-conformal-boundary-point}，
+系\ref{cor:boundary-chords-in-the-neumann-chart}で結論を得る．

@@ -1,0 +1,45 @@
+% !TeX root = ../surface-characters.tex
+\section{接線座標の弱調和性による測度の比較}
+\label{sec:using-the-neumann-coordinate-to-compare-the-measures}
+
+\begin{proposition}\label{prop:using-the-neumann-coordinate-to-compare-the-measures}
+第\ref{sec:two-systems-of-bounded-sets-in-the-boundary-chart}節の
+三条件の下で，任意の固定した $L>0$ に対し
+\begin{equation}\label{eq:using-the-neumann-coordinate-to-compare-the-measures}
+                  \int_{B_L^i}|\sigma_i-1|^2\,d\nu_i\to0 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+任意の部分列で前二節の収束をとる．$u_i'$ を $B_{L+2}^i$ で
+近似する $Z_i$ 上の $1$-Lipschitz 関数 $h_i$ で
+\[
+                \sup_{B_{L+2}^i}|h_i-u_i'|\to0
+\]
+となるものがある．実際，$h_i(q)$ を
+$u_i'(p)+d_i(p,q)$ の $p\in B_{L+2}^i$ での下限とする．
+一様収束が破れると，極限で $I$ の第一成分の
+$1$-Lipschitz 性に反する二点が生じる．
+
+$B_L^i$ で一，$B_{L+1}^i$ の外で零となる $[0,1]$ 値の
+$1$-Lipschitz 切断 $\eta_i$ をとる．
+$u_i'$ は境界を含めて面積に関して弱調和である．
+従って $\eta_i(u_i'-h_i)$ で試験でき，積の微分則から
+\[
+      \int\eta_i \sigma_i^2\,d\nu_i
+        \le \int\eta_i\sigma_i\,d\nu_i+
+                  \sup_{B_{L+2}^i}|h_i-u_i'|
+                                \int_{B_{L+1}^i}\sigma_i\,d\nu_i .
+\]
+補題\ref{lem:two-systems-of-bounded-sets-in-the-boundary-chart}より
+最後の積は零に近づく．従って
+\[
+       \int\eta_i(\sigma_i-1)^2\,d\nu_i
+                \le\int\eta_i(1-\sigma_i)\,d\nu_i+o(1)\to0 .
+\]
+任意の部分列から得られたので，主張の極限が従う．
+\end{proof}
+
+$m_i'$ に関する二乗収束を，密度の比較だけで
+$\nu_i$ に関する二乗収束にしたわけではない．
+境界に沿う一つの座標の試験によって，この段階で必要な
+二乗の集中を除いた．

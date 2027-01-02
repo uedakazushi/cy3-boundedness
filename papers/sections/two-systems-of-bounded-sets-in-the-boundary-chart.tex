@@ -1,0 +1,56 @@
+% !TeX root = ../surface-characters.tex
+\section{境界近傍の二種類の有界部分}
+\label{sec:two-systems-of-bounded-sets-in-the-boundary-chart}
+
+境界点 $b$ を固定し，命題\ref{prop:a-tangential-coordinate-obtained-from-a-poisson-equation}
+の座標を $\xi=(u,v)$ と書く．$\xi(b)=0$ とし，
+$u$ が接線方向で $v\ge0$ である．
+とくに $s=|du|=|dv|$ は $b$ の近傍で $W^{1,2}(m)$ に属し，
+任意のその近傍にコンパクトな台をもつ $\mathcal D$ の試験に対して
+$u$ は面積について弱調和である．
+
+以下の数節では $Z_i$ を第\ref{sec:any-flat-half-plane-tangent-and-its-measure}節
+の通り，$b_i=b$ でとる．
+$a_i>0$，$a_i R_i\to0$ として，座標の定義域で
+\[
+         I_i=\xi/(R_i a_i),\qquad J_i=I_i^{-1},\qquad
+         \sigma_i=s/a_i
+\]
+とする．$I_i$ の成分を $u_i',v_i'$ とする．
+$Z_i$ の $b$ を中心とする球を $B_L^i$，平面の半円板を
+$D_L^+$ とし，次の三条件を用いる．
+\begin{align}
+ &\text{各 }L>0\text{ ごとにある }C_L>0\text{ があり十分大きい }i\text{ で}
+       \notag\\[-2pt]
+ &\hspace{23mm} I_i(B_L^i)\subset D_{C_L}^+,\qquad
+                    J_i(D_L^+)\subset B_{C_L}^i ,
+                                \label{eq:bounded-sets-in-both-directions}\\
+ &\liminf_i\nu_i(B_1^i)>0 ,
+                                \label{eq:unit-area-in-the-chart}\\
+ &\int_{B_L^i}|\sigma_i-1|^2\,dm_i'\to0
+                                    \qquad(L>0).
+                                \label{eq:constancy-of-the-chart-speed}
+\end{align}
+極限空間の位相，距離，測度はこれらの条件に含めない．
+
+\begin{lemma}\label{lem:two-systems-of-bounded-sets-in-the-boundary-chart}
+三条件の下で，任意の固定した $L>0$ で
+\[
+       \int_{B_L^i}\sigma_i^2\,d\nu_i\le C'_L,\qquad
+                     \int_{B_L^i}|\sigma_i-1|\,d\nu_i\to0 .
+\]
+\end{lemma}
+\begin{proof}
+$d_i$ に関して $|du_i'|_i=|dv_i'|_i=\sigma_i$ であり，
+\begin{equation}\label{eq:the-area-element-in-a-moving-chart}
+                  (I_i)_\#(\sigma_i^2\,d\nu_i)=dz
+\end{equation}
+が座標の範囲で成立する．最初の評価は
+\eqref{eq:bounded-sets-in-both-directions}により従う．
+第二の評価のため，$m_i'$ による測度収束を $\nu_i$ に移す．
+系\ref{cor:reverse-holder-for-area}の球内の測度の割合の比較は，
+距離と測度の定数倍を許す．さらに
+$\nu_i(B_L^i)\le CL^2$ で $m_i'(B_L^i)$ は下から正に抑えられる．
+従って $\sigma_i\to1$ がこの球上で $\nu_i$ に関しても測度収束する．
+二乗積分の上界との組合せで主張を得る．
+\end{proof}

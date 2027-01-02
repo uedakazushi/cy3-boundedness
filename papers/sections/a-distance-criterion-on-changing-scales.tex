@@ -1,0 +1,39 @@
+% !TeX root = ../surface-characters.tex
+\section{変化する尺度で半平面に収束する条件}
+\label{sec:a-distance-criterion-on-changing-scales}
+
+\begin{theorem}\label{thm:a-distance-criterion-on-changing-scales}
+\eqref{eq:bounded-sets-in-both-directions}--\eqref{eq:constancy-of-the-chart-speed}
+が成立すれば，$I_i$ は $Z_i$ から Euclid 閉半平面への，
+有界部分で誤差が零に近づく距離の近似を与える．
+特に各 $L>0$ で
+\begin{align}
+         \nu_i(B_L^i)&\to\tfrac{\pi}{2}L^2 ,
+                       \label{eq:area-at-changing-scales}\\
+  2^{-7/3}&\le\liminf_i\frac{m_i'(B_L^i)}{m_i'(B_{2L}^i)}
+            \le\limsup_i\frac{m_i'(B_L^i)}{m_i'(B_{2L}^i)}
+                              \le2^{-2} .     \label{eq:volume-at-changing-scales}
+\end{align}
+\end{theorem}
+\begin{proof}
+$Z_i$ の有界部分の二点列 $p_i,q_i$ をとり，部分列で
+空間，二点，$I_i$ の極限をとる．
+補題\ref{lem:the-bound-on-the-differential-of-the-limiting-map}から
+$|I_i(p_i)-I_i(q_i)|\le d_i(p_i,q_i)+o(1)$ である．
+逆には，前節で $F_i=d_i(p_i,\cdot)$ として，
+その平面表示の一様収束と極限の Lipschitz 定数の上界一を用いる．
+$I_i(p_i)$，$I_i(q_i)$ は有界だから
+$d_i(p_i,q_i)\le |I_i(p_i)-I_i(q_i)|+o(1)$ となる．
+部分列は任意にとれ，また平面の有界部分からも
+$J_i$ で有界部分に戻れるので，主張した近似を得る．
+
+面積の式には定理\ref{thm:convergence-of-area-under-changing-the-scale}
+を使える．また，平面の表示で $\lambda_i\to1$ が有界部分で
+$L^2$ 収束することからも従う．
+任意の測度付き部分列極限で
+定理\ref{thm:a-third-power-at-every-half-plane-tangent}が成立する．
+距離球の境界は極限測度で零なので，質量の比の評価も得る．
+\end{proof}
+
+この条件では，どちらの方向でも有界部分が有界部分に移ることを使った．
+以下では二進の尺度で一段上までの粗い比較から，これを確かめる．

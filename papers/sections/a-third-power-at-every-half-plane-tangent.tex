@@ -1,0 +1,66 @@
+% !TeX root = ../surface-characters.tex
+\section{半平面の全ての測度での三乗の凹性}
+\label{sec:a-third-power-at-every-half-plane-tangent}
+
+\begin{theorem}\label{thm:a-third-power-at-every-half-plane-tangent}
+補題\ref{lem:any-flat-half-plane-tangent-and-its-measure}の設定で
+$\omega^3$ は非減少かつ凹である．特に原点中心の球の極限測度を
+$M(r)$ とすると
+\begin{equation}\label{eq:the-ratio-of-two-half-balls}
+       \theta^{7/3}\le\frac{M(\theta r)}{M(r)}
+                               \le\theta^2\qquad(0<\theta\le1,\ r>0).
+\end{equation}
+\end{theorem}
+\begin{proof}
+\proofstep{垂直方向の二乗長}
+第\ref{sec:the-cube-of-the-limiting-profile}節の代数計算によれば，
+任意の水平正規直交対 $e,f$ に対し
+\[
+   \mathcal P(f,f)\ge
+       2\langle h,f\rangle^2-\mathcal P(e,e)
+                                      -C\sqrt{\mathcal P(e,e)\mathcal P_0}.
+\]
+これは各尺度で使える．前節の $X_i',Y_i'$ の Gram 行列の
+単位行列との差が $\delta<1/4$ 以下の部分 $G_i$ では，
+$e,f$ を順に正規直交化してとれる．
+$A_i=|\mathcal S_i(u_i)|$，$B_i=|\mathcal S_i(v_i)|$ とおく．
+この部分では，$|h|+\sqrt{\mathcal P_0}\le C(A_i+B_i)$ である．
+実際，$\mathcal P(X_i',X_i')\le A_i^2$，
+$\mathcal P(Y_i',Y_i')\le B_i^2$ であり，
+命題\ref{prop:a-sharper-sum-over-the-horizontal-plane}を使えばよい．
+$|e-X_i'|+|f-Y_i'|\le C\delta$，
+$\mathcal P(e,e)\le C A_i^2$ なので，
+\[
+ B_i^2\ \ge\ T_i^2+\mathcal P(Y_i',Y_i')
+    \ \ge\ 3T_i^2-C\big(A_i^2+A_i B_i+\delta(A_i+B_i)^2\big)
+                       \quad\text{on }G_i .
+\]
+$\eta_i$ は前節の非負の試験とする．
+固定した $\delta$ に対して補集合の局所測度が零に近づくので，
+$1_{G_i}T_i$ の局所 $L^2$ 弱極限は $q$ である．
+$A_i$ の局所二乗収束と $B_i$ の二乗積分の上界を使い，
+弱下半連続性の後に $\delta\downarrow0$ とすると
+\[
+        \liminf_i\int\eta_i B_i^2\,dm_i'
+                            \ge3\int \eta q^2\omega\,dX\,dY_1
+\]
+が従う．悪い部分における $B_i^2$ の一様可積分性は要しない．
+
+\proofstep{法線方向の試験}
+\eqref{eq:weighted-ambient-bochner-inequality}を $v_i,\eta_i$ で使う．
+$|dv_i|^2\to1$ と $\Delta_i\eta_i$ の上界で第一項は零に収束する．
+他の項を強収束と前段で評価すれば
+\[
+        \int q\,\partial_{Y_1}\eta\,\omega\,dX\,dY_1
+                                    \ge 2\int\eta q^2\omega\,dX\,dY_1 .
+\]
+前節の近似から任意の非負の滑らかな内部試験にこの式が使える．
+従って $-\omega''\ge2(\omega')^2/\omega$ である．
+$\omega$ は内部で正かつ局所 Lipschitz なので，
+$\omega''$ は局所有限な測度であり，二階の連鎖則で
+$(\omega^3)''\le0$ を得る．正値性により非減少でもある．
+最後に
+$\theta^{1/3}\omega(s)\le\omega(\theta s)\le\omega(s)$
+を半円板上で積分し，変数変換を行えば
+\eqref{eq:the-ratio-of-two-half-balls}を得る．
+\end{proof}

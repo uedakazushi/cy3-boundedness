@@ -1,0 +1,55 @@
+% !TeX root = ../surface-characters.tex
+\section{二進の列で最初に比較が破れる半径}
+\label{sec:the-first-dyadic-radius-at-which-an-estimate-fails}
+
+以下，$b$ は前節の点とし，定数を
+\[
+            \delta_0=2/3,\qquad \eta_0=1/40,\qquad
+            \kappa_0=\frac{\beta(1-\eta_0)-\delta_0}{2}
+                       =\frac{253}{2400}>\eta_0
+\]
+とする．各半径 $R$ で $I_R=\xi/(R a(R))$，$J_R=I_R^{-1}$
+と書き，次の一組の条件を考える．ここには表示に必要な定義域の条件も含める．
+\begin{align}
+       &m(B_R)\ge R^{2+\delta_0},\qquad \nu(B_R)\ge R^2 ,
+                                      \label{eq:two-lower-bounds-on-a-dyadic-sequence}\\
+       &R^{\eta_0}\le a(R)\le R^{-\eta_0},
+                                      \label{eq:the-speed-on-a-dyadic-sequence}\\
+       &I_R(B_R)\subset D_2^+,\qquad J_R(D_{1/2}^+)\subset B_R .
+                                      \label{eq:two-inclusions-on-a-dyadic-sequence}
+\end{align}
+前節の補題で，任意に固定した整数 $k\ge0$ に対して
+$R=2^{-k}\ell_n$ は，十分大きい $n$ でこれらを満たす．
+実際，$R=e^{-n+o(n)}$，$a(R)=e^{o(n)}$，
+$w_n\ge c e^{-n/2}$ であり，また $\pi/2>1$ である．
+
+\begin{lemma}\label{lem:oscillation-below-a-comparable-radius}
+$2A$ で \eqref{eq:two-lower-bounds-on-a-dyadic-sequence}--%
+\eqref{eq:two-inclusions-on-a-dyadic-sequence}が成立すれば，
+十分小さい $A$ に対し
+\begin{align}
+    m(B_A)&\ge c A^{2+\delta_0},\qquad \nu(B_A)\ge c A^2 ,
+                                        \notag\\
+    \frac{1}{m(B_{2A})}\int_{B_{2A}}|s-a(2A)|^2\,dm
+                            &\le C_b A^{2\kappa_0}
+                                      \label{eq:oscillation-below-a-comparable-radius}
+\end{align}
+となる．ただし二行目には $4A$ でも三条件を仮定する．
+従ってそのとき $A\le r\le 2A$ で
+$|a(r)-a(2A)|\le C_b A^{\kappa_0}$ である．
+\end{lemma}
+\begin{proof}
+一行目は両測度の倍加性である．$4A$ での包含と上界により
+$\xi(B_{4A})\subset D_{C A^{1-\eta_0}}^+$ である．
+\eqref{eq:decay-of-the-energy-at-a-boundary-point}と
+$B_{2A}$ 上の Poincaré 不等式により，二行目の左辺は
+\[
+              C_b (2A)^2 A^{\beta(1-\eta_0)}(2A)^{-2-\delta_0}
+\]
+以下となる．最後は $B_r$ で平均をとればよい．
+\end{proof}
+
+もし無限個の $n$ で $k=0,1,\ldots$ と進む途中で条件が破れれば，
+最初に破れる $k=k_n$ は無限大に発散する．以後その部分列で
+$R=2^{-k_n}\ell_n$ とおく．この $R$ では三条件のうちどれが
+破れているかは指定しない．

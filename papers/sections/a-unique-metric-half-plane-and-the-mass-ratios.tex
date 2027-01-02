@@ -1,0 +1,47 @@
+% !TeX root = ../surface-characters.tex
+\section{距離の接空間の一意性と質量比}
+\label{sec:a-unique-metric-half-plane-and-the-mass-ratios}
+
+\begin{theorem}\label{thm:a-unique-metric-half-plane-and-the-mass-ratios}
+定理\ref{thm:surface-characters}の設定で，境界の共形座標に関し
+ほとんど全ての $b$ で，距離の接空間は一意で Euclid 閉半平面である．
+どの測度付き接空間でも，境界は零集合で，面積についての密度は
+法線座標だけの関数 $\omega$ となり，$\omega^3$ は非減少かつ凹である．
+さらに
+\begin{align}
+     \lim_{R\downarrow0}\frac{\nu(B_R)}{\pi R^2}&=\frac12 ,
+                                      \label{eq:all-scales-area-at-the-boundary}\\
+ \theta^{7/3}\le\liminf_{R\downarrow0}\frac{m(B_{\theta R})}{m(B_R)}
+ &\le\limsup_{R\downarrow0}\frac{m(B_{\theta R})}{m(B_R)}
+ \le\theta^2                 \qquad(0<\theta<1).
+                                      \label{eq:all-scales-volume-at-the-boundary}
+\end{align}
+\end{theorem}
+\begin{proof}
+命題\ref{prop:all-dyadic-radii-at-an-almost-everywhere-boundary-point}と
+定理\ref{thm:a-distance-criterion-on-changing-scales}により，
+任意の尺度の列で同じ距離極限と面積比を得る．
+定理\ref{thm:a-third-power-at-every-half-plane-tangent}を
+各測度付き部分列極限に使う．極限における二つの球の境界の
+質量は零だから，\eqref{eq:the-ratio-of-two-half-balls}で
+\eqref{eq:all-scales-volume-at-the-boundary}も得る．
+\end{proof}
+
+\begin{corollary}\label{cor:dimension-at-almost-every-conformal-boundary-point}
+同じ点で，任意の $0<\epsilon<1$ に対し $0<r\le R\le R_{b,\epsilon}$
+ならば
+\[
+       \tfrac18(r/R)^{7/3+\epsilon}
+            \le\frac{m(B_r)}{m(B_R)}
+            \le4(r/R)^{2-\epsilon}
+\]
+が成立する．
+特に $\log m(B_r)/\log r$ の下極限は二以上，上極限は $7/3$ 以下である．
+\end{corollary}
+\begin{proof}
+$\epsilon'=\min(\epsilon,1/2)$ とする．
+\eqref{eq:all-scales-volume-at-the-boundary}を $\theta=1/2$ で使い，
+十分小さい全ての半径で一段の比を
+$2^{-7/3-\epsilon'}$ と $2^{-2+\epsilon'}$ で挟む．
+$r$ を含む二進の区間まで掛け合わせ，単調性を使う．
+\end{proof}

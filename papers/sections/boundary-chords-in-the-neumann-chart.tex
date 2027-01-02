@@ -1,0 +1,38 @@
+% !TeX root = ../surface-characters.tex
+\section{境界上の弦の長さと座標}
+\label{sec:boundary-chords-in-the-neumann-chart}
+
+\begin{corollary}\label{cor:boundary-chords-in-the-neumann-chart}
+同じ $b,\xi,a_b$ で
+\begin{equation}\label{eq:boundary-chords-in-the-neumann-chart}
+ \lim_{r\downarrow0}\frac1r\!
+ \sup_{z,z'\in D_r^+}
+  \left|d\big(\xi^{-1}(z),\xi^{-1}(z')\big)
+                             -\frac{|z-z'|}{a_b}\right|=0 .
+\end{equation}
+特に境界に沿う座標の逆写像の距離微分はほとんど至る所で
+正かつ有限である．境界は，共形座標での零集合を除き，
+実直線の部分集合と双 Lipschitz 同値な可算個の部分集合で覆える．
+\end{corollary}
+\begin{proof}
+$r_i\downarrow0$ を任意にとり $R_i=r_i/a_b$ とする．
+前二節により $\xi/r_i$ の逆写像で半径一の平面部分を
+$d/R_i$ に関する一様に有界な部分に移せ，
+距離の誤差は一様に零に近づく．これが極限の式である．
+実軸で $z'=0$ に制限すれば距離微分を得る．
+
+小弧で同じ座標を使い，その逆写像を $P$ とする．
+自然数 $j$ ごとに，$|x-x'|<1/j$ の全ての $x'$ に対し
+\[
+       j^{-1}|x-x'|\le d(P(x),P(x'))\le j|x-x'|
+\]
+となる $x$ をとる．条件は $x'$ の稠密な可算集合で試せる．
+この集合をさらに長さ $1/j$ 未満の区間に分ければ，
+各部分で両方向の Lipschitz 評価が成立する．
+距離微分の結論により，$j$ についての和は全測度である．
+\end{proof}
+
+ここで得たのは二点間の距離の評価である．例外集合の像の
+$\HH^1$ 測度が零であること，境界全体が有限長であること，
+あるいは正規化した測度の接空間が一意であることには
+別の議論が必要である．

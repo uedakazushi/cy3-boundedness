@@ -1,0 +1,49 @@
+% !TeX root = ../surface-characters.tex
+\section{距離関数を平面に移したときの極限}
+\label{sec:uniform-limits-of-distance-functions-in-the-chart}
+
+\begin{lemma}\label{lem:uniform-limits-of-distance-functions-in-the-chart}
+$F_i$ を $Z_i$ の $1$-Lipschitz 関数で，$|F_i(b)|$ は有界とする．
+第\ref{sec:two-systems-of-bounded-sets-in-the-boundary-chart}節の
+三条件の下で，任意の部分列からさらに部分列をとって
+$F_i\circ J_i$ は閉半平面の各コンパクト部分で
+$1$-Lipschitz 関数に一様収束する．
+\end{lemma}
+\begin{proof}
+\proofstep{平面での強収束}
+固定した $D_L^+$ で，$F_i\circ J_i$ は一様有界であり，
+\[
+                   |D(F_i\circ J_i)|\le
+                           \lambda_i:=1/(\sigma_i\circ J_i)
+\]
+である．面積の式 \eqref{eq:the-area-element-in-a-moving-chart}から
+\[
+   \int_{D_L^+}|\lambda_i-1|^2\,dz
+        =\int_{J_i(D_L^+)}|\sigma_i-1|^2\,d\nu_i\longrightarrow0
+\]
+となる．ここで \eqref{eq:bounded-sets-in-both-directions}と
+命題\ref{prop:using-the-neumann-coordinate-to-compare-the-measures}
+を用いた．従って対角選択して各固定半円板で $F_i\circ J_i$ は
+$L^2$ で強収束し，微分は弱収束する．
+極限 $F$ の微分の長さは一以下だから，
+凸な半平面上で $1$-Lipschitz な代表をとれる．
+
+\proofstep{一点に集中する振動の除外}
+$z_i\to z$ が閉半平面の有限部分にあり
+$|F_i(J_i(z_i))-F(z_i)|\ge4\epsilon$ と仮定する．
+$q_i=J_i(z_i)$ は $Z_i$ の基点から有界距離にあるので，
+補題\ref{lem:uniform-continuity-from-the-surface-to-the-chart}と
+補題\ref{lem:the-bound-on-the-differential-of-the-limiting-map}により，
+十分大きい $i$ で $I_i(B_{\epsilon/2}(q_i))$ は
+$z_i$ の平面での $\epsilon$ 球に入る．
+ここでは必要ならさらに部分列をとった．
+この像の上で $|F_i\circ J_i-F|$ は $2\epsilon$ 以上である．
+一方，その平面面積は
+\[
+           \int_{B_{\epsilon/2}(q_i)}\sigma_i^2\,d\nu_i
+                    =\nu_i(B_{\epsilon/2}(q_i))+o(1)
+\]
+であり，\eqref{eq:unit-area-in-the-chart}と
+系\ref{cor:reverse-holder-for-area}の倍加性により正の下界をもつ．
+これは $L^2$ 強収束に反する．
+\end{proof}

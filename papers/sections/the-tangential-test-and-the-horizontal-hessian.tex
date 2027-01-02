@@ -1,0 +1,71 @@
+% !TeX root = ../surface-characters.tex
+\section{接線方向の試験と法線方向の Hessian の跡}
+\label{sec:the-tangential-test-and-the-horizontal-hessian}
+
+開半平面で固定した相対コンパクトな領域 $O$ の近傍で
+$X,Y_1$ に等しい滑らかな切断つき座標を選ぶ．
+前節の近似を $u_i,v_i$ とし，$X_i'=\nabla u_i$，$Y_i'=\nabla v_i$
+と書く．以下，$O$ の内側の固定したコンパクト部分に限る．
+$\Delta_i u_i\to0$，$\Delta_i v_i\to q$ である．
+
+\begin{lemma}\label{lem:the-tangential-test-and-the-horizontal-hessian}
+局所的に $\mathcal S_i(u_i)\to0$ が $L^2(m_i')$ で成立する．
+また
+\[
+        D_i=\nabla^2 v_i,\qquad
+        T_i=\Delta_i v_i-\tr D_i
+\]
+とおくと，$\tr D_i$ は弱く零に，$T_i$ は弱く $q$ に
+局所 $L^2$ で収束する．
+\end{lemma}
+\begin{proof}
+\proofstep{試験の選択}
+非負の滑らかな $\zeta$ を $O$ にコンパクトな台をもつようにとり，
+前節の近似 $\zeta_i$ を使う．
+$\rho$ を非負で零の近くで消える滑らかな関数とし
+$\eta=\rho(\zeta)$ とする．
+$\eta_i=\rho(\zeta_i)$ は台を $O$ の内側に限ってとれる．
+すなわち $\zeta$ の台のまわりに小さい幅をとり，
+その外側の一定の幅で $\zeta_i$ が一様に小さいことを用いて
+そこを越えた部分は零延長すればよい．
+これで $\eta_i$ は非負で値，勾配，Laplacian が一様有界となる．
+実際，零延長に用いた帯では延長前から零に等しく，
+他では合成の微分則が使える．
+$\eta_i$ は局所一様に収束し，
+$\langle d\eta_i,dv_i\rangle$ は前節から局所 $L^2$ で
+$\partial_{Y_1}\eta$ に強収束する．
+この種の $\eta$ には，所定のコンパクト部分の近傍で一に
+等しいものを選べる．また，$\rho$ を零の近傍のみで正の部分の
+関数と異なるようにとり，その近傍を縮めると任意の非負の
+$\zeta$ を値と一次微分で近似できる．
+
+\proofstep{接線方向}
+\eqref{eq:weighted-ambient-bochner-inequality}を $u_i,\eta_i$ で使う．
+左辺の第一項は
+$\tfrac12\int (|du_i|^2-1)\Delta_i\eta_i\,dm_i'$ である．
+前節の勾配の収束からこれは零に収束する．
+$\Delta_i u_i$ を含む二項も零に収束するから
+$\int\eta_i|\mathcal S_i(u_i)|^2\,dm_i'\to0$ となる．
+
+\proofstep{法線方向の跡}
+$X_i',Y_i'$ は一様有界で，Gram 行列は局所 $L^2$ で
+単位行列に収束する．従って
+\[
+       \tr D_i-D_i(X_i',X_i')-D_i(Y_i',Y_i')\longrightarrow0
+                                                  \quad\text{局所 }L^1
+\]
+である．実際，直交射影の和の代わりに
+$X_i'\otimes X_i'+Y_i'\otimes Y_i'$ をとったときの
+恒等行列との差の二乗長は Gram 行列の同じ差の二乗長に等しい．
+さらに
+\begin{align*}
+   D_i(X_i',X_i')&=d\langle X_i',Y_i'\rangle(X_i')
+                              -\nabla^2u_i(X_i',Y_i'),\\
+   D_i(Y_i',Y_i')&=\tfrac12 d\big(|Y_i'|^2-1\big)(Y_i') .
+\end{align*}
+$\eta_i$ を掛けて積分し，微分を $\eta_i X_i',\eta_i Y_i'$ の
+発散に移すと，Gram 行列の収束と発散の上界で零に近づく．
+$\nabla^2u_i$ については前段を使う．
+$\tr D_i$ が局所 $L^2$ 有界であり，上記の試験の線型結合は
+極限の局所 $L^2$ で稠密なので結論を得る．
+\end{proof}

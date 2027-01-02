@@ -3721,4 +3721,25 @@ def check_half_plane_scaling():
 check_half_plane_scaling()
 
 
+# Surface characters §§110–125. Directional test, change of area,
+# dyadic induction and the two limiting exponents.
+def check_half_plane_all_scales():
+    from sympy import Function, sqrt
+    y,t=symbols("y t",positive=True)
+    w=Function("w")(y)
+    assert expand((w**3).diff(y,2)-3*w*(w*w.diff(y,2)+2*w.diff(y)**2))==0
+    assert simplify(t**2*(1/t-1)**2-(t-1)**2)==0
+    beta,eta,delta=R(9,10),R(1,40),R(2,3)
+    kappa=(beta*(1-eta)-delta)/2
+    assert kappa==R(253,2400)>eta>0
+    assert R(4,11)<R(1,2)<delta<beta<1
+    assert 2+delta>R(7,3)>2 and R(7,3)+R(1,2)<3
+    # Eigenvalues of two vectors with Gram entries close to orthonormal.
+    x,z,a=symbols("x z a",real=True)
+    g=(1+x)*(1+z)-a*a
+    assert expand(g-(1+x+z+x*z-a*a))==0
+    assert (1-R(1,4))**2-R(1,4)**2==R(1,2)
+    assert 1-R(1,4)-R(1,4)>0
+check_half_plane_all_scales()
+
 print("Auxiliary equalities and finite checks passed.")

@@ -1,0 +1,42 @@
+% !TeX root = ../surface-characters.tex
+\section{単一の境界点で全ての半径に移ること}
+\label{sec:all-dyadic-radii-at-an-almost-everywhere-boundary-point}
+
+\begin{proposition}\label{prop:all-dyadic-radii-at-an-almost-everywhere-boundary-point}
+上の $b$ に対して定数 $0<a_b<\infty$ が存在し，全ての十分小さい
+$R>0$ で
+\begin{equation}\label{eq:the-limit-of-the-speed-at-the-boundary}
+     |a(R)-a_b|+
+        \left(\frac1{m(B_R)}\int_{B_R}|s-a_b|^2\,dm\right)^{1/2}
+                        \le C_b R^{\kappa_0}
+\end{equation}
+が成立する．さらに $R_i\to0$ となる任意の列は，
+$a_i=a_b$ として第\ref{sec:two-systems-of-bounded-sets-in-the-boundary-chart}節
+の三条件を満たす．
+\end{proposition}
+\begin{proof}
+前節から十分小さい $R_*>0$ を一つとって
+$R_j=2^{-j}R_*$，$j\ge0$ の全てで
+\eqref{eq:two-lower-bounds-on-a-dyadic-sequence}--%
+\eqref{eq:two-inclusions-on-a-dyadic-sequence}が成立する．
+補題\ref{lem:oscillation-below-a-comparable-radius}から $j\ge2$ で
+\[
+             |a(R_j)-a(R_{j-1})|\le C_b R_j^{\kappa_0} .
+\]
+従って極限 $a_b$ が存在し $|a(R_j)-a_b|\le C_b'R_j^{\kappa_0}$
+である．$a(R_j)\ge R_j^{\eta_0}$ と $\eta_0<\kappa_0$ により
+$a_b>0$ である．同じ補題を $R_j\le R\le 2R_j$ で使い，
+倍加性と合わせると \eqref{eq:the-limit-of-the-speed-at-the-boundary}
+を得る．
+
+任意の列に対し面積の正の下界は直下の二進半径を用いればよい．
+勾配の主張は \eqref{eq:the-limit-of-the-speed-at-the-boundary}を
+$L R_i$ に適用し $m$ の倍加性を使う．
+各 $L>0$ に対し $4(1+L)R_i$ 以上で $8(1+L)R_i$ 以下の
+二進半径で二つの包含を使えば，
+その半径での平均が $a_b$ に収束するので
+\eqref{eq:bounded-sets-in-both-directions}も従う．
+\end{proof}
+
+この収束先 $a_b$ は $\xi$ に依存する．例えば座標を正の定数倍に
+すればその分だけ大きくなる．

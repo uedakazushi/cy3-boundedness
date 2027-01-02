@@ -1,0 +1,33 @@
+% !TeX root = ../surface-characters.tex
+\section{極限での微分の上界}
+\label{sec:the-bound-on-the-differential-of-the-limiting-map}
+
+\begin{lemma}\label{lem:the-bound-on-the-differential-of-the-limiting-map}
+前節の $I$ は $1$-Lipschitz である．
+\end{lemma}
+\begin{proof}
+$Z$ の二点 $p,q$ を近似する $p_i,q_i$ をとる．
+固定した小さい $\delta>0$ で，$p_i,q_i$ の $\delta$ 球から
+$m_i'$ でそれぞれ正規化した独立な二点を選ぶ．
+両者を結ぶ定速最短線 $\gamma_i$ はある固定された $B_L^i$ に含まれる．
+両端の球の質量に正の下界があるから，測度収縮により
+各時刻の分布は $C_{\delta,L}m_i'$ 以下である．
+定ベクトル $a$ に対し $a\cdot I_i$ は球の近傍で Sobolev であり
+\[
+                        |d(a\cdot I_i)|_i=|a|\sigma_i .
+\]
+従ってほとんど全てのこの曲線で
+\[
+   |I_i(\gamma_i(1))-I_i(\gamma_i(0))|
+       \le (d_i(p_i,q_i)+2\delta)\int_0^1\sigma_i(\gamma_i(t))\,dt
+\]
+が成立する．実際，可算稠密な $a$ で上勾配の式を使い，
+$|a|=1$ の範囲で上限をとればよい．
+
+右辺の時間積分の期待値は
+\eqref{eq:constancy-of-the-chart-speed}から一に収束する．
+左辺の期待値は，前節の一様連続性より
+$|I_i(p_i)-I_i(q_i)|$ との差が $\delta\downarrow0$ で
+一様に零に近づく．先に $i\to\infty$，次に $\delta\downarrow0$ として
+$|I(p)-I(q)|\le d_Z(p,q)$ を得る．
+\end{proof}

@@ -1,0 +1,52 @@
+% !TeX root = ../surface-characters.tex
+\section{任意の半平面への拡大とその測度}
+\label{sec:any-flat-half-plane-tangent-and-its-measure}
+
+ここから，境界点での一つの接空間から全ての尺度への移行を考える．
+そのため，まず第\ref{sec:choosing-scales-for-the-boundary-half-plane}節
+の尺度の選び方に依存しない測度の評価を示す．
+もとの極限 $Y$ は定理\ref{thm:surface-characters}のものとする．
+点 $b_i\in Y$ と尺度 $R_i\to0$ をとり，
+\[
+      Z_i=(Y,d_i=d/R_i,\ m_i'=m/m(B_{R_i}(b_i)),\ b_i),\qquad
+                          \nu_i=R_i^{-2}\nu
+\]
+とする．この節以降の $i$ は $Y$ 上の尺度の添字である．
+
+\begin{lemma}\label{lem:any-flat-half-plane-tangent-and-its-measure}
+$Z_i$ の指点付き測度付き極限の距離空間が原点を基点とする
+Euclid 閉半平面 $\overline{\mathbb H}$ であるとする．
+その極限測度は $\omega(Y_1)dX\,dY_1$ であり，
+$\omega^{1/6}$ は開半直線で正の凹関数となる代表をもつ．
+\end{lemma}
+\begin{proof}
+定理\ref{thm:convergence-of-area-under-changing-the-scale}から
+$\nu_i$ は半平面の面積に収束する．
+第\ref{sec:convergence-of-the-centres-and-the-measures}節の
+$m(A)/m(B)$ の評価は任意の球に成立する．
+従って各固定球内で，$m_i'$ の極限は面積に対して絶対連続である．
+例えば評価を連続非負関数に対する Cauchy--Schwarz の不等式の形で
+使えば，密度は局所二乗可積分となる．
+特に実軸に質量はない．
+
+極限は $\mathrm{RCD}(0,6)$ 空間である．
+曲率次元条件による Brunn--Minkowski 不等式を
+同じ半径の二つの球に使う．すなわち両球上で制限し正規化した
+測度の間で，時刻 $t$ の密度の $5/6$ 乗の積分に対する
+下界を用いる．Hölder の不等式でこの積分は時刻 $t$ の台の
+測度の $1/6$ 乗以下である．球の間の測地線は Euclid 線分なので，
+その台は中心の間を $t$ で補間した点を中心とする同半径の閉球に入る．
+従って球の測度を平面の円板の面積で割ったものの $1/6$ 乗は
+中心の関数として内部で凹である．境界に当たる球も同様である．
+
+半径を零に近づければ，内部で密度の $1/6$ 乗にほとんど至る所収束する．
+これらの非負凹関数は各内側のコンパクト部分で局所一様有界である．
+実際，その六乗の積分は近傍の質量で抑えられ，各点の値の半分以上が
+周囲の小円板の半分の半径で保たれる．
+従って内部で局所一様な収束をとれ，凹な代表を得る．
+全台なので正であり，水平直線上で一定である．
+\end{proof}
+
+特に内部で $\omega$ は局所 Lipschitz である．以下
+$q=(\log\omega)'$ と書く．
+この補題の指数 $1/6$ は次の議論の準備のためのものである．

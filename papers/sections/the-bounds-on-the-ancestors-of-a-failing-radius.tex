@@ -1,0 +1,49 @@
+% !TeX root = ../surface-characters.tex
+\section{一段上からの比較}
+\label{sec:the-bounds-on-the-ancestors-of-a-failing-radius}
+
+\begin{proposition}\label{prop:the-bounds-on-the-ancestors-of-a-failing-radius}
+前節の終わりで仮定した部分列は存在しない．
+\end{proposition}
+\begin{proof}
+\proofstep{平均値の比較}
+任意に固定した整数 $h\ge0$ に対し $A=2^h R$ とすると，
+$2A,4A$ は $n$ が十分大きければ三条件を満たす．
+補題\ref{lem:oscillation-below-a-comparable-radius}により
+$|a(R)-a(2R)|\le C_b R^{\kappa_0}$ である．
+$\kappa_0>\eta_0$ で，
+\[
+      (2R)^{\eta_0}-C_b R^{\kappa_0}>R^{\eta_0},\qquad
+      (2R)^{-\eta_0}+C_b R^{\kappa_0}<R^{-\eta_0}
+\]
+となるので \eqref{eq:the-speed-on-a-dyadic-sequence}は保たれる．
+さらに有限回の和をとって
+$a(2^h R)/a(R)\to1$ を得る．
+
+\proofstep{任意の有界部分}
+第\ref{sec:two-systems-of-bounded-sets-in-the-boundary-chart}節で
+$R_i=R$，$a_i=a(R)$ とする．
+$L>0$ を固定し，$2^{h-2}>L$ となる $h\ge2$ をとる．
+$A=2^h R$ での二つの包含から，十分大きい $i$ で
+\[
+       I_R(B_{LR})\subset D_{2^{h+2}}^+,\qquad
+                           J_R(D_L^+)\subset B_A
+\]
+となる．また $\nu(B_R)/R^2\ge c$ であり，
+\eqref{eq:oscillation-below-a-comparable-radius}と平均値の比較から
+\[
+    \frac{1}{m(B_R)}\int_{B_{LR}}|s/a(R)-1|^2\,dm
+                    \le C_{b,h} R^{2(\kappa_0-\eta_0)}\longrightarrow0 .
+\]
+ここで $m(B_{2A})/m(B_R)$ は $h$ による定数以下である．
+
+\proofstep{余裕のある不等式}
+定理\ref{thm:a-distance-criterion-on-changing-scales}を適用できる．
+距離の誤差が零に近づくので \eqref{eq:two-inclusions-on-a-dyadic-sequence}
+が成立し，面積の比は $\pi/2>1$ に近づく．さらに
+\[
+       \frac{m(B_R)}{m(B_{2R})}\ge2^{-7/3}-o(1)>2^{-2-\delta_0}
+\]
+となるため，$2R$ での質量の下界から $R$ での下界も従う．
+これは最初に条件が破れるという仮定に反する．
+\end{proof}

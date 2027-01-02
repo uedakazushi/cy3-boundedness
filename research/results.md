@@ -32,6 +32,8 @@ $d=H^3$、$c=Hc_2(X)$、$D$ は $H/d^{1/3}$ の Ricci 平坦計量の直径と�
 
 ## 曲率の上界を課さない二次元の極限
 
+**ほとんど全ての境界点での距離の接空間の一意性。** [曲面の指標稿定理1.12](../papers/sections/surface-characters-setting.tex) は共形座標でほとんど全ての境界点で、全ての尺度の列に沿い距離の極限が閉半平面になり、面積比が $1/2$ に収束することを示す。[定理113.1](../papers/sections/a-third-power-at-every-half-plane-tangent.tex) は各極限の密度の三乗の凹性を与える。[定理119.1](../papers/sections/a-distance-criterion-on-changing-scales.tex) により境界で接線方向の座標の勾配から距離を比較する。[命題122.1](../papers/sections/the-bounds-on-the-ancestors-of-a-failing-radius.tex) で二進の尺度での比較を保ち、[定理124.1と系124.2](../papers/sections/a-unique-metric-half-plane-and-the-mass-ratios.tex) で質量の局所次元の上下極限を $[2,7/3]$ に収める。[系125.1](../papers/sections/boundary-chords-in-the-neumann-chart.tex) は境界座標の逆写像の距離微分を与える。測度付き接空間の一意性は未解決である。
+
 **境界点での閉半平面の出現。** [曲面の指標稿定理1.11](../papers/sections/surface-characters-setting.tex) は、共形座標に関してほとんど全ての境界点で、接空間の少なくとも一つが Euclid 閉半平面であることを示す。[第95節](../papers/sections/choosing-scales-for-the-boundary-half-plane.tex) で点を固定して尺度を選び、[第97節](../papers/sections/vanishing-variation-of-the-rescaled-length.tex) で境界に沿う面積の調和関数の勾配を正規化する。[第98節](../papers/sections/exponential-moments-on-the-open-half-plane.tex) は逆数も含む長さの収束を与える。[定理101.1](../papers/sections/the-cube-of-the-limiting-profile.tex) により、極限測度の密度は法線方向だけに依存して、その三乗は非減少かつ凹である。
 
 [命題105.1](../papers/sections/no-ball-beyond-the-image-of-the-open-half-plane.tex) は、二つの空間での Dirichlet 積分の比較により内部の像から離れた球を除く。[定理107.1](../papers/sections/exclusion-of-shortcuts-on-the-limiting-boundary.tex) で Bruè–Deng の測地線の定理を用いて境界を通る近道を除き、[命題108.1](../papers/sections/convergence-of-the-centres-and-the-measures.tex) で境界点を基点に戻す。境界近くの全ての尺度の比較と格子の反射は、この議論の範囲に含めていない。
