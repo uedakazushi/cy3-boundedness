@@ -4534,4 +4534,38 @@ def check_tilted_fiber_correction():
 
 check_tilted_fiber_correction()
 
+def check_cylinder_lattice_periods():
+    """Sections 67, 72, 75 and 76. Algebra and the local orders, not analytic extension."""
+    from sympy import Matrix, symbols, eye, simplify, expand, Rational, pi
+    x,y,p,q = symbols('x y p q',real=True)
+    v = Matrix([x,y])
+    J = Matrix([[0,-1],[1,0]])
+    A = Matrix([[p,q],[q,-p]])
+    B = Matrix([[q,-p],[-p,-q]])
+    assert B == -J*A
+    T = Matrix.hstack(-A*v,-B*v)
+    N = (x**2+y**2)*eye(2)-2*v*v.T
+    assert T*J == -J*T
+    assert (N*T*J-J*N*T).applyfunc(expand) == Matrix.zeros(2)
+    assert simplify((T.T*T).trace()-2*(x*x+y*y)*(p*p+q*q)) == 0
+    a,b,t = symbols('a b t')
+    h = t**-2+a*t**2/20+b*t**4/28
+    res = expand(h.diff(t)**2 - 4*h**3+a*h+b)
+    assert all(res.coeff(t,n)==0 for n in range(-6,1))
+    assert 60*pi**4/45 == 4*pi**4/3
+    assert 140*2*pi**6/945 == 8*pi**6/27
+    D = expand((4*pi**4*(1+240*t)/3)**3-27*(8*pi**6*(1-504*t)/27)**2)
+    assert D.coeff(t,0)==0 and D.coeff(t,1)==1728*(4*pi**4/3)**3
+    assert {min(3*i,2*j) for i in range(5) for j in range(7)
+            if 0<min(3*i,2*j)<12} == {2,3,4,6,8,9,10}
+    assert {3*i for i in range(5) for j in range(7)
+            if 3*i==2*j and 3*i<12} == {0,6}
+    # log Q gains 2 log |h'| and log |discriminant| gains 12 log |h'|.
+    assert 2-12*Rational(1,6) == 0
+    assert (2*pi/6)/4 == pi/12
+    assert (pi/12)*24 == 2*pi
+
+
+check_cylinder_lattice_periods()
+
 print("Auxiliary equalities and finite checks passed.")

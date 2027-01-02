@@ -1,0 +1,56 @@
+% !TeX root = ../interval-cylinders.tex
+\section{接束の冪に値をもつ二つの Eisenstein 級数}
+\label{sec:cylinder-weierstrass}
+
+以下 $k'=2$ とする．等温座標において格子 $\Gamma$ から
+平面格子を
+\begin{equation}\label{eq:cylinder-period-lattice}
+             \mathcal L_z=
+       \big\{\overline{dz(Z)}/Q:Z\in\Gamma\big\}\subset\C
+\end{equation}
+と定める．この余体積は $c_\Gamma/Q$ である．
+$|dz(Z)|^2=Q|Z|^2$ より非零元の逆数はちょうど $f_Z$ となる．
+座標を $z'=h(z)$ に替えると格子は $h'(z)^{-1}$ 倍される．
+
+\begin{proposition}\label{prop:cylinder-weierstrass}
+\[
+         g_2=60F_4,\qquad g_3=140F_6,\qquad
+                       \mathfrak D=g_2^3-27g_3^2
+\]
+はそれぞれ $T^{\otimes4},T^{\otimes6},T^{\otimes12}$ の
+正則切断である．$\mathfrak D$ は恒等的には零でない．
+$K$ が球面ならば $\mathfrak D$ の零点は重複度込みで二十四個であり，
+トーラスならば零点はない．
+\end{proposition}
+\begin{proof}
+命題\ref{prop:cylinder-holomorphic-sums}で正則性は得られた．
+非消滅に使う楕円関数の計算を記す．任意の平面格子 $\mathcal L$ に対し
+\[
+  \wp(u)=\frac1{u^2}+
+          \sum_{\lambda\in\mathcal L\setminus\{0\}}
+              \left(\frac1{(u-\lambda)^2}-\frac1{\lambda^2}\right)
+\]
+をとる．極の外で局所正規収束し，偶関数であり，
+微分は周期的である．よって原始周期だけずらした差は定数であり，
+その周期の負の半分で計算すると零である．
+$g_2(\mathcal L),g_3(\mathcal L)$ をそれぞれ上と同じ係数で
+格子の逆四乗，逆六乗を足したものとする．原点で
+\[
+         \wp(u)=u^{-2}+\tfrac1{20}g_2(\mathcal L)u^2+
+                                \tfrac1{28}g_3(\mathcal L)u^4+O(u^6)
+\]
+だから Laurent 展開の比較と定数性により
+\begin{equation}\label{eq:cylinder-weierstrass}
+         \wp'(u)^2=4\wp(u)^3-g_2(\mathcal L)\wp(u)-g_3(\mathcal L).
+\end{equation}
+実際，両辺の差の主部と定数項は零であり，他の極もない．
+$\wp$ はトーラス上で二位の極を一つだけもつので次数二である．
+原点以外の三つの二等分点で $\wp'$ は零であり，$\wp$ の値は
+互いに異なる．同じ値ならばその逆像の重複度の和が四以上になるからである．
+従って右辺の三次式に重根はない．
+ほとんど全ての点で $\mathcal L=\mathcal L_z$ とすれば，
+$\mathfrak D\ne0$ を得る．残りは $\deg T=\chi(K)$ による．
+\end{proof}
+
+ここで用いる楕円曲線は格子から作った補助的なものである．
+$X_i$ 上の代数的なファイブレーションは仮定していない．

@@ -43,7 +43,7 @@
 \newcommand{\Q}{\mathbb Q}
 \title{Calabi--Yau 三次元多様体の閉区間への崩壊と\\最初の短い長さで現れる円筒}
 \author{}
-\date{2027年1月2日\quad v1.6}
+\date{2027年1月2日\quad v1.7}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -74,6 +74,10 @@ Hessian の二乗の測度と直線方向の平行移動を使い，
 さらに軌道の面積と Kähler 形式の積分を区別し，
 指標に共通の一次式を除くことにより，
 円筒の接三平面は Lagrange 平面でなければならないことを示す．
+次数の仮定によらず，第五の長さの格子から二次元の因子上に
+正則テンソルを構成する．円周の場合は平坦トーラスかその反転商を得る．
+格子の階数が二ならば有限集合の外で特殊 Kähler 計量となり，
+判別式から全ての点の円錐角と曲率の積分を求められる．
 \end{abstract}
 
 \input{sections/interval-cylinders-setting}
@@ -141,6 +145,18 @@ Hessian の二乗の測度と直線方向の平行移動を使い，
 \input{sections/subtracting-one-linear-function-on-the-level}
 \input{sections/two-real-motions-with-a-tilted-plane}
 \input{sections/the-vanishing-kaehler-angle-coefficient}
+\input{sections/the-length-sum-of-the-fifth-lattice}
+\input{sections/inversion-of-a-transported-covector}
+\input{sections/holomorphic-tensors-on-the-compact-cross-section}
+\input{sections/a-single-fifth-character-on-a-closed-surface}
+\input{sections/recovering-the-length-metric-from-the-chart}
+\input{sections/the-four-cone-points-of-the-signed-field}
+\input{sections/two-eisenstein-series-in-the-tangent-bundle}
+\input{sections/periods-of-the-smooth-cubic-on-the-regular-set}
+\input{sections/the-special-metric-and-the-normal-hessian}
+\input{sections/the-discriminant-and-the-size-of-a-fundamental-domain}
+\input{sections/the-possible-angles-on-the-compact-cross-section}
+\input{sections/the-two-lattice-descriptions-of-the-surface}
 
 \begin{thebibliography}{99}
 \bibitem{AH} L. Ambrosio and S. Honda,
@@ -192,6 +208,9 @@ Hessian の二乗の測度と直線方向の平行移動を使い，
 \arx{1909.09113v1}.
 \bibitem{Raj} K. Rajala,
 \emph{Uniformization of two-dimensional metric surfaces}, \arx{1412.3348v2}.
+\bibitem{SZ} S. Sun and R. Zhang,
+\emph{Collapsing geometry of hyperkähler 4-manifolds and applications},
+\arx{2108.12991v2}.
 \bibitem{Surface}
 \emph{Calabi--Yau 三次元多様体の二次元への崩壊と二つの角座標から得られる水平な微分}，
 \href{https://github.com/uedakazushi/cy3-boundedness/blob/main/papers/surface-characters.tex}

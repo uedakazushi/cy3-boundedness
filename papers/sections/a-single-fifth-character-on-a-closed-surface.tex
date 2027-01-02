@@ -1,0 +1,39 @@
+% !TeX root = ../interval-cylinders.tex
+\section{第五の長さで円周だけが現れる場合}
+\label{sec:cylinder-one-character-flat}
+
+\begin{proposition}\label{prop:cylinder-one-character-flat}
+$k'=1$ ならば，$\ell$ は正の定数であり，$H=0$ である．
+また $T^{\otimes2}$ の零でない正則切断 $F_2$ により
+\begin{equation}\label{eq:cylinder-one-character-flat}
+                  Q=\tfrac12\ell^2 |F_2(z)|
+\end{equation}
+である．切断の零点は全て単純である．
+\end{proposition}
+\begin{proof}
+$\mathcal B=\{Z,-Z\}$ なので $|F_2|=2Q/\ell^2$ である．
+$s=\log\ell$ は補題\ref{lem:cylinder-character-sum}によって
+$K$ の $W^{1,2}$ 関数である．$F_2$ はほとんど至る所で非零であるから，
+零点は有限個である．その補集合で $\log|F_2|$ は調和であり，
+\eqref{eq:cylinder-log-gram}から，積分一の非負の $\chi$ に対し
+\begin{equation}\label{eq:cylinder-one-character-laplacian}
+              \Delta_K s\ge
+                    2\left(\int\chi(x)|P(x,\cdot)|^2\,dx\right)dA
+\end{equation}
+となる．ここで Dirichlet 積分には面積を用いる．
+
+各零点で，平面の半径 $\epsilon^2$ 以下で零，
+$\epsilon$ 以上で一，途中は半径の対数について一次である切断をとる．
+Dirichlet 積分は $2\pi/|\log\epsilon|$ だから，
+右辺の局所可積分性と $ds$ の二乗可積分性から，
+切断を掛けた試験で全曲面に不等式を延長できる．
+実際，平面の滑らかな一の分割を使って各項を試験し，
+切断の微分を含む項を Cauchy--Schwarz 不等式で消せばよい．
+定数一を用いれば $P=0$ であり，$\chi$ のとり方から全ての帯で
+$H=0$ となる．\eqref{eq:cylinder-inverted-lattice}から $\ell$ は一定である．
+最後に，位数 $j$ の零点の近くでは $Q^{-1}\asymp |z|^{-j}$ であり，
+面積が有限であるから $j=1$ である．
+\end{proof}
+
+ここでは $\log Q$ の微分の全曲面での二乗可積分性は仮定できない．
+切断を除くときに使ったのは $\log\ell$ の微分である．

@@ -1,0 +1,46 @@
+% !TeX root = ../interval-cylinders.tex
+\section{許される角度と垂直成分の全積分}
+\label{sec:cylinder-lattice-angles}
+
+\begin{proposition}\label{prop:cylinder-lattice-angles}
+$\mathfrak D$ の各零点 $p$ で前節の $d_*,m_*$ を $d_p,m_p$ と書く．
+この点の接空間は，角度 $2\pi(1-m_p/12)$ の平坦な円錐である．
+可能な値は
+\[
+  \begin{array}{c|c}
+      d_p=m_p & m_p\in\{2,3,4,6,8,9,10\}\\
+      d_p>m_p & m_p\in\{0,6\}
+  \end{array}
+\]
+に限られる．またほとんど全ての軸座標 $x$ で
+\begin{equation}\label{eq:cylinder-lattice-angles}
+          \int_K |P(x,\cdot)|^2dA
+                          =\frac{\pi}{12}\sum_p(d_p-m_p) .
+\end{equation}
+\end{proposition}
+\begin{proof}
+補題\ref{lem:cylinder-lattice-size}と面積の有限性から $m_p<12$ である．
+第一の場合は二または三で割り切れる正の整数であり，
+第二の場合は $3a=2b$ より六で割り切れる非負整数である．
+補題\ref{lem:cylinder-length-chart}により接空間と角度を得る．
+
+\eqref{eq:cylinder-log-gram}で $\Delta_0\log Q$ は非負の測度である．
+穴あき円板では命題\ref{prop:cylinder-special-curvature}により
+$2K_g\,dA$ である．中心の原子の質量は $2\pi m_p/6$ である．
+実際，劣調和関数の円周平均の $\log r$ に関する微分は，
+半径 $r$ の円板上の Laplacian の質量の $1/(2\pi)$ 倍である．
+これは滑らかにして発散定理を使い，半径に関して積分し極限をとればよい．
+$r\downarrow0$ での微分の極限は円周平均を $\log r$ で割った値の
+極限であり，\eqref{eq:cylinder-lattice-size}で求められる．
+
+$\log Q-\tfrac16\log|\mathfrak D|$ は座標によらない
+局所可積分な関数である．その平面の分布 Laplacian は
+二次元の共形不変性によって大域的な符号つき測度となり，
+全質量は零である．一方，$\log|\mathfrak D|$ の
+Laplacian は各零点に $2\pi d_p$ の原子をもつ．よって
+\[
+            0=\int_{K^\circ} 2K_g\,dA
+                    +2\pi\sum_p\left(\frac{m_p}{6}-\frac{d_p}{6}\right)
+\]
+となり，$K_g=2|P|^2$ から \eqref{eq:cylinder-lattice-angles}が従う．
+\end{proof}

@@ -1,0 +1,70 @@
+% !TeX root = ../interval-cylinders.tex
+\section{判別式と格子の基本領域の面積}
+\label{sec:cylinder-lattice-size}
+
+原点が $\mathfrak D$ の孤立零点となるように等温座標をとる．
+$a=\operatorname{ord}_0 g_2$，$b=\operatorname{ord}_0 g_3$，
+$d_*=\operatorname{ord}_0\mathfrak D$，
+$m_*=\min(3a,2b)$ とおく．恒等的に零の係数には位数 $+\infty$ を
+用いる．$m_*<\infty$ であり $d_*\ge m_*$ である．
+
+\begin{lemma}\label{lem:cylinder-lattice-size}
+ある $c>0$ があり，$r=|z|\downarrow0$ のとき，一様に
+\begin{equation}\label{eq:cylinder-lattice-size}
+    Q^{-1}=(c+o(1))r^{-m_*/6}
+       \begin{cases}
+         1 & (d_*=m_*),\\
+         \log(1/r)& (d_*>m_*)
+       \end{cases}
+\end{equation}
+となる．ここで $Q$ は穴あき円板上での滑らかな代表を用いる．
+\end{lemma}
+\begin{proof}
+各格子の全ての元を，$z^{m_*/12}$ の一つの値を掛けて縮める．
+新しい二つの不変量は $g_2/z^{m_*/3},g_3/z^{m_*/2}$ である．
+絶対値はともに有界で，少なくとも一方には正の下界がある．
+余体積は $c_\Gamma r^{m_*/6}/Q$ である．
+
+\proofstep{判別式が消えない極限}
+$d_*=m_*$ ならば，新しい判別式は原点で非零の値に近づく．
+$z=w^{12}$ として枝を固定すれば，二つの不変量が同時に
+原点を越えて正則に延びる．命題\ref{prop:cylinder-lattice-periods}の
+周期の計算により余体積は正の極限をもつ．
+$w$ の枝による回転は余体積を変えない．
+
+\proofstep{判別式が消える極限}
+$d_*>m_*$ ならば $3a=2b=m_*$ である．
+新しい格子を $\omega(\Z+\Z\tau)$，
+$|\re\tau|\le1/2,\ |\tau|\ge1,\ \im\tau>0$ と書く．
+これは最短元を第一の基底に選び，他方にその整数倍を足せばよい．
+$\im\tau$ が有界な部分列があれば，
+$\Z+\Z\tau$ の二つの不変量はともに有界で，
+判別式には絶対値の正の下界がある．従って
+$|\omega|$ には上下の正の限界があり，新しい判別式の消滅に反する．
+よって $\im\tau\to\infty$ である．
+
+$q=\exp(2\pi\ii\tau)$，$\mathcal L^\circ=\Z+\Z\tau$ とおくと
+\begin{align}
+    g_2(\mathcal L^\circ)&=\frac{4\pi^4}{3}(1+240q+O(|q|^2)),\\
+    g_3(\mathcal L^\circ)&=\frac{8\pi^6}{27}(1-504q+O(|q|^2)).
+\end{align}
+実際，$\sum_{n\in\Z}(w+n)^{-2}=\pi^2/\sin^2(\pi w)$ の
+右辺は上半平面で $-4\pi^2\sum_{j\ge1}j\exp(2\pi\ii j w)$ である．
+最初の恒等式は差が周期一の整関数で，虚部が両側に発散するとき
+零になることから従う．両辺を二回，四回微分してそれぞれ
+$3!,5!$ で割り，$w=k\tau$，$k\ge1$ として和をとり二倍する．
+$k=0$ の非零項は原点での Laurent 展開から
+$2\zeta(4)=\pi^4/45$，$2\zeta(6)=2\pi^6/945$ である．
+これで上の二式となる．特に規格化した格子の判別式は
+$(4\pi^4/3)^3(1728q+O(|q|^2))$ である．
+
+$|g_2/z^{m_*/3}|$ の正の極限により $|\omega|$ も正の有限な値に近づく．
+一方，新しい格子の判別式の絶対値は
+$r^{d_*-m_*}$ と比較できるから，
+\[
+          2\pi\,\im\tau=(d_*-m_*)\log(1/r)+O(1).
+\]
+余体積は $|\omega|^2\im\tau$ であり，
+\eqref{eq:cylinder-lattice-size}を得る．いずれの場合も任意の点列に
+同じ極限が得られるので，方向によらずに成り立つ．
+\end{proof}

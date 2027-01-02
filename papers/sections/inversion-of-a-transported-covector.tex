@@ -1,0 +1,54 @@
+% !TeX root = ../interval-cylinders.tex
+\section{移動するベクトルの反転}
+\label{sec:cylinder-inversion}
+
+$i$ を添字に使うので虚数単位を $\ii$ と書く．
+各格子ベクトルに対し
+\[
+              M_Z=Z/|Z|^2,\qquad f_Z=dz(M_Z)
+\]
+とおく．一つの格子ベクトルを開集合上で連続に選べることは
+まだ仮定できない．以下の計算は
+\eqref{eq:cylinder-inverted-lattice}で移動したときの微分に関するものである．
+
+\begin{lemma}\label{lem:cylinder-inversion}
+$D\in E$ に対し，$D\mapsto-C(D)Z$ は $I$ に関して反線型であり，
+$D\mapsto\nabla_D M_Z$ は複素線型である．
+従って
+\begin{equation}\label{eq:cylinder-inversion}
+       L_Z(D)=\operatorname{Hess} z(D,M_Z)+dz(\nabla_D M_Z)
+\end{equation}
+も $D\in E$ の複素線型関数であり，$L_Z(e)=0$ である．
+また各座標のコンパクト部分で
+\[
+            |L_Z|\le C\big(|\operatorname{Hess} z|+|P|\big)|Z|^{-1}
+\]
+となる．
+\end{lemma}
+\begin{proof}
+$E_2=I E_1$，$B=R E_1$ とする．
+$P=H_{BB}=\alpha E_1+\beta E_2$ と書くと，
+$R E_2=-I B$ であるから
+\[
+           C(E_1)=\begin{pmatrix}\alpha&\beta\\\beta&-\alpha\end{pmatrix},
+       \qquad C(E_2)=\begin{pmatrix}\beta&-\alpha\\-\alpha&-\beta\end{pmatrix}
+                         =-I C(E_1).
+\]
+一方，反転の微分は
+\[
+          |Z|^{-2}\big(1-2|Z|^{-2}Z\otimes Z^\flat\big)
+\]
+であり，向きを変える直交変換の正の定数倍である．
+従って反線型写像を二つ合成して複素線型となる．
+
+$\operatorname{Hess} z$ も両変数に複素線型である．
+実際，内在的に $\nabla I=0$ であるから
+$dz\circ I=\ii dz$ の微分と Hessian の対称性を使えばよい．
+この微分は弱微分でよく，$\nabla I=0$ には
+系\ref{cor:cylinder-vertical-shape}を用いた．
+$z$ は因子から来ており，$C(e)=0$ なので軸方向では両項とも零である．
+残る上界は $|dz|$ の局所有界性と $|C(D)|_{\mathrm{op}}\le |P||D|$ から従う．
+\end{proof}
+
+特に，反転してから座標を適用する順序が必要である．反転前の
+$dz(Z)$ の微分には $-dz(C(D)Z)$ が反線型成分として現れる．

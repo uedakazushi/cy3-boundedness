@@ -1,0 +1,28 @@
+% !TeX root = ../interval-cylinders.tex
+\section{符号をもつ指標と四つの円錐点}
+\label{sec:cylinder-four-cones}
+
+\begin{corollary}\label{cor:cylinder-four-cones}
+$k'=1$ のとき $K$ は平坦トーラス，または平坦トーラスの
+$z\mapsto-z$ による商に等長である．後者の円錐点は四つで，
+角度は全て $\pi$ である．
+\end{corollary}
+\begin{proof}
+命題\ref{prop:cylinder-one-character-flat}と
+補題\ref{lem:cylinder-length-chart}によれば，零点の外の計量は
+$\frac{2}{\ell^2}|dz|^2/|F_2(z)|$ である．
+$dz/\sqrt{F_2}$ の局所原始関数を使えば平坦である．
+$\deg T=\chi(K)$ なので $F_2$ の零点の個数は $2\chi(K)$ である．
+トーラスのときは命題\ref{prop:cylinder-surface-geometry}で既に
+平坦性を得ている．球面の場合，零点は四つである．
+
+球面上で $\sqrt{F_2}$ の符号を選ぶ二重被覆をとる．
+単純零点のまわりで二枚が入れ替わるから連結である．
+局所的に $z=w^2$ とすれば零点上の分岐点を加えられ，
+$dz/\sqrt{F_2}$ はその点を越えて零のない正則一形式に延びる．
+従って被覆の計量は滑らかな平坦計量となり，コンパクトで
+向き付けられているから平坦トーラスである．
+被覆変換はこの一形式の符号を変えるので，固定点を原点にすれば
+$w\mapsto-w$ である．補題\ref{lem:cylinder-length-chart}により
+完備化を含めて元の距離が商距離となる．
+\end{proof}

@@ -1,0 +1,69 @@
+% !TeX root = ../interval-cylinders.tex
+\section{コンパクト因子上の正則テンソル}
+\label{sec:cylinder-holomorphic-sums}
+
+$T$ を上の複素構造での正則接束とする．
+
+\begin{proposition}\label{prop:cylinder-holomorphic-sums}
+$k'=1$ なら $m=2$，$k'=2$ なら $m=4,6$ とする．
+\begin{equation}\label{eq:cylinder-holomorphic-sums}
+                   F_m(z)=\sum_{Z\in\mathcal B} f_Z^m
+\end{equation}
+は，ほとんど至る所で曲面の点のみに依存し，
+$T^{\otimes m}$ の正則切断の係数となる．
+\end{proposition}
+\begin{proof}
+\proofstep{正規化した和}
+$|f_Z|=\sqrt Q/|Z|$ であり，補題\ref{lem:cylinder-character-sum}の
+個数の上界から $\sum |Z|^{-m}\le C_m N^m$ となる．
+まず $G_m=N^{-m}F_m$ を考える．座標内で $G_m$ は局所有界であり，
+辺に沿う微分は次の一形式による．
+\begin{equation}\label{eq:cylinder-holomorphic-normalized}
+           N^{-m}\sum_{Z\in\mathcal B}m f_Z^{m-1}L_Z
+                       -m G_m\,d\log N .
+\end{equation}
+この一形式は局所的に二乗可積分である．
+実際，第一の項の長さは
+$C_m'(|\operatorname{Hess}z|+|P|)$ 以下である．
+各辺での項別微分には始点での逆冪和を用い，
+補題\ref{lem:cylinder-character-sum}と同じ可積分な上界を使う．
+
+\proofstep{座標の微分則}
+上の議論で $dz$ に沿う微分則を使えることを補足する．
+座標の内側で一となる試験関数で $z$ を切り，
+補題\ref{lem:cylinder-heat-frames}のグラフノルムでの近似を行う．
+熱関数の有限和では，辺に沿う内積の微分則は
+\cite[第20.2節，補題20.9の後の微分則]{XLi} での枠の計算である．
+勾配と Hessian の誤差の二乗積分はともに零に近づく．
+部分列で和を有限とし，有界圧縮と Fubini の定理を使えば，
+ほとんど全ての辺で，両端の勾配の誤差と辺に沿う二乗積分の誤差は
+零に近づく．各辺で $|M_Z|$ は有界，
+$|\nabla_D M_Z|\le |P|\,|D|\,|M_Z|$ は二乗可積分である．
+従って近似した勾配の $M_Z$ への評価に対する微分則は積分形で
+極限に移り，\eqref{eq:cylinder-inversion}が実際の微分となる．
+内側の部分への制限には可算個の切断で足りる．
+あるいは $G_m$ を作るときに，初めから切断後の座標を使い，
+切断の一定の部分だけで複素線型性を用いてもよい．
+
+\proofstep{分布の Cauchy--Riemann 方程式}
+\cite[補題20.9]{XLi} によって $G_m$ は局所 $W^{1,2}$ に属し，
+弱微分は \eqref{eq:cylinder-holomorphic-normalized}である．
+軸方向では微分が零であるから曲面の関数であり，
+Dirichlet 積分の一致で平面上の局所 $W^{1,2}$ 関数にもなる．
+$\log N$ にも同じことが成り立つ．
+$Q$ は上に有界であるから，$N^m$ の有限冪は平面上でも
+局所可積分である．従って $F_m=N^m G_m$ は平面で局所的に
+全ての $1<q<2$ に対し $W^{1,q}$ であり，その弱微分は
+\[
+                         \sum_{Z\in\mathcal B} m f_Z^{m-1}L_Z
+\]
+である．ここでは $\log N$ の切断と Hölder の不等式を使えばよい．
+この一形式は $I$ に関し複素線型で，$Q>0$ のほとんど全ての点で
+平面の複素線型性に一致する．すなわち $\bar\partial F_m=0$ が
+分布の意味で成り立つ．従って正則な代表がある．
+最後に座標を $z'=h(z)$ とすると係数は $h'(z)^m$ 倍になる．
+これが正則接束のテンソル冪の変換則である．
+\end{proof}
+
+この命題は，まだ滑らかな開稠密集合を構成していない段階で，
+曲面の全ての点を含む正則切断を与える．

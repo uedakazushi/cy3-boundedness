@@ -1,0 +1,49 @@
+% !TeX root = ../interval-cylinders.tex
+\section{滑らかな部分の曲率と垂直 Hessian}
+\label{sec:cylinder-special-curvature}
+
+\begin{proposition}\label{prop:cylinder-special-curvature}
+$K^\circ$ で，Gauss 曲率を $K_g$ とすれば
+\[
+                         K_g=2|P|^2
+\]
+が円筒上でほとんど至る所成り立つ．
+従って \eqref{eq:cylinder-log-gram}はこの領域で等式である．
+\end{proposition}
+\begin{proof}
+\eqref{eq:cylinder-period-lattice}より，$\Gamma$ の局所基底として
+$\re(\omega_j\,dz)$ の計量双対 $Z_j$ を使える．
+実際，$Y\in E$ に対し
+\[
+     \frac{\re\big(\overline{dz(Z)}\,dz(Y)\big)}{Q}
+                                     =\langle Z,Y\rangle
+\]
+である．特に $Z_j$ は軸に依存しない滑らかな場で，
+局所的には調和関数の勾配である．
+
+この基底も \eqref{eq:cylinder-inverted-lattice}を弱微分の意味で満たす．
+実際，開座標内の小さい球の両端点をとり，最短線が座標内に
+とどまるようにする．ほとんど全てのそのような辺で，連続に運ばれる
+基底の格子は滑らかなものとほとんど全ての時刻に一致する．
+これは有界圧縮による．従って二つの基底の変換行列は辺に沿って連続で
+ほとんど全ての時刻に整数可逆であるから，一定の整数行列である．
+\eqref{eq:cylinder-inverted-lattice}の式を $Z_j$ に対して使える．
+各成分を滑らかな余枠に評価し，\cite[補題20.9]{XLi} で
+同定すると，ほとんど至る所で全ての方向に対し式が成り立つ．
+
+$Z=Z_1$ とし，$Z=\nabla u$ とする．調和性から
+$|\nabla Z|^2=2|d|Z||^2$ である．一方，前節の計量と
+$|Z|^2=Q|\omega_1|^2$ により，
+$\Delta_K\log|Z|=\tfrac12\Delta_K\log Q=K_g$ である．
+この値を \eqref{eq:cylinder-inverted-lattice}で直接計算する．
+$Y$ を $E$ の単位ベクトルとすれば
+$|C(Y)Z|=|P||Z|$ であり，
+\[
+      |d\log|Z||^2=|P|^2,\qquad
+      |Z|^2=c_\Gamma/(\im\tau).
+\]
+ここで $\im\tau$ は正の調和関数なので
+$\Delta_K\log|Z|=\frac12|d\log(\im\tau)|^2=2|P|^2$ である．
+最後に $dA=Q^{-1}dz$ だから
+$\Delta_0\log Q=2K_g\,dA$ となる．
+\end{proof}

@@ -1,0 +1,60 @@
+% !TeX root = ../interval-cylinders.tex
+\section{第五の長さの双対格子の逆冪和}
+\label{sec:cylinder-character-sum}
+
+ここからは第\ref{sec:interval-cylinders-setting}節の二仮定と
+$l=2$ だけを使う．特に $d_i\to\infty$ も
+定理\ref{thm:cylinder-noncomplex}で加えた外部結果も要らない．
+命題\ref{prop:cylinder-fifth-data}の格子を
+補題\ref{lem:cylinder-angular-isometry}の平行な等長写像 $R$ により
+\[
+                      \Gamma=R^{-1}(\Lambda')^*\subset E
+\]
+と移す．$k'=1$ ならばその二つの原始元を，$k'=2$ ならば
+全ての非零元を使い，それらの集合を $\mathcal B$ と書く．
+格子と集合は帯の点に依存する．
+辺に沿う移動で $Z\in\mathcal B$ は
+\begin{equation}\label{eq:cylinder-inverted-lattice}
+             \nabla_D Z=-C(D)Z,\qquad C(D)=R^{-1}H(D)R
+\end{equation}
+を満たす．$D$ は辺の速度である．
+
+\begin{lemma}\label{lem:cylinder-character-sum}
+$\ell=\min_{Z\in\mathcal B}|Z|$ とおく．
+\[
+                N=\left(\sum_{Z\in\mathcal B}|Z|^{-4}\right)^{1/4}
+                         \asymp\ell^{-1}
+\]
+とすると，$\log N$ は曲面上の $W^{1,2}$ 関数であり，
+$N$ と $1/N$ は任意の有限冪で可積分である．
+$k'=2$ ならば $\Gamma$ の余体積は正の定数 $c_\Gamma$ である．
+\end{lemma}
+\begin{proof}
+半径 $r\ge\ell$ の球内の個数は，半径 $\ell/2$ の開球を
+互いに交わらないように置けば $C(r/\ell)^2$ 以下である．
+二進の和で比較を得る．
+\eqref{eq:cylinder-inverted-lattice}と
+系\ref{cor:cylinder-vertical-shape}より
+\[
+       (\log|Z|)'=-\frac{\langle C(D)Z,Z\rangle}{|Z|^2},\qquad
+                    |(\log |Z|)'|\le |P|\,|\pr_E D| .
+\]
+右辺は命題\ref{prop:cylinder-log-gram}と有界圧縮により，
+ほとんど全ての辺で可積分である．
+各辺では全ての $Z$ の長さの変化率をこの一つの上界で抑えられるので，
+始点での絶対収束から逆冪和の絶対連続性と項別の微分が従う．
+$\log N$ の微分は上の対数微分の符号を変えたものの加重平均である．
+特に軸成分は零であり，帯での二乗積分が有限である．
+補題\ref{lem:cylinder-power-integrable}の証明を
+$\log N$ と $-\log N$ に使えばよい．余体積は
+$\tr C(D)=0$ より辺に沿って一定であり，ほとんど全ての二点で等しい．
+\end{proof}
+
+以後，複素座標 $z=z_1+\ii z_2$ は命題\ref{prop:cylinder-log-gram}の
+ものを $dz(I X)=\ii dz(X)$ の向きで使う．座標変換は正則である．
+実際，二つの調和座標の間の変換の各成分は Dirichlet 積分の一致により
+平面で調和である．微分はほとんど至る所で向きを保つ相似であるから，
+Cauchy--Riemann 方程式を満たす．
+向きの符号は連結な座標内で一定に選べる．面積形式 $\sigma$ が
+平行で，$S_\sigma$ が閉じているため，平面の面積に対応する符号の
+分布微分は零だからである．

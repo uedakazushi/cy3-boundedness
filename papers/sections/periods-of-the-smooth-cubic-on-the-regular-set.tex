@@ -1,0 +1,59 @@
+% !TeX root = ../interval-cylinders.tex
+\section{滑らかな三次曲線の周期と因子の計量}
+\label{sec:cylinder-lattice-periods}
+
+$K^\circ=K\setminus\{\mathfrak D=0\}$ とする．
+
+\begin{proposition}\label{prop:cylinder-lattice-periods}
+$K^\circ$ 上の各点の近くで，正則関数 $\omega_1,\omega_2$ を
+$\im(\omega_2/\omega_1)>0$ としてとれ，ほとんど至る所で
+\begin{equation}\label{eq:cylinder-lattice-periods}
+         \mathcal L_z=\Z\omega_1+\Z\omega_2,\qquad
+        Q^{-1}=c_\Gamma^{-1}\im(\overline{\omega_1}\omega_2)
+\end{equation}
+となる．$\omega_1\,dz,\omega_2\,dz$ の組は，重なりの各連結成分で
+$\mathrm{SL}(2,\Z)$ の一定の行列で移り合う．
+従って $K^\circ$ の計量は滑らかであり，
+$\tau=\omega_2/\omega_1$ として局所的に
+\begin{equation}\label{eq:cylinder-special-metric}
+          |dZ_0|^2\,\im\tau,\qquad
+          dZ_0=c_\Gamma^{-1/2}\omega_1\,dz,\qquad
+          dZ_1=c_\Gamma^{-1/2}\omega_2\,dz
+\end{equation}
+と書ける．
+\end{proposition}
+\begin{proof}
+座標内で滑らかな射影三次曲線
+\[
+                  y^2=4x^3-g_2(z)x-g_3(z)
+\]
+の $dx/y$ の周期をとる．これは零をもたない正則一形式である．
+実際，有限分岐点では $y$，無限遠点では $x^{-1/2}$ の一つの枝を
+局所変数に使える．四点での分岐から曲線は種数一である．
+基底閉路を有限分岐点と無限遠点を避けてとり，射影した道を固定して，
+近くの $z$ における平方根の枝を連続に選ぶと，周期は正則に動く．
+この二つの閉路は近くでも基底をなす．例えば射影平面上で
+四つの分岐値を小さい円板の中だけで動かす同相写像を，
+二枚の被覆に持ち上げればよい．
+基底の向きを選ぶと周期の作る平行四辺形の面積は
+$\tfrac{\ii}2\int (dx/y)\wedge\overline{dx/y}>0$ である．
+これは二つの閉路で切り開いて一形式の原始関数を使う Stokes の公式である．
+
+格子 \eqref{eq:cylinder-period-lattice}が与えられた点では
+\eqref{eq:cylinder-weierstrass}による
+$u\mapsto(\wp(u),\wp'(u))$ はトーラスからこの曲線への同型である．
+実際，無限遠点に延び，$x$ への射影と $\wp$ はともに次数二である．
+$dx/y$ の引き戻しは $du$ なので周期の格子は正確に
+$\mathcal L_z$ である．従って \eqref{eq:cylinder-lattice-periods}を得る．
+これでほとんど至る所にしかなかった格子が正則な基底をもつ．
+
+座標を替えるときも，$dz$ を掛けた二組の格子はほとんど至る所で等しく，
+その基底変換は連続であるから $\mathrm{SL}(2,\Z)$ の局所定数である．
+\eqref{eq:cylinder-lattice-periods}の第二式と
+補題\ref{lem:cylinder-length-chart}から距離についても
+\eqref{eq:cylinder-special-metric}となる．
+\end{proof}
+
+\eqref{eq:cylinder-special-metric}は複素一次元の特殊 Kähler 計量の
+周期表示である．$Z_0,Z_1$ 自身は局所原始関数であり，
+大域的に一価な正則関数を得たわけではない．
