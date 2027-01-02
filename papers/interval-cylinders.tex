@@ -43,7 +43,7 @@
 \newcommand{\Q}{\mathbb Q}
 \title{Calabi--Yau 三次元多様体の閉区間への崩壊と\\最初の短い長さで現れる円筒}
 \author{}
-\date{2027年1月2日\quad v2.1}
+\date{2027年1月2日\quad v2.2}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -93,6 +93,9 @@ Hessian の二乗の測度と直線方向の平行移動を使い，
 この場合，直径一での原始実 $(1,1)$ 形式の最小固有値は零に近づく．
 また角座標のずれと質量に関する微分を比較し，凹関数の一方が
 一次関数となる区間で実周期を制限する．
+第五の格子が階数二のときは，動く領域の積分を熱関数の流れで
+平均することで，この一次性の仮定を外す．
+傾きの片側値に整数性を得て，面積の両端での有限極限を示す．
 \end{abstract}
 
 \input{sections/interval-cylinders-setting}
@@ -238,6 +241,23 @@ Hessian の二乗の測度と直線方向の平行移動を使い，
 \input{sections/the-boundary-values-of-the-two-concave-functions}
 \input{sections/a-small-eigenvalue-on-primitive-real-two-forms}
 \input{sections/local-affinity-and-the-small-eigenvalue}
+\input{sections/the-trace-on-a-shrinking-band-of-the-interval}
+\input{sections/the-horizontal-weak-limit-in-the-first-cylinder}
+\input{sections/local-flows-of-heat-gradients-on-the-smooth-cylinder}
+\input{sections/angular-data-along-edges-of-a-flow}
+\input{sections/a-measurable-integral-for-the-motion-on-one-edge}
+\input{sections/averaging-the-two-random-displacements}
+\input{sections/a-kernel-from-the-translation-of-a-small-ball}
+\input{sections/uniform-integrability-on-the-moving-tubes}
+\input{sections/the-expected-integral-along-a-flow}
+\input{sections/a-common-real-multiple-for-all-graphs}
+\input{sections/short-connections-with-a-uniform-compression-bound}
+\input{sections/averages-along-families-of-cycles}
+\input{sections/recovery-of-a-class-with-local-coefficients}
+\input{sections/pairing-a-square-integrable-form-with-a-real-period}
+\input{sections/the-integer-shift-at-a-continuity-level}
+\input{sections/one-sided-values-of-the-mass-slope}
+\input{sections/monotonicity-between-the-two-ends-and-the-maximum}
 
 \begin{thebibliography}{99}
 \bibitem{AH} L. Ambrosio and S. Honda,

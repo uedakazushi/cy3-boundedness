@@ -4723,4 +4723,33 @@ def check_axis_wedge_and_integer_slope():
 
 check_axis_wedge_and_integer_slope()
 
+def check_weak_traces_and_integer_slope():
+    """Sections 144-160. Trace of the alternating contraction and monotonicity."""
+    from sympy import Matrix, symbols, simplify, factor, diff, Function
+    a,b,c,d,p,q,r,s = symbols("a b c d p q r s")
+    # Columns describe Z1,Z2 in the oriented orthonormal frame.
+    E = Matrix([[a,b],[c,d]])
+    R = Matrix([[p,q],[r,s]])
+    def wedge(v,w):
+        return Matrix.hstack(v,w).det()
+    paired = wedge(R*E[:,1],E[:,0])-wedge(R*E[:,0],E[:,1])
+    assert factor(paired+E.det()*R.trace())==0
+    # The density derivative is -2 lambda^-.
+    Bee,Bnn = symbols("Bee Bnn")
+    assert simplify(-2*Bee+(Bee+Bnn)-(Bnn-Bee))==0
+    # Normalization on the circle in the coefficients of the two functionals.
+    L,w,alpha,q0,H,period = symbols("L w alpha q0 H period", positive=True)
+    shift = -alpha*w*period/(w/L)
+    assert simplify(shift.subs(alpha,H/2)+L*H*period/2)==0
+    x = symbols('x',real=True)
+    T,S = Function('T')(x),Function('S')(x)
+    Tp,Sp = diff(T,x),diff(S,x)
+    Tpp = diff(Tp,x)
+    assert factor(diff(S*Tp**2,x)-S*Tp*(2*Tpp+Tp*Sp/S))==0
+    defect = -2*Tpp/T-(Sp/S)**2
+    assert simplify(defect.subs(Tpp,-Tp*Sp/(2*S))-(Sp/S)*(Tp/T-Sp/S))==0
+
+
+check_weak_traces_and_integer_slope()
+
 print("Auxiliary equalities and finite checks passed.")

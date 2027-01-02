@@ -1,0 +1,65 @@
+% !TeX root = ../interval-cylinders.tex
+\section{区間の縮む帯での跡}
+\label{sec:cylinder-shrinking-trace}
+
+以下では定理\ref{thm:cylinder-integer-affine}の一次性の条件を調べる．
+第\ref{sec:interval-cylinders-setting}節の二仮定と $u_i\asymp r_i$
+を保つ．まず対数の条件を必要としない事実から始める．
+$\lambda^-$ の原子でない区間の内点を $t_*$ とし，
+$H_*=h(t_*)+l(t_*)$ と書く．ここでは
+$q(h+l)$ の有界変動の代表を用い，$q_*=q(t_*)$ とする．
+補題\ref{lem:cylinder-small-derivative}，
+\ref{lem:cylinder-mass-per-level}までの条件を満たし
+$t_*$ に近づく中心が与えられているとする．
+$B_i^f$ は直径単位での Hessian を自己共役作用素とみたものである．
+
+\begin{lemma}\label{lem:cylinder-shrinking-trace}
+\[
+            H_i^0=B_i^f(n_i,n_i)-B_i^f(e_i,e_i)
+                      \ \rightharpoonup\ H^0(x,y)
+\]
+を $r_i$ の単位での局所二乗弱極限とする．
+$x\in\R$ は円筒の軸，$y\in K$ とする．このとき
+\begin{equation}\label{eq:cylinder-shrinking-trace}
+                \frac1{\mathcal A}\int_K H^0(x,y)\,dA(y)=q_*H_*
+                          \quad\text{ほとんど全ての }x
+\end{equation}
+である．
+\end{lemma}
+\begin{proof}
+直径単位で，$f_i$ の値の区間への符号つき測度
+\[
+              \nu_i=(f_i)_*(|df_i|^2 H_i^0\,\mu_i)
+\]
+を考える．命題\ref{prop:cylinder-axis-measures}の証明における
+二つの厳密な部分積分の式を引き算すれば
+\[
+                 -D_\zeta\nu_i=2(f_i)_*(|B_i^-|^2\mu_i)
+\]
+である．実際，右辺は全二乗の二倍から $|dd^c f_i|^2$ を
+引いたものの押し出しである．従って
+$\nu_i=N_i(\zeta)\,d\zeta$ と書け，$N_i$ は非増加である．
+実際，右辺の負の累積分布関数を $\nu_i$ から引けば，
+分布微分が零となるから定数である．
+命題\ref{prop:cylinder-second-circle}と勾配の強収束により，
+この密度の弱極限は $N(f(t))=q(t)(h(t)+l(t))$ である．
+実際，$|df|^2\varrho\,dt=d\zeta$ である．
+$t_*$ の条件はこの非増加関数が $f(t_*)$ で連続なことであり，
+$\zeta_i\to f(t_*)$ なら $N_i(\zeta_i)\to q_* H_*$ となる．
+左右の小区間での平均ではさめばよい．
+
+コンパクト台の連続関数 $\chi$ を用い，
+$x_i=(f_i-f_i(o_i))/(r_i q_*)$ として
+\[
+   \lim_i\frac1{r_i}\int\chi(x_i)|df_i|^2 H_i^0\,d\mu_i
+                        =q_*^2 H_*\int\chi(x)\,dx
+\]
+を得る．一方，\eqref{eq:cylinder-mass-per-level}の逆像の上界，
+$H_i^0$ の局所二乗有界性と $|df_i|\to q_*$ の局所二乗強収束より，
+左辺は $a w_0 q_*^2\int\chi H^0\,dx\,dA$ である．
+従って $a w_0\mathcal A=\varrho(t_*)$ より結論を得る．
+\end{proof}
+
+弱収束の後で縮む帯に制限するには，一つの高さでの条件が要る．
+ここで用いたのは $\lambda^-$ の非原子性だけで，
+$\lambda^+$ の原子を避ける必要はない．

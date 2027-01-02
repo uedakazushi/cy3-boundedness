@@ -1,0 +1,43 @@
+% !TeX root = ../interval-cylinders.tex
+\section{連続な高さでの整数のずれ}
+\label{sec:cylinder-shift-at-continuity}
+
+\begin{proposition}\label{prop:cylinder-shift-at-continuity}
+$k'=2$ と \eqref{eq:cylinder-log-threshold}を仮定する．
+第\ref{sec:cylinder-shrinking-trace}節の中心に対し，
+命題\ref{prop:cylinder-common-factor}の係数は
+\begin{equation}\label{eq:cylinder-factor-trace}
+                     \alpha=\frac{p_3}{2}(h+l)(t_*)
+\end{equation}
+である．従って補題\ref{lem:cylinder-pair-of-periods}の
+全ての生成元を表すグラフで，部分列をとり
+\begin{equation}\label{eq:cylinder-shift-at-continuity}
+        \frac{K_i(c)}{A_i^*}\longrightarrow
+                   -\frac{p_3}{2}\frac{dT}{dm}(m(t_*))\int_c\re\Omega
+\end{equation}
+とできる．
+\end{proposition}
+\begin{proof}
+命題\ref{prop:cylinder-recovery-class}を軸のほとんど全ての切片に使う．
+局所二乗可積分な弱微分の接線成分が切片での弱微分になることは，
+局所平行基底で滑らかな近似と Fubini の定理から従う．
+補題\ref{lem:cylinder-horizontal-weak}から，
+有限集合の近くを含めて，ほとんど全ての切片で二乗可積分性がある．
+従って補題\ref{lem:cylinder-weak-pairing}により
+\[
+      2\alpha\mathcal A=\int_K\tr_E\mathcal R\,dA
+                 =\frac{p_3}{q_*}\int_K H^0\,dA
+                 =p_3 H_*\mathcal A .
+\]
+ここで \eqref{eq:cylinder-horizontal-trace}と
+\eqref{eq:cylinder-shrinking-trace}を使った．よって第一式を得る．
+$L_1=L(t_*)$ と $dT/dm=L(h+l)$ を用い，
+\eqref{eq:cylinder-measurable-slope}及び
+\eqref{eq:cylinder-common-factor}を固定した有限個の釣合いに
+適用すると第二式となる．
+\end{proof}
+
+特にこの計算では \eqref{eq:cylinder-hessian-remainder}の
+右辺の余りが正であってよい．
+一方 $k'=1$ では，\eqref{eq:cylinder-recovery-class}が
+与える成分だけでは，この証明で使った跡は計算できない．

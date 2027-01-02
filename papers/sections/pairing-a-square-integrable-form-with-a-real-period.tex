@@ -1,0 +1,55 @@
+% !TeX root = ../interval-cylinders.tex
+\section{二乗可積分な一形式と実周期の対}
+\label{sec:cylinder-weak-pairing}
+
+以後 $k'=2$ とする．このとき $\Gamma_\R=E$ である．
+$A=\re\Omega$ の値は $A(D,Z)=\langle D,Z\rangle$ であり，
+局所系に $E$ の計量を入れる．この計量自体の平行性は仮定しない．
+
+\begin{lemma}\label{lem:cylinder-weak-pairing}
+$K^\circ$ の $E$ の双対に値をとる一形式 $\eta$ がこの計量について
+二乗可積分で，$\eta=\alpha A+dF$ と書けるとする．
+ここで $F$ は双対局所系の局所 $W^{1,2}$ 切断である．このとき
+\[
+                          \int_K\tr_E\eta\,dA=2\alpha\mathcal A .
+\]
+\end{lemma}
+\begin{proof}
+まず補題\ref{lem:cylinder-compact-periods}の $A_c$ を
+$A$ に二乗で近づける．平行基底の二つの元の長さは
+$Q^{1/2}|\omega_j|$ である．
+\eqref{eq:cylinder-lattice-size}と
+\eqref{eq:cylinder-local-monodromy}よりこれは
+$C(1+|\log r|)$ 以下である．余体積が $c_\Gamma$ で一定だから，
+双対基底についても同じ上界を使える．
+$\chi_p$ は半径 $\epsilon$ 以内で一，$2\epsilon$ 以遠で零，
+座標の微分の上界を $C/\epsilon$ とする．
+$A$ は点ごとに一定の長さをもつので $\chi_p A$ は二乗で零に近づく．
+$d\chi_p$ と $\re F_p$ の積の二乗積分は，
+曲面の一形式の二乗積分の共形不変性から
+\[
+                  O\big(\epsilon^{2-m_p/6}(1+|\log\epsilon|)^4\big)
+\]
+であり，これも零に近づく．
+
+行列式の積は，上の計量での二つのノルムの積の $c_\Gamma$ 倍で
+抑えられる．従って
+\[
+           \int_{K^\circ}[\eta,A]_{\det}
+              =\lim_{\epsilon\downarrow0}\int_{K^\circ}[\eta,A_c]_{\det}
+              =2\alpha c_\Gamma\mathcal A
+\]
+となる．第二の等号では，コンパクト台の閉一形式に対し $dF$ の
+寄与は零であり，命題\ref{prop:cylinder-parabolic-pairing}を使った．
+一方，点ごとに
+\[
+                        [\eta,A]_{\det}=c_\Gamma\tr_E\eta\,dA .
+\]
+実際，$u_1,u_2=Iu_1$ に対し $u_1,-u_2$ の順で
+\eqref{eq:cylinder-lattice-periods}の正の向きとなり，
+この組では跡そのものが出る．平行格子基底に替えると
+その行列式 $c_\Gamma$ が掛かる．これで結論を得る．
+\end{proof}
+
+この補題は特異点で $F$ の有界性を要求しない．
+切断を施すのは陽に制御できる $A$ の側である．

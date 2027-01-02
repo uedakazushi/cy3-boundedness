@@ -1,0 +1,115 @@
+% !TeX root = ../interval-cylinders.tex
+\section{一辺の移動を測る可測な積分}
+\label{sec:cylinder-measurable-motion}
+
+一つの座標領域で前節の辺を考える．座標 $F$ は正の向きをもち，
+$\mathcal R$ の第二変数には，その領域で固定した局所平行な
+$Z\in\Gamma$ を用いる．
+$N$ を座標の Gram 行列の正定値逆平方根とし，$N\,dF$ は
+向きを保つ正規直交余枠となる．
+$D\in\R^3$ がこの余枠での成分を表すときの
+$\mathcal R(D,Z)$ の近似を $\mathcal R_i(y)[D]$ と書く．
+具体的には \eqref{eq:cylinder-horizontal-weak}の分子で
+$\iota_D\vol_U$ に対応する二形式を
+$N(F_i)dF_i$ の三成分の外積によって作り，
+$(RZ)^\flat$ を同じ余枠と $J$ で近似して
+$\mathcal D_i$ を使う．分母は $\widehat h_i$ の体積形式である．
+従って
+\[
+                |\mathcal R_i|\le C W_i,\qquad
+         \mathcal R_i\rightharpoonup\mathcal R(\,\cdot\,,Z)
+\]
+である．座標で書く滑らかな係数は，必要なコンパクト部分を
+少し拡げた範囲で使う．
+
+辺の時間幅を $T_0$ とし，$n=\lceil T_0/a_i\rceil$，
+$s_j=j T_0/n$，$y_j=\gamma_i(s_j)$ とする．
+各内部分点に，独立で共通の滑らかな回転不変な確率密度をもつ
+$\R^3$ の変位 $p_j$ を選ぶ．密度の台は固定した球に含める．
+次の記号を用いる．
+\begin{align*}
+       F_j^*(y)&=N(F_i(y_j))(F_i(y)-F_i(y_j))/a_i,\\
+       P_{j,u}(y)&=(1-u)F_j^*(y)+u F_{j+1}^*(y),\\
+       D_j(y)&=F_j^*(y)-F_{j+1}^*(y),\\
+       Z_{j,u}(y)&=P_{j,u}(y)-(1-u)p_j-u p_{j+1},\\
+       D_j^*&=D_j+p_{j+1}-p_j=-\partial_u Z_{j,u}.
+\end{align*}
+ここで $F_j^*$ は第\ref{sec:cylinder-log-threshold}節の
+水平三座標である．中心での近似空間の Gram 行列に代え，
+極限から来る滑らかな正規化を用いた．辺上で正規化の差は
+一様に $o(1)$ で，必要な微分の上界，線型な極限と
+隣り合う座標の比較は保たれる．分点の座標は小区間の両側で共通にする．
+この変更は $b_i$ の単位に移る前に行い，
+変更前の細い管と変更後の細い管を同一視しない．
+
+$R_0$ を十分大きい固定数とする．各 $j$ で
+$B_j=B_{R_0 a_i}(y_j)$ を用い，
+\[
+            m_i(B_{2R_0 a_i}(y_j))\le C_0' a_i^3
+\]
+かつ両中心が指定した座標領域の内側にあるときに限り
+$\epsilon_j=1$ とし，他では零とする．
+定数 $C_0'$ は極限の
+$\R^3\times S^1_{L_1}$ における半径 $2R_0$ の球の質量より
+真に大きくとる．
+$\varphi$ は移動の正規化した非負の三形式の密度とする．
+\begin{equation}\label{eq:cylinder-measurable-motion}
+  Y_i=\sum_{j=1}^{n-2}a_i\epsilon_j\int_0^1\int_{B_j}
+       b_i^{-3}\varphi(Z_{j,u}/\tau_i)\,
+                       \mathcal R_i(y)[D_j^*(y)]\,dm_i(y)\,du .
+\end{equation}
+零の係数の項には座標を定めなくてよい．
+最初と最後の小区間を除いたので，頂点での角の選択や
+座標の合わせ方はこの確率変数には現れない．
+
+\begin{lemma}\label{lem:cylinder-measurable-motion}
+前節の有限グラフで極限の釣合い $c$ を固定する．各辺の
+\eqref{eq:cylinder-measurable-motion}の和を $Y_i(c)$ とする．
+任意の部分列からさらに部分列をとって結合を行い，ほとんど確実に
+命題\ref{prop:cylinder-shift-map}の構成を
+\begin{equation}\label{eq:cylinder-measurable-slope}
+                  Q_0\,K_i(c)/A_i^*=-Y_i(c)+o(1)
+\end{equation}
+として行える．
+\end{lemma}
+\begin{proof}
+補題\ref{lem:cylinder-flow-angular-data}の結合に各分点の
+変位を含める．端点の座標では必要なら別の熱座標を用い，
+一致する向きの直交変換を入れた上で共有する．
+端点の変位は頂点ごとに独立に追加する．
+各小区間の両端の変位が条件つきで独立で有界な密度をもつので
+\cite[補題59.2]{Dual} は保たれる．
+命題\ref{prop:cylinder-log-threshold}の結論は確率一に近づく
+事象で使え，\eqref{eq:cylinder-window-cost}の左辺の $a_i$ 倍は
+確率的に有界である．これらの誤差と上界を同時分布に含めて
+部分列での結合を行う．
+観測量による上界を先に結合した場合には，その下での条件つき
+確率で同じことを行える．管の積分と上限の評価だけを使うので，
+角座標の持ち上げの可測な選択は必要ない．
+
+\eqref{eq:cylinder-shift-exact-slope}の右辺を計算する．
+命題\ref{prop:cylinder-shift-estimate}によって接続と補正の
+$b_i\mathcal M_i$ での寄与は $o(1)$ である．
+小区間の時間積分で角座標を微分する項も
+$\tau_i\partial_u\theta'=o(1)$ により消える．
+他の三項では，補題\ref{lem:cylinder-window-mass}と
+命題\ref{prop:cylinder-completed-angle}の二乗平均近似を使う．
+空間の微分は一様有界な規格化で，
+水平余枠と $(RZ)^\flat$ の近似に置き換えられる．
+座標や係数の変化は $O(a_i)$，枠の近似の二乗平均誤差は $o(1)$ である．
+この誤差と $W_i$ の積には，重み
+$a_i b_i^{-3}\,dm_i\,du$ で小区間について足した
+Cauchy--Schwarz 不等式と \eqref{eq:cylinder-window-cost}を使う．
+よって全体で $o(1)$ である．
+残る係数は $b_i b_i^{-3}/\tau_i=a_i b_i^{-3}$，
+時間微分は $-D_j^*$ となる．
+
+辺の全時刻で第一の円周をもつ極限が得られるから，
+$\epsilon_j$ は十分先で全て一である．
+$R_0$ は変位，速さ，周長の上界から決まる固定した余裕をもってとり，
+台は $B_j$ の内側に入る．
+除いた有限個の小区間の寄与は，同じ二乗評価と
+それらの重みの総質量 $O(a_i)$ により零に近づく．
+左辺では $A(z_{v_0},a_{*,v_0})\to Q_0$ と $K_i/A_i^*=O(1)$ を
+用いればよい．
+\end{proof}

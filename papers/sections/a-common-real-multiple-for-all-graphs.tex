@@ -1,0 +1,73 @@
+% !TeX root = ../interval-cylinders.tex
+\section{全てのグラフに共通な実数倍}
+\label{sec:cylinder-common-factor}
+
+以下でグラフを動かす際には，極限の辺が指定した小領域に入り，
+その両端を指定した近傍で動かすことで，局所系を保つ同じ
+ホモトピー類に属するものを使う．従って
+\[
+                        \mathcal P(c)=w_0\int_c \re\Omega
+\]
+は標本によらない．座標の領域と指標はあらかじめ固定する．
+ここでは $\Omega$ を軸方向に零として積に引き戻している．
+
+\begin{proposition}\label{prop:cylinder-common-factor}
+部分列と一つの実数 $\alpha$ があり，以上の全ての固定した
+有限グラフと釣合いで
+\begin{equation}\label{eq:cylinder-common-factor}
+                Y_i(c)\longrightarrow\alpha\,\mathcal P(c)
+\end{equation}
+が確率収束及び一乗平均で成り立つ．
+$A_i^*\to A_*$ が正の有限値ならば
+\begin{equation}\label{eq:cylinder-alpha-integer}
+                         A_* L_1\alpha\int_c\re\Omega\ \in\ \Z
+\end{equation}
+であり，$\alpha\ne0$ である．
+\end{proposition}
+\begin{proof}
+\proofstep{二つの標本の比較}
+独立な二つの標本で各々一つの釣合い $c,d$ をとる．
+二つのグラフの根を零の指標の辺で結ぶ．
+必要なら，両端の小さい近傍を結ぶ滑らかな部分の経路に沿って
+独立な頂点を追加し，短い最短線で結ぶ．これは両端の組が
+有界な密度をもつ辺であり，二つの標本の変位の独立性は保てる．
+連結なグラフに補題\ref{lem:cylinder-measurable-motion}を
+同時に適用する．
+命題\ref{prop:cylinder-shift-map}の実線型性により
+\[
+             \big(K_i(d)c-K_i(c)d\big)/A_i^*
+\]
+は有界な係数をもち $K_i$ の核に属する．
+補題\ref{lem:cylinder-real-kernel}より，その $\mathcal P$ による
+値は零に近づく．従って任意の部分列からの結合でさらに部分列をとり，
+\[
+                        Y_i(c)\mathcal P(d)-Y_i(d)\mathcal P(c)
+                                             \longrightarrow0
+\]
+がほとんど確実に成り立つ．元の分布では確率収束を得る．
+結合後に角座標を選ぶが，左辺は結合前に定まる確率変数である．
+
+\proofstep{基準の取り方}
+補題\ref{lem:cylinder-pair-of-periods}の有限個の代表から
+$\mathcal P(c_0)\ne0$ である一つをとる．
+各辺を細分し，頂点は指定した小さい近傍で独立に選び，
+最短線で結ぶ．近似空間でも同じことを行う．
+$Y_i(c_0)/\mathcal P(c_0)$ の分布は
+補題\ref{lem:cylinder-integrable-motion}から緊密である．
+弱収束する部分列をとり，独立な二つの写しに前段を適用すると，
+極限分布の独立な二標本が確率一で一致する．従って極限は
+一点 $\alpha$ の質量である．この一つの部分列を固定し，
+任意の他のグラフを独立な基準標本と比較すれば，
+\eqref{eq:cylinder-common-factor}の確率収束を得る．
+一様可積分性により一乗平均でも収束する．
+
+\proofstep{整数への移行}
+\eqref{eq:cylinder-measurable-slope}から，部分列での結合で
+$K_i(c)\to-A_*L_1\alpha\int_c\re\Omega$ とできる．
+従って整数性が従う．基準標本で $\alpha=0$ ならば
+$K_i(c_0)$ が十分先で零となるので，
+補題\ref{lem:cylinder-real-kernel}と $\mathcal P(c_0)\ne0$ に反する．
+\end{proof}
+
+この比較で $A_i^*$ を上から抑える必要があるのは，
+最後に整数性と非消滅を使う所だけである．

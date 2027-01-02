@@ -1,0 +1,61 @@
+% !TeX root = ../interval-cylinders.tex
+\section{最大点と二つの端の間での単調性}
+\label{sec:cylinder-real-slope-monotone}
+
+\begin{proof}[定理\ref{thm:cylinder-real-slope}の証明]
+定理\ref{thm:cylinder-gap-cost}と体積比較による部分列の選択後，
+命題\ref{prop:cylinder-one-sided-slopes}を使う．
+$T$ を端まで連続に延長する．凹性と
+\eqref{eq:cylinder-one-sided-slopes}から，
+その最大点 $m_0\in[0,1]$ は一つであり，$0<m_0<1$ ならば
+\[
+                         T'_-(m_0)>0>T'_+(m_0)
+\]
+となる．
+
+内側で微分の不連続点を除いた各開区間では
+$C_*S(T')^2$ は一定の正整数である．従って
+$T'$ はそこで局所 $W^{1,2}$ であり，
+$-2T''=T'(\log S)'$ がほとんど至る所で成り立つ．
+\eqref{eq:cylinder-mass-concavity}から
+\begin{equation}\label{eq:cylinder-real-slope-monotone}
+            (\log S)'\big((\log T)'-(\log S)'\big)\ \ge\ 0
+\end{equation}
+を得る．$S,T$ は内側で局所絶対連続なので，
+$m<m_0$ では $S$ は非減少，$S/T$ は非増加である．
+$m>m_0$ ではそれぞれ非増加，非減少となる．
+また内側の任意の閉区間では $T'$ が有界であるから，
+この不等式から $\log S$ も局所 Lipschitz である．
+特に $\mathcal A=U^{1/3}\sqrt S$ も局所 Lipschitz である．
+
+各端に向かい $S$ と $S/T$ はともに単調になる．
+$m_0$ が内点ならば $S\le S(m_0)$ と
+$S/T\ge S(m_0)/T(m_0)$ を得る．
+$m_0$ が端点のときも，その近くで $T$ は正の下界をもち，
+\eqref{eq:cylinder-real-slope-monotone}により
+$|(\log S)'|\le |(\log T)'|$ である．
+従って $S$ はその端に正の有限の極限をもち，同じ二つの上界，
+下界を得る．よって
+\[
+              cT\le S\le C,\qquad
+                 c'\varrho\le\mathcal A\le C' U^{1/3}
+\]
+が区間全体で成り立ち，$\mathcal A$ は両端で有限の極限をもつ．
+また \eqref{eq:cylinder-one-sided-slopes}から
+$|T'_\pm|\ge1/\sqrt{C_*C}$ である．
+\end{proof}
+
+\begin{corollary}\label{cor:cylinder-density-corner}
+定理\ref{thm:cylinder-real-slope}でさらに $B_i^*$ が有界ならば，
+$\varrho$ の両側の微分の絶対値は区間全体で正の定数以上である．
+内部で最大値をとればそこで両側微分は異なり，
+$\mathcal A$ は最大点に向かって両側から非減少である．
+\end{corollary}
+\begin{proof}
+定理\ref{thm:cylinder-proportional-density}から
+$L=c_1\varrho$ であり，$dT/dm=2c_1\,d\varrho/dt$，
+$S=c_1\mathcal A^2$ を用いればよい．
+\end{proof}
+
+凹関数は内部に角をもつことができる．
+従ってこの必要条件だけで区間への収束が排除されたとはいえない．

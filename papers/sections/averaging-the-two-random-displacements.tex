@@ -1,0 +1,57 @@
+% !TeX root = ../interval-cylinders.tex
+\section{二つの変位についての平均}
+\label{sec:cylinder-displacement-kernel}
+
+端点の変位を独立に $p,p'$ ととり，同じ滑らかな確率密度を使う．
+$0\le u\le1$ に対しスカラーとベクトルの二つの核を
+\begin{align*}
+    k_{\tau,u}(z)&=\mathbf E\,
+            \tau^{-3}\varphi((z-(1-u)p-u p')/\tau),\\
+    k_{\tau,u}^1(z)&=\mathbf E\,
+             (p'-p)\tau^{-3}\varphi((z-(1-u)p-u p')/\tau)
+\end{align*}
+とする．$0<\tau<1$ で台は固定球に含まれ，任意の固定階数までの
+微分は一様有界である．実際，$1-u,u$ のうち大きい方の係数を
+もつ変数で先に積分し，その変数の密度と一次式の積を微分すればよい．
+$\tau\downarrow0$ の極限は $(1-u)p+up'$ の分布と，
+$p'-p$ を掛けたその分布の密度 $k_{0,u},k_{0,u}^1$ である．
+$u$ について一様に収束し，
+\begin{equation}\label{eq:cylinder-displacement-kernel}
+              \int_{\R^3} k_{\tau,u}(z)\,dz=1,\qquad
+                        \int_{\R^3} k_{\tau,u}^1(z)\,dz=0
+                               \qquad(0\le\tau<1)
+\end{equation}
+である．条件つき期待値で
+\eqref{eq:cylinder-measurable-motion}の
+$b_i^{-3}\varphi(Z_{j,u}/\tau_i)D_j^*$ は
+\begin{equation}\label{eq:cylinder-average-displacement}
+      a_i^{-3}\{k_{\tau_i,u}(P_{j,u})D_j
+                               +k_{\tau_i,u}^1(P_{j,u})\}
+\end{equation}
+に替わる．
+
+\begin{lemma}\label{lem:cylinder-displacement-mass}
+どちらの種類の辺に対しても
+\[
+       M_i^0=\sum_{j=1}^{n-2} a_i\epsilon_j
+           \int_0^1\int_{B_j} b_i^{-3}\varphi(Z_{j,u}/\tau_i)\,dm_i\,du
+                      \longrightarrow T_0w_0
+\]
+が確率収束及び一乗平均で成り立つ．
+\end{lemma}
+\begin{proof}
+確率収束は補題\ref{lem:cylinder-window-mass}の一様性と
+補題\ref{lem:cylinder-measurable-motion}の証明による．
+条件つき期待値では，各積分の核は
+$a_i^{-3} k_{\tau_i,u}(P_{j,u})$ である．
+$\epsilon_j$ の定義からこの積分は一様有界である．
+一方，変位を選ぶ前の辺についての結合で，各小区間の
+$a_i$ の単位の極限では $P_{j,u}$ は水平三座標の定数移動である．
+実際，二つの $F_j^*,F_{j+1}^*$ の線型部分は一致する．
+$R_0$ はこの定数移動と核の台及び円周全体を含むだけ大きくとった．
+従って $m_i/a_i^3$ に対する積分は
+\eqref{eq:cylinder-displacement-kernel}により $w_0$ に近づく．
+時刻と $u$ の任意の収束列で同じ議論ができるから収束は一様である．
+ゆえに $\mathbf E M_i^0\to T_0w_0$ であり，
+非負性と確率収束を合わせて一乗平均の主張を得る．
+\end{proof}

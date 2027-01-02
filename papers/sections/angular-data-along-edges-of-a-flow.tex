@@ -1,0 +1,69 @@
+% !TeX root = ../interval-cylinders.tex
+\section{流れに沿う角座標}
+\label{sec:cylinder-flow-angular-data}
+
+有限グラフの辺を次の二種類でとる．
+\begin{enumerate}
+\item 前節の流れの一つの軌跡で，初期点の密度が有界なもの．
+\item 両端の組の分布が $m_i\otimes m_i$ に関して有界な密度をもち，
+     両端を一定の速さの最短線で結ぶもの．
+\end{enumerate}
+辺の間の独立性は仮定しない．各辺の時間幅は固定した正数で，
+速さは一様有界とする．極限で各辺は一つの座標領域の内側に入り，
+必要なら細分して $\Gamma$ の一つの基底をとれるとする．
+
+\begin{lemma}\label{lem:cylinder-flow-angular-data}
+これらの辺にも命題\ref{prop:cylinder-fifth-data}の連続な格子，
+補題\ref{lem:cylinder-uniform-variables}，
+\ref{lem:cylinder-uniform-tails}の評価，
+命題\ref{prop:cylinder-log-threshold}と
+\ref{prop:cylinder-shift-map}の構成が使える．
+格子の移動は $\Gamma$ の局所平行移動に一致する．
+\end{lemma}
+\begin{proof}
+最短線の場合は，両端の組の密度の上界によって，
+独立な二点に対する確率の上界を定数倍すればよい．
+特に時刻ごとの有界圧縮と \cite[系9.4]{XLi} の全半径での体積比較の
+定数の確率的な有界性が保たれる．
+
+流れの場合は体積比較の部分を示す．座標の熱試験ごとに
+$D_i^j=\widehat\nabla F_i^j$ とする．
+\cite[式(20.6)]{XLi}とその直後の評価で，$0<d\le1$ に共通な上界
+\[
+     |D_i^j\log p^i_{d^2}(z,z)|
+                  \le C\big(1+\mathcal M|\widehat\nabla D_i^j|(z)\big)
+\]
+を使える．ここで $p^i$ は $\widehat h_i,m_i$ の熱核であり，
+$\mathcal M$ は極大作用素である．上界は固定した帯で二乗有界である．
+右辺を足して有界な係数を考慮し，軌跡に沿って積分すれば，
+有界圧縮によりその期待値は有界である．従って全半径で同時に
+対角値の対数の変動を抑えられる．対角のガウス評価と
+補題\ref{lem:cylinder-local-lengths}の初期点での評価を使えば，
+体積比較の定数は確率的に有界である．
+
+あとは \cite[補題20.4の証明]{XLi}に従う．
+必要な点を詳しく述べる．
+有限グラフの全ての軌跡と，切断した観測量の軌跡上の制限を
+同時分布に含める．速さの上界と有界圧縮から，制限の微分の
+二乗積分の期待値は有界であり，強収束と連続近似で極限の値が
+ほとんど全ての時刻と両端で決まる．
+\eqref{eq:cylinder-uniform-variables}と
+\eqref{eq:cylinder-uniform-square}にも同じ二つの上界だけで足りる．
+従って部分列での結合で，収束する任意の時刻列の球において
+観測量の平均が連続な極限の値に収束する．全半径の体積比較を
+上の方法で得たので，命題\ref{prop:cylinder-first-characters}と
+命題\ref{prop:cylinder-fifth-data}の二つの長さにおける
+平坦な商と指標の同定がそのまま使える．
+いまは滑らかな部分に限っており，連続に移した格子が
+$\Gamma$ の像に一致することは，ほとんど全ての時刻での一致と
+連続性による．局所基底の選択に離散性があるため指標の移動も
+一致し，流れに沿う格子の別の第一変分公式は必要ない．
+
+これで補題\ref{lem:cylinder-uniform-tails}及び
+命題\ref{prop:cylinder-log-threshold}の証明の全ての条件がそろう．
+分点の数は $O(a_i^{-1})$ で，隣り合う中心の距離は $O(a_i)$
+であればよい．最後の周期の計算では，座標関数の増分を
+連続係数に対して足す．速さが有界で軌跡が一様収束するから，
+係数を区分線型に近似する同じ証明が使える．
+接続と木での補正は軌跡の選択によらない．
+\end{proof}

@@ -1,0 +1,42 @@
+% !TeX root = ../interval-cylinders.tex
+\section{サイクルの族に沿う平均}
+\label{sec:cylinder-cycle-average}
+
+局所系 $\Gamma$ を円筒に引き戻す．
+前節の記号で滑らかな辺の各々に局所平行な $Z_{e'}\in\Gamma$ を
+与えて頂点で釣り合わせる．
+$\alpha$ は命題\ref{prop:cylinder-common-factor}の実数である．
+
+\begin{proposition}\label{prop:cylinder-cycle-average}
+$\mathcal T=\mathcal R-\alpha\re\Omega$ を
+$\Gamma_\R$ の双対に値をとる一形式とみなす．このとき
+\begin{equation}\label{eq:cylinder-cycle-average}
+       \sum_{e'}\int h_0(z)\int_0^1
+              \mathcal T_{g_{e'}(s,z)}
+                       (\partial_s g_{e'}(s,z),Z_{e'})\,ds\,dz=0 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+補題\ref{lem:cylinder-short-bridges}のグラフで
+\eqref{eq:cylinder-common-factor}の両辺の期待値をとる．
+極限での $\mathcal P$ は
+$w_0$ 倍の $\re\Omega$ の積分であり，$z$ によらず同じ値である．
+補助辺の寄与の絶対値は全て合わせて
+補題\ref{lem:cylinder-integrable-motion}から $C\delta$ 以下である．
+流れの各辺には命題\ref{prop:cylinder-flow-expectation}を使う．
+次に $\delta\downarrow0$ とし，密度の二乗強収束を用いれば，
+$\mathcal R$ の積分に $w_0$ を掛けたものが左辺の極限になる．
+よって \eqref{eq:cylinder-cycle-average}を得る．
+実際，被積分関数の代表の選択は $z$ の変数変換により影響しない．
+\end{proof}
+
+任意の固定した区分的に滑らかな有限グラフに対し，
+上の族をその近くで用意できる．
+辺を細分して座標領域に入れ，各頂点で正の正規直交枠をとり，
+各辺上で両端に一致する正の枠を滑らかに選ぶ．
+これは向きを保つ直交群が連結だからである．
+枠の成分で $z$ となる接ベクトルを指数写像で動かす．
+球を十分小さくとれば必要な単射性と余裕をもつ．
+この族の速度を像の内部での場として表し，少し小さい球を使って
+滑らかな切断で延長すれば流れの条件も満たされる．
+特に，頂点ごとに独立に経路を動かす必要はない．

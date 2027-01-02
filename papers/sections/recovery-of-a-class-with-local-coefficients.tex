@@ -1,0 +1,56 @@
+% !TeX root = ../interval-cylinders.tex
+\section{局所系を係数とする類の回復}
+\label{sec:cylinder-recovery-class}
+
+\begin{proposition}\label{prop:cylinder-recovery-class}
+$\Gamma_\R$ の双対局所系の局所 $W^{1,2}$ 切断 $F^0$ があり，
+$\mathcal Z^\circ$ 上で弱微分として
+\begin{equation}\label{eq:cylinder-recovery-class}
+                           \mathcal R=\alpha\re\Omega+dF^0
+\end{equation}
+が成り立つ．
+\end{proposition}
+\begin{proof}
+\proofstep{局所的な完全性}
+小さい座標球で指標を一つ固定する．座標で一定の長方形を
+平行移動して \eqref{eq:cylinder-cycle-average}に使う．
+平行移動の確率密度を滑らかな近似単位とすれば，
+$\mathcal T$ の座標成分の畳み込みは各長方形のまわりで積分が
+零になる．従って内側の球で閉じている．
+球上の滑らかな原始関数を平均零にとると，
+Poincaré 不等式と微分の二乗収束によって $W^{1,2}$ で収束する．
+指標の基底でこれを行う．
+
+\proofstep{大域的な定数の調整}
+$\mathcal Z^\circ$ に小さい強凸な球の局所有限被覆をとり，
+局所原始関数を $U_a$ とする．重なりでの差 $U_a-U_b$ は平行である．
+一の分割 $\chi_b$ で
+\[
+              S_a=\sum_b\chi_b(U_a-U_b)
+\]
+とおけば $S_a$ は滑らか，$U_a-S_a$ は貼り合い，
+$dS_a$ は大域的な滑らかな閉一形式 $\mathcal T_0$ を定める．
+従って $\mathcal T-\mathcal T_0$ は大域的な局所 $W^{1,2}$ 切断の
+弱微分である．この微分の \eqref{eq:cylinder-cycle-average}での和は
+零になる．実際，グラフの族の像を含むコンパクト部分で切断を
+滑らかに近似し，滑らかな切断では頂点での釣合いを使う．
+微分の差の積分には $z$ の変数変換と二乗収束を用いればよい．
+
+従って $\mathcal T_0$ についても
+\eqref{eq:cylinder-cycle-average}が成り立つ．
+前節末の族で $h_0$ を中心に集中させれば，任意の固定した
+区分的に滑らかな釣合いで積分が零になる．
+これより $\mathcal T_0$ は完全である．
+具体的には，各点の係数空間の直和を零次鎖とし，
+辺と指標の組に対する積分を，終点と始点の差に対する
+線型汎関数として定める．有限個の辺での実関係は，
+局所基底を用いれば整数行列の核だから整数関係で張られる．
+従ってこの汎関数は矛盾なく定まり，全零次鎖に延長できる．
+各点への制限は切断を与え，短い辺での積分が値の差だから
+この切断は滑らかで微分が $\mathcal T_0$ である．
+以上から \eqref{eq:cylinder-recovery-class}を得る．
+\end{proof}
+
+一つの固定した曲線への二乗可積分な形式の制限は
+この議論では使っていない．非滑らかな切断の微分を除くまで
+常に三次元の変数で平均している．

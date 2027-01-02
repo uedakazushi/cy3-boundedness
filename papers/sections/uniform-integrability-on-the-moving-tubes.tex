@@ -1,0 +1,36 @@
+% !TeX root = ../interval-cylinders.tex
+\section{移動の積分の一様可積分性}
+\label{sec:cylinder-integrable-motion}
+
+\begin{lemma}\label{lem:cylinder-integrable-motion}
+補題\ref{lem:cylinder-flow-angular-data}のどちらの種類の辺でも
+$Y_i$ は一様可積分である．また時刻ごとの圧縮の上界，
+速さの上界，使用する座標と指標の範囲を固定すれば
+\begin{equation}\label{eq:cylinder-integrable-motion}
+                               \mathbf E |Y_i|\le C T_0 .
+\end{equation}
+ここで $C$ は辺の両端の組の密度の上界や $T_0$ の正の下界には
+依存しない．
+\end{lemma}
+\begin{proof}
+補題\ref{lem:cylinder-displacement-mass}の $M_i^0$ において
+被積分関数に $W_i^2$ を掛けたものを $M_i^2[W]$ と書く．
+各点の条件つき期待値では $b_i^{-3}\varphi$ は $C a_i^{-3}$ 以下に
+なる．中心の分布の密度の上界と $C_i$ の $z$ に関する積分上界から
+\[
+          \mathbf E M_i^2[W]\le C T_0\int W_i^2\,dm_i\le C' T_0 .
+\]
+積分領域は少し拡げた固定した帯である．
+同じく $\mathbf E M_i^0\le C T_0$ である．
+$D_j^*$ は使用する球で一様有界だから任意の事象 $E'$ に対し
+\[
+       \mathbf E(\mathbf1_{E'}|Y_i|)
+                 \le C (\mathbf E(\mathbf1_{E'}M_i^0))^{1/2}
+                                     (\mathbf E M_i^2[W])^{1/2}.
+\]
+全事象で \eqref{eq:cylinder-integrable-motion}を得る．
+小確率の事象には $M_i^0$ の一乗平均収束を使う．
+\end{proof}
+
+後に時間幅の小さい最短線を補助的に加える．そのとき両端の組の
+密度は大きくなっても，時刻ごとの圧縮を一様に保つ．

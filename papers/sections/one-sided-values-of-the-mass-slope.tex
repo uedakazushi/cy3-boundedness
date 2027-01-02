@@ -1,0 +1,46 @@
+% !TeX root = ../interval-cylinders.tex
+\section{質量による傾きの片側値}
+\label{sec:cylinder-one-sided-slopes}
+
+$k'=2$ と \eqref{eq:cylinder-log-threshold}に加え，
+$A_i^*\to A_*\in(0,\infty)$ とする．
+命題\ref{prop:cylinder-integer-affine}の $C_0$ を固定し
+\[
+      S(m)=\frac{\mathcal A^2 L}{\varrho},\qquad
+                     C_*=\frac{e_0 C_0 A_*^2}{2}
+\]
+と書く．$S$ は正で連続，局所 $W^{1,2}$ である．
+$T'_\pm$ は $T$ の右及び左の微分を表す．
+
+\begin{proposition}\label{prop:cylinder-one-sided-slopes}
+任意の $0<m<1$ で
+\begin{equation}\label{eq:cylinder-one-sided-slopes}
+                           C_* S(m)T'_\pm(m)^2\in\Z_{>0}
+\end{equation}
+である．特に $T$ の微分の不連続点は内側で局所有限である．
+\end{proposition}
+\begin{proof}
+$\lambda^-$ の原子は高々可算である．
+任意の小開区間で原子を含まない正の長さのコンパクト集合を選び，
+補題\ref{lem:cylinder-zero-set-centres}で $F_i=0$ とすれば，
+第\ref{sec:cylinder-shrinking-trace}節の中心を得る．
+面積と周長には命題\ref{prop:cylinder-continuous-circle}で
+固定した連続関数を用いる．
+この高さでは $T'_\pm$ が一致し，
+命題\ref{prop:cylinder-common-factor}と
+\eqref{eq:cylinder-factor-trace}より，
+その値は非零であり，$(A_*T'/2)\re\Omega$ が整数の周期をもつ．
+命題\ref{prop:cylinder-integer-affine}の最後の計算を使えば
+\eqref{eq:cylinder-one-sided-slopes}が従う．
+こうして稠密な集合で得た式に対し，凹関数の微分の単調性と
+$S$ の連続性を使って両側から極限をとれば，全ての点での式を得る．
+
+内側の閉区間では $T'_\pm$ は有界，$S$ は正の上下界をもつ．
+従って取りうる整数は有限個であり，同じ $m$ で異なる二つの
+片側微分の差の絶対値には一様な正の下界がある．
+微分の全変動はその閉区間で有限だから，不連続点は有限個である．
+\end{proof}
+
+この結論では両側から別の円筒が得られてもよい．
+規格化した面積，周長と局所モノドロミーの分母の共通上界を
+使うことで，式の右辺を同一の離散集合にとれる．

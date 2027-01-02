@@ -1,0 +1,52 @@
+% !TeX root = ../interval-cylinders.tex
+\section{流れの辺における積分の期待値}
+\label{sec:cylinder-flow-expectation}
+
+\begin{proposition}\label{prop:cylinder-flow-expectation}
+補題\ref{lem:cylinder-heat-flow-edges}の流れの辺で，
+\begin{equation}\label{eq:cylinder-flow-expectation}
+          \lim_i\mathbf E Y_i
+            = w_0\int_0^{T_0}\int_{\mathcal Z^\circ}
+                            \rho^s\,\mathcal R(V(s),Z)\,dm\,ds .
+\end{equation}
+\end{proposition}
+\begin{proof}
+$v(s,F)=N(F)dF(V(s))$ と書く．
+\eqref{eq:cylinder-heat-flow-edge}から
+\begin{equation}\label{eq:cylinder-flow-increments}
+        \sum_j a_i\,\mathbf E\left[
+              \epsilon_j\sup_{y\in B_j}
+                        |D_j(y)-v(s_j,F_i(y_j))|^2\right]\to0 .
+\end{equation}
+実際，$N$ の二つの値の差は $O(a_i)$ だから
+$D_j$ を $N(F_i(y_j))(F_i(y_{j+1})-F_i(y_j))/a_i$ に
+替える誤差は $O(a_i)$ である．時間幅と $a_i$ の比は一に近づく．
+座標の速度と $D$ の差には小区間ごとの二乗平均を使い，
+$D$ の値の変化には滑らかさを使う．
+
+軌跡を固定した条件つき期待値で
+\eqref{eq:cylinder-average-displacement}を用いる．
+$P_{j,u}=P_i(y_j,y)-u D_j(y)$ だから，二つの核の中でも外でも
+$D_j$ を $v(s_j,F_i(y_j))$ に替えられる．
+実際，核の Lipschitz 上界と \eqref{eq:cylinder-flow-increments}，
+$C_i$ の両変数の積分上界を用い，重み $a_i C_i$ による
+Cauchy--Schwarz 不等式で $|\mathcal R_i|\le C W_i$ を処理すれば，
+総誤差は $o(1)$ である．
+次の中心が領域から離れるために $\epsilon_j$ が零となる項は，
+流れの軌跡の収束と台の余裕から，同じ評価で除ける．
+
+残る項は $y_j$ のみで中心が指定され，その密度は
+$\rho_i^{s_j}$ である．
+補題\ref{lem:cylinder-ball-kernel}を，第一の核には
+$\rho_i^{s_j}v(s_j,F_i)$，第二の核には $\rho_i^{s_j}$ を
+入力として用いる．\eqref{eq:cylinder-displacement-kernel}より
+後者は消え，前者では $w_0\rho^{s_j}v(s_j,F)$ が出る．
+これは時刻について一様な二乗強収束であり，
+$\mathcal R_i$ との積分が極限の積分に近づく．
+一様性は弱収束で試す極限関数の族がコンパクトなことによる．
+時間幅による和が Riemann 積分に近づくので主張を得る．
+\end{proof}
+
+右辺には変位の増分に由来する項がない．
+個々の小区間でその増分は小さいとは限らないが，
+第二の核の全積分が零である．

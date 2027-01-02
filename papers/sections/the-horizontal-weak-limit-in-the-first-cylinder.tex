@@ -1,0 +1,66 @@
+% !TeX root = ../interval-cylinders.tex
+\section{円筒の滑らかな部分の弱極限}
+\label{sec:cylinder-horizontal-weak}
+
+これより第\ref{sec:cylinder-real-slope-monotone}節まで
+\eqref{eq:cylinder-log-threshold}を仮定する．
+命題\ref{prop:cylinder-first-zero}から $p_1=0$，
+$p_3=\pm1$ である．
+$\mathcal Z^\circ=\R\times K^\circ$ とし，$U=\R e\oplus E$ はこの積の
+接束を表す．$\widehat h_i$ の枠で
+\[
+                        \mathcal D_i=r_i^{-1}d\Phi_i
+\]
+を考える．$W_i=|\mathcal D_i|$ は局所二乗有界である．
+
+\begin{lemma}\label{lem:cylinder-horizontal-weak}
+部分列をとって，局所的な枠で $\mathcal D_i$ の成分の弱極限
+$\mathcal D$ を定められる．
+\begin{equation}\label{eq:cylinder-horizontal-weak}
+          \mathcal R(D,Z)=
+          \frac{(\iota_D\vol_U)\wedge(RZ)^\flat\wedge\mathcal D}{\vol_6},
+                          \qquad D\in U,\quad Z\in E
+\end{equation}
+とおくと，これは軸の有界な各帯で二乗可積分な双線型形式であり，
+\begin{equation}\label{eq:cylinder-horizontal-trace}
+              \tr_E\mathcal R=(p_3/q_*)H^0
+\end{equation}
+である．跡は $E$ の正規直交基底の二つの対角値の和を表す．
+\end{lemma}
+\begin{proof}
+滑らかな部分の小さい開集合で，三つの熱関数の勾配を使って
+正規直交枠 $u_0=e,u_1,u_2=Iu_1$ を表示する．
+この局所座標のとり方を次節で補足する．
+近似空間では対応する熱関数の勾配の同じ滑らかな係数による
+結合を用い，$v_j=Ju_j$ に対応する三方向を加える．
+この六つの場は一様有界で，Gram 行列，向き，平行形式の成分は
+二乗強収束する．有界な線型結合の係数の二乗誤差が零に近づけば，
+$W_i$ との積の積分も零に近づく．従って成分の二乗弱極限は
+重なりで正しく変換し，枠近似の選択によらない．
+可算個の開集合で部分列をとる．
+ノルムの上界が特異集合に近づいても保たれることは，
+各コンパクト部分で直交枠に正規化してから弱下半連続性を使えばよい．
+近似枠の Gram 行列が単位行列から $1/2$ 以上離れた所で
+各成分を零にしても，除いた領域の質量が消え，弱極限は変わらない．
+
+\eqref{eq:cylinder-antilinear-derivative}より反可換な
+自己共役作用素の成分について計算すればよい．
+$U,JU$ の順序でこの作用素は
+$\left(\begin{smallmatrix}P&Q\\Q&-P\end{smallmatrix}\right)$ と書け，
+$P,Q$ は対称である．
+補題\ref{lem:cylinder-antilinear-derivative}の表示で
+$R=-p_3J|_E$ を使うと，$\mathcal D$ の代わりに
+この作用素を $\im\Theta$ に作用させた三形式を用いたときの
+二つの対角値は
+\[
+            -P_{00}+P_{11}-P_{22},\qquad -P_{00}-P_{11}+P_{22}
+\]
+である．実際，$Q$ を一度使う項は $y$ の個数が奇数となり残らない．
+和は $-2P_{00}$ であり，近似空間で
+$-2B_i^-(e_i,e_i)=H_i^0$ である．$e_i$ は第一の場に二乗で近づく．
+最後に $p_3/q_*$ を掛けて主張を得る．
+\end{proof}
+
+$\Gamma_\R$ を係数に使うときには
+$Z\mapsto\mathcal R(\cdot,Z)$ をその双対局所系に値をとる一形式とする．
+階数が一ならこの一形式が測るのは $E$ の一方向だけである．
