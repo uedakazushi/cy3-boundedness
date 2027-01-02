@@ -1,0 +1,52 @@
+% !TeX root = ../surface-characters.tex
+\section{動く二勾配が独立な部分での試験}
+\label{sec:scalar-tests-on-the-margin-of-a-moving-gram-matrix}
+
+前節の $\phi_i$ を二つとり，勾配を $V_i^1,V_i^2$，
+その Gram 行列を $\mathsf G_i$ とする．固定した有界球で，
+台が $\mathsf G_i$ の正定値行列の空間の固定コンパクト部分に
+限られる \eqref{eq:tests-of-bounded-size-and-energy}の試験を考える．
+以下，この条件は関数が当該部分の外でほとんど至る所零となる
+ことを意味する．このような試験全てについて
+$\int \eta_i A_i\,dm_i'\to0$ であることをこの節から
+第\ref{sec:an-algebraic-constraint-on-the-transverse-component}節まで
+$A_i\simeq0$ と書く．
+
+\begin{lemma}\label{lem:scalar-tests-on-the-margin-of-a-moving-gram-matrix}
+上の部分では $C^i$ の二乗積分が一様に有界である．
+$X_i,V_i^1,V_i^2,e_i$ の内積と $\mathsf G_i^{-1}$ の成分の
+固定した多項式を，$\eta_i$ に掛けても同じ種類の試験となる．
+また，その部分での計量による微分の式は
+\begin{equation}\label{eq:scalar-tests-on-the-margin-of-a-moving-gram-matrix}
+     \nabla^i_T e_i
+       =-C^i_T e_i+C^i(T,e_i,e_i)e_i+
+        \frac{R_i}{(1+|Z|^2)^{1/2}}
+                     \big(T-\langle T,e_i\rangle_i e_i\big)
+\end{equation}
+である．
+\end{lemma}
+\begin{proof}
+$C^i$ の上界は $|C^i_{V_i^j}|_i$ の二乗上界と Gram 行列の下界による．
+$X_i,V_i^j$ の共変微分には対応する水平 Hessian を使える．
+$e_i$ の式は $Z$ の微分の式から正規化により得られる．
+ここで $Z$ の成分はもとの単位のまま，微分する方向を
+$R_i$ 倍している．
+
+各スカラーには，指定したコンパクト部分の近くで一である
+滑らかな Gram 行列の切断をあらかじめ掛けてよい．
+熱試験の場合は補題\ref{lem:compactness-of-the-direction-of-the-affine-field}
+と同じ辺上の微分で，内積と逆行列の係数が
+$W^{1,2}$ に属する．上記の微分則と勾配の局所上界から
+微分は局所二乗有界である．
+一般の試験に移るには，$i$ を固定し熱試験でグラフノルム近似し，
+三つの勾配の長さにも，もとの局所上界より大きい所に切断を入れる．
+切断の台の内部で $\mathcal S_i$ による各微分は二乗収束し，
+有界な係数は部分列でほとんど至る所収束する．
+$C^i$ を含む項も，独立な二勾配に対する $C^i_{V_i^j}$ と
+有界な係数で表せるので同じ極限がとれる．
+従って微分則が残る．逆行列の微分も同じ切断で有界な係数を
+使うから，主張を得る．
+\end{proof}
+
+特に $\simeq$ の等式には上の多項式を掛けられる．
+任意の有界可測な列を掛けるという操作は用いない．

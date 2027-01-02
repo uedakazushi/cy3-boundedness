@@ -1,0 +1,44 @@
+% !TeX root = ../surface-characters.tex
+\section{エントロピーの評価における一様な差}
+\label{sec:uniform-strictness-in-the-entropy-estimate}
+
+\begin{theorem}\label{thm:uniform-strictness-in-the-entropy-estimate}
+$\cN\subset A$ とする．この空間と場に対し
+$\delta>0,\ s_0<\infty$ があり，
+全ての中心 $z\in Y$，$\rho\in[0,1]$，$s\ge s_0$ で
+\[
+                           E_\rho(s)\ge\delta
+\]
+となる．特にある $\varepsilon>0$ によって
+\begin{equation}\label{eq:uniform-strictness-in-the-entropy-estimate}
+    \frac{Y_r(W_r^*)^\rho}{Y_R(W_R^*)^\rho}
+            \le C \left(\frac Rr\right)^{x_\rho-\varepsilon}
+                         \left(\frac{A_r}{A_R}\right)^{1/c_\rho}
+                          \qquad(0<r<R\le1)
+\end{equation}
+が成立する．$\varepsilon$ と $C$ は中心，$\rho$，二つの半径に
+よらずにとれる．
+\end{theorem}
+\begin{proof}
+第一の主張が偽なら
+\eqref{eq:hypothetical-vanishing-of-the-heat-error} の列がとれる．
+定理\ref{thm:no-two-independent-directions-at-equality} と
+定理\ref{thm:incompatibility-on-an-open-interval} はその極限の
+本質次元の全ての可能性を除く．
+
+$J=[-\log R,-\log r]$，$l=\log(R/r)$ とする．
+$\int_J E_\rho\,ds\ge\delta(l-s_0)$ なので，
+\eqref{eq:retaining-the-squares-in-the-entropy-estimate} より
+\[
+      \log\frac{Y_r(W_r^*)^\rho}{Y_R(W_R^*)^\rho}
+        \le(x_\rho-\delta/c_\rho)l+\frac1{c_\rho}\log(A_r/A_R)+O(1).
+\]
+比較の誤差は $\rho$ に関して一様であり，$c_\rho$ は
+正の二定数で挟まれる．$\varepsilon$ を
+$\min_{\rho\in[0,1]}\{x_\rho,\delta/c_\rho\}$ より小さくとる．
+\end{proof}
+
+従って \eqref{eq:two-relative-estimates-for-the-mass-of-the-field}
+では $x_0,x_1$ をともに $\varepsilon$ だけ減らせる．特に
+$\Lambda(B_r)\le C r^{2-x_1+\varepsilon}$ が一様に成立するため，
+\eqref{eq:critical-mass-of-the-field} を満たす列は存在しない．

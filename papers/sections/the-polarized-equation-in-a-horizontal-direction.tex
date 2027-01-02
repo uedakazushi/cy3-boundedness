@@ -1,0 +1,38 @@
+% !TeX root = ../surface-characters.tex
+\section{水平な試験の方向での偏極した等式}
+\label{sec:the-polarized-equation-in-a-horizontal-direction}
+
+$\phi_i$ を
+補題\ref{lem:the-two-weak-errors-of-the-hessian-identities}で使える
+関数で，$|d\phi_i|_i$ は局所一様有界，
+$\|\Delta_i\phi_i\|_{L^2(m_i')}$ は大域で一様有界とする．
+$V_i=\nabla_i\phi_i$ とする．
+
+\begin{lemma}\label{lem:the-polarized-equation-in-a-horizontal-direction}
+\eqref{eq:tests-of-bounded-size-and-energy}の全ての試験について
+\[
+       \int\eta_i\big((1-2G)\tr C^i_{V_i}
+                              -Q_i:C^i_{V_i}\big)\,dm_i'\to0 .
+\]
+\end{lemma}
+\begin{proof}
+\eqref{eq:the-two-weak-errors-of-the-hessian-identities}の右辺は
+零に近づく．実際，$\int d\mathcal R_{\phi_i}^{\,i}$ は
+$\int(\Delta_i\phi_i)^2\,dm_i'$ 以下である．
+左辺において $\Delta_i v_i$ を定数 $n$ に替えた項の積分は
+零となる．置き換えの誤差は局所二乗収束と試験の仮定によって
+零に近づく．
+次に $D_i$ を $I_2$ に替えれば
+$-\int D_i(d\eta_i,d\phi_i)\,dm_i'$ は
+$\int\eta_i\Delta_i\phi_i\,dm_i'$ と零に近づく量の和となる．
+$\mathcal S_i(\phi_i)$ が二乗有界なので
+\[
+        \mathcal S_i(v_i):\mathcal S_i(\phi_i)
+              =\tr\nabla_i^2\phi_i+Q_i:C^i_{V_i}
+                         +2G\tr C^i_{V_i}+o_{L^1_{\mathrm{loc}}}(1).
+\]
+最後に $\Delta_i\phi_i=\tr\nabla_i^2\phi_i+\tr C^i_{V_i}$ を用いる．
+\end{proof}
+
+後で $e_i$ 自身の方向についても，この式を二勾配の一次結合で
+用いる．そこでの係数も試験の一部となる．

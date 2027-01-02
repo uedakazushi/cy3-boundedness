@@ -1,0 +1,45 @@
+% !TeX root = ../surface-characters.tex
+\section{場の方向での三次形式の跡}
+\label{sec:the-trace-of-the-cubic-in-the-marked-direction}
+
+\[
+     A_i=C^i(e_i,e_i,e_i),\qquad
+     D_i'=\tr C^i_{e_i}-A_i,\qquad
+     q_i^2=|X_i|_i^2-(p_i^0)^2
+\]
+とおく．$q_i^2\ge0$ である．
+
+\begin{lemma}\label{lem:the-trace-of-the-cubic-in-the-marked-direction}
+前節の試験の意味で
+\begin{equation}\label{eq:the-trace-of-the-cubic-in-the-marked-direction}
+                   D_i'\simeq-\frac ba A_i,\qquad
+               p_i^0(a-p_i^0 A_i)+q_i^2 D_i'\simeq0
+\end{equation}
+となる．
+\end{lemma}
+\begin{proof}
+前節の独立な枠で $e_i$ を二勾配で展開する．
+係数は内積と Gram 行列の逆行列によるので，
+補題\ref{lem:the-polarized-equation-in-a-horizontal-direction}で
+試験に掛けられる．$Q_i=(a+b)e_i\otimes e_i-bI_2$ だから
+\[
+                  (1-2G-a)A_i+(1-2G+b)D_i'\simeq0 .
+\]
+これで第一式を得る．
+
+第二式は一点での代数による．$e_i$ を単位に直してよい．
+実際，零なら任意の単位ベクトルをとり，正規化の前後の差は
+局所二乗で零に近づく．有界な他の因子と，二乗有界な $C^i$ が
+高々一つ現れる式での積分の誤差は零に近づく．
+単位に直したものを $e$，直交する単位ベクトルを $e'$ と書く．
+この枠で $X_i=p e+q e'$ とし，$C^i_e$ の成分を
+$\left(\begin{smallmatrix}A&B\\B&D\end{smallmatrix}\right)$ とする．
+三次形式の対称性と $S_i-Q_i\to0$ から
+\[
+                    pA+qB=a+o_{L^2}(1),\qquad
+                    pB+qD=o_{L^2}(1)
+\]
+が固定した有界球で成り立つ．両式から $pqB$ を消去し，
+試験と積分して，正規化前の $p_i^0,q_i^2,A_i,D_i'$ に戻せば
+第二式を得る．
+\end{proof}

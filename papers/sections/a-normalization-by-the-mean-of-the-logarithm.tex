@@ -1,0 +1,35 @@
+% !TeX root = ../surface-characters.tex
+\section{対数の平均による場の規格化}
+\label{sec:a-normalization-by-the-mean-of-the-logarithm}
+
+$L_i=\exp U_{B_{R_i}(z_i)}$ とし，$Z$ を $L_i$ で割ったものの
+成分を $Y_i$ の正規直交枠に移して $P_i$ とする．
+\[
+                  F_i=e^U/L_i,\qquad
+                  P_i=F_i e_i,\qquad
+                  g_i=\langle X_i,P_i\rangle_i=F_i p_i^0 .
+\]
+ここで $e_i$ は第\ref{sec:normalizing-an-almost-equality-of-the-heat-estimate}節
+の長さ一以下の場である．
+
+\begin{lemma}\label{lem:a-normalization-by-the-mean-of-the-logarithm}
+各固定した有界球上で $F_i,P_i,g_i$ は
+$L^{5/2}(m_i')$ で一様有界である．さらに，ある $\delta>0$ で
+\[
+                \sup_i\int_{B_L^i} F_i^{-\delta}\,dm_i'<\infty
+                                      \qquad(0<L<\infty)
+\]
+である．特にある部分で $g_i\to0$ が測度収束するとき，同じ部分で
+$p_i^0\to0$ も測度収束する．
+\end{lemma}
+\begin{proof}
+前節と補題\ref{lem:recovering-a-small-power-from-oscillation}
+をもとの $L R_i$ 球に使い，固定倍率の球での $U$ の平均の差の
+上界を用いれば $F_i$ の正負の冪の主張を得る．
+$|e_i|_i\le1$，$X_i$ は局所一様有界だから残る上界も従う．
+最後には $F_i<\epsilon$ の部分の質量が $C_L\epsilon^\delta$ 以下で
+あることを使う．
+\end{proof}
+
+場の大きさが平均より極端に小さい部分の上界を，
+$Z$ の零点でその逆数を定義することなく得た．

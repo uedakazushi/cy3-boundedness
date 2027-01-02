@@ -1,0 +1,71 @@
+% !TeX root = ../surface-characters.tex
+\section{切断を入れた Kähler 計量の双線型形式}
+\label{sec:a-kahler-bilinear-form-with-a-cutoff}
+
+本節から $\cN\subset A$ とし，
+命題\ref{prop:scales-where-the-heat-identities-are-nearly-equalities}に
+現れた等号の条件を調べる．
+$D v=\nabla^2v$，$X=\nabla v$，$S=C_X$，
+$H=\tr S=\langle h,X\rangle$ と書く．
+$\Gamma_2(v)$ は測度値の反復した carré du champ である．
+$v$ は $\Delta v\in W^{1,2}(m)$ である Lipschitz な $D(\Delta)$ の
+関数とする．非負の測度
+\[
+        \mathcal R_v=\Gamma_2(v)-|\mathcal S(v)|^2m
+\]
+を用いる．非負性には
+\eqref{eq:weighted-ambient-bochner-inequality}を使った．
+
+\begin{lemma}\label{lem:a-kahler-bilinear-form-with-a-cutoff}
+$\eta$ を Lipschitz 関数，$\zeta$ をその台の近くで一となる
+非負の Lipschitz 関数とする．このとき
+\begin{equation}\label{eq:a-kahler-bilinear-form-with-a-cutoff}
+ \left|\int\big(\eta(2D v:S-2H^2)+\langle d\eta,S X\rangle\big)\,dm\right|
+                 \le \|\eta\|_\infty\int\zeta\,d\mathcal R_v .
+\end{equation}
+同じ評価は，有界な $W^{1,2}(m)$ 関数 $\eta$ が
+$\{\zeta=1\}$ の内部にコンパクトな台をもつときにも成立する．
+\end{lemma}
+\begin{proof}
+\proofstep{近似列での二つの平方}
+滑らかな Ricci 平坦 Kähler 多様体で $P$ を関数 $v$ の Hessian とし，
+$J^*P(V,W)=P(JV,JW)$ とする．$\Div(J^*P)=0$ である．
+実際，正規直交基底 $e_j$ について
+$\sum_j(\nabla_{e_j}P)(Je_j,JV)$ を考え，
+$e_j$ を $Je_j$ に替えた表示との平均をとる．
+初めの二つの微分の交換子だけが残り，
+$\sum_j \Rm(e_j,Je_j,\nabla v,JV)$ の符号を除く半分となる．
+これは Ricci 形式が零だから消える．従って
+\[
+                    \int\eta\, P:J^*P=-\int (J^*P)(d\eta,dv).
+\]
+ここで微分を引数にするときは計量でベクトルに直す．
+一方，$|P|^2\pm P:J^*P=\tfrac12|P\pm J^*P|^2$ はともに非負である．
+
+\proofstep{両方の下半連続性}
+熱試験の $v$ と非負の熱試験 $\eta$ について
+\eqref{eq:weighted-ambient-bochner-inequality}の証明と同じ
+近似列で両方の平方に弱下半連続性を使う．
+$|P|^2$ の積分の極限は Bochner 公式から
+$\int\eta\,d\Gamma_2(v)$ である．
+混合する積分は上の一階の試験の式に直してから，
+勾配の強収束，一様上界，$J$ の枠成分の強収束と
+Hessian の弱収束を使う．水平成分の二つの引数に対し
+$J^*\mathcal S(v)$ は $S$ である．
+また \eqref{eq:the-normal-plane-and-the-last-complex-line}によって
+$\mathcal S(v):J^*\mathcal S(v)=2D v:S-2H^2$ である．
+よって左辺の絶対値の中の線型汎関数は，非負試験上で
+$\pm\int\eta\,d\mathcal R_v$ の間にある．
+
+\proofstep{試験の延長}
+非負の Lipschitz 試験を熱流により一様かつ $W^{1,2}$ で近似する．
+$v$ のグラフノルムでの近似では
+$\int\eta\,d\Gamma_2(v)$ を
+\eqref{eq:weighted-ambient-bochner-inequality}の左辺と
+$\int\eta(\Delta v)^2\,dm$ の和で書けばよい．
+$D v,\mathcal S(v)$ の強収束と勾配の二乗収束で極限がとれる．
+一般の Lipschitz 試験に対し正負の部分を使えば主張を得る．
+最後に台を少し広げ，一様な値の上界を保って
+$W^{1,2}$ で Lipschitz 近似する．左辺は部分列の点ごとの収束と
+$SX\in L^2$ により収束し，右辺は固定した $\zeta$ で抑えられる．
+\end{proof}

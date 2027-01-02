@@ -1,0 +1,66 @@
+% !TeX root = ../surface-characters.tex
+\section{熱核の評価が等号に近い尺度の規格化}
+\label{sec:normalizing-an-almost-equality-of-the-heat-estimate}
+
+$E_\rho(s)$ は第\ref{sec:retaining-the-squares-in-the-entropy-estimate}節の
+量である．中心 $z_i$ と $s_i\to\infty,\ \rho_i\in[0,1]$ で
+\begin{equation}\label{eq:hypothetical-vanishing-of-the-heat-error}
+                            E_{\rho_i}(s_i)\to0
+\end{equation}
+と仮定する．$\rho_i\to\rho$ とし，
+$t_i=e^{-2s_i}$，$R_i=\sqrt{2t_i}$ として
+\[
+  (Y_i,d_i,m_i',z_i)=(Y,d/R_i,m/m(B_{R_i}(z_i)),z_i)
+                         \longrightarrow (Y_*,d_*,m_*,z_*)
+\]
+と収束させる．
+$Y_*$ は非コンパクトで，本質次元が一または二の
+$\mathrm{RCD}(0,6)$ 空間である．
+この次元の制限には
+定理\ref{thm:convergence-of-area-under-changing-the-scale}の証明の
+冒頭と同じく \cite[定理2.6]{BPS} を使う．
+以下，添字 $i$ はこの尺度での量を表す．
+
+\begin{lemma}\label{lem:normalizing-an-almost-equality-of-the-heat-estimate}
+新しい単位での時刻 $1/2$ の $z_i$ からの熱核を $p_i$，
+$v_i=-\log p_i$，$X_i=\nabla_i v_i$，
+$D_i=\nabla_i^2 v_i$，$S_i=C^i_{X_i}$，$H_i=\tr S_i$ とする．
+$e_i$ は $B_0$ の成分を新しい正規直交枠で表したベクトルとする．
+\[
+      a=a_\rho,\quad b=b_\rho,\quad G=G_\rho,\qquad
+                   Q_i=(a+b)e_i\otimes e_i-bI_2
+\]
+とする．$v_i$ は局所一様有界かつ局所一様 Lipschitz で，
+固定された各有界球内で次が成立する．
+\begin{align}
+       D_i-I_2\to0,\quad S_i-Q_i\to0,\quad H_i-G\to0,\quad
+       |e_i|_i^2\to1
+                        &\qquad\text{$L^2(m_i')$ で},\notag\\
+            \Delta_i v_i\to 2+G
+                        &\qquad\text{$L^2(m_i')$ で},\notag\\
+              \int_{B_L^i}\,d\mathcal R_{v_i}^{\,i}&\longrightarrow0
+                                                    \qquad(L<\infty).
+                     \label{eq:normalizing-an-almost-equality-of-the-heat-estimate}
+\end{align}
+ここで $B_L^i=B_L^{Y_i}(z_i)$ である．
+\end{lemma}
+\begin{proof}
+$p_i=m(B_{R_i}(z_i))p_{t_i}(z_i,\cdot)$ である．
+\cite[定理11.2の証明]{XLi}で用いるガウス上下界と倍加性から
+各固定球で $p_i$ は正の二定数で挟まれる．
+時刻 $1/4$ での同じ中心からの熱核は大域的に一様有界である．
+実際，各点中心の単位球の質量の逆数は基点までの距離について
+多項式で抑えられる．
+補題\ref{lem:coordinate-tests-on-a-changing-half-plane}で用いた
+熱流の勾配評価により Lipschitz 性を得る．各 $i$ ごとには
+$v_i$ は前二節の試験である．
+
+$D_i,S_i$ はもとの枠成分で $2t_i\nabla^2 f,2t_i C_{\nabla f}$
+である．また
+$\int p_i\,d\mathcal R_{v_i}^{\,i}=\mathcal R(t_i)$ である．
+従って $E_{\rho_i}$ の非負の各項について $p_i$ の下界を使えばよい．
+$|e_i|_i^2$ には
+命題\ref{prop:scales-where-the-heat-identities-are-nearly-equalities}の
+証明末尾の評価と $a^2-b^2>0$ を使う．
+$\Delta_i v_i=\tr D_i+H_i$ から二行目も従う．
+\end{proof}

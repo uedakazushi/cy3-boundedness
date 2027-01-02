@@ -1,0 +1,46 @@
+% !TeX root = ../surface-characters.tex
+\section{主項を保つ Lipschitz 近似}
+\label{sec:a-lipschitz-truncation-leaving-the-leading-gradient}
+
+\begin{lemma}\label{lem:a-lipschitz-truncation-leaving-the-leading-gradient}
+$Y_*$ の前記の $I$ を十分大きい $B_{L/2}^*$ の中にとる．
+$B_L^i$ 上で Lipschitz 関数 $\widehat g_i$ があり，
+\begin{equation}\label{eq:a-lipschitz-truncation-leaving-the-leading-gradient}
+    \|\widehat g_i-g_i\|_2+
+          \|\nabla_i\widehat g_i-(1-a)P_i\|_2\longrightarrow0
+\end{equation}
+となる．部分列で $\widehat g_i,g_i$ は $B_{L/2}^*$ 内で
+$g\in W^{1,2}_{\mathrm{loc}}$ に局所 $L^2$ 強収束し，
+$g$ は $I$ 上で連続な代表をもつ．
+\end{lemma}
+\begin{proof}
+極大関数 $M$ では，関数を十分大きい固定球 $B_{100L}^i$ の外で
+零にしておく．$N_i\to\infty$ を十分遅くとり
+$N_i\|\epsilon_i\|_{1,B_{100L}^i}\to0$ とする．$B_L^i$ で
+\[
+        M|P_i|_i>N_i,\qquad M|\epsilon_i|_i>N_i,\qquad |g_i|>N_i
+\]
+のいずれかが成立する部分と Lebesgue 点でない部分を $D_i'$ とする．
+倍加性より極大関数の弱型 $(1,1)$ と強型 $(5/2,5/2)$ の定数は
+一様である．従って
+\[
+         N_i^2 m_i'(D_i')\le C_L\big(N_i^{-1/2}
+                          +N_i\|\epsilon_i\|_{1,B_{100L}^i}\big)=o(1).
+\]
+一次の Poincaré 不等式を半径を半分ずつにした球で足すと，
+$D_i'$ の外で $g_i$ は $C N_i$-Lipschitz である．
+\cite[補題20.9の証明]{XLi} と同じく，ここでは二点の距離の
+定数倍までの半径でよい．
+これを同じ定数で延長し，値を $[-N_i,N_i]$ に収めて
+$\widehat g_i$ とする．
+
+$D_i'$ の外では局所性により微分も一致する．その部分での誤差の
+二乗積分は $N_i\|\epsilon_i\|_{1,B_{100L}^i}$ 以下である．
+$D_i'$ 上での延長とその微分の二乗積分は $o(1)$ であり，
+$g_i,P_i$ についても $L^{5/2}$ 有界性により同じである．
+これが \eqref{eq:a-lipschitz-truncation-leaving-the-leading-gradient}
+を示す．局所 $W^{1,2}$ 有界性に
+\cite[定理4.2]{AH} のコンパクト性を使う．
+$I$ の内部では密度は局所的に正の二定数で挟まれるので，
+一次元の Sobolev の定理から連続性も従う．
+\end{proof}

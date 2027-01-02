@@ -1,0 +1,41 @@
+% !TeX root = ../surface-characters.tex
+\section{場の方向への射影の発散}
+\label{sec:the-projected-vector-and-its-divergence}
+
+\begin{lemma}\label{lem:the-projected-vector-and-its-divergence}
+同じ試験の意味で
+\[
+                                    p_i^0 A_i\simeq a
+\]
+である．
+\end{lemma}
+\begin{proof}
+$e_i$ の枠での発散に密度の対数の微分を加える．
+\eqref{eq:scalar-tests-on-the-margin-of-a-moving-gram-matrix}の
+第一項の跡は $-\tr C^i_{e_i}$ だから，第二項の跡だけが残り，
+\[
+      \Div_{m_i'} e_i=A_i+O(R_i)
+\]
+となる．これは上の試験に対する式である．
+実際，少し広い Gram 行列の切断と空間の切断を掛けて
+$e_i$ を二つの勾配と有界な $W^{1,2}$ 係数で書ける．
+発散の積の微分則と
+$\Delta_i\phi_i^j=\tr\nabla_i^2\phi_i^j+\tr C^i_{V_i^j}$
+からこの式になる．
+$\eta_i$ の零集合でその微分もほとんど至る所零なので，
+試験の積分には切断の微分は残らない．
+
+また $p_i^0$ を微分すると，指定した部分で
+\[
+       dp_i^0(e_i)=D_i(e_i,e_i)
+                -C^i(X_i,e_i,e_i)+p_i^0 A_i+O(R_i|X_i|_i)
+              =1-a+p_i^0 A_i+o_{L^2}(1).
+\]
+よって $Y_i^0$ の発散を同じ枠で計算すれば
+\[
+                  k\simeq(a+b)(1-a+2p_i^0 A_i)-bn
+\]
+となる．左辺には \eqref{eq:two-divergence-equations-at-the-normalized-scale}を
+用いた．定数の等式 \eqref{eq:the-two-different-divergences}を引けば
+結論を得る．
+\end{proof}

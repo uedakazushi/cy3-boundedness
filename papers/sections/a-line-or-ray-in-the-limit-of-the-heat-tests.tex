@@ -1,0 +1,44 @@
+% !TeX root = ../surface-characters.tex
+\section{一次元の極限で使う区間}
+\label{sec:a-line-or-ray-in-the-limit-of-the-heat-tests}
+
+ここから一次元の可能性を調べる．
+\cite[定理1.1]{KL} の一次元の分類と非コンパクト性から，
+$Y_*$ は直線または閉半直線である．
+内部の座標を $x$ とする．
+$m_*=\omega(x)\,dx$ であり，内側で密度は正で局所 Lipschitz である．
+実際，補題\ref{lem:any-flat-half-plane-tangent-and-its-measure}と
+同じ球の補間で，半径 $\delta$ の区間の質量を $2\delta$ で割った
+ものの六乗根は内部で凹である．
+その六乗は局所積分が一様有界なので，内側で局所一様に収束する
+部分列をとれる．区間での平均をとった測度は弱く $m_*$ に収束するため，
+密度の表示と主張を得る．以下では開区間内だけを使う．
+
+\begin{lemma}\label{lem:a-line-or-ray-in-the-limit-of-the-heat-tests}
+部分列で $v_i$ は関数 $v$ に局所一様収束する．内部では
+$v$ は $C^1$ で
+\[
+                        (\omega v')'=n\omega .
+\]
+従ってある相対コンパクトな開区間 $I$ で $|v'|$ に正の下界がある．
+$|X_i|_i^2$ はその近傍で $(v')^2$ に $L^2$ で強収束する．
+\end{lemma}
+\begin{proof}
+補題\ref{lem:normalizing-an-almost-equality-of-the-heat-estimate}
+による有界性と Laplacian の収束を用い，
+\cite[定理4.2，4.4]{AH} により
+$\Delta_*v=n$ を得る．勾配の二乗長の局所 $L^1$ 強収束と
+勾配の局所一様上界から，二乗長は局所 $L^2$ でも強収束する．
+内部では密度が上下から正の定数で局所的に抑えられるから
+Sobolev 微分は通常の一次元の弱微分である．
+従って上の方程式が成立し，$\omega v'$ は $C^1$ の代表をもち，
+その微分は正である．これで区間 $I$ を選べる．
+\end{proof}
+
+区間 $I$ にコンパクトな台をもつ $C^1$ 関数は
+$\chi(v)$ と書ける．ここで $\chi$ は $v(I)$ にコンパクトな台をもつ
+$C^1$ 関数である．$Y_i$ では $\chi(v_i)$ を共通空間の
+Lipschitz 切断と掛けて使う．切断は極限で
+$I$ の中に台をもち，$\chi(v)$ の台の近くで一とする．
+局所一様収束により，切断の微分が現れる範囲では十分大きい $i$ で
+$\chi(v_i)=0$ とできる．このようにして得る試験を $\eta_i$ と書く．

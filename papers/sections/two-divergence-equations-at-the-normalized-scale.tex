@@ -1,0 +1,39 @@
+% !TeX root = ../surface-characters.tex
+\section{規格化した尺度での二つの発散}
+\label{sec:two-divergence-equations-at-the-normalized-scale}
+
+以下，$\eta_i$ はある固定した有界球に台をもち
+\begin{equation}\label{eq:tests-of-bounded-size-and-energy}
+          \sup_i\big(\|\eta_i\|_\infty+\||d\eta_i|_i\|_{L^2(m_i')}\big)
+                                                            <\infty
+\end{equation}
+である $W^{1,2}(m_i')$ 試験とする．
+\[
+           p_i^0=\langle X_i,e_i\rangle_i,\qquad
+             Y_i^0=Q_i X_i=(a+b)p_i^0 e_i-bX_i
+\]
+とする．上付き零のある $p_i^0$ は熱核と区別する．
+
+\begin{proposition}\label{prop:two-divergence-equations-at-the-normalized-scale}
+任意の上の試験に対し
+\begin{align}
+       \int\big(d\eta_i(X_i)+n\eta_i\big)\,dm_i'&\to0,\notag\\
+       \int\big(d\eta_i(Y_i^0)+k\eta_i\big)\,dm_i'&\to0 .
+                  \label{eq:two-divergence-equations-at-the-normalized-scale}
+\end{align}
+\end{proposition}
+\begin{proof}
+第一式には $\Delta_i v_i\to n$ を使う．
+第二式には
+補題\ref{lem:a-kahler-bilinear-form-with-a-cutoff}を使う．
+固定した少し大きい球で $\mathcal R_{v_i}^{\,i}$ の質量は
+零に近づく．$S_i X_i-Y_i^0$ は局所 $L^2$ で零に近づき，
+$2D_i:S_i-2H_i^2\to2G-2G^2$ は局所 $L^1$ で成立する．
+これで主張を得る．
+\end{proof}
+
+以下の二次元と一次元の場合に共通の矛盾は次のものである．
+ある試験 $\eta_i$ で $\int\eta_i\,dm_i'$ が正の極限をもち，
+$d\eta_i(Y_i^0-aX_i)$ の積分が零に近づけば $k=an$ となる．
+係数が $-b$ の場合にも $k=-bn$ となる．いずれも
+\eqref{eq:the-two-different-divergences}に反する．

@@ -1,0 +1,32 @@
+% !TeX root = ../surface-characters.tex
+\section{開区間での二つの発散の両立不可能性}
+\label{sec:incompatibility-on-an-open-interval}
+
+\begin{theorem}\label{thm:incompatibility-on-an-open-interval}
+\eqref{eq:hypothetical-vanishing-of-the-heat-error}の下で
+$Y_*$ の本質次元が一となることもない．
+\end{theorem}
+\begin{proof}
+前節の $g$ が $I$ 上のある点で零でなければ，その点の近くの
+開区間で $g$ は零にならない．$1-a>0$ なので
+\eqref{eq:the-two-one-dimensional-equations-for-the-pairing} より，
+そこで $g'$ はほとんど至る所零でなく，$\xi_0=a v'$ となる．
+両辺に $\omega$ を掛け微分すると $k=an$ である．
+これは \eqref{eq:the-two-different-divergences} に反する．
+
+従って $g=0$ が $I$ で成立する．今度は
+補題\ref{lem:a-normalization-by-the-mean-of-the-logarithm}から
+$p_i^0\to0$ が局所的に測度収束する．
+すなわち $I$ の任意のコンパクトな部分を含む相対コンパクトな
+開部分区間に台をもつ切断を使ってこの収束が成立する．
+$p_i^0$ は局所一様有界であり，
+\[
+    \langle X_i,Y_i^0\rangle_i
+                    =(a+b)(p_i^0)^2-b|X_i|_i^2
+\]
+の弱極限は $-b(v')^2$ である．よって $\xi_0=-b v'$ となり，
+同様に $k=-bn$ となる．これも矛盾である．
+\end{proof}
+
+$g$ が消える場合に，$Y_i^0$ の極限での接成分を決めるには，
+規格化した $F_i$ が零に近い部分の制御を必要とした．

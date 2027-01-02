@@ -1,0 +1,44 @@
+% !TeX root = ../surface-characters.tex
+\section{等号に近い極限では二勾配が独立になれない}
+\label{sec:no-two-independent-directions-at-equality}
+
+\begin{theorem}\label{thm:no-two-independent-directions-at-equality}
+\eqref{eq:hypothetical-vanishing-of-the-heat-error}の下で
+$Y_*$ の本質次元は一である．
+\end{theorem}
+\begin{proof}
+本質次元二なら，極限のある有界球の正の測度の部分で
+二つの試験の Gram 行列が正定値になるようにできる．
+必要な近似も含めて述べる．
+極限で有界な台をもつ Lipschitz 関数 $h$ に対する
+$\phi=(1-\Delta_*)^{-1}h$ は，このような $h$ を動かせば
+$W^{1,2}$ に稠密である．実際，$h$ が $L^2$ に稠密で，
+$D(\Delta_*)$ が $W^{1,2}$ に稠密である．
+可算稠密な族の勾配はほとんど至る所で接加群を張るから，
+二つの $\phi$ で上の独立性が得られる．
+
+$h$ を共通空間で有界 Lipschitz に延長し，有界部分で切断して
+$Y_i$ に制限した $h_i$ により，$\phi_i=(1-\Delta_i)^{-1}h_i$
+を作る．補題\ref{lem:coordinate-tests-on-a-changing-half-plane}
+の証明の resolvent の部分はこの $h$ にも使える．
+すなわち一様な値と勾配の上界，$\Delta_i\phi_i$ の大域的な
+二乗上界，\cite[定理4.2，4.4]{AH}による局所での勾配の内積の
+強収束が得られる．$\Delta_i\phi_i=\phi_i-h_i$ は
+$W^{1,2}$ に属する．従って前節までの試験に使える．
+
+二つのこのような試験に対し，$\eta_i$ を
+$\chi(\mathsf G_i)$ と空間の切断の積にとる．
+$\chi$ は正定値行列の空間にコンパクトな台をもつ非負の
+滑らかな関数で，$\lim\int\eta_i\,dm_i'>0$ となるようにできる．
+空間の切断は中心からの距離でとり，一様 Lipschitz でよい．
+$\eta_i$ の微分も固定した有界球の中の
+$\{\mathsf G_i\in\operatorname{supp}\chi\}$ の外でほとんど至る所零である．
+従って命題\ref{prop:an-algebraic-constraint-on-the-transverse-component}
+と微分の二乗上界から
+$\int d\eta_i(Y_i^0-aX_i)\,dm_i'\to0$ となる．
+これは \eqref{eq:two-divergence-equations-at-the-normalized-scale}
+と $k\ne an$ に矛盾する．
+\end{proof}
+
+この証明には，極限での二次元の接続の滑らかさや，
+三次形式の全成分の強収束を用いていない．

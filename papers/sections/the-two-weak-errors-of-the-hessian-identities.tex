@@ -1,0 +1,53 @@
+% !TeX root = ../surface-characters.tex
+\section{Bochner 不等式の差の偏極}
+\label{sec:the-two-weak-errors-of-the-hessian-identities}
+
+前節の $v$ と同様の二関数 $v,\phi$ に対し，
+$\mathcal R_{v,\phi}$ を $\mathcal R_v$ の偏極とする．
+$Y'=\nabla\phi$ と書く．
+
+\begin{lemma}\label{lem:the-two-weak-errors-of-the-hessian-identities}
+前節と同じ試験 $\eta,\zeta$ について
+\begin{align}
+ &\left|\int\big\{\Delta v(\eta\Delta\phi+\langle d\eta,d\phi\rangle)
+            -D v(d\eta,d\phi)-\eta\,\mathcal S(v):\mathcal S(\phi)\big\}\,dm\right|
+      \notag\\
+ &\qquad\le\|\eta\|_\infty
+        \left(\int\zeta\,d\mathcal R_v\right)^{1/2}
+                    \left(\int\zeta\,d\mathcal R_\phi\right)^{1/2}.
+                        \label{eq:the-two-weak-errors-of-the-hessian-identities}
+\end{align}
+ここで最後の内積は
+\[
+            D v:D\phi+S:C_{Y'}+2H\tr C_{Y'}
+\]
+である．
+\end{lemma}
+\begin{proof}
+Lipschitz 試験について
+\[
+   \int\eta\,d\Gamma_2(v,\phi)=
+            \int\{\Delta v(\eta\Delta\phi+\langle d\eta,d\phi\rangle)
+                                        -D v(d\eta,d\phi)\}\,dm .
+\]
+実際，$\eta$ も熱試験として
+$\tfrac12\Delta\langle dv,d\phi\rangle$ に部分積分を行い，
+$d\Delta v,d\Delta\phi$ の項から微分を移す．
+二つの Hessian のうち $D\phi$ を含む項については
+\begin{align*}
+ \int D\phi(d\eta,dv)\,dm
+   &=-\int\langle d\eta,d\phi\rangle\Delta v\,dm
+                                -\int D\eta(d\phi,dv)\,dm\\
+   &=\int\{-\langle d\eta,d\phi\rangle\Delta v
+                +\langle d\eta,dv\rangle\Delta\phi+D v(d\eta,d\phi)\}\,dm
+\end{align*}
+を使えば表示を得る．最終式には $\eta$ の一階微分しかないので，
+熱流による近似で Lipschitz 試験にも成立する．
+$\mathcal R_{\lambda v+\mu\phi}$ は任意の実係数で非負の測度だから
+偏極は二つの対角項に関する Cauchy--Schwarz の不等式を満たす．
+前節と同じ台を保つ近似で有界な Sobolev 試験にも従う．
+最後の内積には $\cN\subset A$ でのブロックの表示を使った．
+\end{proof}
+
+以下，$\eta$ は列に依存し，値と微分の二乗積分に上界を課す．
+右辺に $\eta$ の微分が現れないことを利用する．

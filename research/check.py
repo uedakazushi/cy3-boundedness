@@ -3926,4 +3926,31 @@ def check_heat_entropy_and_mass():
     assert P>(13+sqrt(21))/8 and simplify(P-1-(9-sqrt(6))/(10*(5-sqrt(21))))==0
 check_heat_entropy_and_mass()
 
+# Surface characters §§240–259. The two contractions of the
+# ambient Hessian, the two divergences and the transverse equations.
+def check_heat_equality_obstruction():
+    from sympy import Matrix, diag, eye, zeros, trace
+    u,v,z,r,s,t=symbols("u v z r s t")
+    D=Matrix([[u,v],[v,z]])
+    S=Matrix([[r,s],[s,t]])
+    J=zeros(6)
+    J[2:4,0:2]=eye(2)
+    J[0:2,2:4]=-eye(2)
+    J[5,4]=1
+    J[4,5]=-1
+    P=diag(D,S,trace(S),-trace(S))
+    assert expand(trace(P*J.T*P*J)-2*trace(D*S)+2*trace(S)**2)==0
+    a,b,p,q,A,B,D=symbols("a b p q A B D")
+    G=a-b
+    n=2+G
+    k=2*G-2*G**2
+    error=G-a*a-b*b-2*G**2
+    assert expand(a*(1-2*G-a)-b*(1-2*G+b)-error)==0
+    assert expand(k-((a+b)*(1+a)-b*n)-error)==0
+    assert expand(a*n-k-(a+b)*(1-b)+error)==0
+    assert expand((a+b)*(1-a+2*p*A)-b*n-k+error-2*(a+b)*(p*A-a))==0
+    assert expand(p*(a-p*A)+q*q*D-p*(a-p*A-q*B)-q*(p*B+q*D))==0
+    assert R(1,2)+R(2,5)==R(9,10)
+check_heat_equality_obstruction()
+
 print("Auxiliary equalities and finite checks passed.")

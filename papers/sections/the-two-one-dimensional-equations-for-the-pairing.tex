@@ -1,0 +1,58 @@
+% !TeX root = ../surface-characters.tex
+\section{内積の極限が満たす二つの一次方程式}
+\label{sec:the-two-one-dimensional-equations-for-the-pairing}
+
+$Y_i^0$ は局所一様有界である．
+$\langle X_i,Y_i^0\rangle_i$ の部分列の局所 $L^2$ 弱極限を $I$ で
+$v'\xi_0$ と書く．$|v'|$ は正の下界をもつから
+$\xi_0$ は局所有界である．
+
+\begin{proposition}\label{prop:the-two-one-dimensional-equations-for-the-pairing}
+$I$ で次が成立する．
+\begin{align}
+         (\omega \xi_0)'&=k\omega,\notag\\
+          g' v'&=(1-a)g,\qquad g'\xi_0=a(1-a)g .
+                         \label{eq:the-two-one-dimensional-equations-for-the-pairing}
+\end{align}
+第一式は弱微分の式であり，第二行はほとんど至る所の等式である．
+\end{proposition}
+\begin{proof}
+$\eta=\chi(v)\in C_c^1(I)$ に対し
+第\ref{sec:a-line-or-ray-in-the-limit-of-the-heat-tests}節末尾の
+$\eta_i$ を用いる．
+\eqref{eq:two-divergence-equations-at-the-normalized-scale} の
+第二式で極限をとると
+\[
+                  \int_I(\eta'\xi_0+k\eta)\omega\,dx=0
+\]
+である．$\chi'(v_i)$ には固定した切断を掛けるため，
+ここでは $I$ の内側での弱収束しか必要としない．
+特に $\omega\xi_0$ は $C^1$ の代表をもつ．
+
+次に $\eta_i\psi(\widehat g_i)$ を二式に使う．ここで $\psi$ は
+有界で微分も有界な $C^1$ 関数である．
+前節により試験は \eqref{eq:tests-of-bounded-size-and-energy}
+を満たす．局所 $L^2$ で
+\[
+ \begin{split}
+      d\widehat g_i(X_i)-(1-a)g_i&\longrightarrow0,\\
+      d\widehat g_i(Y_i^0)-a(1-a)g_i&\longrightarrow0
+ \end{split}
+\]
+となる．第二式では
+$\langle P_i,Y_i^0\rangle_i-a g_i
+            =(a+b)(|e_i|_i^2-1)g_i$ に $g_i$ の $L^{5/2}$ 上界と
+$|e_i|_i^2\to1$ を用いた．$\psi(\widehat g_i),\psi'(\widehat g_i)$
+は局所 $L^2$ 強収束する．従って
+\[
+ \begin{split}
+     \int_I\big((\eta'v'+n\eta)\psi(g)+
+                         \eta\psi'(g)(1-a)g\big)\omega\,dx&=0,\\
+     \int_I\big((\eta'\xi_0+k\eta)\psi(g)+
+                         \eta\psi'(g)a(1-a)g\big)\omega\,dx&=0 .
+ \end{split}
+\]
+最初の項をそれぞれ $(\omega v')'=n\omega$ と第一式によって
+部分積分する．$\psi$ を $\eta$ の台上での $g$ の値域の近傍で
+恒等写像にとれる．従って主張を得る．
+\end{proof}

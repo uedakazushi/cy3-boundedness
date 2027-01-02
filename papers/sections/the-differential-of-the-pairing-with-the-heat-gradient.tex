@@ -1,0 +1,48 @@
+% !TeX root = ../surface-characters.tex
+\section{熱核の勾配との内積の微分}
+\label{sec:the-differential-of-the-pairing-with-the-heat-gradient}
+
+\begin{lemma}\label{lem:the-differential-of-the-pairing-with-the-heat-gradient}
+$g_i$ は $W^{1,10/9}$ に属し，局所的に
+\begin{equation}\label{eq:the-differential-of-the-pairing-with-the-heat-gradient}
+             \nabla_i g_i=(1-a)P_i+\epsilon_i,\qquad
+                         \|\epsilon_i\|_{L^{10/9}(m_i')}\to0
+\end{equation}
+である．この微分の長さを，切断後の Lipschitz 近似における
+上勾配として使える．
+\end{lemma}
+\begin{proof}
+固定した $i$ で，まず熱試験 $v$ ともとの $Z$ を使えば
+\begin{equation}\label{eq:the-uncut-scalar-pairing}
+          \nabla\langle Z,\nabla v\rangle
+                              =\nabla v+(\nabla^2v-C_{\nabla v})Z
+\end{equation}
+である．この式を枠の正の閾値の外にも使える理由を述べる．
+ほとんど全ての辺上で左辺の内積を与える関数は絶対連続であり，
+両端とほとんど全ての時刻で指定した値に一致する．
+実際，$Z$ の辺上の式と熱勾配の共変微分の式から右辺の微分を得る．
+辺は開区間で正則測地線であり，有限な閉部分区間は
+第\ref{sec:scalar-integration-on-a-collapsed-surface}節の
+議論で枠の閾値を使って扱える．端点はほとんど確実に正則で
+枠があり，同じ議論が使える．
+右辺は $|Z|\in L^{5/2}(m)$ と $\mathcal S(v)\in L^2(m)$ により
+$L^{10/9}(m)$ に属する．
+従って，第\ref{sec:signed-gradients-and-levels-on-a-surface}節と同じく
+\cite[補題20.9の証明]{XLi} の極大関数による延長を用いれば，
+スカラーは $W^{1,10/9}$ で，微分は正の閾値上で同定される．
+特に一次の Poincaré 不等式にその微分の長さを使える．
+ここでゼロでない閾値を一様に選ぶ必要はない．
+
+次にグラフノルム近似により \eqref{eq:the-uncut-scalar-pairing}
+を $v_i$ に使う．実際，勾配，水平 Hessian，三次形式の収縮が
+二乗収束し，$Z$ を掛けたときも $L^{10/9}$ で収束する．
+新しい単位では
+\[
+            \nabla_i g_i=(R_i/L_i)X_i+(D_i-S_i)P_i
+\]
+である．$L_i\ge1$ であり，
+$(D_i-I_2)P_i$ と $(S_i-Q_i)P_i$ は前節の上界によって
+局所 $L^{10/9}$ で零に近づく．
+最後に $Q_i P_i-aP_i=(a+b)(|e_i|_i^2-1)P_i$ にも
+同じ収束を使えばよい．
+\end{proof}

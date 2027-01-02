@@ -1,0 +1,33 @@
+% !TeX root = ../surface-characters.tex
+\section{直交成分に課される代数的条件}
+\label{sec:an-algebraic-constraint-on-the-transverse-component}
+
+\begin{proposition}\label{prop:an-algebraic-constraint-on-the-transverse-component}
+前二節の状況で，任意の固定した有界球と
+正定値行列の空間の任意のコンパクト部分 $\mathcal K$ に対し，
+その球の $\{\mathsf G_i\in\mathcal K\}$ 上で
+\[
+               \int q_i^2\,dm_i'\to0,\qquad
+                      \int |Y_i^0-aX_i|_i^2\,dm_i'\to0 .
+\]
+\end{proposition}
+\begin{proof}
+\eqref{eq:the-trace-of-the-cubic-in-the-marked-direction}の
+第二式で，前節から $p_i^0(a-p_i^0 A_i)\simeq0$ である．
+よって $q_i^2 D_i'\simeq0$ であり，第一式から
+$q_i^2 A_i\simeq0$ となる．これに $p_i^0$ を掛け，
+再び前節を用いれば $a q_i^2\simeq0$ となる．
+ここで掛けた $p_i^0,q_i^2$ は全て
+補題\ref{lem:scalar-tests-on-the-margin-of-a-moving-gram-matrix}
+で許された多項式である．
+
+$\mathcal K$ の近くで一の非負の滑らかな Gram 行列の切断と
+固定球で一の非負の空間の切断の積を用いる．
+この試験は \eqref{eq:tests-of-bounded-size-and-energy}を満たすから，
+$q_i^2\ge0$ より第一の結論を得る．第二の結論は
+\[
+     |Y_i^0-aX_i|_i^2
+       =(a+b)^2|p_i^0 e_i-X_i|_i^2\le(a+b)^2 q_i^2
+\]
+による．
+\end{proof}

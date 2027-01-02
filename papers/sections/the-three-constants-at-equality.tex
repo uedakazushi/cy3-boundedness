@@ -1,0 +1,33 @@
+% !TeX root = ../surface-characters.tex
+\section{等号で現れる三つの定数}
+\label{sec:the-three-constants-at-equality}
+
+\begin{lemma}\label{lem:the-three-constants-at-equality}
+前節の $a,b,G$ は
+\begin{align}
+       0<b<a<1,\quad G=a-b>0,\qquad
+        a^2+b^2+2G^2=G,\qquad 1-2G-a>0
+                 \label{eq:the-three-constants-at-equality}
+\end{align}
+を満たす．特に
+\[
+      \frac{1-2G-a}{1-2G+b}=\frac{b}{a}.
+\]
+$n=2+G$，$k=2G-2G^2$ とおくと
+\begin{equation}\label{eq:the-two-different-divergences}
+               k=(a+b)(1+a)-bn,\qquad -bn<k<an .
+\end{equation}
+\end{lemma}
+\begin{proof}
+\eqref{eq:the-three-coefficients-of-the-matrix}で
+$c_\rho x_\rho=G_\rho$ であるから，
+\eqref{eq:a-matrix-square-for-the-mass-of-the-field}の証明の三式から
+$G=a-b=a^2+b^2+2G^2$ を得る．
+従って $a(1-2G-a)=b(1-2G+b)$ であり，
+$G<1/2$ なのでこの両辺は正である．
+$k=G+a^2+b^2$ だから最後の等式となる．
+$an-k=(a+b)(1-b)>0$ も従う．
+\end{proof}
+
+$n$ は Laplacian の極限値であり，本質次元を表さない．
+次に二つの場の発散がそれぞれ $n$ と $k$ に近づくことを示す．

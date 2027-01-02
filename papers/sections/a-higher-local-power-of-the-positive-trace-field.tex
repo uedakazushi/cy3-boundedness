@@ -1,0 +1,27 @@
+% !TeX root = ../surface-characters.tex
+\section{正の跡をもつ場の局所高次積分}
+\label{sec:a-higher-local-power-of-the-positive-trace-field}
+
+\begin{lemma}\label{lem:a-higher-local-power-of-the-positive-trace-field}
+任意の $2<p<3$ に対して，半径 $1/4$ 以下の全ての球 $B$ で
+\[
+                         \|e^U\|_{p,B}\le C_p e^{U_B}
+\]
+となる．
+\end{lemma}
+\begin{proof}
+命題\ref{prop:a-local-square-estimate-for-the-affine-field}の証明で
+$\alpha=p/2$，
+$F=e^{\alpha U}/(1+e^{\alpha U}/N)$ とする．
+$U$ に関する微分は $0\le F'\le \alpha F$ を満たす．
+$\|\eta F\|_2\|D\|_2$ の係数は $2\alpha/3<1$ になり，
+$\mathcal B(v)$ による項の係数は $\alpha/2$ 以下である．
+従って同じ吸収と補間で任意の十分小さい $\delta'>0$ に対し
+$\|F\|_{2,B}\le C_{p,\delta'}\|F\|_{\delta',2B}$ となる．
+補題\ref{lem:recovering-a-small-power-from-oscillation}の
+$\delta$ に対し $\alpha\delta'\le\delta$ とし，
+$N\to\infty$ とすればよい．
+\end{proof}
+
+以下では $p=5/2$ とする．局所 $L^2$ に有界な誤差と掛けたとき
+$L^{10/9}$ で評価できることと，二乗積分の一様可積分性を使う．
