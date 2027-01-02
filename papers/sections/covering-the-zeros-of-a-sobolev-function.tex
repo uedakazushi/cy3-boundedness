@@ -1,0 +1,45 @@
+% !TeX root = ../surface-characters.tex
+\section{Sobolev 関数が消える点の被覆}
+\label{sec:covering-the-zeros-of-a-sobolev-function}
+
+集合 $D$ について
+\[
+          \mathcal C^\alpha(D)=
+             \inf_{D\subset\bigcup_j B_{\rho_j}(z_j)}
+                                         \sum_j\rho_j^\alpha
+\]
+と書く．開球による Hausdorff 内容である．
+\begin{lemma}\label{lem:covering-the-zeros-of-a-sobolev-function}
+$\alpha>2/5$，$h\in W^{1,2}(m)$，
+$D\subset B=B_r(z)$ とする．全ての $b\in D$ に対し
+$h_{B_t(b)}\to1$ とする．このとき
+\begin{equation}\label{eq:covering-the-zeros-of-a-sobolev-function}
+    \mathcal C^\alpha(D)\le\frac{C_\alpha r^\alpha}{m(B)}
+               \int_{2B}(|h|^2+r^2|dh|^2)\,dm .
+\end{equation}
+\end{lemma}
+\begin{proof}
+$\|h\|_{2,2B}$ がある小さい定数以上なら，球 $B$ 一つでよい．
+そうでないとき，倍加性から $b\in D$ で
+$|h_{B_{r/8}(b)}|\le1/2$ としてよい．
+$t_j=2^{-j}r/8$ として，Poincaré 不等式で平均の差を足すと
+\[
+    \tfrac12\le C\sum_{j\ge0}t_j
+                     \left(\frac{\int_{B_{4t_j}(b)}|dh|^2\,dm}
+                                      {m(B_{4t_j}(b))}\right)^{1/2}.
+\]
+$N=12/5$ とする．分母は $c(t_j/r)^N m(B)$ 以上である．
+従って少なくとも一つの $j$ で
+\[
+      \int_{B_{4t_j}(b)}|dh|^2\,dm
+                   \ge c_\alpha(t_j/r)^\alpha m(B)/r^2
+\]
+となる．実際，全てで逆の狭義不等式なら前の和は
+$C\sqrt{c_\alpha}\sum_{j\ge0}2^{-j(2+\alpha-N)/2}$ で抑えられ，
+$c_\alpha$ を小さくとれば矛盾する．
+これらの $B_{4t_j}(b)\subset2B$ から互いに素なものを選び，
+その五倍球で $D$ を覆えばよい．
+\end{proof}
+
+$2/5$ は質量比の指数 $12/5$ と微分の積分の指数二の差である．
+零点を調べるときは $h$ に勾配の長さの一からの不足を使う．

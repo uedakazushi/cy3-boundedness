@@ -1,0 +1,42 @@
+% !TeX root = ../surface-characters.tex
+\section{極限の中で勾配の下界が得られない閉集合}
+\label{sec:a-closed-set-on-the-measured-tangent}
+
+完備な測度付き極限 $Z$ に対し，$Z$ の開集合 $O$ で
+\[
+     \exists\, v^1,\ldots,v^k\in D(\Delta_Z),\qquad
+                  \sum_a|dv^a|^2\ge1
+          \quad\text{$O$ 上で $\mathfrak m$ ほとんど至る所}
+\]
+となるものの和集合の補集合を $\mathcal Z(Z)$ と書く．
+これは閉集合である．ここで一という下界は関数の定数倍で
+任意の正の定数に替えてよい．
+
+\begin{proposition}\label{prop:a-closed-set-on-the-measured-tangent}
+前節の収束と $\alpha>2/5$ の下で，ある有界球の中にある
+$K_i\subset D_{0,i}$ が
+$\mathcal C_i^\alpha(K_i)\ge c>0$ を満たすとする．
+$\overline{K_i}$ の Hausdorff 極限を部分列で $K\subset Z$ とする．
+このとき
+\[
+                   \mathcal C^\alpha_Z(K\cap\mathcal Z(Z))
+                                                  \ge 2^{-\alpha}c .
+\]
+\end{proposition}
+\begin{proof}
+$K\cap\mathcal Z(Z)$ を $Z$ で半径 $\rho_j$ の開球で覆い，
+有限部分被覆をとる．共通空間の同じ開球を考える．
+これらの和集合の外側に残る $K$ の部分はコンパクトで，
+$\mathcal Z(Z)$ と交わらない．従って有限個の試験を合わせれば，
+この残りの近傍全体で前節の仮定が満たされる．
+そのコンパクト部分のある開近傍内の $K_i$ の内容は零に近づく．
+十分先で $K_i$ はこの近傍と有限個の開球で覆われる．
+各球と $Y_i$ の交わりは，空でなければ
+$Y_i$ 内に中心をもつ半径 $2\rho_j$ の球で覆える．
+よって $c\le 2^\alpha\sum_j\rho_j^\alpha$ である．
+\end{proof}
+
+極限での下界は，$K$ 自身の内容だけでなく，その中の
+$\mathcal Z(Z)$ との交わりの内容について成り立つ．
+各点で別々の試験を選べるのは，有限個の族を一つにまとめた
+前節の評価による．

@@ -647,3 +647,36 @@ Kähler 形式を用いた部分積分により Bochner 不等式の差を評価
 本質次元一の極限を除く．結論は
 定理\ref{thm:uniform-strictness-in-the-entropy-estimate}と
 系\ref{cor:a-strict-increase-of-the-required-dimension}による．
+
+\subsection{同じ境界点で必要な二次元の接空間}
+
+\begin{theorem}\label{thm:surface-tangents-and-many-possible-base-points}
+境界の小弧で，等温座標の実部 $x$ に対し
+$\|\,|dx|\,\|_{2,B_r(b)}\to0$ となる点の集合を $D_0$ とする．
+\begin{enumerate}
+ \item $J\cH\subset E$ とする．$D_0$ のうち Hausdorff 次元 $2/5$
+ 以下の集合を除き，ある測度付き接空間は本質次元二で，
+ 直線を含まず，どの点も極としない．極とは，そこから出る
+ 半直線で全体を覆える点である．また
+ $\operatorname*{ess\,sup}_{B_r(b)}w\to0$ である．
+ \item 定理\ref{thm:the-strict-exponents-for-a-residual-set}の下で
+ $\gamma=(11-\sqrt6)/10+\varepsilon$ とする．
+ 同定理の次数の下界を満たし第一項の結論をもつ $b\in D_0$ のうち，
+ その二次元の接空間の基点を $\gamma$ 次元 Hausdorff 測度が
+ 正の集合の任意の点に移した距離空間も同じ $b$ の接空間になるものは，
+ $\gamma$ 次元 Hausdorff 測度が正である．
+\end{enumerate}
+\end{theorem}
+
+命題\ref{prop:correcting-a-test-near-a-boundary-point}で
+面積調和関数による勾配の零の条件を一般の試験に使う．
+定理\ref{thm:boundary-zeros-against-general-laplacian-tests}の
+内容の評価と Ambrosio--Honda \cite[定理4.2，4.4]{AH} により，
+拡大した空間の関数で零集合の大きさを制限できる．
+Gigli の分裂定理 \cite[定理1.4]{Gigli} と
+距離の Laplacian 比較 \cite[系5.15]{Diff} を用い，
+定理\ref{thm:repointing-a-tangent-at-many-boundary-zeros}で
+必要な接空間を得る．
+定理\ref{thm:a-two-dimensional-tangent-without-any-pole}と
+命題\ref{prop:divergence-of-the-corrected-entropy-at-a-residual-point}
+は，この結果を流束と密度に適用する．

@@ -1,0 +1,30 @@
+% !TeX root = ../surface-characters.tex
+\section{零集合が残る極限に直線がないこと}
+\label{sec:exclusion-of-lines-from-the-limit-with-many-zeros}
+
+ここでの直線とは，両方向に無限に延び，全ての二点間で
+距離を保つ $\R$ からの写像の像である．
+
+\begin{lemma}\label{lem:exclusion-of-lines-from-the-limit-with-many-zeros}
+前節の $\mathcal Z(Z)$ は，$Z$ が直線を含めば空である．
+従って命題\ref{prop:a-closed-set-on-the-measured-tangent}の
+仮定を満たす極限に直線はない．
+\end{lemma}
+\begin{proof}
+Gigli の分裂定理 \cite[定理1.4]{Gigli}により $Z$ は
+測度も含めて $Z'\times\R$ と同型となる．
+$\R$ の座標 $x$ は局所で $|dx|=1$ を満たす弱調和関数である．
+実際，\cite[定理6.1，系6.2]{Gigli}から微分の長さを得て，
+偏極によりコンパクトな台をもつ Lipschitz 試験 $\eta$ に対し
+$\langle dx,d\eta\rangle=\partial_x\eta$ である．
+$\R$ 因子で先に積分すればその積分は零である．
+
+任意の点の近くで一となるコンパクトな台をもつ Lipschitz 切断
+$\psi$ を $\Delta_Z\psi$ が有界となるようにとる
+\cite[(2.3)]{AH}．積の微分則から $\psi x\in D(\Delta_Z)$ で，
+その点の近くで微分の長さは一である．
+これで $\mathcal Z(Z)=\varnothing$ を得る．
+\end{proof}
+
+この議論は直線が基点を通ることを要しない．
+積のもう一方の因子の境界での微分条件を別に調べる必要もない．

@@ -1,0 +1,41 @@
+% !TeX root = ../surface-characters.tex
+\section{一般の Laplacian の試験と境界の零集合}
+\label{sec:boundary-zeros-against-general-laplacian-tests}
+
+$V=(v^1,\ldots,v^k)$ に対し
+\[
+       |dV|^2=\sum_a|dv^a|^2,\qquad
+                    |\nabla^2 V|^2=\sum_a|\nabla^2 v^a|^2
+\]
+を使う．以下，$t_+=\max\{t,0\}$ である．
+
+\begin{theorem}\label{thm:boundary-zeros-against-general-laplacian-tests}
+$\cN\subset E$ とし，$v^a\in D(\Delta)$ とする．
+$\alpha>2/5$，$B=B_r(z)$ に対し，
+\begin{equation}\label{eq:boundary-zeros-against-general-laplacian-tests}
+   \mathcal C^\alpha(D_0\cap B)
+     \le\frac{C_\alpha r^\alpha}{m(B)}
+           \int_{5B}\left((1-|dV|)_+^2+r^2|\nabla^2 V|^2\right)dm .
+\end{equation}
+\end{theorem}
+\begin{proof}
+命題\ref{prop:correcting-a-test-near-a-boundary-point}を成分ごとに用いて
+$U=V-Q$ とする．$h=(1-|dU|)_+$ は $W^{1,2}(m)$ に属し，
+$|dh|\le|\nabla^2 U|$ である．これは個々の長さ $|du^a|$ の
+微分の上界と，ベクトルの長さをとる写像の Lipschitz 性による．
+\eqref{eq:vanishing-after-correcting-the-source}から全ての
+$b\in D_0\cap B$ で $h_{B_t(b)}\to1$ である．
+また
+\[
+    h\le(1-|dV|)_++|dQ|,\qquad
+               |dh|\le|\nabla^2V|+|\nabla^2Q| .
+\]
+よって前節の補題と
+\eqref{eq:correcting-a-test-near-a-boundary-point}を足した評価で従う．
+\end{proof}
+
+この不等式の右辺には，面積の Laplacian の試験という条件も，
+境界条件を座標で指定する操作も残っていない．
+特に，距離を $R$ で割り，$m$ を定数倍した空間では，
+新しい単位での球と微分と内容を使い，同じ定数で用いられる．
+実際，もとの単位での関数には $R V$ を使えばよい．

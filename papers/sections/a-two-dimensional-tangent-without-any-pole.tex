@@ -1,0 +1,43 @@
+% !TeX root = ../surface-characters.tex
+\section{正の流束に必要な極のない二次元の接空間}
+\label{sec:a-two-dimensional-tangent-without-any-pole}
+
+以下 $\cN\subset A$ とし，
+定理\ref{thm:uniform-strictness-in-the-entropy-estimate}の
+$\varepsilon$ を用いる．
+\[
+              \gamma=1-x_1+\varepsilon,\qquad
+               P_2^*=1+\frac{1-x_0+\varepsilon}{2\theta_*}
+\]
+とおく．
+
+\begin{theorem}\label{thm:a-two-dimensional-tangent-without-any-pole}
+\eqref{eq:the-sign-conditions-for-a-local-charge}を仮定する．
+$\partial Y\cap\operatorname{supp}\eta$ のうち，
+$b\in D_0$，$o_\xi(b)\ge P_2^*$ を満たし，かつ
+定理\ref{thm:repointing-a-tangent-at-many-boundary-zeros}
+の三条件を $\alpha=\gamma$ で満たす接空間がある点 $b$ の集合を
+$D_2$ とすると，
+\[
+                 \mathfrak b(D_2)>0,\qquad \HH^\gamma(D_2)>0
+\]
+となる．特に $D_2$ の各点で，ある二次元の測度付き接空間は
+直線を含まず，どの点も極としない．
+\end{theorem}
+\begin{proof}
+命題\ref{prop:where-the-flux-can-act-when-the-normal-component-vanishes}
+の $D$ は，ここでの小弧を $\eta$ の台に合わせれば
+$D_0\cap\operatorname{supp}\eta$ である．
+系\ref{cor:a-strict-increase-of-the-required-dimension}の証明から
+$D$ のうち $o_\xi(b)<P_2^*$ の点は $\mathfrak b$ が零である．
+$\gamma>2/5$ であるから，さらに
+定理\ref{thm:repointing-a-tangent-at-many-boundary-zeros}
+により，三条件を満たすものがない部分は $\HH^\gamma$ 零集合である．
+同じ系よりこの部分も $\mathfrak b$ が零となる．
+$D$ の正の費用と可算劣加法性により結論を得る．
+\end{proof}
+
+この主張は，極がない距離空間一般を除いてはいない．
+どの点からの最短線にも延長の障害があり，その障害が現れる
+場所を基点に取り直したときにも同じ $b$ の接空間になり得ることを
+必要条件としている．

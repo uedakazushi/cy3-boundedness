@@ -1,0 +1,40 @@
+% !TeX root = ../surface-characters.tex
+\section{零集合における補正したエントロピーの発散}
+\label{sec:divergence-of-the-corrected-entropy-at-a-residual-point}
+
+\begin{proposition}\label{prop:divergence-of-the-corrected-entropy-at-a-residual-point}
+$\cN\subset E$ とする．$D_0$ のうち Hausdorff 次元 $2/5$ 以下の
+集合を除いて，また $\cN\subset A$ の場合の前節の $D_2$ の
+全ての点で，
+\begin{equation}\label{eq:divergence-of-the-corrected-entropy-at-a-residual-point}
+ \lim_{t\downarrow0}\mathcal W(t,b)=+\infty,\qquad
+ \lim_{r\downarrow0}\frac{r^2 m(B_r(b))}{\nu(B_r(b))^2}=0,\qquad
+ \lim_{r\downarrow0}\operatorname*{ess\,sup}_{B_r(b)}w=0
+\end{equation}
+である．
+\end{proposition}
+\begin{proof}
+\cite[定理11.2，命題11.8]{XLi} によると，補正したエントロピー
+$\mathcal W(0+,b)$ が有限なら，本質次元二のこの空間の
+$b$ における全ての測度付き接空間は基点を頂点とする
+測度付き計量錐である．同氏の命題で使う次元 $d$ は
+拡大前の空間の本質次元である．従って
+系\ref{cor:boundary-zeros-with-only-conical-surface-tangents}
+と定理\ref{thm:a-two-dimensional-tangent-without-any-pole}により，
+主張の各点では第一の極限を得る．
+
+補題\ref{lem:two-entropy-averages-and-the-intrinsic-area}から
+\[
+          \mathcal W(r^2,b)=\log\frac{\nu(B_r(b))^2}{r^2m(B_r(b))}+O(1)
+\]
+であり，第二の極限を得る．
+\cite[定理11.2と第11.4節]{XLi} により
+$\mathcal W(0+,\cdot)$ は下半連続で，ほとんど至る所 $-\log w$
+に等しい．第一の極限から任意の $L$ に対し $b$ の十分小さい
+近傍で $\mathcal W(0+,\cdot)>L$ となり，最後の主張も従う．
+\end{proof}
+
+これで定理\ref{thm:surface-tangents-and-many-possible-base-points}
+が従う．最後の極限は，点 $b$ 自身での $w$ の代表のとり方に
+よらない．一方，$w$ が零に近いところでは $Z$ の長さが
+大きくなり得るので，この極限だけで流束は消えない．

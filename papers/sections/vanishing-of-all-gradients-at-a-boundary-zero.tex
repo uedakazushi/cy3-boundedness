@@ -1,0 +1,54 @@
+% !TeX root = ../surface-characters.tex
+\section{境界の零点で同時に消える勾配}
+\label{sec:vanishing-of-all-gradients-at-a-boundary-zero}
+
+\begin{corollary}\label{cor:vanishing-of-all-gradients-at-a-boundary-zero}
+任意に指定した $D(\Delta)$ の可算族に対し，$D_0$ のうち
+Hausdorff 次元が $2/5$ 以下の集合を除いて全ての $b$ で，
+族の全ての $v$ について
+\[
+                       \lim_{r\downarrow0}\||dv|\|_{2,B_r(b)}=0
+\]
+である．逆に，各境界点の近くで $D_0$ をこのように検出する
+有限個の $v$ を選べる．
+\end{corollary}
+\begin{proof}
+$v$ を一つ固定する．$\alpha>2/5$ に対し，$D_0$ 上で
+\[
+            \sup_{0<r<r_0} r^{-\alpha}\int_{5B_r(b)}|\nabla^2v|^2\,dm
+\]
+が無限大となる点は $\HH^\alpha$ 零集合である．実際，
+この値が $L$ より大きくなる半径の球から，五倍したものが
+互いに素となるように選び，二十五倍球で覆う．半径の
+$\alpha$ 乗の和は $C_\alpha\|\nabla^2 v\|_2^2/L$ 以下となる．
+残りの点で $r^2/m(B_r(b))$ をこの積分に掛けると
+$O_b(r^{2+\alpha-12/5})$ である．
+
+残りの点では，$|dv|$ の平均に有限の極限 $l_b$ があり，
+$\||dv|-l_b\|_{2,B_r(b)}\to0$ となる．実際，
+$|d|dv||\le|\nabla^2 v|$ であり，Poincaré 不等式で半径を半減して
+平均の差を足すとき，上の正の冪の平方根は総和可能である．
+$l_b>0$ ならば
+\eqref{eq:boundary-zeros-against-general-laplacian-tests}
+に $V=2v/l_b$ を用いると
+\[
+                    r^{-\alpha}\mathcal C^\alpha(D_0\cap B_r(b))\to0 .
+\]
+この条件を満たす点の集合は $\HH^\alpha$ 零集合である．
+実際，十分小さい全ての半径で左辺が $2^{-\alpha-2}$ 未満となる
+ように，半径の上限ごとに部分を分ける．各部分の点を中心とする
+十分小さい球で始め，中の当該部分を球で覆い直す．
+中心をこの部分に置き直す半径の二倍を含めても，半径の
+$\alpha$ 乗の和を半分以下にできる．これを反復し，最初の被覆も
+可算に選べばよい．
+
+$\alpha\downarrow2/5$ と $v$ の可算族について除外集合を合わせると
+第一の主張を得る．逆には
+命題\ref{prop:a-tangential-coordinate-obtained-from-a-poisson-equation}と
+命題\ref{prop:the-area-neumann-solution-in-the-operator-domain}により，
+各小弧での $x$ 自身に一致する $D(\Delta)$ の関数がある．
+境界のコンパクト性により有限個で足りる．
+\end{proof}
+
+次節からは，一つの可算族を固定せず，空間を拡大するごとに
+試験を選び直す．そのため前節の局所的な内容の上界を直接使う．

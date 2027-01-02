@@ -1,0 +1,34 @@
+% !TeX root = ../surface-characters.tex
+\section{同じ点の接空間の基点を動かす}
+\label{sec:repointing-a-tangent-at-many-boundary-zeros}
+
+\begin{theorem}\label{thm:repointing-a-tangent-at-many-boundary-zeros}
+$\cN\subset E$ とし，$\alpha>2/5$ とする．$\HH^\alpha$ 零集合を
+除く各 $b\in D_0$ で，次を満たす測度付き接空間
+$(Z,d_Z,\mathfrak m,z)$ とコンパクト部分 $K'\subset\overline B_1^*(z)$
+がある．
+\begin{enumerate}
+ \item $Z$ は本質次元二で，直線を含まず，どの点も極としない．
+ \item $\mathcal C_Z^\alpha(K')\ge 2^{-2\alpha-3}$ であり，
+              $K'\subset\mathcal Z(Z)$ である．
+ \item 全ての $x\in K'$ について $(Z,d_Z,x)\in\mathcal T_b$ である．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+前節の $R_i$ に従って $b$ を基点に拡大し，単位球の質量を一に
+して測度付き収束をとる．$K_i=F_i$ とすれば
+$\mathcal C_i^\alpha(K_i)\ge2^{-\alpha-3}$ である．
+$\overline{K_i}$ の Hausdorff 極限 $K$ も部分列でとる．
+命題\ref{prop:a-closed-set-on-the-measured-tangent}，
+定理\ref{thm:the-interior-of-a-one-dimensional-limit}，
+系\ref{cor:absence-of-a-pole-at-any-point-of-the-tangent}から
+$K'=K\cap\mathcal Z(Z)$ で最初の二項を得る．
+第三項には $x$ に収束する $x_i\in K_i$ をとる．
+$Y(x_i,R_i)$ は $(Z,d_Z,x)$ に収束する．一方で
+\eqref{eq:content-density-and-the-family-of-tangents}により
+この極限はコンパクト集合 $\mathcal T_b$ に属する．
+\end{proof}
+
+第三項の接空間では，中心はもとの同じ $b$ に固定できる．
+ただし $x$ によって拡大の列は異なってよい．
+また第三項で基点を動かした後の測度まで指定はしていない．

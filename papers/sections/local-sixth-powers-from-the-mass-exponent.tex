@@ -1,0 +1,48 @@
+% !TeX root = ../surface-characters.tex
+\section{質量の相対評価による局所六乗積分}
+\label{sec:local-sixth-powers-from-the-mass-exponent}
+
+ここから再び $\cN\subset E$ とする．
+境界で $s$ の精密値が零となる点を，一つの等温座標に限らず
+一般の Laplacian の試験で調べる．まず，面積の方程式を使って
+その試験を小球の上で補正する．
+
+$B=B_r(z)$ とし，$a B=B_{ar}(z)$，
+$\|u\|_{p,B}=(\int_B |u|^p\,dm/m(B))^{1/p}$ を使う．
+$\nu$ による同様の量を $\|u\|_{p,B;\nu}$ と書く．
+ここからの球に関する局所評価では十分小さい半径をとる．
+
+\begin{lemma}\label{lem:local-sixth-powers-from-the-mass-exponent}
+$u\in W^{1,2}(m)$ に対し
+\begin{align}
+      \|u-u_B\|_{6,B}&\le Cr\||du|\|_{2,6B},\notag\\
+      \|w^{-1}\|_{3,B}&\le C\nu(B)/m(B),\qquad
+                        \|w\|_{1,B}\le C m(B)/\nu(B)
+                  \label{eq:local-sixth-powers-from-the-mass-exponent}
+\end{align}
+である．
+\end{lemma}
+\begin{proof}
+第\ref{sec:two-local-inequalities-with-normalized-means}節と同じく
+$y\in B$，$r_j=2^{-j}r$ に対して
+$A_j(y)=\||du|\|_{2,B_{2r_j}(y)}$ とする．
+今度は系\ref{cor:relative-volume-exponents-in-the-normal-plane-case}より
+\[
+    m(B_{2r_j}(y))\ge c\,2^{-12j/5}m(6B).
+\]
+従って $L^\infty(B)$ と $L^2(B)$ での $A_j$ の上界は
+$\||du|\|_{2,6B}$ のそれぞれ $C 2^{6j/5}$ 倍と $C$ 倍である．
+後者は倍加性と Fubini の定理による．補間で六乗平均の上界は
+$C2^{4j/5}$ 倍となるから，Poincaré 不等式での $r_j$ を掛けて
+足すことができる．これで第一式を得る．
+
+第二式には $\|T(v)\|_2\le\|\Delta v\|_2/2$ を用い，
+命題\ref{prop:reverse-holder-estimates-for-the-density}
+で $b=0,L=1/2,q=3,\delta=1$ として，$\nu$ の倍加性を使う．
+第三式は命題\ref{prop:both-powers-of-the-volume-density}から従う．
+\end{proof}
+
+特に有限被覆を用いれば $W^{1,2}(m)\subset L^6(m)$，
+$w^{-1}\in L^3(m)$ である．ここでの局所評価は，距離と
+二つの測度をそれぞれ定数倍し，$w=dm/d\nu$ を対応して変えても
+同じ定数で成立する．

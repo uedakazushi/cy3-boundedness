@@ -3953,4 +3953,21 @@ def check_heat_equality_obstruction():
     assert R(1,2)+R(2,5)==R(9,10)
 check_heat_equality_obstruction()
 
+# Surface characters §§260–277. Local interpolation, scale
+# invariance, the covering exponent, and a change of centres.
+def check_cover_of_boundary_zeros():
+    from sympy import sqrt
+    N=R(12,5)
+    assert N*(R(1,2)-R(1,6))==R(4,5)<1
+    assert R(1,6)+R(1,2)+R(1,3)==1
+    assert N-2==R(2,5)<(11-sqrt(6))/10
+    a=symbols("a",positive=True)
+    assert simplify(2**(-a)*2**(-a-3)-2**(-2*a-3))==0
+    assert simplify(2**a*2**(-a-2))==R(1,4)
+    r,R0,M,A=symbols("r R0 M A",positive=True)
+    # V in the dilated metric corresponds to R0 V in the original one.
+    assert simplify((r/R0)**2*R0**4-r**2*R0**2)==0
+    assert simplify((M/r**2)/(A/r**2)**2-r**2*M/A**2)==0
+check_cover_of_boundary_zeros()
+
 print("Auxiliary equalities and finite checks passed.")

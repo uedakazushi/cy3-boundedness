@@ -1,0 +1,55 @@
+% !TeX root = ../surface-characters.tex
+\section{内容の密度と接空間の族}
+\label{sec:content-density-and-the-family-of-tangents}
+
+$d_*$ は基点付き固有な測地空間の等長類について，整数 $j\ge1$
+での基点中心の閉 $j$ 球の基点付き Gromov--Hausdorff 距離を
+一で切り，$2^{-j}$ を掛けて足した距離とする．全ての整数半径で
+等長なときは，閉球の等長写像の制限で対角選択すれば全体も
+基点付きで等長である．閉球は最短線に沿う内側からの近似が
+できるので，この距離はここで用いる基点付き収束を与える．
+
+\[
+              Y(b,R)=(Y,d/R,b),\qquad
+               \mathcal T_b=\{\text{$b$ での距離の接空間}\}
+\]
+とおく．$Y(b,R)$，$b\in Y,\ 0<R\le1$ の族の閉包を $\mathcal K$
+とする．倍加性と基点付きコンパクト性から $\mathcal K$ は
+コンパクトであり，$\mathcal T_b$ は空でないコンパクト部分である．
+$\mathcal T_b$ では任意の $R_i\to0$ の列での部分列極限を集めている．
+測度を忘れた後でのこの族を使う．
+
+\begin{lemma}\label{lem:content-density-and-the-family-of-tangents}
+$\alpha>0$ とする．$D_0$ のうち $\HH^\alpha$ 零集合を除く各点 $b$
+について，$R_i\downarrow0$ と $F_i\subset D_0\cap B_{R_i}(b)$ があり，
+\begin{align}
+  R_i^{-\alpha}\mathcal C^\alpha(F_i)&\ge c_\alpha>0,\notag\\
+   \sup_{y\in F_i}\inf_{T\in\mathcal T_b} d_*(Y(y,R_i),T)&\longrightarrow0 .
+                       \label{eq:content-density-and-the-family-of-tangents}
+\end{align}
+\end{lemma}
+\begin{proof}
+任意の集合 $F\subset Y$ で，$\HH^\alpha$ 零集合を除く $b\in F$ で
+\[
+          \limsup_{R\downarrow0}R^{-\alpha}
+                       \mathcal C^\alpha(F\cap B_R(b))\ge 2^{-\alpha-2}
+\]
+である．実際，系\ref{cor:vanishing-of-all-gradients-at-a-boundary-zero}
+の証明末尾の被覆の反復がそのまま使える．
+
+$\mathcal K$ の可算基の開集合の有限和 $O$ と自然数 $j$ により
+\[
+         F(O,j)=\{y\in D_0:\ Y(y,r)\in O\quad(0<r<1/j)\}
+\]
+を作る．この可算族の全てで前記の内容の密度の下界を同時に使える
+ように零集合を除く．残った $b\in D_0$ を固定する．
+$i$ ごとに $\mathcal T_b\subset O_i\subset
+\{T:d_*(T,\mathcal T_b)<1/i\}$ という有限和をとる．
+コンパクト性から $b\in F(O_i,j_i)$ となる $j_i$ がある．
+この集合での密度の下界によって $R_i<1/j_i$ を任意に小さく選び，
+$F_i=F(O_i,j_i)\cap B_{R_i}(b)$ とすればよい．
+$c_\alpha=2^{-\alpha-3}$ を使える．
+\end{proof}
+
+ここでは $D_0$ 上の補助測度の倍加性や，接空間の一意性を
+仮定しない．

@@ -36,7 +36,7 @@
 \newcommand{\Div}{\operatorname{div}}
 \title{Calabi--Yau 三次元多様体の二次元への崩壊と\\二つの角座標から得られる水平な微分}
 \author{}
-\date{2027年1月2日\quad v2.7}
+\date{2027年1月2日\quad v2.8}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -102,6 +102,9 @@ $7/3$ 以下となる．
 $(11-\sqrt6)/10$ 次元 Hausdorff 測度が正となる．
 さらに Kähler 形式に由来する二次式でエントロピーの
 評価の等号に近づく列を除き，集中に必要な次数と次元の下界を上げる．
+面積の Poisson 方程式で試験を補正し，境界の座標の勾配が
+消える点で，一次元の接空間と直線または極のある二次元の
+接空間だけが現れる部分の次元を $2/5$ 以下に抑える．
 \end{abstract}
 \input{sections/surface-characters-setting}
 \input{sections/the-first-two-scales-over-a-surface}
@@ -362,6 +365,24 @@ $(11-\sqrt6)/10$ 次元 Hausdorff 測度が正となる．
 \input{sections/incompatibility-on-an-open-interval}
 \input{sections/uniform-strictness-in-the-entropy-estimate}
 \input{sections/a-strict-increase-of-the-required-dimension}
+\input{sections/local-sixth-powers-from-the-mass-exponent}
+\input{sections/an-area-equation-with-a-square-integrable-source}
+\input{sections/a-local-estimate-for-an-area-correction}
+\input{sections/correcting-a-test-near-a-boundary-point}
+\input{sections/covering-the-zeros-of-a-sobolev-function}
+\input{sections/boundary-zeros-against-general-laplacian-tests}
+\input{sections/vanishing-of-all-gradients-at-a-boundary-zero}
+\input{sections/tests-on-a-limit-of-balls-with-many-zeros}
+\input{sections/a-closed-set-on-the-measured-tangent}
+\input{sections/exclusion-of-lines-from-the-limit-with-many-zeros}
+\input{sections/the-interior-of-a-one-dimensional-limit}
+\input{sections/a-local-continuation-of-minimizing-segments}
+\input{sections/absence-of-a-pole-at-any-point-of-the-tangent}
+\input{sections/content-density-and-the-family-of-tangents}
+\input{sections/repointing-a-tangent-at-many-boundary-zeros}
+\input{sections/boundary-zeros-with-only-conical-surface-tangents}
+\input{sections/a-two-dimensional-tangent-without-any-pole}
+\input{sections/divergence-of-the-corrected-entropy-at-a-residual-point}
 \begin{thebibliography}{99}
 \bibitem{AH} L. Ambrosio and S. Honda,
 \emph{Local spectral convergence in $\mathrm{RCD}^*(K,N)$ spaces},
@@ -378,6 +399,11 @@ E. Bruè, E. Pasqualetto and D. Semola,
 \emph{非崩壊 RCD 空間の双対性と Calabi--Yau 三次元多様体の崩壊極限}，
 \href{https://github.com/uedakazushi/cy3-boundedness/blob/main/papers/limit-duality.tex}
 {\texttt{limit-duality.tex}}，v4.7．
+\bibitem{Diff} N.~Gigli,
+\emph{On the differential structure of metric measure spaces and applications},
+\arx{1205.6622v2}.
+\bibitem{Gigli} N.~Gigli,
+\emph{The splitting theorem in non-smooth context}, \arx{1302.5555v2}.
 \bibitem{Han}
 B.-X. Han, \emph{Ricci tensor on $\mathrm{RCD}^*(K,N)$ spaces},
 \arx{1412.0441v4}.

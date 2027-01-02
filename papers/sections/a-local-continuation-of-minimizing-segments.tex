@@ -1,0 +1,67 @@
+% !TeX root = ../surface-characters.tex
+\section{近傍で最短線が先まで延びる場合}
+\label{sec:a-local-continuation-of-minimizing-segments}
+
+$\mathrm{RCD}(0,6)$ 空間 $Z$ をとる．
+$p\in Z$ と $t>0$ に対し
+\[
+       L(p,t)=\{x\in Z:\ \exists\,y\in Z,\ d_Z(x,y)=t,\quad
+                               d_Z(p,y)=d_Z(p,x)+t\}
+\]
+とする．最短線が複数あるときは，少なくとも一つが延びればよい．
+
+\begin{proposition}\label{prop:a-local-continuation-of-minimizing-segments}
+全ての $p\in Z,\ t>0$ に対し
+\[
+      \mathcal Z(Z)\cap\big(\operatorname{int}L(p,t)\setminus\{p\}\big)
+                                        =\varnothing .
+\]
+\end{proposition}
+\begin{proof}
+$z'\in\operatorname{int}L(p,t)\setminus\{p\}$ を固定し，
+$B=B_\delta(z')$ がこの開集合に入り，
+$4\delta<\min(t,d_Z(p,z'))$ となるようにとる．
+$\rho(x)=d_Z(p,x)$ とする．
+Gigli の Laplacian 比較 \cite[系5.15とその証明]{Diff}により
+$|d\rho|=1$ が $B$ でほとんど至る所成立し，
+$\Delta_Z\rho\le(5/\rho)\mathfrak m$ が測度の意味で成立する．
+
+\proofstep{逆向きの不等式}
+各 $x\in B$ について $L(p,t)$ の定義にある $y$ をとる．
+全てのこのような $y$ に対し
+\[
+                  f_y(a)=d_Z(p,y)-d_Z(a,y)\le\rho(a)
+\]
+であり，選んだ $x$ で等しい．$d_Z(a,y)\ge t-2\delta>t/2$
+が $a\in B$ で成立するから，同じ比較を $y$ から使うと
+\[
+                    \Delta_Z f_y\ge -(10/t)\mathfrak m
+                                      \qquad\text{$B$ 上}
+\]
+である．$x$ には $B$ の可算稠密集合をとり，対応する $f_y$ の
+有限個ずつの最大値をとる．
+
+この下界は最大値でも保たれる．実際，二関数 $u,v$ の場合，
+非負の Lipschitz 試験 $\eta$ に，$u-v$ の非減少な滑らかな切断
+$\chi$ と $1-\chi$ をそれぞれ掛けて二つの不等式に用いる．
+$0\le\chi\le1$ とし，二式を足して切断の微分を右辺に移すと
+$\int\eta\chi'(u-v)|d(u-v)|^2\,d\mathfrak m\ge0$ が得られる．
+$\chi$ を正の半直線の指示関数に近づければ，等号集合での
+微分の局所性から主張を得る．
+
+最大値は一様に $1$-Lipschitz で，$\rho$ に局所一様収束する．
+実際，稠密集合上では極限で一致する．
+微分の局所二乗弱収束から
+$\Delta_Z\rho\ge -(10/t)\mathfrak m$ となる．
+
+\proofstep{距離を試験にする}
+二つの不等式から $\Delta_Z\rho$ は $B$ 内で有界な密度をもつ．
+\cite[(2.3)]{AH} の切断を掛けて $D(\Delta_Z)$ の関数で
+$z'$ の近くで $\rho$ に一致するものを得る．その微分の長さは
+その近くでほとんど至る所一なので $z'\notin\mathcal Z(Z)$ である．
+\end{proof}
+
+一つの最短線が延びるだけでは，ここで使った下界は従わない．
+一方 $L(p,t)$ は閉集合である．実際，$x$ が有界部分にあれば
+対応する $y$ も有界部分にあり，固有性から収束部分列がとれる．
+従って開球の稠密部分での延長であれば，その球全体で使える．

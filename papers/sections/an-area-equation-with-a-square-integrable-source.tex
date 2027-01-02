@@ -1,0 +1,42 @@
+% !TeX root = ../surface-characters.tex
+\section{二乗可積分な右辺による面積の方程式}
+\label{sec:an-area-equation-with-a-square-integrable-source}
+
+\begin{lemma}\label{lem:an-area-equation-with-a-square-integrable-source}
+$v\in D(\Delta)$ は $\mathcal D$ に属し，全ての $u\in\mathcal D$ に対し
+\[
+             \mathcal A(v,u)=-\int u(\Delta v-T(v))\,d\nu
+\]
+である．また $F\in L^2(m)$，$\int F\,d\nu=0$ ならば，
+定数を除いて一意な $q\in D(\Delta)$ で
+\begin{equation}\label{eq:an-area-equation-with-a-square-integrable-source}
+              \Delta q-T(q)=F,\qquad
+                 \|\Delta q\|_{L^2(m)}\le2\|F\|_{L^2(m)}
+\end{equation}
+となるものがある．
+\end{lemma}
+\begin{proof}
+$|dv|\in W^{1,2}(m)$ で $|d|dv||\le|\nabla^2 v|$ である．
+実際，\eqref{eq:weighted-ambient-bochner-inequality}の証明で用いた
+近似による．前節から $|dv|\in L^6(m)$ なので
+$\int|dv|^2 w^{-1}\,dm<\infty$ である．
+命題\ref{prop:a-regularization-of-the-area-laplacian}の証明の
+$\chi_N(W)$ の式で，$a_\epsilon$ を一にとってよい．
+実際 $w^{-1}\in L^3(m)$ だから Lipschitz な $u$ を使って
+$N\to\infty$ とできる．一般の $u\in\mathcal D$ については，
+$\mathcal D$ での Lipschitz 近似が $W^{1,2}(m)$，従って
+$L^6(m)$ で収束する．$1/6+1/2+1/3=1$ だから右辺も収束する．
+
+$P_m$ を $m$ 平均零の関数への直交射影とする．
+命題\ref{prop:the-area-neumann-solution-in-the-operator-domain}と
+同じく，$m$ 平均零の $L^2$ 空間の上で
+$I-P_m T\Delta^{-1}$ の逆のノルムは二以下である．そこで
+\[
+           \Delta q=(I-P_m T\Delta^{-1})^{-1}P_m F
+\]
+を解く．$\Delta q-T(q)-F$ は定数であり，第一式で $u=1$ とすれば
+この定数は零である．方程式の一意性と評価も従う．
+\end{proof}
+
+以上で $F$ が $\nu$ に関して二乗可積分であるという条件は
+使わなかった．この点は，一般の試験を球上で補正するときに必要になる．

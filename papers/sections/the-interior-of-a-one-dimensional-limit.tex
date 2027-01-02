@@ -1,0 +1,47 @@
+% !TeX root = ../surface-characters.tex
+\section{一次元への崩壊で端点の外にある試験}
+\label{sec:the-interior-of-a-one-dimensional-limit}
+
+\begin{theorem}\label{thm:the-interior-of-a-one-dimensional-limit}
+$\cN\subset E$，$\alpha>2/5$ とする．前記の極限への収束で
+ある固定した $L$ に対し
+\begin{equation}\label{eq:enough-zeros-in-a-fixed-ball}
+             \limsup_i\mathcal C_i^\alpha(D_{0,i}\cap B_L^i(b_i))>0
+\end{equation}
+ならば，$Z$ は本質次元二で直線を含まない．
+さらに $K$ を上極限を実現する部分列での
+$\overline{D_{0,i}\cap B_L^i(b_i)}$ の任意の Hausdorff 部分列極限とすれば，
+\[
+                 \mathcal C^\alpha_Z(K\cap\mathcal Z(Z))>0 .
+\]
+\end{theorem}
+\begin{proof}
+命題\ref{prop:a-closed-set-on-the-measured-tangent}と前節により
+最後の主張と直線の除外を得る．本質次元一なら
+\cite[定理1.1]{KL} によって残るのは半直線だけである．
+第\ref{sec:a-line-or-ray-in-the-limit-of-the-heat-tests}節冒頭の
+議論はこの場合にも使える．その内部での測度は
+$\omega(x)\,dx$ であり，密度は局所 Lipschitz で正である．
+任意の内点の近くで傾き一のアフィン関数に一致し，内部で
+コンパクトな台をもつ滑らかな関数 $v$ をとる．
+$(\omega v')'/\omega$ は本質的に有界でコンパクトな台をもち，
+これが $v$ の Laplacian である．よって $\mathcal Z(Z)$ は
+高々端点一つに限られ，正の内容に矛盾する．
+\end{proof}
+
+\begin{corollary}\label{cor:content-when-the-area-ratio-is-small}
+$\alpha>2/5$，$R_i\to0$ とする．
+$\nu(B_{R_i}(b_i))/R_i^2\to0$ ならば
+\[
+       R_i^{-\alpha}\mathcal C^\alpha(D_0\cap B_{R_i}(b_i))\to0 .
+\]
+\end{corollary}
+\begin{proof}
+結論に反する部分列で測度付き極限をとると，本質次元は二である．
+定理\ref{thm:convergence-of-area-under-changing-the-scale}より，
+基点の開単位球にコンパクトな台をもつ非負連続関数で，
+面積積分が正となるものがある．これは面積比の仮定に反する．
+\end{proof}
+
+従って一次元の接空間がある点でも，それが現れる尺度で
+零集合がどれだけ残るかを区別できる．

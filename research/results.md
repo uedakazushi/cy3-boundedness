@@ -32,6 +32,8 @@ $d=H^3$、$c=Hc_2(X)$、$D$ は $H/d^{1/3}$ の Ricci 平坦計量の直径と�
 
 ## 曲率の上界を課さない二次元の極限
 
+**境界の勾配の零集合と極をもたない接空間。** [曲面の指標稿定理1.22](../papers/sections/surface-characters-setting.tex) は $J\mathcal H\subset E$ で、境界の等温座標の勾配が消える点のうち、二次元の接空間に限ってもどれもが直線または極をもつような点の次元を $2/5$ 以下に抑える。[定理265.1](../papers/sections/boundary-zeros-against-general-laplacian-tests.tex) は任意の Laplacian の試験で零集合を覆う。[定理274.1](../papers/sections/repointing-a-tangent-at-many-boundary-zeros.tex) では、残る点のある接空間に、基点を取り直しても同じ点の接空間となる正の次元の閉集合を得る。[定理276.1](../papers/sections/a-two-dimensional-tangent-without-any-pole.tex) と [命題277.1](../papers/sections/divergence-of-the-corrected-entropy-at-a-residual-point.tex) は $J\mathcal H\subset A$ でこの条件を流束の集中と密度の消滅に結び付ける。
+
 **熱核の等号条件と二つの発散。** [曲面の指標稿定理1.21](../papers/sections/surface-characters-setting.tex) は第一のトーラスの方向が水平面の $J$ 倍を含む場合を扱う。[定理258.1](../papers/sections/uniform-strictness-in-the-entropy-estimate.tex) により、全ての中心と $0\le\rho\le 1$ で場の長さと密度の球平均の指数 $x_\rho$ を一様に小さくできる。[系259.1](../papers/sections/a-strict-increase-of-the-required-dimension.tex) は正の流束と境界値の非負性の下で、扇形以外の接空間をもつ点に必要な次数と次元の下界を同時に上げる。改善幅の数値は得ていない。
 
 **任意の中心での質量と面積の比較。** [曲面の指標稿定理1.20](../papers/sections/surface-characters-setting.tex) は Xingying Li の熱核のエントロピーに垂直成分の評価を加え、全ての二次元極限の同心二球で質量比を $c(r/R)^3$、面積比を $c(r/R)^{1+\sqrt{3/2}}$ 以上とする。$J\mathcal H\subset E$ なら指数は $12/5$ と $1+\sqrt{6/5}$ となる。$J\mathcal H\subset A$ のとき [定理235.1](../papers/sections/a-relative-estimate-for-the-mass-of-the-field.tex) で場の長さの球平均を比較する。境界値の第一成分が共形座標でほとんど至る所非負なら、扇形以外の距離の接空間をもつ点のうち、座標の次数が $1+(9-\sqrt6)/(10(5-\sqrt{21}))$ 以上となるものだけで $(11-\sqrt6)/10$ 次元 Hausdorff 測度が正となる。一般の境界での集中と符号は未解決である。

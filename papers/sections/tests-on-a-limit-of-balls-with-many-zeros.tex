@@ -1,0 +1,70 @@
+% !TeX root = ../surface-characters.tex
+\section{零集合を拡大した空間での試験}
+\label{sec:tests-on-a-limit-of-balls-with-many-zeros}
+
+$b_i\in Y$，$R_i\to0$ として
+\[
+     (Y_i,d_i,m_i',b_i)=(Y,d/R_i,m/m(B_{R_i}(b_i)),b_i)
+                           \longrightarrow (Z,d_Z,\mathfrak m,z)
+\]
+とする．$Z$ は非コンパクトな $\mathrm{RCD}(0,6)$ 空間で本質次元は
+一または二である．$D_0$ を新しい空間の中で考えたものを $D_{0,i}$，
+$d_i$ での内容を $\mathcal C^\alpha_i$ とする．
+共通の距離空間に実現し，球の上付き $i$ は $Y_i$，
+上付き $*$ は $Z$ を表す．
+
+\begin{lemma}\label{lem:tests-on-a-limit-of-balls-with-many-zeros}
+$\alpha>2/5$ とする．ある有限個の $v^a\in D(\Delta_Z)$ と
+開集合 $O\subset Z$ に対し
+\[
+                          \sum_a |dv^a|^2\ge1
+                   \qquad\text{$O$ 上で $\mathfrak m$ ほとんど至る所}
+\]
+とする．$O$ の任意のコンパクトな部分 $K$ について，ある
+$\delta>0$ に対し
+\begin{equation}\label{eq:tests-on-a-limit-of-balls-with-many-zeros}
+           \mathcal C_i^\alpha
+             (D_{0,i}\cap\{y\in Y_i:d(y,K)<\delta\})\longrightarrow0 .
+\end{equation}
+ここで $d(y,K)$ は共通空間での距離である．
+\end{lemma}
+\begin{proof}
+\proofstep{試験を近似する}
+$f^a=v^a-\Delta_Z v^a$ を大域で $L^2$ 強収束する $f^a_i$ により
+近似し，$v^a_i=(1-\Delta_i)^{-1} f_i^a$ とする．
+$f^a$ をコンパクトな台をもつ Lipschitz 関数で近似し，共通空間で
+延長して切断し対角選択すれば，このデータが得られる．
+各 $v_i^a$ とその勾配，Laplacian の大域的な $L^2$ 上界があり，
+補題\ref{lem:coordinate-tests-on-a-changing-half-plane}と同じ
+\cite[定理4.2，4.4]{AH} の適用で部分列極限は $v^a$ である．
+ここでは一様 Lipschitz 性の代わりに定理4.2で関数の局所
+$L^2$ 強収束をとる．勾配の二乗長が内側の球上で $L^1$ 強収束するため
+$V_i=(v_i^a)_a$，$V=(v^a)_a$ に対し $(1-|dV_i|_i)_+^2$ は
+$(1-|dV|)_+^2$ に局所 $L^1$ 強収束する．また
+\[
+                    \sup_i\int |\nabla_i^2 V_i|_i^2\,dm_i'<\infty .
+\]
+
+\proofstep{小球をまとめる}
+$K$ の閉 $4\delta$ 近傍が $Z$ 内で $O$ に入るように $\delta>0$
+を小さくとる．$0<t<\min\{\delta/10,1/10\}$ とする．
+$Y_i$ で $K$ の $\delta$ 近傍内に中心をとり，半径 $t$ の球で
+この部分を覆う．$t/2$ 分離した中心をとれば，五倍球の重複は
+一様有界である．全ての球で $m_i'(B_t^i)\ge c_K t^{12/5}$
+である．これは基点からの距離の上界と
+系\ref{cor:relative-volume-exponents-in-the-normal-plane-case}による．
+各球に \eqref{eq:boundary-zeros-against-general-laplacian-tests}
+を適用して足すと，\eqref{eq:tests-on-a-limit-of-balls-with-many-zeros}
+の左辺は
+\[
+          C_K t^{\alpha-12/5}
+             \left(\int_{d(y,K)<2\delta}(1-|dV_i|_i)_+^2\,dm_i'
+                                 +t^2\int |\nabla_i^2 V_i|_i^2\,dm_i'\right)
+\]
+以下である．最初の積分は台を $3\delta$ 近傍に広げた連続切断を
+使って零に近づく．従って上極限は $C_K' t^{\alpha-2/5}$
+以下である．$t\downarrow0$ とすれば主張となる．
+\end{proof}
+
+ここでは $t$ を固定してから $i$ を動かした．従って関数や
+勾配の収束の速さを必要としない．

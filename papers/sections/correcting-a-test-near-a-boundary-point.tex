@@ -1,0 +1,56 @@
+% !TeX root = ../surface-characters.tex
+\section{境界点の近くでの試験の補正}
+\label{sec:correcting-a-test-near-a-boundary-point}
+
+境界の等温座標 $\xi=(x,y)$，$s=|dx|$ を用い，
+この座標近傍内にコンパクトに入る小弧 $I\subset\partial Y$ の上で
+\[
+     D_0=\{b\in I:
+                            \lim_{r\downarrow0}\|s\|_{2,B_r(b)}=0\}
+\]
+とする．局所共形変換は境界を越えて滑らかな微分同相だから，
+この零の条件は座標によらない．
+以下では $D_0$ はこの零集合を表す．
+
+\begin{proposition}\label{prop:correcting-a-test-near-a-boundary-point}
+$B=B_r(z)$，$v\in D(\Delta)$ とする．ある $q\in D(\Delta)$ で
+\begin{align}
+      \int_{6B}|dq|^2\,dm+r^2\int_Y|\nabla^2 q|^2\,dm
+                          &\le Cr^2\int_{5B}|\nabla^2 v|^2\,dm,
+                           \label{eq:correcting-a-test-near-a-boundary-point}\\
+                 \Delta(v-q)-T(v-q)&=0\quad\text{$3B$ 上}
+                           \notag
+\end{align}
+となるものがある．さらに $u=v-q$ に対して
+\begin{equation}\label{eq:vanishing-after-correcting-the-source}
+    b\in D_0\cap 3B\quad\Longrightarrow\quad
+                           \lim_{t\downarrow0}\||du|\|_{2,B_t(b)}=0 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+$F_0=\boldsymbol 1_{3B}(\Delta v-T(v))$ とする．
+$5B$ の中で $3B$ と交わらない半径 $r/2$ の球 $B'$ がある．
+実際，中心 $z$ から距離 $4r$ の点をとればよい．
+$\nu(B')\ge c\nu(5B)$ は倍加性による．
+\[
+           F=F_0-\boldsymbol 1_{B'}\frac1{\nu(B')}\int F_0\,d\nu
+\]
+とすれば，$\int F\,d\nu=0$ であり，
+$\|w^{-1}\|_{2,5B}\le C\nu(5B)/m(5B)$ と
+$|\Delta v-T(v)|=|\tr\nabla^2v|\le\sqrt2|\nabla^2v|$ から
+\[
+                     \|F\|_{L^2(m)}\le C\|\nabla^2 v\|_{L^2(5B,m)} .
+\]
+前二節を $5B$ に用いれば $q$ と評価が得られる．
+
+$u$ は $3B$ で面積に関する弱調和関数であり，
+境界を含む試験を許す．命題\ref{prop:the-area-form-in-a-half-disc}
+により，$b$ の近傍の半円板で平面の Neumann 調和関数となる．
+実軸に関し偶に延長すれば弱調和，従って滑らかである．
+よってより小さい近傍で $|du|\le C_{u,b}s$ である．
+ここでは各 $u,b$ を固定しているからこの定数の一様性は不要であり，
+\eqref{eq:vanishing-after-correcting-the-source}となる．
+\end{proof}
+
+勾配が零という条件を補正した関数に渡すときだけ平面の表示を使い，
+補正の大きさは全て $Y$ の距離で評価している．

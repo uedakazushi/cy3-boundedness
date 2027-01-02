@@ -1,0 +1,38 @@
+% !TeX root = ../surface-characters.tex
+\section{面積の方程式の解の局所評価}
+\label{sec:a-local-estimate-for-an-area-correction}
+
+\begin{lemma}\label{lem:a-local-estimate-for-an-area-correction}
+前節の $F$ が $B$ の外で零であるとする．このとき
+\begin{equation}\label{eq:a-local-estimate-for-an-area-correction}
+       \||dq|\|_{2,6B}
+                +\left(\frac{\mathcal A(q,q)}{\nu(B)}\right)^{1/2}
+                               \le C r\|F\|_{2,B}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+左辺の第一項を $P$，第二項を $Q$，右辺の定数を除いたものを $H$
+とする．前節の最初の等式で $v=q$，$u=q-q_B$ とし，
+補題\ref{lem:local-sixth-powers-from-the-mass-exponent}を用いると
+\[
+   Q^2\le\frac{m(B)}{\nu(B)}
+                 \|q-q_B\|_{6,B}\|F\|_{2,B}\|w^{-1}\|_{3,B}
+                     \le C H P .
+\]
+次に $|dq|$ の $6B$ での $m$ 平均は
+\[
+      \frac1{m(6B)}\int_{6B}|dq|\,dm
+         \le\left(\frac{\mathcal A(q,q)}{m(6B)}\right)^{1/2}
+                                \|w\|_{1,6B}^{1/2}\le C Q
+\]
+である．一方 $|dq|$ の微分の大域的な二乗ノルムは
+$\|\nabla^2 q\|_2\le\|\Delta q\|_2\le2\|F\|_2$ で抑えられる．
+従って Poincaré 不等式より
+\[
+                             P\le C(Q+H)
+\]
+となる．二式を合わせれば結論を得る．
+\end{proof}
+
+$q$ は空間全体で解いている．小球での右辺の $\nu$ 平均を零と
+したため，勾配の評価に空間全体での Poincaré 定数が入らない．
