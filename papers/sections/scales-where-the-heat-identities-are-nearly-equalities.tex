@@ -1,0 +1,45 @@
+% !TeX root = ../surface-characters.tex
+\section{端点の指数を実現する列の必要条件}
+\label{sec:scales-where-the-heat-identities-are-nearly-equalities}
+
+\begin{proposition}\label{prop:scales-where-the-heat-identities-are-nearly-equalities}
+$\cN\subset A$ とする．中心 $z_i$ と $r_i\downarrow0$ に対し
+\begin{equation}\label{eq:critical-mass-of-the-field}
+             \frac{\log\Lambda(B_{r_i}(z_i))}{\log r_i}
+                                             \longrightarrow2-x_1
+\end{equation}
+と仮定する．$l_i=\log(1/r_i)$ とすると
+\[
+       \log A_{r_i}=o(l_i),\qquad
+                 \int_0^{l_i}E_1(s)\,ds=o(l_i)
+\]
+である．特に $s_i\to\infty,\ l_i-s_i\to\infty$ で，どの固定した
+$T>0$ に対しても
+\[
+           \int_{s_i-T}^{s_i+T} E_1(s)\,ds\longrightarrow0
+\]
+となるものがある．このとき $H$ は $G_1$ に，
+$S$ は $Q_1$ に，$2t\nabla^2 f$ は $g_Y$ に，それぞれ
+この区間において熱核を掛けた二乗積分で近づく．
+さらに $1/(1+|Z|^2)$ の同じ熱核を掛けた一乗積分は零に近づく．
+\end{proposition}
+\begin{proof}
+$A_{r_i}$ は一様に上から抑えられ，左辺の積分は非負なので
+\eqref{eq:the-critical-power-and-the-remaining-squares}から
+最初の二式が従う．中点を $[l_i/3,2l_i/3]$ で平均すれば，
+各固定 $T$ で積分が零に近づく中点を選べる．
+$T$ を十分ゆっくり無限大にする対角選択を行えばよい．
+
+三つの二乗積分については $E_1$ の定義による．最後は
+$x=|B_0|^2$ として
+\[
+     a_1^2+b_1^2-|Q_1|^2
+       =(a_1+b_1)(1-x)\big(a_1-b_1+(a_1+b_1)x\big)
+                  \ge (a_1^2-b_1^2)/(1+|Z|^2)
+\]
+だからである．
+\end{proof}
+
+ここでは端点の列の存在を主張しない．
+この条件を否定するには，球の中心も動かせることに注意して，
+上の平方が同時に小さくなる場合を扱う必要がある．

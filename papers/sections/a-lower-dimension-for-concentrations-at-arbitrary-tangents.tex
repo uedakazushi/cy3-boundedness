@@ -1,0 +1,39 @@
+% !TeX root = ../surface-characters.tex
+\section{接空間の形によらない集中の次元の下界}
+\label{sec:a-lower-dimension-for-concentrations-at-arbitrary-tangents}
+
+\begin{corollary}\label{cor:a-lower-dimension-for-concentrations-at-arbitrary-tangents}
+$\cN\subset A$ とする．全ての $z\in Y$ と十分小さい $r>0$ に対し
+\begin{equation}\label{eq:a-lower-dimension-for-concentrations-at-arbitrary-tangents}
+ \mathfrak b(\{B_r(z)\})\le C\min\left\{
+       m(B_r(z))r^{-1-x_0} A_r^{h_0},\quad
+                   r^{1-x_1} A_r^{1+h_0}\right\}
+\end{equation}
+である．ゆえに $\mathfrak b(D)>0$ ならば
+\[
+                    \HH^{(11-\sqrt6)/10}(D)>0 .
+\]
+さらに $D$ 上で
+$\liminf_{r\downarrow0}\log A_r/\log r\ge\delta\ge0$ ならば
+\[
+               \dim_{\HH}D\ge1-x_1+(1+h_0)\delta .
+\]
+\end{corollary}
+\begin{proof}
+球の費用は $2\Lambda(B_{2r})/r$ 以下である．
+前節の二つの評価で，大きい方の半径を一とする．
+$m$ と $\nu$ の倍加性，単位球の質量と面積の正の下界から
+\eqref{eq:a-lower-dimension-for-concentrations-at-arbitrary-tangents}
+となる．$A_r$ は一様有界なので球の費用は $C r^{1-x_1}$ 以下である．
+これに被覆を用いれば Hausdorff 測度の正値性を得る．
+
+最後の主張では $\delta>0$ とし，任意の $0<\delta'<\delta$ をとる．
+$A_r\le r^{\delta'}$ が $r<1/j$ で成立する部分に分けると，
+少なくとも一つの部分は $\mathfrak b$ が正である．
+その部分に中心をとる被覆で同様に考え，$\delta'\uparrow\delta$
+とすればよい．
+\end{proof}
+
+ここでの下界は任意の $\mathfrak b$ が正の集合に対するものである．
+$\mathfrak b$ は被覆によって定義した量であり，
+境界の流束自体の全変動を用いてはいない．

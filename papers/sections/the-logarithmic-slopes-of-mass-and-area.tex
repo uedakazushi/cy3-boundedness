@@ -1,0 +1,46 @@
+% !TeX root = ../surface-characters.tex
+\section{質量と面積の対数の変化を表す三つの量}
+\label{sec:the-logarithmic-slopes-of-mass-and-area}
+
+中心 $z$ を固定したまま
+\[
+           b=2tI-2,\qquad g=2tG',\qquad d_0=b-g
+\]
+とする．$\dot N=-b$，$\dot G=-g$，
+$\mathbb E_t\tr(2t\nabla^2 f-g_Y)=d_0$ である．
+$0<r<R\le1$ とし，$s$ の積分区間を
+$J=[\log(1/R),\log(1/r)]$，長さを $l=\log(R/r)$ とする．
+球は同じ中心 $z$ にとり
+\[
+              M_r=m(B_r)/r^2,\qquad A_r=\nu(B_r)/r^2
+\]
+と書く．この節以降 $A_r$ は面積比を表す．
+
+\begin{lemma}\label{lem:the-logarithmic-slopes-of-mass-and-area}
+$k>0$ が
+\begin{equation}\label{eq:the-constant-in-the-vertical-square}
+            T(v)^2+\mathcal P(\nabla v)\ge k T(v)^2
+\end{equation}
+を満たすとする．すると
+\begin{align}
+    \int_J b\,ds &=\log(M_R/M_r)+O(1),\qquad
+    \int_J d_0\,ds =\log(A_R/A_r)+O(1),
+                 \label{eq:the-logarithmic-slopes-of-mass-and-area}\\
+    \int_J\big(k g^2+\tfrac12d_0^2\big)\,ds
+                    &\le \int_J(g-d_0)\,ds+O(1).
+                 \label{eq:the-ellipse-for-the-two-ratios}
+\end{align}
+\end{lemma}
+\begin{proof}
+最初の二つの積分は $N$ と $N-G$ の両端の差なので，
+補題\ref{lem:two-entropy-averages-and-the-intrinsic-area}による．
+前節の命題の右辺で水平の行列の二乗長に跡の二乗の半分を使い，
+熱核で平均して Jensen の不等式を用いる．
+これで $\dot{\mathcal W}\ge d_0^2/2+kg^2$ となる．
+一方 $\dot{\mathcal W}=g-d_0+(tI)^{\boldsymbol{\cdot}}$ で，
+最後の項の積分は一様有界である．
+\end{proof}
+
+特に $g$ や $d_0$ が各時刻で正であることを用いない．
+次節の二つの指数は
+\eqref{eq:the-ellipse-for-the-two-ratios}の異なる平方完成で得られる．

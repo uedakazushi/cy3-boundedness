@@ -1,0 +1,41 @@
+% !TeX root = ../surface-characters.tex
+\section{場の長さの対数の熱平均の微分}
+\label{sec:the-derivative-of-the-logarithmic-size-of-the-field}
+
+以後 $\cN\subset A$ とする．
+$B_0=Z/(1+|Z|^2)^{1/2}$ を使い
+\[
+    S=2t C_{\nabla f},\qquad H=\tr S=2tT(f),\qquad
+    u=\mathbb E_t\langle S B_0,B_0\rangle,\qquad
+                          F(t)=\mathbb E_t U
+\]
+とする．この節の $S$ は水平二次元の対称行列である．
+
+\begin{lemma}\label{lem:the-derivative-of-the-logarithmic-size-of-the-field}
+\begin{align}
+      \dot F&=u+O(\sqrt t),\qquad
+                       \mathbb E_t H=g,\notag\\
+     \dot{\mathcal W}&\ge
+      \mathbb E_t\big[|2t\nabla^2 f-g_Y|^2+2H^2+|S|^2\big].
+              \label{eq:the-derivative-of-the-logarithmic-size-of-the-field}
+\end{align}
+従って $\int_J u\,ds=U_{B_r}-U_{B_R}+O(1)$ である．
+\end{lemma}
+\begin{proof}
+$U\in L^2(m)$ だから $F'(t)=\int U\Delta p\,dm$ である．
+\eqref{eq:a-logarithm-for-the-field-of-positive-trace}で
+$\eta=1$，$v=p$ として $dp=-p\,df$ を使うと
+\[
+             -2tF'(t)=u-2t\mathbb E_t
+                       \frac{\langle Z,\nabla f\rangle}{1+|Z|^2}.
+\]
+後の項は絶対値で $t\sqrt{I(t)}=O(\sqrt t)$ 以下である．
+$\mathbb E_t H=g$ は $G'$ の式であり，
+最後の不等式は
+命題\ref{prop:the-heat-derivative-with-the-vertical-block}で
+前節の等式を使ったものである．$O(e^{-s})$ は $s\ge0$ で
+可積分なので，$F$ と球平均の比較から積分の式も従う．
+\end{proof}
+
+ここでは $U$ が $W^{1,2}(m)$ に属することを必要としない．
+$\mathcal A(p)$ と $\mathcal B(p)$ の積分だけが現れる．

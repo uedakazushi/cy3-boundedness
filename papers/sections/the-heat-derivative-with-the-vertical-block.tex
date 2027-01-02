@@ -1,0 +1,47 @@
+% !TeX root = ../surface-characters.tex
+\section{垂直な成分を残したエントロピーの微分}
+\label{sec:the-heat-derivative-with-the-vertical-block}
+
+$T(f)=\langle h,\nabla f\rangle$ とし，$g_Y$ は水平二次元の計量とする．
+$\mathcal P$ は \eqref{eq:the-defect-of-the-vertical-trace}の二次形式である．
+$t=e^{-2s}$ とし，上の点は $s$ による微分を表す．
+
+\begin{proposition}\label{prop:the-heat-derivative-with-the-vertical-block}
+\begin{equation}\label{eq:the-heat-derivative-with-the-vertical-block}
+   \dot{\mathcal W}
+    \ge \mathbb E_t\left[
+            |2t\nabla^2 f-g_Y|^2+(2t T(f))^2+
+                                     4t^2\mathcal P(\nabla f)\right].
+\end{equation}
+\end{proposition}
+\begin{proof}
+\cite[(11.10)--(11.12)と直後の Fisher 情報の式]{XLi} から，
+プライムを $t$ による微分として
+\[
+ N'=I-1/t,\quad G'=\mathbb E_t T(f),\quad
+ \mathbb E_t\tr\nabla^2 f=I-G',\qquad
+             I'=-2\int p\,d\Gamma_2(f)
+\]
+である．コンパクトな $\mathrm{RCD}(0,6)$ 空間の正の時刻の熱核は
+正の下界をもち，$f$ もこれらの公式の試験となる．
+\eqref{eq:weighted-ambient-bochner-inequality}を $\eta=p$ に使うと
+\[
+                 \int p\,d\Gamma_2(f)\ge\mathbb E_t|\mathcal S(f)|^2
+\]
+となる．実際，$\Gamma_2(f)=\tfrac12\Delta |df|^2-
+\langle df,d\Delta f\rangle m$ を積分した式である．
+第\ref{sec:local-tests-on-the-isothermal-disc}節の証明の
+大域的な $D(\Delta)$ の関数の部分を使った．
+$|\mathcal S(f)|^2=|\nabla^2 f|^2+T(f)^2+\mathcal P(\nabla f)$
+だから，
+\[
+     -2t\mathcal W'=2-4t(I-G')+4t^2\int p\,d\Gamma_2(f)
+\]
+の定数と一次の項を，$|g_Y|^2=2$ を用いて平方に入れると
+主張を得る．
+\end{proof}
+
+\cite[定理11.2]{XLi}では一般の次元の上界を使って
+$(2t T(f))^2$ の係数を $1/(6-2)$ とする．
+本稿では垂直成分と混合成分の代数的な関係によりこの係数が一となり，
+さらに $\mathcal P$ が残る．

@@ -1,0 +1,59 @@
+% !TeX root = ../surface-characters.tex
+\section{二つの球での場の質量の比較}
+\label{sec:a-relative-estimate-for-the-mass-of-the-field}
+
+\[
+           Y_r=\exp U_{B_r},\qquad
+           W_r^*=\exp W_{B_r},\qquad
+            \Lambda(B)=\int_B(1+|Z|^2)^{1/2}\,dm
+\]
+とする．$Y_r$ は対数を平均してから指数をとる量である．
+
+\begin{theorem}\label{thm:a-relative-estimate-for-the-mass-of-the-field}
+$\cN\subset A$ とする．同心の二球で $0<r<R\le1$ とする．
+任意の $0\le\rho\le1$ に対し
+\begin{equation}\label{eq:a-relative-estimate-for-the-mass-of-the-field}
+    \frac{Y_r(W_r^*)^\rho}{Y_R(W_R^*)^\rho}
+            \le C \left(\frac Rr\right)^{x_\rho}
+                         \left(\frac{A_r}{A_R}\right)^{1/c_\rho}.
+\end{equation}
+特に $x_0=(\sqrt6+1)/10$，$x_1=(\sqrt6-1)/10$，
+$h_0=\sqrt{3/2}$ とすると
+\begin{align}
+       \frac{\Lambda(B_r)/m(B_r)}{\Lambda(B_R)/m(B_R)}
+             &\le C\left(\frac Rr\right)^{x_0}
+                         \left(\frac{A_r}{A_R}\right)^{h_0},\notag\\
+       \frac{\Lambda(B_r)}{\Lambda(B_R)}
+             &\le C\left(\frac rR\right)^{2-x_1}
+                         \left(\frac{A_r}{A_R}\right)^{1+h_0}.
+                    \label{eq:two-relative-estimates-for-the-mass-of-the-field}
+\end{align}
+\end{theorem}
+\begin{proof}
+前節の平方完成を
+\eqref{eq:the-derivative-of-the-logarithmic-size-of-the-field}の
+右辺に入れると
+\[
+       g-d_0+\frac{d(tI)}{ds}
+                 \ge g+c_\rho(u-\rho g-x_\rho).
+\]
+$J$ で積分し，$tI$ の有界性と
+補題\ref{lem:the-logarithmic-slopes-of-mass-and-area}，
+補題\ref{lem:the-derivative-of-the-logarithmic-size-of-the-field}
+を使う．$\dot G=-g$ なので
+\[
+     U_{B_r}-U_{B_R}+\rho(W_{B_r}-W_{B_R})
+                \le x_\rho l-\frac1{c_\rho}\log(A_R/A_r)+C .
+\]
+これが第一式である．
+
+Jensen の不等式と命題\ref{prop:a-local-square-estimate-for-the-affine-field}
+より $\Lambda(B_r)\asymp m(B_r)Y_r$ である．
+半径が $1/4$ 以上での比較には $Y_r\ge1$ と
+$\Lambda(Y)<\infty$，球の質量の下界を使える．また
+$W_r^*\asymp m(B_r)/\nu(B_r)$ であった．
+従って $\rho=0,1$ とすれば二つの比の評価を得る．
+\end{proof}
+
+この式では $A_r/A_R$ を一様に上から抑えたとは限らない．
+次に $R=1$ に固定して，面積の絶対上界を使う．

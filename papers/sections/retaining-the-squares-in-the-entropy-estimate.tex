@@ -1,0 +1,45 @@
+% !TeX root = ../surface-characters.tex
+\section{エントロピーの評価に残る平方}
+\label{sec:retaining-the-squares-in-the-entropy-estimate}
+
+各中心と $s\ge0$ に対して非負の量
+\begin{align*}
+   \mathcal R(t)&=4t^2\left(\int p\,d\Gamma_2(f)
+                              -\mathbb E_t|\mathcal S(f)|^2\right),\\
+   E_\rho(s)&=\mathcal R(t)+\mathbb E_t\big[
+                            |2t\nabla^2 f-g_Y|^2+D_\rho\big],
+                                     \qquad t=e^{-2s}
+\end{align*}
+を定める．$D_\rho$ は
+\eqref{eq:a-matrix-square-for-the-mass-of-the-field}の非負の項である．
+
+\begin{proposition}\label{prop:retaining-the-squares-in-the-entropy-estimate}
+上の二球について
+\begin{equation}\label{eq:retaining-the-squares-in-the-entropy-estimate}
+    \int_J E_\rho\,ds
+         =c_\rho\left(x_\rho l-
+             \log\frac{Y_r(W_r^*)^\rho}{Y_R(W_R^*)^\rho}\right)
+                      -\log(A_R/A_r)+O(1).
+\end{equation}
+特に $R=1,\ \rho=1$ とすると
+\begin{equation}\label{eq:the-critical-power-and-the-remaining-squares}
+    \int_0^{\log(1/r)} E_1\,ds
+       = c_1\log\left(\frac{r^{2-x_1} A_r^{1+h_0}}{\Lambda(B_r)}\right)+O(1).
+\end{equation}
+\end{proposition}
+\begin{proof}
+$\mathcal R(t)$ を残せば
+\eqref{eq:the-derivative-of-the-logarithmic-size-of-the-field}の
+不等式が等式になる．従って平方完成によって
+\[
+     g-d_0+\frac{d(tI)}{ds}
+          =g+c_\rho(u-\rho g-x_\rho)+E_\rho
+\]
+が成立する．前と同じ積分と球平均への比較により第一の式となる．
+$\rho=1$ では
+$Y_r W_r^*\asymp\Lambda(B_r)/(r^2 A_r)$ であり，$1/c_1=h_0$ である．
+単位球での量を定数に含めると第二の式が従う．
+\end{proof}
+
+この残りには $H$ の変動，行列 $S$ の $Q_\rho$ からのずれ，
+水平な Hessian のずれ，さらに Bochner 不等式での差が同時に入る．

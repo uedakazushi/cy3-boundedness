@@ -1,6 +1,6 @@
 # 原始次数と整構造
 
-2027-01-02　v22.4　本文と同じ仮定・記号を用いる。本文の証明は [曲線稿](../papers/cy3-boundedness.tex) を参照。
+2027-01-02　v22.5　本文と同じ仮定・記号を用いる。本文の証明は [曲線稿](../papers/cy3-boundedness.tex) を参照。
 
 ## 1. 目標の強さと曲線による帰着
 
@@ -881,3 +881,9 @@ $J\mathcal H\subset A$ の場合、重みを掛けた平面の流束の法線成
 [曲面の指標稿第210–227節](../papers/sections/a-mean-zero-source-and-the-gradient-outside-a-large-ball.tex) で $U=\tfrac12\log(1+|Z|^2)$ とする。平均零の Poisson 方程式の解の勾配を大きい球の外で評価するため、外側の微分を勾配に直交射影し、内側で調和となることと Honda–Sun 2502.20998v2 定理2.32を使った。これにより $U$ の平均振動が抑えられ、$U+\log w$ の球平均が流束の費用を支配する。
 
 開扇形では拡大極限の半径方向の微分について、$v=\log r$、$b=\partial_v\log\omega$ として $|\partial_v U_\infty|^2\le b-2b^2-\partial_v b$ が成立する。半平面ではさらに $U_\infty+\log\omega$ の法線微分が非負である。格子の対称な三次形式と、正規化した場の成分の強収束を用いた。これで被覆の枝が増える尺度と流束が速く増える尺度とを分けられる。[定理227.1](../papers/sections/a-necessary-tangent-other-than-a-sector.tex) で扇形だけの点は集中の候補から外せる。閉半平面での議論だけから、一般の接空間における半径方向の場の変化を結論することはできない。
+
+### 熱核のエントロピーに残す行列の平方
+
+[曲面の指標稿第228–239節](../papers/sections/two-entropy-averages-and-the-intrinsic-area.tex) で Xingying Li 第11節の $N$ と密度の対数の熱平均 $G$ の差が面積比の対数から有界な差にあることを使う。垂直成分の平方を残すと全ての二次元極限で質量比の指数三、面積比の指数 $1+\sqrt{3/2}$ を得る。$J\mathcal H\subset E$ なら $12/5$ と $1+\sqrt{6/5}$ に改善する。定数は極限空間に依存する。
+
+$J\mathcal H\subset A$ なら $\log(1+|Z|^2)/2$ の熱平均も同時に動かせる。二つの冪を変えて得る指数は、場の長さの球平均について $(1+\sqrt6)/10$、場の質量について $2-(\sqrt6-1)/10$ である。[命題238.1](../papers/sections/scales-where-the-heat-identities-are-nearly-equalities.tex) では後者の指数の等号に近い尺度で、熱核の対数の水平 Hessian と三次形式の収縮が同時に近づく行列を指定した。接空間が一次元になる場合と二次元のままの場合とで、行列のどの成分が弱収束を通るかを区別する必要がある。

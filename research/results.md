@@ -32,6 +32,8 @@ $d=H^3$、$c=Hc_2(X)$、$D$ は $H/d^{1/3}$ の Ricci 平坦計量の直径と�
 
 ## 曲率の上界を課さない二次元の極限
 
+**任意の中心での質量と面積の比較。** [曲面の指標稿定理1.20](../papers/sections/surface-characters-setting.tex) は Xingying Li の熱核のエントロピーに垂直成分の評価を加え、全ての二次元極限の同心二球で質量比を $c(r/R)^3$、面積比を $c(r/R)^{1+\sqrt{3/2}}$ 以上とする。$J\mathcal H\subset E$ なら指数は $12/5$ と $1+\sqrt{6/5}$ となる。$J\mathcal H\subset A$ のとき [定理235.1](../papers/sections/a-relative-estimate-for-the-mass-of-the-field.tex) で場の長さの球平均を比較する。境界値の第一成分が共形座標でほとんど至る所非負なら、扇形以外の距離の接空間をもつ点のうち、座標の次数が $1+(9-\sqrt6)/(10(5-\sqrt{21}))$ 以上となるものだけで $(11-\sqrt6)/10$ 次元 Hausdorff 測度が正となる。一般の境界での集中と符号は未解決である。
+
 **扇形だけが現れる点での流束の集中の排除。** [曲面の指標稿定理1.19](../papers/sections/surface-characters-setting.tex) は $J\mathcal H\subset A$ の場合に、境界値の第一成分が負となる点が共形座標で零測度なら、扇形以外の距離の接空間をもつ境界点が少なくとも $(7-\sqrt3)/8$ 次元必要であることを示す。同じ点で開き角が変わる場合を含める。Honda–Sun の調和関数の勾配評価を使って [命題212.1](../papers/sections/bounded-mean-oscillation-of-the-logarithm-of-the-field.tex) で場の長さの対数の平均振動を抑える。[命題223.1](../papers/sections/two-kinds-of-estimates-for-a-fixed-step.tex) により、球の個数が増える尺度では場の長さと密度の積の対数の増加を小さくし、被覆全体の費用を零に近づける。一般の接空間での排除と境界値の符号は未解決である。
 
 **扇形の接空間と境界の容量。** [曲面の指標稿定理1.18](../papers/sections/surface-characters-setting.tex) により、境界の一点で全ての距離の接空間が開き角 $a$ 以上の Euclid 扇形なら、角度の一意性を仮定せずに面積比の逆数の対数半径での平均から座標の減少の次数を得る。[定理208.1](../papers/sections/a-dimension-bound-at-points-with-sector-tangents.tex) で次数 $P>1$ 以上の点の次元は $(\pi/a-P)/(\pi/a-1)$ 以下、$P>\pi/a$ なら空となる。$J\mathcal H\subset A$ で境界値の第一成分が負となる点が共形座標で零測度なら、少なくとも $(7-\sqrt3)/8$ 次元の境界点で、扇形以外の接空間があるか、閉半平面と角度が $40$ 度未満の扇形の両方が現れる。一般の境界点でこの二つを除くことが残る。

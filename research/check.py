@@ -3895,4 +3895,35 @@ def check_sector_flux_growth():
     assert expand(-n-1+l*n+l*n*e+(n-l*n)/2-(-1-s*n))==0
 check_sector_flux_growth()
 
+# Surface characters §§228–239. Entropy slopes, relative mass
+# and area, and the two endpoint powers of the flux field.
+def check_heat_entropy_and_mass():
+    from sympy import sqrt
+    d,g=symbols("d g")
+    k=symbols("k", positive=True)
+    a=sqrt(1+1/(2*k))-1
+    Q=k*g*g-g+d+d*d/2
+    assert expand(Q-(g+d-1/k+k*(g-1/k)**2+d*d/2))==0
+    assert simplify(Q-(k*(g-1/(2*k))**2+(1+a)*(d-a)+(d-a)**2/2))==0
+    rho=symbols("rho",real=True)
+    D=sqrt(5+(2*rho-1)**2)
+    c=2/D
+    x=(D-2*rho+1)/10
+    G=(1-(rho-R(1,2))*c)/5
+    A=c/4+G/2
+    B=c/4-G/2
+    assert simplify(2*(A+B)-c)==0
+    assert simplify(4*G-2*B-1+c*rho)==0
+    assert simplify(2*G**2+A*A+B*B-c*x)==0
+    h,u,v,z=symbols("h u v z")
+    # Turn the unit frame so that B0 is along the first axis.
+    y=(A+B)*z-B
+    r=2*(h-G)**2+(u-y)**2+2*v*v+(h-u+B)**2+A*A-y*y
+    assert simplify(2*h*h+u*u+2*v*v+(h-u)**2-(h+c*(u*z-rho*h-x)+r))==0
+    assert simplify(A*A-y*y-(A+B)*(1-z)*(A-B+(A+B)*z))==0
+    assert simplify(1-x.subs(rho,1)-(11-sqrt(6))/10)==0
+    P=1+(1-x.subs(rho,0))/(5-sqrt(21))
+    assert P>(13+sqrt(21))/8 and simplify(P-1-(9-sqrt(6))/(10*(5-sqrt(21))))==0
+check_heat_entropy_and_mass()
+
 print("Auxiliary equalities and finite checks passed.")

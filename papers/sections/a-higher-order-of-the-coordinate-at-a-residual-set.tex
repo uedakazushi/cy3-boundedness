@@ -1,0 +1,52 @@
+% !TeX root = ../surface-characters.tex
+\section{残りの集合での座標の次数の改善}
+\label{sec:a-higher-order-of-the-coordinate-at-a-residual-set}
+
+$S_{\mathrm{sec}}$ を，全ての接空間が基点つきで角が正かつ
+$\pi$ 以下の閉 Euclid 扇形である境界点の集合とする．
+
+\begin{theorem}\label{thm:a-higher-order-of-the-coordinate-at-a-residual-set}
+$\cN\subset A$ とし，\eqref{eq:the-sign-conditions-for-a-local-charge}
+を仮定する．$\partial Y\cap\operatorname{supp}\eta$ のうち
+$S_{\mathrm{sec}}$ の外にあって
+\begin{equation}\label{eq:a-higher-order-of-the-coordinate-at-a-residual-set}
+        o_\xi(b)\ge P_1^*:=1+\frac{1-x_0}{2\theta_*}
+                 =1+\frac{9-\sqrt6}{10(5-\sqrt{21})}
+\end{equation}
+を満たす点の集合 $D_1$ は
+\[
+           \mathfrak b(D_1)>0,\qquad
+                    \HH^{(11-\sqrt6)/10}(D_1)>0
+\]
+を満たす．
+\end{theorem}
+\begin{proof}
+命題\ref{prop:where-the-flux-can-act-when-the-normal-component-vanishes}
+の $D$ を用いる．
+\eqref{eq:a-lower-dimension-for-concentrations-at-arbitrary-tangents}の
+第一の上界に面積比の上界を使うと，
+\[
+                          \mathfrak b(\{B_r\})
+                                  \le C m(B_r)r^{-(1+x_0)}
+\]
+となる．従って
+補題\ref{lem:the-order-of-the-boundary-coordinate}の証明で，
+球の費用として $m(B_r)r^{-(1+x_0)}$ を用いられる．
+すなわち $\theta_*<\theta\le1$ に対し
+$\int_{B_r}|d(s^\theta)|^2\,dm$ がこの費用のある定数倍以下に
+ならない点を五倍球で除く．ここで $s$ は座標の勾配の長さに戻す．
+除く集合は $\mathfrak b$ が零であり，残りの $D$ 上では
+$\|s^\theta\|_{2,B_r}\le C r^{(1-x_0)/2}$ となる．
+球での振幅の評価と $\theta\downarrow\theta_*$ により
+\eqref{eq:a-higher-order-of-the-coordinate-at-a-residual-set}を得る．
+
+前の $P_*$ より $P_1^*$ は大きい．特に一より大きいので
+定理\ref{thm:a-zero-flux-cost-for-points-with-only-sector-tangents}
+から $S_{\mathrm{sec}}$ に属する部分も $\mathfrak b$ が零である．
+よって $\mathfrak b(D_1)>0$ であり，
+系\ref{cor:a-lower-dimension-for-concentrations-at-arbitrary-tangents}
+で結論を得る．
+\end{proof}
+
+この結果で次数と Hausdorff 測度の指数は同じ点集合についての
+ものである．それぞれ $x_0,x_1$ という異なる二つの指数を用いた．

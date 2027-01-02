@@ -1,0 +1,31 @@
+% !TeX root = ../surface-characters.tex
+\section{水平面の像が二段以内に入る場合の指数}
+\label{sec:relative-volume-exponents-in-the-normal-plane-case}
+
+\begin{corollary}\label{cor:relative-volume-exponents-in-the-normal-plane-case}
+$\cN\subset E$ ならば全ての中心と $0<r<R\le1$ について
+\begin{equation}\label{eq:relative-volume-exponents-in-the-normal-plane-case}
+       \frac{m(B_r)}{m(B_R)}
+            \ge c\left(\frac rR\right)^{12/5},\qquad
+       \frac{\nu(B_r)}{\nu(B_R)}
+            \ge c\left(\frac rR\right)^{1+\sqrt{6/5}} .
+\end{equation}
+特に境界の全ての点で $\beta(b)\le2/5$ である．
+\end{corollary}
+\begin{proof}
+補題\ref{lem:the-normal-plane-and-the-last-complex-line}より，
+\[
+       T(v)^2+\mathcal P(\nabla v)
+           =2 T(v)^2+|C_{\nabla v}|^2
+           \ge \tfrac52 T(v)^2
+\]
+となる．ここで $\tr C_{\nabla v}=T(v)$ を用いた．
+従って前節で $k=5/2$ とすればよい．
+$\beta$ には $R=1$ とした第一の評価を使う．
+\end{proof}
+
+この質量の下界は，境界の共形座標に関してほとんど全ての点で
+得た $7/3$ の指数より大きい指数を用いる．代わりに，
+任意の二つの半径を用いることができ，中心を動かせる．
+また，$\cN\subset A$ ならば第一のトーラスに対する場 $Z$ を使える．
+そのときは $C$ の二乗長を跡だけで評価する前に，もう一つの量を残す．

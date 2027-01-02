@@ -1,0 +1,45 @@
+% !TeX root = ../surface-characters.tex
+\section{熱核による二つの平均と面積}
+\label{sec:two-entropy-averages-and-the-intrinsic-area}
+
+ここから接空間の形に条件を課さず，任意の中心で球の質量を比較する．
+まず $\cN\subset E$ も仮定しない．一つの $z\in Y$ を固定し，
+\cite[第11節]{XLi}の記号に従って
+\[
+ \begin{split}
+      &p=p_t(z,\cdot),\qquad f=-\log p,\qquad
+             \mathbb E_t g=\int p g\,dm,\qquad I(t)=\mathbb E_t |df|^2,\\
+      &N(t)=\mathbb E_t f-1-\log(4\pi t),\qquad
+                  G(t)=\mathbb E_t W,\qquad W=\log w,\\
+      &\mathcal W(t)=N(t)+tI(t)-1-2G(t)
+ \end{split}
+\]
+とする．空間変数での微分だけを $d$ で表す．
+
+\begin{lemma}\label{lem:two-entropy-averages-and-the-intrinsic-area}
+$0<t\le1$，$B=B_{\sqrt t}(z)$ として，中心と $t$ に一様に
+\begin{align}
+     t I(t)&=O(1),\qquad
+        N(t)=\log(m(B)/t)+O(1),\notag\\
+     G(t)&=W_B+O(1)=\log(m(B)/\nu(B))+O(1)
+                      \label{eq:two-entropy-averages-and-the-intrinsic-area}
+\end{align}
+である．さらに $\cN\subset A$ のとき
+$U=\tfrac12\log(1+|Z|^2)$ に対しても
+$\mathbb E_t U=U_B+O(1)$ である．
+\end{lemma}
+\begin{proof}
+第一行は \cite[(11.6)とその証明]{XLi} である．
+$W$ と $U$ はそれぞれの仮定の下で二乗平均振動が有界である．
+ガウス上界から各関数の熱平均と球平均の差は有界となる．
+実際，$2^{j+1}B$ における $B$ での平均からの絶対偏差の平均は
+$C(j+1)$ 以下であり，$2^{j+1}B\setminus2^jB$ では熱核は
+$C e^{-c4^j}/m(B)$ 以下なので，倍加性を用いて和をとれる．
+最後に Jensen の不等式と
+命題\ref{prop:both-powers-of-the-volume-density}により
+$e^{-W_B}\asymp\nu(B)/m(B)$ である．
+\end{proof}
+
+とくに $N-G$ は $\log(\nu(B)/t)$ との差が有界である．
+以後 $O(1)$ は空間 $Y$ に依存してよいが，二つの半径と中心には
+依存しない．

@@ -1,0 +1,54 @@
+% !TeX root = ../surface-characters.tex
+\section{全ての中心での二つの相対体積評価}
+\label{sec:two-relative-volume-exponents-for-all-centres}
+
+\begin{theorem}\label{thm:two-relative-volume-exponents-for-all-centres}
+前節の仮定の下で，全ての $z\in Y$，$0<r<R\le1$ に対し
+\begin{align}
+       \frac{m(B_r(z))}{m(B_R(z))}
+               &\ge c\left(\frac rR\right)^{2+1/k},\notag\\
+       \frac{\nu(B_r(z))}{\nu(B_R(z))}
+               &\ge c\left(\frac rR\right)^{1+\sqrt{1+1/(2k)}} .
+                  \label{eq:two-relative-volume-exponents-for-all-centres}
+\end{align}
+特に本稿の全ての二次元極限でそれぞれ
+$3$ と $1+\sqrt{3/2}$ を使える．
+\end{theorem}
+\begin{proof}
+第一の平方完成は
+\[
+       kg^2-g+d_0+\tfrac12d_0^2
+             =b-1/k+k(g-1/k)^2+\tfrac12d_0^2 .
+\]
+よって前節から
+\begin{equation}\label{eq:the-residual-squares-for-the-mass}
+  \log(M_R/M_r)+
+        \int_J\left(k(g-1/k)^2+\tfrac12 d_0^2\right)\,ds
+                                      \le l/k+C .
+\end{equation}
+第二に $u_k=\sqrt{1+1/(2k)}-1$ とすると，
+\[
+       kg^2-g+d_0+\tfrac12d_0^2
+         =k(g-1/(2k))^2+(1+u_k)(d_0-u_k)
+                                     +\tfrac12(d_0-u_k)^2.
+\]
+従って $\log(A_R/A_r)\le u_k l+C'$ である．
+二つの上界をもとの比に戻せば主張を得る．
+一般に $\mathcal P\ge0$ が
+定理\ref{thm:an-improved-square-for-the-density-gradient}により
+成り立つから $k=1$ を使える．
+\end{proof}
+
+\begin{corollary}\label{cor:comparison-of-density-and-area-at-two-radii}
+同じ仮定の下で
+\[
+       \frac{M_r}{A_r^2}\le C\frac{M_R}{A_R^2}.
+\]
+\end{corollary}
+\begin{proof}
+$\int_J(g-d_0)\,ds$ は一様に下から抑えられる．
+$g-d_0=b-2d_0$ を使えばよい．
+\end{proof}
+
+最後の不等式は $\mathcal W$ の単調性そのものからも従う．
+最初の二つには，微分を抑える二乗の項の係数を用いている．

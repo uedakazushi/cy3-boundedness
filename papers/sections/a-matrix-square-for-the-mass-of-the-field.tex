@@ -1,0 +1,45 @@
+% !TeX root = ../surface-characters.tex
+\section{密度に掛ける冪を変えた行列の平方完成}
+\label{sec:a-matrix-square-for-the-mass-of-the-field}
+
+$0\le\rho\le1$ に対し
+\begin{align}
+    d_\rho&=\sqrt{5+(2\rho-1)^2},\qquad
+         c_\rho=2/d_\rho,\qquad x_\rho=(d_\rho-2\rho+1)/10,\notag\\
+    G_\rho&=(1-(\rho-1/2)c_\rho)/5,\qquad
+    a_\rho=c_\rho/4+G_\rho/2,\qquad b_\rho=c_\rho/4-G_\rho/2
+                       \label{eq:the-three-coefficients-of-the-matrix}
+\end{align}
+とおく．$a_\rho>b_\rho>0$ である．実際
+$0<G_\rho\le(1+1/\sqrt5)/5<1/\sqrt6\le c_\rho/2$ である．
+\[
+            Q_\rho=(a_\rho+b_\rho)B_0\otimes B_0-b_\rho I_2
+\]
+と定める．
+
+\begin{lemma}\label{lem:a-matrix-square-for-the-mass-of-the-field}
+\begin{align}
+  2H^2+|S|^2
+        &=H+c_\rho(\langle S B_0,B_0\rangle-\rho H-x_\rho)
+                       +D_\rho,\notag\\
+  D_\rho&=2(H-G_\rho)^2+|S-Q_\rho|^2+
+                          a_\rho^2+b_\rho^2-|Q_\rho|^2\ge0 .
+                   \label{eq:a-matrix-square-for-the-mass-of-the-field}
+\end{align}
+\end{lemma}
+\begin{proof}
+最後の二固有値は $-b_\rho$ と
+$(a_\rho+b_\rho)|B_0|^2-b_\rho\in[-b_\rho,a_\rho]$ である．
+非負性はこれによる．
+\eqref{eq:the-three-coefficients-of-the-matrix}から
+\[
+        2(a_\rho+b_\rho)=c_\rho,\qquad
+                4G_\rho-2b_\rho=1-c_\rho\rho,\qquad
+         2G_\rho^2+a_\rho^2+b_\rho^2=c_\rho x_\rho .
+\]
+実際，最後の左辺は $5G_\rho^2/2+c_\rho^2/8$ である．
+これらを用いて右辺の二乗を展開すると主張の等式を得る．
+\end{proof}
+
+$|B_0|$ を一に替える操作はしていない．特に $Z=0$ のところでも
+同じ非負の残りを使える．
