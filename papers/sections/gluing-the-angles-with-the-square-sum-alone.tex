@@ -1,0 +1,49 @@
+% !TeX root = ../interval-cylinders.tex
+\section{二乗和だけを使う二つの角座標の接続}
+\label{sec:cylinder-grid-replacement}
+
+\begin{proposition}\label{prop:cylinder-grid-replacement}
+本稿第\ref{sec:interval-cylinders-setting}節の二仮定の下で
+$u_i\asymp r_i$ とし，\eqref{eq:cylinder-log-threshold}を仮定する．
+命題\ref{prop:cylinder-completed-angle}と
+命題\ref{prop:cylinder-shift-estimate}は $r_i/\tau_i$ の大きさに
+よらず成り立つ．任意の有限個の釣合いを同時に扱え，
+$I'$ が零のものを含めてよい．
+\end{proposition}
+\begin{proof}
+第\ref{sec:cylinder-approximate-count}節以降の証明で
+$r_i/\tau_i\to0$ を使う箇所を調べる．
+補題\ref{lem:cylinder-approximate-count}，
+\ref{lem:cylinder-window-cost}，\ref{lem:cylinder-window-mass}，
+\ref{lem:cylinder-almost-average}はそのままである．
+補題\ref{lem:cylinder-sum-of-defects}では第一の評価
+$\sum_{j,a}\epsilon_a^2\le C r_i^2 a_i$ までを使う．
+これで $\max\epsilon_a=o(1)$ であり，
+補題\ref{lem:cylinder-edge-constant}の二つの結論を得る．
+
+補題\ref{lem:cylinder-grid-holonomy}の証明のうち，
+最初に使う時間と円周の二方向に対して，各長方形での
+$c_{ab}$ の境界和の絶対値最小の実持ち上げを $q_p$ とする．
+各辺の長さは $1/2$ から一までなので，時間と円周の分割数の比は
+一様有界である．また $\sum_p q_p^2\le C r_i^2 a_i$ である．
+従って補題\ref{lem:cylinder-grid-square}による
+$\max|v_{ab}|=O(r_i\sqrt{a_i})$ の実数を $c_{ab}$ から引くと，
+長方形ごとの四辺の和が厳密に法一で零になる．
+初めの時刻で円周の一周の残りを等分して全時刻の対応する辺から
+引けば，全時刻で一周の和は零となり，四辺の和も零のままである．
+この変更は $O(\tau_i)$ である．よって修正後の辺の値は
+$k_a-k_b$ と表せる．
+
+幅が有界な残る三方向には，元の $c_{ab}$ で順に延長する．
+各段階で加える列の長さは有界であるから
+$\max\epsilon_a=o(1)$ で足りる．
+これで補題\ref{lem:cylinder-grid-holonomy}が得られた．
+以後，命題\ref{prop:cylinder-completed-angle}から
+命題\ref{prop:cylinder-shift-estimate}までは，整数の上界で使う
+$O(r_i)$ が消えることだけでよい．各辺の指標の基底について
+この構成を行い，その整数結合を使えばよい．
+\end{proof}
+
+補題\ref{lem:cylinder-integer-recovery}の最後で行った，
+実数から整数への移行にはなお $r_i/\tau_i$ の大きさが関係する．
+この整数を次節で写像として扱う．

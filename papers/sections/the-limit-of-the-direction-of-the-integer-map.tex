@@ -1,0 +1,35 @@
+% !TeX root = ../interval-cylinders.tex
+\section{整数値をとる汎関数の方向}
+\label{sec:cylinder-shift-direction}
+
+\begin{corollary}\label{cor:cylinder-shift-direction}
+$\mathcal P\ne0$ とし，$\mathcal P(c_*)\ne0$ なる
+$c_*\in\mathcal C_\Z$ を固定する．十分先で $K_i(c_*)\ne0$ であり，
+\begin{equation}\label{eq:cylinder-shift-direction}
+       \frac{K_i(c)}{K_i(c_*)}\longrightarrow
+               \frac{\mathcal P(c)}{\mathcal P(c_*)}
+\end{equation}
+が $\|c\|\le1$ で一様に成り立つ．
+特に $r_i/\tau_i$ が有界な部分列があれば，$\mathcal P$ は
+整数値をとる汎関数の実定数倍である．
+\end{corollary}
+\begin{proof}
+$K_i/\|K_i\|_*$ を双対ノルム一に規格化する．
+この任意の部分列極限 $K$ は非零である．
+$K(c)=0$，$K(b)\ne0$ に対し
+\[
+                      c_i=c-\frac{K_i(c)}{K_i(b)}b
+\]
+はこの部分列で $c$ に収束する．
+$K_i(c_i)=0$ なので補題\ref{lem:cylinder-real-kernel}から
+$\mathcal P(c)=0$ である．従って二つの核は一致し，
+$K$ は $\mathcal P$ の非零実定数倍である．
+$c_*$ で割ることで符号と倍率の両方が決まる．
+有限次元だから一様収束も従う．
+最後の主張には \eqref{eq:cylinder-shift-map-size}より
+$\mathcal C_\Z$ の一つの基底で全ての値が有界な整数となることを使う．
+\end{proof}
+
+この主張は特定の基底や全域木によらない．
+$\mathcal P(c)\ne0$ となる任意の二つのグラフについて比較するには，
+連結な一つのグラフに含めて同時に構成する．

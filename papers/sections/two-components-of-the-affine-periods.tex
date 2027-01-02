@@ -1,0 +1,83 @@
+% !TeX root = ../interval-cylinders.tex
+\section{局所系に値をとる周期の二成分}
+\label{sec:cylinder-pair-of-periods}
+
+$K^\circ$ 上の格子 $\Gamma$ を第\ref{sec:cylinder-real-affine}節の
+$Z_j=\nabla y^j$ が平行となる局所系とみなす．
+$k'=1$ の場合は局所的に二つの原始元の一方を選び，
+それが平行となる符号つきの局所系をとる．
+実際，$F_2$ の滑らかな平方根と一定の長さで原始元の組が
+決まり，$H=0$ なので平行な組になる．
+$Z$ を格子に属する局所平行切断とする．ここで平行とは
+この局所系に関するものである．複素一形式
+\[
+                     \Omega_Z=Z^\flat+\ii(IZ)^\flat
+\]
+は正則である．$k'=2$ なら命題\ref{prop:cylinder-lattice-periods}の
+$\omega_j dz$ の整数結合であり，$k'=1$ なら平坦座標で一定である．
+これを $\Gamma$ 係数の一次サイクルで積分して
+\begin{equation}\label{eq:cylinder-two-periods}
+   \mathcal P(c)+\ii\mathcal Q(c)
+        =w_0\int_c\Omega,\qquad c\in H_1(K^\circ;\Gamma)
+\end{equation}
+と定める．具体的には各辺に沿って格子の元を移動し，
+入出辺の値が各頂点で釣り合うときに積分を加える．
+局所的に積分の原始関数があるので境界に対しては零である．
+
+\begin{lemma}\label{lem:cylinder-pair-of-periods}
+\eqref{eq:cylinder-two-periods}の二つの実汎関数は一次独立である．
+さらに同群の有限個の生成元を，命題\ref{prop:cylinder-shift-map}の
+構成ができる一つのグラフの釣合いとして，同じ周期を保って表せる．
+\end{lemma}
+\begin{proof}
+\proofstep{辺の周期}
+ほとんど全ての辺は $\R\times\Sigma$ を避ける．
+実際，曲面上の有限集合は二容量零であり，積の帯で軸方向の
+切断を入れても二容量零である．有界圧縮と速さの上界から
+このような集合はほとんど全ての辺が避ける
+\cite[補題20.4の証明]{XLi}．
+あるいは小さい球の質量が半径の二乗以下であることと
+辺がその球を通る時間の下界を用いてもよい．
+\eqref{eq:cylinder-inverted-lattice}と
+補題\ref{lem:cylinder-real-affine}から，格子の移動は
+滑らかな部分の局所系での移動に等しい．
+実際，局所格子はほとんど至る所で一致し，有界圧縮により
+ほとんど全ての辺のほとんど全時刻に同じ格子となる．
+両方の連続性と基底の局所的な離散性から移動も一致する．
+よって軸方向を除いて $K^\circ$ に射影すれば
+\[
+    \mathcal P(c)=\sum_{e'}\int w_0
+              \langle R\pr_E\dot\gamma_{e'},\lambda'_{e'}\rangle
+\]
+で，前節までの値と一致する．
+
+\proofstep{一次独立性}
+ある $a^2+b^2=1$ で $a\mathcal P+b\mathcal Q=0$ と仮定する．
+$U_b=a\,\mathrm{id}_E+b I$，$\widetilde R=R U_b^{-1}$ とすれば，
+上の辺の式で $R$ を $\widetilde R$ に替えた積分が常に零になる．
+$\widetilde R$ は平行であり，
+$\widetilde C(D)=U_b C(D) U_b^{-1}$ は，$D$ を一つ目の変数とする
+全対称な跡のない三次形式を与える．実際
+$\widetilde C(E_2)=-I\widetilde C(E_1)$ であり，
+$\widetilde C(E_1)$ は対称で跡が零だから，
+補題\ref{lem:cylinder-inversion}の二つの行列の形が保たれる．
+従って命題\ref{prop:cylinder-fifth-necessary}の証明で
+$R$ を $\widetilde R$ に替えられる．
+$k'=1$ では \eqref{eq:cylinder-signed-divergence}によって
+原始元が零となり，$k'=2$ では発散の跡が $2w_0$ となり，
+ともに矛盾する．
+
+\proofstep{有限個の代表}
+$K^\circ$ はコンパクト曲面から有限個の点を除いたもので，
+有限複体と同じホモトピー型をもつ．局所系は有限階数なので，
+一次ホモロジーは有限生成である．各生成元を有限個の辺からなる
+鎖で表し，辺を十分細かく分ける．各短い辺の両端が滑らかな部分の
+同じ小さい強凸球に入り，球内の最短線で置き換えられるようにする．
+両端における小さな移動もその球内で行えるようにする．
+各頂点を一つの帯で独立に選ぶと，指定したこれらの近傍に射影が
+入る事象は正の確率をもつ．同一の頂点は一度だけ選ぶ．
+従ってほとんど確実な諸条件を満たす選択がある．
+各短い辺での置き換えは局所系を保つホモトピーであり，
+頂点の移動による寄与は釣合いで消える．
+零の指標の辺を足して連結にすればよい．
+\end{proof}

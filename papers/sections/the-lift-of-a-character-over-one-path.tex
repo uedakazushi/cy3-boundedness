@@ -1,0 +1,48 @@
+% !TeX root = ../interval-cylinders.tex
+\section{一本の道の上の指標の持ち上げ}
+\label{sec:cylinder-one-path-lift}
+
+\begin{lemma}\label{lem:cylinder-one-path-lift}
+各小区間で第五の格子の指標 $\lambda'$ に対し，
+$0\le u\le1$，$|P_u|\le M\tau_i$ の近傍に
+円周値関数 $\theta'(u,x)$ をとれ，
+\begin{equation}\label{eq:cylinder-one-path-lift}
+       b_i|d_x\theta'|_{\widehat h_i}\le C,\qquad
+                     \tau_i|\partial_u\theta'|=o(1)
+\end{equation}
+となる．空間微分の $g_i^b$ の枠での成分は
+$(\lambda')^\flat$ に各固定時刻で二乗平均収束する．
+平均の単位には \eqref{eq:cylinder-four-real-mass}の $b_i^4/a_i$ を使う．
+分点では両側の同じ指標に対する差に一様有界な実持ち上げがある．
+\end{lemma}
+\begin{proof}
+時間区間を長さが $\tau_i$ と比較できる区間に順に分ける．
+一つの区間を左右に隣り合う区間まで拡げて考える．
+$\partial_u P_u$ が有界なので，この時間内での管の全ての点は
+区間の中心時刻で $|P_u|\le C_M\tau_i$ となる．
+従って命題\ref{prop:cylinder-four-real-tube}から，
+$g_i^b$ の単位で一つの固定球に入る．
+この球を十分拡げたところで，同命題と
+\cite[補題58.1の証明]{Torus} により，
+$\lambda'$ に対して時間によらない一つの円周値近似をとる．
+微分の上界と二乗平均収束がある．
+ここで使う $\lambda'$ は小区間左端の値であり，
+小区間の中での移動による誤差は枠で一様に $o(1)$ である．
+
+隣り合う時間区間では，必要な逆像の全体を含むさらに大きな球で
+二つの近似の微分の差が二乗平均で零に近づく．
+従って差は一つの定数から一様に $o(1)$ 以内である．
+時間の順に次の近似に定数を加え，差の小さい実持ち上げを
+時間だけの滑らかな切断で補間する．
+切断の微分は $C/\tau_i$ 以下なので
+\eqref{eq:cylinder-one-path-lift}と空間微分の収束を得る．
+一本の時間区間では一周の整合性は要らない．
+
+分点で $P_u$ は水平の直交変換を除いて両側で一致する．
+同じ大球での比較から差を実数に持ち上げられ，
+絶対値は一以下にとれる．
+頂点では一つの基底の持ち上げを決め，それとの比較でも同じことを行う．
+この議論での各大球は $M$ に応じて先に固定できる．
+全小区間での一様性には，反例の小区間を選んで
+命題\ref{prop:cylinder-four-real-tube}を用いればよい．
+\end{proof}

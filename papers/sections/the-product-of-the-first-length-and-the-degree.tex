@@ -1,0 +1,32 @@
+% !TeX root = ../interval-cylinders.tex
+\section{直径に次ぐ長さと次数の積}
+\label{sec:cylinder-length-times-degree}
+
+\begin{proof}[定理\ref{thm:cylinder-length-times-degree}の証明]
+$B_i^*$ が零に近づく部分列があるとすれば，
+$v_i/t_i$ の極限を固定して円筒を選び，
+命題\ref{prop:cylinder-two-degree-bounds}から $p_1=0$，
+従って $|p_3|=1$ となる．
+これは同命題の \eqref{eq:cylinder-second-degree-bound}に反する．
+従ってある $c>0$ で
+\[
+          d_i r_i\ge c\frac{s_i}{t_i}
+                            \left(\frac{t_i}{v_i}\right)^2
+\]
+となる．定理\ref{thm:cylinder-fourth}によって右辺は無限大に近づく．
+また $\log(s_i/t_i)\le\log(d_i r_i)-\log c$ なので，
+$(s_i/r_i)\log(d_i r_i)=O(1)$ の下で
+定理\ref{thm:cylinder-gap-cost}が使える．
+\end{proof}
+
+これまでの二量を用いれば，$d_i r_i^2(v_i/t_i)^2\to0$ の場合に
+必要な条件も得られる．実際，
+$A_i^* B_i^*\to0$ と $\liminf B_i^*>0$ から
+$r_i s_i/t_i\to0$ となるから，
+\[
+          \frac{s_i}{r_i}\log\frac{s_i}{t_i}\longrightarrow\infty,
+          \qquad
+          \frac{s_i}{r_i}\log\frac1{r_i}\longrightarrow\infty
+\]
+が必要である．どちらも有界な部分列に
+定理\ref{thm:cylinder-gap-cost}を使えば従う．

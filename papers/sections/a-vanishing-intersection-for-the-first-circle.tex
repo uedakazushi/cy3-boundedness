@@ -1,0 +1,38 @@
+% !TeX root = ../interval-cylinders.tex
+\section{第一の円周に対する交叉数の消滅}
+\label{sec:cylinder-first-zero}
+
+\begin{proposition}\label{prop:cylinder-first-zero}
+命題\ref{prop:cylinder-grid-replacement}の仮定の下で，
+$\mathcal P\ne0$ を満たす標本とグラフを選べる．
+そのような各選択で十分先では $K_i\ne0$ であり，各頂点で
+\[
+     [\sigma_{i,v}]=0\quad\text{実係数で},\qquad
+                   \int\sigma_{i,v}\wedge H_i=0 .
+\]
+特に $p_1=0$ である．
+\end{proposition}
+\begin{proof}
+標本の存在は命題\ref{prop:cylinder-fifth-necessary}による．
+$\mathcal P(c)\ne0$ となる固定した $c\in\mathcal C_\Z$ を選ぶ．
+無限に多くの $i$ で $K_i(c)=0$ なら，
+命題\ref{prop:cylinder-shift-map}の $B_i(c)$ はその部分列で
+系\ref{cor:cylinder-fifth-target}に反する．
+従って $K_i(c)\ne0$ であり，\eqref{eq:cylinder-shift-map}から
+根での四形式は完全である．第一の移動で他の頂点との差も完全である．
+
+各頂点で \eqref{eq:cylinder-local-approximate-count}の計算を
+$\Phi_i$ の代わりに $\widehat\kappa_i$ で行うと，
+$\kappa|_W=p_1 dA_W$ だから
+\[
+        \frac{a_i}{V_i'}\int\sigma_{i,v}\wedge\widehat\kappa_i
+                                      \longrightarrow p_1 Q_0 .
+\]
+左辺は零であり $Q_0>0$ なので $p_1=0$ を得る．
+\end{proof}
+
+従って対数の条件があれば，この中心の選択で
+定理\ref{thm:cylinder-lagrangian}の接平面の結論を
+次数の発散も曲率積分の上界も使わずに得る．
+さらに，ここでの完全性は実数 $1/K_i(c)$ で割って得られるが，
+$K_i(c)$ の大きさによらない評価は次節で別に行う．

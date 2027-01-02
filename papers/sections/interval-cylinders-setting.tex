@@ -263,3 +263,48 @@ $p_1=0$ なら，正則な周期の実部を積分して作る局所座標 $y^j$
 最後に全ての辺で足してから整数の条件を回復する．
 この方法では定理\ref{thm:cylinder-noncomplex}，
 \ref{thm:cylinder-lagrangian}の等位面の構成を使わない．
+
+\subsection{格子の二つの周期と原始次数}
+
+\begin{theorem}\label{thm:cylinder-degree-necessary}
+本節の二仮定の下で
+\[
+         u_i\asymp r_i,\qquad
+                  \frac{s_i}{r_i}\log\frac{s_i}{t_i}=O(1)
+\]
+とする．このとき正の定数 $c,c'$ があり
+\[
+      d_i\ge c\frac{s_i t_i}{r_i v_i^2}
+            \ge c'\frac{1}{r_i^2}\left(\frac{t_i}{v_i}\right)^2 .
+\]
+補題\ref{lem:cylinder-small-derivative}の選択で得る円筒の接三平面は
+Lagrange 平面である．さらに $d_i r_i^2(v_i/t_i)^2$ が有界なら，
+第\ref{sec:cylinder-pair-of-periods}節で定める曲面の複素周期群は
+ある長方形の格子 $p\Z+\ii q\Z$ の有限指数部分群である．
+\end{theorem}
+
+ここでは定理\ref{thm:cylinder-noncomplex}で用いた
+曲率の評価や等位面の構成を必要としない．
+二次元の格子で誤差の二乗和から各辺を補正し，
+第二の角座標を動かして得る整数のずれを一つの汎関数にまとめる．
+これと独立な周期は \cite[補題8.1]{Surface} による
+整周期の四形式を用いて検出する．
+得られるのは閉区間に収束する場合に次数が満たす必要条件である．
+
+\begin{theorem}\label{thm:cylinder-length-times-degree}
+本節の二仮定の下で $u_i\asymp r_i$ とする．
+対数の条件を課さずに，ある $c>0$ で
+\[
+              d_i r_i\ \ge\ c\frac{s_i}{t_i}
+                          \left(\frac{t_i}{v_i}\right)^2
+                                    \longrightarrow\infty .
+\]
+特に $(s_i/r_i)\log(d_i r_i)=O(1)$ ならば $t_i=O(r_i s_i)$ である．
+\end{theorem}
+
+定理\ref{thm:cylinder-degree-necessary}の証明では，
+第一の円周の全体を同時に扱った．四次類だけを作るときには
+円周上の一点を水平三座標と一緒に動かせる．
+管が小球に当たる確率の評価で半径の冪が二から三に上がり，
+対数の損失がなくなる．
+この議論には原始偏極との交叉数の整数性を用いる．

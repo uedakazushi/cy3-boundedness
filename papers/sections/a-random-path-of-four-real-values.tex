@@ -1,0 +1,68 @@
+% !TeX root = ../interval-cylinders.tex
+\section{四つの実数値を動かす選択}
+\label{sec:cylinder-four-real-values}
+
+ここからは第\ref{sec:interval-cylinders-setting}節の二仮定と
+$u_i\asymp r_i$ を保ち，\eqref{eq:cylinder-log-threshold}を外す．
+第\ref{sec:cylinder-log-threshold}節と同じく，
+命題\ref{prop:cylinder-fifth-data}の有限標本で辺を小区間に分ける．
+各分点で水平三座標 $F$ と，長さ $L_1$ の円周の座標 $\vartheta$ を
+共通に選ぶ．いずれも $a_i$ の単位である．
+$\vartheta$ には $n_0$ の向きと
+\cite[命題61.1の前]{Dual} の勾配と Laplacian の上界を使う．
+小区間の両端で定めた $\vartheta_0,\vartheta_1$ に対し，
+共通の固定球で $\vartheta_1-\vartheta_0$ は一つの定数に一様に
+近いので，有界な実持ち上げ $h$ がある．
+
+分点ごとに三座標での変位 $p$ を前と同じく選び，
+さらに $q$ を区間 $[0,L_1)$ から一様に選ぶ．
+$p,q$ と各分点の選択は独立とし，一つの分点に関係する移動の
+全てで共有する．各小区間の両端は異なる分点となるようにする．
+$a_i$ の単位で
+\begin{align}
+       Z_u&=(1-u)(F_0-p_0)+u(F_1-p_1),\nonumber\\
+       T_u&=\vartheta_0+u h-(1-u)q_0-u q_1 \pmod{L_1\Z},
+                            \qquad P_u=(Z_u,T_u)
+                                      \label{eq:cylinder-four-real-values}
+\end{align}
+とする．水平の枠の向きと両端の直交変換は
+命題\ref{prop:cylinder-log-threshold}と同じ規約である．
+$\R^3\times(\R/L_1\Z)$ での原点からの距離を $|P_u|$ と書く．
+
+\begin{lemma}\label{lem:cylinder-four-real-values}
+固定した $0<\delta<1/4$ で
+\[
+                         D(x)=\min_{-\delta\le u\le1+\delta}|P_u(x)|
+\]
+とすると，固定球上で $\Lip D\le C$ であり
+\[
+                       \Pr\{D(x)<h_*\}\le C h_*^3
+\]
+が成り立つ．従って \cite[補題59.1]{Dual} の
+$\mu(B_h(x))>c_0 h^4$ の条件と記号で，
+全ての二進半径 $0<h\le1$ について
+\begin{equation}\label{eq:cylinder-four-real-probability}
+       \mathbf E\left(\sum_h T_h f\right)^2+
+                      \mathbf E\sum_h U_h f\le C'\int |f|^2\,d\mu .
+\end{equation}
+定数は使う最小半径によらない．
+\end{lemma}
+\begin{proof}
+固定時刻で $1-u,u$ の絶対値の大きい方は $1/2$ 以上である．
+もう一方の端点の変位を固定し，三つの実数と円周の実代表を動かすと，
+半径 $h_*$ の球に入る確率は $O(h_*^4)$ である．
+法 $L_1$ での重なりの個数には一様上界がある．
+空間と時間での Lipschitz 上界があるから，
+間隔 $h_*$ の時間網を用いて主張する三乗の上界を得る．
+
+$G_h$ を $D<C_0 h$ と上記の質量下界を満たす中心の集合とすると，
+固定した点 $z$ の半径 $h$ 以内に $G_h$ の点がある確率は
+$O(h^3)$ である．定義域の外では，この球と定義域の交わりに
+前もって一点を固定しておけばよい．
+従って $U_h f=\sup_{G_h}h^2\av_{B_h(x)}|f|^2$ に対し
+\[
+            \mathbf E U_h f\le C h^{-2}h^3\int|f|^2\,d\mu.
+\]
+$T_h f=\sup_{G_h}h\av_{B_h(x)}|f|$ の二乗は $U_h f$ 以下なので，
+確率空間の二乗ノルムで三角不等式を使い $\sum_h\sqrt h<\infty$ より従う．
+\end{proof}

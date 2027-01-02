@@ -4597,4 +4597,47 @@ def check_cylinder_weighted_grid():
 
 check_cylinder_weighted_grid()
 
+def check_period_grid_and_primitive_degree():
+    """Sections 98-114. Discrete estimates, orientation and degree scales."""
+    from sympy import Matrix, eye, symbols, simplify, factor
+    for n,m in [(1,3),(2,3),(3,4)]:
+        # Binary test functions, time has free ends and the columns are periodic.
+        for z in range(1<<(n*m)):
+            def value(i,j):
+                return (z >> (m*i+(j%m))) & 1 if 0<=i<n else 0
+            tv_t = sum(abs(value(i,j)-value(i-1,j)) for i in range(n+1) for j in range(m))
+            tv_s = sum(abs(value(i,j)-value(i,j-1)) for i in range(n) for j in range(m))
+            assert z.bit_count() <= n*tv_t
+            cut = min(sum(value(i,j)+value(i,j-1) for i in range(n)) for j in range(m))
+            assert m*cut <= 2*z.bit_count()
+            assert z.bit_count() <= tv_t*(tv_s+cut)
+    t = symbols('t',real=True)
+    p,q = (1-t*t)/(1+t*t),2*t/(1+t*t)
+    J = Matrix([[0,-1,0,0],[1,0,0,0],[0,0,0,-1],[0,0,1,0]])
+    K = Matrix([[0,0,-1,0],[0,0,0,1],[1,0,0,0],[0,-1,0,0]])
+    I = p*J+q*J*K
+    R = -K*I
+    assert (J-p*I+q*R).applyfunc(factor)==Matrix.zeros(4)
+    ex = eye(4)[:,0]
+    for D in [ex,I*ex]:
+        for Z in [ex,I*ex]:
+            lam = R*Z
+            assert factor((J*D).dot(I*lam)-q*D.dot(I*Z))==0
+            # In the ordered basis U,n0,B,IB the coefficient of the four-form
+            # wedged with kappa is kappa(D,I*lam) for a unit angular covector.
+            E = Matrix.hstack(ex,I*ex,R*ex,I*R*ex)
+            assert factor(E.det()-1)==0
+    r,s,t,v,d = symbols("r s t v d",positive=True)
+    V = r*r*s*t*v
+    A,B = r*s/t,d*r*v*v/(s*t)
+    assert simplify((t*v)**3*d/V-B*(t/r)**3)==0
+    assert simplify((r*v)**3*d/V-B)==0
+    assert simplify(A*B-d*r*r*(v/t)**2)==0
+    a,b = s/r,t/r
+    assert simplify(a*b*(a/b)*b**(-4)*(b**4/a)-a)==0
+    assert simplify(a*b*b**(-4)*(b**4/a)-b)==0
+
+
+check_period_grid_and_primitive_degree()
+
 print("Auxiliary equalities and finite checks passed.")

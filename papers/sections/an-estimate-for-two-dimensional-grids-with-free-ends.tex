@@ -1,0 +1,50 @@
+% !TeX root = ../interval-cylinders.tex
+\section{両端のある二次元の格子の評価}
+\label{sec:cylinder-grid-square}
+
+以下，\eqref{eq:cylinder-log-threshold}を残し，
+$r_i/\tau_i\to0$ の条件を外す．
+時間と第一の円周に沿って各辺の誤差を分配するため，
+実係数の二次元の格子について次を使う．
+
+\begin{lemma}\label{lem:cylinder-grid-square}
+$N,M$ を正整数，$M\ge3$，$N\le C_0 M$ とする．
+$[0,N]\times(\R/M\Z)$ の単位正方形の格子をとる．
+各正方形 $p$ に実数 $q_p$ を与えるとき，向きつきの辺上の
+反対称な実数 $v_{ab}$ を
+\begin{equation}\label{eq:cylinder-grid-square}
+       \sum_{ab\subset\partial p}v_{ab}=q_p,\qquad
+             \max|v_{ab}|\le C(C_0)\left(\sum_p q_p^2\right)^{1/2}
+\end{equation}
+として選べる．和には正方形の向きによる符号を含める．
+時間方向の両端の辺にも値をとることを許す．
+\end{lemma}
+\begin{proof}
+面上の実関数 $f$ に対して $\partial f$ を，$f$ を係数とする
+二次鎖の境界とする．すなわち内部では二つの面の値の差，
+端では一つの面の値であり，それぞれ向きの符号を含める．
+\[
+                  \|f\|_{\ell^2}\le C(C_0)\|\partial f\|_{\ell^1}
+\]
+を示せばよい．実際，$\partial f\mapsto\sum f_p q_p$ は
+これで定まる有界線型汎関数であり，Hahn--Banach の定理で
+全ての一次鎖へ延長すれば \eqref{eq:cylinder-grid-square}となる．
+
+$f$ を円周方向で一箇所切り，外側を零にして平面格子上の
+有限台の関数 $\widetilde f$ とする．切る位置は，
+切り口の両側の絶対値の和が $2\|f\|_{\ell^1}/M$ 以下となるように
+平均で選ぶ．時間方向の端から各列に沿って差を足せば
+$\|f\|_{\ell^1}\le N\|\partial f\|_{\ell^1}$ である．よって
+\[
+   \|\partial\widetilde f\|_{\ell^1}
+             \le(1+2C_0)\|\partial f\|_{\ell^1}.
+\]
+各正方形での $|\widetilde f|$ は，その行の差の絶対値の和でも，
+その列の差の絶対値の和でも抑えられる．二つを掛けて全体で
+加えれば $\|\widetilde f\|_{\ell^2}^2$ は両方向の全変動の積以下になる．
+これで主張が従う．
+\end{proof}
+
+この評価は円周方向にも時間方向にも頂点が増えるとき一様である．
+閉曲面を用いた場合には二次鎖の境界に核があるが，
+ここでは時間の端を自由に使える．

@@ -1,0 +1,29 @@
+% !TeX root = ../interval-cylinders.tex
+\section{第六の長さと原始偏極の次数}
+\label{sec:cylinder-degree-necessary}
+
+\begin{proof}[定理\ref{thm:cylinder-degree-necessary}の証明]
+仮定の下で $v_i/t_i$ の部分列極限を固定し，前節までの中心と
+円筒をとる．命題\ref{prop:cylinder-first-zero}により $p_1=0$ である．
+\eqref{eq:cylinder-two-costs}の二量の下界には
+命題\ref{prop:cylinder-integral-directions}を使う．
+どちらかが零に近づく部分列にも同じ選択ができるので，
+下極限は元の列で正である．従って
+\begin{equation}\label{eq:cylinder-degree-necessary}
+        d_i\ \ge\ c\frac{s_i t_i}{r_i v_i^2}
+                   \ \ge\ c'\frac1{r_i^2}\left(\frac{t_i}{v_i}\right)^2 .
+\end{equation}
+特にこの仮定だけで $d_i\to\infty$ である．
+
+$A_i^* B_i^*=d_i r_i^2(v_i/t_i)^2$ が上に有界ならば，
+各量に正の下界があるので両者が上に有界となる．
+命題\ref{prop:cylinder-integral-directions}の二つの離散部分群の
+正の生成元を $p,q$ とすれば，
+\eqref{eq:cylinder-two-periods}の像は $p\Z+\ii q\Z$ に含まれる．
+補題\ref{lem:cylinder-pair-of-periods}より実一次独立な二つの元を
+もつので，この像は上の格子の有限指数部分群である．
+\end{proof}
+
+この下界は直径一の計量での長さを用いている．例えば $v_i\asymp t_i$ でも
+$d_i r_i^2$ が零に近づくことを許さない．
+次数の上界を得るには，この必要条件と両立する崩壊をさらに調べる必要がある．

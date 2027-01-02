@@ -1,0 +1,74 @@
+% !TeX root = ../interval-cylinders.tex
+\section{対数条件を用いずに作る整四次類}
+\label{sec:cylinder-four-real-integer}
+
+\begin{proposition}\label{prop:cylinder-four-real-integer}
+第\ref{sec:cylinder-four-real-values}節の仮定の下で，
+$\mathcal C_\Z$ 上で整数値をとる汎関数 $\widetilde N_i$ があり，
+\begin{equation}\label{eq:cylinder-four-real-degree}
+                   \delta_i''\widetilde N_i(c)
+                        \longrightarrow-\frac{p_3}{L_1}\mathcal Q(c)
+\end{equation}
+となる．ここで $p_2=0$，$p_1^2+p_3^2=1$ であり，
+$p_1=0$ はまだ仮定していない．
+\end{proposition}
+\begin{proof}
+\proofstep{四つの実座標と一つの角}
+命題\ref{prop:cylinder-four-real-tube}と
+補題\ref{lem:cylinder-one-path-lift}により
+\[
+        \widetilde L_i(c)=
+          \sum\int_0^1\iota_{\partial_u}(z^*\alpha_4\wedge d\theta')\,du
+\]
+を作る．実持ち上げによる分点での接続も和に入れる．
+分点の四つ目の座標は $T_u$ の零の近くでの実座標なので，
+三つの水平座標と同じく，両側で基準に厳密に合わせることができる．
+各移動は逆像の台に余裕があり，分点の角の差は有界な実関数である．
+頂点でも基底の持ち上げへの接続を含めて
+\cite[補題8.1]{Surface} を $r=4,l=1$ で使える．
+従って $c\in\mathcal C_\Z$ なら $\widetilde L_i(c)$ は
+整周期の閉四形式となる．
+$\widetilde N_i(c)=\int\widetilde L_i(c)\wedge H_i$ とする．
+ここで動かした角座標は一つなので二倍を必要としない．
+
+\proofstep{一歩の計算}
+左辺は $(a_i b_i/V_i')\int\widetilde L_i(c)\wedge\widehat\kappa_i$
+である．接続は $z$ を固定するから一歩の寄与は
+$O(a_i b_i b_i^{-4}\cdot b_i^4/a_i)=O(b_i)$ であり，
+総和は $O(\tau_i)$ である．以下，固定した $c$ を用いる．
+小区間では $\tau_i|\partial_u\theta'|=o(1)$ より，
+この時間微分を用いる項は同じ計算で一歩 $o(a_i)$ となる．
+$\partial_u z$ は $O(1/\tau_i)$ であり，他の項では
+空間の微分が四つある．従って一歩の係数は
+\[
+           a_i b_i\cdot\tau_i^{-1}b_i^{-4}\cdot(b_i^4/a_i)=a_i .
+\]
+$-\partial_u Z_u$ は定数 $D_j$ からの誤差が $o(1)$ であり，
+$-\partial_u T_u$ は有界である．
+第四の座標を時間で微分する項の極限の係数は零である．
+実際，空間での四つの微分は $\vol_U\wedge(\lambda')^\flat$
+となり，$\kappa(n_0,I\lambda')=0$ である．
+他の成分には命題\ref{prop:cylinder-four-real-tube}と
+補題\ref{lem:cylinder-one-path-lift}の収束を使う．
+よって一歩で
+\[
+     -a_iQ_0\,
+         \frac{(\iota_{D_j}\vol_U)\wedge n_0^\flat\wedge
+                         (\lambda')^\flat\wedge\kappa}{\vol_6}+o(a_i)
+\]
+を得る．
+
+\proofstep{一般の傾き}
+$R=-I_2 I|_E=(p_1 I_3-p_3 I_1)|_E$ より
+$J|_E=p_1 I|_E-p_3 R$ となる．従って
+$\langle JD,I\lambda'\rangle=p_3\langle D,I R^{-1}\lambda'\rangle$
+は $D\in U$ で成り立つ．
+命題\ref{prop:cylinder-wedge-degree}と同じ外積の計算，
+及び水平三座標の変位の相殺を使えば
+\eqref{eq:cylinder-four-real-degree}となる．
+\end{proof}
+
+時間に沿って四つの座標を同時に動かすため，
+得られるのは四次類である．
+これで第二の角の移動を三次類にする際のずれまで
+評価できるわけではない．

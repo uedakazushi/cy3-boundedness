@@ -1,0 +1,60 @@
+% !TeX root = ../interval-cylinders.tex
+\section{角座標の外積と原始偏極との対}
+\label{sec:cylinder-wedge-degree}
+
+\begin{proposition}\label{prop:cylinder-wedge-degree}
+整数値をとる汎関数と規格化の係数を
+\[
+             N_i(c)=\int 2L_i(c)\wedge H_i,\qquad
+       \delta_i''=\frac{a_i b_i}{V_i' r_i^2D_i^2 d_i^{1/3}}
+\]
+とおく．このとき
+\begin{equation}\label{eq:cylinder-wedge-degree}
+           \tfrac12\delta_i'' N_i(c)\longrightarrow
+                                -\frac{p_3}{L_1}\mathcal Q(c)
+\end{equation}
+である．ここで $p_3=\pm1$ である．
+\end{proposition}
+\begin{proof}
+\proofstep{微分形式の計算}
+$\widehat\kappa_i$ は $H_i/(r_i^2D_i^2d_i^{1/3})$ を表すので，
+左辺は $(a_i b_i/V_i')\int L_i(c)\wedge\widehat\kappa_i$ である．
+補題\ref{lem:cylinder-wedge-both}によって接続は無視できる．
+小区間の中では $\theta^1$ に加えた第一の角の整数倍は
+外積で消え，$\partial_u\theta^0=0$ である．
+$\partial_u\theta'$ を使う項の寄与は，$|z^*\alpha|\le C b_i^{-3}$，
+$|d\theta^0|\le C/a_i$ と
+命題\ref{prop:cylinder-completed-angle}によって一歩で $o(a_i)$ である．
+残る項で $-\partial_u Z_u$ を $D_j$ で近似する．
+補題\ref{lem:cylinder-local-approximate-period}の計算に
+$a_i d\theta^0$ を加えると，この項の一歩の寄与は
+\[
+       -a_i\frac{w_0}{L_1}\,
+         \frac{(\iota_{D_j}\vol_U)\wedge n_0^\flat\wedge
+                         (\lambda')^\flat\wedge\kappa}{\vol_6}+o(a_i) .
+\]
+第一の角の定数は微分で消える．ここにも
+補題\ref{lem:cylinder-window-mass}の管の質量の評価を使った．
+
+\proofstep{回転の符号}
+$\vol_6=\vol_U\wedge n_0^\flat\wedge dA_W$ である．
+$D\in U$ とすると，上の外積の係数は
+\[
+              \langle J D,I\lambda'\rangle
+                 =p_3\langle D,I R^{-1}\lambda'\rangle .
+\]
+実際，残る二方向は $D$ と $I\lambda'$ の方向である．
+$D=e$ なら両辺とも零である．$D\in E$ に対し，
+$ I_2 I_3=I_1$ と $I=p_3 I_3$ から $R=-p_3 J|_E$ であり，
+$IR=-RI$ を用いれば第二の等号を得る．
+
+従って補題\ref{lem:cylinder-local-approximate-period}と同じく
+分点での変位の差の総寄与は消え，残る増分の和は
+\eqref{eq:cylinder-two-periods}の虚部の $-p_3/L_1$ 倍に収束する．
+これで \eqref{eq:cylinder-wedge-degree}を得る．
+\end{proof}
+
+第一の円周だけで作った四形式に対する交叉数は
+命題\ref{prop:cylinder-first-zero}で零になった．
+二つの角を同時に動かした四形式では，
+第一の円周の整数倍が外積で消え，独立なもう一つの周期が残る．

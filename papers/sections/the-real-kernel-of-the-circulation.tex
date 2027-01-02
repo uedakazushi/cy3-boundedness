@@ -1,0 +1,62 @@
+% !TeX root = ../interval-cylinders.tex
+\section{整数の和が零となる実係数の組合せ}
+\label{sec:cylinder-real-kernel}
+
+以下，命題\ref{prop:cylinder-first-zero}の状況を用いる．
+$\theta_i$ は \eqref{eq:cylinder-three-units}の長さとする．
+
+\begin{lemma}\label{lem:cylinder-real-kernel}
+固定した有界な帯の近似に台をもつ任意の実閉三形式 $F_i$ に対し，
+適当な $\epsilon_i\to0$ で
+\begin{equation}\label{eq:cylinder-real-kernel}
+           b_i|\mathcal I_i(F_i)|\le\epsilon_i b_i\mathcal N_i(F_i)
+\end{equation}
+となる．整数性を要しない．
+特に $K_i$ の実係数の核上で
+$|\mathcal P(c)|\le o(1)\|c\|$ である．
+\end{lemma}
+\begin{proof}
+固定した帯から正の距離をもつ別の有界な帯に，
+命題\ref{prop:cylinder-angle-minimum}の三形式の台を置く．
+円筒の直線方向に十分大きい固定値だけ移して
+補題\ref{lem:cylinder-suspension}を使えばよい．
+有限個の固定球を拡げるだけで，補題\ref{lem:cylinder-centre}の
+調和射影の上界は使える．こうして得る整三次類 $z_i$ は
+\[
+        \|z_i\|\le C\xi_i,\qquad Z_i(z_i)/\xi_i\to \ii h,\quad
+                            0\ne h\in\R
+\]
+を満たす．$p_2=0$，$|p_3|=1$ を用いた．
+
+命題\ref{prop:cylinder-angle-minimum}の第二極小値の下界から，
+$z_i$ は最短直線上にある．$b_3>2$ のときは
+\cite[定理18.1]{Short} の第二の場合なので，$z_i/\|z_i\|$ の
+$(2,1)+(1,2)$ 成分は零に近づく．$b_3=2$ なら初めから零である．
+従って，$\im\Theta_i$ の規格化を $Y_i=\im\Theta_i/(2\sqrt{V_i})$
+とすれば，符号を選んで
+\[
+                 \left\|\frac{z_i}{\|z_i\|}-Y_i\right\|=o(1).
+\]
+実際，$\re\Theta_i/(2\sqrt{V_i})$ への射影は
+$\sqrt8\,\re Z_i(z_i)/(2\|z_i\|)$ であり，
+$\|z_i\|\ge|Z_i(z_i)|$ から零に近づく．
+
+台が離れているので $[F_i]$ と $z_i$ の交叉数は零である．
+$Y_i$ の Hodge 星が符号を除き $\re\Theta_i/(2\sqrt{V_i})$ であり，
+交叉数の絶対値はノルムの積以下だから
+\[
+       \sqrt2|\re Z_i([F_i])|
+                  =\left|\int F_i\wedge Y_i\right|\le o(1)\|[F_i]\|.
+\]
+\eqref{eq:cylinder-moving-cost}の証明から
+$\|[F_i]\|\le T_i\sqrt{r_i}\mathcal N_i(F_i)
+                   \le C\xi_i\mathcal N_i(F_i)$ である．
+これと \eqref{eq:cylinder-scaled}の等式から
+\eqref{eq:cylinder-real-kernel}となる．
+$K_i(c)=0$ なら $B_i(c)$ が閉じるので，
+\eqref{eq:cylinder-shift-map-size}と
+\eqref{eq:cylinder-shift-map-real}を使って最後の主張を得る．
+\end{proof}
+
+実係数での一様性が重要である．$K_i$ の整数核に入る最小の
+整数結合の係数は $i$ とともに大きくなりうる．

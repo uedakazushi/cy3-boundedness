@@ -1,0 +1,73 @@
+% !TeX root = ../interval-cylinders.tex
+\section{四座標の移動に沿う全ての半径}
+\label{sec:cylinder-four-real-tube}
+
+以下，$T_u$ の値が零の十分近くにあるときは，
+絶対値が $L_1/2$ 未満の実持ち上げを使う．
+$M>0$ を固定し
+\[
+                 \mathcal V_j(u,M)=\{|P_u|<M\tau_i\},\qquad
+                              z=P_u/\tau_i
+\]
+とする．定義に使った大きい固定球の境界には水平三座標で余白をとる．
+
+\begin{proposition}\label{prop:cylinder-four-real-tube}
+確率が一に近づく選択により，全小区間と
+$-\delta\le u\le1+\delta$ で一様に次を得る．
+\begin{enumerate}
+\item 原点から $P_u$ の像までの距離は $o(\tau_i)$ であり，
+      $\mathcal V_j(u,M)$ の $\widehat h_i$ での直径は $O_M(b_i)$ である．
+\item この管の点を基点に $g_i^b=b_i^{-2}\widehat h_i$，
+      $\mu_i^b=(a_i/b_i^4)m_i$ に移すと，
+      \eqref{eq:cylinder-fifth-data}の標識つき極限を得る．
+      $z$ は定数を除いて実四方向への射影に局所一様収束し，
+      微分も枠で二乗平均収束する．
+\item $\alpha_4=\varphi_4(z)\,dz^1\wedge\cdots\wedge dz^4$ を
+      $\R^4$ の単位開球に台をもつ積分一の滑らかな放射対称の
+      非負の体積形式とする．このとき
+\begin{equation}\label{eq:cylinder-four-real-mass}
+        m_i(\mathcal V_j(u,M))\le C_M b_i^4/a_i,\qquad
+                     \int\varphi_4(z)\,d\mu_i^b=Q_0+o(1).
+\end{equation}
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\proofstep{全半径にわたる和}
+$a_i$ の単位で $\mu=m_i/a_i^3$ とし，
+補題\ref{lem:cylinder-four-real-values}を
+$f=a_i\Psi_i$ の，各小区間で使う固定球を拡げた球への制限に使う．
+\eqref{eq:cylinder-sum-energy}により
+\eqref{eq:cylinder-four-real-probability}の右辺の全小区間での和は
+$O(a_i)$ である．従って同式の二つの量は，確率が一に近づく選択で
+全ての小区間について一様に零に近づく．
+命題\ref{prop:cylinder-log-threshold}の証明のうち，質量下界からの
+帰納法をこの $D$ で用いられる．
+すなわち \cite[命題60.2の証明]{Dual} で $D\le C h$ の中心について
+$h\ge c\tau_i$ までの球の質量，枠と熱核の観測量を制御できる．
+$D$ には Lipschitz 性と確率の上界だけを使っている．
+
+\proofstep{第四の座標}
+\cite[命題61.1の証明]{Dual} で用いる第一の円周の微分に対する
+振動の減衰は $\vartheta_0$ と $\vartheta_1$ にそれぞれ使える．
+同じ固定球で勾配と Laplacian は一様有界であり，
+$a_i$ の尺度では両者の微分の極限は同じ $n_0^\flat$ である．
+従って
+\[
+                 d_x T_u=(1-u)d\vartheta_0+u d\vartheta_1
+\]
+にも同じ二乗平均収束を得る．
+第一の尺度での $P_u$ は定数を除いて積座標に近い．
+$h=o(1)$，$h\ge c\tau_i$，$|P_u|\le C h$ の中心でさらに $h$ を単位に
+とれば，$h/\tau_i\to\infty$ では $\R^4$，
+$h/\tau_i$ が正の有限値に収束すれば指定の積の定数倍であり，
+$P_u$ の増分を $h$ で割ったものの極限は実四成分への射影となる．
+ここでは $D\le |P_u|$ を使った．
+
+像への距離と全逆像の直径には命題\ref{prop:cylinder-log-threshold}の
+証明の最後を適用する．すなわち前者が $c\tau_i$ 以上ならその距離，
+後者が $\tau_i$ より真に大きい尺度なら二点間距離に拡大し，
+極限の射影の全射性，または $\R^4$ 上での単射性に反する．
+これで第一，第二の主張を得た．
+原点からの距離 $o(\tau_i)$ の点を基点にとり，
+固定球での測度収束を用いれば第三の主張も従う．
+\end{proof}

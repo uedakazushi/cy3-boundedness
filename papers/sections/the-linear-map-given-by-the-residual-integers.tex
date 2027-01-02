@@ -1,0 +1,63 @@
+% !TeX root = ../interval-cylinders.tex
+\section{残る整数を与える線型写像}
+\label{sec:cylinder-shift-map}
+
+命題\ref{prop:cylinder-grid-replacement}の仮定を保つ．
+ほとんど全ての有限標本で，連結な有限グラフ $\mathcal G$ をとる．
+第五の指標の釣合い全体を自由 Abel 群 $\mathcal C_\Z$ とし，
+$\mathcal C=\mathcal C_\Z\otimes\R$ とする．
+各辺での指標を始点での基底に関して表し，その全ての係数の
+絶対値の和を $\|c\|$ とする．
+$I'$ の値を汎関数 $\mathcal P(c)$ と書く．
+各頂点で第一の角座標 $a_{*,v}$ と三座標 $z_v$ の組を決め，
+\[
+                  \sigma_{i,v}=\sigma(z_v,a_{*,v})
+\]
+とする．根を $v_0$ に固定する．
+
+\begin{proposition}\label{prop:cylinder-shift-map}
+$\mathcal C_\Z$ 上で整数値をとる線型汎関数 $K_i$ と，
+$\mathcal C$ から固定した帯の近似に台をもつ滑らかな三形式への
+実線型写像 $B_i$ があり，
+\begin{align}
+           dB_i(c)&=K_i(c)\sigma_{i,v_0},
+                                           \label{eq:cylinder-shift-map}\\
+     |K_i(c)|&\le C(r_i/\tau_i)\|c\|,
+                      & b_i\mathcal M_i(B_i(c))&\le C\|c\|,
+                                           \label{eq:cylinder-shift-map-size}\\
+      b_i\mathcal I_i(B_i(c))&=-\mathcal P(c)+o(1)\|c\|
+                                           \label{eq:cylinder-shift-map-real}
+\end{align}
+となる．$c\in\mathcal C_\Z$ で $K_i(c)=0$ なら
+$B_i(c)$ は整周期をもつ．
+\end{proposition}
+\begin{proof}
+各辺の基底指標について第二の角の移動を固定し，
+第一の移動は全てに共通のものを使う．
+補題\ref{lem:cylinder-window-cost}の選択と
+命題\ref{prop:cylinder-shift-estimate}の評価は有限個の基底で同時に行う．
+同命題の証明での微分の評価と途中の整数の上界は，
+各辺で個々に成り立ち，端点での釣合いを必要としない．
+ここで第一の角を動かして接続する場合，第二の角と同じ時刻で
+実持ち上げを線型に引く．
+角座標の整数結合では微分，時間微分と終点の整数もその結合になる．
+
+釣合い $c$ に対し，終点での整数を $k_{i,e'}(c)$，
+その和を $K_i(c)$ とする．
+第\ref{sec:cylinder-gap-cost}節と同じ全域木で，
+各頂点のずれを根だけに集める．
+第一の移動に掛ける係数は $c$ に線型で，
+$\mathcal C_\Z$ 上で整数値をとり，絶対値は
+$o(1/\tau_i)\|c\|$ 以下である．得られる三形式を $B_i(c)$ とする．
+これで \eqref{eq:cylinder-shift-map}，$\mathcal M_i$ の評価と
+\eqref{eq:cylinder-shift-map-real}，及び核での整数性が従う．
+有限個の基底での誤差の上界を使うので $\|c\|\le1$ で一様である．
+
+最後に \eqref{eq:cylinder-shift-map}に $\Phi_i$ を掛けて積分すると
+\[
+ |K_i(c)|\,|A(z_{v_0},a_{*,v_0})|
+       \le r_i a_i\mathcal M_i(B_i(c)).
+\]
+左辺の第二因子は $Q_0$ に収束する．これで
+\eqref{eq:cylinder-shift-map-size}の残る上界を得る．
+\end{proof}

@@ -1,0 +1,51 @@
+% !TeX root = ../interval-cylinders.tex
+\section{細い管での偏極次数の下界}
+\label{sec:cylinder-two-degree-bounds}
+
+\begin{proposition}\label{prop:cylinder-two-degree-bounds}
+第\ref{sec:cylinder-four-real-values}節の設定で，極限の角度に従い，
+次の必要条件がある．
+\begin{align}
+      p_1\ne0&\quad\Longrightarrow\quad
+              \liminf_i\frac{d_i t_i^2v_i^2}{r_i^2s_i}>0,
+                                      \label{eq:cylinder-first-degree-bound}\\
+      p_3\ne0&\quad\Longrightarrow\quad
+               \liminf_i\frac{d_i r_i v_i^2}{s_i t_i}>0.
+                                      \label{eq:cylinder-second-degree-bound}
+\end{align}
+さらに $B_i^*=d_i r_i v_i^2/(s_i t_i)$ が有界ならば
+$p_1=0$ であり，$\mathcal Q(H_1(K^\circ;\Gamma))$ は
+$\R$ の非零離散部分群となる．
+\end{proposition}
+\begin{proof}
+一つの分点で $\sigma=z^*\alpha_4$ をとる．
+これは四つの実座標で積分一の体積形式を引き戻して零延長した
+閉四形式であり，整周期をもつ．実際，単位球の外を潰す
+四次元球面への写像を使えばよい．
+命題\ref{prop:cylinder-four-real-tube}による積分の極限は
+\[
+     \frac{a_i}{V_i' r_i^2D_i^2 d_i^{1/3}}\int\sigma\wedge H_i
+                   =\frac{a_i}{V_i'}\int\sigma\wedge\widehat\kappa_i
+                          \longrightarrow p_1Q_0 .
+\]
+規格化の逆数は $D_i^2 d_i^{1/3}t_iv_i$ と比較できる．
+$p_1\ne0$ なら交叉数は十分先で非零整数だから，
+この逆数が零に近づくことはない．その三乗は
+$d_i t_i^2v_i^2/(r_i^2s_i)$ と比較でき，
+\eqref{eq:cylinder-first-degree-bound}を得る．
+
+補題\ref{lem:cylinder-pair-of-periods}の証明は，
+極限の局所系と $R$ だけを使い，対数条件や $p_1=0$ を使わない．
+従って同じく一つの有限標本で生成元を実現できる．
+$p_3\ne0$ なら，命題\ref{prop:cylinder-four-real-integer}を用い，
+命題\ref{prop:cylinder-integral-directions}と同じく
+\eqref{eq:cylinder-second-degree-bound}を得る．
+一方，
+\[
+            \frac{d_i t_i^2 v_i^2}{r_i^2s_i}
+                         =B_i^*\left(\frac{t_i}{r_i}\right)^3 .
+\]
+よって $B_i^*$ が有界なら $p_1=0$ となる．このとき
+$\delta_i''$ を正の有限値に収束させれば，前と同じく
+\eqref{eq:cylinder-four-real-degree}で全生成元について離散性を得る．
+\end{proof}

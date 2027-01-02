@@ -1,0 +1,68 @@
+% !TeX root = ../interval-cylinders.tex
+\section{二つの指標の外積を動かして作る四形式}
+\label{sec:cylinder-wedge-both}
+
+命題\ref{prop:cylinder-shift-map}の各辺で，
+三座標，第一の角座標と第二の角座標を同時に動かす．
+移動のパラメータを $u$，二つの角座標を $\theta^0,\theta^1$ とし，
+\begin{equation}\label{eq:cylinder-wedge-both}
+     L_i(c)=\sum\int_0^1\iota_{\partial_u}
+               \big(z^*\alpha\wedge d\theta^0\wedge d\theta^1\big)\,du
+\end{equation}
+とする．角座標の接続も一つの移動として含める．
+$\theta^1$ には，途中までに加えた整数倍の $\theta^0$ を含める．
+全域木で補正する前の各辺での移動でよい．
+
+\begin{lemma}\label{lem:cylinder-wedge-both}
+各 $c\in\mathcal C_\Z$ について $2L_i(c)$ は閉じた整周期の
+四形式である．第一の角座標の定数を調整し，
+接続の移動から来る項 $L_i^{\mathrm{joint}}(c)$ が
+\begin{equation}\label{eq:cylinder-wedge-joints}
+          a_i b_i\int |L_i^{\mathrm{joint}}(c)|\,dm_i=o(1)\|c\|
+\end{equation}
+となるようにできる．
+\end{lemma}
+\begin{proof}
+\proofstep{位相の調整}
+各辺の始点で基準を固定する．第一の角座標の差は分点で
+一つの定数を除いて一様に $o(1)$ である．これは $a_i$ の単位での
+一つの大きい球における微分の二乗平均収束と，
+Poincaré 不等式，Lipschitz 上界による．
+次の小区間の第一の角座標に定数を加えて，接続で引く
+実持ち上げ $h_0$ が $o(1)$ となるように順に決める．
+終点で基準の角座標に合わせる最後の接続だけは $O(1)$ でよい．
+各定数は法一で選ぶから，実数代表を有界にとれる．
+第二の角座標の差の表示で整数 $k$ は変わらず，
+$h$ に加わる項は $O(1+|k|)=o(1/\tau_i)$ である．
+従って命題\ref{prop:cylinder-shift-estimate}の評価と
+命題\ref{prop:cylinder-shift-map}の全ての結論を保つ．
+
+\proofstep{整数性}
+各頂点で写像 $(z_v,a_{*,v},\vartheta_{*,v})$ を一つ固定してある．
+ここで $\vartheta_{*,v}$ は第二の格子の基底の角座標の組である．
+終点の第二の角に $k_{i,e'}a_{*,v}$ が加わっていても，
+第一の微分との外積は変わらない．従って入出辺に対する
+トーラス上の平行二形式の符号つき和が零である．
+角座標そのものがこの共通の写像とトーラス準同型の合成であり，
+両端を合わせる移動も含めている．
+\cite[補題8.1]{Surface} を実次元三，角微分の次数二で使うと
+$2L_i(c)$ の整数性と閉性を得る．この二倍は相対一次の
+トーラス閉路の加法性のためである．
+
+\proofstep{接続の費用}
+接続で $z$ は固定され，$|z^*\alpha|\le C b_i^{-3}$ である．
+第一の角の空間微分は $C/a_i$，第二の角の空間微分は
+$C\|c\|/b_i$ 以下である．最後の上界は，途中で加える
+$\theta^0$ の係数が $o(1/\tau_i)\|c\|$ であり，
+接続中の空間微分は両端の線型補間だからである．
+時間微分は第一では $|h_0|$，第二では
+$|h+l h_0|=o(1/\tau_i)\|c\|$ である．
+補題\ref{lem:cylinder-window-mass}から一つの接続で
+$a_i b_i$ を掛けた寄与は
+\[
+                C a_i |h_0|\|c\|+o(a_i)\|c\|
+\]
+以下となる．小区間は $O(1/a_i)$ 個あり，
+$|h_0|=O(1)$ の上界だけを使うのは固定個数の終点である．
+これで \eqref{eq:cylinder-wedge-joints}となる．
+\end{proof}
