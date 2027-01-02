@@ -39,7 +39,7 @@
 \DeclareMathOperator{\Int}{Int}
 \title{距離円板の境界における二次元の拡大極限}
 \author{}
-\date{2027年1月2日\quad v1.4}
+\date{2027年1月2日\quad v1.5}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -67,6 +67,9 @@
 二分の一より大きな指数で Hölder 連続となる．
 第一の場合に，この関数が各値に初めて達する点に置いた測度の
 絶対連続部分を境界値で記述し，特異部分が集中する点を調べる．
+全格子を使う二つの場合には，平面への埋め込みについて重複度一の
+面積公式を証明する．これから二つの勾配の強収束と直交性が従い，
+流束の極限が平面上の領域の指示関数の分布微分で定まる．
 \end{abstract}
 
 \input{sections/disk-tangents-setting}
@@ -130,12 +133,28 @@
 \input{sections/a-bound-by-the-cost-divided-by-the-area-ratio}
 \input{sections/the-precise-carrier-of-the-singular-records}
 \input{sections/the-increments-outside-the-ordinary-boundary-measure}
+\input{sections/the-signed-area-of-the-two-primitives}
+\input{sections/a-local-degree-of-absolute-value-one}
+\input{sections/unit-multiplicity-in-the-interior-of-the-image}
+\input{sections/zero-planar-area-of-the-boundary}
+\input{sections/two-limits-of-the-coordinate-energies}
+\input{sections/an-area-bound-for-sobolev-coordinates}
+\input{sections/strong-convergence-from-the-area-identity}
+\input{sections/the-two-energy-forms-on-the-planar-image}
+\input{sections/the-weak-limit-of-the-flux-in-planar-coordinates}
 
 \begin{thebibliography}{99}
+\bibitem{AH} L. Ambrosio and S. Honda,
+\emph{Local spectral convergence in $\mathrm{RCD}^*(K,N)$ spaces},
+\arx{1703.04939v1}.
 \bibitem{BD}
 E. Bruè and Q. Deng,
 \emph{Topology of two-dimensional collapsed spaces with lower Ricci bounds},
 \arx{2606.19189v1}.
+\bibitem{BPS}
+E. Bruè, E. Pasqualetto and D. Semola,
+\emph{Rectifiability of RCD$(K,N)$ spaces via $\delta$-splitting maps},
+\arx{2001.07911v1}.
 \bibitem{Gigli} N.~Gigli,
 \emph{The splitting theorem in non-smooth context}, \arx{1302.5555v2}.
 \bibitem{KL} Y. Kitabeppu and S. Lakzian,

@@ -1,0 +1,45 @@
+% !TeX root = ../disk-tangents.tex
+\section{平面上での二つのエネルギー}
+\label{sec:the-two-energy-forms-on-the-planar-image}
+
+平面の座標を $(t_0,t_1)$ とし，
+\[
+    E=|dF_l|^{-2}\circ F^{-1},\qquad
+    G=|dF_{1-l}|^{-2}\circ F^{-1}\qquad\text{on }\Omega
+\]
+とおく．これは正かつ有限な可測関数としてほとんど至る所定まる．
+$F(\partial Z)$ に値を与える必要はない．
+$dt=dt_0\,dt_1$ とする．
+
+\begin{corollary}\label{cor:the-two-energy-forms-on-the-planar-image}
+平面に移した測度は $\Omega$ 上で
+\begin{equation}\label{eq:the-two-energy-forms-on-the-planar-image}
+   F_*\mathfrak m=\tau E\,dt,\qquad
+    F_*(\rho^{-2}\mathfrak m)=\tau G\,dt,\qquad
+     F_*\nu_Z=\sqrt{EG}\,dt .
+\end{equation}
+いずれも $\Omega$ の外では零であり，境界を含めて局所有限である．
+$\phi\in C_c^\infty(\R^2)$ とすると
+\begin{align*}
+  \int_Z |d(\phi\circ F)|^2\,d\mathfrak m
+      &=\tau\int_\Omega \big((\partial_l\phi)^2+
+                   (E/G)(\partial_{1-l}\phi)^2\big)\,dt ,\\
+  \int_Z |d(\phi\circ F)|^2\,d\nu_Z
+      &=\int_\Omega \big(\sqrt{G/E}\,(\partial_l\phi)^2+
+                             \sqrt{E/G}\,(\partial_{1-l}\phi)^2\big)\,dt .
+\end{align*}
+\end{corollary}
+\begin{proof}
+$\rho^2=(E/G)\circ F$ なので測度の三式は前節から従う．
+$F$ は固有であり，$\rho^{-1}$ は局所的に $15/4$ 乗可積分である．
+後者は第\ref{sec:the-signed-area-of-the-two-primitives}節の上界と
+確率収束から従う．よって第二の測度も局所有限である．
+
+連鎖律と直交性から残る二式が従う．第二式の有限性には
+$|dF_j|\in L^{14/5}_{\mathrm{loc}}(\mathfrak m)$ と
+$5/7+4/15<1$ を使う．
+\end{proof}
+
+特に $E/G$ と $\sqrt{G/E}$ は境界をまたぐ有界集合で一乗可積分
+である．$\rho^{-2}\mathfrak m$ に関するエネルギーでは，第一の
+係数が $G/E$，第二が一となる．この場合には無限大を許す．

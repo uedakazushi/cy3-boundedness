@@ -1,0 +1,84 @@
+% !TeX root = ../disk-tangents.tex
+\section{規格化した二つの原始関数の符号つき面積}
+\label{sec:the-signed-area-of-the-two-primitives}
+
+以下，第一，三の場合に戻る．
+\eqref{eq:the-field-normalization-on-growing-balls}とその直後の
+$F_i=(F_{0,i},F_{1,i})\to F$ を用いる．極限の空間の記号は $Z$
+とする．
+\[
+  d_i=r_i^{-1}d,\quad m_i=m/m(D_i),\quad \nu_i=r_i^{-2}\nu,\quad
+    \vartheta_i=\frac{dm_i}{d\nu_i},
+\]
+\[
+  N_{j,i}=N_j(D_i),\quad
+   u_{j,i}=p_j/N_{j,i},\qquad l=(1+\epsilon)/2 .
+\]
+$\nu_Z=\HH^2_{d_Z}$，$\vartheta=d\mathfrak m/d\nu_Z$ とし，
+\[
+  \tau_i=\exp\left(\int_{D_i}\log\vartheta_i\,dm_i\right),\qquad
+  \tau=\exp\left(\int_{B_1(b)}\log\vartheta\,d\mathfrak m\right).
+\]
+単位球の質量は一である．\cite[定理32.1とその証明]{Surface}，
+\cite[命題9.12(1)]{XLi}より $\nu_i\to\nu_Z$，$\tau_i\to\tau\in(0,\infty)$
+である．また
+\begin{equation}\label{eq:the-ratio-and-the-normalizing-constant}
+       \tau_i=\frac{r_i^2}{m(D_i)}\frac{N_{1-l,i}}{N_{l,i}},\qquad
+             u_{1-l,i}=(\vartheta_i/\tau_i)\,u_{l,i}
+\end{equation}
+である．実際，$p_{1-l}=wp_l$ である．
+
+\begin{lemma}\label{lem:the-signed-area-of-the-two-primitives}
+向きを固定し，符号つき測度 $\Lambda_i=dF_{0,i}\wedge dF_{1,i}$ を
+内部の等温座標で定め，境界には零を置く．各固定した $K\ge1$ で
+\begin{equation}\label{eq:the-signed-area-of-the-two-primitives}
+     \left\|\Lambda_i-\tau_i^{-1}u_{l,i}^2 m_i\right\|_{\mathrm{TV}}
+                           (K D_i)\longrightarrow0 .
+\end{equation}
+任意の部分列からさらに部分列をとり，$\Lambda_i$ が局所弱収束する
+ようにできる．各極限 $\Lambda$ は $\mathfrak m$ と互いに絶対連続な
+正の測度であり，$\Lambda(\partial Z)=0$ である．
+\end{lemma}
+\begin{proof}
+\proofstep{外積}
+\eqref{eq:a-primitive-of-the-corrected-rotation}から
+\[
+   \Lambda_i=
+       \frac{\omega p_0^2-\langle P_0,\nabla q_i\rangle}
+            {r_i^2N_{0,i}N_{1,i}}\,\nu .
+\]
+ここで勾配と内積は元の距離による．$\omega p_0^2=wp_l^2$ だから
+第一項は表示した主項である．誤差の全変動は
+\[
+ \int_{K D_i} u_{0,i} \frac{|dq_i|}{N_{1,i}}\,
+                                   \frac{1}{\vartheta_i}\,dm_i
+\]
+以下である．最初と最後の因子はそれぞれ $14/5,15/4$ 乗で一様に
+抑えられる．実際，補題\ref{lem:the-size-of-flux-at-a-boundary-scale}
+とその証明，及び固定倍率での比較による．中央は
+\eqref{eq:small-correction-on-every-fixed-ball}より十二乗で零に近づく．
+
+\proofstep{測度の同値性}
+各固定した球で $u_{j,i}^2$ は $L^{7/5}(m_i)$ で有界なので，
+共通空間で部分列極限をとれば $u_{j,i}^2 m_i\to h_j\mathfrak m$
+となる．これは連続関数に対する Hölder の不等式を極限に移せばよい．
+さらに \eqref{eq:two-tails-of-both-fields}から
+$\int_{K D_i}u_{j,i}^{-2}\,dm_i\le C_K$ であり，
+$0\le\psi\le1$ で台がこの球内の連続関数について
+\[
+          \left(\int\psi\,dm_i\right)^2
+                \le C_K\int\psi u_{j,i}^2\,dm_i .
+\]
+極限で集合の指示関数を近似すると $h_j>0$ が
+$\mathfrak m$ ほとんど至る所成立する．これで
+$\Lambda=\tau^{-1}h_l\mathfrak m$ を得る．
+
+$\partial Z$ に二次元正則点はない．実際，そのような点で
+平面に収束する拡大をとれば，
+定理\ref{thm:boundary-convergence-for-disks}で近づけた元の円板の
+境界点を基点とし，対角列をとって平面を極限とすることができる．
+同じ定理に反する．従って境界は $\mathfrak m$ 零集合である．
+\end{proof}
+
+二つの $h_j$ の同定には，写像の重複度を決める必要がある．
+この時点では勾配の強収束を用いていない．

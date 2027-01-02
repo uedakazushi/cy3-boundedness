@@ -1,0 +1,70 @@
+% !TeX root = ../disk-tangents.tex
+\section{境界の像の平面での面積}
+\label{sec:zero-planar-area-of-the-boundary}
+
+$B_s^Z(z)$ を極限の球とし，$A_Z(z,s)=\nu_Z(B_s^Z(z))/s^2$ とする．
+
+\begin{proposition}\label{prop:zero-planar-area-of-the-boundary}
+$\mathcal L^2(F(\partial Z))=0$ である．従って任意の Borel 集合
+$S\subset Z$ に対し
+\begin{equation}\label{eq:zero-planar-area-of-the-boundary}
+                         \mathcal L^2(F(S))=\Lambda(S).
+\end{equation}
+\end{proposition}
+\begin{proof}
+\proofstep{球の像を含む長方形}
+$z_i\to z$ とし，$D_i'=B_{sr_i}(z_i)$，
+$n_{j,i}=N_j(D_i')/N_{j,i}$ とおく．$s>0$ は固定してから
+$i\to\infty$ とする．補題\ref{lem:oscillation-by-normalized-gradient-moments}
+と補正の消滅から
+\[
+       \operatorname{osc}_{D_i'} F_{j,i}\le C s n_{j,i}+o(1).
+\]
+一方，両側の量は
+\begin{equation}\label{eq:multiplication-of-two-oscillations}
+     \int_{D_i'}\tau_i^{-1}u_{l,i}^2\,dm_i
+          \asymp \tau_i^{-1}m_i(D_i')n_{l,i}^2
+          \asymp A(D_i')s^2 n_{0,i}n_{1,i}
+\end{equation}
+を満たす．第一の比較は Jensen の不等式と
+\eqref{eq:two-tails-of-both-fields}による．第二には
+$m(D_i')/\nu(D_i')\asymp N_{1-l}(D_i')/N_l(D_i')$ と
+\eqref{eq:the-ratio-and-the-normalizing-constant}を使う．
+球面は $\mathfrak m$ 零集合で，$\nu_Z,\Lambda$ とも同じ零集合を
+もつ．よって極限で
+\[
+ \mathcal L^2(F(B_s^Z(z)))
+     \le\prod_{j=0}^1\operatorname{osc}_{B_s^Z(z)}F_j
+     \le C A_Z(z,s)^{-1}\Lambda(B_s^Z(z)).
+\]
+また \eqref{eq:multiplication-of-two-oscillations}の中央の量は
+固定倍率で比較できるので $\Lambda$ は倍加的である．
+
+\proofstep{二次元の接空間をもつ点}
+$\limsup_{s\downarrow0}A_Z(z,s)>1/j$ となる有界な境界部分を
+考える．$\Lambda$ が任意に小さい開近傍の中で，この比が $1/j$
+より大きい球を各点で任意に小さくとる．互いに素なものを選んで
+五倍球で覆う．五倍球の面積比は元の $1/25$ 倍以上なので，
+像の面積の和は $Cj$ と開近傍の $\Lambda$ 測度の積以下である．
+従ってこの部分の像は面積零である．
+\cite[命題31.1の証明]{Surface}により，二次元の接空間を
+もつ点はこのような部分の可算和で覆える．
+
+\proofstep{その他の点}
+同じ証明によると，残る点の Hausdorff 次元は高々一である．
+有界球内で $0<s<1$ とすると，
+\eqref{eq:a-bound-for-covering-costs-relative-to-a-large-ball}に
+$\rho=0,1$ を用いて
+\[
+   \operatorname{osc}_{B_s^Z(z)} F_l\le C s^{1-x_0+\varepsilon},
+       \qquad
+   \operatorname{osc}_{B_s^Z(z)} F_{1-l}\le C s^{1-x_1+\varepsilon}
+\]
+である．比較する大きい球には $D_i$ を含む固定倍率の球を用いる．
+その面積比は下から正で，$A(D_i')$ は上から抑えられる．
+二つの指数の和は $2-\sqrt6/5+2\varepsilon>1$ なので，球で覆い，
+長方形の面積を足せば結論を得る．
+\end{proof}
+
+位相的埋め込みであることだけからは境界の像の面積は決まらない．
+ここでは接空間の次元と，二方向で異なる振幅の評価を使った．

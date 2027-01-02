@@ -1,0 +1,52 @@
+% !TeX root = ../disk-tangents.tex
+\section{Sobolev 座標の微分と像の面積の上界}
+\label{sec:an-area-bound-for-sobolev-coordinates}
+
+\begin{lemma}\label{lem:an-area-bound-for-sobolev-coordinates}
+上の二つの座標について，任意の有界な Borel 集合 $S\subset Z$ で
+\[
+                 \mathcal L^2(F(S))
+                        \le\int_S |dF_0|\,|dF_1|\,d\nu_Z .
+\]
+\end{lemma}
+\begin{proof}
+\proofstep{制限が Lipschitz となる部分}
+$\mathfrak m$ 零集合を除いて二成分の制限がともに Lipschitz となる
+可算個の Borel 集合で $S$ を覆える．実際，$S$ の近くで一となる
+有界な台の Lipschitz 関数を掛け，一次の Poincaré 不等式と
+微分の長さの極大関数を用いればよい
+\cite[命題36.1の証明]{Surface}．除いた部分の像は
+\eqref{eq:zero-planar-area-of-the-boundary}により面積零である．
+Bruè--Pasqualetto--Semola \cite[定理2.9]{BPS}により，
+$\delta>0$ ごとにさらに各部分を，零集合を除いて
+$\R^2$ への $(1+\delta)$ 双 Lipschitz 写像をもつ可算個の部分に
+分けられる．全て互いに素にする．
+
+\proofstep{一つの部分での平面の微分}
+その一つを $S'$，写像を $\psi$ とする．
+$F_j|_{S'}$ を $Z$ に Lipschitz 延長したものを $f_j$ とし，
+$F_j\circ\psi^{-1}$ の平面への Lipschitz 延長を $g_j$ とする．
+$\psi(S')$ のほとんど全ての点 $y$ で
+\[
+          |Dg_j(y)|\le (1+\delta)\operatorname{lip} f_j(\psi^{-1}y).
+\]
+実際，密度一の微分可能点では，任意の単位方向に漸近する点列を
+$\psi(S')$ 内にとって方向微分を測れる．
+$\operatorname{lip}$ は点を固定した差商の絶対値の上極限である．
+倍加性と一次の Poincaré 不等式の下での Cheeger の定理
+\cite[系3.24の直前]{Gigli}と局所性により，
+$S'$ 上ほとんど至る所 $\operatorname{lip} f_j=|dF_j|$ である．
+ここで $\nu_Z$ と $\mathfrak m$ の零集合は同じである．
+
+平面内で通常の面積公式を $(g_0,g_1)$ に使い，
+行列式の絶対値を二行の長さの積で抑える．$\psi$ による面積の
+増加率も高々 $(1+\delta)^2$ だから
+\[
+       \mathcal L^2(F(S'))\le
+                   (1+\delta)^4\int_{S'} |dF_0|\,|dF_1|\,d\nu_Z .
+\]
+全部分で足して $\delta\downarrow0$ とすればよい．
+\end{proof}
+
+微分の積が面積を抑えることを，空間全体での座標の
+Lipschitz 性や，Sobolev 写像一般の零集合保存を仮定せずに使う．

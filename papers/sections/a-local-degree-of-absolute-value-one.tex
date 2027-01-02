@@ -1,0 +1,59 @@
+% !TeX root = ../disk-tangents.tex
+\section{平面内の小円と絶対値一の局所次数}
+\label{sec:a-local-degree-of-absolute-value-one}
+
+$\Omega=F(Z^\circ)$ とする．$\Delta$ を $\Omega$ にコンパクトに
+含まれる開円板とする．$a$ をその中心とする．
+
+\begin{lemma}\label{lem:a-local-degree-of-absolute-value-one}
+$K$ を十分大きく固定すると，十分先の $i$ で
+$F_i^{-1}(\overline\Delta)\cap K D_i$ は
+$U_i=K D_i\cap Y^\circ$ にコンパクトに含まれ，
+\[
+                 \left|\deg(F_i,U_i,a)\right|=1
+\]
+である．ここで逆像は $F_i$ の定義域内でとる．
+\end{lemma}
+\begin{proof}
+\proofstep{逆像の位置}
+$\Delta$ より少し大きい同心の閉円板も $\Omega$ 内にある．
+その $F$ による逆像はコンパクトで $Z^\circ$ に含まれる．
+これを含む $B_{A-2}(b)$ を選ぶ．各固定した $K>A$ について
+十分先では $\overline{K D_i}$ 内で $\overline\Delta$ に写る点は
+$A D_i\cap Y^\circ$ にあり，$d_i$ に関し境界から一様に離れている．
+反対なら部分列極限をとり，局所一様収束と
+定理\ref{thm:boundary-convergence-for-disks}を使えば矛盾する．
+このとき次数は $\overline\Delta$ 上一定である．
+
+\proofstep{小円を回る道}
+大きい方の円周を反時計回りに一周する道を $F^{-1}$ で戻す．
+この閉曲線を，$A D_i\cap Y^\circ$ 内の閉曲線 $\gamma_i$ で
+一様に近似する．細分点の近似を最短線で結べばよい．
+境界から離れることにはやはり境界の収束を使う．
+$F_i\circ\gamma_i$ は $a$ の周りに一回正に回る．
+定理\ref{thm:two-dimensional-rcd-limits-at-the-boundary-of-disks}の
+第二項により，十分大きい固定した $K$ で
+$\gamma_i$ は $U_i$ 内に連続な埋め方
+$G_i\colon\overline{\mathbb D}\to U_i$ をもつ．ここで
+$\mathbb D$ は平面の単位開円板である．
+
+\proofstep{次数の積}
+$\overline{K D_i}$ の中で $a$ の逆像は，極限で一点
+$F^{-1}(a)$ に集まる．この逆像は $\gamma_i$ を避ける
+$U_i$ 内の一つの連結開集合 $V_i$ に含まれる．実際，
+$F^{-1}(a)$ に近づく点を中心に $d_i$ による十分小さい固定半径の
+球をとれる．この球の閉包も $U_i$ 内にとれる．従って
+$\deg(G_i,\mathbb D,y)$ は $y\in V_i$ で一定の整数 $n_i$ である．
+次数の合成則より
+\[
+       1=\deg(F_i\circ G_i,\mathbb D,a)
+                    =n_i\,\deg(F_i,U_i,a).
+\]
+この合成則は，向きづけた曲面の相対二次元基本類で見てもよい．
+$G_i$ の像の基本類を $V_i$ 内の $a$ の逆像の近くに制限すれば，
+各点での局所次数が $n_i$ なので $U_i$ の基本類の $n_i$ 倍である．
+これに $F_i$ を施したのが左辺である．従って結論を得る．
+\end{proof}
+
+$\gamma_i$ の単純性も，$F_i$ の単射性も使っていない．
+$K$ の外にあるかもしれない逆像を次数に含めないことが重要である．

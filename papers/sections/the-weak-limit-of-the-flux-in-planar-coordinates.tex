@@ -1,0 +1,52 @@
+% !TeX root = ../disk-tangents.tex
+\section{平面上での境界流束の極限}
+\label{sec:the-weak-limit-of-the-flux-in-planar-coordinates}
+
+第\ref{sec:the-size-of-flux-at-a-boundary-scale}節の
+$\mathcal F$ を用いる．$\phi\in C_c^\infty(\R^2)$ とする．
+$K$ を大きくとり，$F^{-1}(\operatorname{supp}\phi)$ は
+$B_{K/2}(b)$ に入るとする．$K D_i$ の中で $\eta_i=\phi\circ F_i$，
+外で零とする．十分先では $K D_i$ の外周近くで零である．
+
+\begin{theorem}\label{thm:the-weak-limit-of-the-flux-in-planar-coordinates}
+\begin{align}
+   \lim_i \frac{\mathcal F(\eta_i)}{r_i N_{1,i}}
+      &= \int_\Omega \partial_0\phi\,dt
+       =\frac1\tau\int_Z
+              \langle d(\phi\circ F),dF_0\rangle
+                                      \rho^{-2l}\,d\mathfrak m ,
+                        \label{eq:the-weak-limit-of-the-flux-in-planar-coordinates}\\
+   \lim_i \frac{1}{r_i N_{0,i}}\int_Y d\eta_i(\mathcal R P_0)\,d\nu
+      &= \int_\Omega \partial_1\phi\,dt
+       =\frac1\tau\int_Z
+              \langle d(\phi\circ F),dF_1\rangle
+                                  \rho^{-2(1-l)}\,d\mathfrak m .\notag
+\end{align}
+いずれも右辺は絶対収束する．
+\end{theorem}
+\begin{proof}
+第一式の $2a\eta_i$ から来る項は
+補題\ref{lem:the-size-of-flux-at-a-boundary-scale}と固定倍率での比較で
+$O_K(r_i/N_{0,i})=o(1)$ である．$a\,dm=\omega\,d\nu$ より
+残りを連鎖律で展開すると，$P_0$ と $P_1$ の直交性から
+\[
+       \int_{K D_i}(\partial_0\phi)(F_i)\tau_i^{-1}u_{l,i}^2\,dm_i
+\]
+を得るほか，補正を含む項がある．その絶対値は定数倍を除き
+\[
+ \tau_i^{-1}\int_{K D_i}
+        \frac{a p_0}{W(D_i)^{1+\epsilon}N_{0,i}}\,
+                              \frac{|dq_i|}{N_{1,i}}\,dm_i
+\]
+以下で，補題\ref{lem:the-size-of-flux-at-a-boundary-scale}と
+\eqref{eq:small-correction-on-every-fixed-ball}で零となる．
+第二式の左辺は正確に $\int_{K D_i}(\partial_1\phi)(F_i)d\Lambda_i$
+である．従って両方とも
+命題\ref{prop:unit-multiplicity-in-the-interior-of-the-image}が使える．
+最後の表示には \eqref{eq:strong-convergence-from-the-area-identity}と
+連鎖律を用いる．いずれも直交する成分の内積は零であり，
+残る積の絶対可積分性は前々節の押し出しの式から従う．
+\end{proof}
+
+従ってこの試験族で得る流束は，像の指示関数の分布微分の
+符号を替えたものである．像の周長の局所有限性は仮定していない．

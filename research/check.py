@@ -4188,4 +4188,30 @@ def check_the_restriction_to_record_values():
     assert expand((S+c*Q*S).dot(S)-S.dot(S))==0
 check_the_restriction_to_record_values()
 
+# Disk tangents §§61–69. Normalized area, the two densities,
+# exponents and signs of the two flux formulas.
+def check_planar_area_on_the_tangent():
+    from sympy import sqrt,Matrix
+    r,m,w,p,W0,n=symbols("r m w p W0 n",positive=True)
+    for eps in (-1,1):
+        l=(1+eps)//2
+        omega,W=w**(-eps),W0**(-eps)
+        N=[n,W*n]
+        u=[p/n,omega*p/(W*n)]
+        tau=r**2/m*N[1-l]/N[l]
+        theta=w*r**2/m
+        a=w**(-1-eps)
+        assert simplify(u[1-l]-theta/tau*u[l])==0
+        assert simplify(u[l]**2/tau-omega*p*p*m/(w*r**2*N[0]*N[1]))==0
+        assert simplify(u[l]**2/tau-u[0]*u[1]/theta)==0
+        assert simplify(a*m/(r*N[1])**2-1/(tau*W**(1+eps)*n*N[1])*a)==0
+        assert simplify(N[0]*N[1]/W0-N[l]**2)==0
+    assert R(5,14)+R(4,15)+R(1,12)<1 and R(5,7)+R(4,15)<1
+    assert 2-sqrt(6)/5>1
+    a,b,c,d=symbols('a b c d')
+    x,y=Matrix([a,b]),Matrix([c,d])
+    Q=Matrix([[0,-1],[1,0]])
+    assert (Q*x).dot(y)==Matrix.hstack(x,y).det()
+check_planar_area_on_the_tangent()
+
 print("Auxiliary equalities and finite checks passed.")

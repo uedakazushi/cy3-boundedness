@@ -1,0 +1,54 @@
+% !TeX root = ../disk-tangents.tex
+\section{二つの座標のエネルギーの極限}
+\label{sec:two-limits-of-the-coordinate-energies}
+
+$\rho=\vartheta/\tau$ とする．これは
+第\ref{sec:a-bound-for-covering-costs-relative-to-a-large-ball}節の
+補間のパラメータとは別の関数である．
+
+\begin{lemma}\label{lem:two-limits-of-the-coordinate-energies}
+補題\ref{lem:the-signed-area-of-the-two-primitives}の証明の
+$h_0,h_1$ は次の関係を満たす．
+\begin{align}
+       h_{1-l}=\rho^2 h_l,\qquad
+                \Lambda=\sqrt{h_0h_1}\,\nu_Z ,\notag\\
+       |d(c_0 F_0+c_1 F_1)|^2\le c_0^2h_0+c_1^2h_1
+               \qquad(c_0,c_1\in\R).
+             \label{eq:two-limits-of-the-coordinate-energies}
+\end{align}
+不等式は $\mathfrak m$ ほとんど至る所で成り立つ．
+\end{lemma}
+\begin{proof}
+固定した球で位置を結合すれば，\cite[命題9.12(1)]{XLi}により
+$\vartheta_i/\tau_i\to\rho$ が確率収束する．
+$t\mapsto\min(t^2,L)$ をこの比に施せば，任意の有限な冪で強く
+収束する．従って $u_{l,i}^2 m_i$ の弱収束と
+$L^{7/5}$ の上界から，この有界な係数と $u_{l,i}^2$ の積を
+極限に移せる．実際，極限の係数を $L^{7/2}$ で有界連続関数で
+近似してから，位置の結合と Hölder の不等式を使えばよい．
+切断による誤差は
+\[
+     \int_{\{(\vartheta_i/\tau_i)^2>L\}}u_{1-l,i}^2\,dm_i
+\]
+以下であり，確率収束による裾の小ささと同じ冪の上界から，
+$i$ について上極限をとった後 $L\to\infty$ とすれば零となる．
+\eqref{eq:the-ratio-and-the-normalizing-constant}から第一の等式が
+従い，$\Lambda=\tau^{-1}h_l\mathfrak m$ から第二も従う．
+
+距離 $d_i$ による微分の長さを $|d_i f|$ と書く．
+$P_0,P_1$ の直交性と補正の消滅から
+\[
+      |d_i(c_0 F_{0,i}+c_1 F_{1,i})|^2 m_i
+               \longrightarrow (c_0^2h_0+c_1^2h_1)\mathfrak m
+\]
+が局所弱収束の意味で成立する．
+Ambrosio--Honda \cite[定理4.2]{AH}を各球上で使う．
+局所一様収束とエネルギーの上界があり，
+球面は極限測度について零集合である．従って $F_j$ は
+境界を含めて局所的に $W^{1,2}$ であり，各球の上で求める不等式の
+積分形を得る．微分定理と有理係数による近似で結論を得る．
+\end{proof}
+
+とくに二つの $h_j$ はともに部分列によらない．
+境界の像の面積が零であることにより，平面上の積分に移すときにも
+例外集合を $\mathfrak m$ 零集合として扱える．

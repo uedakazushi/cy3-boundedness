@@ -1,0 +1,43 @@
+% !TeX root = ../disk-tangents.tex
+\section{像の内部での重複度}
+\label{sec:unit-multiplicity-in-the-interior-of-the-image}
+
+$\mathcal L^2$ は平面の通常の Lebesgue 測度である．
+
+\begin{proposition}\label{prop:unit-multiplicity-in-the-interior-of-the-image}
+補題\ref{lem:the-signed-area-of-the-two-primitives}のどの部分列極限も
+\[
+                     F_*\Lambda=\boldsymbol1_\Omega\mathcal L^2
+\]
+を満たす．特に $F_i\to F$ の列で $\Lambda_i$ は局所弱収束する．
+\end{proposition}
+\begin{proof}
+前節の $\Delta$ と $K$ を用い，$\psi\in C_c^\infty(\Delta)$ とする．
+$F_i$ は内部の等温座標で連続かつ局所的に $W^{1,2}$ である．
+$B_1$ については命題\ref{prop:a-primitive-of-the-corrected-rotation}
+の証明により，$B$ については局所的に $\int p_0^2\,d\nu<\infty$
+であることによる．後者は内部での $w$ の正値連続性
+\cite[定理1.9]{Surface}からも分かる．よって
+\begin{equation}\label{eq:integrating-against-a-local-degree}
+     \int_{K D_i}\psi(F_i)\,d\Lambda_i
+              =\deg(F_i,U_i,a)\int_\Delta\psi\,d\mathcal L^2 .
+\end{equation}
+実際，逆像を囲む相対コンパクトな滑らかな領域を $U_i$ 内にとり，
+その閉包の近くで各成分を滑らかに近似する．有限個の等温座標と
+一の分割により一様かつ $W^{1,2}$ で近似できる．外積は一乗で
+収束し，領域の境界の像は $\overline\Delta$ を避けたままにできる．
+滑らかな写像では正則値の上で逆写像の変数変換を足せばよく，
+臨界値の集合は零集合である．次数のホモトピー不変性により
+\eqref{eq:integrating-against-a-local-degree}が従う．
+
+左辺は $\int\psi(F)\,d\Lambda$ に収束する．
+実際，$A D_i$ で一，$K D_i$ の外で零となる距離の切断を入れられ，
+局所一様収束と全変動の局所有界性がある．
+正の積分をもつ非負の $\psi$ を使えば，極限測度の非負性と前節から
+次数は十分先で $+1$ である．これで $\Omega$ 上の式を得た．
+$Z$ の境界は $\Lambda$ 零集合だから，平面全体で式が成立する．
+$F$ は閉像への同相写像であり，この式は $\Lambda$ を一意に決める．
+\end{proof}
+
+ここで示したのは $F(\partial Z)$ が押し出した測度について
+零集合であることまでである．平面の面積についてもこれを示す．

@@ -1,0 +1,41 @@
+% !TeX root = ../disk-tangents.tex
+\section{面積の等式から得る勾配の強収束}
+\label{sec:strong-convergence-from-the-area-identity}
+
+\begin{theorem}\label{thm:strong-convergence-from-the-area-identity}
+各球上で $F_{j,i}\to F_j$ は $W^{1,2}$ で強く収束する．
+$\mathfrak m$ ほとんど至る所
+\begin{equation}\label{eq:strong-convergence-from-the-area-identity}
+    \langle dF_0,dF_1\rangle=0,\qquad
+       |dF_{1-l}|=\rho\,|dF_l|>0,\qquad
+       |dF_j|^2=h_j
+\end{equation}
+であり，
+\[
+       F_*(|dF_l|^2\mathfrak m)=
+       F_*(|dF_{1-l}|^2\rho^{-2}\mathfrak m)
+                         =\tau\boldsymbol1_\Omega\mathcal L^2 .
+\]
+\end{theorem}
+\begin{proof}
+任意の有界な Borel 集合 $S$ に対し
+\begin{align*}
+  \int_S\sqrt{h_0h_1}\,d\nu_Z
+     &=\Lambda(S)=\mathcal L^2(F(S))\\
+     &\le\int_S |dF_0|\,|dF_1|\,d\nu_Z
+     \le\int_S\sqrt{h_0h_1}\,d\nu_Z .
+\end{align*}
+最後の不等式は \eqref{eq:two-limits-of-the-coordinate-energies}
+を各成分に使った．各 $h_j$ は正であるから，積の等号より各成分も
+ほとんど至る所等号である．今度は同じ不等式を和と差に使うと
+直交性が従う．比と測度の式は
+補題\ref{lem:two-limits-of-the-coordinate-energies}と
+命題\ref{prop:unit-multiplicity-in-the-interior-of-the-image}による．
+またエネルギーの測度の極限が各成分の極限関数のエネルギー測度で
+あるため，球上の積分は収束する．局所一様収束と合わせて
+\cite[定理4.2の直前]{AH}の強収束である．
+\end{proof}
+
+さらに \cite[定理4.6]{AH}により勾配の長さは局所的に二乗で
+強収束し，\eqref{eq:two-tails-of-both-fields}と補正の消滅で
+$2\le p<3$ についても $p$ 乗で強収束する．

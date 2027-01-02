@@ -209,3 +209,39 @@ $H_\partial(b)>H_\partial(a)$ なら，その間のほとんど全ての値に
 定理\ref{thm:the-precise-carrier-of-the-singular-records}と
 系\ref{cor:the-increments-outside-the-ordinary-boundary-measure}が
 残りの主張を与える．
+
+\subsection{重複度一の面積と二つの勾配の強収束}
+
+定理\ref{thm:an-embedding-with-a-prescribed-first-coordinate}の
+$F$ は第\ref{sec:the-field-normalization-on-growing-balls}節での
+$F_i$ の極限とする．$\Omega=F(Z^\circ)$，
+$\nu_Z=\HH^2_{d_Z}$，$\vartheta=d\mathfrak m/d\nu_Z$ とし，
+$\tau$ は基点の単位球での $\mathfrak m$ による
+$\vartheta$ の幾何平均，$l=(1+\epsilon)/2$ とする．
+
+\begin{theorem}\label{thm:the-area-and-the-limit-of-the-two-gradients}
+$F_i\to F$ は各球で $W^{1,2}$ の強収束であり，
+$\mathfrak m$ ほとんど至る所
+\[
+       \langle dF_0,dF_1\rangle=0,\qquad
+                  |dF_{1-l}|=(\vartheta/\tau)|dF_l|>0 .
+\]
+任意の Borel 集合 $S\subset Z$ で
+\[
+       \mathcal L^2(F(S))
+          =\frac1{\tau}\int_S |dF_l|^2\,d\mathfrak m .
+\]
+特に $F(\partial Z)$ は平面で面積零である．
+\end{theorem}
+
+補題\ref{lem:a-local-degree-of-absolute-value-one}で平面の小円を
+近似し，円板の有界な範囲での閉曲線の埋め方により局所次数を調べる．
+面積の極限の同定には，ヤコビアンの符号と境界の像の別の評価を
+組み合わせる．Ambrosio--Honda \cite[定理4.2]{AH}による
+エネルギーの下半連続性と
+Bruè--Pasqualetto--Semola \cite[定理2.9]{BPS}による整流可能性を使い，
+定理\ref{thm:strong-convergence-from-the-area-identity}で勾配を決める．
+定理\ref{thm:the-weak-limit-of-the-flux-in-planar-coordinates}により，
+平面の滑らかな試験を $F_i$ で引き戻したとき，境界流束を
+$r_i N_1(D_i)$ で割ると
+$-\partial_0\boldsymbol1_\Omega$ の作用に収束する．
