@@ -1,0 +1,62 @@
+% !TeX root = ../interval-cylinders.tex
+\section{積座標の向きを先に選ばない接続}
+\label{sec:cylinder-match-product}
+
+分点時刻は $u_j=j T_0/n_i$，$y_j=y_i(u_j)$ とする．
+補題\ref{lem:cylinder-smooth-product}と
+\ref{lem:cylinder-axis-all-times}により，各分点で
+$P_j=(F_j,\theta_j)$ を使える．円周の長さには
+$L(t(u_j))$ を使う．
+次では固定球での近似の誤差を全分点で一様に $o(1)$ にとる．
+実際，どの時刻列の部分列極限も指定された積であり，
+半径をゆっくり大きくすることもできるからである．
+
+\begin{lemma}\label{lem:cylinder-match-product}
+始点で一つの符号を選ぶと，逐次，実三方向の直交変換，
+円周の反転と定数移動を使い，隣り合う積座標をつなぐ三形式
+$\beta_j$ をとれる．調整後の四形式を $\sigma_j$ として
+\begin{equation}\label{eq:cylinder-match-product}
+       d\beta_j=\sigma_{j+1}-\sigma_j,\qquad
+       |\beta_j|_{h_i}\le C s_i^{-3},\qquad
+                \supp\beta_j\subset B_{M s_i}(y_j)
+\end{equation}
+となる．$M$ は固定できる．
+さらに $D_j^0=F_j(y_{j+1})$ とすれば，$g_i^s$ での微分形式として
+\begin{equation}\label{eq:cylinder-product-sweep}
+    \beta_j=-\int_0^1 \varphi(F_j-vD_j^0)
+                           F_j^*(\iota_{D_j^0}\vol_{\R^3})\wedge d\theta_j\,dv
+                                   +o_{L^1(m_i^s)}(1)
+\end{equation}
+が小区間について一様に成り立つ．
+\end{lemma}
+\begin{proof}
+分点間距離は $O(s_i)$ である．
+隣り合う座標の比較では，積の等長変換を除いて
+\[
+                F_{j+1}=F_j-D_j^0+o(1),\qquad
+                     \theta_{j+1}=\theta_j+o(1)\bmod\Z
+\]
+とできる．これは共通の球を順に大きくして二つの極限をとり，
+補題\ref{lem:cylinder-smooth-product}の後の積の等長変換の
+記述を用いればよい．微分の差も二乗平均で零に近づく．
+実際，\eqref{eq:cylinder-axis-all-times}により測度も部分列で
+極限をとれ，積の測度はその Riemann 体積の定数倍である．
+後者は直線を三回分裂させ，残りの円周に対して一次元の
+$\RCD$ 空間の分類 \cite{KL} を使えば分かる．
+従って正規化した微分の比較が使える．
+比較の誤差は直交変換や定数移動によらないので，隣同士で一様に
+調整でき，既に選んだ側の座標は変えなくてよい．
+
+二つの実座標を線型に補間し，円周では差の小さい実持ち上げを
+線型に加える．この移動での四形式を時間方向で縮約し積分する．
+$D_j^0$ は有界で，円周も有界な長さだから，積の十分大きい
+固定球で台の余裕がある．
+空間微分の上界と時間微分の上界により
+\eqref{eq:cylinder-match-product}を得る．
+時間微分は実三方向で $-D_j^0+o(1)$，円周で $o(1)$ であり，
+空間微分を左端のものに置き換える誤差は二乗平均で消える．
+これで \eqref{eq:cylinder-product-sweep}を得る．
+\end{proof}
+
+実座標を直交変換するとき $\varphi$ の回転不変性を用いた．
+従って各分点の四形式は二つの符号以外は変わらない．

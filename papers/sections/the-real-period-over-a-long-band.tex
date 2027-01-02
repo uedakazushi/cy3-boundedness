@@ -1,0 +1,46 @@
+% !TeX root = ../interval-cylinders.tex
+\section{長い帯にわたる実周期}
+\label{sec:cylinder-long-period}
+
+\begin{proposition}\label{prop:cylinder-long-period}
+補題\ref{lem:cylinder-axis-flow}の標本で
+$\beta_i=\sum_j\beta_j$ とすると，
+\begin{align}
+        d\beta_i&=\sigma_{n_i}-\sigma_0,\qquad
+                  \mathfrak n_i(\beta_i)=O(1),\label{eq:cylinder-long-period}\\
+        \mathfrak i_i(\beta_i)&\longrightarrow
+                 \int_{t(0)}^{t(T_0)}\frac{\varrho(t)}{\mathcal A(t)L(t)}\,dt
+                  =\int_{m(t(0))}^{m(t(T_0))}\frac{dm}{\sqrt{S T}} .
+                                              \label{eq:cylinder-long-integral}
+\end{align}
+ここで $T=\varrho L$，$S=\mathcal A^2 L/\varrho$ とする．
+\end{proposition}
+\begin{proof}
+最初の主張は二つの前節による．
+\eqref{eq:cylinder-product-sweep}により
+$\mathfrak i_i(\beta_j)$ は
+\[
+           s_i\int\langle\beta_j,\re\Theta_i^s\rangle_{g_i^s}\,dm_i^s
+\]
+であり，右辺で三形式の主要項への置き換えが誤差 $o(s_i)$ でできる．
+各項の絶対値は $O(s_i)$ 以下である．
+従って割合の消える分点は積分の極限に影響しない．
+それ以外では補題\ref{lem:cylinder-orient-product}で正の向きが
+定まっており，\eqref{eq:cylinder-typical-direction}と
+\eqref{eq:cylinder-typical-coefficient}で，$t_j^*=t(u_j)$ と書けば
+\[
+     \mathfrak i_i(\beta_j)=
+       \frac{w(t_j^*)}{L(t_j^*)q(t_j^*)}
+                    (f_i(y_{j+1})-f_i(y_j))+o(s_i).
+\]
+実際，二つの式に出る符号はともに負であり，
+$D_j^0$ の軸成分が
+$(f_i(y_{j+1})-f_i(y_j))/(s_i q(t_j^*))+o(1)$ である．
+この高さの増分も全ての分点で $O(s_i)$ 以下である．
+
+高さは一様に $f(t(u))$ に近づき，全変動が有界である．
+したがって連続な係数との和は，係数を区分線型近似し
+部分積分すれば Stieltjes 積分に近づく．
+$df=q\,dt$ と $w=\varrho/\mathcal A$ を使えば第一の積分を得る．
+質量への変数変換では $\sqrt{S T}=\mathcal A L$ を用いる．
+\end{proof}

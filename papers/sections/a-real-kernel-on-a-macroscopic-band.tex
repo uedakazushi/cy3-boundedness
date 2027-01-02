@@ -1,0 +1,35 @@
+% !TeX root = ../interval-cylinders.tex
+\section{正の幅の帯での実係数の核}
+\label{sec:cylinder-long-kernel}
+
+\begin{lemma}\label{lem:cylinder-long-kernel}
+固定した内側の閉区間の帯に台をもつ任意の実閉三形式 $C_i$ に対し，
+ある $\epsilon_i\to0$ により
+\begin{equation}\label{eq:cylinder-long-kernel}
+                     |\mathfrak i_i(C_i)|\le\epsilon_i\mathfrak n_i(C_i)
+\end{equation}
+である．
+\end{lemma}
+\begin{proof}
+補題\ref{lem:cylinder-real-kernel}の証明の整三次類を
+今の帯から直径単位で正の距離をもつ別の小開区間で作る．
+実際，その小開区間で補題\ref{lem:cylinder-centre}から
+補題\ref{lem:cylinder-small-derivative}までの選択を行い，
+命題\ref{prop:cylinder-angle-minimum}を使う．
+従って任意の部分列からさらに部分列をとり，
+$\im\Theta_i/(2\sqrt{V_i})$ がその整三次類の規格化に符号を除き
+Hodge ノルムで近づく．
+台が離れているので，閉形式 $C_i$ とこの類の交叉数は零である．
+従って
+\[
+   \frac1{2\sqrt{V_i}}\left|\int\langle C_i,\re\Theta_i\rangle\,dV_{h_i}\right|
+       \le o(1)\|[C_i]\|
+       \le o(1)\sqrt{V_i}\int|C_i|G_i^{\mathrm{long}}\,d\mu_i .
+\]
+最後の評価は調和基底への射影である．定義に戻せば結論となる．
+任意の部分列で議論でき，係数は $C_i$ によらない．
+\end{proof}
+
+$\mathfrak n_i$ の規格化そのものはこの不等式には関係しない．
+$r_i^2s_i$ は，第四の長さの小球を直径にわたって動かすとき，
+その全ての寄与を有界にするための係数である．

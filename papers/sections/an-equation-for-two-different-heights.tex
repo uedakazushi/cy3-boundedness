@@ -1,0 +1,61 @@
+% !TeX root = ../interval-cylinders.tex
+\section{二つの高さの間の等式}
+\label{sec:cylinder-two-heights}
+
+\begin{proposition}\label{prop:cylinder-two-heights}
+任意の $0<t_1<t_2<1$ で，右連続な代表について
+\begin{equation}\label{eq:cylinder-two-heights}
+      F_*(t_1)-F_*(t_2)=F_*(t_1)F_*(t_2)
+                     \int_{t_1}^{t_2}\frac{\varrho(t)}{\mathcal A(t)L(t)}\,dt
+\end{equation}
+が成り立つ．
+\end{proposition}
+\begin{proof}
+\proofstep{閉形式を作る}
+補題\ref{lem:cylinder-axis-flow}の始点と終点で
+系\ref{cor:cylinder-calibration-in-measure}を使う．
+時間幅 $T_0>0$ は固定し，初期密度と切断を，
+両端の極限の高さが所定の内側の区間に入るように選ぶ．
+時刻ごとの圧縮の上界から，固定した $\epsilon,\eta$ に対し
+確率 $1-O(\eta)-o(1)$ 以上で両端の原始形式をとれる．
+端点には前節までの可算な族の積座標を使って
+命題\ref{prop:cylinder-long-period}を適用する．
+実際，両端も典型的な点であり，
+補題\ref{lem:cylinder-orient-product}によって終点の符号は一致する．
+向きを保つ同時の座標変換と定数位相は四形式を変えない．
+
+始点と終点での原始形式を $C_{i,1},C_{i,2}$，微分の係数を
+$F_{i,1},F_{i,2}$ とする．
+\[
+       C=F_{i,1}C_{i,2}-F_{i,2}C_{i,1}-F_{i,1}F_{i,2}\beta_i
+\]
+は実閉三形式である．実際，微分すると両端で四形式が相殺する．
+その台は固定した内側の帯にある．
+$F_*$ はこの帯で有界であるから，
+$\mathfrak n_i(C)\le C'(C_{\epsilon,\eta}+\mathfrak n_i(\beta_i))$
+である．従って補題\ref{lem:cylinder-long-kernel}により
+$\mathfrak i_i(C)=o(1)$ となる．
+
+\proofstep{極限の高さ}
+$t_1=t(0), t_2=t(T_0)$ とする．両端で高さの極限の分布は
+長さに関して絶対連続なので，$F_*$ の不連続点には確率零でしか
+当たらない．上の等式に
+\eqref{eq:cylinder-local-in-measure}と
+\eqref{eq:cylinder-long-integral}を使えば，
+\eqref{eq:cylinder-two-heights}の両辺の差の絶対値は
+確率 $1-O(\eta)$ 以上で $C\epsilon$ 以下となる．
+ここで $C$ は極限の内側の閉区間による．
+詳しくは，補題\ref{lem:cylinder-axis-flow}の結合に
+両端での存在条件の指示関数も含め，さらに部分列をとる．
+その指示関数がともに一に収束する標本では，
+$C_{\epsilon,\eta}$ が固定されているので
+$\mathfrak i_i(C)$ の誤差が消える．存在条件の確率の下界だけを使い，
+$C_{i,j}$ を同時分布に加える必要はない．
+$\eta,\epsilon$ を零に近づければよい．
+
+初期分布は任意の内側の小開区間で制限した体積確率にとれる．
+質量での時間幅 $T_0$ を固定したので，
+$m(t_2)=m(t_1)+T_0$ となるほとんど全ての始点で等式を得た．
+任意の始点に右から近づければ右連続性により同じ式が従う．
+時間幅は任意だから主張を得る．
+\end{proof}

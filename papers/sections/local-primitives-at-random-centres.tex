@@ -1,0 +1,62 @@
+% !TeX root = ../interval-cylinders.tex
+\section{無作為にとった根での局所的な原始形式}
+\label{sec:cylinder-local-calibration}
+
+ここから $k'=2$ とする．
+$T'$ には質量についての右微分を使い，
+\begin{equation}\label{eq:cylinder-calibration-value}
+        F_*(t)=\frac{\mathcal A(t)}{2\varrho(t)}\,T'(m(t))
+              =\frac{\sqrt{S(m(t))}}{2\sqrt{T(m(t))}}\,T'(m(t))
+\end{equation}
+とおく．$\lambda^-$ の原子でない高さでは連続である．
+
+\begin{lemma}\label{lem:cylinder-local-calibration}
+第\ref{sec:cylinder-shrinking-trace}節の中心を一つ固定し，
+$B'_1$ で $m_i$ に関して有界な密度により根を選ぶ．
+必要な部分列での結合で，ほとんど確実に，根に置いた第一の角座標の
+細い管の四形式 $\sigma_i^{\mathrm{thin}}$ と，
+固定した $r_i$ 単位の球に台をもつ実三形式 $C_i$ があり，
+\begin{equation}\label{eq:cylinder-local-calibration}
+         d C_i=F_i^0\,\sigma_i^{\mathrm{thin}},\qquad
+         \mathfrak n_i(C_i)=O(1),\qquad
+         \mathfrak i_i(C_i)\to1,\qquad F_i^0\to F_*(t_*)
+\end{equation}
+である．
+\end{lemma}
+\begin{proof}
+補題\ref{lem:cylinder-pair-of-periods}の代表で
+$\mathcal P(c)\ne0$ なる一つを選ぶ．
+根は独立に選び，零の指標の最短線の辺でつなぐ．
+極限の根はほとんど確実に滑らかな部分にある．
+必要なら両端を小さい座標領域に限り，中間の独立な頂点を加える．
+根の分布には可算個の領域への分割を使える．
+この追加で，もとの辺についての
+\eqref{eq:cylinder-measurable-motion}の分布は変わらない．
+従って命題\ref{prop:cylinder-shift-map}で今の根にずれを集め，
+命題\ref{prop:cylinder-shift-at-continuity}を使える．
+
+$W_i^{\mathrm{long}}$ は $r_i$ 単位の各固定球で
+$m_i$ について二乗有界だから，
+補題\ref{lem:cylinder-window-cost}の重みにその二乗を加える．
+補題\ref{lem:cylinder-measurable-motion}で同時分布に含める
+上界が一つ増えるだけで，角のずれの式は変わらない．
+この選択で
+\[
+       b_i\int |B_i(c)|_{\widehat h_i} W_i^{\mathrm{long}}\,dm_i=O(1).
+\]
+そこで
+\[
+                C_i=-\frac{B_i(c)}{a A_i^*\mathcal P(c)},\qquad
+               F_i^0=-\frac{K_i(c)}{a A_i^*\mathcal P(c)}
+\]
+とする．$s_i/b_i=A_i^*$ であるから
+\eqref{eq:cylinder-long-local}と \eqref{eq:cylinder-long-charge}により
+二つの積分の結論を得る．また $p_3=1$ と
+\eqref{eq:cylinder-shift-at-continuity}より
+\[
+               F_i^0\longrightarrow
+                    \frac{T'(m(t_*))}{2a w_0}=F_*(t_*).
+\]
+ここで $K_i(c)$ 自身では割っていないので，
+$T'=0$ であっても同じ主張となる．
+\end{proof}

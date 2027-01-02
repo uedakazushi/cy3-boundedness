@@ -1,0 +1,57 @@
+% !TeX root = ../interval-cylinders.tex
+\section{端での最大値と傾きの連続性}
+\label{sec:cylinder-end-maximum}
+
+\begin{proof}[定理\ref{thm:cylinder-end-maximum}の証明]
+命題\ref{prop:cylinder-constant-slope}から定数 $k_0$ を得る．
+$k_0=0$ ならば $T$ は一定であり，\eqref{eq:cylinder-mass-concavity}に
+より $S$ も一定である．$k_0\ne0$ ならば $T$ は狭義単調である．
+$\log S$ は局所 $W^{1,2}$ だから $T'$ も局所 $W^{1,2}$ であり，
+\[
+                     -2T''=T'(\log S)'
+\]
+となる．従って定理\ref{thm:cylinder-real-slope}の証明の
+\eqref{eq:cylinder-real-slope-monotone}とそれ以降をそのまま使える．
+特に $S$ と $\mathcal A$ は局所 Lipschitz であり，
+$T$ は内部で $C^{1,1}$ 級となる．
+両端での評価は $k_0=0$ の場合も含め
+\[
+                   cT\le S\le C,\qquad
+                 c'\varrho\le\mathcal A\le C' U^{1/3}
+\]
+である．さらに $T^{3/2}$ は凸である．実際，
+\[
+                (T^{3/2})''=\frac34 \sqrt T\,T'
+                           \big((\log T)'-(\log S)'\big)\ge0
+\]
+となる．従って $T$ がある端で零になれば，その端までの
+質量座標の距離を $\delta$ として，二つの弦による評価
+$c\delta\le T\le C\delta^{2/3}$ を得る．
+
+最後に $A_i^*$ が有界なら，定理\ref{thm:cylinder-integer-affine}に
+より $T$ は定数ではありえない．
+命題\ref{prop:cylinder-one-sided-slopes}から
+$C_* k_0^2$ は正整数である．
+\end{proof}
+
+\begin{corollary}\label{cor:cylinder-constant-density-area-slope}
+定理\ref{thm:cylinder-end-maximum}の下でさらに $B_i^*$ が有界ならば，
+長さ座標 $t$ に関して
+\[
+                            \mathcal A(t)\varrho'(t)=\text{一定}
+\]
+となる．$\varrho$ は内部で $C^{1,1}$ 級で凹，
+$\varrho^2$ は凸である．$A_i^*$ も有界ならば，この定数は非零である．
+\end{corollary}
+\begin{proof}
+定理\ref{thm:cylinder-proportional-density}より
+$L=c_1\varrho$ とする．
+$k_0=2c_1^{3/2}\mathcal A\varrho'$ だから一定性と正則性が従う．
+凹性は定理\ref{thm:cylinder-axis-density-concavity}であり，
+$(\varrho^2)'=2\varrho\varrho'$ の単調性は
+$T^{3/2}=c_1^{3/2}\varrho^3$ を $m$ で微分して得る．
+\end{proof}
+
+従って系\ref{cor:cylinder-density-corner}において内部で最大値を
+とる可能性はなくなる．端点での挙動や，$A_i^*$ が発散する場合の
+$k_0=0$ の除外には，なお別の議論が必要である．

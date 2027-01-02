@@ -1,0 +1,58 @@
+% !TeX root = ../interval-cylinders.tex
+\section{直径にわたる移動の規格化}
+\label{sec:cylinder-long-normalization}
+
+前節までの議論は固定した一つの円筒での角座標のずれを与える．
+ここから，区間の離れた高さにある二つの円筒でのずれを比較する．
+第\ref{sec:interval-cylinders-setting}節の二仮定，
+$u_i\asymp r_i$ と \eqref{eq:cylinder-log-threshold}を保つ．
+当分 $k'=1,2$ の両方を許し，$A_i^*$ の上界を仮定しない．
+命題\ref{prop:cylinder-continuous-circle}の部分列を固定し，
+$\Theta_i$ の位相は補題\ref{lem:cylinder-angular-phase}で統一する．
+命題\ref{prop:cylinder-first-zero}から $p_1=p_2=0$ である．
+曲面の向きを $\im\iota_e\Theta$ でとれば各円筒で $p_3=1$ とできる．
+軸は長さ座標の増える向きである．
+
+内側の開区間 $I$ で補題\ref{lem:cylinder-small-derivative}の
+調和関数 $f_i$ を使い，$t_i^0=f^{-1}\circ f_i$ と書く．
+この節以降の $h_i,\mu_i,\kappa_i,\Theta_i$ は直径単位，
+$B_i^f$ はこの単位の Hessian である．
+三形式の大きさを測る重み及び二形式を
+\[
+   G_i^{\mathrm{long}}=\sqrt{V_i}\sum_j|\varphi_{i,j}|_{h_i},\qquad
+   W_i^{\mathrm{long}}=1+G_i^{\mathrm{long}}+|B_i^f|,\qquad
+                  \Psi_i^f=\iota_{\nabla f_i}\im\Theta_i
+\]
+とする．$\varphi_{i,j}$ は体積測度で正規直交な調和三形式である．
+$W_i^{\mathrm{long}}$ は帯で二乗有界，$|d\Psi_i^f|\le C|B_i^f|$ である．
+三形式 $\beta$ と四形式 $\sigma$ に対し
+\begin{align}
+  \mathfrak n_i(\beta)&=r_i^2s_i\int|\beta|W_i^{\mathrm{long}}\,d\mu_i,\qquad
+  \mathfrak i_i(\beta)=r_i^2s_i\int\langle\beta,\re\Theta_i\rangle\,d\mu_i ,
+                                    \label{eq:cylinder-long-n}\\
+  \mathfrak a_i(\sigma)&=\frac{r_i^2s_i}{V_i}\int\sigma\wedge\Psi_i^f .
+                                    \label{eq:cylinder-long-a}
+\end{align}
+帯の内側に台をもつ形式では
+\begin{equation}\label{eq:cylinder-long-error}
+       |\mathfrak i_i(\beta)|+|\mathfrak a_i(d\beta)|
+                                      \le C\mathfrak n_i(\beta)
+\end{equation}
+となる．第二項には部分積分を用いる．
+
+$r_i$ の単位での中心 $o_i$ で $a_i^0=\mu_i(B'_1)/r_i\to a>0$
+とする．このとき
+\begin{align}
+       \mathfrak i_i(\beta)&=a_i^0 s_i\,\mathcal I_i(\beta),&
+       G_i&=\sqrt{a_i^0}\,G_i^{\mathrm{long}},\label{eq:cylinder-long-local}\\
+       \mathfrak n_i(\beta)&=a_i^0 s_i
+                 \int|\beta|_{\widehat h_i} W_i^{\mathrm{long}}\,dm_i ,&
+       \mathfrak a_i(\sigma(z,\theta))&=a_i^0 q_* A(z,\theta).
+                                   \label{eq:cylinder-long-charge}
+\end{align}
+最後の式では $\Psi_i^f=r_i^2 q_*\Phi_i$ を用いた．
+特に第一の角座標の四形式での極限は
+\[
+                 a q_* Q_0=\frac1{\mathcal A(t_*)L(t_*)}
+\]
+となる．

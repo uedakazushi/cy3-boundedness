@@ -4752,4 +4752,31 @@ def check_weak_traces_and_integer_slope():
 
 check_weak_traces_and_integer_slope()
 
+def check_long_circle_normalization():
+    """Sections 161-174. Two units, the closed combination and its derivative."""
+    from sympy import symbols, Matrix, simplify, factor, Function, diff, sqrt
+    r,s,t,V,mu,w,rho,L,A,P,k = symbols('r s t V mu w rho L A P k',positive=True)
+    a0,ap,bp = mu/r,s/r,t/r
+    Vp = V*mu/r**6
+    assert simplify(r**2*s*r**(-3)*mu-a0*s)==0
+    assert simplify(r**2*s*r**2/V-a0*ap/Vp)==0
+    assert simplify(s/bp-r*s/t)==0
+    # The endpoint has four differentials, the sweep has three.
+    assert simplify(r**2*s/s**4*w*s**3/r**2-w)==0
+    assert simplify(r**2*s/s**3*w*s**3/r**2-s*w)==0
+    F1,F2 = symbols("F1 F2")
+    e1,e2 = Matrix([1,0]),Matrix([0,1])
+    assert F1*(F2*e2)-F2*(F1*e1)-F1*F2*(e2-e1)==Matrix.zeros(2,1)
+    u = symbols('u',real=True)
+    T,S,F = [Function(v,positive=True)(u) for v in ('T','S','F')]
+    Tp = diff(T,u)
+    ans = diff(sqrt(T)*F,u).subs({Tp:2*sqrt(T/S)*F,diff(F,u):-F**2/sqrt(S*T)})
+    assert simplify(ans)==0
+    second = diff(T*sqrt(T),u,2).subs(diff(T,u,2),-Tp*diff(S,u)/(2*S))
+    assert simplify(second-3*sqrt(T)*Tp*(Tp/T-diff(S,u)/S)/4)==0
+    assert simplify(sqrt((A**2*L/rho)*(rho*L))-A*L)==0
+
+
+check_long_circle_normalization()
+
 print("Auxiliary equalities and finite checks passed.")

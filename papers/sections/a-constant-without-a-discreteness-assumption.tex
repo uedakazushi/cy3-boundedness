@@ -1,0 +1,35 @@
+% !TeX root = ../interval-cylinders.tex
+\section{離散性を仮定しない定数}
+\label{sec:cylinder-constant-slope}
+
+\begin{proposition}\label{prop:cylinder-constant-slope}
+$k'=2$ と \eqref{eq:cylinder-log-threshold}の下で，
+ある実定数 $k_0$ があり，質量に関する通常の微分で
+\begin{equation}\label{eq:cylinder-constant-slope}
+                   \sqrt S\,\frac{dT}{dm}=k_0
+\end{equation}
+となる．$T$ は内部で $C^1$ 級である．
+\end{proposition}
+\begin{proof}
+$F_*$ が一点で零ならば，\eqref{eq:cylinder-two-heights}で
+全ての点で零となる．このとき $T$ は定数である．
+そうでなければ同じ式を両端の値の積で割ることにより，
+質量変数に関して
+\begin{equation}\label{eq:cylinder-inverse-calibration}
+      \frac1{F_*(t(m))}-\frac1{F_*(t(m_1))}
+                       =\int_{m_1}^m\frac{du}{\sqrt{S(u) T(u)}} .
+\end{equation}
+右辺は $C^1$ 級である．特に $F_*$ は連続で符号を変えない．
+\eqref{eq:cylinder-calibration-value}から $T$ の右微分が連続となり，
+局所絶対連続性によりそれが通常の微分となる．
+$F=F_*\circ t$ と書けば
+\[
+             (\sqrt T\,F)'=\frac{T'}{2\sqrt T}F
+                                     -\sqrt T\,\frac{F^2}{\sqrt{S T}}=0
+\]
+である．従って $2\sqrt T\,F$ を $k_0$ とすればよい．
+\end{proof}
+
+この計算では $K_i(c)$ の整数性からその大きさを下から
+評価することは用いない．特に，$A_i^*\to\infty$ であっても，
+傾きの符号を変えるには区間の一部分での式を破る必要がある．

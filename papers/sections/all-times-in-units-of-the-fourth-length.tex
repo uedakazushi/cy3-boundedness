@@ -1,0 +1,54 @@
+% !TeX root = ../interval-cylinders.tex
+\section{第四の長さでの全時刻の球}
+\label{sec:cylinder-axis-all-times}
+
+\begin{lemma}\label{lem:cylinder-axis-all-times}
+前節の標本で，任意の時刻列 $u_i\to u$ に対し
+\[
+              (X_i,g_i^s,y_i(u_i))\longrightarrow
+                              (\mathcal Y_{t(u)},0)
+\]
+が基点つき距離空間として成り立つ．さらに各固定 $M>0$ について
+\begin{equation}\label{eq:cylinder-axis-all-times}
+               c_M\le m_i^s(B^{g_i^s}_M(y_i(u)))\le C_M
+\end{equation}
+が全時刻で一様に成り立つ．
+\end{lemma}
+\begin{proof}
+\proofstep{短い時間での変形}
+\cite[補題26.1]{Frame}を直径単位で，この流れとその逆向きに
+用いる．時間幅 $\delta$ の間，発散の上界の積分は $O(\delta)$，
+同補題の $E$ は
+\eqref{eq:cylinder-flow-maximal}から $C\sqrt\delta$ 以下である．
+従って全ての半径で，初めの球のうち割合 $1-O(\sqrt\delta)$ 以上が
+各時刻の三倍球に入る．また二点の距離の変化の上限を半径で切った
+量の平均は，半径の $O(\sqrt\delta)$ 倍以下である．
+前者と圧縮の上界，倍加性を用い，時間を有界な個数に分けて
+\eqref{eq:cylinder-axis-all-times}を得る．初期点での体積は
+補題\ref{lem:cylinder-axis-flow}で分かっている．
+
+\proofstep{距離空間の同定}
+\cite[補題96.1の証明]{Dual}の有限配置の議論を用いる．
+半径 $R s_i$ 内の固定個数の点の各々を，半径 $\epsilon s_i$ の
+近傍で独立にとり直す．中心も同様にとり直す．
+近傍の測度は倍加性により，少し大きい球の測度の一定割合以上である．
+$\delta$ を十分小さくすれば，全ての二点の距離の変化を
+$\epsilon s_i$ 以下にでき，かつ中心の代わりの点は
+終時刻の中心から $3\epsilon s_i$ 以内にできる．
+後者は小さい球での第一の評価を同時に用いた．
+従って有限配置を基点の位置も含め，$O(\epsilon s_i)$ の誤差で
+時間幅 $\delta$ まで移せる．
+
+$u_i$ での任意の部分列極限をとる．
+$u$ に十分近い固定有理時刻での極限は
+補題\ref{lem:cylinder-axis-flow}で既知である．
+上の有限配置を両向きに移し，有理時刻を $u$ に近づける．
+$L$ は連続であり，両極限とも閉有界球がコンパクトであるから，
+可算稠密集合で対角選択して両向きの基点を保つ等長埋め込みを得る．
+その合成は各閉球の自己等長埋め込みなので全射である．
+実際，像から正の距離をもつ点があれば，その反復像は全て互いに
+この距離以上離れる．これで二つの極限は等長となる．
+\end{proof}
+
+この補題では全時刻での近似空間の平行形式の成分を同定していない．
+次に実四方向の向きだけを全分点にわたって追う．

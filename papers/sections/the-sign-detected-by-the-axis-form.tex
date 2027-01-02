@@ -1,0 +1,43 @@
+% !TeX root = ../interval-cylinders.tex
+\section{軸の二形式で追う符号}
+\label{sec:cylinder-orient-product}
+
+\begin{lemma}\label{lem:cylinder-orient-product}
+始点で $\mathfrak a_i(\sigma_0)>0$ と選べば，前節の接続で
+\begin{equation}\label{eq:cylinder-orient-product}
+       \max_j\left|\mathfrak a_i(\sigma_j)-
+         \frac1{\mathcal A(t(u_j))L(t(u_j))}\right|\longrightarrow0 .
+\end{equation}
+さらに，連続する小区間の組 $J$ に対し
+\begin{equation}\label{eq:cylinder-long-weight}
+                \sum_{j\in J}\mathfrak n_i(\beta_j)
+                                  \le C\sqrt{s_i\,\#J}
+\end{equation}
+である．
+\end{lemma}
+\begin{proof}
+\eqref{eq:cylinder-match-product}と \eqref{eq:cylinder-axis-all-times}
+により
+\[
+    \mathfrak n_i(\beta_j)
+        \le C s_i\left(\av_{B_{M s_i}(y_j)}
+                           (W_i^{\mathrm{long}})^2\,d\mu_i\right)^{1/2}.
+\]
+球平均は小区間の各時刻の十分大きい定数倍の球での平均の
+定数倍以下である．実際，速さの上界と倍加性が使える．
+時間幅が $s_i$ と同程度だから，
+\eqref{eq:cylinder-flow-weight}と Cauchy--Schwarz 不等式で
+\eqref{eq:cylinder-long-weight}を得る．
+
+\eqref{eq:cylinder-long-error}により，
+$\mathfrak a_i(\sigma_j)$ を線型に補間した関数は一様に
+$1/2$ 次 Hölder 連続である．
+始点での正の極限は \eqref{eq:cylinder-typical-charge}による．
+同じ式が割合の消える分点を除いて絶対値について一様に成り立つ．
+よって任意の一様部分列極限の絶対値は全時刻で
+$1/(\mathcal A(t(u))L(t(u)))$ である．
+これは正なので符号は変わらない．
+\end{proof}
+
+この選択により積の実四方向が近似空間全体で向き付けられていると
+仮定する必要がなくなる．

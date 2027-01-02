@@ -1,0 +1,88 @@
+% !TeX root = ../interval-cylinders.tex
+\section{実三方向で台を拡げる操作}
+\label{sec:cylinder-widen-support}
+
+\begin{lemma}\label{lem:cylinder-widen-support}
+補題\ref{lem:cylinder-local-calibration}の四形式は，
+根に置いた補題\ref{lem:cylinder-smooth-product}の任意の
+積座標の四形式 $\sigma(P_i)$ に置き換えられる．
+向きは $\mathfrak a_i(\sigma(P_i))>0$ とし，この座標は
+近似の半径を無限大にしたものを使う．
+\end{lemma}
+\begin{proof}
+根での熱座標を第四の長さの単位で $F$，
+独立な有界な密度でとる変位を $p$，
+第一の角を $\theta^0$ と書く．
+$\sigma_i^{\mathrm{thin}}=\sigma((F-p)/\tau_i,\theta^0)$ から
+$\sigma(F-p,\theta^0)$ へ，
+\[
+                        z=(F-p)/h,\qquad \tau_i\le h\le1
+\]
+で動かす．$\widehat h_i$ で測れば，$h$ での縮約の長さは
+\[
+          C a_i^{-3}h^{-3}\mathbf1_{\{|F-p|\le h\}}
+\]
+以下である．実際，時間微分は $O(1/h)$，空間微分は
+二つが $O(1/(a_i h))$，角が $O(1/a_i)$ である．
+各固定点での指示関数の期待値は $C h^3$ 以下であり，
+$h$ を積分して対数の損失はない．
+根の $M a_i$ 球で $a_i^{-3}\int W_i^{\mathrm{long}}\,dm_i$ は
+確率的に有界である．これは根の典型的な体積上界，
+球平均の一乗積分の上界と根の有界な密度から従う．
+必要な上界を結合に加えると，この移動の三形式の
+$\mathfrak n_i$ は \eqref{eq:cylinder-long-charge}により
+$O(s_i)$ となる．
+
+次に変位を零に戻し，根での積座標と比較する．
+熱座標と第一の角は，固定球で積への近似であり，
+微分の第四の長さでの一様上界がある．
+極限の等長変換を除き，実三成分と円周の成分を
+補題\ref{lem:cylinder-match-product}と同様に補間できる．
+この移動も $\mathfrak n_i$ で $O(s_i)$ である．
+向きについては，細い管での $\mathfrak a_i$ の極限は
+\eqref{eq:cylinder-long-charge}と
+\eqref{eq:cylinder-local-approximate-count}により正であり，
+\eqref{eq:cylinder-long-error}で移動後も正になる．従って符号が合う．
+二つの移動の和に $F_i^0$ を掛けて $C_i$ に加えればよい．
+\end{proof}
+
+直径単位の帯で次の帰結を用いる．
+内側の閉区間の帯を少し拡げ，なお内側である固定した帯を $I^+$ と
+略記する．$y$ での積座標は可算な族から
+命題\ref{prop:cylinder-typical-product}の近似となるものを
+可測に選ぶ．中心の値が $o(1)$ だけ零からずれても同じ比較ができる．
+
+\begin{corollary}\label{cor:cylinder-calibration-in-measure}
+任意の固定 $\epsilon,\eta>0$ に対し $C_{\epsilon,\eta}<\infty$ があり，
+十分先では $\mu_i$ 測度 $\eta$ 以下の例外を除き，この帯の点 $y$
+について，$I^+$ に台をもつ実三形式 $C_i$ と実数 $F_i^0$ で
+\begin{align}
+ d C_i=F_i^0\sigma(P_i),\qquad &\mathfrak n_i(C_i)\le C_{\epsilon,\eta},
+                                                \label{eq:cylinder-local-in-measure}\\
+ |\mathfrak i_i(C_i)-1|+|F_i^0-F_*(t_i^0(y))|&<\epsilon
+                                                \notag
+\end{align}
+を満たすものが存在する．
+\end{corollary}
+\begin{proof}
+固定した $\epsilon,\eta$ で反するなら，定数を発散させてもなお
+失敗する集合 $E_i$ を測度 $\eta$ 以上でとれる．
+この条件では，積座標と台のとり方を可算個に固定してあるので，
+各々の四形式と定数について可能な $F_i^0$ と積分値の組を考えればよい．
+最後の厳密不等式はこれらの組からの距離の開条件であり，
+原始形式を可測に選ぶ必要はない．
+
+命題\ref{prop:cylinder-typical-product}の証明のように
+$r_i$ 球で $E_i$ の割合が下から抑えられた中心集合をとる．
+この中で $t_*$ が $\lambda^-$ の原子にならないようにできる．
+実際，中心集合に制限した測度の部分列弱極限は
+$\varrho\,dt$ 以下で正の質量をもつから，
+原子を避けた正の質量のコンパクト集合をとり，
+そのゆっくり縮む近傍で従前の選択をすればよい．
+こうして選んだ $B'_1\cap E_i$ で根をとると，
+$F_*(t_i^0(y))\to F_*(t_*)$ である．
+積座標の近似誤差の大きい集合は全体で質量が消えるので，
+最初から $E_i$ から除いてよい．
+前補題よりさらに部分列で，固定した $\epsilon$ について
+有界な $\mathfrak n_i$ で条件を満たせて矛盾する．
+\end{proof}

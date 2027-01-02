@@ -1,0 +1,85 @@
+% !TeX root = ../interval-cylinders.tex
+\section{体積で選んだ点での第一の円周}
+\label{sec:cylinder-typical-product}
+
+前節の積座標の四形式を
+\[
+         \sigma(P_i)=F_i^*(\varphi\,dz^1\wedge dz^2\wedge dz^3)
+                               \wedge d\theta_i
+\]
+とし，球の外に零延長する．十分大きい固定球なら台に余裕がある．
+$\Theta_i^s=s_i^{-3}\Theta_i$ とする．
+
+\begin{proposition}\label{prop:cylinder-typical-product}
+内側の閉区間の帯で，$\mu_i$ に対し有界な密度で選んだ点 $y_i$ で，
+第四の長さでの極限は \eqref{eq:cylinder-smooth-product}である．
+ここで $t_i^0(y_i)\to t$ として部分列での結合を用いる．
+任意の前節の積座標で
+\begin{equation}\label{eq:cylinder-typical-charge}
+                |\mathfrak a_i(\sigma(P_i))|\longrightarrow
+                                     \frac1{\mathcal A(t)L(t)} .
+\end{equation}
+$\mathfrak a_i$ が正の向きをとれば，
+ある単位ベクトル $d_i^0\in\R^3$ により各固定球で
+\begin{equation}\label{eq:cylinder-typical-direction}
+       \frac{f_i-f_i(y_i)}{q(t)s_i}=d_i^0\cdot F_i+o(1)
+\end{equation}
+が一様に成り立つ．さらに有界な $D,z\in\R^3$ について
+\begin{equation}\label{eq:cylinder-typical-coefficient}
+   \int\varphi(F_i-z)
+       \left\langle F_i^*(\iota_D\vol_{\R^3})\wedge d\theta_i,
+                             \re\Theta_i^s\right\rangle_{g_i^s}\,dm_i^s
+                     =-\frac{w(t)}{L(t)}d_i^0\cdot D+o(1)
+\end{equation}
+である．積分は台が内側に入る固定球でとる．
+\end{proposition}
+\begin{proof}
+\proofstep{最初の円筒の中で体積により点をとる場合}
+まず補題\ref{lem:cylinder-small-derivative}，
+\ref{lem:cylinder-mass-per-level}と
+命題\ref{prop:cylinder-continuous-circle}の中心で，
+$r_i$ の単位の固定球において $m_i$ に関し有界な密度で点をとる．
+命題\ref{prop:cylinder-first-characters}から
+第一の円周を伴う極限を得る．このとき
+\[
+                       m_i^s=a_i^0\,m_i/a_i^3,\qquad
+                           a w_0=w(t).
+\]
+実座標と弧長の微分は，熱座標で与える $U$ の正規直交余枠と
+$n_0^\flat$ に直交変換と符号を除いて二乗平均で近づく．
+実際，熱座標の三成分の収束は同命題のもので，
+弧長の局所的な持ち上げでは指標の微分の収束を使える．
+それらと積座標の微分は補題\ref{lem:cylinder-smooth-product}の
+最後の議論で同じ極限をもつ．
+$\widehat\nabla x_i$ の成分も観測量に含まれ，極限は $e$ である．
+その線型な極限は \eqref{eq:cylinder-typical-direction}を与える．
+正の水平余枠と $n_0^\flat$ の向きをとれば
+$s_i^{-2}\Psi_i^f$ の $W$ での係数は $q(t)$ であり，
+$\mathfrak a_i$ の極限は $q(t)w(t)/L(t)$ となる．
+\eqref{eq:cylinder-angular-isometry}に
+$\lambda=n_0/L(t)$ を用いれば
+\eqref{eq:cylinder-typical-coefficient}が従う．
+実三座標と円周の両方で向きを逆にしてもこの式は保たれる．
+
+\proofstep{直径単位での選択}
+もし固定した半径と精度で結論に反する点集合 $E_i$ が
+$\mu_i(E_i)\ge c>0$ を満たすなら，$r_i$ 球での
+$\mathbf1_{E_i}$ の平均が固定した正数以上の中心集合も
+正の測度を一様にもつ．
+実際，中心について平均を積分し順序を替えると，倍加性により
+$c/2^6$ 以上である．中心は帯を少し拡げてとれる．
+その中で前段の中心を選ぶと，$B'_1\cap E_i$ での条件つき密度は
+$m_i$ に関して有界であり，前段と矛盾する．
+
+ここで固定精度の条件は，積への距離の近似，球の測度，座標関数の
+誤差と上の積分について課せる．積座標の存在と，全ての十分な精度の
+積座標についての結論を分けて使う．後者が成り立たないなら
+半径を大きく，近似誤差を零にしてもなお固定した誤差を残す
+写像を選び，前段の比較を使う．
+可測性については，滑らかな写像を少し小さい閉球での
+$C^1$ 近似の可算族に限り，誤差には余裕をとってよい．
+球の位置は可算な座標近傍の有限和で内外から近似し，
+距離と台の条件は稠密集合で調べられる．
+測度については固定した極限球の境界が零測度である．
+これで任意の固定精度で例外の測度が消え，対角選択で主張を得る．
+\end{proof}

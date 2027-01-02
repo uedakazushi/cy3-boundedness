@@ -1,0 +1,52 @@
+% !TeX root = ../interval-cylinders.tex
+\section{長い調和座標の勾配で動く中心}
+\label{sec:cylinder-axis-flow}
+
+$V_i^f=\chi(f_i)\nabla f_i$ とし，$\chi$ は考える内側の閉区間の
+少し外まで一，帯の外に至る前に零とする．
+$|V_i^f|$ と $|\Div V_i^f|$ は一様有界で，
+$|\nabla V_i^f|$ は二乗有界である．
+初期点を $\mu_i$ に関して一様有界な密度で選び，
+この場で $0\le u\le T_0$ の間動かす．
+中心を $y_i(u)$ とする．
+極限で初期の高さを $a_0$ としたときの解
+\[
+            t(0)=a_0,\qquad \dot t=q(t)
+\]
+が全時間で切断のない区間の内側にあるとする．
+従って $m(t(u))=m(a_0)+u$ である．
+
+\begin{lemma}\label{lem:cylinder-axis-flow}
+部分列での結合で，ほとんど確実に以下の性質を満たす．
+\begin{enumerate}
+\item $t_i^0(y_i(u))\to t(u)$ は一様である．
+\item ある標本による定数 $C$ で
+\begin{align}
+     \int_0^{T_0}(\mathcal M|\nabla V_i^f|)^2(y_i(u))\,du&\le C,
+                                            \label{eq:cylinder-flow-maximal}\\
+    \int_0^{T_0}\av_{B_{M s_i}(y_i(u))}
+                            (W_i^{\mathrm{long}})^2\,d\mu_i\,du&\le C_M
+                                \qquad (M\in\Z_{>0}). \label{eq:cylinder-flow-weight}
+\end{align}
+\item 各固定した有理時刻と両端で命題\ref{prop:cylinder-typical-product}の
+極限が使える．また，$T_0$ を
+$n_i=\lceil T_0/s_i\rceil$ 等分した分点のうち，割合が零に近づく
+ものを除き，同命題の各固定球での結論を一様に使える．
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+発散の上界により各時刻で有界圧縮がある．
+切断のない所で高さの微分は $|df_i|^2/q(t_i^0)$ であり，
+勾配の長さの強収束により $q(t_i^0)$ との差の時間積分の
+絶対値平均は零に近づく．ここでは差の絶対値を先にとってよい．
+$q$ は局所 Lipschitz だから，内側の区間を出るまで常微分方程式の
+安定性を用いて第一の主張を得る．
+極大作用素の二乗積分評価と球平均の一乗積分評価により，
+\eqref{eq:cylinder-flow-maximal}，
+\eqref{eq:cylinder-flow-weight}の左辺は期待値が有界である．
+最後の主張は時刻に共通な圧縮の上界を用いて
+命題\ref{prop:cylinder-typical-product}を適用する．
+固定した精度で失敗する分点の割合の期待値は零に近づくので，
+半径を大きくし精度を上げる対角選択ができる．
+以上の確率変数を同時分布に含めればよい．
+\end{proof}
