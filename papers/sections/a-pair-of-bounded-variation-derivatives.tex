@@ -1,0 +1,40 @@
+% !TeX root = ../disk-tangents.tex
+\section{密度の二乗の二つの微分と有界変動}
+\label{sec:a-pair-of-bounded-variation-derivatives}
+
+$A=\partial_u R$，$T=G^{-1}\partial_v R$ とする．$A$ には
+面積比とは異なる記号の使い方をする．
+
+\begin{proposition}\label{prop:a-pair-of-bounded-variation-derivatives}
+$A,T$ はともに局所 $BV$ に属し，測度の式
+\begin{align}
+   D A&=T(-\partial_v E,\partial_u G)\,du\,dv-(N_{11},N_{12}),
+                      \notag\\
+   D T&=-(G^\sharp)^{-1}(N_{12},N_{22})
+                              \label{eq:a-pair-of-bounded-variation-derivatives}
+\end{align}
+が成り立つ．無限大の逆数は零とする．
+\end{proposition}
+\begin{proof}
+第一式は前節の式である．第二式のため，$b=(G^\sharp)^{-1}$ とおく．
+$G$ に局所的に正の下界があり，$\log G$ が局所 $W^{1,2}$ であるから
+$b$ は局所有界で局所 $W^{1,2}$ である．さらに全ての点が
+この代表の Lebesgue 点である．実際，$G^\sharp(x)$ が有限のとき
+\eqref{eq:a-comparison-with-the-truncated-potential-on-segments}と
+$g_t(x)\to G^\sharp(x)$ より $G$ が球上の一乗平均でこの値に近づく．
+無限大なら下半連続性から $b$ が連続である．
+
+$b$ の内側での平滑化 $b_\delta$ は有界な範囲で全ての点で
+$b$ に収束し，$W^{1,2}$ の局所収束もある．従って
+$D(b_\delta\partial_v R)$ の式で両辺の極限をとると，
+\[
+       D T=b\, D(\partial_v R)+\partial_v R\,Db\,du\,dv
+\]
+となる．測度の項には点ごとの収束，微分の積には二乗収束を使った．
+$Db=-b\,D\log G$ なので
+\eqref{eq:the-entire-matrix-of-the-dual-hessian-in-the-image}の
+第二列の絶対連続な補正項が消え，結論を得る．
+\end{proof}
+
+特に $-\partial_v T$ が非負となるだけでなく，横方向の
+$\partial_u T$ も一つの行列値測度の成分で表される．

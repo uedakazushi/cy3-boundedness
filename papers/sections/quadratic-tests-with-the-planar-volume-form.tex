@@ -1,0 +1,75 @@
+% !TeX root = ../disk-tangents.tex
+\section{平面の面積要素と二次の試験}
+\label{sec:quadratic-tests-with-the-planar-volume-form}
+
+$\xi=(\xi_1,\xi_2)$ は定ベクトルとする．以下の表示で $\nabla^-$ は
+第\ref{sec:an-inequality-in-the-second-coordinate-direction}節と同じ
+接続である．
+\[
+       a=e_1/p,\qquad b=e_2/q,\qquad
+                     D_\xi=\xi_1 a+\xi_2 b .
+\]
+$0\le\phi\in C_c^\infty(\Omega)$ の引き戻しを $\phi_i$ とし，
+これまでと同じく逆像を有界な範囲にとる．
+
+\begin{lemma}\label{lem:quadratic-tests-with-the-planar-volume-form}
+列の各空間で次の不等式が成立する．
+\begin{align}
+    \int pq\,dR_i(D_\xi)d\phi_i(D_\xi)\,d\nu_i
+        &+\int\phi_i\,pq\,dR_i(\nabla^-_{D_\xi}D_\xi)\,d\nu_i
+                                            \ge-o(1) .
+                      \label{eq:quadratic-tests-with-the-planar-volume-form}
+\end{align}
+第二の積分のうち $\phi_i$ に掛かる係数は，一乗で消える項を除いて
+\begin{align}
+  \partial_2^i R_i\big(&2\xi_1^2(q/p)\partial_2^i\log p
+                -4\xi_1\xi_2\partial_1^i\log q
+                -2\xi_2^2(p/q)\partial_2^i\log q\big)
+                  \label{eq:the-coefficients-in-the-quadratic-tests}
+\end{align}
+である．
+\end{lemma}
+\begin{proof}
+\eqref{eq:two-frames-and-the-inhomogeneous-error}と三次形式の対称性から
+\[
+   \Div_{\nu_i}(pq a)=O(q f_i),\qquad
+   \Div_{\nu_i}(pq b)=O(p f_i).
+\]
+実際，第一式では $d\log q(e_1)$ に含まれる $D(e_1)$ と
+$\Div_{\nu_i}e_1$ の $-B'(e_2)$ が，第二式では
+$-A(e_2)$ と $B'(e_1)$ が相殺する．
+また単位ベクトル $T$ に対して
+\begin{align*}
+        \nabla^-_T a&=-2 B'(T)e_2/p+O(f_i/p),\\
+        \nabla^-_T b&=-2 D(T)e_2/q+O(f_i/q).
+\end{align*}
+$B'(e_1)=A(e_2)$，$B'(e_2)=D(e_1)$ と二つの対数の式を用いると
+\eqref{eq:the-coefficients-in-the-quadratic-tests}となる．
+誤差は $C_\xi (1+q/p+p/q)|dR_i|f_i$ 以下であり，内部で
+$q/p$ とその逆数が一様有界だから一乗で消える．
+
+\proofstep{二次の試験を直接用いる}
+\cite[定理84.1]{Surface}の $\mathcal H^-(R_i)\le0$ に，
+$\phi_i pq\,D_\xi\otimes D_\xi$ を用いる．
+このテンソルは
+\[
+      \phi_i\big(\xi_1\sqrt{q/p}\, e_1+\xi_2\sqrt{p/q}\, e_2\big)^{\otimes2}
+\]
+であり，等温座標の単位枠では局所有界で局所 $W^{1,2}$ の
+成分をもつ．
+\eqref{eq:testing-with-the-truncated-parallel-direction}の正当化と
+同じく，平面で面積の共形因子が消え，非負性を保つ近似ができる．
+部分積分すると \eqref{eq:quadratic-tests-with-the-planar-volume-form}
+の左辺に
+\[
+          \int \phi_i\, dR_i(D_\xi)\Div_{\nu_i}(pq D_\xi)\,d\nu_i
+\]
+を加えたものが非負になる．表示中の各因子をまとめて微分すれば，
+これらの等式には有界な成分の積の微分則しか要らない．
+例えば $\sqrt{pq}D_\xi$ の二つの因子の微分に
+$d\log(pq)/2$ がそれぞれ現れ，合わせて発散の中の
+$d\log(pq)$ になる．上の発散評価で最後の積分は零に向かう．
+\end{proof}
+
+この重みでは，$p,q$ が同時に小さいところでの逆数の大きさは
+試験に残らない．比の上下界を使える内部に限っている．

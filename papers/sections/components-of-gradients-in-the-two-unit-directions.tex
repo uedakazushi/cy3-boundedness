@@ -1,0 +1,50 @@
+% !TeX root = ../disk-tangents.tex
+\section{二つの単位方向で測った微分の収束}
+\label{sec:components-of-gradients-in-the-two-unit-directions}
+
+埋め込み $F$ の座標を再び $u,v$ の順に使う．列の空間では
+第\ref{sec:two-frames-and-the-inhomogeneous-error}節の枠を用い，
+$\partial_j^i a_i=da_i(e_j)$ と略記する．
+極限では $\partial_1^*a=\langle da,dU\rangle/\bar p$，
+$\partial_2^*a=\langle da,dV\rangle/\bar q$ とする．
+$R_i=\rho_i^2$ で，$R\circ F=\rho^2$ である．
+
+\begin{lemma}\label{lem:components-of-gradients-in-the-two-unit-directions}
+内部の小球で $a_i$ が $a$ に局所二乗強収束し，微分が局所二乗
+有界ならば，$\partial_j^i a_i$ は $\partial_j^* a$ に局所二乗で
+弱収束する．局所 $W^{1,2}$ 強収束の場合には両成分は局所二乗で
+強収束する．これらは $m_i$ でも $\nu_i$ でも成立する．
+\end{lemma}
+\begin{proof}
+重みの局所一様収束と正の下界により $m_i$ について示せばよい．
+$j=1$ で考える．$\partial_1^i a_i$ の一様な二乗上界がある．
+その弱極限を調べるため，
+$\langle da_i,du_i\rangle\min(M,p^{-1})$ に替える．
+誤差の一乗積分は $M$ を固定してから $i\to\infty$ とすると
+\[
+  \|da_i\|_2\left(
+       M\||du_i-X|\|_2+
+                           m_i(\{p<M^{-1}\})^{1/2}\right)
+\]
+の上極限以下である．ここで積分と集合は固定した小球に限る．
+\eqref{eq:an-error-in-the-orthonormal-frame}と
+補題\ref{lem:all-powers-of-the-two-lengths-in-the-interior}から，
+次に $M\to\infty$ とすれば零となる．
+一方 $\langle da_i,du_i\rangle$ は $12/7$ 乗で有界だから
+\cite[定理4.6]{AH}により $3/2$ 乗の弱収束を使える．
+係数は確率収束し有界だから三乗で強収束する．
+極限で $M\to\infty$ とすると有界な連続試験について主張を得る．
+これで二乗弱極限が決まる．$j=2$ は $q,Y',v_i$ を用いる．
+最後に
+\[
+         \sum_j|\partial_j^i a_i|^2=|da_i|^2,\qquad
+                \sum_j|\partial_j^* a|^2=|da|^2
+\]
+なので，強収束のときは二つの下半連続性がともに等号になる．
+\end{proof}
+
+以下では命題\ref{prop:interior-strong-convergence-of-the-log-density}から
+$R_i$ には強収束を用いる．$\log p,\log q$ は
+第\ref{sec:two-logarithms-in-the-interior-of-the-plane}節の
+$H_i,L_i$ による表示から値が局所二乗で強収束し，
+微分の成分には弱収束を用いる．

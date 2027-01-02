@@ -1,0 +1,70 @@
+% !TeX root = ../disk-tangents.tex
+\section{縦方向の微分と Poisson 核}
+\label{sec:a-poisson-kernel-for-a-vertical-derivative}
+
+$0<\sigma<1$ は $R$ の内部での局所 Hölder 指数である．
+平面の変数を $x=(x_1,x_2)=(u,v)$ とし，
+$P(z)=|z_2|/|z|^2$，$P(0)=0$ とおく．
+
+\begin{lemma}\label{lem:a-poisson-kernel-for-a-vertical-derivative}
+開長方形 $Q'\Subset Q\Subset\Omega$ に対し，$Q$ にコンパクトな台を
+もつ有限な非負測度 $\Lambda$ をとれて，ほとんど全ての $x\in Q'$ で
+\begin{equation}\label{eq:a-poisson-kernel-for-a-vertical-derivative}
+ |\partial_v G(x)|\le C+C\int P(x-y)\,d\Lambda(y)
+       +C\int_Q |x-y|^{\sigma-2}|\partial_vG(y)|\,dy
+\end{equation}
+である．
+\end{lemma}
+\begin{proof}
+$\chi$ は $Q$ にコンパクトな台をもち，$\overline{Q'}$ の近くで
+一となる非負の滑らかな切断とする．
+第\ref{sec:a-local-formula-for-the-second-metric-coefficient}節と同じく
+対数核を平滑化する．$x$ を固定し $c=R(x)$ として，核の
+空間変数の第二成分での微分を使い
+\[
+                  y\longmapsto\chi(y)(\partial_2\Gamma_c^\delta)(x-y)
+\]
+を $-G_{uu}-(RG)_{vv}=\mathcal K$ に用いる．
+$c$ は微分しない．$-(\partial_{uu}+c\partial_{vv})$ の計算から
+$(\eta_\delta*\partial_v G)(x)$ が得られる．
+切断に微分の掛かる項は $x$ と台の距離によって一様有界である．
+残る係数の差の項は
+\[
+        -\int\chi(y)(R(y)-c)G(y)(\partial_{222}\Gamma_c^\delta)(x-y)\,dy
+\]
+である．
+
+\proofstep{微分の移動}
+一回部分積分し，$G$ に微分が掛かったところは
+\[
+        C\int_Q|x-y|^{\sigma-2}|\partial_vG(y)|\,dy
+\]
+で抑えられる．これは第二微分の上界と $|R(y)-c|$ の評価による．
+$R$ に微分が掛かったところでは，もう一回部分積分して
+$\partial_v(\chi G\partial_v R)$ という測度に
+$\partial_2\Gamma_c^\delta$ を掛けた積分を得る．
+従って初めの測度の項と合わせて，絶対値の上界に
+\[
+              \Lambda=\chi\mathcal K+
+                                |\partial_v(\chi G\partial_v R)|
+\]
+を用いることができる．前節の補題によりこれは有限である．
+
+\proofstep{一階微分の向き}
+平滑化した一階微分は $C/|z|$ 以下の絶対値をもつ．
+実際，$|z|\le2\delta$ なら一階微分の平均を $C/\delta$ で抑える．
+従って Fubini の定理より，ほとんど全ての $x$ で
+$\Lambda$ に対する積分の極限に優収束を用いられる．
+一方，極限の核には
+\[
+        |\partial_2\Gamma_c(z)|
+               =\frac{1}{2\pi\sqrt c}\frac{|z_2|}{c z_1^2+z_2^2}
+                                             \le C P(z)
+\]
+を使える．平滑化の極限を $\partial_v G$ の Lebesgue 点で
+とれば主張が従う．
+\end{proof}
+
+測度に対する積分に $1/|z|$ をそのまま用いると，横方向に
+積分したとき対数の損失が生じる．極限で微分の向きを残すことが
+次の一様評価に必要である．

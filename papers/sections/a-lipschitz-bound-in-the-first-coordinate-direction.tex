@@ -1,0 +1,46 @@
+% !TeX root = ../disk-tangents.tex
+\section{密度の二乗の横方向の Lipschitz 評価}
+\label{sec:a-lipschitz-bound-in-the-first-coordinate-direction}
+
+\begin{theorem}\label{thm:a-lipschitz-bound-in-the-first-coordinate-direction}
+$Q=I\times J\Subset\Omega$ を開長方形とする．
+$A=\partial_u R$ は $Q$ で本質的に有界であり，
+\begin{align}
+     |R(u,v)-R(u',v)|&\le C |u-u'|\qquad (u,u'\in I,\ v\in J),
+                                   \notag\\
+                 N_{11}(I\times B)&\le C\mathcal L^1(B)
+                       \qquad (B\subset J\text{ は Borel 集合})
+                       \label{eq:a-lipschitz-bound-in-the-first-coordinate-direction}
+\end{align}
+となる．
+\end{theorem}
+\begin{proof}
+$I\Subset I_1\Subset I_2$，$J\Subset J_1\Subset J_2$ となる
+少し大きい開長方形を内部にとる．
+$0\le\chi\le1$ を $I_2$ にコンパクトな台をもち
+$I_1$ で一となる滑らかな関数とする．
+$J_1$ にコンパクトな台をもつ非負の滑らかな $\eta$ に対して
+\eqref{eq:the-entire-matrix-of-the-dual-hessian-in-the-image}より
+\[
+      \int\chi(u)\eta(v)\,dN_{11}
+            =-\int\big(R\chi''+T\partial_v E\,\chi\big)\eta\,du\,dv
+                                \le C\int\eta\,dv .
+\]
+$R,T$ の有界性と前節を用いた．
+$N_{11}\ge0$ なので第二式が少し大きい範囲で成立する．
+同じ式から $|\partial_{uu}R|(I_1\times B)\le C'\mathcal L^1(B)$
+も従う．
+
+$R$ を縦と横の積の核で小さく平滑化する．平滑化した関数を
+$R_\delta$ とすれば各 $v\in J$ で
+$\int_I|\partial_{uu}R_\delta(u,v)|\,du\le C'$ である．
+実際，横の核を $I$ 上で積分すると一以下，縦の核を上の
+射影測度に対して積分すると $C'$ 以下である．
+$\partial_u R_\delta$ の $I$ 上の平均は
+$2\|R\|_{\infty}/|I|$ 以下の絶対値をもつ．従って各点の値の
+絶対値もこれに $C'$ を足したもの以下である．
+$R$ の連続性から全ての $v$ で第一式を得る．
+\end{proof}
+
+縦の切片での凹性が $T=G^{-1}\partial_v R$ の上界を与えたのに対し，
+横方向では $G$ で割らない $\partial_u R$ 自体の上界を得た．

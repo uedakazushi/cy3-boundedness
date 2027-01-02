@@ -1,0 +1,45 @@
+% !TeX root = ../disk-tangents.tex
+\section{平面での密度の変化と曲面での密度の変化}
+\label{sec:the-modulus-of-the-density-in-the-two-distances}
+
+\begin{theorem}\label{thm:the-modulus-of-the-density-in-the-two-distances}
+$\Omega$ の内部で $R$ は任意の有限の $p\ge1$ について
+局所 $W^{1,p}$ に属する．
+内部のコンパクト部分で，$x=(u,v)$，$y=(u',v')$，
+$t=|x-y|$ が十分小さいとき
+\begin{align}
+       |R(y)-R(x)|&\le C\big(|u'-u|+t g_t(x)\big),\notag\\
+       |\rho(\mathcal I(y))-\rho(\mathcal I(x))|
+                            &\le C d\sqrt{\log(1/d)},\qquad
+                         d=d_Z(\mathcal I(y),\mathcal I(x)).
+                    \label{eq:the-modulus-of-the-density-in-the-two-distances}
+\end{align}
+特に $G^\sharp(x)<\infty$ ならば，この最後の差は $C_x d$ 以下である．
+\end{theorem}
+\begin{proof}
+$\partial_u R=A,\ \partial_v R=GT$ で，$A,T$ は局所有界であり
+$G$ は任意の有限冪が局所可積分だから，初めの結論を得る．
+平面の変化を先に縦，次に横に分ける．
+縦の変化は
+\[
+      |R(u,v')-R(u,v)|
+        \le C\int_{[v,v']} G^\sharp(u,s)\,ds\le C' t\,g_t(x)
+\]
+である．ここでは $[v,v']$ は両端の間の区間とする．第一の不等式は
+ほとんど全ての縦の直線で $\partial_v R=GT$ と $T$ の上界を
+用い，\eqref{eq:upper-bound-on-every-direction-of-line}の証明での
+線分上の一乗収束により全ての直線に移す．第二の不等式は
+\eqref{eq:a-comparison-with-the-truncated-potential-on-segments}による．
+横には定理\ref{thm:a-lipschitz-bound-in-the-first-coordinate-direction}
+を使う．
+
+$\rho\circ\mathcal I=\sqrt R$ は内部で正の下界をもち，
+$d$ は $t\sqrt{g_t(x)}$ に比べられる．
+$g_t(x)$ の上下界により $\log(1/d)$ は $L_t$ に比べられるから，
+$g_t(x)\le C L_t$ を用いれば結論となる．
+$G^\sharp(x)$ が有限なら $g_t(x)\le G^\sharp(x)$ を使える．
+\end{proof}
+
+平面での一様な誤差には対数の一乗，曲面での一様な誤差には
+その平方根を用いることができた．点での比較の定数 $C_x$ を
+近傍全体で一様としたわけではない．

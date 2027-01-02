@@ -1,0 +1,59 @@
+% !TeX root = ../disk-tangents.tex
+\section{行列値測度の三つの成分の大きさ}
+\label{sec:size-of-the-three-second-order-measures}
+
+$g_t$ は第\ref{sec:the-average-scale-of-the-logarithmic-potential}節の
+切ったポテンシャルとする．$S$ は
+命題\ref{prop:the-points-of-infinite-logarithmic-potential}の集合とする．
+
+\begin{proposition}\label{prop:size-of-the-three-second-order-measures}
+$N$ は $S$ に質量をもたず，$\lambda=-\partial_v T$ とおくと
+$N_{22}=G^\sharp\lambda$ が成立する．内部のコンパクト部分で
+$x$ を動かすとき，$B=B_t^0(x)$ に対して一様に
+\begin{align}
+   N_{11}(B)&\le C t,\qquad
+   |N_{12}|(B)\le C t\sqrt{g_t(x)},\qquad
+   N_{22}(B)\le C t\,g_t(x),\notag\\
+    |\partial_u T|(B)&\le C t/\sqrt{g_t(x)},\qquad
+    \lambda(B)\le C t
+                          \label{eq:size-of-the-three-second-order-measures}
+\end{align}
+である．
+\end{proposition}
+\begin{proof}
+$N_{11}$ については前節を用いる．
+$N_{22}$ については
+\[
+      N_{22}=-\partial_{vv}R+T\partial_vG\,du\,dv
+\]
+であり，長方形 $I\times J\Subset\Omega$ の中の
+$\mathcal L^1$ 零集合 $P\subset I$ に対し，$P\times J$ を
+荷わない．実際，$0\le\chi\in C_c^\infty(J)$ で測度に重みを
+掛けて $I$ に射影すれば，$\int_J(-R\chi''+T\partial_vG\,\chi)\,dv$
+という一乗可積分な密度が得られる．$S$ は両軸への射影が
+長さ零だから，半正定値性により全ての成分が $S$ に質量を
+もたない．従って
+\eqref{eq:a-pair-of-bounded-variation-derivatives}から
+$N_{22}=G^\sharp\lambda$ となる．
+また $T$ が局所有界であり非増加な切片をもつことから，
+$\lambda$ の $I$ への射影は $2\|T\|_{\infty,I\times J}\,du$ 以下である．
+特に $\lambda(B)\le Ct$ を得る．
+
+\proofstep{測度を使った対数核の評価}
+命題\ref{prop:a-comparison-with-the-truncated-potential-on-segments}
+の証明で $\omega_t$ を $t^{-1}\lambda|_B$ としても，
+同じく $\omega_t(B^0_{t e^{-s}}(y))\le C e^{-s}$ を使える．
+よって
+\[
+               \int_B G^\sharp\,d\lambda\le C t g_t(x)
+\]
+となる．半正定値性より
+$|N_{12}|(B)\le\sqrt{N_{11}(B)N_{22}(B)}$ である．
+最後に \eqref{eq:the-lower-estimate-for-the-potential-on-a-disk}と
+\eqref{eq:a-pair-of-bounded-variation-derivatives}を用いれば
+$\partial_u T$ の主張を得る．
+\end{proof}
+
+$N$ の質量の評価では，$\mathcal K$ について同じ半径の一次の
+評価を仮定していない．実際，$N$ は原子をもたず，
+$\mathcal K$ の原子は距離に対数の項を生じる．

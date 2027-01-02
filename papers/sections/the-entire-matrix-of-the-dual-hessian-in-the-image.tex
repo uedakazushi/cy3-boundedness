@@ -1,0 +1,65 @@
+% !TeX root = ../disk-tangents.tex
+\section{平面像での双対な Hessian の全成分}
+\label{sec:the-entire-matrix-of-the-dual-hessian-in-the-image}
+
+\begin{theorem}\label{thm:the-entire-matrix-of-the-dual-hessian-in-the-image}
+$T=G^{-1}\partial_v R$ とする．$\Omega$ において行列値分布
+\begin{equation}\label{eq:the-entire-matrix-of-the-dual-hessian-in-the-image}
+     N=-D^2 R+T
+         \begin{pmatrix}
+            -\partial_v E&\partial_u G\\
+             \partial_u G&\partial_v G
+         \end{pmatrix}
+\end{equation}
+は半正定値行列値の Radon 測度である．$D^2R$ の各成分も
+局所有限な符号つき測度であり，
+\begin{equation}\label{eq:the-weighted-trace-of-the-dual-hessian}
+            N_{11}+R N_{22}
+                   =-\partial_{uu}R-\tfrac12\partial_{vv}(R^2)
+\end{equation}
+である．
+\end{theorem}
+\begin{proof}
+前節の第一積分で $\partial_j^i R_i,\partial_j^i\phi_i$ は
+補題\ref{lem:components-of-gradients-in-the-two-unit-directions}により
+二乗強収束する．掛かる係数は $\xi_j$ の積と $q/p,1,p/q$ であり，
+後の三つは局所一様収束する．従って積分は収束する．
+第二積分では
+\eqref{eq:the-coefficients-in-the-quadratic-tests}で
+$\partial_2^iR_i$ の二乗強収束と対数の微分の成分の二乗弱収束を
+組み合わせる．これらの収束には内部の有限個の小球と
+連続な一の分割を用いればよい．
+
+\proofstep{平面に移す}
+\eqref{eq:measuring-planar-derivatives-by-rotating-the-two-directions}
+により，極限での単位方向の微分は，平面表示で順に
+$E^{-1/2}\partial_u,G^{-1/2}\partial_v$ である．
+また $\nu_Z$ は $\sqrt{EG}\,du\,dv$ に移る．従って第一積分は
+$\int\partial_\xi R\,\partial_\xi\phi\,du\,dv$ に収束する．
+ここで $\partial_\xi=\xi_1\partial_u+\xi_2\partial_v$ とした．
+第二積分では $\log p,\log q$ の極限がそれぞれ
+$-\tfrac12\log E,-\tfrac12\log G$ だから，$\xi_1^2$ の係数は
+\[
+                   -R\,\partial_v R\,\partial_v\log E
+                                       =-T\partial_v E
+\]
+となる．同様に $2\xi_1\xi_2$ と $\xi_2^2$ の係数は順に
+$\partial_v R\,\partial_u\log G=T\partial_u G$ と
+$\partial_v R\,\partial_v\log G=T\partial_v G$ である．
+よって $\langle N(\xi,\xi),\phi\rangle\ge0$ を得る．
+
+\proofstep{測度と跡}
+非負の分布は測度であり，偏極すれば各成分も測度である．
+有理成分の $\xi$ を用いれば跡に関する密度がほとんど至る所で
+半正定値である．$T$ は局所有界であり，$E,G$ は局所 $W^{1,1}$
+だから，二階微分も測度となる．
+$T(-\partial_v E+R\partial_v G)=-(\partial_v R)^2$ より
+\eqref{eq:the-weighted-trace-of-the-dual-hessian}を得る．
+ここで $\partial_{vv}(R^2)/2=R\partial_{vv}R+(\partial_v R)^2$ は，
+平滑化で $R$ が局所一様に，微分が局所二乗で収束し，
+二階微分が測度として弱収束することから従う．
+\end{proof}
+
+\eqref{eq:an-interior-inequality-for-the-ratio}はこの重みつきの跡からも
+従う．以下では特に，跡の符号だけからは得られない
+$N_{11}$ の符号を使う．

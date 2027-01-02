@@ -4303,4 +4303,30 @@ def check_the_frozen_logarithmic_kernel():
     assert simplify(J.det()*tau*Rz*Gz/(t*t*g)-tau*Rz*Gz/(sqrt(Rx)*g))==0
 check_the_frozen_logarithmic_kernel()
 
+# Disk tangents §§107–116. The coefficients in the frame,
+# weighted trace, differentiated kernel and convolution exponent.
+def check_the_matrix_of_the_dual_hessian():
+    from sympy import Matrix,log,diff,sqrt,pi
+    p,q,u,v,c,l=symbols("p q u v c l",positive=True)
+    a,b,f,d,r,A,x,y=symbols("a b f d r A x y")
+    C1=Matrix([[a,b],[b,f]])
+    C2=Matrix([[b,f],[f,d]])
+    D=Matrix([x/p,y/q])
+    C=x/p*C1+y/q*C2
+    B=C[0,1]
+    rot=Matrix([[0,1],[-1,0]])
+    der=B*rot*D+Matrix([D[0]*C[0,0],-D[1]*C[1,1]])
+    L=(der-C*D).applyfunc(expand)
+    assert L[0]==0
+    assert simplify(p*q*L[1]+2*x*x*q/p*b+4*x*y*f+2*y*y*p/q*d)==0
+    E,G=1/p**2,1/q**2
+    Ev,Gu,Gv=2*E*b/q,-2*G*f/p,-2*G*d/q
+    assert simplify(L[1]*q-(-x*x*Ev+2*x*y*Gu+y*y*Gv)/G)==0
+    assert simplify(r/G*(-(r*G+A*Gv)+A*Gv)+r*r)==0
+    kernel=log(l/sqrt(u*u+v*v/c))/(2*pi*sqrt(c))
+    assert simplify(diff(kernel,v)+v/(2*pi*sqrt(c)*(c*u*u+v*v)))==0
+    n=symbols("n",integer=True,positive=True)
+    assert simplify(1+n*((n-1)/n-1))==0
+check_the_matrix_of_the_dual_hessian()
+
 print("Auxiliary equalities and finite checks passed.")

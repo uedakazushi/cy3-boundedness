@@ -1,0 +1,33 @@
+% !TeX root = ../disk-tangents.tex
+\section{二階の式に現れる積の縦方向の微分}
+\label{sec:the-vertical-derivative-of-the-product-in-the-equation}
+
+\begin{lemma}\label{lem:the-vertical-derivative-of-the-product-in-the-equation}
+$\Omega$ の内部において，
+\[
+              \partial_v(G\,\partial_v R)=\partial_v(G^2 T)
+\]
+は局所有限な符号つき測度である．
+\end{lemma}
+\begin{proof}
+$Q=I\times J\Subset\Omega$ を開長方形とする．
+定理\ref{thm:vertical-slices-with-an-affine-parameter}より
+$T$ は $Q$ で有界で，ほとんど全ての $u\in I$ で
+$T(u,\cdot)$ は $J$ 上で非増加な代表をもつ．従ってそのような
+切片における全変動は $2\|T\|_{\infty,Q}$ 以下である．
+一方 $G^2\in W^{1,1}(Q)$ よりほとんど全ての切片で絶対連続であり，
+\[
+     \int_I \sup_{v\in J}G(u,v)^2\,du
+           \le |J|^{-1}\int_Q G^2\,du\,dv
+                         +\int_Q|\partial_v(G^2)|\,du\,dv<\infty .
+\]
+従って $G^2 T$ の各切片での全変動は $u$ に関して可積分な
+関数で抑えられる．実際，上の上限に $T$ の全変動を掛けたものと，
+$G^2$ の全変動に $T$ の上限を掛けたものを足せばよい．
+滑らかな試験関数について各切片で部分積分すると，
+分布の作用は試験の上限の定数倍以下の絶対値をもつ．
+\end{proof}
+
+ここで $G^2$ 自身が一様有界である必要はない．
+この微分を測度としてとれるため，次節の計算で対数核の
+三階微分を一階微分まで下げられる項がある．

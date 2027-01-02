@@ -365,3 +365,32 @@ $\mathcal K=-\partial_{uu}G-\partial_{vv}E$ に対する局所表示を得る．
 $\mathcal K$ の各原子の質量も距離から決まる．
 定理\ref{thm:an-exact-length-formula-on-the-interior}は
 二点間の差商と長さ零集合の像を用いる．
+
+\subsection{密度の二階微分と二つの一階微分}
+
+\begin{theorem}\label{thm:the-matrix-and-the-unweighted-horizontal-derivative}
+第一，三の場合，平面像の内部で $R=E/G$ とおく．
+$T=G^{-1}\partial_v R$ と $\partial_u R$ は局所有界かつ
+局所的に有界変動である．さらに
+\[
+     -D^2R+T\begin{pmatrix}
+        -\partial_v E&\partial_u G\\ \partial_u G&\partial_v G
+     \end{pmatrix}
+\]
+は半正定値行列値の測度である．
+$Z^\circ$ のコンパクト部分で，距離 $d$ の二点の密度 $\rho$ の差は，
+$d$ が十分小さいとき $C d\sqrt{\log(1/d)}$ 以下の絶対値をもつ．
+\end{theorem}
+
+\cite[定理84.1]{Surface}の双対な Hessian に，二つの長さの積で
+重みを付けた二次式を用いる．
+定理\ref{thm:the-entire-matrix-of-the-dual-hessian-in-the-image}で
+全ての成分の極限の不等式を得る．
+縦の切片の凹性から $G\partial_v R$ の縦微分が測度となるため，
+定理\ref{thm:horizontal-integrals-of-the-vertical-derivatives}では
+対数核を微分して縦微分の横線上の積分を一様に抑えられる．
+定理\ref{thm:a-lipschitz-bound-in-the-first-coordinate-direction}で
+$\partial_u R$ の上界を得て，
+命題\ref{prop:size-of-the-three-second-order-measures}と
+定理\ref{thm:the-modulus-of-the-density-in-the-two-distances}で
+二階微分の式と密度の変化を評価する．

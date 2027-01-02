@@ -1,0 +1,47 @@
+% !TeX root = ../disk-tangents.tex
+\section{二つの縦微分の横線上での一様積分評価}
+\label{sec:horizontal-integrals-of-the-vertical-derivatives}
+
+\begin{theorem}\label{thm:horizontal-integrals-of-the-vertical-derivatives}
+開長方形 $I\times J\Subset\Omega$ において
+\begin{equation}\label{eq:horizontal-integrals-of-the-vertical-derivatives}
+       \operatorname*{ess\,sup}_{v\in J}
+          \int_I\big(|\partial_v G|+|\partial_v E|\big)(u,v)\,du
+                                         <\infty .
+\end{equation}
+特に $G,E$ のいずれも，$v\in J$ によって定まる $I$ 上の
+$L^1$ の跡が $v$ について Lipschitz 連続である．
+\end{theorem}
+\begin{proof}
+長方形 $Q_1=I_1\times J_1\Subset Q_2=I_2\times J_2\Subset\Omega$
+をとり，$f_j(v)=\boldsymbol 1_{J_j}(v)\int_{I_j}|\partial_vG(u,v)|\,du$
+とする．$s\ne0$ に対して
+\[
+    \int_\R P(u,s)\,du=\pi,\qquad
+    \int_\R (u^2+s^2)^{-1+\sigma/2}\,du=C_\sigma |s|^{\sigma-1}.
+\]
+第一の積分は $s=0$ のときも上から $\pi$ で抑えられる．
+従って前節の式に Tonelli の定理を用いれば
+\[
+            f_1(v)\le C\boldsymbol 1_{J_1}(v)
+                              +C(k*f_2)(v)
+             \quad\text{ほとんど全ての }v
+\]
+である．ここで $k(s)=\boldsymbol 1_{\{|s|\le |J_2|\}}|s|^{\sigma-1}$
+であり，畳み込みは直線でとる．
+
+$N>1/\sigma$ となる整数をとる．初めに少し大きい長方形を
+固定し，$I\times J$ との間に $N$ 段の包含をとる．核には全て
+一番大きい区間の長さを使える．$k\in L^{N/(N-1)}$ であるから
+Young の不等式により，この畳み込みで $L^p$ から
+$1/q=1/p-1/N$ となる $L^q$ へ移れる．
+初めに $f$ は一乗可積分だから，$N$ 回で本質的上界を得る．
+
+$E_v=R G_v+G^2 T$ である．$T$ の有界性と $G^2$ の
+$W^{1,1}$ 評価による各横線での一乗積分の上界を用いれば，
+$E_v$ についても従う．最後に微分の絶対値を二つの横線の間で
+積分すれば，連続な $L^1$ の跡の Lipschitz 評価が得られる．
+\end{proof}
+
+ここでの本質的上限は横線の高さに関するものである．
+$G$ やその微分に二変数での本質的上界は主張していない．

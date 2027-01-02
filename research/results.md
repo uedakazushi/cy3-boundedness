@@ -32,6 +32,8 @@ $d=H^3$、$c=Hc_2(X)$、$D$ は $H/d^{1/3}$ の Ricci 平坦計量の直径と�
 
 ## 曲率の上界を課さない二次元の極限
 
+**平面での二階微分の行列と密度の変化。** [円板の接空間稿定理1.12](../papers/sections/disk-tangents-setting.tex) は第一、三の場合で $A=R_u,\ T=R_v/G$ が平面像の内部で局所有界かつ局所有界変動となることを示す。[第107–110節](../papers/sections/components-of-gradients-in-the-two-unit-directions.tex) で双対な接続の Hessian 全体の不等式を移す。[第111–114節](../papers/sections/the-vertical-derivative-of-the-product-in-the-equation.tex) では縦方向の凹性と対数核の縦微分を用い、$E_v,G_v$ の横線上の積分を抑える。[第115、116節](../papers/sections/size-of-the-three-second-order-measures.tex) は行列値測度の大きさを評価し、内部のコンパクト部分において距離 $d$ が小さい二点での密度の差を $C d\sqrt{\log(1/d)}$ で抑える。
+
 **対数ポテンシャルと内点の接空間。** [円板の接空間稿定理1.11](../papers/sections/disk-tangents-setting.tex) により、第一、三の場合に境界で拡大して得る空間の全ての内点の接空間はユークリッド平面である。[第98–101節](../papers/sections/a-logarithmic-kernel-for-a-hoelder-continuous-coefficient.tex) で $G$ を局所的に $\mathcal K=-G_{uu}-E_{vv}$ の対数ポテンシャルと Hölder 連続な剰余で表す。[第102–106節](../papers/sections/upper-and-lower-bounds-for-short-interior-distances.tex) で二点間の距離と二つの測度を評価し、平面内の任意の絶対連続曲線の逆像に長さの等式を与える。係数の無限大となる集合の次元は零以下で、距離の漸近挙動から各原子の質量が決まる。境界での計量の同じ正則性は未証明である。
 
 **境界の辺と等温座標の退化点。** [円板の接空間稿定理1.10](../papers/sections/disk-tangents-setting.tex) により、第一、三の場合の二次元拡大極限で、境界の像が座標軸に平行な辺の近くでは、拡大前の退化点集合の $\alpha$ 次元の内容が $\alpha>2/5$ に対して消える。[第89–91節](../papers/sections/the-length-of-every-straight-coordinate-segment.tex) で一方向の凹性を使い、境界に沿う座標の Laplacian を抑える。[第92–95節](../papers/sections/passing-an-extra-square-in-the-bochner-inequality.tex) で垂直成分も残した Bochner 不等式から勾配の長さの小さい冪を評価し、[第96、97節](../papers/sections/application-to-straight-pieces-of-the-planar-boundary.tex) で境界上の二つの振幅に適用する。最大点での振幅の比較には第一の場合と境界値の符号、面積比の下界を使う。
