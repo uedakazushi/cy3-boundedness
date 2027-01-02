@@ -1,0 +1,63 @@
+% !TeX root = ../disk-tangents.tex
+\section{熱核の半径とともに変える正則化}
+\label{sec:oscillation-at-a-variable-regularization}
+
+ここから第\ref{sec:a-bound-for-covering-costs-relative-to-a-large-ball}節
+までは，例外点から離れた小球で $N_j$ の比較を強める．
+二つの場合を統一するため
+\[
+       l=(1+\epsilon)/2,\qquad
+       P=P_l,\qquad p=p_l=w^{-l}p_0,\qquad e=P/p
+\]
+とする．$l$ は零または一である．$e$ の零分母の集合は $m$ 零である．
+この $P$ は常に負の符号の接続について，枠上で
+\begin{equation}\label{eq:the-field-with-the-negative-sign}
+          \nabla_X P=-C_X P+w^{-l}\mathcal R^l X
+\end{equation}
+を満たす．$l=1$ では
+$\mathcal R C_X=(\tr C_X)\mathcal R-C_X\mathcal R$ を用いた．
+最短線上では第\ref{sec:the-transport-of-the-rotated-field}節による．
+
+中心を $z$，熱時刻を $t$，$h=\sqrt t$，$D_h=B_h(z)$ とする．
+$p_t(z,\cdot)$ による $m$ 上の平均を $\mathbb E_t$ と書く．
+\[
+            L_h=\tfrac12\log(h^2+p_0^2),\quad
+            U_h=L_h-l\log w,\quad
+            \beta_h=h/(h^2+p_0^2)^{1/2}
+\]
+とおく．
+
+\begin{lemma}\label{lem:oscillation-at-a-variable-regularization}
+ある $\alpha>0$ に対し $0<h\le\alpha R(z)$ で
+\begin{equation}\label{eq:oscillation-at-a-variable-regularization}
+   \mathbb E_t U_h=\log N_l(D_h)+O(1),\qquad
+   (\mathbb E_t\beta_h^2)^{1/2}\le C(h/R(z))^{1-\delta}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+\cite[補題340.1]{Surface} により $(L_s-(L_s)_{D_s})$ の
+$D_s$ での二乗平均は全ての $s\le1$ で有界である．
+$s\ge h$ では $0\le L_s-L_h\le\log(s/h)$ であり，
+$s$ を倍にすると $(L_s)_{D_s}$ は有界量しか変わらない．
+従って $D_{2^j h}$ での $|L_h-(L_h)_{D_h}|$ の平均は
+$C(1+j)$ 以下である．最後は半径一で止めて全体での平均を使える．
+ガウス上界を各環に使って足し，
+\cite[補題228.1]{Surface} を $\log w$ に用いると
+$\mathbb E_t U_h=(U_h)_{D_h}+O(1)$ となる．
+$0\le L_h-\log p_0\le h/p_0$ と
+補題\ref{lem:comparing-geometric-means-on-nested-balls}で第一式を得る．
+
+$s=2^jh\le\alpha_0 R(z)$ なら同じ補題で
+\[
+     \|\beta_h\|_{2,D_s}\le C h/N_0(D_s)
+           \le C h R(z)^{\delta-1}s^{-\delta}.
+\]
+ここでは逆数の弱三乗以上の上界を使っている．
+これもガウス上界と倍加性により足せる．残る
+$d(z,\cdot)>\alpha_0 R(z)/2$ では $\beta_h\le1$ と
+熱核の裾の $C\exp(-c R(z)^2/h^2)$ の上界を用いればよい．
+\end{proof}
+
+正則化するのは $p_0$ だけであり，$w^{-l}$ はそのまま用いる．
+この区別により，\eqref{eq:the-field-with-the-negative-sign}の
+非斉次項と $p$ の比から密度の因子が消える．

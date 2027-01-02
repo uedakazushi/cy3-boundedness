@@ -1,0 +1,118 @@
+% !TeX root = ../disk-tangents.tex
+\section{単位方向に対する平方の一様な正の下界}
+\label{sec:strictness-at-scales-below-the-regularization}
+
+\begin{proposition}\label{prop:strictness-at-scales-below-the-regularization}
+$\alpha>0$ をさらに小さくとれば，ある $c>0$ があって
+\[
+            E_\rho(s)\ge c
+       \quad(0<e^{-s}\le\alpha R(z),\quad 0\le\rho\le1)
+\]
+となる．
+\end{proposition}
+\begin{proof}
+\proofstep{二つの発散の式}
+そうでなければ $h_i/R(z_i)\to0$，$h_i=e^{-s_i}$，
+$\rho_i\to\rho$，$E_{\rho_i}(s_i)\to0$ となる列がある．
+\cite[第240–245節]{Surface} を用いる．この範囲で必要な
+垂直方向の式は $\cN\subset E$ による．
+$R_i=\sqrt2 h_i$ で距離を，$m(B_{R_i}(z_i))$ で測度を割る．
+部分列極限の本質次元は一または二である．
+新しい単位で時刻 $1/2$ の熱核の対数の負を $v_i$ として
+\[
+   X_i=\nabla_i v_i,\quad D_i=\nabla_i^2v_i,\quad S_i=C^i_{X_i},\quad
+   Q_i=(a+b)e_i\otimes e_i-bI_2,\qquad Y_i^0=Q_i X_i
+\]
+とする．$e_i$ は単位方向 $e$ の成分を移したもの，
+$a=a_\rho$，$b=b_\rho$，$G=G_\rho$，
+$n'=2+G$，$k=2G-2G^2$ とする．
+同稿補題242.1の証明により局所 $L^2$ で
+\[
+        D_i-I_2,\qquad S_i-Q_i,\qquad \Delta_i v_i-n'
+\]
+が零に近づき，Bochner の差の局所質量も零に近づく．
+$|e_i|_i=1$ ははじめから成立している．
+従って同稿命題244.1の二つの発散の式が使える．
+すなわち有界球に台をもち，値が一様有界で微分が二乗有界な
+試験 $\eta_i$ に対し，$m_i'=m/m(B_{R_i}(z_i))$ として
+\begin{equation}\label{eq:two-divergences-for-the-unit-direction}
+ \int (d\eta_i(X_i)+n'\eta_i)\,dm_i'\to0,\qquad
+ \int (d\eta_i(Y_i^0)+k\eta_i)\,dm_i'\to0 .
+\end{equation}
+同稿補題243.1より $-bn'<k<an'$ である．
+
+\proofstep{二次元での向きの微分}
+二つの試験の勾配の Gram 行列が正定値行列の空間の固定コンパクト部分に
+入るところで，同稿第246節の微分則を次で置き換える．
+\[
+ \nabla^i_T e_i=-C^i_T e_i+C^i(T,e_i,e_i)e_i+
+  \frac{R_i}{p_0}\big(\mathcal R^l T-
+                     \langle\mathcal R^l T,e_i\rangle_i e_i\big).
+\]
+実際，\eqref{eq:the-field-with-the-negative-sign}を正規化すればよい．
+$P_0$ を $(p_0^2+u^2)^{1/2}$ で割り，$\mathcal R^l$ を作用させてから
+$u\downarrow0$ とすれば，切断したスカラーについての同稿補題246.1
+の証明が使える．三次形式の項はこの部分で二乗可積分であり，
+非斉次項は定数倍を除き $R_i/p_0$ で抑えられる．
+この係数は各固定球で局所 $L^2$ で零に近づく．実際，
+補題\ref{lem:comparing-geometric-means-on-nested-balls}により
+そのノルムは球の倍率による定数を除き
+$(R_i/R(z_i))^{1-\delta}$ 以下である．
+
+従って同稿第247–250節で，単位方向の微分から生じる
+$O(R_i)$ の項を局所 $o_{L^2}(1)$ に替えて同じ結論となる．
+詳しくは $p_i^0=\langle X_i,e_i\rangle_i$，
+$A_i=C^i(e_i,e_i,e_i)$，
+$D'_i=\tr C^i_{e_i}-A_i$，$q_i^2=|X_i|_i^2-(p_i^0)^2$ とし，
+この部分で上記の試験と積分して零に近づくことを $\simeq0$ と書く．
+同稿補題245.1と三次形式の対称性，次いで
+\eqref{eq:two-divergences-for-the-unit-direction}の第二式から
+\[
+ D'_i\simeq-(b/a)A_i,\quad
+ p_i^0(a-p_i^0 A_i)+q_i^2D'_i\simeq0,\quad p_i^0 A_i\simeq a .
+\]
+最後の式では $\Div_{m_i'} e_i=A_i+o_{L^2}(1)$ と
+$dp_i^0(e_i)=1-a+p_i^0 A_i+o_{L^2}(1)$ を用いる．
+微分の上界により $p_i^0,q_i^2$ を試験に掛けられるから
+$q_i^2\simeq0$ となる．よって，この部分で $Y_i^0-aX_i$ の
+二乗積分が零に近づく．本質次元二なら同稿定理250.1の証明の
+二勾配をとれ，積分が正の極限をもつ試験をこの部分に選べる．
+これは二つの発散の式と $k\ne an'$ に反する．
+
+\proofstep{一次元での長さの規格化}
+$L_i=N_l(B_{R_i}(z_i))$ とし，$P/L_i$ の成分を新しい単位に
+移して $P_i$ とし，$g_i=\langle X_i,P_i\rangle_i$ とする．
+補題\ref{lem:comparing-geometric-means-on-nested-balls}により
+$|P_i|_i$ と逆数は局所 $L^{5/2}$ で一様有界である．
+\cite[補題254.1]{Surface} の内積の微分を
+\eqref{eq:the-field-with-the-negative-sign}で計算すると
+\[
+    \nabla_i g_i=\frac{R_i}{L_i}w^{-l}\mathcal R^{-l}X_i
+                      +(D_i-S_i)P_i=(1-a)P_i+o_{L^{10/9}}(1)
+\]
+を局所的に得る．第一項は $X_i$ の局所一様上界と
+\cite[補題260.1]{Surface} から，局所二乗ノルムが
+$C R_i/N_0(B_{R_i}(z_i))$ 以下である．
+第二項では $Q_iP_i=aP_i$ を用いる．内積の微分の正当化には
+第\ref{sec:the-transport-of-the-rotated-field}節の辺上の式を使う．
+固定した球の近傍に切断しておけば $P$ はそこで $L^{5/2}$，
+$w^{-l}$ は $L^3$ であるから，熱試験からのグラフノルム近似も
+同じく局所 $L^{10/9}$ で行える．
+
+\cite[第251，255–257節]{Surface} の一次元での議論が適用できる．
+すなわち開区間で極限測度が $\vartheta\,dx$，
+$v_i$ の極限が $v$ で $|v'|$ が正の下界をもち，
+$(\vartheta v')'=n'\vartheta$ である．
+同稿補題255.1の Lipschitz 近似により $g_i$ は部分列で局所二乗で
+連続な $g_*$ に強収束し，その近似の勾配と $(1-a)P_i$ の差は
+局所二乗で零に近づく．従って $\langle X_i,Y_i^0\rangle_i$ の
+弱極限を $v'\xi$ とすると，二つの発散の式から
+\[
+       (\vartheta\xi)'=k\vartheta,\qquad
+        g_*'v'=(1-a)g_*,\qquad g_*'\xi=a(1-a)g_* .
+\]
+$g_*$ が零でない開区間では $\xi=a v'$ となり矛盾する．
+恒等的に零なら逆数の評価から $p_i^0\to0$ が局所的に測度収束し，
+$\langle X_i,Y_i^0\rangle_i=(a+b)(p_i^0)^2-b|X_i|_i^2$ から
+$\xi=-b v'$ となる．これも矛盾する．
+\end{proof}

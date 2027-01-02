@@ -1,0 +1,72 @@
+% !TeX root = ../disk-tangents.tex
+\section{最大点の各尺度で必要な集合の大きさ}
+\label{sec:a-uniform-content-lower-bound-near-a-maximum}
+
+$\mathcal C^\gamma$ は半径の $\gamma$ 乗の和を使う Hausdorff 内容とする．
+$\gamma=\gamma_0=(11-\sqrt6)/10+\varepsilon$ とおく．
+$D_3$ には \cite[系290.1]{Surface} にある $D_0$ の点の条件を課す．
+すなわち同稿定理276.1の次数と接空間の条件，命題285.1と
+第289節の球の直径と基点の変更に関する条件である．
+これらは座標弧上で考え，台の制限は後で行う．
+条件の定数には同稿のものを使う．
+
+\begin{theorem}\label{thm:a-uniform-content-lower-bound-near-a-maximum}
+$\epsilon=-1$ の場合に
+\eqref{eq:a-near-maximum-on-a-ball-of-positive-area-ratio}を仮定する．
+$c_0$ はさらに小さくしてよい．前節の座標で
+\begin{equation}\label{eq:the-sign-on-the-ball-at-the-chosen-scale}
+               \bar F_z(E_1)\ge0
+         \qquad(\partial Y\cap D\text{ で }dx\text{ ほとんど至る所})
+\end{equation}
+とする．$K=D_3\cap\overline B_{3r/4}(b)$ とすれば
+\begin{equation}\label{eq:a-uniform-content-lower-bound-near-a-maximum}
+             \mathfrak b_r(K)\ge c\,rN_1,\qquad
+                         \mathcal C^\gamma(K)\ge c'\,r^\gamma .
+\end{equation}
+\end{theorem}
+\begin{proof}
+定理\ref{thm:a-lipschitz-test-at-an-almost-maximum}の試験に
+前節を使う．\cite[定理276.1の証明，系290.1]{Surface} より，
+$D_0\cap\operatorname{supp}\eta$ のうち $D_3$ の外の部分では
+$\mathfrak b$ が零である．従って $\mathfrak b_r$ も零であり，
+第一式を得る．
+
+$K$ の被覆のうち $D$ と交わる球だけを残す．半径 $r$ を超える
+球があれば第二式の下界に十分である．それ以外では，各球
+$D'=B_s(y)$ に \eqref{eq:the-cost-of-a-small-ball-at-a-prescribed-scale}
+を使う．$A(D')\le C$，$A(D)\ge c_*$ より
+\[
+      m(2D')+s^{-1}\int_{2D'}p_0\,dm
+             \le C (s/r)^\gamma r N_1 .
+\]
+左辺の和は $\mathfrak b_r(K)$ 以上であり，結論を得る．
+\end{proof}
+
+\begin{corollary}\label{cor:all-surface-tangents-at-a-maximum-under-the-sign}
+$\epsilon=-1$ とする．$B$ の最大点 $b$ のある境界近傍で
+\eqref{eq:the-sign-on-the-ball-at-the-chosen-scale}が成立すれば，
+$b$ における本質次元二の測度付き接空間 $Z$ は全て，
+閉半平面と同相で，極も直線ももたない．さらに
+\[
+     \mathcal C_Z^\gamma\big(
+       \mathcal Z(Z)\cap\partial Z\cap\overline B_{3L/4}(z)\big)
+                               \ge c_L L^\gamma\qquad(L>0)
+\]
+となる．$z$ は極限の基点で，$\mathcal Z(Z)$ は近傍上で有限個の
+$D(\Delta_Z)$ 関数の微分の長さの和に正の本質的下界を
+与えられない点の集合である．
+\end{corollary}
+\begin{proof}
+接空間を与える半径の列を $r_i$ とする．固定した $L>0$ に対し
+\cite[定理32.1]{Surface} から $A(B_{Lr_i}(b))$ は正の下界をもつ．
+従って $Lr_i$ で前定理が使える．そこでの $K$ の拡大後の閉包の
+Hausdorff 部分列極限は定理\ref{thm:boundary-convergence-for-disks}から
+$\partial Z$ に入り，\cite[命題268.1]{Surface} より
+$\mathcal Z(Z)$ との交わりには表示した内容の下界がある．
+同稿補題269.1，系272.1から直線も極もなく，
+定理\ref{thm:two-dimensional-rcd-limits-at-the-boundary-of-disks}
+で位相が分かる．
+\end{proof}
+
+ここでは接空間を選んでから条件を満たす別の接空間に取り替える
+必要がない．一方，この系で一次元の接空間の有無は決めていない．

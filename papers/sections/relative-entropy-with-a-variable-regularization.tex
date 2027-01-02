@@ -1,0 +1,79 @@
+% !TeX root = ../disk-tangents.tex
+\section{長さ自体の幾何平均とエントロピー}
+\label{sec:relative-entropy-with-a-variable-regularization}
+
+$s=-\log h$，$f=-\log p_t(z,\cdot)$ とし，点は $s$ 微分とする．
+\cite[第228–230，233，234，237節]{Surface} の記号を用いる．
+\[
+ \begin{split}
+   S=2t C_{\nabla f},\quad H=\tr S,\quad
+         g=\mathbb E_t H,\quad I=\mathbb E_t |df|^2,\quad d_0=2t I-2-g,\\
+   \kappa_\rho=2/\sqrt{5+(2\rho-1)^2},\qquad
+   x_\rho=(\sqrt{5+(2\rho-1)^2}-2\rho+1)/10,\\
+   G_\rho=\kappa_\rho x_\rho,\quad
+   a_\rho=\kappa_\rho/4+G_\rho/2,\quad b_\rho=\kappa_\rho/4-G_\rho/2,\qquad
+   Q_\rho=(a_\rho+b_\rho)e\otimes e-b_\rho I_2 .
+ \end{split}
+\]
+ここでは $e$ は前節の単位ベクトルで，$0\le\rho\le1$ とする．
+同稿第237節の $\mathcal R(t)$ を $\mathcal B(t)$ と書く．
+これは Bochner 不等式の差に熱核と $4t^2$ を掛けた積分である．
+\[
+ \begin{split}
+    E_\rho(s)=\mathcal B(t)+\mathbb E_t\big[
+         |2t\nabla^2 f-g_Y|^2+2(H-G_\rho)^2+|S-Q_\rho|^2\big],\\
+    J_\rho(D)=N_l(D)\exp(\rho(\log w)_D)
+             =N_l(D)^{1-\rho}N_{1-l}(D)^\rho .
+ \end{split}
+\]
+$g_Y$ は計量である．$J_\rho$ の第二式は $p_{1-l}=w p_l$ による．
+
+\begin{proposition}\label{prop:relative-entropy-with-a-variable-regularization}
+$0<u<v\le\alpha R(z)$，$J=[-\log v,-\log u]$ とすると
+\begin{equation}\label{eq:relative-entropy-with-a-variable-regularization}
+ \kappa_\rho\log\frac{J_\rho(D_u)}{J_\rho(D_v)}
+      +\frac12\int_J E_\rho(s)\,ds
+  \le \kappa_\rho x_\rho\log(v/u)+\log\frac{A(D_u)}{A(D_v)}+C .
+\end{equation}
+\end{proposition}
+\begin{proof}
+\proofstep{熱平均の微分}
+$e_0=P_0/p_0$ として，\cite[補題340.1の証明，補題233.1]{Surface}
+の正則化した対数の式を各 $h$ で使うと
+\begin{align*}
+ \frac{d}{ds}\mathbb E_t U_h
+   &=-\epsilon\mathbb E_t[(1-\beta_h^2)\langle S e_0,e_0\rangle]
+       +l g-\mathbb E_t\beta_h^2
+       -2t\mathbb E_t\frac{\langle P_0,\nabla f\rangle}{h^2+p_0^2}.
+\end{align*}
+ここで $-\beta_h^2$ は $h$ 自体を動かした微分である．
+固定した正の時刻の近くではこの微分は有界であり，
+$U_h$ は二乗可積分なので熱核の微分と分けてよい．
+$\epsilon=1$ では $e=\mathcal R e_0$ だから
+$H-\langle S e_0,e_0\rangle=\langle S e,e\rangle$ である．
+$\epsilon=-1$ では $e=e_0$ である．
+$t I=O(1)$，$\beta_h\le1$ と前節から，$\tau=(h/R(z))^{1-\delta}$ として
+\[
+ \left|\frac{d}{ds}\mathbb E_t U_h-\mathbb E_t\langle S e,e\rangle\right|
+                 \le C\tau(1+\sqrt{E_\rho(s)}).
+\]
+実際，最後の項には $2h\,\mathbb E_t(\beta_h|df|)$ を，
+$S$ を含む誤差には $|S|\le |S-Q_\rho|+C$ を使う．
+
+\proofstep{平方と積分}
+\cite[命題229.1，補題234.1，命題237.1の証明]{Surface} の等式は，
+単位ベクトル $e$ について
+\[
+       -d_0+(tI)^{\boldsymbol\cdot}
+          = \kappa_\rho\big(\mathbb E_t\langle S e,e\rangle-\rho g-x_\rho\big)
+                      +E_\rho(s)
+\]
+である．ここでは $a_\rho^2+b_\rho^2-|Q_\rho|^2=0$ であり，
+$\cN\subset E$ に対する垂直方向の平方の式だけを用いている．
+$\cN=J\cH$ とした．$d(\mathbb E_t\log w)/ds=-g$ であり，
+上の微分の誤差に $E_\rho/2+C'(\tau+\tau^2)$ を使える．
+$J$ 上で $\tau+\tau^2$ の積分は一様有界である．
+$\int_J d_0\,ds=\log(A(D_v)/A(D_u))+O(1)$
+\cite[補題230.1]{Surface} を用い，両端で熱平均を球平均に戻すと
+主張を得る．
+\end{proof}

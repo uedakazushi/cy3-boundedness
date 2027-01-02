@@ -4122,4 +4122,29 @@ def check_the_rotated_primitive():
             assert x in [R(3,5),R(4,5)] and y in [R(3,5),R(4,5)]
 check_the_rotated_primitive()
 
+# Disk tangents §§34–42. Lipschitz truncation, the choice of the
+# negatively transported direction, and the two relative costs.
+def check_the_local_flux():
+    from sympy import sqrt
+    s,t=R(14,5),R(8,5)
+    assert R(4,15)+1/s<1/t and 1-1/s-1/t==R(1,56)
+    assert s*(1-1/t)-1==R(1,20)
+    h,p,w=symbols('h p w',positive=True)
+    S,H=symbols('S H')
+    b2=h*h/(p*p+h*h)
+    for eps in [-1,1]:
+        l=(1+eps)//2
+        a=w**(-1-eps)
+        N=[p,p*w**(-eps)]
+        assert a*p**2==N[l]**2 and a*p*w==N[1]
+        assert N[1-l]==w*N[l]
+        assert simplify(-eps*(1-b2)*S+l*H-(S if not l else H-S)-eps*b2*S)==0
+        rho=1-l
+        c=2/sqrt(5+(2*rho-1)**2)
+        x=(sqrt(5+(2*rho-1)**2)-2*rho+1)/10
+        assert simplify(1/c-sqrt(R(3,2)))==0
+        assert simplify(1-x-(11-2*l-sqrt(6))/10)==0
+        assert 1-x>R(2,5)
+check_the_local_flux()
+
 print("Auxiliary equalities and finite checks passed.")

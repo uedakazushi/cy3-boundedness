@@ -1,0 +1,53 @@
+% !TeX root = ../disk-tangents.tex
+\section{境界の一つの尺度での流束の大きさ}
+\label{sec:the-size-of-flux-at-a-boundary-scale}
+
+第\ref{sec:the-two-fields-on-a-collapsed-disk}節の両方の場合に
+\[
+      a=w^{-1-\epsilon}=\omega^{1+\epsilon},\qquad
+         \mathcal F(\eta)=\int a(2\eta+d\eta(P_0))\,dm
+\]
+とおく．Lipschitz 関数上ではこれは
+\cite[命題58.1]{Surface} の境界の汎関数である．以下，
+$D=B_r(b)$，$b\in\partial Y$，$R(b)>0$ とし，
+$r/R(b)$ を十分小さくとる．
+\[
+   N_j=N_j(D),\qquad W=W(D),\qquad
+   \lambda=r/N_0,\qquad
+   A(D)=\nu(D)/r^2,\qquad
+   T(D)=\frac{m(D)}r W^{1+\epsilon} N_0
+\]
+を使う．
+
+\begin{lemma}\label{lem:the-size-of-flux-at-a-boundary-scale}
+$\sigma=14/5$，$\sigma'=8/5$ とする．
+\begin{align}
+ T(D)&\asymp A(D)\,r N_1,\qquad
+              \lambda\le C(r/R(b))^{1-\delta},\notag\\
+ \|a\|_{3/2,D}&\le C W^{1+\epsilon},\qquad
+             \|a p_0\|_{\sigma',D}\le C W^{1+\epsilon} N_0,\qquad
+             \|p_j\|_{\sigma,D}\le C N_j .
+             \label{eq:the-size-of-flux-at-a-boundary-scale}
+\end{align}
+特に $D$ にコンパクトな台をもつ Lipschitz 関数に対し
+\[
+       |\mathcal F(\eta)|\le C T(D)
+                  \big(\lambda\|\eta\|_\infty+r\||d\eta|\|_{\sigma,D}\big).
+\]
+\end{lemma}
+\begin{proof}
+\cite[命題35.1]{Surface} より $m(D)\asymp\nu(D)W^{-\epsilon}$，
+また \cite[命題22.1，補題260.1の証明]{Surface} で
+$b=0,L=1/2,q=15/4$，右辺の冪を一とし，倍加性を使うと
+$\|w^{-1}\|_{15/4,D}\le C\nu(D)/m(D)$ である．
+$\lambda$ と $p_j$ の評価は
+補題\ref{lem:comparing-geometric-means-on-nested-balls}による．
+$\epsilon=-1$ では $a=1$ であり，$\epsilon=1$ では
+$a=\omega^2$，$a p_0=\omega p_1$ である．
+$4/15+5/14<5/8$，$5/8+5/14<1$ よりいずれも結論を得る．
+\end{proof}
+
+$\sigma'$ はここでは積を評価するための指数で，$\sigma$ の共役指数より
+大きい．積分で定義された $\mathcal F$ は $D$ にコンパクトな台をもち
+$\||d\eta|\|_{\sigma,D}<\infty$ である有界な $W^{1,2}(m)$ 関数
+についても同じ評価を満たす．

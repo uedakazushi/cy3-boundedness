@@ -1,0 +1,69 @@
+% !TeX root = ../disk-tangents.tex
+\section{残る流束を球の半径以下で測る}
+\label{sec:localizing-the-residual-flux}
+
+ここから $\epsilon=-1$ とする．すなわち $\cN\subset A$ であり，
+$P_0$ は \cite{Surface} の $Z$，$a=1$ である．
+$D=B_r(b)$ は境界の等温座標の一つにコンパクトに含まれるとする．
+座標を $\xi=x+\ii y$，内側を $y>0$，$s_\xi=|dx|$ とし，
+\[
+       D_0=\{z\in\partial Y:\ \|s_\xi\|_{2,B_t(z)}\to0
+                                      \quad(t\downarrow0)\}
+\]
+を座標近傍の中で考える．$\bar F_z(E_1)$ は
+\cite[第167，174–176節]{Surface} の境界値を表す．
+$0<r<1/20$ に対し
+\[
+ \mathfrak b_r(K)=\inf_{\{B_i\}}
+   \left\{m\Big(\bigcup_i2B_i\Big)+
+        \int p_0\sup_i\frac{\boldsymbol1_{2B_i}}{r_i}\,dm\right\},
+\]
+ただし $K$ を覆う半径 $r_i\le r$ の可算個の開球を使う．
+\cite[第184節]{Surface} の $\mathfrak b$ が零の集合では
+$\mathfrak b_r$ も零である．実際，固定した $r$ 以上の半径の球の
+質量には正の下界がある．
+
+\begin{lemma}\label{lem:localizing-the-residual-flux}
+$0\le\eta\le1$，$\operatorname{Lip}(\eta)\le1/r$，
+$\operatorname{supp}\eta\subset D$ とし，
+$\partial Y\cap\{\eta>0\}$ で $dx$ ほとんど至る所
+$\bar F_z(E_1)\ge0$ とする．このとき
+\begin{equation}\label{eq:localizing-the-residual-flux}
+              \mathcal F(\eta)\le
+                     C\mathfrak b_r(D_0\cap\operatorname{supp}\eta)
+\end{equation}
+である．$C$ は $r$ と $\eta$ によらない．
+\end{lemma}
+\begin{proof}
+\cite[命題186.1の証明]{Surface} の切断の費用を残す．
+$D_0\cap\operatorname{supp}\eta$ の被覆に，同稿補題184.1で
+$s_\xi$ の精密値を相対連続にするための被覆を加える．
+後者は費用を任意に小さくでき，半径 $r$ 以下にできる．
+合わせた費用を $M$ とする．各 $B_i$ で一，$2B_i$ の外で零の
+$[0,1]$ 値 $1/r_i$-Lipschitz 関数の最初の $k$ 個の最大値を
+一から引いたものを $\psi_k$ とする．すると
+\[
+   |\mathcal F(\eta)-\mathcal F(\eta\psi_k)|
+   \le 2m\Big(\bigcup_i2B_i\Big)+
+       \int_{\cup_i2B_i}p_0/r\,dm+
+       \int p_0\sup_i\frac{\boldsymbol1_{2B_i}}{r_i}\,dm
+   \le 2M .
+\]
+中央の積分を半径の制限で吸収した．
+
+被覆の開球の外では，$\operatorname{supp}\eta$ の境界に近い部分で
+$s_\xi$ の精密値が正の下界 $2d$ をもつ．
+同稿命題176.1で $s_\xi\ge2d$ において一，$s_\xi\le d$ で零となる
+切断を掛けた項は非正である．補切断を掛けた項は，さらに
+この境界近傍に台をもって境界の近くで一となる Lipschitz 切断を
+掛けると $\mathcal F(u\psi_k)$ の形となる．
+ここで $0\le u\le1$ は $W^{1,2}(m)$ に属し，開球の和集合の外では
+ほとんど至る所 $u=0$ である．近傍は $\operatorname{supp}\eta$ の
+近くに限って選べばよい．従って
+\[
+ \limsup_k\mathcal F(u\psi_k)
+ \le \lim_k\int\psi_k(2u+du(P_0))\,dm+M=M .
+\]
+最初の極限は局所性と優収束による．$d$ を含む上界は残らない．
+合わせて被覆の費用の下限をとればよい．
+\end{proof}

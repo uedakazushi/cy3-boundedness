@@ -1,0 +1,63 @@
+% !TeX root = ../disk-tangents.tex
+\section{最大値に近いところでの二つの座標の合成}
+\label{sec:a-composition-with-the-two-coordinates}
+
+\begin{proposition}\label{prop:a-composition-with-the-two-coordinates}
+$c_*>0$ を固定する．ある $c_0,c_1,c_2>0$ があって
+\begin{equation}\label{eq:a-near-maximum-on-a-ball-of-positive-area-ratio}
+     0<r\le c_0 R(b),\qquad A(D)\ge c_*,\qquad
+                     \sup_D B\le B(b)+c_1 r N_0
+\end{equation}
+のとき，$0\le\eta\le1$ で $\overline B_{r/2}(b)$ に台をもつ
+連続な $W^{1,2}(m)$ 関数を
+\[
+    r\||d\eta|\|_{\sigma,D}\le C,\qquad
+                    \mathcal F(\eta)\ge c_2 T(D)
+\]
+となるようにとれる．
+\end{proposition}
+\begin{proof}
+\proofstep{合成の台}
+定理\ref{thm:two-coordinates-up-to-a-vanishing-error}で得た
+二つの関数について
+\[
+          u=\frac{B-B(b)}{r N_0},\qquad
+          v=\frac{B_1-B_1(b)}{r N_1}
+\]
+とする．$c_0$ を小さくすれば
+$\overline D\setminus B_{r/2}(b)$ で $|u|+|v|\ge h>0$ である．
+$(-h/3,h/3)$ にコンパクトな台をもつ $[0,1]$ 値の滑らかな
+$\psi,\chi$ を，$\psi'\ge0$ が $(-\infty,c_1]$ で成立し，
+$[-c_1,c_1]$ で $\psi'\ge c>0,\ \chi=1$ となるように選ぶ．
+ここで $c_1$ は $h$ に応じて十分小さくとる．
+$D$ で $\eta=\psi(u)\chi(v)$ とし，外では零とする．
+台の主張は明らかである．
+$\||dq|\|_{12,D}\le C\lambda N_1$ と
+\eqref{eq:the-size-of-flux-at-a-boundary-scale}から微分の上界が従う．
+
+\proofstep{流束の主項}
+$P_1$ は $P_0$ と直交する．従って
+\[
+ \mathcal F(\eta)=\int_D a\left(2\eta+
+      \frac{\psi'(u)\chi(v)}{r N_0}p_0^2
+       -\frac{\psi(u)\chi'(v)}{r N_1}
+                  \langle P_0,\mathcal R\nabla q\rangle\right)dm .
+\]
+最後の項の積分の絶対値は前節から $C\lambda T(D)$ 以下である．
+第二項は全体で非負であり，
+\eqref{eq:the-upper-bound-on-a-fixed-ball}から
+ある固定した $\tau>0$ に対して $B_{\tau r}(b)$ 上では
+$\psi'(u)\chi(v)\ge c$ となる．一方
+\[
+   a p_0^2=
+        \begin{cases}p_0^2&(\epsilon=-1),\\p_1^2&(\epsilon=1).\end{cases}
+\]
+各二乗のこの小球での積分は，倍加性，Jensen の不等式と
+\eqref{eq:comparing-geometric-means-on-nested-balls}によって
+$c_\tau m(D)N_j^2$ 以上である．従って第二項だけで
+$c' T(D)$ 以上である．$c_0$ をさらに小さくすれば主張を得る．
+\end{proof}
+
+ここで $\eta$ は $B$ の値だけで切った関数ではない．
+第二座標で切ることにより，外側の環で台を消しつつ，
+$P_0$ に沿う増加を保っている．

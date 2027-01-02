@@ -1,0 +1,41 @@
+% !TeX root = ../disk-tangents.tex
+\section{基準の球に対する場の平均と被覆の費用}
+\label{sec:a-bound-for-covering-costs-relative-to-a-large-ball}
+
+\begin{theorem}\label{thm:a-bound-for-covering-costs-relative-to-a-large-ball}
+ある $\varepsilon>0$，$\alpha>0$ について
+$D_s=B_s(z)$，$0<u<v\le\alpha R(z)$，$0\le\rho\le1$ なら
+\begin{equation}\label{eq:a-bound-for-covering-costs-relative-to-a-large-ball}
+ \frac{J_\rho(D_u)}{J_\rho(D_v)}
+       \le C(v/u)^{x_\rho-\varepsilon}
+             \left(\frac{A(D_u)}{A(D_v)}\right)^{1/\kappa_\rho}.
+\end{equation}
+特に $\rho_1=1-l$，$\gamma_l=1-x_{\rho_1}+\varepsilon$ とすれば，
+$D=B_r(b)$，$0<r\le\alpha R(b)/10$，$D'=B_s(y)$，
+$D'\cap D\ne\varnothing$，$s\le r$ に対し
+\begin{align}
+ \frac{T(D')}{T(D)}
+       &\le C(s/r)^{\gamma_l}
+              \left(\frac{A(D')}{A(D)}\right)^{1+\sqrt{3/2}},\notag\\
+ \int_{2D'}a(1+p_0/s)\,dm&\le C T(D') .
+               \label{eq:the-cost-of-a-small-ball-at-a-prescribed-scale}
+\end{align}
+$T$ は第\ref{sec:the-size-of-flux-at-a-boundary-scale}節の式を
+内点を中心とする球にも使う．
+\end{theorem}
+\begin{proof}
+命題\ref{prop:relative-entropy-with-a-variable-regularization}と
+前節から第一式を得る．$\varepsilon$ は全ての $x_\rho$ より
+小さくとる．$J_{\rho_1}=N_1$ かつ
+$1/\kappa_0=1/\kappa_1=\sqrt{3/2}$ である．$D'$ と $B_{4r}(y)$ で
+第一式を使い，後者の $N_1$ と面積比を $D$ のものと比較すれば
+$T$ の評価となる．ここで $R(y)\ge R(b)-2r$ である．
+最後は補題\ref{lem:the-size-of-flux-at-a-boundary-scale}の証明が
+内点中心でも成り立ち，$2D'$ と $D'$ を比較できることによる．
+\end{proof}
+
+$\epsilon=-1$ のとき $\gamma_0=(11-\sqrt6)/10+\varepsilon$，
+$\epsilon=1$ のとき $\gamma_1=(9-\sqrt6)/10+\varepsilon$ である．
+$\varepsilon$ は \cite[定理258.1]{Surface} の定数以下にとってよい．
+同稿の $Y_r$ では正則化の長さを一に固定したため，$N_0$ が小さく
+なり得る基準の球に対し，そのままではこの比の評価は出ない．
