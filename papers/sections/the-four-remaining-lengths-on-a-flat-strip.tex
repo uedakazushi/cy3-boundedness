@@ -1,0 +1,74 @@
+% !TeX root = ../interval-cylinders.tex
+\section{平坦な帯に残る四つの長さ}
+\label{sec:cylinder-four-on-a-strip}
+
+ここからは第\ref{sec:interval-cylinders-setting}節の二仮定に
+\[
+                                  u_i/r_i\longrightarrow0
+\]
+を加える．補題\ref{lem:cylinder-local-lengths}の選別をした中心を用いる．
+第\ref{sec:cylinder-one-density}節の $l=1$ の場合に戻り，
+最初の円筒を $\R\times K$，測度を $dx\,\rho(y)\,dy$ と書く．
+$y$ は閉区間または円周 $K$ の長さ座標で，円周では向きを一つとる．
+$K$ の内部を $K^\circ$ とし，円周の場合は $K^\circ=K$ とする．
+密度 $\rho$ は $\varrho$ とは異なる拡大での関数である．
+この場合の $e=\partial_x,\ a=\partial_y$ に対して
+\[
+   n_0=Je,\qquad W_3=\langle I_1a,I_2a,I_3a\rangle,\qquad
+       V=\R n_0\oplus W_3,\qquad U=\R e\oplus\R a
+\]
+とおく．$I_j$ は第\ref{sec:cylinder-one-density}節のものである．
+この六方向の枠を固定した実空間と同一視する．
+水平微分についてはこの枠は平行である．実際 $C_v=0$ であり，
+$e,a$ の水平接続は内在的な平坦接続なので，平行形式との縮約も
+水平方向に平行となる．
+
+$u_i,s_i,t_i,v_i$ を同程度の長さごとにまとめて，
+大きい順に代表を $r_i b_{i,j}$，個数を $p_j$ とする
+$(1\le j\le k)$．先頭は $r_i b_{i,1}=u_i$ とする．
+$b_{i,1}\to0$，$b_{i,j+1}/b_{i,j}\to0$ である．
+
+\begin{lemma}\label{lem:cylinder-strip-flag}
+$\R\times K^\circ$ のほとんど至る所で，$b_{i,j}$ の単位での
+平行移動部分群 $G_j\subset V$ は
+\begin{align}
+       &K_0=V,\quad K_k=0,\qquad
+          G_j=K_j+\Lambda_j,\qquad Q_j=K_{j-1}\ominus K_j,
+                                       \label{eq:cylinder-strip-flag}\\
+       &\dim Q_j=p_j,\qquad [V,K_{j-1}]\subset K_j
+                                       \label{eq:cylinder-strip-bracket}
+\end{align}
+を満たす．$K_j$ は $G_j$ のベクトル部分，$\Lambda_j$ は
+$Q_j$ における全格子である．
+\end{lemma}
+\begin{proof}
+\cite[命題75.1の証明]{Dual}の四つの長さの旗の部分を，
+\cite[補題16.1の証明]{Surface}と同様に用いる．
+この段階で曲率の積分上界は使わない．
+局所化に当たって，閉区間の端を避けた有界な帯の小球で
+$x$ と $f'(y)=1/\rho(y)$ の局所調和関数を調和近似すれば，
+両勾配は極限で独立である．その $J$ 倍と体積形式の二重縮約で
+補題\ref{lem:cylinder-vertical}の枠がとれ，
+\cite[第18.1節，系18.6]{XLi}の局所的な議論を使える．
+勾配の上界と Hessian の二乗積分上界，追加した四方向の発散零を使う．
+円周でも小弧でこれを行い，正規直交化した枠は重なりで一致する．
+
+具体的には \cite[命題10.3，補題18.2]{XLi}の同定を
+全ての $b_{i,j}$ で同時に行う．\eqref{eq:cylinder-local-lengths}により，
+第 $j$ の平坦商で実成分の次元は $2+\sum_{\alpha<j}p_\alpha$，
+全次元は $2+\sum_{\alpha\le j}p_\alpha$ である．
+最初の実成分に $U$ が入る．さらに直前の商の入射半径より小さい球で
+実成分と全ての角の実持ち上げを調和近似し，内球で中心を選び直す．
+枠，次の平坦商を決める熱核の係数，調和近似の勾配との内積には
+球平均の収束と極大不等式を用いる．従って直前の商の全接空間は
+次の実成分に入り，次元から等しい．この選び直しには
+\cite[命題3.1の証明末尾]{Surface}の一つの角に対する議論を
+$p_j$ 個の持ち上げで繰り返せばよい．これで
+$\langle G_j\rangle_\R=K_{j-1}$ と次元の主張を得る．
+最後に \cite[命題18.4，式(18.8)]{XLi}で同氏の定理18.1の証明の
+垂直に射影した場を使えば $[V,G_j]\subset K_j$ である．
+実線型包をとって \eqref{eq:cylinder-strip-bracket}を得る．
+\end{proof}
+
+ここで $K_j$ は部分空間であり，添字なしの $K$ は一次元の因子である．
+以下で括弧の Jacobi 恒等式を先に仮定する必要はない．

@@ -1,0 +1,47 @@
+% !TeX root = ../interval-cylinders.tex
+\section{直線とその複素構造による像の方向}
+\label{sec:cylinder-transverse-harmonic}
+
+内部の小さい長方形上で，$x$ と $f'=q=1/\rho$ の局所調和関数
+$f=f(y)$ をとる．以後三節の計算は $\widehat h_i,m_i$ による．
+$x_i,f_i$ をこれらの局所調和近似，$X_i^0=\widehat\nabla x_i$，
+$B_i=\widehat\nabla^2 f_i$ とする．
+第\ref{sec:cylinder-second-circle}節の直径単位の $f_i$ と区別する．
+近似には \cite[定理4.4，系4.12]{AH} を用い，一回り大きい領域から
+制限する．両勾配は一様有界で強収束し，
+$B_i$ は局所二乗有界で $\widehat\nabla X_i^0$ は局所二乗で消える．
+最後の主張は軸の調和近似への Bochner 公式による．
+
+\begin{lemma}\label{lem:cylinder-transverse-harmonic}
+$\widehat h_i$ による長さを用い，局所二乗で次の三つが零に近づく．
+\[
+       B_i X_i^0,\qquad B_i J X_i^0,\qquad
+                        (1-|X_i^0|^2)B_i .
+\]
+特に $L_i=\langle X_i^0,JX_i^0\rangle^\perp$ の
+四次元部分での跡零対称作用素に $B_i$ を替える誤差も
+局所二乗で消える．$X_i^0=0$ のときは任意の複素二平面を使う．
+\end{lemma}
+\begin{proof}
+$Z_i=X_i^0,JX_i^0$ の各々について
+$b_i=\langle\widehat\nabla f_i,Z_i\rangle$ は有界で，
+局所二乗で零に近づく．$Y=0$ を用いた．
+Ricci 平坦性と二つの関数の調和性，$J$ の平行性から
+$\widehat\Delta b_i=2\langle B_i,\widehat\nabla Z_i\rangle$ なので，
+右辺は局所一乗で消える．
+内部に台をもつ一様 Lipschitz の切断の二乗と $b_i$ を掛けて積分すると，
+$db_i$ は局所二乗で消える．$\widehat\nabla Z_i$ の評価をもう一度
+使って最初の二つを得る．
+
+$u_i^0=1-|X_i^0|^2$ は一様有界で，関数自身とその勾配が局所二乗で消える．
+Bochner 公式
+$\widehat\Delta|df_i|^2=2|B_i|^2$ に $(u_i^0)^2$ と切断を掛ける．
+$d|df_i|^2$ の局所二乗上界により部分積分の右辺は零に近づき，
+第三の主張を得る．
+$|X_i^0|<1/2$ の部分の二乗積分にはこの評価を使い，
+それ以外で $X_i^0$ を単位化すれば，軸とその $J$ 倍の行と列を
+消すことができる．残りの跡の主張は $\tr B_i=0$ による．
+\end{proof}
+
+第三の評価があれば，$|X_i^0|$ が一から一定以上ずれる集合での
+$B_i$ の集中を除ける．$B_i$ の二乗の一様可積分性は仮定していない．

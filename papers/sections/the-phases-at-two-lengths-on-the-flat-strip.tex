@@ -1,0 +1,86 @@
+% !TeX root = ../interval-cylinders.tex
+\section{平坦な帯の最初の二つの角と位相}
+\label{sec:cylinder-strip-two-phases}
+
+$b=u_i/r_i$，$b'=s_i/r_i$ と書く．
+$p=p_1$ はこの節以降，先頭の組の重複度を表す．
+$A=Q_1$，$p=1$ の場合には $A'=Q_2$ とし，
+\[
+           E_*=\begin{cases}
+                A &(p\ge2),\\
+                A\oplus A' &(p=1)
+           \end{cases}
+\]
+とおく．$\xi_i=\sqrt{V_i}/r_i^2$ は第\ref{sec:cylinder-periods}節の
+量である．$b,b'$ への依存を省略している．
+
+\begin{proposition}\label{prop:cylinder-strip-two-phases}
+正則体積形式の位相を第\ref{sec:cylinder-angular-phase}節の方法で
+選ぶと，帯の内部で
+\begin{equation}\label{eq:cylinder-strip-two-phases}
+         E_*\subset \langle n_0,I_1a,I_3a\rangle .
+\end{equation}
+特に $p\le3$ であり，$p=1$ なら $\dim A'\le2$ である．
+\end{proposition}
+\begin{proof}
+\proofstep{規格化}
+位相の選択には \eqref{eq:cylinder-angular-phase}の証明の
+前半を使い，次の三つの長さも含める．
+\begin{equation}\label{eq:cylinder-strip-short-units}
+         \frac{\xi_i}b=\frac{\sqrt{V_i}}{r_i u_i},\qquad
+         \frac{\xi_i}{b'}=\frac{\sqrt{V_i}}{r_i s_i},\qquad
+         \frac{\xi_i}{bb'}=\frac{\sqrt{V_i}}{u_i s_i}.
+\end{equation}
+最後の二乗は $r_i t_i v_i/(u_i s_i)$ と比較でき，
+$r_i\to0$ より三つとも零に近づく．
+また固定球での $G_i$ を \eqref{eq:cylinder-G}のようにとると，
+この球に台をもつ閉三形式 $\beta_i$ について
+\[
+          \|[\beta_i]\|\le C\xi_i\int|\beta_i|G_i\,dm_i .
+\]
+これは命題\ref{prop:cylinder-moving-angle}の調和射影の評価であり，
+$\mu_i(B'_1)/r_i$ の上下界だけを用いる．
+周期は \eqref{eq:cylinder-scaled}の等式で測る．
+
+\proofstep{二つの角}
+\cite[命題6.1の証明]{Surface}の局所構成を使う．
+典型的な点で第一の平坦商は，測度 $m_i/b^2$ で
+$U\times(A/\Lambda_1)$，実部分の係数は $\rho(y)$ である．
+$p=1$ のとき第二は $b m_i/(b')^3$ で
+$(U\oplus A)\times(A'/\Lambda_2)$，実部分の係数は
+$\rho(y)/L_1$ である．$L_1$ は第一の円周の周長であり，
+トーラスの測度は確率測度とする．
+これらの係数は \cite[命題9.12(2)]{XLi}と
+補題\ref{lem:cylinder-strip-flag}での選び直しによる．
+有界な帯での局所化は命題\ref{prop:cylinder-first-characters}の
+証明と同様で，水平な勾配が二つであることについては
+\cite[第2--3節]{Surface}の通りである．
+
+第一の格子の指標 $\lambda$ に対して，実二座標の向きの類と
+一つの角の積で整三次類を作る．
+微分形式の長さは $O(b^{-3})$，台の質量は $O(b^2)$ であり，
+$G_i$ の球平均に上界を課せる．
+従ってノルムは $O(\xi_i/b)$ である．
+この単位で割った周期は $\Theta(e,a,\lambda)$ の
+零でない実定数倍に近づく．
+$p=1$ では，さらに第一の円周に沿う一周の上で
+\cite[命題24.1，補題24.2，定理25.1の証明]{Short}を用いる．
+ここでの二勾配は $x,f$ の調和近似から得られ，第 $b$ 単位の
+内球で再標本をとれば，勾配と既存の枠との比較，Hessian の二乗と
+熱核の係数の極大上界は \cite[命題6.1の証明]{Surface}と同様に
+課せる．重みには $G_i$ を用いる．
+一周を含む管の総質量と $G_i$ を掛けた質量はともに
+$O((b')^2)$ である．実際，一つの小球の質量の単位は
+$(b')^3/b$，個数は $O(b/b')$ である．
+横断的な実二座標と第二の指標 $\mu$ との積で，
+長さ $O((b')^{-3})$ の形式を使ってノルム $O(\xi_i/b')$ の
+整三次類を得る．周期をこの単位で割れば，その極限は
+$\Theta(e,a,\mu)$ の零でない実定数倍である．
+符号を揃え，離れた小球の和で正の下界を得る部分も
+同じ局所構成を用いる．
+
+これらの極限の実部が零となるので，それぞれの指標は
+$I_2 a$ と直交する．指標は各空間を張り，ほとんど至る所での
+結果は補題\ref{lem:cylinder-strip-transport}の連続性で内側の
+全点に及ぶ．
+\end{proof}

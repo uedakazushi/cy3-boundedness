@@ -1,0 +1,101 @@
+% !TeX root = ../interval-cylinders.tex
+\section{円周の一周に沿う三種類の移動}
+\label{sec:cylinder-strip-motions}
+
+$K$ が周長 $\ell$ の円周であるとする．このとき
+$\rho$ は定数，$G_j$ は固定した群である．
+前節の $A,A'$ を使い，$p=1$ なら $A$ の単位ベクトル $u$ の
+向きをとる．直線と円周の順序で水平二平面を向き付ける．
+
+\begin{lemma}\label{lem:cylinder-strip-motions}
+円周を一周する閉路の近似により，次の等式が成り立つ．
+\begin{align}
+          \kappa(e,\lambda)&=0\qquad(\lambda\in A),
+                                    \label{eq:cylinder-strip-one-angle}\\
+          \re\Theta(e,\lambda,\mu)&=0\qquad
+                                      (\lambda,\mu\in A,\ p\ge2),
+                                    \label{eq:cylinder-strip-same-angle}\\
+          \re\Theta(e,u,\mu)&=0\qquad(\mu\in A',\ p=1).
+                                    \label{eq:cylinder-strip-next-angle}
+\end{align}
+\end{lemma}
+\begin{proof}
+\proofstep{積座標と閉路}
+内部の有限個の頂点を短い順方向の弧でつなぎ，一周する折れ線をとる．
+各頂点を小球で独立に選び直しても一周し，各辺は一意な最短線になる
+ようにする．直線方向の一定の幅に台を制限できる．
+代表を指標に限り，格子の向きと基底は固定したものを運ぶ．
+特に各辺に同じ係数を使って一周で釣り合う．
+円周の $a$ も大域的に固定でき，枠の同定に反転はない．
+
+\cite[命題3.1，補題8.1，命題9.1，10.1の証明]{Surface}を
+$\widehat h_i,m_i$ の固定有界な帯で用いる．
+各辺に関する仮定を記す．局所的な熱試験の枠と球体積の比較には，
+第\ref{sec:cylinder-four-on-a-strip}節の二勾配と
+\eqref{eq:cylinder-local-lengths}を用いる．
+後者は典型的な点での比較であり，辺の全時刻に対しては
+\cite[第20.2節，補題20.4，第21.3節]{XLi}の証明の
+球平均と熱核の変動の局所的な評価を使う．
+すなわち時刻と中心を結合するとき，二つの単位の熱核の
+微分の係数，対角の切断，枠の微分の二乗と
+$G_i$ の球平均を含める．本稿命題\ref{prop:cylinder-first-characters}と
+同様に少し大きい帯で切断し，辺の両端の分布には有界圧縮を使う．
+水平な二勾配への移行と，第二の単位で一つ増える実方向の同定には
+\cite[命題3.1の証明]{Surface}を用いる．
+ここでは全ての辺で極限が平坦，枠での格子と測度係数は一定なので，
+同命題の連続な代表は全時刻でこの固定したものと一致する．
+以上では同稿の極限がコンパクトな曲面であることによる
+大域的な結論を用いない．
+
+\proofstep{微分形式の規格化}
+第一の指標一つを用いる移動で閉二形式 $\beta_i^0$，
+$p\ge2$ のとき第一の二つの指標を用いる移動で整三次類の代表
+$\beta_i$，$p=1$ のとき第二の一つの指標を用いる移動で
+整三次類の代表 $\beta_i'$ を得る．
+それぞれ実座標の個数は $2,2,3$，
+一歩の台の質量は $O(b^2),O(b^2),O((b')^3/b)$ である．
+整数性には実座標での積分一の向きの形式を使い，
+二指標の外積を使う場合は二倍する．
+指標の $I_3a$ 方向への射影が全て零なら，
+\eqref{eq:cylinder-strip-same-angle}または
+\eqref{eq:cylinder-strip-next-angle}は代数的に成り立ち，
+その三形式は不要である．
+前節の調和射影の評価に \cite[命題9.1の証明]{Surface}の
+一歩および辺での和の評価を使えば，
+\[
+          \|[\beta_i]\|\le C \xi_i/b^2,\qquad
+                     \|[\beta_i']\|\le C \xi_i/(bb')
+\]
+となる．実際，形式の長さはそれぞれ $O(b^{-3})$，
+$O((b')^{-3})$ で，歩数は $O(1/b),O(1/b')$ である．
+$G_i$ は \eqref{eq:cylinder-G}と圧縮の上界で
+辺に沿う球平均の積分を有界にとれる．
+よって \eqref{eq:cylinder-strip-short-units}に選んだ位相では
+\[
+       b^2\int\langle\beta_i,\re\widehat\Theta_i\rangle\,dm_i\to0,\qquad
+       bb'\int\langle\beta_i',\re\widehat\Theta_i\rangle\,dm_i\to0
+\]
+である．
+
+\proofstep{極限での積分}
+\cite[命題10.1の証明]{Surface}で虚部を実部に替える．
+第二の単位で，$u$ に沿う変位に掛かるのは
+$\re\Theta(e,a,\mu)$ であり，前節の位相により零である．
+残りは水平二方向の増分に掛かる定数であり，閉路での増分の和は
+直線で零，円周の正の向きで $\ell$ となる．
+したがって上の二つの極限は，全体の向きの符号を除き
+それぞれ
+\[
+             2\rho\ell\,\re\Theta(e,\lambda,\mu),\qquad
+               (\rho\ell/L_1)\,\re\Theta(e,u,\mu)
+\]
+である．これで後二式を得る．
+
+同じく $b\int\langle\beta_i^0,\widehat\kappa_i\rangle\,dm_i$
+の極限は符号を除き $\rho\ell\,\kappa(e,\lambda)$ である．
+これが非零なら，直線方向に離れた二つの帯で同じ構成を行う．
+二つの閉二形式はそれぞれ Kähler 形式との内積の積分が非零なので
+コホモロジー類が非零である．$b_2(X_i)=1$ より
+二つの積も非零となるが，台が交わらないことに反する．
+これで第一式を得た．整数の指標は実線型包を張るので十分である．
+\end{proof}

@@ -1,0 +1,52 @@
+% !TeX root = ../interval-cylinders.tex
+\section{帯に共通の中心方向}
+\label{sec:cylinder-fixed-central}
+
+\begin{proposition}\label{prop:cylinder-fixed-central}
+$\rho$ が一定でなければ，一つの固定した単位ベクトル $z\in W_3$ で
+\eqref{eq:cylinder-three-on-a-strip}が帯のほとんど至る所で
+成り立つ．$c=\rho(y)/\rho(y_0)$ として前節の $P$ は
+\begin{equation}\label{eq:cylinder-fixed-central}
+            1\ \text{on }\R n_0,\qquad
+            c^{-1}\ \text{on }\R z,\qquad
+            c\ \text{on }W_3\ominus\R z
+\end{equation}
+と書ける．特に $\R z\subset K_1$ である．
+$\rho$ が一定なら全ての部分群は一定である．
+\end{proposition}
+\begin{proof}
+$\rho$ が一定のときは $M=0$ なのでよい．
+そうでなければ $h\ne0$ の集合に正の測度がある．
+その集合で $K_{k-1}$ は中心に入るから，その次元は高々二である．
+従って，次元が二以下となる最初の $K_j$ は零ではない．
+実際，一つ前の次元は三以上であり，
+$[V,K_{j-1}]\ne0$ だからである．
+その $j$ を固定して $D=K_j$ とする．
+$h\ne0$ のほとんど全ての点で，その点の括弧の像の直線
+$\R z$ が $D$ に入る．ここでまだ $z$ は点に依存してよい．
+
+$P_D$ を $D$ への射影として，部分空間の微分は
+$(1-P_D)M|_D$ である．$h\ne0$ のときの $z$ の項は
+$D$ に値をとるから，$h=0$ の場合も含めて，これは
+\[
+                    (1-P_D)(-h\,n_0\otimes n_0)|_D
+\]
+に等しい．従って $D(y)$ は $D(y_0)$ の $n_0$ 方向だけ
+$\rho(y_0)/\rho(y)$ 倍することで得られる．実際，この変換の
+逆で移した部分空間は絶対連続で微分が零となる．
+特に $D\cap W_3$ は固定である．
+この交わりが一次元なら $\R z$ はその直線である．
+
+二次元なら $D\subset W_3$ である．このとき $h\ne0$ の点で
+$D$ は中心には入らないので $[V,D]=\R z\subset K_{j+1}$ である．
+従って $K_{j+1}$ は一次元で，そのような点で $\R z$ と一致する．
+この直線の微分も零である．実際 $h\ne0$ では $M$ の固有空間，
+$h=0$ では $M=0$ である．
+これでどちらの場合にも，$x$ によらない部分空間から固定した直線を
+得た．$h$ の零の集合を通じても方向は共通である．
+最後に \eqref{eq:cylinder-strip-transport}を積分すれば
+\eqref{eq:cylinder-fixed-central}を得る．
+\end{proof}
+
+このように，中心方向は密度の微分が消える区間の両側でも
+独立には選べない．

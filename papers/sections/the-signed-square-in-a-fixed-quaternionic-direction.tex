@@ -1,0 +1,62 @@
+% !TeX root = ../interval-cylinders.tex
+\section{中心方向に残る二乗測度}
+\label{sec:cylinder-central-defect}
+
+命題\ref{prop:cylinder-fixed-central}の $z$ を用いる．
+$\rho$ が一定なら固定単位ベクトルを任意に一つ選べばよい．
+
+\begin{proposition}\label{prop:cylinder-central-defect}
+前二節の小長方形の内側で
+\begin{equation}\label{eq:cylinder-central-defect}
+      |B_i|^2m_i\ \rightharpoonup\ dx\,D_y(-q h),\qquad
+      |F_{i,w}|^2m_i\ \rightharpoonup\
+                      2\langle w,z\rangle^2\,dx\,D_y(-q h).
+\end{equation}
+特に $w\perp z$ なら $I_{i,w} B_i+B_i I_{i,w}\to0$ が
+局所二乗で成り立つ．
+\end{proposition}
+\begin{proof}
+最初の極限は Bochner 公式を試験関数に関して部分積分して得る．
+実際，$\phi(x_i)\psi(f_i)$ で試す．$\phi,\psi$ は滑らかで，
+台の逆像が内側にあるものを使う．小長方形の近似の中で用い，
+境界近くで零になる余裕をとる．Laplacian は二つの関数の
+調和性と勾配の強収束で極限に移せる．$|df_i|^2$ の極限は $q^2$，
+$\tfrac12 D_y(\rho(q^2)')=D_y(-q h)$ だからよい．
+
+第二の極限には \eqref{eq:cylinder-strip-dual}を使う．以下，
+$\alpha=\alpha_{i,w}$，$F=F_{i,w}$ と略記する．
+$d\sigma_i$ は局所二乗で消え，$\alpha$ は有界，$F$ は局所二乗有界である．
+よって Stokes の公式から
+\[
+   \int\phi(x_i)\psi(f_i)|F|^2\,dm_i
+      =\int \phi(x_i)\psi'(f_i)
+           \frac{df_i\wedge\alpha\wedge F\wedge\sigma_i}{dV_{\widehat h_i}}
+                                                           \,dm_i+o(1)
+\]
+となる．$dx_i\wedge\sigma_i=0$ である．右辺は $B_i$ に線型な項で
+極限に移せる．実際，$F$ を $B_i\cdot\Omega_{i,w}$ に替えた後は，
+残りの係数には勾配と平行形式の評価の強収束がある．
+第\ref{sec:cylinder-vertical}節の枠で $B$ を弱極限とすれば
+\[
+          B(a,a)=-q h,\qquad B|_{W_3}=q M|_{W_3}.
+\]
+これは局所調和近似における内在的な Hessian と
+垂直ブロックの公式であり，混合成分の収束の強さは要らない．
+極限で $F$ に対応する反自己双対二形式の $(a,w)$ 成分は
+\[
+            B(a,a)+B(w,w)=-2qh\langle w,z\rangle^2.
+\]
+$df\wedge\alpha$ に対応するのは $q^2 a^\flat\wedge w^\flat$
+である．反自己双対性から，右辺の極限は
+\[
+       2\langle w,z\rangle^2\int\phi(x)(\psi\circ f)'(y)q h\,dx\,dy .
+\]
+これは \eqref{eq:cylinder-central-defect}の第二の測度での積分に等しい．
+積の試験で測度を決定できるから十分である．
+最後の主張は \eqref{eq:cylinder-strip-square}による．
+\end{proof}
+
+この計算は $D_y(-q h)$ の特異部分にも及ぶ．
+特に $w\perp z$ なら二乗の集中も残らない．
+他方，$B_i$ 全体の枠での強収束には
+$-D_yh=3h^2\,dy$ が必要であり，この等式はまだ得ていない．

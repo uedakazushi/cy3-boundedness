@@ -4973,4 +4973,57 @@ def check_horizontal_and_angular_averages():
 
 check_horizontal_and_angular_averages()
 
+def check_strip_quaternionic_blocks():
+    """Interval cylinders 238-248. Bracket, powers, orientation and constrained angular planes."""
+    from sympy import Matrix, eye, diag, symbols, simplify, zeros, trace, expand
+    from itertools import combinations
+    a,b,c,r,s,t = symbols("a b c r s t")
+    M = Matrix([[a,r,s],[r,b,t],[s,t,c]])
+    def dotbr(u,v):
+        return v.cross(M*u) - u.cross(M*v)
+    for u,v in combinations(eye(3).columnspace(),2):
+        assert dotbr(u,v)==(M-trace(M)*eye(3))*u.cross(v)
+    for j in range(3):
+        # ad(e_j) on the two remaining directions after diagonalization.
+        d = [a,b,c]
+        L = diag(*d)
+        S = Matrix.hstack(*(L*eye(3)[:,j].cross(v) for v in eye(3).columnspace()))
+        assert trace(S*S)==-2*d[(j+1)%3]*d[(j+2)%3]
+    h,q = symbols("h q")
+    B = diag(-1,1,1,-1)*h*q
+    assert trace(B)==0 and trace(B*B)==4*h**2*q**2
+    def skew(pairs):
+        out = zeros(4)
+        for i,j,sign in pairs:
+            out[j,i],out[i,j] = sign,-sign
+        return out
+    I1 = skew([(0,1,1),(2,3,1)])
+    I2 = skew([(0,2,1),(1,3,-1)])
+    I3 = skew([(0,3,1),(1,2,1)])
+    assert I1*I2==I3
+    assert I1*B+B*I1==I2*B+B*I2==zeros(4)
+    I = r*I1+s*I2+t*I3
+    F = I*B+B*I
+    assert F[3,0]==-2*h*q*t and F[2,1]==2*h*q*t
+    assert trace(F.T*F)/2==8*h**2*q**2*t**2
+    w = exterior_product
+    form = {(i,j):F[j,i] for i,j in combinations(range(4),2)}
+    assert w(form,form)=={(0,1,2,3):-8*h**2*q**2*t**2}
+    angular = r*eye(4)[:,1]+s*eye(4)[:,3]
+    assert Matrix.hstack(angular,I2*angular).extract([1,3],[0,1]).det()==-r**2-s**2
+    r,u,s,t,v = symbols("r u s t v",positive=True)
+    assert simplify((r*u*s*t*v)/(u*s)**2-r*t*v/(u*s))==0
+    for mask in range(8):
+        runs = [1]
+        for j in range(3):
+            if mask&(1<<j):
+                runs.append(1)
+            else:
+                runs[-1]+=1
+        if runs[0]<=3 and (runs[0]!=1 or runs[1]<=2):
+            assert mask&6
+
+
+check_strip_quaternionic_blocks()
+
 print("Auxiliary equalities and finite checks passed.")
