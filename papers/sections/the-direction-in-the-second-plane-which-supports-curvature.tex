@@ -1,0 +1,81 @@
+% !TeX root = ../interval-cylinders.tex
+\section{第二の格子で曲率をもつ方向}
+\label{sec:cylinder-double-curvature-vector}
+
+ここから三節では $E=B$，すなわち $t_i\asymp v_i$ とする．
+第一のトーラスの向きを選び，その格子の余面積を $D_A$ と書く．
+$\rho$ が一定でないときは $(w_1,w_3)$ の向きを使う．
+第二の格子にベクトル $k_i$ を
+\begin{equation}\label{eq:cylinder-double-curvature-vector}
+           \lambda(k_i)=\int_{\mathbb T} C_i(\lambda)
+                        \qquad(\lambda\in\Lambda_2^*)
+\end{equation}
+で定める．加法性と整周期により $k_i\in\Lambda_2$ である．
+
+\begin{proposition}\label{prop:cylinder-double-curvature-vector}
+\eqref{eq:cylinder-double-log}が成り立つとする．
+ほとんど全ての標本で，$h$ のその点での値を $h_*$ とすると，
+管を選んで
+\begin{equation}\label{eq:cylinder-double-rescaled-vector}
+            k_i\ne0,\qquad
+            \frac\delta b k_i\longrightarrow
+                               2h_* D_A w_2
+\end{equation}
+とできる．$D_A$ はこの点での値である．
+\end{proposition}
+\begin{proof}
+非零性は命題\ref{prop:cylinder-double-nonzero}から従う．
+命題\ref{prop:cylinder-strip-strong-p}と
+補題\ref{lem:cylinder-triple-differential}の証明を使い，
+$\delta^{-2}\nu$ を用いる管上で $b^{-1}d\omega$ の一乗強収束と
+二乗上界を課す．
+実際，$Z,Y$ の微分を $b$ で割ったものは
+$\widehat h_i$ の単位での対応する一形式の微分を $g$ に移したものである．
+枠での極限は，$\rho$ が一定ならともに零となる．
+一定でなければ補題\ref{lem:cylinder-double-planes}により
+$D=n_0$ と選べる．このとき $b^{-1}dY$ は零に近づき，
+$b^{-1}dZ$ の極限は
+\[
+                      -2h_*(a^\flat\wedge w_2^\flat+
+                                    w_1^\flat\wedge w_3^\flat)
+\]
+である．一様有界な一形式の因子を掛けるときも，
+微分の二乗上界を使えば一乗で極限に移せる．
+
+前節の $\sigma$ を使い，$d(\delta\eta_\lambda\wedge\omega)$
+を積分すると
+\[
+        c_i\int\sigma\wedge
+          \left(\frac\delta b P^* C_i(\lambda)\wedge\omega
+                    +\delta\eta_\lambda\wedge b^{-1}d\omega\right)=0 .
+\]
+第二項の $\delta\eta_\lambda$ を $\lambda_i$ に替える誤差は
+二乗評価で消える．$\delta C_i(\lambda)/b$ は有界だから，
+補題\ref{lem:cylinder-double-test}によって極限の枠で比較できる．
+$h_*=0$ なら第二項が消え，第一項で $\omega$ が $B$ の面積形式に
+近づくから $\delta C_i(\lambda)/b\to0$ である．
+$h_*\ne0$ なら $dZ\wedge Y$ の中で $w_1,w_3$ の項が残り，
+底の二形式の係数を比べると
+\[
+           \frac{\delta}{b}\frac{\lambda(k_i)}{D_A}
+                                  -2 h_*\lambda(w_2)\to0 .
+\]
+これを一つの双対基底で使って式を得る．
+\end{proof}
+
+\begin{corollary}\label{cor:cylinder-double-nonzero-slope}
+$\delta/b\to\chi\in(0,\infty)$ なら $\rho$ は一定でなく，
+$\Lambda_2$ は $w_2$ 方向の非零ベクトルを含む．
+$L_z$ をその方向の最短周期の長さとすれば，ほとんど至る所で
+\[
+                 (\rho^3)'\in
+      \frac{3\chi\,\rho^3 L_z}{2 D_A}\,(\Z\setminus\{0\})
+\]
+となる．前の係数は正の定数である．
+\end{corollary}
+\begin{proof}
+\eqref{eq:cylinder-double-log}は自動的に成り立つ．
+$k_i$ は固定格子の非零ベクトルとして収束するから，
+$h_*\ne0$ で極限は $w_2$ 方向である．
+格子の変化の式から $L_z\rho$ と $D_A/\rho^2$ が一定である．
+\end{proof}

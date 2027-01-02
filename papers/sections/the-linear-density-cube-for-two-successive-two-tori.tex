@@ -1,0 +1,47 @@
+% !TeX root = ../interval-cylinders.tex
+\section{続けて二次元トーラスが現れるときの密度の三乗}
+\label{sec:cylinder-double-affine}
+
+\begin{proposition}\label{prop:cylinder-double-affine}
+前節の仮定の下で，$\rho^3$ は一次関数で，
+$w_3\in A$ が至る所で成り立つ．さらに $\rho$ が一定でなければ
+\eqref{eq:cylinder-double-central}が成り立つ．
+\end{proposition}
+\begin{proof}
+前節では実二座標だけを指定した端での管を得ている．
+従って命題\ref{prop:cylinder-double-angle}の第一の主張の
+証明をその管で使える．実際，非零の $k_i$ に対し，
+少なくとも一つの基底指標で曲率が零でない．
+よって $w_3\in A$ を得る．$\rho$ が一定ならこれでよい．
+
+一定でなければ補題\ref{lem:cylinder-double-planes}を使う．
+基準点からの倍率を $s=\rho(y)/\rho(y_0)$ とすると，
+第一のトーラスの余面積は $s^2$ 倍となる．
+第二のトーラスで $w_2$ 方向の格子ベクトルの成分の変化は
+$s^{-1}$ 倍である．従って \eqref{eq:cylinder-double-rescaled-vector}を
+基準点に移し戻したときの極限は
+\[
+            2 h(y)s^3 D_A(y_0) w_2
+              =\frac{2D_A(y_0)}{3\rho(y_0)^3}\,(\rho^3)'(y)w_2 .
+\]
+前節により，この値は二点で同じである．
+命題\ref{prop:cylinder-triple-affine}の証明と同じく，
+内側全体での一次性を得る．
+\end{proof}
+
+次数に関しては次の換算もできる．
+
+\begin{corollary}\label{cor:cylinder-double-degree-large}
+$E=B$ で前節の曲率測度の選択を課す．
+$\rho^3$ が一次関数でなければ，ある正定数 $c,C$ で
+\[
+                t_i\le C u_i^2/\sqrt{r_i},\qquad
+                d_i r_i^{3/2}\ge c(r_i/u_i)^3\to\infty
+\]
+が必要である．
+\end{corollary}
+\begin{proof}
+\eqref{eq:cylinder-double-range}を満たす部分列がないから
+最初の上界を得る．これと
+\eqref{eq:cylinder-double-degree}を合わせればよい．
+\end{proof}

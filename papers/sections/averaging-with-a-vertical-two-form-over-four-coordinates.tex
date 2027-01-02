@@ -1,0 +1,69 @@
+% !TeX root = ../interval-cylinders.tex
+\section{四座標の上で垂直な二形式を用いる平均}
+\label{sec:cylinder-double-average}
+
+\begin{proof}[命題\ref{prop:cylinder-double-second}の外微分と近似の証明]
+第\ref{sec:cylinder-triple-average}節から
+第\ref{sec:cylinder-triple-constant}節の構成を，
+底の次元を四，$\alpha$ を二形式 $\omega$ に替えて行う．
+非崩壊の場合に限らないので規格化を確認する．
+
+\proofstep{角の差とその微分}
+$\nu=c_i dV_g$ とし，四次元の核を使って
+$T\gamma=\psi_\delta*c_iP_*(\gamma\wedge\omega)$ とする．
+底の向きを選び $T1$ が $c_*>0$ に一様に収束する．
+実際，補題\ref{lem:cylinder-double-values}で底の四つの微分と
+$\omega$ の外積を評価すればよい．
+また $\lambda_i\wedge\omega=0$ なので，
+$A_j=T(d\zeta_j)/T1$ は $\delta |A_j|=o(1)$ を満たす．
+$M_j=\delta^{-4}\int_{P^{-1}U_{j,6}}|d\omega|\,d\nu$
+とすれば，$b_{jl}=T(\beta_{jl})/T1$ は
+\eqref{eq:cylinder-triple-A}，\eqref{eq:cylinder-triple-B}と
+同じ評価を満たし
+\[
+                          \delta^{4-k}\sum_j M_j^2\le C b^2
+\]
+となる．これは押し出しで外微分との交換に現れるのが
+$\gamma\wedge d\omega$ だけであり，
+\eqref{eq:cylinder-double-energy}が使えることによる．
+
+\proofstep{定数曲率への変更}
+一の分割と $\widetilde A_j,\widetilde\zeta_j$ の式を
+補題\ref{lem:cylinder-triple-curvature}の通り用いる．
+$\eta_0=d\widetilde\zeta_j-P^*\widetilde A_j$ は貼り合わさり，
+$d\eta_0=-P^*\Omega$ で，$\Omega$ は整周期である．このとき
+\[
+ \delta^{-k}\int_{P^{-1}N_8}|\delta\eta_0-\lambda_i|^2d\nu=o(1),
+ \qquad
+ \delta^{-k}\int_{N_7}
+       \sup_{y'\in B_{\delta/2}(y)}|\Omega(y')|^2dy\le C b^2/\delta^2 .
+\]
+各球の寄与では $\delta^5$ を $\delta^4$ に替え，
+$\delta^{k-4}$ を定数倍する個数で足した．
+$N_j$ の半径は，固定した格子座標による管と積計量の比較に応じて
+初めから固定倍してよい．
+残したトーラスの平行移動の平均と，$k$ 変数の球の収縮を行えば，
+命題\ref{prop:cylinder-triple-constant}の証明と同じく
+$\Omega=C_i(\lambda)+dB'$ を得る．
+管での $P^*B'$ の二乗平均は $O(b^2/\delta^2)$ である．
+$\eta_\lambda=\eta_0+P^*B'$ とすれば外微分と近似の主張が従う．
+残した角が一つなら定数二形式は零である．
+指標についてはここまでを基底で行い，一次結合を使えばよい．
+\end{proof}
+
+\begin{lemma}\label{lem:cylinder-double-test}
+横断する $k$ 個の座標から指定値を引いたものを $Q$ とする．
+$\phi$ を $\R^k$ の単位球に台をもつ滑らかな関数とすれば
+\[
+       \delta^{-k}\int\phi(Q/\delta)\,d\nu
+                      \longrightarrow c'\int\phi,\qquad c'>0 .
+\]
+$P$ の微分と $\delta\eta_\lambda$ の枠での成分についても
+補題\ref{lem:cylinder-triple-test}と同じ二乗収束を使える．
+\end{lemma}
+\begin{proof}
+残したトーラスを $O(\delta^{k-4})$ 個の半径 $\delta$ の球で覆い，
+同補題の証明を \eqref{eq:cylinder-double-product}で使えばよい．
+定数 $c'$ は $c_*$ に，残したトーラス方向を積分して得る
+底の体積の係数を掛けたものである．
+\end{proof}

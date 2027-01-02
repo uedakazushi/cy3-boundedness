@@ -1,0 +1,50 @@
+% !TeX root = ../interval-cylinders.tex
+\section{一つの円周のまわりの管で測る偏極}
+\label{sec:cylinder-double-degree-tube}
+
+\begin{proposition}\label{prop:cylinder-double-degree-tube}
+\eqref{eq:cylinder-double-setting}の下で $A$ の非零格子ベクトル $a_1$ と
+$B$ 上の $E$ の指標 $\lambda$ をとる．
+$J_B$ は向きを選んだ $B$ での直角回転とし，
+$\lambda$ は計量でベクトルと同一視する．
+典型的な点で
+\begin{equation}\label{eq:cylinder-double-pairing}
+                           \kappa(a_1,J_B\lambda)\ne0
+\end{equation}
+なら
+\begin{equation}\label{eq:cylinder-double-degree-tube}
+                   \liminf_i\frac{d_i u_i v_i^2}{r_i t_i}>0
+\end{equation}
+である．この主張には \eqref{eq:cylinder-double-log}を必要としない．
+\end{proposition}
+\begin{proof}
+$a_1$ は原始としてよい．これを第一の格子の基底の一つとし，
+第\ref{sec:cylinder-double-values}節で三つの値を選ぶ．
+$Q$ は引き算をした横断三座標である．
+三次元単位球内に台をもつ積分一の非負の滑らかな関数 $\phi$ により
+\[
+       \sigma_i=\delta^{-3}\phi(Q/\delta)
+                     dQ_1\wedge dQ_2\wedge dQ_3\wedge\eta_\lambda
+\]
+を作り，零延長する．$S$ は円周であり
+命題\ref{prop:cylinder-double-second}により
+$\eta_\lambda$ は閉じて整周期である．従って $\sigma_i$ は整周期となる．
+実際，球のコンパクト台の向きの類の引き戻しと管の整一次類の積をとり，
+コンパクト台のまま零延長している．
+
+$dV_g=V'_i b^{-4}d\nu$ だから
+\[
+  \frac{b^2\delta}{V'_i r_i^2 D_i^2 d_i^{1/3}}
+                       \int\sigma_i\wedge H_i
+      =\delta\int\frac{\sigma_i\wedge b^{-2}\widehat\kappa_i}{dV_g}
+                                                                  \,d\nu .
+\]
+補題\ref{lem:cylinder-double-test}より右辺の極限は
+$\kappa(a_1,J_B\lambda)$ の非零定数倍となる．
+実際，指定した角の微分は $a_1$ を核とし，
+$B$ に対する指標の核は $J_B\lambda$ 方向だからである．
+左辺は零でない整数に正の係数を掛けたもので，係数の逆数は
+$D_i^2d_i^{1/3}u_i v_i$ と比較できる．
+$V_i\asymp r_i u_i^2 t_i v_i$ より，三乗すると
+\eqref{eq:cylinder-double-degree-tube}の量と比較できる．
+\end{proof}

@@ -1,0 +1,50 @@
+% !TeX root = ../interval-cylinders.tex
+\section{二次元トーラスの次の一つまたは二つの角}
+\label{sec:cylinder-double-setting}
+
+ここからは第\ref{sec:cylinder-four-on-a-strip}節の仮定に
+\begin{equation}\label{eq:cylinder-double-setting}
+              u_i\asymp s_i,\qquad t_i/u_i\longrightarrow0
+\end{equation}
+を加える．従って最初の円筒の因子 $K$ は閉区間である．
+$w_j=I_j a$ とし，記号を次のように用いる．
+\[
+ \begin{gathered}
+      b=u_i/r_i,\quad\delta=t_i/u_i,\quad
+      g=b^{-2}\widehat h_i,\quad \nu=b^{-2}m_i,\\
+      A=Q_1,\qquad B=K_1,\qquad E=Q_2\subset B,\qquad
+      \dim A=\dim B=2,\quad \dim E=1\ \text{または }2.
+ \end{gathered}
+\]
+$g$ は $u_i$ の単位である．$E=B$ が $t_i\asymp v_i$ の場合である．
+$E\ne B$ の場合には $v_i/t_i\to0$ とし，$B\ominus E=K_2$ である．
+$K_j,Q_j$ は補題\ref{lem:cylinder-strip-flag}による．
+位相は命題\ref{prop:cylinder-strip-two-phases}で，
+$\sqrt{V_i}/(r_i t_i)\to0$ の列も初めから加えて選ぶ．
+同命題により
+\begin{equation}\label{eq:cylinder-double-plane}
+         w_2\in B,\qquad B=\R w_2\oplus\R D,\qquad
+         D\in\langle n_0,w_1,w_3\rangle,\quad |D|=1 .
+\end{equation}
+内部の区間で $D$ の符号は連続に選べる．
+この節以降 $D$ は偏極を規格化したときの直径 $D_i$ と区別する．
+
+\begin{lemma}\label{lem:cylinder-double-planes}
+$\rho$ が一定でなく，$E=B$ なら
+\begin{equation}\label{eq:cylinder-double-central}
+       B=\langle n_0,w_2\rangle,\qquad
+       A=\langle w_1,w_3\rangle
+\end{equation}
+であり，命題\ref{prop:cylinder-fixed-central}の $z$ は
+$w_2$ ととれる．
+\end{lemma}
+\begin{proof}
+$h\ne0$ の点で $[V,B]\subset K_2=0$ である．
+従って $B$ は二次元の中心全体であり，$w_2\in B$ より
+$\R z=\R w_2$ となる．命題\ref{prop:cylinder-fixed-central}で
+この二平面は保たれる．
+\end{proof}
+
+一定の場合には現段階で $D$ に余地がある．
+以下，交点数には $\kappa(w_2,D)=\langle w_3,D\rangle$ と，
+一つの方向を $A$ に，もう一つを $B$ にとった値を使う．

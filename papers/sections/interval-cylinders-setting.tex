@@ -748,3 +748,39 @@ Hessian は $1\le p<2$ の全ての $p$ について，
 トーラス上で最後の円周の曲率の整数を比較できる．
 この整数が有界とは限らないときにも，同じ倍率で小さくして
 異なる二点で密度の微分を比較する．
+
+
+\subsection{二次元トーラスの後の長さと偏極}
+
+\begin{theorem}\label{thm:cylinder-double}
+本節の二仮定に $u_i/r_i\to0$，$u_i\asymp s_i$，$t_i/u_i\to0$ を
+加える．第\ref{sec:cylinder-double-setting}節の位相と記号を使う．
+\begin{enumerate}
+\item ある内点で $E$ が $w_2$ と直交しないなら
+$t_i\le C u_i^2/r_i$ である．また
+\[
+                   \liminf_i d_i u_i v_i^2/(r_i t_i)>0
+\]
+が成り立たないとすれば，
+$v_i/t_i\to0$，$w_3\in A$，$E=\R w_2$，$K_2=\R D$ である．
+\item $t_i\asymp v_i$ なら
+\[
+                c r_i/(d_i u_i)\le t_i\le C u_i^2/r_i,\qquad
+                          d_i r_i\ge c(r_i/u_i)^3\to\infty .
+\]
+ここまでは対数条件も曲率積分の上界も用いない．
+\item $t_i\asymp v_i$ とし，最初の円筒の中心に
+第\ref{sec:cylinder-triple-fourth}節の曲率測度の選択を課す．
+$u_i^4/(r_i t_i^2)\to0$ なら $\rho^3$ は一次関数で，
+横方向の Hessian は局所二乗強収束する．
+$r_i t_i/u_i^2$ が正の有限値に収束すれば，傾きは零でなく，
+第二の格子に $w_2$ 方向の非零ベクトルがある．
+一次性が失敗すれば $d_i r_i^{3/2}\ge c(r_i/u_i)^3$ となる．
+\end{enumerate}
+\end{theorem}
+
+第一のトーラスの一つの角の値を固定すると，第二の指標が
+一つの円周に沿って貼り合わさる．実二座標と合わせた四次類を
+偏極と交叉させる．二つの角をともに残して得る整周期の曲率については，
+第二の指標に対する加法性を使って方向を決める．
+傾きの比較では前と同じく Xu の第二 Chern 数の上界を使う．

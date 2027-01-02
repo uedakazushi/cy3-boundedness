@@ -1,0 +1,52 @@
+% !TeX root = ../interval-cylinders.tex
+\section{第二の指標の実周期と曲率の非消滅}
+\label{sec:cylinder-double-nonzero}
+
+\begin{proposition}\label{prop:cylinder-double-nonzero}
+\eqref{eq:cylinder-double-log}の下で，底に二次元トーラスを残す
+$k=2$ の管をとる．典型的な点で $\lambda(w_2)\ne0$ を満たす
+$\lambda\in\Lambda_2^*$ に対して，十分先で $C_i(\lambda)\ne0$ である．
+\end{proposition}
+\begin{proof}
+命題\ref{prop:cylinder-strip-two-phases}で位相をとるとき
+\[
+             \xi_i/(b\delta)=\sqrt{V_i}/(r_i t_i)
+\]
+も加える．この二乗は $u_i^2 v_i/(r_i t_i)\le u_i^2/r_i$ と比較でき，
+零に近づく．$C_i(\lambda)=0$ の部分列を仮定し，
+命題\ref{prop:cylinder-double-second}で整周期の閉一形式をとる．
+$\phi$ は積分一の非負の滑らかな関数で単位円板に台をもつとする．
+実二座標に対応する $Q=F-p$ により
+\[
+        \beta_i=\delta^{-2}\phi(Q/\delta)\,
+                               dQ_1\wedge dQ_2\wedge\eta_\lambda
+\]
+の零延長は整周期の閉三形式である．
+補題\ref{lem:cylinder-double-test}と
+\eqref{eq:cylinder-double-energy}によって
+\[
+      \int|\beta_i|_{\widehat h_i}G_i\,dm_i\le C/(b\delta),\qquad
+      b\delta\int\langle\re\widehat\Theta_i,\beta_i\rangle_{\widehat h_i}dm_i
+                            \longrightarrow c'\lambda(w_2).
+\]
+これは \eqref{eq:cylinder-triple-real-nonzero}と同じ換算である．
+調和射影の評価によりノルムは $O(\xi_i/(b\delta))$ 以下であるから，
+\eqref{eq:cylinder-angular-phase}と \eqref{eq:cylinder-scaled}は
+最後の極限が零であることを要求する．
+\end{proof}
+
+\begin{corollary}\label{cor:cylinder-double-next-length}
+ある内点で $E$ が $w_2$ と直交しない場合には，対数条件を外しても
+\begin{equation}\label{eq:cylinder-double-next-length}
+                              t_i\le C u_i^2/r_i
+\end{equation}
+である．特に $E=B$ または補題\ref{lem:cylinder-double-exception}で
+扱った交点数の下界が失敗する場合に成り立つ．
+\end{corollary}
+\begin{proof}
+$\delta/b\to\infty$ となる部分列では
+\eqref{eq:cylinder-double-log}が成立する．連続性により
+$E$ が $w_2$ と直交しない典型的な点で前命題を使える．
+一方，\eqref{eq:cylinder-double-second}で $C_i(\lambda)$ は
+零に近づくから整周期に反する．
+\end{proof}

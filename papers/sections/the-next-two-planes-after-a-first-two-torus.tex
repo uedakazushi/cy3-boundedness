@@ -1,0 +1,46 @@
+% !TeX root = ../interval-cylinders.tex
+\section{第一の二次元トーラスの平面の制限}
+\label{sec:cylinder-double-angle}
+
+\begin{proposition}\label{prop:cylinder-double-angle}
+\eqref{eq:cylinder-double-log}の下で，内点において
+$E$ が $w_2$ と直交しないなら $w_3\in A$ である．
+さらに $t_i/u_i^2\to\infty$ で，最初の円筒の中心に
+補題\ref{lem:cylinder-small-derivative}の軸の調和関数の条件を課せば，
+同じ点で \eqref{eq:cylinder-double-central}が成立する．
+\end{proposition}
+\begin{proof}
+典型的な点で行う．前節で得る非零の $C_i(\lambda)$ は，
+第一のトーラスの積分一の定数二形式 $\omega_A$ に非零整数 $K_i$
+を掛けたものである．従って $P^*\omega_A$ は管の全逆像で完全である．
+$\sigma=\delta^{-2}\phi(Q/\delta)dQ_1\wedge dQ_2$ として
+\[
+         \int\sigma\wedge P^*\omega_A\wedge b^{-2}\widehat\kappa_i=0 .
+\]
+補題\ref{lem:cylinder-double-test}を適用するため $\nu$ と
+体積測度の比を掛け，極限で計算する．
+$\kappa(w_2,D)=0$ となり $w_3\in A$ である．
+
+第二の仮定の下で，第\ref{sec:cylinder-triple-base}節の $\Phi$ を使う．
+補題\ref{lem:cylinder-small-derivative}のうち
+\eqref{eq:cylinder-small-derivative}までは円筒の因子の次元によらない．
+従って $x_i$ をその調和関数にとり，
+$r_i^{-2}|\widehat\nabla^2x_i|^2$ の球平均の上界を典型的な点に課せる．
+さらに管の選択のとき
+$\delta^{-2}\int_{P^{-1}N_2}|d\Phi|^2d\nu\le C b^2r_i^2$
+を課せる．実際，固定球上の積分が $O(b^2r_i^2)$ だから
+期待値を使えばよい．
+Stokes の公式で $P^*\omega_A=-d\eta_\lambda/K_i$ を使うと
+\[
+     \left|c_i\int\sigma\wedge P^*\omega_A\wedge\Phi\right|
+               \le \frac{C b r_i}{|K_i|\delta}
+               \le C u_i^2/t_i\longrightarrow0 .
+\]
+極限で $-\langle w_1,D\rangle=0$ を得る．
+$D$ は $n_0$ に平行だから二つの平面が決まる．
+直交しない条件が開であることと各平面の連続性で，
+両主張は指定の全ての点に及ぶ．
+\end{proof}
+
+特に $E=B$ の場合，対数条件があれば，$\rho$ が一定のときにも
+少なくとも $w_3\in A$ を得る．

@@ -1,0 +1,52 @@
+% !TeX root = ../interval-cylinders.tex
+\section{二つまたは三つの値を指定した管での第二の指標}
+\label{sec:cylinder-double-second}
+
+典型的な点の $D$ を $D_*$ と書く．この節以降，これは単位ベクトルである．
+$D_*$ の $n_0,w_1,w_3$ 方向の各成分を $d_0,d_1,d_3$ とする．
+$g$ の単位で
+\[
+        Z=\frac{\alpha_{i,w_2}}{b q_*},\qquad
+        Y=\frac1b\left(d_0 d^cx_i+
+                 \frac{d_1\alpha_{i,w_1}+d_3\alpha_{i,w_3}}{q_*}\right),
+                      \qquad \omega=Z\wedge Y
+\]
+とおく．ここで $d^c x_i=(J X_i^0)^\flat$ は
+$\widehat h_i$ に関する一形式である．
+枠での極限は $w_2^\flat,D_*^\flat,w_2^\flat\wedge D_*^\flat$
+である．これらは一様有界で，微分の長さは $\Psi$ で抑えられる．
+
+\begin{proposition}\label{prop:cylinder-double-second}
+補題\ref{lem:cylinder-double-values}の各場合で第二の格子の
+指標 $\lambda\in\Lambda_2^*$ に対し，$P^{-1}N_2$ 上に
+滑らかな一形式 $\eta_\lambda$ があり，$S$ のトーラス方向だけの
+整周期の定数二形式 $C_i(\lambda)$ によって
+\begin{equation}\label{eq:cylinder-double-second}
+       d\eta_\lambda=-P^*C_i(\lambda),\qquad
+          |C_i(\lambda)|\le C_\lambda b/\delta
+\end{equation}
+となる．三つの値のときは $C_i(\lambda)=0$ である．
+$\delta\eta_\lambda$ は $\delta^{-k}\nu$ の単位で管上の枠において
+$\lambda$ に二乗平均収束する．対応は指標について加法的にとれる．
+$C_i(\lambda)=0$ のときは，さらに $\eta_\lambda$ を
+整周期の閉形式にできる．
+\end{proposition}
+
+まず局所の角度の選択を述べる．
+補題\ref{lem:cylinder-triple-atlas}で最後の角の代わりに
+$\lambda$ を使う．重複数有界な底の被覆で各球の半径は
+固定倍の $\delta$，必要な個数は $O(\delta^{k-4})$ となる．
+$U_{j,s}$ を半径 $s\delta$ の球として
+\[
+   \delta|d\zeta_j|\le C_\lambda,\qquad
+   \delta^{-4}\int_{P^{-1}U_{j,8}}
+             |\delta\,d\zeta_j-\lambda_i|^2d\nu=o(1)
+\]
+を一様に課せる．ここで $\lambda_i=\lambda(w_2)Z+\lambda(D_*)Y$
+であり，$\lambda$ を $E^\perp$ に零延長した．
+$\mathbb T'$ の対応する指標を持ち上げればよい．
+微分の枠での収束は，平坦な作用における $E$ の方向微分の収束と
+微分全体の二乗ノルムの収束から従う．これで $E$ が直線の場合も
+残る方向の成分を含めた評価となる．
+差の実持ち上げ $\beta_{jl}$ と三つの和の整数 $n_{jlh}$ を
+同補題の通りとれる．

@@ -1,0 +1,75 @@
+% !TeX root = ../interval-cylinders.tex
+\section{実二座標の値を動かす二つのトーラスの比較}
+\label{sec:cylinder-double-moving}
+
+$E=B$ の仮定を保ち，さらに
+\begin{equation}\label{eq:cylinder-double-range}
+              u_i^4/(r_i t_i^2)\longrightarrow0
+\end{equation}
+を仮定する．最初の円筒の中心には
+第\ref{sec:cylinder-triple-fourth}節の曲率測度の条件も課す．
+このとき以下の比較では \eqref{eq:cylinder-double-log}は仮定しない．
+
+\begin{proposition}\label{prop:cylinder-double-moving}
+第\ref{sec:cylinder-triple-segment}節と同じく，
+帯の内部の十分近い二点を独立に有界密度でとる．
+第一と第二の格子の基底を命題\ref{prop:cylinder-fixed-central}で移す．
+このとき，ほとんど確実に二点でそれぞれ
+命題\ref{prop:cylinder-double-curvature-vector}の結論が得られ，
+$k_i$ の移動した基底での成分は二点で同じになる．
+\end{proposition}
+\begin{proof}
+\proofstep{熱核の観測量と小区間}
+系\ref{cor:cylinder-double-degree}より $d_i\to\infty$ なので
+第\ref{sec:cylinder-triple-fourth}節の曲率積分の上界が使える．
+$V_i\asymp r_i u_i^2 t_i^2$ より今度は
+\[
+                   b^4 r_i^4 V_i^{-2/3}
+                               \asymp (u_i^4/(r_i t_i^2))^{2/3}
+\]
+だから，\eqref{eq:cylinder-triple-fourth}の全ての評価が成り立つ．
+補題\ref{lem:cylinder-triple-segment}で各トーラスを二次元に替える．
+実成分は最初の商では二，第二の商では四となる．
+固定球の $\nu$ 質量はやはり有界であるから，
+\eqref{eq:cylinder-triple-segment}はそのまま使える．
+格子の二つずつの基底とその双対の長さは，この辺で有界である．
+
+\proofstep{実二座標の補間}
+第\ref{sec:cylinder-triple-moving}節で $p_j$ だけを選び，
+$D_j=\min_t|F-p(t)|$ とする．このとき
+$\Pr\{D_j(x)<h\}\le C h$ である．
+固定した時刻の確率の上界は $C h^2$，
+時刻について必要な網の大きさは $O(1/h)$ だからである．
+仮に置く球の質量の下界は $\epsilon h^4$ であり，
+\[
+       \mathbf E U_h\le C h^2\,\frac{h}{h^4}\,b,\qquad
+       \mathbf E U_h^2\le C h^4\,\frac{h}{h^4}\,b^3\mathcal B_i
+\]
+となる．従って分割の半径 $h_0$ と和の上界は
+命題\ref{prop:cylinder-triple-moving}の証明と同じである．
+これにより，全小区間の全時刻で第一の二次元トーラスを残したまま，
+補題\ref{lem:cylinder-double-values}の
+\eqref{eq:cylinder-double-product}と座標，全逆像に関する
+一様な収束を得る．
+
+\proofstep{各整数の比較}
+最初と最後で \eqref{eq:cylinder-double-energy}と
+$b^{-1}d\omega$ の一乗収束を加えておく．
+実際，端では固定球の二乗上界と一乗収束が使え，
+$p_j$ は二次元で有界密度だから，
+補題\ref{lem:cylinder-triple-two-ends}と同様にできる．
+よって命題\ref{prop:cylinder-double-second}の構成と
+命題\ref{prop:cylinder-double-nonzero}，
+命題\ref{prop:cylinder-double-curvature-vector}の証明が使える．
+
+第二の双対格子の各基底について，
+補題\ref{lem:cylinder-triple-index}の正の最後の角の代わりに
+その移動した指標を使う．すなわち，二次元の底トーラスの
+三角形分割の頂点で局所角を選び，その差の三つの和を足す．
+第二のトーラスの指標は連続に移っており，最後の積では同じ基底に
+対応する指標に定数を除き収束する．従って近い二時刻の共通球で
+差の振動は一様に小さく，命題\ref{prop:cylinder-triple-index-constant}の
+証明がそのまま使える．端での整数は共通の符号を除き
+\eqref{eq:cylinder-double-curvature-vector}での値である．
+二つの指標に使って全成分の一致を得る．
+\end{proof}

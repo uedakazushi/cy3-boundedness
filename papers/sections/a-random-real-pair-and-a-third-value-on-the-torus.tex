@@ -1,0 +1,78 @@
+% !TeX root = ../interval-cylinders.tex
+\section{実二座標の値とトーラスでの第三の値}
+\label{sec:cylinder-double-values}
+
+帯の典型的な点の近似を第\ref{sec:cylinder-triple-base}節と同じく
+$o_i'$ とする．そこでの $\Lambda_1,\Lambda_2$ の極限を固定し，
+$\mathbb T=A/\Lambda_1$，$\mathbb T'=E/\Lambda_2$ と書く．
+$P=(F,\vartheta)$ を同節と同じく $F$ は二つの実調和座標，
+$\vartheta$ は今回は $\mathbb T$ への近似座標としてとる．
+$\Psi$ には補題\ref{lem:cylinder-triple-data}の上界で，
+$\alpha$ の代わりに次節の二形式とその微分を含めたものを使う．
+体積比較の関数は
+\[
+        U(t)=t^4\min(1,t/\delta)\min(1,t u_i/v_i)
+\]
+である．同補題の証明は，第一の格子の階数を二とし，
+熱核の多項式を $t_i$ の単位で使うだけである．
+特に $g$ の単位の固定球で $\int\Psi^2\,d\nu=O(b^2)$ となる．
+
+以下で値を選ぶ方法は二つある．
+\begin{enumerate}
+\item 実二座標の値 $p$ と，第一の格子の基底の一つに対応する
+角 $\vartheta^{(2)}$ の値 $s$ を固定する．
+$S=\{p\}\times\{\vartheta^{(2)}=s\}$ は円周である．
+\item 実二座標の値 $p$ だけを固定する．
+$S=\{p\}\times\mathbb T$ である．この場合には
+\begin{equation}\label{eq:cylinder-double-log}
+                    b^2\log(1/\delta)\to0
+\end{equation}
+を仮定する．
+\end{enumerate}
+$p$ は単位円板で一様，$s$ は $\R/\Z$ で一様，互いに独立とする．
+角座標は選んだ格子基底の座標，従って周期一である．
+$k=3,2$ をそれぞれの場合の固定した値の個数とし，
+$N_j$ を $S$ の横断座標で半径 $j\delta$ の開球をとる管とする．
+第一の場合は $s$ の近くの実持ち上げを用いる．
+
+\begin{lemma}\label{lem:cylinder-double-values}
+いずれの場合も，確率が一に近づく選択で
+命題\ref{prop:cylinder-triple-preimage}と同じ結論が成り立つ．
+ただし中心は $P^{-1}N_j$ からとり，$j$ は任意の固定値である．
+距離を $\delta$ で，測度を $\delta^4$ で割ったときの極限は
+\begin{equation}\label{eq:cylinder-double-product}
+          \R^4\times\mathbb T',\qquad
+             c_*\,d\mathcal L^4\,d\mu_{\mathbb T'}
+\end{equation}
+であり，$P$ の極限は実四方向への射影である．
+$\mu_{\mathbb T'}$ は確率測度，$c_*>0$ は固定である．
+また選択のときに
+\begin{equation}\label{eq:cylinder-double-energy}
+  \delta^{-k}\int_{P^{-1}N_R}
+      \big(b^{-2}\Psi^2+G_i^2\big)\,d\nu\le C_R
+\end{equation}
+を必要な固定 $R$ で課せる．
+\end{lemma}
+\begin{proof}
+固定する座標の値からの距離を $D_0$ とすれば
+$\Pr\{D_0(x)<h\}\le C h^k$ である．
+第\ref{sec:cylinder-triple-hit}節の証明で，仮の球の下界を
+$\epsilon h^4$ にする．三つの値を選ぶ場合には同証明の
+$U_h$ の期待値は $C h b^2$ 以下であり，
+平方根の期待値もその平方根以下である．どちらも二進半径で足して
+零に近づき，長さの条件は要らない．
+二つの値の場合は \cite[補題59.1]{Dual}の二乗評価そのものを使う．
+必要な期待値の上界は $C b^2(1+\log(1/\delta))$ である．
+
+これで球の質量の仮の下界を外す帰納法と，枠の微分の和の評価を
+第\ref{sec:cylinder-triple-hit}節の通り使える．
+命題\ref{prop:cylinder-triple-preimage}の証明で，中間尺度の商は
+$\R^4$，最後の商が \eqref{eq:cylinder-double-product}となる．
+ここで $E$ が直線なら最後の商にも垂直方向が一つあるが，
+熱核の多項式で決まる部分群は $K_2+\Lambda_2$ であり，
+$\mathbb T'$ の角は $E$ によって指定されている．
+二つの角の微分には同じ振動の減衰を用いる．
+全逆像の直径と像からの距離についても，最近点までの距離 $h$ の
+ところで $D_0\le C(h+j\delta)$ として同証明を使える．
+最後の上界は左辺の期待値の上界による．
+\end{proof}

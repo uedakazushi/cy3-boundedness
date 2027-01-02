@@ -1,0 +1,33 @@
+% !TeX root = ../interval-cylinders.tex
+\section{二次元トーラスの後での次数と傾き}
+\label{sec:cylinder-double-end}
+
+\begin{proof}[定理\ref{thm:cylinder-double}の証明]
+命題\ref{prop:cylinder-double-degree}と
+系\ref{cor:cylinder-double-next-length}が第一の主張を与える．
+交点数の下界が成り立たないときには
+補題\ref{lem:cylinder-double-exception}でさらに平面を制限できる．
+$t_i\asymp v_i$ の場合は系\ref{cor:cylinder-double-degree}と
+系\ref{cor:cylinder-double-next-length}により
+\[
+              d_i r_i\ge c (r_i/u_i)^2 (u_i/t_i)
+                         \ge c' (r_i/u_i)^3
+\]
+を得る．
+曲率測度を加えての一次性とその失敗時の下界は
+命題\ref{prop:cylinder-double-affine}と
+系\ref{cor:cylinder-double-degree-large}で示した．
+一次性の場合の強収束には
+命題\ref{prop:cylinder-strip-strong-p}を用いる．
+$r_i t_i/u_i^2$ が正の値に収束するなら
+$u_i^4/(r_i t_i^2)\to0$ であり，
+系\ref{cor:cylinder-double-nonzero-slope}により
+傾きは零でない．
+\end{proof}
+
+第一の格子の階数が二のとき，二つの交点数の下界をともに
+逃れるには，最後の二つの長さが分離し，さらに第二の円周が
+$w_2$ 方向になる必要がある．このときには
+$w_3$ と $w_2$ を残す二次元の類が欲しいが，
+第\ref{sec:cylinder-double-degree-tube}節の構成では最後の
+直線が必ず残り，この両方向を同時には残せない．

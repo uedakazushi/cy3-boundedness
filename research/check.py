@@ -5090,4 +5090,37 @@ def check_distribution_and_slopes_on_a_strip():
 
 check_distribution_and_slopes_on_a_strip()
 
+def check_two_tori_on_the_strip():
+    # Sections 275--288. Basis e,n,a,w1,w2,w3.
+    from sympy import Matrix
+    r,u,t,v,d = symbols("r u t v d",positive=True)
+    V = r*u**2*t*v
+    assert simplify((u*v)**3*d/V-d*u*v**2/(r*t))==0
+    assert simplify((t*v)**3*d/V-d*t**2*v**2/(r*u**2))==0
+    assert simplify((u*t)**3*d/V.subs(v,t)-d*u*t/r)==0
+    b,delta = u/r,t/u
+    assert simplify((b**4*r**4*V.subs(v,t)**(-R(2,3)))**3-(u**4/(r*t**2))**2)==0
+    assert simplify(d*u*t/r*(r/u)**2*(u/t)-d*r)==0
+    assert simplify((r/u)**3*r**(-R(3,2))-r/u/(u**2/r**R(1,2)))==0
+    assert simplify(b*r/delta-u**2/t)==0
+    e,a,n,p,q,s = [{(j,):1} for j in (0,2,1,3,4,5)]
+    K = {(0,1):1,(2,3):1,(4,5):1}
+    w = exterior_product
+    assert w(e,a,n,p,K) and not w(e,a,p,s,K)
+    assert w(e,a,p,n,K) and not w(e,a,p,q,K)
+    h,x,y = symbols("h x y")
+    theta = {(4,):x,(1,):y}
+    omega = w(q,n)
+    dZ = {(2,4):-2*h,(3,5):-2*h}
+    c = {(3,5):2*h*x}
+    assert exterior_sum(w(e,a,theta,dZ,n),w(e,a,c,omega))=={}
+    P,Q = symbols("P Q")
+    D = Matrix([P,Q,0])
+    assert D.cross(Matrix([0,0,1]))==Matrix([Q,-P,0])
+    # For nonzero h and D not parallel to n, [V,B] is the w2 line.
+    assert w(e,a,{(1,):P,(3,):Q},q,{(3,5):1})=={tuple(range(6)):P}
+
+
+check_two_tori_on_the_strip()
+
 print("Auxiliary equalities and finite checks passed.")

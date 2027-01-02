@@ -1,6 +1,6 @@
 # 原始次数と整構造
 
-2027-01-02　v26.5　本文と同じ仮定・記号を用いる。本文の証明は [曲線稿](../papers/cy3-boundedness.tex) を参照。
+2027-01-02　v26.6　本文と同じ仮定・記号を用いる。本文の証明は [曲線稿](../papers/cy3-boundedness.tex) を参照。
 
 ## 1. 目標の強さと曲線による帰着
 
@@ -1123,3 +1123,7 @@ $S$ が $T$ の定数倍になるため、$T^{3/2}$ が凹になる。最後の�
 ### 密度の三乗の傾きと曲率の整数
 
 [区間の円筒稿定理1.27、1.28](../papers/sections/interval-cylinders-setting.tex) では $u_i/r_i\to0$ とする。[第260–262節](../papers/sections/the-square-of-the-transverse-gradient-and-the-third-power.tex) の勾配の分布により、二乗の集中が残るところでも、横方向の調和座標の Hessian は二乗未満で強収束する。さらに $u_i\asymp t_i$ とする。最後の長さが $u_i^2/r_i$ と同程度なら、[第264節](../papers/sections/pairing-the-last-curvature-with-the-central-form.tex) で三次元トーラス上の曲率の整数が密度の三乗の傾きを与える。前項で残った異なる二地点での比較には、[第269節](../papers/sections/moving-two-real-values-and-one-angle-in-a-five-dimensional-base.tex) の実二座標と一つの角の同時移動を使う。Xu の第二 Chern 数の上界を用い、曲率測度に対する中心の選択を加える。$u_i^3/(r_i v_i)\to0$ なら [第273節](../papers/sections/an-affine-cube-from-the-curvature-integral.tex) で傾きが全域で一定となる。最後の長さが $u_i^2/r_i$ と同程度なら傾きは非零である。三乗が一次関数でない場合は [第274節](../papers/sections/the-slope-and-the-remaining-order-of-the-degree.tex) により $d_i r_i^3\ge c(r_i/u_i)^6$ となる。曲率の非消滅と、曲率に小さい数を掛けた極限の非消滅は別の問題である。最大値側の端では格子基底と円周が退化しないが、その端での反転をまだ制御していない。
+
+### 第一の二次元トーラスから第二の角を使う場合
+
+[区間の円筒稿定理1.29](../papers/sections/interval-cylinders-setting.tex) は $u_i/r_i\to0$、$u_i\asymp s_i$、$t_i/u_i\to0$ で実二座標と一つの角だけを固定した管から偏極との交点数を得る。[第276節](../papers/sections/a-random-real-pair-and-a-third-value-on-the-torus.tex) の三つの値の選択には対数条件が要らない。[第279節](../papers/sections/correcting-the-period-of-a-flat-character-over-a-tube.tex) では底の円周に沿う実周期を補正する。$t_i\asymp v_i$ なら $d_i r_i\ge c(r_i/u_i)^2 (u_i/t_i)\ge c'(r_i/u_i)^3$ であり、曲率測度の条件も中心に課せば $u_i^4/(r_i t_i^2)\to0$ の下で密度の三乗は一次関数である。[第286節](../papers/sections/comparing-two-two-tori-by-moving-the-real-pair.tex) の比較には Xu の第二 Chern 数の上界を使う。$v_i/t_i\to0$ で $d_i u_i v_i^2/(r_i t_i)$ に正の下界がないとすれば、第一のトーラスが $I_3 a$ 方向を含み、第二の円周が $I_2 a$ に沿う。このときも $t_i\le C u_i^2/r_i$ である。密度が一定でなければ最後の角は $Je$ 方向に限られる。[第288節](../papers/sections/three-alternatives-for-an-interval-and-two-consecutive-two-tori.tex) に二つの交点数だけでは扱えない組を記した。
