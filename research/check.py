@@ -4807,4 +4807,69 @@ def check_one_circle_and_two_defects():
 
 check_one_circle_and_two_defects()
 
+def check_coclosed_primitive_space():
+    """Interval cylinders, Sections 191-202. Fiber signs and normalized Kähler relations."""
+    from sympy import I, im, re, expand, simplify, symbols
+    w,add,inner = exterior_product,exterior_sum,contraction
+    def scale(c,a):
+        return {k:expand(c*v) for k,v in a.items() if expand(c*v)!=0}
+    def ip(a,b):
+        return expand(sum(t*b.get(k,0) for k,t in a.items()))
+    x = [{(j,):1} for j in range(6)]
+    kappa = add(*(w(x[j],x[j+3]) for j in range(3)))
+    vol = scale(R(1,6),w(kappa,kappa,kappa))
+    theta = scale(I,w(*(add(x[j],scale(I,x[j+3])) for j in range(3))))
+    real = {k:re(v) for k,v in theta.items() if re(v)!=0}
+    imag = {k:im(v) for k,v in theta.items() if im(v)!=0}
+    omega = w(*x[:3])
+    Ah = inner(0,omega)
+    Av = add(inner(0,imag),scale(-1,Ah))
+    assert Av==scale(-1,w(x[4],x[5]))
+    assert w(omega,x[3],Av)==vol and w(real,imag)==scale(4,vol)
+    assert ip(Ah,Ah)==ip(Av,Av)==1 and ip(Ah,Av)==0
+    for a0 in (imag,real):
+        for j in range(6):
+            for l in range(6):
+                assert ip(inner(j,a0),inner(l,a0))==2*int(j==l)
+    def trace(a):
+        return add(*(inner(j+3,inner(j,a)) for j in range(3)))
+    assert not trace(omega) and not trace(imag)
+    # For a unit real Fourier covector, D, D_c have symbol i times exterior
+    # multiplication. Their adjoints have symbol -i times contraction.
+    for deg in range(7):
+        for indices in combinations(range(6),deg):
+            a = {indices:1}
+            assert trace(w(x[0],a))==add(w(x[0],trace(a)),inner(3,a))
+            assert trace(w(x[3],a))==add(w(x[3],trace(a)),scale(-1,inner(0,a)))
+    D,Dc = (scale(I,x[j]) for j in (0,3))
+    def dstar(a):
+        return scale(-I,inner(0,a))
+    def dcstar(a):
+        return scale(-I,inner(3,a))
+    assert dstar(kappa)==scale(-1,Dc) and dcstar(kappa)==D
+    assert trace(w(D,Dc))=={():-1}
+    L0 = add(kappa,w(D,Dc))
+    assert not dstar(L0) and not dcstar(L0)
+    assert trace(L0)=={():2}
+    a = {k:t for k,t in zip(combinations((1,2,4,5),2),symbols("a:6"))}
+    b = {(j,):t for j,t in zip((1,2,4,5),symbols("b:4"))}
+    X = add(w(D,a),w(D,Dc,b))
+    assert trace(X)==add(w(D,trace(a)),scale(-1,b))
+    # For real quadratic norms conjugate the first argument of the Fourier pairing.
+    def herm(u,v):
+        return expand(sum(t.subs(I,-I)*v.get(k,0) for k,t in u.items()))
+    error = add(scale(R(1,2),w(D,L0,trace(a))),w(D,Dc,b))
+    assert herm(X,error)==herm(error,error)
+    assert expand(herm(trace(X),trace(X))-herm(error,error)-herm(trace(a),trace(a))/2)==0
+    c,h,G,z,rho = symbols("c h G z rho")
+    g = 4*c+2*h
+    # The cross term 12*c*h integrates to zero, since h=G' and both endpoint values vanish.
+    assert expand(g**2-2*c*g+4*c**2-2*h**2-12*c*h-12*c**2-2*h**2)==0
+    W = c/(rho*z)
+    E = -2*G/rho-W
+    assert simplify((W-E)/2-(G+c/z)/rho)==0
+
+
+check_coclosed_primitive_space()
+
 print("Auxiliary equalities and finite checks passed.")

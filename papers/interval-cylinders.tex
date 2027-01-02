@@ -43,7 +43,7 @@
 \newcommand{\Q}{\mathbb Q}
 \title{Calabi--Yau 三次元多様体の閉区間への崩壊と\\最初の短い長さで現れる円筒}
 \author{}
-\date{2027年1月2日\quad v2.4}
+\date{2027年1月2日\quad v2.5}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -101,6 +101,9 @@ Hessian の二乗の測度と直線方向の平行移動を使い，
 第五の格子が階数一の場合にも，一方向の係数を区間上で決定する．
 二つの規格化がともに有界ならば，平坦トーラス上の二つの
 整数方向から，密度と周長の比の二乗の凹性を得る．
+同じ対数条件の下で，余閉な原始実 $(1,1)$ 形式の最小固有値を
+関数の最小正固有値よりも一様な比だけ小さく評価する．
+角のずれの規格化した極限が零のとき，前者は零に近づく．
 \end{abstract}
 
 \input{sections/interval-cylinders-setting}
@@ -293,6 +296,26 @@ Hessian の二乗の測度と直線方向の平行移動を使い，
 \input{sections/the-second-line-in-the-vertical-plane}
 \input{sections/the-extra-square-in-the-commuting-part}
 \input{sections/a-stronger-concavity-from-two-integral-directions}
+\input{sections/the-two-horizontal-area-forms-at-the-circle-length}
+\input{sections/a-symmetric-average-in-the-three-real-variables}
+\input{sections/the-horizontal-volume-as-a-limit-of-closed-forms}
+\input{sections/an-orthogonal-decomposition-of-exact-three-forms}
+\input{sections/the-two-real-potentials-of-the-antilinear-component}
+\input{sections/a-primitive-in-the-coclosed-summand}
+\input{sections/the-sweep-against-a-horizontal-volume}
+\input{sections/the-value-on-the-last-two-directions-of-a-primitive}
+\input{sections/two-components-and-a-boundary-value-at-zero-mass}
+\input{sections/the-one-dimensional-quadratic-form-for-the-spectrum}
+\input{sections/the-minimax-comparison-for-coclosed-primitive-forms}
+\input{sections/strict-comparison-with-the-first-eigenvalue-of-functions}
+
+\begin{proof}[定理\ref{thm:cylinder-spectral-separation}の証明]
+比の上極限を実現する部分列から，さらに $k'$ と対応する極限を固定する．
+命題\ref{prop:cylinder-strict-comparison}の定数はその選択によらない．
+二つの追加条件では，それぞれ
+\eqref{eq:cylinder-z-for-spectrum}で $z=0$ となるので
+命題\ref{prop:cylinder-spectrum-minimax}を使えばよい．
+\end{proof}
 
 \begin{thebibliography}{99}
 \bibitem{AH} L. Ambrosio and S. Honda,

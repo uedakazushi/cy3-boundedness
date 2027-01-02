@@ -1,0 +1,64 @@
+% !TeX root = ../interval-cylinders.tex
+\section{完全三形式の直交分解}
+\label{sec:cylinder-exact-decomposition}
+
+この節と次節では一つのコンパクトな Ricci 平坦 Kähler 三次元多様体で
+第\ref{sec:interval-cylinders-setting}節の仮定を満たすものを考える．
+添字を省き，$d^c=\ii(\bar\partial-\partial)$，
+$\Delta_H=dd^*+d^*d$，$L_\kappa=\kappa\wedge$ とする．
+二形式で
+\[
+        \mathcal P_{\mathrm{cc}}=\{p\text{ は実 }(1,1)\text{ 形式}:
+                                  \Lambda p=d^*p=0\}
+\]
+とおく．この空間は $\Delta_H$ で保たれ，調和形式を含まない．
+実際，調和二形式は $\kappa$ の実定数倍である．
+
+\begin{lemma}\label{lem:cylinder-exact-decomposition}
+滑らかな実完全三形式 $X$ に対し，滑らかな実二形式 $p\in\mathcal P_{\mathrm{cc}}$
+と，余閉な実 $(2,0)+(0,2)$ 形式 $a$ があり，
+\begin{equation}\label{eq:cylinder-exact-decomposition}
+           X=dp+da+E,\qquad
+                     \|E\|_2\le\|\Lambda X\|_2
+\end{equation}
+となる．三項は互いに直交し，選択は線型である．
+\end{lemma}
+\begin{proof}
+$\Delta_H$ の固有値 $\lambda>0$ の空間に限り，
+$D=d/\sqrt\lambda$，$D_c=d^c/\sqrt\lambda$ と書く．
+Kähler 恒等式により
+\[
+       \{D,D^*\}=\{D_c,D_c^*\}=1,\qquad
+       \{D,D_c\}=\{D,D_c^*\}=0,\qquad
+       [\Lambda,D]=-D_c^*,\quad [\Lambda,D_c]=D^* .
+\]
+中括弧は反交換子である．
+$K^j=\ker D^*\cap\ker D_c^*$ の次数 $j$ の部分は $J^*$ と
+型分解で保たれる．当該固有空間で $DX=0$ より
+$X=DD^*X$ であり，さらに $D^*X$ を $D_c$ の像とその直交補に
+分けて
+\[
+                 X=D A+D D_c B,\qquad A\in K^2,\quad B\in K^1
+\]
+となる．実際 $B=D_c^*D^*X$ とすればよい．
+$\Lambda X=D\Lambda A-B$ で二項は直交する．
+従って $\|\Lambda X\|_2^2=\|\Lambda A\|_2^2+\|B\|_2^2$ である．
+
+$K^2$ で $\Lambda$ の随伴は関数上の
+$L_0=L_\kappa+D D_c$ である．実際，交換式の随伴から
+$D^*L_\kappa f=-D_c f$，$D_c^*L_\kappa f=D f$ であり，
+$L_0 f\in K^2$ となる．$D D_c f$ は $K^2$ に直交し，
+$\Lambda D D_c f=-f$ だから $\Lambda L_0 f=2f$ である．
+よって $A$ のうち $\ker\Lambda$ に直交する成分は
+$L_0\Lambda A/2$ であり，その二乗ノルムは
+$\|\Lambda A\|_2^2/2$ である．これと $D_c B$ の和に $D$ を
+施したものを $E$ とする．$D$ は $\ker D^*$ 上で等長だから
+上の評価を得る．
+
+$A-L_0\Lambda A/2$ の $(1,1)$ 成分と残りをそれぞれ
+$\sqrt\lambda$ で割ったものが $p,a$ である．
+$L_0 f$ は $(1,1)$ 型である．
+各固有値での分解を足すとき，正の固有値の下界には各多様体で
+固定したものを使えばよい．任意の冪の $\Delta_H$ を掛けた
+二乗和も有限だから，三項と二つの二形式は滑らかである．
+\end{proof}

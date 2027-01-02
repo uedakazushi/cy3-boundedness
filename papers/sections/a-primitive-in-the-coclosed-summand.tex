@@ -1,0 +1,53 @@
+% !TeX root = ../interval-cylinders.tex
+\section{余閉な成分で選ぶ原始形式}
+\label{sec:cylinder-coclosed-choice}
+
+区間への収束に戻る．$G\in C^1([0,1],\R)$ と $c\in\R$ を
+\[
+        G(0)=G(1)=0,\qquad g=4c+2G'
+\]
+の関係で用いる．微分は質量による．$c=\bar g/4$ である．
+命題\ref{prop:cylinder-closed-horizontal}の
+$X_i(g)$ に補題\ref{lem:cylinder-exact-decomposition}を使い，
+$\psi_i=p_i+a_i^{\mathrm{an}}$ とおく．ここでは反不変成分を
+$a_i^{\mathrm{an}}$ と書き，長さの比 $a_i$ と区別する．
+
+\begin{proposition}\label{prop:cylinder-coclosed-choice}
+この選択で
+\begin{align}
+       d\psi_i&=c\im\Theta_i-g_i^\circ\omega_i+o_{L^2(\mu_i)}(1),
+                                       \label{eq:cylinder-primitive-d}\\
+       \|d p_i\|_2^2&\longrightarrow
+                           12c^2+2\int_0^1 (G')^2\,dm ,\qquad
+       \|a_i^{\mathrm{an}}\|_2=O(1).
+                                       \label{eq:cylinder-primitive-energy}
+\end{align}
+さらに $a_i^{\mathrm{an}}=\sum_\alpha\iota_{\nabla v_{\alpha,i}}\Phi_{\alpha,i}$
+の二つの係数は
+\begin{equation}\label{eq:cylinder-scalar-parts}
+       \Delta v_{1,i}=-(G')_i^\circ+o_{L^2(\mu_i)}(1),\qquad
+       \Delta v_{2,i}=o_{L^2(\mu_i)}(1)
+\end{equation}
+を満たす．全て固定した有限次元空間で線型に選択でき，
+有界な係数について誤差は一様である．
+\end{proposition}
+\begin{proof}
+$\Lambda\im\Theta_i=0$ と補題\ref{lem:cylinder-two-real-areas}から
+$\|\Lambda X_i(g)\|_2\to0$ であり，
+\eqref{eq:cylinder-primitive-d}を得る．
+$dp_i$ には $(3,0)+(0,3)$ 成分がない．従って
+$\Phi_{\alpha,i}$ との内積と補題\ref{lem:cylinder-two-potentials}
+から \eqref{eq:cylinder-scalar-parts} が従う．
+関数の Poincaré 不等式により $\|\nabla v_{1,i}\|_2$ は有界で
+$\|\nabla v_{2,i}\|_2\to0$ だから，二形式の上界も従う．
+最後に
+\[
+     \|d\psi_i\|_2^2\to\int_0^1(g^2-2cg+4c^2)\,dm
+                    =12c^2+4\int_0^1(G')^2\,dm .
+\]
+直交性と補題\ref{lem:cylinder-two-potentials}の最後の式から
+\eqref{eq:cylinder-primitive-energy}を得る．
+\end{proof}
+
+$p_i$ のノルムの上界はまだ仮定していない．
+次節からは，このノルムが有界な場合にその下界を求める．

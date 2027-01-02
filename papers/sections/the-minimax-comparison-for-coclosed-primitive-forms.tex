@@ -1,0 +1,55 @@
+% !TeX root = ../interval-cylinders.tex
+\section{余閉な原始形式の固有値のミニマックス評価}
+\label{sec:cylinder-spectrum-minimax}
+
+$\mathcal P_{\mathrm{cc}}$ に限った $\Delta_H$ の直径単位の固有値を
+実重複度込みで $\nu_{1,i}\le\nu_{2,i}\le\cdots$ とする．
+$\mathcal P_{\mathrm{cc}}$ に属する固有形式が不足する番号では $+\infty$ と
+定義してもよい．Kähler 恒等式により各固有空間への射影が
+$\mathcal P_{\mathrm{cc}}$ を保つので，この制限での Rayleigh 商は
+$\|dp\|_2^2/\|p\|_2^2$ である．
+
+\begin{proposition}\label{prop:cylinder-spectrum-minimax}
+$z\equiv0$ なら $\nu_{1,i}\to0$ である．
+$z$ が消えなければ，全ての $j\ge1$ に対し
+\begin{equation}\label{eq:cylinder-spectrum-minimax}
+   \limsup_i\nu_{j,i}\ \le\
+   \inf_{\dim V=j}\ \sup_{0\ne(G,c)\in V}
+       \frac{\displaystyle\int_0^1(G')^2\,dm+6c^2}
+            {\displaystyle\int_0^1(G+c/z)^2\,\varrho^{-2}\,dm}.
+\end{equation}
+$V$ は $H^1_0(0,1)\oplus\R$ の実部分空間である．
+分母が無限大なら商を零，零なら無限大とする．
+\end{proposition}
+\begin{proof}
+$z\equiv0$ なら $G=0,\ c=1$ として
+命題\ref{prop:cylinder-coclosed-choice}と
+\ref{prop:cylinder-spectral-norm}を使う．
+
+$z$ が消えないとし，まず $C^1$ 級の関数を用いる一つの $V$ に限る．
+商の上限が有限とする．$\limsup_i\nu_{j,i}$ を実現する部分列で，
+各 $i$ で最初の $j-1$ 個の固有形式に直交するように
+$p_i=p_i(G_i,c_i)$ を選ぶ．固有形式が足りないときは全てに
+直交させる．構成の線型性から分子を一にでき，
+さらに部分列で $(G_i,c_i)\to(G,c)\in V$ となる．
+命題\ref{prop:cylinder-spectral-norm}より二乗ノルムは
+極限の組の分母の二倍以上の下極限をもつ．従って十分先で
+$p_i\ne0$ であり，命題\ref{prop:cylinder-coclosed-choice}から
+$\|dp_i\|_2^2\to2$ なので主張を得る．
+
+最後に $H^1_0$ の組の基底を $C^1$ 級のもので近似する．
+分子を一としたときの分母の下限は，近似空間でのその下限の
+下極限以下である．実際，下限に近づく組で係数の収束する
+部分列をとれば，関数は一様収束し，Fatou の補題が使える．
+従って商の上限について必要な向きで評価が移る．
+\end{proof}
+
+特に $G=0$ の試験で
+\begin{equation}\label{eq:cylinder-spectrum-constant-test}
+            \limsup_i\nu_{1,i}
+                       \le 6\left(\int_0^1\frac{dm}{\varrho^2 z^2}\right)^{-1}.
+\end{equation}
+$k'=2$ なら $\sqrt S\,T'=k_0$ より
+右辺は $3k_0^2/(2\int_0^1S T\,dm)$ である．
+この場合は定理\ref{thm:cylinder-end-maximum}から $S,T$ は有界で
+内部で正なので，分母は正で有限である．

@@ -1,0 +1,51 @@
+% !TeX root = ../interval-cylinders.tex
+\section{原始形式の最後の二方向での値}
+\label{sec:cylinder-vertical-value}
+
+内側での弱極限を質量座標に直して，例えば $u_i\rightharpoonup u$ は
+全ての連続なコンパクト台の試験 $\chi$ について
+\[
+          \int\chi_i^\circ u_i\,d\mu_i\longrightarrow
+                                          \int_0^1\chi u\,dm
+\]
+が成り立つことを意味する．
+
+\begin{proposition}\label{prop:cylinder-vertical-value}
+前節でさらに $\sup_i\|\psi_i\|_2<\infty$ とする．
+$z\equiv0$ なら $c=0$ である．$z$ が消えないときは
+\begin{equation}\label{eq:cylinder-vertical-value}
+              \langle\psi_i,A_i^{\mathrm{v}}\rangle
+                             \rightharpoonup \frac{c}{\varrho z}.
+\end{equation}
+特に右辺は区間全体で $L^2(dm)$ に入る．
+\end{proposition}
+\begin{proof}
+$u_i=\langle\psi_i,A_i^{\mathrm{v}}\rangle$ とする．
+補題\ref{lem:cylinder-two-real-areas}より各内側の帯で
+\begin{equation}\label{eq:cylinder-test-column}
+       b_i^\psi(y)=\frac{w(\pi_i(y))}{L(\pi_i(y))}
+             \int K_i(y,x)u_i(x)\,d\mu_i(x)+o_{L^2(\mu_i)}(1).
+\end{equation}
+実際，$\sigma_y$ の大きさの単位は $s_i^{-4}$ であり，
+$r_i^2s_i$ を掛ければ $r_i^2/s_i^3$ となる．
+\eqref{eq:cylinder-two-real-chart}の誤差と $\psi_i$ の積に
+$K_i(y,x)d\mu_i(x)$ に対する Cauchy--Schwarz 不等式を用いる．
+第一の因子は $Y_i$ で一様に消え，第二の因子の二乗の
+$y$ についての積分は \eqref{eq:cylinder-column}の前の
+上界で抑えられる．よって式を得る．特に $b_i^\psi$ は局所二乗有界である．
+
+$F=0$ の場合，\eqref{eq:cylinder-horizontal-sweep}から $c=0$ となる．
+そうでなければ $b_i^\psi-(c/F)_i^\circ\to0$ が測度収束で成り立ち，
+局所二乗有界性により局所一乗収束もする．
+\eqref{eq:cylinder-test-column}に
+$(\chi L/w)_i^\circ$ を掛けて積分する．ここで $L,w$ も質量の関数とする．
+台では $m(\pi_i(x))-m(\pi_i(y))$ は一様に零に近づく．
+従って \eqref{eq:cylinder-column} と $u_i$ の二乗有界性から
+\[
+            \lim_i\int\chi_i^\circ u_i\,d\mu_i
+                      =\int_0^1\chi\,\frac{cL}{wF}\,dm .
+\]
+$w/L=\varrho/\sqrt{S T}$ よりこれが主張の式である．
+内側の閉区間を増やし，弱下半連続性と全域での上界を使えば
+二乗可積分性も従う．
+\end{proof}

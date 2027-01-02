@@ -1,0 +1,106 @@
+% !TeX root = ../interval-cylinders.tex
+\section{関数の第一固有値との狭義の比較}
+\label{sec:cylinder-strict-comparison}
+
+直径単位の関数の最小正固有値を $\lambda_{0,i}$ と書く．
+\[
+       \lambda_D=\inf_{0\ne H\in H^1_0(0,1)}
+                \frac{\int_0^1(H')^2\,dm}
+                     {\int_0^1 H^2\varrho^{-2}\,dm}
+\]
+とする．
+
+\begin{lemma}\label{lem:cylinder-scalar-comparison}
+絶対定数 $c_1,C_1>0$ があり，
+$c_1\le\lambda_D\le C_1$，$\liminf_i\lambda_{0,i}\ge\lambda_D$ である．
+$\lambda_D$ を与え $\int_0^1(H')^2\,dm=1$ とした非負の $H$ は
+$[1/4,3/4]$ で一様な正の下界をもつ．
+\end{lemma}
+\begin{proof}
+$\delta=\min(m,1-m)$ とする．命題\ref{prop:cylinder-two-concavities}の
+後の $\varrho^{6/5}$ の凹性と $\int_0^1\varrho^{-1}\,dm=1$ から
+\[
+                    \delta^{5/6}\le\varrho\le6
+\]
+である．実際，密度が一以上の点から両端への弦で下界を得る．
+また任意の点から両端への同じ弦で $\varrho^{-1}$ を上から抑えて
+積分すると一はその点の密度の逆数の六倍以下になる．
+分子を一とすれば $H^2\le\delta$ より
+$H^2\varrho^{-2}\le\delta^{-2/3}$ である．
+従って分母は一様に抑えられ，弱収束する部分列で連続である．
+固定した山形の関数で分母に正の下界が得られるから，
+上下界と最小値の存在が従う．絶対値をとれるので
+$H\ge0$ とでき，内部で $-H''=\lambda_D H/\varrho^2$ より凹である．
+両端近くの分母の積分を一様に小さくでき，残りで重みは有界だから，
+最大値には一様な正の下界がある．凹性によって所要の下界を得る．
+
+$\lambda_{0,i}$ の有界な部分列だけを考える．
+二乗ノルム一の第一固有関数 $v_i$ は一様有界かつ一様 Lipschitz
+である．実際 $|\nabla v_i|^2+2\lambda_{0,i}v_i^2$ の最大点で
+Bochner 公式を用いると
+$\|\nabla v_i\|_\infty\le 2\sqrt{\lambda_{0,i}}\|v_i\|_\infty$ である．
+最大絶対値の点の固定半径の球での体積下界から主張を得る．
+さらに部分列で区間上の Lipschitz 関数 $v$ に一様収束させる．
+平均は零，二乗ノルムは一である．
+長さ座標で
+\[
+         \int_0^1 |\partial_t v|^2\varrho\,dt
+                              \le\liminf_i\lambda_{0,i}
+\]
+となる．実際，内側で $\chi(t_i^0)\nabla f_i$ を試験場とする．
+$v_i$ の勾配との対の極限は，部分積分と $|df_i|\to q$ より
+$-\int v\partial_t\chi\,dt$ で，場の二乗積分は
+$\int\chi^2/\varrho\,dt$ に近づく．コンパクト台の $\chi$ を
+動かせばよい．
+
+質量で $H_v(m)=\int_0^m v\,dm$ とおけば，$H_v\in H^1_0(0,1)$
+だから
+\[
+        1=-\int_0^1 H_v\partial_m v\,dm
+          \le\lambda_D^{-1/2}
+                    \left(\int_0^1\varrho^2|\partial_m v|^2\,dm\right)^{1/2}.
+\]
+$v$ は長さ座標の Lipschitz 関数で，長さは質量の絶対連続関数
+だから部分積分できる．最後の積分は長さでの先の積分に等しい．
+\end{proof}
+
+\begin{proposition}\label{prop:cylinder-strict-comparison}
+ある絶対定数 $\epsilon>0$ について
+\[
+                     \limsup_i\frac{\nu_{1,i}}{\lambda_{0,i}}
+                                             \le 1-\epsilon
+\]
+である．
+\end{proposition}
+\begin{proof}
+$z\equiv0$ の場合は命題\ref{prop:cylinder-spectrum-minimax}と
+前補題による．それ以外では
+\begin{equation}\label{eq:cylinder-mid-z}
+                    |1/z|\ge c_2>0\qquad(1/4\le m\le3/4)
+\end{equation}
+を絶対定数で示す．$k'=2$ なら $1/z=2T/T'$ と凹性を使う．
+$k'=1$ なら $|1/z|=\sqrt{S T}\,|a/b+P|$ である．
+$[1/8,7/8]$ では $T$ の最大最小比は凹性で抑えられる．
+また命題\ref{prop:cylinder-concave-endpoints}の証明で
+この区間上で一の固定した切断を使うと，
+$\int_{1/8}^{7/8}|(\log S)'|^2\,dm$ に絶対上界がある．
+従って $S$ の最大最小比も抑えられる．
+$a/b+P$ が正なら左側の長さ $1/8$，負なら右側の同じ長さで
+$P'=1/\sqrt{S T}$ を積分すれば
+\eqref{eq:cylinder-mid-z}を得る．
+
+前補題の $H$ を $G$ にとり，$c$ の符号を $z$ と同じにする．
+命題\ref{prop:cylinder-spectrum-minimax}の商の分母は
+\[
+              \lambda_D^{-1}+c_3|c|
+\]
+以上である．実際，混合項は全域で非負であり，
+中央の区間での $H,|1/z|$ の下界と $\varrho\le6$ から
+絶対定数 $c_3>0$ をとれる．分子は $1+6c^2$ であるから，
+絶対定数として十分小さい $|c|>0$ を選べば，商は
+$(1-\epsilon)\lambda_D$ 以下となる．これで主張が従う．
+\end{proof}
+
+関数から作る完全な二形式は，この余閉な部分空間に入らない．
+比較の差は，水平体積形式の平均値から生じる実数 $c$ を
+零に固定しないことによる．

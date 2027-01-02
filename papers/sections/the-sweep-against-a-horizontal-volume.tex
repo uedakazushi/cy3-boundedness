@@ -1,0 +1,99 @@
+% !TeX root = ../interval-cylinders.tex
+\section{水平体積形式に対する移動の積分}
+\label{sec:cylinder-horizontal-sweep}
+
+$\psi_i$ は \eqref{eq:cylinder-primitive-d}を満たす任意の滑らかな
+実二形式とする．$g$ は連続，$c$ は定数でよい．
+内側の一つの帯で補題\ref{lem:cylinder-real-average}の積座標を選び，
+\[
+          b_i^\psi(y)=\frac{r_i^2s_i}{V_i}
+                                     \int_{X_i}\sigma_y\wedge\psi_i
+                   \qquad(y\in Y_i)
+\]
+とおく．$Y_i$ 外では零延長する．
+
+\begin{lemma}\label{lem:cylinder-horizontal-sweep}
+$Y_i$ の点 $y$ に対し，固定した内側の帯で
+\begin{equation}\label{eq:cylinder-horizontal-sweep}
+            B_i(y)\, b_i^\psi(y)\ \longrightarrow\ c,\qquad
+            B_i(y)-F(m(\pi_i(y)))\ \longrightarrow\ 0
+\end{equation}
+が測度収束で成り立つように実数 $B_i(y)$ を選べる．
+ここで $\psi_i$ 自身の大きさには条件がない．
+\end{lemma}
+\begin{proof}
+\proofstep{中心と根}
+第\ref{sec:cylinder-unit-minimum}節の $b_i^0(y)$ を $B_i(y)$ に使う．
+$k'=1$ では命題\ref{prop:cylinder-one-local-limit}，
+\ref{prop:cylinder-global-fifth-law}と
+第\ref{sec:cylinder-visible-energy}節の選択により第二の収束を得る．
+$k'=2$ では系\ref{cor:cylinder-calibration-in-measure}と
+補題\ref{lem:cylinder-unique-coefficient}による．どちらでも，
+$M_i$ は確率的に有界である．
+
+第一の収束に反する正の測度の集合があるとし，その上で
+$M_i+|b_i^0|$ を有界に制限してもなお正の測度が残るようにする．
+命題\ref{prop:cylinder-one-local-limit}と同じく，その集合が
+$B'_1$ で正の割合を占める中心を選び，その部分で根をとる．
+その際 \eqref{eq:cylinder-primitive-d}の誤差の二乗も極大不等式で
+各固定 $B'_R$ における平均が零に近づくようにできる．
+同様に \eqref{eq:cylinder-tensor-circle}の誤差も含める．
+
+\proofstep{追加の試験}
+この中心で $\omega_i$ は，$r_i$ 単位に直すと，滑らかな領域の
+熱試験の三つの勾配で決めた水平体積形式に局所二乗で近づく．
+実際，補題\ref{lem:cylinder-tensor-circle}の証明の
+$s_i$ 球における比較を用いると，熱試験での平面への射影と
+$P_{U_i}$ の差の二乗平均は典型的な $s_i$ 球で零に近づく．
+同補題での平均の移行により各領域の内側でも差が消える．
+$\im\widehat\Theta_i$ が向きを決める．
+
+補題\ref{lem:cylinder-local-calibration}と
+\ref{lem:cylinder-widen-support}の構成を行う．
+$k'=1$ については命題\ref{prop:cylinder-one-local-limit}の証明を使う．
+得られる $C_i$ で $\mathfrak i_i(C_i)\to1$，
+$\mathfrak n_i(C_i)=O(1)$ であり，さらに
+\begin{equation}\label{eq:cylinder-extra-wedge}
+         \frac{r_i^2s_i}{V_i}\int C_i\wedge
+                         (d\psi_i-c\im\Theta_i)\ \longrightarrow\ 0
+\end{equation}
+とできる．この追加を確かめる．まず
+\eqref{eq:cylinder-primitive-d}の誤差の長さは
+補題\ref{lem:cylinder-small-error-on-tubes}の重みに含められる．
+台を拡げる移動でも，同じ重みの二乗を球平均の評価に含めればよい．
+この移動での $g_i^\circ\omega_i$ の項は，有界性と
+$\mathfrak n_i$ での $O(s_i)$ の評価で消える．
+固定したグラフの滑らかな部分では，$\omega_i$ と水平枠での
+近似の差も同じ重みで扱える．必要な領域の内側の切断を用い，
+有限個の誤差を合わせる．
+残る積分には補題\ref{lem:cylinder-local-approximate-period}の
+三形式の計算を用いる．主項の外積は
+\[
+                  (\iota_D\vol_U)\wedge(\lambda')^\flat
+                                           \wedge\vol_U=0
+\]
+となる．$g_i^\circ$ は各固定球で定数に一様に近づく．
+接続と整数の補正は，命題\ref{prop:cylinder-shift-and-slope}の
+証明と同じく，重み一の評価で消える．
+これで \eqref{eq:cylinder-extra-wedge}を得た．
+
+\proofstep{部分積分}
+$\mathfrak i_i(C_i)=1$ と規格化し直し，
+$d C_i=\widetilde B_i\sigma_y$ とする．
+$*\re\Theta_i=\im\Theta_i$ であり，Stokes の公式により
+\[
+          \widetilde B_i b_i^\psi(y)
+            =\frac{r_i^2s_i}{V_i}\int C_i\wedge d\psi_i
+            =c+o(1).
+\]
+ここで $\widetilde B_i$ を $B_i$ に替える際には注意が要る．
+差が消えるだけでは $b_i^\psi$ が非有界な場合には十分でない．
+補題\ref{lem:cylinder-unique-coefficient}により
+\[
+          |B_i-\widetilde B_i|
+                      \le o(1)(|B_i|+|\widetilde B_i|).
+\]
+従って両方が零であるか，比が一に近づく．どちらでも
+$B_i b_i^\psi(y)=c+o(1)$ である．部分列での結合で
+ほとんど確実にこの結論を得るので，選んだ反例集合に矛盾する．
+\end{proof}

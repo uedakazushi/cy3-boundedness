@@ -1,0 +1,46 @@
+% !TeX root = ../interval-cylinders.tex
+\section{スペクトルに対する一次元の二次形式}
+\label{sec:cylinder-spectral-norm}
+
+命題\ref{prop:cylinder-coclosed-choice}の $p_i$ に戻る．
+$\varrho$ は質量の関数として用いる．
+
+\begin{proposition}\label{prop:cylinder-spectral-norm}
+$z\equiv0$ かつ $c\ne0$ のとき $\|p_i\|_2\to\infty$ である．
+$z$ が消えないとき
+\begin{equation}\label{eq:cylinder-spectral-norm}
+      \liminf_i\|p_i\|_2^2\ \ge\
+                 2\int_0^1\frac{(G+c/z)^2}{\varrho^2}\,dm .
+\end{equation}
+右辺の発散を許す．有限個の固定した組の線型結合では，
+係数が収束するときもその極限に対して同じ結論が成り立つ．
+\end{proposition}
+\begin{proof}
+二乗ノルムが有界な部分列だけを考えればよい．
+$\|\psi_i\|_2$ も有界だから，命題\ref{prop:cylinder-vertical-value}により
+$z\equiv0$ の場合には $c=0$ が必要である．
+$z$ が消えない場合，
+補題\ref{lem:cylinder-horizontal-value}と差をとると
+\[
+   \left\langle\psi_i,\frac{A_i^{\mathrm{v}}-A_i^{\mathrm{h}}}2\right\rangle
+                              \rightharpoonup\frac{G+c/z}{\varrho}.
+\]
+補題\ref{lem:cylinder-two-real-areas}より右側の試験二形式は
+$J^*$ で不変な部分との差が二乗で消える．
+従って左辺の $\psi_i$ を $p_i$ に替えても弱極限は同じである．
+試験二形式の二乗長は $1/2$ に一乗で近づくので，
+任意の連続なコンパクト台の関数 $\chi$ について
+\[
+      \liminf_i\|p_i\|_2^2\ge
+            2\int_0^1\chi\frac{G+c/z}{\varrho}\,dm
+                              -\frac12\int_0^1\chi^2\,dm .
+\]
+これは $p_i-\chi_i^\circ(A_i^{\mathrm{v}}-A_i^{\mathrm{h}})/2$ の二乗から従う．
+上限をとって \eqref{eq:cylinder-spectral-norm}を得る．
+係数が収束する場合も \eqref{eq:cylinder-primitive-d}が極限の組で
+成り立ち，反不変成分は有界なので，同じ証明でよい．
+\end{proof}
+
+ここで下界は，$p_i$ が有界な部分列での最後の二方向の成分と
+最初の曲面成分の差だけによる．他の原始成分に残る可能性のある
+二乗は加えていない．

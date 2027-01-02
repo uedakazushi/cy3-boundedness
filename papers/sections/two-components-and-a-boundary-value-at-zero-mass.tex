@@ -1,0 +1,47 @@
+% !TeX root = ../interval-cylinders.tex
+\section{二つの成分の和と端での積分定数}
+\label{sec:cylinder-horizontal-value}
+
+前節の $L^2$ 上界の下で
+$g=4c+2G'$，$G(0)=G(1)=0$ とする．
+
+\begin{lemma}\label{lem:cylinder-horizontal-value}
+次の弱収束が成り立つ．
+\begin{equation}\label{eq:cylinder-horizontal-value}
+         \langle\psi_i,A_i^{\mathrm{h}}+A_i^{\mathrm{v}}\rangle
+                                   \rightharpoonup -\frac{2G}{\varrho} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+部分列弱極限を $u$ とし，$\chi$ を両端の近くでそれぞれ定数となる
+質量変数の滑らかな関数とする．二つの定数は異なってよい．
+$\chi_i^\circ$ の代わりに，微分の台を含む内側の帯で
+$\zeta_i=\chi(m(t_i^0))$ を使い，両側に定数で延長する．
+この関数の値は $\chi_i^\circ$ に一様に近づく．さらに
+\[
+           d\zeta_i=(\chi'\varrho^2)(m(t_i^0))\,df_i
+               =(\chi'\varrho)_i^\circ e_i^\flat+o_{L^2(\mu_i)}(1)
+\]
+である．$\varrho$ は質量の関数としても表し，
+$|df_i|\to q$ の二乗強収束を使った．
+$\im\Theta_i$ は余閉だから
+\[
+      \int\zeta_i\langle d\psi_i,\im\Theta_i\rangle\,d\mu_i
+         =-\int\left\langle\psi_i,
+                       \iota_{\nabla\zeta_i}\im\Theta_i\right\rangle\,d\mu_i .
+\]
+左辺には端の近くまで \eqref{eq:cylinder-primitive-d}が使える．
+従って
+\[
+          \int_0^1\chi(4c-g)\,dm
+                         =-\int_0^1\chi'\varrho u\,dm .
+\]
+左辺は $2\int_0^1\chi'G\,dm$ に等しい．
+$\chi'$ に内部の任意の滑らかなコンパクト台の関数を使えるので
+$\varrho u=-2G$ である．
+\end{proof}
+
+$\chi$ 自身に内部のコンパクトな台を要求すると，
+上の議論では $\varrho u$ に加わる定数が決まらない．
+原始形式を多様体全体でとることにより，端の近くでの
+積座標を用いずこの定数を決めることができる．

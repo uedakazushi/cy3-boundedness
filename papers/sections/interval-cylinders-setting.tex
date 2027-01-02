@@ -507,3 +507,31 @@ $T^{3/2}|J_0|^{-6/5}$ と $T|J_0|^{-8/9}$ はともに凹である．
 第五の円周の周長も熱核を用いて連続に選べる．
 平坦トーラスで実周期と虚周期の二つの規格化した値を
 並進格子の基底で計算した行列の行列式を使う．
+
+
+\subsection{余閉な原始二形式の固有値}
+
+\begin{theorem}\label{thm:cylinder-spectral-separation}
+本節の二仮定の下で
+$u_i\asymp r_i$，$(s_i/r_i)\log(s_i/t_i)=O(1)$ とする．
+$\nu_{1,i}$ を余閉な原始実 $(1,1)$ 形式に限った
+Hodge Laplacian の最小固有値，$\lambda_{0,i}$ を関数の最小正固有値
+とする．ともに直径一で測るとき，絶対定数 $\epsilon>0$ により
+\[
+               \limsup_i\nu_{1,i}/\lambda_{0,i}\le1-\epsilon
+\]
+となる．さらに以下のいずれかなら $\nu_{1,i}\to0$ である．
+\begin{enumerate}
+\item $v_i\asymp t_i$ で，定理\ref{thm:cylinder-end-maximum}の $T$ が一定である．
+\item $v_i/t_i\to0$ で，定理\ref{thm:cylinder-single-fifth-law}の $b$ が零である．
+\end{enumerate}
+二つの追加の結論は，それぞれの極限を固定した部分列で述べている．
+\end{theorem}
+
+定理\ref{thm:cylinder-primitive-spectrum}では
+軸の微分とその共役から出発した．ここでは水平三方向の体積形式を
+短い類の直線に属する閉形式で近似する．調和成分を除いた完全三形式に
+Kähler 恒等式を使い，余閉な原始二形式を作る．
+最後の二方向での値は角の移動で，二つの成分の和は両端までの
+部分積分で決まる．命題\ref{prop:cylinder-spectrum-minimax}では
+高い固有値も含めて一次元の変分問題による上界を与える．

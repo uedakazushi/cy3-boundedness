@@ -1,0 +1,73 @@
+% !TeX root = ../interval-cylinders.tex
+\section{水平体積形式の閉形式による近似}
+\label{sec:cylinder-closed-horizontal}
+
+質量変数 $m$ の関数 $g$ に対し
+$g_i^\circ=g(m(\pi_i))$ と書く．以後，ノルムは特に断らなければ
+確率体積測度による．
+
+\begin{proposition}\label{prop:cylinder-closed-horizontal}
+$g\in C([0,1],\R)$，$\bar g=\int_0^1g\,dm$ とする．
+滑らかな実完全三形式 $X_i(g)$ を選んで
+\begin{equation}\label{eq:cylinder-closed-horizontal}
+          X_i(g)=\frac{\bar g}4\im\Theta_i-g_i^\circ\omega_i+
+                                        o_{L^2(\mu_i)}(1)
+\end{equation}
+とできる．固定した有限次元部分空間で線型に選べる．
+\end{proposition}
+\begin{proof}
+\proofstep{一つの短い直線に属する局所的な類}
+内側の $I$ の内部に対応する範囲に $g$ の台があるとする．
+補題\ref{lem:cylinder-real-average}の $Y_i$ で
+\[
+                     Z_{i,y}=F_y^*(\varphi\,\vol_{\R^3})
+\]
+を零延長する．これは整周期の閉三形式である．実際，値域の
+大きな球とその境界の相対整生成元を引き戻せばよい．
+写像の定義域の境界の近くでは $|F_y|$ がその球の半径より大きい．
+調和ノルムをこの段落では体積測度でとり，
+\eqref{eq:cylinder-long-n}の直前の $G_i^{\mathrm{long}}$ を使うと
+\[
+  \|[Z_{i,y}]\|\le C\sqrt{V_i}\,s_i^{-3}
+       \int_{B_{M s_i}(y)}G_i^{\mathrm{long}}\,d\mu_i
+     \le C\frac{\sqrt{V_i}}{r_i^2}
+                   \av_{B_{M s_i}(y)}G_i^{\mathrm{long}}\,d\mu_i .
+\]
+積分上界は前節の球体積による．球平均は $y$ に関して
+一乗有界であり，$\sqrt{V_i}/r_i^2\to0$ である．
+従って測度が消える集合をさらに除き，この上界は一様に零に近づく．
+命題\ref{prop:cylinder-angle-minimum}の第二極小値の下界により，
+全ての類は同一の実直線上にある．その直線の調和代表は，
+補題\ref{lem:cylinder-real-kernel}の証明により確率測度の
+単位ベクトルとして $\im\Theta_i/2$ に符号を除き二乗で近づく．
+
+\proofstep{逆の順序での平均}
+\[
+       Z_i=\int_{Y_i}
+              \frac{r_i^2 g_i^\circ(y)}{w(\pi_i(y))}\,Z_{i,y}\,d\mu_i(y)
+\]
+とおく．これは各 $i$ で $L^2$ における積分として定まる．
+積座標の可算族を用いてもよい．
+\eqref{eq:cylinder-real-volume-chart}により
+\[
+        Z_i(x)=\omega_i(x)\int_{Y_i}K_i(y,x)g_i^\circ(y)\,d\mu_i(y)
+                                                    +o_{L^2(\mu_i)}(1).
+\]
+実際，誤差の二乗積分は核の列の積分上界により，
+各球での誤差の二乗に核を掛けた二重積分の定数倍以下である．
+これは球での一様な二乗平均収束で消える．
+台の近さと一様連続性，\eqref{eq:cylinder-column}から
+$Z_i=g_i^\circ\omega_i+o_{L^2(\mu_i)}(1)$ を得る．
+
+滑らかな有限線型結合で $Z_i$ を $1/i$ 以内に置き換える．
+その調和射影は先の直線上にあり，
+$\langle\omega_i,\im\Theta_i\rangle=|\omega_i|^2\to1$ と
+$|\im\Theta_i|^2=4$ より $(\bar g/4)\im\Theta_i$ との差が
+二乗で消える．調和射影から閉形式を引けば主張を得る．
+一般の $g$ には，両端近くを切って近似し，
+$\mu_i$ の極限に端の質量がないことと $|\omega_i|\le2$ を用いて
+対角選択する．基底で構成して線型に延ばせば最後の主張も従う．
+\end{proof}
+
+閉形式を作るとき，第四の円周に沿う角の微分は掛けない．
+この微分を掛けた四形式に対する試験を後で同じ核により評価する．

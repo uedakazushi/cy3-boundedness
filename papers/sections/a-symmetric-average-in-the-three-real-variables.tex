@@ -1,0 +1,63 @@
+% !TeX root = ../interval-cylinders.tex
+\section{実三方向での対称な平均}
+\label{sec:cylinder-real-average}
+
+内側の閉区間 $I$ と，少し大きい内側の閉区間 $I^+$ を固定する．
+以下の平均の核には
+第\ref{sec:cylinder-typical-product}節の放射対称な $\varphi$ を使う．
+$w=\varrho/\mathcal A$ とする．
+
+\begin{lemma}\label{lem:cylinder-real-average}
+$\pi_i^{-1}(I^+)$ のうち測度の消える例外を除いた点集合 $Y_i$
+で積座標を可測に選び，
+\[
+           K_i(y,x)=\frac{r_i^2}{s_i^3 w(\pi_i(y))}
+                          \varphi(F_y(x))\qquad(y\in Y_i)
+\]
+とおく．積座標の球外と $y\notin Y_i$ では零延長する．
+両変数のそれぞれでの $\mu_i$ による積分は一様有界である．
+さらに
+\begin{align}
+  &\int K_i(y,x)\,d\mu_i(x)=1+o(1)\quad (y\in Y_i),
+                                                 \label{eq:cylinder-row}\\
+  &\int K_i(y,x)\,d\mu_i(y)=1+o_{L^2(\mu_i)}(1)
+                                   \quad (x\in\pi_i^{-1}(I)).
+                                                 \label{eq:cylinder-column}
+\end{align}
+第一の誤差は一様である．
+$Y_i$ から測度が零に近づく集合をさらに除いてもよい．
+\end{lemma}
+\begin{proof}
+命題\ref{prop:cylinder-typical-product}と
+補題\ref{lem:cylinder-two-real-areas}の誤差を，
+任意の固定球で一様に零にできるように対角選択する．
+$F_y(y)=0$ とし，積座標の球を十分に大きくとり，
+台を $B_{M s_i}(y)$ に含められる．$M$ は
+$\sup_{I^+} L$ と $\varphi$ の台で決まる固定定数である．
+\eqref{eq:cylinder-smooth-product}と
+$\int_{\R^3}\varphi=1$ から \eqref{eq:cylinder-row}を得る．
+また $Y_i$ の各点で $\mu_i(B_{2M s_i}(y))\le C s_i^3/r_i^2$
+である．従って任意の $x$ について $y$ による積分は，
+その台が空でなければ台の一点のまわりのこの球で一様に抑えられる．
+
+$y,x\in Y_i$，$\dist_{h_i}(y,x)\le M s_i$ なら
+\[
+                   |F_y(x)|-|F_x(y)|=o(1)
+\]
+が一様である．成立しない点対の列で極限をとると，
+同じ積への二つの近似の極限は，積の大域的な等長変換だけ異なる．
+従って二点間の実三方向での変位の長さは一致する．
+放射対称性と $w$ の連続性から，
+$|K_i(y,x)-K_i(x,y)|=o(r_i^2/s_i^3)$ となる．
+$Y_i$ でこの差を積分すれば一様に消える．
+$x\in Y_i\cap\pi_i^{-1}(I)$ で
+$K_i(x,y)$ の $y\notin Y_i$ に失う積分は，
+$x$ について積分すると $o(1)$ である．実際，台は
+$\pi_i^{-1}(I^+)$ に入り，先の積分上界を逆の順で使える．
+一様有界性により二乗でも消える．\eqref{eq:cylinder-row}を使い，
+$x\notin Y_i$ の例外も除けば \eqref{eq:cylinder-column}が従う．
+\end{proof}
+
+ここでの $K_i(y,x)$ は角座標のずれ $K_i(c)$ とは別の積分の核である．
+作用素と随伴はともに，二つの積分上界と Cauchy--Schwarz
+不等式により $L^2$ で一様有界である．

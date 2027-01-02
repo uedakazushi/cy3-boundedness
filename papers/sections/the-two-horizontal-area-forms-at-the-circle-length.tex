@@ -1,0 +1,81 @@
+% !TeX root = ../interval-cylinders.tex
+\section{第四の長さで区別する二つの面積形式}
+\label{sec:cylinder-two-real-areas}
+
+第\ref{sec:interval-cylinders-setting}節の二仮定と
+$u_i\asymp r_i$，\eqref{eq:cylinder-log-threshold}を置く．
+$k'=1,2$ のいずれも許す．
+第\ref{sec:cylinder-long-normalization}節の位相と向きを用い，
+$F$ は $k'=2$ では \eqref{eq:cylinder-calibration-value}の $F_*$，
+$k'=1$ では命題\ref{prop:cylinder-global-fifth-law}の $F$ とする．
+いずれも質量座標の連続関数とし，
+\begin{equation}\label{eq:cylinder-z-for-spectrum}
+       z=\frac{F}{\sqrt{S T}},\qquad
+           z=\frac{T'}{2T}\quad(k'=2)
+\end{equation}
+とおく．$z$ は恒等的に零か，全域で同じ狭義の符号をもつ．
+ここから $z$ と二形式のスペクトルを関係づける．
+
+直径単位で，内側の閉区間での
+補題\ref{lem:cylinder-tensor-circle}の $E_i$ を使い，
+$U_i=\R e_i+E_i$ とする．正の有理時刻 $S_0$ を一つ固定してよい．
+次の三形式と二形式は有界可測である．
+\[
+     \omega_i=P_{U_i}^*\im\Theta_i,\qquad
+     A_i^{\mathrm{h}}=\iota_{e_i}\omega_i,\qquad
+     A_i^{\mathrm{v}}=\iota_{e_i}(\im\Theta_i-\omega_i).
+\]
+$P_{U_i}^*$ は全ての変数に直交射影を施すことを表す．
+これらの形式を区間の内側全体で使うときは，閉区間を増やして
+対角選択し，未定義の部分で零とする．
+重なりで $e_i$ の差が二乗で消えるのは
+命題\ref{prop:cylinder-global-fifth-law}の証明と同じである．
+$P_{E,i}$ の違いも \eqref{eq:cylinder-tensor-circle}を
+同じ時刻で使えば二乗で消える．高さは全域で極限の座標への
+連続な近似 $\pi_i:X_i\to[0,1]$ を使える．例えば左端に収束する
+点からの距離をとり，一を超える値は一にする．
+内側で $\pi_i-t_i^0$ は一様に零に近づく．
+
+\begin{lemma}\label{lem:cylinder-two-real-areas}
+内側の各閉区間で，命題\ref{prop:cylinder-typical-product}の
+典型的な点 $y$ の積座標を $P_y=(F_y,\theta_y)$ と書く．
+$\mathfrak a_i(\sigma_y)>0$ とし，必要なら実三座標と円周の
+向きを一緒に逆にする．このとき各固定半径の $g_i^s$ 球で
+\begin{align}
+   s_i^3 F_y^*\vol_{\R^3}
+        &=\omega_i+o_{L^2}(1),\label{eq:cylinder-real-volume-chart}\\
+   s_i^4 * (F_y^*\vol_{\R^3}\wedge d\theta_y)
+        &= L(\pi_i(y))^{-1} A_i^{\mathrm{v}}+o_{L^2}(1).
+                                      \label{eq:cylinder-two-real-chart}
+\end{align}
+長さと星は $h_i$ で，二乗は球平均で測り，誤差は $y$ に関し
+測度収束で消える．また $A_i^{\mathrm{h}},A_i^{\mathrm{v}}$ は漸近的に
+正規直交で，$J^*A_i^{\mathrm{h}}=-A_i^{\mathrm{v}}+o_{L^2(\mu_i)}(1)$，
+$|\omega_i|\to1$，$\Lambda\omega_i\to0$，
+$\langle\omega_i,\re\Theta_i\rangle\to0$ が二乗で成り立つ．
+$\Lambda$ は $\kappa_i$ の外積の随伴である．
+\end{lemma}
+\begin{proof}
+補題\ref{lem:cylinder-tensor-circle}の証明により，
+$s_i$ 単位の典型的な極限では，熱のテンソルの
+$P_{n,i}$ の項を引いたものが実三方向への射影となる．
+\eqref{eq:cylinder-tensor-circle}の誤差の球平均も倍加性により
+測度収束で消える．従って実三座標の微分から得る三平面は，
+$U_i$ と射影の二乗平均で一致する．
+同じ極限で $\im\Theta_i$ の水平成分の絶対値は一である．
+ここで符号も球上で一定のものに揃う．実際，
+命題\ref{prop:cylinder-typical-product}の証明で
+熱座標の極限枠と比較すると，差は極限の一つの直交変換だけである．
+この向きの選択を積分内積の正負で行う．
+
+補題\ref{lem:cylinder-antilinear-derivative}の極限枠では
+\[
+      \omega=x_0\wedge x_1\wedge x_2,\quad
+      A^{\mathrm{h}}=x_1\wedge x_2,\quad A^{\mathrm{v}}=-y_1\wedge y_2 .
+\]
+$\vol_6=-\omega\wedge y_0\wedge y_1\wedge y_2$ より
+$*(\omega\wedge y_0)=A^{\mathrm{v}}$ である．円周の微分の符号は
+$\mathfrak a_i>0$ が決める．これで二つの式を得る．
+残りもこの枠での計算と一様上界による．全域の二乗収束には
+端の近傍の測度がいくらでも小さくなることを用いる．
+\end{proof}

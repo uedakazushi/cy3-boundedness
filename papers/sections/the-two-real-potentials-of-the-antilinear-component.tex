@@ -1,0 +1,50 @@
+% !TeX root = ../interval-cylinders.tex
+\section{反不変成分に対する二つの実関数}
+\label{sec:cylinder-two-potentials}
+
+$\Phi_1=\im\Theta,\ \Phi_2=\re\Theta$ と書き，関数の
+$\Delta$ は Hessian の跡とする．
+
+\begin{lemma}\label{lem:cylinder-two-potentials}
+前節の $a$ に対し平均零の実関数 $v_1,v_2$ が一意に存在し，
+\[
+      a=\sum_{\alpha=1}^2\iota_{\nabla v_\alpha}\Phi_\alpha,\qquad
+      \langle da,\Phi_\alpha\rangle=2\Delta v_\alpha,\qquad
+                  \|da\|_2^2=2\sum_{\alpha=1}^2\|\Delta v_\alpha\|_2^2
+\]
+である．
+\end{lemma}
+\begin{proof}
+$a^{2,0}=\iota_V\Theta$ と一意に書く．$V$ は $(1,0)$ 型の場である．
+$\partial^* a^{2,0}=0$ は，$\Theta$ の平行性により
+$V$ と複素双線型に双対な $(0,1)$ 形式 $\upsilon$ について
+$\bar\partial\upsilon=0$ と同値である．実際，ユニタリ枠では
+$\sum_{j,k}\Theta_{kjl}\nabla_{\bar j}\upsilon_{\bar k}=0$ であり，
+反対称成分だけが現れる．$H^{0,1}=0$ より
+$\upsilon=\bar\partial u$ である．従って
+$a=2\re(\iota_{\nabla u}\Theta)$ となり，
+$v_2=2\re u,\ v_1=-2\im u$ で定数を除けばよい．
+
+平行三形式に対する Lie 微分の式を用いる．
+Hessian の反可換成分の作用は $(2,1)+(1,2)$ 型になり，
+可換成分は複素跡 $\Delta v_\alpha/2$ 倍である．従って二つの
+内積の式が得られ，一意性も従う．
+最後に二形式の Weitzenböck 公式の曲率の作用は
+$(2,0)+(0,2)$ 形式で消える．Ricci の項は零で，曲率作用素は
+$(1,1)$ 成分しか使わないからである．従って
+\[
+       \Delta_H(\iota_{\nabla v}\Phi_\alpha)
+                       =-\iota_{\nabla\Delta v}\Phi_\alpha .
+\]
+同じ $\alpha$ での縮約の内積はもとの内積の二倍であり，
+異なるときには $\pm 2\kappa$ による対となる．
+二関数の勾配に対する後者の積分は，
+$J$ を施した勾配が発散零だから消える．
+$a$ の余閉性により $\|da\|_2^2=\langle\Delta_H a,a\rangle_{L^2}$
+を計算すれば最後の等式を得る．
+\end{proof}
+
+ここでの $p$ の空間は，第\ref{sec:cylinder-primitive-spectrum}節の
+原始形式のうち余閉なものに限った空間である．
+従ってこの空間での最小固有値の上界からは，同節で扱ったものにも
+同じ上界が従う．
