@@ -1,0 +1,45 @@
+% !TeX root = ../surface-characters.tex
+\section{境界を始点とする割線}
+\label{sec:the-secant-from-the-boundary}
+
+\begin{proposition}\label{prop:the-secant-from-the-boundary}
+前節の垂線上で，十分小さい $0<z\le y$ に対し
+\begin{equation}\label{eq:the-secant-from-the-boundary}
+      \frac{f(z)}{z}\ \ge\ (1-C_b y^\delta)\frac{f(y)}{y}
+\end{equation}
+が成立する．
+\end{proposition}
+\begin{proof}
+\proofstep{二進の比較}
+$y/2,y,2y$ に \eqref{eq:a-relative-concavity-estimate-for-the-cube}
+を用いれば
+\[
+             f(2y)-2f(y)
+                         \le f(y)-2f(y/2)+C_b y^\delta f(y)
+\]
+を得る．$D(y)=f(2y)-2f(y)$ と書くと，
+$D(y)\le D(y/2)+C_b y^\delta f(y)$ である．
+\eqref{eq:one-sided-comparison-on-the-normal-segment}から
+$f(2^{-j}y)\le C f(y)$ は $j\ge0$ で一様である．
+また $D(2^{-j}y)$ は $-w_\partial(x_0)^3\le0$ に収束する．
+従って幾何級数を足し
+\[
+                           f(2y)\le(2+C_b' y^\delta)f(y)
+\]
+を得る．
+
+\proofstep{間の比と積}
+$y/2\le z\le y$ に対し $y/2,z,y$ で同じ凹性の比較を使う．
+直前の不等式から $f(y/2)\ge(1/2-C y^\delta) f(y)$ なので，
+両端を結ぶ線分との比較で
+\[
+          f(z)\ge(z/y-C' y^\delta)f(y)
+                         \ge(z/y)(1-2C' y^\delta)f(y)
+\]
+となる．一般の $z$ には，まず $y$ から二分を繰り返し，
+最後にこの中間の比較を行う．各段の $1$ からの損失の和は
+$C''y^\delta$ 以下だから，積においても主張の下界が成立する．
+\end{proof}
+
+ここで比較した割線は $(0,0)$ と $(y,f(y))$ を結ぶものである．
+$f$ の実際の境界値が零であるとはまだ仮定していない．

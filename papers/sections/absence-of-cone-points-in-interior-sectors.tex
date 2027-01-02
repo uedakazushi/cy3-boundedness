@@ -1,0 +1,43 @@
+% !TeX root = ../surface-characters.tex
+\section{内向きの扇形での円錐点の除外}
+\label{sec:absence-of-cone-points-in-interior-sectors}
+
+\begin{theorem}\label{thm:absence-of-cone-points-in-interior-sectors}
+ほとんど全ての $x_0$ で，任意の固定した $K>0$ に対し
+\begin{equation}\label{eq:absence-of-cone-points-in-interior-sectors}
+             |x-x_0|\le K y,\qquad 0<y<y_{b,K}
+\end{equation}
+を満たす領域には，十分小さい $y_{b,K}>0$ を選べば
+内部の非正則点はない．また測度付きの収束をとると，
+拡大した開半平面で局所的に
+\begin{align}
+   \mu_r:=\Delta_0 P&\longrightarrow
+                  dX\otimes\big(-(\log\omega)''\big),\notag\\
+             DW&\rightharpoonup (0,(\log\omega)')
+                                        \quad\text{弱 }L^2
+                                \label{eq:the-logarithmic-measures-in-the-box}
+\end{align}
+となる．$\mu_r$ はもとの $\mu$ を拡大した座標に移した測度である．
+\end{theorem}
+\begin{proof}
+前節の $L^1$ 収束と $P=-2\phi-W$ によって，
+定数を除いて Laplacian をとれば一行目が分布として従う．
+$\mu_r$ は正測度なので，これは内部に台をもつ連続な関数に対する
+収束でもある．極限は測度であり，$X$ 方向が Lebesgue 測度だから
+点に原子はない．各固定した内部のコンパクト部分で
+$\int (|DW|^2+\tr\Pi)\,dz$ は $\mu_r$ の質量以下なので有界である．
+これと前節から二行目も従う．
+
+\eqref{eq:absence-of-cone-points-in-interior-sectors}に反する
+非正則点 $(x_j,y_j)$ の列を $y_j\downarrow0$ でとり，
+$r=y_j$ とする．測度付きの収束とともに
+$((x_j-x_0)/y_j,1)$ の極限をとれる．
+定理\ref{thm:the-possible-angles-in-the-interior}から
+$\mu_r$ はこの動く点に少なくとも $4\pi/6$ の質量をもつため，
+極限測度も極限の点にこの大きさ以上の原子をもつ．
+これは既に得た収束と矛盾する．
+\end{proof}
+
+各 $x_0$ において高さの上限は $K$ とともに変わる．
+この結果だけから，境界に沿って厚さが一定の帯で非正則点が
+有限個になるとはいえない．

@@ -3762,4 +3762,27 @@ def check_segment_bounds():
     assert 2==R(2,3)*1+R(1,3)*4 and alpha<1
 check_segment_bounds()
 
+# Surface characters §§140–151. Relative concavity of the cube and
+# the scale comparison at the endpoint 7/3.
+def check_critical_rate_on_a_segment():
+    tau=R(1,1000)
+    p=R(1,2)
+    assert p*(1-p+2)/p**2==5
+    a,b,c,d,h,j,e,g=symbols("a b c d h j e g")
+    # Six derivatives of a power are not needed. This is the second
+    # derivative of H^6 with the differentiated error integrated by parts.
+    lhs=6*h**5*(g+e)+30*h**4*(d*d-(d-j)**2)
+    rhs=(6*h**5*e+30*h**4*d*a)+(6*h**5*g-30*h**4*d*a+60*h**4*d*j-30*h**4*j*j)
+    assert expand(lhs-rhs)==0
+    assert expand((c-2*b)-(b-2*a)-(2*a+c-3*b))==0
+    assert R(1,2)-2*tau-(R(1,3)+tau)>R(1,8)
+    assert R(3,25)-(R(1,3)+tau)/4>R(1,40)
+    assert R(1,2)-4*tau-R(1,3)>R(1,8)
+    assert R(1,2)*(R(1,2)-R(1,3))==R(1,12)
+    y=symbols("y",positive=True)
+    q=R(1,3)/y
+    assert simplify(q.diff(y)+3*q*q)==0
+    assert 2+R(1,3)==R(7,3)
+check_critical_rate_on_a_segment()
+
 print("Auxiliary equalities and finite checks passed.")

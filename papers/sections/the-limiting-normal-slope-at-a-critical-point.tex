@@ -1,0 +1,56 @@
+% !TeX root = ../surface-characters.tex
+\section{二つの極端な密度での微分の強収束}
+\label{sec:the-limiting-normal-slope-at-a-critical-point}
+
+\begin{proposition}\label{prop:the-limiting-normal-slope-at-a-critical-point}
+前節の点が $w_\partial(x_0)>0$ または $L_b<\infty$ を満たすとする．
+$q=(\log\omega)'$ はそれぞれ零または $1/(3Y_1)$ である．
+開半平面の各コンパクト部分で
+\begin{align}
+   DW&\to (0,q)\quad\text{$L^2$ で},\notag\\
+   \Pi_{XX}&\to0,\quad \Pi_{XY}\to0,\quad \Pi_{YY}\to 2q^2\quad\text{$L^1$ で},\notag\\
+   \tr\mathcal M&\longrightarrow0
+                                   \quad\text{測度として}
+                         \label{eq:the-limiting-normal-slope-at-a-critical-point}
+\end{align}
+となる．添字 $Y$ は $Y_1$ を表す．
+\end{proposition}
+\begin{proof}
+いずれも極限の密度は一意で，$-q'=3q^2$ である．
+非負で滑らかな内部に台をもつ $\zeta$ に対し
+$\int\zeta\,d\mu_r\to3\int\zeta q^2\,dz$ となる．
+また $\int\zeta |DW|^2\,dz$ の下極限は
+$\int\zeta q^2\,dz$ 以上である．
+
+$\zeta$ の台の上で $s\ge a_b/2$，$w\ge c d_r$ となる部分を
+$T_r$ とする．$c>0$ は十分小さく固定でき，補集合の面積は
+\eqref{eq:the-two-strong-convergences-in-the-boxes}と
+\eqref{eq:the-strong-limit-of-the-density}により零に近づく．
+さらに \eqref{eq:boxes-with-the-neumann-energy}は箱での積分について
+直上の二進半径から全ての小半径に移せるので
+\[
+        \int_{T_r}\Pi_{XX}\,dz\le C r^{1-\tau}/d_r\to0 .
+\]
+一方，$\int_{\operatorname{supp}\zeta}\tr\Pi\,dz$ は前節から有界である．
+従って第\ref{sec:the-square-in-the-normal-inequality-for-the-mean}節の
+$\Pi_{YY}$ の下界を $T_r$ で使えば
+\[
+        \liminf\int\zeta\Pi_{YY}\,dz
+                \ge 2\liminf\int_{T_r}\zeta W_Y^2\,dz
+                \ge 2\int\zeta q^2\,dz .
+\]
+最後は $\sqrt\zeta\,1_{T_r}W_Y$ の弱収束である．
+
+前節により台の近傍で円錐点を除けるから，
+\eqref{eq:measured-trace-of-the-bochner-remainder}によって
+これらの下界は全て極限で等号となる．とくに $\zeta$ を固定部分で
+一とすることで $DW$ の二乗のノルムと弱収束から強収束を得る．
+$\Pi_{XX}$ の積分は零に近づくので，
+第\ref{sec:the-square-in-the-normal-inequality-for-the-mean}節の下界を
+今度は台の全体で使えば $(2W_Y^2-\Pi_{YY})_+$ の積分も
+零に近づく．$\zeta$ を掛けた積分で符号つきの差が零に近づくから，
+逆向きの正の部分にも同じことがいえる．
+従って $\Pi_{YY}\to2q^2$ も局所 $L^1$ で成立する．
+$\Pi_{XX}$ の非負性と
+$|\Pi_{XY}|\le\sqrt{\Pi_{XX}\Pi_{YY}}$ で残りも従う．
+\end{proof}

@@ -1,0 +1,42 @@
+% !TeX root = ../surface-characters.tex
+\section{三分の一乗の下界と密度の比の極限}
+\label{sec:the-critical-ratio-on-the-normal-segment}
+
+\begin{theorem}\label{thm:the-critical-ratio-on-the-normal-segment}
+命題\ref{prop:a-tangential-coordinate-obtained-from-a-poisson-equation}
+の座標でほとんど全ての垂線上で
+\begin{equation}\label{eq:the-critical-ratio-on-the-normal-segment}
+    w(x_0,y)\ge c_b y^{1/3},\qquad
+              L_b=\lim_{y\downarrow0}\frac{w(x_0,y)^3}{y}
+                          \quad\text{が }(0,\infty]\text{ に存在する．}
+\end{equation}
+また，十分小さい $0<z\le y$ に対し
+\begin{equation}\label{eq:the-two-point-ratio-on-a-normal-segment}
+  (1-C_b y^\delta)(z/y)^{1/3}
+        \le\frac{w(x_0,z)}{w(x_0,y)}
+        \le 1+C_b y^\delta,\qquad \delta=1/40
+\end{equation}
+となる．
+\end{theorem}
+\begin{proof}
+前節と \eqref{eq:one-sided-comparison-on-the-normal-segment}により
+比の不等式を得る．上の高さを一つ固定すれば下界が従う．
+また，任意の十分小さい $y>0$ に対し
+\[
+  \liminf_{z\downarrow0}\frac{f(z)}{z}
+                      \ge (1-C_b y^\delta)\frac{f(y)}{y}.
+\]
+右辺の $y\downarrow0$ での上極限をとれば，
+無限大の場合を含めて主張を得る．
+\end{proof}
+
+例えば $\alpha>0$ として
+$y^{1/3}|\log y|^{-\alpha}$ のオーダーの減衰は，
+指数に任意に小さい正の数を加えた下界とは両立するが，
+この定理によりほとんど全ての垂線では除かれる．
+逆数についても
+\begin{equation}\label{eq:the-logarithm-for-the-inverse-cube}
+       \int_y^{y_0}\frac{dt}{w(x_0,t)^3}\le C_b\log(y_0/y)
+                       \qquad(0<y<y_0)
+\end{equation}
+が十分小さい $y_0$ について成立する．

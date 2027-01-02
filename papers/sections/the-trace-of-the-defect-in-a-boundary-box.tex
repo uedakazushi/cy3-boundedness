@@ -1,0 +1,35 @@
+% !TeX root = ../surface-characters.tex
+\section{一つの箱での二次形式の跡}
+\label{sec:the-trace-of-the-defect-in-a-boundary-box}
+
+ここでは垂線上の下界の指数 $1/3+\epsilon$ から
+$\epsilon$ を取り除く．第\ref{sec:a-family-of-boxes-along-one-normal-segment}節の
+点と二進の半径，$\tau=1/1000$ を使う．
+$z=(X,Y_1)$ は平面の拡大後の座標である．以下で $C$ は点と
+固定した箱や切断に依存してよい．
+
+\begin{lemma}\label{lem:the-trace-of-the-defect-in-a-boundary-box}
+境界のほとんど全ての $x_0$ で，各固定した $K_k$ に対して
+\begin{equation}\label{eq:the-trace-of-the-defect-in-a-boundary-box}
+             \int_{K_k}\tr\Pi\,dz\le C r^{-\tau}
+\end{equation}
+となる．
+\end{lemma}
+\begin{proof}
+もとの座標で，$r/k<y<kr$ の帯において
+$\int(|W|+|\phi|)\,dx\,dy\le C_k r(1+|\log r|)$ である．
+実際，$W$ には補題\ref{lem:normal-segments-in-a-boundary-neumann-chart}
+の証明の $U$ の上限を使う．$\phi$ には
+$\phi_++(-\phi-U)_+$ の指数が可積分であることと Jensen の不等式を
+使えばよい．
+$P=-2\phi-W$ とし，拡大した箱での $|P|$ の積分を $x_0$ で
+積分すれば $O_k(1+|\log r|)$ 以下である．
+前と同じく二進の $r$ での総和により，
+ほとんど全ての中心で $\int_{K_{2k}}|P|\,dz\le C r^{-\tau}$
+である．そこで $\Delta_0P\ge\tr\Pi$ に，$K_k$ 上で一となる
+$K_{2k}$ に台をもつ非負の切断を用い，二回とも微分を移せばよい．
+\end{proof}
+
+この粗い評価は $K_k$ の内側で密度の三乗の式を得るときに用いる．
+後には，拡大して引いた定数を調整することで
+この積分の一様な上界も得られる．

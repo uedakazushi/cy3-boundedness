@@ -1,0 +1,48 @@
+% !TeX root = ../surface-characters.tex
+\section{境界の半円板での正規化と質量の極限}
+\label{sec:comparison-with-the-boundary-half-ball-at-a-critical-point}
+
+定数
+\[
+       \mathfrak b=\int_{D_1^+}Y_1^{1/3}\,dX\,dY_1
+                    =2\int_0^1 t^{1/3}\sqrt{1-t^2}\,dt
+\]
+を用いる．
+
+\begin{theorem}\label{thm:comparison-with-the-boundary-half-ball-at-a-critical-point}
+上のほとんど全ての点で
+\begin{equation}\label{eq:the-limit-of-the-mass-at-power-seven-thirds}
+       \lim_{R\downarrow0}\frac{m(B_R(b))}{R^{7/3}}
+                              =\mathfrak b (a_b L_b)^{1/3}\in(0,\infty].
+\end{equation}
+これが有限なら，単位球で質量を正規化した測度付き接空間は一意で
+\begin{equation}\label{eq:the-density-at-a-finite-critical-limit}
+    \left(\overline{\mathbb H},d_{\mathrm{Eucl}},
+                         \mathfrak b^{-1}Y_1^{1/3}\,dX\,dY_1,0\right)
+\end{equation}
+である．
+\end{theorem}
+\begin{proof}
+$R=r/a_b$ とし，$d_r=m(B_R)/R^2$ を用いる．
+$L_b<\infty$ なら任意の $Y_1>0$ で
+\[
+              w(x_0,rY_1)/w(x_0,r)\longrightarrow Y_1^{1/3}
+\]
+である．命題\ref{prop:strong-convergence-of-the-density-in-the-boxes}より
+任意の測度付き部分列極限で $\omega(Y_1)/\omega(1)=Y_1^{1/3}$
+である．単位半円板の質量が一なので $\omega(1)=1/\mathfrak b$
+であり，極限の一意性と $d_r/w(x_0,r)\to\mathfrak b$ を得る．
+従って
+\[
+      \frac{m(B_R)}{R^{7/3}}=
+           \frac{d_r}{w(x_0,r)}\left(a_b\frac{w(x_0,r)^3}{r}\right)^{1/3}
+                          \longrightarrow\mathfrak b(a_b L_b)^{1/3}.
+\]
+$L_b=\infty$ なら \eqref{eq:comparing-the-density-with-the-ball}より
+右辺の積の第一因子が正の下界をもつため，同じ結論が従う．
+\end{proof}
+
+座標を正の定数倍にすると $a_b$ はその定数倍に，$L_b$ は
+逆数倍になる．一般の上の座標においても
+\eqref{eq:the-limit-of-the-mass-at-power-seven-thirds}の左辺は
+座標に依存しない．

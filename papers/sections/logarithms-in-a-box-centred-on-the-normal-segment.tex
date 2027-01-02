@@ -1,0 +1,56 @@
+% !TeX root = ../surface-characters.tex
+\section{垂線を中心とする箱での対数の収束}
+\label{sec:logarithms-in-a-box-centred-on-the-normal-segment}
+
+\begin{proposition}\label{prop:logarithms-in-a-box-centred-on-the-normal-segment}
+$Z_r$ が測度付きで収束する部分列で，拡大座標の各 $K_k$ において
+\begin{equation}\label{eq:logarithms-in-a-box-centred-on-the-normal-segment}
+      W-\log d_r\longrightarrow\log\omega(Y_1),\qquad
+             \phi\longrightarrow-\log a_b\qquad\text{$L^1(dz)$ で}
+\end{equation}
+となる．
+\end{proposition}
+\begin{proof}
+\proofstep{例外となる高さ}
+まず二進の $r$ とする．
+\eqref{eq:boxes-with-the-horizontal-energy}を
+$g=\theta_r w^{1/4}$ に使い，
+\eqref{eq:boxes-with-the-neumann-energy}も使うと，
+測度 $O(r^{1/8})$ の高さを除いて
+\[
+   \sup_{|X|<k}|g(X,Y_1)-g(0,Y_1)|\le r^{1/6},\qquad
+         \int_{-k}^k w\,|\partial_Xs|^2\,dX\le r^{1/2}
+\]
+である．実際，第一の例外の測度は
+$O(r^{1/2-4\tau-1/3})$，第二は $O(r^{1/2-\tau})$ である．
+残りでは $g(0,Y_1)\ge c r^{1/12}$ なので $w\ge g^4\ge c' r^{1/3}$
+となる．従って $s$ の水平線分上の振動は $O(r^{1/12})$ である．
+垂線上の極限 \eqref{eq:the-speed-along-a-normal-segment}と合わせ，
+その線分上でほとんど至る所 $\theta_r=1$ となり，
+\[
+    |W(X,Y_1)-W(0,Y_1)|+|\phi(X,Y_1)+\log a_b|
+                                         \le C r^{1/12}
+\]
+を得る．任意の $r$ でも，直上の二進半径での大きい箱のこの評価を
+使えば定数倍の範囲で同じ主張を得る．
+
+\proofstep{例外部分の積分}
+$K_k$ の除いた部分を $S_r$ とする．
+\eqref{eq:boxes-with-the-full-energy}は箱の積分については
+任意の $r$ にも使える．$W-\log d_r$ は $S_r$ の外で有界なので，
+Poincaré の不等式により
+$\|W-\log d_r\|_{L^2(K_k)}\le C r^{-\tau/2}$ となる．
+従って $S_r$ 上でのその絶対積分は $O(r^{1/16-\tau/2})$ である．
+$|\log d_r|=O(1+|\log r|)$ だから，そこでは $|W|$ の積分も
+零に近づく．
+
+一方，$\phi_+$ の指数は箱で二乗積分が有界である．
+これは \eqref{eq:the-two-strong-convergences-in-the-boxes}から従う．
+負の部分には $-\phi\le |W|+\log(1+ws)$ を使う．
+もとの座標で $ws$ は可積分なので，
+拡大した箱での積分は $O(r^{-2})$ 以下である．
+従って $S_r$ 上の $\log(1+ws)$ の積分は
+$|S_r|\log(1+C r^{-2}/|S_r|)$ 以下であり，零に近づく．
+これらと \eqref{eq:the-strong-limit-of-the-density}の垂線上の
+局所一様収束により主張が従う．
+\end{proof}

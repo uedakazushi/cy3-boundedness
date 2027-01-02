@@ -1,0 +1,37 @@
+% !TeX root = ../surface-characters.tex
+\section{密度の三乗に対する相対誤差つきの凹性}
+\label{sec:a-relative-concavity-estimate-for-the-cube}
+
+もとの垂線上で $f(y)=w(x_0,y)^3$ とおく．
+この節以後 $\delta=1/40$ とする．
+
+\begin{theorem}\label{thm:a-relative-concavity-estimate-for-the-cube}
+ほとんど全ての $x_0$ に対して，各固定した $k\ge2$ と
+十分小さい全ての $r>0$ で，$[1/k,k]$ 上の非負凹関数
+$B_r$ をとって
+\begin{equation}\label{eq:a-relative-concavity-estimate-for-the-cube}
+       \sup_{1/k\le Y_1\le k}|f(rY_1)-B_r(Y_1)|
+                                          \le C_{b,k} r^\delta f(r)
+\end{equation}
+とできる．
+\end{theorem}
+\begin{proof}
+二進の $r$ で $I_{2k}$ を用いる．
+補題\ref{lem:the-fourth-root-on-a-normal-segment}より
+$w(x_0,rY_1)^{1/4}$ と $\sqrt{H_r}$ の差は $O(r^{3/25})$ である．
+両者は $[1/k,k]$ で $O(d_r^{1/4})$ であるから，
+それぞれの十二乗の差は
+\[
+      C d_r^{11/4}r^{3/25}
+                  \le C' d_r^3 r^{3/25-(1/3+\tau)/4}
+                  \le C' d_r^3 r^\delta
+\]
+以下となる．$d_r^3\asymp f(r)$ により，
+前節の $C_r$ を $B_r$ に使える．
+任意の $r$ では直上の二進の半径で $2k$ を使い，
+\eqref{eq:comparing-the-density-with-the-ball}により右辺を
+定数倍の範囲で比較すればよい．
+\end{proof}
+
+測度付き接空間で密度の三乗が凹であることだけからは，
+ここで得たような半径の冪による誤差評価は従わない．

@@ -1,0 +1,42 @@
+% !TeX root = ../surface-characters.tex
+\section{接線方向の誤差を密度で割った積分}
+\label{sec:the-borderline-integral-of-the-tangential-energy}
+
+\begin{corollary}\label{cor:the-borderline-integral-of-the-tangential-energy}
+ほとんど全ての垂線上で，もとの座標の量
+\[
+                      D_0=|D\phi|+\sqrt{\Pi_{xx}}
+\]
+を用いると，十分小さい固定した $y_0>0$ に対して
+\begin{align}
+    \int_0^y D_0(x_0,t)\,dt&=o(y^{1/3}),\notag\\
+    \int_y^{y_0}\frac{D_0(x_0,t)}{w(x_0,t)}\,dt
+                           &=o\big(\sqrt{\log(y_0/y)}\big)
+                                                \quad(y\downarrow0).
+                        \label{eq:the-borderline-integral-of-the-tangential-energy}
+\end{align}
+さらに $y_j=2^{-j}y_0$ とすると
+\begin{equation}\label{eq:square-summability-on-dyadic-normal-segments}
+          \sum_{j\ge0}
+             \left(\int_{y_{j+1}}^{y_j}\frac{D_0(x_0,t)}{w(x_0,t)}
+                                                \,dt\right)^2<\infty .
+\end{equation}
+\end{corollary}
+\begin{proof}
+命題\ref{prop:integrable-errors-along-a-normal-segment}の証明で
+$\int_0^{y_0}wD_0^2\,dt<\infty$ を得ている．
+第一式は $\int_0^y w^{-1}\,dt\le C y^{2/3}$ と
+$\int_0^y wD_0^2\,dt\to0$ による．
+残りの評価は，任意の $0<z<y\le y_0$ で
+\[
+      \left(\int_z^y D_0/w\,dt\right)^2
+         \le \int_z^y wD_0^2\,dt\int_z^y w^{-3}\,dt
+         \le C_b \log(y/z)\int_z^y wD_0^2\,dt
+\]
+を使う．実際，第二式では上端の固定部分を除いて
+残りの二乗積分を任意に小さくできる．
+また比が二の区間では右辺をそのまま加えられる．
+\end{proof}
+
+従って密度で割った積分の各段での変化は零に近づく．
+全段の絶対和の有限性はこの系からは従わない．
