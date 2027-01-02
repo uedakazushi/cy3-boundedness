@@ -1,0 +1,53 @@
+% !TeX root = ../interval-cylinders.tex
+\section{一次元の因子に残る密度}\label{sec:cylinder-one-density}
+
+\begin{proposition}\label{prop:cylinder-one-density}
+$l=1$ のとき因子 $K$ は閉区間または円周であり，
+その長さ座標を $y$ として $\nu=\rho(y)\,dy$ と書くと，
+$\rho^{1/3}$ は内部で凹である．円周の場合は $\rho$ は定数であり，
+垂直方向の接続作用素 $S_v$ は零である．
+\end{proposition}
+\begin{proof}
+第\ref{sec:cylinder-vertical}節の冒頭より $Y=0$ である．
+$\rho$ は \cite[定理1.1]{KL} により内側で正の局所 Lipschitz 関数である．
+$E=\R a$，$a=\partial_y$ として
+\[
+                     V=\R n_0\oplus W_3,\qquad
+                     W_3=L\cap a^\perp
+\]
+と書く．$S_v$ は $e,n_0$ を消すので $C_v=0$ となり，
+$H_{v n_0}=H_{n_0 v}=0$ となる．
+さらに $S_{n_0}a=0$ である．実際その垂直成分は
+$H_{n_0 v}$ と $a$ の内積であり，水平成分も零である．
+$L$ 上の自己双対二形式の標準基底に対応する三つの複素構造を
+$I_1,I_2,I_3$ と書く．$S_{n_0}$ はこれらと可換であり，
+$a,I_1 a,I_2 a,I_3 a$ が基底だから $S_{n_0}=0$ である．
+同じく全ての $S_v$ は
+\[
+              M:W_3\longrightarrow W_3,\qquad M(v)=S_v a
+\]
+だけで決まる．$\langle M(v),w\rangle=\langle H_{vw},a\rangle$ なので
+$M$ は対称である．
+
+$h=\rho'/\rho$ とする．内側で $f'=1/\rho$ なる局所調和関数をとる．
+その Hessian は $f''=-h f'$ であり，
+\eqref{eq:cylinder-trace}より $\tr M=h$ となる．
+この跡の式は内側での調和関数の持ち上げを使ってもよく，
+正の勾配下界があるため局所枠がとれる．
+\eqref{eq:cylinder-bochner}により
+\[
+                  - h'\ \ge\ |M|^2\,dy\ \ge\ \tfrac13 h^2\,dy
+\]
+が分布の意味で成立する．最初の不等式の右辺は，
+直線変数に依存するとき非負の積分一の関数で平均する．
+実際，$q=f'$ とすれば，左辺の Bochner 測度は
+$D_y(\rho q q')=D_y(-h q)$ であり，$D_y$ は分布微分を表し，
+右辺は $(h^2+|M|^2)q\,dy$ である．$h q$ が局所有界変動となり，
+$q'=-h q$ を用いて正の $q$ を除けばよい．
+従って $(\rho^{1/3})''\le0$ である．円周では周期性より定数で，
+$h=0$ から $M=0$ を得る．
+\end{proof}
+
+合成曲率次元条件 $\RCD(0,5)$ だけからの一次元の凹性の冪は
+$1/4$ である．ここでの $1/3$ は $n_0$ が平行であり
+垂直方向の跡に寄与する成分が三つに限られることによる．

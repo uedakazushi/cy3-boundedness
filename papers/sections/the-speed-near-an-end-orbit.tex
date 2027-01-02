@@ -1,0 +1,44 @@
+% !TeX root = ../interval-cylinders.tex
+\section{端の軌道の近くでの速度}\label{sec:cylinder-end-speed}
+
+\begin{proposition}\label{prop:cylinder-end-speed}
+$l=2$ のとき $Y=0$ がほとんど至る所で成り立つ．
+\end{proposition}
+\begin{proof}
+非零と仮定し補題\ref{lem:cylinder-orbit-angle}を用いる．
+以下は \cite[命題19.4]{XLi} の議論に
+補題\ref{lem:cylinder-rotation}を組み合わせるものである．
+$L_0=|dz|=1/t\ge1$ は内部で局所有界かつ局所 Sobolev であり，
+$Y=t^2\nabla z$ は内在的な共変微分をもつ．
+不変な Sobolev 関数は，Lipschitz 近似を軌道平均することにより，
+内部で $y$ についての局所 Sobolev 関数である．
+$Yt=0$ なので Hessian の単位勾配方向の列 $dL_0$ は勾配に直交し，
+対称性から $|\operatorname{Hess}z|^2\ge2|dL_0|^2$ である．
+また $\nabla Y$ は歪対称なので $|\nabla Y|^2=2|dt|^2$ である．
+\eqref{eq:cylinder-bochner}，\eqref{eq:cylinder-Y}から
+\[
+       \tfrac12\Delta_K L_0^2
+               \ge (2|dL_0|^2+t^{-4}|\nabla Y|^2)\nu=4|dL_0|^2\nu .
+\]
+必要なら直線方向に非負の積分一の関数を掛けて試験する．
+非負の Lipschitz 関数 $\varphi$ で内部に台をもつものについて
+$\varphi L_0^{-4}$ で試験する．有界非負の Sobolev 試験は
+エネルギーとほとんど至る所での有界な近似により使える．
+$|dL_0|^2$ の項は相殺され
+$\int\langle d(t^2),d\varphi\rangle\,d\nu\ge0$ を得る．
+従って $\rho(t^2)'$ は内部で非増加な代表をもつ．
+
+$y=0$ の軌道は一点だから，\cite[定理11.1]{XLi} より
+$\int_0^b\rho(y)\,dy\le C b^2$ である．
+各 $(b/2,b)$ での Cauchy--Schwarz により
+$\int_0^b 1/\rho(y)\,dy=+\infty$ である．
+$\rho(t^2)'$ が内部で一度でも正の値をとれば端へ積分して
+$t^2$ の有界性に反するので，$t^2$ は非増加である．
+従って $t$ にはこの端で正の下界がある．
+$\exp(2\pi\ii z/P_0)$ の微分はこの固定点を除く近傍で有界となる．
+この円周値関数は点を越えて Sobolev に延長できる．実際，
+半径 $b$ 以内で零，半径 $2b$ 以遠で一の切断を微分 $O(1/b)$ で掛けると，
+球の体積上界からエネルギーが有界である．弱極限をとって局所性を使えば
+微分は有界である．よって Sobolev-to-Lipschitz により連続な延長が得られ，
+同変性が固定点でも成立して矛盾する．
+\end{proof}

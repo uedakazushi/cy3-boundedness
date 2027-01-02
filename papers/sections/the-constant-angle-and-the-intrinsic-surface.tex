@@ -1,0 +1,72 @@
+% !TeX root = ../interval-cylinders.tex
+\section{一定の角度と因子の内在的な曲率}\label{sec:cylinder-surface-geometry}
+
+\begin{proposition}\label{prop:cylinder-surface-geometry}
+$l=2$ のとき，ある一定の単位ベクトル $p=(p_1,p_2,p_3)\in\R^3$ と
+因子の単位面積形式 $\sigma$ があり
+\[
+          E\subset L,\qquad B_j=p_j\sigma,\qquad
+                    \nu=w_0\HH^2\quad(w_0>0)
+\]
+となる．$K$ は曲率非負の Alexandrov 曲面であり，
+位相的に二次元球面であるか，平坦な二次元トーラスに等長である．
+\end{proposition}
+\begin{proof}
+命題\ref{prop:cylinder-end-speed}より $E\subset L$ である．
+直交する単位二方向での三つの自己双対二形式の評価の二乗和は一なので，
+補題\ref{lem:cylinder-top}より $w$ は正の定数 $w_0$ であり，
+$B_j=p_j\sigma$ と書ける．全ての小球で面積と質量が半径の二乗に
+比較できるから，整流可能な全測度部分の補集合は $\HH^2$ 零集合であり，
+$\nu=w_0\HH^2$ である．
+
+$L$ 上で係数 $p$ の自己双対二形式の定める直交複素構造を $I$ とする．
+これは $E$ を保ち，$\sigma$ はその向きの面積形式である．
+$W=L\cap E^\perp$ とし，$V=\R n_0\oplus W$ と書く．
+補題\ref{lem:cylinder-rotation}の計算で
+$t=0,s=1,n=n_0$，$z=I X,C=I B$ とおく．
+対称性より $D_n=E_n=0$，$E_B=D_C$，$D_B=-E_C$ である．
+$n_0$ が平行なので $C_n=0$ から $A_n=0$ となる．
+すると $[n,B]=[n,C]=0$，$[B,C]=A_B B+A_C C$ であり，
+像の中心性から $A_B=A_C=0$ となる．
+特に括弧は零であり，$C_v=0$ が全ての $v$ で成り立つ．
+$P=H_{BB}$ とすれば $H_{BC}=I P$，$H_{CC}=-P$，
+$H_{n a}=0$ である．従って \eqref{eq:cylinder-trace} から
+$\Delta_K f=\tr\operatorname{Hess}_K f$ を得る．
+ここでは因子の試験を直線の方向に一定に延長して使った．
+固有関数の有限和によるグラフノルムでの近似と
+\cite[定理2.14]{HS} の積分評価で全定義域に移せる．
+
+内在的な Hessian の二乗長は $(\Delta_K f)^2/2$ 以上なので，
+\cite[定理2.14，定義2.11，2.12]{HS} により $\RCD(0,2)$ である．
+Lytchak--Stadler \cite[定理1.1]{LS} により曲率非負の Alexandrov 曲面を得る．
+また $S_\sigma$ は閉じており，補題\ref{lem:cylinder-top}により
+球面の面積形式の引き戻しで非零のものがある．
+$H^2(K,\R)=0$ ならばその写像が定める複素直線束のある正の冪が
+自明になり，補題\ref{lem:cylinder-line-curvature}の計算で
+積分が零になる．従って $K$ は閉向き付け可能曲面である．
+\cite[第19.6節末尾]{XLi} の曲面の分類を使えば，基本群が有限なら球面，
+無限なら普遍被覆が直線を分裂するので平面となり平坦トーラスである．
+\end{proof}
+
+\begin{corollary}\label{cor:cylinder-vertical-shape}
+水平方向の周囲の接続は $U,V$ をそれぞれ保ち，
+$E$ 上で内在的な接続となる．$H(D)$ を $D\in U$ に対し
+$V$ 上で行列 $\langle H_{ab},D\rangle$ をもつ対称作用素とする．
+任意の単位 $B\in W$ に対し $(B,IB)$ に関して
+\[
+  H(e)=0,\qquad H(D)n_0=0,\qquad
+  H(D)|_W=\begin{pmatrix}
+       \langle P,D\rangle&\langle I P,D\rangle\\
+       \langle I P,D\rangle&-\langle P,D\rangle
+                    \end{pmatrix},\qquad P=H_{BB}.
+\]
+特に $|P|$ は $B$ によらない．
+\end{corollary}
+\begin{proof}
+前証明と補題\ref{lem:cylinder-vertical}より $C_v=0$ であり，
+勾配の内積の微分則と Hessian の対称性から水平ブロックは
+内在的な接続である．行列の二乗は $|P|^2|\pr_E D|^2$ 倍の単位行列である．
+\end{proof}
+
+この $I$ は $L$ 上で係数が一定の組合せなので，周囲の接続についても
+平行である．これは近似多様体の複素構造を変更したという主張を含まない．

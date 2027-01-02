@@ -1,0 +1,57 @@
+% !TeX root = ../interval-cylinders.tex
+\section{曲面上の軌道と角座標}\label{sec:cylinder-orbit-angle}
+
+$l=2$ で $Y$ が $L^2$ で非零であると仮定する．
+流れの閉包 $G$ は再び正の次元のトーラスである．
+補題\ref{lem:cylinder-no-character}の証明に使ったのは
+\eqref{eq:vanishing-alpha} だけであり，
+補題\ref{lem:cylinder-local-character}のうち
+非推移性と自由軌道がほとんど全てであることもそのまま使える．
+固定点についてはここで改めて調べる．
+
+\begin{lemma}\label{lem:cylinder-orbit-angle}
+$G$ は円周で，商は閉区間であり，端の一方は固定点の像である．
+商を $[0,a]$，その座標を $y$ とし，$y=0$ に固定点があるとする．
+内部では作用が自由で，流れの周期を $P_0>0$ とすれば
+局所 Lipschitz な角座標 $z\in\R/P_0\Z$ があり
+\begin{equation}\label{eq:cylinder-harmonic-angle}
+     z(\phi_\tau p)=z(p)+\tau,\qquad
+     dz=t^{-2}Y^\flat,\qquad \Delta_K z=0,\qquad
+     d\nu=\rho(y)\,dy\,dz/P_0 .
+\end{equation}
+Laplacian は局所実持ち上げで考える．$\rho$ は内部で正かつ
+局所 Lipschitz である．
+\end{lemma}
+\begin{proof}
+\cite[第19.3，19.4節]{XLi} に従う．商は
+\cite[定理1.1]{GKMS} より $\RCD(0,5)$ で，本質次元 $k$ は正である．
+自由軌道の近くで，基本指標の角度の組と商写像は
+$G$ と商の開集合の積への Lipschitz 写像を定める．
+像測度は Haar 確率測度と商の測度の積である．
+整流可能性と密度 \cite[定理2.9，2.11]{BPS} より，
+二次元の整流可能な部分の像にこの積測度が集中するから
+$\dim G+k\le2$ である．よって両者が一次元であり，商は
+\cite[定理1.1]{KL} により円周か閉区間で，密度には上記の性質がある．
+
+内点の両側に近い自由軌道を選び，最短線分を両軌道間の距離を
+実現する最短線に持ち上げる．中間点の安定化群で後半だけを移しても
+最短線なので Deng \cite[定理1.3]{Deng} の非分岐性から終点が固定され，
+安定化群は自明である．固定点がなければ，大域的な非零次数の
+同変円周値関数が作れる．閉区間のときは両端を結ぶ最短線が連続切断を与え，
+両端の有限な安定化群の位数の公倍数の指標をとる．
+円周のときは短い弧で同じ作り方を用いて端で回転してつなぎ，
+最後の弧の中で連続に回転を変えて切断を作る．
+切断と作用によるコンパクトな積からの商写像を使えば指標は連続であり，
+補題\ref{lem:cylinder-local-character}と同じ平均で Lipschitz にできる．
+補題\ref{lem:cylinder-no-character}に反する．
+
+自由軌道上の角座標を流れの時間に合わせて $z_0$ とする．
+$|dy|=1$，$Yy=0$，$Yz_0=1$ なので $t$ は局所的に正の下界をもつ．
+$\langle dz_0,dy\rangle$ は不変な有界関数だから
+$y$ の関数であり，これを $y$ について積分したものを $z_0$ から引くと
+$dz=t^{-2}Y^\flat$ である．$t$ は不変であり，
+$Y$ の発散が零だから軌道方向の積分で $\Delta_K z=0$ となる．
+この構成は小区間ごとに行える．異なる座標の差は定数なので，
+区間の内部で一つの角座標にできる．
+測度の式は不変性から従う．
+\end{proof}

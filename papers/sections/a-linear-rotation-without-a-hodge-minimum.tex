@@ -1,0 +1,67 @@
+% !TeX root = ../interval-cylinders.tex
+\section{二次元の因子と四次元での基底の回転}\label{sec:cylinder-rotation}
+
+$l=2$ とする．$t=|Y|$，$s=\sqrt{1-t^2}$ とする．
+本節の $s,t$ は球体積から得た列 $s_i,t_i$ とは異なる．
+$Y$ が局所的に Sobolev ベクトル場となる所で次を使う．
+
+\begin{lemma}\label{lem:cylinder-rotation}
+$t>0$ の所で $\nabla Y$ は歪対称であり，
+\begin{equation}\label{eq:cylinder-Y}
+                  \sum_{a,b}|\langle H_{ab},Y\rangle|^2
+                                        \ge|\nabla Y|^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+\cite[補題19.3]{XLi} の四次元での計算を，
+$\Theta|_U$ が零であるという仮定を外して行う．
+$t=1$ では $Y=n_0$ であり，平行性と微分の局所性から
+$\nabla Y=0$ である．以下 $0<t<1$ とする．
+\[
+             X=Y/t=t n_0+s w,\qquad n=s n_0-t w
+\]
+と書く．$w$ は $L$ の単位ベクトルであり，
+$X$ に直交する $E$ の単位ベクトル $z$ は $L$ 内で $w$ と直交する．
+ここで $L$ 上の自己双対二形式のうち
+$w^\flat\wedge z^\flat+*_L(w^\flat\wedge z^\flat)$ が定める
+直交複素構造を $I$ とする．
+$I w=z$ である．$S_v|_L$ は全ての自己双対二形式を保つから
+$I$ と可換であり，この複素構造でも複素跡が零である．
+この選択は一点ごとの代数に使うだけで，$I$ を微分しない．
+
+$(w,z,B,C)$ を $C=I B$ で正規直交枠に完成する．
+$V$ の基底は $(n,B,C)$ である．$a$ をこのいずれかとして
+\[
+\begin{array}{ll}
+ S_a w=A_a z+D_a B+E_a C,& S_a z=-A_a w-E_a B+D_a C,\\
+ S_a B=-D_a w+E_a z-A_a C,& S_a C=-E_a w-D_a z+A_a B .
+\end{array}
+\]
+従って
+\[
+        H_{an}=t A_a z,\quad
+        H_{aB}=s D_a X-E_a z,\quad H_{aC}=s E_a X+D_a z .
+\]
+対称性から
+$D_n=E_n=A_B=A_C=0$，$E_B=D_C$，$D_B=-E_C$ となる．
+$[B,C]=0$ で，$[n,B],[n,C]$ の $(B,C)$ 成分は
+\[
+                \begin{pmatrix}
+                       tD_B&A_n+tE_B\\
+                       -A_n+tE_B&-tD_B
+                \end{pmatrix}
+\]
+の二列である．補題\ref{lem:cylinder-vertical}により行列式は零で，
+$A_n^2=t^2(D_B^2+E_B^2)$ を得る．
+
+$n_0=Y+sn$ の平行性により $\nabla Y=-s C_n$，
+$C_n$ は $(X,z)$ 上で係数 $sA_n$ の回転を与える．
+これは $s,t$ に正の閾値を設けて計算できる．
+従って
+\[
+               |\nabla Y|^2=2s^4 A_n^2,\qquad
+               \sum_{a,b}|\langle H_{ab},Y\rangle|^2
+                    =2s^2t^2(D_B^2+E_B^2)=2s^2 A_n^2 .
+\]
+これで \eqref{eq:cylinder-Y} が従う．
+\end{proof}

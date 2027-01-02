@@ -1,0 +1,33 @@
+% !TeX root = ../interval-cylinders.tex
+\section{角度と整三次類の第一極小値}\label{sec:cylinder-angle-minimum}
+
+$\lambda_{j,i}$ を整三次類の調和ノルムの第 $j$ 逐次極小値とする．
+
+\begin{proposition}\label{prop:cylinder-angle-minimum}
+第\ref{sec:interval-cylinders-setting}節の二つの仮定を置く．
+$l=2$ とし，命題\ref{prop:cylinder-surface-geometry}で $|p_1|<1$ とする．
+このとき
+\[
+    \lambda_{1,i}\le C\sqrt{V_i}/r_i^2=o(D_i^{-3/5}),\qquad
+                         \liminf_i\lambda_{2,i}>0 .
+\]
+$b_3(X_i)>2$ のときは十分先で \cite[定理18.1]{Short} の第二の場合である．
+\end{proposition}
+\begin{proof}
+補題\ref{lem:cylinder-top}で $S_\sigma(f^*\omega)\ne0$ なる
+$f:K\to S^2$ を選ぶ．命題\ref{prop:cylinder-common-phase}の
+証明の球面の持ち上げを使えば，整三次類 $z_i$ について
+\[
+ \|z_i\|\le C\xi_i,\qquad
+        Z_i(z_i)/\xi_i\longrightarrow
+           \frac{a}{\sqrt8}(p_2+\ii p_3) S_\sigma(f^*\omega)\ne0 .
+\]
+$\xi_i=\sqrt{V_i}/r_i^2$ については
+$V_i\le C r_i^2s_i^3=o(r_i^5)$ より
+$D_i^{3/5}\xi_i=6^{-1/10}V_i^{2/5}/r_i^2\to0$ である．
+第三 Betti 数が二より大きく \cite[定理18.1]{Short} の第一の場合なら，
+上記の周期は絶対値が $O(\xi_i^{1+1/128})$ になるので矛盾する．
+第二の場合は同定理から第二極小値の下界を得る．
+第三 Betti 数が二なら交叉数から
+$\lambda_{1,i}\lambda_{2,i}\ge1$ である．
+\end{proof}

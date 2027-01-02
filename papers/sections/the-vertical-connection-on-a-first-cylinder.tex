@@ -1,0 +1,95 @@
+% !TeX root = ../interval-cylinders.tex
+\section{残る二つの次元での垂直接続}\label{sec:cylinder-vertical}
+
+ここからは $l=1,2$ とし，第\ref{sec:cylinder-restrictions}節の
+六次元空間において
+\[
+       n_0=Je,\qquad U=\R e\oplus E,\qquad V=U^\perp
+\]
+とおく．$V$ を垂直空間と呼ぶ．
+\cite[第14.2，18.1，18.6節，系18.6]{XLi} の周囲の接続と
+垂直方向の括弧について，用いる仮定を整理する．
+
+$l=1$ の場合に先に $Y=0$ を確認する．
+Kitabeppu--Lakzian \cite[定理1.1]{KL} により $K$ は閉区間か円周である．
+閉区間では長さ座標の実数値 Lipschitz 関数の微分は
+任意の有界可測関数を係数にもてるので，発散零から $Y=0$ である．
+円周では同じ議論を積分零の係数に使い，残る定数係数には
+\eqref{eq:vanishing-alpha}の角度の試験を使えばよい．
+
+\begin{lemma}\label{lem:cylinder-vertical}
+$U$ に適合した正規直交枠の中で，垂直方向 $v$ の接続作用素を
+$S_v$ と書く．スカラーの垂直微分は零であり，
+$S_v$ は歪対称で $e,n_0$ を消し，$L$ 上の標準的な
+三つの自己双対二形式を保つ Lie 代数に属する．
+$e,n_0$ は水平方向にも平行である．
+$X\in U,\ v,w\in V$ に対し
+\[
+  C_v X=(S_v X)_U=(\nabla_X^{\mathrm{amb}}v)_U,\qquad
+  H_{vw}=-(S_v w)_U=H_{wv},\qquad [v,w]=S_v w-S_w v\in V .
+\]
+ここで $\nabla^{\mathrm{amb}}$ は周囲の六次元空間の接続である．
+$C_v$ は歪対称である．垂直の正規直交枠を $(v_a)$ とし
+$H_{ab}=H_{v_a v_b}$ と略記すると，試験関数について
+\begin{equation}\label{eq:cylinder-trace}
+              \Delta f-\tr\operatorname{Hess} f
+                   =\left\langle\sum_a H_{aa},\nabla f\right\rangle .
+\end{equation}
+垂直次元三では括弧は階数一以下で，像は中心に含まれる．
+\end{lemma}
+\begin{proof}
+固有関数の持ち上げと直線座標の持ち上げの勾配から実独立な
+$l+1$ 本をとる．この中に複素独立な二本があれば，
+それらの $J$ 倍および正則体積形式の実部，虚部の二重縮約で
+六次元を張る．元の勾配を保ったまま成分を追加し，
+行列式に下限を置いた可算個の領域で枠をとる．
+平行な交代形式での縮約は，Hessian が対称なので発散零であり，
+勾配の一様上界と Hessian の局所二乗積分の上界から
+\cite[式(18.1)]{XLi} の条件を満たす．
+$l=2$ なら実三平面に必ず複素独立な二本がある．
+$l=1$ では既に $Y=0$ なので，この場合も二本は複素独立である．
+
+接続は帯の上での共変微分の係数の弱極限であり，勾配の内積と平行形式の
+評価の強収束により計量と平行形式の微分則が成立する．
+垂直微分ではスカラーの項が消えるので $S_v\in\mathfrak{su}(3)$ である．
+直線座標の Hessian の局所二乗平均が零に近づくことから
+$e$，従って $n_0$ が平行である．$L$ 上での主張は
+$\kappa,\iota_e\Theta$ を保つことによる．
+残る接続の式は持ち上げの混合 Hessian の対称性，垂直成分の
+Hessian の対称性とその跡の公式
+\cite[式(19.2)とその直後]{XLi} である．
+最後の主張には \cite[定理18.1，系18.6]{XLi} を局所的に使う．
+同定理の仮定は枠に対するものであり，三平面がもとの $J$ で
+複素直線を含むという条件を必要としない．
+ここでは同論文の命題10.3と第9節の球体積の比較を含め，
+垂直の括弧についての結果に依存している．
+\end{proof}
+
+\begin{lemma}\label{lem:cylinder-bochner}
+$K$ 上の局所調和関数 $f$ について
+\begin{equation}\label{eq:cylinder-bochner}
+   \tfrac12\Delta_K |df|^2\ \ge\
+    \left(|\operatorname{Hess}_K f|^2+
+                    \sum_{a,b}|\langle H_{ab},\nabla f\rangle|^2\right)\nu .
+\end{equation}
+右辺が直線変数にも依存するときは両辺を円筒上の測度として比較する．
+一般の熱流の試験関数では左辺から
+$\langle d\Delta_K f,df\rangle\nu$ を引いた形で成り立つ．
+\end{lemma}
+\begin{proof}
+\cite[式(19.3)，補題21.2の証明]{XLi} の局所計算を使う．
+直線に一定に延長して，調和関数なら
+\cite[系4.12，定理4.4]{AH} の局所調和近似，
+熱流なら \cite[補題10.2]{XLi} による切断を伴う持ち上げを使う．
+適当な小さい球で勾配に一様上界があり，
+Hessian の水平ブロックは極限で勾配の内積の微分則により
+内在的な Hessian，垂直ブロックは
+$\langle H_{ab},\nabla f\rangle$ となる．
+非負の内側の試験で滑らかな Bochner 公式を積分し，
+両ブロックの二乗の和の下半連続性を用いる．
+右辺の成分の極限は正の行列式の閾値を用いてとり，
+その後，閾値を下げてほとんど至る所を尽くす．
+左辺の収束は，調和関数の場合は勾配の二乗長の弱微分と試験の
+勾配の強収束から，熱流の場合は
+補題\ref{lem:cylinder-hessian}の最後の積分公式と同じ部分積分から従う．
+\end{proof}

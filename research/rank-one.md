@@ -1,6 +1,6 @@
 # 原始次数と整構造
 
-2027-01-02　v24.6　本文と同じ仮定・記号を用いる。本文の証明は [曲線稿](../papers/cy3-boundedness.tex) を参照。
+2027-01-02　v24.7　本文と同じ仮定・記号を用いる。本文の証明は [曲線稿](../papers/cy3-boundedness.tex) を参照。
 
 ## 1. 目標の強さと曲線による帰着
 
@@ -1019,3 +1019,9 @@ $G=\mathrm{const}\cdot E$ の特別な場合には、線形な尺度変更後に
 [区間の円筒稿補題20.1](../papers/sections/a-hessian-measure-on-the-cross-section.tex) は、円筒の因子だけを閉多様体の極限とみなす必要を避ける。因子上で正時刻に熱流をかけ、直線に沿って一定の帯を作り、レゾルベントで近似する。Bochner 公式の右辺を部分積分して、Hessian の二乗の弱極限を積測度と同定できる。帯での勾配上界を一に戻す際に、まず関数を固定して近似列の極限をとる。熱流の長さが変わるとき、持ち上げに使ったレゾルベントの定数を一様とする必要はない。
 
 [命題24.1](../papers/sections/the-signed-differential-of-the-first-two-form.tex) では三次元の星の符号が極限双対性稿命題27.1の四次元の式と逆になる。二つの星の外積は向きによらず、自己双対二形式の三つ組を三平面に制限すると [命題26.1](../papers/sections/a-positive-integral-in-three-horizontal-dimensions.tex) の積分が一つの正の符号をもつ。これによって三次元の因子を除ける。二次元では因子上の二形式の空間が一点ごとに一次元であり、同じ二つの周期の検出には別の尺度との比較が必要になる。
+
+### 円筒の軸と一定の角度
+
+[区間の円筒稿補題29.1](../papers/sections/a-linear-rotation-without-a-hodge-minimum.tex) で四次元の複素構造を一点ごとに選び直せるのは、軸の方向とその $J$ 倍が周囲の接続で平行で、直交四空間の自己双対二形式が全て保たれるためである。微分するのは射影したベクトル場である。[命題32.1](../papers/sections/the-constant-angle-and-the-intrinsic-surface.tex) が得られた後は、因子の接平面を保つ複素構造の係数を一定にできる。正則体積形式の位相はさらに別に選ぶ。第一の円筒の周期が非零ならその位相は符号を除いて決まり、次の長さで作る小さい三次類とも周期の面積を比較できる。
+
+一次元の因子では [命題34.1](../papers/sections/the-density-on-a-one-dimensional-cross-section.tex) の行列 $M$ が密度の変化を決める。円周なら消えるが、区間での三乗根の凹性だけからは、端で密度が零になることを排除できない。

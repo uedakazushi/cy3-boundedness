@@ -4415,4 +4415,40 @@ def check_three_plane_test():
 
 check_three_plane_test()
 
+def check_cylinder_rotation():
+    """Section 29, and exponents in Sections 33 and 34 of Interval cylinders."""
+    from sympy import Matrix, eye, symbols, expand
+    a,d,f,s,t = symbols('a d f s t')
+    def generator(x,y,z):
+        return Matrix([[0,-x,-y,-z],[x,0,z,-y],
+                       [y,-z,0,x],[z,y,-x,0]])
+    I = Matrix([[0,-1,0,0],[1,0,0,0],[0,0,0,-1],[0,0,1,0]])
+    J = Matrix([[0,0,-1,0],[0,0,0,1],[1,0,0,0],[0,-1,0,0]])
+    A = generator(a,d,f)
+    for k in (I, J, I*J):
+        assert A*k == k*A
+        assert (A*k).trace() == 0
+    w,z,B,C = eye(4).columnspace()
+    S = [generator(a,0,0),generator(0,d,f),generator(0,f,-d)]
+    vertical = Matrix.hstack(-t*w,B,C)
+    horizontal = Matrix.hstack(s*w,z)
+    for j in (0,1):
+        H = Matrix.vstack(*[-horizontal[:,j].T*m*vertical for m in S])
+        assert H == H.T
+        if j == 0:
+            assert expand(t**2*(H*H).trace() - 2*s**2*t**2*(d**2+f**2)) == 0
+    brackets = Matrix.hstack(*(S[0]*vertical[:,i]-S[i]*vertical[:,0]
+                               for i in (1,2)))
+    assert S[1]*C == S[2]*B
+    assert brackets[:2,:] == Matrix.zeros(2)
+    assert expand(brackets[2:,:].det()-a**2+t**2*(d**2+f**2)) == 0
+    rot = -s*horizontal.T*S[0]*horizontal
+    assert (rot.T*rot).trace() == 2*s**4*a**2
+    assert 5*(F(1,2)-F(3,5)/6) == 2
+    # (rho^alpha)'' / (alpha rho^alpha) = h' + alpha*h^2.
+    assert 3*F(1,3) == 1
+
+
+check_cylinder_rotation()
+
 print("Auxiliary equalities and finite checks passed.")
