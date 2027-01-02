@@ -1,0 +1,31 @@
+% !TeX root = ../surface-characters.tex
+\section{場が零に近づくときの分布}
+\label{sec:a-distribution-law-for-the-vanishing-field}
+
+\begin{theorem}\label{thm:a-distribution-law-for-the-vanishing-field}
+例外点 $b_*$ が存在すれば，$0<t\le s\le1$ に対し
+\begin{align}
+ m\{p<t\}&\asymp m(B_t(b_*)),\label{eq:a-distribution-law-for-the-vanishing-field}\\
+ m\{p<t,\ R>s\}&\le C(t/s)^{q_-}m(B_s(b_*)),\notag\\
+ m\{p>Ts,\ R\le s\}&\le C T^{-q_+}m(B_s(b_*))\qquad(T>0).\notag
+\end{align}
+\end{theorem}
+\begin{proof}
+第一の下界は補題\ref{lem:a-ball-with-many-small-values-near-the-minimum}
+を半径 $c t$ の球で使い，$c$ を十分小さくして倍加性を
+使えばよい．第二の上界は $s$ から半径を二倍ずつにして
+前節の第二式を足す．最後の半径を一とし，必要ならその前と重なる
+環状領域をとる．$r\ge s$ で
+$m(B_r(b_*))\le C(r/s)^{12/5}m(B_s(b_*))$
+が系\ref{cor:relative-volume-exponents-in-the-normal-plane-case}により
+成立し，$q_-\ge3>12/5$ なので幾何級数で抑えられる．
+$s=t$ として内側の球の質量を加えれば第一の上界を得る．
+閉球は開球の二倍球で抑えて倍加性を使う．第三式には $s$ から
+半減しつつ前節の第一式を使う．$r=2^{-k}s$ の項は
+$C(2^k T)^{-q_+}m(B_s(b_*))$ 以下なので足せる．
+\end{proof}
+
+従って十分大きな一定数 $K$ では，$p<t$ の集合の大部分は
+$B_{Kt}(b_*)$ に入る．実際その外の割合は
+$O(K^{12/5-q_-})$ である．最後の式は逆に
+$B_s(b_*)$ 内での大きな値を評価する．

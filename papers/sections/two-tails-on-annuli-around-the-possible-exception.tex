@@ -1,0 +1,35 @@
+% !TeX root = ../surface-characters.tex
+\section{例外点の周りの環状領域における大小の裾}
+\label{sec:two-tails-on-annuli-around-the-possible-exception}
+
+$q_+=24/(7-\epsilon)$，$q_-=24/(7+\epsilon)$ とする．
+
+\begin{proposition}\label{prop:two-tails-on-annuli-around-the-possible-exception}
+$0<s\le1$，$E_s=\{s/2<R\le s\}$ として，
+$T>0$ に対し
+\begin{align}
+     m(E_s\cap\{p>Ts\})&\le C T^{-q_+}m(B_s(b_*)),\notag\\
+     m(E_s\cap\{p<s/T\})&\le C T^{-q_-}m(B_s(b_*)).
+            \label{eq:two-tails-on-annuli-around-the-possible-exception}
+\end{align}
+\end{proposition}
+\begin{proof}
+定理\ref{thm:weak-endpoints-for-the-four-lengths}で使える
+十分小さい $a>0$ に対し，$x\in E_s$，
+$D=B_{a s/2}(x)$ とすれば
+\[
+                              N_D\asymp s
+\]
+となる．実際，下界は
+\eqref{eq:oscillation-after-removing-the-regularization}から
+従う．$s\le1/8$ のときは $D\subset B_{2s}(b_*)$ で
+二球の質量は比較できる．$\log p\le L_{2s}$ だから，
+前節の二乗の評価で上界を得る．$s>1/8$ のときは球の質量の
+下界と $p\in L^2(m)$ を使えばよい．
+
+$E_s$ をこのような球の有界個で覆う．$j=0$，
+$\sigma=1,-1$ を使い，上の比較で幾何平均を替えれば二式を得る．
+\end{proof}
+
+定数は中心と半径によらない．例外点の近くであっても
+各環状領域では正負の両方で二を超える指数を使える．

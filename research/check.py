@@ -4078,4 +4078,26 @@ def check_the_ordered_integrals():
     assert 4-R(1,3)==R(11,3) and 1-R(1,6)==R(5,6)
 check_the_ordered_integrals()
 
+# Surface characters §§338–353. Normalized Poisson data, inverse
+# moments, and both orders of the pair of volume weights.
+def check_local_inverse_powers():
+    dim,p,q,r=R(12,5),R(11,4),R(15,8),R(88,45)
+    assert dim*(1/q-R(1,8))==R(49,50)<1
+    assert dim<p<3 and R(3,2)<q<r<2
+    assert 1/p+R(1,8)+1/r==1
+    assert p/3==R(11,12)<1 and 1/(3*p/4)>1/p
+    assert R(4,11)+R(2,7)<R(2,3)
+    a,t=symbols("a t")
+    for eps in (-1,1):
+        for sigma in (-1,1):
+            for j in (0,1):
+                lam=(-1)**j*eps*sigma
+                assert expand(eps*sigma*(a-j*t)-lam*(a if not j else t-a))==0
+                L,c=R(7,12),R(lam,12)
+                m=2/(L-c)
+                assert m in (3,4) and m>dim and 1+c*m/2==L*m/2
+                assert 0<m*r/2<m
+                assert m*r/2*L/2<1+m*r/2*c/2
+check_local_inverse_powers()
+
 print("Auxiliary equalities and finite checks passed.")

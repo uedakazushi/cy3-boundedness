@@ -1,0 +1,51 @@
+% !TeX root = ../surface-characters.tex
+\section{四つの長さに対する端点での弱評価}
+\label{sec:weak-endpoints-for-the-four-lengths}
+
+\begin{theorem}\label{thm:weak-endpoints-for-the-four-lengths}
+$a>0$ を十分小さく固定すれば，$0<r\le a R(x)$，$D=D_r$，
+$T>0$ に対し
+\begin{equation}\label{eq:weak-endpoints-for-the-four-lengths}
+       \frac{m(D\cap\{y>T N_D(y)\})}{m(D)}
+                             \le C T^{-q_*}
+\end{equation}
+である．ここで $N_D(y)=(N_D(W_D^*)^{-j\epsilon})^\sigma$ である．
+\end{theorem}
+\begin{proof}
+$y$ を $N_D(y)$ で割っておく．前節の $q=\alpha q_1$，
+$\alpha=q_*/2$ は $q_1<2$ により $q_*$ 未満である．従って
+$a$ を固定して $\|y^\alpha\|_{q_1,2D}\le C$ とできる．
+$m\{y=T\}=0$ とし，
+\[
+     F=\min(y,T)^\alpha,\quad G=\alpha y^\alpha\boldsymbol1_{\{y<T\}},
+       \qquad U=F+cG
+\]
+とする．\eqref{eq:four-logarithmic-derivatives-with-the-same-source-bound}
+で定数の平行移動を施した後，折れ点を滑らかに近似してこの組を使える．
+\[
+       U^2-L^2G^2=T^{2\alpha}\boldsymbol1_{\{y>T\}}
+                     \qquad\text{ほとんど至る所}
+\]
+である．前節で $l=1,h=2$ として同じ $M,\eta,g,v$ をとる．
+$\|U\|_{q_1,2D}+\|G\|_{q_1,2D}+\|g\|_{q_0,2D}\le C$ であるから
+補題\ref{lem:eighth-powers-of-the-gradient-for-local-poisson-data}より
+$\|dv\|_{8,2D}\le Cr$ である．従って
+\[
+        \int\eta Gp^{-1}|dv|\,dm
+           \le M\|G\|_{q_1,2D}\|p^{-1}\|_{p_0,2D}\|dv\|_{8,2D}\le C M.
+\]
+最後には定理\ref{thm:removing-the-regularization-at-simultaneous-radii}
+を用いた．切断の項も
+$2M r^{-1}\|F\|_{q_1,2D}\|dv\|_{8,2D}\le C M$ である．よって
+\[
+     \|g\|_2^2\le L\|\eta G\|_2\|g\|_2+C M,\qquad
+         \|\eta U\|_2^2-L^2\|\eta G\|_2^2
+                     \le M(\eta U)_{2D}^2+2C M\le C'M .
+\]
+左辺は $T^{q_*}m(D\cap\{y>T\})$ 以上なので，倍加性から
+主張を得る．除外した $T$ では上から近づける．
+\end{proof}
+
+例えば $P_0=Z$ なら $p^{-1}$ は弱四乗，$P_0=U$ なら
+$p^{-1}$ は弱三乗であり，$p w^{-\epsilon}$ の逆数に
+替えればこれらは入れ替わる．

@@ -1,0 +1,47 @@
+% !TeX root = ../surface-characters.tex
+\section{最大点の近傍に台をもつ正の試験}
+\label{sec:a-positive-boundary-test-near-the-maximum-set}
+
+$\Gamma_+$ を，任意の相対開近傍 $G$ に対し，その中に
+コンパクトな台をもつ非負 Lipschitz 関数 $\eta$ で
+$\mathcal F(\eta)>0$ を満たすものが存在する点の全体とする．
+これは閉集合で，命題\ref{prop:a-boundary-distribution-for-the-four-fields}
+から $\Gamma_+\subset\partial Y$ である．
+
+\begin{theorem}\label{thm:a-positive-boundary-test-near-the-maximum-set}
+$O$ は相対開集合とし，
+$\sup_O B>\sup_{\partial_Y O} B$ とする．このとき
+\[
+                 \{x\in O:B(x)=\sup_O B\}\cap\Gamma_+\ne\varnothing .
+\]
+特に全体の最大値集合の各連結成分が $\Gamma_+$ に交わる．
+また $t<\max_Y B$ ならば $\{B>t\}$ のどの連結成分にも
+その中での最大値を与える $\Gamma_+$ の点がある．
+\end{theorem}
+\begin{proof}
+$O$ の閉包での最大値を $M$ とすると，最大点は $O$ の中にある．
+例外点があれば $M>B(b_*)$ である．実際，その点は唯一の最小点で，
+$O$ は一点だけではない．
+前節で $t$ を $M$ に下から近づける．各 $K$ が $\Gamma_+$ と
+交わることを示せばコンパクト性により第一の主張を得る．
+
+もし交わらなければ，$K$ の有限開被覆を選び，
+各開集合内にコンパクトな台をもつ非負 Lipschitz 関数に対し
+$\mathcal F\le0$ とできる．開集合の和と $O\cap\{R>0\}$ の交わりを
+$O'$ として前節を用いる．$u_i$ の台の近傍で和が一となる
+この有限被覆に従う非負の Lipschitz な一の分割を掛けて足せば，
+$\mathcal F(u_i)\le0$ となり矛盾する．この分割には，被覆を少し
+縮めて各補集合までの距離をとり，和が正となる台の近傍で
+割り算をすればよい．
+
+$Y$ は閉円板と同相なので局所連結であり，$\{B>t\}$ の各連結成分は
+相対開で，その相対境界では $B\le t$ である．これで最後の主張が
+分かる．全体の最大点 $b$ を固定し，$t_n\uparrow\max_Y B$ とする．
+$b$ を含む $\{B>t_n\}$ の連結成分の閉包は単調に減少し，
+その共通部分は最大値集合に含まれる連結集合である．
+各閉包が $\Gamma_+$ に交わるので共通部分も交わる．
+従って $b$ を含む最大値集合の連結成分も交わる．
+\end{proof}
+
+例えば最大値を与える点が孤立していれば，その点の任意の近傍で
+正の流束を検出できる．

@@ -1,0 +1,60 @@
+% !TeX root = ../surface-characters.tex
+\section{全ての中心で同時に正則化を外す}
+\label{sec:removing-the-regularization-at-simultaneous-radii}
+
+\begin{theorem}\label{thm:removing-the-regularization-at-simultaneous-radii}
+$p>0$ がほとんど至る所で成立し，
+\begin{equation}\label{eq:removing-the-regularization-at-simultaneous-radii}
+    \lim_{a\downarrow0}
+       \sup_{x,\,0<r\le aR(x)} r\|p^{-1}\|_{p_0,D_r}=0 .
+\end{equation}
+\end{theorem}
+\begin{proof}
+$0<a\le a_*/2$ をとり，$R(x)>0$ の点で
+$r_x=a R(x)$ として
+\[
+       M_a(u)=\sup_x r_x\|V_u\|_{p_0,B_{r_x}(x)}
+\]
+とする．$u>0$ で連続である．実際 $V_u\le1/u$，
+$|\partial_u V_u|\le u^{-2}$ であり，$r_x\le1$ である．
+また $M_a(u)\to0$ が $u\to\infty$ で成立する．
+
+\proofstep{隣の中心での半径}
+$r=r_x$，$D=B_r(x)$ とおく．$y\in2D$ なら
+$(1-2a)r\le r_y\le(1+2a)r$ である．
+$2D$ をその中に中心をもつ有界個の半径 $r/2$ の球で覆い，
+各球で $B_{r_y}(y)$ を用いると倍加性から
+\begin{equation}\label{eq:the-enlargement-at-simultaneous-radii}
+                 r\|V_u\|_{p_0,2D}\le C_0 M_a(u)
+\end{equation}
+である．$C_0$ は $a,u$ によらない．
+
+\proofstep{ある値を初めてとることの除外}
+任意の十分小さい $h>0$ に対して $M_a(u)=h$ となる
+$u>0$ があるとする．$C_0h$ は前節の $c$ 以下としてよい．
+このとき $l=3p_0/4$，$H\ge1$ に対し
+\[
+   r\|V_u\|_{l,2D}\le H^{-1}
+         +C_0h\,\kappa_H(2a)^{1/l-1/p_0}.
+\]
+実際 $p\ge Hr$ で $rV_u\le H^{-1}$，残りで
+\eqref{eq:the-enlargement-at-simultaneous-radii}と
+補題\ref{lem:oscillation-of-a-logarithm-regularized-at-the-radius}を
+使った．\eqref{eq:a-poisson-estimate-at-small-inverse-length}の
+$2/p_0$ 乗に $r^2$ を掛けて上限をとれば
+\[
+       h^2\le C_1 h\big(H^{-1}
+                  +C_0h\,\kappa_H(2a)^{1/l-1/p_0}\big).
+\]
+$H$ を十分大きくとり，次に $a$ を十分小さくすれば矛盾する．
+
+従ってこのような $a$ で全ての $u>0$ に対して $M_a(u)<h$
+である．各球で $u\downarrow0$ とすれば単調収束から
+$r_x\|p^{-1}\|_{p_0,B_{r_x}(x)}\le h$ となる．
+この結論を同じ $h$ に対する全ての小さい $a$ で用いれば
+表示した式が従う．$R=0$ になり得る一点は $m$ 零集合なので，
+可算被覆により正値性も従う．
+\end{proof}
+
+この証明では，例外点の付近での逆数の大域的な積分を
+あらかじめ仮定する必要がない．

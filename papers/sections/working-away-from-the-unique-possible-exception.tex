@@ -1,0 +1,33 @@
+% !TeX root = ../surface-characters.tex
+\section{ただ一つあり得る例外点からの距離}
+\label{sec:working-away-from-the-unique-possible-exception}
+
+引き続き \eqref{eq:the-condition-for-a-full-lattice}を仮定する．
+$P_0=\nabla B$，$\epsilon=\pm1$，
+$\delta=(\sqrt{21}+\epsilon)/10$ とし，$p=|P_0|$ と書く．
+球を表す文字には $D_r=B_r(x)$ を使う．
+系\ref{cor:a-single-exceptional-centre-for-each-affine-field}と
+定理\ref{thm:from-small-field-values-to-a-global-minimum}
+の両方で使える $\theta>0$ を一つ固定する．
+同系で例外点 $b_*$ があれば $R(x)=d(x,b_*)$，なければ
+$R(x)=1$ とする．従って $0\le R\le1$ は $1$-Lipschitz である．
+ある $c_*>0$，$0<a_*<1/16$ があり，
+\begin{equation}\label{eq:working-away-from-the-unique-possible-exception}
+   m\{z\in D_r:p(z)\ge c_* R(x)^{1-\delta}r^\delta\}
+                       \ge\theta m(D_r)
+                      \qquad(0<r\le a_* R(x))
+\end{equation}
+である．定数には選んだ場への依存を許す．
+
+この正の割合での下界を，逆数の高次積分に強める．
+$V_u=(u^2+p^2)^{-1/2}$，$L_u=-\log V_u$ とする．
+最初に $u=r$ で $L_r$ の平均振動を評価する．
+次いで $u$ を独立に動かす．
+\[
+                 p_0=11/4,\quad q_0=15/8,\quad q_1=88/45
+\]
+とおく．$p_0>12/5$ と
+$1/p_0+1/8+1/q_1=1$，$q_0<q_1<2$ を使う．
+二乗積分は正規化しないときには $L^2(m)$ または添字 $2$ だけで表し，
+$\|\cdot\|_{s,D}$ は第\ref{sec:a-local-poisson-estimate-for-mean-zero-data}節の
+球 $D$ 上の正規化した積分を表す．

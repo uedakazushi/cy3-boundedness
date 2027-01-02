@@ -1,0 +1,61 @@
+% !TeX root = ../surface-characters.tex
+\section{半径を用いて正則化した対数の振動}
+\label{sec:oscillation-of-a-logarithm-regularized-at-the-radius}
+
+\begin{lemma}\label{lem:oscillation-of-a-logarithm-regularized-at-the-radius}
+全ての $0<r\le1$ で
+\begin{equation}\label{eq:oscillation-of-a-logarithm-regularized-at-the-radius}
+                     \|L_r-(L_r)_{D_r}\|_{2,D_r}\le C
+\end{equation}
+となる．また固定した $H\ge1$ に対し，$0<a\le a_*$ について
+\[
+ \kappa_H(a):=
+ \sup_{x,\,0<r\le a R(x)}
+        \frac{m(D_r\cap\{p<Hr\})}{m(D_r)}
+                             \longrightarrow0\qquad(a\downarrow0).
+\]
+\end{lemma}
+\begin{proof}
+$e=P_0/p$ を使い，零点では任意の単位ベクトルを選ぶ．
+$v\in D(\Delta)$，$\eta$ は有界 Lipschitz とする．
+補題\ref{lem:a-logarithm-for-the-field-of-positive-trace}と同じく
+\begin{align}
+ \int L_u(\eta\Delta v+\langle d\eta,dv\rangle)\,dm
+   &=-\int\eta\big(\epsilon p^2 V_u^2 C(\nabla v,e,e)+b_u(v)\big)\,dm ,
+             \label{eq:the-logarithm-regularized-at-a-parameter}\\
+ b_u(v)&= V_u^2\langle P_0,\nabla v\rangle,\qquad
+       |b_u(v)|\le V_u |dv|,\qquad |b_u(v)|\le |dv|/(2u) .\notag
+\end{align}
+これは各固定した $u>0$ で成立する．
+$\chi(L_u)$ についても有界な導関数をもつ $C^1$ 関数なら
+右辺に $\chi'(L_u)$ が掛かる．枠上での微分の上界と
+熱勾配方向の積分の判定にはどちらの符号でも同じ議論を使える．
+
+$K>8$ をとり，$r\le 1/(4K)$ とする．
+$u=r$ で命題\ref{prop:bounded-mean-oscillation-of-the-logarithm-of-the-field}
+の証明を使い，$g=(L_r-(L_r)_{D_r})\boldsymbol 1_{D_r}$，
+$\Delta v=g$ とする．$b_r$ の係数 $1/(2r)$ には
+\eqref{eq:the-local-poisson-estimate}から $\|dv\|_2\le Cr\|g\|_2$
+を使う．$D_{Kr}$ の外での切断の項は同命題と同じなので
+\[
+   \|L_r-(L_r)_{D_r}\|_{2,D_r}
+       \le C_K+(C/K)\|L_r-(L_r)_{D_{2Kr}}\|_{2,D_{2Kr}}
+\]
+を得る．$C/K<1/2$ として固定する．
+$0\le L_{2Kr}-L_r\le\log(2K)$ だから右辺の振動に使う関数を
+$L_{2Kr}$ に替えても定数の変更で済む．$r\ge1/(4K)$ では
+$p\in L^2$ と球の質量の下界を使えるので反復で第一式を得る．
+
+次に \eqref{eq:working-away-from-the-unique-possible-exception}より
+$D_r$ の $\theta$ 以上の割合で
+$L_r\ge\log(c_* R(x)^{1-\delta}r^\delta)$ となる．よって
+\[
+             (L_r)_{D_r}\ge\log r+(1-\delta)\log(1/a)-C' .
+\]
+$p<Hr$ なら $L_r\le\log r+\tfrac12\log(1+H^2)$ であるから，
+第一式と Chebyshev の不等式により第二の主張を得る．
+\end{proof}
+
+正則化の半径を固定したまま大きな球で反復すると，
+$|b_r(v)|$ に使った係数と Poisson 方程式で得る長さが
+打ち消し合わなくなる．

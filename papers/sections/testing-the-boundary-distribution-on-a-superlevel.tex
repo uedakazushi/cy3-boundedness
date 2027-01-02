@@ -1,0 +1,64 @@
+% !TeX root = ../surface-characters.tex
+\section{原始関数の上位集合を使う境界積分}
+\label{sec:testing-the-boundary-distribution-on-a-superlevel}
+
+例外点が存在しない場合も含める．
+$O\subset Y$ を相対開集合とし，$b\in O$ と実数 $t$ が
+\begin{equation}\label{eq:an-isolated-superlevel-for-the-boundary-distribution}
+               B(b)>t>\sup_{\partial_Y O} B
+\end{equation}
+を満たすとする．空集合上の上限は $-\infty$ とする．
+さらに例外点が存在すれば $t>B(b_*)$ とする．
+$K=\overline O\cap\{B\ge t\}$ は $O\cap\{R>0\}$ のコンパクト部分である．
+\[
+                u=\boldsymbol1_O(B-t)_+,\qquad
+                              a=w^{-1-\epsilon}
+\]
+とおく．命題\ref{prop:a-boundary-distribution-for-the-four-fields}
+の第一行と第三行に対応する汎関数は
+$\mathcal F(\eta)=\int a(2\eta+d\eta(P_0))\,dm$ である．
+
+\begin{proposition}\label{prop:testing-the-boundary-distribution-on-a-superlevel}
+$K$ を含む任意の相対開近傍 $O'\subset O\cap\{R>0\}$ に対し，
+そこにコンパクトな台をもつ非負の Lipschitz 関数 $u_i$ で
+$u_i\to u$ が一様に成立し，
+\begin{equation}\label{eq:testing-the-boundary-distribution-on-a-superlevel}
+    \mathcal F(u_i)\longrightarrow
+       \int_{O\cap\{B>t\}} a\big(2(B-t)+p^2\big)\,dm>0
+\end{equation}
+となるものがある．右辺は有限である．
+\end{proposition}
+\begin{proof}
+$u$ は $K$ の近傍で一となる非負の Lipschitz 切断を
+$(B-t)_+$ に掛けて得られ，微分は
+$\boldsymbol1_{O\cap\{B>t\}}dB$ である．
+$\epsilon=-1$ なら $a=1$，$aP_0,du$ は二乗可積分である．
+
+$\epsilon=1$ では $R>0$ で局所的に
+\[
+        p\in L^3,\qquad p/w\in L^{11/4},\qquad
+          w^{-1}\in L^{7/2},\qquad ap\in L^{3/2}
+\]
+である．最初の二つには
+定理\ref{thm:weak-endpoints-for-the-four-lengths}の
+$\sigma=1$，$j=0,1$ を使う．第三は
+系\ref{cor:three-lengths-for-the-normal-plane}，最後は
+$4/11+2/7<2/3$ と Hölder の不等式による．
+従って $u$ の微分は全体で三乗可積分であり，
+$aP_0$ と組にして積分できる．
+
+$s_i\downarrow0$ とし，$P_{s_i}u$ に $K$ の近傍で一となる
+$O'$ 内にコンパクトな台をもつ非負の Lipschitz 切断を掛ける．
+熱流の正値性と Lipschitz 正則化，連続関数の一様近似により
+非負性と一様収束が得られる．この一様近似は核のガウス上界と
+$u$ の一様連続性からも従う．$W^{1,2}$ 収束があり，
+後の場合はさらに勾配評価
+$|dP_s u|\le P_s |du|$ から微分の三乗積分が一様有界となる．
+従って $aP_0$ の長さを切断して微分との積の積分を極限に移し，
+$L^{3/2}$ の尾の小ささで切断を外せる．
+$a\in L^1$ と合わせて式を得る．右辺の正値性には
+$O\cap\{B>t\}$ が空でない開集合であることを使った．
+\end{proof}
+
+$\mathcal F$ が測度であることや，符号一定の汎関数であることを
+仮定していない．

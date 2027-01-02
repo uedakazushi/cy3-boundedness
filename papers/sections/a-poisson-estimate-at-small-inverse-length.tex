@@ -1,0 +1,52 @@
+% !TeX root = ../surface-characters.tex
+\section{逆数の平均が小さいときの Poisson 方程式の利用}
+\label{sec:a-poisson-estimate-at-small-inverse-length}
+
+\begin{lemma}\label{lem:a-poisson-estimate-at-small-inverse-length}
+ある $c>0$ があり，$D=D_r$，$r\le1/16$，$u>0$ に対し
+\[
+                       r\|V_u\|_{p_0,2D}\le c
+\]
+ならば
+\begin{equation}\label{eq:a-poisson-estimate-at-small-inverse-length}
+    \|V_u\|_{p_0,D}^{p_0}
+         \le C\|V_u\|_{p_0,2D}^{p_0/2}\|V_u\|_{3p_0/4,2D}^{p_0/2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+$F=V_u^{p_0/2}$ とおき，$D$ で一，$2D$ の外で零の
+$[0,1]$ 値 $1/r$-Lipschitz 関数 $\eta$ をとる．
+$M=m(2D)$ とし
+\[
+           g=\eta F-(\eta F)_{2D}\boldsymbol 1_{2D},\qquad
+                   \Delta v=g
+\]
+とする．固定した $u$ では $F$ は有界で，$L_u$ の関数と見て
+使う範囲での導関数は $-p_0 F/2$ である．従って
+\eqref{eq:the-logarithm-regularized-at-a-parameter}の直後の式と
+\eqref{eq:surface-shift-c}から
+\[
+    \|g\|_2^2\le
+       \frac{p_0}3\|\eta F\|_2\|g\|_2
+       +\frac{p_0}2\int\eta F V_u|dv|\,dm
+       +r^{-1} M^{1/2}\|F\|_{2,2D}\|dv\|_2 .
+\]
+中間項は
+補題\ref{lem:eighth-powers-of-the-gradient-for-local-poisson-data}により
+\[
+     C\|\eta F\|_2 M^{1/2}\|V_u\|_{p_0,2D}\|dv\|_{8,2D}
+         \le C' r\|V_u\|_{p_0,2D}\|\eta F\|_2\|g\|_2
+\]
+以下である．ここでは $1/p_0+1/8<1/2$，$q_0<2$ を使った．
+$p_0/3=11/12<1$ なので，仮定の $c$ が十分小さければ
+最初の二項の和を $\theta'\|\eta F\|_2^2$，
+$\theta'<1$ で抑えられる．
+最後の項には \eqref{eq:the-local-poisson-estimate}を用いる．
+$\|g\|_2^2=\|\eta F\|_2^2-M(\eta F)_{2D}^2$ なので移項と
+倍加性により
+$\|F\|_{2,D}^2\le C\|F\|_{2,2D}\|F\|_{3/2,2D}$
+を得る．これは主張した式である．
+\end{proof}
+
+ここで用いる小ささには半径と逆数の冪平均の積だけが入る．
+次に $u$ が小さいときにもこの積を抑える．

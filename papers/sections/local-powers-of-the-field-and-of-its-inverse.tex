@@ -1,0 +1,67 @@
+% !TeX root = ../surface-characters.tex
+\section{場とその逆数の局所的な冪}
+\label{sec:local-powers-of-the-field-and-of-its-inverse}
+
+前節の $y,c,L$ に対して
+\[
+       N_D(y)=\exp((\log y)_D),\qquad
+       q_*=\frac2{L-c}=\frac{24}{7-\lambda}
+                    =\begin{cases}4&(\lambda=1),\\3&(\lambda=-1)\end{cases}
+\]
+とする．
+
+\begin{proposition}\label{prop:local-powers-of-the-field-and-of-its-inverse}
+$0<q<q_*$ に対し，ある $a_q>0$ があり，
+$D=D_r$，$0<r\le a_q R(x)$ で
+\[
+                         \|y\|_{q,D}\le C_q N_D(y)
+\]
+である．
+\end{proposition}
+\begin{proof}
+$\alpha=q/2$，$F=y^\alpha/(1+y^\alpha/K)$，
+$G=\alpha F/(1+y^\alpha/K)$，$U=F+cG$ とする．
+$U$ と $F$ は一様に比較でき，
+$LG\le \gamma U$，$\gamma=L\alpha/(1+c\alpha)<1$ である．
+$1\le l<h\le2$ とし，$lD$ で一，$hD$ の外で零の $[0,1]$ 値
+$2/((h-l)r)$-Lipschitz 関数 $\eta$ を用いる．
+$M=m(hD)$ とし，
+\[
+               g=\eta U-(\eta U)_{hD}\boldsymbol 1_{hD},\qquad
+                               \Delta v=g
+\]
+とおく．\eqref{eq:four-logarithmic-derivatives-with-the-same-source-bound}
+により
+\[
+  \|g\|_2^2\le
+      \gamma\|\eta U\|_2\|g\|_2
+       +\int\eta G p^{-1}|dv|\,dm
+       +\frac{2 M^{1/2}}{(h-l)r}\|F\|_{2,hD}\|dv\|_2 .
+\]
+補題\ref{lem:eighth-powers-of-the-gradient-for-local-poisson-data}から
+中間の項は
+$C_q r\|p^{-1}\|_{p_0,hD}\|\eta U\|_2\|g\|_2$ 以下である．
+定理\ref{thm:removing-the-regularization-at-simultaneous-radii}
+により $a_q$ を十分小さくしてこの係数を $(1-\gamma)/2$ 以下に
+できる．よって補題\ref{lem:a-poisson-estimate-at-small-inverse-length}
+と同じく
+\[
+                \|F\|_{2,lD}^2
+                    \le \frac{C_q}{h-l}\|F\|_{2,hD}\|F\|_{3/2,hD}.
+\]
+任意の $0<b<1$ に対し補間と Young の不等式で，ある $k>0$ と
+任意の $\xi>0$ を用いて
+\[
+      \|F\|_{2,lD}\le \xi\|F\|_{2,hD}
+                     +C_{q,b,\xi}(h-l)^{-k}\|F\|_{b,2D}
+\]
+となる．$2-2^{-n}$，$n\ge0$ を隣り合う二半径の倍率とし，
+$\xi 2^k<1$ で反復する．固定した $K$ では $F$ が有界なので
+$\|F\|_{2,D}\le C_{q,b}\|F\|_{b,2D}$ となる．
+$\alpha b$ が補題\ref{lem:oscillation-after-removing-the-regularization}
+の $\beta$ 以下なら，右辺は $C'_q N_D(y)^\alpha$ 以下である．
+$K\to\infty$ とすれば結論を得る．
+\end{proof}
+
+$q$ が端点に近づくとこの証明の小ささの条件は厳しくなる．
+次に端点より小さい指数を固定したまま，端点の弱評価を導く．

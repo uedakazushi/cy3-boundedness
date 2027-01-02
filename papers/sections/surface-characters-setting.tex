@@ -829,3 +829,35 @@ $B$ の内部の局所極値点は高々一つであり，存在すればその�
 場の小さいところから使い，
 系\ref{cor:a-global-quadratic-lower-bound-at-an-interior-minimum}
 で大域的な二次評価を得る．
+
+\subsection{場の逆数の積分と最大値集合における境界流束}
+
+\begin{theorem}\label{thm:the-inverse-field-and-local-boundary-flux}
+定理\ref{thm:interior-extrema-and-the-radial-quadratic-term}の
+二つの場合に，$p=|P_0|$ とする．
+\begin{enumerate}
+ \item $p^{-1}\in L^{2,\infty}(m)$ であり，ある高々一点の集合の
+  外で局所的に $Z$ の場合は弱四乗，$U$ の場合は弱三乗である．
+  さらに $p^{-1}\notin L^{12/5}(m)$ である場合には，
+  例外点 $b_*$ が存在し，そこで $B$ は唯一の最小値をとる．
+  $0<t\le1$ に対し
+  \[
+                      m\{p<t\}\asymp m(B_t(b_*)) .
+  \]
+ \item $B$ の最大値集合の各連結成分は，任意の近傍に
+  非負の Lipschitz 関数 $\eta$ でそこに台をもち
+  $\mathcal F(\eta)>0$ となるものが存在するような境界点を含む．
+\end{enumerate}
+\end{theorem}
+
+例外点は系\ref{cor:a-single-exceptional-centre-for-each-affine-field}
+による．定理\ref{thm:removing-the-regularization-at-simultaneous-radii}
+では例外点からの距離に比例する半径を同時に動かして正則化を外す．
+定理\ref{thm:weak-endpoints-for-the-four-lengths}で
+体積密度を掛けた長さも含めて端点の弱評価を得る．
+定理\ref{thm:a-distribution-law-for-the-vanishing-field}と
+系\ref{cor:a-global-weak-square-bound-for-the-inverse-length}から
+第一項が従う．第二項は
+定理\ref{thm:a-positive-boundary-test-near-the-maximum-set}である．
+$Z$ の場合には系\ref{cor:a-local-boundary-alternative-at-the-maximum}で
+境界の二つの可能性をこの点の近くに限ることができる．

@@ -1,0 +1,38 @@
+% !TeX root = ../surface-characters.tex
+\section{逆数の大域的な弱二乗評価}
+\label{sec:a-global-weak-square-bound-for-the-inverse-length}
+
+\begin{corollary}\label{cor:a-global-weak-square-bound-for-the-inverse-length}
+例外点の有無によらず $p^{-1}\in L^{2,\infty}(m)$ である．
+例外点がなければ $p^{-1}\in L^{q_-,\infty}(m)$ である．
+従って
+\[
+          p^{-1}\in L^{12/5}(m)
+                \quad\Longleftrightarrow\quad\text{例外点が存在しない} .
+\]
+例外点が存在する場合，任意の $l>0$ に対して
+\begin{equation}\label{eq:integrability-by-balls-at-the-exception}
+  \int_Y p^{-l}\,dm<\infty
+           \quad\Longleftrightarrow\quad
+      \int_0^1\frac{m(B_t(b_*))}{t^{1+l}}\,dt<\infty .
+\end{equation}
+\end{corollary}
+\begin{proof}
+例外点がなければ $R=1$ であり，
+定理\ref{thm:weak-endpoints-for-the-four-lengths}を使える
+有限個の球で覆えばよい．$q_->12/5$ である．
+例外点があるときは前節と
+\[
+                  c t^{12/5}\le m(B_t(b_*))\le C t^2
+\]
+を用いる．下界は
+系\ref{cor:relative-volume-exponents-in-the-normal-plane-case}，
+上界は \cite[定理11.1]{XLi} による．弱二乗の評価が従い，
+$0<t\le1$ で分布関数に $l t^{-l-1}$ を掛けて積分すれば
+最後の同値を得る．特に $l=12/5$ では発散する．
+従って全ての主張が従う．
+\end{proof}
+
+内点の極小点では，$w$ の連続性と正値性，接錐での面積から
+$m(B_t(b_*))\asymp t^2$ である．従ってこのとき逆数の二乗は
+可積分でない．

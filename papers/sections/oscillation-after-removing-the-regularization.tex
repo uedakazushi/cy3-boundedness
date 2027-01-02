@@ -1,0 +1,48 @@
+% !TeX root = ../surface-characters.tex
+\section{正則化を外した対数の平均と振動}
+\label{sec:oscillation-after-removing-the-regularization}
+
+$R(x)>0$，$D=D_r$ に対して
+\[
+          N_D=\exp((\log p)_D),\qquad
+                          W_D^*=\exp((\log w)_D)
+\]
+とおく．以下の見積りで $a>0$ は十分小さい定数とする．
+
+\begin{lemma}\label{lem:oscillation-after-removing-the-regularization}
+$0<r\le a R(x)$ で
+\begin{equation}\label{eq:oscillation-after-removing-the-regularization}
+ \|\log(p/N_D)\|_{2,D}\le C,\qquad
+            N_D\ge c R(x)^{1-\delta}r^\delta .
+\end{equation}
+また，ある $\beta>0$ に対し
+\[
+  \frac1{m(D)}\int_D
+       \exp\big(\beta(|\log(p/N_D)|+|\log(w/W_D^*)|)\big)\,dm\le C .
+\]
+従って $N_D,W_D^*$ は中心を固定して半径を二倍にしたものと
+比較できる．
+\end{lemma}
+\begin{proof}
+$0\le L_r-\log p\le r/p$ だから
+定理\ref{thm:removing-the-regularization-at-simultaneous-radii}と
+\eqref{eq:oscillation-of-a-logarithm-regularized-at-the-radius}
+から第一式が従う．
+\eqref{eq:working-away-from-the-unique-possible-exception}を
+合わせれば第二式を得る．
+この二乗振動には $10a$ まで適用できるように $a$ を選ぶ．
+補題\ref{lem:recovering-a-small-power-from-oscillation}
+の被覆の証明を $\log p$ に使うとき，次の段の半径は
+前の半分以下で，必要な振動は中心が $3D$ にあり半径が
+$2r$ 以下の球のものだけである．これは選んだ平均の閾値を
+十分大きくして最初に選ぶ球の半径を前段の $1/10$ 以下に
+できることによる．$R$ は $1$-Lipschitz なので全てで二乗の
+評価が使える．従って $\log p$ の振動の指数積分は一様有界である．
+$\log w$ には命題\ref{prop:both-powers-of-the-volume-density}を
+使い，Cauchy--Schwarz の不等式で合わせる．最後の主張は
+倍加性と二倍球上の振動の上界による．
+\end{proof}
+
+$R$ が一様に正の領域では，場の長さの平均の代わりに
+この幾何平均を用いることで，逆数を扱うときにも同じ規格化を
+使える．

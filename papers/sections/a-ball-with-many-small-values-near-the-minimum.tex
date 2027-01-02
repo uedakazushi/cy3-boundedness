@@ -1,0 +1,47 @@
+% !TeX root = ../surface-characters.tex
+\section{最小点の近くで小さい値が占める割合}
+\label{sec:a-ball-with-many-small-values-near-the-minimum}
+
+ここから三節では例外点 $b_*$ が存在するとする．
+定理\ref{thm:from-small-field-values-to-a-global-minimum}
+によればこれは $B$ の大域的な最小点である．
+
+\begin{lemma}\label{lem:a-ball-with-many-small-values-near-the-minimum}
+$0<s\le1/4$ で
+\begin{equation}\label{eq:a-ball-with-many-small-values-near-the-minimum}
+       m(B_s(b_*)\cap\{p\le C s\})\ge c m(B_s(b_*))
+\end{equation}
+であり，$\|L_s-\log s\|_{2,B_s(b_*)}\le C'$ が成り立つ．
+\end{lemma}
+\begin{proof}
+$s$ を固定し，例外点を与える $b_i,r_i$ を選ぶ．
+定理\ref{thm:from-small-field-values-to-a-global-minimum}
+の証明と同じく始点を $B_{r_i/2}(b_i)$，
+今回は終点を $B_{s/2}(b_*)$ の $m$ を規格化した確率で
+独立に選ぶ．$u_i=r_i/4$ で
+\[
+                |P(u_i)|\le Q_\theta(b_i,r_i)+r_i
+\]
+である確率は $1-C_0\theta>0$ 以上である．他端に条件づけて使う
+$C_0$ であるから，今の終点の分布でも変わらない．
+
+十分先では長さ $L$ は $s$ 以下で，中点は $B_s(b_*)$ に入る．
+中点で規格化した枠で
+\[
+       P(1/2)=A_\epsilon(u_i)^{-1}P(u_i)
+                            +d_\epsilon^{\,1/2}(u_i,1/2).
+\]
+第一項は上の事象で \eqref{eq:the-two-exponents-at-the-ends}
+により $o(1)$ である．第二項の長さは
+$\int_0^{1/2} C t^{-\delta}\,dt<\infty$ から $C'L$ 以下である．
+従って固定した $s$ に対して $i$ を十分大きくすれば
+中点で $p\le (C'+1)s$ となる事象の確率は一様に正である．
+始点を固定した測度収縮から中点の分布の密度は
+$C''/m(B_s(b_*))$ 以下なので，表示した式を得る．
+最後に $L_s\ge\log s$ と
+\eqref{eq:oscillation-of-a-logarithm-regularized-at-the-radius}
+を合わせれば二乗評価が従う．
+\end{proof}
+
+$p$ を例外点で定義する必要はない．また，小さい値が占める割合の
+下界は，例外点を定める列に属さない半径にも及ぶ．

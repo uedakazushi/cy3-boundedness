@@ -1,0 +1,40 @@
+% !TeX root = ../surface-characters.tex
+\section{局所的な右辺による勾配の八乗平均}
+\label{sec:eighth-powers-of-the-gradient-for-local-poisson-data}
+
+\begin{lemma}\label{lem:eighth-powers-of-the-gradient-for-local-poisson-data}
+$D=D_r$，$0<r\le1/8$ とする．$g\in L^2(m)$ は $D$ の外で零で
+積分が零とし，$\Delta v=g$ とする．このとき
+\[
+                   \|dv\|_{8,D}\le Cr\|g\|_{q_0,D}.
+\]
+\end{lemma}
+\begin{proof}
+$P_t$ を熱半群とする．$0<t\le r^2$ に対し，核の上界と
+系\ref{cor:relative-volume-exponents-in-the-normal-plane-case}より
+\[
+     \sup_{z\in Y,\,y\in D}p_{t/2}(z,y)
+          \le \frac C{m(D)}(r/\sqrt t)^{12/5} .
+\]
+実際 $y$ を中心にとり，$D\subset B_{2r}(y)$ として比較すればよい．
+従って Hölder の不等式と熱の質量一より
+$\|P_{t/2} g\|_\infty\le C(r/\sqrt t)^{12/(5q_0)}\|g\|_{q_0,D}$ である．
+全体の $L^{q_0}$ 縮小性と補間し，さらに
+$|dP_{t/2} f|^2\le t^{-1} P_{t/2}(|f|^2)$ を用いると
+\[
+      \|dP_t g\|_{8,D}
+       \le Ct^{-1/2}(r/\sqrt t)^{(12/5)(1/q_0-1/8)}\|g\|_{q_0,D}.
+\]
+ここで勾配評価は $P_s((P_{t/2-s}f)^2)$ を微分し，
+$\mathrm{RCD}(0,6)$ の勾配の縮小性で積分して得られる．
+最後の冪は $49/50<1$ で，$0<t\le r^2$ で積分できる．
+
+一方 $|dP_{r^2}v|^2\le P_{r^2}|dv|^2$ であり，$D$ 上では
+右辺は $C\|dv\|_2^2/m(D)$ 以下である．
+補題\ref{lem:a-local-poisson-estimate-for-mean-zero-data}と
+$q_0>3/2$，$v=P_{r^2}v-\int_0^{r^2}P_t g\,dt$ から従う．
+最後の等式は $W^{1,2}$ で成立し，微分の局所八乗評価が残る．
+\end{proof}
+
+八乗をとるのは，後で $V_u$ と別の長さの冪を掛けるときに，
+その双方の端点より小さい指数で済むようにするためである．

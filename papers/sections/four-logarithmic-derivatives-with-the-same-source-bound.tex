@@ -1,0 +1,49 @@
+% !TeX root = ../surface-characters.tex
+\section{四つの長さの対数の微分}
+\label{sec:four-logarithmic-derivatives-with-the-same-source-bound}
+
+$j=0,1$，$\sigma=\pm1$ に対して
+\[
+           y=(p w^{-j\epsilon})^\sigma,\qquad
+           \lambda=(-1)^j\epsilon\sigma,\qquad
+           c=\lambda/12,\quad L=7/12
+\]
+とする．$e=P_0/p$ とし，$e_0=e$，$e_1$ はそれに直交する
+単位ベクトルとする．
+
+\begin{lemma}\label{lem:four-logarithmic-derivatives-with-the-same-source-bound}
+$R>0$ の部分にコンパクトな台をもつ Lipschitz 関数 $\eta$，
+有界で導関数も有界な $C^1$ 関数 $\Phi$，$v\in D(\Delta)$ に対して，
+$F=\Phi(\log y)$，$G=\Phi'(\log y)$ とすると
+\begin{align}
+ \int \eta(F+cG)\Delta v\,dm
+  &=-\int\eta G(\mathcal A(v)-c\Delta v+\mathcal B(v))\,dm
+                      -\int F\langle d\eta,dv\rangle\,dm ,
+       \label{eq:four-logarithmic-derivatives-with-the-same-source-bound}\\
+ \mathcal A(v)&=\lambda C(\nabla v,e_j,e_j),\qquad
+           \mathcal B(v)=\sigma\langle\nabla v,e\rangle/p ,\notag\\
+ \|\mathcal A(v)-c\Delta v\|_2&\le L\|\Delta v\|_2,\qquad
+                             |\mathcal B(v)|\le p^{-1}|dv| .\notag
+\end{align}
+\end{lemma}
+\begin{proof}
+辺での $\log p$ の微分は $\epsilon C(X,e,e)+\langle X,e\rangle/p$
+で，$\tr C_X=d\log w(X)$ である．これが $j=1$ で
+$e$ を $e_1$ に替えて $\epsilon$ の符号を変える理由である．
+弱い式には，まず $\log p$ の部分だけ $L_u$ に替え，
+\eqref{eq:the-logarithm-regularized-at-a-parameter}と同じ判定を
+$\eta\Phi(\sigma(L_u-j\epsilon\log w))$ に用いる．
+各 $u>0$ で枠の閾値上の微分は
+$C_{\eta,\Phi,u}(1+|C|+|h|)$ 以下である．
+熱試験の場合，$u\downarrow0$ では $\eta$ の台上で
+$|C(\nabla v,e,e)|+|d\log w(\nabla v)|+p^{-1}|dv|$
+の可積分性により優収束を使える．ここで
+\eqref{eq:surface-shift-h}，\eqref{eq:surface-shift-c}と
+定理\ref{thm:removing-the-regularization-at-simultaneous-radii}を
+使った．$\mathcal A$ の上界も \eqref{eq:surface-shift-c}である．
+$p^{-1}$ は台上で二乗可積分なので，グラフノルムの近似で
+主張した式を得る．
+\end{proof}
+
+四つの場合で $\mathcal B$ の上界は同じである．
+一方 $c$ の符号の違いが，次の冪の範囲を変える．
