@@ -1,0 +1,44 @@
+% !TeX root = ../surface-characters.tex
+\section{質量を使った半径の上限つきの内容}
+\label{sec:restricted-content-weighted-by-ball-mass}
+
+$\cN\subset E$ に戻る．$0<\lambda<2$ とし，
+\[
+     G_\lambda(B_s(y))=m(B_s(y))s^{-\lambda},\qquad
+     \mathcal G_\lambda(D;t)=
+       \inf_{\substack{D\subset\bigcup_j B_j\\ r(B_j)\le t}}
+                                           \sum_j G_\lambda(B_j)
+\]
+とする．$r(B_j)$ は被覆に用いる開球の半径である．
+$V$ は定理\ref{thm:boundary-zeros-against-general-laplacian-tests}
+と同じく $D(\Delta)$ の関数の有限組とする．
+
+\begin{proposition}\label{prop:restricted-content-weighted-by-ball-mass}
+$B=B_r(z)$ に対し
+\begin{equation}\label{eq:restricted-content-weighted-by-ball-mass}
+      \mathcal G_\lambda(D_0\cap B;3r)
+          \le C_\lambda r^{-\lambda}
+              \int_{5B}\big((1-|dV|)_+^2+r^2|\nabla^2 V|^2\big)\,dm .
+\end{equation}
+距離と測度を定数倍した後にも同じ定数で成立する．
+\end{proposition}
+\begin{proof}
+補題\ref{lem:covering-the-zeros-of-a-sobolev-function}で
+$\mathcal C^\alpha(D)$ を $\mathcal G_\lambda(D;3r)$ に替え，
+右辺の積分の係数を $C_\lambda r^{-\lambda}$ に替える．
+球一つでよい場合を除き，同じ $t_j$ で少なくとも一つ
+\[
+   \int_{B_{4t_j}(b)} |dh|^2\,dm
+      \ge c_\lambda r^{\lambda-2}G_\lambda(B_{4t_j}(b))
+\]
+が成立する．全てで失敗すれば平均の差の和が
+$C\sqrt{c_\lambda}\sum_j (t_j/r)^{1-\lambda/2}$ 以下となり，
+$c_\lambda$ を小さくとって矛盾を得る．選んだ球の五倍球の
+半径は $20r/8<3r$ であり，費用は倍加性から定数倍以内である．
+これで補題の変更を得る．その後は
+定理\ref{thm:boundary-zeros-against-general-laplacian-tests}
+と同じ補正をして用いればよい．
+\end{proof}
+
+$G_\lambda(B_s)$ は $s$ の単調関数と仮定していない．
+従って，内容が小さいこととは別に半径の上限も保つ．

@@ -680,3 +680,32 @@ Gigli の分裂定理 \cite[定理1.4]{Gigli} と
 定理\ref{thm:a-two-dimensional-tangent-without-any-pole}と
 命題\ref{prop:divergence-of-the-corrected-entropy-at-a-residual-point}
 は，この結果を流束と密度に適用する．
+
+\subsection{球の直径と測度を含めた基点の変更}
+
+\begin{theorem}\label{thm:diameters-of-balls-and-repointed-measured-tangents}
+定理\ref{thm:surface-tangents-and-many-possible-base-points}の
+第二項で，該当する点 $b$ とその測度付き接空間の集合をさらに次の
+条件で限っても，同じ正の測度の結論が成立する．
+\[
+       \beta_*=\frac{1+\sqrt6-10\varepsilon}{9-\sqrt6+10\varepsilon}
+                         <\frac8{15}
+\]
+とおく．任意の $\beta>\beta_*$ に対し，十分小さい全ての $r>0$ で
+\[
+                2r-\operatorname{diam}\overline B_r(b)\ge r^{1+\beta}
+\]
+である．またその二次元の接空間で再び基点に選ぶ集合の全ての点
+$x$ で，同じ差は $0<r\le1$ に対し $a_\beta r^{1+\beta}$ 以上である．
+$a_\beta>0$ は $x$ によらない．基点を移しその単位球の質量を
+一にし直した空間も，同じ $b$ の測度付き接空間である．
+\end{theorem}
+
+補題\ref{lem:two-comparisons-for-the-cost-divided-by-the-area-ratio}
+では流束に使う球の費用を面積比の冪で割る．
+補題\ref{lem:a-distance-test-with-a-uniform-integral-bound}で
+距離関数を正則化し，定理\ref{thm:iterating-the-cover-between-two-lengths}
+で直線を含む空間に近い尺度での被覆を反復する．
+定理\ref{thm:a-measured-tangent-with-many-terminal-points}と
+系\ref{cor:necessary-diameter-deficits-at-a-flux-concentration}で
+もとの点と接空間の両方に評価を残す．

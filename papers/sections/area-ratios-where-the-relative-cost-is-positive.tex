@@ -1,0 +1,34 @@
+% !TeX root = ../surface-characters.tex
+\section{相対費用が正となる球の面積比}
+\label{sec:area-ratios-where-the-relative-cost-is-positive}
+
+\begin{lemma}\label{lem:area-ratios-where-the-relative-cost-is-positive}
+$c'>0$，$R_i\to0$，
+$K_i\subset D_0\cap B_{R_i}(b_i)$ とし，
+$\mathcal L(K_i)\ge c' L(B_{R_i}(b_i))$ とする．
+このとき $A_{R_i}(b_i)$ は十分先で正の定数以上であり，
+\[
+                 \liminf_i R_i^{-\gamma}\mathcal C^\gamma(K_i)>0
+\]
+となる．
+\end{lemma}
+\begin{proof}
+$K_i$ の被覆の各球 $B_s(y)$ について，交わらない球を捨て，
+$s\le R_i$ としてよい．大きい球があれば，その一つですでに
+規格化した Hausdorff 内容の下界に十分な費用がかかる．
+\eqref{eq:two-comparisons-for-the-cost-divided-by-the-area-ratio}
+により
+\[
+     L(B_s(y))\le C L(B_{R_i}(b_i))
+           \min\{(s/R_i)^\sigma,\ (s/R_i)^\gamma/A_{R_i}(b_i)\}.
+\]
+これは $d(y,b_i)<2R_i$ と $A_s(y)\le C$ を使ったものである．
+最初の項から $R_i^{-\sigma}\mathcal C^\sigma(K_i)\ge c''>0$
+となる．$\sigma>2/5$ なので
+系\ref{cor:content-when-the-area-ratio-is-small}により
+$A_{R_i}(b_i)\to0$ となる部分列はない．第二の項を使えば
+最後の主張となる．
+\end{proof}
+
+従って相対費用が正の尺度では，二次元の極限をとれるのみならず，
+規格化後の内容にも $\gamma$ を使える．

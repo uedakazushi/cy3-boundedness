@@ -1,0 +1,32 @@
+% !TeX root = ../surface-characters.tex
+\section{最初の尺度での被覆}
+\label{sec:a-cover-at-the-initial-scale}
+
+\begin{lemma}\label{lem:a-cover-at-the-initial-scale}
+$0<\lambda<2$，$M>10$，$0<r\le1/20$ とする．
+$F\subset D_0\cap\overline B_1(b)$ は，中心を $F$ にとる
+半径 $r/M$ 以下の球の可算族 $\{B_j\}$ で
+\begin{equation}\label{eq:a-cover-at-the-initial-scale}
+                         \sum_j G_\lambda(B_j)
+                               \le C_{\lambda,M}r^{1-\lambda}
+\end{equation}
+となるように覆える．
+\end{lemma}
+\begin{proof}
+$t=r/(10M)$ とする．$F$ をその中に中心を置いた半径 $t$ の球で
+五倍球の重複を抑えて覆う．各五倍球は $B_2(b)$ に入る．
+\eqref{eq:a-distance-test-with-a-uniform-integral-bound}の
+$v$ を使い \eqref{eq:restricted-content-weighted-by-ball-mass}
+を足すと
+\[
+                         \mathcal G_\lambda(F;3t)
+                                         \le C_\lambda t^{1-\lambda}
+\]
+である．被覆をこの右辺の二倍以下の費用で選ぶ．
+$F$ と交わらない球を捨て，各球の中の $F$ の点を中心にとって
+半径を二倍にする．費用の増加は倍加性から定数倍以内であり，
+$6t<r/M$ である．
+\end{proof}
+
+空間全体を半径 $t$ の球で覆ったときの $G_\lambda$ の和の
+通常の上界 $C t^{-\lambda}$ に比べ，ここでは $t$ が一つ掛かる．

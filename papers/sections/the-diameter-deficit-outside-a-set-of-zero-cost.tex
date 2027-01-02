@@ -1,0 +1,57 @@
+% !TeX root = ../surface-characters.tex
+\section{費用零の集合を除いた球の直径の評価}
+\label{sec:the-diameter-deficit-outside-a-set-of-zero-cost}
+
+$\cN\subset A$ とする．もとの距離で
+\[
+   \mathcal L(D)=\inf\left\{\sum_j L(B_j):
+                     D\subset\bigcup_j B_j,\ r(B_j)\le1/10\right\},
+  \qquad
+   \beta_*=\frac{\ell-1}{2-\ell}=
+             \frac{x_0-\varepsilon}{1-x_0+\varepsilon}
+\]
+とする．$\mathfrak b(D)\le C\mathcal L(D)$ である．
+$F(r,\delta)$ はなお第\ref{sec:a-distance-test-with-a-uniform-integral-bound}節の
+規格化による集合である．
+
+\begin{proposition}\label{prop:the-diameter-deficit-outside-a-set-of-zero-cost}
+$\ell<\lambda<2$ に対し，一様に
+\begin{equation}\label{eq:the-diameter-deficit-outside-a-set-of-zero-cost}
+         \frac{\mathcal L(F(r,\delta))}{L(B_R(b))}
+                         \le C_\lambda \delta^{\lambda-\ell}r^{1-\ell}
+\end{equation}
+となる．特に $\mathcal L$ が零の集合を除く全ての $b\in D_0$ で，
+任意の $\beta>\beta_*$ に対し，もとの距離で
+\begin{equation}\label{eq:a-strict-diameter-deficit-at-all-small-radii}
+                         e_Y(b,s)\ge s^{1+\beta}
+                    \qquad (0<s<s_0(b,\beta))
+\end{equation}
+となる．
+\end{proposition}
+\begin{proof}
+前節の $\ell'$ に $\ell$ を使う．新しい距離で $y\in\overline B_1(b)$，
+$t\le1/20$ のとき，もとの距離で
+\[
+      \frac{L(B_{tR}(y))}{L(B_R(b))}
+        \le C \frac{m(B_{tR}(y))}{m(B_R(b))}t^{-\ell}
+\]
+となる．これは \eqref{eq:two-comparisons-for-the-cost-divided-by-the-area-ratio}
+と倍加性による．右辺は新しい距離と測度による $G_\ell$ の定数倍
+なので前節の被覆を使えば第一の主張となる．
+
+$\beta>\beta_*$ に対し $\beta_*<\beta'<\beta$ をとり，
+$\lambda<2$ を二に近づけて
+$1-\ell+\beta'(\lambda-\ell)>0$ とする．
+$r_j=2^{-j}/20$，$\delta_j=r_j^{\beta'}$ を使うと
+$\sum_j\mathcal L(F(r_j,\delta_j))<\infty$ である．
+従って無限回属する点の集合は $\mathcal L$ が零である．
+$R$ を固定して $Y$ を有限個の $B_R(b)$ で覆い，
+$e_Y(y,s)$ の単調性を使うと，例外集合の外の $D_0$ で
+十分小さい $s$ に対し $e_Y(y,s)\ge c_{R,\beta'}s^{1+\beta'}$ を得る．
+これより \eqref{eq:a-strict-diameter-deficit-at-all-small-radii}
+が従う．可算個の $\beta\downarrow\beta_*$ によって例外集合を
+共通にとれる．
+\end{proof}
+
+とくに $\beta_*$ は $(1+\sqrt6)/(9-\sqrt6)<8/15$ より小さい．
+この評価は，もとの一点でどの接空間が現れるかにかかわらず成立する．

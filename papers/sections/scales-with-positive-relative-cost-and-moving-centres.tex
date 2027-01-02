@@ -1,0 +1,61 @@
+% !TeX root = ../surface-characters.tex
+\section{相対費用が正の尺度と動く中心}
+\label{sec:scales-with-positive-relative-cost-and-moving-centres}
+
+\[
+   Y_m(b,R)=(Y,d/R,m/m(B_R(b)),b)
+\]
+とし，$R\downarrow0$ での部分列極限を集めた測度付き接空間の
+族を $\mathcal T_b^m$ とする．ここで測度も含めて基点付き
+等長な空間を同一視する．
+
+\begin{lemma}\label{lem:scales-with-positive-relative-cost-and-moving-centres}
+$\mathcal L$ が零の集合を除く各 $b\in D_0$ について
+$R_i\downarrow0$ と $F_i\subset D_0\cap B_{R_i}(b)$ があり，
+\begin{equation}\label{eq:scales-with-positive-relative-cost-and-moving-centres}
+     \mathcal L(F_i)\ge c L(B_{R_i}(b)),\qquad
+       \sup_{y\in F_i}\operatorname{dist}(Y_m(y,R_i),\mathcal T_b^m)\to0
+\end{equation}
+である．$c>0$ は $b$ によらない．距離には次の証明で述べる
+測度付き収束の距離を用いる．
+\end{lemma}
+\begin{proof}
+第\ref{sec:content-density-and-the-family-of-tangents}節の
+$d_*$ の定義で，各閉球に測度を制限して，その項の距離を
+基点付き Gromov--Hausdorff--Prokhorov 距離とする．すなわち
+共通空間への等長な埋め込みで基点間の距離，閉球の Hausdorff
+距離，有限測度の Prokhorov 距離の最大値の下限をとる．
+球面の測度は Bishop--Gromov 比較により零であるから，
+整数半径の閉球への制限で測度付き収束が得られる．逆向きと
+距離零のときの測度を保つ等長性は閉球での対角選択で従う．従って
+$Y_m(y,r)$，$0<r\le1$ の族の閉包は測度付きコンパクト性から
+コンパクト距離空間である．
+
+任意の $F\subset Y$ で $\mathcal L$ が零の集合を除く各 $y\in F$ で
+\[
+      \limsup_{r\downarrow0}
+                    \frac{\mathcal L(F\cap B_r(y))}{L(B_r(y))}\ge2c
+\]
+が一様な $c>0$ で成立する．実際，失敗する部分を，全ての
+$r<1/j$ で比が $2c$ 未満の部分に分ける．各部分をその中に
+中心をもつ十分小さい有限個の球で覆う．親球 $B_r(y)$ ごとに
+その中の部分を費用の和 $3c L(B_r(y))$ 以下で覆い直す．
+交わる子球の半径 $s$ は $r/8$ より小さくできている．
+実際，$s\ge r/8$ なら中心の距離は $s+r\le9s$ であり，
+\eqref{eq:two-comparisons-for-the-cost-divided-by-the-area-ratio}の
+$\sigma$ の評価と倍加性から子の費用は親の一定割合以上となる．
+ここで $s\le1/10$ であり，同程度の半径での中心変更には
+$m,\nu,\Lambda$ の倍加性を使えばよい．
+子の中心を対象部分に移し半径を二倍にしても費用の和は
+$c$ を小さくとって親の半分以下である．反復してこの部分の
+$\mathcal L$ が零とわかる．
+
+この密度の評価を
+補題\ref{lem:content-density-and-the-family-of-tangents}の
+証明の $F(O,j)$ で $Y(y,r)$ を $Y_m(y,r)$ に替えた可算族に
+使えば \eqref{eq:scales-with-positive-relative-cost-and-moving-centres}
+が従う．
+\end{proof}
+
+基点を移すとき単位球の質量を一にし直すことを，
+この距離を使う前に済ませている．

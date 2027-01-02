@@ -1,0 +1,31 @@
+% !TeX root = ../surface-characters.tex
+\section{閉球の直径と中心を通る最短線}
+\label{sec:the-diameter-of-a-closed-ball-and-its-centre}
+
+固有な測地空間 $X$ の点 $y$ に対し
+\[
+            e_X(y,r)=2r-\operatorname{diam}\overline B_r^X(y)
+                      \qquad(r>0)
+\]
+とする．この量は非負で，$r$ について非減少である．
+実際，$s<r$ のとき二端点をそれぞれ $y$ への最短線上で
+高々 $r-s$ 動かして $\overline B_s(y)$ に入れられる．
+また $e_X(y,r)=0$ であることと，$y$ を中点とする長さ $2r$ の
+最短線があることは同値である．
+基点付き Gromov--Hausdorff 収束で $y_i\to y$，$r_i\to r>0$
+ならば閉球の Hausdorff 収束から $e_{X_i}(y_i,r_i)\to e_X(y,r)$
+である．ここでも最短線に沿い閉球を内側から近似できる．
+
+\begin{lemma}\label{lem:the-diameter-of-a-closed-ball-and-its-centre}
+基点付き固有な測地空間 $(X_i,y_i)$ が収束するとする．
+$a_i\to\infty$ で $e_{X_i}(y_i,a_i)\to0$ なら，
+極限は基点を通る直線を含む．
+\end{lemma}
+\begin{proof}
+各固定 $r>0$ で極限の $e(y,r)$ は零である．
+基点が中点となる長さ $2j$ の最短線を各整数 $j\ge1$ でとり，
+固有性により有界な区間で一様収束する部分列を選べばよい．
+\end{proof}
+
+同じ球での $e_X(y,r)/r$ が小さいことから，中間の半径で
+直線を含む空間への近さが得られる．次節ではこれを被覆に用いる．

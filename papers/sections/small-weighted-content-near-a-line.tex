@@ -1,0 +1,49 @@
+% !TeX root = ../surface-characters.tex
+\section{直線を含む空間に近い尺度での小さい費用}
+\label{sec:small-weighted-content-near-a-line}
+
+引き続き $\cN\subset E$ とし，
+第\ref{sec:a-distance-test-with-a-uniform-integral-bound}節の
+規格化を用いる．
+
+\begin{lemma}\label{lem:small-weighted-content-near-a-line}
+$0<\lambda<2$，$\tau>0$ とする．$M>10$ があり，
+$0<r\le1/20$，$\delta>0$，
+\[
+      e_{\widehat Y}(y,r)\le\delta r,\qquad
+                     M\delta r\le t\le r/M
+\]
+ならば
+\[
+         \mathcal G_\lambda(D_0\cap B_t(y);t/4)
+                                  \le \tau G_\lambda(B_t(y)).
+\]
+$M$ は $b,R,y,r,\delta,t$ によらない．
+\end{lemma}
+\begin{proof}
+偽なら $M_i\to\infty$ と違反する球の列がある．中心を $y_i$ にし，
+さらに距離を $t_i$ で割り単位球の質量を一として，
+第\ref{sec:tests-on-a-limit-of-balls-with-many-zeros}節と同じく
+測度付き収束をとる．もとの距離での尺度は $R_i t_i\to0$ である．
+新しい距離で半径 $r_i/t_i\ge M_i$ の球の $e$ は
+$\delta_i r_i/t_i\le1/M_i$ 以下である．従って極限には直線がある．
+
+補題\ref{lem:exclusion-of-lines-from-the-limit-with-many-zeros}
+の証明により，極限の閉二球の近くで微分の長さ一の試験がとれる．
+補題\ref{lem:tests-on-a-limit-of-balls-with-many-zeros}のように
+これを $v_i\in D(\Delta_i)$ で近似する．再規格化後の
+$B_1^i(y_i)$ を半径 $h<1/20$ の球で覆い，五倍球の重複を抑える．
+\eqref{eq:restricted-content-weighted-by-ball-mass}を足すと
+\[
+   \mathcal G_{\lambda,i}(D_{0,i}\cap B_1^i(y_i);1/4)
+       \le C_\lambda h^{-\lambda}
+                \left(\int_{B_2^i(y_i)}(1-|dv_i|_i)_+^2\,dm_i'
+                                  +C h^2\right).
+\]
+ここで $3h<1/4$ と Hessian の積分の一様上界を用いた．
+右辺の上極限は $C'_\lambda h^{2-\lambda}$ 以下である．
+左辺は仮定から $\tau$ より大きいので，$h\downarrow0$ で矛盾する．
+\end{proof}
+
+$\tau$ を小さくするには $M$ を大きくすればよい．
+二つの定数の間に具体的な収束率を使う必要はない．

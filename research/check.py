@@ -3970,4 +3970,18 @@ def check_cover_of_boundary_zeros():
     assert simplify((M/r**2)/(A/r**2)**2-r**2*M/A**2)==0
 check_cover_of_boundary_zeros()
 
+# Surface characters §§278–290. The relative costs of the balls
+# and conversion of the two covering exponents into a diameter bound.
+def check_the_diameter_deficit():
+    from sympy import sqrt
+    x0,x1,h=(sqrt(6)+1)/10,(sqrt(6)-1)/10,sqrt(R(3,2))
+    d,L,t,b=symbols("d L t b")
+    assert simplify(-d-h*d**2/2+h*(d+1/h)**2/2-1/sqrt(6))==0
+    assert R(2,5)<1-x1-1/sqrt(6)<1-x1
+    assert x0/(1-x0)<R(8,15)
+    assert simplify(1-L+(L-1)/(2-L)*(2-L))==0
+    assert expand((1+b)*(t-L)+1-t-(1-L+b*(t-L)))==0
+    assert R(20,8)<3 and R(3,20)<R(1,4) and R(6,10)<1
+check_the_diameter_deficit()
+
 print("Auxiliary equalities and finite checks passed.")

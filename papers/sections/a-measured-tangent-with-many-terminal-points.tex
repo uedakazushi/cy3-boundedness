@@ -1,0 +1,50 @@
+% !TeX root = ../surface-characters.tex
+\section{最短線の内点にならない基点をもつ測度付き接空間}
+\label{sec:a-measured-tangent-with-many-terminal-points}
+
+\begin{theorem}\label{thm:a-measured-tangent-with-many-terminal-points}
+$\cN\subset A$ とする．$\mathcal L$ が零の集合を除く全ての
+$b\in D_0$ について，ある $(Z,d_Z,\mathfrak m,z)\in\mathcal T_b^m$
+とコンパクト集合 $K'\subset\overline B_1^*(z)$ があり，次を満たす．
+\begin{enumerate}
+ \item $Z$ は本質次元二で，直線を含まず，どの点も極としない．
+ \item $K'\subset\mathcal Z(Z)$ かつ $\mathcal C^\gamma_Z(K')>0$．
+ \item $x\in K'$ ならば
+ \[
+       (Z,d_Z,\mathfrak m/\mathfrak m(B_1^*(x)),x)\in\mathcal T_b^m .
+ \]
+ \item 全ての $\beta>\beta_*$ で
+ \[
+            e_Z(x,r)\ge a_\beta r^{1+\beta}
+                     \qquad(x\in K',\quad 0<r\le1).
+ \]
+ 特に，どの $x\in K'$ も非自明な最短線の内点にならない．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+補題\ref{lem:scales-with-positive-relative-cost-and-moving-centres}の
+$R_i,F_i$ をとり，前節の $K_i$ を作る．
+補題\ref{lem:area-ratios-where-the-relative-cost-is-positive}
+から，距離を $R_i$ で割っても $\gamma$ 次元の内容には正の下界がある．
+$Y_m(b,R_i)$ の収束部分列と $\overline{K_i}$ の Hausdorff 極限
+$K$ をとる．極限空間を $(Z,d_Z,\mathfrak m,z)$ とする．
+命題\ref{prop:a-closed-set-on-the-measured-tangent}，
+定理\ref{thm:the-interior-of-a-one-dimensional-limit}と
+系\ref{cor:absence-of-a-pole-at-any-point-of-the-tangent}を用い，
+$K'=K\cap\mathcal Z(Z)$ とすれば最初の二項を得る．
+
+$x\in K'$ について $x_i\in K_i$，$x_i\to x$ とすると，
+測度付き収束と球面の測度が零であることから
+\[
+        m(B_{R_i}(x_i))/m(B_{R_i}(b))\longrightarrow\mathfrak m(B_1^*(x)).
+\]
+従って $Y_m(x_i,R_i)$ は第三項の左辺に収束する．
+$x_i\in F_i$ と \eqref{eq:scales-with-positive-relative-cost-and-moving-centres}
+からそれは $\mathcal T_b^m$ に属する．最後の項には
+\eqref{eq:removing-centres-with-almost-maximal-ball-diameter}
+と閉球の収束を用いる．
+\end{proof}
+
+ここで基点を移した後の各測度付き接空間は，
+もとの $Y$ の同じ $b$ を中心とする列で得られる．
+同じ拡大列で全ての基点を実現することは主張していない．

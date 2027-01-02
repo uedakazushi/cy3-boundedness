@@ -1,0 +1,51 @@
+% !TeX root = ../surface-characters.tex
+\section{積分を一様に抑えた距離の試験}
+\label{sec:a-distance-test-with-a-uniform-integral-bound}
+
+$0<R\le1/40$ と $b\in Y$ によって
+\[
+          (\widehat Y,\widehat d,\widehat m,b)
+                          =(Y,d/R,m/m(B_R(b)),b)
+\]
+とする．次の数節では，この空間で球，微分，測度を用いるとき
+記号の帽子を省く．$D_0$ は同じ集合を新しい距離で考える．
+
+\begin{lemma}\label{lem:a-distance-test-with-a-uniform-integral-bound}
+$0<t<1/10$ で，$v\in D(\Delta)$ を
+\begin{equation}\label{eq:a-distance-test-with-a-uniform-integral-bound}
+      \int_{B_2(b)}\big((1-|dv|)_+^2+t^2|\nabla^2v|^2\big)\,dm
+                                                      \le C t
+\end{equation}
+となるようにとれる．$C$ は $b,R,t$ によらない．
+\end{lemma}
+\begin{proof}
+$d(p,b)=6$ となる点 $p$ がある．
+$\chi$ を $[0,\infty)$ 上で滑らか，$0\le\chi'\le1$，
+$[0,1]$ 上で定数，$[3,9]$ 上で $\chi'=1$，
+$[12,\infty)$ 上で零とする．$f=\chi(d(p,\cdot))$ は
+$B_2(b)$ で $|df|=1$ を満たす．Laplacian 比較
+\cite[系5.15]{Diff}と連鎖律から $\Delta f$ は符号つき測度で
+正の部分が $C\mathbf{1}_{B_{13}(p)}m$ 以下である．全体での積分は
+零であり，$m(B_{19}(b))\le C$ なので $|\Delta f|(Y)\le C$ となる．
+
+$v=(1-t^2\Delta)^{-1}f$ とする．
+熱流による表示 $v=\int_0^\infty e^{-a}P_{at^2}f\,da$ により
+$v$ は Lipschitz で，$\|v-f\|_\infty\le C t$ である．
+実際，熱流の勾配評価と，ガウス上界と倍加性からの
+$P_s d(y,\cdot)(y)\le C\sqrt s$ を用いればよい
+\cite[定理11.2の証明]{XLi}．後者は半径 $\sqrt s$ とその二倍ずつの
+球殻で積分して従い，$\sqrt s$ が直径を超えても成立する．
+$v-f=t^2\Delta v$ から
+\[
+ \begin{aligned}
+   \int \big(|d(v-f)|^2+t^2|\Delta v|^2\big)\,dm
+       &=\int \langle df,d(f-v)\rangle\,dm\\
+       &=-\int (f-v)\,d\Delta f\le C t .
+ \end{aligned}
+\]
+積分した Bochner 不等式と $B_2(b)$ での
+$(1-|dv|)_+\le |d(v-f)|$ により従う．
+\end{proof}
+
+この試験は中心 $b$ から離れた点への距離を使う．距離の
+Laplacian の負の部分に密度の上界は置いていない．

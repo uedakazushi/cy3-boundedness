@@ -1,0 +1,36 @@
+% !TeX root = ../surface-characters.tex
+\section{閉球の直径が大きすぎる中心の除去}
+\label{sec:removing-centres-with-almost-maximal-ball-diameter}
+
+\begin{lemma}\label{lem:removing-centres-with-almost-maximal-ball-diameter}
+\eqref{eq:scales-with-positive-relative-cost-and-moving-centres}の
+$F_i$ には $\mathcal L(K_i)\ge(c/2)L(B_{R_i}(b))$ を満たす
+部分集合 $K_i$ があり，全ての $\beta>\beta_*$ について
+\begin{equation}\label{eq:removing-centres-with-almost-maximal-ball-diameter}
+       e_{(Y,d/R_i)}(y,r)\ge a_\beta r^{1+\beta}
+                   \qquad (y\in K_i,\quad 0<r\le1)
+\end{equation}
+となる．$a_\beta>0$ は $i,b$ によらない．
+\end{lemma}
+\begin{proof}
+$\beta_j\downarrow\beta_*$ を上からとり，
+$\ell<\lambda_j<2$ を
+$u_j=1-\ell+\beta_j(\lambda_j-\ell)>0$ となるように選ぶ．
+各 $i$ で $R_i\le1/40$ として
+\eqref{eq:the-diameter-deficit-outside-a-set-of-zero-cost}を
+$r_k=2^{-k}/20$，$\delta_{jk}=\tau_j r_k^{\beta_j}$ に使う．
+$j\ge1$ ごとに $0<\tau_j\le1$ を
+\[
+         C_{\lambda_j}\tau_j^{\lambda_j-\ell}
+                                  \sum_{k\ge0} r_k^{u_j}<c\,2^{-j-1}
+\]
+となるようにとる．全ての $F(r_k,\delta_{jk})$ を除いても
+所要の費用が残る．残った点では $e$ の単調性から
+$r\le1/20$ で $e\ge\tau_j(r/2)^{1+\beta_j}$，
+$r>1/20$ で $e\ge\tau_j(1/20)^{1+\beta_j}$ である．
+各 $\beta$ に対し $\beta_j<\beta$ となる $j$ を一つ固定すればよい．
+\end{proof}
+
+一つの半径での直径の上界では，その中心を通る短い最短線は
+除けない．全ての小さい半径に対する上界を同時に保つことが，
+次の接空間への適用で必要となる．

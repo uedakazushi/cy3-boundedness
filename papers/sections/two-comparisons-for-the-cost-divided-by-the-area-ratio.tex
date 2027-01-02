@@ -1,0 +1,59 @@
+% !TeX root = ../surface-characters.tex
+\section{面積比で割った費用の二つの比較}
+\label{sec:two-comparisons-for-the-cost-divided-by-the-area-ratio}
+
+$\cN\subset A$ とする．$x_0,x_1,h_0$ は
+定理\ref{thm:a-relative-estimate-for-the-mass-of-the-field}の定数である．
+\[
+   \ell=1+x_0-\varepsilon,\qquad
+   \gamma=1-x_1+\varepsilon,\qquad
+   \sigma=1-x_1-\frac1{\sqrt6}>\frac25
+\]
+とおく．$B=B_r(z)$ に
+\[
+        L(B)=\frac{\Lambda(B)}{r A_r^{h_0}},\qquad
+              A_r=\nu(B)/r^2
+\]
+を対応させる．$L$ は加法的な測度とは限らない．
+
+\begin{lemma}\label{lem:two-comparisons-for-the-cost-divided-by-the-area-ratio}
+$L(2B)\asymp L(B)$ であり，
+$\mathfrak b(\{B\})\le C L(B)$ である．同心の球では
+$0<r\le R\le1$ に対し
+\begin{align}
+  \frac{L(B_r)}{L(B_R)}
+   &\le C\frac{m(B_r)}{m(B_R)}(R/r)^\ell,\notag\\
+  \frac{L(B_r)}{L(B_R)}
+   &\le C\min\big\{(r/R)^\sigma,\ (r/R)^\gamma A_r/A_R\big\}.
+                \label{eq:two-comparisons-for-the-cost-divided-by-the-area-ratio}
+\end{align}
+\end{lemma}
+\begin{proof}
+$m,\nu$ の倍加性と
+命題\ref{prop:bounded-mean-oscillation-of-the-logarithm-of-the-field}，
+$\Lambda(B_r)\asymp m(B_r)Y_r$ から
+$\Lambda(2B)\asymp\Lambda(B)$ を得る．
+$\mathfrak b(\{B\})\le2\Lambda(2B)/r$ と $A_r\le C$ も使う．
+以下，半径は一以下とし，倍加の主張は $2r\le1$ で使えばよい．
+
+\eqref{eq:uniform-strictness-in-the-entropy-estimate}を
+$\rho=0,1$ で使うと，一行目と二行目の後の項を得る．
+前の項には \eqref{eq:retaining-the-squares-in-the-entropy-estimate}を
+$\rho=1$ で使い，$l=\log(R/r)$ とすると
+\[
+  \log\frac{L(B_r)}{L(B_R)}
+     =-(1-x_1)l+\log(A_r/A_R)-h_0\int_J E_1\,ds+O(1).
+\]
+$E_1\ge d_0^2/2$ なので，ここで面積比の対数と
+積分の和は
+\[
+   \int_J(-d_0-h_0d_0^2/2)\,ds+O(1)
+                        \le l/(2h_0)+O(1)
+\]
+である．$2h_0=\sqrt6$ から結論となる．
+\end{proof}
+
+単位球の面積には正の下界があるので $L(B_r)\le C r^\gamma$ である．
+一方，任意の二球の比較では $A_R$ が小さくても
+$\sigma>2/5$ を確保した．この二つの使い分けで，測度を
+規格化しても正の内容が残る尺度を選ぶ．

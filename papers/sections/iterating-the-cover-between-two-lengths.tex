@@ -1,0 +1,46 @@
+% !TeX root = ../surface-characters.tex
+\section{二つの長さの間での被覆の反復}
+\label{sec:iterating-the-cover-between-two-lengths}
+
+$0<r\le1/20$，$0<\delta\le1$ として
+\[
+       F(r,\delta)=\{y\in D_0\cap\overline B_1(b):
+                                  e_{\widehat Y}(y,r)\le\delta r\}
+\]
+とおく．
+
+\begin{theorem}\label{thm:iterating-the-cover-between-two-lengths}
+$\cN\subset E$ とし $0<\ell'<\lambda<2$ とする．$F(r,\delta)$ は
+その中に中心をもつ半径 $\min\{r/M,M\delta r\}$ 以下の球で
+\begin{equation}\label{eq:iterating-the-cover-between-two-lengths}
+              \sum_j G_{\ell'}(B_j)
+                          \le C_{\ell',\lambda}\delta^{\lambda-\ell'}
+                                                         r^{1-\ell'}
+\end{equation}
+となるように覆える．ここで $M>10$ は $\lambda$ に応じて
+固定する定数である．
+\end{theorem}
+\begin{proof}
+補題\ref{lem:small-weighted-content-near-a-line}で $\tau$ を，
+被覆の費用をその上界の二倍まで許し，さらに球の中心を前節と
+同じように動かして半径を二倍にしても，増加の定数を
+$\tau$ に掛けて $1/2$ 以下となるようにとる．その $M$ を使って
+前節の被覆から始める．
+
+半径が $t>M\delta r$ の球 $B_t(y)$ を，
+$F(r,\delta)\cap B_t(y)$ を覆う球に置き換える．
+$e_{\widehat Y}(y,r)\le\delta r$ と $t\le r/M$ により，
+上の補題で新しい球は中心を $F(r,\delta)$ にとって
+半径 $t/2$ 以下，$G_\lambda$ の和を親の半分以下にできる．
+停止した球はそのままにする．半径の上限から有限段で全て停止する．
+得られた球について
+\[
+       \sum_j G_{\ell'}(B_j)
+          \le (M\delta r)^{\lambda-\ell'}\sum_j G_\lambda(B_j)
+          \le C(M\delta r)^{\lambda-\ell'}r^{1-\lambda}
+\]
+となり主張を得る．
+\end{proof}
+
+この証明では，費用が半分になることと半径が半分以下になることを
+別々に確保した．初めから停止する球があっても同じ式を使える．
