@@ -1,0 +1,49 @@
+% !TeX root = ../surface-characters.tex
+\section{半円板の面積による Dirichlet 積分}
+\label{sec:the-area-form-in-a-half-disc}
+
+境界を含む半円板を
+$D_R^+=\{z=x+\ii y:|z|<R,\ y\ge0\}$ とする．
+以下，その開集合と台は閉上半平面での相対位相に関する．
+平面の Sobolev 空間は $y>0$ の部分でとり，
+$D_R^+$ 上の局所性には実軸の近傍全体での積分を含める．
+
+\begin{proposition}\label{prop:the-area-form-in-a-half-disc}
+前節の境界の等温表示 $\Phi:D_1^+\to U$ で，
+内部での二つの測度と平面積との関係，
+命題\ref{prop:agreement-of-the-two-dirichlet-integrals}の
+Sobolev 関数の対応と微分の式は半円板でも成立する．
+特に $x$ は，実軸上で零であることを要求しない
+コンパクトな台をもつ試験に対して面積に関する弱調和関数である．
+\end{proposition}
+\begin{proof}
+境界は命題\ref{prop:a-boundary-distribution-for-the-four-fields}で
+$m$ 零集合であり，$m$ と $\nu$ は同値なので面積も零である．
+平面の実軸も面積零である．
+$y>0$ では，もとの空間の開集合での等温表示であるから
+第\ref{sec:isothermal-discs-in-the-interior-of-the-surface}--\ref{sec:agreement-of-the-two-dirichlet-integrals}節が
+使え，零集合は半円板でも対応する．
+
+元の空間の Lipschitz 関数を平面に移したものは連続で，
+$y>0$ での微分の二乗積分は元の開集合の面積と
+Lipschitz 定数の二乗の積以下である．
+従ってこれには半円板全体でエネルギーの式が使える．
+$\mathcal D$ への移行は命題\ref{prop:agreement-of-the-two-dirichlet-integrals}
+のように近似し，半円板上の Poincaré 不等式を使えばよい．
+
+逆に，半円板上で滑らかな関数を元の空間に移すときには，
+二重化した球面で逆座標の二次の弱上勾配を用いる．
+固定集合も実軸も零集合なので，
+\cite[命題4.8--4.9]{Iko} の上勾配は内部の二つのコピーで
+既に求めた関数でほとんど至る所決まる．
+これを一方のコピーに制限しても，
+二重化した空間でモジュラス零の例外曲線族は，
+そのコピーに含まれるものについて同じくモジュラス零である．
+実際，許容関数を制限すればよい．$m\le C\nu$ により
+$m$ に対しても使える．従ってコンパクトな台をもつ滑らかな関数の
+零延長は $\mathcal D$ に入る．
+連続な Sobolev 関数は実軸で偶に延長して平滑化すれば，
+内側で一様かつエネルギーで近似できる．
+最後に $\partial_x$ の積分では実軸で境界項が出ないので，
+$x$ の弱調和性を得る．
+\end{proof}

@@ -1,0 +1,34 @@
+% !TeX root = ../surface-characters.tex
+\section{跡を除いた二階微分の測度}
+\label{sec:a-measure-bound-for-the-trace-free-hessian}
+
+行列 $A$ に対して $A^\circ=A-\tfrac12(\tr A)I$ とする．
+中心を任意に固定し，そのほかの円錐点を含まない円板で考える．
+$e_r=z/|z|$，$r=|z|$ とおく．
+
+\begin{lemma}\label{lem:a-measure-bound-for-the-trace-free-hessian}
+原点を除く小円板で
+\begin{equation}\label{eq:a-measure-bound-for-the-trace-free-hessian}
+        (D^2W)^\circ+
+             \frac a r \big(e_r\otimes DW+DW\otimes e_r\big)^\circ
+                                    =\mathcal E
+\end{equation}
+が分布で成立し，右辺は原点を除いた小円板全体で全変動有限な
+行列値測度である．
+\end{lemma}
+\begin{proof}
+\eqref{eq:the-directional-inequality-in-planar-coordinates}の
+跡を除いて
+\[
+  \mathcal E=(D\phi_*\otimes DW+DW\otimes D\phi_*)^\circ
+            -(DW\otimes DW+\Pi+\mathcal M)^\circ
+\]
+を得る．$D\phi_*,DW$ は補題\ref{lem:the-metric-after-removing-the-cone-angles}
+などにより中心を含めて局所二乗可積分である．
+$\Pi$ は定理\ref{thm:the-subharmonic-logarithm-in-isothermal-coordinates}
+により局所可積分であり，$\mathcal M$ は非負で跡が $\mu$ 以下なので，
+いずれも小円板で有限な全変動をもつ．
+\end{proof}
+
+$a>0$ の場合に $r^{-1}|DW|$ が可積分とはまだ分からない．
+左辺の二項を分けて中心の近くで積分する必要がない形にしている．

@@ -1,6 +1,6 @@
 # 原始次数と整構造
 
-2027-01-01　v21.4　本文と同じ仮定・記号を用いる。本文の証明は [曲線稿](../papers/cy3-boundedness.tex) を参照。
+2027-01-02　v21.5　本文と同じ仮定・記号を用いる。本文の証明は [曲線稿](../papers/cy3-boundedness.tex) を参照。
 
 ## 1. 目標の強さと曲線による帰着
 
@@ -821,3 +821,9 @@ $\lambda(B_s)\le C m(B_s)/s$ の境目で正の上密度があれば、補正熱
 [同稿第72節](../papers/sections/a-small-rotation-preserving-a-line-or-a-lattice.tex) では、格子が変わるので、格子を保つ小さい変換 $M$ が単位行列だとはいえない。例えば基底を対角変換で変えると整数の剪断行列が単位行列に近づく。それでも $\operatorname{tr}((M-I)^2)$ が整数なので、回転に近いときの角度を一次の誤差で抑えられる。任意の等高線が囲む質量をこれで評価するのが [定理73.1](../papers/sections/level-curves-and-the-mass-of-the-laplacian.tex) である。
 
 [定理75.1](../papers/sections/the-matrix-equation-on-the-space-of-lattices.tex) は全格子の変化の式を用いる。水平直線だけの場合にその式の全成分を課す根拠はない。直線上の変化と、第二以降の格子のうち実際に運搬できるものとを分ける必要がある。
+
+### 体積密度の代表と境界に使える試験
+
+[曲面の指標稿第79節](../papers/sections/the-metric-after-removing-the-cone-angles.tex) では、原子の質量に対応する回転を有限回繰り返し、残りの対数の二乗評価を中心でも得た。密度については、跡を除いた二階微分の式に円錐角の分が特異な係数として残る。[第82節](../papers/sections/a-limit-for-the-mean-at-a-conical-point.tex) の円周平均では、その項を残したまま正の係数を得る。体積密度と小球の測度を $\pi r^2$ で割った極限は円錐角の係数だけ異なる。
+
+[第85–88節](../papers/sections/an-isothermal-chart-for-the-double-of-the-disc.tex) の二重化で使うのは共形座標である。二重化した空間での曲率次元条件や、法線方向の座標に対する Neumann 条件は使わない。[第92節](../papers/sections/sublinear-growth-of-the-planar-factor.tex) で境界に向かう長さの係数の対数を抑えるとき、密度の逆数の弱二乗評価には閾値を残す。全格子の仮定なしにこれを強二乗評価として使うことはできない。[第94節](../papers/sections/angular-localization-of-the-mean-rate.tex) の下極限と上極限、および等温座標の幅と距離による幅を区別する。

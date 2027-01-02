@@ -1,0 +1,49 @@
+% !TeX root = ../surface-characters.tex
+\section{境界に沿う等温座標の選び直し}
+\label{sec:a-tangential-coordinate-obtained-from-a-poisson-equation}
+
+\begin{proposition}\label{prop:a-tangential-coordinate-obtained-from-a-poisson-equation}
+各境界点の近傍で等温座標 $(x,y)$ を選び直すと，
+$x$ は定数を加えて定理\ref{thm:passage-to-the-area-poisson-equation}
+の解の一つの制限であるようにできる．
+その座標で $s=\sqrt Q$，$e_x=\nabla x/s$ とすると
+\begin{equation}\label{eq:tangential-estimate-for-the-planar-factor}
+        s\in W^{1,2}_{\mathrm{loc}}(m),\qquad
+                   \int\big(|ds|^2+Q\mathcal P(e_x)\big)\,dm<\infty
+\end{equation}
+が境界点を含む小近傍で成立する．
+\end{proposition}
+\begin{proof}
+最初の半円板で，$1/2$ 以下で一，$3/4$ 以上になる少し前から
+零となる滑らかな動径切断 $\chi$ をとる．
+$b=\chi x$ の法線微分は実軸上で零であり，
+$\xi=\Delta_0 b$ の半円板での積分は零である．
+$b$ をもとの曲面に移して零延長した関数を $v$ とすれば
+\[
+             \mathcal A(v,h_1)=-\int_{D_1^+}\xi\,\tilde h_1\,dz
+                                           \qquad(h_1\in\mathcal D)
+\]
+となる．ここで $\tilde h_1=h_1\circ\Phi$ とした．
+補題\ref{lem:sources-in-an-annulus-of-the-isothermal-chart}
+の円環を半円環に替え，半円板上の Poincaré 不等式を使えば，
+右辺を同補題の意味で，半円環に対応する領域に台をもつ
+Lipschitz な右辺で近似できる．実軸も相対開集合に含むので
+その近くでも通常の Lipschitz 近似が使える．
+
+従って定理\ref{thm:passage-to-the-area-poisson-equation}の解 $u_k$ で
+$\mathcal A(u_k-v,u_k-v)\to0$，右辺が $D_{1/2}^+$ で零となるものがある．
+平面での $\tilde u_k$ は実軸を越えて偶に延長すると弱調和となる．
+実際，円板で滑らかな試験の偶成分の制限は前節により
+半円板での試験に使える．従って延長は滑らかな調和関数で表される．
+微分が $dx$ に二乗収束するので，内側では一様収束も成り立つ．
+
+$k$ を大きく固定し，$\tilde u_k$ の調和共役を
+実軸上で零になるように選ぶ．実軸上では $\tilde u_k$ の
+法線微分が零なので可能である．これらの組は，必要なら平行移動後，
+実軸を実軸へ，上側を上側へ移す境界点の近傍の正則座標となる．
+以後この座標の実部を $x$ とすれば $s=|du_k|$ である．
+\eqref{eq:estimates-for-the-area-poisson-equation}により結論を得る．
+\end{proof}
+
+$y$ は実軸で零である．$x$ に対して使った，実軸での値を
+自由にした弱調和性を $y$ に対して用いることはできない．

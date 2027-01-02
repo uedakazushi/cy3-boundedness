@@ -1,0 +1,71 @@
+% !TeX root = ../surface-characters.tex
+\section{平面の各方向での不等式}
+\label{sec:the-directional-inequality-in-planar-coordinates}
+
+再び \eqref{eq:the-condition-for-a-full-lattice} を仮定しない．
+等温座標で
+\[
+          \phi=\log\lambda=-\tfrac12(P+W),\qquad
+          \Pi_{ij}=\lambda^2\mathcal P(e_i,e_j),\qquad
+          e_i=\nabla z_i/\sqrt Q
+\]
+とおく．$\mathcal P$ は \eqref{eq:the-defect-of-the-vertical-trace}の
+二次形式の偏極も表す．平面の二次の行列で
+\[
+       \mathcal H_\phi(W)=D^2W-D\phi\otimes DW-DW\otimes D\phi
+                                           +(D\phi\cdot DW) I
+\]
+を用いる．これは滑らかな場合の計量 $e^{2\phi}|dz|^2$ についての
+Hessian を平面の座標で表示した式である．
+
+\begin{theorem}\label{thm:the-directional-inequality-in-planar-coordinates}
+円錐点を除く内部の等温座標で，行列値の分布
+\begin{equation}\label{eq:the-directional-inequality-in-planar-coordinates}
+     \mathcal M=-(\Delta_0\phi) I-\mathcal H_\phi(W)
+                                -DW\otimes DW-\Pi
+\end{equation}
+は非負の行列値測度である．また
+\begin{equation}\label{eq:measured-trace-of-the-bochner-remainder}
+        0\le\tr\mathcal M=\mu-\big(|DW|^2+\tr\Pi\big)\,dz\le\mu
+\end{equation}
+である．可積分関数を測度とみるときは密度に $dz$ を掛ける．
+\end{theorem}
+\begin{proof}
+$\Sigma$ の外では
+系\ref{cor:the-logarithm-of-the-metric-away-from-cone-points}より
+全ての一次微分が局所二乗可積分である．
+平面で定ベクトル $v$ をとり $u=v\cdot z$ とする．
+台の近傍でこの $u$ に一致する $D(\Delta)$ の関数に
+\eqref{eq:weighted-ambient-bochner-inequality}を用いる．
+$W_v=DW\cdot v$ と書けば
+\[
+  |du|^2=Q|v|^2,\qquad\Delta u=QW_v,\qquad
+  |\nabla^2u|^2=2Q^2|D\phi|^2|v|^2 .
+\]
+最後の式には，$v$ を座標軸に選んで
+第\ref{sec:local-tests-on-the-isothermal-disc}節の跡零の計算を用いた．
+また $|\mathcal S(u)|^2-(\Delta u)^2=|\nabla^2u|^2+Q^2\Pi(v,v)$
+である．従って $G=wQ$ とおけば
+\begin{equation}\label{eq:the-weighted-directional-bochner-inequality}
+     \int G\big(|v|^2 D\phi+W_v v\big)\cdot D\eta\,dz
+          \ge\int \eta G\big(2|v|^2|D\phi|^2+\Pi(v,v)\big)\,dz .
+\end{equation}
+
+非負の滑らかな試験関数 $\zeta$ に対し $\eta=\zeta/(G+\delta)$
+を用いる．実際，$Q$ と $W$ は内部で局所的に $\mathcal D$ に属し，
+$Q,w$ は局所有界である．$\zeta$ にも
+命題\ref{prop:agreement-of-the-two-dirichlet-integrals}が使える．
+$\delta>0$ を固定すれば $|du|$ も局所有界だから
+第\ref{sec:local-tests-on-the-isothermal-disc}節の試験の条件は満たされる．
+$D\log G=DW-2D\phi$，
+$0\le G/(G+\delta)\le1$ を使って優収束により
+$\delta\downarrow0$ とする．整理すれば
+\begin{align*}
+  \int\big(|v|^2D\phi+W_v v\big)\cdot D\zeta\,dz
+    \ge \int\zeta\big(&\Pi(v,v)+|v|^2D\phi\cdot DW\\
+                    &+W_v^2-2W_v(D\phi\cdot v)\big)\,dz
+\end{align*}
+となる．従って $\mathcal M(v,v)$ は正の分布であり，偏極で
+各成分も測度である．可算稠密な $v$ を使えば跡に関する密度も
+半正定値となる．跡の式は $-2\phi=P+W$ から従う．
+\end{proof}

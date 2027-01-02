@@ -281,3 +281,59 @@ $\log Q$ の微分が局所二乗可積分となることを示す．
 全格子の空間の右不変な形式を用い，行列の方程式を導く．
 定理\ref{thm:a-superharmonic-power-of-the-volume-density}で
 その歪対称成分と Bochner 不等式を合わせる．
+
+\subsection{方向ごとの評価と体積密度の代表}
+
+\begin{theorem}\label{thm:the-continuous-density-for-surface-limits}
+定理\ref{thm:surface-characters}の設定で，$w=dm/d\HH^2$ は
+内部で正かつ連続な代表をもつ．任意の内点 $x$ において
+$2\pi(1-a_x)$ を接錐の角度とすると，
+\[
+                \lim_{r\downarrow0}\frac{m(B_r(x))}{\pi r^2}
+                                          =(1-a_x)w(x)
+\]
+である．
+\end{theorem}
+
+定理\ref{thm:lattice-and-superharmonic-density}の格子の仮定を要しない．
+定理\ref{thm:the-directional-inequality-in-planar-coordinates}で
+二つの座標での Bochner 不等式の和をとる前の情報を使う．
+第\ref{sec:the-metric-after-removing-the-cone-angles}節以降で，
+円錐角に相当する項を分け，混合微分で円環上の振動を抑える．
+円周平均に対する式は $2(1-a_x)>0$ を用い，
+定理\ref{thm:continuity-of-the-volume-density-in-the-disc}で結論を得る．
+全格子を使うときにはさらに
+定理\ref{thm:the-dual-connection-and-a-concave-square}で
+$\nabla-C$ による $w^2$ の Hessian が非正であることを示す．
+
+\subsection{境界近傍での円周平均}
+
+\begin{theorem}\label{thm:the-boundary-collar-for-surface-limits}
+定理\ref{thm:surface-characters}の閉円板を二重化して共形球面とし，
+単位円板に対応する一方の境界近傍を
+$z=\exp(-y+\ii x)$，$x\in\R/(2\pi\Z)$，$0<y<y_0$ と表す．
+$\lambda$ を平坦な円筒での長さの係数とし，
+$\phi=\log\lambda$，$U=\log(C_0/w)\ge0$，$t=-\log y$ とする．
+このとき滑らかな非負の確率密度 $\rho$ による $x$ の平均で
+\[
+       \int U(x,e^{-t})\,\rho(x)\,dx
+                          \le \frac4{11}t+O_\rho(t^{2/3})
+\]
+であり，ほとんど全ての $x$ で
+\[
+       \lim_{t\to\infty}\frac{\phi(x,e^{-t})}{t}=0,\qquad
+       \liminf_{t\to\infty}\frac{U(x,e^{-t})}{t}\le \frac4{11}
+\]
+である．$\phi$ は垂線上で局所絶対連続な代表をとる．
+\end{theorem}
+
+命題\ref{prop:an-isothermal-chart-for-the-double-of-the-disc}では
+二重化した空間の曲率次元条件を必要としない．
+命題\ref{prop:a-tangential-coordinate-obtained-from-a-poisson-equation}で
+境界に沿う座標を面積の Poisson 方程式の解から作る．
+命題\ref{prop:a-sharper-sum-over-the-horizontal-plane}で
+二つの水平な方向の和の係数を改善する．
+命題\ref{prop:sublinear-growth-of-the-planar-factor}，
+定理\ref{thm:a-bound-for-the-mean-rate-of-decay}と
+系\ref{cor:angular-localization-of-the-mean-rate}で主張を得る．
+この座標の $y$ は境界からの距離であるとは限らない．

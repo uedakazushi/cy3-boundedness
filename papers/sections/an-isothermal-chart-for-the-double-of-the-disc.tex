@@ -1,0 +1,43 @@
+% !TeX root = ../surface-characters.tex
+\section{閉円板の二重化と等温座標}
+\label{sec:an-isothermal-chart-for-the-double-of-the-disc}
+
+$Y$ の二つのコピーを境界で貼ったものを $\widehat Y$ とする．
+同じコピーではもとの距離，別のコピーの二点 $x,x'$ には
+\[
+          \widehat d(x,x')=\min_{b\in\partial Y}
+                                \big(d(x,b)+d(b,x')\big)
+\]
+を用いる．これは貼り合わせの距離であり，各コピーが等長に入る．
+二つのコピーを交換する等長写像を $\sigma$ とする．
+
+\begin{proposition}\label{prop:an-isothermal-chart-for-the-double-of-the-disc}
+$\widehat Y$ は共形球面であり，境界の各点の近くで，
+等温表示を $\sigma$ が複素共役となるように選べる．
+さらに大域的に，Riemann 球面からの共形な表示で
+$\sigma$ が $z\mapsto 1/\overline z$ となり，もとの閉円板が
+$|z|\le1$ に対応するものをとれる．
+\end{proposition}
+\begin{proof}
+貼り合わせは位相的に球面である．どの球も，折り畳むと元の中心を
+折り畳んだ点の同じ半径の球に入る．従って
+定理\ref{thm:area-of-a-two-dimensional-ricci-limit}から
+$\widehat Y$ の球の面積も $2Cr^2$ 以下である．
+各位相円板で \cite[定理1.4，1.6]{Raj} と \cite[命題4.2]{Iko} により
+等温表示をとる．\cite[定理4.16，命題4.18]{Iko} によれば，
+座標変換は正則または反正則である．
+向きを選んで正則な座標変換をもつアトラスが得られる．
+等長写像は等温表示を等温表示に移すので，
+$\sigma$ は向きを逆にする反正則写像である．
+
+種数零のコンパクト Riemann 面の一意性から Riemann 球面の表示をとる．
+相異なる三つの固定点を $0,1,\infty$ に移すと，
+$\sigma$ と複素共役の合成はこれらを固定する正則自己同型なので
+恒等写像である．従って固定集合は実直線に無限遠点を加えたものに
+対応する．Möbius 変換で円周に移せば大域的な表示を得る．
+局所表示は上半平面の表示を小円板に制限すればよい．
+\end{proof}
+
+ここでは $\widehat Y$ に測度付きの曲率次元条件を課していない．
+また，境界がこの座標で直線または円周になることは，
+元の距離での境界の長さについての主張を含まない．

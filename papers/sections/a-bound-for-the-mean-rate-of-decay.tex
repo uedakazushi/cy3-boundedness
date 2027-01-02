@@ -1,0 +1,40 @@
+% !TeX root = ../surface-characters.tex
+\section{体積密度の平均減衰率}
+\label{sec:a-bound-for-the-mean-rate-of-decay}
+
+\begin{theorem}\label{thm:a-bound-for-the-mean-rate-of-decay}
+平坦な円筒で $T\to\infty$ とすると
+\begin{align}
+       \tfrac{11}4 E(T)&\le\langle U(T)\rangle+O(T^{2/3}),\notag\\
+       E(T)&\le\tfrac{16}{121}T+O(T^{2/3}),\qquad
+          \langle U(T)\rangle\le\tfrac4{11}T+O(T^{2/3}) .
+                        \label{eq:a-bound-for-the-mean-rate-of-decay}
+\end{align}
+\end{theorem}
+\begin{proof}
+$f=\langle F\rangle$ とし，$t_0$ は $f'$ の値もとれるように
+選ぶ．\eqref{eq:the-mean-of-the-subharmonic-function-on-the-collar}から
+\[
+           f(s)\ge -C+b\int_{t_0}^s
+                                  (1-e^{t-s})A(t)\,dt\quad(s\ge t_0)
+\]
+である．実際，$f''+f'$ は局所有限な正測度なので，
+$e^t f'$ の単調な代表から二度積分すればよい．
+$L=\log T$，$T+L\le s\le T+L+1$ とすると
+\[
+      b(1-1/T)E(T)
+           \le C+\langle U(T)\rangle+
+                   \sqrt{(L+1)E(T+L+1)}+2\langle|\phi(s)|\rangle .
+\]
+$s$ の平均をとり，補題\ref{lem:linear-growth-of-the-energy-on-the-collar}と
+命題\ref{prop:sublinear-growth-of-the-planar-factor}を使うと第一式を得る．
+
+一方 $\langle U(T)\rangle\le C+\sqrt{T E(T)}$ である．
+$X=\sqrt{E(T)/T}$ とすれば $bX^2\le X+O(T^{-1/3})$ となるから
+$X\le b^{-1}+O(T^{-1/3})$ である．これで二つの上界を得る．
+\end{proof}
+
+ここで $E(T)$ は $dx\,dy$ を使う表示なら
+$y|D\log w|^2$ の，$e^{-T}<y<e^{-t_0}$ における積分を
+$2\pi$ で割ったものである．$\langle U(T)\rangle$ の式は
+$w$ の幾何平均を下から抑える．

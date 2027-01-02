@@ -1,0 +1,59 @@
+% !TeX root = ../surface-characters.tex
+\section{双対な接続と密度の二乗}
+\label{sec:the-dual-connection-and-a-concave-square}
+
+\eqref{eq:the-condition-for-a-full-lattice}を仮定する．
+平面の表示を使い，$c_{ijk}=\lambda C(e_i,e_j,e_k)$ とし，
+一次形式 $\xi$ に対し $c(\xi)_{ij}=\sum_k c_{ijk}\xi_k$ とする．
+$\nabla^\pm=\nabla\pm C$ は計量に関して双対である．
+ここで $C$ の最後の添字を計量で上げたものを同じ記号で書いた．
+平面座標における $\nabla^-$ による関数の Hessian は
+\[
+              \mathcal H^-(f)=\mathcal H_\phi(f)+c(Df)
+\]
+である．これは接続係数と一次微分が局所二乗可積分であれば
+分布として定まる．
+
+\begin{theorem}\label{thm:the-dual-connection-and-a-concave-square}
+\eqref{eq:the-condition-for-a-full-lattice}の下で
+$Y^\circ\setminus\Sigma$ 上の等温座標において
+\begin{equation}\label{eq:the-dual-connection-and-a-concave-square}
+       \mathcal H^-(W)+2 DW\otimes DW=-\mathcal M,\qquad
+          \mathcal H^-(w^2)=-2w^2\mathcal M\le0 .
+\end{equation}
+特に $\nabla^-$ の滑らかなアフィン座標がある範囲では
+$w^2$ はその座標で局所的に凹である．
+\end{theorem}
+\begin{proof}
+$U_i=(c_{ijk})_{jk}$，$B_{ij}=\tr(U_i U_j)$ と書く．
+$\tr U_i=\partial_i W$ であり，二次元での対称三次形式の恒等式
+\begin{equation}\label{eq:contraction-of-the-symmetric-cubic-in-dimension-two}
+             B-c(DW)=\tfrac12\big(|c|^2-|DW|^2\big)I
+\end{equation}
+が成立する．実際，
+第\ref{sec:the-skew-part-of-the-matrix-equation}節の
+$b_i$ を $\lambda$ 倍したものを順に $b'_i$ とすると，
+左辺の非対角成分は零で，両対角成分が
+$(b'_1)^2+(b'_2)^2-b'_0 b'_2-b'_1 b'_3$ となる．
+
+\eqref{eq:the-normal-plane-and-the-last-complex-line}と
+\eqref{eq:exact-decomposition-of-the-vertical-defect}により
+$\Pi=B+DW\otimes DW$ である．
+\eqref{eq:the-skew-part-of-the-matrix-equation}，
+\eqref{eq:the-directional-inequality-in-planar-coordinates}と
+\eqref{eq:contraction-of-the-symmetric-cubic-in-dimension-two}から
+最初の等式を得る．
+$D^2W$ は従って局所有限な測度である．
+定理\ref{thm:continuity-of-the-volume-density-in-the-disc}
+から $W$ は連続である．平滑化した $W$ に二階の連鎖則を用いると，
+$W$ の局所一様収束，$DW$ の局所二乗収束と $D^2 W$ の測度としての
+弱収束で $w^2=e^{2W}$ の式に移れる．
+最後に $\nabla^-$ の係数が零になる滑らかな座標で
+分布の Hessian が非正となれば，平滑化して凹性を得る．
+\end{proof}
+
+$\nabla^+$ の平行移動の行列は，等温正規直交枠での
+\eqref{eq:two-parts-of-the-connection-in-the-chart}の
+最初の二行二列で与えられる．その双対の $\nabla^-$ では
+$T$ の符号が替わる．ここでの不等式はこの符号をもつ接続の
+式であり，元の距離の最短線での凹性は仮定していない．

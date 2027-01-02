@@ -1,0 +1,62 @@
+% !TeX root = ../surface-characters.tex
+\section{境界近傍での長さの係数の評価}
+\label{sec:a-boundary-estimate-for-the-planar-factor}
+
+境界を実軸にする任意の等温座標で，実軸を含む小さい半円板をとる．
+\begin{proposition}\label{prop:a-boundary-estimate-for-the-planar-factor}
+$\phi=\log\lambda$，$W=\log w$ とする．半円板で
+\begin{align}
+   &\int \big(e^{2\phi}+ e^{W-\phi}\big)\,dz<\infty,\qquad
+           \int e^{W-2\phi} (|D\phi|-C)_+^2\,dz<\infty ,
+                        \label{eq:a-boundary-estimate-for-the-planar-factor}\\
+   &\int_{\{W\ge -N\}} e^{2\phi-W}\,dz\le C'(1+N)\qquad(N>0)
+                        \label{eq:boundary-estimate-with-a-density-threshold}
+\end{align}
+となる．さらに $J\cH\subset E$ なら
+\begin{equation}\label{eq:the-log-length-in-the-normal-plane-case}
+                  \int e^{2\phi-W}\,dz<\infty,\qquad
+                                  \phi\in W^{1,1}
+\end{equation}
+が境界を含む小さい半円板で成立する．
+\end{proposition}
+\begin{proof}
+まず前節で選んだ座標を用いる．面積と，
+$s=|du_k|$ が $W^{1,2}(m)$ に属することから
+\[
+   \int e^{2\phi}\,dz=\int d\nu,\qquad
+   \int e^{W-\phi}\,dz=\int s^3\,dm<\infty
+\]
+となる．最後は第\ref{sec:passage-to-the-area-poisson-equation}節と
+同じ Sobolev 不等式である．内部で $s=e^{-\phi}$ を使えば
+\[
+              \int e^{W-2\phi}|D\phi|^2\,dz
+                        =\int |ds|^2\,dm<\infty .
+\]
+微分の対応には内部での $w$ の正の局所下界と切断を使える．
+二重化した球面上の等温座標の変更では，$\phi$ には滑らかな関数が
+加わる．従って近傍を少し縮めれば定数 $C$ を用いて
+\eqref{eq:a-boundary-estimate-for-the-planar-factor}が得られる．
+
+次に $e^{2\phi-W}\,dz=w^{-2}dm$ である．
+命題\ref{prop:both-powers-of-the-volume-density}の
+$w^{-1}$ の弱二乗評価を高さ $e^N$ まで積分して
+\eqref{eq:boundary-estimate-with-a-density-threshold}を得る．
+$J\cH\subset E$ なら系\ref{cor:three-lengths-for-the-normal-plane}
+の弱四乗評価が使えるから，閾値を外せる．このとき
+Cauchy--Schwarz の不等式で $D\phi$ が可積分である．
+具体的に
+\[
+    \int(|D\phi|-C)_+\,dz\le
+       \left(\int e^{2\phi-W}\,dz\right)^{1/2}
+       \left(\int e^{W-2\phi}(|D\phi|-C)_+^2\,dz\right)^{1/2}.
+\]
+$\phi$ は内部で局所可積分だから，実軸に垂直な線分で積分すれば
+小さい半円板での $\phi$ 自身の可積分性を得る．
+\end{proof}
+
+\eqref{eq:a-boundary-estimate-for-the-planar-factor}と
+\eqref{eq:boundary-estimate-with-a-density-threshold}は
+大域表示の円周の近傍でも使える．
+円周に沿う角度 $x$ と，半径の対数の負号をつけた $y$ を使うと
+平面の表示が変わるだけなので，長さの係数もこの平坦な円筒に
+関してとり直せばよい．有限被覆で定数を合わせられる．

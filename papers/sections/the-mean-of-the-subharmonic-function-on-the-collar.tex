@@ -1,0 +1,59 @@
+% !TeX root = ../surface-characters.tex
+\section{円筒上での劣調和関数の平均}
+\label{sec:the-mean-of-the-subharmonic-function-on-the-collar}
+
+第\ref{sec:an-isothermal-chart-for-the-double-of-the-disc}節の
+大域表示を使う．内側の境界近傍を
+\[
+          x\in\R/(2\pi\Z),\qquad 0<y<y_0,\qquad
+                              z=\exp(-y+\ii x)
+\]
+で表す．$z$ は単位円板の座標であり，ここから $\phi,\lambda,P$
+は平坦な円筒 $dx^2+dy^2$ に関して定める．
+$C_0\ge1$ を $w$ の上界とし
+\[
+    U=\log(C_0/w)\ge0,\qquad
+    F=U-2\phi=P+\log C_0,\qquad b=11/4
+\]
+とおく．この $U,F,b$ はこの節以降の円筒での記号である．
+$t=-\log y$ とし，$t$ を引数とする関数には $y=e^{-t}$ の
+代入を含める．$\langle\ \rangle$ は $x$ についての確率平均である．
+十分大きい固定した $t_0$ に対し
+\[
+   A(t)=\left\langle |U_t|^2+e^{-2t}|U_x|^2\right\rangle,\qquad
+                   E(T)=\int_{t_0}^T A(t)\,dt
+\]
+とする．
+
+\begin{lemma}\label{lem:the-mean-of-the-subharmonic-function-on-the-collar}
+分布として
+\begin{equation}\label{eq:the-mean-of-the-subharmonic-function-on-the-collar}
+                \langle F\rangle''+\langle F\rangle'\ge b A
+\end{equation}
+となる．$\langle F\rangle$ は局所絶対連続な代表をもつ．
+さらに非負の $B$ で
+\begin{equation}\label{eq:two-logarithmic-tails-on-the-collar}
+    |\phi|\le U+B,\qquad
+       \int_{T}^{T+1}\langle B^2\rangle\,dt\le C(1+T)^2
+                                    \quad (T\ge t_0)
+\end{equation}
+を満たすものがある．
+\end{lemma}
+\begin{proof}
+平面の Laplacian に $y^2$ を掛けると
+$\partial_t^2+\partial_t+e^{-2t}\partial_x^2$ である．
+命題\ref{prop:a-sharper-sum-over-the-horizontal-plane}を使って
+$x$ で積分すればよい．これは中心を含む各内点での分布不等式なので，
+円錐点を除くための切断は要らない．
+$\phi$ は内部で局所 $W^{1,p}$，$1\le p<2$ だから平均は局所絶対連続である．
+
+$B=\phi_++(-\phi-U)_+$ とおくと
+\eqref{eq:a-boundary-estimate-for-the-planar-factor}から
+\[
+              \int_{t_0}^\infty e^{-t}\langle e^B\rangle\,dt<\infty .
+\]
+実際 $e^B\le 1+e^{2\phi}+e^{-\phi-U}$ である．
+区間 $[T,T+1]$ で $B>s$ の部分の $dt\,dx/(2\pi)$ 測度は
+$\min(1,Ce^{T+1-s})$ 以下である．これを $2s\,ds$ で積分して
+\eqref{eq:two-logarithmic-tails-on-the-collar}を得る．
+\end{proof}

@@ -1,0 +1,54 @@
+% !TeX root = ../surface-characters.tex
+\section{長さの係数の対数の劣一次増大}
+\label{sec:sublinear-growth-of-the-planar-factor}
+
+\begin{proposition}\label{prop:sublinear-growth-of-the-planar-factor}
+一般に
+\begin{align}
+         \int_T^{T+1}\langle|\phi|\rangle\,dt
+                                &\le C(1+T)^{2/3},
+                         \label{eq:sublinear-growth-of-the-planar-factor}\\
+         \lim_{t\to\infty}\frac{\phi(x,t)}t&=0
+                             \quad\text{ほとんど全ての }x
+                         \label{eq:pointwise-sublinear-growth-of-the-planar-factor}
+\end{align}
+である．後者では各垂線への局所絶対連続な制限を使う．
+\end{proposition}
+\begin{proof}
+$M\ge1$ として
+\[
+       I_M(T)=\{x:\sup_{t_0\le t\le T+1}U(x,t)\le M\}
+\]
+とする．$t_0$ は $\langle|\phi(t_0)|\rangle<\infty$ で，
+垂線への制限がほとんど全ての $x$ でこの値に一致するようにとる．
+$\{U\le M\}\subset\{W\ge-M\}$ なので，
+\eqref{eq:a-boundary-estimate-for-the-planar-factor}，
+\eqref{eq:boundary-estimate-with-a-density-threshold}と
+Cauchy--Schwarz の不等式から
+\[
+           \int_{\{U\le M\}}|D\phi|\,dx\,dy\le C(1+\sqrt M)
+\]
+が成立する．従って
+\begin{equation}\label{eq:the-restricted-vertical-variation}
+   \left\langle 1_{I_M(T)}\sup_{t_0\le t\le T+1}|\phi(x,t)|\right\rangle
+                                       \le C(1+\sqrt M) .
+\end{equation}
+\eqref{eq:linear-growth-of-the-energy-on-the-collar}から補集合の
+確率は $C(1+T)^2/M^2$ 以下である．また
+\eqref{eq:two-logarithmic-tails-on-the-collar}より $[T,T+1]$ での
+$\phi$ の二乗平均の平方根は $C(1+T)$ 以下である．従って
+この区間で $I_M(T)$ の外での絶対平均の積分は
+$C(1+T)^2/M$ 以下である．$M=(1+T)^{4/3}$ とすれば第一式を得る．
+
+同じ選択で，$\sup_{t_0\le t\le T+1}|\phi(x,t)|>\epsilon T$ の
+確率は
+\[
+           C(1+T)^{-2/3}
+                      +\frac{C(1+T)^{2/3}}{\epsilon T}
+\]
+以下である．$T=2^j$ にわたって総和可能なので，任意の有理な
+$\epsilon>0$ に対する Borel--Cantelli の補題から第二式が従う．
+\end{proof}
+
+この命題は $\phi$ の境界値の存在までは与えない．例えば対数の
+さらに対数のオーダーの発散は，この評価だけからは除けない．

@@ -1,0 +1,40 @@
+% !TeX root = ../surface-characters.tex
+\section{中心に向かう円周平均の極限}
+\label{sec:a-limit-for-the-mean-at-a-conical-point}
+
+$t=-\log r$ とおき，
+\[
+               g(t)=\frac1{2\pi}\int_0^{2\pi}
+                           W(e^{-t}\cos\theta,e^{-t}\sin\theta)\,d\theta
+\]
+をまずほとんど全ての $t$ で定める．
+\begin{lemma}\label{lem:a-limit-for-the-mean-at-a-conical-point}
+$g$ は局所絶対連続な代表をもち，十分大きい $T$ で
+$g'\in L^1(T,\infty)$ である．特に有限な極限をもつ．
+\end{lemma}
+\begin{proof}
+$W$ が局所的に $W^{1,2}$ に属するので，極座標で平均して
+$g$ の局所絶対連続性を得る．$e_\theta=R e_r$ とする．
+\eqref{eq:a-measure-bound-for-the-trace-free-hessian}で
+$e_r,e_\theta$ に沿う二つの対角成分の差をとる．
+左辺は極座標で
+\[
+       W_{rr}+\frac{2a-1}{r} W_r-\frac{W_{\theta\theta}}{r^2}
+\]
+となる．面積要素を掛け，$\theta$ について積分し $2\pi$ で割ると
+$t$ に関する分布の等式
+\begin{equation}\label{eq:a-limit-for-the-mean-at-a-conical-point}
+                      g''+2(1-a)g'=\tau
+\end{equation}
+を得る．ここで $\tau$ は
+$(\mathcal E(e_r,e_r)-\mathcal E(e_\theta,e_\theta))/(2\pi)$ の
+$z\mapsto-\log|z|$ による押し出しである．
+座標変換は中心を避けた任意の閉円環の近傍で $W$ を平滑化してから
+分布の極限をとれば正当化できる．
+
+$\tau$ は $(T,\infty)$ で有限測度である．
+$b=2(1-a)>0$ と書くと，
+$g'$ は $e^{-bt}$ の定数倍と
+$\int_{(T,t]}e^{-b(t-s)}\,d\tau(s)$ の和にほとんど至る所一致する．
+後者の絶対積分は $|\tau|((T,\infty))/b$ 以下である．
+\end{proof}

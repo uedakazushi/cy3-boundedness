@@ -3652,4 +3652,53 @@ def check_surface_lattice_curvature():
 check_surface_lattice_curvature()
 
 
+# Surface characters §§78–84. Directional cancellation,
+# the angular mean equation and the dual affine Hessian.
+def check_surface_directional_terms():
+    from sympy import Matrix
+    f,g,p,q,u,v,a,r,x,y,z,t=symbols("f g p q u v a r x y z t")
+    D=Matrix([f,g])
+    W=Matrix([p,q])
+    e=Matrix([u,v])
+    J=Matrix.eye(2)
+    A=e.dot(e)*D+W.dot(e)*e
+    corr=D*W.T+W*D.T-D.dot(W)*J
+    assert expand(A.dot(W-2*D)+2*e.dot(e)*D.dot(D)
+                  -W.dot(e)**2+e.dot(corr*e))==0
+    assert corr.trace().expand()==0
+    # g_t=x, g_tt=y, t=-log r
+    assert expand(r**2*((y+x)/r**2+(2*a-1)*(-x/r)/r)
+                  -(y+2*(1-a)*x))==0
+    C1,C2=Matrix([[x,y],[y,z]]),Matrix([[y,z],[z,t]])
+    c=[C1,C2]
+    H=Matrix([(m.trace()) for m in c])
+    B=Matrix(2,2,lambda i,j:(c[i]*c[j]).trace())
+    Cw=C1*H[0]+C2*H[1]
+    K=(B.trace()-H.dot(H))/2
+    assert (B-Cw-K*J).applyfunc(expand)==Matrix.zeros(2,2)
+    assert (K*J-B-2*H*H.T+Cw+2*H*H.T).applyfunc(expand)==Matrix.zeros(2,2)
+check_surface_directional_terms()
+
+
+# Surface characters §§85–94. Rank-one images, sharper
+# coefficient, radial cutoff, and exponents in the cylindrical estimate.
+def check_collar_constants():
+    from sympy import Matrix
+    a,b,c,d,p,q,x,y,t=symbols("a b c d p q x y t")
+    M=Matrix([a,b])*Matrix([[c,d]])
+    assert expand((M*M).trace()-M.trace()**2)==0
+    assert expand((M*M.T).trace()-M.trace()**2-(a*d-b*c)**2)==0
+    rem=a*a+3*b*b+3*c*c+d*d-R(3,4)*((a+c)**2+(b+d)**2)
+    assert expand(rem-((a-3*c)**2+(d-3*b)**2)/4)==0
+    assert expand(R(7,4)*p+2*(q-p)-R(7,4)*q-(q-p)/4)==0
+    cutoff=t**2*(3-2*t)
+    assert [cutoff.subs(t,s) for s in [0,1]]==[0,1]
+    assert [cutoff.diff(t).subs(t,s) for s in [0,1]]==[0,0]
+    assert R(4,3)/2==2-R(4,3)==R(2,3)
+    assert 2-2*R(4,3)==-R(2,3)
+    B=1+R(7,4)
+    assert 1/B==R(4,11) and 1/B**2==R(16,121)
+check_collar_constants()
+
+
 print("Auxiliary equalities and finite checks passed.")

@@ -1,0 +1,44 @@
+% !TeX root = ../surface-characters.tex
+\section{円筒でのエネルギーの一次上界}
+\label{sec:linear-growth-of-the-energy-on-the-collar}
+
+\begin{lemma}\label{lem:linear-growth-of-the-energy-on-the-collar}
+$E(T)\le C(1+T)$ である．従って
+\begin{equation}\label{eq:linear-growth-of-the-energy-on-the-collar}
+        \left\langle\sup_{t_0\le t\le T} U(x,t)^2\right\rangle^{1/2}
+               \le \langle U(t_0)^2\rangle^{1/2}
+                         +\sqrt{(T-t_0)E(T)}\le C'(1+T).
+\end{equation}
+\end{lemma}
+\begin{proof}
+$T>t_0+2$ とする．$[t_0,T]$ の外で零，$[t_0+1,T-1]$ で一の
+非負の $C^{1,1}$ 切断 $\eta$ をとる．両端の長さ一の区間では，
+端からの距離を $s$ として $\eta=s^2(3-2s)$ とする．
+$J=\int\eta A\,dt$ とおく．
+\eqref{eq:the-mean-of-the-subharmonic-function-on-the-collar}にこの切断を
+用いると
+\[
+                 b J\le\int(\eta''-\eta')\langle F\rangle\,dt .
+\]
+試験は非負の核で平滑化してから極限をとれる．
+最初の長さ一の部分は固定される．
+$t_0+1\le t<T$ に対し
+\[
+     \langle U(t)\rangle
+        \le \langle U(t_0+1)\rangle+
+                J^{1/2}\left(\int_{t_0+1}^{t}\eta(s)^{-1}\,ds\right)^{1/2}
+        \le C+J^{1/2}\big(\sqrt T+(T-t)^{-1/2}\big) .
+\]
+$\langle U\rangle$ の微分は絶対値が $A^{1/2}$ 以下であることを
+使った．最後の特異項は積分可能である．
+$|F|\le3U+2B$ と \eqref{eq:two-logarithmic-tails-on-the-collar}を用いると
+\[
+                     bJ\le C(1+T)+C\sqrt{TJ}
+\]
+となる．よって $J\le C'(1+T)$ を得る．
+$T$ を一だけ増やして $E(T)$ の上界を得る．
+
+最後に $U$ は内部で連続であり，ほとんど全ての $x$ に対して
+$t$ に関して局所絶対連続である．各 $x$ で Cauchy--Schwarz の
+不等式を使い，$x$ の二乗平均をとれば残りも従う．
+\end{proof}

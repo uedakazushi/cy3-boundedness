@@ -1,0 +1,42 @@
+% !TeX root = ../surface-characters.tex
+\section{混合微分による円環での振動の評価}
+\label{sec:the-oscillation-controlled-by-the-trace-free-hessian}
+
+平面で $A=\{1<|z|<2\}$，$A'=\{1/2<|z|<4\}$ とする．
+$[W]_{rA'}$ は $rA'$ での平面平均を表す．
+\begin{lemma}\label{lem:the-oscillation-controlled-by-the-trace-free-hessian}
+十分小さい $r>0$ で
+\begin{equation}\label{eq:the-oscillation-controlled-by-the-trace-free-hessian}
+     \operatorname*{ess\,sup}_{rA}|W-[W]_{rA'}|
+          \le C\big(|\mathcal E|(rA')+\|DW\|_{L^2(rA')}\big)
+\end{equation}
+となり，右辺は零に収束する．
+\end{lemma}
+\begin{proof}
+$u(z)=W(rz)-[W]_{rA'}$ とし，$\eta$ を $A$ 上で一，
+$A'$ にコンパクトな台をもつ滑らかな切断とする．平面の
+コンパクトな台をもつ滑らかな関数 $b$ は
+\[
+        b(x,y)=\int_{-\infty}^x\int_{-\infty}^y
+                             \partial_{12}b(s,t)\,dt\,ds
+\]
+を満たす．従って混合微分が有限測度であるコンパクトな台をもつ
+可積分関数にも，平滑化により
+$\|b\|_\infty\le|\partial_{12}b|(\R^2)$ が成り立つ．
+
+$\partial_{12}u$ は $(D^2u)^\circ$ の成分である．
+\eqref{eq:a-measure-bound-for-the-trace-free-hessian}
+を拡大して $A'$ で用いれば，
+\[
+   |\partial_{12}u|(A')\le|\mathcal E|(rA')+C\|Du\|_{L^1(A')} .
+\]
+ここで一次微分の係数は固定円環で有界である．
+$b=\eta u$ の混合微分には，これに加えて
+$C(\|u\|_{L^1(A')}+\|Du\|_{L^1(A')})$ があればよい．
+Poincaré 不等式と $\|Du\|_{L^2(A')}=\|DW\|_{L^2(rA')}$ より結論を得る．
+$|\mathcal E|$ は原点を除く小円板上で全変動有限なので，
+原点を含まない円環での質量は零に収束する．
+\end{proof}
+
+この証明で必要なのは一つの混合微分の測度による評価である．
+$D^2W$ の全成分の可積分性は使わない．

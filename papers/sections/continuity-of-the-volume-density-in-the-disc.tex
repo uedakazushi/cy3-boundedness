@@ -1,0 +1,33 @@
+% !TeX root = ../surface-characters.tex
+\section{円板の内部での密度の連続性}
+\label{sec:continuity-of-the-volume-density-in-the-disc}
+
+\begin{theorem}\label{thm:continuity-of-the-volume-density-in-the-disc}
+定理\ref{thm:surface-characters}の設定で
+$w$ は内部で連続かつ正な代表をもつ．この代表を用いると各内点 $x$ で
+\begin{equation}\label{eq:continuity-of-the-volume-density-in-the-disc}
+         \lim_{r\downarrow0}\frac{m(B_r(x))}{\pi r^2}
+                        =(1-a_x)w(x)
+\end{equation}
+となる．$2\pi(1-a_x)$ は接錐の角度である．
+\end{theorem}
+\begin{proof}
+任意の内点を平面の原点にとる．前節の極限を $W_0$ とする．
+円環での平均 $[W]_{rA'}$ も，円周平均をさらに動径について
+正の重みで平均したものだから，$W_0$ に収束する．
+補題\ref{lem:the-oscillation-controlled-by-the-trace-free-hessian}の
+評価で，半径を二進にとった全ての小円環を合わせると
+\[
+        \lim_{r\downarrow0}\operatorname*{ess\,sup}_{D_r}|W-W_0|=0
+\]
+である．平面と曲面上の二つの測度の零集合は対応するので，
+この本質極限は表示によらない．各点にこの値を与えると，
+小近傍での本質上界と下界の間にその近傍の全ての点での値が入る．
+従って連続な代表が得られる．その指数をとれば正であり，
+\eqref{eq:area-ratio-in-the-interior-of-the-disc}で
+\eqref{eq:continuity-of-the-volume-density-in-the-disc}が従う．
+\end{proof}
+
+ここでは $w$ は $m$ の面積に対する密度の連続な代表であり，
+$m(B_r)/(\pi r^2)$ の極限とは角度の係数の違いがある．
+$\Sigma$ が空とは限らず，境界で正の下界があるとも結論していない．

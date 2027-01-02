@@ -1,0 +1,47 @@
+% !TeX root = ../surface-characters.tex
+\section{円周の一部における平均の評価}
+\label{sec:angular-localization-of-the-mean-rate}
+
+$\rho(x)$ を非負の滑らかな周期関数とし $\langle\rho\rangle=1$
+とする．$E_\rho(T)$ は $A$ の平均に $\rho$ を掛けた
+$A_\rho$ を $t_0$ から $T$ まで積分したものとする．
+
+\begin{corollary}\label{cor:angular-localization-of-the-mean-rate}
+\eqref{eq:a-bound-for-the-mean-rate-of-decay}は
+$E_\rho(T)$，$\langle\rho U(T)\rangle$ にも成立する．
+従って任意の境界の開弧で正の長さをもつ部分だけであっても，
+そこで一様に $w(x,y)\le C y^\gamma$，$\gamma>4/11$ が成り立つ
+ことはない．ここで長さは $x$ に関するものである．
+さらに
+\begin{equation}\label{eq:the-lower-angular-rate-almost-everywhere}
+        \liminf_{t\to\infty}\frac{U(x,t)}t\le \frac4{11}
+                                   \quad\text{ほとんど全ての }x
+\end{equation}
+である．
+\end{corollary}
+\begin{proof}
+$f_\rho=\langle\rho F\rangle$ に対しては
+\[
+         f_\rho''+f_\rho'\ge b A_\rho-e^{-2t}\langle\rho'' F\rangle .
+\]
+最後の項は \eqref{eq:two-logarithmic-tails-on-the-collar}と
+補題\ref{lem:linear-growth-of-the-energy-on-the-collar}から
+$[t_0,\infty)$ で絶対可積分である．従って前節の証明で
+定数 $C$ にこの積分を加えればよい．
+$E_\rho(T)\le\|\rho\|_\infty E(T)$ と
+$\langle \rho|\phi|\rangle\le\|\rho\|_\infty\langle|\phi|\rangle$
+で粗い上界が使え，最後の平方根は重み $\rho$ で評価すれば
+$\sqrt{T E_\rho(T)}$ のままである．
+
+整数時刻の $U(x,n)/n$ に Fatou の補題を使うと，各 $\rho$ に対し
+その下極限の $\rho$ による平均は $4/11$ 以下である．
+全ての非負の滑らかな重みで成立するから，整数時刻の下極限が
+ほとんど至る所で $4/11$ 以下である．
+連続な時刻にも \eqref{eq:the-lower-angular-rate-almost-everywhere}
+が従い，冪に関する主張も得る．
+\end{proof}
+
+上極限について同じ定数を示したわけではない．
+半平面への距離の収束，近似列における第一の格子の反射，
+及び命題\ref{prop:a-boundary-distribution-for-the-four-fields}の
+流束の消滅にはさらに議論を要する．

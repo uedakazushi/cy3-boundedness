@@ -32,6 +32,10 @@ $d=H^3$、$c=Hc_2(X)$、$D$ は $H/d^{1/3}$ の Ricci 平坦計量の直径と�
 
 ## 曲率の上界を課さない二次元の極限
 
+**内部での連続性と境界に向かう平均。** [曲面の指標稿定理1.9、1.10](../papers/sections/surface-characters-setting.tex) で体積密度 $w$ は内部で正かつ連続な代表をもち、境界近くの挙動には等温座標での上界がある。[定理78.1](../papers/sections/the-directional-inequality-in-planar-coordinates.tex) は方向ごとの Bochner 不等式である。[第81節](../papers/sections/the-oscillation-controlled-by-the-trace-free-hessian.tex) で円環での振動を混合微分で抑え、[第82節](../papers/sections/a-limit-for-the-mean-at-a-conical-point.tex) で円周平均の極限をとる。全格子を用いる場合には、[定理84.1](../papers/sections/the-dual-connection-and-a-concave-square.tex) で双対な接続による密度の二乗の Hessian が非正となる。
+
+[第85節](../papers/sections/an-isothermal-chart-for-the-double-of-the-disc.tex) で二重化した円板の共形座標をとり、[第87節](../papers/sections/a-tangential-coordinate-obtained-from-a-poisson-equation.tex) で実軸に沿う座標を面積の方程式から作る。円筒で幅を $y=e^{-t}$ とすると、[命題92.1](../papers/sections/sublinear-growth-of-the-planar-factor.tex) は長さの係数の対数がほとんど全ての垂線で $o(t)$ となることを示す。[定理93.1、系94.1](../papers/sections/a-bound-for-the-mean-rate-of-decay.tex) は $-\log w$ の固定した滑らかな角度平均の上界 $4t/11+O(t^{2/3})$ を与える。境界点ごとの上極限や、距離が半平面に収束することはまだ示していない。
+
 **円板の内点の接錐と密度。** [曲面の指標稿定理1.7](../papers/sections/surface-characters-setting.tex) で内部の全ての点の接錐は一意な平坦円錐となる。非正則点は内部で局所有限であり、その角度は $\pi/3,\pi/2,2\pi/3,\pi,4\pi/3,3\pi/2,5\pi/3$ のいずれかである。水平な直線を用いる場合には $\pi$ だけになる。角度は [定理64.1](../papers/sections/a-unique-cone-at-every-interior-point.tex) の面積比と [定理70.1](../papers/sections/the-possible-angles-in-the-interior.tex) の一周の変換で求める。
 
 [定理73.1](../papers/sections/level-curves-and-the-mass-of-the-laplacian.tex) と [系74.1](../papers/sections/the-logarithm-of-the-metric-away-from-cone-points.tex) は一般の等高線での変換を使って円錐点以外で計量の対数の微分を二乗可積分にする。第一の空間が $J\mathcal H$ を含む場合、または第一が $J\mathcal H$ に含まれない直線で第二までで $J\mathcal H$ を含む場合には、[定理75.1](../papers/sections/the-matrix-equation-on-the-space-of-lattices.tex) で全格子の空間の行列の式を得る。[定理77.1](../papers/sections/a-superharmonic-power-of-the-volume-density.tex) により密度の三乗は円錐点を含む内部で優調和となる。境界の正則性は得ていない。

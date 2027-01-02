@@ -1,0 +1,43 @@
+% !TeX root = ../surface-characters.tex
+\section{円錐角を除いた計量の対数}
+\label{sec:the-metric-after-removing-the-cone-angles}
+
+\begin{lemma}\label{lem:the-metric-after-removing-the-cone-angles}
+任意の内点の表示を中心とし，第\ref{sec:the-mass-of-the-logarithm-at-an-interior-point}節
+の記号で $P_*=P-2a\log|z|$ とする．十分小さい円板では
+\begin{equation}\label{eq:the-metric-after-removing-the-cone-angles}
+       P_*,\quad \phi_*=\phi+a\log|z|
+                        \quad\text{は局所的に } W^{1,2}(dz)
+\end{equation}
+に属する．ここでは中心も含める．
+\end{lemma}
+\begin{proof}
+$a=0$ では系\ref{cor:the-logarithm-of-the-metric-away-from-cone-points}
+でよい．$a>0$ のとき
+$\mu_*=\mu-4\pi a\delta_0$ とし，
+定理\ref{thm:the-possible-angles-in-the-interior}から
+$qa$ が整数となる正整数 $q\le6$ をとる．
+$\mu_*(B)$ が十分小さい原点中心の円板で
+\eqref{eq:level-curves-and-the-mass-of-the-laplacian}の $\mu$ を
+$\mu_*$ に替えた評価を示す．
+
+同定理の証明の各等高線 $\Gamma$ は，ほとんど全てのレベルで
+原点に当たらない．
+$\theta_*=\theta-2\pi a\,1_{D_\Gamma}(0)$ とすると
+\[
+          |2\theta_*-\mu_*(D_\Gamma)|\le E_\Gamma .
+\]
+$E_\Gamma$ が小さいときには，$M$ が一周の変換として
+\[
+             \|M^q-\exp(q\theta_*R_j)\|\le C E_\Gamma
+\]
+となる．実際，$M$ と $\exp(\theta R_j)$ の差の評価を有限回使い，
+$q(\theta-\theta_*)$ は $2\pi$ の整数倍である．
+$M^q$ も同じ直線または格子を保つ．
+従って補題\ref{lem:a-small-rotation-preserving-a-line-or-a-lattice}
+を $q\theta_*$ に使い $|\theta_*|\le C'E_\Gamma$ を得る．
+$E_\Gamma$ が大きいときは $\mu_*(B)$ の小ささでよい．
+後は定理\ref{thm:level-curves-and-the-mass-of-the-laplacian}の通りである．
+$\Delta_0 P_*=\mu_*$ なので，系\ref{cor:the-logarithm-of-the-metric-away-from-cone-points}
+の証明がそのまま使える．
+\end{proof}

@@ -1,0 +1,49 @@
+% !TeX root = ../surface-characters.tex
+\section{水平二平面で和をとったときの係数の改善}
+\label{sec:a-sharper-sum-over-the-horizontal-plane}
+
+\begin{proposition}\label{prop:a-sharper-sum-over-the-horizontal-plane}
+定理\ref{thm:surface-characters}の設定で
+\begin{equation}\label{eq:a-sharper-sum-over-the-horizontal-plane}
+               \mathcal P_0\ge\tfrac74 |h|^2,\qquad
+                    \Delta_0P\ge\tfrac{11}4 |DW|^2\,dz
+\end{equation}
+となる．
+\end{proposition}
+\begin{proof}
+第\ref{sec:the-brackets-on-four-collapsing-directions}節の記号を用いる．
+定理\ref{thm:surface-characters}から $\dim(E\cap\cN)\ge1$ である．
+$[\cV,\cV]$ は $E$ に直交するので，$M_z$ の像は
+$\cN$ で $E\cap\cN$ に直交する．従って
+$z=D,F_0$ のそれぞれについて
+\[
+                \tr M_z^2=(\tr M_z)^2\le |M_z|^2
+\]
+となる．\eqref{eq:surface-bracket-traces}から
+\[
+            |h|^2-|\ell|^2=b^2+c^2\le |M_D|^2+|M_{F_0}|^2 .
+\]
+一方，定理\ref{thm:an-improved-square-for-the-density-gradient}の
+証明で使った
+\[
+        \langle M_z n_i,n_j\rangle=
+                -\langle z,JH(e_j)n_i\rangle-\langle B_z e_i,e_j\rangle
+\]
+の右辺の二項は，$i,j$ に関してそれぞれ対称と歪対称である．
+対称性は第\ref{sec:the-normal-plane-and-the-last-complex-line}節の
+$S_{n_i}e_j=S_{n_j}e_i$ による．
+よって $|M_D|^2+|M_{F_0}|^2=\sum_i|L_{e_i}|^2+\sum_v|B_v|^2$
+である．
+
+二次元の対称三次形式では $|C|^2\ge3|\ell|^2/4$ である．
+実際，第\ref{sec:the-skew-part-of-the-matrix-equation}節の表示で
+$(b_0+b_2)^2\le4(b_0^2+3b_2^2)/3$ と
+$(b_1+b_3)^2\le4(3b_1^2+b_3^2)/3$ を加える．
+\eqref{eq:exact-decomposition-of-the-vertical-defect}を使えば
+\[
+        \mathcal P_0\ge\tfrac74|\ell|^2+2(|h|^2-|\ell|^2)
+                              \ge\tfrac74 |h|^2
+\]
+を得る．最後に定理\ref{thm:the-subharmonic-logarithm-in-isothermal-coordinates}
+を用いる．
+\end{proof}
