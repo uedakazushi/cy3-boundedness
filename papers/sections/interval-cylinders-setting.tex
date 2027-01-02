@@ -570,3 +570,35 @@ $\mathcal A\varrho'$ は一定で $\varrho^2$ は凸，
 四つの値の移動のうち円周の増分を平均零にとることで，
 完全二形式の混合成分を曲面上の局所系の完全一形式として読める．
 そこに $dd^c f_i$ や任意の完全二形式の二乗弱極限を用いる．
+
+
+\subsection{曲面の面積と密度の比例}
+
+\begin{theorem}\label{thm:cylinder-area-conclusions}
+定理\ref{thm:cylinder-density-without-degree}の仮定の下で，
+ある正定数 $a_{\mathrm K}$ に対し，
+\[
+               \mathcal A(t)=a_{\mathrm K}\varrho(t)
+                       \qquad (0<t<1)
+\]
+である．また質量座標で $(\varrho L)^{3/2}$ は凹である．
+\begin{enumerate}
+\item $v_i\asymp t_i$ ならば，長さについて $\varrho^2$ が凹である．
+さらに $(s_i/r_i)\log(s_i/t_i)=O(1)$ なら $\varrho^2$ は一次関数となり，
+\eqref{eq:cylinder-affine-strong}の意味で直径単位の調和座標の
+Hessian が二乗強収束する．
+\item $v_i/t_i\to0$ ならば，長さについて $\varrho^{5/7}$ が凹である．
+さらに上記の対数条件があれば，定理\ref{thm:cylinder-single-fifth-law}の
+$J_0$ を正とするとき，$J_0$ は $\varrho/(LL_2^2)$ に比例する．
+一定でなければ $L^2 L_2^2$ は $J_0$ について凹であり，
+一定なら $\varrho$ は長さについて凹である．
+密度が正の極限をもつ端では $L,L_2$ も正の有限値に近づく．
+\end{enumerate}
+\end{theorem}
+
+第四の長さで得る積座標の実三成分を使い，閉三形式を置く．
+第一の円周はその台の中に一周分残る．
+異なる高さでこの三形式の類を比較すれば，正則体積形式に対する
+周期の保存から面積と密度の比例式が従う．
+最後の二つの長さが分離するとき，系\ref{cor:cylinder-denominator-end}
+では $J_0$ が端で零に近づく場合にも冪による評価を与える．

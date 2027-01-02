@@ -1,0 +1,54 @@
+% !TeX root = ../interval-cylinders.tex
+\section{面積に対する密度の比の保存}
+\label{sec:cylinder-area-ratio}
+
+\begin{proposition}\label{prop:cylinder-area-ratio}
+区間内部で $w$ は一定である．特にある定数 $a_{\mathrm K}>0$ で
+\begin{equation}\label{eq:cylinder-area-ratio}
+             \mathcal A=a_{\mathrm K}\varrho,\qquad
+                              S=a_{\mathrm K}^2 T
+\end{equation}
+である．
+\end{proposition}
+\begin{proof}
+補題\ref{lem:cylinder-axis-flow}で質量座標の時間幅 $T_0$ を固定し，
+終点まで切断のない範囲に入る内側の小区間にある初期分布をとる．
+同補題と補題\ref{lem:cylinder-axis-all-times}の距離と球体積の部分は
+対数条件なしで使える．すなわち，時刻ごとの圧縮と
+$\int(\mathcal M|\nabla V_i^f|)^2$ の上界，固定有理時刻での
+積への収束を用いればよい．
+積座標の精度と \eqref{eq:cylinder-unadorned-period}の誤差を
+両端で同時分布に加え，部分列の結合を行う．
+両端ではほとんど確実に周期の絶対値の極限が正である．
+
+補題\ref{lem:cylinder-match-product}の証明で，
+$P_j=(F_j,\theta_j)$ のうち $F_j$ だけを使う．
+各分点で実三座標の直交変換を逐次行うと，
+$F_{j+1}=F_j-D_j^0+o(1)$ であるから，線型補間の全時刻で
+$\varphi$ の台の逆像は積座標の定義域の内側にある．
+この補間による $\varphi\,\vol_{\R^3}$ の引き戻しを時間方向で
+縮約して積分すると，二形式 $C_j$ が得られ，
+\[
+                    dC_j=Z(P_{j+1})-Z(P_j)
+\]
+である．これは各 $i$ での等式であり，一歩ごとの極限誤差の和を
+とらない．各分点の実直交変換は $Z(P_j)$ を符号以外変えない．
+従って当初どの向きをとっていても
+\[
+         |\mathfrak j_i(Z(P_{n_i}))|=|\mathfrak j_i(Z(P_0))| .
+\]
+途中の分点で正則体積形式に対する向きの収束を要しない．
+
+前節の補題から $w(t(m_0+T_0))=w(t(m_0))$ がほとんど確実に
+成り立つ．任意の $0<m_0<m_0+T_0<1$ の第一の点を含む
+小区間に初期分布をとることができ，極限の初期分布として
+その上の規格化した長さ $dm$ を使える．$w$ の連続性から
+等式は指定した二点にも成り立つ．
+これで第一式を得た．$S=\mathcal A^2 L/\varrho$，
+$T=\varrho L$ から第二式も従う．
+\end{proof}
+
+第\ref{sec:cylinder-long-period}節では移動の途中の三形式の
+実周期を足して二つの高さを結んだ．ここで保存されるのは
+両端に置いた三形式自体のコホモロジー類であり，
+短い直線の生成元に対する整数係数の上界も要しない．

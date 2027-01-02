@@ -4909,4 +4909,34 @@ def check_exact_four_sweep():
 
 check_exact_four_sweep()
 
+def check_area_at_different_heights():
+    """Interval cylinders 218-225. Derivatives are in m except for the Hessian check."""
+    from sympy import symbols, diff, simplify, Rational, Function
+    Q = Rational
+    rho,L = symbols("r l",positive=True)
+    T = rho*L
+    assert simplify(((rho/L)**2)**Q(3,7)*(T**Q(3,2))**Q(4,7)-rho**Q(12,7))==0
+    assert simplify(((rho/L)**2)**Q(1,2)*T-rho**2)==0
+    t = symbols("t",real=True)
+    r = Function("r")(t)
+    H = diff(r,t)/r**2
+    assert simplify(-diff(H,t)-3*r*H**2+diff(r**2,t,2)/(2*r**3))==0
+    assert sum(u**2 for u in [-1,1,Q(1,2),Q(1,2),-Q(1,2),-Q(1,2)])==3
+    a,b = symbols("a b",positive=True)
+    assert simplify(2*(b**3-a**3)/(3*(b**2-a**2))-2*(a**2+a*b+b**2)/(3*(a+b)))==0
+    u,d,z = symbols("u d z",real=True)  # v', v'', (log J)'
+    from_area = d + u**2 + (u**2 + (2*z-u)**2)/2
+    from_change = (2*u-z)*(u-z)+d+z*(u+z)
+    assert simplify(from_area-from_change)==0
+    m = symbols("m",positive=True)
+    # Endpoint equality models with exponents 1/2 and 2/3.
+    for p in [Q(1,2),Q(2,3)]:
+        T = m**p
+        J = m**(1-p)/(1-p)
+        assert simplify(diff(J,m)*T-1)==0
+        assert simplify(from_area.subs({u:p/m,d:-p/m**2,z:(1-p)/m}))==0
+
+
+check_area_at_different_heights()
+
 print("Auxiliary equalities and finite checks passed.")

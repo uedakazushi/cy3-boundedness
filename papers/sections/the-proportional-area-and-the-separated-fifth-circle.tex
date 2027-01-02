@@ -1,0 +1,52 @@
+% !TeX root = ../interval-cylinders.tex
+\section{最後の二つの長さが分かれるときの新しい変数}
+\label{sec:cylinder-area-and-fifth}
+
+この節と次節では $k'=1$ とし，\eqref{eq:cylinder-log-threshold}
+を仮定する．定理\ref{thm:cylinder-single-fifth-law}の
+$J_0$ の符号を選び $J_0>0$ とする．質量変数を用いる．
+
+\begin{proposition}\label{prop:cylinder-area-and-fifth}
+ある実定数 $B$ と正定数 $C$ により
+\begin{equation}\label{eq:cylinder-area-and-fifth}
+             J_0'=\frac{B}{T},\qquad
+                        J_0=C\,\frac{\varrho}{L L_2^2}
+\end{equation}
+である．両端で $J_0$ は有限の極限をもつ．
+$B=0$ なら $T^2$ は質量について凹である．
+$B\ne0$ なら $x=J_0$ を変数とした
+\[
+                        Y(x)=\frac{T}{J_0}=C^{-1}L^2L_2^2
+\]
+は凹である．
+\end{proposition}
+\begin{proof}
+命題\ref{prop:cylinder-area-ratio}より
+$\sqrt{S T}=a_{\mathrm K}T$ である．従って $B=b/a_{\mathrm K}$ で
+第一式となる．第二式は系\ref{cor:cylinder-constant-no-integer}で
+$C=1/(a_{\mathrm K}N)$ とおけばよい．$T^{3/2}$ の凹性から
+$T\ge c\min(m,1-m)^{2/3}$ となるので $1/T$ は両端まで可積分である．
+
+$v=\log T$，$z=(\log J_0)'$ とおく．
+定理\ref{thm:cylinder-single-fifth-law}の不等式は
+\begin{equation}\label{eq:cylinder-area-fifth-ineq}
+       D_m^2 v+2\big((v')^2-v'z+z^2\big)\,dm\le0
+\end{equation}
+となる．$B=0$ のとき $z=0$ なので $T^2$ の凹性を得る．
+$B\ne0$ なら $x$ は内部の各閉区間で導関数が零から離れた
+$C^{1,1}$ 級の変数変換であり，
+\[
+                Y_x=\frac{T^2}{B J_0}(v'-z).
+\]
+この右辺を $m$ で微分すると $z'=-z(v'+z)$ だから
+\[
+       B\,D_m(Y_x\circ J_0)=\frac{T^2}{J_0}\left\{
+              D_m^2v+2\big((v')^2-v'z+z^2\big)\,dm\right\}\le0 .
+\]
+$B<0$ のときは変数の順序も逆転する．いずれにせよ
+$Y_x$ は $x$ について非増加となり，凹性を得る．
+\end{proof}
+
+$B=0$ のときは $U_2,T^2$ の幾何平均により
+$\varrho^2$ が質量について凹である．従ってこの場合には
+長さについて $\varrho$ 自身が凹になる．

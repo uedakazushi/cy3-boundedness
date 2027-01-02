@@ -1,0 +1,36 @@
+% !TeX root = ../interval-cylinders.tex
+\section{密度の二つの冪に対する凹性}
+\label{sec:cylinder-improved-powers}
+
+\begin{proposition}\label{prop:cylinder-improved-powers}
+質量について $T^{3/2}$ は凹である．
+$k'=2$ では質量について $\varrho^3$，長さについて
+$\varrho^2$ が凹である．
+$k'=1$ では質量について $\varrho^{12/7}$，長さについて
+$\varrho^{5/7}$ が凹である．
+\end{proposition}
+\begin{proof}
+式\eqref{eq:cylinder-mass-concavity}の対数微分は，前節により
+$T$ の対数微分そのものである．従って
+\[
+           -D_m^2 T\ge \frac{(T')^2}{2T}\,dm,\qquad
+           D_m^2(T^{3/2})\le0 .
+\]
+$k'=2$ では命題\ref{prop:cylinder-proportional-without-bound}より
+$T=c_0\varrho^2$ である．$k'=1$ では
+$U_2=(\varrho/L)^2$ が命題\ref{prop:cylinder-unseen-line}により凹で，
+\[
+                  \varrho^{12/7}=U_2^{3/7}(T^{3/2})^{4/7}
+\]
+も凹となる．$p>1$ に対し
+$d(\varrho^p)/dm=(p/(p-1))\,d(\varrho^{p-1})/dt$
+だから，長さでの二つの結論も従う．
+\end{proof}
+
+例えば，両端への質量座標の距離の小さい方を $\delta$ とすると，
+それぞれ $p=3,12/7$ について
+\[
+                 \delta^{1/p}\le\varrho\le p/(p-1)
+\]
+が成り立つ．補題\ref{lem:cylinder-scalar-comparison}の弦の議論で
+$\int_0^1\varrho^{-1}\,dm=1$ を使えばよい．

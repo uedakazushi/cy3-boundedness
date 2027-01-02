@@ -1,0 +1,48 @@
+% !TeX root = ../interval-cylinders.tex
+\section{分母が零になる端での評価}
+\label{sec:cylinder-denominator-end}
+
+引き続き $k'=1$ と対数条件を課す．端を一つ選び，その端からの
+質量座標の距離を $\delta$ とする．以下の比較定数は極限の関数に
+依存してよい．
+
+\begin{corollary}\label{cor:cylinder-denominator-end}
+両端で $L L_2$ は有限の極限をもつ．
+一方の端で $J_0$ が零に近づくなら，その端で
+\begin{equation}\label{eq:cylinder-denominator-end}
+    J_0 T\asymp\delta,\quad
+    c\delta^{1/2}\le J_0\le C'\delta^{1/3},\qquad
+    c\delta^{2/3}\le T\le C'\delta^{1/2}.
+\end{equation}
+特に $\varrho,\mathcal A$ は零に近づき，$L$ は有界である．
+$J_0$ の極限が正の端では $T\ge c\sqrt\delta$ である．
+\end{corollary}
+\begin{proof}
+有限区間上の正の凹関数は両端に有限の極限をもつ．
+$T^{3/2}$ と $U_2$ にこれを適用する．$B=0$ なら
+$J_0$ は正の定数，$L^2L_2^2=C T/J_0$ であり，
+前節による $T^2$ の凹性を使えばよい．
+
+$B\ne0$ なら，前節で得た有限な区間上の $Y$ に同じ事実を用いて
+$L L_2$ の主張を得る．$x_*$ を $J_0$ の端での極限とする．
+変数変換により
+\[
+                |B|\delta=\left|\int_{x_*}^{x} rY(r)\,dr\right| .
+\]
+$x_*=0$ なら $0<r<x$ で $Y(r)\ge(r/x)Y(x)$ である．
+逆に内側の点を一つ固定して $r$ とその点から $x$ への弦を
+考えれば，$x$ が十分小さいとき $Y(r)\le2Y(x)$ となる．
+従って $|B|\delta\asymp x^2 Y(x)=xT$ である．
+また $c x\le Y(x)\le C'$ だから $c x^3\le\delta\le C'x^2$ となり，
+\eqref{eq:cylinder-denominator-end}を得る．
+$\varrho^2=T\sqrt{U_2}$ と $L^2=T/\sqrt{U_2}$ に，
+$U_2$ の有界性と $U_2\ge c\delta$ を用いればよい．
+
+$x_*>0$ なら，端の近くで $T\asymp Y(x)$ であり，
+同じ弦の上界から $\delta\le C'|x-x_*|Y(x)$ を得る．
+$Y(x)\ge c|x-x_*|$ なので $\delta\le C' T^2$ となる．
+\end{proof}
+
+$J_0$ が端で消える可能性は，区間内部で消えないことだけからは
+除けない．ここでは，そのような端と，両端における $T$ の大きさを
+区別した．

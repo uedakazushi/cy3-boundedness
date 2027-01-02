@@ -1,0 +1,46 @@
+% !TeX root = ../interval-cylinders.tex
+\section{密度の二乗の二階微分が測る Hessian の差}
+\label{sec:cylinder-square-defect}
+
+$k'=2$ とする．$P_{e,i},P_{n,i},P_{E,i},P_{W,i}$ は
+命題\ref{prop:cylinder-second-circle}と同じ射影とし，
+\[
+      M_i=-P_{e,i}+P_{n,i}+\tfrac12 P_{E,i}-\tfrac12 P_{W,i},
+                \qquad H(t)=q(t)h(t)=\varrho'(t)/\varrho(t)^2
+\]
+とおく．$H$ は内側で有界変動であり，右連続な代表を使う．
+
+\begin{proposition}\label{prop:cylinder-square-defect}
+内側での測度の弱収束として
+\begin{equation}\label{eq:cylinder-square-defect}
+       (t_i^0)_*\left(
+                 |B_i^f-H(t_i^0)M_i|^2\,\mu_i\right)
+                           \ \longrightarrow\
+                         -\frac{D_t^2(\varrho^2)}{2\varrho^3}
+\end{equation}
+となる．
+\end{proposition}
+\begin{proof}
+$g=l=h$ なので，
+\eqref{eq:cylinder-second-circle}による四つの弱極限は順に
+$-H,H,H,-H$ である．$\langle B_i^f,M_i\rangle$ の弱極限は
+$3H$，また $|M_i|^2=3$ である．
+これらの収束では $H(t_i^0)$ を掛けられる．実際，
+$H$ は内側で有界で不連続点は高々可算である．従って連続関数に
+よる近似の誤差の二乗の積分は，$(t_i^0)_*\mu_i$ から
+$\varrho\,dt$ への弱収束で極限に移せる．
+$B_i^f$ は局所二乗有界なので，積の誤差も抑えられる．
+
+命題\ref{prop:cylinder-axis-measures}により $|B_i^f|^2$ の
+押し出しの極限は $-D_t H$ である．従って差の二乗の極限は
+\[
+             -D_t H-3H^2\varrho\,dt
+                    =-\frac1{2\varrho^3}D_t^2(\varrho^2).
+\]
+最後の積の微分では $(\varrho^2)'=2\varrho^3 H$ を用いた．
+\end{proof}
+
+特に，ある内側の開区間で強収束が成り立つことと，
+その区間で $\varrho^2$ が一次関数になることは同値である．
+原子を含む二階微分での等式なので，ほとんど至る所の
+通常の二階微分の消滅だけで強収束を結論しない．

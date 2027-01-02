@@ -1,0 +1,37 @@
+% !TeX root = ../interval-cylinders.tex
+\section{一次関数の平方根となる密度}
+\label{sec:cylinder-affine-square}
+
+\begin{corollary}\label{cor:cylinder-affine-square}
+$k'=2$ とし，\eqref{eq:cylinder-log-threshold}を仮定する．
+両端を含む延長で，非負の定数 $d_-,d_+$ に対し
+\begin{equation}\label{eq:cylinder-affine-square}
+     \varrho(t)=\sqrt{(1-t)d_-^2+td_+^2},\qquad
+                       \frac{2(d_-^2+d_-d_++d_+^2)}{3(d_-+d_+)}=1
+\end{equation}
+となる．$d_-=d_+$ なら $\varrho=1$，
+一方が零なら他方は $3/2$ である．
+$A_i^*=r_i s_i/t_i$ が有界なら $d_-\ne d_+$ である．
+また内側の各閉区間で
+\begin{equation}\label{eq:cylinder-affine-strong}
+     \big\|\nabla^2_{h_i} f_i-
+                (q h)(t_i^0)
+              (-P_{e,i}+P_{n,i}+\tfrac12 P_{E,i}-\tfrac12 P_{W,i})
+          \big\|_2\longrightarrow0 .
+\end{equation}
+\end{corollary}
+\begin{proof}
+命題\ref{prop:cylinder-improved-powers}の凹性と
+系\ref{cor:cylinder-constant-no-integer}の凸性を合わせる．
+または $\mathcal A\varrho'=a_{\mathrm K}(\varrho^2)'/2$ の
+一定性を用いてよい．確率測度の全質量一が二つの定数の式を与える．
+内部の正値性により少なくとも一方は正である．
+$A_i^*$ が有界なら定理\ref{thm:cylinder-end-maximum}により
+$T=c_0\varrho^2$ は一定ではない．
+\eqref{eq:cylinder-square-defect}の右辺が零だから，
+最後の局所二乗収束も得た．
+\end{proof}
+
+この場合，面積，周長，密度の三つは一定の比で変化する．
+特に $T$ の大きい方の端では三つとも正の有限値に近づく．
+そこが滑らかな積の端であることは示していない．

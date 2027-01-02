@@ -1,0 +1,58 @@
+% !TeX root = ../interval-cylinders.tex
+\section{第四の円周の微分を掛けない周期}
+\label{sec:cylinder-unadorned-period}
+
+以下，定理\ref{thm:cylinder-density-without-degree}の仮定を置く．
+第\ref{sec:cylinder-proportional-without-bound}節の意味で
+$p_1=0$ が使える．$k'=1,2$ のいずれも許す．
+対数条件を使うときには明示する．
+
+第\ref{sec:cylinder-smooth-product}節の積座標を用い，
+$y$ を中心に $P=(F,\theta)$ として
+\[
+       Z(P)=F^*(\varphi\,\vol_{\R^3}),\qquad
+       \mathfrak j_i(Z)= r_i^2
+                  \int\langle Z,\im\Theta_i\rangle_{h_i}\,d\mu_i
+\]
+とおく．$Z(P)$ を十分大きい固定球の外に零延長することは，
+第\ref{sec:cylinder-closed-horizontal}節と同様にできる．
+$\mathfrak j_i$ は完全三形式で零となる．
+
+\begin{lemma}\label{lem:cylinder-unadorned-period}
+内側で $y_i$ を $\mu_i$ に対して有界な密度で選ぶ．
+積座標での周期は
+\begin{equation}\label{eq:cylinder-unadorned-period}
+           \big| \mathfrak j_i(Z(P))\big|
+                    -w(\pi_i(y_i))\longrightarrow0,\qquad
+                          w=\varrho/\mathcal A
+\end{equation}
+を確率収束で満たす．
+\end{lemma}
+\begin{proof}
+命題\ref{prop:cylinder-typical-product}の積の結論，
+補題\ref{lem:cylinder-two-real-areas}の
+\eqref{eq:cylinder-real-volume-chart}と
+$|\omega_i|\to1$ を用いる．これらに対数条件は不要である．
+実際，使うのは命題\ref{prop:cylinder-first-characters}，
+命題\ref{prop:cylinder-continuous-circle}，
+補題\ref{lem:cylinder-tensor-circle}による積の実三方向の同定と，
+その三平面が Lagrange 平面になることだけである．
+角のずれの関数 $F$ や \eqref{eq:cylinder-z-for-spectrum}は使わない．
+特に有界密度で選んだ点の固定倍の $s_i$ 球で，向きを選べば
+\[
+              \langle F^*\vol_{\R^3},\im\Theta_i^s\rangle_{g_i^s}
+                                      =1+o_{L^1(m_i^s)}(1).
+\]
+ここで $F$ は積座標の実三成分である．向きを選ばなければ
+右辺の一の符号を許す．
+三形式二つの内積の変換により
+\[
+       \mathfrak j_i(Z(P))=\int\varphi(F)
+              \langle F^*\vol_{\R^3},\im\Theta_i^s\rangle_{g_i^s}\,dm_i^s .
+\]
+積極限の実三方向の測度は $w(t)\,d\mathcal L^3$，円周の測度は
+確率測度であり，$\int\varphi=1$ から結論を得る．
+\end{proof}
+
+$\mathfrak a_i(\sigma(P))$ では円周座標を微分したため
+$L(t)^{-1}$ が現れた．今回は円周全体で定数を積分している．
