@@ -1,0 +1,38 @@
+% !TeX root = ../surface-characters.tex
+\section{境界を通る近道の除外}
+\label{sec:exclusion-of-shortcuts-on-the-limiting-boundary}
+
+\begin{theorem}\label{thm:exclusion-of-shortcuts-on-the-limiting-boundary}
+$J$ は通常の Euclid 距離をもつ閉半平面から $Z$ への全射等長写像である．
+\end{theorem}
+\begin{proof}
+$Z$ は本質次元二の $\mathrm{RCD}(0,6)$ 空間である．
+補題\ref{lem:the-chart-at-the-finite-boundary-of-the-half-plane}
+により，実軸の有限点の像は $Z$ の位相的境界である．
+実際，その像の開近傍は閉半平面の相対開集合に同相で，
+その点が境界点であることは局所ホモロジーでも判別できる．
+
+開半平面の二点の像を結ぶ最短線をとる．
+その始点の近くでは $J_0$ による Euclid 開集合に含まれる．
+従って \cite[定理3.3]{BD} によりこの最短線の内点は全て
+平面を唯一の接空間にもつ．
+さらに \cite[系6.17，第12.5節]{BD} によれば，
+このような正則測地線の内点は位相的な内点である．
+
+いま初めて $J_0(\mathbb H)$ から出る時刻があるとする．
+そこまでの曲線を $I$ で移すと，局所等長性から Euclid 平面の
+定速の局所最短線であり，一つの線分である．有限の長さなので，
+その時刻では平面で有限な極限をもつ．
+開半平面を出るからこの極限は実軸上であり，$J$ の連続性から
+もとの曲線が境界点に当たる．両端は開半平面の像にあるので
+これは前段に反する．
+よって最短線全体が開半平面の像にあり，距離は平面距離に等しい．
+連続性で $J$ も等長である．その像は完備で閉じており，
+命題\ref{prop:no-ball-beyond-the-image-of-the-open-half-plane}
+で稠密だから全射である．
+\end{proof}
+
+この証明では閉半平面の有限点をまず極限の開集合に写し，
+その後で極限にほかの点が残らないことを示した．
+座標の内部での長さの係数の収束だけから大域的な距離の収束を
+導いたものではない．

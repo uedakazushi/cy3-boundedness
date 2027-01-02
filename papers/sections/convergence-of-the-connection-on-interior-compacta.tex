@@ -1,0 +1,47 @@
+% !TeX root = ../surface-characters.tex
+\section{開半平面の内部での接続と密度の微分}
+\label{sec:convergence-of-the-connection-on-interior-compacta}
+
+\begin{proposition}\label{prop:convergence-of-the-connection-on-interior-compacta}
+各内側のコンパクト部分では，十分先の拡大した座標に
+円錐点はない．局所的に $D P_n$ と $D\phi_n$ の二乗積分は一様有界で，
+\[
+       D\phi_n\to0,\qquad D W_n\to DW_\infty
+                       \quad\text{in }L^p_{\mathrm{loc}},\qquad 1\le p<2 .
+\]
+\end{proposition}
+\begin{proof}
+前節のように各点の近くの固定閉円板で
+$\mu_n$ の質量が $\min(4\pi/6,\delta_0)$ 未満となるようにする．
+定理\ref{thm:the-possible-angles-in-the-interior}から，
+その円板には円錐点がない．
+定理\ref{thm:level-curves-and-the-mass-of-the-laplacian}の
+$\delta_0$ が使え，その右辺で
+\[
+                 |T_n|^2+|DW_n|^2
+                    \le C\big(|DW_n|^2+\tr\Pi_n\big)
+\]
+である．$T_n$ は \eqref{eq:two-parts-of-the-connection-in-the-chart}
+の $T$ の引き戻し，$\Pi_n$ は
+第\ref{sec:the-directional-inequality-in-planar-coordinates}節の
+$\Pi$ の二次形式としての引き戻しである．
+\eqref{eq:measured-trace-of-the-bochner-remainder}によりその積分は
+$C\mu_n$ の質量で抑えられる．従って
+系\ref{cor:the-logarithm-of-the-metric-away-from-cone-points}の
+証明の零境界値の解には $W^{1,2}$ の一様上界がある．
+調和な差には $P_n$ の局所 $L^1$ 上界と調和関数の内部評価を使う．
+これで二乗積分の上界を得る．
+
+さらに対数ポテンシャルの微分の核 $z/|z|^2$ は
+$p<2$ で局所的に $L^p$ である．
+質量が有界な測度との畳み込みは，核をこのノルムで滑らかに
+近似すれば，内側で $L^p$ 相対コンパクトとなる．
+調和部分も同様だから $DP_n$ は $-DW_\infty$ に強収束する．
+$D\phi_n=-Ds_n/s_n$ は
+\eqref{eq:vanishing-variation-of-the-rescaled-length}から測度で零に収束し，
+二乗評価から $p<2$ で強収束する．
+$DW_n=-DP_n-2D\phi_n$ を使えばよい．
+\end{proof}
+
+ここでの $L^2$ の上界から $D\phi_n\to0$ の二乗強収束を
+結論したわけではない．方向ごとの不等式には次の切断を用いる．

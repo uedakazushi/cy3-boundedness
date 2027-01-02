@@ -1,0 +1,39 @@
+% !TeX root = ../surface-characters.tex
+\section{逆写像の値域を固定する半球}
+\label{sec:a-fixed-hemisphere-for-the-inverse-maps}
+
+$K=\overline{\mathbb H}\cup\{\infty\}$ を Riemann 球面の閉半球とみて，
+球面の距離と面積を用いる．大域表示を $\Phi_{\mathrm{disk}}$ とし，
+\begin{equation}\label{eq:a-fixed-hemisphere-for-the-inverse-maps}
+      J_n(z)=\Phi_{\mathrm{disk}}\left(e^{\ii x_0}
+                   \frac{1+\ii r_n z/2}{1-\ii r_n z/2}\right),
+                      \qquad I_n=J_n^{-1}:Z_n\longrightarrow K
+\end{equation}
+とおく．これらは閉集合の間の同相写像である．
+開半平面の各コンパクト部分で，$\Psi_n$ の表示での
+$J_n$ の座標は恒等写像に滑らかに収束する．実際，分数の
+対数を $\ii r_n$ で割ればよい．従って $J_n\to J_0$ が
+開半平面で局所一様に成立する．
+
+$Z_n$ 上の面積を $\nu_n=\ell_n^{-2}\nu$ とする．
+$K$ での球面計量による Dirichlet 積分を
+$\mathcal E_K$ とする．$f$ が $Z_n$ で Lipschitz なら
+\begin{equation}\label{eq:energy-on-the-rescaled-hemisphere}
+             \mathcal E_K(f\circ J_n)=
+                            \int_{Z_n}|df|_n^2\,d\nu_n
+\end{equation}
+である．$|df|_n$ は $Z_n$ の距離での微分の長さである．
+逆に $K$ の連続な Sobolev 関数 $g$ に対して
+$f=g\circ I_n$ は $\mathcal D$ に属し，同じ等式が成り立つ．
+これは命題\ref{prop:the-area-form-in-a-half-disc}の局所表示の
+有限被覆と，平面の Dirichlet 積分の共形不変性による．
+
+\begin{lemma}\label{lem:fixed-balls-with-positive-area}
+ある $c>0$ があって $\nu_n(B_1(p_n))\ge c$ である．
+\end{lemma}
+\begin{proof}
+命題\ref{prop:local-distances-in-the-open-half-plane}で
+$\ii$ を中心にとった小さい固定円板の $\Psi_n$ による像は
+$B_1(p_n)$ に入る．その面積は $\lambda_n^2$ の積分なので
+平面の小円板の面積に収束する．
+\end{proof}

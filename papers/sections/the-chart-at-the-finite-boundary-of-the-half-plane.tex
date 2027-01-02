@@ -1,0 +1,45 @@
+% !TeX root = ../surface-characters.tex
+\section{極限の逆写像と有限な境界点}
+\label{sec:the-chart-at-the-finite-boundary-of-the-half-plane}
+
+\begin{lemma}\label{lem:the-chart-at-the-finite-boundary-of-the-half-plane}
+部分列で $I_n$ は有界部分において連続写像
+$I:Z\to K$ に収束する．
+$J_0$ の閉半平面への連続な延長を $J$ とすれば
+\[
+            J:\overline{\mathbb H}\longrightarrow
+                         I^{-1}(K\setminus\{\infty\})
+\]
+は同相写像で，逆写像は $I$ の制限である．
+\end{lemma}
+\begin{proof}
+\proofstep{小さい球の逆像}
+$z_n,z_n'\in Z_n$ でその距離が零に近づくものをとる．
+両点を含む半径 $\epsilon_n\to0$ の $z_n$ 中心の球で一，
+半径 $\sqrt{\epsilon_n}$ の球の外で零の対数の切断 $u_n$ を作る．
+定理\ref{thm:area-of-a-two-dimensional-ricci-limit}と
+二進円環での和から，
+\[
+        \int |du_n|_n^2\,d\nu_n
+              \le C|\log\epsilon_n|^{-1}\longrightarrow0 .
+\]
+開半平面の中に，$J_0$ で正の距離だけ離れた二つの固定した小閉円板を
+とっておく．これは局所等長性による．$J_n$ の内部での収束から
+各 $n$ で少なくとも一方の上で $u_n\circ J_n$ は零である．
+この関数の Dirichlet 積分は零に近づくので，半球での
+Poincaré 不等式から二乗積分も零に近づく．
+$u_n=1$ の小球は連結なので，
+補題\ref{lem:two-capacity-estimates-for-the-rescaled-disc}の第一項から
+$I_n(z_n)$ と $I_n(z_n')$ は半球で距離が零に近づく．
+
+\proofstep{極限での対応}
+以上の一様連続性と $K$ のコンパクト性から，有界部分での
+可算稠密な点とその近似列を使って部分列の極限 $I$ をとれる．
+すなわち $z_n\to z$ のとき $I_n(z_n)\to I(z)$ となる．
+$J_0$ は $1$-Lipschitz だから $J$ が存在する．
+$I J$ は開半平面で恒等写像だから閉半平面でも恒等写像である．
+$I(z)\ne\infty$ である任意の $z$ に対し，
+命題\ref{prop:no-ball-beyond-the-image-of-the-open-half-plane}により
+$J_0(u_k)\to z$ とできる．このとき $u_k\to I(z)$ は半球での収束で，
+極限が有限だから平面でも収束する．従って $J I(z)=z$ である．
+\end{proof}

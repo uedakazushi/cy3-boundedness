@@ -1,0 +1,85 @@
+% !TeX root = ../surface-characters.tex
+\section{境界の一点で選ぶ拡大の尺度}
+\label{sec:choosing-scales-for-the-boundary-half-plane}
+
+第\ref{sec:the-mean-of-the-subharmonic-function-on-the-collar}節の
+円筒を用いる．以下の「ほとんど全ての境界点」は $dx$ に関する．
+座標の変更は境界で滑らかな微分同相なので，零集合の族はこの
+大域表示の選び方によらない．元の距離による弧長との対応は仮定しない．
+
+境界点の座標を $x_0$ とし，
+$\mathbb H=\{(X,Y_1):Y_1>0\}$ とおく．
+$r_n=e^{-n}$，$z=(X,Y_1)$ として
+\[
+     B_{n,x_0}(z)=(x_0+r_n X,r_nY_1),\qquad
+            K_k=(-k,k)\times(1/k,k)\subset\mathbb H\quad(k\ge2)
+\]
+と書く．この節での $B_{n,x_0}$ は座標変換を表す．
+$W=\log w$，$U=\log C_0-W$ である．
+$[\,\cdot\,]_{K_k}$ で平面平均を表す．
+
+\begin{lemma}\label{lem:choosing-scales-for-the-boundary-half-plane}
+$4/11<\gamma<1$ を固定する．ほとんど全ての $x_0$ に対し
+$n\to\infty$ となる整数の部分列で
+\begin{align}
+   \int_{K_k}|D(W\circ B_{n,x_0})|^2\,dz&\le C_k
+                  \qquad\text{各固定 } k\text{ と十分大きい }n ,
+                                      \label{eq:bounded-energy-in-each-box}\\
+      w_n:=\exp([W\circ B_{n,x_0}]_{K_2})&\ge c\, r_n^\gamma
+                                      \label{eq:subcritical-mean-density}
+\end{align}
+となる．$C_k,c>0$ は点と選択に依存してよい．
+\end{lemma}
+\begin{proof}
+\proofstep{垂線上での一単位の平均}
+$U(x,t)$ は $t$ を引数とした表示とし，
+$V_n(x)=2\int_{n-1/2}^n U(x,t)\,dt$ とする．
+系\ref{cor:angular-localization-of-the-mean-rate}と
+\eqref{eq:linear-growth-of-the-energy-on-the-collar}から
+任意の可測集合 $S$ について
+\[
+      \limsup_{n\to\infty}
+          \left\langle 1_S \frac{V_n}n\right\rangle
+                       \le \tfrac4{11}\langle 1_S\rangle .
+\]
+実際，滑らかな非負の重みで成立し，
+$V_n/n$ の $L^2(dx)$ ノルムが有界なので近似できる．
+
+\proofstep{箱のエネルギー}
+\eqref{eq:bounded-energy-in-each-box}の左辺を $D_{n,k}(x_0)$ とする．
+$r_n k$ が円筒の固定した高さを超えるときと $k>n$ のときは
+$D_{n,k}=0$ と約束する．$x_0$ を平均すれば
+\[
+       \langle D_{n,k}\rangle
+                 \le 2 k^2\int_{n-\log k}^{n+\log k} A(t)\,dt .
+\]
+実際，平面積分では微分の $r_n$ と変数変換が打ち消し合い，
+$x_0$ の平均で幅 $2kr_n$ が掛かる．$y\ge r_n/k$ を使った．
+従って $D_n=\sum_{k\ge2}2^{-k}D_{n,k}$ とすると
+\[
+        \sup_{N\ge N_0}
+            \frac1N\sum_{n=N}^{2N-1}\langle D_n\rangle<\infty .
+\]
+ここでは各 $k$ で積分区間が $2\log k+2$ 以下の重なり度をもち，
+$k\le2N$ のときは $E(2N+\log(2N))=O(N)$ を用いた．
+$N_0$ を大きくして下端も $t_0$ 以上にできる．
+
+\proofstep{同じ点での部分列}
+$\langle1_S\rangle>0$ とする．
+$\{x\in S:V_n(x)\le\gamma n\}$ は十分大きい全ての $n$ で
+正の一定量以上の確率をもつ．$D_n$ の上の平均と
+Markov の不等式により，十分大きい定数 $M_S$ を選べば
+さらに $D_n\le M_S$ を課しても無限個の $n$ で
+確率に正の下界が残る．従ってこの二条件を無限回満たす点は
+$S$ の中で正の測度をもつ．$M_S$ を整数にとれるから，
+どの整数でも無限回の条件を満たさない点の集合を $S$ にとれば，
+その集合は零集合である．
+
+最後に $K_2$ の中の垂線分
+$X=0$，$1\le Y_1\le e^{1/2}$ 上での $dY_1/Y_1$ による
+平均と箱の平均との差は $C D_{n,2}^{1/2}$ 以下である．
+これは平均を引いて平面の Poincaré 不等式と $X$ 方向の
+一次元の評価を使えばよい．$W$ は内部で連続なので
+この制限は指定した点での値である．これを $U$ に用いれば
+$[U\circ B_{n,x_0}]_{K_2}\le\gamma n+C$ となり，結論を得る．
+\end{proof}

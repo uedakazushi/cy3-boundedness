@@ -1,0 +1,55 @@
+% !TeX root = ../surface-characters.tex
+\section{二つの空間での小さい Dirichlet 積分}
+\label{sec:two-capacity-estimates-for-the-rescaled-disc}
+
+\begin{lemma}\label{lem:two-capacity-estimates-for-the-rescaled-disc}
+以下の二つの主張が成り立つ．
+\begin{enumerate}
+\item $K$ で連続な Sobolev 関数 $g_n$ が
+$\|g_n\|_2\to0$，$\mathcal E_K(g_n)\le C$ を満たすなら，
+$g_n=1$ である連結集合の球面での直径は零に収束する．
+\item $Z_n$ の基点から有界距離にある半径が正の定数の二つの球で，
+それぞれ一と零である $f_n\in\mathcal D$ は
+$\int|df_n|_n^2\,d\nu_n\to0$ を満たさない．
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\proofstep{半球での評価}
+球面を $\R^3$ の単位球面として，$g_n$ を赤道を越えて偶延長する．
+球面を，三つの座標平面のいずれかへの射影が滑らかな座標となる
+有限個の小領域で覆う．各領域では，二つの座標の片方を固定し
+他方の方向で積分すると
+\[
+         \int\sup_t |g_n(s,t)|^2\,ds
+                   \le C\big(\|g_n\|_2^2+\|g_n\|_2\|Dg_n\|_2\big)
+\]
+が内側の長方形で成立する．これは $|g_n|^2$ に対する
+一次元の評価である．連続性により垂線上の上限を使える．
+
+各空間座標，例えば第一座標への射影を考えると，
+その微分は二つの極以外で零にならない．極の任意の小近傍を除いた
+コンパクト部分では，第一座標を上の $s$ として使える長方形を
+有限個とれる．従って $g_n=1$ の集合の第一座標への射影の長さの
+上極限は，極の近傍を小さくして零となる．他の座標も同じである．
+連結集合の各射影は区間なので主張を得る．
+
+\proofstep{曲面での評価}
+二つの球を含む基点中心の固定半径 $R\ge1$ の球を $B$ とする．
+$m$ の倍加性から，各球の $m$ 測度は $m(B)$ の正の一定割合以上である．
+従って $B$ での $f_n$ の平均からの絶対偏差の平均には正の下界がある．
+一方，$m$ での一次 Poincaré 不等式によりその平均は
+$C R$ とある固定拡大球 $B'$ での $|df_n|_n$ の平均の積以下である．
+$\mathcal D$ への適用には命題\ref{prop:the-dirichlet-space-for-area}
+の近似を使える．$w'_n=dm/d\nu_n=\ell_n^2 w$ とおくと
+\[
+ \left(\frac{\int_{B'} |df_n|_n\,dm}{m(B')}\right)^2
+  \le \left(\int_{B'} |df_n|_n^2\,d\nu_n\right)
+        \frac{\int_{B'} w'_n\,dm}{m(B')^2}
+  \le \frac{C}{\nu_n(B')}
+         \int_{B'} |df_n|_n^2\,d\nu_n .
+\]
+最後の不等式には命題\ref{prop:both-powers-of-the-volume-density}の
+二つの評価をそれぞれ指数一で使った．
+補題\ref{lem:fixed-balls-with-positive-area}で分母に正の下界があるので
+結論を得る．
+\end{proof}

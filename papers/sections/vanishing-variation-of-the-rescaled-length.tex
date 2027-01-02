@@ -1,0 +1,48 @@
+% !TeX root = ../surface-characters.tex
+\section{長さの係数の逆数の正規化}
+\label{sec:vanishing-variation-of-the-rescaled-length}
+
+\begin{proposition}\label{prop:vanishing-variation-of-the-rescaled-length}
+正数 $S_n=e^{o(n)}$ を選んで
+\begin{equation}\label{eq:vanishing-variation-of-the-rescaled-length}
+   s_n(z)=\frac{e^{-\phi(B_{n,x_0}(z))}}{S_n}
+           \longrightarrow 1\quad\text{局所 }W^{1,p}(\mathbb H)
+                                  \qquad(1\le p<2)
+\end{equation}
+とできる．さらに全ての有限な $p\ge1$ で局所 $L^p$ 収束が成立する．
+\end{proposition}
+\begin{proof}
+$v_n=s_*\circ B_{n,x_0}$ とすると，
+\eqref{eq:subcritical-mean-density}と
+\eqref{eq:vanishing-area-energy-at-the-boundary}から
+\[
+              \int_{K_k} e^{W_n}|Dv_n|^2\,dz
+                          \le C_k r_n^{\beta-\gamma}
+\]
+である．補題\ref{lem:bounded-energy-at-a-fixed-boundary-point}
+による $e^{-W_n}$ の各有限乗の積分と Hölder の不等式から
+$p<2$，$p\ge1$ に対し
+$\|Dv_n\|_{L^p(K_k)}\le C_{k,p} r_n^{(\beta-\gamma)/2}$ となる．
+$S_n^*=[v_n]_{K_2}$ とおくと $v_n-S_n^*$ の
+$W^{1,p}(K_k)$ ノルムにも同じ評価が成立する．
+
+$e^{-\phi}=b_1 s_*$ であり，$b_1$ は境界を含む小近傍で正の
+滑らかな関数である．第\ref{sec:choosing-scales-for-the-boundary-half-plane}節
+の垂線分上で $v_n$ は $e^{-o(n)}$ と $e^{o(n)}$ の間にある．
+これは \eqref{eq:pointwise-sublinear-growth-of-the-planar-factor}を
+$t\in[n-1/2,n]$ で使ったものである．一方，垂線分上での
+$|v_n-S_n^*|$ の積分は $C r_n^{(\beta-\gamma)/2}$ 以下である．
+ここでは $K_2$ の上で $p>1$ とし，垂線分でのトレースを用いた．
+従って $S_n^*=e^{o(n)}$ である．
+
+$S_n=b_1(x_0,0)S_n^*$ とおけば，
+$b_1\circ B_{n,x_0}\to b_1(x_0,0)$ が局所 $C^1$ で成立するので
+\eqref{eq:vanishing-variation-of-the-rescaled-length}を得る．
+最後の主張には $p$ を二に近づけて平面の Sobolev 不等式を使う．
+\end{proof}
+
+以降，距離の単位は $\ell_n=r_n/S_n$ とする．
+$\phi_n=-\log s_n$，$\lambda_n=e^{\phi_n}$ はその単位での
+$z$ 平面上の長さの係数の対数及び係数である．
+$\phi_n$ の測度収束は得られたが，この段階では
+$\lambda_n$ の高い冪の積分はまだ評価していない．

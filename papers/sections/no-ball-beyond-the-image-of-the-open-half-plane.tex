@@ -1,0 +1,38 @@
+% !TeX root = ../surface-characters.tex
+\section{開半平面の像から離れた球の除外}
+\label{sec:no-ball-beyond-the-image-of-the-open-half-plane}
+
+\begin{proposition}\label{prop:no-ball-beyond-the-image-of-the-open-half-plane}
+$J_0(\mathbb H)$ は $Z$ で稠密である．
+\end{proposition}
+\begin{proof}
+稠密でないとする．$z_\infty\in Z$ と $\delta>0$ があり，
+開半平面の像の閉包からの距離が $5\delta$ 以上となる．
+$z_\infty$ に収束する $z_n\in Z_n$ をとる．
+$f_n$ は $B_\delta(z_n)$ で一，$B_{2\delta}(z_n)$ の外で零，
+$[0,1]$ 値で $1/\delta$-Lipschitz とする．
+$g_n=f_n\circ J_n$ は開半平面の各コンパクト部分でやがて零だから，
+半球で $\|g_n\|_2\to0$ である．さらに
+\eqref{eq:energy-on-the-rescaled-hemisphere}と
+定理\ref{thm:area-of-a-two-dimensional-ricci-limit}から
+\[
+             \mathcal E_K(g_n)\le\delta^{-2}\nu_n(B_{2\delta}(z_n))
+                                                   \le C
+\]
+である．$B_\delta(z_n)$ は連結なので，
+補題\ref{lem:two-capacity-estimates-for-the-rescaled-disc}の第一項から
+$I_n(B_\delta(z_n))$ の直径は零に近づく．
+部分列でこれらは半球の一つの境界点に近づく．
+極限点が境界であるのは $J_n$ の内部での局所一様収束による．
+
+この境界点を中心に，半球内で $I_n(B_\delta(z_n))$ を覆う半径
+$\epsilon_n\downarrow0$ の球をとる．この球で一，
+半径 $\sqrt{\epsilon_n}$ の球の外で零となる対数の切断 $h_n$ を
+半球で作ると $\mathcal E_K(h_n)\to0$ である．
+一方，命題\ref{prop:local-distances-in-the-open-half-plane}の証明により
+$p_n$ のまわりのある固定半径の球は，$I_n$ で開半平面の
+固定したコンパクト部分に入る．
+従って $h_n\circ I_n$ はその球で零，$B_\delta(z_n)$ で一である．
+\eqref{eq:energy-on-the-rescaled-hemisphere}により
+同補題の第二項に反する．
+\end{proof}

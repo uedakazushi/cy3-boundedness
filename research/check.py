@@ -3701,4 +3701,24 @@ def check_collar_constants():
 check_collar_constants()
 
 
+# Surface characters §§95–109. Boundary scales, tangential
+# remainder, rescaled area, chart normalization and the cube.
+def check_half_plane_scaling():
+    from sympy import I, log, limit
+    r,s,w,F,b0,b1,b2,b3,z=symbols("r s w F b0 b1 b2 b3 z", positive=True)
+    ell=r/s
+    assert simplify(r**2*F**2/ell**2-(s*F)**2)==0
+    assert simplify(r**2*w*F**2/(w*ell**2)-(s*F)**2)==0
+    f=(1+I*r*z/2)/(1-I*r*z/2)
+    assert simplify(limit(log(f)/(I*r),r,0)-z)==0
+    norm=b0*b0+3*b1*b1+3*b2*b2+b3*b3
+    trace=(b0+b2)**2+(b1+b3)**2
+    assert expand(trace-norm-2*(b0*b2+b1*b3-b1**2-b2**2))==0
+    # The endpoint power profile saturates the limiting inequality.
+    W=log(r)/3
+    assert simplify(-W.diff(r,2)-3*W.diff(r)**2)==0
+    assert R(4,11)<R(1,2)<R(3,4)<1
+check_half_plane_scaling()
+
+
 print("Auxiliary equalities and finite checks passed.")

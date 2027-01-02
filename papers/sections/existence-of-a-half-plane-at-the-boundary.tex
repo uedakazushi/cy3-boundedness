@@ -1,0 +1,35 @@
+% !TeX root = ../surface-characters.tex
+\section{境界での半平面の出現}
+\label{sec:existence-of-a-half-plane-at-the-boundary}
+
+\begin{theorem}\label{thm:existence-of-a-half-plane-at-the-boundary}
+定理\ref{thm:surface-characters}の設定で，境界の共形座標に関し
+ほとんど全ての点 $b$ で，その点を基点とする接空間の一つは
+閉半平面である．測度は正の定数倍を除き
+\[
+                   \omega(Y_1)\,dX\,dY_1,\qquad Y_1\ge0
+\]
+であり，内部で $\omega>0$，$\omega^3$ は非減少かつ凹である．
+同じ部分列で面積は通常の半平面の面積に収束する．
+特にその部分列の尺度 $\ell_n$ では
+\[
+         \frac{\nu(B_{\ell_n}(b))}{\pi\ell_n^2}\longrightarrow\tfrac12 .
+\]
+\end{theorem}
+\begin{proof}
+補題\ref{lem:choosing-scales-for-the-boundary-half-plane}で点を選び，
+補題\ref{lem:bounded-energy-at-a-fixed-boundary-point}と
+命題\ref{prop:sublinear-growth-of-the-planar-factor}が成立する全測度集合に
+制限する．命題\ref{prop:vanishing-variation-of-the-rescaled-length}の
+$\ell_n$ は零に近づく．定理\ref{thm:exclusion-of-shortcuts-on-the-limiting-boundary}
+と命題\ref{prop:convergence-of-the-centres-and-the-measures}により
+境界点を基点とした主張を得る．
+密度は定理\ref{thm:the-cube-of-the-limiting-profile}の
+$w_\infty$ である．単位球の質量は正かつ有限で，
+その境界は二つの極限測度で零だから通常の正規化にも移れる．
+\end{proof}
+
+ほとんど全ての境界点での一意性や，すべての接空間での
+$\omega$ の一定性はこの定理の主張に含めていない．
+$\omega(Y_1)=Y_1^{1/3}$ は上の凹性自体を満たす例である．
+これが Calabi--Yau 三次元多様体から実現することは示していない．

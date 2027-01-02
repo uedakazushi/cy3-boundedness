@@ -1,0 +1,62 @@
+% !TeX root = ../surface-characters.tex
+\section{境界の基点と二つの測度の収束}
+\label{sec:convergence-of-the-centres-and-the-measures}
+
+$\Phi_{\mathrm{disk}}$ を
+\eqref{eq:a-fixed-hemisphere-for-the-inverse-maps}の表示とする．
+
+\begin{proposition}\label{prop:convergence-of-the-centres-and-the-measures}
+第\ref{sec:choosing-scales-for-the-boundary-half-plane}節以降の
+部分列で $J_n$ は閉半平面の各コンパクト部分で局所一様に $J$ に
+収束し，閉半平面の座標で
+\begin{equation}\label{eq:convergence-of-the-centres-and-the-measures}
+      \ell_n^{-2}\nu\longrightarrow dX\,dY_1,\qquad
+      \frac{m}{w_n\ell_n^2}\longrightarrow
+                               w_\infty(Y_1)\,dX\,dY_1
+\end{equation}
+が有界部分の連続な試験で成立する．
+もとの境界点 $\Phi_{\mathrm{disk}}(e^{\ii x_0})=J_n(0)$ を
+基点にとれば，極限の基点は原点である．
+\end{proposition}
+\begin{proof}
+\proofstep{基点の移動}
+$u_n$ が閉半平面で有限点 $u$ に収束するとする．
+$J_n(u_n)$ が基点 $p_n$ から有界な距離にあれば，
+全ての部分列極限は $I$ で $u$ に移るので $J(u)$ である．
+有界性が破れる場合は $u$ が実軸にあるときだけを考えればよい．
+$R>d_Z(J(u),J(\ii))+1$ とし，$u$ に近づく開半平面の点 $v_n$ で
+$J_n(v_n)\to J(u)$ となるものを対角選択する．
+線分 $[u_n,v_n]$ 上で像が $p_n$ から距離 $R$ となる点を
+部分列でとると，その像は前段により $J(u)$ に収束するので矛盾する．
+逆に $Z_n$ の任意の基点中心の有界な球は，$I_n$ で閉半平面の
+固定した有界部分に移る．そうでなければ極限 $I$ が
+$\infty$ の値をとるが，これは前節の全射性に反する．
+
+\proofstep{測度の収束}
+開半平面のコンパクト部分では $\Psi_n$ の表示で
+左辺の密度はそれぞれ $\lambda_n^2$，$e^{W_n}\lambda_n^2$ である．
+命題\ref{prop:exponential-moments-on-the-open-half-plane}の収束と
+$J_n$ への座標の変更から，内部での主張が従う．
+座標の変更は内側で恒等写像に滑らかに収束するため，
+積分の変数変換を行い，連続試験の一様収束を使えばよい．
+
+固定半径の各球における二つの測度の質量は一様有界である．
+面積には定理\ref{thm:area-of-a-two-dimensional-ricci-limit}が使える．
+第二の測度には $p_n$ の十分小さい固定半径の球が
+内部の固定コンパクト部分に表示されることと，$m$ の倍加性を使う．
+有界な実軸の区間は $O(1/\delta)$ 個の半径 $\delta$ の球で覆える．
+前段の収束と面積の上界から，その区間の幅 $\delta$ の部分の像は
+$n$ が十分大きければ $\nu_n$ で $O(\delta)$ 以下である．
+これを含む $p_n$ 中心の十分大きい固定半径の球で，
+補題\ref{lem:fixed-balls-with-positive-area}と
+命題\ref{prop:both-powers-of-the-volume-density}を使う．
+具体的には，球 $B$ と可測部分 $A\subset B$ で
+\[
+               \frac{m(A)}{m(B)}
+                     \le C\left(\frac{\nu_n(A)}{\nu_n(B)}\right)^{1/2}
+\]
+である．これは第\ref{sec:two-capacity-estimates-for-the-rescaled-disc}節の
+$|df_n|_n$ を $1_A$ に替えた計算である．
+従って第二の測度でも幅 $\delta$ の部分の質量は $O(\sqrt\delta)$ で，
+実軸に質量は残らない．
+\end{proof}

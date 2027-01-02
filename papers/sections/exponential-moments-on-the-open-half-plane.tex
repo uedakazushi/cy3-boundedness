@@ -1,0 +1,60 @@
+% !TeX root = ../surface-characters.tex
+\section{開半平面のコンパクト部分での指数関数の収束}
+\label{sec:exponential-moments-on-the-open-half-plane}
+
+\begin{proposition}\label{prop:exponential-moments-on-the-open-half-plane}
+$\mathbb H$ 上の局所的な結論として
+\[
+     P_n=-2\phi_n-W_n\longrightarrow-W_\infty,\qquad
+       \lambda_n\longrightarrow1,\qquad
+       e^{W_n}\lambda_n^2\longrightarrow e^{W_\infty}
+\]
+が各有限な $p\ge1$ について $L^p$ で成立する．
+$\mu_n=\Delta_0 P_n$ は $\mu_\infty=-\Delta_0 W_\infty$
+に測度として弱収束し，極限に原子はない．
+\end{proposition}
+\begin{proof}
+\proofstep{劣調和関数の収束}
+$P_n$ はもとの $P$ を拡大し定数を加えたもので，劣調和である．
+前二節から $P_n\to-W_\infty$ が測度収束し，
+$(P_n)_+\le2s_n+|W_n|$ の局所積分は有界である．
+従って平均値不等式により $P_n$ は局所一様に上から抑えられる．
+さらに各小円板の中心をその半径の四分の一以内で動かして，
+$P_n$ が一定以上となる点をとれる．
+実際，測度収束の極限はほとんど至る所有限である．
+円板を十分小さくとっておけば，その動いた点を中心とする二倍の半径の
+円板で平均値不等式を使える．これにより負の部分の局所 $L^1$ 上界も
+得られる．滑らかな切断に対して $\int\eta\,d\mu_n=\int P_n\Delta_0\eta\,dz$
+を使えば，$\mu_n$ の局所質量も有界である．
+
+やや小さい円板で，\eqref{eq:removing-one-logarithmic-pole}のように
+$P_n$ を対数ポテンシャルと調和関数の和にする．
+ここでは原子もポテンシャルに含める．
+$\log|z|$ の各有限乗の絶対値が局所可積分なので，
+平行移動した核の積分の上界と調和関数の内部評価により，
+$P_n$ はさらに内側で各有限乗の積分が一様有界となる．
+従って主張した $P_n$ の強収束，及び $\mu_n$ の収束を得る．
+$\mu_\infty$ は正測度で，$DW_\infty$ が局所二乗可積分だから
+原子をもたない．これは各点のまわりで
+第\ref{sec:a-superharmonic-power-of-the-volume-density}節の対数の切断の
+補関数で試験すれば分かる．
+
+\proofstep{指数関数の収束}
+$q>0$ を固定する．任意の点の近くで，やや大きい閉円板でも
+$\mu_n$ の質量が十分小さいようにできる．実際，原子がないことと
+正測度の収束により，円板の半径を選んでから $n$ を大きくすればよい．
+その閉円板に制限した $\mu_n/(2\pi)$ の質量を $m'_n$ とし
+$q m'_n<1$ とする．調和部分は内側で上下に有界なので
+$m'_n>0$ なら Jensen の不等式により
+\[
+      e^{-qP_n(z)}
+           \le C\int\big(1+|z-v|^{-1}\big)
+                         \frac{d\mu_n(v)}{2\pi m'_n}
+\]
+となる．積分領域はその閉円板である．質量が零の場合は
+調和関数の評価だけでよい．従って $e^{-qP_n}$ の局所積分は
+任意の固定した $q$ について一様有界である．
+$\lambda_n^2=e^{-P_n-W_n}$ なので
+補題\ref{lem:bounded-energy-at-a-fixed-boundary-point}と
+測度収束により残りの主張を得る．
+\end{proof}

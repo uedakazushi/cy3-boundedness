@@ -1,0 +1,67 @@
+% !TeX root = ../surface-characters.tex
+\section{平坦な開半平面で得られる凹性}
+\label{sec:concavity-in-the-flat-half-plane}
+
+\begin{theorem}\label{thm:concavity-in-the-flat-half-plane}
+$w_\infty=e^{W_\infty}$ には $\mathbb H$ 上で正の凹な代表があり，
+$Y_1$ だけの関数である．また，任意の非負の
+$\zeta\in C_c^\infty(\mathbb H)$ に対して
+\begin{equation}\label{eq:the-horizontal-energy-on-the-half-plane}
+          \lim_{M\to\infty}\limsup_n
+                \int\zeta\chi_{n,M}\,\Pi_n(e_1,e_1)\,dz=0
+\end{equation}
+である．ここで $e_1=(1,0)$ は平面座標での第一ベクトルで，
+$\chi_{n,M}=\rho(W_n/M)\rho(\phi_n/M)$ とする．
+$\rho$ は $[-1,1]$ で一，$[-2,2]$ の外で零となる
+$[0,1]$ 値の滑らかな切断である．
+\end{theorem}
+\begin{proof}
+\proofstep{一次微分の二次式を切断する}
+$\zeta$ の台の近傍で
+\[
+            \int |D\chi_{n,M}|^2\,dz\le C/M^2
+\]
+である．さらに $M$ を固定して
+\[
+          \int_{\{|W_n|,|\phi_n|\le 2M\}} |D\phi_n|^2\,dz
+                               \longrightarrow0
+\]
+となる．積分はこの近傍に制限している．
+実際，第\ref{sec:vanishing-variation-of-the-rescaled-length}節の
+$v_n$ に対する重み $e^{W_n}$ の評価を $(S_n^*)^2$ で割ると，
+右辺は零に収束する．$s_n$ への変更で掛ける滑らかな係数の微分は
+$O(r_n)$ であり，上の切断の範囲では値とその逆も有界である．
+$\phi_n=-\log s_n$ によって主張を得る．
+
+定理\ref{thm:the-directional-inequality-in-planar-coordinates}の
+拡大した式に，定ベクトル $v$ と試験 $\zeta\chi_{n,M}$ を用いる．
+これはコンパクトな台をもつ非負有界な $W^{1,2}(dz)$ の試験である．
+分布の二階微分は部分積分で一次微分に移し，可積分な項は
+有界な平滑化のほとんど至る所の収束で扱えば正当化される．
+試験の切断を微分した項は $C_{\zeta,v}/M$ 以下の絶対値をもち，
+$D\phi_n$ を因子にもつ他の項は $M$ 固定で零に収束する．従って
+\begin{align}
+ \limsup_n\int\zeta\chi_{n,M}\big(
+            (D W_n\cdot v)^2+\Pi_n(v,v)\big)\,dz
+     &\le \int \rho(W_\infty/M)(D\zeta\cdot v)(DW_\infty\cdot v)\,dz
+                      + C_{\zeta,v}/M .
+                     \label{eq:cutoff-directional-inequality-in-the-half-plane}
+\end{align}
+ここでは $\chi_{n,M}$ の有界性と測度収束，$DW_n$ の弱収束を用いた．
+
+\proofstep{全ての方向での凹性}
+左辺の最初の項を下から弱極限で抑え，$M\to\infty$ とすれば
+\[
+                    -D^2W_\infty\ge DW_\infty\otimes DW_\infty
+\]
+を得る．平滑化すると Jensen の不等式で同じ不等式が成立するので，
+平滑化した関数の指数は凹である．
+内側の相対コンパクトな凸開集合でこの指数は局所 $L^1$ で
+$w_\infty$ に収束する．実際，平均した後の指数は指数の平均以下で，
+局所一様可積分である．よって $w_\infty$ には凹な代表がある．
+非負でほとんど至る所正だから内部で正である．
+各水平直線上で全実軸で正かつ凹であるため，そこで一定である．
+\eqref{eq:cutoff-directional-inequality-in-the-half-plane}の
+$v=e_1$ では右辺の積分が零になるから
+\eqref{eq:the-horizontal-energy-on-the-half-plane}が従う．
+\end{proof}

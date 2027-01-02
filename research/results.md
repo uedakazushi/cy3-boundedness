@@ -32,6 +32,10 @@ $d=H^3$、$c=Hc_2(X)$、$D$ は $H/d^{1/3}$ の Ricci 平坦計量の直径と�
 
 ## 曲率の上界を課さない二次元の極限
 
+**境界点での閉半平面の出現。** [曲面の指標稿定理1.11](../papers/sections/surface-characters-setting.tex) は、共形座標に関してほとんど全ての境界点で、接空間の少なくとも一つが Euclid 閉半平面であることを示す。[第95節](../papers/sections/choosing-scales-for-the-boundary-half-plane.tex) で点を固定して尺度を選び、[第97節](../papers/sections/vanishing-variation-of-the-rescaled-length.tex) で境界に沿う面積の調和関数の勾配を正規化する。[第98節](../papers/sections/exponential-moments-on-the-open-half-plane.tex) は逆数も含む長さの収束を与える。[定理101.1](../papers/sections/the-cube-of-the-limiting-profile.tex) により、極限測度の密度は法線方向だけに依存して、その三乗は非減少かつ凹である。
+
+[命題105.1](../papers/sections/no-ball-beyond-the-image-of-the-open-half-plane.tex) は、二つの空間での Dirichlet 積分の比較により内部の像から離れた球を除く。[定理107.1](../papers/sections/exclusion-of-shortcuts-on-the-limiting-boundary.tex) で Bruè–Deng の測地線の定理を用いて境界を通る近道を除き、[命題108.1](../papers/sections/convergence-of-the-centres-and-the-measures.tex) で境界点を基点に戻す。境界近くの全ての尺度の比較と格子の反射は、この議論の範囲に含めていない。
+
 **内部での連続性と境界に向かう平均。** [曲面の指標稿定理1.9、1.10](../papers/sections/surface-characters-setting.tex) で体積密度 $w$ は内部で正かつ連続な代表をもち、境界近くの挙動には等温座標での上界がある。[定理78.1](../papers/sections/the-directional-inequality-in-planar-coordinates.tex) は方向ごとの Bochner 不等式である。[第81節](../papers/sections/the-oscillation-controlled-by-the-trace-free-hessian.tex) で円環での振動を混合微分で抑え、[第82節](../papers/sections/a-limit-for-the-mean-at-a-conical-point.tex) で円周平均の極限をとる。全格子を用いる場合には、[定理84.1](../papers/sections/the-dual-connection-and-a-concave-square.tex) で双対な接続による密度の二乗の Hessian が非正となる。
 
 [第85節](../papers/sections/an-isothermal-chart-for-the-double-of-the-disc.tex) で二重化した円板の共形座標をとり、[第87節](../papers/sections/a-tangential-coordinate-obtained-from-a-poisson-equation.tex) で実軸に沿う座標を面積の方程式から作る。円筒で幅を $y=e^{-t}$ とすると、[命題92.1](../papers/sections/sublinear-growth-of-the-planar-factor.tex) は長さの係数の対数がほとんど全ての垂線で $o(t)$ となることを示す。[定理93.1、系94.1](../papers/sections/a-bound-for-the-mean-rate-of-decay.tex) は $-\log w$ の固定した滑らかな角度平均の上界 $4t/11+O(t^{2/3})$ を与える。境界点ごとの上極限や、距離が半平面に収束することはまだ示していない。

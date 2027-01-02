@@ -1,6 +1,6 @@
 # 原始次数と整構造
 
-2027-01-02　v21.5　本文と同じ仮定・記号を用いる。本文の証明は [曲線稿](../papers/cy3-boundedness.tex) を参照。
+2027-01-02　v21.6　本文と同じ仮定・記号を用いる。本文の証明は [曲線稿](../papers/cy3-boundedness.tex) を参照。
 
 ## 1. 目標の強さと曲線による帰着
 
@@ -827,3 +827,9 @@ $\lambda(B_s)\le C m(B_s)/s$ の境目で正の上密度があれば、補正熱
 [曲面の指標稿第79節](../papers/sections/the-metric-after-removing-the-cone-angles.tex) では、原子の質量に対応する回転を有限回繰り返し、残りの対数の二乗評価を中心でも得た。密度については、跡を除いた二階微分の式に円錐角の分が特異な係数として残る。[第82節](../papers/sections/a-limit-for-the-mean-at-a-conical-point.tex) の円周平均では、その項を残したまま正の係数を得る。体積密度と小球の測度を $\pi r^2$ で割った極限は円錐角の係数だけ異なる。
 
 [第85–88節](../papers/sections/an-isothermal-chart-for-the-double-of-the-disc.tex) の二重化で使うのは共形座標である。二重化した空間での曲率次元条件や、法線方向の座標に対する Neumann 条件は使わない。[第92節](../papers/sections/sublinear-growth-of-the-planar-factor.tex) で境界に向かう長さの係数の対数を抑えるとき、密度の逆数の弱二乗評価には閾値を残す。全格子の仮定なしにこれを強二乗評価として使うことはできない。[第94節](../papers/sections/angular-localization-of-the-mean-rate.tex) の下極限と上極限、および等温座標の幅と距離による幅を区別する。
+
+### 境界での一つの尺度列と開半平面の像
+
+[曲面の指標稿第95節](../papers/sections/choosing-scales-for-the-boundary-half-plane.tex) では位置を一つ固定したまま、面積の調和関数の勾配の変動より遅く密度が減少する尺度を選ぶ。近傍全体の長さの係数の収束には、正の側と逆数の側の両方が要る。方向ごとの不等式の移行では [第100節](../papers/sections/concavity-in-the-flat-half-plane.tex) の二つの切断を先に固定する。
+
+[第104節](../papers/sections/two-capacity-estimates-for-the-rescaled-disc.tex) で使うのは、半球上の小さいエネルギーに対する連結集合の直径の評価と、元の空間の二つの球を分ける関数のエネルギーの下界である。後者では体積確率測度の Poincaré 不等式を面積に移して使う。面積の小球下界は最初から空間全体で仮定しない。境界層に残る点の同定と、境界を通る近道の除外を別に行う。

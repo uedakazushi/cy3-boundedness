@@ -1,0 +1,47 @@
+% !TeX root = ../surface-characters.tex
+\section{開半平面における局所的な距離}
+\label{sec:local-distances-in-the-open-half-plane}
+
+$\Psi_n$ を $B_{n,x_0}$ の後に円筒から $Y$ への表示を行ったものとする．
+$\Psi_n$ は $\mathbb H$ の各固定したコンパクト部分とその近傍で
+十分先で定義される．
+$Z_n=(Y,d/\ell_n)$ とし，$p_n=\Psi_n(\ii)$ を基点とする．
+$\ii=(0,1)$ である．
+
+\begin{proposition}\label{prop:local-distances-in-the-open-half-plane}
+部分列で $Z_n$ の指点付き極限 $Z$ が存在し，
+$\Psi_n$ は開半平面上で局所一様に写像 $J_0:\mathbb H\to Z$ に収束する．
+$J_0$ は $1$-Lipschitz であり，局所等長である．
+さらに各点の小近傍は $Z$ の開集合に移る．
+\end{proposition}
+\begin{proof}
+倍加性により指点付き収束をとり，必要なら共通の空間で実現する．
+開半平面の各コンパクト部分で $\lambda_n\to1$ が
+任意の有限な $q>2$ で $L^q$ 収束する．
+補題\ref{lem:upper-bounds-for-distances-in-a-rescaled-chart}の
+距離関数の議論から局所一様な連続性を得る．
+有限個の円板をつないで各像の基点からの距離を一様に抑え，
+対角選択で $J_0$ を得る．二点を結ぶ線分が開半平面に含まれるから，
+同補題での極限の微分の上界一から $1$-Lipschitz 性が従う．
+
+任意の $z_0\in\mathbb H$ を固定する．
+$\overline{D_{2R}(z_0)}\subset\mathbb H$ とする．
+$\| \phi_n\|_{W^{1,1}(D_{2R}(z_0))}\to0$ だから
+補題\ref{lem:line-projections-and-shortcuts-in-the-chart}の平行線の証明で，
+$\Psi_n(D_R(z_0))$ に含まれる曲線の長さに
+$e^{-\epsilon_n}(|z-z'|-\epsilon_n)$ の下界がある．
+$z,z'$ は両端の平面表示，$\epsilon_n\to0$ である．
+特に $D_{R/8}(z_0)$ からこの大きい円板の像の外へ出るには
+少なくとも $3R/4$ の長さが要る．
+従って小円板内の二点の距離は平面距離に収束する．
+
+さらに $\Psi_n(z_0)$ から距離 $R/16$ 未満の点は
+$\Psi_n(D_R(z_0))$ に属し，同じ下界から平面表示は
+$D_{R/8}(z_0)$ に入る．これを極限に移すと $J_0(z_0)$ の
+近傍がこの表示に含まれる．$Z$ は従って平面の開集合を含む．
+\end{proof}
+
+単位球の質量で正規化した $m$ についても部分列で指点付きの
+測度付き極限をとっておく．$\mathrm{RCD}(0,6)$ の安定性により
+極限も同条件を満たす．全台であり，上で得た開集合があるので
+本質次元は二である．

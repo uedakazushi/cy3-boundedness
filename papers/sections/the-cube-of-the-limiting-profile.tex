@@ -1,0 +1,44 @@
+% !TeX root = ../surface-characters.tex
+\section{半平面での密度の三乗}
+\label{sec:the-cube-of-the-limiting-profile}
+
+\begin{theorem}\label{thm:the-cube-of-the-limiting-profile}
+前節で得られた密度には
+\begin{equation}\label{eq:the-cube-of-the-limiting-profile}
+           -W_\infty''\ge3(W_\infty')^2\,dY_1,\qquad
+           \frac{d^2}{dY_1^2} w_\infty^3\le0
+\end{equation}
+が $(0,\infty)$ で成立する．従って $w_\infty$ は非減少で
+$Y_1=0$ に有限な右極限をもつ．
+\end{theorem}
+\begin{proof}
+命題\ref{prop:a-sharper-sum-over-the-horizontal-plane}の計算に戻る．
+引き戻す前の量で
+\[
+       \mathcal P_0\ge 2|h|^2+|C|^2-|\ell|^2,\qquad
+       |\ell|^2-|C|^2=2(b_0 b_2+b_1 b_3-b_1^2-b_2^2)
+                         \le C'|C_{e_1}|\,|C|
+\]
+となる．ここで三次形式の最初の方向は円筒の角度方向の
+単位ベクトルである．従って拡大した量で
+\[
+     \tr\Pi_n\ge 2|DW_n|^2
+                -C'\sqrt{\Pi_n(e_1,e_1)}\sqrt{\tr\Pi_n}
+\]
+を得る．$\tr\Pi_n$ の局所積分は一様有界であり，
+最後の項の $\zeta\chi_{n,M}$ を掛けた積分は
+\eqref{eq:the-horizontal-energy-on-the-half-plane}と
+Cauchy--Schwarz の不等式により，$n$ の上極限をとり
+$M\to\infty$ とすれば零となる．
+
+\eqref{eq:cutoff-directional-inequality-in-the-half-plane}を
+二方向について足すと，左辺の和に対して上と同じ評価を使える．
+従って $-\Delta_0 W_\infty\ge3|DW_\infty|^2\,dz$ である．
+前節から一次元の式となり，平滑化により三乗の凹性を得る．
+$(0,\infty)$ の全体で正の凹関数は非減少であり，主張が従う．
+\end{proof}
+
+半平面の内部でこの密度を得るのに
+\eqref{eq:the-condition-for-a-full-lattice}は要らない．
+$w_\infty$ が正の定数になることや，$Y_1=0$ で正であることは
+この不等式だけでは従わない．

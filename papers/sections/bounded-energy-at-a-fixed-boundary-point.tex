@@ -1,0 +1,48 @@
+% !TeX root = ../surface-characters.tex
+\section{境界の一点を中心とした平面積分}
+\label{sec:bounded-energy-at-a-fixed-boundary-point}
+
+前節の部分列をさらにとり，
+\[
+             W_n=W\circ B_{n,x_0}-\log w_n
+\]
+とおく．
+\begin{lemma}\label{lem:bounded-energy-at-a-fixed-boundary-point}
+$W_n$ は $\mathbb H$ 上局所的に $W^{1,2}$ で有界である．
+部分列で $W_\infty$ に弱収束し，全ての有限な $p\ge1$ と
+$q\in\R$ に対し $W_n\to W_\infty$，
+$e^{qW_n}\to e^{qW_\infty}$ が局所 $L^p$ で成立する．
+
+また命題\ref{prop:a-tangential-coordinate-obtained-from-a-poisson-equation}
+の座標での $\sqrt Q$ を円筒の関数とし $s_*$ と書く．
+ほとんど全ての $x_0$ について，境界のその近傍で
+\begin{equation}\label{eq:vanishing-area-energy-at-the-boundary}
+          \int_{B_{n,x_0}(K_k)} w |Ds_*|^2\,dx\,dy
+                                \le C_k r_n^\beta
+\end{equation}
+が各 $k$ と十分大きい $n$ で成立する．
+ここで $\gamma<\beta<1$ はあらかじめ固定する．
+\end{lemma}
+\begin{proof}
+$K_2$ で平均が零なので，$K_k$ の Poincaré 不等式により
+\eqref{eq:bounded-energy-in-each-box}から $W^{1,2}$ の上界を得る．
+局所の強収束にはコンパクト埋め込みを使い，
+指数関数には補題\ref{lem:the-oscillation-after-removing-a-logarithmic-pole}
+の証明中の $\sqrt k$ に比例するノルム評価を使う．
+そこでは指数の級数の収束に微分の二乗積分の有界性で十分である．
+従って指数関数の各有限乗が一様可積分である．
+
+境界の有限個の近傍で $s_*$ をそれぞれ選んでおく．
+座標変更で Dirichlet 積分が不変なので，
+\eqref{eq:tangential-estimate-for-the-planar-factor}により
+各近傍で $w|Ds_*|^2$ は可積分である．
+その関数を近傍の外では零として，左辺の $x_0$ に関する平均をとると，
+固定した $k$ について $C_k r_n$ 以下である．
+$r_n^{1-\beta}$ は総和可能なので，Borel--Cantelli の補題を使えばよい．
+\end{proof}
+
+この後 $x_0$ は，前二節の結論と
+\eqref{eq:pointwise-sublinear-growth-of-the-planar-factor}が
+同時に使える点に固定する．また，現れる Sobolev 関数の垂線上での
+制限が絶対連続な代表に一致する点に限ってよい．
+有限個の近傍と可算個の尺度を使うための零集合は除いておく．
